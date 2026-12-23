@@ -145,7 +145,8 @@ Vissa telefoner erbjuder inte menyn **Regionala inställningar** alls och listar
 
 ### Åsidosätta enheterna i appen
 
-Inte alla enheter kan uttrycka alla inställningar — vissa tillverkares versioner levereras utan några regionala inställningar alls, några erbjuder
+Inte alla enheter kan uttrycka alla inställningar — vissa tillverkares versioner levereras utan några regionala inställningar alls,
+några erbjuder
 bara en engelsk variant, och brittiska regioner är imperiska för avstånd även om du hellre vill läsa höjden i meter. För dessa fall har appen en egen omkopplare:
 
 1. I MT_SW, öppna **Inställningar → Enheter**

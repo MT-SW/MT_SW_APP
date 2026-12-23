@@ -80,7 +80,10 @@ Aktiverar seriell portkommunikation för externa enhetsanslutningar (GPS-moduler
 
 Styr summer-, LED- eller vibrationsvarningar på din nods hårdvara. Användbart för enheter som behöver signalera fysiskt när ett meddelande kommer — särskilt bra för obevakade eller utomhusinstallationer.
 
-Det finns två oberoende utlösare — ett inkommande **meddelande** och ett mottaget **klocktecken** — och var och en kan styra LED, summer och vibrationsmotor var för sig, vilket ger sex omkopplare. Firmware slår på modulen, och väljer utgångarna, på hårdvara som har summer, vibrationsmotor eller aviserings-LED; annars är allt avstängt från start.
+Det finns två oberoende utlösare — ett inkommande **meddelande** och ett mottaget **klocktecken** — och var och en
+kan styra LED, summer och vibrationsmotor var för sig, vilket ger sex omkopplare.
+Firmware slår på modulen,
+och väljer utgångarna, på hårdvara som har summer, vibrationsmotor eller aviserings-LED; annars är allt avstängt från start.
 
 | Inställning | Beskrivning |
 |---------|-------------|
@@ -114,7 +117,10 @@ Buffrar meddelanden för noder som tillfälligt varit offline, och spelar sedan 
 
 Automatiskt verktyg för att utvärdera länkkvaliteten mellan noder. När den är aktiverad sänder noden testmeddelanden med stegvis ökande räknare med jämna mellanrum. En mottagande nod loggar dessa meddelanden, så att du kan gå eller köra bort och senare analysera på vilket avstånd meddelanden slutade komma fram.
 
-Räckviddstestet fungerar bara på en säkrad primärkanal. Så länge din primärkanal fortfarande använder den standardkanalnyckel, är intervall- och CSV-reglagen avstängda — du kan ändå stänga av en redan aktiverad modul — och vid sparande stängs modulen av med kraft om kanalen har återgått till publik.
+Räckviddstestet fungerar bara på en säkrad primärkanal.
+Så länge din primärkanal fortfarande använder den standardkanalnyckel,
+är intervall- och CSV-reglagen avstängda — du kan ändå stänga av en redan aktiverad modul —
+och vid sparande stängs modulen av med kraft om kanalen har återgått till publik.
 
 | Inställning | Beskrivning | Standard |
 |---------|-------------|---------|
@@ -126,7 +132,8 @@ Räckviddstestet fungerar bara på en säkrad primärkanal. Så länge din prim�
 
 Styr vilken telemetri din nod delar med meshnätet. Telemetri omfattar enhetens hälsa (batteri, drifttid) och data från miljösensorer (temperatur, luftfuktighet, tryck).
 
-Var och en av de fyra mätvärdesgrupperna har sin egen omkopplare för aktivering och sitt eget intervall, så att du kan rapportera batterihälsa ofta och sensorer sällan. Intervallen går från 30 minuter till 72 timmar.
+Var och en av de fyra mätvärdesgrupperna har sin egen omkopplare för aktivering och sitt eget intervall, så att du kan
+rapportera batterihälsa ofta och sensorer sällan. Intervallen går från 30 minuter till 72 timmar.
 
 | Inställning | Beskrivning | Standard |
 |---------|-------------|---------|
@@ -158,7 +165,9 @@ Förkonfigurerade meddelanden som nås från nodens fysiska knappar (för noder 
 | Skicka klocktecken | Skicka ett klocktecken tillsammans med meddelandet, så att ett mottagande nods modul för extern avisering kan ljuda | Av |
 | Inmatning upp/ned/välj | Ett separat, enklare inmatningssätt med knapparna upp/ned/välj i stället för en kodare | Av |
 
-Vissa kretskort med inbyggda kodare eller knappar levereras med inmatningsinställningarna ifyllda. Två äldre fält, **Förinställt meddelande aktiverat** och **Tillåt inmatningskälla**, visas bara för en nod med firmware äldre än 2.7, eller medan de fortfarande har ett värde.
+Vissa kretskort med inbyggda kodare eller knappar levereras med inmatningsinställningarna ifyllda.
+Två äldre fält, **Förinställt meddelande aktiverat** och **Tillåt inmatningskälla**, visas bara för en nod med firmware äldre än 2.7,
+eller medan de fortfarande har ett värde.
 
 ### Ljudmodul
 
@@ -202,7 +211,8 @@ Se [Lokal mesh-upptäckt](discovery) för hur du använder grannedata för att u
 
 Styr inbyggda NeoPixel- eller andra adresserbara RGB-lysdioder på stödd hårdvara. Kan användas som visuella statusindikatorer, aviseringsljus eller dekorativa effekter.
 
-Välj färg med färgrutans rad **Förinställda färger** eller reglagen **Röd**, **Grön** och **Blå**. **Avancerat** öppnar sifferfält för samma tre värden.
+Välj färg med färgrutans rad **Förinställda färger** eller reglagen **Röd**, **Grön** och **Blå**.
+**Avancerat** öppnar sifferfält för samma tre värden.
 
 | Inställning | Beskrivning | Standard |
 |---------|-------------|---------|
@@ -238,15 +248,21 @@ Personräknare som använder Wi-Fi- och BLE-probförfrågningar. Räknar närlig
 
 ### Modul för statusmeddelande
 
-Statusmeddelandet har ingen modulskärm. Det redigeras tillsammans med resten av nodens identitet, under [Inställningar — Radio & användare](settings-radio-user#user-profile).
+Statusmeddelandet har ingen modulskärm. Det redigeras tillsammans med resten av nodens identitet, under
+[Inställningar — Radio & användare](settings-radio-user#user-profile).
 
 ### Modul för Mesh-fyr
 
-Sänder en inbjudan till ditt meshnät och tar emot inbjudningar från andra. Posten visas bara på noder som kör firmware 2.8.0 eller nyare. Se [Lokal mesh-upptäckt](discovery) för hela genomgången.
+Sänder en inbjudan till ditt meshnät och tar emot inbjudningar från andra. Posten visas
+bara på noder som kör firmware 2.8.0 eller nyare. Se [Lokal mesh-upptäckt](discovery) för
+hela genomgången.
 
 ### Modul för TAK
 
-Integrering med Team Awareness Kit för samverkan med ATAK och WinTAK. Posten heter **TAK (ATAK)**. Två saker måste stämma innan den visas i modullistan: noden kör firmware 2.8.0 eller nyare, och dess **Enhetsroll** under **Inställningar → Enhetskonfiguration → Enhet** är satt till **TAK** eller **TAK-spårare**. Se [TAK-integrering](tak) för detaljerad konfiguration och användning.
+Integrering med Team Awareness Kit för samverkan med ATAK och WinTAK. Posten heter
+**TAK (ATAK)**. Två saker måste stämma innan den visas i modullistan: noden kör firmware 2.8.0 eller nyare,
+och dess **Enhetsroll** under **Inställningar → Enhetskonfiguration → Enhet** är
+satt till **TAK** eller **TAK-spårare**. Se [TAK-integrering](tak) för detaljerad konfiguration och användning.
 
 ## Administration
 
@@ -276,27 +292,46 @@ Fjärradministration ändrar en annan nods inställningar över meshnätet. Mål
 
 ### Säkerhetskopiering & återställning
 
-**Inställningar → Säkerhetskopiering & återställning** skriver hela konfigurationen för den anslutna noden till en fil med **Exportera konfiguration**, och läser in en sparad fil igen med **Importera konfiguration**. Trafikhanteringsinställningar exporteras men tillämpas inte vid import. Exportera före en fabriksåterställning, eller för att kopiera en nods inställningar till en annan. Avsnittet visas bara för din egen nod, inte över fjärradministration.
+**Inställningar → Säkerhetskopiering & återställning** skriver hela konfigurationen för den anslutna noden till en fil med
+**Exportera konfiguration**, och läser in en sparad fil igen med **Importera konfiguration**.
+Trafikhanteringsinställningar exporteras men tillämpas inte vid import. Exportera före en
+fabriksåterställning, eller för att kopiera en nods inställningar till en annan.
+Avsnittet visas bara för din egen nod, inte över fjärradministration.
 
-Samma avsnitt säkerhetskopierar appens egna data för en nod: dess meddelanden och noder så som de lagras i appen, inte nodens inställningar.
+Samma avsnitt säkerhetskopierar appens egna data för en nod: dess meddelanden och noder så som de lagras i
+appen, inte nodens inställningar.
 
 - **Säkerhetskopiera appdata** sparar dessa data till en fil med namn efter noden och datumet.
-- **Återställ appdata** ersätter appens meddelanden och noder för den noden med en säkerhetskopia, efter en bekräftelse. Den accepterar bara en oskadad säkerhetskopia gjord av en app med samma databasversion. Återställningen träder i kraft när du startar om appen och ansluter till noden igen.
+- **Återställ appdata** ersätter appens meddelanden och noder för den noden med en säkerhetskopia, efter en
+  bekräftelse. Den accepterar bara en oskadad säkerhetskopia gjord av en app med samma databasversion.
+  Återställningen träder i kraft när du startar om appen och ansluter till noden igen.
 
-Båda kopplar först från noden, efter att ha frågat, och agerar på data för den nod som var ansluten. Utan ansluten nod agerar de på den senast anslutna noden. De förblir inaktiverade, med raden *Anslut till en radio först. Det finns inga appdata att säkerhetskopiera eller återställa än.*, tills appen har lagrat data för någon nod.
+Båda kopplar först från noden, efter att ha frågat, och agerar på data för den nod som var ansluten.
+Utan ansluten nod agerar de på den senast anslutna noden. De förblir inaktiverade, med raden
+*Anslut till en radio först. Det finns inga appdata att säkerhetskopiera eller återställa än.*, tills appen
+har lagrat data för någon nod.
 
 ### Avancerat
 
-**Inställningar → Avancerat** samlar verktygen som läser eller skriver om lokalt tillstånd, och visas likaså bara för din egen nod: **Firmware-uppdatering** på OTA-kapabel hårdvara, **Rensa noddatabas**, **TAK-server**, **Lokal mesh-upptäckt** och **Felsökningspanelen**.
+**Inställningar → Avancerat** samlar verktygen som läser eller skriver om lokalt tillstånd, och
+visas likaså bara för din egen nod: **Firmware-uppdatering** på OTA-kapabel hårdvara,
+**Rensa noddatabas**, **TAK-server**, **Lokal mesh-upptäckt** och **Felsökningspanelen**.
 
 #### Rensa noddatabas
 
-Rensar noder från din noddatabas — från appens kopia *och* från nodens egen, så det här är inte bara en städning i visningen. De två filtren kombineras i stället för att verka var för sig; skärmen formulerar det som *Urvalen är additiva*.
+Rensar noder från din noddatabas — från appens kopia *och* från nodens egen, så det här är inte bara en städning i visningen.
+De två filtren kombineras i stället för att verka var för sig;
+skärmen formulerar det som *Urvalen är additiva*.
 
-- **Rensa noder som senast sågs för mer än N dagar sedan** — används alltid. Reglaget går från 7 dagar till 365 och startar på 30; med **Rensa bara okända noder** påslaget sjunker dess golv till 0.
-- **Rensa bara okända noder** — begränsar samma rensning till noder som aldrig skickat sin användarinformation. Åldersgränsen gäller fortfarande ovanpå det.
+- **Rensa noder som senast sågs för mer än N dagar sedan** — används alltid. Reglaget går från 7 dagar till
+  365 och startar på 30; med **Rensa bara okända noder** påslaget sjunker dess golv till 0.
+- **Rensa bara okända noder** — begränsar samma rensning till noder som aldrig skickat sin användarinformation.
+  Åldersgränsen gäller fortfarande ovanpå det.
 
-Skärmen listar noderna som köat för borttagning när du flyttar filtren. **Rensa nu** genomför rensningen, efter ytterligare en bekräftelse, och den kan inte ångras. Favoritnoder, ignorerade noder och noder med en publik nyckel som hörts under de senaste sju dagarna tas aldrig bort, oavsett filtren — därför kan kölistan vara kortare än du väntar dig.
+Skärmen listar noderna som köat för borttagning när du flyttar filtren.
+**Rensa nu** genomför rensningen,
+efter ytterligare en bekräftelse, och den kan inte ångras. Favoritnoder, ignorerade noder och noder med en publik nyckel som hörts under de senaste sju dagarna
+tas aldrig bort, oavsett filtren — därför kan kölistan vara kortare än du väntar dig.
 
 #### Felsökningspanelen
 
@@ -304,35 +339,49 @@ Skärmen listar noderna som köat för borttagning när du flyttar filtren. **Re
 
 ### Appinställningar
 
-Avsnittet **App** på skärmen **Inställningar** konfigurerar appen snarare än noden, och visas bara när din egen nod är vald. Det innehåller, i ordning:
+Avsnittet **App** på skärmen **Inställningar** konfigurerar appen snarare än noden, och
+visas bara när din egen nod är vald. Det innehåller, i ordning:
 
 - **Tillåt analys och kraschrapportering.** — välj in eller ut för diagnostik. Endast Google Play-versionen.
-- **Ange telefonens plats till meshnätet** — dela telefonens position när noden saknar GPS-fix. Det kräver exakt plats: om ungefärlig plats är tillåten frågar appen efter exakt när du slår på det. Medan telefonen ligger still vilar dess GPS: efter tre fix i rad i samma område, med den precision som din nod delar sin position med, slutar appen fråga efter plats tills telefonen rör sig, och noden fortsätter sända den senaste positionen. GPS:en förblir på när ingen kanal delar en position, med full precision, på rollen Hittat och förlorat, eller på en telefon utan rörelsesensor.
+- **Ange telefonens plats till meshnätet** — dela telefonens position när noden saknar GPS-fix.
+  Det kräver exakt plats: om ungefärlig plats är tillåten frågar appen efter exakt när du slår på det.
+  Medan telefonen ligger still vilar dess GPS: efter tre fix i rad i samma område, med den precision som din nod delar sin position med, slutar appen fråga efter plats tills telefonen rör sig, och noden fortsätter sända den senaste positionen. GPS:en förblir på när ingen kanal delar en position, med full precision, på rollen Hittat och förlorat, eller på en telefon utan rörelsesensor.
 - **Kompakt kodning för kyrilliska** — hur likartade tecken i namn hanteras.
-- **Språk**, **Tema** och **Enheter**. Förutom ljust, mörkt och dynamiskt har **Tema** två **svartvita** teman (ljust: vit bakgrund och mörk text, mörkt: svart bakgrund och ljus text). I dem är hela appens inre i nyanser av grått, inklusive signal, diagram, nodfärger och kartan. Dialoger och menyer kan fortfarande visa några färger. **Enheter** är metriska, imperiska eller följer systemet, och är posten som [Enheter & språkinställning](units-and-locale) hänvisar till.
+- **Språk**, **Tema** och **Enheter**. Förutom ljust, mörkt och dynamiskt har **Tema** två **svartvita** teman (ljust: vit bakgrund och mörk text, mörkt: svart bakgrund och ljus text). I dem är hela appens inre i nyanser av grått, inklusive signal, diagram, nodfärger och kartan. Dialoger och menyer kan fortfarande visa några färger.
+  **Enheter** är metriska, imperiska eller följer systemet, och är posten som [Enheter & språkinställning](units-and-locale) hänvisar till.
 - **Visa fullständiga tidsstämplar för meddelanden**.
 - **Gräns för enhetens DB-cache**, som styr hur mycket historik som sparas.
 - **Exportera räckviddstestpaket**, **Exportera alla paket** och **Exportera noddatabas**.
 - **Nodlayout** — hur mycket detalj varje rad i nodlistan visar.
 - **Wi-Fi-konfigurering för mPWRD-OS** — se [Anslutningar](connections).
-- **Meddelandefilter** — döljer inkommande meddelanden som innehåller ord du anger. Utan några ord konfigurerade gör det ingenting.
-- **Systemets AI** — visas bara där appfunktioner finns; se [Appfunktioner](app-functions).
+- **Meddelandefilter** — döljer inkommande meddelanden som innehåller ord du anger. Utan några ord
+  konfigurerade gör det ingenting.
+- **Systemets AI** — visas bara där appfunktioner finns;
+  se [Appfunktioner](app-functions).
 
-Ett avsnitt **Behörigheter** ligger ovanför **App**, så att en användare som hoppade över en behörighet under introduktionen kan komma tillbaka till den. **Information** ligger under det, med **Visa introduktionen**, **Appaviseringar**, **Systeminställningar**, **Om**, appversionen och **Chirpy Hop**, löpspelet. **Hjälp & dokumentation** avslutar skärmen.
+Ett avsnitt **Behörigheter** ligger ovanför **App**,
+så att en användare som hoppade över en behörighet under introduktionen kan komma tillbaka till den.
+**Information** ligger under det, med **Visa introduktionen**, **Appaviseringar**, **Systeminställningar**, **Om**, appversionen och **Chirpy Hop**,
+löpspelet. **Hjälp & dokumentation** avslutar skärmen.
 
 ### Om
 
 **Inställningar → Om** visar appens egen identitet i stället för nodens, i tre avsnitt:
 
 - **Vad är MT_SW?** — en kort beskrivning av projektet.
-- **Appar** — öppnas med **Behöver du hårdvara?**, en roterande karusell med populära enheter som länkar till var man kan köpa en. Den listar också GitHub-förrådet, den körande appversionen och **Erkännanden** (se nästa avsnitt).
-- **Projektinformation** — länkar till webbplatsen, till den här dokumentationen och till GNU GPL v3-licensen som appen släpps under.
+- **Appar** — öppnas med **Behöver du hårdvara?**, en roterande karusell med populära enheter som länkar till
+  var man kan köpa en. Den listar också GitHub-förrådet, den körande appversionen och
+  **Erkännanden** (se nästa avsnitt).
+- **Projektinformation** — länkar till webbplatsen, till den här dokumentationen och till GNU GPL v3-licensen
+  som appen släpps under.
 
-Sidfoten anger upphovsrätten och att appen är fri programvara utan garanti, som du får vidaredistribuera under samma licens.
+Sidfoten anger upphovsrätten och att appen är fri programvara utan garanti,
+som du får vidaredistribuera under samma licens.
 
 ### Erkännanden
 
-Nås från **Om** och listar varje öppen källkodsbibliotek som appen levererar, med dess licens, genererad vid bygget av AboutLibraries.
+Nås från **Om** och listar varje öppen källkodsbibliotek som appen levererar, med dess licens,
+genererad vid bygget av AboutLibraries.
 
 ### Felsökning av fjärradministration
 

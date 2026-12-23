@@ -17,11 +17,19 @@ Konfigurera din nods användaridentitet, region och LoRa-parametrar, position- o
 
 ## Så fungerar skärmarna
 
-Allt här finns på skärmen **Inställningar**. **Användare**, **LoRa**, **Kanaler** och **Säkerhet** listas där direkt, under **Konfiguration**. **Enhet**, **Position**, **Ström**, **Nätverk**, **Skärm** och **Bluetooth** ligger en nivå ner, under **Inställningar → Enhetskonfiguration**. **Nätverk** visas bara på noder med Wi-Fi eller Ethernet, och **Bluetooth** bara på noder med Bluetooth.
+Allt här finns på skärmen **Inställningar**. **Användare**, **LoRa**, **Kanaler** och **Säkerhet** listas där direkt,
+under **Konfiguration**.
+**Enhet**, **Position**, **Ström**, **Nätverk**, **Skärm** och **Bluetooth** ligger en nivå ner, under **Inställningar → Enhetskonfiguration**.
+**Nätverk** visas bara på noder med Wi-Fi eller Ethernet, och **Bluetooth** bara på noder med Bluetooth.
 
-Fältet **Sök i inställningar** överst på skärmen **Inställningar** hittar en inställning utifrån dess namn, beskrivning eller ett närliggande begrepp, till exempel *ttl* för **Hop-gräns**. Att välja ett resultat öppnar skärmen som innehåller inställningen, rullar dit och markerar den en stund. Medan du administrerar en fjärrnod utelämnar resultaten appens egna inställningar för den här telefonen.
+Fältet **Sök i inställningar** överst på skärmen **Inställningar** hittar en inställning utifrån dess namn,
+dess beskrivning eller ett närliggande begrepp, till exempel *ttl* för **Hop-gräns**.
+Att välja ett resultat öppnar skärmen som innehåller inställningen, rullar dit och markerar den en stund.
+Medan du administrerar en fjärrnod utelämnar resultaten appens egna inställningar för den här telefonen.
 
-Utan ansluten nod öppnas skärmarna ändå och visar de inställningar som senast lästes från din egen nod, under raden *Anslut till en radio för att ändra dessa inställningar.* Reglagen är inaktiverade tills en nod ansluter.
+Utan ansluten nod öppnas skärmarna ändå och visar de inställningar som senast lästes från din egen nod,
+under raden *Anslut till en radio för att ändra dessa inställningar.*
+Reglagen är inaktiverade tills en nod ansluter.
 
 Inställningarna använder vanliga reglage — rullgardinsmenyer, omkopplare och skjutreglage:
 
@@ -42,14 +50,18 @@ Under **Inställningar → Användare**. Skärmen visar också det skrivskyddade
 | Licensierad amatörradio (Ham) | Slå på om du har en licens för amatörradio. Att slå på det kräver en bekräftelsedialog först, eftersom det licensierade läget tar bort kanalkrypteringsnycklarna och skickar all trafik som okrypterad text. På firmware som signerar paket visar sammanfattningen att en signerad NodeInfo kopplar ditt anropstecken till din nodnyckel utan att bevisa att du har licensen, och att signeringen upptäcker ändringar men inte gör trafiken privat eller stoppar upprepning. På din egen nod döps **Långt namn** då om till **Anropstecken** (upp till 7 tecken), och ett separat, valfritt **Långt namn** läggs till och fogas efter anropstecknet. Via fjärradministration är fältet kvar som **Långt namn** | Av |
 | Långt namn | Namnet din nod sänder ut. Upp till 24 byte på firmware 2.8 eller nyare, och 39 på äldre firmware. För att byta namn på en annan nod bara på den här enheten, se [Visningsnamn](nodes#display-names) | Satt av firmware |
 | Kort namn | Upp till fyra tecken | Satt av firmware |
-| Statusmeddelande | En kort, offentlig fri text som andra noder visar bredvid din nod, upp till 80 byte. Rensas med **✕** i fältet. Noden sänder det till mesh när du ändrar det och igen var 12:e timme. Kräver firmware 2.7.20 eller nyare. Finns inte på äldre firmware | Tomt |
+| Statusmeddelande | En kort, offentlig fri text som andra noder visar bredvid din nod, upp till 80 byte, rensas med **✕** i fältet. Noden sänder det till mesh när du ändrar det och igen var 12:e timme. Kräver firmware 2.7.20 eller nyare, och finns inte på äldre firmware | Tomt |
 | Ej meddelbar | Markerar noden som obevakad eller infrastruktur, en som ingen ska försöka skicka meddelanden till. Appen visar den med en ikon i nodlistan. Firmware 2.6.9 eller nyare krävs för att ändra den | Av |
 
 ### Tillämpa ändringar
 
 Sidfoten visas så snart du ändrar något. **Ignorera** kastar bort ändringen, och den andra knappen skriver den till noden. Den heter **Spara och starta om** på skärmarna som firmware tillämpar med en omstart — Position, Nätverk, Bluetooth, Säkerhet och de flesta modulskärmarna — och **Spara** på alla andra.
 
-Statusmeddelandet sparas med samma **Spara**, men det startar aldrig om noden. Liksom resten av den här skärmen kan det redigeras på en fjärrnod som du administrerar. För din egen nod finns en genväg medan den är ansluten: tryck länge på din nod i [nodlistan](nodes.md) och välj **Uppdatera status**. Äldre firmware och en frånkopplad nod har ingen genväg. Fältet självt är fortfarande vägen in.
+Statusmeddelandet sparas med samma **Spara**, men det startar aldrig om noden. Liksom resten av den här skärmen kan det redigeras på en fjärrnod som du administrerar.
+För din egen nod finns en genväg medan den är ansluten:
+tryck länge på din nod i [nodlistan](nodes.md) och välj **Uppdatera status**.
+Äldre firmware och en frånkopplad nod har ingen genväg,
+men fältet självt är fortfarande vägen in.
 
 ## Enhetskonfiguration
 
@@ -93,7 +105,9 @@ Under **Inställningar → LoRa**. Dessa inställningar avgör var och hur noden
 | Transparent läge | Gör noden till ett rått LoRa-modem för ett annat program, till exempel meshtasticd. Appen ber dig bekräfta innan du slår på det, eftersom meddelanden, positioner, noduppdateringar och fjärradministration slutar fungera från appen medan det är på. Du kan bara ändra det på noden du är ansluten till. En fjärrnod där det är på visas skrivskyddad, eftersom fjärradministration inte når en nod i transparent läge. Firmware som inte stöder det ignorerar inställningen, och sparandet säger det. Se [Transparent läge](connections#transparent-mode) | Av |
 | Använd förinställning | Stäng av för att ställa in **Spridningsfaktor**, **Kodningshastighet** och **Bandbredd** för hand i stället för att ta dem från modemförinställningen | På |
 
-Listan över förinställningar filtreras också efter vad din region lagligen tillåter, så en förinställning som är tillåten i en region visas inte i en annan. Att byta region kan därför göra din nuvarande förinställning olaglig. Appen rättar det åt dig och byter till regionens egen standard i stället för att lämna en oanvändbar inställning kvar. Listan över regioner filtreras i sin tur efter vad din firmware stöder, så regionerna som lades till i 2.8 visas bara på 2.8 eller senare, tillsammans med den region som noden redan har satt.
+Listan över förinställningar filtreras också efter vad din region lagligen tillåter, så en förinställning som är tillåten i en region visas inte i en annan. Att byta region kan därför göra din nuvarande förinställning olaglig.
+Appen rättar det åt dig och byter till regionens egen standard i stället för att lämna en oanvändbar inställning kvar. Listan över regioner filtreras i sin tur efter vad din firmware stöder,
+så regionerna som lades till i 2.8 visas bara på 2.8 eller senare, tillsammans med den region som noden redan har satt.
 
 Vissa regioner är tilldelningar för amatörradio, vars förinställningar bara licensierade operatörer får använda. På firmware 2.8 eller nyare vet appen vilka regioner det är, och gråar ut hela listan **Förinställningar** tills **Licensierad amatörradio (Ham)** slås på för noden du konfigurerar. Texten under fältet säger det medan det är gråat.
 
@@ -136,7 +150,7 @@ Modemförinställningen styr den grundläggande avvägningen mellan **räckvidd*
 
 - **Stadsmesh (många noder, korta avstånd):** Använd **Long Fast** (standard) eller **Short Fast**. Högre hastighet innebär mindre trängsel i sändningstiden när många noder delar kanalen.
 - **Landsbygds-/glesmesh (få noder, långa avstånd):** Använd **Long Moderate**. Räckvidd väger tyngre än hastighet när noderna ligger långt isär.
-- **EU:s regelefterlevnad för 866/868 MHz:** Använd **Lite Fast**, **Lite Slow**, **Narrow Fast** eller **Narrow Slow**. De är optimerade för EU:s SRD- och 868 MHz-band med smalare bandbredder.
+- **EU:s regelefterlevnad för 866/868 MHz:** Använd **Lite Fast**, **Lite Slow**, **Narrow Fast** eller **Narrow Slow** — de är optimerade för EU:s SRD- och 868 MHz-band med smalare bandbredder.
 - **Fasta infrastrukturlänkar:** Använd **Short Turbo** eller **Long Turbo** för dedikerade punkt-till-punkt-länkar med bra antenner och fri sikt.
 - **Blandade miljöer:** Håll dig till **Long Fast** — det är gemenskapens standard och säkerställer kompatibilitet med andra i ditt område.
 
@@ -247,9 +261,11 @@ Under **Inställningar → Säkerhet**. Skärmen är grupperad i kort: **Paketen
 
 Låsning krypterar enhetens lagring och kräver en lösenfras för varje anslutning. Det kräver firmware som stöder det. Raden visas inte annars.
 
-> ⚠️ **Varning:** Det finns ingen återställning av lösenfrasen. Om du förlorar den måste du radera enheten för att få tillbaka den, vilket förstör dess nycklar, kanaler och inställningar.
+> ⚠️ **Varning:** Det finns ingen återställning av lösenfrasen. Om du förlorar den måste du radera enheten för att få tillbaka den,
+> vilket förstör dess nycklar, kanaler och inställningar.
 
-När du slår på det får du ange och bekräfta en lösenfras, och bekräfta att **det låser felsöknings-porten (SWD) på hårdvara där låsningen träder i kraft**. Den delen går inte att ångra från appen. Om du stänger av låsningen senare avkrypteras lagringen och enheten startar om, men porten förblir låst. För att öppna den igen krävs en fullständig chipradering med en felsökningsprobe, vilket förstör allt på enheten.
+När du slår på det får du ange och bekräfta en lösenfras, och bekräfta att **det låser felsöknings-porten (SWD) på hårdvara där låsningen träder i kraft**. Den delen går inte att ångra från appen.
+Om du stänger av låsningen senare avkrypteras lagringen och enheten startar om, men porten förblir låst. För att öppna den igen krävs en fullständig chipradering med en felsökningsprobe, vilket förstör allt på enheten.
 
 Tillsammans med lösenfrasen anger du gränserna som avslutar en session automatiskt:
 
