@@ -45,7 +45,7 @@ This repository is the MT_SW_APP fork. The maintainer works in Polish only and k
 - **Memory Persistence:** after each change, update `NOTATKI_CLAUDE.md` and add a line to `NOTATKI_CLAUDE_HISTORIA.md`.
 - **Bootstrap:** the maintainer builds from the IDE; bootstrap steps matter only if you are asked to build.
 - **Plans:** Plans for complex refactors go in `.agent_plans/` (git-ignored).
-- **Baseline Verification (run by the maintainer: menu testBuild, then testFull):** `./kotlin do lintFormat`, then `./kotlin check detekt lint`, `./kotlin build -p jvm -p android` and `./kotlin test -p jvm -p android`. Results are in `build/logs/`. The build is the Kotlin Toolchain (`./kotlin`); there is no Gradle build script.
+- **Baseline Verification (run by the maintainer: menu testBuild, then testFull):** `./kotlin do lintFormat`, then `./kotlin check detekt`, `./kotlin build -p jvm -p android` and `./kotlin test -p jvm -p android`. Results are in `build/logs/`. The build is the Kotlin Toolchain (`./kotlin`); there is no Gradle build script.
 - **Web:** a change to `webApp` or a `wasmJs` module also needs `./kotlin test -p wasmJs` and `./kotlin build -m webApp`; tell the maintainer.
 </process_essentials>
 

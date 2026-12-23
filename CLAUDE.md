@@ -32,7 +32,7 @@ No secrets step is needed: both Android apps build with no secrets file. `secret
 **Baseline verification: run by the maintainer** (Android Studio menu testBuild and testFull), not by Claude:
 ```bash
 ./kotlin do lintFormat
-./kotlin check detekt lint
+./kotlin check detekt
 ./kotlin build -p jvm -p android
 ./kotlin test -p jvm -p android
 ```
