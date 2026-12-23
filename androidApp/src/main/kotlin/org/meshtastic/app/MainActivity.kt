@@ -40,7 +40,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
@@ -255,6 +257,7 @@ class MainActivity : AppCompatActivity() {
                                     viewModel = introViewModel,
                                 )
                             }
+                            tvLink?.let { LinkQrDialog(url = it, onDismiss = { tvLink = null }) }
                         }
                     }
                 }
@@ -321,7 +324,7 @@ class MainActivity : AppCompatActivity() {
         val scaledDensity = rememberScaledDensity(percent = uiScale, baseDensity = stableDensity)
         val tvMode = remember { packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
         // A TV usually has no camera, and a Scan QR action there would open a scanner with nothing to see.
-        val hasCamera = remember { !tvMode || packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+        val hasCamera = remember { !isTv || packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
         CompositionLocalProvider(
             LocalDensity provides scaledDensity,
             LocalTvMode provides tvMode,

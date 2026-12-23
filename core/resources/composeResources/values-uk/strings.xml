@@ -17,6 +17,7 @@
   -->
 <resources>
     <!-- A11Y -->
+    <string name="a11y_dialog">Діалогове вікно</string>
     <string name="a11y_humidity">Вологість</string>
     <string name="a11y_label_value">%1$s: %2$s</string>
     <string name="a11y_message_from">Повідомлення від %1$s: %2$s</string>
@@ -1054,6 +1055,7 @@
     <string name="sats">Супутники</string>
     <string name="save">Зберегти</string>
     <string name="save_changes">Зберегти</string>
+    <string name="save_qr_image">Зберегти QR-код</string>
     <string name="save_rangetest">Експортувати rangetest пакети</string>
     <!-- SCAN -->
     <string name="scan">Сканувати</string>

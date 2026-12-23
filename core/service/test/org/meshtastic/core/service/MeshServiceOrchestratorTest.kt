@@ -294,6 +294,23 @@ class MeshServiceOrchestratorTest {
     }
 
     @Test
+    fun testRestartConnectsOnlyAfterThePreviousDisconnectFinishes() {
+        val drained = CompletableDeferred<Unit>()
+        val orchestrator = createOrchestrator()
+        orchestrator.start()
+        radioInterfaceService.onDisconnect = { drained.await() }
+
+        orchestrator.stop()
+        orchestrator.start()
+        assertEquals(1, radioInterfaceService.connectCount)
+
+        drained.complete(Unit)
+        assertEquals(2, radioInterfaceService.connectCount)
+
+        orchestrator.stop()
+    }
+
+    @Test
     fun testStartIsIdempotent() {
         val orchestrator = createOrchestrator()
 
