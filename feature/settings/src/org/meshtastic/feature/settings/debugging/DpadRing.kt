@@ -22,7 +22,10 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -65,12 +68,15 @@ import org.meshtastic.core.resources.mirror_key_ok
 import org.meshtastic.core.resources.mirror_key_ok_long_press
 import org.meshtastic.core.resources.mirror_key_right
 import org.meshtastic.core.resources.mirror_key_up
+import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.KeyboardArrowDown
 import org.meshtastic.core.ui.icon.KeyboardArrowLeft
 import org.meshtastic.core.ui.icon.KeyboardArrowRight
 import org.meshtastic.core.ui.icon.KeyboardArrowUp
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.hypot
@@ -142,6 +148,12 @@ internal fun DpadRing(
         if (enabled) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant
     val pressedColor = MaterialTheme.colorScheme.primaryContainer
 
+    // A remote cannot press parts of a ring: on a TV the same keys are ordinary buttons.
+    if (LocalTvMode.current) {
+        TvKeys(enabled, wedges, onEvent, onSelect, onSelectLong, modifier)
+        return
+    }
+
     Box(modifier = modifier.size(RING_DIAMETER), contentAlignment = Alignment.Center) {
         Canvas(
             modifier =
@@ -152,6 +164,32 @@ internal fun DpadRing(
         }
         WedgeDecorations(wedges = wedges, enabled = enabled, onEvent = onEvent)
         OkDisc(enabled = enabled, haptics = haptics, onSelect = onSelect, onSelectLong = onSelectLong)
+    }
+}
+
+@Composable
+private fun TvKeys(
+    enabled: Boolean,
+    wedges: List<Wedge>,
+    onEvent: (Int) -> Unit,
+    onSelect: () -> Unit,
+    onSelectLong: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (wedge in wedges) {
+                OutlinedButton(onClick = { onEvent(wedge.eventCode) }, enabled = enabled) {
+                    Icon(wedgeIcon(wedge.eventCode), contentDescription = stringResource(wedge.label))
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = onSelect, enabled = enabled) { Text(stringResource(Res.string.mirror_key_ok)) }
+            OutlinedButton(onClick = onSelectLong, enabled = enabled) {
+                Text(stringResource(Res.string.mirror_key_ok_long_press))
+            }
+        }
     }
 }
 
