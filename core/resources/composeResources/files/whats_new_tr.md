@@ -112,6 +112,7 @@
 - İndirilebilecek yeni modeller: Bielik 11B v3.2, Qwen4 35B A3B. Uygulama öncekileri (Bielik 11B v3, Qwen 3.6) kendisi siler; yenileri siz indirirsiniz.
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 ## fix | Düzeltilen hatalar
+- **En üste akıcı dönüş.** Düğümler veya mesajlar sekmesine tekrar bastığınızda liste atlama olmadan tek akıcı hareketle yukarı kayar.
 - Bilgisayar ve geniş ekranlar: haritadan çıkınca görüntüsü artık boş sütunda bir süre kalmıyor.
 - Tarayıcı sürümü: Safari 27.2 artık boş sayfa göstermiyor, bağlantı simülasyonu ve panorama araziyi yeniden alıyor, kısa bir USB hatası artık bağlantıyı koparmıyor.
 - Harita düğmesi, haritayı kaydırdıktan sonra ve uygulamaya arka plandan döndükten sonra da her zaman tüm ağ görünümüne döner.

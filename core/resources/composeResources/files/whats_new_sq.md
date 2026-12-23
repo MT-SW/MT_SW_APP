@@ -112,6 +112,7 @@
 - Modele të reja për shkarkim: Bielik 11B v3.2, Qwen4 35B A3B. Të mëparshmet (Bielik 11B v3, Qwen 3.6) aplikacioni i heq vetë; të rejat i shkarkoni vetë.
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 ## fix | Gabimet e korrigjuara
+- **Kthim i butë në krye.** Kur shtypni sërish skedën e nyjeve ose mesazheve, lista lëviz me një lëvizje të vetme të butë, pa kërcim.
 - Kompjuteri dhe ekranet e gjera: pas daljes nga harta, pamja e saj nuk mbetet më për një çast në kolonën bosh.
 - Versioni për shfletuesin: Safari 27.2 nuk shfaq më faqe bosh, simulimi i lidhjes dhe panorama ngarkojnë sërish terrenin, dhe një gabim i shkurtër USB nuk e ndërpret më lidhjen.
 - Butoni i Hartës kthehet gjithmonë te pamja e të gjithë rrjetit, edhe pasi harta është lëvizur dhe pasi ktheheni në aplikacion nga sfondi.

@@ -112,6 +112,7 @@
 - Neue Modelle zum Herunterladen: Bielik 11B v3.2, Qwen4 35B A3B. Die bisherigen (Bielik 11B v3, Qwen 3.6) entfernt die App selbst; die neuen lädst du selbst herunter.
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 ## fix | Behobene Fehler
+- **Flüssig zurück nach oben.** Erneutes Antippen des Knoten- oder Nachrichten-Tabs bewegt die Liste jetzt in einem flüssigen Zug, ohne Sprung.
 - Computer und breite Bildschirme: Nach dem Verlassen der Karte bleibt ihr Bild nicht mehr kurz in der leeren Spalte stehen.
 - Browser-Version: Safari 27.2 zeigt keine leere Seite mehr, die Verbindungssimulation und das Panorama laden das Gelände wieder, und ein kurzer USB-Fehler trennt die Verbindung nicht mehr.
 - Die Karten-Schaltfläche kehrt immer zur Ansicht des ganzen Netzes zurück, auch nach dem Verschieben der Karte und nach der Rückkehr aus dem Hintergrund.

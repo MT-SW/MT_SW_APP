@@ -112,6 +112,7 @@
 - Novi modeli za prenos: Bielik 11B v3.2, Qwen4 35B A3B. Prejšnje (Bielik 11B v3, Qwen 3.6) aplikacija odstrani sama; nove prenesete sami.
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 ## fix | Odpravljene napake
+- **Gladka vrnitev na vrh.** Ob ponovnem pritisku zavihka vozlišč ali sporočil se seznam premakne z enim gladkim gibom, brez preskoka.
 - Računalnik in široki zasloni: po izhodu z zemljevida njegova slika ne ostane več za trenutek v praznem stolpcu.
 - Različica za brskalnik: Safari 27.2 ne prikazuje več prazne strani, simulacija povezave in panorama spet naložita teren, kratka napaka USB pa ne prekine več povezave.
 - Gumb Zemljevid se vedno vrne na pogled celotnega omrežja, tudi po premiku zemljevida in po vrnitvi v aplikacijo iz ozadja.

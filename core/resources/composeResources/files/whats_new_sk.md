@@ -112,6 +112,7 @@
 - Nové modely na stiahnutie: Bielik 11B v3.2, Qwen4 35B A3B. Predchádzajúce (Bielik 11B v3, Qwen 3.6) aplikácia sama odstráni; nové si stiahnete sami.
 - Zoznam uzlov a správy: zariadenie, ktoré paket preposlalo, je zobrazené ako malá plaketa vo svojej farbe s krátkym názvom namiesto obyčajného textu.
 ## fix | Opravené chyby
+- **Plynulý návrat hore.** Po opätovnom ťuknutí na kartu uzlov alebo správ sa zoznam pohne jedným plynulým pohybom, bez preskočenia.
 - Počítač a široké obrazovky: po opustení mapy už jej obraz nezostáva chvíľu v prázdnom stĺpci.
 - Verzia pre prehliadač: Safari 27.2 už nezobrazuje prázdnu stránku, simulácia odkazu a panoráma znova načítavajú terén a krátka chyba USB už nepreruší pripojenie.
 - Tlačidlo Mapa sa vždy vráti na pohľad na celú sieť, aj po posunutí mapy a po návrate do aplikácie z pozadia.

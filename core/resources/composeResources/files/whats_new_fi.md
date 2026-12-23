@@ -112,6 +112,7 @@
 - Uusia ladattavia malleja: Bielik 11B v3.2, Qwen4 35B A3B. Sovellus poistaa aiemmat (Bielik 11B v3, Qwen 3.6) itse; uudet lataat itse.
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 ## fix | Korjatut virheet
+- **Sulava paluu ylös.** Kun solmujen tai viestien välilehteä painaa uudelleen, luettelo liikkuu yhdellä sulavalla liikkeellä ilman hyppäystä.
 - Tietokone ja leveät näytöt: kartalta poistuttaessa sen kuva ei enää jää hetkeksi tyhjään sarakkeeseen.
 - Selainversio: Safari 27.2 ei enää näytä tyhjää sivua, linkkisimulaatio ja panoraama lataavat maaston taas, eikä lyhyt USB-virhe enää katkaise yhteyttä.
 - Karttapainike palaa aina koko verkon näkymään, myös kartan siirtämisen jälkeen ja kun palaat sovellukseen taustalta.

@@ -112,6 +112,7 @@
 - Nuevos modelos para descargar: Bielik 11B v3.2, Qwen4 35B A3B. La aplicación elimina sola los anteriores (Bielik 11B v3, Qwen 3.6); los nuevos los descargas tú.
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 ## fix | Errores corregidos
+- **Vuelta suave al principio.** Al pulsar de nuevo la pestaña de nodos o mensajes, la lista se mueve en un solo movimiento suave, sin saltos.
 - Ordenador y pantallas anchas: al salir del mapa, su imagen ya no se queda un momento en la columna vacía.
 - Versión para el navegador: Safari 27.2 ya no muestra una página en blanco, la simulación de enlace y la panorámica vuelven a cargar el terreno, y un error breve de USB ya no corta la conexión.
 - El botón Mapa vuelve siempre a la vista de toda la red, también después de mover el mapa y de regresar a la aplicación desde segundo plano.
