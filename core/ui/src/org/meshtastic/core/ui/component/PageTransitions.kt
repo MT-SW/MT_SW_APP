@@ -110,7 +110,7 @@ private const val TAB_ENTER_MS = 300
 private const val TAB_EXIT_MS = 150
 private const val FADE_ENTER_MS = 220
 private const val FADE_EXIT_MS = 140
-private const val MAP_FADE_MS = 350
+private const val MAP_FADE_MS = 240
 
 /** Not zero: a map that is not drawn at all would not start drawing until the fade begins. */
 private const val MAP_START_ALPHA = 0.01f

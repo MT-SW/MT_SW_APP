@@ -43,10 +43,10 @@ import kotlin.math.roundToInt
 private const val FIRST_FRAME_TIMEOUT_MS = 1_500L
 
 /** After the first frame the tiles and the credit get this long to arrive, so they do not pop in during the fade. */
-private const val TILES_GRACE_MS = 500L
+private const val TILES_GRACE_MS = 350L
 
 /** The length of the dissolve at the normal screen animation speed. */
-private const val FADE_MS = 600
+private const val FADE_MS = 400
 
 /** Not zero: a map that is not drawn at all would not start drawing. */
 private const val HIDDEN_ALPHA = 0.01f
