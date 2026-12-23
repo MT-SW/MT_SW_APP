@@ -36,6 +36,9 @@ private const val YES = "yes"
 private const val NO = "no"
 private const val MAX_QUEUED = 300
 private const val MAX_STACK_LINES = 15
+
+// The server refuses a larger report as a whole (MAX_REPORT of server.py, 64 KB in bytes).
+private const val MAX_BODY_CHARS = 40_000
 private val SEND_EVERY = 30.seconds
 
 /**
@@ -84,14 +87,20 @@ object WebDiagnostics : LogWriter() {
         while (queue.size > MAX_QUEUED) queue.removeFirst()
     }
 
+    /** As many of the oldest lines as fit in one report; the rest goes with the next one. */
+    private fun nextBody(): String = buildString {
+        append("session=$session $environment")
+        do {
+            append('\n').append(queue.removeFirst().take(MAX_BODY_CHARS / 2))
+        } while (queue.isNotEmpty() && length + queue.first().length < MAX_BODY_CHARS)
+    }
+
     fun start() {
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             while (true) {
                 delay(SEND_EVERY)
                 if (consent.value != true || queue.isEmpty()) continue
-                val body = "session=$session $environment\n${queue.joinToString("\n")}"
-                queue.clear()
-                post(body)
+                post(nextBody())
             }
         }
     }
