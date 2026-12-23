@@ -141,7 +141,8 @@ internal fun Modifier.mapReveal(mapState: MapState, onShown: () -> Unit = {}): M
         Logger.withTag("MapDrawn").i {
             "map emerging after ${since()} ms: first frame ${drawn != null}, tiles ready $idle"
         }
-        shown.animateTo(1f, tween(((if (mapFadeWaitsForScreen) IOS_FADE_MS else FADE_MS) * scale).roundToInt(), easing = LinearEasing))
+        val fadeMs = if (mapFadeWaitsForScreen) IOS_FADE_MS else FADE_MS
+        shown.animateTo(1f, tween((fadeMs * scale).roundToInt(), easing = LinearEasing))
         onShown()
         Logger.withTag("MapDrawn").i { "map stage: fully shown after ${since()} ms" }
     }
