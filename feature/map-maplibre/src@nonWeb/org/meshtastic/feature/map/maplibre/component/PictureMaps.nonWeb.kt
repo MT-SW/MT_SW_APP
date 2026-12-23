@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.map.DefaultMapRuntime
 import org.maplibre.compose.offline.OfflineStorageState
+import org.maplibre.compose.offline.offlineStorage
 
 private const val STORAGE_TIMEOUT_MS = 2_000L
 
