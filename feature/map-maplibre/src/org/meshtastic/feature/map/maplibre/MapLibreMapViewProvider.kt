@@ -195,7 +195,7 @@ class MapLibreMapViewProvider(
         // Following the user means the screen is the thing being watched — the Google flavor holds it awake for the
         // same reason, and a map that sleeps mid-walk is the one complaint a location-follow feature always draws.
         // The map, its credit and every button on this box fade in as one.
-        Box(modifier = modifier.fillMaxSize().mapReveal(mapState).keepScreenOnWhile(location.following)) {
+        MapStage(mapState, modifier.fillMaxSize().keepScreenOnWhile(location.following)) {
             MeshMap(
                 mapState = mapState,
                 modifier = Modifier.fillMaxSize(),

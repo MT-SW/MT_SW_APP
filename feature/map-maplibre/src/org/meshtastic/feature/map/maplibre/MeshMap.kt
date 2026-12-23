@@ -409,59 +409,62 @@ fun MeshMap(
     // The size the map really takes on screen, which is what the finger is measured against. The map reports its own
     // size separately; if the two ever differ, taps are scaled back by the ratio.
     var shown by remember { mutableStateOf(DpSize.Zero) }
+    val mapMayBeBuilt = rememberMapMayBeBuilt()
     Box(modifier) {
         WithSystemDensity {
             // Measured in the map's own dp, which is the unit its taps and projection use.
             val mapDensity = LocalDensity.current
-            MaplibreMap(
-                modifier =
-                Modifier.fillMaxSize().onSizeChanged {
-                    shown = with(mapDensity) { DpSize(it.width.toDp(), it.height.toDp()) }
-                },
-                state = mapState,
-                uiOptions = MeshMapUiOptions,
-                renderOptions = MapRenderOptions,
-                // Honour what the source can actually serve, as the OSMdroid map did.
-                cameraConstraints =
-                CameraConstraints {
-                    minZoom = zoomRange.start.toDouble()
-                    maxZoom = zoomRange.endInclusive.toDouble()
-                },
-                interactions =
-                MapInteractions {
-                    callbacks {
-                        longClick {
-                            onEvent { event ->
-                                event.correctedPosition(mapState, shown)?.let(onMapLongClick)
-                                ClickResult.Consume
-                            }
-                        }
-                        // Pass, not Consume: a tap has to keep reaching the layers underneath or nothing is
-                        // selectable.
-                        click {
-                            onEvent { event ->
-                                val scale = mapState.displayScale(shown)
-                                val finger = event.screenOffset.dividedBy(scale)
-                                val tap = event.correctedPosition(mapState, shown)
-                                logTap(event, tap, shown, mapState, scale)
-                                // A tap on a node's name bubble belongs to the node, whatever the zoom or rotation;
-                                // the
-                                // check needs the map's answer, so it runs beside the event and the rest of the tap
-                                // (waypoints, planner) is only given the taps that hit no node.
-                                scope.launch {
-                                    val onNode =
-                                        tap != null &&
-                                            onNodeClick != null &&
-                                            nodeTapAt(mapState, tap, finger, onNodeClick, onNodeStack ?: {})
-                                    if (!onNode) tap?.let(onMapClick)
+            if (mapMayBeBuilt) {
+                MaplibreMap(
+                    modifier =
+                    Modifier.fillMaxSize().onSizeChanged {
+                        shown = with(mapDensity) { DpSize(it.width.toDp(), it.height.toDp()) }
+                    },
+                    state = mapState,
+                    uiOptions = MeshMapUiOptions,
+                    renderOptions = MapRenderOptions,
+                    // Honour what the source can actually serve, as the OSMdroid map did.
+                    cameraConstraints =
+                    CameraConstraints {
+                        minZoom = zoomRange.start.toDouble()
+                        maxZoom = zoomRange.endInclusive.toDouble()
+                    },
+                    interactions =
+                    MapInteractions {
+                        callbacks {
+                            longClick {
+                                onEvent { event ->
+                                    event.correctedPosition(mapState, shown)?.let(onMapLongClick)
+                                    ClickResult.Consume
                                 }
-                                ClickResult.Pass
+                            }
+                            // Pass, not Consume: a tap has to keep reaching the layers underneath or nothing is
+                            // selectable.
+                            click {
+                                onEvent { event ->
+                                    val scale = mapState.displayScale(shown)
+                                    val finger = event.screenOffset.dividedBy(scale)
+                                    val tap = event.correctedPosition(mapState, shown)
+                                    logTap(event, tap, shown, mapState, scale)
+                                    // A tap on a node's name bubble belongs to the node, whatever the zoom or rotation;
+                                    // the
+                                    // check needs the map's answer, so it runs beside the event and the rest of the tap
+                                    // (waypoints, planner) is only given the taps that hit no node.
+                                    scope.launch {
+                                        val onNode =
+                                            tap != null &&
+                                                onNodeClick != null &&
+                                                nodeTapAt(mapState, tap, finger, onNodeClick, onNodeStack ?: {})
+                                        if (!onNode) tap?.let(onMapClick)
+                                    }
+                                    ClickResult.Pass
+                                }
                             }
                         }
-                    }
-                },
-                overlay = { WithFloatingBarInset { include(ornaments) } },
-            )
+                    },
+                    overlay = { WithFloatingBarInset { include(ornaments) } },
+                )
+            }
         }
         MapRenderFailureOverlay(mapState)
         TripsHost()

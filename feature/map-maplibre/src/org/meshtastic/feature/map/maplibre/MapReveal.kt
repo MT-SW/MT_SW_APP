@@ -21,12 +21,20 @@ package org.meshtastic.feature.map.maplibre
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import co.touchlab.kermit.Logger
@@ -35,10 +43,11 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.ui.component.SLIDE_SLOWER
+import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import kotlin.math.roundToInt
+import kotlin.time.TimeSource
 
 /** A map that never reports a frame (no network, no engine) is shown anyway after this long. */
 private const val FIRST_FRAME_TIMEOUT_MS = 1_500L
@@ -53,17 +62,59 @@ private const val FADE_MS = 400
 private const val HIDDEN_ALPHA = 0.01f
 
 /**
+ * On the iPhone, the part of the screen's entrance after which the map itself is built (about as long as the way onto
+ * the map takes).
+ */
+private const val MAP_BUILT_AT = 0.45f
+
+/**
+ * False for a moment on the iPhone. Building the system's map holds the whole app up: done at once, the tap on the tab
+ * seemed to do nothing. So first the screen comes in with a waiting circle and then the map is built under it.
+ */
+@Composable
+internal fun rememberMapMayBeBuilt(): Boolean {
+    if (!mapFadeWaitsForScreen) return true
+    return rememberScreenSettled(MAP_BUILT_AT)
+}
+
+/**
+ * The box of a map with everything on it, fading in by [mapReveal]. On the iPhone the map comes late and until then
+ * nothing of the box can be seen, so there it lies on a ground in the app's colour with a waiting circle: never an empty
+ * dark screen. The map clears both away as it appears.
+ */
+@Composable
+internal fun MapStage(mapState: MapState, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
+    if (!mapFadeWaitsForScreen) {
+        Box(modifier.mapReveal(mapState), content = content)
+        return
+    }
+    var waiting by remember(mapState) { mutableStateOf(true) }
+    Box(modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
+        if (waiting) ProgressSpinner(Modifier.align(Alignment.Center))
+        Box(Modifier.fillMaxSize().mapReveal(mapState) { waiting = false }, content = content)
+    }
+}
+
+/**
  * MT_SW: the map and whatever is put on the same box (buttons, credit) fade in together, evenly, once the map has been
  * drawn. Nothing is laid over them: it is their own transparency that changes. The pace follows the screen animation
  * speed. The map has to be drawn in a way that takes transparency, see [fadeableSurface].
  */
 @Composable
-internal fun Modifier.mapReveal(mapState: MapState): Modifier {
+internal fun Modifier.mapReveal(mapState: MapState, onShown: () -> Unit = {}): Modifier {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val shown = remember(mapState) { Animatable(HIDDEN_ALPHA) }
-    val settled by rememberUpdatedState(rememberScreenSettled(1f / SLIDE_SLOWER))
+    val settled by rememberUpdatedState(rememberScreenSettled(MAP_BUILT_AT))
     NativeMapFade(mapState) { shown.value }
     LaunchedEffect(mapState) {
+        val start = TimeSource.Monotonic.markNow()
+
+        fun since() = start.elapsedNow().inWholeMilliseconds
+        // Only the iPhone waits here; the time the map may take to draw is counted from when it is being built.
+        if (mapFadeWaitsForScreen) {
+            snapshotFlow { settled }.first { it }
+            Logger.withTag("MapDrawn").i { "map stage: screen ready after ${since()} ms, building the map" }
+        }
         var idle = false
         val drawn =
             withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) {
@@ -72,9 +123,12 @@ internal fun Modifier.mapReveal(mapState: MapState): Modifier {
         if (drawn != null) {
             idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
         }
-        Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
-        if (mapFadeWaitsForScreen) snapshotFlow { settled }.first { it }
+        Logger.withTag("MapDrawn").i {
+            "map emerging after ${since()} ms: first frame ${drawn != null}, tiles ready $idle"
+        }
         shown.animateTo(1f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
+        onShown()
+        Logger.withTag("MapDrawn").i { "map stage: fully shown after ${since()} ms" }
     }
     return graphicsLayer {
         alpha = shown.value

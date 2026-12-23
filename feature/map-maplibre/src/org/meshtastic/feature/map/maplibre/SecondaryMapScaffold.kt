@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.map.maplibre
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -123,27 +122,30 @@ internal fun SecondaryMapSurface(
     PauseGrayscaleLayer()
     val zoomRange = basemaps.current.zoomRange()
     // The caller's modifier sizes the box in the app's dp; the map inside fills it in the screen's own density.
-    Box(modifier.mapReveal(mapState)) {
+    val mapMayBeBuilt = rememberMapMayBeBuilt()
+    MapStage(mapState, modifier) {
         WithSystemDensity {
-            MaplibreMap(
-                modifier = Modifier.fillMaxSize(),
-                state = mapState,
-                // Honour what the source can actually serve, as the OSMdroid map did.
-                cameraConstraints =
-                CameraConstraints {
-                    minZoom = zoomRange.start.toDouble()
-                    maxZoom = zoomRange.endInclusive.toDouble()
-                },
-                interactions = interactions,
-                uiOptions = remember(uiOptions) { MapUiOptions(uiOptions) { fadeableSurface() } },
-                renderOptions = MapRenderOptions,
-                // The library's default, spelled out so the collapsed branch stays a narrowing of it.
-                overlay = {
-                    WithFloatingBarInset {
-                        include(if (showAttribution) MaplibreOverlay.Default else CollapsedAttributionOrnaments)
-                    }
-                },
-            )
+            if (mapMayBeBuilt) {
+                MaplibreMap(
+                    modifier = Modifier.fillMaxSize(),
+                    state = mapState,
+                    // Honour what the source can actually serve, as the OSMdroid map did.
+                    cameraConstraints =
+                    CameraConstraints {
+                        minZoom = zoomRange.start.toDouble()
+                        maxZoom = zoomRange.endInclusive.toDouble()
+                    },
+                    interactions = interactions,
+                    uiOptions = remember(uiOptions) { MapUiOptions(uiOptions) { fadeableSurface() } },
+                    renderOptions = MapRenderOptions,
+                    // The library's default, spelled out so the collapsed branch stays a narrowing of it.
+                    overlay = {
+                        WithFloatingBarInset {
+                            include(if (showAttribution) MaplibreOverlay.Default else CollapsedAttributionOrnaments)
+                        }
+                    },
+                )
+            }
         }
         MapRenderFailureOverlay(mapState)
     }
