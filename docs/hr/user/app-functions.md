@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: Funkcije aplikacije
+parent: Korisnički priručnik
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Funkcije aplikacije
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Funkcije aplikacije izlažu mogućnosti MT_SW Android sustavu i AI asistentima na uređaju (kao što je Gemini) putem Android App Functions API-ja. Kad su uključene, asistent može za vas otkriti i pokrenuti mesh tijekove — na primjer slanje poruke ili provjeru stanja vaše mesh mreže — bez otvaranja aplikacije. Funkcije aplikacije dostupne su **samo u Android verziji s Google uslugama**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Napomena:** Ovo je odvojeno od asistenta **Chirpy** unutar aplikacije. Funkcije aplikacije omogućuju *sustavnom* AI asistentu da djeluje na vašoj mesh mreži; Chirpy je razgovorni asistent unutar same aplikacije MT_SW.
 
-## Enabling App Functions
+## Uključivanje funkcija aplikacije
 
-Control App Functions from **Settings → System AI**. The screen has:
+Funkcijama aplikacije upravljate u **Postavke → Sustavna AI**. Zaslon ima:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **Glavni prekidač** s oznakom **"Dopusti pristup AI-u"**, s podnaslovom *"Neka sustavni AI asistenti (npr. Gemini) otkrivaju i koriste mesh funkcije"*. Kad je isključen, nijedna funkcija se ne izlaže sustavu.
+- **Pojedinačni prekidač za svaku funkciju**, da izložite samo mogućnosti koje želite.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Važno:** Funkcije aplikacije isporučuju se uključene. Na verziji s Google uslugama glavni prekidač i svaka pojedinačna funkcija, **uključujući Pošalji poruku**, počinju uključeni — pa asistent može čitati podatke vaše mesh mreže i slati poruke na nju dok ne isključite **Dopusti pristup AI-u**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funkcije su grupirane u odjeljak **Funkcije pisanja** (funkcije koje nešto mijenjaju ili šalju podatke na vašu mesh mrežu) i odjeljak **Funkcije čitanja** (funkcije koje samo vraćaju podatke).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Zaslon funkcija aplikacije s glavnim i pojedinačnim prekidačima](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Na slici su **Pošalji poruku** i **Dohvati nedavne poruke** isključene da prikažu upravljanje po funkciji; svježa instalacija prikazuje sve prekidače uključene.
 
-### Write Functions
+### Funkcije pisanja
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funkcija | Što radi |
+|----------|--------------|
+| **Pošalji poruku** | Šalje tekstualnu poruku kontaktu (izravna poruka) ili kanalu. Odbija tekst veći od 228 bajtova i šalje najviše pet poruka u minuti, pa neka poruke koje sastavlja asistent budu kratke. |
 
-### Read Functions
+### Funkcije čitanja
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funkcija | Što vraća |
+|----------|-----------------|
+| **Dohvati stanje mesh mreže** | Jeste li povezani s čvorom i koliko je čvorova na mreži. |
+| **Dohvati popis čvorova** | Popis čvorova na vašoj mesh mreži. |
+| **Dohvati podatke o kanalima** | Podatke o vašim kanalima. |
+| **Dohvati stanje uređaja** | Stanje vašeg povezanog čvora. |
+| **Dohvati detalje čvora** | Detaljne podatke o određenom čvoru. |
+| **Dohvati mjerenja mesh mreže** | Telemetriju i mjerenja s vaše mesh mreže. |
+| **Dohvati nedavne poruke** | Nedavne poruke iz vaših razgovora. |
+| **Dohvati sažetak nepročitanih** | Sažetak nepročitanih poruka. |
 
-## Privacy
+## Privatnost
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Privatnost:** Funkcija **Pošalji poruku** omogućuje asistentu da šalje poruke na vašu mesh mrežu u vaše ime, a funkcije čitanja izlažu podatke o čvorovima, porukama i mjerenjima. Budući da su sve uključene od početka, ono što ovdje birate je što treba isključiti, a ne što uključiti. Svaka funkcija ima vlastiti prekidač, a **Dopusti pristup AI-u** isključuje sve odjednom.
 
-## Related Topics
+## Srodne teme
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Poruke i kanali](messages-and-channels) — slanje poruka izravno u aplikaciji
+- [Čvorovi](nodes) — popis čvorova iz kojeg čitaju funkcije čitanja
+- [Mjerenja čvora](node-metrics) — telemetrija iza funkcije Dohvati mjerenja mesh mreže

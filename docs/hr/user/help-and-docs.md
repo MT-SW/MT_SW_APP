@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Pomoć i dokumentacija u aplikaciji
+parent: Korisnički priručnik
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Pomoć i dokumentacija u aplikaciji
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Ista ova korisnička dokumentacija isporučuje se **unutar aplikacije**, pa je možete čitati izvan mreže bez napuštanja MT_SW. Otvorite je iz **Postavke → Pomoć i dokumentacija**.
 
-## Browsing
+## Pregledavanje
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Preglednik dokumentacije prikazuje svaku stranicu korisničkog vodiča. Dodirnite stranicu za čitanje; slike i unakrsne poveznice rade kao i ovdje.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Sadržaj preglednika dokumentacije u aplikaciji](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Pretraga
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Dodirnite polje za pretragu na vrhu preglednika dokumentacije za otvaranje pregleda pretrage preko cijelog zaslona. Upišite za filtriranje stranica po naslovu i ključnim riječima — rezultati se mijenjaju dok tipkate, ispod istog polja. Strelica natrag ili radnja pretrage na tipkovnici zatvaraju pregled. Polje se sakriva dok se krećete prema dolje po popisu stranica i vraća se kad se pomaknete prema gore.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Pretraga dokumentacije u aplikaciji](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Stranica otvorena u pregledniku:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Stranica dokumentacije prikazana u aplikaciji](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Stranice na vašem jeziku
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Kad je aplikacija postavljena na jezik različit od engleskog, stranica koja ima prijevod zajednice otvara se na tom jeziku, s oznakom **Prevela zajednica** ispod naslova. Na Android verziji s Google uslugama stranica bez prijevoda zajednice otvara se na engleskom, pa se zatim strojno prevodi na telefonu, s oznakom **Automatski preveden**. Verzije FOSS i za računalo takve stranice prikazuju na engleskom.
 
-## Chirpy — the AI Assistant
+## Chirpy — AI asistent
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** odgovara na pitanja o MT_SW običnim jezikom, a kao izvor koristi ovu ugrađenu dokumentaciju. Dodirnite gumb Chirpy u pregledniku dokumentacije, upišite pitanje, a on odgovara i navodi poveznice na odgovarajuće stranice.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![AI asistent Chirpy odgovara na pitanje s poveznicama na stranice](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy postoji samo u Android verziji s Google uslugama. U verzijama FOSS i za računalo gumb asistenta uopće se ne pojavljuje — isto vrijedi i na telefonu čiji hardver ne može pokrenuti model na uređaju. Pregledavanje i vlastita pretraga preglednika dokumentacije rade normalno na svim platformama.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Privatnost:** Na podržanim telefonima s verzijom za Google usluge Chirpy radi **na uređaju** koristeći Gemini Nano — vaša pitanja nikad ne napuštaju telefon. Mali model preuzima se pri prvoj upotrebi.
 
-## Related Topics
+## Srodne teme
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Prevođenje aplikacije](translate) — kako se ove stranice prevode na druge jezike
+- [Funkcije aplikacije](app-functions) — zasebna integracija sa sustavnom AI (različita od Chirpyja)

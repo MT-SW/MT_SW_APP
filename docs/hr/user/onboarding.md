@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Početak rada
+parent: Korisnički priručnik
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Početak rada
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Ova stranica obuhvaća tijek pokretanja aplikacije MT_SW za Android pri prvom otvaranju, čemu služi svako dopuštenje i kako im se kasnije vratiti.
 
-## First Launch
+## Prvo pokretanje
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Kad prvi put otvorite aplikaciju, ona Vas vodi kroz uvodni tijek koji postavlja bitna dopuštenja i postavke. Svaki korak završite redom ili ga preskočite — ništa ovdje nije ponuda koja se pojavi samo jednom. Svako dopuštenje možete pregledati i dodijeliti kasnije u odjeljku **Dopuštenja** u **Postavkama** unutar aplikacije.
 
-### Welcome Screen
+### Zaslon dobrodošlice
 
-The welcome screen introduces MT_SW with three feature rows:
+Zaslon dobrodošlice predstavlja MT_SW s tri retka značajki:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Ostanite povezani bilo gdje** | Komunicirajte izvan mreže s prijateljima i zajednicom bez mobilnog signala. |
+| **Stvorite vlastite mreže** | Jednostavno postavite privatne mesh mreže za siguran i pouzdan komunikaciju u udaljenim područjima. |
+| **Pratite i dijelite lokacije** | Dijelite svoju lokaciju u stvarnom vremenu i držite grupu usklađenom uz ugrađene GPS značajke. |
 
-Tap **Get started** to proceed through the setup flow.
+Dodirnite **Započni** da nastavite kroz postupak postavljanja.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Zaslon dobrodošlice](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Dopuštenja
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Aplikacija tijekom postavljanja traži nekoliko dopuštenja. Svako ima određenu svrhu, a neka su potrebna za osnovnu funkcionalnost.
 
-### Bluetooth Permission
+### Dopuštenje za Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth je primarni način veze između Vašeg telefona i mesh čvora. Zaslon **Bluetooth** pokazuje što Vam dopuštenje omogućuje:
+- **Otkrivanje** — pronalaženje i prepoznavanje MT_SW uređaja u Vašoj blizini.
+- **Konfiguracija** — bežično upravljanje postavkama i kanalima uređaja.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Na Androidu 12 i novijem Android pita jednom, za **Uređaje u blizini**, i to jedno dopuštenje pokriva i skeniranje i povezivanje. Bez njega ćete morati koristiti USB ili TCP veze. Na hardveru bez Bluetooth LE-a postavljanje preskače ovaj zaslon.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Dopuštenje za lokaciju
 
-### Location Permission
+> ℹ️ **Napomena:** Lokacija nije potrebna za Bluetooth na Androidu 12 i novijem. **Android 11 i stariji** prikazuju jedan korak lokacije, na zaslonu Bluetooth, umjesto dva — ta izdanja smatraju Bluetooth skeniranje mogućnošću lokacije, pa aplikacija traži Lokaciju umjesto „Uređaja u blizini”. Traženje dvaput Vas gura prema točki u kojoj Android uopće prestaje prikazivati dijaloški okvir (drugo odbijanje na Androidu 11; kućica „Ne pitaj ponovno” na Androidu 10 i starijem). Na **Androidu 12 i novijem** ta dva dopuštenja su odvojena: „Uređaji u blizini” deklarirani su kao `neverForLocation`, a odbijanje Lokacije ne sprječava pronalaženje ili povezivanje s čvorom.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW Vašu lokaciju koristi i za:
+- prikaz Vašeg položaja na mesh karti
+- izračun udaljenosti do drugih čvorova
+- dijeljenje GPS koordinata s drugim članovima mreže (ako je uključeno)
 
-MT_SW also uses your location for:
+Na Androidu 12 i novijem odaberite **Precizno** da podijelite svoj položaj s mrežom: približno dopuštenje Vas i dalje prikazuje na karti, ali dijeljenje položaja treba preciznu lokaciju.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Dodijelite **„Dok koristim aplikaciju”**. Aplikacija ne traži lokaciju u pozadini — `ACCESS_BACKGROUND_LOCATION` nije u njezinu manifestu — pa Android neće ponuditi opciju „Uvijek”, a ažuriranja položaja događaju se dok je aplikacija u prvom planu ili dok radi njezina usluga u prvom planu.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Odbijanje ostavlja ostatak aplikacije u radu: na Androidu 12 i novijem Bluetooth ostaje netaknut, a onemogućeni su samo prikaz položaja na karti i dijeljenje položaja. Na Androidu 11 i starijem prestaje i Bluetooth skeniranje, jer je to dopuštenje o kojem Android ovisi — a da bi skeniranje išta vratilo, mora biti uključene i sustavne **Usluge lokacije**.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Dopuštenje za obavijesti
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Obavijesti Vas upozoravaju na:
+- dolazne poruke iz kanala i izravne poruke
+- nove čvorove koji se pridružuju mreži
+- nisku bateriju na udaljenom čvoru
 
-### Notifications Permission
+Postavke obavijesti možete naknadno fino podesiti u postavkama sustava Android — aplikacija stvara zaseban kanal obavijesti za svaku kategoriju (uz nekoliko internih, poput pozadinske usluge), pa ih možete uključiti ili utišati pojedinačno.
 
-Notifications alert you to:
+### Dopuštenje za kritična upozorenja
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Kritična upozorenja su obavijesti visokog prioriteta koje probijaju način Ne uznemiravaj — za hitna upozorenja mreže i hitne poruke.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Ovaj korak nije upit za dopuštenje tijekom rada. Nema dijaloškog okvira za dodjelu ili odbijanje: gumb otvara stranicu postavki sustava Android za kanal **Upozorenja obavijesti** aplikacije, gdje sami uključujete probijanje. Dodirnite **Podesi kritična upozorenja** da otvorite tu stranicu, ili **Preskoči** da nastavite — istoj stranici možete kasnije doći iz postavki obavijesti Androida za MT_SW. Ovaj korak se pojavljuje samo ako ste na prethodnom zaslonu dodijelili obavijesti — ako ih preskočite ili odbijete, postavljanje tu završava.
 
-### Critical Alerts Permission
+### Kasnije pregledavanje dopuštenja
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Odjeljak **Dopuštenja** u **Postavkama** sažima stanje svakog dopuštenja tijekom rada. Na Androidu 12 i novijem navodi pet: **Dopuštenje za uređaje u blizini** (Bluetooth), **Dopuštenje za lokaciju**, **Obavijesti aplikacije**, **Dopuštenje za kameru** (skeniranje QR kodova kanala, kontakata i kodova za povezivanje) i **Dopuštenje za lokalnu mrežu** (pronalaženje i dosezanje čvorova na Vašoj Wi-Fi mreži). Na hardveru bez Bluetooth LE-a redak **Dopuštenje za uređaje u blizini** izostavlja se. Na Androidu 11 i starijem jedan redak **Dopuštenje za lokaciju** pokriva i Bluetooth i lokaciju, pa ih je četiri. Posljednja dva se nikad ne traže tijekom postavljanja, nego tek kad ih značajka prvi put zatraži.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Odjeljak glasi *Sve dopušteno* kad je svako dopuštenje dodijeljeno, *Ništa ne traži Vašu pozornost* kad neka nikad nisu bila zatražena, a kad je neko odbijeno navodi broj — u tom slučaju se sam raširi. Redak dodirnite da ga raširite ili sažmete u bilo kojem trenutku:
 
-### Reviewing permissions later
+| Stanje | Što radi dodir na redak |
+|---|---|
+| **Dopušteno** | Otvara stranicu sustava, da pregledate ili opozovete dopuštenje |
+| **Još nije traženo** | Traži ga |
+| **Odbijeno — odaberite za dopuštanje** | Objašnjava čemu dopuštenje služi, zatim pita ponovno ako pristanete |
+| **Blokirano — odaberite za otvaranje postavki sustava** | Android više neće prikazati dijaloški okvir, pa se otvara stranica na kojoj ga možete ponovno uključiti |
+| **Nije potrebno u ovoj verziji Androida** | Ništa — dopuštenje ne postoji na Vašem uređaju |
+| **Samo približno** | Prikazuje se u retku lokacije dok je dijeljenje položaja uključeno, a Android dodjeljuje samo približnu lokaciju. Dijeljenje treba preciznu lokaciju |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Ovo je najvažnije za obavijesti. Ako ih odbijete tijekom postavljanja, ovaj redak je put natrag: Android prestaje prikazivati dijaloški okvir kad ga čvrsto odbijete (drugo odbijanje), a tada se ovaj redak mijenja u **Blokirano** i šalje Vas na stranicu postavki sustava. Upit za obavijesti postoji samo na Androidu 13 i novijem — na starijim verzijama obavijesti su uključene prema zadanim postavkama i upravljaju se iz postavki samog Androida.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Nakon postavljanja
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Nakon što dodijelite dopuštenja, aplikacija otvara glavno sučelje. Vaša prva radnja treba biti povezivanje s mesh čvorom — detaljne upute potražite u [Veze](connections). Čvor koji još nema LoRa regiju pri prvom povezivanju otvara vođeno postavljanje — pogledajte [Nakon prvog povezivanja](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Savjet:** Ako ste tijekom postavljanja preskočili neka dopuštenja, otvorite odjeljak **Dopuštenja** u **Postavkama** aplikacije. Tamo je navedeno svako dopuštenje tijekom rada s njegovim trenutačnim stanjem i putom natrag — uključujući obavijesti, za koje sustav sam od sebe neće ponovno pitati.
 
-## After Setup
+Značajke također pitaju u kontekstu. Na kartici **Poveži** kartica iznad popisa uređaja objašnjava čemu služi Bluetooth dopuštenje i nudi gumb **Dodijeli dopuštenje**; kad Android prestane pitati, taj gumb postaje **Otvori postavke**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Na Google TV-u
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Aplikacija se instalira na Google TV i radi samo s daljinskim upravljačem. Postavljanje završava nakon koraka za Bluetooth. Fokus se prikazuje kao prsten, a popisi čvorova i kontakata otvaraju se na svom prvom retku; **Natrag** iz sadržaja zaslona vraća na aktivnu karticu, a drugi **Natrag** vodi na početni zaslon. Na karti **Odaberi** započinje pomicanje smjerovnim tipkama, ponovni **Odaberi** povećava, držanje ga smanjuje, a **Natrag** izlazi. U **Kanalima** uz svaki kanal su **Pomakni gore**, **Pomakni dolje** i **Obriši**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Ako ste novi u mesh mrežama, [vodič za početak rada](https://meshtastic.org/docs/getting-started) na meshtastic.org pokriva odabir hardvera, početnu konfiguraciju čvora i Vaše prvo postavljanje mreže.
 
-## On Google TV
+## Povezane teme
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Veze](connections) — uparivanje prvog čvora
+- [Poruke i kanali](messages-and-channels) — slanje prve poruke
+- [Čvorovi](nodes) — pogledajte tko je još na Vašoj mreži
+- [Karta i točke](map-and-waypoints) — prikaz položaja čvorova
+- [Postavke — Uređaj i korisnik](settings-radio-user) — konfiguracija čvora i korisničkog profila
