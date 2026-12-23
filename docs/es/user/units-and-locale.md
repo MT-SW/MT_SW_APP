@@ -1,9 +1,9 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Unidades, medidas y configuración regional
+parent: Guía del usuario
 nav_order: 16
 last_updated: 2026-10-21
-description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
+description: Cómo la aplicación muestra la temperatura, la distancia, la velocidad y otras medidas según la configuración regional de tu dispositivo.
 aliases:
   - measurement
   - units
@@ -12,155 +12,155 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Unidades, medidas y configuración regional
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+La aplicación MT_SW muestra automáticamente las temperaturas, distancias, velocidades y horas en las unidades que tenga configuradas tu dispositivo. Si los ajustes de tu dispositivo no pueden expresar las unidades que quieres, un ajuste de **Unidades** dentro de la aplicación las sustituye.
 
-## How It Works
+## Cómo funciona
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Los nodos de malla siempre transmiten los datos en **unidades métricas** (metros, °C, m/s, hPa, etc.). Cuando la aplicación recibe estos datos, los convierte y los muestra en el sistema de unidades que indique la configuración regional de tu dispositivo.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+En Android, tus preferencias de medida las determinan los ajustes del sistema de **Idioma y región**. En el escritorio (JVM), la aplicación usa el `Locale` predeterminado de la JVM.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Las unidades siguen la **región** de tu dispositivo, no el idioma de la pantalla. Los idiomas genéricos, como **Inglés** en el ajuste de idioma de la propia aplicación o en el idioma por aplicación de Android, mantienen la región que tenga tu dispositivo. Una opción que nombra una región propia, como **Inglés (Canadá)**, la sustituye y trae consigo las unidades de esa región. En Android 16 o posterior, la preferencia del sistema **Sistema de medida** sustituye a la región para la distancia, la velocidad y las demás medidas, pero no para la temperatura, que sigue la región.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Consejo:** Por defecto no hay nada que configurar: cambia las preferencias de medida de tu sistema y todas las pantallas de MT_SW se actualizan automáticamente. Si tu dispositivo no ofrece ninguna opción de región o de medida que funcione (algunas versiones de fabricante no la tienen), configura **Ajustes → Unidades** en la aplicación.
 
-## The node's own screen is separate
+## La pantalla del propio nodo es independiente
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Ajustes → Configuración del dispositivo → Pantalla → Unidades de pantalla** configura la pantalla del nodo, no la aplicación. El ajuste **Reloj de 12 horas** también hace lo mismo, y ambos se aplican solo a la pantalla del nodo. La temperatura en esa pantalla tiene su propio ajuste, **Mostrar en Fahrenheit**, en el módulo de Telemetría del nodo. Consulta la [referencia del módulo de Telemetría](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) en meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Si la lista de nodos muestra millas mientras la pantalla del nodo muestra kilómetros, este es el motivo: los dos se configuran en lugares distintos. Cambiar el ajuste del nodo nunca altera lo que muestra la aplicación. Consulta la guía de [Configuración de pantalla](https://meshtastic.org/docs/configuration/radio/display) en meshtastic.org para las opciones del lado del dispositivo.
 
-## Temperatura:
+## Temperatura
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Los valores de temperatura de los sensores ambientales se transmiten en **°C** y se muestran según la preferencia de unidad de temperatura de tu dispositivo.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Métricas ambientales con temperatura](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Tu ajuste | Lo que ves |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Esto afecta a todas las visualizaciones de temperatura de la aplicación: telemetría ambiental del nodo, temperatura del suelo, punto de rocío y ejes de los gráficos de telemetría.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+La temperatura sigue la **preferencia de temperatura** de tu configuración regional, de forma independiente del sistema de distancias. Las configuraciones regionales que mezclan sistemas funcionan bien: un teléfono del Reino Unido muestra millas para la distancia pero **°C** para la temperatura. En Android 14 o posterior, la preferencia regional de **Temperatura** (Ajustes → Sistema → Idiomas → Preferencias regionales) sustituye el valor predeterminado de la configuración regional.
 
-## Distance & Altitude
+## Distancia y altitud
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Las distancias entre nodos y las altitudes GPS se transmiten en **metros** y se escalan y convierten automáticamente.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Visualización de información de distancia](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitud  |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Métrico                          | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Tu ajuste | Distancia corta | Distancia larga | Altitud |
+|---|---|---|---|
+| Métrico | 350 m | 2,5 km | 1.200 m |
+| Imperial (EE. UU.) | 1.148 ft | 1,6 mi | 3.937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+La aplicación usa una escala natural: las distancias cortas se quedan en metros o pies, y las largas cambian a kilómetros o millas automáticamente.
 
-### Where these appear
+### Dónde aparecen
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Lista de nodos** — distancia y rumbo a cada nodo
+- **Detalle del nodo** — altitud, distancia desde tu posición
+- **Mapa** — distancias a los puntos de ruta, distancias de los saltos de traceroute
+- **Brújula** — distancia al nodo seleccionado
 
 ## Velocidad
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+La velocidad GPS sobre el suelo se muestra en la unidad de velocidad preferida de tu configuración regional.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Métrico                          | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Tu ajuste | Lo que ves |
+|---|---|
+| Métrico | 12 km/h |
+| Imperial (EE. UU.) | 7 mph |
 
 ## Viento
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+La velocidad del viento, la racha y la calma se transmiten por el sensor en **m/s** y se convierten para mostrarlas: la aplicación muestra la unidad que usan los pronósticos del tiempo en tu región, no la unidad original del sensor.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Métrico                          | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Tu ajuste | Lo que ves |
+|---|---|
+| Métrico | 18,0 km/h |
+| Imperial (EE. UU.) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Las tres se muestran en la misma unidad dondequiera que aparezcan: la sección de entorno del detalle del nodo, el registro de telemetría ambiental y los gráficos.
 
 ## Peso
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Las lecturas de una báscula conectada se transmiten en **kg** y se convierten para mostrarlas.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Métrico                          | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Tu ajuste | Lo que ves |
+|---|---|
+| Métrico | 1,50 kg |
+| Imperial (EE. UU.) | 3,31 lb |
 
-## Rainfall
+## Lluvia
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Las mediciones de lluvia (totales de 1 hora y de 24 horas) se transmiten en **mm** y se convierten para mostrarlas.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Métrico                          | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Tu ajuste | Lo que ves |
+|---|---|
+| Métrico | 12,0 mm |
+| Imperial (EE. UU.) | 0,47 in |
 
-## Units That Never Change
+## Unidades que nunca cambian
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Algunas unidades son estándares internacionales y se muestran igual sea cual sea tu configuración regional:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiación                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Medida | Unidad | Motivo |
+|---|---|---|
+| Presión atmosférica | hPa | Estándar meteorológico internacional |
+| Rumbo / rumbo de navegación | ° (grados) | Convención universal de navegación |
+| Radiación | µR/h | Unidad de dosimetría estándar |
+| Coordenadas GPS | grados decimales | Estándar geográfico universal |
+| Humedad, batería, humedad del suelo | % | Universal |
+| Tamaños de datos y velocidades de transferencia | B, kB, MB, GB (decimal: 1 MB son 1.000.000 bytes) | Coincide con las cifras de almacenamiento que muestra Android; el número en sí sigue el formato numérico de tu configuración regional |
 
-## Date & Time
+## Fecha y hora
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Todas las marcas de tiempo de la aplicación —último contacto, horas de los mensajes, registros de telemetría, ejes de los gráficos— siguen las preferencias de fecha y hora de tu dispositivo.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Ajuste | Qué controla | Ejemplo |
+|---|---|---|
+| **Formato de 24 horas** | Formato del reloj | 14:30 frente a 2:30 p. m. |
+| **Formato de fecha** | Orden de la fecha | 09/05/2026 frente a 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+La aplicación también usa la **hora relativa** cuando tiene sentido, por ejemplo «hace 5 min» o «hace 2 horas» en la lista de nodos, que se traduce automáticamente al idioma de tu dispositivo.
 
-## Changing Your Measurement System
+## Cambiar tu sistema de medida
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Por defecto, la aplicación sigue a tu dispositivo, y tu sistema de medida (métrico o imperial) va ligado a tu ajuste de región:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Abre **Ajustes de Android → Sistema → Idioma y región**
+2. Cambia tu **Región**
+3. Vuelve a MT_SW: los valores se actualizan al momento
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+En Android 16 o posterior, la preferencia del sistema **Sistema de medida** sustituye a la región para la distancia, la velocidad y las demás medidas, pero no para la temperatura. La temperatura se resuelve por separado, y en Android 14 o posterior la cambias por su cuenta en **Preferencias regionales → Temperatura**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+No todas las regiones de inglés son totalmente métricas. **Inglés (Reino Unido)** usa millas y pies para la distancia, así que la lista de nodos muestra millas y la altitud en pies. Para distancias métricas, configura el ajuste **Unidades** de la aplicación en Métrico (consulta [Sustituir las unidades en la aplicación](#overriding-the-units-in-the-app)), o elige una región totalmente métrica, como Inglés (Canadá), Inglés (Irlanda) o Inglés (Nueva Zelanda).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Algunos teléfonos no ofrecen el menú de **Preferencias regionales** y solo muestran Inglés (Estados Unidos). En esos dispositivos, usa el ajuste **Unidades** de la aplicación (consulta [Sustituir las unidades en la aplicación](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Sustituir las unidades en la aplicación
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+No todos los dispositivos pueden expresar todas las preferencias: algunas versiones de fabricante no traen ninguna preferencia regional, otras ofrecen
+una sola variante de inglés, y las regiones del Reino Unido usan unidades imperiales para la distancia aunque prefieras leer la altitud
+en metros. Para esos casos, la aplicación tiene su propio interruptor:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. En MT_SW, abre **Ajustes → Unidades**
+2. Elige **Predeterminado del sistema**, **Métrico** o **Imperial**
+3. Todas las pantallas se actualizan al momento, sin reiniciar
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Predeterminado del sistema** sigue la configuración de región y de medida de tu teléfono u ordenador. Forzar **Métrico** o **Imperial** se aplica a todo,
+incluida la temperatura (métrico → °C, imperial → °F), incluso cuando las preferencias regionales del sistema digan
+otra cosa. El ajuste existe tanto en Android como en el escritorio.
 
-## Related Topics
+## Temas relacionados
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Métricas del nodo](node-metrics): dónde se muestran la temperatura, la distancia y los valores de los sensores
+- [Telemetría y sensores](telemetry-and-sensors): los sensores que producen estas medidas
+- [Medida y formato](../developer/measurement): referencia para desarrolladores de las utilidades de formato
+- [Ajustes — Radio y usuario](settings-radio-user): la configuración de pantalla que define las unidades en la pantalla del propio nodo
+- [Configuración de pantalla](https://meshtastic.org/docs/configuration/radio/display): unidades, reloj y ajustes de brújula para la pantalla del propio nodo, en meshtastic.org

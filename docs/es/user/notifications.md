@@ -1,9 +1,9 @@
 ---
-title: Notifications
-parent: User Guide
+title: Notificaciones
+parent: Guía del usuario
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Para qué sirve cada notificación de MT_SW, cómo silenciar un tipo sin los demás, y qué puedes hacer desde una notificación de mensaje o desde un reloj.
 aliases:
   - notifications
   - notification-channels
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Notificaciones
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW muestra una notificación cuando algo de la malla necesita tu atención mientras la aplicación está fuera de vista: un mensaje, un nodo nuevo, una batería baja o un aviso de tu nodo. Cada tipo es su propia categoría de notificación de Android, así que puedes silenciar uno y mantener los demás.
 
-## Notification categories
+## Categorías de notificación
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Para ver las categorías, toca **Notificaciones de la aplicación** en la sección **Información** de **Ajustes**. Se abre la configuración de notificaciones de Android para MT_SW, donde las categorías aparecen en tres grupos.
 
-| Group       | Category                                                            | Posted for                                                                      | Tapping it opens                                          |
-| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Mensajes    | Notificaciones de mensajes directos                                 | A message sent directly to you                                                  | The conversation                                          |
-| Mensajes    | Notificaciones de mensaje de difusión                               | A message on one of your channels                                               | The channel                                               |
-| Mensajes    | Reaction notifications                                              | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Mensajes    | Waypoint notifications                                              | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Mensajes    | Notificaciones de alerta                                            | A critical alert from a node                                                    | The conversation                                          |
-| Mesh        | Notificaciones de nuevo nodo                                        | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh        | Mesh invitation notifications                                       | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh        | Notificaciones de batería baja (nodos favoritos) | A favorite node's battery running low                                           | The node's details                                        |
-| Dispositivo | Notificaciones de servicio                                          | The connection to your node while the app runs in the background                | The app                                                   |
-| Dispositivo | Notificaciones de batería baja                                      | Your node's battery running low                                                 | The node's details                                        |
-| Dispositivo | Radio notifications                                                 | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Dispositivo | Update and connection notifications                                 | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+En iPhone/iPad esta fila se llama **Notificaciones (en los ajustes del iPhone)** y abre la página de la aplicación en los Ajustes del iPhone. Contiene los ajustes de notificaciones del sistema (sonido, avisos, insignia, pantalla de bloqueo) y los interruptores de qué eventos muestran una notificación: mensaje directo, nodos nuevos, batería baja, reacciones, waypoints y el sonido mientras la aplicación está abierta. Un cambio en los ajustes del iPhone funciona al instante, y los cambios hechos por la propia aplicación (por ejemplo, el apagado automático de las notificaciones de nodos nuevos en un evento) aparecen allí.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Grupo | Categoría | Se muestra por | Al tocarla se abre |
+|---|---|---|---|
+| Mensajes | Notificaciones de mensajes directos | Un mensaje enviado directamente a ti | La conversación |
+| Mensajes | Notificaciones de mensajes de difusión | Un mensaje en uno de tus canales | El canal |
+| Mensajes | Notificaciones de reacciones | Una reacción con emoji a un mensaje de una de tus conversaciones | La conversación |
+| Mensajes | Notificaciones de waypoints | Un waypoint compartido en la malla, o un cruce de geovalla | El waypoint en el mapa |
+| Mensajes | Notificaciones de alerta | Una alerta crítica de un nodo | La conversación |
+| Malla | Notificaciones de nodos nuevos | Un nodo oído por primera vez | Los detalles del nodo, o la lista de nodos si son varios los nuevos |
+| Malla | Vigilancia de nodos | Un nodo en silencio más tiempo del fijado para él en la vigilancia | Los detalles del nodo |
+| Malla | Notificaciones de invitación a la malla | Una invitación para unirse a una malla cercana | Descubrimiento de malla local |
+| Malla | Notificaciones de batería baja (nodos favoritos) | La batería de un nodo favorito se está agotando | Los detalles del nodo |
+| Dispositivo | Notificaciones de servicio | La conexión con tu nodo mientras la aplicación se ejecuta en segundo plano | La aplicación |
+| Dispositivo | Notificaciones de batería baja | La batería de tu nodo se está agotando | Los detalles del nodo |
+| Dispositivo | Notificaciones de radio | Avisos de tu nodo, como solicitudes de verificación de claves y advertencias de seguridad | La aplicación |
+| Dispositivo | Notificaciones de actualización y conexión | Una actualización de firmware para tu nodo, o un problema al reconectarlo | Actualización de firmware, o Conexiones |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Por defecto, los mensajes directos, las alertas y los avisos de tu nodo aparecen en pantalla, las invitaciones a la malla y la notificación de servicio llegan sin sonido, y el resto suena. Android conserva lo que cambies en una categoría, y la aplicación no puede revertirlo.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Las notificaciones de alerta reproducen un sonido de alarma. Para que también atraviesen No molestar, abre la categoría y permite que anule No molestar; es el paso que ofrece [Primeros pasos](onboarding#critical-alerts-permission) durante la configuración.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Los nodos nuevos comparten una sola notificación, que los cuenta y enumera los cinco más recientes. Alerta como máximo una vez cada 15 minutos, y se actualiza sin sonido entre medias.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+La notificación de servicio permanece en el panel de notificaciones mientras MT_SW está conectado en segundo plano. Muestra el estado de la conexión, y también el progreso mientras se ejecuta una actualización de firmware o un escaneo de preajustes. En Android 16 y posteriores puedes convertirla en una [notificación adaptativa](connections#adaptive-notifications) que muestra tu malla o un nodo en la barra de estado.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+En un televisor, la aplicación se desconecta de tu nodo cuando sales de ella, una vez terminada cualquier actualización de firmware o escaneo de preajustes, y se reconecta cuando la abres de nuevo.
 
-## When a message notifies you
+> ℹ️ **Nota:** La aplicación de escritorio no tiene categorías de notificación. Cambia las notificaciones desde sus propios ajustes, descritos en [Preferencias de notificación](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Cuándo te avisa un mensaje
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Una notificación agrupa los mensajes recientes de cada conversación. Si un mensaje nuevo se añade a ella depende de dónde estés:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Leyendo esa conversación:** no se muestra nada, porque el mensaje ya está en pantalla.
+- **En la aplicación, en otra pantalla:** la notificación se actualiza sin sonido.
+- **En cualquier otro lugar:** la notificación se actualiza y te avisa según esté configurada su categoría.
 
-## Acting from a notification
+Silenciar una conversación o un canal detiene sus notificaciones, salvo un mensaje que te mencione. Silenciar un nodo detiene sus notificaciones incluso cuando te menciona. Cómo silenciar está explicado en [Mensajes y canales](messages-and-channels). Una alerta crítica te avisa aunque estés leyendo su conversación, y solo silenciarla la acalla. Un canal silenciado en la radio también se silencia en el teléfono, salvo una alerta crítica o un mensaje que te mencione.
 
-A message notification has three actions:
+## Actuar desde una notificación
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Una notificación de mensaje tiene tres acciones:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Responder** envía un mensaje a esa conversación sin abrir la aplicación. La notificación se actualiza entonces para mostrar tu respuesta.
+- **Marcar como leído** borra el contador de no leídos de la conversación y descarta la notificación.
+- **👍** reacciona al mensaje más reciente con un pulgar hacia arriba.
 
-## On a watch
+En Android 11 y posteriores, una notificación de mensaje también puede abrirse como una burbuja flotante, descrita en [Burbujas de conversación](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## En un reloj
 
-## Related Topics
+Un reloj Wear OS emparejado con tu teléfono muestra todas las notificaciones de MT_SW salvo la de servicio, que Android mantiene en el teléfono porque nunca desaparece. Una notificación de mensaje conserva sus acciones en el reloj, y **Responder** allí puede ofrecer respuestas sugeridas. Los propios ajustes de notificación del reloj deciden si MT_SW aparece en él.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Notificaciones de prueba
+
+En Ajustes (escritorio y teléfono) hay tres botones de prueba: «Prueba de alarma (SOS)», «Prueba de aviso de la radio» y «Prueba de notificación de nodo nuevo». Muestran al instante cómo son estas notificaciones y si llegan, sin esperar a un evento real. Un tipo que está desactivado en los ajustes tampoco llega como prueba. La prueba de vigilancia de nodos está en los detalles del nodo.
+
+## Temas relacionados
+
+- [Mensajes y canales](messages-and-channels): silenciar conversaciones y nodos, burbujas y estados de mensaje
+- [Primeros pasos](onboarding): los pasos de notificación y alerta crítica de la configuración
+- [Actualizaciones de firmware](firmware): la pantalla que abre una notificación de actualización
+- [Descubrimiento de malla local](discovery): lo que ofrece una invitación a la malla
