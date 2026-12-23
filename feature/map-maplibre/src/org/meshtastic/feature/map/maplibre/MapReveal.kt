@@ -21,20 +21,11 @@ package org.meshtastic.feature.map.maplibre
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -42,29 +33,29 @@ import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.component.rememberMotionScale
-import org.meshtastic.feature.map.maplibre.style.Basemap
-import org.meshtastic.feature.map.maplibre.style.Basemaps
 import kotlin.math.roundToInt
 
 /** A map that never reports a frame (no network, no engine) is shown anyway after this long. */
 private const val FIRST_FRAME_TIMEOUT_MS = 1_500L
 
 /** After the first frame the tiles and the credit get this long to arrive, so they do not pop in during the fade. */
-private const val TILES_GRACE_MS = 700L
+private const val TILES_GRACE_MS = 500L
 
-/** The length of the dissolve at the normal screen animation speed; long enough to be seen as one, not as a jump. */
+/** The length of the dissolve at the normal screen animation speed. */
 private const val FADE_MS = 600
 
+/** Not zero: a map that is not drawn at all would not start drawing. */
+private const val HIDDEN_ALPHA = 0.01f
+
 /**
- * MT_SW: a map that is just appearing comes out of a plain cover in one even dissolve, together with whatever the cover
- * lies over (the buttons and the credit of the map screen). The pace follows the screen animation speed; an even (linear)
- * fade has no slow start and no sudden end. Put it above everything that should appear with the map.
+ * MT_SW: the map and whatever is put on the same box (buttons, credit) fade in together, evenly, once the map has been
+ * drawn. Nothing is laid over them: it is their own transparency that changes. The pace follows the screen animation
+ * speed. The map has to be drawn in a way that takes transparency, see [fadeableSurface].
  */
 @Composable
-internal fun MapReveal(mapState: MapState, basemap: Basemap) {
+internal fun Modifier.mapReveal(mapState: MapState): Modifier {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
-    val cover = remember(mapState) { Animatable(1f) }
-    var gone by remember(mapState) { mutableStateOf(false) }
+    val shown = remember(mapState) { Animatable(HIDDEN_ALPHA) }
     LaunchedEffect(mapState) {
         var idle = false
         val drawn =
@@ -75,33 +66,7 @@ internal fun MapReveal(mapState: MapState, basemap: Basemap) {
             idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
         }
         Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
-        cover.animateTo(0f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
-        gone = true
+        shown.animateTo(1f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
     }
-    if (!gone) {
-        Box(
-            Modifier.fillMaxSize()
-                .graphicsLayer { alpha = cover.value }
-                .background(coverColor(basemap)),
-        )
-    }
+    return graphicsLayer { alpha = shown.value }
 }
-
-/** The map screen before its stored choices are read: the plain cover, in the colour the theme's map will have. */
-@Composable
-internal fun MapNotReady(modifier: Modifier = Modifier) {
-    val dark = MaterialTheme.colorScheme.background.luminance() < DARK_BELOW
-    Box(modifier.fillMaxSize().background(if (dark) DARK_LAND else LIGHT_LAND))
-}
-
-private const val DARK_BELOW = 0.5f
-
-/**
- * The cover has the colour of the land on the chosen map, not of the app theme: from the first moment the screen heads
- * towards what the map will look like, so a light map only brightens and never passes through a dark screen.
- */
-private fun coverColor(basemap: Basemap): Color =
-    if (basemap.id == Basemaps.Dark.id || basemap.id == Basemaps.OpenStreetMapDark.id) DARK_LAND else LIGHT_LAND
-
-private val LIGHT_LAND = Color(0xFFF2EFE9)
-private val DARK_LAND = Color(0xFF171717)

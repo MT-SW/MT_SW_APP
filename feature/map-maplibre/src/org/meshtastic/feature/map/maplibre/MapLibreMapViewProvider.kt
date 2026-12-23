@@ -164,8 +164,7 @@ class MapLibreMapViewProvider(
         // open on a default and then jump, nor frame the mesh over a view the user chose.
         val basemaps = rememberBasemapSelection(customBasemaps())
         val restored = rememberRestoredCamera()
-        // The plain cover of the map stands in from the first frame, so nothing appears suddenly later (see MapReveal).
-        if (basemaps == null || restored == null) return MapNotReady(modifier)
+        if (basemaps == null || restored == null) return
 
         val location = rememberLocationControls()
         val waypoints = rememberWaypointEditing()
@@ -195,7 +194,8 @@ class MapLibreMapViewProvider(
 
         // Following the user means the screen is the thing being watched — the Google flavor holds it awake for the
         // same reason, and a map that sleeps mid-walk is the one complaint a location-follow feature always draws.
-        Box(modifier = modifier.fillMaxSize().keepScreenOnWhile(location.following)) {
+        // The map, its credit and every button on this box fade in as one.
+        Box(modifier = modifier.fillMaxSize().mapReveal(mapState).keepScreenOnWhile(location.following)) {
             MeshMap(
                 mapState = mapState,
                 modifier = Modifier.fillMaxSize(),
@@ -290,9 +290,6 @@ class MapLibreMapViewProvider(
             )
 
             SignalSurveyCellInfo(modifier = Modifier.align(Alignment.BottomStart))
-
-            // Last, over the map, its credit and every button: all of it comes into view in one even dissolve.
-            MapReveal(mapState, basemaps.current)
         }
     }
 }

@@ -123,7 +123,7 @@ internal fun SecondaryMapSurface(
     PauseGrayscaleLayer()
     val zoomRange = basemaps.current.zoomRange()
     // The caller's modifier sizes the box in the app's dp; the map inside fills it in the screen's own density.
-    Box(modifier) {
+    Box(modifier.mapReveal(mapState)) {
         WithSystemDensity {
             MaplibreMap(
                 modifier = Modifier.fillMaxSize(),
@@ -145,7 +145,6 @@ internal fun SecondaryMapSurface(
                 },
             )
         }
-        MapReveal(mapState, basemaps.current)
         MapRenderFailureOverlay(mapState)
     }
 }
