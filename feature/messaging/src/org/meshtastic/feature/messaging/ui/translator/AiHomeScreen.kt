@@ -65,6 +65,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.tabEnter
 import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -258,10 +259,12 @@ fun AiHomeScreen(
                     )
                 }
             }
-            if (showAssistant) {
-                AssistantContent(viewModel = assistantViewModel, modifier = Modifier.weight(1f))
-            } else {
-                TranslatorContent(viewModel = translatorViewModel, modifier = Modifier.weight(1f))
+            Column(modifier = Modifier.weight(1f).tabEnter(if (showAssistant) 1 else 0)) {
+                if (showAssistant) {
+                    AssistantContent(viewModel = assistantViewModel, modifier = Modifier.weight(1f))
+                } else {
+                    TranslatorContent(viewModel = translatorViewModel, modifier = Modifier.weight(1f))
+                }
             }
         }
     }

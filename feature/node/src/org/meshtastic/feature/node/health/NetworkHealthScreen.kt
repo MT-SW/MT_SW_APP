@@ -65,6 +65,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticSearchBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.tabEnter
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.List
@@ -261,7 +262,7 @@ fun NetworkHealthScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             )
 
-            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            Box(modifier = Modifier.fillMaxWidth().weight(1f).tabEnter(uiState.activeMetric.ordinal)) {
                 ScrollbarLazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     state = listState,
