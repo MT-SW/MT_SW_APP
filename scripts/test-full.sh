@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Pełne testy.
+# Pełne testy. Bez budowania aplikacji: robi to testBuild, który puszcza się przed testFull.
+# No app build here: testBuild does it and is run before testFull.
 cd "$(dirname "$0")/.." || exit 1
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
@@ -19,9 +20,7 @@ krok ./kotlin do lintFormat
 # Bez „lint”: lintFormat wyżej robi te same sprawdzenia (ktfmt, ktlint, nagłówki, nazwy testów) i też kończy się błędem.
 # No "lint": lintFormat above runs the same checks and fails on whatever it cannot fix.
 krok ./kotlin check detekt
-krok ./kotlin build -p jvm -p android
 krok ./kotlin test -p jvm -p android
-krok bash scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v release
 # Testy w przeglądarce oczekują liczb z kropką. Testowy Chrome (osobny od zwykłego) dostaje język angielski.
 if command -v defaults >/dev/null; then defaults write com.google.chrome.for.testing AppleLanguages '("en-US")'; fi
 # Strona testowa modułu nie zna skryptu mapy (MapLibre), więc ten moduł jest testowany tylko na Androidzie i komputerze.
