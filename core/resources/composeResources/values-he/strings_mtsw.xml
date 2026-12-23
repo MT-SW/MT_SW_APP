@@ -93,7 +93,7 @@
     <string name="ai_desc_07">מודל קטן שמתמודד היטב עם כלים והסקה; הפולנית שלו חלשה יותר מזו של מודלי Google ו-Bielik.</string>
     <string name="ai_desc_08">מודל בינוני שמשתמש היטב בכלי היישום.</string>
     <string name="ai_desc_09">מודל גדול מאוד, שבמהלך העבודה משתמש רק בחלק ממנו (3 מיליארד פרמטרים). רק למחשבים עם הרבה RAM.</string>
-    <string name="ai_desc_10">ה-Qwen הגדול והחדש ביותר ברשימה. דורש הרבה זיכרון (כ-20 GB).</string>
+    <string name="ai_desc_10">מודל Qwen גדול. דורש הרבה זיכרון (כ-20 GB).</string>
     <string name="ai_desc_11">המודל הפולני הקטן ביותר של SpeakLeash: קל, מתמודד היטב עם פולנית בשיחות פשוטות.</string>
     <string name="ai_desc_12">מודל פולני קטן של SpeakLeash; פולנית מצוינת.</string>
     <string name="ai_desc_13">מודל פולני של SpeakLeash, גרסה מצומצמת של 11B: פולנית טובה, דרישות נמוכות יותר.</string>

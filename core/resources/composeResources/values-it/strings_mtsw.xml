@@ -55,7 +55,7 @@
     <string name="ai_desc_07">Piccolo modello che gestisce bene strumenti e ragionamento; il suo polacco è più debole dei modelli Google e Bielik.</string>
     <string name="ai_desc_08">Modello di medie dimensioni che utilizza bene gli strumenti dell'app.</string>
     <string name="ai_desc_09">Modello molto grande che durante il lavoro usa solo una parte di sé (3 miliardi di parametri). Solo per computer con molta RAM.</string>
-    <string name="ai_desc_10">Il Qwen più grande e più recente di questo elenco. Richiede molta memoria (circa 20 GB).</string>
+    <string name="ai_desc_10">Un grande modello Qwen. Richiede molta memoria (circa 20 GB).</string>
     <string name="ai_desc_11">Il più piccolo modello polacco di SpeakLeash: leggero, gestisce bene il polacco nelle conversazioni semplici.</string>
     <string name="ai_desc_12">Piccolo modello polacco di SpeakLeash; ottimo polacco.</string>
     <string name="ai_desc_13">Modello polacco di SpeakLeash, versione alleggerita da 11B: buon polacco, requisiti più bassi.</string>

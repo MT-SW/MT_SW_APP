@@ -55,7 +55,7 @@
     <string name="ai_desc_07">ツールと推論をうまく扱える小型モデルです。ポーランド語の出来はGoogleやBielikのモデルより弱いです。</string>
     <string name="ai_desc_08">アプリのツールをうまく使う中規模モデルです。</string>
     <string name="ai_desc_09">非常に大きなモデルですが、作業中は一部だけを使います（30億パラメータ）。RAMが多いコンピュータ専用です。</string>
-    <string name="ai_desc_10">このリストで最大かつ最新のQwenです。多くのメモリが必要です（約20 GB）。</string>
+    <string name="ai_desc_10">大きな Qwen モデルです。多くのメモリが必要です（約20 GB）。</string>
     <string name="ai_desc_11">SpeakLeashのポーランド語モデルで最小です。軽量で、簡単な会話ならポーランド語もうまく扱えます。</string>
     <string name="ai_desc_12">SpeakLeashの小型ポーランド語モデルです。ポーランド語の質が非常に高いです。</string>
     <string name="ai_desc_13">SpeakLeashのポーランド語モデルで、11Bを軽量化した版です。ポーランド語の質は良好で、必要スペックは低めです。</string>

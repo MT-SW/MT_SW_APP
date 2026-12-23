@@ -86,7 +86,7 @@
     <string name="ai_desc_07">도구와 추론을 잘 다루는 작은 모델. 폴란드어는 Google 및 Bielik 모델보다 약합니다.</string>
     <string name="ai_desc_08">앱의 도구를 잘 사용하는 중간 크기 모델.</string>
     <string name="ai_desc_09">매우 큰 모델, 작업 중에는 일부만 사용합니다(30억 매개변수). RAM이 많은 컴퓨터에서만 사용하세요.</string>
-    <string name="ai_desc_10">이 목록에서 가장 크고 최신인 Qwen. 메모리가 많이 필요합니다(약 20GB).</string>
+    <string name="ai_desc_10">큰 Qwen 모델입니다. 메모리가 많이 필요합니다(약 20GB).</string>
     <string name="ai_desc_11">SpeakLeash의 가장 작은 폴란드어 모델: 가볍고, 간단한 대화에서 폴란드어를 잘 다룹니다.</string>
     <string name="ai_desc_12">SpeakLeash의 작은 폴란드어 모델. 폴란드어가 매우 좋습니다.</string>
     <string name="ai_desc_13">SpeakLeash의 축소된 11B 폴란드어 모델: 폴란드어가 좋고 요구 사양이 낮습니다.</string>

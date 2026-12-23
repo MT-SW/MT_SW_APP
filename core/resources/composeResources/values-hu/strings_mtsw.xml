@@ -78,7 +78,7 @@
     <string name="ai_desc_07">Kis modell, amely jól kezeli az eszközöket és a következtetést; lengyel nyelvtudása gyengébb, mint a Google és a Bielik modelleké.</string>
     <string name="ai_desc_08">Közepes méretű modell, amely jól használja az alkalmazás eszközeit.</string>
     <string name="ai_desc_09">Nagyon nagy modell, amely munka közben csak a részét használja (3 milliárd paraméter). Csak sok RAM-mal rendelkező számítógépekhez.</string>
-    <string name="ai_desc_10">A legnagyobb és legújabb Qwen a listán. Sok memóriát igényel (körülbelül 20 GB).</string>
+    <string name="ai_desc_10">Nagy Qwen modell. Sok memóriát igényel (körülbelül 20 GB).</string>
     <string name="ai_desc_11">A legkisebb lengyel modell a SpeakLeash-től: könnyű, egyszerű beszélgetésekben jól boldogul a lengyel nyelvvel.</string>
     <string name="ai_desc_12">Egy kis méretű lengyel modell a SpeakLeash-től; nagyon jó lengyel nyelvtudás.</string>
     <string name="ai_desc_13">Lengyel modell a SpeakLeash-től, a 11B karcsúsított változata: jó lengyel nyelvtudás, kisebb igények.</string>

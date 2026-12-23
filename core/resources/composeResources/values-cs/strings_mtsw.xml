@@ -57,7 +57,7 @@
     <string name="ai_desc_07">Malý model, který dobře zvládá nástroje a uvažování; jeho polština je slabší než u modelů Google a Bielik.</string>
     <string name="ai_desc_08">Středně velký model s dobrým využitím nástrojů aplikace.</string>
     <string name="ai_desc_09">Velmi velký model, který při práci využívá jen část sebe (3 miliardy parametrů). Jen pro počítače s velkým množstvím RAM.</string>
-    <string name="ai_desc_10">Největší a nejnovější Qwen v tomto seznamu. Vyžaduje hodně paměti (přibližně 20 GB).</string>
+    <string name="ai_desc_10">Velký model Qwen. Vyžaduje hodně paměti (přibližně 20 GB).</string>
     <string name="ai_desc_11">Nejmenší polský model od SpeakLeash: lehký, v jednoduchých konverzacích dobře zvládá polštinu.</string>
     <string name="ai_desc_12">Polský model od SpeakLeash, malý; velmi dobrá polština.</string>
     <string name="ai_desc_13">Polský model od SpeakLeash, odlehčená verze 11B: dobrá polština, nižší nároky.</string>

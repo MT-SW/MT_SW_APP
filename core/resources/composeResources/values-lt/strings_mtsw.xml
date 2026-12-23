@@ -91,7 +91,7 @@
     <string name="ai_desc_07">Mažas modelis, gerai tvarkantis su įrankiais ir samprotavimu; jo lenkų kalba silpnesnė nei Google ir Bielik modelių.</string>
     <string name="ai_desc_08">Vidutinio dydžio modelis, gerai naudojantis programos įrankius.</string>
     <string name="ai_desc_09">Labai didelis modelis, kuris darbo metu naudoja tik dalį savęs (3 mlrd. parametrų). Tik kompiuteriams su dideliu RAM kiekiu.</string>
-    <string name="ai_desc_10">Didžiausias ir naujausias Qwen šiame sąraše. Reikalauja daug atminties (apie 20 GB).</string>
+    <string name="ai_desc_10">Didelis Qwen modelis. Reikalauja daug atminties (apie 20 GB).</string>
     <string name="ai_desc_11">Mažiausias lenkiškas SpeakLeash modelis: lengvas, gerai tvarkosi su lenkų kalba paprastuose pokalbiuose.</string>
     <string name="ai_desc_12">Mažas lenkiškas SpeakLeash modelis; labai gera lenkų kalba.</string>
     <string name="ai_desc_13">Lenkiškas SpeakLeash modelis, supaprastinta 11B versija: gera lenkų kalba, mažesni reikalavimai.</string>

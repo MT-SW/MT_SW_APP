@@ -89,7 +89,7 @@
     <string name="ai_desc_07">Model i vogël që menaxhon mirë mjetet dhe arsyetimin; polonishtja e tij është më e dobët se ajo e modeleve Google dhe Bielik.</string>
     <string name="ai_desc_08">Model i mesëm me përdorim të mirë të mjeteve të aplikacionit.</string>
     <string name="ai_desc_09">Model shumë i madh që gjatë punës përdor vetëm një pjesë të vetes (3 miliardë parametra). Vetëm për kompjuterë me shumë RAM.</string>
-    <string name="ai_desc_10">Qwen-i më i madh dhe më i ri në këtë listë. Kërkon shumë memorie (rreth 20 GB).</string>
+    <string name="ai_desc_10">Një model i madh Qwen. Kërkon shumë memorie (rreth 20 GB).</string>
     <string name="ai_desc_11">Modeli polak më i vogël nga SpeakLeash: i lehtë, merret mirë me polonishten në biseda të thjeshta.</string>
     <string name="ai_desc_12">Model polak nga SpeakLeash, i vogël; polonisht shumë i mirë.</string>
     <string name="ai_desc_13">Model polak nga SpeakLeash, versioni i zbutur 11B: polonisht i mirë, kërkesa më të ulëta.</string>

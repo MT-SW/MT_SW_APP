@@ -87,7 +87,7 @@
     <string name="ai_desc_07">Een klein model dat goed omgaat met hulpmiddelen en redeneren; het Pools is zwakker dan in de modellen van Google en Bielik.</string>
     <string name="ai_desc_08">Een middelgroot model dat de hulpmiddelen van de app goed gebruikt.</string>
     <string name="ai_desc_09">Een zeer groot model dat tijdens het werken maar een deel gebruikt (3 miljard parameters). Alleen voor computers met veel RAM.</string>
-    <string name="ai_desc_10">De grootste en nieuwste Qwen in deze lijst. Heeft veel geheugen nodig (ongeveer 20 GB).</string>
+    <string name="ai_desc_10">Een groot Qwen-model. Heeft veel geheugen nodig (ongeveer 20 GB).</string>
     <string name="ai_desc_11">Het kleinste Poolse model van SpeakLeash: licht, het kan goed omgaan met het Pools in eenvoudige gesprekken.</string>
     <string name="ai_desc_12">Een Pools model van SpeakLeash, klein; zeer goed Pools.</string>
     <string name="ai_desc_13">Een Pools model van SpeakLeash, een ingeslankte 11B: goed Pools, lagere eisen.</string>

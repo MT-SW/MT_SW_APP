@@ -5448,7 +5448,7 @@
     <string name="ai_desc_07">Mały model dobrze radzący sobie z narzędziami i rozumowaniem; polski słabszy niż w modelach Google i Bielik.</string>
     <string name="ai_desc_08">Średni model z dobrym korzystaniem z narzędzi aplikacji.</string>
     <string name="ai_desc_09">Bardzo duży model, który w trakcie pracy używa tylko części (3 mld parametrów). Tylko dla komputerów z dużą ilością RAM.</string>
-    <string name="ai_desc_10">Największy i najnowszy Qwen w tej liście. Wymaga dużo pamięci (około 20 GB).</string>
+    <string name="ai_desc_10">Duży model Qwen. Wymaga dużo pamięci (około 20 GB).</string>
     <string name="ai_desc_11">Najmniejszy polski model od SpeakLeash: lekki, dobrze radzi sobie z polskim w prostych rozmowach.</string>
     <string name="ai_desc_12">Polski model od SpeakLeash, mały; bardzo dobra polszczyzna.</string>
     <string name="ai_desc_13">Polski model od SpeakLeash, odchudzona wersja 11B: dobra polszczyzna, mniejsze wymagania.</string>

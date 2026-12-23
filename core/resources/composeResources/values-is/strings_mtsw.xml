@@ -92,7 +92,7 @@
     <string name="ai_desc_07">Lítið líkan sem ræður vel við verkfæri og rökhugsun; pólskan er veikari en í Google- og Bielik-líkönunum.</string>
     <string name="ai_desc_08">Meðalstórt líkan sem notar verkfæri forritsins vel.</string>
     <string name="ai_desc_09">Mjög stórt líkan sem notar aðeins hluta af sjálfu sér við vinnslu (3 milljarðar breyta). Aðeins fyrir tölvur með mikið vinnsluminni.</string>
-    <string name="ai_desc_10">Stærsta og nýjasta Qwen-líkanið á þessum lista. Þarf mikið minni (um 20 GB).</string>
+    <string name="ai_desc_10">Stórt Qwen-líkan. Þarf mikið minni (um 20 GB).</string>
     <string name="ai_desc_11">Minnsta pólska líkanið frá SpeakLeash: létt, ræður vel við pólsku í einföldum samtölum.</string>
     <string name="ai_desc_12">Pólskt líkan frá SpeakLeash, lítið; mjög góð pólska.</string>
     <string name="ai_desc_13">Pólskt líkan frá SpeakLeash, grennri útgáfa af 11B: góð pólska, minni kröfur.</string>

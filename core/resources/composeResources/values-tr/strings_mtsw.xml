@@ -85,7 +85,7 @@
     <string name="ai_desc_07">Araçları ve akıl yürütmeyi iyi yöneten küçük bir model; Lehçesi Google ve Bielik modellerine göre daha zayıf.</string>
     <string name="ai_desc_08">Uygulamanın araçlarını iyi kullanan orta boy bir model.</string>
     <string name="ai_desc_09">Çok büyük bir model; çalışırken yalnızca bir kısmını kullanır (3 milyar parametre). Yalnızca çok RAM'li bilgisayarlar için.</string>
-    <string name="ai_desc_10">Bu listedeki en büyük ve en yeni Qwen. Çok bellek gerektirir (yaklaşık 20 GB).</string>
+    <string name="ai_desc_10">Büyük bir Qwen modeli. Çok bellek gerektirir (yaklaşık 20 GB).</string>
     <string name="ai_desc_11">SpeakLeash'ten en küçük Lehçe modeli: hafif, basit sohbetlerde Lehçeyi iyi kullanır.</string>
     <string name="ai_desc_12">SpeakLeash'ten küçük bir Lehçe modeli; çok iyi Lehçe.</string>
     <string name="ai_desc_13">SpeakLeash'ten, küçültülmüş 11B sürümü bir Lehçe modeli: iyi Lehçe, daha düşük gereksinimler.</string>

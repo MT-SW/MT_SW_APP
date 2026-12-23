@@ -51,7 +51,7 @@
     <string name="ai_desc_07">Väike mudel, mis hakkab hästi hakkama tööriistade ja arutlusega; tema poola keel on nõrgem kui Google'i ja Bielik mudelitel.</string>
     <string name="ai_desc_08">Keskmise suurusega mudel, mis oskab hästi rakenduse tööriistu kasutada.</string>
     <string name="ai_desc_09">Väga suur mudel, mis töötamise ajal kasutab ainult osa endast (3 miljardit parameetrit). Ainult arvutitele, millel on palju RAM-i.</string>
-    <string name="ai_desc_10">Suurim ja uusim Qwen selles loendis. Vajab palju mälu (umbes 20 GB).</string>
+    <string name="ai_desc_10">Suur Qweni mudel. Vajab palju mälu (umbes 20 GB).</string>
     <string name="ai_desc_11">Väikseim poola mudel SpeakLeashilt: kerge, hakkab poola keelega lihtsates vestlustes hästi hakkama.</string>
     <string name="ai_desc_12">Poola mudel SpeakLeashilt, väike; väga hea poola keel.</string>
     <string name="ai_desc_13">Poola mudel SpeakLeashilt, kärbitud 11B versioon: hea poola keel, väiksemad nõuded.</string>

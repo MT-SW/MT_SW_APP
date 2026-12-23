@@ -443,8 +443,8 @@ object AiModels {
             license = AiLicense.APACHE_2_0,
             files = listOf(hf("unsloth/Qwen3.8-27B-GGUF", "Qwen3.8-27B-UD-Q4_K_M.gguf", 16896)),
             platforms = BOTH,
-            descriptionPl = "Największy i najnowszy Qwen w tej liście. Wymaga dużo pamięci (około 20 GB).",
-            descriptionEn = "The biggest and newest Qwen in this list. Needs a lot of memory (about 20 GB).",
+            descriptionPl = "Duży model Qwen. Wymaga dużo pamięci (około 20 GB).",
+            descriptionEn = "A large Qwen model. Needs a lot of memory (about 20 GB).",
             pageUrl = "${HF}unsloth/Qwen3.8-27B-GGUF",
         )
 

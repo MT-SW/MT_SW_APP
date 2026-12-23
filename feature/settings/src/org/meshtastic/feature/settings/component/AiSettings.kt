@@ -547,7 +547,7 @@ private val aiDescriptions: Map<String, StringResource> =
         "Średni model z dobrym korzystaniem z narzędzi aplikacji." to Res.string.ai_desc_08,
         "Bardzo duży model, który w trakcie pracy używa tylko części (3 mld parametrów). Tylko dla komputerów z dużą ilością RAM." to
             Res.string.ai_desc_09,
-        "Największy i najnowszy Qwen w tej liście. Wymaga dużo pamięci (około 20 GB)." to Res.string.ai_desc_10,
+        "Duży model Qwen. Wymaga dużo pamięci (około 20 GB)." to Res.string.ai_desc_10,
         "Najmniejszy polski model od SpeakLeash: lekki, dobrze radzi sobie z polskim w prostych rozmowach." to
             Res.string.ai_desc_11,
         "Polski model od SpeakLeash, mały; bardzo dobra polszczyzna." to Res.string.ai_desc_12,

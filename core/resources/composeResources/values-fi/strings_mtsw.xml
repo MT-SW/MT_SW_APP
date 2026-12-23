@@ -51,7 +51,7 @@
     <string name="ai_desc_07">Pieni malli, joka selviytyy hyvin työkaluista ja päättelystä; puola on heikompaa kuin Googlen ja Bielik-malleissa.</string>
     <string name="ai_desc_08">Keskikokoinen malli, joka käyttää sovelluksen työkaluja hyvin.</string>
     <string name="ai_desc_09">Hyvin suuri malli, joka käyttää työn aikana vain osaa itsestään (3 mrd parametria). Vain tietokoneille, joissa on paljon RAM-muistia.</string>
-    <string name="ai_desc_10">Suurin ja uusin Qwen tässä luettelossa. Vaatii paljon muistia (noin 20 Gt).</string>
+    <string name="ai_desc_10">Suuri Qwen-malli. Vaatii paljon muistia (noin 20 Gt).</string>
     <string name="ai_desc_11">Pienin puolalainen malli SpeakLeashilta: kevyt, selviytyy hyvin puolasta yksinkertaisissa keskusteluissa.</string>
     <string name="ai_desc_12">Pieni puolalainen malli SpeakLeashilta; erittäin hyvä puola.</string>
     <string name="ai_desc_13">Puolalainen malli SpeakLeashilta, kevennetty 11B-versio: hyvä puola, pienemmät vaatimukset.</string>

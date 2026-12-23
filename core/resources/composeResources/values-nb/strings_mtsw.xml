@@ -89,7 +89,7 @@
     <string name="ai_desc_07">En liten modell som håndterer verktøy og resonnering godt. Polsken er svakere enn i modellene Google og Bielik.</string>
     <string name="ai_desc_08">En middels stor modell som bruker appens verktøy godt.</string>
     <string name="ai_desc_09">En svært stor modell som bare bruker en del av seg selv under arbeid (3 milliarder parametere). Bare for datamaskiner med mye RAM.</string>
-    <string name="ai_desc_10">Den største og nyeste Qwen i denne listen. Krever mye minne (omtrent 20 GB).</string>
+    <string name="ai_desc_10">En stor Qwen-modell. Krever mye minne (omtrent 20 GB).</string>
     <string name="ai_desc_11">Den minste polske modellen fra SpeakLeash: lett, og håndterer polsk godt i enkle samtaler.</string>
     <string name="ai_desc_12">En polsk modell fra SpeakLeash, liten. Veldig god polsk.</string>
     <string name="ai_desc_13">En polsk modell fra SpeakLeash, en slankere 11B-versjon: god polsk, lavere krav.</string>

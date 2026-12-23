@@ -51,7 +51,7 @@
     <string name="ai_desc_07">小型模型，擅长工具调用和推理；它的波兰语能力弱于 Google 和 Bielik 模型。</string>
     <string name="ai_desc_08">中等规模的模型，能很好地使用应用的工具。</string>
     <string name="ai_desc_09">非常大的模型，工作时只使用其中一部分（30 亿参数）。仅适用于内存很大的电脑。</string>
-    <string name="ai_desc_10">本列表中最大、最新的 Qwen 模型。需要大量内存（约 20 GB）。</string>
+    <string name="ai_desc_10">大型 Qwen 模型。需要大量内存（约 20 GB）。</string>
     <string name="ai_desc_11">SpeakLeash 推出的最小波兰语模型：轻量，在简单对话中能很好地处理波兰语。</string>
     <string name="ai_desc_12">SpeakLeash 推出的小型波兰语模型，波兰语表达非常好。</string>
     <string name="ai_desc_13">SpeakLeash 推出的波兰语模型，是 11B 的精简版：波兰语表达良好，要求更低。</string>
