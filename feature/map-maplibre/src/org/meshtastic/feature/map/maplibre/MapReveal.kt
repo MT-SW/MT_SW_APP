@@ -58,6 +58,16 @@ private const val TILES_GRACE_MS = 350L
 /** The length of the dissolve at the normal screen animation speed. */
 private const val FADE_MS = 400
 
+/**
+ * On the iPhone the waiting circle stays until the map is really drawn: fading to a map without its pictures showed a
+ * dark screen. This is the longest it waits, and how long the map has to stay still to count as drawn.
+ */
+private const val IOS_DRAWN_TIMEOUT_MS = 2_500L
+private const val IOS_STILL_MS = 150L
+
+/** Shorter on the iPhone: the map is complete by then, and the person has already waited. */
+private const val IOS_FADE_MS = 250
+
 /** Not zero: a map that is not drawn at all would not start drawing. */
 private const val HIDDEN_ALPHA = 0.01f
 
@@ -65,7 +75,7 @@ private const val HIDDEN_ALPHA = 0.01f
  * On the iPhone, the part of the screen's entrance after which the map itself is built (about as long as the way onto
  * the map takes).
  */
-private const val MAP_BUILT_AT = 0.45f
+private const val MAP_BUILT_AT = 0.3f
 
 /**
  * False for a moment on the iPhone. Building the system's map holds the whole app up: done at once, the tap on the tab
@@ -121,12 +131,17 @@ internal fun Modifier.mapReveal(mapState: MapState, onShown: () -> Unit = {}): M
                 mapState.events.first { it is MapEvent.FrameRendered }
             }
         if (drawn != null) {
-            idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
+            idle =
+                if (mapFadeWaitsForScreen) {
+                    withTimeoutOrNull(IOS_DRAWN_TIMEOUT_MS) { mapState.awaitStill() } != null
+                } else {
+                    withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
+                }
         }
         Logger.withTag("MapDrawn").i {
             "map emerging after ${since()} ms: first frame ${drawn != null}, tiles ready $idle"
         }
-        shown.animateTo(1f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
+        shown.animateTo(1f, tween(((if (mapFadeWaitsForScreen) IOS_FADE_MS else FADE_MS) * scale).roundToInt(), easing = LinearEasing))
         onShown()
         Logger.withTag("MapDrawn").i { "map stage: fully shown after ${since()} ms" }
     }
@@ -134,4 +149,14 @@ internal fun Modifier.mapReveal(mapState: MapState, onShown: () -> Unit = {}): M
         alpha = shown.value
         compositingStrategy = mapFadeStrategy
     }
+}
+
+/**
+ * Returns when the map has nothing more to draw. The first "idle" can come before the pictures' source is even added,
+ * so it counts only when no new frame follows it.
+ */
+private suspend fun MapState.awaitStill() {
+    do {
+        events.first { it is MapEvent.Idle }
+    } while (withTimeoutOrNull(IOS_STILL_MS) { events.first { it is MapEvent.FrameRendered } } != null)
 }

@@ -29,7 +29,7 @@ import org.maplibre.compose.map.DefaultMapRuntime
 import org.maplibre.compose.offline.OfflineStorageState
 import org.maplibre.compose.offline.offlineStorage
 
-private const val STORAGE_TIMEOUT_MS = 2_000L
+private const val STORAGE_TIMEOUT_MS = 500L
 
 /** Decided once for the life of a map, so the picture source is not changed under it. */
 @Composable

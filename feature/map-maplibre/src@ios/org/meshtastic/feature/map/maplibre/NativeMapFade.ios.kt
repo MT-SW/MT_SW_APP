@@ -48,7 +48,8 @@ internal actual val mapFadeWaitsForScreen: Boolean = true
 @OptIn(ExperimentalForeignApi::class)
 @Composable
 internal actual fun NativeMapFade(mapState: MapState, alpha: () -> Float) {
-    val background = MaterialTheme.colorScheme.background
+    // The same colour as the ground with the waiting circle (MapStage): with another one the fade went darker halfway.
+    val background = MaterialTheme.colorScheme.surfaceContainer
     val behind by
         rememberUpdatedState(
             UIColor(
