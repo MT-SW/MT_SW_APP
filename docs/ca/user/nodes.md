@@ -1,9 +1,9 @@
 ---
 title: Nodes
-parent: User Guide
+parent: Guia d'usuari
 nav_order: 4
 last_updated: 2026-12-22
-description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
+description: Consulteu, filtreu i ordeneu els nodes de la xarxa — vegeu els detalls, la qualitat del senyal, els rols i les accions ràpides.
 aliases:
   - node-list
   - mesh-nodes
@@ -15,279 +15,312 @@ aliases:
 
 # Nodes
 
-The Nodes screen lists every node visible on your mesh.
+La pantalla de Nodes mostra tots els nodes visibles a la vostra xarxa.
 
-## Node list
+## Llista de nodes
 
-The node list shows every node your node has heard, including:
+La llista de nodes mostra tots els nodes que el vostre node ha escoltat, incloent-hi:
+- **Nom del node** — el nom llarg del node, o el nom visible que li heu posat (vegeu [Noms visibles](#display-names))
+- **Nom curt** — identificador de 4 caràcters
+- **Qualitat del senyal** — SNR, RSSI i una paraula de qualitat, que es mostren només per als nodes que el vostre node ha escoltat directament. En la disposició Completa, un node que arriba per un repetidor mostra aquí el nombre de salts; un node escoltat només per MQTT no mostra cap de les dues coses
+- **Escoltat per últim cop** — temps des de l'última comunicació
+- **Distància** — distància estimada (si es comparteixen les posicions)
+- **Altitud** — altitud de l'última posició del node, que es mostra només quan la posició en porta una
+- **Bateria** — nivell de bateria del node remot (si la telemetria està activada)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Triar què mostra la llista
 
-### Choosing what the list shows
+La llista té dues densitats, que es configuren a **Configuració → Disposició del node**. **Completa** mostra tots els camps que el node ha informat i amaga els que no ha informat. **Compacta** hi cap més nodes a la pantalla i us deixa triar els camps: **Energia**, **Hora de l'última escolta**, **Hora relativa de l'última escolta**, **Distància i direcció**, **Salts de distància**, **Senyal (només directe)**, **Canal** i **Dispositiu i rol**. L'interruptor **Mètriques de l'entorn** s'aplica a les dues densitats. Una vista prèvia sobre els interruptors mostra l'efecte abans de sortir de la pantalla.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Dades addicionals sota cada node
 
-### Node Status indicators
+La línia addicional sota cada node té tres parts, que s'activen a **Configuració → Disposició del node**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Mètriques de l'entorn** — tensió i corrent del sensor (del paquet de telemetria d'entorn o d'energia; la tensió al costat del percentatge de la bateria no es repeteix) a la part superior, i tots els sensors meteorològics a sota (temperatura, humitat, pressió, vent, pluja, llum, UV i altres). Ocupa tantes línies com calgui.
+- **Estadístiques addicionals → Èter** — amb etiquetes curtes (sense elles quan està activat «Només icones»). Un node amb nombre de salts les mostra només com a icones, des del costat dret de la línia «Salts», sense línia addicional: la utilització del canal i el temps d'emissió (per als nodes que no són el vostre, ja que el vostre ja les mostra més amunt) i el nivell de soroll (amb correcció LNA, si està configurada).
+- **Estadístiques addicionals → Paquets** — una línia separada a la vora dreta: TX, RX, B (dolents), D (duplicats) i Przek. (retransmesos).
+- **Estadístiques addicionals → Maquinari** — una línia separada a la vora dreta: CPU, memòria utilitzada (RAM), flaix i PSRAM, i la potència del senyal Wi-Fi del node.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Les tres opcions d'estadístiques estan activades per defecte. Només es mostren les dades més recents dels paquets del node, sense historial ni mesuraments en directe; si l'últim paquet no tenia un valor, es pren d'un de anterior. Els camps que un node no envia s'amaguen.
 
-### Node roles
+Visualització: **Pàgines** (una pàgina alhora; les pàgines canvien soles, i si lliscau cap a l'esquerra o cap a la dreta les canvieu manualment i el canvi automàtic s'atura una estona) o **Tot alhora**. L'interruptor **Només icones (sense etiquetes)** funciona independentment de la disposició; el botó (i) al costat explica les icones. La vista prèvia de la configuració reflecteix tots els interruptors alhora.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Indicadors d'estat del node
 
-| Role              | Descripció                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Indicador | Significat |
+|-------|---------|
+| Hora de l'última escolta en verd | Node escoltat en les últimes 2 hores |
+| Hora de l'última escolta normal | Node no escoltat des de fa més de 2 hores |
+| Hora de l'última escolta en taronja amb una icona de senyal barrada | No escoltat des que van canviar la configuració LoRa del vostre node, per això no es pot contactar des d'aquí |
+| Nom ratllat | Node que heu ignorat |
+| ⭐ Preferit | Node que heu marcat com a preferit. |
 
-### Choosing a role
+No hi ha un nivell «fora de l'abast» a part, però l'estat taronja de no accessible té prioritat sobre el verd: un node pot estar en línia i encara no ser accessible amb la configuració actual. Els nodes que es coneixen només per MQTT mai no es mostren com a no accessibles. L'estat taronja requereix que el vostre node tingui el firmware 2.8.1 o posterior, la primera versió que informa quins nodes ha escoltat amb la seva configuració LoRa actual.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Colors de la bateria a la llista
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+El nivell de la bateria a la llista de nodes té color perquè veieu d'un cop d'ull la situació energètica. Els colors són els mateixos que a tota l'aplicació:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Color | Nivell de la bateria | Significat |
+|-------|---------------|---------|
+| Daurat | 50 % i més (i alimentació externa) | Bo |
+| Vermell | Del 20 % al 49 % | Regular: és hora de pensar a carregar-lo |
+| Morat | Menys del 20 % | Baix: el node pot desaparèixer aviat de la xarxa |
 
-### Security indicators
+Un node amb alimentació externa (adaptador, placa solar) es mostra com a totalment carregat.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Salut de la xarxa i colors
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+La pantalla **Salut de la xarxa** mostra com van tots els nodes alhora. A dalt hi ha un anell amb la proporció de nodes en bon estat, el nombre de nodes en cada estat i quants estan en línia. Cada pestanya (Energia, Senyal, Èter, Entorn, Recursos, Trànsit, Veïns) té una icona del color del pitjor node d'aquella pestanya.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Color | Significat |
+|-------|---------|
+| Daurat | Bo |
+| Vermell | Regular |
+| Morat | Dolent |
+| Blanc (negre en un tema clar) | Molt dolent |
+| Gris | No hi ha dades per jutjar |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Límits de cada pestanya:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Energia**: bo: 50 % o més, o alimentació externa; regular: 20-49 %; dolent: 5-19 %; molt dolent: menys del 5 %.
+- **Senyal**: el color surt del SNR de la darrera recepció directa: bo des de 0 dB; regular de -7,5 a 0 dB; dolent de -15 a -7,5 dB; molt dolent per sota de -15 dB. Un node sense cap SNR (per exemple el vostre) es jutja pel seu nivell de soroll: fins a -110 dBm bo, fins a -100 regular, fins a -90 dolent, per sobre d'això molt dolent. El número gran de la llista és el nivell de soroll, després de la correcció LNA si n'hi ha una de configurada.
+- **Èter** (utilització del canal): bo: per sota del 15 %; regular: 15-25 %; dolent: 25-40 %; molt dolent: 40 % o més.
+- **Veïns**: bo: 3 o més; regular: 2; dolent: 1; molt dolent: 0.
+- **Entorn, Recursos, Trànsit**: sense veredicte de color; la targeta mostra quants nodes informen dades.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+El botó **Només problemes** deixa només els nodes jutjats dolents o molt dolents. El botó (i) de la barra superior us recorda aquests colors i límits per a la pestanya seleccionada.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Si toqueu un node s'obren els seus detalls. Allà podeu veure les mateixes dades de quatre maneres: **Línia** (amb zones de color), **Indicador**, **Barres** i **Mapa de calor**, i per a la bateria, el SNR i la utilització del canal també una franja **Temps en cada estat**. La icona **Resum** de la barra superior obre un resum general de la xarxa amb gràfics; el podeu compartir o desar com a PDF, pàgina HTML, Markdown, text o CSV.
 
-## Quick Actions
+### Rols del node
 
-From the node list, you can:
+Els nodes es poden configurar amb rols diferents que afecten el seu comportament a la xarxa:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Rol | Descripció |
+|------|-------------|
+| Client | Node estàndard per a l'usuari final |
+| Client base | Tracta el trànsit dels nodes preferits com a prioritat de Repetidor tardà; tota la resta de trànsit com a Client |
+| Client silenciat | Rep però no retransmet |
+| Client ocult | Com Client silenciat, a més s'amaga de la llista de nodes |
+| Repetidor | Prioritza el reenviament de missatges; es manté despert per retransmetre |
+| Repetidor tardà | Node d'infraestructura que retransmet una vegada, però només després de tots els altres modes (aporta cobertura complementària) |
+| ~~Client repetidor~~ | ⚠️ **Obsolet** (eliminat al firmware 2.3.15) — ja no es pot seleccionar; useu Repetidor o Client |
+| ~~Repetidor~~ | ⚠️ **Obsolet** (eliminat al firmware 2.7.11) — ja no es pot seleccionar; useu Repetidor |
+| Rastrejador | Optimitzat per informar de la posició a intervals regulars |
+| Sensor | Optimitzat per informar de telemetria |
+| TAK | Es comunica amb els sistemes TAK (envia i rep CoT) |
+| Rastrejador TAK | Només informa de la posició a TAK |
+| Perdut i trobat | Envia la seva posició al canal per defecte com a missatge de text a intervals regulars, per ajudar a recuperar un node perdut |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Triar un rol
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+La majoria d'usuaris han de deixar el rol per defecte **Client**. Penseu en un altre rol quan:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Repetidor** — teniu un node en un lloc fix i elevat amb alimentació fiable (teulada, turó). Els repetidors es mantenen despert de manera contínua per retransmetre missatges d'altres i són essencials per ampliar la cobertura de la xarxa. No useu Repetidor en nodes portàtils amb bateria.
+- **Repetidor tardà** — un node d'infraestructura que sempre retransmet els paquets una vegada, però només després que hagin tingut torn tots els altres modes d'encaminament. Aporta cobertura complementària per als grups locals sense competir amb els repetidors principals.
+- **Client base** — tracta el trànsit des/cap als vostres nodes preferits amb prioritat de Repetidor tardà (perquè aquells missatges tinguin cobertura de retransmissió extra) mentre gestiona la resta com a Client normal.
+- **Client silenciat** — voleu rebre el trànsit de la xarxa però no contribuir a retransmetre. És útil per a nodes només de seguiment o per reduir la congestió en zones denses.
+- **Rastrejador** — un node sense vigilància, l'únic objectiu del qual és emetre la seva posició GPS (per exemple un vehicle, una mascota o un actiu). Es posa en repòs entre emissions per estalviar bateria.
+- **Sensor** — un node sense vigilància que informa de telemetria ambiental (temperatura, humitat, qualitat de l'aire). Té un perfil d'energia semblant al del Rastrejador.
+- **TAK / Rastrejador TAK** — només cal si us comunicau amb sistemes ATAK/WinTAK. Vegeu [Integració amb TAK](tak) per als detalls.
 
-## Sharing a contact
+> 💡 **Consell:** la xarxa funciona millor quan la majoria dels nodes són **Client** o **Repetidor**. Massa nodes Client silenciats redueixen la resistència de la xarxa; massa repetidors en una zona densa poden provocar congestió. Una bona regla és un repetidor per cada 5–10 clients a la vostra zona.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Indicadors de seguretat
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Cada node du una icona de seguretat al costat del seu nom a la llista de nodes. Toqueu-la per llegir què significa, i trieu **Mostra tots els significats** en aquell diàleg per a la llegenda completa. La pantalla de detalls mostra el mateix estat amb paraules, com una fila **Seguretat** que obre el mateix diàleg.
 
-### Printing a name tag
+| Icona | Significat | Es mostra per a |
+|------|-----------|-----------|
+| Persona amb escut i marca (verd) | **Contacte verificat** — heu verificat la clau d'aquest node en persona intercanviant codis QR de contacte, així que la seva identitat està confirmada. És la confiança més forta que mostra la llista. El vostre propi node connectat també la porta | Qualsevol versió de firmware |
+| Icona de nodes amb escut i marca (verd) | **Node signat** — aquest node signa les seves emissions amb la seva clau d'identitat, així que la seva identitat és coherent al llarg del temps, però no l'heu verificat en persona. Al firmware 2.8 la icona apareix només per la versió, abans que s'hagi escoltat cap emissió signada | Firmware 2.8 o posterior, i qualsevol node l'emissió signada del qual el vostre node ha verificat |
+| 🔒 Cadenat tancat (verd) | **Xifratge amb clau pública**: hi ha una clau pública registrada i coincideix, així que els missatges directes a aquest node estan xifrats, tret que el vostre propi node tingui llicència | Firmware anterior a 2.8, o sense versió informada |
+| 🔓 Cadenat obert (groc) | **Sense clau pública**: no s'ha rebut cap clau pública per a aquest node, així que no es poden enviar missatges directes tret que el vostre propi node tingui llicència. Useu **Demana la informació d'usuari** a la pàgina de detalls del node per demanar-ne una | Firmware anterior a 2.8, o sense versió informada |
+| Clau barrada (vermell) | **Discrepància de clau pública** — ha arribat una clau diferent per a aquest node després que se n'hagués desat una. Investigueu abans de confiar-hi | Qualsevol versió de firmware |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Tots els nodes amb firmware 2.8 o posterior signen les seves emissions, així que en aquest firmware l'estat signat és la base i els cadenats no es mostren.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Els missatges directes fan servir xifratge amb clau pública, així que el vostre node necessita la clau pública de l'altre node abans de poder-ne enviar un. Rebutja l'enviament en lloc de tornar al xifratge de canal. Un node amb llicència (Ràdio amateur) no necessita clau: mai no xifra, així que els seus missatges directes surten sense xifrar, i només un node amb llicència els accepta. Les claus arriben dins de la informació del node, per això un cadenat obert normalment es resol sol quan aquell node s'escolta bé.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Una discrepància mai no substitueix la clau que ja teniu. L'aplicació guarda la primera clau registrada i rebutja la nova, com ho fa el firmware, de manera que una informació de node errònia o hostil no pot trencar en silenci el xifratge dels missatges d'un contacte. La pàgina de detalls del node mostra les dues claus, **Clau pública desada** i **Nova clau pública**; manteniu premuda qualsevol de les dues per copiar-la.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Al firmware 2.8 el número del node es deriva de la clau pública, però és fàcil generar una clau que produeixi un número escollit, així que un número coincideixi no demostra res. Quan les dues claus produeixen el número del node, l'avís ho indica.
 
-## Display names
+Compareu les dues claus amb el propietari abans de confiar en cap de les dues. Només quan el propietari confirmi la clau nova, per exemple després de restablir un node amb un firmware anterior a 2.8, manteniu premut el node mentre esteu connectats al vostre dispositiu, escolliu **Elimina** i deixeu que els dos nodes tornin a intercanviar claus. Eliminar-lo abans fa que el vostre node confiï en la clau que escolti primer, que pot no ser la del propietari.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Accions ràpides
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Des de la llista de nodes, podeu:
+- **Tocar** un node per veure la seva pàgina de detalls
+- **Mantenir premut** per a accions ràpides:
+  - **Missatge**, per obrir un missatge directe
+  - **Defineix el nom visible**, per donar al node un [nom local](#display-names)
+  - **Afegeix als preferits** o **Treu dels preferits**
+  - **Silencia les notificacions** o **Desactiva el silenci**, que només es mostren quan el vostre propi node ha informat del firmware 2.7.18 o posterior
+  - **Traça la ruta**, que diu **Traça la ruta d'aquí a** *N* **s** i queda desactivada durant 10 segons després de qualsevol sol·licitud de traça
+  - **Obre la brúixola**, per a un node amb posició
+  - **Obre la vista de malla**, per a un node amb posició en un telèfon que admet la [vista de malla AR](map-and-waypoints#ar-mesh-view)
+  - **Ignora** o **Treu dels ignorats**
+  - **Elimina**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Mentre un node està ignorat, les accions de preferit, missatge, traça de ruta i eliminació estan desactivades.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Si manteniu premut **el vostre propi node**, obteniu un menú propi, només amb aquestes accions, cadascuna visible només mentre el node està connectat:
 
-## Filtering & sorting
+- **Actualitza l'estat** obre la pantalla de configuració d'usuari amb el cursor ja al camp Missatge d'estat. Requereix firmware 2.7.20 o posterior amb el mòdul de missatge d'estat inclòs. Vegeu [Configuració — Dispositiu i usuari](settings-radio-user) per al camp mateix.
+- **Edita el nom** obre [Configuració - Dispositiu i usuari](settings-radio-user), on canvieu el nom que el vostre node emet a tothom.
+- **Comparteix el contacte** obre el [diàleg de contacte](#sharing-a-contact), amb firmware 2.6.8 o posterior.
 
-### Text search
+## Compartir un contacte
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+A la pantalla de detalls d'un node, toqueu **Comparteix el contacte** per generar un enllaç i un codi QR d'aquest node. Des del mateix diàleg, **Comparteix l'enllaç** obre el full de compartició d'Android amb el codi QR adjunt com a imatge, perquè la persona a qui l'envieu el pugui escanejar des d'una altra pantalla (a l'ordinador, **Desa el codi QR** en desa el codi com a PNG), **Escriu a l'etiqueta NFC** el desa en una etiqueta NFC que es pugui escriure, i **Copia** el posa al porta-retalls. Mentre aquest diàleg és obert i davant vostre, el telèfon també ofereix el mateix enllaç a qualsevol lector NFC, de manera que algú pot agafar el contacte acostant el seu telèfon al vostre, sense cap etiqueta.
 
-### Filter toggles
+Compartir així el vostre propi contacte el marca com a verificat en persona, de manera que qui l'importi veu la icona **Contacte verificat** i no la de signat. Retransmetre el contacte d'una altra persona només passa el que la vostra aplicació ja tenia registrat sobre ella.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Imprimir una etiqueta amb el nom
 
-| Filtre                      | Descripció                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+En un telèfon Android amb Bluetooth, **Imprimeix l'etiqueta** en el mateix diàleg imprimeix el contacte com a etiqueta amb el nom en una impressora d'etiquetes Niimbot D110 amb etiquetes troquelades de 12 mm, o en una Niimbot B1 amb etiquetes troquelades de 50 mm d'ample. L'etiqueta porta el codi QR del contacte, el seu nom curt i llarg, i el seu ID de node. En una D110, un nom curt que sigui un únic emoji es col·loca a la dreta com un pin, i el nom llarg passa a ser la línia gran.
 
-### Nodes not heard on your current Settings
+La fulla d'impressió mostra l'etiqueta tal com s'imprimirà. Trieu **Longitud de l'etiqueta** per adaptar-la al rotlle: 30 mm o 40 mm en una D110, on una etiqueta de 40 mm afegeix una franja de capçalera, i 30 mm, 50 mm rodona o 80 mm en una B1. Una B1 imprimeix una targeta amb una franja de capçalera a dalt, els noms i l'ID del node a l'esquerra i el codi QR a la dreta; la targeta de 80 mm és la mateixa, més gran. Una etiqueta rodona té la franja a dalt, el nom curt sobre el codi QR, i el nom llarg i l'ID del node a sota. La fulla disposa l'etiqueta per a la D110 fins que es connecta una B1, i a partir d'aquí per a la impressora usada per últim cop. Engegueu la impressora, tanqueu l'aplicació Niimbot si és oberta, i toqueu la impressora quan aparegui a **Impressora**, i després toqueu **Imprimeix**. L'aplicació recorda la longitud i la impressora, i es torna a connectar a aquella impressora la pròxima vegada que estigui encesa i la fulla oberta. La impressora té la seva pròpia connexió Bluetooth, així que el vostre node es manté connectat.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Un nom llarg que faria el codi QR massa dens per escanejar-se s'escurça només dins del codi, no a l'etiqueta. Un nom massa llarg per cabre a l'etiqueta es talla amb punts suspensius (…). Quan la impressora s'atura, la fulla indica el motiu, com una tapa oberta o que no hi ha etiquetes.
 
-The banner offers two actions:
+Per afegir el contacte d'una altra persona, useu el botó d'importació de la llista de nodes i trieu **Escaneja el codi QR del contacte compartit**, **Escaneja el contacte compartit per NFC**, o **Introdueix l'URL del contacte compartit**. L'aplicació us demana que confirmeu amb **Importar el contacte compartit?**, i us avisa quan el contacte ja el teniu.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Noms visibles
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Podeu donar a qualsevol node un nom visible local que substitueix el seu nom llarg a la llista de nodes, als detalls del node, als missatges, a les notificacions, als mapes i al widget del rastrejador de nodes. Definiu-lo des del menú de mantenir premut del node (**Defineix el nom visible**) o des de la targeta **Nom visible** als detalls del node. Desar un nom buit l'esborra. Els noms tenen un límit de 36 bytes en UTF-8, el mateix límit que l'aplicació d'Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+L'avatar sempre mostra el nom curt que emet el node. Mentre hi ha un nom visible definit, els detalls del node mostren el nom llarg que emet el node en una fila **Nom llarg** sota el nom, perquè el nom real continuï sent visible.
 
-### Sort options
+Els noms visibles només es desen en aquest dispositiu. Mai no s'envien per la xarxa ni es passen a una altra aplicació, de manera que els codis QR, la compartició de contactes, l'obertura d'una posició en una aplicació de mapes, i les exportacions de missatges, de la base de dades de nodes i GPX fan servir el nom real del node. Les còpies de seguretat de l'aplicació sí que inclouen els noms visibles, igual que les notes. Eliminar un node també elimina el seu nom visible.
 
-| Sort                                          | Descripció                                                         |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+El vostre propi node també pot tenir un nom visible, des de la seva targeta **Nom visible**. L'element **Edita el nom** del menú de mantenir premut del vostre propi node fa una altra cosa: canvia el nom que el vostre node emet a tothom.
 
-## Nodes per hop
+## Filtrar i ordenar
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Cerca de text
 
-## Node detail
+Escriviu al camp **Filtre** per filtrar els nodes pel nom llarg, el nom curt, l'ID del node (en hexadecimal o decimal) o el missatge d'estat. La llista s'actualitza mentre escriviu, i la línia sobre el camp compta els nodes en línia, els mostrats i el total.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Interruptors de filtre
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+El botó d'ordenació al final del camp de cerca obre un menú amb les opcions d'ordenació sota **Ordena per** i aquests interruptors sota **Filtra per**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filtre | Descripció |
+|--------|-------------|
+| **Amaga els nodes fora de línia** | Mostra només els nodes escoltats en les últimes 2 hores |
+| **Mostra només els nodes directes** | Mostra només els nodes que el vostre node ha escoltat directament per LoRa, sense repetidor pel mig. Els nodes escoltats per MQTT queden fora |
+| **Inclou els desconeguts** | Mostra els nodes que encara no han enviat informació d'usuari. **Activat per defecte**, perquè un node escoltat abans que arribi la seva informació continuï visible; aquests porten una insígnia que els marca com a incomplets, i no es poden enviar missatges directes fins que la seva informació d'usuari porti una clau pública, tret que el vostre propi node tingui llicència; i llavors només un node amb llicència accepta el missatge |
+| **Exclou la infraestructura** | Amaga els nodes amb rol d'infraestructura (Repetidor, Repetidor tardà, Client base i els nodes Repetidor antics) i qualsevol node al qual no es pugui enviar un missatge, sigui quin sigui el seu rol |
+| **Exclou MQTT** | Amaga els nodes escoltats només a través del pont d'internet MQTT |
+| **Amaga els nodes no escoltats** | Amaga els nodes que el vostre propi node no ha escoltat des que van canviar els seus paràmetres LoRa. Desactivat per defecte, i no fa res tret que el vostre node tingui el firmware 2.8.1 o posterior |
+| **Només signats** | Mostra només els nodes les emissions signades dels quals el vostre node ha escoltat i verificat de veritat. És més estricte que la icona: un node 2.8 es mostra com a signat per la versió del seu firmware abans que arribi cap emissió signada, i un contacte verificat en persona en un firmware anterior no està signat de cap manera |
+| **Només xifrats** | Mostra els nodes que tenen una clau pública coincident registrada, la clau que necessita un missatge directe xifrat. Un node amb discrepància de clau queda exclòs |
+| **Mostra només els nodes ignorats** | Substitueix la llista pels nodes que heu ignorat. Mentre això està activat, la resta de nodes s'amaguen, i apareix una pancarta a dalt de la llista per tornar-hi |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Nodes no escoltats amb la configuració actual
 
-Inline status indicators show key metrics at a glance:
+Quan canvien els paràmetres LoRa del vostre node — un preajust, regió o franja de freqüència diferents — els nodes escoltats amb la configuració antiga continuen a la llista però ja no es poden contactar. A partir del firmware 2.8.1, l'aplicació els marca amb una hora d'última escolta taronja i una icona de senyal barrada, i mostra una pancarta a dalt de la llista: **N nodes no escoltats amb la vostra configuració LoRa actual**. El recompte no inclou els vostres preferits, el vostre propi node ni els nodes escoltats només per MQTT.
 
-| Indicator      | Screenshot                                                    |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level  | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Última notícia | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Distància      | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+La pancarta ofereix dues accions:
 
-### Hardware support status
+- **Manté** descarta la pancarta i deixa cada node al seu lloc. L'aplicació recorda l'opció per a cadascun d'aquests nodes, així que la pancarta només torna per als nodes que no heu mantingut. Un node mantingut que el vostre node torna a escoltar s'oblida i es torna a comptar després d'un canvi posterior de configuració.
+- **Elimina** us demana confirmació i després esborra tots els nodes que compta la pancarta.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Elimina** és un esborrat massiu i no hi ha desfer, així que useu **Manté** si espereu tornar a la configuració antiga. Els nodes eliminats tornen a aparèixer si el vostre node els torna a escoltar.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+L'interruptor **Amaga els nodes no escoltats** fa el mateix amagatall sense esborrar res.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Opcions d'ordenació
 
-### 3D device model
+| Ordenació | Descripció |
+|------|-------------|
+| **Escoltat per últim cop** | Primer els nodes escoltats més recentment |
+| **A-Z** | Ordenats pel nom llarg del node |
+| **Distància** | Primer els nodes més propers (requereix compartir la posició) |
+| **Salts de distància** | Primer els que tenen menys salts de retransmissió |
+| **Canal** | Agrupats per índex de canal |
+| **Per MQTT** | Agrupats per MQTT o escoltats pel node |
+| **Per preferit** (per defecte) | Primer els nodes preferits, després la resta |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Nodes per salt
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Toqueu la icona de l'histograma de salts a la barra de l'aplicació de la llista de nodes per obrir **Nodes per salt**, un gràfic de barres de quants nodes hi ha a cada distància de salts (0 = directe, 1 = a un repetidor de distància, i així successivament). Filtreu el gràfic per una finestra d'última escolta — **Tot**, **1 hora**, **8 hores** o **24 h** — per comparar l'última hora amb un període més llarg i calibrar quant de ocupada i quant de dispersa és la vostra xarxa local.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Detall del node
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+En tocar un node s'obre la vista de detalls amb informació completa. Vegeu [Mètriques del node](node-metrics) per als detalls complets de mètriques i telemetria.
 
-### Device links ("I want one")
+La qualitat del senyal es valora segons el vostre preajust de modem. El mateix SNR pot ser bo en un preajust de llarg abast i dolent en un de més ràpid. Els colors del SNR de la traça de ruta i de la informació de veïns també fan servir aquest preajust. El text del RSSI té els seus propis colors d'intensitat; només afecta la valoració de qualitat quan també hi ha una lectura del nivell de soroll.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+La targeta de Detalls porta el nom curt del node, el rol, el missatge d'estat, els IDs, l'hora de l'última escolta, els salts de distància, el temps en funcionament, el SNR i el RSSI, el transport pel qual es va escoltar per última vegada, el seu estat de **Seguretat**, i la seva clau pública:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Secció de detalls del node](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Els indicadors d'estat en línia mostren les mètriques principals d'un cop d'ull:
 
-### Remote shell
+| Indicador | Captura de pantalla |
+|-----------|------------|
+| Qualitat del senyal | ![Senyal](../../assets/screenshots/nodes_signal_info.png) |
+| Nivell de bateria | ![Bateria](../../assets/screenshots/nodes_battery_info.png) |
+| Nombre de salts | ![Salts](../../assets/screenshots/nodes_hops_info.png) |
+| Última escolta | ![Última escolta](../../assets/screenshots/nodes_last_heard.png) |
+| Distància | ![Distància](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Estat de suport del maquinari
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Quan es reconeix el maquinari d'un node, la vista de detalls indica el dispositiu i marca el seu estat de suport, pres del registre de dispositius del projecte original i no de l'aplicació:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Marca | Significat |
+| --- | --- |
+| Roseta (verd) | **Compatible** — maquinari que el projecte original admet activament |
+| Clau anglesa (blau cel) | **Maquinari de fabricant independent** — construït i provat per un fabricant independent, es mostra com a categoria pròpia tant si el projecte l'ha promocionat com si no |
+| Sense verificar (vermell) | **Compatible per la comunitat** — maquinari que el projecte no admet activament, incloses les plaques antigues |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+L'etiqueta sempre acompanya la marca, així que l'estat mai no es transmet només amb el color.
 
-## When no nodes appear
+### Model 3D del dispositiu
 
-The list stays empty until your node hears another node.
+Quan el flasher web de Meshtastic té un model 3D del maquinari del node, la imatge del dispositiu a la pantalla de detalls porta una insígnia 3D. Toqueu-la per obrir el model a pantalla completa, on un arrossegament el gira. A les compilacions de Google Play, **Mira-ho al teu espai** col·loca el model sobre una superfície real a mida real mitjançant ARCore, i a Android 10 i posteriors el botó de l'obturador desa la vista a Imatges/MT_SW. Les compilacions FOSS i d'escriptori mostren el model sense la vista AR.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+El botó del plàtan (**Plàtan per a la mida**) col·loca un plàtan a mida real al costat del dispositiu, al visor de models i a la vista AR. El plàtan fa 185 mm (7,3 in) d'alçada, així que mostra com de gran és el dispositiu. Està desactivat cada vegada que obriu el model.
 
-## Related Topics
+### Enllaços del dispositiu («En vull un»)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Quan es reconeix el maquinari d'un node, la vista de detalls mostra una secció plegable **«En vull un»** amb enllaços a llocs on comprar o saber més sobre aquell dispositiu: la pàgina de producte del fabricant, les variants del producte, i les fitxes dels mercats regionals (com AliExpress, Amazon i els distribuïdors admesos), filtrades pel vostre país. Cada enllaç s'obre pel servei de redirecció `msh.to`. Els dispositius sense enllaços coincidents no mostren la secció.
+
+També hi ha un directori complet i navegable de tots els enllaços a **Configuració → Enllaços del dispositiu**. L'element s'amaga mentre teniu la configuració oberta per a un node remot.
+
+Alguns d'aquests són enllaços d'afiliació. Les dues ubicacions ho diuen a sobre dels enllaços: els enllaços de productes poden ser d'afiliació, i les compres poden donar a Meshtastic una comissió.
+
+### Intèrpret d'ordres remot
+
+**Obre el terminal**, a la targeta **Administració** del node, obre un intèrpret d'ordres en un node Linux que executa `meshtasticd` 2.8.2 o posterior, transmès per la xarxa. El node l'accepta només des d'un node la clau pública del qual és a la llista **Seguretat → Clau d'administrador** del node, la mateixa llista que fa servir l'administració remota. L'intèrpret està desactivat tret que l'operador del node l'activi, amb `DMShell: true` a `Security` al seu `config.yaml`. L'aplicació inicia primer aquesta sessió d'administrador si no n'hi ha cap, i el títol de la targeta indica si és activa. La fila pot aparèixer a qualsevol node `meshtasticd` abans que l'aplicació conegui la seva versió de firmware; un node més antic rebutja l'intèrpret quan s'obre. El terminal ocupa tota la finestra. Si el node no respon mai, la pantalla ho indica després d'un minut; un node amb l'intèrpret desactivat no respon res.
+
+La xarxa transporta unes quantes centenes de bytes per segon, i el terminal està pensat per això:
+
+- Quan el node ha repetit el primer caràcter d'una línia, el que escriviu apareix **subratllat** al cursor fins que el node el torna a repetir. En un indicador que no repeteix, com una contrasenya, no es mostra res del que escriviu; en mode de línia, la caixa d'ordres amaga el text i el manté fora de l'historial.
+- El subtítol mostra el temps d'anada i tornada mesurat. Quan el node deixa de respondre, una línia a dalt del terminal diu quant de temps fa que es va escoltar per última vegada.
+- Les dues files de tecles addicionals donen **ESC**, **TAB**, fletxes, **INICI**, **FI**, **AVPÀG** i **REPÀG**. **CTRL** i **ALT** són tecles fixes: toqueu una vegada per aplicar-les a la tecla següent, dues per bloquejar-les, una tercera per alliberar-les. **CTRL** i després **c** interrompen una ordre en execució. El Ctrl i l'Alt d'un teclat físic funcionen com de costum.
+- El **mode de línia**, al menú **⋮**, us dona una caixa d'ordres: cada ordre s'envia en una sola transmissió, **↑** i **↓** recuperen ordres anteriors sense consultar el node, i les targetes ofereixen ordres habituals per a un amfitrió `meshtasticd`. És la manera més econòmica d'usar l'intèrpret en una xarxa ocupada.
+- El menú **⋮** també enganxa des del porta-retalls i canvia la mida del text.
+
+El color, les línies de progrés i `clear` es mostren com en un terminal d'escriptori. Els programes a pantalla completa com `vi` o `top` redibuixen tota la pantalla amb cada tecla, cosa que la xarxa no pot transportar, així que el terminal mostra un avís.
+
+## Quan no apareix cap node
+
+La llista queda buida fins que el vostre node escolti un altre node.
+
+- **Cap dispositiu connectat** — l'aplicació no està connectada a cap node. Vegeu [Connexions](connections).
+- **Cercant nodes** — el node està connectat i escoltant, però encara no n'ha arribat cap. Comproveu que la seva regió i el preajust de modem coincideixin amb la xarxa que us envolta, i deixeu activat **Inclou els desconeguts** perquè un node que encara no ha enviat el seu nom també aparegui. Vegeu [Configuració — Dispositiu i usuari](settings-radio-user).
+- Falta un node que esperàveu — comproveu els interruptors de filtre. **Mostra només els nodes directes**, **Exclou MQTT** i **Exclou la infraestructura** amaguen cadascun una categoria sencera de nodes.
+
+## Temes relacionats
+
+- [Mètriques del node](node-metrics) — taulers de telemetria detallats per a cada node
+- [Missatges i canals](messages-and-channels) — envieu un missatge directe a un node
+- [Mapa i punts de ruta](map-and-waypoints) — veieu les posicions dels nodes geogràficament
+- [Descobriment de la xarxa local](discovery) — traça de ruta i informació de veïns per explorar la topologia
+- [Mesurador de senyal](signal-meter) — entendre què signifiquen les barres del senyal

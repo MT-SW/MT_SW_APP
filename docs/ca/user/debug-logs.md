@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Registres de depuració
+parent: Guia d'usuari
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Registres de depuració
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Quan alguna cosa no funciona bé, els registres de depuració de l'aplicació són el més útil que podeu adjuntar a un informe d'error. MT_SW els pot capturar **per a vosaltres, des de dins de l'aplicació**: no cal `adb` ni cap eina d'ordinador per recollir-los.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Obriu el **Tauler de depuració** des de **Configuració → Avançat → Tauler de depuració**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Si esteu obrint una incidència, exporteu els registres (vegeu [Exportació](#exporting)) i adjunteu el fitxer `.txt` a l'informe: els errors de MT_SW els informeu des de **Configuració → Informa d'un error o una idea** (el nostre Discord, grups i la malla); només quan l'error també passa a l'aplicació original el podeu informar al [seguidor d'incidències de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una captura de registres que cobreix el moment del problema fa que «no funciona» es converteixi en quelcom que un desenvolupador pugui seguir de debò.
 
-## The two tabs
+## Les dues pestanyes
 
-The Debug Panel has three tabs:
+El Tauler de depuració té quatre pestanyes (**Registres del dispositiu** és una addició de MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paquets** — el trànsit de la malla descodificat que el vostre node ha enviat i rebut (missatges a nivell de protocol). Útil per diagnosticar el comportament de la malla i l'encaminament.
+- **Registres de l'aplicació** — el registre de diagnòstic propi de l'aplicació (*logcat* d'Android), inclosos avisos, errors i traces de pila de la mateixa aplicació. Normalment és el que necessita un informe d'error.
+- **Registres del dispositiu** — registres en directe enviats pel mateix dispositiu de ràdio (els mateixos que pel seu port sèrie), amb cerca, colors per nivell i exportació. Activeu primer «Registres de depuració» a la configuració de seguretat del dispositiu. Per Bluetooth funciona amb qualsevol firmware; per Wi-Fi i USB només amb el firmware de MT_SW.
+- **Mirall** — una vista en directe de la pantalla del node connectat amb controls remots; vegeu [Mirall](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Les pestanyes **Paquets** i **Registres de l'aplicació** tenen cadascuna el seu botó **exporta** i generen el seu propi fitxer, així que podeu agafar el que us interessi, o tots dos.
 
-## Viewing packets
+## Veure paquets
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+La pestanya **Paquets** llista cada paquet registrat; toqueu-ne un per desplegar-lo, incloent-hi la seva càrrega descodificada quan n'hi ha.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Cerca** — escriviu a **Cerca als registres…** per ressaltar les coincidències, i passeu-hi amb les fletxes.
+- **Filtres** — afegiu-hi els vostres propis filtres de text, o trieu dels **Filtres predefinits**: el vostre identificador de node, l'adreça de difusió `!ffffffff`, `decoded`, la data d'avui i cada nom de port. L'interruptor de coincidència alterna entre coincidir amb qualsevol filtre o amb tots.
+- **Ajustos** — la icona de roda dentada mostra **Desa els registres de la malla**, que activa o desactiva l'escriptura de paquets al registre, i **Període de conservació del registre de la malla**, d'una hora a un any, o **No esborris mai els registres**.
+- **Esborra els registres** — la icona d'esborrar elimina tots els paquets desats, després de confirmar-ho.
 
-## Viewing app logs
+## Veure registres de l'aplicació
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+La pestanya **Registres de l'aplicació** mostra les línies de registre més recents **només d'aquesta aplicació** — mai d'altres aplicacions del telèfon.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Cerca** — escriviu al quadre de cerca per filtrar les línies coincidents.
+- **Filtre per nivell** — les pastilles **V / D / I / W / E** activen o desactiven les línies Verbose, Debug, Info, Warn i Error. Toqueu un nivell per amagar-lo; torneu a tocar per recuperar-lo. Les línies Fatal sempre es mostren.
+- **Actualitza** — la icona d'actualitzar torna a llegir els registres més recents.
 
-Error and warning lines are tinted so problems stand out.
+Les línies d'error i d'avís es tenyeixen perquè els problemes destaquin.
 
-## Mirror
+## Mirall
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+La pestanya **Mirall** mostra la pantalla del node connectat. Diu **No connectat a cap dispositiu.** sense connexió, i **El mirall de pantalla necessita un firmware més nou** quan el node no informa d'una pantalla; en aquest cas la creu direccional igualment envia tecles.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Mirall apagat / Mirallant** — l'interruptor emet la pantalla de manera contínua, i **Actualitza** obté un sol fotograma. En una pantalla de tinta electrònica és millor **Actualitza**, perquè la pantalla s'actualitza a poc a poc.
+- **Creu direccional** — les tecles de fletxa, **OK** i **Enrere** premen els botons del node.
+- **Teclat** — la pastilla **Teclat** captura les tecles: les fletxes navegen, Enter és OK, Esc és enrere, i el text escrit arriba al node. En un node sense panell tàctil, tocar la pantalla reflectida també l'activa o desactiva. En un node amb tàctil, un toc o mantenir premut sobre la imatge envia un toc, i un lliscament envia una direcció.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+El mirall s'atura quan sortiu de la pestanya, i els controls estan apagats en un node gestionat.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+El mirall necessita un firmware més nou que 2.8.2 en un node que fa servir BaseUI. Els nodes InkHUD no es poden reflectir, i els nodes de la interfície de Meshtastic (MUI) només amb un firmware compilat amb el mirall de MUI, que cap publicació activa, i només en plaques que també poden executar BaseUI. Un node MUI emet a una sola connexió alhora, així que una segona aplicació no rep imatge fins que s'atura la primera.
 
-## Exporting
+## Exportació
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Toqueu la icona de **descàrrega** per desar els registres actuals en un fitxer. L'aplicació mostra primer un avís sobre el que conté el fitxer — confirmeu-lo, i després trieu on va el fitxer amb el selector de fitxers del sistema. El fitxer porta com a nom una marca de temps (per exemple `meshtastic_logcat_20260701_143312.txt`), perquè les exportacions repetides mai no se sobreescriguin entre elles. El mateix avís protegeix l'exportació de la pestanya **Paquets**. Després de l'avís, l'aplicació demana el format: text o JSON (les mateixes dades, sense claus ni contrasenyes, en forma estructurada), per als registres de paquets, els registres del dispositiu i el logcat.
 
-Attach that file to your GitHub issue.
+Adjunteu aquest fitxer a l'informe (vegeu més amunt on enviar-lo).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Privacitat:** Les exportacions **censuren** automàticament les claus privades, les claus d'administració, les contrasenyes de sessió i les PSK dels canals, i suprimeixen els bytes bruts dels paquets. Tot el demés es queda — el fitxer pot contenir el text dels vostres missatges, ubicacions precises i dades dels nodes. Llegiu-lo abans de compartir-lo públicament, i compartiu-lo en privat si us queda cap dubte.
 
-## Desktop
+## Ordinador
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+L'aplicació d'escriptori no té logcat del sistema, així que la pestanya **Registres de l'aplicació** mostra en el seu lloc la sortida de registre capturada de la mateixa aplicació. La cerca, el filtratge i l'exportació funcionen de la mateixa manera. Les versions publicades capturen les línies Info, Warn i Error; les línies Verbose i Debug només apareixen en les versions de desenvolupament.
 
-## Related Topics
+## Temes relacionats
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Ajuda i documentació de l'aplicació](help-and-docs) — llegir aquesta documentació sense connexió dins de l'aplicació
+- [Connexions](connections) — si el problema és connectar-se al node en primer lloc

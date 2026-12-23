@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Ajuda i documentació de l'aplicació
+parent: Guia d'usuari
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Ajuda i documentació de l'aplicació
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Aquesta mateixa documentació d'usuari ve **dins de l'aplicació**, així que la podeu llegir sense connexió sense sortir de MT_SW. Obriu-la des de **Configuració → Ajuda i documentació**.
 
-## Browsing
+## Navegació
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+El navegador de documentació llista totes les pàgines de la guia d'usuari. Toqueu una pàgina per llegir-la; les imatges i els enllaços creuats funcionen com aquí.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Índex del navegador de documentació de l'aplicació](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Cerca
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Toqueu el camp de cerca de la part superior del navegador de documentació per obrir una vista de cerca a pantalla completa. Escriviu per filtrar les pàgines per títol i paraules clau — els resultats s'actualitzen mentre escriviu, sota el mateix camp. La fletxa enrere, o l'acció de cerca del teclat, tanquen la vista. El camp s'amaga mentre baixeu per la llista de pàgines i torna quan pugeu.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Cerca a la documentació de l'aplicació](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Una pàgina oberta al navegador:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Una pàgina de documentació mostrada a l'aplicació](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Pàgines en el vostre idioma
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Amb l'aplicació configurada en un idioma diferent de l'anglès, una pàgina que té una traducció de la comunitat s'obre en aquest idioma, amb l'etiqueta **Traduït per la comunitat** sota el títol. A la versió Android de Google, una pàgina sense traducció de la comunitat s'obre en anglès i després el telèfon la tradueix automàticament, amb l'etiqueta **Traduït automàticament**. Les versions FOSS i d'escriptori mostren aquestes pàgines en anglès.
 
-## Chirpy — the AI Assistant
+## Chirpy — l'assistent d'IA
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** respon preguntes en llenguatge natural sobre MT_SW fent servir aquesta documentació integrada com a font. Toqueu el botó de Chirpy al navegador de documentació, escriviu una pregunta, i respon amb una resposta i enllaços a les pàgines pertinents.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Assistent d'IA Chirpy que respon una pregunta amb enllaços a pàgines](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy només és per a Android, versió de Google. A les versions FOSS i d'escriptori el botó de l'assistent no apareix en absolut — el mateix passa en un telèfon el maquinari del qual no pot executar el model del dispositiu. Navegar i la cerca del propi navegador de documentació funcionen normalment a totes les plataformes.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Privadesa:** En els telèfons compatibles amb la versió de Google, Chirpy funciona **al mateix dispositiu** amb Gemini Nano — les vostres preguntes no surten mai del telèfon. Un model petit es descarrega en el primer ús.
 
-## Related Topics
+## Temes relacionats
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Traduir l'aplicació](translate) — com aquestes pàgines es localitzen a altres idiomes
+- [Funcions de l'aplicació](app-functions) — la integració separada amb la IA del sistema (diferent de Chirpy)

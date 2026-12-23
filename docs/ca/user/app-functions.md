@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: Funcions de l'aplicació
+parent: Guia d'usuari
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Funcions de l'aplicació
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Les funcions de l'aplicació exposen les capacitats de MT_SW al sistema Android i als assistents d'IA del dispositiu (com Gemini) mitjançant l'API de funcions d'aplicació d'Android. Amb elles activades, un assistent pot descobrir i activar fluxos de la malla per vosaltres — per exemple enviar un missatge o comprovar l'estat de la malla — sense que obriu l'aplicació. Les funcions de l'aplicació estan disponibles **només a les versions d'Android de Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Nota:** Això és independent de l'assistent **Chirpy** de dins de l'aplicació. Les funcions de l'aplicació permeten que l'assistent d'IA *del sistema* actuï sobre la vostra malla; Chirpy és un assistent conversacional a la mateixa aplicació MT_SW.
 
-## Enabling App Functions
+## Activar les funcions de l'aplicació
 
-Control App Functions from **Settings → System AI**. The screen has:
+Controleu les funcions de l'aplicació des de **Configuració → IA del sistema**. La pantalla té:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Un **interruptor general** amb l'etiqueta **«Permet l'accés de la IA»**, amb el subtítol *«Deixa que els assistents d'IA del sistema (p. ex. Gemini) descobreixin i usin les funcions de la malla»*. Quan és apagat, cap funció no s'exposa al sistema.
+- Un **interruptor individual per a cada funció**, perquè en pugueu exposar només les capacitats que vulgueu.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Important:** Les funcions de l'aplicació vénen activades. A la versió de Google, l'interruptor general i cada funció individual, **Envia un missatge** inclòs, comencen activats — així que un assistent pot llegir les dades de la vostra malla i enviar missatges a la vostra malla fins que apagueu **Permet l'accés de la IA**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Les funcions s'agrupen en una secció **Funcions d'escriptura** (les que canvien alguna cosa o envien dades a la vostra malla) i una secció **Funcions de lectura** (les que només retornen informació).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Pantalla de funcions de l'aplicació amb l'interruptor general i els de cada funció](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+La captura té **Envia un missatge** i **Obté els missatges recents** apagats per il·lustrar el control individual de cada funció; una instal·lació nova mostra tots els interruptors activats.
 
-### Write Functions
+### Funcions d'escriptura
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funció | Què fa |
+|----------|--------------|
+| **Envia un missatge** | Envia un missatge de text a un contacte (missatge directe) o a un canal. Rebutja un text de més de 228 bytes, i envia com a molt cinc missatges per minut, així que mantingueu curts els missatges que redacti l'assistent. |
 
-### Read Functions
+### Funcions de lectura
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funció | Què retorna |
+|----------|-----------------|
+| **Obté l'estat de la malla** | Si esteu connectats a un node, i quants nodes són en línia. |
+| **Obté la llista de nodes** | La llista de nodes de la vostra malla. |
+| **Obté la informació dels canals** | Informació sobre els vostres canals. |
+| **Obté l'estat del dispositiu** | L'estat del vostre node connectat. |
+| **Obté els detalls del node** | Informació detallada d'un node concret. |
+| **Obté les mètriques de la malla** | Telemetria i mètriques de la vostra malla. |
+| **Obté els missatges recents** | Missatges recents de les vostres converses. |
+| **Obté el resum de no llegits** | Un resum dels missatges no llegits. |
 
-## Privacy
+## Privadesa
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Privadesa:** La funció **Envia un missatge** permet que un assistent envii missatges a la vostra malla en nom vostre, i les funcions de lectura li exposen dades de nodes, missatges i mètriques. Com que totes comencen activades, l'elecció que feu aquí és què apagar i no què encendre. Cada funció té el seu propi interruptor, i **Permet l'accés de la IA** els apaga tots de cop.
 
-## Related Topics
+## Temes relacionats
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Missatges i canals](messages-and-channels) — enviar missatges directament a l'aplicació
+- [Nodes](nodes) — la llista de nodes d'on tiren les funcions de lectura
+- [Mètriques dels nodes](node-metrics) — la telemetria darrere de Obté les mètriques de la malla

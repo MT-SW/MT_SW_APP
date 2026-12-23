@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Missatges i canals
+parent: Guia d'usuari
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,271 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Missatges i canals
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW admet dos modes de comunicació: **difusions de canal** i **missatges directes**.
 
-## Channels
+## Canals
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Els canals són grups de comunicació compartits. Tots els nodes configurats amb la mateixa clau de canal poden llegir i enviar missatges en aquell canal.
 
-### Default Channel
+### Canal per defecte
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Cada node de la malla ve amb un canal **LongFast** per defecte. Està xifrat amb una clau per defecte molt coneguda, així que qualsevol persona del mateix preajust el pot llegir.
 
-### Channel Security
+### Seguretat del canal
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Cada canal porta una icona de cadenat que indica com n'és de ben protegit. Toqueu la icona per veure la mateixa explicació dins de l'aplicació.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Icona | Què vol dir |
+|------|---------------|
+| Cadenat verd tancat | El canal està xifrat de manera segura, amb una clau AES de 128 bits o de 256 bits. |
+| Cadenat groc obert | El canal no està xifrat de manera segura — no fa servir cap clau, o fa servir una clau d'un byte molt coneguda — i no transporta la ubicació precisa. |
+| Cadenat vermell obert | No està xifrat de manera segura, i el canal transporta dades de ubicació precisa. |
+| Cadenat vermell obert amb una insígnia d'avís | No està xifrat de manera segura, transporta dades de ubicació precisa, i envia aquestes dades a internet per MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+La longitud de la clau per si sola no canvia la icona: una clau de 128 bits i una de 256 bits mostren el cadenat verd.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Seguretat:** Configureu sempre una PSK pròpia i única per a les comunicacions privades. El canal per defecte és deliberadament obert perquè els usuaris nous puguin descobrir la malla — però heu de crear un canal xifrat a part per a qualsevol cosa sensible.
 
-### Adding a Channel
+### Afegir un canal
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Connecteu-vos al vostre node. La fila **Canals** continua en gris fins que l'aplicació té connexió — vegeu [Connexions](connections).
+2. Aneu a **Configuració** i després toqueu **Canals** dins de **Configuració**.
+3. Toqueu el botó **+** per afegir un canal. L'editor s'obre sobre la nova entrada.
+4. Definiu el nom del canal i la **PSK**, i trieu si el canal fa servir l'enllaç de pujada i baixada de MQTT. En posar nom a un canal nou, se us genera una clau nova de 256 bits; la icona d'actualitzar al costat de **PSK** en genera una altra.
+5. Toqueu **Desa** per tancar l'editor. El canvi encara només és al vostre telèfon.
+6. Toqueu **Envia** a la part inferior de la llista de canals per escriure els canvis al node. **Cancel·la**, o sortir de la pantalla sense tocar **Envia**, els descarta.
+7. Opcional: compartiu els canals amb les persones que necessiten accés — vegeu [Compartir i importar canals](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Tocar un canal existent obre el mateix editor, on podeu canviar el nom, la PSK, l'enllaç de pujada i baixada de MQTT, i la precisió de posició. En un canal que no està xifrat de manera segura, **Ubicació precisa** queda desactivada i el control de precisió s'atura als 15 bits. Amb un firmware 2.7.13 o més nou, l'editor també té **Silencia al dispositiu**, per al vostre propi node i per l'administració remota. Silencia els avisos de timbre, LED i pantalla del canal al dispositiu, i les seves notificacions en totes les aplicacions connectades a ell, excepte una alerta crítica o un missatge que us menciona. Un missatge amb un caràcter de campana encara activa els avisos de campana del dispositiu, si estan activats. A la pestanya **Missatges**, un canal així mostra la icona de silenci, i el seu diàleg **Silencia les notificacions** diu que està silenciat al dispositiu. Un codi de canal compartit mai no porta un silenci, i una importació manté els silencis que l'aplicació va llegir per últim cop del vostre node. Cada canvi en aquesta pantalla — afegir, editar, esborrar, o arrossegar un canal a un nou ordre — espera **Envia** de la mateixa manera.
 
-### Sharing and importing channels
+### Compartir i importar canals
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+A la pantalla **Canals**, toqueu **Comparteix els canals** per mostrar un codi QR i un enllaç dels canals del vostre node. A Android, en compartir l'enllaç també s'adjunta el codi QR com a imatge. A l'ordinador, **Desa el codi QR** el desa com a PNG, igual que en un navegador que no pot compartir text. Trieu què fa el codi al node de l'altra persona abans de lliurar-lo:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Substitueix** sobreescriu tots els canals del seu node amb els vostres i aplica els vostres ajustos LoRa.
+- **Afegeix** manté els seus canals i ajustos LoRa i hi afegeix els vostres.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+En un telèfon Android amb Bluetooth, **Imprimeix l'etiqueta** en aquest diàleg imprimeix el codi com a etiqueta de canal en una impressora d'etiquetes Niimbot D110 o B1, igual que [un contacte s'imprimeix com a etiqueta amb nom](nodes#printing-a-name-tag). L'etiqueta diu el primer canal, la seva regió i preajust, i indica si en escanejar-la s'afegeixen canals o se'n substitueixen. Un conjunt de canals el codi QR del qual seria massa dens per escanejar-lo des de l'etiqueta no s'imprimeix; compartiu menys canals per imprimir-ne un.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Per incorporar els canals d'una altra persona, useu el botó d'importar de la mateixa pantalla: **Escaneja el codi QR de canals compartits**, **Introdueix l'URL de canals compartits** o, en un telèfon amb NFC, **Escaneja els canals compartits per NFC**. El diàleg **Importa els canals** llista els canals que arriben. Un codi fet amb **Substitueix** s'obre amb **Substitueix** seleccionat, un codi fet amb **Afegeix** només ofereix **Afegeix**, i el control **Substitueix** i **Afegeix** només tria el mode: no canvia res al vostre node fins que toqueu **Substitueix els canals** o **Afegeix els canals**. Un canal que reenvia missatges cap a MQTT o des de MQTT, o que comparteix la vostra ubicació, ho indica a la seva fila.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Substitueix** esborra els canals del vostre node, i després llista tots els ajustos LoRa que canviaran. Els canvis en l'enviament i la recepció, com apagar la transmissió, van primer en el seu propi grup.
+- **Afegeix** manté els canals i els ajustos LoRa del vostre node, us deixa seleccionar els canals que arriben que voleu, i mostra quantes places de canal estan en ús. Si la selecció no hi cap, una línia diu quants canals nous cal desmarcar. Només quan el vostre node és ple podeu desmarcar un canal que ja hi és per fer lloc, i una línia vermella diu aleshores quants dels vostres canals s'eliminaran. Un canal que arriba amb el mateix nom que un dels vostres però amb una clau diferent es marca a la seva fila.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+El títol i els botons **Cancel·la** i de confirmació es queden a la vista mentre la llista es desplaça. Si la importació falla, per exemple perquè el node s'ha desconnectat, un missatge ho diu amb un botó **Torna-ho a provar**. Fins que l'aplicació no ha llegit els canals del vostre node, el diàleg ho diu i cap dels botons de confirmació es pot tocar.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Un enllaç de canal compartit a MT_SW des d'una altra aplicació, per si sol, obre el mateix diàleg **Importa els canals**. Qualsevol altre text compartit s'obre com a missatge per enviar.
 
-### Archived Channels
+### Canals arxivats
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Una conversa pertany al canal on es va mantenir, no a la posició que aquell canal ocupava. Quan un canal surt del vostre node — escanegeu un QR d'un altre canal, substituïu la clau d'un canal, o canvieu el preajust del modem — la seva conversa s'**arxiva** en lloc d'esborrar-se o de fusionar-se amb el que ocupi el lloc.
 
-An archived conversation:
+Una conversa arxivada:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- es queda a la llista de **Canals** amb el nom que tenia el canal, per sota dels canals del vostre node, marcada amb una icona d'historial;
+- conserva tot el seu historial de missatges, cercable com sempre;
+- és només de lectura — no podeu enviar, respondre ni reaccionar, perquè el canal ja no és al node per enviar-hi, i no s'ofereix com a destinació per compartir;
+- torna automàticament si torneu a afegir aquell mateix canal exacte, i els missatges tornen a la posició activa.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Canviar el preajust del modem també arxiva el canal: el preajust forma part de la identitat d'un canal per defecte, així que **LongFast** i **MediumFast** són canals diferents encara que ni el nom ni la clau hagin canviat. Canviar només la regió no arxiva res.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Per eliminar definitivament una conversa arxivada, feu-li lliscar a l'esquerra a la llista de converses, o manteniu-la premuda i esborreu-la des de la barra d'accions.
 
-## Direct Messages
+## Missatges directes
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Els missatges directes (DM) van a un node concret. Quan els dos nodes tenen la clau pública de l'altre, el vostre node xifra el missatge amb la clau pública de l'altre node, així que ningú més de la malla no el pot llegir — ni tan sols els nodes que comparteixen el vostre canal. Un node amb llicència (radioaficionat) mai no xifra: els seus missatges directes surten sense xifrar, els pot llegir qualsevol a l'abast, i només un node amb llicència els accepta.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Tret que el vostre node tingui llicència, ha de tenir ja la clau pública de l'altre node abans de poder enviar un DM. Les claus viatgen dins de la informació del node, que els nodes difonen periòdicament, així que la clau sol arribar sola quan ja heu rebut notícies d'aquell node. Mentre no arriba, un node que té el seu propi parell de claus — el per defecte — rebutja l'enviament en lloc de tornar al xifratge del canal, i el missatge mostra **Falta la clau del destinatari**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Una conversa amb xifratge de clau pública porta una icona de xifratge a la barra superior. Un cadenat verd tancat vol dir que el missatge directe està protegit amb xifratge de clau pública; una clau vermella ratllada vol dir que la clau pública del node ha canviat i ja no coincideix amb la que el vostre node havia guardat. Toqueu la icona per veure'n els detalls. Aquesta icona descriu el xifratge de la conversa, així que manté els cadenats en totes les versions del firmware en lloc de mostrar les insígnies de signat o verificat de la llista de nodes. Una resposta que arriba xifrada amb una clau de canal en lloc de xifratge de clau pública es queda a la mateixa conversa i porta un cadenat groc obert al costat dels seus detalls de senyal; qualsevol persona amb aquella clau de canal la pot llegir. Manteniu premut el missatge per veure'n els detalls.
 
-### Sending a Direct Message
+### Enviar un missatge directe
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Obriu la pestanya **Missatges** i seleccioneu una conversa, o manteniu premut un node a la llista de nodes i trieu **Missatge**.
+2. Escriviu el vostre missatge i toqueu **Envia**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Amb un teclat físic, Enter envia el missatge i Maj+Enter comença una línia nova. La tecla Enter del teclat en pantalla sempre comença una línia nova.
 
-### Managing the Conversation List
+### Gestionar la llista de converses
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+La pestanya **Missatges** llista les vostres converses. Cada fila mostra d'un cop d'ull el que necessiteu, i hi podeu actuar directament:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Els esborranys no enviats es conserven.** Escriviu en una conversa i sortiu sense enviar, i el text hi continua quan tornareu. La fila el mostra com a `Esborrany: …` en lloc de l'últim missatge — un esborrany no enviat és el que la fila espera de *vós*.
+- **Insígnia de no llegits.** Un comptador és a la fila fins que obriu la conversa.
+- **Lliscar a la dreta per silenciar** (lliscar de nou per reactivar) i **lliscar a l'esquerra per esborrar**. Un lliscament silencia fins que el reactiveu. Esborrar us demana confirmació primer; silenciar mostra una barra amb **Desfés**. Aquests silencis són del propi telèfon; un canal silenciat al dispositiu continua silenciat fins que desactiveu **Silencia al dispositiu** a l'[editor de canals](#adding-a-channel).
+- **Manteniu premut per seleccionar** una o més converses, i després useu la barra d'accions per **Fixa**, **Marca com a no llegit**, silenciar o esborrar-les totes juntes. El silenci de la barra d'accions obre **Silencia les notificacions**, on trieu **8 hores**, **1 setmana**, o **Sempre**, o **Reactiva**. Quan totes les converses seleccionades ja estan fixades, **Fixa** es converteix en **Desfixa**. Les converses fixades porten una marca de fixat i pugen a dalt de **la seva pròpia secció**.
+- **La icona (i) a la part superior de la llista** obre una guia curta: què fan tocar, mantenir premut i lliscar, com silenciar, i què volen dir les etiquetes d'entrega.
+- **Les durades de silenci són les mateixes a tot arreu:** 1 hora, 24 hores, 2 dies, 1 setmana, 2 setmanes, 1 mes o sempre (xats privats, canals i un dispositiu en un canal). Els silencis antics de 8 hores continuen funcionant fins que caduquen. Els missatges silenciats es continuen desant; només s'apaguen les notificacions i el so.
+- **La llista es divideix en Canals i Missatges directes**, cadascun amb una capçalera plegable i ordenat per separat — així que un missatge directe fixat puja dins de la seva pròpia secció, no per sobre de la secció de Canals.
 
-### Conversation Bubbles
+### Bombolles de converses
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+A Android 11 i posteriors, una notificació de missatge es pot obrir com una **bombolla** flotant que es queda a dalt de qualsevol altra cosa que feu. Toqueu la icona de bombolla de la notificació per promoure una conversa; Android recorda l'elecció per conversa, i la configuració de Bombolles del sistema decideix si se n'ofereixen.
 
-### Message States
+### Estats dels missatges
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Una etiqueta d'estat apareix només sota **els vostres** missatges enviats (els missatges que arriben d'altres no mostren cap etiqueta d'estat):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Error                                                      | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Estat | Significat |
+|-------|---------|
+| Enviant... | En cua o ja lliurat al vostre node, encara sense resoldre de cap manera. Les dues etapes comparteixen aquest text, però la icona i el color canvien a mesura que avança — un núvol de pujada groc mentre està en cua, una fletxa blava quan el vostre node ja el té |
+| Lliurat al destinatari | Ha tornat una confirmació per a un missatge directe |
+| Lliurat al destinatari · demostrat | La confirmació més forta. La confirmació portava una prova que només el destinatari podia haver generat. Necessita un firmware 2.8.1 o més nou |
+| Ha fallat la prova de lliurament | Alguna cosa ha confirmat el missatge sense la clau que només té el destinatari, així que la confirmació no demostra que el destinatari l'hagi rebut |
+| Lliurat a la malla | En una difusió de canal, el missatge ha arribat a la malla (les difusions no tenen confirmació per destinatari) |
+| Retransmès, no confirmat pel destinatari | Per a un missatge directe, es mostra en color d'avís — el missatge s'ha retransmès però encara no ha tornat cap confirmació |
+| Encaminant per la cadena SF++… | Està sent encaminat o emmagatzemat per la cadena Store & Forward Plus Plus |
+| Confirmat a la cadena SF++ | Lliurat i confirmat per la cadena SF++ |
+| Error | El lliurament ha fallat — toqueu l'estat per veure el motiu concret (vegeu [Errors de lliurament](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Toqueu l'estat de qualsevol missatge enviat per obrir-ne els detalls d'entrega. Per a un missatge fallit, o un missatge directe marcat **Retransmès, no confirmat pel destinatari**, trieu **Torna a enviar** per enviar-lo de nou. El missatge conserva el seu lloc a la conversa i el seu estat torna a començar. **Torna a enviar** no s'ofereix per a **Canal/clau no coincideixen** o **El missatge és massa gran per enviar-lo**, que un segon intent no arreglarà, ni en una conversa arxivada.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+El mateix diàleg diu el node que ha retransmès: per a un missatge de canal, el node que el va retransmetre, i per a un missatge directe, el node que va retransmetre la confirmació, com **Confirmació retransmesa per Ridge (0x5A)**. Un paquet només porta l'últim byte de l'identificador del node que retransmet, així que el nom és la millor coincidència de l'aplicació entre els nodes que coneix i pot ser erroni. No apareix cap línia quan no s'ha registrat cap retransmissió, quan la confirmació ha tornat directament del destinatari, o quan el vostre node l'ha rebut per MQTT. Una confirmació que ha creuat un pont MQTT i després ha arribat al vostre node per LoRa indica la seva darrera retransmissió LoRa, si el vostre node fa servir un firmware 2.7.5 o més nou.
 
-### Delivery Errors
+### Errors de lliurament
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Quan un missatge no es pot lliurar, l'indicador d'error mostra què ha anat malament:
 
-| Error                            | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Sense ruta                       | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Error | Significat | Què fer |
+|-------|---------|------------|
+| Sense ruta | No hi ha cap camí fins al node de destinació | El destinatari pot estar fora de línia o fora de l'abast de la malla. Torneu-ho a provar més tard o acosteu-vos. |
+| Sense interfície de ràdio | No hi ha cap interfície de ràdio disponible per enviar | Comproveu que el vostre node estigui connectat i disponible. |
+| No s'ha pogut lliurar a la malla | S'han esgotat els reintents. La mateixa etiqueta cobreix tres causes subjacents — un retransmissor que rebutja (NAK), un simple temps d'espera esgotat, i quedar-se sense retransmissions. Un missatge que un retransmissor ja ha confirmat es queda com **Lliurat a la malla** o **Retransmès, no confirmat pel destinatari** quan s'acaben les seves retransmissions | Acosteu-vos, milloreu el senyal, o espereu que les condicions millorin. Toqueu l'error per veure la causa concreta. |
+| Límit de freqüència | La malla us limita perquè envieu massa de pressa | Espereu abans d'enviar de nou. |
+| No autoritzat | La destinació ha rebutjat la petició | Comproveu que teniu el canal i les claus correctes per a aquell node. |
+| El destinatari necessita la vostra clau | El xifratge del missatge directe no s'ha pogut completar perquè l'altre node encara no té la vostra clau pública | Intercanvieu la informació del node — la clau hi viatja. És habitual en un primer DM a un contacte nou. |
+| Falta la clau del destinatari | No teniu la clau pública del destinatari | Espereu que arribi la informació del seu node, o demaneu-li que la difongui. |
+| No s'ha pogut enviar el missatge xifrat | El xifratge ha fallat per a aquest missatge directe | Verifiqueu que els dos nodes hagin intercanviat claus i que tinguin firmwares compatibles. |
+| La sessió d'administració ha caducat | Una sessió d'administració remota ha esgotat el temps | Torneu a obrir els ajustos del node remot per iniciar una sessió nova. |
+| Clau d'administració no autoritzada | El node de destinació no accepta la vostra clau d'administració | Verifiqueu que la clau d'administració coincideix als dos nodes. |
+| Canal/clau no coincideixen | El canal o la clau de destinació no coincideix | Verifiqueu que els dos nodes comparteixen el mateix canal i la mateixa PSK. |
+| El missatge és massa gran per enviar-lo | El missatge supera la mida màxima de la càrrega | Acurteu el missatge i torneu-ho a provar. |
+| Sense resposta de l'aplicació | L'aplicació o el connector no ha respost a la petició | Torneu-ho a provar o comproveu l'estat de l'aplicació o el mòdul de destinació. |
+| Límit de cicle de servei | S'ha arribat al límit regional de temps d'emissió | Espereu que es reiniciï la finestra del cicle de servei. |
+| Petició no vàlida | Petició mal formada o no vàlida | Torneu-ho a provar després d'actualitzar o reiniciar l'aplicació si continua. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Consell:** La majoria d'errors de lliurament es resolen sols. Si un node és accessible de manera intermitent, la malla tornarà a provar. Per als errors **Sense ruta** persistents, comproveu que els nodes Router intermedis estiguin en línia.
 
-## Message Features
+## Funcions de missatges
 
-### Quick Chat
+### Xat ràpid
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Missatges predefinits per a una comunicació ràpida, útils quan escriure no és pràctic (amb guants, pantalla petita, urgència):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- La fila de xat ràpid està amagada fins que l'activeu. Obriu una conversa, toqueu el menú de desbordament de la barra superior, i després toqueu **Mostra el menú de xat ràpid**. **Amaga el menú de xat ràpid** la torna a retirar.
+- La fila porta una entrada integrada, la campana d'alerta 🔔. Afegeix un missatge d'alerta que inclou un caràcter de campana, que els clients que l'admeten marquen com a alerta. Tots els altres botons de la fila són els que heu creat vosaltres.
+- Afegiu, editeu, reordeneu i esborreu les vostres pròpies entrades des del mateix menú de desbordament — toqueu **Opcions del xat ràpid**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Opció de xat ràpid](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Cada entrada del xat ràpid té un **Nom** — l'etiqueta del botó, limitada a cinc caràcters, en majúscules, i omplerta per vosaltres a partir del text del missatge — i el **Missatge** que porta. Un interruptor decideix què fa tocar el botó. Una entrada nova comença amb **Envia a l'instant**, així que un toc envia el missatge de seguida; apagueu l'interruptor i l'etiqueta canvia a **Afegeix al missatge**, que posa el text al camp d'entrada perquè el editeu abans.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Diàleg de nou xat ràpid amb nom, missatge i interruptor d'enviar a l'instant](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Cercar missatges
 
-Search covers the full history of any conversation, from the chat screen:
+La cerca cobreix tot l'historial de qualsevol conversa, des de la pantalla de xat:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Obriu una conversa (un canal o un missatge directe).
+2. Toqueu la **icona de cerca** a la barra superior.
+3. Escriviu al camp **Cerca missatges…**. La cerca es fa mentre escriviu, a tots els missatges desats d'aquella conversa.
+4. Useu el comptador de resultats **N / M** i les **fletxes anterior / següent** per saltar entre les coincidències, que queden ressaltades a la conversa.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Barra de cerca de missatges amb comptador de resultats i fletxes anterior/següent](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+La cerca es queda dins de la conversa des d'on l'heu obert i no arriba a altres canals ni contactes. Cerca als missatges desats al vostre telèfon, així que funciona sense connexió.
 
-### Message filter
+### Filtre de missatges
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+El menú de desbordament de la conversa també porta al filtre de missatges, que amaga els missatges que contenen paraules que llisteu. **Filtre de missatges** obre els seus ajustos, **Mostra N filtrats** revela el que ha amagat en aquesta conversa, i **Desactiva el filtre aquí** l'apaga només per a aquesta conversa. Vegeu [Configuració — Mòduls i administració](settings-module-admin) per a la llista de paraules.
 
-### Message Bubbles
+### Bombolles de missatges
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Els missatges apareixen com a bombolles de xat — els enviats a la dreta, els rebuts a l'esquerra. Cada bombolla mostra el remitent, l'hora i l'estat d'entrega. Els missatges amb respostes inclouen una vista prèvia citada del missatge original sobre la resposta.
 
-### Text Formatting
+### Format del text
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Els missatges admeten **Markdown** lleuger en línia. Els missatges rebuts mostren l'estil amb els caràcters de sintaxi eliminats:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Tipus | Sintaxi | Es mostra com |
+|------|--------|------------|
+| Negreta | `**negreta**` | **negreta** |
+| Cursiva | `*cursiva*` | *cursiva* |
+| Barrat | `~~barrat~~` | ~~barrat~~ |
+| Codi en línia | `` `codi` `` | `codi` en monoespai |
+| Enllaç | `[etiqueta](https://example.com)` | una **etiqueta** que es pot tocar |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Quan escriviu, poseu el focus al camp del missatge i escriviu almenys tres caràcters per veure una **barra d'eines de format** sota el camp d'entrada. Seleccioneu un text i toqueu un estil per envoltar-lo (torneu a tocar per treure'l); sense selecció, un estil insereix un parell buit amb el cursor entre els marcadors. El botó d'enllaç obre un diàleg per introduir una URL. Mentre escriviu, el camp mostra el text amb format, però el missatge que envieu encara porta els caràcters de Markdown.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+El format es transporta com a caràcters literals per la malla, els mateixos bytes que envia el client d'Apple. Els clients que no admeten Markdown (aplicacions antigues, clients de firmware simples) mostren els caràcters `**`/`~~` tal com són. Les URL, les adreces de correu i els números de telèfon s'enllacen automàticament, amb Markdown o sense.
 
-### Mentions
+### Mencions
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Escriviu `@` mentre redacteu per mencionar un node — un selector suggereix els contactes que coincideixen mentre escriviu. En un missatge rebut, una menció apareix com una etiqueta ressaltada amb el nom del node; toqueu-la per anar directament a la pàgina de detalls d'aquell node.
 
-### Reactions
+### Reaccions
 
-React to messages with emoji:
+Reaccioneu als missatges amb emoji:
+- **Manteniu premut** un missatge — o toqueu-lo dues vegades — per fer sortir una barra de reaccions ràpides per sobre de la bombolla. Obrir la barra no envia res.
+- La barra es llegeix, de l'esquerra: **Més accions del missatge** (els tres punts), **Més reaccions** (afegir), i després els emojis que més useu, el més usat just al costat del botó d'afegir.
+- Toqueu un emoji de la barra per enviar-lo; toqueu **Més reaccions** per obrir el selector complet, o qualsevol punt fora de la barra per tancar-la sense enviar res. Una reacció és un paquet real de la malla, així que només surt quan trieu un emoji.
+- Les reaccions apareixen sota la bombolla del missatge
+- Diversos usuaris poden reaccionar al mateix missatge
+- Podeu reaccionar als vostres missatges o als dels altres
+- Toqueu una insígnia de reacció per veure qui ha reaccionat. Una reacció rebuda indica el node que la va retransmetre, i els detalls d'entrega de la vostra pròpia reacció indiquen la retransmissió de la mateixa manera que un missatge enviat
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Insígnies de reaccions amb emoji sota un missatge](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Les reaccions fan servir menys ample de banda de la malla que els missatges de text complets.
 
-Reactions use less mesh bandwidth than full text messages.
+### Respondre
 
-### Replying
+**Lliscau un missatge cap a la dreta** per respondre-hi — el redactor s'obre amb aquell missatge citat.
+Si lliscau més enllà del llindar de resposta, l'acció s'activa; si deixeu anar abans, torna al seu lloc sense enviar res.
+Respondre també és al full d'accions, al qual s'arriba mantenint premut i després tocant **Més accions del missatge**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Separadors de dia
 
-### Day Separators
+Els missatges s'agrupen per dia. El separador sobre el primer missatge de cada dia diu **Avui** o **Ahir** per als dos dies més recents, i la data mateixa per als més antics.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Anar a l'últim
 
-### Jump to Latest
+En desplaçar-vos enrere per una conversa apareix un control per anar a l'últim missatge. Quan arriben missatges mentre sou més amunt, indica el remitent més recent i afegeix un recompte dels altres missatges no llegits. Aquest recompte són missatges, no persones: cinc missatges no llegits d'una sola persona es mostren com el seu nom **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Accions del missatge
 
-### Message Actions
+Manteniu premut o toqueu dues vegades un missatge per obrir la barra de reaccions ràpides, i després toqueu **Més accions del missatge** (la icona de desbordament d'aquella barra) per obrir el full d'accions. La fila d'emojis va al capdamunt del full — allà hi són les reaccions. Sota seu, **Signat · verificat** apareix en un missatge que el vostre node ha comprovat amb la clau del remitent, i **Lliurament demostrat**, **Ha fallat la prova de lliurament**, o **Prova de lliurament no comprovada** apareix quan la confirmació del vostre missatge portava una prova de lliurament. Després hi ha l'hora i l'estat d'entrega del missatge, i per a un missatge rebut el node que li va retransmetre a vós, com **Retransmès per Ridge (0x5A)**. No es mostra cap retransmissió per a un missatge sentit directament del seu remitent o rebut pel vostre node per MQTT. Un missatge que ha creuat un pont MQTT i després ha arribat al vostre node per LoRa mostra la seva darrera retransmissió LoRa, si el vostre node fa servir un firmware 2.7.5 o més nou. Després, aquestes accions:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Respon** — cita el missatge a la vostra resposta
+- **Copia** — copia el text del missatge al porta-retalls
+- **Tradueix** — tradueix un missatge rebut a l'idioma del vostre dispositiu, i alterna entre el text original i el traduït (només versió Google Play; fa servir la traducció al dispositiu). La primera traducció a un idioma demana descarregar un model de llengua d'una sola vegada i us diu la seva mida, i després tradueix quan acaba la descàrrega. Si la descàrrega falla, o el missatge ja és en el vostre idioma, l'aplicació ho diu en lloc de traduir
+- **Selecciona** — inicia la selecció múltiple, per poder actuar sobre diversos missatges alhora
+- **Silencia els missatges d'aquest dispositiu en aquest canal** — (només canals, no als vostres missatges) trieu una durada de silenci de la llista. Els missatges es continuen desant i visibles; només s'apaguen les notificacions i el so, i només en aquell canal. Apareix una petita icona d'altaveu al costat del nom del dispositiu silenciat, i la mateixa entrada del menú passa a ser **Reactiva aquest dispositiu en aquest canal**. El silenci sobreviu a un reinici de l'aplicació
+- **Esborra** — elimina el missatge d'aquest telèfon. Funciona amb qualsevol missatge de la conversa, siguin vostres o no, i no l'elimina del node ni del telèfon de ningú més
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Prioritat dels missatges
 
-### Message Priority
+L'aplicació envia cada missatge que redacteu amb la mateixa prioritat per defecte — no hi ha cap nivell d'emergència o d'alerta per triar, i res a l'aplicació posa un missatge directe per sobre d'una difusió de canal. Qualsevol priorització entre ells passa al firmware, no aquí. (L'aplicació sí que marca alguns dels seus propis paquets interns, com els paquets d'administració i de traceroute, com a fiables o de fons, però això no és quelcom que controleu des del redactor de missatges.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Límits dels missatges
 
-### Message Limits
+- **Longitud màxima:** 200 bytes (aproximadament 200 caràcters per al text ASCII)
+- El límit de 200 bytes s'aplica al redactor de l'aplicació — el límit de la càrrega de la malla és de 233 bytes, així que els missatges d'altres remitents (p. ex. Funcions de l'aplicació) poden arribar una mica més llargs
+- **Límit de freqüència:** La malla garanteix un repartiment just del temps d'emissió; un volum de missatges molt alt pot ser limitat
+- **Lliurament:** Els missatges es tornen a enviar automàticament si no es rep cap confirmació
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Bones pràctiques
 
-## Best Practices
+- Useu els canals per a la coordinació de grup
+- Useu els missatges directes per a la comunicació privada d'una persona a una altra
+- Manteniu els missatges curts — l'ample de banda de la malla és limitat
+- Configureu el xifratge per a les comunicacions sensibles
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Temes relacionats
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Nodes](nodes) — toqueu un node per començar un missatge directe
+- [Configuració — Dispositiu i usuari](settings-radio-user) — configureu el xifratge i els preajustos dels canals
+- [MQTT](mqtt) — porteu els missatges de canal a internet
+- [Configuració del canal](https://meshtastic.org/docs/configuration/radio/channels) — ajustos detallats dels canals a meshtastic.org
