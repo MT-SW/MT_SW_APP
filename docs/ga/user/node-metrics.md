@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Meadracha Nóid
+parent: Treoir Úsáideora
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Meadracha Nóid
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Soláthraíonn scáileán mionsonraí an nóid telemetry agus meadracha iomlána do gach nód ar do mhogall.
 
-## Viewing Metrics
+## Meadracha a fheiceáil
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Téigh go **Nóid**.
+2. Tapáil an nód ar mian leat a iniúchadh.
+3. Scrollaigh go dtí an rannóg **Telemetry** agus faigh an catagóir ar mian leat — **Cáilíocht comhartha**, **Meadracha gléis**, **Meadracha timpeallachta**, **Meadracha cáilíochta aeir**, **Meadracha cumhachta**, **Suíomh**, agus an chuid eile.
+4. Tapáil an cnaipe athnuachana ar líne chun léamh nua a iarraidh ón nód. Osclaíonn an cnaipe cairte in aice leis stair na catagóire sin, agus tagann sé le feiceáil nuair a thuairiscigh an nód an cineál sin telemetry.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Mionsonraí nóid — gléas áitiúil](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Leathnaíonn líne **Suíomh** chun sonraí suímh a thaispeáint do nóid a roinneann GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Ábhar suímh inlíne](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Nóta:** Níl meadracha ar fáil ach nuair a thuairiscigh an nód iargúlta iad. Nuashonraítear meadracha ag na heatraimh a chumraítear ar shocruithe telemetry gach nóid.
 
-## Device Metrics
+## Meadracha gléis
 
-Basic operating information reported by each node:
+Faisnéis oibriúcháin bhunúsach a thuairiscíonn gach nód:
 
-| Metric        | Cur síos                                                 |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Voltage       | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| Méadracht | Cur síos |
+|--------|-------------|
+| Leibhéal cadhnra | Céatadán reatha na cadhnra |
+| Voltas | Léamh voltais na cadhnra |
+| ChUtil | Céatadán an aeir áitiúil atá in úsáid |
+| AirUtil | Céatadán na huaire deireanaí a chaith an nód seo ag craoladh |
+| Am ar lí | Am ó athtosú deireanach |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Níl cárta ag Meadracha gléis ar scáileán mionsonraí an nóid. Úsáid an cnaipe cairte ar a líne chun scáileán Mheadracha gléis a oscailt, áit a bhfuil leibhéal na cadhnra, an voltas, ChUtil agus AirUtil plotáilte thar am agus áit a liostaítear gach léamh — an t-am ar lí san áireamh — lena stampa ama faoi. Roghnaigh frámaí ama ag barr an scáileáin, agus úsáid an deilbhín sábhála sa bharra aipe chun stair infheicthe a easpórtáil mar CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Leid:** Sa chás go dtaispeánann catagóir cártaí — Timpeallacht, Cáilíocht Aeir agus Cumhacht — coinnigh a gcárta a thapáil chun a luach a chóipeáil chuig an ngearrthaisce. Ar scáileán cairte, brúigh le dhá mhéar chun ais an ama a zúmáil.
 
-## Environment Metrics
+## Meadracha timpeallachta
 
-Environmental sensor data (requires compatible hardware):
+Sonraí braiteora timpeallachta (teastaíonn crua-earraí comhoiriúnacha uait):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Teocht                               | BME280, BME680, SHT31 |
-| Laige                                | BME280, BME680, SHT31 |
-| Barometric Pressure                  | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Méadracht | Samplaí braiteora |
+|--------|-----------------|
+| Teocht | BME280, BME680, SHT31 |
+| Taise | BME280, BME680, SHT31 |
+| Brú baramétrach | BME280, BMP280 |
+| Friotaíocht gáis | BME680 |
+| IAQ (Cáilíocht Aeir) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Déantar meadracha timpeallachta a chairtiú thar am, cairt amháin in aghaidh an aonaid, i gcarn: teocht, taise, brú, agus gach léamh eile a thuairiscíonn an nód faigheann sé cairt dó féin, leis an aonad ar an ais Y. Ritheann taise agus taise ithreach ó 0 go 100%. Ní fhaigheann aonad gan sonraí cairt.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+Is luach aonair 0–500+ é innéacs **IAQ (Cáilíocht Aeir Istigh)** BME680, a eascraítear ó fhriotaíocht gháis, agus taispeántar é i gcoinne scála seacht mbanda. Tá dath agus lipéad ag gach banda:
 
-| QAÍ (Cáilíocht Aeir Inmheánach) | Label               |
-| -------------------------------------------------- | ------------------- |
-| 0–50                                               | Excellent           |
-| 51–100                                             | Maith               |
-| 101–150                                            | Lightly Polluted    |
-| 151–200                                            | Moderately Polluted |
-| 201–250                                            | Heavily Polluted    |
-| 251–350                                            | Severely Polluted   |
-| 351 and up                                         | Extremely Polluted  |
+| IAQ | Lipéad |
+|-----|-------|
+| 0–50 | Den scoth |
+| 51–100 | Maith |
+| 101–150 | Truaillithe beagán |
+| 151–200 | Truaillithe go measartha |
+| 201–250 | Truaillithe go trom |
+| 251–350 | Truaillithe go dona |
+| 351 agus os a cionn | Truaillithe go hiomlán |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Ar scáileán mionsonraí nóid tagann an tíl **IAQ** chun tosaigh ar léamha na timpeallachta. Taispeánann sé an luach lena lipéad banda, mar shampla **120 (Truaillithe beagán)**, i ndath an bhanda, le barra grádáin a mharcálann cá dtiteann an luach ar an scála. Tapáil é chun an míniú a oscailt.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Míniú IAQ ag liostú na seacht mbanda lena ndathanna](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Leid:** Teastaíonn braiteoir nasctha leis an nód iargúlta do mheadracha timpeallachta. Ní thuairiscíonn gach nód sonraí timpeallachta. Féach [Telemetry & Braiteoirí](telemetry-and-sensors) le haghaidh liosta iomlán na mbraiteoirí tacaithe.
 
-## Air Quality Metrics
+## Meadracha cáilíochta aeir
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Is radharc meadrachta ar leith é Cáilíocht Aeir do nóid a bhfuil braiteoir mãs-ábhar méide, innéacs gáis nó CO₂ acu. Tá sé **ar leith ón léamh IAQ BME680** a liostaítear faoi Mheadracha timpeallachta — is innéacs aonair é IAQ a eascraítear ó fhriotaíocht gháis, agus cairtíonn radharc na Cáilíochta Aeir na tomhais mhais, VOC, NOx agus CO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Tagann na hinnéacsanna ar dtús, ansin CO₂, agus ansin na léamha amha mhais: AQI, Innéacs VOC, Innéacs NOx, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Cur síos                                                                                                                                                                                                                                                                                        |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Méadracht | Aonad | Cur síos |
+|--------|------|-------------|
+| AQI | innéacs EPA | AQI EPA **NowCast** ríomhtha ó stair PM2.5 le déanaí an nóid, le lipéad tromchúis códaithe de dhath agus barra grádáin. Déantar léamha a mheánú in aghaidh na huaire clog, mar a dhéanann EPA, agus taispeántar an AQI fad a bhfuil léamh ag 2 cheann de 3 uair an chloig dheireanacha |
+| Innéacs VOC | 1–500 | Innéacs VOC Sensirion (SGP40, SGP41, SEN5x): **Gnáth** suas le 100, **Measartha** suas le 250, **Ard** suas le 400, **An-ard** os a chionn, le barra grádáin |
+| Innéacs NOx | 1–500 | Innéacs NOx Sensirion (SGP41, SEN5x): **Gnáth** suas le 20, **Measartha** suas le 150, **Ard** suas le 300, **An-ard** os a chionn, le barra grádáin |
+| CO₂ | ppm | Tiúchan dé-ocsaíd charbóin |
+| PM2.5 | µg/m³ | Mais cháithníneach suas go 2.5 micreamhéadar |
+| PM1.0 | µg/m³ | Mais cháithníneach suas go 1.0 micreamhéadar |
+| PM10 | µg/m³ | Mais cháithníneach suas go 10 micreamhéadar |
+| Teocht CO₂ | °C / °F | Teocht a thuairisctear ag braiteoir CO₂ féin (m.sh. SCD4x) |
+| Taise CO₂ | % | Taise choibhneasta a thuairisctear ag braiteoir CO₂ |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+Tá dath ag léamha CO₂ de réir tromchúise ionas gur féidir leat cáilíocht an aeir a léamh ar an bpointe:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Maith    | < 1000    | Green    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Red      |
-| Evacuate | ≥ 30000                            | Dark red |
+| Banda | Raon CO₂ (ppm) | Dath |
+|------|-----------------|-------|
+| Maith | < 1000 | Glas |
+| Stuama | < 2000 | Ómra |
+| Lag | < 5000 | Oráiste |
+| Neamhshábháilte | < 30000 | Dearg |
+| Eacaigh | ≥ 30000 | Dearg dorcha |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Léamha cáilíochta aeir le tromchúis CO₂ códaithe de dhath](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Liostaítear an líne **Meadracha cáilíochta aeir** i gcónaí ar scáileán mionsonraí an nóid; tagann a chnaipe cairte le feiceáil nuair a thuairiscigh an nód telemetry cáilíochta aeir. Ón radharc Cáilíocht Aeir is féidir leat:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- **Frám ama** a roghnú do na cairteacha. Roinneann léamha mais cháithníneach ais amháin a scálaítear ionas go bhfanann léamha nialasacha le feiceáil, agus tá ais ar leith ag CO₂ ar dheis ionas nach ngreamaíonn sé iad.
+- Scagadh le **sceana méadrachta** — ní thaispeántar ach méadrachtaí a bhfuil sonraí acu. Fad a bhfuil AQI sa logáil, tosaíonn an chairt ar na hinnéacsanna agus CO₂, agus fanann léamha mais cháithníneach as an gcairt agus as iontrálacha logála a bhfuil AQI acu. Fanann sceana a chasann tú air nó as mar sin an chéad uair eile a osclaíonn tú an radharc; oibríonn sceana finscéal na cairte Timpeallachta sa chaoi chéanna.
+- Tapáil an tíl **AQI**, **Innéacs VOC** nó **Innéacs NOx** ar scáileán mionsonraí an nóid chun a finscéal a oscailt.
+- **Athnuaigh / iarr** an telemetry cáilíochta aeir is déanaí.
+- **Easpórtáil go CSV** le haghaidh anailíse i scarbhileog.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Féach [Telemetry & Braiteoirí](telemetry-and-sensors) le haghaidh crua-earraí cáilíochta aeir tacaithe.
 
-## Cáilíocht na Sígneal
+## Cáilíocht comhartha
 
-Radio signal quality information:
+Faisnéis cháilíochta comhartha raidió:
 
-| Metric      | Cur síos                                                                       |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Méadracht | Cur síos |
+|--------|-------------|
+| SNR | Cóimheas comhartha-go-torann (is airde is fearr) |
+| RSSI | Innéacs Neart Comhartha Faighte (is gaire do 0 is fearr) |
+| Urlár an torainn | Torann RF cúlra áitiúil i dBm (is diúltaí is ciúine) |
 
-### Signal Quality Reference
+### Tagairt cháilíochta comhartha
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Meastar cáilíocht an chomhartha ó **SNR i gcoibhneas le urlár díchódaithe an réamhshocraithe modem LoRa ghníomhaigh**, ní ó thairseacha socraithe — ciallaíonn SNR áirithe rudaí difriúla ar réamhshocruithe difriúla (mar shampla, meastar −16 dB Maith ar Long Fast ach Gan ar Short Fast). Nuair a bhíonn RSSI agus léamh urlár an torainn araon ar fáil, meastann an aip freisin an difríocht eatarthu i gcoinne theorainn an réamhshocraithe agus úsáideann sí an meas is measa. Murach sin, is taispeáint amháin é RSSI. Sa tábla, is é *teorainn* teorainn SNR an réamhshocraithe.
 
-| Quality          | Criteria                                                         |
-| ---------------- | ---------------------------------------------------------------- |
-| Maith            | SNR above the limit                                              |
-| Ceart go leor    | less than 5.5 dB below the limit                 |
-| Go dona          | 5.5 dB to 7.5 dB below the limit |
-| Ní dhéanfaidh sé | more than 7.5 dB below the limit                 |
+| Cáilíocht | Critéir |
+|---------|----------|
+| Maith | SNR os cionn theorainn an réamhshocraithe |
+| Measartha | níos lú ná 5.5 dB faoi an teorainn |
+| Olc | 5.5 dB go 7.5 dB faoi an teorainn |
+| Gan | níos mó ná 7.5 dB faoi an teorainn |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Féach [Ag tuiscint an Mhéadair Comhartha](signal-meter) le haghaidh an mhíniú iomláin.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Taispeántar Staitisticí Áitiúla ó do nód nasctha i Cáilíocht Comhartha freisin nuair a bhíonn siad ar fáil. Cuimsíonn na logaí seo urlár an torainn, cuntóirí tráchta, cuntóirí athsheachadáin, líon na nód ar líne, agus am ar lí. Úsáideann cairt urlár an torainn líne tagartha bhriste ag −85 dBm chun timpeallacht RF gnóthach a aithint.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Iarr** — iarr tuairisc úr telemetry Staitisticí Áitiúla ón nód nasctha
+- **Glan** — bain logaí Staitisticí Áitiúla don nód sin
+- **Sábháil** — easpórtáil stair infheicthe Staitisticí Áitiúla mar CSV
 
-## Power Metrics
+## Meadracha cumhachta
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Telemetry bainistíochta cumhachta (teastaíonn braiteoir INA nó crua-earraí comhoiriúnacha uait):
 
-| Metric  | Cur síos                       |
-| ------- | ------------------------------ |
-| Voltage | Per-channel voltage reading    |
-| Current | Per-channel draw, in milliamps |
+| Méadracht | Cur síos |
+|--------|-------------|
+| Voltas | Léamh voltais in aghaidh an chainéil |
+| Srian | Tarraingt in aghaidh an chainéil, i milliamps |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Taispeánann scáileán mionsonraí an nóid cárta do gach cainéal a thuairiscigh sonraí, suas le hocht, faoin ainm a thug tú don chainéal nó faoi **Cainéal** *N*. Taispeánann cainéal a thuairiscigh voltas amháin nó srian amháin an léamh sin amháin. Osclaíonn an cnaipe cairte ar líne **Meadracha cumhachta** scáileán na cairte. Liostaíonn sé tíl do gach cainéal a thuairiscigh sonraí, suas le hocht, agus cairtíonn sé an ceann a roghnaíonn tú. Úsáid an réimse lipéid faoi na tílí chun ainm d'fhéin a thabhairt do chainéal, mar shampla Gréine nó Cadhnra. Ní ríomhann an aip wattage ó voltas agus srian.
 
-## Céim rianadóireachta
+## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+Taispeánann Traceroute an conair a leanann teachtaireacht tríd an mogall:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Ó rannóg **Telemetry** de scáileán mionsonraí an nóid, tapáil an cnaipe athnuachana ar líne **Traceroute**. Ní féidir traceroute a dhéanamh ar do nód féin. Seolann an aip traceroute amháin ar a mhéad gach 10 soicind, chuig aon nód, agus roinneann **Conair Trace** i roghchlár brúite fada liosta an nóid an fuacht sin.
+2. Seolann an aip iarratas traceroute chuig an nód sprice. Léitear an t-iarratas **Ag fanacht ar fhreagra** sa stair go dtí go socraítear é.
+3. Taispeánann torthaí gach hop lena SNR.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Taispeánann fáinne ar an gcnaipe traceroute na soicindí atá fágtha go dtí go gceadaítear an t-iarratas eile, agus léann **Conair Trace** ar liosta na nód **Conair Trace in** *N* **s** thar an bhfanacht chéanna.
 
-### Reading Traceroute Results
+### Torthaí Traceroute a léamh
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Is turas timthrialla é traceroute, mar sin iompraíonn gach toradh sábháilte líon hop i ngach treo, **Hops Ar Aghaidh** agus **Hops Ar Ais**, chomh maith leis an am **Turas Timthrialla** i soicindí. Marcálann toradh a mbítear ag rá **Díreach** gur shroich sé an sprioc gan athsheachadán idir an dá cheann. Tapáil toradh chun an conair a rianadh i dtreo an chinn scríbe agus an chonair a rianadh ar ais chugat a léamh, le SNR gach hop. Tairgeann an radharc sin **Féach ar an léarscáil**, a tharraingíonn an conair chéanna le conair i dtreo an chinn scríbe soladach agus conair ar ais chugat briste, ar choinníoll go bhfuil suíomh roinnte ag an nód tosaigh agus ag an nód sprice araon.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Léitear nód athsheachadáin nár thaifead é féin sa chonair mar **Hop anaithnid**, agus léitear nód athsheachadáin nach bhfuil taifead aige ina nód mar a aitheantas nóid, mar shampla `!a1b2c3d4`. Marcáiltear hop ar cloisteadh a nód go deireanach tríd an MQTT mar `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Coinníonn an stair traceroutes nach iarr an aip seo freisin:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Breathnaithe** marcálann sé freagra ón nód seo ar iarratas a rinneadh in áit eile, mar shampla ceann a thosaigh ó scáileán do nóid féin. Tá líon hop aige ach gan am turais timthrialla, agus is fáinní folmha a bhfuil a phointí ar an gcairt.
+- **Rianaithe ag** *nód* marcálann sé traceroute a rith an nód sin ar do cheannsa. Taispeánann sé an chonair isteach le SNR gach hop, ach gan conair ar ais, gan am turais timthrialla, agus gan léarscáil, agus fanann sé as an gcairt.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Ciallaíonn toradh a mbítear ag rá **Gan Freagra** nár fhreagair an sprioc laistigh de dhá nóiméad, nó gur thuairiscigh an mogall nach bhféadfaí an t-iarratas a sheachadadh. B'fhéidir go bhfuil an sprioc as raon, ina codladh, nó cumraithe gan freagairt. Fan go nglanfaidh an fuacht 10 soicind agus bain triail eile as; má theipeann air arís agus arís eile, seol teachtaireacht dhíreach ar dtús chun a dheimhniú go bhfuil an nód inrochtana ar chor ar bith.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Ciallaíonn toradh a mbítear ag rá **Teorainn ráta** gur dhiúltaigh do nód don iarratas toisc go seolann sé traceroute amháin gach 10 soicind. Fan leis an bhfuacht agus bain triail eile as.
 
-## Lógáil Seirbhís
+## Logáil suímh
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Osclaíonn an cnaipe cairte ar líne **Suíomh** stair suímh an nóid: a rian ar léarscáil, agus liosta de gach tuairisc suímh le domhanleithead, fadlíne, satailítí le feiceáil, airde, luas, treo, agus stampa ama. Ón bharra aipe is féidir leat:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Easpórtáil GPX** chun an rian a shábháil mar chomhad GPX. Fágtar tuairiscí gan seasamh GPS ar lár.
+- Sábháil an liosta mar CSV.
+- **Glan** an rian taifeadta, tar éis deimhniú. Ní féidir é seo a chealú.
+- Iarr suíomh úr ó nód iargúlta.
 
-## Neighbor Info
+## Eolas Comharsan
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Taispeánann sé na nóid ar féidir le nód áirithe a chloisteáil go díreach, úsáideach chun topology an mhogaill a thuiscint. Tagann an líne **Eolas Comharsan** le feiceáil nuair a shroich liosta comharsan an nóid sin an aip, nó fad a bhíonn an modúl ar siúl do do nód nasctha. Cairtíonn a logáil comhaireamh comharsan agus SNR meán gach tuairisc, agus liostaíonn sí gach tuairisc agus gach iarratas nár fhreagair. Féach [Aimsiú Mogaill Áitiúil](discovery#neighbor-info) chun an modúl a chasadh air.
 
-## Host Metrics
+## Meadracha Óstach
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Reáchtálann nóid a rithe MT_SW ar óstach Linux, cosúil le Raspberry Pi, tuairisc ar shláinte an óstaigh féin — cuimhne saor, spás diosca saor, meáin ualaigh aon-nóiméad, cúig-nóiméad agus cúig-bhliain déag, agus cé chomh fada agus atá an t-óstach ar lí. Liostaítear an líne **Meadracha Óstach** i gcónaí; tagann a cnaipe cairte le feiceáil nuair a thuairiscigh nód iad.
 
-## PAX Metrics
+## Meadracha PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Tuairiscíonn nód a bhfuil an modúl comhaireamh PAX ag rith air cé mhéad gléas Wi-Fi agus Bluetooth a chonaic sé in aice láimhe, mar mheastachán ar mhéid an tslua, agus cairtíonn sé an dá chomhaireamh i dteannta a suime. Liostaítear an líne **Meadracha PAX** i gcónaí; tagann a cnaipe cairte le feiceáil nuair a thuairiscigh nód iad. Is gléasanna iad na comhaireamh, ní daoine.
 
-## Related Topics
+## Ábhair ghaolmhara
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Nóid](nodes) — liosta na nód, scagadh agus sórtáil
+- [Telemetry & Braiteoirí](telemetry-and-sensors) — braiteoirí tacaithe agus cumraíocht
+- [Méadar Comhartha](signal-meter) — conas a ríomhtar cáilíocht comhartha ó SNR agus RSSI
+- [Aimsiú Mogaill Áitiúil](discovery) — mionsonraí traceroute agus eolas comharsan
+- [Aonaid & Lócail](units-and-locale) — formáidí taispeána teochta, fad agus luais

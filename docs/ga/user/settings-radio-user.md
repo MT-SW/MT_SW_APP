@@ -1,6 +1,6 @@
 ---
-title: Settings — Radio & User
-parent: User Guide
+title: Socruithe — Gléas & Úsáideoir
+parent: Treoir Úsáideora
 nav_order: 7
 last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
@@ -11,284 +11,260 @@ aliases:
   - lora
 ---
 
-# Settings — Radio & User
-
-Configure your node's user identity, region and LoRa parameters, position and power behavior, network and Bluetooth connectivity, and security settings.
-
-## How these screens work
-
-Everything here is on the **Settings** screen. **User**, **LoRa**, **Channels** and **Security** are
-listed there directly, under **Configuration**. **Device**, **Position**, **Power**, **Network**,
-**Display** and **Bluetooth** are one level down, under **Settings → Device configuration**.
-**Network** appears only on nodes with Wi-Fi or Ethernet, and **Bluetooth** only on nodes with Bluetooth.
+# Socruithe — Gléas & Úsáideoir
 
-The **Search settings** field at the top of the **Settings** screen finds a setting by its name, its
-description, or a related term such as _ttl_ for **Hop Limit**. Choosing a result opens the screen
-that holds the setting, scrolls to it, and highlights it for a moment. While you administer a
-remote node, the results leave out this phone's own app settings.
-
-With no node connected, the screens still open and show the settings last read from your own node,
-under the line _Connect to a radio to change these settings._ The controls stay disabled until a
-node connects.
-
-Settings use standard preference controls — dropdowns, toggles, and sliders:
-
-| Control  | Screenshot                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| Dropdown | ![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png) |
-| Toggle   | ![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)                        |
-| Slider   | ![A slider setting with its current numeric value shown](../../assets/screenshots/settings_slider.png)      |
-
-## User Settings
-
-### User Profile
-
-On **Settings → User**. The screen also shows the read-only **Node ID** and **Hardware model**.
-
-| Setting                                         | Cur síos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Default             |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Licensed amateur radio (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Off                 |
-| Long Name                                       | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes#display-names)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Set by the firmware |
-| Short Name                                      | Up to four characters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Set by the firmware |
-| Status Message                                  | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                          | Empty               |
-| Unmessageable                                   | Marks the node as unmonitored or infrastructure, one nobody should try to message. This app shows it with an icon in the node list. Firmware 2.6.9 or newer is needed to change it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Off                 |
-
-### Applying changes
-
-The footer appears as soon as you change something. **Discard** throws the change away, and the other button writes it to the node: it reads **Save & restart** on the screens the firmware applies with a reboot — Position, Network, Bluetooth, Security, and most module screens — and **Save** everywhere else.
-
-The status message is saved with the same **Save**, but it never reboots the node — and, like the
-rest of this screen, it can be edited on a remote node you administer. For your own node there is a
-shortcut while it is connected: touch & hold your node in the [node list](nodes.md) and choose
-**Update status**. Older firmware and a disconnected node have no shortcut — the field itself is
-still the way in.
-
-## Device Config
-
-On **Settings → Device configuration → Device**. These settings set the node's role on the mesh and its local hardware behavior.
-
-| Setting                      | Cur síos                                                                                                                                                                                                                                                                                                                                                                                                                                         | Default                              |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Button GPIO / Buzzer GPIO    | Advanced: which pins the user button and the PWM buzzer are wired to                                                                                                                                                                                                                                                                                                                                                             | 0 (board default) |
-| Device Role                  | Node behavior: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker**, or **Lost and Found**. The description of the selected role appears under the field. Choosing **Router** or **Router Late** opens a dialog where you confirm you have read the device-role guidance before **Accept** is enabled | Client                               |
-| Disable LED Heartbeat        | Controls the blinking status LED. Despite the label, the switch is on while the LED blinks                                                                                                                                                                                                                                                                                                                                       | On (LED blinks)   |
-| Double Tap as Button         | Treat a double tap on a supported accelerometer as a button press                                                                                                                                                                                                                                                                                                                                                                                | Off                                  |
-| Node Info Broadcast Interval | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours                                                                                                                                                                                                                                                                                                             | 3 hours                              |
-| Rebroadcast Mode             | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles                                                                                                                                                   | All                                  |
-| Time Zone                    | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it                                                                                                                                                                                                                                               | Empty                                |
-| Triple Click Ad Hoc Ping     | Send a position on the primary channel when the user button is triple-clicked                                                                                                                                                                                                                                                                                                                                                                    | On                                   |
-
-## LoRa Config
-
-On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
-
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
-
-| Setting                            | Cur síos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Default                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bandwidth (kHz) | Manual mode only: the channel bandwidth in kHz, typed in directly. On the 2.4 GHz region the app offers a list of the bandwidths your node supports instead, headed by **Default (812.5 kHz)**. A stored value that isn't on that list shows as _Unsupported_ and blocks saving until you pick a supported one                                                                                                                                                                                            | From preset                                                                                                                                        |
-| Coding Rate                        | Manual mode only: 5 to 8, the denominator of 4/n. More redundancy costs airtime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Coding Rate Override               | Preset mode only, firmware 2.7.18 or newer: raises the preset's coding rate for more error correction while keeping its bandwidth and spread factor. Only rates above the preset's own are offered, and a preset already at 4/8 has none. Nodes on the same preset still hear each other, but every packet takes longer on air and uses more of the duty cycle. Switching to a preset that already meets the override resets it to the preset default                                                        | Preset default                                                                                                                                     |
-| Frequency Override                 | Overrides the computed operating frequency outright, in MHz. It doesn't offset the calculated value. While it is 0 the field shows the computed frequency with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                            | 0 (use calculated)                                                                                                              |
-| Frequency Slot                     | Which slot within the region's band to use. At 0 the region picks the slot, usually from the primary channel name, and the field shows that slot with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                                                     | 0 (automatic)                                                                                                                   |
-| Hop Limit                          | How many times a message may be repeated before it stops being forwarded, 0 to 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 3                                                                                                                                                  |
-| Ignore MQTT                        | Drop packets that arrived from MQTT rather than over the air. The firmware turns this on for you whenever you set a region that has a duty-cycle limit — the EU bands, Thailand, and Ukraine 433                                                                                                                                                                                                                                                                                                                                                                                             | Off, until you set a duty-cycle-limited region                                                                                                     |
-| OK to MQTT                         | Allow your packets to be forwarded to MQTT by gateways                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Off                                                                                                                                                |
-| Override Duty Cycle                | Ignores the region's duty-cycle limit. Illegal in most regions; turn it on only where your license permits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Off                                                                                                                                                |
-| PA Fan Disabled                    | Turn off the power-amplifier fan. Shown only on hardware that has one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Off                                                                                                                                                |
-| Presets                            | Speed and range tradeoff, listed by full name such as **Long Range - Fast**. See [Modem presets](#modem-presets)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Long Fast. When a node on firmware 2.8 or newer is first set to the United States region, the app picks Long Turbo |
-| Réigiún                            | Regulatory region for frequency bands. You must set this before transmitting. On firmware 2.8 or newer, the first region set also creates the node's identity key and gives it a new node number                                                                                                                                                                                                                                                                                                                                                             | Unset (must configure)                                                                                                          |
-| RX Boosted Gain                    | Extra receive gain on SX126x radios; costs a little current                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | On                                                                                                                                                 |
-| Spread Factor                      | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Transmit Enabled                   | Turning this off makes the node receive-only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-| Transmit Power                     | In dBm. 0 uses the highest power legal for the region, which suits most nodes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 0 (region max)                                                                                                                  |
-| Transparent Mode                   | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections#transparent-mode) | Off                                                                                                                                                |
-| Use Preset                         | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-
-The preset list is also filtered to what your region legally permits, so a preset allowed in one
-region doesn't appear in another. Changing region can therefore leave your current preset
-illegal — the app repairs it for you, switching to the region's own default rather than leaving an
-unusable setting in place. The region list itself is filtered by what your firmware supports, so
-the regions added in 2.8 appear only on 2.8 or later, alongside whichever region the node already has set.
-
-Some regions are amateur radio allocations whose presets only licensed operators may use. On firmware 2.8 or newer the app knows which regions those are and grays the whole **Presets** list out until **Licensed amateur radio (Ham)** is turned on for the node you are configuring; the text under the field says so while it is grayed out.
-
-### Modem presets
-
-The Lite, Narrow, Medium Turbo, and Tiny presets need firmware 2.8 or newer — the app hides them on older nodes.
-
-This table uses the short names. The **Presets** dropdown spells each one out, such as **Long Range - Fast**, **Short Range - Turbo** and **Lite - Slow**.
-
-The **SNR Limit** values are negative on purpose. LoRa can decode signals _below_ the noise floor, so a more-negative limit means the preset tolerates a weaker, noisier signal (more range). See [How the Signal Meter Works](signal-meter) for the full explanation.
-
-| Preset         | Range                   | Speed                     | SNR Limit                | Best For                                                                                                                                                                                                      |
-| -------------- | ----------------------- | ------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short Turbo    | ~1 km   | 21.9 kbps | −7.5 dB  | Dense urban with line-of-sight; data-heavy applications                                                                                                                                                       |
-| Short Fast     | ~3 km   | 10.9 kbps | −7.5 dB  | Urban neighborhoods; buildings within a few blocks                                                                                                                                                            |
-| Short Slow     | ~5 km   | 6.25 kbps | −10 dB                   | Suburban short-range; moderate building density                                                                                                                                                               |
-| Medium Fast    | ~5 km   | 3.52 kbps | −12.5 dB | Suburban areas; moderate building density                                                                                                                                                                     |
-| Medium Slow    | ~8 km   | 1.95 kbps | −15 dB                   | Suburban/rural; moderate range with slower speed                                                                                                                                                              |
-| Long Turbo     | ~10 km  | 1.34 kbps | −17.5 dB | Similar range to Long Fast but with 500 kHz bandwidth; faster throughput                                                                                                                                      |
-| Long Fast      | ~10 km  | 1.1 kbps  | −17.5 dB | **General use (default)** — balanced range and speed                                                                                                                                       |
-| Long Moderate  | ~20 km  | 0.34 kbps | −17.5 dB | Rural with some terrain; occasional use                                                                                                                                                                       |
-| Lite Fast      | ~5 km   | 1.76 kbps | −12.5 dB | EU 866 MHz SRD band (125 kHz BW); comparable to Medium Fast                                                                                                                                |
-| Lite Slow      | ~10 km  | 0.98 kbps | −15 dB                   | EU 866 MHz SRD band (125 kHz BW); comparable to Long Fast                                                                                                                                  |
-| Narrow Fast    | ~5 km   | 2.28 kbps | −7.5 dB  | EU 868 MHz band (62.5 kHz BW); avoids interference with other devices                                                                                                      |
-| Narrow Slow    | ~10 km  | 1.30 kbps | −10 dB                   | EU 868 MHz band (62.5 kHz BW); comparable to Long Fast                                                                                                                     |
-| Medium Turbo   | ~5 km   | 7.0 kbps  | −12.5 dB | Like Medium Fast but with 500 kHz bandwidth; not legal in every region. Needs firmware 2.8 or newer                                                                           |
-| Tiny Fast      | ~10 km  | 0.68 kbps | −7.5 dB  | Amateur bands that cap occupied bandwidth; these presets use 15.6 kHz. Needs firmware 2.8 or newer, an SX126x or SX127x radio, and a TCXO of ±5 ppm or better |
-| Tiny Slow      | ~20 km  | 0.33 kbps | −10 dB                   | Same band restrictions as Tiny Fast, longer range. Same firmware, node, and TCXO requirements                                                                                                 |
-| Long Slow      | ~30 km  | 0.18 kbps | −20 dB                   | Deprecated. Still selectable, but may be removed in a future firmware release                                                                                                                 |
-| Very Long Slow | ~40+ km | 0.09 kbps | −20 dB                   | Deprecated. Firmware 2.6.5 and newer no longer support it                                                                                                     |
-
-#### Choosing a modem preset
-
-The modem preset controls the fundamental tradeoff between **range** and **data rate**:
-
-- **Slower presets** use more spreading, making signals decodable at weaker signal levels (lower SNR limit). This means longer range but fewer bytes per second.
-- **Faster presets** pack more data per transmission but require a stronger signal to decode.
-
-**Practical guidance:**
-
-- **Urban mesh (many nodes, short distances):** Use **Long Fast** (default) or **Short Fast**. Higher speed means less airtime congestion when many nodes share the channel.
-- **Rural/sparse mesh (few nodes, long distances):** Use **Long Moderate**. Range matters more than speed when nodes are far apart.
-- **EU 866/868 MHz regulatory compliance:** Use **Lite Fast**, **Lite Slow**, **Narrow Fast**, or **Narrow Slow** — these are optimized for the EU SRD/868 MHz bands with narrower bandwidths.
-- **Fixed infrastructure links:** Use **Short Turbo** or **Long Turbo** for dedicated point-to-point links with good antennas and line-of-sight.
-- **Mixed environments:** Stick with **Long Fast** — it's the community default and ensures compatibility with others in your area.
-
-All nodes on the same channel must use the same modem preset. Nodes with mismatched presets can't communicate even if they share the same frequency and encryption key.
-
-The range estimates in the [Modem Presets](#modem-presets) table assume flat terrain and modest antennas. Elevation advantage (hilltop, rooftop) dramatically increases effective range. A well-placed Router with Long Fast can often outperform a ground-level node with Long Slow.
-
-## Display Config
-
-On **Settings → Device configuration → Display**. These control the **node's own screen**, not the app's.
-
-| Setting                      | Cur síos                                                                                                                                                                                                                                                                                   | Default                                                   |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 12 Hour Clock                | Show the node's clock as 12-hour rather than 24-hour                                                                                                                                                                                                                                       | Off                                                       |
-| Always point north           | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | Off                                                       |
-| Bold Heading                 | Draw the screen's heading text in bold                                                                                                                                                                                                                                                     | Off                                                       |
-| Carousel Interval            | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes                                                                                                                                                  | Díshocraigh                                               |
-| Compass Orientation          | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant                                                                                                                                                             | 0°                                                        |
-| Display Mode                 | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays**                                                                                                             | Default, or color on nodes with a color screen            |
-| Display Units                | **Metric** or **Imperial** on the node's screen                                                                                                                                                                                                                                            | Metric                                                    |
-| Flip Screen                  | Flip the display for an inverted mounting                                                                                                                                                                                                                                                  | Off                                                       |
-| Long Node Names              | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later                                                                                                                                      | Off                                                       |
-| Message Bubbles              | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later                                                                                                                                                         | On for a color screen 200 pixels or larger, otherwise Off |
-| OLED Type                    | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated**                                                                                                                               | Detect Automatically                                      |
-| Screen on for                | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On**                                                                                                                                                          | 10 minutes                                                |
-| Wake Screen on tap or motion | Light the screen when the node is tapped or moved. Needs an accelerometer                                                                                                                                                                                                  | Off                                                       |
-
-## Position Config
-
-On **Settings → Device configuration → Position**. These settings decide where the node's position comes from and how often it is shared.
-
-| Setting                                                | Cur síos                                                                                                                                                                                                         | Default                                                                                                                 |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Broadcast Interval                                     | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours                                                                                                  | 1 hour                                                                                                                  |
-| Fixed Position                                         | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | Off                                                                                                                     |
-| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value                                              | 0                                                                                                                       |
-| GPS Mode                                               | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on                                                                                                             | Depends on the hardware                                                                                                 |
-| Minimum Distance                                       | In meters. With **Smart Position** on, how far you must move before a broadcast is considered                                                                                                    | 100 m                                                                                                                   |
-| Minimum Interval                                       | With **Smart Position** on, the shortest gap between broadcasts once the distance is met                                                                                                                         | 5 minutes                                                                                                               |
-| Position Flags                                         | A group of checkboxes choosing which fields ride along with a position, such as altitude, its reference and precision, satellites in view, and timestamp                                                         | **Altitude**, **Altitude is Mean Sea Level**, **Vehicle speed**, **Vehicle heading**, **DOP**, **Number of satellites** |
-| Smart Position                                         | Broadcast based on movement rather than purely on the clock                                                                                                                                                      | On                                                                                                                      |
-| Update Interval                                        | How often the node asks its GPS for a fix. Hidden while **Fixed Position** is on                                                                                                                 | 2 minutes                                                                                                               |
-
-## Power Config
-
-On **Settings → Device configuration → Power**. These settings trade battery life against availability.
-
-| Setting                                          | Cur síos                                                                                                                                                                                   | Default     |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| ADC multiplier override                          | Turn on a manual correction for battery-voltage readings                                                                                                                                   | Off         |
-| ADC Override                                     | The correction factor itself, shown only while the override is on                                                                                                                          | —           |
-| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted                                                                                                                                  | 0           |
-| Minimum Wake Time                                | The shortest time the node stays awake once woken                                                                                                                                          | 10 seconds  |
-| Power Saving                                     | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | Off         |
-| Shutdown on Power Loss                           | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30                                   | Díshocraigh |
-| Super Deep Sleep Duration                        | How long the deepest sleep state lasts                                                                                                                                                     | —           |
-| Wait for Bluetooth Duration                      | How long to wait for a phone to connect before sleeping                                                                                                                                    | 1 minute    |
-
-## Network Config
-
-On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
-on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
-
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
-
-| Setting                     | Cur síos                                                                                                                                                                                                                                                                                                                                                       | Default                   |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Address Mode                | **DHCP**, or **Static** with the four address fields that follow                                                                                                                                                                                                                                                                                               | DHCP                      |
-| Ethernet Enabled            | Use a wired connection. Shown only on hardware that has Ethernet                                                                                                                                                                                                                                                                               | Off                       |
-| IP / Gateway / Subnet / DNS | The static address, shown only when **Address Mode** is **Static**                                                                                                                                                                                                                                                                                             | —                         |
-| NTP Server                  | Time synchronization server                                                                                                                                                                                                                                                                                                                                    | `meshtastic.pool.ntp.org` |
-| Password                    | Network password. Appears only once **WiFi Enabled** is on                                                                                                                                                                                                                                                                                     | —                         |
-| Rsyslog Server              | Remote logging server                                                                                                                                                                                                                                                                                                                                          | —                         |
-| SSID                        | Network name to connect to. Appears only once **WiFi Enabled** is on. **Scan Wi-Fi QR code** fills it and **Password** from a standard Wi-Fi QR code; on Android, holding the phone against a Wi-Fi NFC tag while this screen is open fills them the same way, and the app offers to open system settings if NFC is turned off | —                         |
-| UDP broadcasting            | Share mesh traffic with other nodes over the local network                                                                                                                                                                                                                                                                                                     | Off                       |
-| WiFi Enabled                | Connect the node to Wi-Fi                                                                                                                                                                                                                                                                                                                                      | Off                       |
-
-![Network Config with a static IPv4 address entered](../../assets/screenshots/settings_ipv4_field.png)
-
-## Bluetooth Config
-
-On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
-
-| Setting           | Cur síos                                                                                                                                                                                                                                                                                                                    | Default                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Bluetooth Enabled | Turn the node's Bluetooth on or off                                                                                                                                                                                                                                                                                         | On, except on some nodes with a color screen                              |
-| Fixed Pin         | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456                                                                    |
-| Pairing Mode      | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)**                                                                                                                                                                                                                                                | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
-
-## Security Config
-
-On **Settings → Security**. The screen is grouped into cards: **Packet authenticity**, **Direct Message Key** (your node's key pair), **Admin Keys**, **Logs**, and **Administration**.
-
-| Setting                | Cur síos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Default                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Admin Key              | Public keys permitted to administer this node remotely, up to three                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Ní dhéanfaidh sé             |
-| Backup Keys            | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Debug Logs             | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Off                          |
-| Delete Key Backup      | Remove the stored key backup from this phone                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —                            |
-| Managed Device         | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | Off                          |
-| Private Key            | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it                                                                                                                                                                                                                                                                                                                                                                            | Generated by the node        |
-| Protection level       | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation                                                                                                                                                                                                                                                                                             | Compatible                   |
-| Public Key             | Your node's public key (read-only)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Derived from the private key |
-| Regenerate Private Key | Issues a new keypair for this node, behind a confirmation. Every peer that knew your old key must learn the new one                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| Restore Keys           | Write the backed-up keys back to the node (available once a backup exists)                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Serial Console         | Serial console over the Stream API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | On                           |
-
-### Lockdown Mode
-
-Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
-supporting firmware; the row doesn't appear otherwise.
-
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
-
-Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
-(SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.
-Turning lockdown off later decrypts your storage and reboots the device, but the port stays locked.
-Reopening it takes a full chip erase with a debug probe, which destroys everything on the device.
-
-Alongside the passphrase you set the limits that end a session automatically:
-
-| Field                                    | What it does                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Boots remaining                          | How many device boots the unlocked state survives. Starts at 50           |
-| Hours until expiry                       | Wall-clock lifetime of the unlocked state                                                 |
-| Session cap (minutes) | A per-boot uptime cap on the unlocked state. 0, the default, means no cap |
-
-Once active, the row reads _Active — storage encrypted, this connection authenticated_ when
-unlocked, or _Active — enter your passphrase to unlock this connection_ when not. **Lock Now**
-ends the current session immediately. Repeated wrong passphrases are rate-limited with a
-back-off before you can try again.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — optional feature modules and device administration
-- [Signal Meter](signal-meter) — how modem presets affect signal quality thresholds
-- [LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora) — detailed LoRa settings reference on meshtastic.org
-- [Initial configuration](https://meshtastic.org/docs/getting-started/initial-config) — region setup guide on meshtastic.org
+Cumraigh aitheantas úsáideora do nóid, an réigiún agus paraiméadair LoRa, iompar suímh agus cumhachta, nascacht líonra agus Bluetooth, agus socruithe slándála.
+
+## Conas a oibríonn na scáileáin seo
+
+Tá gach rud anseo ar scáileán **Socruithe**. Tá **Úsáideoir**, **LoRa**, **Cainéil** agus **Slándáil** liostaithe ansin go díreach, faoi **Cumraíocht**. Tá **Gléas**, **Suíomh**, **Cumhacht**, **Líonra**, **Taispeáint** agus **Bluetooth** leibhéal níos faide síos, faoi **Socruithe → Cumraíocht gléis**. Ní thaispeántar **Líonra** ach ar nóid a bhfuil Wi-Fi nó Ethernet acu, agus ní thaispeántar **Bluetooth** ach ar nóid a bhfuil Bluetooth acu.
+
+Aimsíonn an réimse **Cuardaigh socruithe** ag barr scáileán **Socruithe** socrú de réir a ainm, a thuairisce, nó téarma gaolmhar cosúil le *ttl* do **Teorainn Hop**. Nuair a roghnaíonn tú toradh, osclaítear an scáileán a shealbhaíonn an socrú, scrollaítear go dtí é, agus aibhsítear ar feadh nóiméid é. Nuair a riaraíonn tú nód cianda, fágtar socruithe aip an fhóin seo as na torthaí.
+
+Gan nód nasctha, osclaíonn na scáileáin fós agus taispeánann siad na socruithe a léadh go deireanach ó do nód féin, faoin líne *Ceangail le gléas chun na socruithe seo a athrú.* Bíonn na rialuithe díchumasaithe go dtí go nascann nód.
+
+Úsáideann socruithe rialuithe caighdeánacha sainroghanna — liostaí anuas, scoránaithe agus sleamhnáin:
+
+| Rialú | Scáileán |
+|---------|------------|
+| Liosta anuas | ![Socrú liosta anuas, leathnaithe chun a liosta roghanna a thaispeáint](../../assets/screenshots/settings_dropdown.png) |
+| Scoránaí | ![Socrú scoránaí sa staid ar siúl](../../assets/screenshots/settings_switch.png) |
+| Sleamhnán | ![Socrú sleamhnáin lena luach uimhriúil reatha ar taispeáint](../../assets/screenshots/settings_slider.png) |
+
+## Socruithe úsáideora
+
+### Próifíl an úsáideora
+
+Ar **Socruithe → Úsáideoir**. Taispeánann an scáileán freisin an **ID Nóid** agus an **Samhail crua-earraí** a bhfuil léamh amháin orthu.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Raidióeachtrach ceadúnaithe (Ham) | Cas air má tá ceadúnas raidió eachtraigh agat. Cuirtear casadh air taobh thiar de bhosca deimhnithe, mar baintear eochracha criptiúcháin an chainéil sa mhodh ceadúnaithe agus seoltar gach trácht mar théacs soléite. Ar firmware a shíníonn pacáistí, cuireann an achoimre leis go gceanglaíonn NodeInfo sínithe d'ainm glaoch le heochair do nóid gan fianaise go bhfuil ceadúnas agat, agus go mbraitheann sínithe athruithe ach nach ndéanann sé trácht príobháideach ná nach stopann sé athchraoladh. Ar do nód féin athlipéadaíonn sé ansin **Ainm Fada** mar **Ainm glaoch** (suas le 7 carachtar) agus cuireann sé **Ainm Fada** ar leith, roghnach, a cheangaltar leis an ainm glaoch. Le riaradh cianda fanann an réimse mar **Ainm Fada** | As |
+| Ainm Fada | An t-ainm a chraolann do nód. Suas le 24 beart ar firmware 2.8 nó níos nuaí, agus 39 ar fhirmware níos sine. Chun nód eile a athainmniú ar an ngléas seo amháin, féach [Ainmneacha taispeána](nodes#display-names) | Socraithe ag an bhfirmware |
+| Gearrainm | Suas le ceithre charachtar | Socraithe ag an bhfirmware |
+| Teachtaireacht Stádais | Stádas gearr saor-téacs poiblí a thaispeánann nóid eile in aice le do nód, suas le 80 beart, glanta leis an **✕** sa réimse. Craolann an nód chuig an mogall é nuair a athraíonn tú é agus arís gach 12 uair an chloig. Teastaíonn firmware 2.7.20 nó níos nuaí uaidh, agus níl sé ann murach sin | Folamh |
+| Ní féidir teachtaireacht a chur chuige | Marcálann sé an nód mar nód nach ndéantar faireachán air nó bonneagar, nód nár cheart duine ar bith teachtaireacht a chur chuige. Taispeánann an aip seo le deilbhín ar liosta na nód é. Teastaíonn firmware 2.6.9 nó níos nuaí chun é a athrú | As |
+
+### Athruithe a chur i bhfeidhm
+
+Taispeántar an fóota cibé uair a athraíonn tú rud ar bith. Caitheann **Díbir** an t-athrú amach, agus scríobhann an cnaipe eile chuig an nód é: léitear **Sábháil & atosaigh** ar na scáileáin a chuireann an firmware i bhfeidhm le hathtosú — Suíomh, Líonra, Bluetooth, Slándáil, agus formhór scáileán na modúl — agus **Sábháil** i ngach áit eile.
+
+Sábhálann an teachtaireacht stádais leis an **Sábháil** céanna, ach ní athtosaíonn sé an nód riamh — agus, cosúil leis an gcuid eile den scáileán seo, is féidir é a chur in eagar ar nód cianda a riaraíonn tú. Do do nód féin tá gearrbhealach ann fad a bhíonn sé nasctha: brúigh agus coinnigh do nód sa [liosta nód](nodes.md) agus roghnaigh **Nuashonraigh stádas**. Níl gearrbhealach ag firmware níos sine ná ag nód nach bhfuil nasctha — is é an réimse féin an bealach isteach fós.
+
+## Cumraíocht gléis
+
+Ar **Socruithe → Cumraíocht gléis → Gléas**. Socraíonn na socruithe seo ról an nóid ar an mogall agus iompar crua-earraí áitiúil.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| GPIO cnaipe / GPIO buzzer | Ardchéim: cé na bioráin a nascaitear leis an gcnaipe úsáideora agus leis an mbuzzer PWM | 0 (réamhshocrú an bhoird) |
+| Ról an Ghléis | Iompar an nóid: **Cliant**, **Cliant Balbh**, **Cliant Folaithe**, **Bonn Cliant**, **Ródaire**, **Ródaire Déanach**, **Rianaire**, **Braiteoir**, **TAK**, **Rianaire TAK**, nó **Caillte agus Aimsithe**. Tá cur síos ar an ról roghnaithe faoin réimse. Nuair a roghnaíonn tú **Ródaire** nó **Ródaire Déanach** osclaítear bosca ina ndeimhníonn tú gur léigh tú treoir ról an ghléis sula ngníomhachtaítear **Glac leis** | Cliant |
+| Díchumasaigh splanc LED an bhuailte | Rialaíonn sé an LED stádais a splancann. Cé go ndeir an lipéad é, bíonn an scoránaí ar siúl nuair a splancann an LED | Ar (splancann an LED) |
+| Tapáil dhúbailte mar chnaipe | Treoraigh tapáil dhúbailte ar luasmhéadar tacaithe mar chnaipe a bhrú | As |
+| Eatramh craolta faisnéise nóid | Cé chomh minic is a fhógraíonn an nód é féin arís. Liosta anuas de eatraimh seasta: **Gan socrú**, ansin 3 go 72 uair an chloig | 3 uair an chloig |
+| Mód athchraolta | Na pacáistí a athsheolann an nód: **Gach ceann**, **Gach ceann gan díchódú**, **Áitiúil Amháin**, **Eolach Amháin**, **Níl ceann**, nó **Portnumbair Croí Amháin**. Tá cur síos ar an mód roghnaithe faoin réimse. Ní cheadaítear **Níl ceann** le róil Ródaire | Gach ceann |
+| Crios ama | Teaghrán crios ama POSIX do dhátaí ar scáileán an nóid agus ina logáil. Líonann **Úsáid crios ama an ghléis seo** é ón bhfón nó ón ríomhaire a reáchtálann an aip, agus glanann an **✕** é | Folamh |
+| Triple Click Ad Hoc Ping | Seol suíomh ar an bpríomhchainéal nuair a bhrúitear cnaipe an úsáideora trí huaire | Ar |
+
+## Cumraíocht LoRa
+
+Ar **Socruithe → LoRa**. Socraíonn na socruithe seo cá agus conas a chraolann an nód. Tá Réigiún, réamhshocrú agus na socruithe modem de láimh ar chárta **Roghanna**. Tá an chuid eile ar **Ardchéim**.
+
+> ⚠️ **Tábhachtach:** Má oibríonn tú gan an réigiún ceart, féadfaidh sé rialacháin raidió áitiúla a sárú. Féach an [treoir cumraíochta réigiúin](https://meshtastic.org/docs/getting-started/initial-config) ar meshtastic.org le haghaidh sonraí.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Leithead bhanda (kHz) | Mód láimhe amháin: leithead bhanda an chainéil in kHz, clóscríofa isteach go díreach. Ar réigiún 2.4 GHz cuireann an aip liosta de na leithead bhanda a thacaíonn do nód ort ina ionad, agus **Réamhshocrú (812.5 kHz)** ag a bharr. Taispeánann luach stóráilte nach bhfuil ar an liosta sin mar *Gan tacaíocht* agus cuireann sé cosc ar shábháil go dtí go roghnaíonn tú ceann a dtacaítear leis | Ó réamhshocrú |
+| Ráta Códaithe | Mód láimhe amháin: 5 go 8, denominator 4/n. Costas aeir níos mó ar níos mó athshláinte | Ó réamhshocrú |
+| Sárú Ráta Códaithe | Mód réamhshocraithe amháin, firmware 2.7.18 nó níos nuaí: ardaíonn sé ráta códaithe an réamhshocraithe chun níos mó ceartúcháin earráidí, agus coinníonn sé a leithead bhanda agus a fhachtóir scaipthe. Tairgtear rátaí atá níos airde ná ráta an réamhshocraithe féin amháin, agus níl aon cheann ag réamhshocrú atá ag 4/8 cheana féin. Oibríonn nóid ar an réamhshocrú céanna fós lena chéile, ach tógann gach pacáiste níos faide ar an aer agus úsáideann sé níos mó den timthriall dualgais. Má athraíonn tú go réamhshocrú a shásaíonn an sárú cheana féin, athshocraítear é go réamhshocrú an réamhshocraithe | Réamhshocrú an réamhshocraithe |
+| Sárú minicíochta | Déanann sé neamhshuim den mhinicíocht oibriúcháin ríomhtha go hiomlán, i MHz. Ní aistríonn sé an luach ríomhtha. Nuair a bhíonn sé 0 taispeánann an réimse an mhinicíocht ríomhtha agus **Uathoibríoch** in aice leis | 0 (úsáid an ríomhtha) |
+| Sliotán minicíochta | Cén sliotán laistigh de bhanda an réigiúin a úsáidtear. Ag 0 roghnaíonn an réigiún an sliotán, de ghnáth ó ainm an phríomhchainéil, agus taispeánann an réimse an sliotán sin agus **Uathoibríoch** in aice leis | 0 (uathoibríoch) |
+| Teorainn Hop | Cé mhéad uair is féidir teachtaireacht a athdhéanamh sula stopann sí de bheith á seachadadh, 0 go 7 | 3 |
+| Neamhaird ar MQTT | Scrios pacáistí a tháinig ó MQTT seachas thar an aer. Casann an firmware air duit aon uair a shocraíonn tú réigiún a bhfuil teorainn timthriall dualgais aige — banda na hEorpa, an Téalainn, agus Ukraine 433 | As, go dtí go socraíonn tú réigiún a bhfuil teorainn timthriall dualgais aige |
+| OK do MQTT | Ceadaigh do phacáistí a sheoladh ar aghaidh chuig MQTT ag geataí | As |
+| Sáraigh an timthriall dualgais | Déanann sé neamhshuim de theorainn timthriall dualgais an réigiúin. Neamhdhleathach i bhformhór na réigiún; cas air amháin áit a bhfuil do cheadúnas ag ceadú é | As |
+| Lucht gaoithe PA díchumasaithe | Múch lucht gaoithe an chumhachtmhéadaitheora. Ní thaispeántar ach ar chrua-earraí a bhfuil ceann acu aige | As |
+| Réamhshocruithe | Trádáil luais agus raon, liostaithe faoin ainm iomlán mar **Raon Fada - Tapa**. Féach [Réamhshocruithe modem](#modem-presets) | Long Fast. Nuair a shocraítear nód ar firmware 2.8 nó níos nuaí don réigiún na Stát Aontaithe den chéad uair, roghnaíonn an aip Long Turbo |
+| Réigiún | Réigiún rialála do bhandaí minicíochta. Caithfidh tú é seo a shocrú sula gcraoltar. Ar firmware 2.8 nó níos nuaí, cruthaíonn an chéad réigiún a shocraítear eochair aitheantais an nóid agus tugann sé uimhir nóid nua dó | Gan socrú (caithfear cumrú) |
+| Gnóchan athghlactha RX | Gnóchan breise glactha ar raidió SX126x; costas beagán srutha | Ar |
+| Fachtóir scaipthe | Mód láimhe amháin: 5 go 12. Níos airde scaipeann sé níos faide ach níos moille. Ar raidió SX127x (RF95) ní ghlacann an firmware le 5 nó 6 agus úsáideann sé 11 ina ionad | Ó réamhshocrú |
+| Craoladh ar cumas | Má mhúchann tú é seo déanann sé an nód d'fhaighteoir amháin | Ar |
+| Cumhacht craolta | I dBm. Úsáideann 0 an chumhacht is airde atá dleathach don réigiún, rud a oireann do fhormhór na nód | 0 (uasmhéid an réigiúin) |
+| Mód trédhearcach | Déanann sé an nód ina mhodem LoRa amh do chlár eile mar meshtasticd. Iarrann an aip deimhniú sula gcasann tú air, mar stopann teachtaireacht, suímh, nuashonruithe nóid agus riaradh cianda ag obair ón aip fad a bhíonn sé ar siúl. Ní fhéadfaidh tú é a athrú ach ar an nód a bhfuil tú nasctha leis; taispeánann nód cianda a bhfuil sé air é mar léamh amháin, mar ní shroicheann riaradh cianda nód sa mhód trédhearcach. Déanann firmware nach dtacaíonn leis an socrú a neamhaird, agus deir an sábháil é | As. Féach [Mód trédhearcach](connections#transparent-mode) |
+| Úsáid réamhshocrú | Múch é chun **Fachtóir scaipthe**, **Ráta códaithe** agus **Leithead bhanda** a shocrú de láimh in ionad iad a thógáil ón réamhshocrú modem | Ar |
+
+Tá liosta na réamhshocruithe scagtha freisin de réir an mhéid a cheadaíonn dlí do do réigiún, mar sin ní thaispeántar réamhshocrú a bhfuil cead aige i réigiún amháin i réigiún eile. Dá bhrí sin, féadfaidh réigiún a athrú do réamhshocrú reatha a dhéanamh neamhdhleathach — deisíonn an aip é duit, ag athrú go réamhshocrú réigiúin féin in ionad socrú nach bhfuil in úsáid a fhágáil ann. Scagtar liosta na réigiún féin de réir an bhfuil firmware tacaíocht aige dóibh, mar sin ní thaispeántar na réigiúin a cuireadh le 2.8 ach ar 2.8 nó níos nuaí, chomh maith leis an réigiún atá socraithe ar an nód cheana féin.
+
+Is réigiúin leithdháiltí raidió ceadúnaithe é cuid acu a bhfuil réamhshocruithe acu nach féidir ach le hoibritheoirí ceadúnaithe iad a úsáid. Ar firmware 2.8 nó níos nuaí tá an aip ar an eolas faoi na réigiúin sin, agus liathaíonn sé liosta iomlán na **Réamhshocruithe** go dtí go gcasann tú **Raidió eachtrach ceadúnaithe (Ham)** ar an nód a bhfuil tú ag cumrú dó; deir an téacs faoin réimse é sin fad a bhíonn sé liath.
+
+### Réamhshocruithe modem
+
+Teastaíonn firmware 2.8 nó níos nuaí ó na réamhshocruithe Lite, Narrow, Medium Turbo agus Tiny — ní thaispeánann an aip iad ar nóid níos sine.
+
+Úsáideann an tábla seo na gearrainmeanna. Litrítear gach ceann amach sa liosta anuas **Réamhshocruithe**, mar shampla **Raon Fada - Tapa**, **Raon Gearr - Turbo** agus **Lite - Mall**.
+
+Tá luachanna **Teorainn SNR** diúltach d'aon ghnó. Is féidir le LoRa comharthaí a dhíchódú *faoi* urlár an torainn, mar sin ciallaíonn teorainn níos diúltaí go dtacaíonn an réamhshocrú le comhartha níos laige, níos torannaí (raon níos mó). Féach [Conas a oibríonn an Méadar Comhartha](signal-meter) le haghaidh míniúchán iomlán.
+
+| Réamhshocrú | Raon | Luas | Teorainn SNR | Is fearr le haghaidh |
+|--------|-------|-------|-----------|----------|
+| Short Turbo | ~1 km | 21.9 kbps | −7.5 dB | Uirbeach dlúth le radharc díreach; feidhmchláir mhóra sonraí |
+| Short Fast | ~3 km | 10.9 kbps | −7.5 dB | Comharsanachtaí uirbeacha; foirgnimh laistigh de chúpla bloc |
+| Short Slow | ~5 km | 6.25 kbps | −10 dB | Raon gearr bruachbhailte; dlús measartha foirgneamh |
+| Medium Fast | ~5 km | 3.52 kbps | −12.5 dB | Ceantair bhruachbhailte; dlús measartha foirgneamh |
+| Medium Slow | ~8 km | 1.95 kbps | −15 dB | Bruachbhailte/tuaithe; raon measartha le luas níos moille |
+| Long Turbo | ~10 km | 1.34 kbps | −17.5 dB | Raon cosúil le Long Fast ach le leithead bhanda 500 kHz; trufail níos tapúla |
+| Long Fast | ~10 km | 1.1 kbps | −17.5 dB | **Úsáid ghinearálta (réamhshocrú)** — raon agus luas cothromaithe |
+| Long Moderate | ~20 km | 0.34 kbps | −17.5 dB | Tuaithe le tír-raon éigin; úsáid uaireanta |
+| Lite Fast | ~5 km | 1.76 kbps | −12.5 dB | Banda SRD 866 MHz na hEorpa (leithead bhanda 125 kHz); comparáideach le Medium Fast |
+| Lite Slow | ~10 km | 0.98 kbps | −15 dB | Banda SRD 866 MHz na hEorpa (leithead bhanda 125 kHz); comparáideach le Long Fast |
+| Narrow Fast | ~5 km | 2.28 kbps | −7.5 dB | Banda 868 MHz na hEorpa (leithead bhanda 62.5 kHz); seachnaíonn sé cur isteach ó ghléasanna eile |
+| Narrow Slow | ~10 km | 1.30 kbps | −10 dB | Banda 868 MHz na hEorpa (leithead bhanda 62.5 kHz); comparáideach le Long Fast |
+| Medium Turbo | ~5 km | 7.0 kbps | −12.5 dB | Cosúil le Medium Fast ach le leithead bhanda 500 kHz; ní dleathach i ngach réigiún. Teastaíonn firmware 2.8 nó níos nuaí uaidh |
+| Tiny Fast | ~10 km | 0.68 kbps | −7.5 dB | Bandaí ceadúnaithe a theorannaíonn an leithead bhanda a thógtar; úsáideann na réamhshocruithe seo 15.6 kHz. Teastaíonn firmware 2.8 nó níos nuaí uathu, raidió SX126x nó SX127x, agus TCXO de ±5 ppm nó níos fearr |
+| Tiny Slow | ~20 km | 0.33 kbps | −10 dB | Na srianta bandaí céanna is atá ag Tiny Fast, raon níos faide. Na riachtanais firmware, nód agus TCXO céanna |
+| Long Slow | ~30 km | 0.18 kbps | −20 dB | Díchosúil. Fós inroghnaithe, ach féadfar é a bhaint i scaoileadh firmware amach anseo |
+| Very Long Slow | ~40+ km | 0.09 kbps | −20 dB | Díchosúil. Ní thacaíonn firmware 2.6.5 agus níos nuaí leis a thuilleadh |
+
+#### Réamhshocrú modem a roghnú
+
+Rialaíonn an réamhshocrú modem an trádáil bhunúsach idir **raon** agus **ráta sonraí**:
+
+- **Réamhshocruithe níos moille** úsáideann siad níos mó scaipthe, rud a fhágann go ndíchódaítear comharthaí ag leibhéil comhartha níos laige (teorainn SNR níos ísle). Ciallaíonn sé sin raon níos faide ach beart níos lú sa soicind.
+- **Réamhshocruithe níos tapúla** pacálann siad níos mó sonraí i ngach craoladh ach teastaíonn comhartha níos láidre uathu le go ndíchódófaí iad.
+
+**Treoir phraiticiúil:**
+
+- **Mogall uirbeach (go leor nód, gearrfhad):** Úsáid **Long Fast** (réamhshocrú) nó **Short Fast**. Ciallaíonn luas níos airde níos lú brúdh ar an aer nuair a roinneann go leor nód an cainéal.
+- **Mogall tuaithe/tanaí (nóid bheaga, fad mór):** Úsáid **Long Moderate**. Tá raon níos tábhachtaí ná luas nuair a bhíonn nóid i bhfad óna chéile.
+- **Comhlíonadh rialacháin 866/868 MHz na hEorpa:** Úsáid **Lite Fast**, **Lite Slow**, **Narrow Fast** nó **Narrow Slow** — tá siad optamaithe do bhandaí SRD/868 MHz na hEorpa le leithead bhanda níos caoile.
+- **Naisc bhonneagair sheasta:** Úsáid **Short Turbo** nó **Long Turbo** le haghaidh naisc phointe-go-pointe ded le antanna maithe agus radharc díreach.
+- **Timpeallachtaí measctha:** Fan le **Long Fast** — is é réamhshocrú an phobail é agus cinntíonn sé comhoiriúnacht le daoine eile i do cheantar.
+
+Caithfidh gach nód ar an bpríomhchainéal an réamhshocrú modem céanna a úsáid. Ní féidir le nóid a bhfuil réamhshocruithe mí-mheaitseálta acu cumarsáid a dhéanamh fiú má roinneann siad an mhinicíocht agus an eochair chriptiúcháin chéanna.
+
+Glacann na meastacháin raoin sa tábla [Réamhshocruithe modem](#modem-presets) leis an tír réidh agus antanna measartha. Méadaíonn buntáiste airde (cnoc, díon) raon éifeachtach go mór. Is minic a bhíonn Ródaire cuí le Long Fast níos fearr ná nód ar leibhéal na talún le Long Slow.
+
+## Cumraíocht taispeána
+
+Ar **Socruithe → Cumraíocht gléis → Taispeáint**. Rialaíonn siad **scáileán an nóid féin**, ní scáileán na haipe.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Clog 12 uair | Taispeáin clog an nóid mar 12 uair seachas 24 uair | As |
+| Cuir aghaidh ar an tuaisceart i gcónaí | Ní thaispeántar ach do nód ar firmware níos sine ná 2.7.1, nó fad a bhíonn an socrú fós ar siúl. Déanann firmware 2.7.1 agus níos nuaí neamhshuim de: roghnaítear stíl an chompáis ar an nód, ina roghchlár **Compás** | As |
+| Ceann bunúsach trom | Tarraing téacs ceann an scáileáin i gcló trom | As |
+| Eatramh carúsála | Cé chomh minic is a bhogann an nód go dtí a scáileán eile ar a shon féin: **Gan socrú** (riamh), nó 15 soicind go 15 nóiméad | Gan socrú |
+| Treoshuíomh compáis | Fritháireamh rothlaithe don rós compáis: **0°**, **90°**, **180°** nó **270°**, gach ceann acu le athróg **Inbhéartaithe** | 0° |
+| Mód taispeána | Leagan amach an scáileáin: **Leagan amach scáileáin 128x64 réamhshocraithe**, **Optamaithe do thaispeántóirí 2 dhath**, **Barra uachtair inbhéartaithe do thaispeántóirí 2 dhath**, nó **Taispeántóirí TFT lán-dathúla** | Réamhshocrú, nó dath ar nóid a bhfuil scáileán datha acu |
+| Aonaid taispeána | **Méadrach** nó **Impiriúil** ar scáileán an nóid | Méadrach |
+| Cas an scáileán | Cas an taispeántóir le haghaidh suiteála inbhéartaithe | As |
+| Ainmneacha fada nóide | Taispeáin ainmneacha iomlána nóid ar scáileán an nóid in ionad gearrainmeanna. Taispeántar do firmware 2.7.13 agus níos déanaí | As |
+| Burbáin teachtaireachta | Tarraing teachtaireachtaí ar scáileán an nóid mar bhurbáin. Taispeántar do firmware 2.7.19 agus níos déanaí | Ar scáileán datha 200 picteilíní nó níos mó, eile As |
+| Cineál OLED | Sárú ar bhrath uathoibríoch OLED: **Brath go huathoibríoch**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, nó **SH1107 Rothlaithe** | Brath go huathoibríoch |
+| Scáileán ar siúl ar feadh | Cé chomh fada agus a fhanann an taispeántóir lasta tar éis brú cnaipe nó teachtaireacht a fháil: 15 soicind go uair an chloig, nó **Ar siúl i gcónaí** | 10 nóiméad |
+| Dúisigh an scáileán le tapáil nó gluaiseacht | Lasann an scáileán nuair a thapáiltear nó a bogtar an nód. Teastaíonn luasmhéadar uaidh | As |
+
+## Cumraíocht suímh
+
+Ar **Socruithe → Cumraíocht gléis → Suíomh**. Socraíonn na socruithe seo cá dtagann suíomh an nóid agus cé chomh minic is a roinntear é.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Eatramh craolta | An fad is faide a théann an nód gan a shuíomh a chraoladh: **Gan socrú**, nó 1 nóiméad go 72 uair an chloig | 1 uair an chloig |
+| Suíomh seasta | Craol **Domhanleithead**, **Fadlíne** agus **Airde** a iontráladh de láimh in ionad seasamh beo GPS. **Socraigh ó shuíomh an ghléis seo** líonann iad ón bhfón nó ón mbrabhsálaí a reáchtálann an aip | As |
+| GPIO cumasaithe GPS / GPIO faighte GPS / GPIO tarchuir GPS | Ardchéim: na bioráin a nascaitear le modúl breiseáin GPS. Folaithe ar chláir a bhfuil GPS nasctha ag a ndéantóir, mura bhfuil luach ag bior cheana | 0 |
+| Mód GPS | **Cumasaithe**, **Díchumasaithe**, nó **Níl ann**. Folaithe fad a bhíonn **Suíomh seasta** ar siúl | Ag brath ar an gcrua-earra |
+| Fad íosta | I méadair. Le **Suíomh cliste** ar siúl, cé chomh fada agus is gá duit bogadh sula measfar craoladh | 100 m |
+| Eatramh íosta | Le **Suíomh cliste** ar siúl, an gap is giorra idir craoltaí nuair a shroichtear an fad | 5 nóiméad |
+| Bratacha suímh | Grúpa ticbhosaí a roghnaíonn na réimsí a thaistealaíonn leis an suíomh, mar airde, a thagairt agus a chruinneas, satailítí le feiceáil, agus an t-am | **Airde**, **Is é Airde Meán Leibhéal na Mara**, **Luas feithicle**, **Treo feithicle**, **DOP**, **Líon satailítí** |
+| Suíomh cliste | Craoladh bunaithe ar ghluaiseacht seachas ar an gclog amháin | Ar |
+| Eatramh nuashonraithe | Cé chomh minic is a iarrann an nód seasamh ar a GPS. Folaithe fad a bhíonn **Suíomh seasta** ar siúl | 2 nóiméad |
+
+## Cumraíocht cumhachta
+
+Ar **Socruithe → Cumraíocht gléis → Cumhacht**. Déanann na socruithe seo malartú idir saol na cadhnra agus infhaighteacht.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Sárú iolraithe ADC | Cas air ceartú láimhe do léamha voltais na cadhnra | As |
+| Sárú ADC | An fachtóir ceartúcháin féin, ní thaispeántar ach fad a bhíonn an sárú ar siúl | — |
+| Seoladh I2C INA_2XX na cadhnra | Seoladh braiteora cumhachta de shraith INA seachtrach, má tá ceann suiteáilte | 0 |
+| Am íosta dúiseachta | An t-am is giorra a fhanann an nód ina dhúiseacht tar éis dúiseacht | 10 soicind |
+| Sábháil cumhachta | Codail a mhéid is féidir. Ar róil Rianaire agus Braiteoir cuimsíonn sé seo an raidió LoRa. Ní don nód a úsáideann tú leis an aip, nó do nód gan cnaipe úsáideora | As |
+| Múchadh ar chailleadh cumhachta | Cé chomh fada tar éis cumhacht sheachtrach a bhaint a mhúchann an nód. **Gan socrú** á dhíchumasú, agus ardaítear luachanna faoi 30 soicind go 30 | Gan socrú |
+| Fad codlata an-dhomhain | Cé chomh fada agus a mhaireann an staid codlata is doimhne | — |
+| Fan le fad Bluetooth | Cé chomh fada agus a fhanann sé le fón a nascadh sula gcodlaíonn sé | 1 nóiméad |
+
+## Cumraíocht líonra
+
+Ar **Socruithe → Cumraíocht gléis → Líonra**, ar nóid a bhfuil Wi-Fi nó Ethernet acu. Nuair a bhíonn an nód ar líonra, taispeánann cárta **Naisc reatha:** ag barr an scáileáin a **Wi-Fi IP:** nó **Ethernet IP:**.
+
+> ⚠️ **Rabhadh:** Nuair a chasann tú air **WiFi Cumasaithe** nó **Ethernet Cumasaithe**, cuireann sé deireadh leis an nasc Bluetooth idir do fhón agus an nód. Atosaigh an nasc thar an líonra ina dhiaidh sin ón scáileán [Naisc](connections), nó múch an Wi-Fi arís ó scáileán an nóid féin nó thar USB. Athtosaíonn an nód i gcónaí freisin nuair a shábhálann tú an scáileán seo.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Mód seoltaí | **DHCP**, nó **Statach** leis na ceithre réimse seoltaí a leanann | DHCP |
+| Ethernet Cumasaithe | Úsáid nasc sreangaithe. Ní thaispeántar ach ar chrua-earraí a bhfuil Ethernet acu | As |
+| IP / Geata / Fo-líonra / DNS | An seoladh statach, ní thaispeántar ach nuair a bhíonn **Mód seoltaí** **Statach** | — |
+| Freastalaí NTP | Freastalaí sioncrónaithe ama | `meshtastic.pool.ntp.org` |
+| Pasfhocal | Pasfhocal an líonra. Ní thaispeántar ach nuair a bhíonn **WiFi Cumasaithe** ar siúl | — |
+| Freastalaí Rsyslog | Freastalaí logála cianda | — |
+| SSID | Ainm an líonra le nascadh leis. Ní thaispeántar ach nuair a bhíonn **WiFi Cumasaithe** ar siúl. Taispeánann **Roghnaigh líonra Wi-Fi ón liosta** na líonraí 2.4 GHz timpeall an fhóin nó an ríomhaire (tá an líonra reatha ar an mbarr, marcálann glas líonraí a bhfuil pasfhocal acu). Tar éis duit líonra a bhfuil pasfhocal aige a roghnú, iarrann fuinneog ar leith air, agus tar éis **Ceangail** faigheann an gléas an líonra agus an pasfhocal láithreach agus nascann sé leis (cosúil le **Seol**); nascann líonra gan pasfhocal láithreach. Ní léann an aip pasfhocail shábháilte an fhóin riamh. Líonann **Scan cód QR Wi-Fi** é agus **Pasfhocal** ó chód QR Wi-Fi caighdeánach; ar Android, má choinníonn tú an fón i gcoinne clib NFC Wi-Fi fad a bhíonn an scáileán seo ar oscailt, líonann sé iad ar an mbealach céanna, agus tairgeann an aip oscailt socruithe an chórais má tá NFC as | — |
+| Craoladh UDP | Roinn trácht an mhogaill le nóid eile thar an líonra áitiúil | As |
+| WiFi Cumasaithe | Nasc an nód le Wi-Fi | As |
+
+![Cumraíocht Líonra le seoladh IPv4 statach iontráilte](../../assets/screenshots/settings_ipv4_field.png)
+
+## Cumraíocht Bluetooth
+
+Ar **Socruithe → Cumraíocht gléis → Bluetooth**, ar nóid a bhfuil Bluetooth acu.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Bluetooth Cumasaithe | Cas an Bluetooth ar an nód air nó as | Ar, ach amháin ar roinnt nód a bhfuil scáileán datha acu |
+| Pionna seasta | Cód PIN le péireáil, in úsáid le **PIN Seasta**. Caithfidh sé a bheith sé dhigit ó 100000 go 999999, mar sin ní cheadaítear nialas tosaigh. Éiríonn an réimse dearg agus fanann **Sábháil** díchumasaithe nuair a chuireann tú an PIN in eagar go neamhbhailí, nó nuair a bhíonn **Mód péireála** ar **PIN Seasta** agus an PIN neamhbhailí | 123456 |
+| Mód péireála | **PIN Randamach**, **PIN Seasta**, nó **Gan PIN (Just Works)** | **PIN Randamach** ar nóid a bhfuil scáileán acu, **PIN Seasta** ar nóid gan ceann |
+
+## Cumraíocht slándála
+
+Ar **Socruithe → Slándáil**. Tá an scáileán grúpáilte i gcártaí: **Barántúlacht pacáiste**, **Eochair Teachtaireachta Díreacha** (péire eochrach an nóid), **Eochracha riaracháin**, **Logáil**, agus **Riaradh**.
+
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| Eochair riaracháin | Eochracha poiblí a cheadaítear chun an nód seo a riaradh go cianda, suas le trí | Níl ceann |
+| Eochracha cúltaca | Sábháil cúltaca criptithe d'eochracha an nóid ar an bhfón seo. Do do nód féin amháin, agus ní san aip deisce | — |
+| Logáil dífhabhtaithe | Aschur logáil dífhabhtaithe beo thar sraithchalaí, agus féach agus easpórtáil logáil nód le suíomh curtha in iúl thar Bluetooth | As |
+| Scrios cúltaca eochrach | Bain an cúltaca eochrach stóráilte ón bhfón seo | — |
+| Gléas bainistithe | Glasann sé an liosta Cumraíochta ar fad, ní cainéil amháin — éiríonn gach socrú ar an nód inléite amháin agus ní féidir ach le riarthóir aon rud a athrú. Ní féidir é a roghnú ach amháin nuair a bhíonn eochair 32 beart ag **Eochair riaracháin**, agus má shábhálann tú gan eochair riaracháin 32 beart fágtha, múchann sé é. Ní sheiceálann an aip ach fad, mar sin deimhnigh go bhfuil eochair phríobháideach chomhfhreagrach ag gléas riarthóra sula gcasann tú air seo. Má chailltear gach eochair riaracháin, is é an t-aon bhealach ar ais an nód a scriosadh leis an [Web Flasher](https://flasher.meshtastic.org) | As |
+| Eochair phríobháideach | Eochair phríobháideach do nóid (láimhsigh go slán). Taispeántar curtha in iúl nuair a bhíonn tú ag féachaint ar nód eile thar riaradh cianda — ní sheolann an firmware é | Ginte ag an nód |
+| Leibhéal cosanta | Conas a chaitear le pacáistí gan sínithe: **Teannta — Éiligh fíordheimhniú**, **Cothrom — Is fearr fíordheimhnithe**, nó **Comhoiriúnach — Glac le gan sínithe**. Teastaíonn firmware a thacaíonn le sínithe pacáistí uaidh; iarrann **Teannta** deimhniú | Comhoiriúnach |
+| Eochair phoiblí | Eochair phoiblí do nóid (léamh amháin) | Eascraithe ón eochair phríobháideach |
+| Athghin an eochair phríobháidigh | Eisíonn sé péire eochrach nua don nód seo, taobh thiar de dheimhniú. Ní mór do gach comhpháirtí a raibh d'eochair shean ar eolas aige an ceann nua a fhoghlaim | — |
+| Athchóirigh eochracha | Scríobh na heochracha cúltaca ar ais chuig an nód (ar fáil nuair a bhíonn cúltaca ann) | — |
+| Consól sraithe | Consól sraithe thar an API Sruthanna | Ar |
+
+### Mód glasála
+
+Criptíonn glasáil stóráil an ghléis agus éilíonn sé pasfhrása do gach nasc. Teastaíonn firmware tacaíochta uaidh; ní thaispeántar an líne murach sin.
+
+> ⚠️ **Rabhadh:** Níl aisghabháil pasfhrása ann. Má chailltear é, caithfear an gléas a scriosadh chun é a fháil ar ais,
+> rud a scriosann a eochracha, a chainéil agus a shocruithe.
+
+Nuair a chumasaíonn tú é, iarrann sé ort pasfhrása a shocrú agus a dheimhniú, agus glacadh leis go **nglasálann sé an calafort dífhabhtaithe (SWD) ar chrua-earraí nuair a thagann an glasáil i bhfeidhm**. Níl an chuid sin inchúlghairthe ón aip. Má mhúchann tú an glasáil ina dhiaidh sin, díchriptíonn sé do stóráil agus athtosaíonn sé an gléas, ach fanann an calafort glasáilte. Chun é a oscailt arís is gá sliseanna go léir a scriosadh le tástóir dífhabhtaithe, rud a scriosann gach rud ar an ngléas.
+
+Chomh maith leis an bpasfhrása socraíonn tú na teorainneacha a chríochnaíonn seisiún go huathoibríoch:
+
+| Réimse | Cad a dhéanann sé |
+|---|---|
+| Tosanna fágtha | Cé mhéad tosaithe gléis a mhaireann an staid dhíghlasáilte. Tosaíonn sé ar 50 |
+| Uaireanta go dtí an dul in éag | Saol ama clog an bhalla den staid dhíghlasáilte |
+| Caipín seisiúin (nóiméid) | Caipín uptime in aghaidh an tosaithe ar an staid dhíghlasáilte. 0, an réamhshocrú, ciallaíonn gan caipín |
+
+Nuair a bhíonn sé gníomhach, léann an líne *Gníomhach — stóráil criptithe, an nasc seo fíordheimhnithe* nuair a bhíonn sé díghlasáilte, nó *Gníomhach — cuir isteach do phasfhrása chun an nasc seo a dhíghlasáil* nuair nach bhfuil. Scoireann **Glasáil anois** an seisiún reatha láithreach. Cuirtear teorainn ráta le pasfhrásaí mícheart arís agus arís eile, le fanacht ag méadú sula bhféadfaidh tú iarracht eile a dhéanamh.
+
+## Ábhair ghaolmhara
+
+- [Socruithe — Modúil & Riarachán](settings-module-admin) — modúil roghnacha gné agus riarachán gléis
+- [Méadar Comhartha](signal-meter) — conas a théann réamhshocruithe modem i bhfeidhm ar thairseacha cháilíocht comhartha
+- [Cumraíocht LoRa](https://meshtastic.org/docs/configuration/radio/lora) — tagairt mhionsonraithe socruithe LoRa ar meshtastic.org
+- [Cumraíocht tosaigh](https://meshtastic.org/docs/getting-started/initial-config) — treoir réigiúin shocraithe ar meshtastic.org

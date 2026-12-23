@@ -1,6 +1,6 @@
 ---
-title: Nodes
-parent: User Guide
+title: Nóid
+parent: Treoir Úsáideora
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,314 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# Nóid
 
-The Nodes screen lists every node visible on your mesh.
+Liostaíonn an scáileán Nóid gach nód atá infheicthe ar do mhogall.
 
-## Node list
+## Liosta na nód
 
-The node list shows every node your node has heard, including:
+Taispeánann liosta na nód gach nód a chuala do nód, ina measc:
+- **Ainm an nóid** — an t-ainm fada atá ag an nód, nó an t-ainm taispeána a thug tú dó (féach [Ainmneacha taispeána](#display-names))
+- **Gearrainm** — aitheantóir 4 charachtar
+- **Cáilíocht comhartha** — SNR, RSSI agus focal cáilíochta, ach amháin do nóid a chuala do nód go díreach. I gcruth Iomlán taispeántar anseo líon na hop do nód a shroich trí athsheachadán; ní thaispeántar aon cheann do nód nach gcuala ach tríd an MQTT
+- **Chuala go deireanach** — an t-am ó chumarsáid dheireanach
+- **Fad** — fad measta (má roinntear suímh)
+- **Airde** — airde ó shuíomh deireanach an nóid, ach amháin nuair a bhíonn airde sa suíomh sin
+- **Cadhnra** — leibhéal cadhnra an nóid chéin (má tá telemetry ar siúl)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Cad a thaispeánann an liosta
 
-### Choosing what the list shows
+Tá dhá dhlús ag an liosta, socraithe ag **Socruithe → Leagan Amach na nód**. Taispeánann **Iomlán** gach réimse a thuairiscigh nód agus cuireann sé i bhfolach na cinn nach bhfuil aige. Cuireann **Dlúth** níos mó nód ar an scáileán agus ligeann duit na réimsí a roghnú féin — **Cumhacht**, **Am Deireanach Cloiste**, **Am Deireanach Cloiste Coibhneasta**, **Fad agus Treo**, **Hops Amach**, **Comhartha (Díreach Amháin)**, **Cainéal** agus **Gléas & Ról**. Baineann an scoránaí **Meadracha Timpeallachta** leis an dá dhlús. Taispeánann réamhamharc os cionn na scoránaithe an tionchar sula bhfágann tú an scáileán.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Sonraí breise faoi nód
 
-### Node Status indicators
+Tá trí chuid ag an líne bhreise faoi gach nód, a chasann tú air in **Socruithe → Leagan amach na nód**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Meadracha timpeallachta** — voltas agus srian ón braiteoir (ón bpacáiste timpeallachta nó cumhachta; ní athdhéantar an voltas in aice le céatadán na cadhnra) ag an mbarr, agus gach braiteoir aimsire faoi (teocht, taise, brú, gaoth, bháisteach, solas, UV agus eile). Glacann sé na línte a theastaíonn.
+- **Staitisticí breise → Eitear** — le lipéid ghearra (gan iad nuair a bhíonn "Ní thaispeántar ach deilbhíní" ar siúl). Nód a bhfuil líon hop aige, taispeánann sé na sonraí mar dheilbhíní amháin, ó thaobh na láimhe deise de líne "Hops", gan líne bhreise: úsáid an chainéil agus am an aeir (do nóid eile seachas do nód féin, mar taispeánann do nód féin iad níos airde cheana) agus an t-urlár torainn (le ceartú LNA, má tá sé socraithe).
+- **Staitisticí breise → Pacáistí** — líne ar leith ag an imeall deas: TX, RX, B (lochtach), D (dúblach) agus Aistr. (athsheachadta).
+- **Staitisticí breise → Crua-earraí** — líne ar leith ag an imeall deas: CPU, cuimhne úsáidte (RAM), flash agus PSRAM, agus neart comhartha Wi-Fi an nóid.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Tá na trí rogha staitisticí ar siúl de réir réamhshocraithe. Ní thaispeántar ach na sonraí is nuaí ó phacáistí an nóid, gan stair ná tomhais bheo; mura raibh luach sa phacáiste is deireanaí, tógtar é ó cheann níos luaithe. Ní thaispeántar réimsí nach seolann nód.
 
-### Node roles
+Taispeáint: **Leathanaigh** (leathanach amháin ag an am; athraíonn na leathanaigh iad féin, agus má shwipeálann tú ar chlé nó ar dheis athraíonn tú iad de láimh agus stopann an t-athrú uathoibríoch ar feadh nóiméid) nó **Uile ag an am céanna**. Oibríonn an lasc **Ní thaispeántar ach deilbhíní (gan lipéid)** neamhspleách ar an leagan amach; míníonn an cnaipe (i) in aice leis na deilbhíní. Léiríonn an réamhamharc sna socruithe gach lasc ag an am céanna.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Táscairí Stádas an Nóid
 
-| Role              | Cur síos                                                                                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Táscaire | Brí |
+|-------|---------|
+| Am deireanach cloiste glas | Nód cloiste laistigh de 2 uair an chloig seo caite |
+| Am deireanach cloiste simplí | Nód nach cloiseadh le breis agus 2 uair an chloig |
+| Am deireanach cloiste oráiste le deilbhín comhartha trasnaithe | Níor cloiseadh ó athraigh socruithe LoRa do nóid, mar sin ní féidir teacht air ón áit seo |
+| Ainm trasnaithe | Nód a rinne tú neamhaird de |
+| ⭐ Ceanán | Nód a mharcáil tú mar cheanán. |
 
-### Choosing a role
+Níl céim ar leith "as láthair", ach tá an staid oráiste nach féidir teacht uirthi níos tábhachtaí ná an staid ghlas: is féidir nód a bheith ar líne agus fós gan a bheith inrochtana ar do shocruithe reatha. Ní thaispeántar nóid nach n-aithnítear ach tríd an MQTT mar nach féidir teacht orthu riamh. Teastaíonn firmware 2.8.1 nó níos nuaí ón stát oráiste ar do nód, an chéad leagan a thuairiscíonn na nóid a chuala sé ar a shocruithe LoRa reatha.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Dathanna na cadhnraí ar an liosta
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Tá dath ar leibhéal na cadhnra ar liosta na nód, ionas go bhfeiceann tú stádas an chumhachta ar an mbealach is tapúla. Is iad na dathanna céanna iad a bhfuil san aip ar fad:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Dath | Leibhéal cadhnra | Brí |
+|-------|---------------|---------|
+| Ór | 50% agus os a cionn (agus cumhacht sheachtrach) | Maith |
+| Dearg | 20% go 49% | Measartha: am smaoineamh ar luchtú |
+| Corcra | faoi 20% | Íseal: is féidir go n-imeoidh an nód den líonra go luath |
 
-### Security indicators
+Taispeánann nód ar chumhacht sheachtrach (adapter, painéal gréine) mar lán-luchtaithe.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Sláinte an Líonra agus na dathanna
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Taispeánann scáileán **Sláinte an Líonra** conas atá na nóid go léir ag an am céanna. Ag an mbarr tá fáinne a léiríonn an cion de na nóid atá i staid mhaith, líon na nód sa staid gach ceann, agus cé mhéad atá ar líne. Tá deilbhín ag gach cluaisín (Cumhacht, Comhartha, Eitear, Timpeallacht, Acmhainní, Trácht, Comharsana) sa dath ar an nód is measa ar an gcluaisín sin.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Dath | Brí |
+|-------|---------|
+| Ór | Maith |
+| Dearg | Measartha |
+| Corcra | Lag |
+| Bán (dubh ar théama éadrom) | An-lag |
+| Liath | Gan sonraí chun breithiúnas a thabhairt |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Teorainneacha ar gach cluaisín:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Cumhacht**: maith: 50% nó níos mó, nó cumhacht sheachtrach; measartha: 20-49%; lag: 5-19%; an-lag: faoi 5%.
+- **Comhartha**: tagann an dath ó SNR na glactha díreache is deireanaí: maith ó 0 dB; measartha ó -7.5 go 0 dB; lag ó -15 go -7.5 dB; an-lag faoi -15 dB. Breithnítear nód gan aon SNR (m.sh. do nód féin) ar a urlár torainn: suas le -110 dBm maith, suas le -100 measartha, suas le -90 lag, os a cionn sin an-lag. Is é an uimhir mhór ar an liosta urlár an torainn, tar éis ceartú LNA má tá sé socraithe.
+- **Eitear** (úsáid an chainéil): maith: faoi 15%; measartha: 15-25%; lag: 25-40%; an-lag: 40% nó níos mó.
+- **Comharsana**: maith: 3 nó níos mó; measartha: 2; lag: 1; an-lag: 0.
+- **Timpeallacht, Acmhainní, Trácht**: gan breith dathúil; taispeánann an cárta cé mhéad nód a thuairiscíonn sonraí.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Ní choimeádann an cnaipe **Fadhbanna amháin** ach na nóid a measadh lag nó an-lag. Cuireann an cnaipe (i) sa bharra uachtair na dathanna agus na teorainneacha sin i gcuimhne duit don chluaisín roghnaithe.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Tapáil nód chun a mhionsonraí a oscailt. Ansin is féidir leat na sonraí céanna a fheiceáil ar cheithre bhealach: **Líne** (le criosanna datha), **Méadar**, **Barraí** agus **Teas-léarscáil**, agus do chumhacht, SNR agus úsáid an chainéil freisin stiall **Am i ngach staid**. Osclaíonn deilbhín **Achoimre** sa bharra uachtair achoimre foriomlán ar an líonra le cairteacha; is féidir leat é a roinnt nó a shábháil mar PDF, leathanach HTML, Markdown, téacs nó CSV.
 
-## Quick Actions
+### Ról na nód
 
-From the node list, you can:
+Is féidir nóid a chumrú le róil éagsúla a théann i bhfeidhm ar a n-iompar sa líonra:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Ról | Cur síos |
+|------|-------------|
+| Cliant | Nód caighdeánach don úsáideoir deiridh |
+| Bonn Cliant | Cuireann trácht ó nóid ceanáin i dtosaíocht Ródaire Déanach; gach trácht eile mar Chliant |
+| Cliant Balbh | Glacann sé ach ní athsheolann |
+| Cliant Folaithe | Cosúil le Cliant Balbh, agus folaíonn sé ón liosta nód |
+| Ródaire | Tosaíonn sé ar theachtaireachtaí a sheachadadh; fanann sé ina dhúiseacht chun athsheachadadh |
+| Ródaire Déanach | Nód bonneagair a athsheolann uair amháin, ach ar deireadh tar éis gach mód eile (cuireann sé clúdach breise ar fáil) |
+| ~~Cliant Ródaire~~ | ⚠️ **Díchosúil** (bainte i firmware 2.3.15) — ní féidir é a roghnú a thuilleadh; úsáid Ródaire nó Cliant ina áit |
+| ~~Athsheolta~~ | ⚠️ **Díchosúil** (bainte i firmware 2.7.11) — ní féidir é a roghnú a thuilleadh; úsáid Ródaire ina áit |
+| Rianaire | Optamaithe le haghaidh suíomh a thuairisciú ag eatraimh rialta |
+| Braiteoir | Optamaithe le haghaidh telemetry timpeallachta a thuairisciú |
+| TAK | Oibríonn sé le córais TAK (seolann/faigheann CoT) |
+| Rianaire TAK | Suíomh TAK amháin a thuairisciú |
+| Caillte agus Aimsithe | Seolann sé a shuíomh chuig an gcainéal réamhshocraithe mar theachtaireacht téacs ag eatraimh rialta, chun nód caillte a aimsiú |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Ról a roghnú
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Is gnách go gcoinníonn most úsáideoirí an ról réamhshocraithe **Cliant**. Smaoinigh ar ról eile nuair a:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Ródaire** — Tá nód agat in áit sheasta ard le cumhacht iontaofa (ar an díon, ar an gcnoc). Fanann ródairí ina ndúiseacht ar feadh an ama chun teachtaireachtaí a athsheachadadh do dhaoine eile, agus tá siad riachtanach chun clúdach an mhogaill a leathnú. Ná húsáid Ródaire ar nóid láimhe a bhfuil cadhnra acu.
+- **Ródaire Déanach** — Nód bonneagair a athsheolann pacáistí uair amháin i gcónaí, ach ar deireadh tar éis go mbeidh a seal ag gach mód eile réasúnta. Cuireann sé clúdach breise ar fáil do bhuaicphointí áitiúla gan dul in iomaíocht leis na príomhródairí.
+- **Bonn Cliant** — Tugann sé trácht ó nóid ceanáin nó chucu i dtosaíocht Ródaire Déanach (chun a chinntiú go bhfaigheann na teachtaireachtaí sin clúdach athsheachadta breise) agus déileálann sé leis an gcuid eile mar Chliant normálta.
+- **Cliant Balbh** — Ba mhaith leat trácht an mhogaill a fháil ach gan cabhrú le hathsheachadadh. Úsáideach do nóid faireacháin amháin nó chun dlúthdháileadh a laghdú i gceantair dhlúth.
+- **Rianaire** — Nód gan duine ag freastal air a bhfuil a phríomhchuspóir suíomh GPS a chraoladh (m.sh. feithicil, peata, sócmhainn). Codlaíonn sé idir craoltaí chun an cadhnra a spáráil.
+- **Braiteoir** — Nód gan duine ag freastal air a thuairiscíonn telemetry timpeallachta (teocht, taise, cáilíocht aeir). Próifíl cumhachta cosúil le Rianaire.
+- **TAK / Rianaire TAK** — Níl gá leo ach má oibríonn tú le córais ATAK/WinTAK. Féach [Comhtháthú TAK](tak) le haghaidh sonraí.
 
-## Sharing a contact
+> 💡 **Leid:** Oibríonn an mogall is fearr nuair is **Cliant** nó **Ródaire** an chuid is mó de na nóid. Ró-mhéad nód Cliant Balbh laghdaíonn sé seasmhacht an mhogaill; ró-mhéad ródairí i gceantar dlúth is féidir go gcruthódh sé dlúthdháileadh. Riail mhaith: ródaire amháin do gach 5–10 cliant sa cheantar.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Táscairí slándála
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Tá deilbhín slándála amháin ag gach nód in aice lena ainm ar liosta na nód. Tapáil é chun a fháil amach cad atá i gceist leis, agus roghnaigh **Taispeáin Brí Uile** sa bhosca sin le haghaidh na míniúchán iomlán. Taispeánann an scáileán mionsonraí an stát céanna i bhfocail, mar líne **Slándáil** a osclaíonn an bosca céanna.
 
-### Printing a name tag
+| Deilbhín | Brí | Taispeántar do |
+|------|---------|-----------|
+| Duine le seic sciath (glas) | **Teagmhálaí fíoraithe** — d'fhíoraigh tú eochair an nóid seo go pearsanta trí chódanna QR teagmhála a mhalartú, mar sin tá a aitheantas deimhnithe. An muinín is láidre a thaispeánann an liosta. Tá sé ag do nód nasctha féin freisin | Aon leagan firmware |
+| Deilbhín nód le seic sciath (glas) | **Nód sínithe** — sínfidh an nód seo a chraolta lena eochair aitheantais, mar sin tá a aitheantas comhsheasmhach thar am, ach níor fhíoraigh tú go pearsanta é. Ar firmware 2.8 tagann an deilbhín ón leagan amháin, sula gcloistear craoladh sínithe ar bith | Firmware 2.8 nó níos nuaí, agus aon nód a bhfuil craoladh sínithe fíoraithe ag do nód aige |
+| 🔒 Glas dúnta (glas) | **Criptiú eochair phoiblí**: tá eochair phoiblí ar comhad agus tá sí ag teacht leis, mar sin tá teachtaireachtaí díreacha chuig an nód seo criptithe, mura bhfuil do nód féin ceadúnaithe | Firmware roimh 2.8, nó gan leagan tuairiscithe |
+| 🔓 Glas oscailte (buí) | **Gan eochair phoiblí**: níor fhaigheadh eochair phoiblí don nód seo, mar sin ní féidir teachtaireacht dhíreach a chur chuige mura bhfuil do nód féin ceadúnaithe. Úsáid **Iarr Faisnéis Úsáideora** ar leathanach mionsonraí an nóid chun ceann a iarraidh | Firmware roimh 2.8, nó gan leagan tuairiscithe |
+| Eochair trasnaithe (dearg) | **Mí-mheaitseáil eochrach phoiblí** — tháinig eochair dhifriúil don nód seo tar éis go raibh ceann stóráilte. Fiosraigh sula gcreideann tú é | Aon leagan firmware |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Sínítear gach craoladh ó gach nód ar firmware 2.8 nó níos nuaí, mar sin ar an firmware sin is é an staid shínithe an bunlíne agus ní thaispeántar na glais.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Úsáideann teachtaireachtaí díreacha criptiú eochair phoiblí, mar sin teastaíonn ó do nód eochair phoiblí an nóid eile sula bhféadfaidh sé ceann a sheoladh. Diúltaíonn sé don seoladh in ionad titim siar go criptiú an chainéil. Ní theastaíonn eochair ó nód ceadúnaithe (Ham): ní chriptíonn sé riamh, mar sin téann a theachtaireachtaí díreacha gan criptiú, agus ní ghlacann ach nód ceadúnaithe leo. Tagann eochracha laistigh d'fhaisnéis an nóid, agus sin an fáth go mbíonn glas oscailte ag imeacht de ghnáth nuair a chloistear an nód sin i gceart.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Ní chuireann mí-mheaitseáil an eochair atá agat cheana in ionad. Coimeádann an aip an chéad eochair a taifeadadh agus diúltaíonn don nua, mar a dhéanann an firmware, ionas nach féidir le faisnéis nód strae nó namhaid teachtaireachtaí criptithe chuig teagmhálaí a bhriseadh gan fhios duit. Taispeánann leathanach mionsonraí an nóid an dá eochair, **Eochair Phoiblí ar Comhad** agus **Eochair Phoiblí Nua**; brúigh agus coinnigh ceann acu chun é a chóipeáil.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Ar firmware 2.8 eascraítear uimhir an nóid ón eochair phoiblí, ach is furasta eochair a ghiniúint a tháirgeann uimhir roghnaithe, mar sin ní chruthaíonn uimhir a mheaitseálann aon rud. Nuair a tháirgeann an dá eochair uimhir an nóid, deir an rabhadh sin.
 
-## Display names
+Déan comparáid idir an dá eochair leis an úinéir sula gcreideann tú ceann acu. Ach nuair a dheimhníonn an t-úinéir an eochair nua, mar shampla tar éis nód a athshocrú ar firmware níos sine ná 2.8, brúigh agus coinnigh an nód agus tú nasctha le do ghléas, roghnaigh **Bain**, agus lig don dá nód malartú eochracha arís. Má dhéanann tú é níos luaithe ná sin, ciallaíonn sé go gcreideann do nód pé eochair a chloiseann sé ar dtús, agus b'fhéidir nach eochair an úinéara í sin.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Gníomhartha tapa
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Ón liosta nód, is féidir leat:
+- **Tapáil** nód chun a leathanach mionsonraí a fheiceáil
+- **Brúigh agus coinnigh** le haghaidh gníomhartha tapa:
+  - **Teachtaireacht**, chun teachtaireacht dhíreach a oscailt
+  - **Socraigh ainm taispeána**, chun [ainm áitiúil](#display-names) a thabhairt don nód
+  - **Cuir le ceanáin** nó **Bain as ceanáin**
+  - **Balbhaigh fógraí** nó **Ná balbhaigh**, ní thaispeántar iad ach nuair a thuairisc do nód féin firmware 2.7.18 nó níos nuaí
+  - **Conair Trace**, a léann **Trace Route in** *N* **s** agus a fhanann díchumasaithe ar feadh 10 soicind tar éis aon iarratas traceroute
+  - **Oscail Compás**, do nód a bhfuil suíomh aige
+  - **Oscail radharc an mhogaill**, do nód a bhfuil suíomh aige ar fhón a thacaíonn le [radharc AR an mhogaill](map-and-waypoints#ar-mesh-view)
+  - **Déan neamhaird** nó **Bain ón liosta neamhairde**
+  - **Bain**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Nuair a bhíonn nód faoi neamhaird, tá na gníomhartha ceanáin, teachtaireachta, conair trace agus bainte díchumasaithe.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Brúigh agus coinnigh **do nód féin** ina ionad, agus gheobhaidh tú roghchlár dá chuid féin, leis na gníomhartha seo amháin, gach ceann acu ach le feiceáil nuair a bhíonn an nód nasctha:
 
-## Filtering & sorting
+- **Nuashonraigh stádas** osclaíonn scáileán Socruithe an Úsáideora leis an gcúrsóir cheana sa réimse Teachtaireacht Stádais. Teastaíonn firmware 2.7.20 nó níos nuaí uaidh leis an modúl Teachtaireacht Stádais san áireamh. Féach [Socruithe — Gléas & Úsáideoir](settings-radio-user) don réimse féin.
+- **Cuir an t-ainm in eagar** osclaíonn [Socruithe - Gléas & Úsáideoir](settings-radio-user), áit a n-athraíonn tú an t-ainm a chraolann do nód do chách.
+- **Roinn Teagmháil** osclaíonn an [bosca teagmhála](#sharing-a-contact), ar firmware 2.6.8 nó níos nuaí.
 
-### Text search
+## Teagmháil a roinnt
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Ar scáileán mionsonraí nóid, tapáil **Roinn Teagmháil** chun nasc agus cód QR don nód sin a ghiniúint. Ón mbosca céanna, osclaíonn **Roinn an nasc** scáileán roinnte Android leis an gcód QR ceangailte mar íomhá, ionas gur féidir leis an duine a sheolann tú chuige é a scanadh ó scáileán eile (ar ríomhaire, sábhálann **Sábháil cód QR** an cód mar PNG ina ionad); sábhálann **Scríobh chuig clib NFC** é ar chlib NFC in-scríofa; cuireann **Cóipeáil** ar an ngearrthaisce é. Fad a bhíonn an bosca sin ar oscailt agus os do chomhair, cuireann an fón an nasc céanna ar fáil do aon léitheoir NFC, ionas gur féidir le duine teagmháil a fháil trí a fhón a bhrú in aghaidh do fhóin, gan aon chlib a bheith i gceist.
 
-### Filter toggles
+Má roinneann tú do theagmháil féin ar an mbealach seo, marcálann sé mar fhíoraithe go pearsanta, agus mar sin feiceann an duine a iompórtálann é an deilbhín **Teagmhálaí fíoraithe** in ionad an deilbhín shínithe. Nuair a athsheolann tú teagmháil duine eile, ní sheolann tú ach an méid a bhí cláraithe ag d'aip cheana faoi.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Clib ainm a phriontáil
 
-| Scagaire                    | Cur síos                                                                                                                                                                                                                                                                                                                                       |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Ar fhón Android a bhfuil Bluetooth aige, priontálann **Priontáil lipéad** sa bhosca céanna an teagmháil mar chlib ainm ar phriontóir lipéad Niimbot D110 a bhfuil lipéid 12 mm gearrtha bháis air, nó ar Niimbot B1 a bhfuil lipéid gearrtha bháis 50 mm air. Tá cód QR an teagmhála, a gearrainm agus a hainm fada, agus a ID nóid ar an gclib. Ar D110, suíonn gearrainm atá ina emoji amháin ar dheis mar phionna, agus is é an t-ainm fada an líne mhór.
 
-### Nodes not heard on your current Settings
+Taispeánann an leathanach priontála an lipéad mar a phriontálfar é. Roghnaigh **Fad an lipéid** chun oiriúnú don rolla: 30 mm nó 40 mm ar D110, áit a gcuireann lipéad 40 mm banda ceannlíne leis, agus 30 mm, 50 mm cruinn nó 80 mm ar B1. Priontálann B1 cárta le banda ceannlíne trasna na barr, na hainmneacha agus ID an nóid ar chlé agus cód QR ar dheis; is é an cárta 80 mm an chéanna, ach níos mó. Tá an banda ar bharr lipéid chruinn, an gearrainm os cionn an chóid QR, agus an t-ainm fada agus ID an nóid faoi. Leagann an leathanach amach an lipéad don D110 go dtí go ndéanfar B1 a nascadh, agus ón am sin i leith don phriontóir a úsáideadh go deireanach. Cas ar an bpriontóir, dún aip Niimbot má tá sí oscailte, agus tapáil an priontóir nuair a thaispeántar é faoi **Priontóir**, ansin tapáil **Priontáil**. Cuimhníonn an aip ar an bhfad agus ar an bpriontóir, agus nascann sí leis an bpriontóir sin arís an chéad uair eile a bheidh sé ar siúl agus an leathanach oscailte. Tá nasc Bluetooth ar leith ag an bpriontóir, mar sin fanann do nód nasctha.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Ciorraítear ainm fada a dhéanfadh an cód QR ró-dhlúth le scanadh, ach laistigh den chód amháin, ní ar an lipéad. Gearrtar ainm atá ró-fhada don lipéad le ellipsis (…). Nuair a stopann an priontóir, deir an leathanach cén fáth, mar shampla clúdach oscailte nó gan lipéid.
 
-The banner offers two actions:
+Chun teagmháil duine eile a chur leis, úsáid an cnaipe iompórtála ar liosta na nód agus roghnaigh **Scan Cód QR Teagmhála Roinnte**, **Scan Teagmháil Roinnte NFC**, nó **Ionchur URL Teagmhála Roinnte**. Iarrann an aip ort a dheimhniú le **Iompórtáil an teagmháil roinnte?**, agus tugann sí rabhadh duit má tá an teagmháil agat cheana.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Ainmneacha taispeána
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Is féidir leat ainm taispeána áitiúil a thabhairt do aon nód a chuireann in ionad a ainm fhada ar liosta na nód, ar mhionsonraí na nód, ar theachtaireachtaí, ar fhógraí, ar léarscáileanna agus ar an ngiuirléid rianaire nód. Socraigh é ó roghchlár brúite fada an nóid (**Socraigh ainm taispeána**) nó ón gcárta **Ainm taispeána** sna mionsonraí nóid. Má shábhálann tú ainm folamh, glantar é. Tá na hainmneacha teoranta do 36 beart UTF-8, an teorainn chéanna is atá ag an aip Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Taispeánann an avatar i gcónaí gearrainm craolta an nóid. Nuair a bhíonn ainm taispeána socraithe, taispeánann mionsonraí an nóid ainm fada craolta an nóid i líne **Ainm Fada** faoin ainm, ionas go bhfanann an t-ainm fíor inléite.
 
-### Sort options
+Ní stóráiltear ainmneacha taispeána ach ar an ngléas seo. Ní sheoltar iad riamh thar an mogall ná ní thugtar iad d'aip eile, mar sin úsáideann cóid QR, roinnt teagmhálacha, oscailt suímh in aip léarscáileanna, agus easporthálacha na teachtaireachta, an bhunachair nód agus GPX ainm fíor an nóid. Cuimsíonn cúltacaí na haipe ainmneacha taispeána, mar a dhéanann siad le nótaí. Nuair a bhaintear nód, baintear a ainm taispeána freisin.
 
-| Sort                                          | Cur síos                                                           |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Is féidir ainm taispeána a bheith ag do nód féin freisin, ón gcárta **Ainm taispeána** aige. Déanann an mír **Cuir an t-ainm in eagar** i roghchlár brúite fada do nóid féin rud difriúil: athraíonn sí an t-ainm a chraolann do nód do chách.
 
-## Nodes per hop
+## Scagadh agus sórtáil
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Cuardach téacs
 
-## Node detail
+Clóscríobh sa réimse **Scag** chun nóid a scagadh de réir ainm fhada, gearrainm, ID nóid (in hex nó deachúil) nó teachtaireacht stádais. Nuashonraítear an liosta mar a scríobhann tú, agus comhaireann an líne os cionn an réimse na nóid ar líne, a thaispeántar, agus an iomlán.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Scagairí
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Osclaíonn an cnaipe sórtála ag deireadh réimse an chuardaigh roghchlár le roghanna sórtála faoi **Sórtáil de réir** agus na scoránaithe seo faoi **Scag de réir**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Scagaire | Cur síos |
+|--------|-------------|
+| **Folaigh nóid as líne** | Ná taispeáin ach nóid a cloisteadh laistigh de 2 uair an chloig seo caite |
+| **Ná taispeáin ach nóid dhíreacha** | Ná taispeáin ach nóid a chuala do nód díreach thar LoRa, gan athsheachadadh idir an dá cheann. Fágtar nóid a cloisteadh tríd an MQTT ar lár |
+| **Cuir san áireamh anaithnid** | Taispeáin nóid nár sheol faisnéis úsáideora fós. **Ar siúl de réir réamhshocraithe**, ionas go bhfanann nód a cloisteadh sula dtagann a fhaisnéis dofheicthe; iompraíonn siad sin baidge a mharcálann mar neamhiomlán iad, agus ní féidir teachtaireacht dhíreach a chur chucu go dtí go dtagann eochair phoiblí lena faisnéis úsáideora, mura bhfuil do nód féin ceadúnaithe, agus ansin glacann nód ceadúnaithe amháin leis an teachtaireacht |
+| **Eisiamh bonneagar** | Folaigh nóid ról bonneagair (Ródaire, Ródaire Déanach, Bonn Cliant, agus nóid Athsheolta dhíchosúla) agus aon nód nach féidir teachtaireacht a chur chuige, dá ról féin |
+| **Eisiamh MQTT** | Folaigh nóid a chuala ach trí dhroichead idirlín MQTT |
+| **Folaigh nóid nár cloisteadh** | Folaigh nóid nár chuala do nód féin ó athraigh a shocruithe LoRa. As láthair de réir réamhshocraithe, agus ní dhéanann sé aon rud mura reáchtálann do nód firmware 2.8.1 nó níos nuaí |
+| **Sínithe amháin** | Taispeáin ach nóid a bhfuil craoltaí sínithe fíoraithe ag do nód uathu. Níos déine ná an deilbhín: taispeánann nód ar 2.8 mar shínithe ag a leagan firmware sula dtagann craoladh sínithe ar bith, agus níl teagmháil a fíoraíodh go pearsanta ar firmware níos sine sínithe in aon chor |
+| **Criptithe amháin** | Taispeáin nóid a bhfuil eochair phoiblí ag teacht léi ar comhad, an eochair a theastaíonn ó theachtaireacht dhíreach criptithe. Eisítear nód a bhfuil mí-mheaitseáil eochrach aige |
+| **Ná taispeáin ach nóid faoi neamhaird** | Cuir na nóid a ndearna tú neamhaird díobh in ionad an liosta. Folaítear gach nód eile agus an rud seo ar siúl, agus tagann meirge ag barr an liosta chun tú a thabhairt ar ais |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Nóid nár cloisteadh ar do Shocruithe reatha
 
-Inline status indicators show key metrics at a glance:
+Nuair a athraíonn socruithe LoRa do nóid — réamhshocrú, réigiún nó sliotán minicíochta difriúil — fanann nóid a cloisteadh faoi na socruithe sean sa liosta, ach ní féidir teacht orthu a thuilleadh. Ar firmware 2.8.1 nó níos nuaí, marcálann an aip iad le hamanna oráiste deireanacha agus deilbhín comhartha trasnaithe, agus taispeánann sí meirge ag barr an liosta: **N nód nár cloisteadh ar do shocruithe LoRa reatha**. Ní chuimsíonn an líon do cheanáin, do nód féin, ná nóid a cloisteadh tríd an MQTT amháin.
 
-| Indicator         | Screenshot                                                    |
-| ----------------- | ------------------------------------------------------------- |
-| Signal quality    | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level     | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count         | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Deiridh chluinmhu | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Sáth              | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Tairgeann an meirge dhá ghníomh:
 
-### Hardware support status
+- **Coinnigh** dúnann an meirge agus fágann gach nód mar atá. Cuimhníonn an aip ar an rogha do gach nód acu, mar sin ní thagann an meirge ar ais ach do nóid nár coinníodh. Déanfar nód coinnithe a chloiseann do nód arís a dhearmad, agus comhaireofar arís é tar éis athrú socraithe ina dhiaidh sin.
+- **Bain** iarrann sé deimhniú ort, agus ansin scriosann sé gach nód a chomhairigh an meirge.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+Is scriosadh mais é **Bain** agus níl aon chúlghairm ann, mar sin úsáid **Coinnigh** má tá tú ag súil le filleadh ar na socruithe sean. Filleann nóid bainte má chloiseann do nód arís iad.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Déanann an scagaire **Folaigh nóid nár cloisteadh** an folachán céanna gan rud ar bith a scriosadh.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Roghanna sórtála
 
-### 3D device model
+| Sórtáil | Cur síos |
+|------|-------------|
+| **Chuala go deireanach** | Nóid a cloisteadh le déanaí ar dtús |
+| **A-Z** | Sórtáilte de réir ainm fhada an nóid |
+| **Fad** | Nóid is gaire ar dtús (teastaíonn roinnt suímh) |
+| **Hops amach** | Lárchéim athsheachadta is lú ar dtús |
+| **Cainéal** | Grúpáilte de réir innéacs an chainéil |
+| **trí MQTT** | Grúpáilte de réir MQTT vs. cloiste ag an nód |
+| **trí Ceanán** (réamhshocrú) | Nóid is fearr leat ar dtús, agus an chuid eile ina dhiaidh |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Nóid de réir hop
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Tapáil deilbhín na teas-léarscála i mbarra aip liosta na nód chun **Nóid de réir Hop** a oscailt, cairt bharraí a thaispeánann cé mhéad nód atá ag gach fad hop (0 = díreach, 1 = athsheachadadh amháin uait, agus mar sin de). Scag an chairt go fuinneog chuala go deireanach — **Uile**, **1 Uair an Chloig**, **8 Uair an Chloig** nó **24U** — chun an uair dheireanach a chur i gcomparáid le tréimhse níos faide agus chun a mheas cé chomh gnóthach agus scaipthe is atá do mhogall áitiúil.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Mionsonraí an nóid
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Osclaíonn nód a thapáiltear an radharc mionsonraí le faisnéis iomlán. Féach [Meadracha Nóid](node-metrics) le haghaidh mionsonraí iomlána faoi mheadracha agus telemetry.
 
-### Device links ("I want one")
+Déantar cáilíocht an chomhartha a mheas i gcoinne do réamhshocraithe modem. Is féidir leis an SNR céanna a bheith maith ar réamhshocrú raon fada agus lag ar cheann níos tapúla. Úsáideann dathanna SNR na conaire trace agus faisnéis na gcomharsan an réamhshocrú sin freisin. Tá dathanna neart féin ag téacs RSSI; ní théann sé i bhfeidhm ar an meastachán cáilíochta ach amháin nuair a bhíonn léamh urlár an torainn ar fáil freisin.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Luaigh an cárta Mionsonraí gearrainm an nóid, a ról, a theachtaireacht stádais, a aitheantóirí, an t-am deireanach cloiste, hops amach, uptime, SNR agus RSSI, an t-iompar ar cloiseadh ann é go deireanach, a stát **Slándáil**, agus a eochair phoiblí:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Cuid mionsonraí an nóid](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Taispeánann táscairí stádais inlíne príomhmheadracha ar an gcéad amharc:
 
-### Remote shell
+| Táscaire | Scáileán |
+|-----------|------------|
+| Cáilíocht comhartha | ![Comhartha](../../assets/screenshots/nodes_signal_info.png) |
+| Leibhéal cadhnra | ![Cadhnra](../../assets/screenshots/nodes_battery_info.png) |
+| Líon hop | ![Hops](../../assets/screenshots/nodes_hops_info.png) |
+| Chuala go deireanach | ![Chuala go deireanach](../../assets/screenshots/nodes_last_heard.png) |
+| Fad | ![Fad](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Stádas tacaíochta crua-earraí
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Nuair a aithnítear crua-earraí nóid, luaitear an gléas sa radharc mionsonraí agus marcálann sé a stádas tacaíochta, a thógtar ó chlár gléas an tionscadail bhunaidh seachas ón aip:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Marc | Brí |
+| --- | --- |
+| Rosette (glas) | **Tacaithe** — crua-earraí a dtacaíonn an tionscadal bunaidh leo go gníomhach |
+| Eochairín (gorm spéire) | **Crua-earraí déantóra neamhspleácha** — tógtha agus tástáilte ag déantóir neamhspleách, agus taispeánta mar a chéim féin cibé an bhfuil an tionscadal tar éis é a ardú nó nach bhfuil |
+| Neamhfhíoraithe (dearg) | **Tacaithe ag an bpobal** — crua-earraí nach dtacaíonn an tionscadal leo go gníomhach, lena n-áirítear clár ársa |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Tagann an lipéad i gcónaí leis an marc, mar sin ní chuirtear an stádas in iúl le dath amháin.
 
-## When no nodes appear
+### Samhail 3D den ghléas
 
-The list stays empty until your node hears another node.
+Nuair a bhíonn samhail 3D de chrua-earraí an nóid ag an mbrúlasadh gréasáin Meshtastic, iompraíonn pictiúr an ghléis ar an scáileán mionsonraí bindealán 3D. Tapáil é chun an tsamhail a oscailt ar an scáileán iomlán, áit a gcasann tarraingt í. Ar thógálacha Google Play, cuireann **Féach i do spás** an tsamhail ar dhromchla fíor ar mhéid fíor tríd an ARCore, agus ar Android 10 agus níos déanaí sábhálann cnaipe an dúnaire an radharc i Pictiúir/MT_SW. Taispeánann tógálacha FOSS agus deisce an tsamhail gan an radharc AR.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Cuireann cnaipe na banana (**Banana le haghaidh scála**) banana ar mhéid fíor in aice leis an ngléas, sa lucht féachana samhlacha agus sa radharc AR. Tá an banana 185 mm (7.3 in) ar airde, mar sin léiríonn sé cé chomh mór is atá an gléas. Tá sé as láthair gach uair a osclaíonn tú an tsamhail.
 
-## Related Topics
+### Naisc ghléis ("Ba mhaith liom ceann")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Nuair a aithnítear crua-earraí nóid, taispeánann an radharc mionsonraí cuid inbhailte **"Ba mhaith liom ceann"** ag nascadh le háiteanna ina gceannaíonn tú an gléas sin nó ar a dtuilleann tú tuilleadh eolais faoi: leathanach táirge an díoltóra, athróga táirge, agus liostaí margaidh réigiúnacha (mar AliExpress, Amazon, agus miondíoltóirí tacaithe), scagtha de réir do thíre. Oscailtear gach nasc tríd an tseirbhís athsheolta `msh.to`. Ní thaispeánann gléasanna gan naisc chomhoiriúnacha an chuid.
+
+Tá eolaire iomlán inbhrabhsáilte de gach nasc ar fáil freisin ag **Socruithe → Naisc Gléis**. Tá an mír folaithe fad a bhíonn Socruithe oscailte agat do nód cianda.
+
+Is naisc chumasctha cuid acu. Deir an dá áit sin os cionn na naisc: féadfaidh naisc táirge a bheith ina naisc chumasctha, agus féadfaidh ceannacháin Meshtastic coimisiún a thuilleamh.
+
+### Sliogán cianda
+
+Osclaíonn **Oscail an teirminéal**, sa chárta **Riaradh** de nód, sliogán ar nód Linux a rith `meshtasticd` 2.8.2 nó níos nuaí, a iompraítear thar an mogall. Glacann an nód leis ach amháin ó nód a bhfuil a eochair phoiblí sa liosta **Slándáil → Eochair riaracháin** aige, an liosta céanna a úsáideann riarachán cianda. Tá an sliogán as cumas mura gcasann oibreoir an nóid air, le `DMShell: true` faoi `Security` ina `config.yaml`. Tosaíonn an aip seisiún an riaracháin sin ar dtús mura bhfuil ann cheana, agus taispeánann teideal an chárta an bhfuil sé gníomhach. Is féidir an líne a bheith le feiceáil ar aon nód `meshtasticd` sula n-aithníonn an aip a leagan firmware; diúltaíonn nód níos sine don sliogán nuair a oscailtear é. Glacann an teirminéal an fhuinneog ar fad. Mura bhfreagraíonn an nód riamh, deir an scáileán é tar éis nóiméid; ní fhreagraíonn nód a bhfuil an sliogán as cumas aige ar chor ar bith.
+
+Iompraíonn an mogall cúpla céad beart sa soicind, agus tá an teirminéal tógtha ar an bhfíric sin:
+
+- Tar éis don nód an chéad charachtar de líne a athmhacasamhlú, feictear an rud a chlóscríobhann tú **fo-líne** ag an gcúrsóir go dtí go n-athmhacasamhlaíonn an nód ar ais é. Ag leid nach athmhacasamhlaíonn, mar shampla focal faire, ní thaispeántar rud ar bith a chlóscríobhann tú; i mód líne folaíonn bosca na n-orduithe a théacs agus coinníonn sé amach as an stair é.
+- Taispeánann an fo-theideal an t-am turais a tomhaiseadh. Nuair a stopann an nód ag freagairt, taispeánann líne ag barr an teirminéil cá fhad ó chualathas an nód go deireanach.
+- Tugann an dá líne de eochracha breise **ESC**, **TAB**, saighde, **HOME**, **END**, **PGUP** agus **PGDN**. Tá **CTRL** agus **ALT** seasmhach: tapáil uair amháin chun iad a chur i bhfeidhm ar an eochair chéanna, faoi dhó chun glasáil, tríú huair chun scaoileadh. Ansin cuireann **CTRL** agus **c** isteach ar ordú atá ag rith. Oibríonn Ctrl agus Alt méarchláir chrua-earraí mar is gnách.
+- Tugann **Mód líne**, sa roghchlár **⋮**, bosca orduithe duit: seoltar gach ordú i gcraoladh amháin, athghlaonn **↑** agus **↓** orduithe roimhe seo gan iarraidh ar an nód, agus tairgeann sliseanna orduithe coitianta d'óstach `meshtasticd`. Is é an bealach is saoire chun an sliogán a úsáid ar mhogall gnóthach.
+- Tugann an roghchlár **⋮** freisin greamaigh ón ngearrthaisce agus athraíonn sé méid an téacs.
+
+Taispeántar dath, línte dul chun cinn agus `clear` mar a thaispeántar iad i dteirminéal deisce. Déanann cláir lánscáileáin mar `vi` nó `top` an scáileán ar fad a aththarraingt do gach eochair, rud nach féidir leis an mogall a iompar, mar sin taispeánann an teirminéal fógra ina ionad.
+
+## Nuair nach dtaispeántar aon nóid
+
+Fanann an liosta folamh go dtí go gcloiseann do nód nód eile.
+
+- **Gan gléas nasctha** — níl an aip nasctha le nód. Féach [Naisc](connections).
+- **Nóid á lorg** — tá an nód nasctha agus ag éisteacht, ach níl aon rud tagtha fós. Seiceáil go bhfuil a réigiún agus a réamhshocrú modem ag teacht leis an mogall timpeall ort, agus fág **Cuir san áireamh anaithnid** air ionas go dtaispeántar nód nár sheol a ainm fós. Féach [Socruithe — Gléas & Úsáideoir](settings-radio-user).
+- Nód a bhfuil súil agat leis ar iarraidh — seiceáil na scagairí. **Ná taispeáin ach nóid dhíreacha**, **Eisiamh MQTT** agus **Eisiamh bonneagar** folaíonn gach ceann acu catagóir iomlán nód.
+
+## Ábhair ghaolmhara
+
+- [Meadracha Nóid](node-metrics) — painéil telemetry mhionsonraithe do gach nód
+- [Teachtaireachtaí & Cainéil](messages-and-channels) — teachtaireacht dhíreach a sheoladh chuig nód
+- [Léarscáil & Pointí Bealaigh](map-and-waypoints) — suímh na nód a fheiceáil ar an léarscáil
+- [Aimsiú Mogaill Áitiúil](discovery) — traceroute agus faisnéis na gcomharsan le haghaidh fiosrú topology
+- [Méadar Comhartha](signal-meter) — tuiscint a fháil ar bhrí na mbarraí comhartha

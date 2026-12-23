@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Treoir Úsáideora
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,154 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+Nascann MQTT do líonra mogaill leis an idirlíon, rud a ligeann cumarsáid ar raon níos faide ná raon an raidió.
 
-## Overview
+## Forbhreathnú
 
-The MQTT module connects your node to an MQTT broker, allowing:
+Nascann an modúl MQTT do nód le bróicéir MQTT, rud a ligeann:
+- Do theachtaireachtaí nóid a bhaint amach ar mhogaill fhisiciúla dhifriúla tríd an idirlíon
+- Comhtháthú le uathoibriú baile agus córais faireacháin
+- Suímh nóid a fhoilsiú ar léarscáil phoiblí an mhogaill
+- Píblínte sonraí saincheaptha chun logáil agus foláireamh
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Conas a oibríonn sé
 
 ```text
 [Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Foilsíonn geata-nód a bhfuil rochtain idirlín aige (Wi-Fi nó Ethernet) teachtaireachtaí an mhogaill chuig ábhar MQTT. Cuireann geataí iargúlta atá ar an ábhar céanna ag síntiús na teachtaireachtaí sin isteach ina mogall áitiúil.
 
-## Configuration
+## Cumraíocht
 
-### Enabling MQTT
+### Cumasú MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Téigh go **Socruithe → Cumraíocht modúil → MQTT**.
+2. Cas air **MQTT Cumasaithe**.
+3. Cumraigh an nasc leis an mbróicéir:
 
-| Setting                 | Cur síos                                                                                                                                                    | Default                                                                                                |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Socrú | Cur síos | Réamhshocrú |
+|---------|-------------|---------|
+| **Seoladh** | Óstainm an bhróicéara MQTT. Ciallaíonn folamh an bróicéir phoiblí | mqtt.meshtastic.org |
+| **Ainm úsáideora** | Fíordheimhniú an bhróicéara | meshdev |
+| **Pasfhocal** | Fíordheimhniú an bhróicéara | large4cats |
+| **Criptiú cumasaithe** | Foilsíonn pacáistí fós criptithe leis an eochair chainéil | Cumasaithe |
+| **Aschur JSON cumasaithe** | Ní thaispeántar ach do nód ar firmware níos sine ná 2.8, nó fad a bhíonn an socrú fós ar siúl. Féach [Formáidí teachtaireachta](#message-formats) | Díchumasaithe |
+| **TLS cumasaithe** | Nasc slán leis an mbróicéir | Díchumasaithe |
+| **Ábhar fréimhe** | Ábhar bunúsach do theachtaireachtaí. Glactar le litreacha in aon script. Réimse folamh úsáideann réamhshocrú an firmware | `msh`, a athscríobhann an nód go `msh/<REGION>` nuair a shocraíonn tú réigiún fad a úsáideann sé an bróicéir phoiblí |
+| **Seachfhreastalaí MQTT** | Athsheol MQTT tríd an aip nasctha | Díchumasaithe |
+| **Tuairisciú léarscáile** | Tuairiscigh suíomh chuig léarscáil phoiblí | Díchumasaithe |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Cuireann fréamh a diúltódh an nód an réimse dearg agus blocálann sé **Sábháil**: spásanna nó carachtair rialaithe, `+` nó `#`, slais ar deireadh, dhá slais as a chéile, nó an deireanach ina ndeireadh `2`. Glacann an réimse 31 beart ar a mhéad (æ, ø agus å cuntas mar dhó) agus déanann sé neamhaird de chlóscríobh thar sin.
 
-### Connection Status and Test Connection
+### Stádas nasctha agus Tástáil nasctha
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Taispeánann barr scáileán socruithe MQTT stádas an athsheolta a ritheann an aip seo:
+**Nasctha**, **Ag nascadh…**, **Ag atnascadh…**, **Dínasctha**, nó **Neamhghníomhach**. Léitear **Neamhghníomhach** i gcónaí nuair nach ndéanann an aip athsheoladh, lena n-áirítear an cás gnáth ina mbaineann nód an bróicéir amach trína Wi-Fi nó Ethernet féin. Ní thuairiscítear nasc an nóid féin leis an mbróicéir anseo.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Nuair a ghlacann an bróicéir leis an nasc ach a dhiúltaíonn do shíntiús, ainmníonn an stádas na hábhair dhiúltaithe agus cúis an bhróicéara: *Nasctha, ach dhiúltaigh an bróicéir gach ábhar* nuair nach ndeonaíodh aon cheann, nó *Nasctha, ach dhiúltaigh an bróicéir* agus na hábhair ina dhiaidh nuair nach ndeonaíodh ach cuid acu. Is é liosta rialaithe rochtana an bhróicéara an chúis is coitianta.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Tástáil nasctha** seiceálann sé an bróicéir sula ndéanann tú na socruithe a thiomnú don nód, agus idirdhealaíonn sé na modhanna teipe: nach réitítear an óstainm, diúltú don nasc TCP, teip TLS, an t-iarracht ag imeacht ama, nó an bróicéir ag diúltú do d'aitheantais le cúis.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Ar an deasc, oibríonn bróicéir a bhfuil a theastas ó údarás teastas príobháideach ach amháin nuair a iontaobhaíonn an córas oibriúcháin an t-údarás sin. Atosaigh an aip tar éis an t-údarás a chur leis.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+Sa aip ghréasáin, ní shroicheann an brabhsálaí bróicéir ach thar WebSocket. Le seoladh lom bróicéara, lena n-áirítear `mqtt.meshtastic.org` mar réamhshocrú, stopann **Tástáil nasctha** agus **Faigh ábhair in aice leat** leis an teachtaireacht "Sroicheann brabhsálaí MQTT ach thar WebSocket. Socraigh seoladh an bhróicéara go dtí a URL wss://.", agus mar an gcéanna stopann an stádas nuair a bhíonn an **Seachfhreastalaí MQTT** ag an aip athsheoladh; murach sin fanann an stádas **Neamhghníomhach**. Clúdaíonn sé seo ach an rud a nascann an aip féin leis; ní chuireann sé isteach ar nód a shroicheann an bróicéir trína Wi-Fi féin.
 
-### Find Topics Near You
+### Faigh ábhair in aice leat
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Éisteann an ábhar réigiúin (`msh/US`) le gach geata sa réigiún. **Faigh ábhair in aice leat**, faoin réimse ábhair fréimhe, éisteann leis an mbróicéir ar feadh nóiméid agus liostaíonn sé na fréamhacha cúinge atá in úsáid timpeall ort, agus líon na nód a cloisteadh ar gach ceann.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **In aice leat** liostaíonn sé an réigiún, ansin an tír nuair a thaispeánann an bróicéir í in úsáid (`msh/EU_868/DE`), ansin do stát nó cúige agus do chathair, ainmnithe ó shuíomh an nóid nó, murach sin, suíomh an fhóin nó an ríomhaire a úsáideann tú. Tagann ainmneacha áite ó gheocódóir an ghléis sin nuair a bhíonn ceann aige (Android), agus féadfaidh sé iad a chuardach ar líne; ní shroicheann an suíomh féin an bróicéir riamh. Leanann fréamhacha pobail nach ndeir a n-ainmneacha cá bhfuil siad (`msh/US/DMV`) nuair a fhreastalaíonn siad ar do cheantar, ó eolaire a athnuachaineann an aip ó API Meshtastic.
+- **Ábhair ghníomhacha** liostaíonn sé gach fréamh eile a cloisteadh. Tagann fréamhacha faoi do stát nó do chathair ar dtús, ansin fréamhacha i stáit chomharsanacha, agus na cinn eile ina ndiaidh.
+- **Ábhar saincheaptha** glacann sé le haon fhréamh a nglacann an nód leis: suas le 31 beart (litreacha cosúil le æ, ø agus å a ghlacann dhó), gan slais ar deireadh, gan `+` nó `#`. Coinníonn moltaí litreacha áit do ghnáthóige, mar sin cuirtear fréamh cosúil le `msh/EU_868/NO/Østlandet` i láthair agus sábháiltear mar a scríobhadh é.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Ní dhéanann an cuardaitheoir ach liostáil agus ní fhoilsíonn sé aon rud. Nuair a roghnaíonn tú ábhar, líonann sé an réimse ábhair fréimhe, agus ní shroicheann aon rud an nód go dtí go sábhálann tú. Teastaíonn réigiún LoRa socraithe uaidh. Gan suíomh, nó ar an deasc, liostaíonn sé fós an réigiún agus gach fréamh a chloiseann sé.
 
-### MQTT Proxy in This App
+### Seachfhreastalaí MQTT san aip seo
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Mura bhfuil rochtain idirlín ag do nód féin, is féidir leis an aip a úsáid mar gheata MQTT. Cas air **MQTT Cumasaithe** agus **Seachfhreastalaí MQTT** sa chumraíocht modúil. Ansin athsheolann an aip trácht MQTT idir an nód agus an bróicéir tríd an nasc idirlín atá ag fón nó ríomhaire.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Taispeánann an scoránaí **Seachfhreastalaí MQTT san aip seo** ag barr scáileán socruithe MQTT an bhfuil an t-athsheolta seo ag rith, agus ligeann sé duit é a dhúnadh (nó a atosú) láithreach, gan cumraíocht MQTT an nóid a chur in eagar agus a shábháil arís. Stopann fréamh ábhair ina bhfuil `+` nó `#` an t-athsheolta le **MQTT stoptha: tá + nó # sa fhréamh ábhair. Bain as socruithe MQTT é.** Bain an carachtar, sábháil socruithe MQTT, agus cas ar an athsheolta arís nuair a atnascann an nód.
 
-### Default MT_SW Broker
+### Bróicéir Poiblí Réamhshocraithe
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Coimeádann an pobal bróicéir poiblí ag `mqtt.meshtastic.org`. Tá sé beartaithe le haghaidh úsáide ginearálta agus tástála.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Nuair a athsheolann an aip MQTT don nód, úsáideann naisc leis an mbróicéir sin TLS i gcónaí ar phort 8883 fiú nuair a bhíonn **TLS cumasaithe** as. Is é uasghrádú na haipe féin é, agus deir an scoránaí sin. Ní chuireann nód a shroicheann an bróicéir trína Wi-Fi nó Ethernet féin aon rud i bhfeidhm: úsáideann sé **TLS cumasaithe** mar atá stóráilte, mar sin cas air tú féin é, nó nascann an nód gan chriptiú ar phort 1883. Do aon bhróicéir eile cinneann an scoránaí i ngach cás. Caomhnaítear port a scríobhtar sa seoladh, mar shampla `broker.example.com:8884`; gan ceann, úsáideann TLS port 8883 agus úsáideann naisc simplí 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Príobháideachas:** Is féidir le haon duine atá liostáilte ar an mbróicéir poiblí teachtaireachtaí a léamh. Úsáid criptiú cainéil i gcónaí le haghaidh cumarsáide príobháidí.
 
-### Private Broker
+### Bróicéir Príobháideach
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Chun príobháideacht agus rialú níos fearr a bheith agat, is féidir leat do bhróicéir MQTT féin a reáchtáil:
+- Mosquitto (éadrom, foinse oscailte)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Cumraigh do nód chun dul chuig do bhróicéir príobháideach le haitheantais cheart.
 
-## Map Reporting
+## Tuairisciú léarscáile
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Nuair a bhíonn **Tuairisciú léarscáile** ar siúl, foilsíonn do nód tuarascáil léarscáile chuig an mbróicéir ag eatraimh rialta. Seolann an tuarascáil gan criptiú, cibé eochracha a úsáideann do chainéil, agus iompraíonn sí d'aitheantas nóid, d'ainm fada agus gearrainm, suíomh measta, samhail crua-earraí, ról, leagan firmware, réigiún LoRa, réamhshocrú modem, agus ainm an phríomhchainéil.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Nuair a chasann tú air, osclaíonn sé cárta toilithe. Cas air **Aontaím.** agus roghnaigh **Eatramh foilsithe léarscáile** de uair an chloig nó níos mó — ní shábhálfaidh an scáileán go dtí go ndéanann tú é. Socraíonn sleamhnán, gan lipéad ina haonar, cruinneas an tsuímh ó 12 go 15, agus taispeánann an aip an cruinneas a thagann as mar fhad ±, ionas gur féidir leat suíomh measta a fhoilsiú in ionad suímh chruinn.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Tagann tuarascálacha le feiceáil ag [meshmap.net](https://meshmap.net) agus seirbhísí léarscáile pobail den chineál céanna.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Príobháideachas:** Is féidir le haon duine atá liostáilte ar an mbróicéir tuarascáil léarscáile a léamh. Fág **Tuairisciú léarscáile** as mura dteastaíonn uait do shuíomh measta a fhoilsiú.
 
-## Uplink vs Downlink
+## Suas-nasc vs Síos-nasc
 
-| Direction    | Cur síos                         |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Treo | Cur síos |
+|-----------|-------------|
+| **Suas-nasc** | Teachtaireachtaí ón mogall → bróicéir MQTT |
+| **Síos-nasc** | Teachtaireachtaí ón mbróicéir MQTT → mogall |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Is socruithe in aghaidh an chainéil iad suas-nasc agus síos-nasc, ní socruithe an mhodúil MQTT. Oscail **Socruithe → Cainéil**, tapáil an cainéal, agus úsáid **Suas-nasc MQTT cumasaithe** agus **Síos-nasc MQTT cumasaithe**. Teastaíonn suas-nasc ar gach cainéal ar mian leat a nascadh amach, agus síos-nasc ar gach cainéal ar mian leat trácht MQTT a chur isteach ann.
 
-## Message Formats
+## Formáidí teachtaireachta
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Foilsíonn geataí pacáistí mar phrótacal-maolán binary mogaill ar an ábhar `/2/e/`, is é sin a úsáideann nascadh bhreisí mogaill nód-go-nód.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Is féidir le firmware 2.7 agus níos sine JSON inléite a fhoilsiú freisin ar an ábhar `/2/json/` do dhaoine lasmuigh den mhogall, mar dhaisféidh agus uathoibriú baile, nuair a bhíonn `json_enabled` ar siúl. Bhain firmware 2.8 tacaíocht JSON de agus déanann sé neamhaird den réimse. Ní thaispeánann an aip **Aschur JSON cumasaithe** ach do nód ar fhirmware níos sine, nó fad a bhíonn an socrú fós ar siúl, agus fad a bhíonn sé ar siúl éisteann seachfhreastalaí MQTT na haipe leis an ábhar `/2/json/` freisin agus díchódaíonn sé na lódálacha sin.
 
-## Encryption & Privacy
+## Criptiú agus príobháideacht
 
-Understanding the layered encryption model:
+Tuiscint ar an múnla criptithe ina shraitheanna:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. Tarlaíonn **criptiú cainéil** ar an mogall *roimh* MQTT. Mura bhfuil PSK ag do chainéal, tá lódáil MQTT criptithe cheana féin — ní fheiceann an bróicéir agus na síntiúsóirí ach an ciphertext.
+2. Socraíonn **Criptiú cumasaithe** (an socrú modúil) cóip an phacáiste a fhoilsíonn an geata — ní sraith bhreise é. Fág air é agus gheobhaidh an bróicéir an pacáiste fós criptithe lena eochair chainéil. Múch é agus foilsíonn an geata an pacáiste díchriptithe, agus léann aon duine atá liostáilte ar an ábhar do theachtaireachtaí gan chriptiú. Múch é ach amháin nuair is leat an bróicéir agus nuair is mian leat lódálacha simplí le haghaidh deais.
+3. Criptíonn **TLS** an nasc TCP leis an mbróicéir féin, rud a chosc éisteacht ar leibhéal an líonra.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Slándáil:** Tá eochair aitheanta ag an gcainéal poiblí réamhshocraithe. Is féidir le haon duine teachtaireachtaí ar an gcainéal réamhshocraithe a sheoltar tríd an MQTT a dhíchódú — tá siad **gan chriptiú** go héifeachtach. Úsáid PSK saincheaptha i gcónaí le haghaidh cumarsáide príobháidí.
 
-## Best Practices
+## Cleachtais is fearr
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Úsáid criptiú ar leibhéal an chainéil (PSK) ar chainéil a nascann le MQTT
+- Ná cumasaigh MQTT ar nód gan rochtain idirlín aige féin mura bhfuil **Seachfhreastalaí MQTT** ar siúl (coinníonn an nód teachtaireachtaí nach féidir leis iad a sheoladh agus cuireann sé cuid mhaith cuimhne amú)
+- Úsáid bróicéir príobháideach le haghaidh imscaradh íogair
+- Bí cúramach faoin aer nuair a dhéanann tú síos-nasc teachtaireachtaí ó ábhair MQTT gnóthacha — úsáideann gach teachtaireacht a dhéantar síos-nasc de do mhogall áitiúil am aeir raidió
+- Smaoinigh ar suas-nasc amháin a chumasú mura dteastaíonn uait ach an mogall a fhaireachán ó chian gan teachtaireachtaí a chur ar ais isteach
 
-## Troubleshooting
+## Fabhtcheartú
 
-### MQTT Not Connecting
+### MQTT nach nascann
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Seiceáil Wi-Fi** — ní mór gnáthnasc idirlín gníomhach a bheith ag an ngeata-nód (Wi-Fi nó Ethernet). Ní oibríonn MQTT thar an nasc raidió LoRa féin.
+- **Fíoraigh aitheantais** — le haitheantais mhíchearta, teipeann an chuid is mó de na bróicéirí go ciúin — seiceáil go cúramach le haghaidh spásanna ag deireadh an fhocail.
+- **Balla dóiteáin** — caithfidh port 1883 (MQTT) nó 8883 (MQTT thar TLS) a bheith inrochtana. Ní cheadaíonn roinnt líonraí ach trácht gréasáin (porta 80 agus 443).
+- **Réiteach DNS** — má úsáideann tú óstainm bróicéara saincheaptha, fíoraigh gur féidir leis an nód é a réiteach. Bain triail as seoladh IP an bhróicéara go díreach.
 
-### Messages Not Bridging
+### Teachtaireachtaí nach dtrasnaíonn
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Seiceáil socruithe suas-nasc/síos-nasc** — má tá suas-nasc amháin cumasaithe, sreabhann teachtaireachtaí ón mogall go MQTT ach ní ar ais. Cumasaigh síos-nasc ar an ngeata glactha.
+- **Mí-mheaitseáil cainéil** — caithfidh an dá gheata an cainéal céanna a roinnt leis an PSK céanna. Ciallaíonn mí-mheaitseáil go bhfuil teachtaireachtaí criptithe le heochracha difriúla agus go léirítear mar ghiobal iad.
+- **Mí-mheaitseáil ábhair** — caithfidh an dá gheata an fhréamh ábhair chéanna go díreach a úsáid. Ar an mbróicéir phoiblí athscríobhann socrú réigiúin fréamh réamhshocraithe go `msh/<REGION>` (mar shampla `msh/US`), mar sin ní bhuaileann geataí i réigiúin dhifriúla le chéile go dtí go dtugann tú an fhréamh shainráite chéanna dóibh araon. Athscríobhann firmware 2.8.0 agus níos sine fréamh a thosaíonn le `msh` ar bhróicéir príobháideach freisin.
+- **Tá Neamhaird ar MQTT ar siúl** — i réigiún a bhfuil teorainn timthriall dualgais aige, casann an nód **Neamhaird ar MQTT** air (cumraíocht LoRa, **Ardchéim**) nuair a shocraíonn tú an réigiún, agus ansin scriosann sé gach pacáiste a shroich é tríd an MQTT. Cas as é ar na nóid ghlactha, ní ar an ngeata amháin.
+- **Tá OK do MQTT as** — ar bhróicéir phoiblí ní uasnascann geata pacáistí nód eile ach amháin nuair a bhíonn **OK do MQTT** (cumraíocht LoRa, **Ardchéim**) ar an nód seolta. Nascann do thrácht féin ar aon nós; ní nascann trácht do chomharsan go dtí go roghnaíonn siad é.
 
-## Related Topics
+## Ábhair ghaolmhara
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Socruithe — Modúil & Riarachán](settings-module-admin) — tagairt cumraíochta modúl MQTT
+- [Teachtaireachtaí & Cainéil](messages-and-channels) — criptiú cainéil agus socrú PSK
+- [Treoir comhtháthaithe MQTT](https://meshtastic.org/docs/software/integrations/mqtt) — doiciméadú mionsonraithe MQTT ar meshtastic.org

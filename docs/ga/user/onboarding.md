@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Ag tosú
+parent: Treoir Úsáideora
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Ag tosú
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Clúdaíonn an leathanach seo sreabhadh na chéad seolta d'aip Android MT_SW, cad ar leor gach cead, agus conas dul ar ais chucu níos déanaí.
 
-## First Launch
+## An chéad seoladh
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Nuair a osclaíonn tú an aip den chéad uair, treoraíonn an aip tú trí shreabhadh réamhrá a chumraíonn ceadanna agus socruithe bunúsacha. Cuir gach céim i gcrích in ord nó scipeáil í — níl aon rud anseo tairiscint aon-uaire. Is féidir gach cead a athbhreithniú agus a dheonú níos déanaí ó rannóg **Ceadanna** de **Socruithe** laistigh den aip.
 
-### Welcome Screen
+### Scáileán fáilte
 
-The welcome screen introduces MT_SW with three feature rows:
+Cuireann an scáileán fáilte MT_SW i láthair le trí líne ghnéithe:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Fan i do nasc áit ar bith** | Cumarsáid as raon na gcumarsán gan seirbhís ceallach leis do chairde agus do phobal. |
+| **Cruthaigh do líonraí féin** | Socraigh líonraí príobháideacha mogaill go héasca le haghaidh cumarsáide slán agus iontaofa i gceantair iargúlta. |
+| **Rianaigh agus roinn suímh** | Roinn do shuíomh i bhfíoram agus coinnigh do ghrúpa córasach le gnéithe GPS comhtháite. |
 
-Tap **Get started** to proceed through the setup flow.
+Tapáil **Cuir tús leis** chun dul tríd an sreabhadh socraithe.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Scáileán fáilte](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Ceadanna
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Iarrann an aip roinnt ceadanna le linn na socraithe. Freastalaíonn gach ceann ar chuspóir ar leith, agus tá cuid acu riachtanach don fheidhmiúlacht croí.
 
-### Bluetooth Permission
+### Cead Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Is é Bluetooth an príomhbhealach nasctha idir do fhón agus nód mogaill. Taispeánann an scáileán **Bluetooth** cad a fhaigheann tú leis an gcead:
+- **Aimsiú** — gléasanna MT_SW in aice leat a aimsiú agus a aithint.
+- **Cumraíocht** — socruithe agus cainéil do ghléis a bhainistiú gan sreang.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Ar Android 12 agus níos nuaí, iarrann Android uair amháin, ar **Gléasanna in aice láimhe**, agus clúdaíonn an deonú amháin sin gach scanadh agus nascadh. Murach sin, beidh ort nascaí USB nó TCP a úsáid ina ionad. Ar chrua-earraí gan Bluetooth LE, scipeálann an tsocraí an scáileán seo.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Cead suímh
 
-### Location Permission
+> ℹ️ **Nóta:** Ní theastaíonn suíomh do Bluetooth ar Android 12 agus níos nuaí. **Android 11 agus níos sine** taispeánann siad céim suímh amháin, ar scáileán Bluetooth, in ionad dhó — scaoileann na leaganacha sin scanadh Bluetooth mar chumas suímh, agus mar sin iarrann an aip Suíomh in ionad "Gléasanna in aice láimhe". Iarrtha faoi dhó mhúchfadh sé ar Android an dialóg ar fad ag pointe amháin (diúltú dara huair ar Android 11; an bosca "Ná hiarr arís" ar Android 10 agus níos sine). Ar **Android 12 agus níos nuaí** tá an dá cheann ar leith: tá "Gléasanna in aice láimhe" dearbhaithe `neverForLocation`, agus ní chuireann diúltú do Shuíomh cosc ar nód a aimsiú nó nascadh leis.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+Úsáideann MT_SW do shuíomh freisin chun:
+- Do sheasamh a thaispeáint ar léarscáil an mhogaill
+- Fad chuig nóid eile a ríomh
+- Do chomhordanáidí GPS a roinnt le baill eile den mhogall (má tá sé cumasaithe)
 
-MT_SW also uses your location for:
+Ar Android 12 agus níos nuaí, roghnaigh **Beacht** chun do sheasamh a roinnt leis an mogall: ligeann cead measta fós tú a thaispeáint ar an léarscáil, ach teastaíonn suíomh beacht le haghaidh roinnte seasaimh.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Deonaigh **"Agus an aip á húsáid"**. Ní iarrann an aip suíomh cúlra — níl `ACCESS_BACKGROUND_LOCATION` ina manifeist — mar sin ní thairgeann Android rogha "I gcónaí", agus tarlaíonn nuashonruithe suímh agus an aip sa tulra nó ag rith a seirbhíse tosaigh.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Má dhiúltaíonn tú, fanann an chuid eile den aip ag obair: ar Android 12 agus níos nuaí, ní théann Bluetooth i bhfeidhm agus ní díchumasaítear ach suíomh léarscáile agus roinnt suímh. Ar Android 11 agus níos sine, stopann scanadh Bluetooth freisin, toisc gurb é sin an cead a choinníonn Android air — agus ní mór **Seirbhísí Suímh** an chórais a bheith ar siúl freisin chun go dtabharfaidh scanadh aon rud ar ais.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Cead fógraí
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Cuireann fógraí in iúl duit faoi:
+- Teachtaireachtaí isteach ó chainéil agus teachtaireachtaí díreacha
+- Nóid nua ag teacht isteach sa mhogall
+- Cadhnra íseal ar nód cianda
 
-### Notifications Permission
+Is féidir sainroghanna fógraí a mhionchoigeartú níos déanaí i socruithe córais Android — cruthaíonn an aip cainéal fógra ar leith do gach catagóir (agus cúpla ceann inmheánach, mar an tseirbhís chúlra), mar sin is féidir leat iad a chumasú nó a thost ar leithligh.
 
-Notifications alert you to:
+### Cead foláireamh criticiúil
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Is fógraí ardtosaíochta iad foláireamh criticiúil a bhriseann tríd Ná Cuir Isteach — le haghaidh foláireamh éigeandála mogaill agus teachtaireachtaí práinneacha.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Ní ceist cead rith-ama í an chéim seo. Níl dialóg deonaithe/diúltaithe ann: osclaíonn an cnaipe leathanach socruithe chórais Android d'in-chainéal **Foláireamh fógra** na haipe, áit a chasann tú an iompar briste tríd ort féin. Tapáil **Cumraigh foláireamh criticiúil** chun an leathanach sin a oscailt, nó **Scipeáil** chun dul ar aghaidh — is féidir leat an leathanach céanna a bhaint amach níos déanaí ó shocruithe fógraí Android do MT_SW. Ní thaispeántar an chéim seo ach más ceadaigh tú fógraí ar an scáileán roimhe — scipeáil nó diúltaigh dóibh agus críochnaíonn an tsocrú ansin.
 
-### Critical Alerts Permission
+### Athbhreithniú ar cheadanna níos déanaí
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Achoimríonn rannóg **Ceadanna** de **Socruithe** cá bhfuil gach cead rith-ama. Ar Android 12 agus níos nuaí liostaíonn sé cúig cinn: **Cead gléasanna in aice láimhe** (Bluetooth), **Cead suímh**, **Fógraí na haipe**, **Cead ceamara** (scanadh cainéal, teagmhála agus cóid QR nasctha) agus **Cead líonra áitiúil** (nóid a aimsiú agus a bhaint amach ar do líonra Wi-Fi). Ar ghléas gan Bluetooth LE, fágtar an tsraith **Cead gléasanna in aice láimhe** ar lár. Ar Android 11 agus níos sine clúdaíonn sraith amháin **Cead suímh** Bluetooth agus suíomh araon, mar sin tá ceithre cinn ann. Ní iarrtar an dá cheann dheireanacha le linn na socraithe riamh, ach amháin nuair a theastaíonn siad ó ghné den chéad uair.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Léiríonn an rannóg *Gach ceadaithe* nuair a dheonaítear gach cead, *Níl aon rud ag teastáil uait* nuair nach bhfuarthas iarratas ar roinnt de cheana, agus ainmníonn sí líon nuair a dhiúltaítear ceann — ar an bpointe sin leathnaíonn sí í féin. Tapáil an tsraith chun í a leathnú nó a cumadh ag am ar bith:
 
-### Reviewing permissions later
+| Staid | Cad a dhéanann an tapáil ar an tsraith |
+|---|---|
+| **Ceadaithe** | Osclaíonn sé scáileán an chórais, ionas gur féidir leat é a athbhreithniú nó a aisghairm |
+| **Níor iarradh fós** | Iarrann sé é |
+| **Diúltaithe — roghnaigh chun ceadú** | Míníonn sé cad is cuspóir don chead, ansin iarrann sé arís má aontaíonn tú |
+| **Bactha — roghnaigh chun socruithe córais a oscailt** | Ní thaispeánfaidh Android a dhialóg níos mó, mar sin osclaíonn sé an leathanach ar féidir leat é a chasadh air arís ansin |
+| **Ní theastaíonn sé ar an leagan seo de Android** | Níl aon rud — níl an cead ann ar do ghléas |
+| **Garshuíomh amháin** | Taispeántar ar an tsraith suímh nuair a bhíonn roinnt suímh ar siúl agus nuair nach dtugann Android ach suíomh measta. Teastaíonn suíomh beacht le haghaidh roinnte |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Is é fógraí an rud is tábhachtaí. Má dhiúltaíonn tú dóibh le linn na socraithe, is é an tsraith seo an bealach ar ais: stopann Android ag taispeáint an dialóig tar éis diúltaithe láidre (dara diúltú), agus ag an bpointe sin athraíonn an tsraith seo go **Bactha** agus treoraíonn sí chuig leathanach socruithe an chórais thú. Ní thaispeántar an leid fógraí ach ar Android 13 agus níos nuaí — ar leaganacha níos sine bíonn fógraí ar siúl de réir réamhshocraithe agus bainistítear iad ó shocruithe Android féin.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Tar éis na socraithe
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Tar éis duit ceadanna a dheonú, osclaíonn an aip an príomh-chomhéadan. Is é an chéad ghníomh ba cheart duit a dhéanamh nasc le nód mogaill — féach [Naisc](connections) le haghaidh treoracha mionsonraithe. Osclaíonn nód nach bhfuil réigiún LoRa aige fós socrú treoraithe an chéad uair a nascann tú é — féach [Tar éis do chéad nasc](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Leid:** Mura ndearna tú ceadanna a scipeáil le linn na socraithe, oscail rannóg **Ceadanna** de **Socruithe** san aip. Liostaítear gach cead rith-ama ann lena staid reatha agus bealach ar ais chuige — lena n-áirítear fógraí, nach n-iarrfaidh an córas air arís ar a chuid féin.
 
-## After Setup
+Tugann gnéithe cead iarratas i gcomhthéacs freisin. Ar an gcluaisín **Nasc**, taispeánann cárta os cionn liosta na ngléasanna cad is cuspóir don chead Bluetooth agus tairgeann sé **Deonaigh cead**; nuair a stopann Android ag iarraidh, athraíonn an cnaipe sin go **Oscail socruithe**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Ar Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Suiteálann an aip ar Google TV agus oibríonn sé leis an gcianrialtán amháin. Críochnaíonn an tsocrú tar éis chéim Bluetooth. Taispeántar fócas mar fháinne, agus osclaíonn liostaí na nód agus na dteagmhálaithe ar a gcéad sraith; cuireann **Ar ais** ó ábhar scáileáin an cluaisín gníomhach ar aghaidh, agus cuireann an dara **Ar ais** abhaile thú. Ar an léarscáil, tosaíonn **Roghnaigh** panning leis an D-pad, cuireann **Roghnaigh** arís zúmáil isteach, coinneáil air zúmálann sé amach, agus fágann **Ar ais** an léarscáil. In **Cainéil**, tá **Bog suas**, **Bog síos** agus **Scrios** in aice le gach cainéal.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Nua i líonraí mogaill? Clúdaíonn [treoir thosaithe](https://meshtastic.org/docs/getting-started) ar meshtastic.org roghnú crua-earraí, cumraíocht tosaigh nóid, agus do chéad socrú mogaill.
 
-## On Google TV
+## Ábhair ghaolmhara
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Naisc](connections) — péireáil do chéad nód
+- [Teachtaireachtaí & Cainéil](messages-and-channels) — do chéad teachtaireacht a sheoladh
+- [Nóid](nodes) — féach cé eile atá ar do mhogall
+- [Léarscáil & Pointí Bealaigh](map-and-waypoints) — suímh nóid a fheiceáil
+- [Socruithe — Gléas & Úsáideoir](settings-radio-user) — do nód agus próifíl úsáideora a chumrú

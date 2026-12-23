@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Aimsiú Mogaill Áitiúil
+parent: Treoir Úsáideora
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Aimsiú Mogaill Áitiúil
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Cabhraíonn uirlisí aimsithe leat a thuiscint **conas** atá do líonra mogaill nasctha — cé na nóid ar féidir leo a chéile a chloisteáil, cé na conairí a leanann teachtaireachtaí, agus cá bhfuil buidéil nó naisc lag.
 
-The app offers two complementary approaches:
+Tairgeann an aip dhá chur chuige a fhorlíonann a chéile:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Aimsiú Mogaill Áitiúil (Scanóir)** — mód uathoibríoch a rothlaíonn do nód nasctha trí réamhshocruithe LoRa éagsúla, éisteann sé ar gach ceann, agus rangaíonn sé cé acu réamhshocrú is fearr ag do shuíomh.
+- **Iniúchadh láimhe** — conair trace, Eolas Comharsan agus liosta na nód, ar féidir leat iad a úsáid ag am ar bith chun conairí sonracha agus topology a scrúdú.
 
-## Local Mesh Discovery (Scanner)
+## Aimsiú Mogaill Áitiúil (Scanóir)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Is mód scanta speisialta é Aimsiú Mogaill Áitiúil a chuidíonn leat an réamhshocrú modem LoRa is fearr do shuíomh a aimsiú agus a fheiceáil cé na nóid atá gníomhach ar gach réamhshocrú. Rothlaíonn sé do nód nasctha trí réamhshocrú amháin nó níos mó a roghnaíonn tú, fanann sé ar gach ceann — éisteann sé ar feadh am socraithe — chun pacáistí a bhailiú, agus ansin anailísíonn sé agus rangaíonn sé na torthaí.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Nasc do nód, ansin oscail **Socruithe → Ardchéim → Aimsiú Mogaill Áitiúil**. Ar Android ní thaispeántar an rannóg **Ardchéim** ach do nód atá nasctha go háitiúil, riamh tríd an riarachán cianda, agus fanann sí liath go dtí go bhfuil an aip críochnaithe de chumraíocht an nóid a léamh. Ar ghléas bainistithe díchumasaítear a hiontrálacha, seachas **Painéal Dífhabhtaithe**, a léann logaí áitiúla na haipe agus a fhanann ar fáil. Ar an deasc tá iontráil ag Aimsiú Mogaill Áitiúil féin ar scáileán Socruithe, gan an geata sin.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Athraíonn an t-aimsiú socruithe LoRa do nóid agus é ag scanadh, agus ansin athchuireann sé do chumraíocht bhunaidh nuair a chríochnaíonn sé.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Scanntar gach réamhshocrú ar an mogall poiblí: an sliotán minicíochta réamhshocraithe don réamhshocrú sin, agus é déchódaithe leis an bpríomhchainéal poiblí réamhshocraithe. Má úsáideann do nód sliotán minicíochta saincheaptha, úsáideann an scan an sliotán réamhshocraithe agus cuireann sé do shliotán ar ais nuair a chríochnaíonn sé. Má tá ainm nó eochair saincheaptha ar do phríomhchainéal, athraíonn an scan go dtí an príomhchainéal poiblí réamhshocraithe sula ndéantar an chéad athrú réamhshocraithe, agus athchuireann sé do chainéal ar ais nuair a chríochnaíonn an scan — cibé an gcríochnaíonn sé, an stopann tú é, nó an dteipeann air. Ní athtosaíonn athruithe cainéil an nód, mar sin tarlaíonn sé seo láithreach ag tús agus ag deireadh an scanta.
 
-### Setting up a scan
+### Scan a shocrú
 
-Before starting, configure these controls:
+Sula dtosaíonn tú, cumraigh na rialuithe seo:
 
-| Control               | Cur síos                                                                                                                                                                                                                                                 |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Rialú | Cur síos |
+|---------|-------------|
+| **Réamhshocruithe LoRa** | Roghnaigh réamhshocrú amháin nó níos mó le scanadh. Fanann an t-aimsiú ar gach réamhshocrú roghnaithe ina seal. |
+| **Am fanachta** | Am le héisteacht ar gach réamhshocrú. Roghnaigh ó 1, 5, 15, 30, 45, 60, 90, 120, nó 180 nóiméad. Bailíonn amanna fanachta níos faide níos mó pacáistí agus tugann siad pictiúr níos soiléire, ach tógann siad níos faide. |
+| **Coinnigh an scáileán dúisithe** | Coinníonn an taispeántóir ar siúl don scan. Coinníonn an scan féin glas dúiseachta CPU ar feadh a rite iomláin agus postálann sé fógra **Ag scanadh réamhshocruithe LoRa…**, ionas go leanann sé ag bailiú le scáileán as nó an aip sa chúlra. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Fanann an cnaipe **Tosaigh Scan** díchumasaithe — le míniú an fáth — go dtí go bhfuil an scan in ann rith. Cúiseanna coitianta go bhfuil sé díchumasaithe:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Níl an nód **nasctha**.
+- Níl **aon réamhshocrú** roghnaithe le scanadh.
+- Úsáideann an réamhshocrú roghnaithe **2.4 GHz**, nach dtacaíonn do chrua-earraí leis.
 
-### Live progress
+### Dul chun cinn beo
 
-While a scan runs, Discovery shows its current stage:
+Nuair a ritheann scan, taispeánann an t-aimsiú a chéim reatha:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Céim | Cad atá ar siúl |
+|-------|------------------|
+| **Scan á ullmhú** | Do chumraíocht reatha LoRa agus do phríomhchainéal a shábháil, agus ag ullmhú don scanadh. |
+| **Ag athrú go \<réamhshocrú\>** | Ag athrú an nóid go dtí an chéad réamhshocrú eile le tástáil. |
+| **Ag atnascadh ar \<réamhshocrú\>** | Ag athbhunú an nasc tar éis an athraithe réamhshocraithe. |
+| **Ag fanacht ar \<réamhshocrú\>** | Éisteann ar an réamhshocrú reatha chun pacáistí a bhailiú, le comhaireamh síos go dtí an chéim eile. |
+| **Ag anailísiú torthaí** | Pacáistí bailithe á bpróiseáil agus réamhshocruithe á rangú. |
+| **Ag athchóiriú an réamhshocraithe bhaile** | Do chumraíocht bhunaidh LoRa á cur ar ais. |
+| **Scan á chealú** | Tapáil tú **Stop Scan**; sábháiltear torthaí páirteacha sula gcuirtear an réamhshocrú bunaidh ar ais. |
+| **Theip ar an scan: \<cúis\>** | Ní fhéadfadh an scan leanúint ar aghaidh — go minic is é an cás nár tháinig an nód ar ais laistigh de nóiméad athraithe réamhshocraithe. Sábháiltear na torthaí a bailíodh go dtí seo, agus cuirtear an réamhshocrú bunaidh ar ais go huathoibríoch. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Comhaireamh síos fanachta ag taispeáint an ama atá fágtha ar an réamhshocrú reatha](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Má chuirtear scan isteach — dúntar an aip, nó téann an nód as láthair — cuireann an aip do réamhshocrú bunaidh agus do phríomhchainéal ar ais an chéad uair eile a athnascann sé leis an nód sin, agus insíonn sé duit go ndearna sé amhlaidh. Athnasc an nód céanna chun go dtarlaíonn sin; go dtí sin fanann an nód ar an réamhshocrú agus ar an gcainéal ar fhág an scan é.
 
-### Reading the results
+### Torthaí a léamh
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Nuair a chríochnaíonn an scan, cuireann an t-aimsiú cárta torthaí in aghaidh an réamhshocraithe ar láthair do gach réamhshocrú a tástáladh, chomh maith le hachoimre foriomlán.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Cárta torthaí in aghaidh an réamhshocraithe le rangú agus méadrachtaí bailithe](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Cuimsíonn méadrachtaí:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Méadracht | Cad a insíonn sí duit |
+|--------|-------------------|
+| Sláinte RF | Cáilíocht iomlán an timpeallachta raidió ar an réamhshocrú sin. |
+| Úsáid an chainéil | Cé chomh gnóthach is a bhí na tonnta aeir le linn na fanachta. |
+| Am an aeir | Am craolta a breathnaíodh. |
+| Nóid dhíreacha vs. athsheolta | Cé mhéad nód mogaill a cloisteadh go díreach agus cé mhéad tríd an athsheachadán. |
+| Pacáistí olc / dúblacha | Comhaireamh pacáistí truaillithe agus athdhéanta, a léiríonn plódú nó cur isteach. |
 
-Additional features available from the results:
+Gnéithe breise atá ar fáil ón torthaí:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Stair an Scanta** — seisiúin shábháilte ar féidir leat cuairt a thabhairt orthu arís; féach nó scrios scanta a fuair tú roimhe seo.
+- **Léarscáil an Aimsithe** — léarscáil de na nóid a aimsíodh le linn an scanta.
+- **Easpórtáil tuarascála** — easpórtáil tuarascáil mar PDF ar Android, nó mar théacs ar ardáin eile.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+Ar thógálacha **Google Play**, is féidir leis an Aimsiú achoimre AI ar an ngléas (Gemini Nano) a ghiniúint dá dtorthaí. Úsáideann tógálacha FOSS an achoimre algartamach i gcónaí, mar fágann an eagrán sin an spleáchas úinéireachta ML Kit ar lár, mar sin tugann gach tógáil léirmhíniú inléite ar an scan.
 
-## Mesh Beacon
+## Beacon Mogaill
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Ligeann Beacon Mogaill do nóid cuireadh a thabhairt do dhaoine eile dul isteach ina mogall. Craolann nód beacon cuireadh go tréimhsiúil — ag fógairt cainéil, réigiúin agus réamhshocrú modem go roghnach — ar féidir le nóid in aice láimhe é a chloisteáil fiú sula roinneann siad cumraíocht.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Cumraigh é faoi **Socruithe → Cumraíocht modúil → Beacon Mogaill**. Ní thaispeántar an iontráil ach ar nóid a reáchtálann firmware 2.8.0 nó níos nuaí. Taispeánann sraith **Réigiún** inléite ag barr an scáileáin an réigiún a fhógraíonn an beacon: is é sin an réigiún, agus an réamhshocrú, an chéad uair eile i gcónaí a úsáideann an nód féin, mar sin ní féidir le beacon duine a chuireadh ar shocruithe nach bhfuil do nód ag rith.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Éist le beacons** — glac le cuireadh a chraoltar ag nóid eile.
+- **Craol beacon** — fógair an mogall seo go tréimhsiúil do nóid in aice láimhe, le **Teachtaireacht** roghnach de 60 beart ar a mhéad, **Eatramh craolta** roghnaithe ó eatraimh sheasta idir 1 uair an chloig agus 72 uair an chloig, agus **Cainéal tairgthe** roghnaithe ó chainéil do nóid féin. Tá an cainéal tairgthe riachtanach, agus is é do phríomhchainéal an réamhshocrú. Thar riarachán cianda ní thairgeann an roghnóir ach an príomhchainéal.
+- **Spriocanna craolta** — cá gcraoltar an beacon i ndáiríre. Tá sraith ar a laghad i gcónaí: is é an chéad cheann craoladh an bheacon féin, ní breis air. Roghnaíonn gach sraith **Cainéal** agus **Réamhshocrú craolta**. Cuireann **Cuir sprioc leis** sraith leis, agus scriosann **Bain sprioc** ceann — tá an sraith dheireanach á cur in ionad le réamhshocrú nua in ionad an liosta a fhágáil folamh.
 
-Two conditions block beacon setup:
+Cuireann dhá choinníoll bac ar shocrú an bheacon:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Níl réigiún socraithe ar an nód.** Ní thaispeánann an scáileán ach *Socraigh réigiún do ghléis sula socraíonn tú beacon.* Socraigh an réigiún ar **Socruithe → LoRa** ar dtús.
+- **Úsáideann an nód socruithe LoRa saincheaptha.** Fógraíonn beacon réamhshocrú modem chun go gcuirfidh daoine eile isteach air, mar sin níl réamhshocrú caighdeánach ag nód a bhfuil **Úsáid réamhshocraithe** as aige. Sa staid sin is féidir **Craol beacon** a mhúchadh ach ní féidir é a chasadh air, agus tá na socruithe craolta inléite amháin. Ní dhéanann sé dochar d'éisteacht le beacons.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Taispeántar cuireadh a fhaightear mar chártaí **Cuireadh an mhogaill** ar scáileán an Aimsithe. Taispeánann gach cárta teachtaireacht an tseoltóra chomh maith leis an gcainéal tairgthe, an réigiún, an réamhshocrú, agus cáilíocht an chomhartha, leis na gníomhartha seo:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Glac páirt** — athraigh go dtí an cainéal agus an réamhshocrú tairgthe (athchumraíonn sé an nód agus athtosaíonn sé). Nuair a mheaitseálann an tairiscint do shliotán minicíochta reatha, cuireann gníomh **Cuir cainéal leis** é gan athtosú.
+- **Aimsigh** — síol scan Aimsithe leis an réamhshocrú tairgthe ionas gur féidir leat an mogall sin a fhéachaint sula nglacann tú páirt ann (ní thaispeántar ach nuair a thairgeann an beacon réamhshocrú).
+- **Diúltaigh** — déan neamhaird den chuireadh.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Taispeántar cainéil a fhógraíonn beacons freisin i socrú an scanta mar **Cainéil beacon** — roghnaigh ceann chun é a chur san áireamh mar sprioc scanta.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Ní thaispeántar cuireadh chuig mogall a bhfuil do nód ar siúl cheana ann: gan cárta, gan fógra, agus gan iontráil **Cainéil beacon**. Measann cainéal gur cainéal atá agat cheana ach amháin nuair a mheaitseálann a ainm agus a eochair araon le cainéal ar do nód — tá an t-ainm céanna le heochair dhifriúil ina mogall difriúil, mar sin sroicheann an cuireadh sin tú fós.
 
-## Manual exploration
+## Iniúchadh láimhe
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Tá na huirlisí seo ar fáil ag am ar bith ó scáileáin liosta nód agus mionsonraí nóid. Úsáid iad chun conairí sonracha a scrúdú agus pictiúr topology a thógáil, in éineacht le scan iomlán nó in ionad scan.
 
-### Céim rianadóireachta
+### Conair trace
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Nochtann conair trace an conair cruinn a leanann teachtaireacht ó do nód go nód eile ar bith ar an mogall, rud a dhéanann é an chéad uirlis le húsáid nuair a dhífhabhtaíonn tú fadhbanna nascachta.
 
-#### Running a Traceroute
+#### Conair trace a rith
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Téigh go **Nóid** agus tapáil an nód ar mian leat a rianú.
+2. Ar scáileán mionsonraí an nóid, faigh **Conair Trace** sa rannóg **Telemetry** agus tapáil a cnaipe iarratais. Nuair a shroicheann toradh, osclaíonn an dara cnaipe ar an tsraith chéanna logáil na conaire trace, áit a liostaítear gach hop lena cháilíocht comhartha.
 
-#### Reading the results
+#### Torthaí a léamh
 
-A traceroute result looks like this:
+Is cosúil le seo toradh conair trace:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Is hop athsheachadáin amháin é gach líne `⇊` idir dhá nód, agus is í an SNR ar an líne sin cáilíocht an ché sin amháin. Cuireann an aip dath air i gcoinne urlár díchódaithe an réamhshocraithe in úsáid, ní uimhir shocraithe: glas os cionn an urláir, buí laistigh de 5.5 dB faoi, oráiste laistigh de 7.5 dB, agus dearg thar sin. Is é an t-urlár −7.5 dB ar Short Fast, agus feabhsaíonn sé 2.5 dB don chéim fhachtóir scaipthe, mar sin is é −17.5 dB ar Long Fast — léitear an SNR céanna difriúil ar réamhshocruithe difriúla. Féach [Méadar Comhartha](signal-meter). Cuireann iarratas a fhaigheann freagra freisin dara bloc leis faoi **Conair ar a ais chugainn:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Cad atá le lorg | Cad a chiallaíonn sé |
+|------------------|---------------|
+| Taispeánann gach hop SNR Maith (glas) | Conair shláintiúil — sreabhann teachtaireachtaí go hiontaofa |
+| Taispeánann hop amháin SNR lag (oráiste nó dearg) | Nasc lag — tá an ché athsheachadáin seo leochaileach |
+| Go leor hop (4+) | Conair fhada — smaoinigh ar nód a athshuíomh chun í a ghearradh |
+| Conair difriúil ar athrialach | Tá an mogall ag oiriúnú — tá iliomad bealaí ann, comhartha athléimneachta |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Rith conair trace arís agus arís eile thar cúpla nóiméad, agus fan an fuacht 10 soicind idir iarratais. Má athraíonn an conair, tá bealaí breise ag do mhogall, comhartha de líonra maith nasctha. Taispeánann athsheachadán nár thaifead é féin sa chonair mar **Hop anaithnid**.
 
-#### Troubleshooting with Traceroute
+#### Fabhtcheartú le Conair Trace
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Gan Freagra** — ní bhfuair an conair trace aon rud ar ais. B'fhéidir go bhfuil an sprioc as líne, as raon, nó ar chainéal difriúil. Seiceáil go roinneann an dá nód ar a laghad cainéal amháin leis an eochair criptiúcháin chéanna.
+- **Teorainn ráta** — dhiúltaigh do nód don iarratas toisc go seolann sé conair trace amháin gach 10 soicind. Comhaireann fáinne ar an gcnaipe conair trace síos go dtí an chéad cheann eile a cheadaítear.
+- **Am amach ar an gconair trace** — b'fhéidir go bhfuil an conair ró-fhada (sáraíonn sí teorainn an hop) nó go bhfuil nód athsheachadáin plódaithe. Bain triail as teorainn an hop a mhéadú i **Socruithe → LoRa**.
+- **Ní féidir léarscáil na conaire trace a thaispeáint toisc nach bhfuil faisnéis suímh ag an nód tosaigh nó sprice** — rianaíodh an conair, ach níor roinn ceann amháin de riamh suíomh.
+- **Conairí neamhshiméadracha** — is féidir go leanfadh conair trace ó A→B conair difriúil ó B→A. Tá sé seo gnáth — ní bhíonn scaipeadh raidió i gcónaí siméadrach.
 
-### Neighbor Info
+### Eolas Comharsan
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Ligeann an modúl Eolas Comharsan do gach nód liosta a chraoladh de na nóid ar féidir leis iad a **chloisteáil go díreach** (hop aonair). Nuair a roinneann go leor nóid a liostaí comharsan, is féidir leat léarscáil topology an mhogaill ar fad a thógáil.
 
-#### Enabling Neighbor Info
+#### Eolas Comharsan a chumasú
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Téigh go **Socruithe → Cumraíocht modúil → Eolas Comharsan**.
+2. Cumasaigh an modúl.
+3. Socraigh **Eatramh nuashonraithe**. Glacann an aip leis an rud a chlóscríobhann tú; cuireann an firmware a íosmhéid féin i bhfeidhm agus athshocraíonn sé luach atá faoi.
+4. Cas ar **Seol thar LoRa**. Gan é sin, téann liosta do chomharsan go MQTT agus go dtí an aip seo amháin, riamh thar an aer.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Nuair a bhíonn sé cumasaithe agus ag seoladh thar LoRa, craolann do nód a liosta comharsan go tréimhsiúil. Déanann nóid eile a bhfuil Eolas Comharsan cumasaithe acu an rud céanna.
 
-#### Viewing neighbor data
+#### Sonraí comharsan a fheiceáil
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Oscail scáileán mionsonraí nóid agus faigh **Eolas Comharsan** sa rannóg **Telemetry**. Nochtar an líne a luaithe a fhaigheann an aip liosta comharsan an nóid sin, nó fad a bhíonn modúl Eolas Comharsan ar siúl do do nód nasctha. Iarrann a cnaipe iarratais liosta úr ón nód, agus ní thaispeántar é ach fad a bhíonn an modúl ar siúl ag do nód nasctha, mar scaoileann an firmware eolas comharsan ar nód a bhfuil sé múchta air. Osclaíonn a cnaipe logála [logáil Eolas Comharsan](node-metrics#neighbor-info) an nóid.
+- Taispeánann gach iontráil comharsan an nód a cloisteadh go díreach agus a cháilíocht comhartha.
+- Déan sonraí comharsan ó go leor nód a chur le chéile chun topology iomlán an mhogaill a thuiscint.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Nóta:** Méadaíonn Eolas Comharsan úsáid an aeir mar craolann gach nód cumasaithe a liosta comharsan go tréimhsiúil. Ní ghlacann an firmware le heatramh níos giorra ná 14400 soicind (4 uair an chloig) ar an gcúis seo; ar mhogaill ghnóthacha, fág ag an réamhshocrú 21600 soicind é nó méadaigh níos mó é.
 
-### Node list as a discovery tool
+### Liosta na nód mar uirlis aimsithe
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Déanann scagadh agus sórtáil liosta na nód uirlis aimsithe dá cuid féin de.
 
-#### Finding new nodes
+#### Nóid nua a aimsiú
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Sórtáil de réir **Chuala go deireanach** chun na nóid is déanaí gníomhach ag barr an liosta a fheiceáil.
+- Cumasaigh **Cuir san áireamh anaithnid** chun nóid a fheiceáil a tháinig chun cinn ar an mogall ach nár sheol faisnéis úsáideora fós — is minic gur nóid nuacumhachtaithe iad seo.
 
-#### Assessing connectivity
+#### Nascacht a mheas
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Sórtáil de réir **Hops amach** chun na nóid atá inrochtana go díreach (0 hop) a fheiceáil i gcoinne na n-athsheolta.
+- Sórtáil de réir **Fad** chun nóid in aice láimhe a aimsiú agus a fhíorú go bhfuil siad inrochtana.
+- Bain úsáid as **Eisiamh MQTT** chun díriú ar nóid a bhfuil rochtain orthu thar LoRa (ní tríd an droichead idirlín).
 
-#### Infrastructure audit
+#### Iniúchadh bonneagair
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Díchumasaigh **Eisiamh bonneagar** chun nóid Ródaire, Ródaire Déanach agus Bonn Cliant a fheiceáil.
+- Seiceáil a gcáilíocht comhartha agus na hamanna deireanacha a cloisteadh chun a fhíorú go bhfuil do nóid bonneagair sláintiúil.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Féach [Nóid](nodes) le haghaidh mionsonraí iomlána ar roghanna scagtha agus sórtála.
 
-## Tips for Mesh exploration
+## Leideanna le haghaidh iniúchta an mhogaill
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Tosaigh le conair trace** — tugann sé faisnéis láithreach, in-ghníomhaithe faoi chonair shonrach.
+- **Cumasaigh Eolas Comharsan ar phríomhnóid** — go háirithe ródairí, chun pictiúr den chnámh droma a thógáil.
+- **Seiceáil an léarscáil** — cuidíonn suímh nóid ar an [Léarscáil](map-and-waypoints) i dteannta sonraí comhartha leat a thuiscint cén fáth go bhfuil naisc áirithe láidre agus cinn eile lag.
+- **Déan comparáid ar an gcomhartha thar am** — úsáid treoir an [Mhéadair Comhartha](signal-meter) chun luachanna SNR agus RSSI a léirmhíniú i gceart.
 
-## Related Topics
+## Ábhair ghaolmhara
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Nóid](nodes) — liosta na nód a líonann na scanta seo
+- [Léarscáil & Pointí Bealaigh](map-and-waypoints) — nóid aimsithe a fheiceáil de réir suímh
+- [Méadar Comhartha](signal-meter) — an SNR agus an RSSI a thuairiscíonn scan a léirmhíniú
+- [Socruithe — Modúil & Riarachán](settings-module-admin) — modúil Beacon Mogaill agus Eolas Comharsan a chumrú
+- [Teachtaireachtaí & Cainéil](messages-and-channels) — bain páirt i mogall a fuair tú agus tosaigh ag comhrá

@@ -1,6 +1,6 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Telemetry & Braiteoirí
+parent: Treoir Úsáideora
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
@@ -11,147 +11,143 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetry & Braiteoirí
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Is féidir le nóid mogaill sonraí braiteora a bhailiú agus a roinnt ar fud líonra an mhogaill. Ligeann telemetry do nóid a bhfuil braiteoirí acu faisnéis timpeallachta, cumhachta agus sláinte gléis a chraoladh, a fheictear ar scáileán mionsonraí an nóid agus a logáiltear thar am.
 
-## Device Telemetry
+## Telemetry gléis
 
-All MT_SW nodes report basic device telemetry:
+Tuairiscíonn gach nód mogaill telemetry bhunúsach gléis:
 
-| Metric        | Cur síos                                        | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Voltage       | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Uptime        | Seconds since last boot                         | Varies                                                             |
+| Méadracht | Cur síos | Raon tipiciúil |
+|--------|-------------|---------------|
+| Leibhéal cadhnra | Céatadán luchtaithe | 0–100% |
+| Voltas | Voltas cadhnra | 3.0–4.2V (LiPo) |
+| ChUtil | % den aer áitiúil atá in úsáid | 0–100% |
+| AirUtil | % den uair dheireanach a chaith an nód seo ag craoladh | 0–100% |
+| Am ar lí | Soicindí ó athtosú deireanach | Athraíonn |
 
-## Environment Sensors
+## Braiteoirí timpeallachta
 
-Supported environmental sensors:
+Braiteoirí timpeallachta tacaithe:
 
-### Temperature & Humidity
+### Teocht & Taise
 
-| Sensor  | Teocht | Laige | Pressure | Notes                   |
-| ------- | ------ | ----- | -------- | ----------------------- |
-| BME280  | ✓      | ✓     | ✓        | Recommended all-in-one  |
-| BME680  | ✓      | ✓     | ✓        | Adds gas resistance/IAQ |
-| SHT31   | ✓      | ✓     | —        | High accuracy           |
-| MCP9808 | ✓      | —     | —        | Precision temperature   |
-| LPS22   | —      | —     | ✓        | Pressure only           |
+| Braiteoir | Teocht | Taise | Brú | Nótaí |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Molta, uile-i-n-amháin |
+| BME680 | ✓ | ✓ | ✓ | Cuireann friotaíocht gháis/IAQ leis |
+| SHT31 | ✓ | ✓ | — | Cruinneas ard |
+| MCP9808 | ✓ | — | — | Teocht bheacht |
+| LPS22 | — | — | ✓ | Brú amháin |
 
-### Air Quality
+### Cáilíocht aeir
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Braiteoir | Méadracht | Nótaí |
+|--------|--------|-------|
+| BME680 | Friotaíocht Gháis / IAQ | Comhdhúile orgánacha luaineacha |
+| PMSA003I | PM1.0, PM2.5, PM10 | Féach [Meadracha cáilíochta aeir](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, Teocht, Taise | Il-bhraiteoir. Taispeántar a innéacsanna VOC agus NOx mar chártaí agus mar shraitheanna cairte |
+| SEN6x | PM, CO₂, Teocht, Taise | Easpórtáiltear a chlár stádais i gcónaí; nuair a thuairiscíonn sé fabhta (fionnaire, RH&T, gás, CO₂, HCHO nó PM), tagann ainmneacha na bhfabhtaí chun cinn mar chárta Stádas Braiteora agus ar gach iontráil logála Cáilíochta Aeir |
 
-### Soil
+### Ithir
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Méadracht | Aonad | Nótaí |
+|--------|------|-------|
+| Teocht ithreach | °C / °F | Tuairiscithe i dteannta taise ithreach ag probes ithreach |
+| Taise ithreach | % | Ábhar uisce méadaraíoch |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Taispeántar an dá cheann mar chártaí faisnéise ar scáileán mionsonraí an nóid, in aice leis na léamha timpeallachta eile.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Taispeántar ceimic probe ithreach agus sonde cháilíochta uisce (pH, seoltacht, saillíneacht, NPK, ocsaigin tuaslagtha, ORP, tiubhacht, nítrat, amóiniam, éileamh ocsaigine, ionradaíocht ghréine) mar rang de **Ithir & Uisce** de chártaí faisnéise ar scáileán mionsonraí an nóid nuair a thuairiscíonn nód cuid de, agus tá sí san áireamh san easpórtáil bhunachair sonraí nóid. Níl scáileán cairte nó logála aici, agus níl cnaipe iarratais ag an líne.
 
-### Light & UV
+### Solas & UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Braiteoir | Méadracht |
+|--------|--------|
+| OPT3001 | Solas timpeallach (lux) |
+| VEML7700 | Solas timpeallach (lux) |
+| LTR390 | Innéacs UV |
 
-### Weather and Other Readings
+### Aimsir agus léamha eile
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiation                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Weight                                                 | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Sáth                                                   | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Méadracht | Aonad | Cá dtaispeántar é |
+|--------|------|------------------|
+| Luas gaoithe | km/h nó mph | Cárta agus cairt. Tuairiscíonn braiteoirí méadair in aghaidh an tsoicind; tiontaíonn an aip chun oiriúint do do shocrú aonaid, agus úsáideann an chairt an t-aonad céanna leis an gcárta |
+| Treo gaoithe, athshéideadh agus lull | céimeanna, km/h nó mph | Liostaithe le gach léamh ar scáileán Meadracha Timpeallachta; gan cairt |
+| Báisteach, an uair dheireanach agus na 24 uair an chloig dheireanacha | mm nó in | Liostaithe le gach léamh ar scáileán Meadracha Timpeallachta; gan cairt |
+| Tintreach, stailceanna sa uair dheireanach agus fad na stoirme | líon, km nó mi | Cárta agus liostaithe le gach léamh ar scáileán Meadracha Timpeallachta; gan cairt. Ó bhrathadóir AS3935. Is i km nó mi i gcónaí fad na stoirme, toisc go réitíonn an brathadóir ciliméadair iomlána |
+| Radaíocht | µR/h | Cárta agus cairt |
+| Meáchan | kg nó lb | Cárta amháin — cealla lódála, cosúil le meá beach-chós |
+| Fad | mm nó in | Cárta amháin — leibhéal uisce, ó bhraiteoir fada |
+| Drúchtphointe | °C nó °F | Cárta amháin — ríomhtha ó theocht agus taise |
+| Teocht 1-Wire | °C nó °F | Cárta agus cairt, suas le hocht probe de chineál DS18B20 |
+| Voltas ADC | V | Cárta agus cairt, suas le hocht gcainéal analógacha amha |
 
-## Power Metrics
+## Meadracha cumhachta
 
-Nodes with INA-series power sensors can report:
+Is féidir le nóid a bhfuil braiteoirí cumhachta sraithe INA acu a thuairisciú:
 
-| Metric  | Cur síos                        |
-| ------- | ------------------------------- |
-| Voltage | Per-channel voltage reading     |
-| Current | Per-channel current draw, in mA |
+| Méadracht | Cur síos |
+|--------|-------------|
+| Voltas | Léamh voltais in aghaidh an chainéil |
+| Srian | Tarraingt srutha in aghaidh an chainéil, i mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Taispeánann scáileán mionsonraí an nóid cártaí inléite amháin do gach cainéal a thuairiscigh sonraí, suas le hocht. Úsáid an cnaipe cairte ar líne **Meadracha cumhachta** chun scáileán na cairte a oscailt, a liostaíonn tíl do gach cainéal a thuairiscigh sonraí — suas le hocht — agus a chairtíonn an ceann a roghnaíonn tú. Athainmnigh cainéal ansin, sa réimse lipéid faoi na tílí, go rud éigin cosúil le Gréine nó Cadhnra. Níl léamh wattage ar leith ann; cairtíonn an aip voltas agus srian, agus ní ríomhann sí cumhacht ó na luachanna sin.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Úsáideach chun muirearú gréine nó sláinte cadhnra a fhaireachán ar nóid chianda.
 
-## Configuring Telemetry
+## Telemetry a chumrú
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Téigh go **Socruithe → Cumraíocht modúil → Telemetry**.
+2. Tá scoránaí cumasaithe agus eatramh féin ag gach grúpa méadrachta:
+   - **Meadracha gléis** — cadhnra, voltas, am ar lí, ChUtil, agus AirUtil. Ní thaispeántar a scoránaí, **Craol meadracha gléis**, ach ar firmware 2.7.13 agus níos nuaí. Nuair a bhíonn sé as, stopann an nód ag craoladh na meadracha seo chuig an mogall ach seolann sé fós chuig an aip nasctha iad; ar fhirmware níos sine is féidir leat an t-eatramh a athrú ach ní féidir leat an craoladh a stopadh
+   - **Meadracha timpeallachta** — teocht, taise, brú agus na léamha braiteora eile
+   - **Meadracha cáilíochta aeir** — léamha mais cháithníneach agus CO₂
+   - **Meadracha cumhachta** — na léamha voltais agus srian in aghaidh an chainéil
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Tá scoránaí breise ag Timpeallacht, **Taispeáin ar scáileán an ghléis**, chun a léamha a thaispeáint ar scáileán féin an nóid, agus **Taispeáin Fahrenheit** chun a theochtaí a thaispeáint ansin i Fahrenheit. Tá **Scáileán cumhachta** ag Cumhacht don chuspóir céanna.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Eatramh a roghnú
 
-### Choosing an Interval
+Is luachanna nominal iad seo, ní sceidil dhocht. Ar mhogall trioblóideach cúlaíonn an firmware go huathoibríoch go heatraimh níos faide bunaithe ar líon na nóid atá ar líne, mar sin ní gá duit lámh-choigeartú a dhéanamh orthu do mhéid an mhogaill. Leathnaigh iad d'aon ghnó amháin chun cadhnra a shábháil.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Meadracha cáilíochta aeir
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Tuairiscíonn nóid a bhfuil braiteoirí mais cháithníneach nó CO₂ acu sonraí cáilíochta aeir:
 
-| Metric                | Unit  | Cur síos                                                           |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Méadracht | Aonad | Cur síos |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Mais cháithníneach ultra-mhín |
+| PM2.5 | µg/m³ | Mais cháithníneach mhín |
+| PM10 | µg/m³ | Mais cháithníneach garbh |
+| Innéacs VOC | 1–500 | Comhdhúile orgánacha luaineacha, ó Sensirion SGP40, SGP41 nó SEN5x |
+| Innéacs NOx | 1–500 | Ocsaídí nítrigine, ó Sensirion SGP41 nó SEN5x |
+| CO₂ | ppm | Tiúchan dé-ocsaíd charbóin |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+Tuairiscíonn braiteoirí CO₂ cosúil leis an SCD4x a dteocht agus a dtaise féin freisin, a thagann chun cinn i dteannta na léamh thuas. Ó stair PM2.5 faigheann an aip luach **EPA NowCast AQI** freisin.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Tá dath ar léamh CO₂ de réir tromchúise (Maith → Stuama → Lag → Neamhshábháilte → Eacaigh). Féach [Meadracha Nóid — Cáilíocht aeir](node-metrics#air-quality-metrics) le haghaidh na mbanda ppm cruinne, na ndathanna, agus mhionsonraí an AQI.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Is féidir sonraí cáilíochta aeir a fheiceáil mar chártaí faisnéise ar scáileán mionsonraí an nóid, a chairtiú thar am, agus a easpórtáil go CSV.
 
-## Viewing Telemetry
+## Telemetry a fheiceáil
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Téigh go **Nóid** agus roghnaigh nód.
+2. Liostaíonn an rannóg **Telemetry** líne do gach cineál méadrachta — Gléas, Timpeallacht, Cáilíocht Aeir, Cumhacht, Óstach, PAX, agus an chuid eile — cibé an dtuairiscigh an nód seo é nó nach dtuairiscigh. Líonann líne le léamha, agus fásann cnaipe cairte uirthi, nuair a sheol an nód an cineál telemetry sin. Ciallaíonn líne folamh nach bhfuil aon rud tagtha, ní go bhfuil an braiteoir ar iarraidh. Is eisceacht í **Ithir & Uisce**: ní thaispeántar a líne ach nuair a thuairiscíonn an nód léamha ithreach nó uisce.
+3. Úsáid an cnaipe cairte ar líne chun stair na méadrachta sin a oscailt, áit ar féidir leat frámaí ama a roghnú. Easpórtálann scáileáin Gléis, Timpeallachta, Cáilíochta Aeir, Cumhachta, Cáilíochta Comhartha agus Suímh a léamha freisin mar CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Scáileán mionsonraí nóid leis an roghchlár gníomhartha cairte telemetry oscailte](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Fabhtcheartú
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Gan sonraí timpeallachta ag taispeáint?** Teastaíonn braiteoir fisiciúil nasctha leis an nód iargúlta (m.sh. BME280 ar I2C). Tá telemetry gléis (cadhnra, am ar lí) ar fáil i gcónaí, ach teastaíonn crua-earraí le haghaidh meadracha timpeallachta.
+- **Léamha ársa?** Seiceáil an t-eatramh tuairiscithe — ciallaíonn eatraimh an-fhada (7200s+) go nuashonraítear sonraí go hannamh. Seiceáil freisin go bhfuil an nód iargúlta fós ar líne.
+- **Coimhlint braiteora ar bhus I2C?** Roinneann roinnt braiteoirí seoltaí I2C. Má tá go leor braiteoirí agat ar an mbus céanna, seiceáil coimhlintí seoltaí in aschur dífhabhtaithe sraithe an nóid.
 
-## Related Topics
+## Ábhair ghaolmhara
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Meadracha Nóid](node-metrics) — féach sonraí telemetry ar scáileán mionsonraí an nóid
+- [Socruithe — Modúil & Riarachán](settings-module-admin) — cumraíocht modúil telemetry
+- [Aonaid & Lócail](units-and-locale) — aonaid taispeána teochta agus brú

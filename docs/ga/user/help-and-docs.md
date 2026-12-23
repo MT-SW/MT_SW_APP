@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Cabhair & Doiciméid san Aip
+parent: Treoir Úsáideora
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Cabhair & Doiciméid san Aip
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Tagann an doiciméadú úsáideora céanna seo **san aip**, mar sin is féidir leat é a léamh as líne gan MT_SW a fhágáil. Oscail é ó **Socruithe → Cabhair & Doiciméadú**.
 
-## Browsing
+## Brabhsáil
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Liostaíonn brabhsálaí na ndoiciméad gach leathanach de threoir an úsáideora. Tapáil leathanach chun é a léamh; oibríonn íomhánna agus naisc idir-leathanach mar a oibríonn siad anseo.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Clár ábhar bhrabhsálaí an doiciméadaithe san aip](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Cuardach
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Tapáil an réimse cuardaigh ag barr bhrabhsálaí na ndoiciméad chun radharc cuardaigh lán-scáileáin a oscailt. Clóscríobh chun leathanaigh a scagadh de réir teidil agus eochairfhocal — nuashonraítear na torthaí agus tú ag clóscríobh, faoin réimse céanna. Dúnann saighead an chúil, nó gníomh cuardaigh na méarchláir, an radharc. Ceiltear an réimse agus tú ag scrolláil síos an liosta leathanach agus tagann sé ar ais agus tú ag scrolláil suas.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Doiciméadú san aip á chuardach](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Leathanach oscailte sa bhrabhsálaí:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Leathanach doiciméadaithe á thaispeáint san aip](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Leathanaigh i do theanga
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Nuair a bhíonn an aip socraithe go teanga seachas Béarla, osclaítear leathanach ag a bhfuil aistriúchán pobail sa teanga sin, agus lipéad **Aistriúchán pobail** faoina theideal. Ar thógáil Android Google, osclaítear leathanach nach bhfuil aistriúchán pobail aige i mBéarla agus aistrítear ar an bhfón é ansin ag an meaisín, agus lipéad **Uathaistriúchán** air. Taispeánann tógálacha FOSS agus deisce leathanach den sórt sin i mBéarla.
 
-## Chirpy — the AI Assistant
+## Chirpy — an Cúntóir AI
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+Freagraíonn **Chirpy** ceisteanna i dteanga simplí faoi MT_SW ag úsáid an doiciméadaithe seo mar fhoinse. Tapáil cnaipe Chirpy sa bhrabhsálaí doiciméad, clóscríobh ceist, agus freagraíonn sé le freagra agus naisc chuig na leathanaigh ábhartha.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Cúntóir AI Chirpy ag freagairt ceiste le naisc leathanaigh](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy is ar Android Google amháin. Ar thógálacha FOSS agus deisce ní thaispeántar cnaipe an chúntóra ar chor ar bith — mar an gcéanna ar fhón nach féidir lena chrua-earraí an tsamhail ar an ngléas a rith. Oibríonn brabhsáil agus cuardach an bhrabhsálaí doiciméad féin go hiomlán ar gach ardán.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Príobháideacht:** Ar fhóin a thacaíonn le tógáil Android Google, ritheann Chirpy **ar an ngléas** le Gemini Nano — ní fhágann do cheisteanna do fhón riamh. Íoslódálann samhail bheag an chéad uair a úsáidtear é.
 
-## Related Topics
+## Ábhair Ghaolmhara
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Aistrigh an Aip](translate) — conas a áitítear na leathanaigh seo go teangacha eile
+- [Feidhmeanna na Aipe](app-functions) — an comhtháthú AI córais ar leith (difriúil ó Chirpy)

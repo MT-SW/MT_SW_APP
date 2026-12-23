@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: Feidhmeanna na Aipe
+parent: Treoir Úsáideora
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Feidhmeanna na Aipe
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Nochtann Feidhmeanna na Aipe cumais MT_SW do chóras Android agus do chúntóirí AI ar an bhfeiste, mar Gemini, tríd an API Feidhmeanna na Aipe Android. Nuair a bhíonn siad cumasaithe, is féidir le cúntóir sreafaí mesh a aimsiú agus a thosú duit — mar shampla teachtaireacht a sheoladh nó stádas do mesh a sheiceáil — gan an aip a oscailt. Tá Feidhmeanna na Aipe ar fáil ar **leaganacha Android Google amháin**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Nóta:** Tá seo ar leith ón gcúntóir **Chirpy** san aip. Ligeann Feidhmeanna na Aipe don chúntóir AI *córais* gníomhú ar do mesh; is cúntóir comhrá é Chirpy laistigh den aip MT_SW féin.
 
-## Enabling App Functions
+## Feidhmeanna na Aipe a chumasú
 
-Control App Functions from **Settings → System AI**. The screen has:
+Rialaigh Feidhmeanna na Aipe ó **Socruithe → AI an Chórais**. Tá na nithe seo ar an scáileán:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **Lasc príomhúil** lipéadaithe **"Ceadaigh rochtain AI"**, leis an bhfo-theideal *"Lig do chúntóirí AI an chórais (m.sh. Gemini) feidhmeanna mesh a aimsiú agus a úsáid"*. Nuair a bhíonn sé as, ní nochtar aon fheidhm don chóras.
+- **Lasc aonair do gach feidhm**, ionas gur féidir leat na cumais is mian leat amháin a nochtadh.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Tábhachtach:** Tá Feidhmeanna na Aipe casta air ó thús. Ar thógáil Android Google tá an lasc príomhúil agus gach feidhm aonair, **Seol teachtaireacht** san áireamh, cumasaithe ó thús — mar sin is féidir le cúntóir do shonraí mesh a léamh agus teachtaireachtaí a sheoladh chuig do mesh go dtí go gcasann tú **Ceadaigh rochtain AI** as.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Tá na feidhmeanna grúpáilte i gcuid **Feidhmeanna scríofa** (feidhmeanna a athraíonn rud éigin nó a sheolann sonraí chuig do mesh) agus cuid **Feidhmeanna léite** (feidhmeanna nach dtugann ach faisnéis ar ais).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Scáileán Feidhmeanna na Aipe le lasca príomhúla agus lasca gach feidhme](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Tá **Seol teachtaireacht** agus **Faigh teachtaireachtaí le déanaí** as sa scáileán fhótaithe chun rialú aonair gach feidhme a léiriú; taispeánann suiteáil nua gach lasc as.
 
-### Write Functions
+### Feidhmeanna scríofa
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Feidhm | Cad a dhéanann sí |
+|----------|--------------|
+| **Seol teachtaireacht** | Seolann sí teachtaireacht téacs chuig teagmháil (teachtaireacht dhíreach) nó chuig cainéal. Diúltaíonn sí téacs níos mó ná 228 bearta, agus seolann sí cúig theachtaireacht ar a mhéad in aghaidh an nóiméid, mar sin coinnigh teachtaireachtaí a chumann an cúntóir gearr. |
 
-### Read Functions
+### Feidhmeanna léite
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Feidhm | Cad a thugann sí ar ais |
+|-----------------|-----------------|
+| **Faigh stádas mesh** | An bhfuil tú nasctha le nód, agus cé mhéad nód atá ar líne. |
+| **Faigh liosta nód** | Liosta na nód ar do mesh. |
+| **Faigh faisnéis cainéil** | Faisnéis faoi do chainéil. |
+| **Faigh stádas gléis** | Stádas do nóid nasctha. |
+| **Faigh mionsonraí nóid** | Faisnéis mhionsonraithe faoi nód ar leith. |
+| **Faigh meadrachtaí mesh** | Teileamhéadracht agus meadrachtaí ó do mesh. |
+| **Faigh teachtaireachtaí le déanaí** | Teachtaireachtaí le déanaí ó do chomhráite. |
+| **Faigh achoimre neamhléite** | Achoimre de theachtaireachtaí neamhléite. |
 
-## Privacy
+## Príobháideacht
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Príobháideacht:** Ligeann an fheidhm **Seol teachtaireacht** do chúntóir teachtaireachtaí a sheoladh chuig do mesh thar ceann duit, agus nochtann na feidhmeanna léite sonraí nóid, teachtaireachta agus meadrachta dó. Toisc go dtosaíonn siad uile cumasaithe, is é an rogha a dhéanann tú anseo an rud le múchadh, seachas an rud le casadh air. Tá lasc ag gach feidhm dá cuid féin, agus múchann **Ceadaigh rochtain AI** iad uile ag an am céanna.
 
-## Related Topics
+## Ábhair Ghaolmhara
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Teachtaireachtaí & Cainéil](messages-and-channels) — teachtaireachtaí a sheoladh go díreach san aip
+- [Nóid](nodes) — liosta na nód as a dtarraingíonn na feidhmeanna léite
+- [Meadrachtaí Nóid](node-metrics) — an teileamhéadracht taobh thiar de Faigh meadrachtaí mesh

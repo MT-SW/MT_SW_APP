@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Loganna Dífhabhtaithe
+parent: Treoir Úsáideora
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Loganna Dífhabhtaithe
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Nuair a bhíonn rud ag dul mícheart, is iad loganna dífhabhtaithe na haipe an rud is úsáidí is féidir a chur i dtuairisc fabhtaí. Is féidir le MT_SW iad a **bhailiú duit, ón aip féin** — ní theastaíonn `adb` ná uirlisí deisce ar bith chun iad a bhailiú.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Oscail an **Painéal Dífhabhtaithe** ó **Socruithe → Casta ar leith → Painéal Dífhabhtaithe**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Má tá tú ag cur eagrán isteach, easpórtáil do loganna (féach [Easpórtáil](#exporting)) agus cuir an comhad `.txt` leis an tuairisc: tuairiscigh fabhtaí MT_SW trí **Socruithe → Tuairisc fabhtaí nó smaointe** (ár Discord, grúpaí agus an mesh); ní féidir leat é a thuairisciú ar [rianaitheoir saincheisteanna Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) ach amháin nuair a tharlaíonn an fabhta freisin san aip bhunaidh. Déanann gabháil logála a chlúdaíonn an nóiméad a tharla an fhadhb "nach n-oibríonn sé" a athrú go rud is féidir le forbróir a rianú i ndáiríre.
 
-## The two tabs
+## An dá chluaisín
 
-The Debug Panel has three tabs:
+Tá ceithre chluaisín ag an Painéal Dífhabhtaithe (is breiseán de MT_SW é **Loganna gléis**):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paicéid** — an trácht mesh dhíchódaithe a sheol agus a fuair do nód (teachtaireachtaí ar leibhéal an phrótacail). Úsáideach chun iompar an mesh agus na conairí a dhífhabhtú.
+- **Loganna aipe** — log dhiagnóiseach na haipe féin (*logcat* Android), lena n-áirítear rabhaidh, earráidí agus rian glaonna ón aip féin. Is iad seo de ghnáth na nithe a theastaíonn i dtuairisc fabhtaí.
+- **Loganna gléis** — loganna beo a sheolann an gléas féin (an rud céanna ar a phort sraitheach), le cuardach, dathanna leibhéil agus easpórtáil. Cumasaigh "Loganna dífhabhtaithe" i socruithe slándála an ghléis ar dtús. Thar Bluetooth oibríonn sé le haon firmware; thar Wi-Fi agus USB ní oibríonn sé ach le firmware MT_SW.
+- **Scátháin** — radharc beo ar scáileán an nóid nasctha le rialuithe iargúlta; féach [Scáthán](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Tá **easpórtáil** ag cluaisíní **Paicéid** agus **Loganna aipe** agus cruthaíonn siad comhad acu féin, mar sin is féidir leat an ceann ábhartha a fháil — nó an dá cheann.
 
-## Viewing packets
+## Paicéid a fheiceáil
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Liostaíonn cluaisín **Paicéid** gach paicéad logáilte; tapáil ceann chun é a leathnú, lena n-áirítear a lódáil dhíchódaithe nuair a bhíonn ceann ann.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Cuardach** — clóscríobh i **Cuardaigh sna loganna…** chun na meaitseálacha a aibhsiú, agus bog eatarthu leis na saigheada.
+- **Scagairí** — cuir do scagairí téacs féin leis, nó roghnaigh ó **Scagairí réamhshocraithe**: ID do nóid féin, an seoladh craolta `!ffffffff`, `decoded`, dáta inniu, agus gach ainm calafoirt. Athraíonn an lasc meaitseála idir meaitseáil le haon scagaire amháin nó meaitseáil leo go léir.
+- **Socruithe** — taispeánann an deilbhín rotha **Stóráil loganna mesh**, a chasann ar nó as scríobh paicéad sa log, agus **Tréimhse choinneála MeshLog**, ó uair an chloig go bliain, nó **Ná scrios loganna choiche**.
+- **Glan Loganna** — baintear gach paicéad stóráilte leis an deilbhín scriosta, tar éis duit a dhearbhú.
 
-## Viewing app logs
+## Loganna aipe a fheiceáil
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Taispeánann cluaisín **Loganna aipe** na líne log is nuaí ó **an aip seo amháin** — riamh ní aipeanna eile ar do fhón.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Cuardach** — clóscríobh sa bhosca cuardaigh chun na línte meaitseála amháin a scagadh.
+- **Scagaire leibhéil** — cuireann na cnaipí **V / D / I / W / E** Verbose, Debug, Info, Warn agus Error ar a seal. Tapáil leibhéal chun é a cheilt; tapáil arís chun é a thaispeáint. Taispeántar línte Fatal i gcónaí.
+- **Athnuaigh** — léann deilbhín an athnuachana na loganna is nuaí arís.
 
-Error and warning lines are tinted so problems stand out.
+Déantar línte earráide agus rabhaidh a dhathú ionas go sálófar fadhbanna.
 
-## Mirror
+## Scáthán
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Taispeánann cluaisín **Scáthán** scáileán an nóid nasctha. Léann sé **Gan nasc le gléas.** gan nasc, agus **Teastaíonn firmware níos nuaí le haghaidh scátháin scáileáin** nuair nach dtuairiscíonn an nód taispeántas; cuireann an D-pad eochracha chuig an nód fós sa chás sin.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Scáthán as / Ag scátháin** — leanann an lasc an scáileán go leanúnach, agus iarrann **Athnuaigh** fráma amháin. Ar thaispeántas e-ink is fearr **Athnuaigh**, toisc go nuashonraítear an scáileán go mall.
+- **D-pad** — brúnn na heochracha saighde, **OK**, agus **Ar ais** cnaipí an nóid.
+- **Méarchlár** — gabhann an cnaipe **Méarchlár** eochracha: stiúrann saigheada an nascleanúint, is é Enter OK, is é Esc ar ais, agus sroicheann téacs clóscríofa an nód. Ar nód gan painéal tadhaill, athraíonn tapáil ar an scáileán scátháin é freisin. Ar nód a bhfuil tadhall air, seolann tapáil nó tapáil agus coinnigh ar an íomhá tadhall, agus seolann swipe treo amháin.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Stopann an scátháin nuair a fhágann tú an cluaisín, agus tá na rialuithe as ar nód bainistithe.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Teastaíonn firmware níos nuaí ná 2.8.2 ar nód a rithfidh BaseUI chun scáthán a dhéanamh. Ní féidir scátháin a dhéanamh ar nóid InkHUD, agus ní féidir scátháin a dhéanamh ar nóid Meshtastic UI (MUI) ach amháin ar firmware a tógadh le scátháin MUI, nach gcumasaíonn aon scaoileadh, agus ar bhoird a bhfuil BaseUI in ann rith orthu freisin. Sruthaíonn nód MUI chuig nasc amháin ag an am, mar sin ní fhaigheann dara aip pictiúr go dtí go stopann an chéad cheann.
 
-## Exporting
+## Easpórtáil
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Tapáil deilbhín an **íoslódála** chun na loganna reatha a shábháil go comhad. Taispeánann an aip rabhadh ar dtús faoi cad atá sa chomhad — dearbhaigh é, ansin roghnaigh cá rachaidh an comhad trí roghnóir comhad an chórais. Ainmnítear an comhad le stampa ama (mar shampla `meshtastic_logcat_20260701_143312.txt`) ionas nach scríobhann easpórtálacha arís agus arís eile thar a chéile. Cosnaíonn an rabhadh céanna easpórtáil an chluaisín **Paicéid**. Tar éis an rabhaidh iarrann an aip ar an bhformáid: téacs nó JSON (na sonraí céanna, gan eochracha agus pasfhocail, i bhfoirm struchtúrtha), do loganna paicéad, loganna gléis agus an logcat.
 
-Attach that file to your GitHub issue.
+Cuir an comhad sin leis an tuairisc (féach thuas cá seoltar é).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Príobháideachas:** Déanann easpórtálacha **ceiliúradh** go huathoibríoch ar eochracha príobháideacha, eochracha riaracháin, pasfhocail seisiúin agus PSKanna cainéal, agus cuireann siad bytes amha paicéad faoi cois. Fanann an chuid eile — d'fhéadfadh téacs do theachtaireachta, suíomhanna beachta agus sonraí nóid a bheith sa chomhad. Léigh é sula roinneann tú go poiblí é, agus roinn go príobháideach má tá aon amhras ort.
 
-## Desktop
+## Deisc
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Níl logcat córais ag an aip deisce, mar sin taispeánann cluaisín **Loganna aipe** an t-aschur log a ghabh an aip féin. Oibríonn cuardach, scagadh agus easpórtáil ar an modh céanna. Gabhann tógálacha scaoilte línte Info, Warn agus Error; ní thaispeántar línte Verbose agus Debug ach i dtógálacha forbartha.
 
-## Related Topics
+## Ábhair Ghaolmhara
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Cabhair & Doiciméid san Aip](help-and-docs) — an doiciméadú seo a léamh as líne san aip
+- [Nascanna](connections) — má is é an fhadhb go bhfuil tú ag ceangal le do nód ar dtús

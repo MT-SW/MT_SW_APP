@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Léarscáil & Pointí Bealaigh
+parent: Treoir Úsáideora
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,210 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Léarscáil & Pointí Bealaigh
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Taispeánann scáileán na Léarscáile suíomhanna geografacha na nód ar do mesh, agus na pointí bealaigh roinnte.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Sa aip ghréasáin oibríonn an léarscáil, léarscáileanna nód, rianta, léarscáil an traceroute agus léarscáil na fionnachtana ar MapLibre, agus oibríonn an [Pleanálaí Láithreach](#site-planner) agus [sraitheanna léarscáile](#map-layers) ann freisin. Maireann comhaid allmhairithe agus meastacháin clúdaigh go dtí go nuashonraíonn tú an leathanach nó go ndúnann tú cluaisín an bhrabhsálaí, agus ní féidir comhaid `.kmz` a allmhairiú. Níl léarscáileanna as líne agus íoslódálacha fearainn ar fáil ach san aip Android agus san aip deisce.
 
-## Map View
+## Radharc na Léarscáile
 
-The map displays:
+Taispeánann an léarscáil:
+- **Suíomhanna nód** — marcóirí datha do gach nód a thuairiscíonn suíomh
+- **Pointí bealaigh** — pointí spéise roinnte
+- **Do shuíomh** — do shuíomh GPS reatha
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Marcóirí Nód
 
-### Node Markers
+Taispeántar gach nód a thuairiscíonn suíomh mar mharcóir **sliseanna nóid** a léiríonn gearrainm an nóid. Tá an sliseanna daite le dath aitheantais féin an nóid (dath seasta a eascraíonn as a uimhir nóid) — an slisean céanna a úsáidtear ar liosta na nód, mar sin breathnaíonn nód mar an gcéanna i ngach áit. **Ní** chódaíonn dath an mharcóra stádas ar líne/as líne. Nuair a nuashonraítear suíomh nód go beo, bíonn an marcóir ag pilleadh ar feadh tamaill ghearr. Osclaíonn tapáil ar shliseanna mionsonraí an nóid sin.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Rialuithe na Léarscáile
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Zúmáil** — brúigh le dhá mhéar nó úsáid na cnaipí +/-
+- **Bog** — tarraing chun taiscéalaíocht a dhéanamh
+- **Lár** — tapáil an cnaipe suímh chun do shuíomh a leanúint
+- **Tapáil nóid** — tapáil marcóir nóid chun mionsonraí a fheiceáil
 
-### Map Controls
+Soláthraíonn an barra snámhach rochtain thapa ar an gcompás, ar roghnóirí cineál agus sraitheanna na léarscáile, ar scagairí nód, ar Phleanálaí Láithreach agus ar rianú suímh. Tapáil an compás chun athsheoladh go dtuaisceart suas, nó tapáil cnaipe an suímh chun do shuíomh reatha a leanúint. Agus an léarscáil ag leanúint tú, cuireann an compás glas ar threo ar siúl agus as ina ionad, ionas go rothlaíonn an léarscáil leis an bhfón. Ar thógálacha **Google Play** téann cnaipe athnuachana leo agus sraith líonra ar taispeáint; ar **FOSS** agus **Deisc**, athnuaigh sraith líonra ó a líne féin sa scáth sraitheanna ina ionad.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Barra snámhach na léarscáile le rialuithe an chompáis, na scagaire, an athnuachana agus an suímh](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Scagadh na Léarscáile
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Tapáil cnaipe na scagaire sa bharra snámhach chun **Scag an léarscáil** a oscailt. Rialaíonn **Taispeáin** cad a tharraingítear: **Is fearr leat amháin**, **Taispeáin pointí bealaigh**, **Taispeáin ciorcail cruinnis**, agus sleamhnán a cheilteann nóid nár cloisteadh uathu le déanaí. Is sliseanna iad **Róil nód** do gach ról gléis, agus **Uile** chun gach ról a thaispeáint; ciallaíonn sliseanna roghnaithe go dtaispeántar an ról sin. Cúngaíonn **Nóid** an tacar níos mó le **Ceil nóid as líne**, **Taispeáin nóid dhíreacha amháin**, **Sínithe amháin**, **Criptithe amháin**, **Eisigh MQTT**, **Taispeáin nóid ignoráilte**, agus **Cuir nóid anaithnide san áireamh** — na rialacha céanna le [lasca scagaire](nodes) liosta na nód.
 
-### Filtering the Map
+Ciallaíonn ponc ar chnaipe na scagaire go bhfuil scagaire amháin ar a laghad ag ceilt nóid — seiceáil é sula gcinntíonn tú go bhfuil an mesh ciúin. Má mhúchann tú **Taispeáin pointí bealaigh**, ceilteann sé gach pointe bealaigh, na cinn leat féin san áireamh. Cuireann **Taispeáin nóid ignoráilte** iad leis an léarscáil seachas iad a thaispeáint amháin — ar an gcaoi nach bhfuil **Taispeáin nóid ignoráilte amháin** liosta na nód.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Radharc mesh AR
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Tarraingíonn radharc an mesh nóid agus pointí bealaigh os cionn cheamara an fhóin, gach ceann sa treo agus san airde ina bhfuil sé, lena fhad agus aois a shuímh. Teastaíonn ceamara cúil agus braiteoir treoshuímh uait, mar sin ní thaispeántar é ach ar fhóin Android a bhfuil an dá cheann acu, ar thógálacha Google Play agus FOSS araon. Níl sé ar fáil ar Dheasc. Agus é ag oscailt, iarrann sé rochtain ar cheamara agus ansin ar shuíomh.
 
-## AR mesh view
+Tapáil cnaipe an radhairc mesh (**Oscail radharc an mesh**) i measc chnaipí na léarscáile, in aice leis an bpleanálaí, chun mesh iomlán a fheiceáil. Osclaíonn an radharc ar dtús mar **panorama an tíre**: an fhíorlíne ar fad mar a fheictear ón áit a bhfuil do nód (a shuíomh agus a airde), agus na nóid curtha ina choinne. Athraíonn tú an áit leis an gcnaipe "Ó": do nód (an réamhshocrú), an fón seo, nód eile ar bith a bhfuil suíomh aige, nó suíomh a chlóscríobhtar de láimh. Déantar airde na haeróige a ríomh de réir réamhshocraithe ó airde an nóid ("Ó nód") agus is féidir í a shocrú de láimh (2, 5, 10, 20, 30 m). Tarraingítear nóid mar a tharraingítear ar an léarscáil (plaic dhathúil le gearrainm) le imlíne **ghlas** nuair a sheasann siad os cionn an chnoic os a gcomhair agus imlíne **dhearg** nuair a bhíonn cnoc á bhfolach. Tarraing chun an radharc a casadh, roghnaigh raon an tíre (2, 5, 15, 25, 40, 80 nó 100 km; ní lódálann sé ach tír) agus, ar leith, "Nóid suas go" (25, 50, 100, 200, 500 nó 1000 km; 100 km de réir réamhshocraithe; tarraingítear nóid atá níos faide ná raon an tíre fós, agus ní fholaítear iad ach ag cnoic laistigh den tír lódáilte), agus tapáil nód chun a mhionsonraí a oscailt. Socraíonn "Roghanna" airde aeróga na nód a thaispeántar, fachtóir na léaslíne raidió (4/3, nó 1 do cheann geoiméadrach amháin), an réimse radhairc (60°–360°), agus nóid a thaispeáint amháin atá sa tsúil agus na hainmneacha. Sna "Roghanna" is féidir leat **Foirgnimh** a chasadh air freisin (as de réir réamhshocraithe): ardaítear an fhíorlíne ag foirgnimh OpenStreetMap. Íoslódálann tú iad uair amháin ("Íoslódáil foirgnimh", timpeall ar do ghléas nasctha: gach foirgneamh suas go 15 km, ach amháin na hard — ocht urlár nó 20 m agus os a cionn — ag 25, 50 nó 100 km) agus léitear ón ngléas iad, mar sin fanann oscailt an phanorama tapa; baintear iad le "Scrios foirgnimh shábhadha". Is geoiméadracht amháin é: is féidir nód atá sa tsúil fós a bheith as raon raidió, rud a chinneann próifíl an nasc sa phleanálaí. Tagann an fhíorlíne ón bhfoinse chéanna leis an bpleanálaí (teastaíonn an t-idirlíon) agus an modh ó radharc Horizon de MeshRF (GPL-3.0). Athraíonn an deilbhín ceamara ag barr an radhairc go radharc an cheamara a thuairiscítear thíos, agus filleann an ceamara ar an bpanorama. Osclaíonn rian nó traceroute díreach sa radharc ceamara. Scagtar an radharc leis na socruithe **Scag an léarscáil** céanna leis an léarscáil. Osclaíonn roghchlár tadhaill agus tarraingthe liosta na nód an radharc freisin, mar osclaíonn leathanach mionsonraí nóid, a scáileán compáis, a log suímh, agus léarscáil traceroute. Nuair a osclaítear ó nód, taispeánann sé an nód sin amháin, chomh maith leis an rian nó leis an mbealach a tháinig tú as. Rothlaíonn an panorama leis an bhfón (cnaipe an **Chompáis**; múchann tadhall ar an radharc an compás ionas gur féidir leat breathnú timpeall de láimh). Taispeánann cnaipe an **Bhog** an léarscáil chéanna leis an bpríomhléarscáil (cúlléarscáil, zúmáil, nóid mar phlaic dhathúla) le crosaire sa lár: bog é agus scaoil, agus athtarraingítear an panorama ón suíomh nua, áit ar bith sa limistéar (**Ar ais chuig mo nód** cuireann an suíomh réamhshocraithe ar ais). Taispeánann an lasc **Is fearr leat amháin** sna "Roghanna" nóid is fearr leat amháin. Tá **ciorcail cruinnis** ag nóid nach dtuairiscíonn suíomh beacht: ciorcal talún ar an léarscáil bhogtha, ováil ar mhéid na héiginnte sa phanorama; múch iad sna "Roghanna". Cuimhnítear ar an raon, airde na n-aeróg, fachtóir na léaslíne raidió agus raon na nód. Úsáideann an radharc na dathanna céanna leis an gcuid eile den aip. Tá **Fíorlíne as líne** sna "Roghanna" freisin: sábhálann an cnaipe "Sábháil fíorlíne" ar an ngléas an fhíorlíne timpeall an áit a bhfeiceann tú uaithi, do gach raon suas go dtí an ceann a roghnaítear sa "Cé mhéad fíorlíne a shábháil" (2, 5, 15, 25, 40, 80 nó 100 km; 100 km de réir réamhshocraithe) (glacann sé thart ar dheich MB go roinnt deich MB, agus taispeántar an méid). Oibríonn an fhíorlíne shábhadh gan an t-idirlíon agus úsáideann an panorama agus an pleanálaí nasc araon í; baintear le "Scrios fíorlíne shábhadh" í. Braitheann cuma na fíorlíne (cnoic mhínithe, ceo gleannta, uigeacht carraige, foraoisí, solas te na gréine íseal) ar an socrú **Cáilíocht an phanoraimh** sna "Socruithe breise": _Uathoibríoch_ (réamhshocrú: tosaíonn sé ag an gcéim is fearr agus téann sé anuas leis féin nuair a stopann an pictiúr), _Is fearr_, _An-mhaith_ nó _Maith_ (éadrom). Má roghnaíonn tú de láimh, múchtar an mód uathoibríoch. Tá grádán gloine ar na cnoic le imlíne éadrom, agus casann tú uigeacht na carraige agus na foraoise (grán agus foraois dhorcha ar na fánaí) ar leith leis an socrú **Uigeacht carraige agus foraoise** (as de réir réamhshocraithe).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Tapáil** nód chun a leathanach mionsonraí a oscailt, nó pointe bealaigh chun a fhaisnéis a oscailt.
+- **Tadhall agus coinnigh** nód nó pointe bealaigh chun é a aimsiú. Deir an radharc cé chomh fada agus is gá a chasadh agus a chlaonadh, cliceálann an fón agus tú ag casadh níos gaire, agus pleascann sé uair amháin nuair a bhíonn tú ar an sprioc.
+- Níl treo bríoch ag nód a bhfuil a éiginnteacht suíomhe ag clúdach do shuímh féin, mar sin téann sé ar an radar ag bun na scáileáin ina ionad. Cuir an fón síos chun an radar a mhéadú.
+- Tá imlíne ar gheofenceanna pointe bealaigh, agus deir an radharc nuair a bhíonn tú laistigh de cheann.
+- Taispeántar seisiúin [suirbhé comhartha](#signal-survey) ar an léarscáil ar an talamh timpeall ort, sna dathanna céanna, suas go timpeall 300 m. Agus suirbhé á thaifeadadh, deir an radharc é sin lena líon léitheoireachtaí, ionas gur féidir leat bealach a shiúl agus breathnú ar an gclúdach ag líonadh isteach.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Nuair nach bhfuil airde ag suíomh an fhóin, bíonn spriocanna ar do leibhéal agus deir an radharc go bhfuil an airde measta. Gan rochtain ar cheamara, nó nuair a bhíonn an fón ró-the, leanann an radharc ar aghaidh mar chompás.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Pointí bealaigh
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Is pointí spéise roinnte iad pointí bealaigh, le feiceáil do gach duine ar do mesh.
 
-## 3D map on Android XR
+### Pointe bealaigh a chruthú
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Caithfidh do nód a bheith nasctha — ní thugann an léarscáil aird ar thadhall agus coinnithe nuair nach bhfuil, mar go gciallaíonn pointe bealaigh a shábháil é a chraoladh.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Tadhall agus coinnigh an léarscáil ag an suíomh is mian leat.
+2. Iontráil ainm agus cur síos roghnach.
+3. Roghnaigh deilbhín/emoji don phointe bealaigh.
+4. Tapáil **Seol** chun é a roinnt leis an mesh.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Craolann pointí bealaigh i gcónaí chuig an mesh iomlán ar an bpríomhchainéal. Murab ionann agus teachtaireacht, ní féidir pointe bealaigh a sheoladh chuig cainéal amháin nó mar theachtaireacht dhíreach.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Airíonna pointe bealaigh
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Airí | Cur síos |
+|----------|-------------|
+| Ainm | Aitheantóir gearr (29 carachtar ar a mhéad) |
+| Cur síos | Cur síos níos faide, roghnach |
+| Deilbhín | Emoji marcóra amhairc ar an léarscáil |
+| Faoi ghlas | Mura bhfuil sé faoi ghlas, ní féidir ach leis an gcruthaitheoir é a chur in eagar nó a scriosadh |
+| Dul in éag | Dáta agus am roghnach le baint go huathoibríoch |
+| Geofence | Limistéar roghnach rabhaidh isteach/amach — féach [Geofences Pointí Bealaigh](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Dul in éag pointe bealaigh
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Maireann pointe bealaigh go dtí go scriostar é mura gcasann tú **Dul in éag** ar an eagarthóir pointí bealaigh. Tosaíonn an lasc an dul in éag ocht n-uaire an chloig ar aghaidh; athraigh é leis na roghnóirí **Dáta** agus **Am**. Nuair a théann an t-am sin thart, baintear an pointe bealaigh, rud a oireann do mharcóirí sealadacha mar phointí bailithe, contúirtí, nó áiteanna coinne.
 
-## Waypoints
+Ceiltear pointí bealaigh a bhfuil dul in éag orthu go huathoibríoch ón léarscáil, ionas nach gcuireann siad isteach ar an taispeántas. Tá an comhaireamh síos don dul in éag bunaithe ar an am absalóideach a roghnaigh tú, ní ar fhad ó chruthaíodh nó fuarthas an pointe bealaigh.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Geofences Pointí Bealaigh
 
-### Creating a Waypoint
+Is féidir le haon phointe bealaigh **geofence** a shainiú freisin — limistéar rabhaidh — ionas go gcuirtear fógra chugat féin nó chuig daoine eile nuair a dhéanann nód dul isteach ann nó dul amach as:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Socraigh **ga geofence** ó na cnaipí réamhshocraithe (nó **As** chun é a dhíchumasú), nó tapáil **Socraigh limistéar ar an léarscáil** chun limistéar dronuilleogach saincheaptha a tharraingt ina ionad.
+2. Nuair a bheidh réigiún socraithe, cas **Fógair ag dul isteach** agus/nó **Fógair ag dul amach** air.
+3. Roghnach: cumasaigh **Is fearr leat amháin** chun rabhaidh a theorannú do nóid is fearr leat.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Ós rud é go gcraoltar pointí bealaigh (agus a geofences) chuig an mesh iomlán, ní fhaigheann ach an **cruthaitheoir** rabhadh de ghnáth. Má roinneann duine eile pointe bealaigh geofence leat, tairgeann a radharc mionsonraí **Cuir in iúl dom trasnuithe** ionas gur féidir leat rabhaidh dul isteach/amach a fháil dó freisin.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Pointí bealaigh a bhainistiú
 
-### Waypoint Properties
+- Tapáil pointe bealaigh chun a ainm, a chur síos agus a ga geofence a fheiceáil. Ar thógálacha **Google Play** osclaíonn an chéad tapáil bolgán faisnéise an mharcóra — tapáil an bolgán chun an pointe bealaigh féin a oscailt
+- Ní féidir **pointí bealaigh faoi ghlas** a athrú ar an mesh ach ag an nód a ghlas iad
+- Is féidir le haon bhall den mesh pointí bealaigh gan glas a chur in eagar agus tú nasctha le nód — cuireann sábháil an pointe bealaigh arís craolta
+- Scriosann dearbhú scriosta do chóip féin. Chun é a bhaint ó léarscáileanna eile freisin, roghnaigh **Scrios do chách** sa bhosca scriosta; ní thaispeántar an bosca sin ach do phointe bealaigh is féidir leat a athrú (gan glas, nó faoi ghlas ag tú féin) agus tú nasctha amháin
 
-| Property   | Cur síos                                                                       |
-| ---------- | ------------------------------------------------------------------------------ |
-| Ainm       | Short identifier (max 29 characters)                        |
-| Cur síos   | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Ceangailte | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Sraitheanna léarscáile
 
-### Waypoint Expiration
+Tapáil deilbhín na sraitheanna ar an léarscáil chun **Bainistigh sraitheanna léarscáile** a oscailt. Allmhairíonn sé do fhorleagain féin i bhformáid `.kml`, `.kmz`, nó GeoJSON, lena n-áirítear forleagain talún KMZ (íomhánna tagartha geografach, mar shampla téamaí topagrafacha nó aeir easpórtáilte), a shníonn ag a gcriosanna. Cuir ceann leis trí chomhad a roghnú le **Cuir sraith leis**, comhad a oscailt le MT_SW, nó é a roinnt isteach san aip ó aip eile. Diúltaítear comhad a osclaítear nó a roinntear ar an mbealach seo má tá sé níos mó ná 50 MB (10 MB do GeoJSON). Ní hamháin sin, **Cuir sraith líonra leis** glacann ainm agus URL `https://` a thugann comhad KML nó GeoJSON (oibríonn `http://` ar Dheasc freisin, ach ar Android le haghaidh `localhost` amháin); ansin tá cnaipe athnuachana féin ag an tsraith sin sa scáth. Scrollaíonn an scáth mar leathanach amháin, ionas go bhfuil liosta na sraitheanna inrochtana faoi liosta fada réigiún íoslódáilte. Ar thógálacha **Google Play** athlódálann cnaipe athnuachana an bharra uirlisí gach sraith líonra infheicthe ag an am céanna.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Cosnaítear méid sraithe chun cuimhne a chosaint: diúltaítear sraith GeoJSON os cionn 10 MB agus KML nó KMZ os cionn 50 MB ag an allmhairiú agus ní tharraingítear iad, agus diúltaítear comhad `.json` nach GeoJSON é. Ar thógálacha **Google Play** fágtar sraith a bhfuil níos mó mionsonraí ann ná mar a bhfuil spás ag an léarscáil chun í a tharraingt gan tarraingt, agus luann teachtaireacht an sraith.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Liostaítear sraitheanna allmhairithe le lasc chun gach ceann a thaispeáint/cheilt agus rogha chun é a bhaint. Tá sleamhnán teimhneachta ag gach sraith — allmhairithe nó forleagan tógtha isteach — agus í ar siúl, ionas gur féidir forleagan a dhéanamh níos éadroime seachas é a mhúchadh amháin. Oibríonn sé seo ar thógáil Google Play, ar thógáil FOSS, agus ar **Deisc**, a roinneann an stór sraitheanna céanna agus an roghnóir comhad céanna.
 
-### Waypoint Geofences
+### Pleanálaí Láithreach
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+Déanann **Pleanálaí Láithreach** meastachán ar chlúdach RF do tharraingteoir agus tarraingíonn sé ar an léarscáil mar fhorleagan dathchódaithe é. Oscail é ón gcnaipe Pleanálaí Láithreach sa bharra uirlisí léarscáile, nó ó leathanach mionsonraí nóid le **Meas clúdach** (ní thaispeántar ach do nóid a bhfuil suíomh aitheanta acu). Tá ceithre roinn ar an bhfoirm:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Suíomh / Tarraingteoir**: ainm, domhanleithead agus domhanfhad, **Cumhacht TX (W)**, **Minicíocht (MHz)**, **Airde aeróige (m)**, agus **Gain aeróige (dBi)**. Líonann seilbh ar nós **Úsáid suíomh an nóid reatha** agus **Úsáid lár na léarscáile** na comhordanáidí.
+- **Glacadóir**: **Íogaireacht an ghlacadóra (dBm)** agus **Airde an ghlacadóra (m)**.
+- **Roghanna Insamhlúcháin**: **Raon uasta (km)**, ó 1 go 150.
+- **Taispeáint**: **Pailéad datha**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Tapáil **Meas clúdach** chun é a rith. Ríomhann an aip an meastachán í féin, ag úsáid an tsamhail scaipthe ITU-R P.1812 thar fhíorlíne Mapterhorn, ar Google Play, FOSS, Deisc agus an aip ghréasáin araon. Íoslódáiltear an fhíorlíne an chéad uair a meastar limistéar, mar sin teastaíonn nasc líonra don chéim sin; mura n-éiríonn léi, tagann an fhoirm ar ais le nóta chun do nasc a sheiceáil. Cuirtear an meastachán críochnaithe leis faoi **Bainistigh sraitheanna léarscáile** mar shraith meastacháin clúdaigh, agus bogann an léarscáil chuige.
 
-### Managing Waypoints
+### Suirbhé comhartha
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Tuaraimíonn Pleanálaí Láithreach clúdach; **tomhaiseann suirbhé comhartha** é. Cas **Taifead** ag bun scáth na sraitheanna, ansin siúil nó tiomáin le do ghléas. Déantar gach paicéad a chloiseann an gléas thar LoRa a logáil lena neart comhartha (RSSI agus SNR) agus suíomh do fhóin ag an nóiméad sin. Ní dhéanann an suirbhé ach éisteacht: ní sheolann sé rud ar bith ar an mesh.
 
-## Map Layers
+![Rialuithe an tsuirbhé comhartha ag taifeadadh seisiúin, leis an miotas datha, an lasc teasleabhar, agus dhá sheisiún liostaithe](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Tosaíonn gach uair a chasann tú **Taifead** ar siúl seisiún nua, agus críochnaíonn casadh as é. Tarraingíonn an seisiún ar an léarscáil de réir mar a thaifeadtar é: cearnóga datha ar d'fhaisnéal, agus seasann gach ceann d'léitheoireacht is soiléire a tógadh istigh ann. Tá na cearnóga timpeall 50 m trasna ag leibhéal sráide agus fásann siad de réir mar a zúmálann tú amach, ionas go bhfanann suirbhé infheicthe ag leibhéal cathrach.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Dathanna** rátálann SNR is fearr na cearnóige i gcoinne an réamhshocraithe modem ar taifeadadh an seisiún air, an rátáil chéanna a úsáideann an tomhaiseoir comhartha: is maith an glas, meánach an buí, lag an oráiste, agus róshoiléir an dearg le brath air. Féach [Conas a oibríonn an tomhaiseoir comhartha](signal-meter).
+- **Tapáil cearnóg** chun a SNR agus RSSI a fheiceáil, cé mhéad léitheoireachta atá inti, cé mhéad nód a cloisteadh ann, agus cathain a tháinig an ceann is déanaí. Ritheann línte ón gcearnóg go gach nód a cloisteadh ann go díreach, sa dath de chomhartha an nóid sin, ionas gur féidir leat a fheiceáil cén nód a chlúdaíonn cén tsráid. Críochnaíonn líne san áit a dtuairisceoidh an nód a shuíomh, ag an mbeachtas a roinneann sé; ní fhaigheann nód nach roinneann suíomh líne ar bith.
+- **Taispeáin mar theasleabhar** cuireann sé ionad na gcearnóg le lonradh réidh sna dathanna céanna. Lonraíonn gach dath san áit a ndeachaigh an bealach tríd na cearnóga den rátáil sin, ionas nach lonraíonn spota ar sheas tú ann tamall níos gile ná ceann a chaith tú tiomáint tríd. Ní féidir cearnóga a thapáil agus an teasleabhar ar taispeáint.
+- **Sa [radharc mesh AR](#ar-mesh-view)** péintéiltear na seisiúin infheicthe ar an talamh timpeall ort.
+- **Liostaítear seisiúin** faoin lasc, is nuaí ar dtús. Taispeánann nó ceilteann an tsúil seisiún ar an léarscáil, easpórtálann an cnaipe íoslódála a léitheoireachtaí mar CSV go comhad a roghnaíonn tú, agus scriosann an bosca bruscair é.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Tá an taifeadadh as go dtí go gcasann tú air, agus fanann sé ar siúl go dtí go gcasann tú as é nó go múchtar an aip, mar sin leanann sé ag úsáid suímh le linn don aip a ritheann sa chúlra. Coinnítear léitheoireachtaí do gach gléas. Fanann siad ar do ghléas mura n-easpórtálann tú iad, agus cuirtear san áireamh iad i gcúltaca bunachar sonraí. Cuirtear léitheoireacht ar an áit a bhfuil an gléas: ag GPS an ghléis féin nuair a bhíonn a sheasamh deireanach faoi 15 soicind d'aois, nó ag seasamh do fhóin muna bhfuil sé faoi 15 soicind d'aois agus cruinn go 50 m, nó nuair nach dtuairiscíonn sé beachtas ar chor ar bith. Cuirtear gléas a bhfuil seasamh seasta aige, nó GPS a thuairiscíonn go bhfuil sé ina staid, ag an seasamh sin. Do ghléas nasctha thar an líonra úsáidtear suíomh an fhóin ach amháin nuair nach dtuairiscíonn an gléas suíomh dó féin, ó d'fhéadfadh sé a bheith in áit eile. Gan ceachtar, ní logáiltear aon rud; deir an líne faoi **Taifead** cad atá ar iarraidh, le cnaipe chun rochtain a dheonú nó socruithe suímh a oscailt. Cuirtear taifeadadh ar sos freisin nuair nach bhfuil gléas nasctha agus ar feadh 15 soicind tar éis nascadh. Oibríonn suirbhé comhartha ar Android, iPhone/iPad agus ar dheasc. Níl suíomh ag ríomhaire leis féin, mar sin úsáideann sé suíomh GPS an ghléis nasctha amháin; go dtí go dtuairiscíonn an gléas ceann, deir an líne faoi **Taifead** go bhfuil sé ag fanacht air.
 
-### Site Planner
+## Comhroinnt suímh
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Comhroinnt suímh a chumasú
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Roinneann do nód a shuíomh GPS bunaithe ar:
+- **Eatramh craolta** — roinn an suíomh ar amadóir seasta
+- **Suíomh cliste** — roinn amháin nuair a bhogann tú go leor; socraíonn **Eatramh íosta** an gaol is giorra idir craoltaí agus socraíonn **Fad íosta** cé chomh fada is gá duit bogadh
+- **Suíomh seasta** — foilsigh domhanleithead, domhanfhad agus airde a iontrálann tú de láimh in ionad léamh GPS
+- **Mód GPS** — **Cumasaithe**, **Díchumasaithe**, nó **Níl sé i láthair** ar an gcrua-earra seo; ní thairgtear ach nuair atá **Suíomh seasta** as
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Cumraigh iompar suímh i **Socruithe → Cumraíocht gléis → Suíomh**, agus atosaíonn an nód nuair a shábhálann tú é. Gan nasc osclaítear an scáileán as-léite, le leid le nascadh sula n-athraítear rud ar bith. Don liosta iomlán réimsí, féach [Socruithe — Gléas & Úsáideoir](settings-radio-user).
 
-### Signal Survey
+### Breithnithe príobháideachta
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Príobháideacht:** Craoltar sonraí suímh chuig gach nód ar do chainéal. Mura mian leat do shuíomh a roinnt, socraigh **Mód GPS** go **Díchumasaithe**, nó úsáid **Suíomh seasta** in áit eile. Chun suíomh a roinnt gan tú féin a aimsiú go beacht, cuir an cainéal in eagar i **Socruithe → Cainéil**, múch **Suíomh beacht**, agus socraigh an sleamhnán faoi — foilsíonn an cainéal ansin limistéar thart ar, a thaispeántar mar ± achar, in ionad pointe beacht. Ní féidir le cainéal nach bhfuil criptithe go slán (eochair aon-bhearta, an eochair réamhshocraithe, nó gan eochair ar an bpríomhchainéal nó ar dhara cainéal a bhfuil ceann de na cinn sin mar phríomhchainéal aige) suíomh beacht a iompar: tá an lasc faoi mhíchumas le "Níl sé ar fáil ar chainéal nach bhfuil criptithe go slán", agus stopann an sleamhnán ag 15 giotán.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Foinsí léarscáile
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Tairgeann gach tógáil roghnóir cúlléarscáile ón mbarra uirlisí léarscáile. Osclaíonn tógálacha **Google Play** ar chineálacha léarscáile Google féin; osclaíonn tógálacha **FOSS** agus **Deisc** ar stíleanna veicteora MapLibre. Níos faide síos sa roghnóir cúlléarscáile, tairgeann an trí cinn na cúlléarscáileanna raster céanna:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Cúlléarscáil | Nótaí |
+| --- | --- |
+| Normal / Satellite / Terrain / Hybrid | Google Play amháin — cineálacha léarscáile Google féin |
+| Liberty | Réamhshocrú ar FOSS agus Deisc. Léarscáil veicteora sráide |
+| Positron | FOSS agus Deisc amháin. Léarscáil veicteora ísealchodarnaí; coinníonn marcóirí nóid inléite thar í |
+| Dark | FOSS agus Deisc amháin. Léarscáil veicteora oiriúnach do théamaí dorcha |
+| OpenStreetMap | Tíleanna sráide raster clasaiceacha |
+| OpenTopoMap | Raster topagrafach |
+| USGS Topo / USGS Imagery | Clúdach SAM amháin |
+| Esri Topo / Esri Imagery | Íomhánna topagrafacha agus satailíte |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Is féidir forleagain a chasadh ar siúl thar aon chúlléarscáil, ón scáth sraitheanna:
 
-## Position Sharing
+- **Radar aimsire** — athfhilleadh NOAA NEXRAD (clúdach SAM)
+- **Scáthú cnoic** — talamh ó fhoinse tíleanna ar líne, ar **FOSS** agus **Deisc** amháin; tarraingíonn Google
+  Play scáthú cnoic ó fhíorlíne as líne íoslódáilte ina ionad. Úsáideach chun a thuiscint cén fáth a theipeann ar nasc,
+  toisc go bhfuil raon LoRa teoranta ag an bhfíorlíne
 
-### Enabling Position Sharing
+### Foinse tíle saincheaptha a chur leat
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Dorcha                                | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Is féidir aon chríochphointe tíle XYZ a chur leis mar chúlléarscáil, ar gach eagrán agus ar dheasc. Oscail **Bainistigh foinsí tíle saincheaptha** ag bun roghnóir na cúlléarscáile agus greamaigh teimpléad URL ag úsáid `{z}`, `{x}` agus `{y}` — agus `{s}` má úsáideann an soláthraí fo-ainmneacha rothlaithe. Seirbhís mhapála náisiúnta, mar shampla:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Ar **Android** caithfidh an teimpléad úsáid `https://`; oibríonn `http://` simplí do `localhost` amháin.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Taisceadtar tíleanna ar an diosca, mar sin ní íoslódálann pan arís an rud a bhí tú ag féachaint air díreach roimhe sin.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Ar **Android**, allmhairíonn an scáileán céanna cartlann `.mbtiles` áitiúil freisin le haghaidh úsáide go hiomlán as líne.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Ar thógálacha **FOSS**, roghnaigh cúlléarscáil veicteora ar dtús — Liberty, Positron, nó Dark — mar go sainmhínítear íoslódáil i gcoinne stíl veicteora agus fanann **Tosaigh an íoslódáil** as láthair thar cheann raster. Fráma an limistéar atá ag teastáil uait ar an scáileán, ansin tapáil **Tosaigh an íoslódáil** i gcuid **Bainisteoir Taisce** den scáth sraitheanna: cruthaíonn sé sin pacáiste sos a chlúdaíonn an zúmáil reatha agus dhá leibhéal níos doimhne. Brúigh play ar riail an phacáiste chun é a íoslódáil. Agus an bunachar as líne á oscailt, taispeánann an chuid barra dul chun cinn. Mura féidir é a oscailt, léann an chuid **Níl léarscáileanna as líne ar fáil ar an bhfeiste seo** agus fanann **Tosaigh an íoslódáil** as láthair. Mura féidir an limistéar a shábháil, léann an chuid **Níorbh fhéidir an limistéar seo a shábháil le húsáid as líne**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Ar **Google Play** íoslódálann **Bainisteoir as líne** sa scáth sraitheanna a réigiúin as líne féin — uisce, bóithre agus teorainneacha riaracháin a bhaintear as tacar sonraí cúlléarscáile poiblí Protomaps, arna tarraingt mar chruthanna léarscáile seachas tíleanna raster. Fráma an limistéar atá ag teastáil uait, tapáil **Tosaigh an íoslódáil**, agus nuair a chríochnaíonn sé cas **Taispeáin ar an léarscáil** air chun é a tharraingt. Tá an lasc as de réir réamhshocraithe, mar sin ní chlúdaíonn íoslódáil an léarscáil bheo gan iarraidh. Gan líonra, ainmníonn sé freisin na háiteanna agus na cuacha uisce atá le feiceáil. Níl íoslódálacha cúlléarscáile as líne ag **Deisc**, cé go n-oibríonn an fhíorlíne as líne a thuairiscítear ar ndóigh ansin.
 
-### Offline terrain
+### Fíorlíne as líne
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Is féidir scáthú cnoic agus contúir airde a íoslódáil chun úsáide as líne freisin, mar sin taispeánann limistéar íoslódáilte fós cén fáth a theipeann ar nasc nuair nach bhfuil líonra ann. Tagann na sonraí fíorlíne ó Mapterhorn agus luaitear iad ar an léarscáil. Ar **Google Play**, tá cnaipe **Íoslódáil fíorlíne** ag gach réigiún íoslódáilte sa liosta **Bainisteoir as líne**. Ceanglaítear fíorlíne leis an réigiún sin agus roinneann sé a theorainn stórála, agus iarrann limistéar atá ró-mhór do fhíorlíne ort zúmáil isteach nó réigiún níos lú a roghnú. Nuair a íoslódáiltear an fhíorlíne, tugann an cnaipe áit do lasca **Scáthú cnoic** agus **Contúir**, araon as go dtí go gcasann tú ar iad. Tarraingíonn an scáthú cnoic ag neart iomlán go leibhéal zúmála amháin thar an bhfíorlíne is doimhne a íoslódáladh don spota sin, ídíonn sé go leath neart ag dhá leibhéal thar sin agus imíonn sé ag trí; leanann contúir ag tarraingt.
+Ar **Google Play**, cuireann cas ar **Scáthú cnoic** **Scáthaigh gleannta** ar fáil freisin, as de réir réamhshocraithe, a dhorchaíonn gleannta agus cheanáin de réir cé chomh beag spáis a fheiceann siad sa spéir, cibé treo a bhíonn siad i gcomhair an tsolais. Ar thógálacha **FOSS** agus **Deisc** tá roinn **Fíorlíne as líne** ag an scáth sraitheanna féin: fráma an limistéar, tapáil **Tosaigh an íoslódáil**, agus tarraingítear an scáthú cnoic agus na contúir go huathoibríoch ó shin amach, aon uair a bhíonn an limistéar íoslódáilte ar radharc.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Dul as líne
 
-### Going offline
+Ardaíonn piolla a léann **As líne — ag taispeáint sonraí léarscáile taiscthe** os cionn na léarscáile aon uair nach bhfuil nasc líonra ag an bhfeiste. Ar thógálacha **Google Play**, má allmhairigh tú cartlann `.mbtiles` áitiúil, athraíonn an léarscáil go huathoibríoch chuige an nóiméad a théann an líonra as — gan lasc le cuimhneamh air — agus athraíonn sí ar ais nuair a athnasctar tú, mura roghnaigh tú cúlléarscáil eile duit féin idir an dá linn. Ar thógálacha **FOSS** tarraingíonn limistéar íoslódáilte as líne ar a chumas féin; ní hiontach ach eolas an phiolla ansin. Íoslódálann **Deisc** fíorlíne as líne ach gan pacáistí cúlléarscáile, mar sin is eolas amháin an piolla ansin freisin.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Ábhair Ghaolmhara
 
-## Related Topics
+- [Nóid](nodes) — liosta do nód a fheiceáil agus a scagadh
+- [Meadrachtaí Nóid](node-metrics) — cáilíocht comhartha agus stair suímh do nóid aonair
+- [Fionnachtain Mesh Áitiúil](discovery) — traceroute agus eolas comharsanachta chun topology an mesh a thuiscint
+- [Aonaid & Locale](units-and-locale) — formáidí achair agus comhordanáidí
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Sraith sochraidh
+
+Tá rannán **Sochraíocht (réamhaisnéis aimsire)** ag socruithe sraitheanna na léarscáile: taispeánann sraith dhathúil cá sínneann an aimsir raon do bhanda raidió. Tá rogha cineáil aige, sleamhnán trédhearcachta, sleamhnán uaire (réamhaisnéis 24 uair) agus athnuachan uathoibríoch. Cur síos: [Gnéithe MT_SW](mt-sw-features). Sonraí: Open-Meteo.com (CC BY 4.0). Íoslódáiltear an réamhaisnéis do **limistéir**: is féidir leat roinnt a chur leis (suas go 8), níos lú, níos mó, níos mionsonraí nó níos lú (**Cuir limistéar leis don radharc seo**, le rogha mionsonraí: gnáth, mionsonraithe, an-mhionsonraithe). Féadfaidh limistéir forleathadh; nuair a dhéanann siad, tarraingítear an ceann a bhfuil greille níos míne aige ar barr. Is féidir ainm a thabhairt do gach limistéar (páirc ainm agus tú ag cur leis; tugtar "Limistéar 1, 2…" ar cheann gan ainm), agus nuair a bhíonn roinnt acu ann tarraingítear a imlínte ar an léarscáil. Baintear gach limistéar ar leith lena chnaipe bruscair, agus íoslódálann **Nuashonraigh gach limistéar** iad go léir ag an am céanna, gach ceann laistigh dá theorainneacha féin. Sábhaítear limistéir ar an ngléas; nuashonraíonn athnuachan uathoibríoch iad go léir le chéile nuair a bhíonn an réamhaisnéis is sine cúpla uair an chloig d'aois.

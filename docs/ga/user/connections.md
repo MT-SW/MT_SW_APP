@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Nascanna
+parent: Treoir Úsáideora
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Nascanna
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+Tacaíonn MT_SW le roinnt modhanna iompair chun cumarsáid a dhéanamh idir do fhón nó do ríomhaire agus nód.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Is é Bluetooth Low Energy an modh nasctha réamhshocraithe agus is coitianta é ar Android.
 
-### Pairing a Radio
+### Péireáil Gléas
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Cas ar do nód. Craolann formhór na nód thar Bluetooth a luaithe a thosaíonn siad, mar sin níl aon mód péireála le cur isteach. Tá Bluetooth as lasc ar nóid a bhfuil scáileán tadhaill datha acu, mar sin cas air ón roghchlár ar an scáileán sa nód féin ar dtús.
+2. Oscail an aip agus téigh go dtab **Ceangail**.
+3. Tapáil **Scan le haghaidh gléas Bluetooth**. Taispeánfar nóid MT_SW in aice leat sa liosta.
+4. Roghnaigh do nód ón liosta.
+5. Iarrann Android ort péireáil a dhéanamh. Má tá scáileán ag do nód, taispeánann sé PIN sé dhigit. Clóscríobh é sin isteach sa dialóg Android. Mura bhfuil scáileán ag do nód, is é `123456` an PIN.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Gléasanna Bluetooth á scanadh, nód aimsithe sa liosta](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Ceangal ó chód QR nó clib NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Tagann roinnt nód le cód nasctha, clóite ar lipéad nó taispeánta ar scáileán an nóid. Scan é le ceamara do fhóin, nó oscail an cnaipe snámhach ar an dtab **Ceangail**, tapáil **Scan Connect Code QR Code** agus cuir ar an gcód é. Glacann an cnaipe céanna leis an nasc greamaithe mar URL. Is féidir cód a bheith ó chlib NFC freisin: coinnigh an fón ar chlib a bhfuil an fhoirm `meshtastic://meshtastic/connections` den nasc air, nó roghnaigh **Scan Connect Code NFC** ón gcnaipe ar dtús. Fiafraíonn an aip an bhfuil tú ag iarraidh ceangal agus taispeánann sí seoladh an nóid, chomh maith lena PIN péireála mura bhfuil sé sa chód. Tapáil **Ceangail** agus cóipeálann an aip an PIN agus déanann sí péireáil. Suas go Android 16 cuireann an aip an PIN isteach duit, agus mura ligeann Android dó sin, iarrann an dialóg péireála air; ar Android 17 iarrann an dialóg péireála air, agus greamaíonn tú é. Roghchlár MT_SW: má chas tú air roghchlár an allmhairithe sa bharra uachtair (Socruithe, Gnéithe MT_SW), is é an roghchlár céanna an cnaipe plus ag barr an dtab **Ceangail** in ionad an chnaipe shnámhaigh. Ar iPhone/iPad scanann an roghchlár le ceamara (iarrann iOS cead ceamara) nó glacann sé leis an nasc mar URL; níl clibeanna NFC ar fáil ansin.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Ní oibríonn cód a scanadh nach cód nasctha MT_SW é, nó cód a bhfuil seoladh ann nach féidir leis an aip a úsáid, agus taispeánann sé "Ní cód nasctha MT_SW é an cód sin." agus ní nascann sé le haon rud. Teastaíonn óstach ó sheoladh líonra agus ainm calafoirt ó sheoladh USB. Déantar neamhaird de PIN sa chód nach sé dhigit é ó 100000 go 999999 (gan náid tosaigh), agus iarrann an péireáil air mar is gnách.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Chun cód nasctha a dhéanamh don nód a bhfuil tú nasctha leis, tapáil **Priontáil lipéad** ar chárta an nasctha. Priontálann sé lipéad nasctha ar phriontóir lipéad Niimbot D110 nó B1, mar a phriontáiltear [teagmháil mar chlib ainm](nodes#printing-a-name-tag), agus ainmneacha an nóid in aice leis an gcód faoi bhanda SCAN TO CONNECT ar gach fad lipéid. Deir an líne is ísle conas a nascann an scanadh (Bluetooth, Wi-Fi nó Eathernet, agus "PIN" nuair a bhíonn an cód ann) agus cuireann sí aitheantas an nóid leis san áit a oireann; tá aitheantas an nóid ar líne ar leith ar chárta B1. Taispeánann an cnaipe ar fhón Android le Bluetooth, do nód atá nasctha thar Bluetooth nó thar an líonra; níl cód le roinnt ag nasc USB.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Slándáil:** Nuair a bhíonn an nód nasctha thar Bluetooth agus go mbaineann sé péireáil amach le PIN seasta idir 100000 agus 999999, tá an PIN sin sa chód, agus is féidir le duine ar bith a scanann an lipéad péireáil leis an nód. Cas as **Cuir PIN na péireála san áireamh** sa leathanach priontála chun an seoladh amháin a phriontáil. Ní phriontáiltear an PIN mar théacs riamh, agus ní shocraíonn an aip ná ní athraíonn sí é riamh. Faigheann nód atá nasctha thar an líonra, nó nód a bhaineann péireáil amach le PIN randamach nó gan PIN, cód gan PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Chun an modh péireála a athrú, nó chun Bluetooth a chasadh air do nód nach bhfuil sé air ag tús, oscail **Socruithe → Cumraíocht gléis → Bluetooth**. Féach [Socruithe — Gléas & Úsáideoir](settings-radio-user). Chun tuilleadh eolais a fháil, féach [cumraíocht Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) ar meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Úsáid an roghnóir iompair — sraith cnaipí roinnte faoi chárta an nasctha — chun athrú idir iompar Bluetooth, Líonra agus USB (tá ceann amháin gníomhach ag an am):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Scáileán na nasctha leis an roghnóir iompair ag taispeáint Bluetooth, Líonra agus USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Ar chrua-earraí gan Bluetooth LE fágann an roghnóir **Bluetooth** ar lár, agus ar chrua-earraí gan óstach USB fágann sé **USB** ar lár. Nuair nach bhfuil ach **Líonra** fágtha mar iompar, bíonn an roghnóir folaithe.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Leid:** Má ní thaispeánann do nód é, seiceáil nach bhfuil sé ceangailte le fón eile cheana féin, nó as raon.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Ainmníonn an scáileán rud ar bith ar thaobh na haipe atá ag cur bac ar scanadh, agus an leigheas ceangailte leis:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Cad a fheiceann tú | Cad atá i gceist leis |
+|---|---|
+| Cárta ag iarraidh **Gléasanna in aice láimhe** | Níor tugadh an cead. Iarrann **Tabhair cead** é; nuair a stopann Android ag iarraidh, athraíonn an cnaipe go **Oscail socruithe**. |
+| **Tá Bluetooth as** | Tá an adapter díchumasaithe — oscailtear socruithe Bluetooth ón gcárta. |
+| **Teastaíonn seirbhísí suímh le haghaidh scanadh Bluetooth freisin** | Android 11 agus níos sine amháin: tá an cead ag an aip ach tá lasc suímh an chórais as. |
+| Gan aon chárta, agus **Níor chonacthas gléasanna Bluetooth** faoin gceannlíne | Níl aon rud ar an taobh seo ag cur bac ar an scanadh. Tá an nód as raon, as lasc, nó ceangailte in áit eile cheana féin. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Tá an mhíniú sa chárta sin, ní sa rialú scanta: má tapáil tú **Scan le haghaidh gléas Bluetooth** tar éis diúltú amháin, iarrann Android arís air go díreach.
 
-### Connection Status
+### Stádas na nasctha
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Taispeánann deilbhín an taba **Ceangail** sa bharra nascleanúna staid na nasctha le dath:
 
-| Icon | State              | Cur síos                                                                                                                              |
-| ---- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected          | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting         | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Na ceangailte      | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Gléas ina chodladh | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Deilbhín | Staid | Cur síos |
+|------|-------|-------|
+| 🟢 | Ceangailte | Nasc gníomhach leis an nód. Taispeánann an bhiáige an t-iompar atá in úsáid: Bluetooth, Wi-Fi nó USB |
+| 🟠 | Ag ceangal | Ag ceangal, ag luchtú chumraíocht an nóid agus liosta na nód, nó ag atosú nasc tar éis titim le comhaireamh síos go dtí an chéad iarracht eile |
+| 🔴 | Díchangailte | Gan aon nasc gníomhach, nó stop an aip ag iarraidh tar éis teip. Tapáil **Ceangail** chun triail eile a bhaint as |
+| 🟡 | Gléas ina chodladh | Scoir nód a shábhálann fuinneamh a nasc Bluetooth chun codladh. Tá an aip ag fanacht go n-éirí sé agus go n-atosaíonn sé an nasc, ní theip uirthi |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Is iad seo na ceithre staid a mhúnlaíonn an aip. Tá "Gléas ina chodladh" gnách ar chumraíochtaí a shábhálann fuinneamh agus ní theastaíonn aon ghníomh uait.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Agus tú ag ceangal, taispeánann táscaire stádais an staid reatha nasctha — tapáil **Stop ag ceangal** chun an iarracht a thréigean:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Stádas ag ceangal](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Ainmníonn an líne stádais an chéim atá ar siúl: ceangal leis an ngléas, ansin a chumraíocht agus a liosta nód a luchtú. Déantar céim a mhaireann faoi leath soicind a scipeáil in ionad í a thaispeáint ar feadh tamaill ghearr. Tar éis titim, comhaireann sé síos go dtí an chéad iarracht eile. Nuair a theipeann ar iarracht, deir líne faoi cén fáth:
 
-| Teachtaireacht                       | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Teachtaireacht | Cad is féidir a dhéanamh |
+|---|---|
+| Ní bhfuarthas an gléas | Cas ar an nód agus bog níos gaire dó. |
+| Níorbh fhéidir ceangal | Díchuir an nód ó aip nó gléas eile ar bith. Mura ndéanann sé sin cabhair, bog níos gaire, nó déan dearmad ar an nód sna socruithe Bluetooth agus péireáil arís é. |
+| Teastaíonn péireáil ón ngléas | Déan péireáil nuair a iarrann an córas air, leis an PIN ar scáileán an nóid, nó a PIN seasta mura bhfuil ceann socraithe. |
+| Chuir an gléas an nasc ar ceal | De ghnáth tá péireáil ar iarraidh: bain triail eile as agus cuir isteach an PIN nuair a iarrtar air. |
+| Theip ar an bpéireáil | Seiceáil an PIN agus déan péireáil arís. |
+| Thit an nasc | Bog níos gaire. Leanann an aip ag triail arís. |
+| Tá Bluetooth as | Cas air. Ar Android 11 agus níos sine luann an teachtaireacht seirbhísí suímh freisin, a theastaíonn ó scanadh ansin. |
 
-The platform's own error text goes to the app log, not the card.
+Ní théann téacs earráide an chórais chuig an lógáil san aip, ní chuig an gcárta.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Nuair a bhíonn tú nasctha, taispeánann cárta an nasctha ainm agus leagan firmware an nóid, a neart comhartha thar Bluetooth, agus a réamhshocrú modem LoRa agus a réigiún, mar shampla "Raon Fada - Tapa · Stáit Aontaithe". Taispeánann nód a bhfuil socruithe modem saincheaptha aige **Saincheaptha** in ionad na réamhshocraithe. Tapáil an líne réamhshocraithe chun scáileán LoRa a oscailt.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Gan nód roghnaithe fós, deir cárta an nasctha **Níl gléas roghnaithe**. Deir paicéad nach bhfuil aon rud le liostú ann é faoina cheannlíne, le leid:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Paicéad | Cad a thaispeánann sé |
+|---|---|
+| Bluetooth | **Níor chonacthas gléasanna Bluetooth**, agus "Cinntigh go bhfuil tú laistigh d'raon an ghléis." Tosaigh scanadh ón gceannlíne. |
+| Líonra | **Níor chonacthas gléasanna líonra**, agus "Cinntigh go bhfuil tú ceangailte leis an líonra céanna leis an ngléas." Ní thaispeántar ach nuair nach bhfuarthas aon rud agus go bhfuil **Gléasanna líonra le déanaí** folamh. Fanann **Cuir gléas leis de láimh…** faoi. |
+| USB | **Níor brathadh gléas USB**, agus "Ceangail gléas le cábla sonraí USB chun an port sraitheach a úsáid." I mbrabhsálaí, **Níor cuireadh gléas sraitheach leis**, ag tagairt do **Cuir gléas sraitheach leis…**. |
 
-### Troubleshooting Bluetooth
+### Fadhbanna Bluetooth a réiteach
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Nód gan aimsiú:** Cas Bluetooth as agus ar ais air. Ar Android 11 agus níos sine, seiceáil freisin go bhfuil seirbhísí suímh an chórais ar siúl. Ní thugann na scaoileadhanna sin torthaí scanta gan iad.
+- **Níor thosaigh scanadh Bluetooth:** Bain triail eile as, agus cas Bluetooth as agus ar ais air mura dtarlaíonn sé arís.
+- **Titeann an nasc:** Bog níos gaire don nód; seiceáil an bhfuil cur isteach ann.
+- **Theip ar an bpéireáil, nó níor chríochnaigh an phéireáil:** Seiceáil go bhfuil cead **Gléasanna in aice láimhe** tugtha, agus déan péireáil arís.
+- **Diúltaíodh don phéireáil:** Déan dearmad ar an ngléas i socruithe Bluetooth Android agus bain triail eile as.
+- **Níorbh fhéidir nasc seasmhach a bhunú tar éis iarrachtaí arís is arís eile:** Stop an aip ag triail arís tar éis trí láimhseáil theipthe. Is minic a bhíonn nód a theipeann air anseo ag tuisle ar atheangal. Cas an nód as agus ar ais air, agus tapáil air arís ar an dtab **Ceangail** chun iarracht nua a thosú.
 
-## USB Serial
+## Sraitheach USB
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Soláthraíonn nasctha USB rogha sreangaithe, úsáideach do ríomhaire nó nuair nach bhfuil Bluetooth ar fáil.
 
-### Setup
+### Socrú
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Ceangail do nód le do fhón le cábla sonraí USB. Níl línte sonraí ar chábla luchtaithe amháin, agus ní thaispeánfar nód ar a leithéid riamh sa liosta.
+2. Iarrann an aip cead USB. Tapáil **Ceadaigh**.
+3. Déantar an nasc go huathoibríoch.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Nóta:** Teastaíonn tacaíocht OTG ar ghléasanna Android le haghaidh nasctha USB.
 
-### Troubleshooting USB
+### Fadhbanna USB a réiteach
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Cead USB diúltaithe:** Bain an nód as agus cuir isteach arís é. Iarrann Android arís ar nasc arís.
+- **Gan nód sa liosta:** Seiceáil go n-iompraíonn an cábla sonraí seachas cumhacht amháin, agus go dtacaíonn an fón le OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Líonra)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Tacaíonn roinnt nód mesh le nascacht Wi-Fi/Eathernet, rud a ligeann nasctha bunaithe ar TCP thar do líonra áitiúil. Faigh an nód ar do líonra ar dtús. Ceangail leis thar Bluetooth nó USB, oscail **Socruithe → Cumraíocht gléis → Líonra**, agus faoi **Roghanna Wi-Fi** cas ar **WiFi Enabled** agus iontráil an **SSID** agus an **Pasfhocal**. Ní thaispeántar scáileán an Líonra ach do nóid a bhfuil Wi-Fi nó Eathernet ina gcrua-earraí. Nuair a bhíonn seoladh ag an nód, fill ar ais agus ceangail leis thar an líonra.
 
-### Connecting over the Network
+### Ceangal thar an Líonra
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Cinntigh go bhfuil an nód ar an líonra áitiúil céanna le do fhón nó do ríomhaire.
+2. Ar an dtab **Ceangail**, roghnaigh **Líonra** sa roghnóir iompair.
+3. Roghnaigh an nód ar dhá bhealach:
+   - **Scan le haghaidh gléasanna líonra**: cas air seo chun nóid a dhéanann fógra ar an líonra áitiúil a aimsiú go huathoibríoch (mDNS / `_meshtastic._tcp`). Taispeántar na gléasanna aimsithe sa liosta; tapáil ceann chun ceangal.
+   - **Cuir gléas leis de láimh…**: iontráil seoladh IP (nó ainm óstaigh) an nóid agus an calafort (réamhshocrú: `4403`), nó URL `ws://` nó `wss://` chun teacht air thar WebSocket (thíos).
+4. Cuimhnítear ar sheoltaí líonra a úsáideadh roimhe seo faoi **Gléasanna líonra le déanaí** chun iad a athnascadh (brúigh agus coinnigh chun ceann a bhaint).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Freagraíonn nód a bhfuil an firmware aige ag freastal ar API fóin WebSocket ag `/api/v1/ws`. Níl an firmware scaoilte ag freastal air fós. Iontráil a sheoladh mar URL, mar shampla `ws://192.168.1.50` nó `wss://meshtastic.local:9443`. Is é `/api/v1/ws` an conair réamhshocraithe, agus téann an calafort sa URL, mar sin ní úsáidtear an réimse calafoirt. Úsáideann nóid teastas féin-shínithe nach mbíonn an aip ag iontaobhú, mar sin ar Android agus ar deasc ceangail le `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Mura bhfuil aon rud ag `/api/v1/ws` ar an nód, deir an aip nach dtacaíonn firmware an nóid le nasctha WebSocket fós agus gur chóir duit an firmware a nuashonrú nó ceangal thar TCP. Má dhiúltaíonn sé an nasc ar chúis eile, nó má tá conair eile ag an seoladh, deir an aip go gcaithfidh tú seiceáil go bhfuil an conair `/api/v1/ws` agus go bhfuil API WebSocket ag firmware an nóid. Diúltaíonn an aip seoladh WebSocket ar chalafort `4403`, API TCP an nóid, agus ar sheoladh a bhfuil a scéim ag teacht salach ar an gcalafort: `ws://` ar `443` nó `9443`, na calafoirt ar a freastalaíonn firmware TLS. Is é an gléas céanna iad seoltaí nach ndéanann difear ach i litriú chás na scéime nó an óstaigh, nó i gcalafort réamhshocraithe (`80` do `ws://`, `443` do `wss://`).
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Úsáideann fionnachtain líonra mDNS, a oibríonn ach nuair a bhíonn do fhón agus an nód ar an líonra céanna. Mura bhfuil an fón ar Wi-Fi ar chor ar bith, tugann an aip rabhadh go bhféadfadh scanadh líonra gan aon rud a aimsiú. Ar Android 17 agus níos nuaí, teastaíonn **cead Líonra áitiúil** ón aip chun nód ar do Wi-Fi féin a bhaint amach ar chor ar bith, ní hamháin chun é a aimsiú, mar sin ní oibríonn seoladh a chlóscríobh de láimh timpeall ar chead diúltaithe. Tabhair an cead ón gcárta ar an bpaicéad Líonra, nó ó an roinn **Ceadanna** de **Socruithe**. Ní theastaíonn aon chead ó nód ar sheoladh poiblí, nó ó nód a shroistear thar VPN.
 
-### When to Use TCP
+### Cathain an TCP a úsáid
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Tá an nód ar an líonra áitiúil céanna
+- Triail le nód ionsamhlaithe
+- Timpeallachtaí ina bhfuil fadhbanna cur isteach Bluetooth
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Soláthar Wi-Fi do mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Socruithe → Soláthar Wi-Fi do mPWRD-OS** uirlis ar leith agus níos cúng. Seolann sé dintiúir Wi-Fi thar Bluetooth chuig gléasanna **mPWRD-OS** amháin, ag úsáid a bpróiseas féin. Ní chumraíonn sé Wi-Fi ar nód mesh simplí. Tá sé ar fáil ar Android, ar dheasc agus ar an ngréasán.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Oscail an scáileán agus fan cé go gcuardaíonn an aip thar Bluetooth, ansin tapáil do ghléas sa liosta. Taispeánann gach líne ainm an ghléis agus a neart comhartha, agus a sheoladh Bluetooth nuair a thuairiscíonn an ardán é (Android, agus deasc ar Linux). Ar macOS, iOS agus sa mbrabhsálaí folaíonn an t-ardán an seoladh, mar sin roghnaigh de réir ainm. Tapáil **Scan arís** mura bhfuil an gléas liostaithe. I mbrabhsálaí osclaíonn **Roghnaigh gléas** liosta an bhrabhsálaí féin.
+2. Taispeánann nasc a ainmníonn gléas de réir seoladh an seoladh sin agus cnaipí **Ceangail** agus **Cealaigh** ar dtús. Déan comparáid idir an seoladh agus an seoladh ar an ngléas, ansin tapáil **Ceangail**. Nuair nach dtuairiscíonn an t-ardán seoltaí, ní féidir an nasc a úsáid: deir an scáileán sin agus roghnaíonn tú an gléas féin.
+3. Tapáil **Scan le haghaidh líonraí**, ansin roghnaigh líonra ó **Líonraí atá ar fáil**, nó cas air **Líonra folaithe** agus clóscríobh an t-ainm isteach i **Ainm an líonra (SSID)**.
+4. Iontráil an **Pasfhocal** agus tapáil **Cuir i bhfeidhm**.
+Nuair a théann an gléas isteach sa líonra, taispeánann an scáileán **Gléas Ceangailte** lena **Seoladh IP** (**IP ar fáil** nuair nach dtuairiscíonn sé ceann), agus cárta **Críochnaigh socrú an ghléis** leis an sínithe isteach réamhshocraithe agus cnaipe **Oscail cliant SSH**. Sínigh isteach thar SSH chun an t-ainm úsáideora agus an pasfhocal réamhshocraithe a athrú.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Má deir an scanadh **Níor aimsíodh líonraí** nó má theipeann air go hiomlán, bog an fón níos gaire don ghléas agus scanadh arís. Má thagann **Theip ar chumraíocht Wi-Fi a chur i bhfeidhm** ar ais, seiceáil an pasfhocal agus bain triail eile as.
 
-## After Your First Connection
+## Tar éis do chéad nasc
 
-Being connected is not the same as being able to transmit.
+Ní hionann a bheith nasctha agus a bheith in ann craoladh.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Tagann nód ón monarcha gan réigiún LoRa socraithe, agus ní chraoltar aon rud go socraíonn tú ceann. An chéad uair a cheanglaíonn tú leis an nód sin, oscailtear socrú treoraithe san aip, agus taispeánann an dtab **Ceangail** cárta **Socraigh do réigiún** a oscailfidh arís é. Tosaíonn an socrú ar réamhrá (**Ar aghaidh**, nó **Ní anois** chun imeacht) agus treoraíonn sé thú trí cheithre rogha sula dtaispeántar achoimre:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Réigiún.** Cuardaigh an liosta don réigiún ina bhfuil tú. Molann an aip an ceann a mheaitseálann le do shocruithe teanga agus réigiúin; deimhnigh é nó roghnaigh ceann eile. Fanann **Ar aghaidh** ar fáil go dtí go roghnófar réigiún.
+2. **Réamhshocrú.** Socraíonn an réamhshocrú modem raon agus luas an mesh, agus úsáideann gach duine ar mesh an ceann céanna. Scríobhann **Sábháil** an réigiún agus an réamhshocrú le chéile. Ar firmware níos sine ná 2.8 atosaíonn an nód tar éis sábhála, agus leanann an socrú ar aghaidh nuair a athnascann sé.
+3. **Ainm.** Iontráil na hainmneacha a fheiceann daoine eile ina liostaí nód agus ar a léarscáileanna. Ar firmware a thairgeann é, tá **Teachtaireacht Stádais** ar an leathanach freisin. Scríobhann **Sábháil** na hainmneacha, agus téann **Scipeáil** ar aghaidh gan sábháil. Scipeálann oibreoirí ceadúnaithe an leathanach seo.
+4. **Mesh in aice láimhe.** Ar nód leis an modúl [Mesh Beacon](discovery#mesh-beacon), cas air **Éist le beacons** chun cuireadh ó mesh in aice láimhe a choinneáil, ansin tapáil **Glac páirt** nó **Cuir cainéal leis** ar cheann a chuala tú.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Scríobhann an socrú chuig an nód a bhfuil tú nasctha leis amháin, agus ach fad a mhaireann an nasc sin. Má dhúnann tú an socrú, ní oscailfaidh an aip arís é don nód sin ar a thoil féin. Nuair a bhíonn an réigiún socraithe, ní thaispeántar an cárta a thuilleadh. Tá líne ag an scáileán **Socruithe** don nód féin a deir **Socraigh an gléas** go dtí go socraítear an réigiún agus **Cuir socruithe gléis in eagar** ina dhiaidh sin.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Nuair a bhíonn an réigiún socraithe, tugann an dtab rabhadh freisin má tá an nód ar ghlacadh amháin: cárta **Tá an tarchur as**, a deir "Is féidir leis an ngléas seo glacadh ach ní sheolfaidh sé faic thar LoRa." Tapáil air chun an scáileán LoRa a oscailt agus cas ar **Tarchur cumasaithe** arís. Stopann réigiún gan socrú an nód ag craoladh cheana féin, mar sin luann an aip sin ar dtús agus coinníonn sí siar an cárta tarchuir go dtí go socraíonn tú réigiún.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Ní thaispeántar na cártaí seo ach don nód a bhfuil tú nasctha leis nuair nach bhfuil sé i mód bainistithe agus go bhfuil a shocruithe in-scríofa.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Chun tuilleadh eolais a fháil, féach [Socruithe — Gléas & Úsáideoir](settings-radio-user#lora-config).
 
-### Transparent mode
+### Mód trédhearcach
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Is é an gléas do chlár eile, mar shampla meshtasticd, nód sa mód trédhearcach. Pasálann sé fráma LoRa amha chuig an gclár sin agus ní dhéanann sé aon rud eile, mar sin ní oibríonn teachtaireacht, suíomhanna, nuashonruithe nód ná riarachán iargúlta ón aip.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Nuair a cheanglaíonn tú le nód a bhfuil an mód trédhearcach air, taispeánann an aip fógra le dhá rogha:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Cas as** glanann an mód trédhearcach agus fágann gach socrú LoRa eile mar a bhí. Stopann sé aon óstach a úsáideann an nód mar ghléas aige. Tuairiscíonn an aip rath nuair a dhearbhaíonn an nód go bhfuil an socrú as. Má deir an nód fós go bhfuil sé air, nó mura bhfreagraíonn sé, deir an fógra sin agus tairgeann sé **Bain triail arís**.
+- **Fág air** dúnann an fógra. Fanann cárta **Tá an mód trédhearcach air** ar an dtab **Nascanna** ar feadh an nasc; tapáil air chun an fógra a oscailt arís. Taispeánann an fógra arís an chéad uair eile a cheanglaíonn tú leis an nód.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Agus an mód trédhearcach ar siúl, cuirtear cumadóir na teachtaireachta in ionad líne a deir go bhfuil an seoladh as, agus diúltaítear athsheoladh nó imoibriú leis an gcúis chéanna. Diúltaítear freagra a chlóscríobhtar i bhfógra teachtaireachta freisin, agus deir fógra cén fáth.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Is féidir leat an socrú a athrú freisin ar **Socruithe → LoRa**, ar an gcárta **Casta ar leith**, don nód a bhfuil tú nasctha leis. Deimhnítear go bhfuil sé as ansin ar an gcaoi chéanna: léann an fógra an socrú ar ais agus tuairiscíonn sé an toradh. Deimhnítear go bhfuil sé air freisin: críochnaíonn an sábháil nuair a thuairiscíonn an nód go bhfuil mód trédhearcach air. Déanann firmware nach dtacaíonn leis an mód trédhearcach neamhaird den socrú, agus deir an sábháil sin ansin.
 
-## Live Update
+## Fógraí oiriúnacha
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Ar Android 16 agus níos nuaí, tá líne **Fógraí oiriúnacha** ag **Socruithe** díreach os cionn an chuid faisnéise (in aice le bainistíocht fógraí na haipe). Cuireann sé rud amháin a roghnaíonn tú sa bharra stádais agus sa fhógra seirbhíse:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Stádas mesh:** gach rud faoi do nód — an nasc, cé mhéad nód atá ar líne, teachtaireachtaí neamhléite, ceallraí, am rith, ualach cainéal agus aer-am, trácht (seolta, faighte, lochtacha, dúblaigh, athsheolta), leibhéal torainn agus ualach crua-earraí: próiseálaí (CPU), RAM, flash, PSRAM agus neart comhartha Wi-Fi (cibé rud a thuairiscíonn an nód). Taispeánann an barra stádais na nóid ar líne, mar shampla `5/12`.
+- **Rianaigh nód:** ceallraí, comhartha, ról, ualach cainéal agus aer-am, trácht agus ualach próiseálaí agus cuimhne an nóid roghnaithe (an rud a sheol sé go deireanach), nuair a chualathas é go deireanach, a hop agus a fhad ó do nód. Taispeánann an barra stádais a cheallraí, nó cé chomh fada ó chualathas é nuair nach dtuairiscíonn sé ceallraí. Roghnaigh an nód ó liosta le ceanán ar dtús, ansin an ceann a chualathas is déanaí, nó cuardaigh é de réir ainm.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Tapáil an líne chun ceann a thosú, chun dul go dtí an ceann eile, nó chun stopadh. Ní ritheann ach ceann amháin ag an am, agus tá sé as go dtí go dtosaíonn tú é. Ar shonraí nóid, tosaíonn **Rianaigh i bhfógraí oiriúnacha** rianú an nóid sin go díreach.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Agus ceann ar siúl, deir an líne cad a thaispeánann sé agus tá cnaipe **Stop** aige, agus tá gníomh **Stop fógraí oiriúnacha** ag an bhfógra seirbhíse féin. Cuireann ceachtar acu deireadh leis agus fágann an gléas nasctha; téann an fógra ar ais chuig a staid nasctha arferach agus staitisticí an mesh.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Coinníonn nasc briste é ar siúl agus taispeánann sé staid na nasctha go dtí go bhfillfidh an nód. Cuireann dícheangal, athrú nóid, nó nód rianaithe a scriosadh nó a neamhaird a dhéanamh, deireadh leis. Má deir an líne go bhfuil fógraí oiriúnacha as don aip, taispeánann Android é mar fhógra simplí go dtí go gceadaíonn tú iad i socruithe an chórais.
 
-## Reconnection Behavior
+## Iompar an athnasctha
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Athnascann an aip leis an nód roghnaithe deireanach ag tosú. Is féidir leat iompair a athrú ón dtab **Ceangail** am ar bith.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Freastalaíonn nód ar nasc WebSocket amháin ag an am. Nuair a ghlacann aip eile é ("Ghlac aip eile nasc WebSocket an ghléis seo"), nó nuair a dhúnann an nód é thar theachtaireacht a bhí ró-mhór, ní athnascann an aip go huathoibríoch, fiú nuair a thagann an líonra ar ais. Ceangail arís ón dtab **Ceangail** chun é a thógáil ar ais.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Chun dícheangal, tapáil an cnaipe dícheangail ar an dtab **Ceangail**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Dícheangail ón nód](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Tíl Socruithe Tapa
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Ar Android is féidir tíl **MT_SW_APP** a chur le Socruithe Tapa: tarraing anuas scáth na bhfógraí, tapáil an cnaipe eagarthóireachta (peann luaidhe), agus tarraing an tíl isteach san áit cheart.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Ceangailte** - tá an tíl air agus taispeánann sí gearrainm do nóid. Tapáil í chun dícheangal, mar an cnaipe dícheangail ar an dtab **Ceangail**.
+- **Ag ceangal** - tá an tíl air agus deir sí "Ag ceangal". Tapáil í chun cealú.
+- **Díchangailte** nó **Gléas ina chodladh** - tá an tíl as. Tapáil í chun athnascadh leis an nód a roghnaigh tú deireanach.
+- **Níl gléas roghnaithe** - tapáil an tíl chun an dtab **Ceangail** a oscailt agus nód a roghnú.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Scaoileann dícheangal an nód roghnaithe, mar sin tar éis dícheangail oscailtear an dtab **Ceangail** ón tíl. Mura ligeann Android don aip athnascadh sa chúlra, oscailtear an aip ina ionad agus tosaíonn an nasc ón áit sin. Ar fhón faoi ghlas iarrann an tíl go dtí go n-aisghlasálann tú é ar dtús.
 
-## Desktop Connections
+## Nasctha Deisce
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Ar Deasc (Linux/macOS/Windows), tacaíonn an aip le:
+- **Bluetooth (BLE)** — trí leabharlann Kable; oibríonn ar macOS, Linux agus Windows
+- **USB sraitheach** — príomhmhodh na nasctha sreangaithe
+- **TCP/IP** — do nóid atá nasctha leis an líonra, nó [WebSocket](#websocket) le URL `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Féach [Aip Deisce](desktop) le haghaidh sonraí ar ardáin ar leith agus ar ghearrbhealaí méarchláir.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Nasctha Gréasáin
 
-## Web Connections
+Sroicheann an aip ghréasáin gléas tríd na APInna Bluetooth agus sraithe féin an bhrabhsálaí, agus thar [WebSocket](#websocket) ar an líonra, mar sin braitheann an rud a thairgeann sé ar an mbrabhsálaí:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Iompar | Oibríonn sé i |
+|---|---|
+| Bluetooth | Chrome, Edge agus Opera ar Windows, macOS, ChromeOS agus Android. Teastaíonn `chrome://flags/#enable-experimental-web-platform-features` ar Chrome ar Linux. |
+| USB sraitheach | Chrome, Edge agus Opera ar ríomhaire. |
+| Líonra | Gach brabhsálaí, chuig nód a fhreastalaíonn ar API fóin WebSocket. Ní féidir le brabhsálaí an nasc TCP ar chalafort `4403` a oscailt. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Taispeánann an roghnóir ach na hiompair atá ag an mbrabhsálaí seo, agus ainmníonn cárta cad atá ar iarraidh agus cé na brabhsálaithe a bhfuil sé acu. Níl Bluetooth ná sraitheach ag Firefox ná Safari, mar sin tairgeann siad **Líonra** amháin.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** Osclaíonn **Scan le haghaidh gléasanna Bluetooth** roghnóir gléasanna an bhrabhsálaí. Is é nód a roghnaíonn tú ansin an roghnú, agus nascann an aip láithreach. Nuair a theastaíonn péireáil ó nód, iarrann an córas a PIN, an ceann ar scáileán an nóid nó a PIN seasta.
+- **USB sraitheach:** Ní thaispeánann an brabhsálaí ach na calafoirt a cheadaigh tú don suíomh seo a úsáid, mar sin ní thaispeántar nód plugáilte ar a sonrachán féin. Osclaíonn **Cuir gléas sraitheach leis…** roghnóir calafoirt an bhrabhsálaí, scagtha go dtí na sipí agus na boird USB sraitheach a úsáideann nóid mesh, agus nascann sé leis an gcalafort a roghnaíonn tú. Osclaíonn **Taispeáin gach calafort sraitheach…** é gan scagadh. Taispeántar bord aitheanta de réir ainm, mar RAK4631, agus calafoirt eile de réir a sipe nó a n-aitheantais USB.
+- **Líonra:** Tógann **Cuir gléas leis de láimh…** URL `ws://` nó `wss://`, nó óstach nocht. Nascann óstach nocht ar chalafort `443` nó `9443`, na calafoirt ar a freastalaíonn firmware TLS, le `wss://`, agus ar chalafort `80` le `ws://`; ar aon chalafort eile úsáideann sé `wss://` nuair a osclaíodh an leathanach féin thar `https://` agus `ws://` ar shlí eile. Ar meshtasticd úsáid calafort `9443`: éisteann a `HTTPPort` simplí ar an nód féin amháin mura socraítear `HTTPBindAll`. Téann seoladh IPv6 idir lúibíní, mar shampla `[fd00::1]`. Níl scanadh líonra i mbrabhsálaí. Teastaíonn go nglacfaí le teastas an nóid ar dtús le haghaidh seoladh `wss://`: oscail `https://` agus seoladh agus calafort an nóid i gcluaisín, mar shampla `https://192.168.1.50:9443`, agus glac leis an rabhadh. Iarrann Chrome cead rochtain ar líonra áitiúil an chéad uair a shroicheann leathanach a osclaíodh thar `https://` nód; cuireann roinnt brabhsálaithe seoladh `ws://` ó leathanach den sórt sin ar ceal, mar sin úsáid `wss://` ansin. Ní insíonn brabhsálaí don leathanach cén fáth a theip WebSocket, mar sin liostaíonn teachtaireacht na haipe cad le seiceáil don seoladh a bhain sí triail as.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Ábhair Ghaolmhara
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Tús an Phointe](onboarding) — socrú agus ceadanna ar an gcéad lainseáil
+- [Socruithe — Gléas & Úsáideoir](settings-radio-user) — Bluetooth, réigiún agus cumraíocht líonra
+- [Teachtaireachtaí & Cainéil](messages-and-channels) — teachtaireacht do chéad teachtaireacht a sheoladh nuair a bheidh an nód nasctha
+- [Nóid](nodes) — féach cé eile atá ar do mesh
+- [Aip Deisce](desktop) — mionsonraí nasctha ar an deasc
+- [Gléasanna tacaithe](https://meshtastic.org/docs/hardware/devices) — liosta iomlán de nóid chomhoiriúnacha ar meshtastic.org

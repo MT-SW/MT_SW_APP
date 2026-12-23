@@ -1,6 +1,6 @@
 ---
-title: Translate the App
-parent: User Guide
+title: Aistrigh an Aip
+parent: Treoir Úsáideora
 nav_order: 17
 last_updated: 2026-10-21
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
@@ -10,89 +10,89 @@ aliases:
   - localization
 ---
 
-# Translate the App
+# Aistrigh an Aip
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+Aistrítear an aip agus a doiciméadú san aip ar Crowdin — taispeánann an leathanach seo conas rannchuidiú leis. Úsáideann an aip [Crowdin](https://crowdin.com/) chun aistriúcháin phobail a bhainistiú don chomhéadan úsáideora agus don doiciméadú san aip.
 
-## What Gets Translated
+## Cad a Aistrítear
 
-| Resource          | Source Location                                             | Notes                                                                                  |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Acmhainn | Suíomh foinse | Nótaí |
+|---|---|---|
+| Teaghráin comhéadain | `core/resources/composeResources/values/strings.xml` | Cnaipí, lipéid, teachtaireachtaí agus gach téacs infheicthe don úsáideoir |
+| Ainmneacha socruithe | `core/resources/composeResources/values/schema_strings.xml` | Ainmneacha agus cur síos ar shocruithe an nóid, gineadh ó phrótacail mesh |
+| Leathanaigh Treoir an Úsáideora | `docs/en/user/*.md` | Doiciméadú san aip a thaispeántar i Cabhair & Doiciméadú |
+| Meiteashonraí Fastlane | `fastlane/metadata/android/en-US/` | Teideal, cur síos agus loga athraithe liosta Google Play |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Nóta:** Níl leathanaigh Treoir an Fhorbróra ach i mBéarla. Ní aistrítear doiciméadú a dhíríonn ar chód agus a bhfuil rannpháirtithe mar sprioc aige.
 
-## How to Contribute
+## Conas Rannchuidiú
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Tabhair cuairt ar thionscadal Crowdin.** Oscail [tionscadal Crowdin na haipe bunaidh](https://crowdin.com/project/meshtastic-android) agus logáil isteach nó cruthaigh cuntas saor in aisce.
+2. **Roghnaigh do theanga.** Roghnaigh teanga atá ann cheana nó iarr ceann nua trí shaincheist a oscailt sa tionscadal bunaidh ar [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) (ritheann aistriúcháin i dtionscadal na haipe bunaidh; maidir le rudaí a bhaineann le MT_SW féin, tuairiscigh chugainn: Socruithe → Tuairisc fabhtaí nó smaointe).
+3. **Aistrigh na teaghráin.** Taispeánann Crowdin foinse na Béarla ar clé agus d'aistriúchán ar dheis. Aistrigh gach teaghrán agus sábháil.
+4. **Athbhreithnigh an comhthéacs.** Tá scáileáin nó nótaí comhthéacs ag go leor teaghrán — seiceáil iad chun a thuiscint cá dtaispeántar an téacs san aip. Tarraingíonn post sceidealta aistriúcháin ó Crowdin agus oscaileann sé iarratas tarraingthe; seolfar iad nuair a chumasc cothabhálaí é agus a sheoltar tógáil nua amach.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **Leid:** Coinnigh aistriúcháin gearr. Is minic a bhíonn teaghráin comhéadain i gcnaipí, i gcipeanna nó i gcolúin chúnga. Má tá an t-aistriúchán i bhfad níos faide ná an bunbhéarla, smaoinigh ar é a ghearradh gearr fad a fhanann an bhrí soiléir.
 
-## Adding a New Language
+## Teanga Nua a Chur Leis
 
-If your language is not listed on Crowdin:
+Mura bhfuil do theanga liostaithe ar Crowdin:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Oscail saincheist sa tionscadal bunaidh ar [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) ag iarraidh an locale nua.
+2. Cuireann cothabhálaí an teanga leis an tionscadal Crowdin.
+3. Nuair a bheidh sí curtha leis, is féidir leat tús a chur le haistriú. Tairgeann an aip gach teanga a bhfuil fillteán teaghrán aici, mar sin cuireann an chéad sioncrónú a thugann do theanga isteach leis an aip.
 
-## How Translations Are Organized
+## Conas a Eagraítear na hAistriúcháin
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Úsáideann an aip Android **acmhainní Compose Multiplatform** le haghaidh gach téacs infheicthe don úsáideoir:
 
 ```text
 core/resources/composeResources/
-├── values/              ← English (default)
+├── values/              ← Béarla (réamhshocrú)
 │   └── strings.xml
-├── values-de/           ← German
+├── values-de/           ← Gearmáinis
 │   └── strings.xml
-├── values-fr/           ← French
+├── values-fr/           ← Fraincis
 │   └── strings.xml
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Leanann doiciméadú san aip patrún cosúil faoi `docs/`:
 
 ```text
 docs/
-├── en/user/             ← English source (default)
+├── en/user/             ← foinse Bhéarla (réamhshocrú)
 │   ├── onboarding.md
 │   └── ...
-├── fr/user/             ← French
+├── fr/user/             ← Fraincis
 │   ├── onboarding.md
 │   └── ...
-├── de/user/             ← German
+├── de/user/             ← Gearmáinis
 │   └── ...
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Úsáideann teaghráin na haipe agus leathanaigh doiciméid na hainmneacha locale céanna, mar sin coinníonn `values-de` agus `docs/de` an teanga chéanna. Is cód teanga nocht é an chuid is mó, a chlúdaíonn gach réigiún den teanga sin. Ainmníonn roinnt réigiún nó script nuair a theastaíonn sé ón teanga: `pt-rBR` (Portaingéilis, an Bhrasaíl), `zh-rTW` (Sínis, Traidisiúnta, áit a bhfuil `zh` nocht ina Sínis Shimplithe), agus `b+sr+Latn` don tSeirbis i script Laidineach, áit a bhfuil `sr` nocht ina Chirilis. Tá teaghráin aipe Laidineacha na Seirbise ar fionraí faoi láthair; aistrítear a leathanaigh doiciméad mar is gnách. Is é `nb` an Bhoukmål Ioruaise.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Leanann an aip teanga do fhóin mura roghnaíonn tú ceann faoi **Teanga** i socruithe na haipe.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+Lipéadaítear leathanach a tháinig ó Crowdin **Aistriúchán pobail** faoina theideal san aip. Mura bhfuil aistriúchán Crowdin ar leathanach do do theanga, aistríonn tógáil Android Google le Google an foinse Bhéarla ar an eitilt ag an meaisín agus lipéadaíonn sé **Uathaistriúchán** é; taispeánann tógálacha FOSS agus deisce an leathanach Béarla. Cuireann d'aistriúchán Crowdin in ionad an aistriúcháin mheaisín a luath is a thagann sé.
 
-## Translation Guidelines
+## Treoirlínte Aistriúcháin
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Ná haistrigh** téarmaí teicniúla mar "LoRa", "MQTT", "BLE", "TAK", "SNR" nó "RSSI" — tá siad uilíoch.
+- **Coinnigh na placeholders slán.** Líonfar teaghráin mar `%1$s` nó `%d` ar rith. Ná bain nó ná athraigh a n-ord mura éilíonn gramadach do theanga é.
+- **Meaitseáil an ton.** Úsáideann an aip guth cairdiúil, díreach. Seachain teanga ró-fhoirmiúil.
+- **Tástáil más féidir.** Athraigh teanga do fhóin agus oscail an aip chun a fheiceáil conas a bhreathnaíonn na haistriúcháin i gcomhthéacs.
 
-## Questions?
+## Ceisteanna?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Má tá ceisteanna agat faoi chomhthéacs teaghrán ar leith nó faoi chabhair le tosú, oscail plé ar leathanach [GitHub Discussions an tionscadail bhunaidh](https://github.com/orgs/meshtastic/discussions).
 
-Thank you for helping expand the reach of MT_SW.
+Go raibh maith agat as cabhrú le raon MT_SW a leathnú.
 
-## Related Topics
+## Ábhair Ghaolmhara
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Aonaid & Locale](units-and-locale) — conas a roghnaíonn an aip formáidí uimhreacha, dátaí agus aonad do do réigiúin
+- [Cabhair & Doiciméadú](help-and-docs) — brabhsálaí an doiciméadaithe san aip ar a bhfoilsítear na leathanaigh seo
+- [Tús an Phointe](onboarding) — an áit a bhfeiceann úsáideoir nua na teaghráin aistrithe den chéad uair

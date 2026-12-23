@@ -1,6 +1,6 @@
 ---
 title: Gnéithe MT_SW
-parent: User Guide
+parent: Treoir Úsáideora
 nav_order: 23
 last_updated: 2026-10-24
 description: An overview of what MT_SW_APP adds to the original app — remote GPIO control, network health, links on the map, Mesh Link Planner, antenna calculator, on-demand diagnostics, Sniffer, extra telemetry, debug panel with device logs, app scale and more.
@@ -161,9 +161,11 @@ Tá scáileán "SOS" ag "Gnéithe MT_SW" le cnaipe mór dearg (an cnaipe céanna
 
 "Gnéithe MT_SW" → "Garda filleadh" (in aice le SOS). Socraigh cathain a bheidh tú ar ais, agus cuir leis cá bhfuil tú ag dul más maith leat. 15 nóiméad roimh an am sin agus ag an am féin cuireann an aip meabhrúchán chugat; deimhnigh le "Tá mé ceart go leor" (ar an scáileán sin nó ar an mbarra i gcomhrá). Gan deimhniú imíonn SOS le do shuíomh 10 nóiméad ina dhiaidh sin chuig na faighteoirí ó shocruithe SOS. Oibríonn sé gan idirlíon, ach amháin agus an fón ar siúl, an aip ag rith agus an raidió ceangailte; féadfaidh iPhone nó fón a shábhálann cumhacht é a sheoladh go mall. Ní hé an t-aon chosaint agat.
 
-## Seol nuair a chloistear
+## Seol níos déanaí · Atriail uathoibríoch
 
-I gcomhrá díreach, tar éis scríobh, roghnaigh "Seol nuair a chloistear". Fanann an teachtaireacht ar an bhfón agus imíonn sí leis féin nuair a chloiseann an raidió an duine sin arís. Tar éis 7 lá cailltear í.
+Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann an raidió an duine arís agus nach bhfuil sé as láthair (i gcainéal: nuair a chloiseann sé duine ar bith), nó ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Is féidir í a chealú os cionn an bhosca. Níl sí sna cúltacaí.
+
+Tar éis earráide fanann an aip le 2 phaicéad ón líonra agus seolann uair amháin; tar éis teipeanna eile fanann le 5, 10 agus ina dhiaidh sin le 15 i gcónaí. Téann rath ar ais go 2. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó.
 
 ## Faire nóid
 

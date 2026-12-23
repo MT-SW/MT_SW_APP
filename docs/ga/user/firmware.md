@@ -1,6 +1,6 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: Nuashonruithe Firmware
+parent: Treoir Úsáideora
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# Nuashonruithe Firmware
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Coinnigh do nód mesh nuashonraithe leis an bhfirmware is déanaí le haghaidh gnéithe nua, socruithe earraí agus feabhsuithe slándála.
 
-## Checking for Updates
+## Nuashonruithe a Sheiceáil
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Oscail **Socruithe** don nód nasctha agus, faoi **Casta ar leith**, tapáil **Nuashonrú Firmware**. Ní thaispeántar an iontráil ach do nóid a bhfuil OTA ar a gcumas.
+2. Osclaítear an scáileán le cárta do ghléis: a phictiúr agus a ainm, an firmware a ritheann sé, agus conas a chuireann an scaoileadh roghnaithe i gcomparáid leis: **Suas chun dáta**, **Tá leagan X ar fáil**, nó **Tá leagan X níos sine ná an firmware seo** nuair a dhéanfadh a shuiteáil an gléas a chúlú. Taispeánann **Casta ar leith** ar an gcárta an sprioc PlatformIO agus an ailtireacht, le haghaidh tacaíochta.
+3. Faoin gcárta, roghnaigh cainéal scaoilte. Tá nótaí an scaoilte roghnaithe faoi chnaipe **Nuashonraigh**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Cárta an ghléis le nuashonrú ar fáil](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Insíonn an aip duit freisin nuair a bhíonn an nód nasctha taobh thiar den scaoileadh cobhsaí is déanaí. Taispeánann an dtab **Ceangail** cárta **Nuashonrú firmware ar fáil** ag ainmniú an leagan suiteáilte agus an leagan cobhsaí, agus deir fógra an rud céanna uair amháin in aghaidh an nóid agus an scaoilte. Léann a chnaipe **Nuashonraigh** nuair is féidir leis an aip an nód a nuashonrú thar an nasc reatha, agus osclaíonn sé scáileán an Nuashonraithe Firmware leis an scaoileadh cobhsaí roghnaithe. Léann sé **Oscail Flasher MT_SW** nuair nach féidir.
 
-## Update Methods
+## Modhanna Nuashonraithe
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Roghnaíonn scáileán an Nuashonraithe Firmware an modh de réir mar atá an nód nasctha. Tá deilbhín an mhodha ar a chnaipe **Nuashonraigh**: Bluetooth, Wi-Fi nó USB.
 
-| Connection | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Bluetooth  | BLE OTA           | BLE OTA   | —                 |
-| Network    | —                 | Wi-Fi OTA | —                 |
-| USB        | USB File Transfer | —         | USB File Transfer |
+| Nasc | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Líonra | — | Wi-Fi OTA | — |
+| USB | Aistriú Comhad USB | — | Aistriú Comhad USB |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Nuair nach bhfuil modh sa tábla, deir an scáileán nach dtacaítear le nuashonruithe firmware ar an nasc seo. Nasc ar bhealach eile, nó úsáid an [Web Flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (Thar an Aer) trí Bluetooth
 
-The most common update method for Android users:
+An modh nuashonraithe is coitianta d'úsáideoirí Android:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Rabhadh:** Is féidir le cur isteach ar nuashonrú firmware an nód a fhágáil nach féidir leis tosú. Coinnigh an fón nó an ríomhaire in aice láimhe, agus an dá gléas faoi chumhacht go dtí go gcríochnaítear an nuashonrú.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Cinntigh go bhfuil do nód nasctha thar Bluetooth.
+2. Téigh go scáileán an Nuashonraithe Firmware.
+3. Roghnaigh **Cobhsaí**, **Alpha**, **Nightly** nó **Comhad Áitiúil**, agus roghnaigh an leagan firmware is mian leat.
+4. Seiceáil an liosta **Sula nuashonraíonn tú, cinntigh go:** os cionn an chnaipe: go bhfuil an gléas luchtaithe nó plugáilte isteach, go bhfanann do fhón nó do ríomhaire in aice leis, agus go bhfanann an aip ar oscailt go dtí go gcríochnaítear. Thar Wi-Fi deir an dara líne "go bhfanann do fhón nó do ríomhaire agus an gléas ar an líonra céanna", agus thar USB "go bhfanann an cábla plugáilte".
+5. Tapáil **Nuashonraigh**. Tosaíonn an nuashonrú láithreach. Le **Scrios an gléas le linn nuashonraithe** cas air, iarrann **Scrios agus nuashonraigh?** ar dtús. Le haghaidh **Comhad Áitiúil** léann an cnaipe **Roghnaigh Comhad Áitiúil** agus osclaíonn sé roghnóir an chomhaid.
+6. Fan go gcríochnaítear an nuashonrú. Ainmníonn an scáileán an chéim ina bhfuil sé: **Ag ullmhú do ghléis**, ansin **Firmware á sheoladh**, agus ansin **Gléas á atosú**. Agus an aip ag cumarsáid leis an ngléas, taispeánann **Sonraí** cad atá á dhéanamh ag an aip ag an nóiméad sin.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![An liosta seiceála os cionn chnaipe an Nuashonraithe](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Firmware á sheoladh, le dul chun cinn an aistrithe](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Agus an nuashonrú á íoslódáil, á phróiseáil, á uaslódáil nó á fhíorú, fanann an scáileán ar siúl. Le linn nuashonraithe, lena n-áirítear athbhreithniú an bootloader, iarrann cnaipe nó comhartha an chúil nó an tsaighead sa bharra uachtair **Stop an nuashonrú?** le **Stop** agus **Lean ar aghaidh**. Fanann nód atá i lár nuashonraithe sa mód nuashonraithe go dtí go gcríochnaíonn tú nó go mbainfidh tú é ar ais. Is féidir leat tapáil **Seinn Chirpy Hop** freisin chun cluiche rite gearr a sheinm: tapáil chun léim, swipe síos chun crouch a dhéanamh. Fanann dul chun cinn an nuashonraithe le feiceáil os cionn an chluiche, agus filleann an cúl ar scáileán an nuashonraithe. Nuair a chríochnaíonn nó a theipeann ar an nuashonrú, stopann an cluiche agus tairgeann sé **Ar ais chuig an nuashonrú**. Coinnítear do scór is fearr ar an ngléas seo.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Firmware ag seiceáil nuashonruithe](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Seolann roinnt boird bootloader nach féidir leis nuashonrú Bluetooth a ghlacadh. Dóibh seo, taispeánann an scáileán cárta rabhaidh sular cuireann tú tús leis, le leid don bhord nuair a bhíonn ceann ann. **Ná taispeáin arís don gléas seo** á cheilt don nód sin. Nuair a chuireann bootloader stoc nRF teorainn ar luas an uaslódála, deir an scáileán é sin le linn an uaslódála, agus arís ar an scáileán rathúil, le nasc chuig Bootloader Meshtastic nRF52, a dhéanann nuashonruithe Bluetooth i bhfad níos tapa.
 
-#### Erase device during update
+#### Scrios an gléas le linn nuashonraithe
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Nuair a thairgeann an aip é, léiríonn lasc **Scrios an gléas le linn nuashonraithe** os cionn an chnaipe nuashonraithe. Is roghnú do gach nuashonrú é agus ní chuimhnítear air riamh.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Modh | Cad a dhéanann scriosadh |
+|---|---|
+| BLE / Wi-Fi OTA | Athshocraíonn an gléas go socruithe monarchana nuair a dhearbhaítear an nuashonrú. Baintear gach socrú agus péireáil Bluetooth. |
+| USB | Glanann sé flash an ghléis go hiomlán, ansin suiteálann sé an firmware roghnaithe ón tús. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Ní thairgtear é do chomhad firmware áitiúil nó le linn nuashonraithe athshlánaithe; ritheann scriosadh USB an seicheamh cothabhála thíos (Android agus deasc). Thar USB tairgtear é do nóid nRF52 agus RP2040 amháin, agus nuair nach féidir leis an aip gléas a scriosadh go sábháilte, taispeántar an lasc faoi mhíchumas leis an gcúis. Ina dhiaidh sin teastaíonn socrú — agus péireáil — arís ón ngléas.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Crua-earraí anaithnid: an cineál a roghnú
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Nuair nach féidir leis an aip a insint cad é an chrua-earra (bord baile / PRIVATE_HW, nó calafort nó gléas roghnaithe gan nasc), taispeánann scáileán an nuashonraithe cnaipí **ESP32**, **nRF52** agus **RP2040**. Socraíonn an rogha cén suiteálaí a úsáidtear; ansin roghnaíonn tú do chomhad féin. Déantar cineál nach féidir a fhlashú thar an nasc reatha a liath. Gach leagan (cábla nuair a thacaíonn an córas leis). Gan nasc, ní thaispeántar na cnaipí ach tar éis **Ní ar an liosta (DIY nó eile)** a roghnú ag deireadh an liosta samhlacha. Ní thaispeántar an cheist agus an iontráil sin ach leis an gcomhad áitiúil, mar nach bhfuil aon rud le híoslódáil do bhord den sórt sin.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 thar Bluetooth gan nasc leis an aip
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Is féidir ESP32 oibre nach bhfuil nasctha leis an aip a roghnú sa liosta gléasanna Bluetooth (dtab "Gléas eile"), a samhail a thabhairt dó, agus é a fhlashú le comhad. Seolann an aip ansin an t-ordú mód OTA go díreach chuig an ngléas agus scríobhann an comhad thar Bluetooth.
 
-### In-App USB Update
+Oibríonn sé ach má tá deighilt OTA ag an ngléas cheana féin (braitheann sé sin ar an gcaoi ar suiteáladh é; ní féidir leis an aip é a athrú). Gan í, diúltaíonn an gléas agus ní athraítear aon rud. Ní oibríonn sé ach an oiread ar ghléas a bhfuil an mód bainistithe air. Mura bhfuil deighilt OTA ann, ceangail an gléas le cábla agus déan suiteáil iomlán san aip (monarcha / comhad iomlán, nó do chomhad iomlán féin ón dáileadh againn). Scriosann suiteáil iomlán socruithe, cainéil agus eochracha, mar sin sábháil cúltaca de do shonraí ar dtús. Ina dhiaidh sin tá an deighilt OTA ann.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA trí Wi-Fi (ESP32 ar líonra)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Nuair a bhíonn nód ESP32 nasctha thar an líonra seachas Bluetooth, tairgeann an aip **Wi-Fi OTA**, a chuireann an nuashonrú céanna thar TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Ceangail leis an nód thar an líonra (féach [Nascanna](connections)).
+2. Oscail scáileán an Nuashonraithe Firmware agus roghnaigh leagan.
+3. Tapáil **Nuashonraigh**. Coinnigh an nód agus do fhón nó do ríomhaire ar an líonra céanna don aistriú ar fad.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Suiteálann Wi-Fi OTA íomhá aip ESP32, comhad `.bin`, seachas an `.uf2` a úsáideann nuashonrú USB. Roghnaíonn an aip an comhad ceart ón scaoileadh duit.
 
-### Factory Erase and Bootloader Upgrade
+#### An chéad uair ar ESP32 le firmware MT_SW: an comhad iomlán (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Ní oibríonn nuashonrú thar an aer (OTA) ón aip seo ar ESP32 ach tar éis duit comhad speisialta iomlán (`-full.bin`) a fhlashú uair amháin.
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Flashail an comhad sin ó leathanach gréasáin: an web flasher bunaidh nó ceann eile. Ní oibreoidh sé é a flashail ón aip seo.
+- **Rabhadh:** scriosann an comhad na socruithe go léir den ghléas. Déan cúltaca de na socruithe ar dtús, flashail an comhad ansin, agus athchóirigh na socruithe.
+- Ina dhiaidh sin, oibríonn gach nuashonrú eile thar Wi-Fi ón aip seo.
+- Má flashail tú an firmware bunaidh cheana féin leis an web flasher agus d'úsáid tú an rogha scriosta, tá é sin clúdaithe agat agus is féidir leat nuashonrú láithreach.
+- Má theastaíonn `-full.bin` do do ghléas, iarr ar fhoireann MT_SW agus inis dóibh cén crua-earra atá agat.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Léirítear an fhaisnéis chéanna ar scáileán an Nuashonraithe Firmware nuair a roghnaíonn tú **Comhad Áitiúil** do ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 thar USB (Android agus deasc)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Rogha agus uirlisí:** "Nuashonrú bogearraí" nó "Suiteáil iomlán"; tá socruithe níos casta taobh thiar den rotha.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**Uirlisí ESP32 (Android agus deasc).** Cúltaca uathoibríoch de na socruithe sula flashálann tú (is féidir é a chasadh as), seiceáil go bhfeileann an comhad don deighilt, cúltaca iomlán cuimhne go comhad, faisnéis an tsglóis agus monatóir sraithe. Níor triaileadh ar ghléas. Tá eochracha an ghléis sna cúltacaí, mar sin ná roinn iad.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Roghanna breise ESP32 thar USB.** Taobh thiar de rotha ESP32: uaslódáil comhbhrúite (ar siúl de réir réamhshocraithe), luas suas go 921600, seoltaí réidh do chomhaid bhreise agus scriosadh cuimhne le deimhniú. Léitear méid an flash ón sglóis. Níor triaileadh ar ghléas.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Suiteáil ghlan ó scaoileadh thar USB.** Nuair a bhíonn suiteáil iomlán ar siúl, íoslódálann an aip .factory.bin an ghléis féin. Níor triaileadh ar ghléas.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Ceangail an gléas le cábla agus nasc leis thar USB. Scríobhann comhad feidhmchláir simplí an feidhmchlár amháin. Teastaíonn "Suiteáil iomlán" do chomhaid monarchana agus iomlána. Ceadaíonn mód casta seoladh, comhaid bhreise, flash a scriosadh (suiteáil iomlán amháin) agus scríobh níos tapa. Ní cheadaíonn iPhone/iPad seo.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Nuashonrú USB san Aip
 
-The app picks the path from what the drive reports; you don't choose it.
+Nuair a bhíonn do nód nRF52 nó RP2040 nasctha thar **USB/sraitheach** (seachas Bluetooth), tairgeann scáileán an Nuashonraithe Firmware **Aistriú Comhad USB**. Atosaíonn an aip an gléas isteach sa mód nuashonraithe, ansin taispeánann sé **Nuashonraigh thar USB** mar chéimeanna uimhrithe: is críochnaithe an chéad cheann, an gléas a chur sa mód nuashonraithe, agus iarrann **Roghnaigh tiomántán** tiomántán an ghléis, ansin scríobhann an aip an comhad `.uf2` air. Ar an deasc léann an chéim sin **Sábháil firmware** agus sábhálann sí an comhad trí roghnóir comhad. Ní thaispeántar an rogha seo ach ar nasc USB/sraitheach. Níl sé ar fáil thar Bluetooth, agus níl bealach nuashonraithe USB san aip ag nóid ESP32.
 
-### Bootloader version and upgrade over Bluetooth
+![Nuashonrú thar USB mar chéimeanna uimhrithe, mar a thaispeánann an deasc iad](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Ritheann an aip ghréasáin an nuashonrú céanna thar Web Serial: atosaíonn sé an nód isteach i mód DFU agus sábhálann sé an `.uf2` trí dhialóg sábhála an bhrabhsálaí; roghnaigh tiomántán DFU an nóid ansin. Nuair nach bhfuil dialóg sábhála ag an mbrabhsálaí, tagann an comhad mar íoslódáil ina ionad, agus ní chríochnaíonn an nuashonrú go dtí go gcóipeálann tú chuig an tiomántán é. Is é an t-aon nuashonrú a thairgeann an aip ghréasáin; nóid Bluetooth agus ESP32 teastaíonn an aip Android nó deasc uathu, nó an [Web Flasher](https://flasher.meshtastic.org). Íoslódáiltear liosta na scaoileadh ar shuíomhanna amháin a cheadaíonn óstach an firmware é, mar sin nuashonraítear cóip fhéin-óstáilte den aip ghréasáin ó chomhad áitiúil.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Ní féidir comhad bootloader nRF ó dhíoltóir a thugtar mar `.zip` (m.sh. RAK WisBlock RAK4631) a chóipeáil chuig an tiomántán. Úsáid uasghrádú bootloader na haipe, nó flashail an `.zip` le huirlis DFU sraithe mar `adafruit-nrfutil`. Is féidir bootloader a thugtar mar `update-....uf2` a **shuiteáil** trí é a chóipeáil chuig an tiomántán; is mar sin a oibríonn uasghrádú bootloader na haipe féin. Taispeánann an aip leid nuair a bhaineann an bealach sraithe amháin leis.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Scriosadh Monarchana agus Uasghrádú Bootloader
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+Ar nasc **USB/sraitheach**, is féidir gléasanna nRF52 agus RP2040 a ghlanadh mar chuid de nuashonrú — sin an rogha **Scrios an gléas le linn nuashonraithe** a tuairiscíodh níos luaithe ar an leathanach seo. Cuireann gléasanna nRF52 **Uasghrádaigh bootloader** freisin nuair a fhoilsítear bootloader uasghrádaithe don bhord; ní ritheann gléasanna RP2040 aon bootloader Adafruit, mar sin ní fheiceann siad riamh é. Suiteálann an t-uasghrádú [Bootloader Meshtastic nRF52](https://github.com/meshtastic/nRF52_Bootloader) an scaoileadh ainmnithe ar an gcárta.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Oibríonn an bheirt acu ar Android agus ar dheasc (ar dheasc roghnaíonn tú fillteán tiomántán an ghléis). Níl siad ar iPhone/iPad — úsáid an [Web Flasher](https://flasher.meshtastic.org) ar ríomhaire.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Roghnaigh leagan firmware sula ndéanann tú ceachtar acu: ceileann an aip an bheirt acu go dtí go roghnaítear scaoileadh, mar athshuiteáiltear an firmware tar éis an gléas a ghlanadh nó tar éis an bootloader nua a scríobh.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+Scríobhann scriosadh USB agus uasghrádú bootloader beirt comhaid ina dhiaidh sin, mar sin iarrtar ort tiomántán nuashonraithe an ghléis a roghnú faoi dhó: uair amháin don íomhá scriosta nó bootloader, agus arís don firmware. Taispeánann gach pas a chéimeanna uimhrithe. Tosaíonn scriosadh a luaithe a tapáileann tú **Roghnaigh tiomántán** agus a roghnaíonn tú an tiomántán; taispeánann uasghrádú bootloader na leaganacha suiteáilte agus is déanaí ar dtús, agus ní scríobhtar aon rud go dtí go dtapáileann tú **Suiteáil bootloader**. Athshuiteálann **Scipeáil** an firmware gan é.
 
-### What the nRF52 bootloader does
+Léann an aip `INFO_UF2.TXT` ón tiomántán a roghnaíonn tú chun a dheimhniú gur tiomántán nuashonraithe an ghléis atá ann agus chun an bord a aithint sula scríobhtar aon rud.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Le haghaidh uasghrádaithe bootloader, léann an aip freisin leagan an bootloader suiteáilte ó `INFO_UF2.TXT` agus taispeánann sé in aice leis an scaoileadh is déanaí sula scríobhtar aon rud. Nuair nach dtuairiscíonn an firmware atá ag rith a bootloader, ní thaispeántar an leagan suiteáilte go dtí go n-atosaíonn an gléas isteach sa mód nuashonraithe. Má mheaitseálann an bheirt acu, fágtar an bootloader mar atá: tapáil **Ar aghaidh** chun an firmware a athshuiteáil. Nó roghnaigh **Suiteáil bootloader** chun é a scríobh, nó **Scipeáil** chun an firmware a athshuiteáil gan athrú.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![An bootloader suiteáilte agus is déanaí sula scríobhtar aon rud](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+Ar nRF52 caithfidh an aip a bheith ar eolas cheana féin cén stac Bluetooth a úsáideann do ghléas sula dtosaíonn sé, mar ní féidir leis an bootloader a léamh go dtí go n-atosaíonn an gléas. Mura féidir leis an stac a dhearbhú, diúltaíonn sé scriosadh agus treoraíonn sé chuig an [Web Flasher](https://flasher.meshtastic.org) ina ionad. Sa Web Flasher, is féidir stac Bluetooth mícheart a fhágáil nach bhfuil an nód inathnuaite ach le programálaí crua-earraí.
 
-For recovery or when neither OTA nor in-app USB is available:
+Nuair a bhíonn an tiomántán inléite, braitheann an chaoi a scriostar gléas nRF52 ar a bootloader:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Scriosann bootloaders níos nuaí iad féin.** Glacann bootloader a fhógraíonn tacaíocht scriosta monarchana i `INFO_UF2.TXT` (OTAFIX 2.4 agus níos déanaí) comhad scriosta amháin neamhspleách ar bhord. Glanann an bootloader do socruithe, cainéil, eochracha agus liosta na nód stóráilte é féin, fágann an firmware suiteáilte mar atá, agus tagann sé ar ais mar tiomántán nuashonraithe nóiméad nó dhó ina dhiaidh sin don chomhad firmware. Ar an mbealach seo níl aon rogha stac Bluetooth ann le déanamh go mícheart.
+- **Teastaíonn scriosadh sonrach de stac Bluetooth ó bootloaders níos sine.** Orthu seo scríobhann an aip clár scriosta beag oiriúnach do stac Bluetooth do ghléis, agus tosaíonn sé trí chalafort sraithe. Má thuairiscíonn an tiomántán stac difriúil ón gceann a bhí ag súil leis, diúltaíonn an aip seachas tomhas a dhéanamh.
 
-## Version Channels
+Roghnaíonn an aip an bealach ón méid a thuairiscíonn an tiomántán; ní roghnaíonn tusa é.
 
-| Cainéal    | Cur síos                                                                                                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Mar a dhéantar thar Bluetooth, iarrann **Uasghrádaigh bootloader** cén bootloader is cóir a shuiteáil (féach thíos) agus cad is cóir a chur ar ais: **do chomhad .uf2 féin** nó an scaoileadh oifigiúil, a scríobhtar ach nuair a roghnaíonn tú é, tar éis rabhaidh.
 
-## Pre-Update Checklist
+### Leagan agus uasghrádú bootloader thar Bluetooth
 
-Before updating:
+Taispeánann nód nRF52 ar firmware a thuairiscíonn leagan a bootloader é agus é ag rith. Taispeánann cárta an ghléis ar scáileán an firmware ansin líne **Bootloader** leis an scaoileadh is déanaí in aice léi, ar aon nasc. Tuairiscíonn gach bootloader roimh 2.6.0 an luach céanna, mar sin léitear **Bootloader: níos sine ná 2.6.0** orthu. Ní thaispeántar aon líne do nód nach dtuairiscíonn leagan.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Tairgeann an scáileán **Uasghrádaigh bootloader** thar Bluetooth nuair a bhíonn na coinníollacha seo go léir fíor:
 
-## Post-Update
+- tá an nód nasctha thar Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Tar éis an cnaipe a thapáil, roghnaíonn tú **cé acu bootloader** is cóir a shuiteáil:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **An leagan is déanaí** (réamhshocrú). Mura bhfuil sé ag an ngléas cheana féin, ní scríobhtar aon rud.
+- **Leagan eile**, na cinn níos sine san áireamh, ón liosta scaoileadh a léitear ón idirlíon; seiceáiltear an íoslódáil lena suim seiceála.
+- **Comhad bootloader féin**: `.zip` thar Bluetooth, `.uf2` thar USB.
 
-Once the update succeeds:
+Coinnítear an pacáiste bootloader is déanaí a íoslódáladh san aip: is féidir an ceann céanna a shuiteáil arís gan idirlíon, agus tá liosta na leaganacha ón íoslódáil is déanaí ar fáil. Íoslódáiltear an firmware bunaidh ón idirlíon fós.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+Ar scáileán an nuashonraithe, coinníonn **Bootloaders sábháilte** pacáistí do 5 samhail ar a mhéad (leagan amháin in aghaidh na samhla) d'áiteanna gan idirlíon. Úsáidtear pacáiste sábháilte go huathoibríoch. Nuair a thagann leagan nua, íoslódálann **Nuashonraigh** é do na samhlacha sábháilte, athsholáthraíonn **Ionadaigh** samhail le samhail eile, agus saornaíonn **Scrios** spás. Tabhair do chomhad firmware féin.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Nuair a shábhálann tú, roghnaíonn tú an **samhail agus an leagan**. Nuair a thagann ceann nua, fiafraíonn scáileán an nuashonraithe an íoslódálfaidh tú é do gach samhail sábháilte, do cheann amháin, nó nach ea anois. **Bootloader de láimh** (bord nRF52 baile nó ceann gan samhail aitheanta) ligeann duit samhail agus leagan a roghnú, íoslódáil uair amháin nó é a shábháil, agus é a shuiteáil lena gcomhad firmware féin. Ní seiceáiltear ainm na samhla ansin: féadfaidh rogha mhícheart an gléas a dhéanamh neamhoibritheach.
 
-## Troubleshooting
+**nRF le cábla** (Android agus deasc): le gléas nRF52, nasctha nó roghnaithe ón liosta, tairgeann scáileán an nuashonraithe **Nuashonraigh bootloader** agus **Scrios** (scrios amháin, nó scrios agus suiteáil an firmware). Atosaíonn an aip an gléas isteach sa mód nuashonraithe é féin (nasctha, nó roghnaithe ón liosta calafort); mura dtagann tiomántán chun cinn, brúigh RESET faoi dhó. Ansin roghnaigh an tiomántán. Thar Bluetooth is féidir bootloader a shuiteáil freisin ar ghléas roghnaithe gan nasc (**Nuashonraigh bootloader**).
 
-### Update Stuck
+**Scriosadh nRF52 thar Bluetooth (gach leagan).** Oibríonn cnaipe **Scrios** thar Bluetooth freisin, ar iPhone/iPad agus gan idirlíon: seolann an aip a chlár beag féin, a ghlanann socruithe, cainéil, eochracha, liosta na nód agus péireálacha ar nRF52840, agus ansin suiteálann sé an firmware nó fágann an gléas sa mód nuashonraithe. Ní bhogtar an bootloader; ní scriostar an chuimhne sheachtrach. Sula ndéanann tú scriosadh ar bith (le cábla freisin) iarrann an aip uair eile agus caithfidh tú bosca a tic. Níor triaileadh ar ghléas.
 
-If the update appears frozen:
+Nuashonrú: ní thuairiscítear mar theip níos mó gléas a atosaíonn le linn scríobh tiomántáin; leid chun USB a dhíplugáil le linn nuashonraithe bootloader. Cáilíocht aeir: innéacsanna VOC agus NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Is féidir suas le 5 scaoileadh oifigiúil firmware a shábháil don allamuigh faoi rotha ar scáileán an nuashonraithe; le cábla tairgeann an aip an firmware a shuiteáil tar éis an bootloader.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Sábháiltear comhaid scriosta leis na bootloaders faoin rotha.
 
-### The update didn't finish
+Tá cnaipe amháin **Nuashonraigh bootloader** ar an scáileán; osclaíonn samhail agus leagan a roghnú de láimh óna fhuinneog (láithreach thar Bluetooth). Léitear **Scrios** faoi mhíchumas nuair nach féidir é a úsáid.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Thar Bluetooth athatosaíonn cnaipe **Nuashonraigh bootloader** an gléas isteach sa mód nuashonraithe é féin (gach leagan).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Osclaíonn bootloaders sábháilte ón **rotha** i mbarra uachtair scáileán an nuashonraithe, le gléas ar bith (ESP32 freisin) nó gan gléas.
 
-### Your radio didn't go into update mode
+**Rabhadh:** is féidir le bootloader mícheart, damáiste nó níos sine an gléas a dhéanamh neamhoibritheach go buan. Teastaíonn "Tuigim an riosca" do leagan eile nó do chomhad féin. Ní féidir leis an aip a dheimhniú go bhfeileann do chomhad féin don bhord.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Fiafraíonn an aip freisin cad is cóir a shuiteáil tar éis an bootloader: **do chomhad .zip OTA féin** nó an scaoileadh bunaidh. Suitéiltear an bunaidh ach nuair a roghnaíonn tú é, tar éis rabhadh go gcaillfidh firmware eile (m.sh. MT_SW_FIRMWARE) feidhmeanna áirithe. Nuair a ritheann an gléas firmware níos nuaí ná na firmware oifigiúla, tairgtear do chomhad féin amháin.
 
-### Radio Won't Boot After Update
+Bain an cábla USB amach sula dtosaíonn tú. Le cábla ceangailte, tagann an bootloader nua mar thiomántán nuashonraithe, ní thar Bluetooth, agus ní féidir leis an aip an firmware a sheoladh.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Seolann an aip an bootloader nua thar Bluetooth, ansin suiteálann sé do chomhad nó an scaoileadh bunaidh, toisc go scriosann scríobh an bootloader é. Tógann an t-uasghrádú iomlán thart ar 10 nóiméad. Ina dhiaidh sin taispeánann an líne **Bootloader** an scaoileadh is déanaí.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Sula scríobhtar, fíoraíonn an aip an íoslódáil agus léann sé ainm an bhoird ón bootloader. Mura dteipeann ar an bpacáiste fíorú, ní scríobhtar aon rud. Thar Bluetooth oibríonn an t-uasghrádú ach ar bootloader a úsáideann DFU Dlí-Oidhreachta. Ar aon bootloader eile stopann an nuashonrú gan aon rud a scríobh, agus déanann an aip iarracht an nód a thabhairt ar ais chuig a firmware. Má fhanann sé sa mód nuashonraithe, féach [Nuashonrú Gafa](#update-stuck). Má ainmníonn an bootloader bord eile nó gan aon bhord, ní scríobhtar aon rud agus atosaíonn an nód isteach ina firmware.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Is féidir nód nach dtagann ar ais thar Bluetooth tar éis an bootloader a scríobh a chríochnú ar bhealach amháin nó eile: suiteáil an firmware óna thiomántán nuashonraithe thar USB, nó dí-phlugáil é, athshocraigh é, agus úsáid **Atosaigh nuashonrú firmware** ar an dtab **Ceangail**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### Cad a dhéanann bootloader nRF52
 
-Otherwise, if your node fails to boot:
+Déanann Bootloader Meshtastic nRF52 leagan 2.6.0 agus níos déanaí na nithe seo a leanas agus an tiomántán nuashonraithe suas.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Cúltaca.** Is cóip den firmware suiteáilte é `CURRENT.UF2` ar an tiomántán. Cóipeáil amach é chun cúltaca a dhéanamh, nó ar ais ar an tiomántán chun an firmware a athshuiteáil.
+- **Scáileán.** Ar nód a bhfuil scáileán air, deir an teideal BOOTLOADER, ERASE, WRONG FILE nó NO FIRMWARE, agus taispeánann barra dul chun cinn an chóipeáil.
+- **Tuairisc earráide.** Tar éis earráide taifeadann an bootloader uair amháin í, agus taispeánann an aip **Thuairiscigh an bootloader earráid:** leis na luachanna `id`, `pc` agus `info` an chéad uair a léann sé an tiomántán le linn nuashonraithe USB.
+- **Comhad mícheart.** Diúltaítear comhad firmware nach féidir leis an mbord a ghlacadh mar WRONG FILE.
+- **Cóipeáil briste.** Má tharraingítear an cábla le linn cóipeála, níl aon firmware ar an nód. Plugáil isteach arís é agus cóipeáil an firmware arís aon uair amháin.
+- **Díomhaoin.** Tar éis 6 nóiméad gan ghníomhaíocht nuashonraithe, tosaíonn nód a bhfuil firmware aige é. Fanann nód gan firmware ag fanacht.
+- **Boird le cnaipe amháin.** Níl cnaipe athshocraithe ag an T1000-E agus ag an MeshTracker X1. Coinnigh an cnaipe ar feadh thart ar 3 shoicind agus an nód ag tosú chun dul isteach sa mód nuashonraithe. Baintear an tiomántán as an ríomhaire chun imeacht gan comhad a chóipeáil. Ní theastaíonn cnaipe ó nuashonrú USB na haipe.
 
-### Compatibility Warnings
+### Roghanna Eile Flashála
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+Le haghaidh athshlánaithe nó nuair nach bhfuil OTA ná USB san aip ar fáil:
+- Úsáid an [Web Flasher Meshtastic](https://flasher.meshtastic.org)
+- Nó an [uirlis CLI Meshtastic](https://meshtastic.org/docs/getting-started/flashing-firmware) ar dheasc
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Cainéil Leagan
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Cainéal | Cur síos |
+|---------|-------------|
+| Cobhsaí | Molta don chuid is mó d'úsáideoirí; scaoileadh tástáilte |
+| Alpha | Scaoileadh réamhamhairc; féadfaidh earráidí a bheith ann |
+| Comhad Áitiúil | Flashail comhad firmware a roghnaíonn tú féin, in ionad scaoileadh íoslódáilte. Léann an cnaipe **Roghnaigh Comhad Áitiúil**, agus iarrann an aip ort ainm an chomhaid a dhearbhú sula flashálann sé |
 
-## Related Topics
+## Seicliosta Roimh-Nuashonraithe
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+Sula nuashonraíonn tú:
+- [ ] Ceallraí os cionn 50%, molta. Ní thosaíonn an aip féin nuashonrú ach nuair a thuairiscíonn an nód 10% nó níos ísle
+- [ ] Nasc seasmhach thar an modh a bhfuil tú ag nuashonrú leis: Bluetooth, Wi-Fi nó USB
+- [ ] Taifead do shocruithe reatha (d'fhéadfadh siad athshocrú ar athruithe móra leagan)
+- [ ] Seiceáil nótaí an scaoilte le haghaidh athruithe briseadh
+- [ ] Nuashonraigh an aip MT_SW féin, roimh nó in éineacht le nuashonruithe firmware, chun comhoiriúnacht a chinntiú
+
+## Tar éis an Nuashonraithe
+
+Tar éis don firmware a scríobh, fíoraíonn an aip an nuashonrú agus fanann sí go dtagann an gléas ar líne arís:
+
+![Gléas á atosú agus an aip ag fanacht go n-athnascfaidh sé](../../assets/screenshots/firmware_verifying.png)
+
+Nuair a éiríonn leis an nuashonrú:
+- Atosaíonn an nód go huathoibríoch
+- Athbhunaítear an nasc Bluetooth
+- Fíoraigh go bhfuil do shocruithe slán
+- Deimhnigh an leagan nua ar chárta an ghléis ag barr scáileán an Nuashonraithe Firmware — taispeántar é freisin ar leathanach mionsonraí an nóid agus ar scáileán na Nasctha
+
+![Nuashonrú firmware rathúil](../../assets/screenshots/firmware_success.png)
+
+## Fadhbanna a Réiteach
+
+### Nuashonrú Gafa
+
+Má tá cosúlacht ar an nuashonrú go bhfuil sé reoite:
+- Tabhair nóiméad dó. Tar éis an íomhá a scríobh, fanann an aip suas le **60 soicind** go dtagann an nód ar ais agus go dtuairiscíonn sé a leagan nua, mar sin tá sos ag an gcéim fíoraithe ag súil leis.
+- Mura bhfuil sé fós gafa ina dhiaidh sin, cas an nód as agus ar ais air.
+- Déan iarracht an nuashonrú arís.
+
+Ciallaíonn an teachtaireacht **Sáraíodh an t-am fíoraithe. Níor athnascadh an gléas in am.** gur scríobhadh an íomhá ach nár tháinig an nód ar ais laistigh den fhuinneog sin. Fanann **Bain triail arís** don nód arís gan aon rud a scríobh, agus fágann **Déanta** an scáileán. Mura dtagann an nód ar ais fós, cas as agus ar ais air é, ansin oscail scáileán an Nuashonraithe Firmware arís agus seiceáil an leagan ar chárta an ghléis sula ritheann tú an nuashonrú arís.
+
+### Níor chríochnaigh an nuashonrú
+
+Nuair a stopann nuashonrú, léann scáileán **Níor chríochnaigh an nuashonrú** le cad atá le déanamh ansin. Nuair nach bhfuil ach míniú teicniúil ann, deir sé gur stop an nuashonrú sula raibh sé críochnaithe, agus taispeánann **Sonraí** an earráid sin. **Bain triail arís** seiceálann an nód arís; nuair a d'fhág nuashonrú Bluetooth é ag fanacht sa mód nuashonraithe, tairgeann an scáileán an nuashonrú athshlánaithe ina ionad.
+
+![Earráid nuashonraithe firmware](../../assets/screenshots/firmware_error.png)
+
+### Níor chuaigh do ghléas isteach sa mód nuashonraithe
+
+Atosaíonn gléas nRF52 ar bootloader níos sine ná 2.6.0 go minic díreach isteach ina firmware nuair a iarrann nuashonrú Bluetooth air fanacht sa mód nuashonraithe. Deir an scáileán é sin nuair a bhíonn na coinníollacha seo go léir fíor: ghlac an gléas leis an iarratas atosaithe ón nuashonrú Bluetooth, níor aimsigh aon scanadh ina dhiaidh sin é sa mód nuashonraithe, tá a bootloader níos sine ná 2.6.0 nó gan tuairisc air, agus tá bootloader níos nuaí don bhord sin ag an aip. Nuashonraigh an bootloader thar USB, ansin bain triail eile as an nuashonrú Bluetooth: ar Android, ceangail an gléas leis an aip le cábla agus tapáil **Uasghrádaigh bootloader** ar **Nuashonruithe Firmware**; ó ríomhaire, lean [Nuashonraigh bootloader nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), osclaíonn an treoir **Foghlaim níos mó**. Má tá an bootloader cothrom le dáta cheana féin, déan dearmad ar an ngléas i socruithe Bluetooth an fóin, déan péireáil arís, agus bain triail eile as: is féidir le péireáil shean an gléas a choinneáil ó mhód nuashonraithe a iontráil freisin.
+
+### Ní Thosaíonn an Gléas Tar éis Nuashonraithe
+
+Is féidir le nuashonrú Bluetooth a stopann go páirteach an nód a fhágáil ag fanacht sa mód bootloader. Nuair a bhíonn an aip dínasctha, taispeánann an dtab **Ceangail** cárta **Críochnaigh nuashonrú** ag ainmniú an nóid. Tapáil **Atosaigh nuashonrú firmware** agus coinnigh an nód in aice láimhe ionas gur féidir leis an aip é a athflashail, nó díbir an cárta mura féidir an nuashonrú a chríochnú ón bhfón.
+
+Má dúirt an aip leat nach féidir an nuashonrú Bluetooth a chríochnú, lean an treoir a thug sí: ceangail an nód thar USB agus sábháil an firmware ar a thiomántán nuashonraithe. Oibríonn uirlis DFU sraithe mar `adafruit-nrfutil` ó ríomhaire freisin. Ní féidir le bootloader nRF stoc nuashonrú thar an aer briste a chríochnú go hiontaofa.
+
+Ar Bootloader Meshtastic nRF52 2.6.0 agus níos déanaí, is féidir nuashonrú Bluetooth briste a thosú arís, agus braitheann an áit a bhfanann an nód ar a chumhacht:
+
+- Ar cheallraí, fanann sé ar an nuashonrú Bluetooth, mar sin is féidir le **Atosaigh nuashonrú firmware** teacht air.
+- Plugáilte isteach i ríomhaire, taispeánann sé NO FIRMWARE agus tagann sé mar a thiomántán nuashonraithe, ní thar Bluetooth. Cóipeáil `.uf2` firmware do bhoird chuig an tiomántán, nó úsáid an [Web Flasher](https://flasher.meshtastic.org). Dí-phlugáil é chun atosú thar Bluetooth. Ní féidir tosú ar nuashonrú USB na haipe anseo.
+
+Murach sin, mura dtosaíonn do nód:
+1. Bain triail as nascadh thar USB le ríomhaire
+2. Úsáid an web flasher sa mód athshlánaithe/DFU
+3. Flashail leagan firmware atá ar eolas go bhfuil sé ceart
+4. Seiceáil Discord an tionscadail bhunaidh le haghaidh céimeanna athshlánaithe a bhaineann leis an ngléas
+
+### Rabhaidh Comhoiriúnachta
+
+Ar nascadh, déanann an aip comparáid idir firmware an nóid agus dhá thairseach, agus freagraíonn sí go difriúil do gach ceann acu:
+
+| Leagan firmware | Cad a fheiceann tú | Cad a tharlaíonn |
+|---|---|---|
+| Faoi **2.3.15** | **Teastaíonn nuashonrú firmware.** | Dínascann an aip ón nód. Ní oibríonn sí ar firmware chomh sean seo. |
+| **2.3.15** suas go, gan **2.5.14** a chur san áireamh | **Teastaíonn nuashonrú firmware** | Fanann an nód nasctha, ach cuireann an dialóg bac ar an gcuid eile den aip go dtí go nuashonraítear an firmware. Ainmníonn sé na leaganacha suiteáilte, íosta agus cobhsaí is déanaí. Osclaíonn **Nuashonraigh firmware** scáileán an Nuashonraithe Firmware; dícheanglaíonn **Dínasc** an nód. |
+| **2.5.14** nó níos nuaí | Ní thaispeántar aon rud | — |
+
+Ní scipeáiltear teaghrán leagain nach féidir leis an aip a pharsáil mar "rómhó", mar sin ní dhíchonnaíonn léamh sealadach nód atá ag obair riamh.
+
+## Ábhair Ghaolmhara
+
+- [Nascanna](connections) — athnascadh tar éis nuashonrú firmware
+- [Treoir suiteála firmware](https://meshtastic.org/docs/getting-started/flashing-firmware) — treoir iomlán suiteála firmware ar meshtastic.org
+- [Gléasanna tacaithe](https://meshtastic.org/docs/hardware/devices) — seiceáil comhoiriúnacht firmware de réir gléis
+- [CCA](https://meshtastic.org/docs/faq/) — ceisteanna coitianta ar meshtastic.org

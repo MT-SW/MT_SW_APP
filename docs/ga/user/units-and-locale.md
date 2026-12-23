@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Aonaid, Tomhas & Lócail
+parent: Treoir Úsáideora
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Aonaid, Tomhas & Lócail
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Taispeánann an aip MT_SW teochtaí, fadanna, luasanna agus amanna go huathoibríoch sna haonaid atá cumraithe ar do ghléas. Mura bhfuil socruithe do ghléis in ann na haonaid is mian leat a chur in iúl, sáraíonn socrú **Aonaid** san aip iad.
 
-## How It Works
+## Conas a oibríonn sé
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Seolann nóid mogaill sonraí i gcónaí in **aonaid mhéadracha** (méadair, °C, m/s, hPa, srl.). Nuair a fhaigheann an aip na sonraí seo, tiontaíonn sí agus taispeánann sí luachanna sa chóras aonad a shonraíonn lócail do ghléis.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Ar Android, cinntear do shocruithe tomhais ag socruithe **Teanga & Réigiún** an chórais. Ar Deasc (JVM), úsáideann an aip an `Locale` réamhshocraithe JVM.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Leanann aonaid **réigiún** do ghléis, ní teanga an taispeána. Coinníonn teangacha simplí — cosúil le **Béarla** i socrú teanga na haipe féin nó i dteanga in-aip Android — an réigiún atá socraithe ar do ghléas. Sáraíonn rogha a ainmníonn réigiún ina aonar, cosúil le **Béarla (Ceanada)**, é agus tugann sé aonaid an réigiúin sin leis. Ar Android 16+, sáraíonn an socrú córasúil **Córas tomhais** an réigiún maidir le fad, luas agus na tomhais eile — ach ní maidir le teocht, a leanann an réigiún fós.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Leid:** De ghnáth níl aon rud le cumrú — athraigh do shocruithe tomhais an chórais agus nuashonraítear gach scáileán in MT_SW go huathoibríoch. Mura dtairgeann do ghléas socrú réigiúin nó tomhais atá ag obair (cuid de thógálacha an mhonaróra nach dtairgeann), socraigh **Socruithe → Aonaid** san aip ina ionad.
 
-## The node's own screen is separate
+## Scáileán an nóid féin ar leith
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+Cumraíonn **Socruithe → Cumraíocht gléis → Taispeáint → Aonaid taispeána** an scáileán ar an nód, ní an aip. Cumraíonn an socrú **Clog 12 uair** an rud céanna, agus ní bhaineann an dá cheann ach le scáileán an nóid. Tá socrú teochta ar leith ar scáileán sin, **Taispeáin Fahrenheit**, ar mhodúl Telemetry an nóid. Féach [tagairt mhodúl Telemetry](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) ar meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Má thaispeánann liosta na nód míle agus scáileán an nóid ciliméadair, is é seo an fáth: tá an dá cheann socraithe in áiteanna difriúla. Ní athraíonn socrú an nóid riamh an méid a thaispeánann an aip. Féach treoir [Cumraíocht taispeána](https://meshtastic.org/docs/configuration/radio/display) ar meshtastic.org le haghaidh na roghanna ar thaobh an ghléis.
 
 ## Teocht
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Seoltar luachanna teochta ó bhraiteoirí timpeallachta mar **°C** agus taispeántar iad de réir do rogha aonaid teochta.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Meadracha timpeallachta le teocht](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Do shocrú | Feiceann tú |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Dearcann sé seo ar gach taispeáint teochta san aip: telemetry timpeallachta nóid, teocht ithreach, drúchtphointe, agus aiseanna cairte telemetry.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Leanann teocht **roghanna teochta** do lócaile, neamhspleách ar an gcóras fad. Oibríonn lócailí a mheascann córais i gceart — taispeánann fón Ríochta Aontaithe mílte le haghaidh fada ach **°C** le haghaidh teochta. Ar Android 14+ sáraíonn an roghanna réigiúnacha **Teocht** (Socruithe → Córas → Teangacha → Roghanna réigiúnacha) réamhshocrú an lócaile.
 
-## Distance & Altitude
+## Fad & Airde
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Seoltar fadanna idir nóid agus airde GPS mar **méadair** agus scálaítear agus tiontaítear iad go huathoibríoch.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Taispeáint eolais faid](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Do shocrú | Fad gearr | Fad mór | Airde |
+|---|---|---|---|
+| Méadrach | 350 m | 2.5 km | 1,200 m |
+| Impiriúil (SAM) | 1,148 ft | 1.6 mi | 3,937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Úsáideann an aip scálú nádúrtha — fanann fadanna gearra i méadair nó i troithe, agus athraíonn fadanna níos faide go ciliméadair nó go míle go huathoibríoch.
 
-### Where these appear
+### Cá dtaispeántar iad seo
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Liosta nód** — fad agus treo chuig gach nód
+- **Mionsonraí nóid** — airde, fad ó do shuíomh
+- **Léarscáil** — fadanna pointí bealaigh, fadanna hop na conaire trace
+- **Compás** — fad chuig an nód roghnaithe
 
-## Speed
+## Luas
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+Taispeántar luas talún GPS san aonad luais is fearr le do lócaile.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Do shocrú | Feiceann tú |
+|---|---|
+| Méadrach | 12 km/h |
+| Impiriúil (SAM) | 7 mph |
 
-## Wind
+## Gaoth
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Seoltar luas gaoithe, athshéideadh agus lull ag an mbraiteoir mar **m/s** agus tiontaítear iad le taispeáint — taispeánann an aip an t-aonad a úsáideann réamhaisnéiseanna aimsire i do réigiún, ní an t-aonad amh an bhraiteora.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Do shocrú | Feiceann tú |
+|---|---|
+| Méadrach | 18.0 km/h |
+| Impiriúil (SAM) | 11.2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Léitear an trí cinn san aonad céanna cibé áit a dtaispeántar iad: rannóg timpeallachta Mionsonraí an Nóid, logáil Telemetry Timpeallachta, agus na cairteacha.
 
-## Weight
+## Meáchan
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Seoltar léamha ó scála nasctha mar **kg** agus tiontaítear iad le taispeáint.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Do shocrú | Feiceann tú |
+|---|---|
+| Méadrach | 1.50 kg |
+| Impiriúil (SAM) | 3.31 lb |
 
-## Rainfall
+## Báisteach
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Seoltar tomhais báistí (iomlán 1 uair an chloig agus 24 uair an chloig) mar **mm** agus tiontaítear iad le taispeáint.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Do shocrú | Feiceann tú |
+|---|---|
+| Méadrach | 12.0 mm |
+| Impiriúil (SAM) | 0.47 in |
 
-## Units That Never Change
+## Aonaid nach n-athraíonn riamh
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Is caighdeáin idirnáisiúnta iad aonaid áirithe agus taispeántar iad ar an mbealach céanna is cuma cén lócaile:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Tomhas | Aonad | Cén fáth |
+|---|---|---|
+| Brú baramétrach | hPa | Caighdeán idirnáisiúnta meitéareolaíochta |
+| Ceann / treo | ° (céimeanna) | Coinbhinsiún uilíoch loingseoireachta |
+| Radaíocht | µR/h | Aonad caighdeánach dosiméadrachta |
+| Comhordanáidí GPS | céimeanna deachúla | Caighdeán uilíoch geografach |
+| Taise, cadhnra, taise ithreach | % | Uilíoch |
+| Méideanna sonraí agus rátaí aistrithe | B, kB, MB, GB (deachúil: 1 MB is 1,000,000 beart) | Meaitseálann sé na figiúirí stórála a thaispeánann Android; tá an uimhir féin ag teacht le formáidiú do lócaile |
 
-## Date & Time
+## Dáta & Am
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Leanann gach stampa ama san aip ar fad — uair dheireanach a cloisteadh, amanna teachtaireachta, logáil telemetry, aiseanna cairte — do shocruithe dáta agus ama do ghléis.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Socrú | Cad a rialaíonn sé | Sampla |
+|---|---|---|
+| **Am 24 uair** | Formáid an chloig | 14:30 vs 2:30 PM |
+| **Formáid dáta** | Ord na dátaí | 09/05/2026 vs 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Úsáideann an aip **am coibhneasta** freisin nuair a bhíonn sé ciallmhar — mar shampla, "5 nóiméad ó shin" nó "2 uair an chloig ó shin" ar liosta na nód — a aistrítear go huathoibríoch go teanga do ghléis.
 
-## Changing Your Measurement System
+## Do chóras tomhais a athrú
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+De ghnáth leanann an aip do ghléas, agus tá do chóras tomhais (méadrach vs impiriúil) ceangailte le do shocrú réigiúin:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Oscail **Socruithe Android → Córas → Teanga & Réigiún**
+2. Athraigh do **Réigiún**
+3. Fill ar MT_SW — nuashonraítear na luachanna láithreach
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Ar Android 16+, sáraíonn an socrú córasúil **Córas tomhais** an réigiún maidir le fad, luas agus na tomhais eile — ach ní maidir le teocht. Réitítear teocht ar leith, agus ar Android 14+ sáraíonn tú í ar leith faoi **Roghanna réigiúnacha → Teocht**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Níl gach réigiún Béarla lán-mhéadrach. Taispeánann **Béarla (An Ríocht Aontaithe)** mílte agus troithe maidir le fad, mar sin taispeánann liosta na nód mílte agus airde i troithe. Le haghaidh fad méadrach, socraigh socrú **Aonaid** na haipe go Méadrach (féach [Ag sárú na n-aonad san aip](#overriding-the-units-in-the-app)), nó roghnaigh réigiún lán-mhéadrach cosúil le Béarla (Ceanada), Béarla (Éire), nó Béarla (An Nua-Shéalainn).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Níl roghchlár **Roghanna réigiúnacha** ag roinnt fón ar chor ar bith agus liostaíonn siad Béarla (SAM) amháin. Ar na gléasanna sin, úsáid socrú **Aonaid** na haipe (féach [Ag sárú na n-aonad san aip](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Ag sárú na n-aonad san aip
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Ní féidir le gach gléas gach rogha a chur in iúl — níl roghanna réigiúnacha ar bith ag roinnt tógálacha monaróra, tugann cuid acu Béarla amháin, agus is impiriúil maidir le fad iad réigiúin RA fiú má theastaíonn uait airde a léamh i méadair. Do na cásanna sin tá lasc ag an aip féin:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. In MT_SW, oscail **Socruithe → Aonaid**
+2. Roghnaigh **Réamhshocrú an chórais**, **Méadrach**, nó **Impiriúil**
+3. Nuashonraítear gach scáileán láithreach — gan atosú
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+Leanann **Réamhshocrú an chórais** réigiún agus socruithe tomhais do fhóin nó ríomhaire. Má chuireann tú **Méadrach** nó **Impiriúil** i bhfeidhm, baineann sé le gach rud, teocht san áireamh (méadrach → °C, impiriúil → °F), fiú nuair a deir roghanna réigiúnacha an chórais rud difriúil. Tá an socrú ar Android agus ar Deasc araon.
 
-## Related Topics
+## Ábhair ghaolmhara
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Meadracha Nóid](node-metrics) — áit a dtaispeántar teocht, fad agus luachanna braiteora
+- [Telemetry & Braiteoirí](telemetry-and-sensors) — na braiteoirí a tháirgeann na tomhais seo
+- [Tomhas & Formáidiú](../developer/measurement) — tagairt forbróra do na fóntais formáidithe
+- [Socruithe — Gléas & Úsáideoir](settings-radio-user) — Cumraíocht taispeána a shocraíonn aonaid ar scáileán an nóid féin
+- [Cumraíocht taispeána](https://meshtastic.org/docs/configuration/radio/display) — socruithe aonad, clog agus compáis do scáileán an nóid féin, ar meshtastic.org

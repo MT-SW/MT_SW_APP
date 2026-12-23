@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Teachtaireachtaí & Cainéil
+parent: Treoir Úsáideora
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,271 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Teachtaireachtaí & Cainéil
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+Tacaíonn MT_SW le dhá mhód cumarsáide: **craolta cainéil** agus **teachtaireachtaí díreacha**.
 
-## Channels
+## Cainéil
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Is grúpaí comhroinnte cumarsáide iad cainéil. Is féidir le gach nód a bhfuil an eochair cainéil chéanna cumraithe air teachtaireachtaí a léamh agus a sheoladh ar an gcainéal sin.
 
-### Default Channel
+### Príomhchainéal
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Tagann gach nód mesh leis an gcainéal réamhshocraithe **LongFast**. Criptítear é le heochair réamhshocraithe a bhfuil aithne mhaith uirthi, mar sin is féidir le duine ar bith ar an réamhshocrú céanna é a léamh.
 
-### Channel Security
+### Slándáil Cainéil
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Tá deilbhín glais ar gach cainéal a léiríonn cé chomh maith agus atá sé cosanta. Tapáil an deilbhín chun an míniú céanna a fheiceáil san aip.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Deilbhín | Cad atá i gceist leis |
+|------|---------------|
+| Glas dúnta glas | Tá an cainéal criptithe go slán, le heochair AES 128-giotán nó 256-giotán. |
+| Glas oscailte buí | Níl an cainéal criptithe go slán — ní úsáideann sé eochair ar bith, nó eochair aon-bhearta aitheanta — agus ní iompraíonn sé suíomh beacht. |
+| Glas oscailte dearg | Níl criptiú slán ann, agus iompraíonn an cainéal sonraí suímh bheachta. |
+| Glas oscailte dearg le bunsonn rabhaidh | Níl criptiú slán ann, iompraíonn sé sonraí suímh bheachta, agus uasnasctar na sonraí sin chuig an idirlíon thar MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Ní athraíonn fad na heochrach an deilbhín féin: taispeánann eochair 128-giotán agus eochair 256-giotán araon an glas glas.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Slándáil:** Socraigh PSK uathúil i gcónaí le haghaidh cumarsáide phríobháidí. Tá an cainéal réamhshocraithe ar oscailt d'aon ghnó, ionas gur féidir le húsáideoirí nua an mesh a aimsiú — ach ba chóir duit cainéal criptithe ar leith a chruthú d'aon rud íogair.
 
-### Adding a Channel
+### Cainéal a Chur Leis
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Ceangail le do nód. Fanann an réimse **Cainéil** liath go dtí go mbíonn nasc ag an aip — féach [Nascanna](connections).
+2. Téigh go **Socruithe**, ansin tapáil **Cainéil** faoi **Cumraíocht**.
+3. Tapáil an cnaipe **+** chun cainéal a chur leis. Osclaíonn an t-eagarthóir ar an iontráil nua.
+4. Socraigh ainm an chainéil agus an **PSK**, agus roghnaigh an bhfuil uplink agus downlink MQTT ag an gcainéal. Nuair a ainmníonn tú cainéal nua, gineann sé eochair nua 256-giotán duit; gineann an deilbhín athnuachana in aice le **PSK** ceann eile.
+5. Tapáil **Sábháil** chun an t-eagarthóir a dhúnadh. Ní bhíonn an t-athrú ach ar do fhón go fóill.
+6. Tapáil **Seol** ag bun liosta na gcainéal chun na hathruithe a scríobh chuig an nód. Scoireann **Cealaigh**, nó fágann tú an scáileán gan **Seol** a thapáil, na hathruithe.
+7. Roghnach: roinn na cainéil leis na daoine a dteastaíonn rochtain uathu — féach [Cainéil a roinnt agus a allmhairiú](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Nuair a thapáileann tú cainéal atá ann cheana, osclaíonn an t-eagarthóir céanna, áit ar féidir leat an t-ainm, an PSK, uplink agus downlink MQTT, agus cruinneas suímh a athrú. Ar chainéal nach bhfuil criptithe go slán, bíonn **Suíomh beacht** as, agus stopann sleamhnán an chruinnis ag 15 giotán. Ar fhirmware 2.7.13 nó níos nuaí tá **Balbhaigh ar an ngléas** freisin san eagarthóir, do do nód féin agus tríd an riarachán iargúlta. Cuireann sé fuaim na cloiche, an LED agus foláirimh an scáileáin ar an ngléas ar mute, agus a fhógraí in gach aip atá nasctha leis, ach amháin foláireamh criticiúil nó teachtaireacht a luann tú. Cuireann teachtaireacht a bhfuil carachtar cloigín inti foláirimh cloigín an ghléis ar siúl fós, má tá siad ar siúl. Ar an dtab **Teachtaireachtaí** taispeánann cainéal den sórt sin deilbhín an mute, agus deir a dhialóg **Balbhaigh fógraí** go bhfuil sé balbh ar an ngléas. Ní iompraíonn cód roinnte cainéil mute riamh, agus coinníonn allmhairiú na mutes a léigh an aip ó do nód go deireanach. Fanann gach eagarthóireacht ar an scáileán seo — cainéal a chur leis, a athrú, a scriosadh nó a tharraingt in ord nua — ar **Seol** ar an gcaoi chéanna.
 
-### Sharing and importing channels
+### Cainéil a roinnt agus a allmhairiú
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Ar an scáileán **Cainéil**, tapáil **Roinn Cainéil** chun cód QR agus nasc a thaispeáint do na cainéil ar do nód. Ar Android, ceanglaíonn an nasc a roinntear an cód QR mar íomhá freisin. Ar dheasc, sábhálann **Sábháil cód QR** an cód mar PNG, mar a dhéanann sé i mbrabhsálaí nach féidir leis téacs a roinnt. Roghnaigh cad a dhéanann an cód ar nód an duine eile sula dtugann tú amach é:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Ionadaigh** scríobhann thar gach cainéal ar a nód le do cheannsa agus cuireann sé do shocruithe LoRa i bhfeidhm.
+- **Cuir leis** coinníonn sé a gcainéil agus a socruithe LoRa agus cuireann do cheannsa leo.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Ar fhón Android a bhfuil Bluetooth air, priontálann **Priontáil lipéad** sa dialóg sin an cód mar lipéad cainéil ar phriontóir lipéad Niimbot D110 nó B1, mar a phriontáiltear [teagmháil mar chlib ainm](nodes#printing-a-name-tag). Ainmníonn an lipéad an chéad chainéal, a réigiún agus a réamhshocrú, agus deir sé an gcuireann scanadh é cainéil leis nó an ionadaíonn sé iad. Ní phriontáiltear tacar cainéal a mbeadh a chód QR róchiúin le scanadh ón lipéad; roinn cainéil níos lú chun ceann a phriontáil.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Chun cainéil duine eile a ghlacadh, úsáid cnaipe an allmhairithe ar an scáileán céanna: **Scan Cód QR Cainéal Roinnte**, **Ionchur URL Cainéil Roinnte**, nó, ar fhón a bhfuil NFC air, **Scan Cainéal Roinnte NFC**. Liostaíonn dialóg **Allmhairigh cainéil** na cainéil atá ag teacht isteach. Osclaíonn cód a rinneadh le **Ionadaigh** le **Ionadaigh** roghnaithe, tairgeann cód a rinneadh le **Cuir leis** ach **Cuir leis** amháin, agus ní roghnaíonn an rialú **Ionadaigh** agus **Cuir leis** ach an mód: ní athraíonn aon rud ar do nód go dtapáileann tú **Ionadaigh cainéil** nó **Cuir cainéil leis**. Lipéadaíonn cainéal a sheolann teachtaireachtaí chuig MQTT nó uathu, nó a roinneann do shuíomh, é sin ar a líne.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Ionadaigh** baintear na cainéil ar do nód, ansin liostaítear gach socrú LoRa a athróidh. Tagann athruithe ar sheoladh agus ar fháil, mar múchadh an tarchur, ar dtús ina ngrúpa féin.
+- **Cuir leis** coinníonn sé cainéil agus socruithe LoRa do nóid, ligeann duit na cainéil ag teacht isteach atá uait a roghnú, agus taispeánann sé cé mhéad sliotán cainéil atá in úsáid. Mura bhfuil an roghnú ag teacht isteach, deir líne cé mhéad cainéal nua a chaithfidh tú a dhí-roghnú. Ní féidir cainéal atá ar do nód a dhí-roghnú chun spás a dhéanamh ach nuair atá do nód lán, agus ansin deir líne dhearg cé mhéad de do chainéil a bhainfear. Lipéadaítear ar a líne cainéal ag teacht isteach a bhfuil ainm mar cheann de do chuid agat aige ach eochair eile.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Fanann teideal agus cnaipí **Cealaigh** agus deimhnithe amharc agus an liosta ag scrollú. Mura n-éiríonn leis an allmhairiú, mar shampla toisc gur dhícheangail an nód, deir teachtaireacht sin le cnaipe **Bain triail arís**. Go dtí go léann an aip cainéil do nóid, deir an dialóg sin agus ní féidir tapáil ar aon chnaipe deimhnithe.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Nuair a roinntear nasc cainéil isteach i MT_SW ó aip eile, ina aonar, osclaíonn sé an dialóg céanna **Allmhairigh cainéil**. Osclaíonn aon téacs roinnte eile mar theachtaireacht le seoladh.
 
-### Archived Channels
+### Cainéil Chartlainne
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Baineann comhrá leis an gcainéal a bhí ar siúl air, ní leis an sliotán a bhí ag an gcainéal sin. Nuair a fhágann cainéal do nód — scanann tú cód QR cainéil eile, ionadaíonn tú eochair cainéil, nó athraíonn tú an réamhshocrú modem — **cartlanntar** an comhrá sin in ionad a scriosadh nó a chumasc leis an rud a ghlacann an sliotán.
 
-An archived conversation:
+Iompraíonn comhrá cartlainne:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- fanann sé sa liosta **Cainéil** faoin ainm a bhí ag an gcainéal, faoi chainéil do nóid, marcáilte le deilbhín stair;
+- coinníonn sé a stair teachtaireachtaí iomlán, inchuardaithe mar is gnách;
+- is léamh-amháin é — ní féidir leat seoladh, freagairt nó imoibriú, mar nach bhfuil an cainéal ar an nód a sheolfadh tú air a thuilleadh, agus ní thairgtear é mar sprioc roinnte;
+- filleann sé go huathoibríoch má chuireann tú an cainéal sin díreach arís leis, ag tabhairt a theachtaireachtaí ar ais chuig an sliotán beo.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Athraíonn an réamhshocrú modem an cainéal a chartlannú freisin: is cuid d'aitheantas cainéal réamhshocraithe é an réamhshocrú, mar sin is cainéil difriúla iad **LongFast** agus **MediumFast** cé nach ndearnadh athrú ar an ainm ná ar an eochair. Ní chartlannaíonn athrú ar an réigiún amháin aon rud.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Chun comhrá cartlainne a bhaint go deo, sleamhnaigh ar chlé é sa liosta comhrá, nó tapáil agus coinnigh é agus scrios é ón mbarra gníomhartha.
 
-## Direct Messages
+## Teachtaireachtaí Díreacha
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Téann teachtaireachtaí díreacha (DManna) chuig nód ar leith. Nuair a bhíonn eochracha poiblí a chéile ag an mbeirt nód, criptíonn do nód an teachtaireacht chuig eochair phoiblí an nóid eile, mar sin ní féidir le duine ar bith eile ar an mesh í a léamh — fiú nóid a roinneann do chainéal. Ní chriptíonn nód ceadúnaithe (Ham) riamh: téann a theachtaireachtaí díreacha amach gan criptiú, inléite ag duine ar bith sa raon, agus ní nglacann ach nód ceadúnaithe leo.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Mura bhfuil do nód ceadúnaithe, caithfidh eochair phoiblí an nóid eile a bheith aige cheana féin sula dtiocfaidh sé ar DM a sheoladh. Taistealaíonn eochracha laistigh d'fhaisnéis an nóid, a chraoltar nóid de réir tréimhse, mar sin is minic a shroicheann an eochair ina haonar nuair a bhíonn cloiste agat ón nód sin. Go dtí sin, diúltaíonn nód a bhfuil péire eochracha féin aige — an réamhshocrú — an seoladh seachas titim ar chriptiú cainéil, agus taispeántar **Eochair an fhaighteora ar iarraidh** ar an teachtaireacht.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Tá deilbhín criptithe ar an mbarr uachtair de chomhrá eochair phoiblí. Ciallaíonn glas dúnta glas go bhfuil an teachtaireacht dhíreach cosanta le criptiú eochrach poiblí; ciallaíonn eochair dhearg trasnaithe go ndeachaigh eochair phoiblí an nóid athrú agus nach meaitseálann sí an ceann a stóráil do nód a thuilleadh. Tapáil an deilbhín chun na sonraí a fheiceáil. Léiríonn an deilbhín seo criptiú an chomhrá, mar sin coinníonn sé na glais ag gach leagan firmware seachas na bannaí sínithe nó fíoraithe ón liosta nód a thaispeáint. Má shroicheann freagra criptithe le heochair chainéil seachas criptiú eochrach phoiblí, fanann sé sa chomhrá céanna agus tá glas oscailte buí lena mhionsonraí comhartha; is féidir le duine ar bith a bhfuil an eochair chainéil sin acu é a léamh. Brúigh an teachtaireacht ar feadh tamaill chun na sonraí a fheiceáil.
 
-### Sending a Direct Message
+### Teachtaireacht dhíreach a sheoladh
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Oscail an dtab **Teachtaireachtaí** agus roghnaigh comhrá, nó tadhall agus coinnigh nód sa liosta nód agus roghnaigh **Teachtaireacht**.
+2. Clóscríobh do theachtaireacht agus tapáil **Seol**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Ar mhéarchlár crua-earraí, seolann Enter an teachtaireacht agus tosaíonn Shift+Enter líne nua. Tosaíonn eochair Enter na méarchláir ar an scáileán i gcónaí líne nua.
 
-### Managing the Conversation List
+### Liosta comhrá a bhainistiú
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Liostaíonn an dtab **Teachtaireachtaí** do chomhráite. Taispeánann gach líne an rud is gá duit ar an toirt, agus is féidir leat gníomhú air go díreach:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Tá dréacht neamhsheolta ann fós.** Clóscríobh i gcomhrá agus fág gan seoladh é, agus tá an téacs fós ann nuair a thagann tú ar ais. Taispeánann an líne é mar `Dréacht: …` in ionad na teachtaireachta is déanaí — is é dréacht neamhsheolta an rud a bhfuil an líne ag fanacht **ort** air.
+- **Bosca neamhléite.** Tá líon ar an líne go dtí go n-osclaíonn tú an comhrá.
+- **Sleamhnaigh ar dheis chun balbhú** (sleamhnaigh arís chun a dhí-bhalbhú) agus **sleamhnaigh ar chlé chun scriosadh**. Balbhaíonn sleamhnú go dtí go ndí-bhalbhaíonn tú. Iarrann scriosadh ar dtús; taispeánann balbhú pointeáil le **Cealaigh**. Is é an fón féin a dhéanann na mutes seo; coinníonn cainéal atá balbh ar an ngléas balbh go dtí go múchann tú **Balbhaigh ar an ngléas** san [eagarthóir cainéil](#adding-a-channel).
+- **Tapáil agus coinnigh chun a roghnú** comhrá amháin nó níos mó, ansin úsáid an barra gníomhartha chun **Pionnáil**, **Marcáil neamhléite**, balbhú nó scriosadh a dhéanamh orthu le chéile. Osclaíonn balbhú an bharra gníomhartha **Balbhaigh fógraí**, áit a roghnaíonn tú **8 uair an chloig**, **1 seachtain**, nó **Riamh**, nó **Díbhalbhaigh**. Nuair a bhíonn gach comhrá roghnaithe pionnáilte cheana féin, athraíonn **Pionnáil** go **Díphionnáil**. Tá marcóir pionnála ar chomhráite pionnáilte agus éiríonn siad go barr **a ngnéithe féin**.
+- **Deilbhín (i) ag barr an liosta** oscailtear treoir ghearr: cad a dhéanann tapáil, tapáil agus coinnigh agus sleamhnú, conas balbhú, agus cad atá i gceist le lipéid seachadta.
+- **Is mar an gcéanna iad fad na mutes áit ar bith:** 1 uair an chloig, 24 uair an chloig, 2 lá, 1 seachtain, 2 sheachtain, 1 mhí nó riamh (comhráite príobháideacha, cainéil agus gléas ar chainéal). Leanann mutes 8 uair an chloig níos sine ag obair go dtí go dtéann siad in éag. Sábhálfar teachtaireachtaí balbha fós; tá fógraí agus fuaim as amháin.
+- **Tá an liosta roinnte ina Chainéil agus ina Theachtaireachtaí Díreacha**, gach ceann le ceanntásc inphléite agus gach ceann dá shórtáil ina aonar — mar sin éiríonn teachtaireacht dhíreach phionnáilte laistigh dá rannán féin, ní os cionn rannán na gCainéal.
 
-### Conversation Bubbles
+### Boilgéid Chomhrá
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Ar Android 11 agus níos nuaí, is féidir teachtaireacht fógra a oscailt mar **bholgán** snámhach a fhanann ar barr an ruda eile atá á dhéanamh agat. Tapáil deilbhín an bholgáin ar an bhfógra chun comhrá a ardú; cuimhníonn Android ar an rogha in aghaidh an chomhrá, agus rialaíonn socruithe Boilgéid an chórais an dtairgtear iad ar chor ar bith.
 
-### Message States
+### Stáit Teachtaireachta
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Ní thaispeántar lipéad stádais ach faoi **do** theachtaireachtaí amach féin (ní thaispeánann teachtaireachtaí ó dhaoine eile aon lipéad stádais):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Earráid                                                    | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Staid | Brí |
+|-------|---------|
+| Ag seoladh... | Curtha in ciú nó tugtha do do nód cheana féin, gan réiteach ar bith fós. Roinneann an dá chéim an téacs seo, ach athraíonn an deilbhín agus an dath de réir mar a dhul chun cinn — scamall uaslódála buí agus é i gciú, saighead ghorm nuair a bhfuil an nód tugtha aige |
+| Seachadta chuig an bhfaighteoir | Tháinig admháil ar ais do theachtaireacht dhíreach |
+| Seachadta chuig an bhfaighteoir · cruthúnas | An dearbhú is láidre. Bhí cruthúnas san admháil nach bhféadfadh ach an faighteoir a tháirgeadh. Teastaíonn firmware 2.8.1 nó níos nuaí |
+| Theip ar chruthúnas seachadta | Admhaigh rud éigin an teachtaireacht gan an eochair nach bhfuil ag ach an faighteoir, mar sin ní thaispeánann an admháil go bhfuair an faighteoir é |
+| Seachadta chuig an mesh | Maidir le craoladh cainéil, shroich an teachtaireacht an mesh (níl admháil in aghaidh gach faighteora ag craolta) |
+| Athsheoladh, gan deimhniú ag an bhfaighteoir | Maidir le teachtaireacht dhíreach, taispeánta i dath rabhaidh — athsheoladh an teachtaireacht ach níor tháinig admháil ar ais go fóill |
+| Ag bealaí trí shlabhra SF++… | Á bhealaigh/maolaithe ag slabhra Stóráil & Seol Plus Plus |
+| Deimhnithe ar shlabhra SF++ | Deimhnithe go seachadta tríd an slabhra SF++ |
+| Earráid | Theip ar an seachadadh — tapáil an stádas le haghaidh na cúise ar leith (féach [Earráidí Seachadta](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Tapáil an stádas faoi aon teachtaireacht a sheol tú chun a mhionsonraí seachadta a oscailt. Le haghaidh teachtaireachta a theip, nó teachtaireachta dhíreacha a mharcáiltear **Athsheoladh, gan deimhniú ag an bhfaighteoir**, roghnaigh **Athsheol** chun í a sheoladh arís. Coinníonn an teachtaireacht a háit sa chomhrá, agus tosaíonn a stádas arís. Ní thairgtear **Athsheol** le haghaidh **Mistéal cainéil/eochrach** nó **Tá an teachtaireacht ró-mhór le seoladh**, nach féidir le dara iarracht iad a dheisiú, nó i gcomhrá cartlainne.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Ainmníonn an dialóg céanna an nód athsheolta: le haghaidh teachtaireachta cainéil an nód a athsheol í, agus le haghaidh teachtaireachta díreacha an nód a athsheol an admháil ar ais, mar shampla **Admháil athsheolta ag Ridge (0x5A)**. Ní iompraíonn paicéad ach an bhait dheireanach de ID nóid an athsheoltóra, mar sin is é an t-ainm an meaitseáil is fearr ón aip i measc na nód a aithníonn sí, agus féadfaidh sé a bheith mícheart. Ní thaispeántar líne nuair nach ndearnadh athsheoltóir a thaifeadadh, nuair a tháinig an admháil díreach ón bhfaighteoir, nó nuair a fuair do nód é thar MQTT. Ainmníonn admháil a trasnaigh droichead MQTT agus ansin a shroich do nód thar LoRa a athsheoltóir LoRa deireanach, má tá firmware 2.7.5 nó níos nuaí ar do nód.
 
-### Delivery Errors
+### Earráidí Seachadta
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Nuair a theipeann ar theachtaireacht a sheachadadh, taispeánann an t-innéacs earráide cad a tharla:
 
-| Earráid                          | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Gan route                        | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Earráid | Brí | Cad is féidir a dhéanamh |
+|-------|---------|------------|
+| Gan bhealach | Níl conair ann chuig an nód ceann scríbe | B'fhéidir go bhfuil an faighteoir as líne nó as raon an mesh. Bain triail níos déanaí nó bog níos gaire. |
+| Gan comhéadan raidió | Níl comhéadan ar fáil chun seoladh | Seiceáil go bhfuil do nód nasctha agus ar fáil. |
+| Theip ar sheachadadh chuig an mesh | Athbhainistí ídithe. Clúdaíonn an lipéad céanna trí chúis bhunúsacha — athsheoltóir ag diúltú (NAK), sos simplí, agus athchraoltaí ídithe. Coinníonn teachtaireacht a d'admhaigh athsheoltóir cheana féin **Seachadta chuig an mesh** nó **Athsheoladh, gan deimhniú ag an bhfaighteoir** nuair a rithfidh a hathchraoltaí amach | Bog níos gaire, feabhsaigh an comhartha, nó fan go n-athraíonn na coinníollacha. Tapáil an earráid le haghaidh na cúise ar leith. |
+| Ráta teoranta | Tá an mesh ag múchadh tú mar tá tú ag seoladh ró-thapa | Fan sula seolann tú arís. |
+| Gan údarás | Dhiúltaigh an ceann scríbe an iarratas | Seiceáil go bhfuil an cainéal agus na heochracha cearta agat don nód sin. |
+| Teastaíonn d'eochair ón bhfaighteoir | Níorbh fhéidir criptiú na teachtaireachta díreacha a chríochnú mar níl eochair phoiblí agat fós ag an nód eile | Malartaigh faisnéis nóid — taistealaíonn an eochair leis. Coitianta ar DM dó a chéad uair le teagmháil nua. |
+| Eochair an fhaighteora ar iarraidh | Níl eochair phoiblí an fhaighteora agat | Fan go dtagann faisnéis a nóid, nó iarr orthu é a chraoladh. |
+| Níorbh fhéidir teachtaireacht criptithe a sheoladh | Theip ar an gcriptiú don teachtaireacht dhíreach seo | Seiceáil go bhfuil eochracha curtha ar mhalairt ag an mbeirt nód agus go bhfuil firmware comhoiriúnach acu. |
+| Seisiún riaracháin caite | Chuaigh seisiún riaracháin iargúlta in éag | Oscail socruithe an nóid iargúlta arís chun seisiún nua a thosú. |
+| Eochair riaracháin gan údarás | Ní ghlacann an nód sprice le d'eochair riaracháin | Seiceáil go meaitseálann an eochair riaracháin ar an mbeirt nód. |
+| Mistéal cainéil/eochrach | Ní mheaitseálann cainéal/eochair an chinn scríbe | Seiceáil go roinneann an bheirt nód an cainéal céanna agus an PSK céanna. |
+| Tá an teachtaireacht ró-mhór le seoladh | Sáraíonn an teachtaireacht an t-uasmhéid lódála | Gearr an teachtaireacht agus bain triail eile as. |
+| Gan freagra ón aip | Níor fhreagair an aip nó an breiseán an t-iarratas | Bain triail eile as nó seiceáil stádas an aip ceann scríbe nó an mhodúil. |
+| Teorainn chiorcal dualgais | Tá an teorainn aeraim réigiúnach sroichte | Fan go n-athshocraítear fuinneog an chiorcail dualgais. |
+| Iarratas neamhbhailí | Iarratas míchruthach nó neamhbhailí | Bain triail arís tar éis na haipe a nuashonrú nó a atosú má leanann sé ar aghaidh. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Leid:** Réitíonn formhór na n-earráidí seachadta iad féin. Má tá nód ar fáil ó am go chéile, bainfidh an mesh triail arís. Le haghaidh earráidí leanúnacha **Gan bhealach**, seiceáil go bhfuil nóid Ródaire idirmheánacha ar líne.
 
-## Message Features
+## Gnéithe Teachtaireachta
 
-### Quick Chat
+### Comhrá Tapa
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Teachtaireachtaí réamhchumraithe le cumarsáid thapa, úsáideach nuair nach praiticiúil clóscríobh (lámhainní, scáileán beag, práinneach):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Tá an líne comhrá tapa i bhfolach go dtí go gcasann tú air. Oscail comhrá, tapáil an roghchlár forbhreathnaithe sa bharra uachtair, ansin tapáil **Taispeáin roghchlár comhrá tapa**. Cuireann **Folaigh roghchlár comhrá tapa** an líne i bhfolach arís.
+- Tá iontráil ionsuite amháin ar an líne, an cloigín foláirimh 🔔. Cuireann sé teachtaireacht foláirimh leis ina bhfuil carachtar cloigín, ar a bhfuil cliaint a thacaíonn leis mar fholáireamh. Is tusa a chruthaigh gach cnaipe eile ar an líne.
+- Cuir leis, cuir in eagar, athordaigh agus scrios do chuid iontrálacha féin ón roghchlár forbhreathnaithe céanna — tapáil **Roghanna comhrá tapa**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Rogha comhrá tapa](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Tá **Ainm** ag gach iontráil comhrá tapa — lipéad an chnaipe, uasmhéid cúig carachtar, scríofa go huachtarach i gcónaí, agus líonta isteach duit ón téacs teachtaireachta — agus an **Teachtaireacht** a iompraíonn sé. Socraíonn lasc cad a dhéanann tapáil ar an gcnaipe. Tosaíonn iontráil nua ar **Seol láithreach**, mar sin seolann tapáil an teachtaireacht díreach; múch an lasc agus athraíonn an lipéad go **Cuir leis an teachtaireacht**, rud a chuireann an téacs sa réimse ionchuir duit le cur in eagar roimhe sin.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Dialóg comhrá tapa nua le hainm, teachtaireacht agus lasc seoladh láithreach](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Teachtaireachtaí a Chuardach
 
-Search covers the full history of any conversation, from the chat screen:
+Clúdaíonn cuardach stair iomlán aon chomhrá, ón scáileán comhrá:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Oscail comhrá (cainéal nó teachtaireacht dhíreach).
+2. Tapáil an **deilbhín cuardaigh** sa bharra uachtair.
+3. Clóscríobh sa réimse **Cuardaigh teachtaireachtaí…**. Ritheann an cuardach agus tú ag clóscríobh, thar gach teachtaireacht stóráilte sa chomhrá sin.
+4. Úsáid an comhaireoir torthaí **N / M** agus na saigheada **roimhe / ar aghaidh** chun léim idir na meaitseálacha, a aibhsítear sa chomhrá.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Barra cuardaigh teachtaireachta le comhaireoir torthaí agus saigheada roimhe/ar aghaidh](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Fanann an cuardach laistigh den chomhrá a d'oscail tú é as, agus ní shroicheann sé cainéil nó teagmhálacha eile. Meaitseálann sé na teachtaireachtaí atá stóráilte ar do fhón, mar sin oibríonn sé as líne.
 
-### Message filter
+### Scagaire teachtaireachta
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Sroicheann roghchlár forbhreathnaithe an chomhrá an scagaire teachtaireachta freisin, a cheileann teachtaireachtaí ina bhfuil focail a liostálann tú. Osclaíonn **Scagaire Teachtaireachta** a shocruithe, léiríonn **Taispeáin N scagtha** cad a cheil sé sa chomhrá seo, agus cuireann **Díchumasaigh an scagaire anseo** as é don chomhrá seo amháin. Féach [Socruithe — Modúil & Riarachán](settings-module-admin) don liosta focal.
 
-### Message Bubbles
+### Burbailí Teachtaireachta
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Taispeántar teachtaireachtaí mar bhurbailí comhrá — teachtaireachtaí seolta ar dheis, teachtaireachtaí faighte ar clé. Taispeánann gach burbail an seoltóir, an t-am agus stádas an seachadta. Taispeántar réamhamharc luaite den teachtaireacht bhunaidh os cionn an fhreagra ar theachtaireachtaí a bhfuil freagraí acu.
 
-### Text Formatting
+### Formáidiú Téacs
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Tacaíonn teachtaireachtaí le **Markdown** ionlíneach éadrom. Léiríonn teachtaireachtaí a fhaightear an stíl leis na carachtair chomhréire bainte:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Cineál | Comhréir | Taispeántar mar |
+|------|--------|------------|
+| Trom | `**trom**` | **trom** |
+| Iodálach | `*iodálach*` | *iodálach* |
+| Líne tríd | `~~líne tríd~~` | ~~líne tríd~~ |
+| Cód ionlíneach | `` `cód` `` | `cód` monospace |
+| Nasc | `[lipéad](https://example.com)` | **lipéad** is féidir a thapáil |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Agus tú ag cumadh, díriú ar an réimse teachtaireachta agus clóscríobh trí charachtar ar a laghad chun **barra uirlisí formáidithe** a nochtadh faoin ionchur. Roghnaigh téacs agus tapáil stíl chun é a fháthadh (tapáil arís chun é a bhaint); gan roghnú, cuireann stíl péire folamh isteach leis an gcúrsóir idir na marcóirí. Osclaíonn an cnaipe nasc dialóg chun URL a iontráil. Agus tú ag clóscríobh, taispeánann an réimse an téacs stílithe, ach fós tá carachtair Markdown sa teachtaireacht a sheolann tú.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Iompraítear formáidiú mar charachtair litriúla ar an mesh, na bearta céanna a sheolann cliant Apple. Taispeánann cliantaí nach dtacaíonn le Markdown (aipeanna níos sine, cliantaí simplí firmware) na carachtair `**`/`~~` amha. Nascfar URLanna, seoltaí ríomhphoist agus uimhreacha fóin go huathoibríoch, cibé an n-úsáideann tú Markdown nó nach n-úsáideann.
 
-### Mentions
+### Luanna
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Clóscríobh `@` agus tú ag cumadh chun nód a lua — tairgeann roghnóir teagmhálacha meaitseálacha agus tú ag clóscríobh. I dteachtaireacht a fhaightear, léirítear luaigh mar shliseanna aibhsithe ina dtaispeántar ainm an nóid; tapáil é chun léim go díreach go leathanach mionsonraí an nóid sin.
 
-### Reactions
+### Imoibrithe
 
-React to messages with emoji:
+Imoibrigh le teachtaireachtaí le emoji:
+- **Tapáil agus coinnigh** teachtaireacht — nó cliceáil faoi dhó uirthi — chun barra imoibrithe tapa a ardú os cionn na burbailí. Ní sheolann an barra oscailte aon rud.
+- Léann an barra, ón gclé: **Tuilleadh gníomhartha teachtaireachta** (na trí ponc), **Tuilleadh imoibrithe** (cuir leis), ansin an emoji is mó a úsáidtear agat, an ceann is mó díreach in aice leis an gcnaipe cur leis.
+- Tapáil emoji sa bharra chun é a sheoladh; tapáil **Tuilleadh imoibrithe** chun an roghnóir iomlán a oscailt, nó áit ar bith lasmuigh den bharra chun é a dhíbhe gan seoladh. Is paicéad mesh fíor é imoibriú, mar sin ní théann sé amach ach nuair a roghnaíonn tú emoji.
+- Léirítear imoibrithe faoin mburbail teachtaireachta
+- Is féidir le roinnt úsáideoirí imoibriú ar an teachtaireacht chéanna
+- Imoibrigh ar do theachtaireachtaí féin nó ar theachtaireachtaí daoine eile
+- Tapáil bathais imoibrithe chun a fheiceáil cé a d'imoibrigh. Ainmníonn imoibriú a fuarthas an nód a athsheol é, agus ainmníonn mionsonraí seachadta d'imoibrithe féin an athsheoltóir ar an gcaoi chéanna is a dhéanann teachtaireacht sheolta
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Baitheanna imoibrithe emoji ar taispeáint faoi theachtaireacht](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Úsáideann imoibrithe níos lú leithead banda mesh ná teachtaireachtaí téacs iomlána.
 
-Reactions use less mesh bandwidth than full text messages.
+### Freagairt
 
-### Replying
+**Sleamhnaigh teachtaireacht ar dheis** chun freagra a thabhairt air — osclaíonn an cumadóir leis an teachtaireacht sin luaite.
+Déanann sleamhnú thar an tairseach freagartha an gníomh a armáil; ritheann siar gan rud a sheoladh má scaoileann tú roimhe sin.
+Tá Freagair sa bhileog gníomhartha freisin, a shroicheann tú trí thadhall agus coinneáil agus ansin tapáil **Tuilleadh gníomhartha teachtaireachta**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Scoilteoirí Lae
 
-### Day Separators
+Grúpáiltear teachtaireachtaí de réir lae. Léann an scoilteoir os cionn an chéad teachtaireachta de gach lá **Inniu** nó **Inné** do dhá lá is déanaí, agus an dáta féin do cheann níos sine.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Téigh go dtí an is déanaí
 
-### Jump to Latest
+Tarraingíonn scrollú siar tríd an gcomhrá rialú téigh go dtí an is déanaí. Nuair a shroicheann teachtaireachtaí agus tú scrollaithe suas, ainmníonn sé an seoltóir is déanaí agus cuireann sé áireamh na dteachtaireachtaí neamhléite eile leis. Is teachtaireachtaí é an áireamh sin, ní daoine: cúig theachtaireacht neamhléite ó dhuine amháin léitear é mar a n-ainm **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Gníomhartha Teachtaireachta
 
-### Message Actions
+Tadhall agus coinnigh nó cliceáil faoi dhó ar theachtaireacht chun an barr imoibrithe tapa a oscailt, ansin tapáil **Tuilleadh gníomhartha teachtaireachta** (an deilbhín forbhreathnaithe ar an mbarra sin) chun an bhileog gníomhartha a oscailt. Ritheann an líne emoji trasna barr na bileoige — sin an áit a bhfuil imoibrithe. Faoi sin, taispeántar **Sínithe · fíoraithe** ar theachtaireacht a sheiceáil do nód a sínithe i gcoinne eochair an tseoltóra, agus taispeántar **Cruthúnas seachadta**, **Theip ar chruthúnas seachadta**, nó **Cruthúnas seachadta gan seiceáil** nuair a bhí cruthúnas seachadta san admháil do do theachtaireacht. Leanann stampa ama na teachtaireachta agus stádas an seachadta, agus le haghaidh teachtaireachta a fhaightear, an nód a sheol chugat é, mar shampla **Athsheolta ag Ridge (0x5A)**. Ní thaispeántar athsheoltóir le haghaidh teachtaireachta a cloisteadh go díreach ón seoltóir nó a fuair do nód thar MQTT. Taispeánann teachtaireacht a trasnaigh droichead MQTT agus ansin a shroich do nód thar LoRa a athsheoltóir LoRa deireanach, má tá firmware 2.7.5 nó níos nuaí ar do nód. Ansin tá na gníomhartha seo ann:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Freagair** — luaigh an teachtaireacht i do fhreagra
+- **Cóipeáil** — cóipeáil téacs na teachtaireachta chuig an ngearrthaisce
+- **Aistrigh** — aistrigh teachtaireacht a fhaightear go teanga do ghléis, agus scaoil idir an téacs bunaidh agus an téacs aistrithe (tógáil Google Play amháin; úsáideann aistriúchán ar an ngléas). Iarrann an chéad aistriúchán go teanga iarratas ar mhúnla teanga aon-uaire agus insíonn sé a mhéid duit, ansin aistríonn sé uair amháin nuair a chríochnaíonn an íoslódáil. Mura n-éiríonn leis an íoslódáil, nó má tá an teachtaireacht ina do theanga cheana féin, deir an aip sin in ionad aistriú
+- **Roghnaigh** — tosaigh il-roghnú, ionas gur féidir leat gníomh a dhéanamh ar roinnt teachtaireachtaí ag an am céanna
+- **Balbhaigh teachtaireachtaí ón ngléas seo ar an gcainéal seo** — (cainéil amháin, ní ar do theachtaireachtaí féin) roghnaigh fad mute ón liosta. Coinnítear teachtaireachtaí sábháilte agus infheicthe fós; tá fógraí agus fuaim as amháin, agus ar an gcainéal sin amháin. Léiríonn deilbhín cainéil bheag ar thaobh ainm an ghléis bhalbhaithe, agus athraíonn iontráil an roghchláir chéanna go **Díbhalbhaigh an gléas seo ar an gcainéal seo**. Maireann an mute atosú na haipe
+- **Scrios** — bain an teachtaireacht ón bhfón seo. Oibríonn sé ar aon teachtaireacht sa chomhrá, do chuidse nó nach ea, agus ní bhaineann sé ó nód nó fón duine ar bith eile
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Tosaíocht Teachtaireachta
 
-### Message Priority
+Seolann an aip gach teachtaireacht a chumann tú ag an tosaíocht chéanna, an réamhshocrú — níl aon chéim éigeandála nó foláirimh le roghnú, agus ní ardaíonn aon rud san aip teachtaireacht dhíreach os cionn craolta cainéil. Tarlaíonn aon tosaíochtú eatarthu i bhfirmware, ní anseo. (Marcálann an aip roinnt dá trácht inmheánach féin, mar phacáistí riaracháin agus traceroute, mar iontaofa nó cúlra, ach ní rud é sin a rialaíonn tú ón gcumadóir teachtaireachta.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Teorainneacha Teachtaireachta
 
-### Message Limits
+- **Uasfhad:** 200 beart (thart ar 200 carachtar le haghaidh téacs ASCII)
+- Baineann an teorainn 200 beart leis an gcumadóir san aip — is é 233 beart an teorainn lódála mesh féin, mar sin féadfaidh teachtaireachtaí ó sheoltóirí eile (m.sh. Feidhmeanna na Aipe) teacht beagán níos faide
+- **Teorainn rátaí:** Cuireann an mesh cothromas aeraim i bhfeidhm; féadfaidh méid trom teachtaireachtaí a bheith curtha faoi theorainn
+- **Seachadadh:** Déantar teachtaireachtaí a athbhainistiú go huathoibríoch mura bhfaightear admháil
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Cleachtais Mhaithe
 
-## Best Practices
+- Úsáid cainéil le haghaidh comhordú grúpa
+- Úsáid teachtaireachtaí díreacha le haghaidh cumarsáide phríobháidí idir daoine
+- Coinnigh teachtaireachtaí gearr — tá leithead banda an mesh teoranta
+- Cumraigh criptiú le haghaidh cumarsáide íogaire
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Ábhair Ghaolmhara
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Nóid](nodes) — tapáil nód chun teachtaireacht dhíreach a thosú
+- [Socruithe — Gléas & Úsáideoir](settings-radio-user) — criptiú agus réamhshocruithe cainéil a chumrú
+- [MQTT](mqtt) — teachtaireachtaí cainéil a nascadh leis an idirlíon
+- [Cumraíocht cainéil](https://meshtastic.org/docs/configuration/radio/channels) — socruithe mionsonraithe cainéil ar meshtastic.org

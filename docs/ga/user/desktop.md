@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Aip Deisce
+parent: Treoir Úsáideora
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Aip Deisce
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Clúdaíonn an leathanach seo suiteáil aip deisce MT_SW, nód a nascadh, agus conas a dhifríonn sí ó Android. Roinneann an aip deisce a bunchód le Android tríd Kotlin Multiplatform, mar sin oibríonn an chuid is mó gnéithe mar an gcéanna ar Linux, macOS agus Windows.
 
-## Installation
+## Suiteáil
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Íoslódáil an pacáiste `.deb`, `.rpm` nó `.AppImage` ón [leathanach scaoileadh](https://github.com/meshtastic/Meshtastic-Android/releases). Tagann gach ceann i dtógáil x86_64 agus arm64 (aarch64).
+- Molann an `.deb` an pacáiste `fonts-noto-color-emoji`. Tarraingítear emoji ó chlónna an chórais, mar sin ar dheasc íosta gan clónna emoji datha, mar Raspberry Pi OS, suiteáil é nó taispeánfar emoji mar bhoscaí. Níl an moladh sin ag an `.rpm` ná ag an `.AppImage`.
+- Tá faisnéis nuashonraithe ag an AppImage féin, mar sin is féidir le AppImageUpdate agus nuashonraitheoirí eile bunaithe ar zsync é a nuashonrú go díreach chuig an scaoileadh táirgthe is déanaí.
+- Nó suiteáil ó Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Nó tóg ón mbunchód le `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Íoslódáil an pacáiste `.dmg` ón [leathanach scaoileadh](https://github.com/meshtastic/Meshtastic-Android/releases). Tógtar é do silicon Apple amháin.
+- Nó tóg ón mbunchód
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Íoslódáil an suiteálaí `.msi` nó `.exe` ón [leathanach scaoileadh](https://github.com/meshtastic/Meshtastic-Android/releases). Is tógálacha x64 iad araon.
+- Nó tóg ón mbunchód
 
-## Connecting your node
+## Do nód a nascadh
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Tá an trí iompar ar an dtab **Ceangail**, mar a bhíonn ar Android. Roghnaigh ceann ag an roghnóir iompair. Féach [Nascanna](connections) don treoir iomlán.
 
-### USB Serial (Primary)
+### USB sraitheach (príomhúil)
 
-The most reliable connection method on desktop:
+An modh nasctha is iontaofa ar dheasc:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Ceangail do nód trí USB, roghnaigh **USB** sa roghnóir iompair, agus cliceáil calafort sraitheach an nóid sa liosta. Nuashonraítear an liosta go huathoibríoch de réir mar a thagann calafoirt chun cinn agus mar a imíonn siad.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Le haghaidh nód atá nasctha leis an líonra, roghnaigh **Líonra** sa roghnóir iompair, agus ansin:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Cas ar **Scan le haghaidh gléasanna líonra** agus cliceáil nód a aimsíonn an scanadh, nó
+2. Cliceáil **Cuir gléas leis de láimh…** agus iontráil seoladh IP nó óstainm an nóid agus an calafort (réamhshocrú: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Tacaítear le Bluetooth Low Energy ar dheasc tríd an leabharlann [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Cinntigh go bhfuil adapter Bluetooth ag do chóras, agus roghnaigh **Bluetooth** sa roghnóir iompair.
+2. Cliceáil **Scan le haghaidh gléasanna Bluetooth**, agus roghnaigh do nód ón liosta.
 
-## Feature Parity
+## Comhionannas Gnéithe
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Map                                                   | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Settings                                              | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Gné | Android | Deisc | Nótaí |
+|---------|---------|---------|-------|
+| Teachtaireacht | ✓ | ✓ | Comhionannas iomlán |
+| Liosta nód | ✓ | ✓ | Comhionannas iomlán |
+| Léarscáil | ✓ | ✓ | Léarscáil MapLibre idirghníomhach, le roghnóirí bunléarscáile agus forléiritheach agus foinsí tíleanna saincheaptha. Is féidir fearann as líne (hillshade agus contúir) a íoslódáil; ní féidir pacáistí bunléarscáile as líne agus cartlanna `.mbtiles` áitiúla |
+| Sraitheanna léarscáile (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | An stór sraitheanna céanna agus an scáileog céanna le Android; taispeántar comhaid allmhairithe ar léarscáil an deisce |
+| Pleanálaí Láithreach | ✓ | ✓ | Ríomhann sé an meastachán clúdaigh san aip agus cuireann sé ar an léarscáil mar shraith é, mar a dhéantar ar Android |
+| Socruithe | ✓ | ✓ | Comhionannas iomlán |
+| Bluetooth (BLE) | ✓ | ✓ | Trí Kable ar dheasc |
+| Nuashonrú Firmware | ✓ | ✓ | Oibríonn nuashonrú USB, BLE agus Wi-Fi (ESP32) san aip mar a oibríonn Android. Is é an sreafa cothabhála USB — athshocrú monarchana nRF52/RP2040 agus uasghrádú bootloader — ar Android amháin |
+| Fógraí | ✓ | ✓ | Fógraí dúchasacha an OS |
+| Giuirléidí | ✓ | ✗ | Android amháin |
+| Cúntóir AI (Chirpy) | ✓* | ✗ | Android Google amháin |
+| Feidhmeanna na Aipe (AI córais) | ✓† | ✗ | Android Google amháin |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Teastaíonn Android 14+ ar Chirpy AI ar thógálacha Android Google le crua-earraí tacaithe.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Nochtann Feidhmeanna na Aipe gníomhartha aipe do AI córais Android ar thógálacha Android Google. Féach [Feidhmeanna na Aipe](app-functions).
 
-## UI Differences
+## Difríochtaí Comhéadain
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Úsáideann an aip deisce an comhéadan Compose Multiplatform céanna le hoiriúnuithe do scáileáin níos mó agus do idirghníomhú deisce.
 
-### Keyboard Shortcuts
+### Gearrbhealaí méarchláir
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Úsáideann gearrbhealaí **⌘** (Command) ar macOS agus **Ctrl** ar Windows agus Linux. (Níl an eochair Super / Windows nasctha.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Gearrbhealach | Gníomh |
+|----------|--------|
+| **⌘/Ctrl+Q** | Scoir den aip |
+| **⌘/Ctrl+,** | Oscail Socruithe |
+| **⌘/Ctrl+1** | Athraigh go dtab Teachtaireachtaí |
+| **⌘/Ctrl+2** | Athraigh go dtab Nóid |
+| **⌘/Ctrl+3** | Athraigh go dtab Léarscáil |
+| **⌘/Ctrl+4** | Athraigh go dtab Ceangail |
+| **⌘/Ctrl+/** | Oscail Maidir le |
 
-### Window & System Tray
+### Fuinneog & Tráidire Córais
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Athrú méide fuinneoige** — oiriúnaíonn an leagan freagrach do mhéideanna na fuinneoige
+- **Tráidire córais** — dúnadh na fuinneoige íoslaghdaíonn sí go dtráidire an chórais chun oibríochtaí mesh sa chúlra, ar choinníoll gur féidir cliceáil ar dheilbhín an tráidire chun an fhuinneog a thabhairt ar ais. Ar Linux teastaíonn deasc a bhfuil tráidire StatusNotifierItem aige sin. Nuair nach bhfuil a leithéid de thráidire ann, scoireann an aip dúnadh na fuinneoige ina ionad
+- **Roghchlár an tráidire** — cliceáil go deas ar dheilbhín an tráidire le haghaidh **Taispeáin MT_SW** nó **Scoir**. Agus nód nasctha, taispeánann an roghchlár a ainm, teachtaireachtaí neamhléite agus leibhéal ceallraí freisin
+- **Líon neamhléite** — ar macOS taispeánann deilbhín an Dock cé mhéad teachtaireacht nach léadh
+- **Tuilleadh fuinneog** — osclaíonn **Fuinneog → Oscail Léarscáil i bhFuinneog Nua** an léarscáil i bhfuinneog ina haonar, agus déanann **Oscail sa phainéal** ag barr comhrá nó mionsonraí nóid an rud céanna don scáileán sin
+- **Painéil phionnáilte** — pionnálann **Fuinneog → Pionnáil painéal** **Telemetry**, **Node Tracker** nó **Trace Route** mar fhuinneog bheag a fhanann os cionn aipeanna eile. Cuireann cnaipí ar a barr **Bí ar barr i gcónaí** as, laghdaíonn siad an trédhearcacht go 40%, agus dúnann siad é
+- **Leagan cuimhnithe** — tagann fuinneoga agus painéil a bhí oscailte nuair a scoir tú ar ais san áit a raibh siad ag an gcéad tosú eile
+- **Codladh** — fanann an ríomhaire ar dhúiseacht le linn nuashonraithe firmware, agus le linn scanadh fionnachtana mesh atá socraithe chun an gléas a choinneáil ar dhúiseacht, chomh fada agus a fhanann scáileán an scanadh oscailte
+- **Idirghníomhú luiche** — stáit hover agus nascleanúint chaighdeánach deisce
 
-### Notification Preferences
+### Sainroghanna Fógraí
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Soláthraíonn an aip deisce lasca sa aip chun a rialú cé na fógraí a thaispeántar. Faigh iad sa chuid **Fógraí aipe** de scáileán na Socruithe: **Fógraí teachtaireachta dírí**, **Fógraí nód nua**, **Fógraí ceallraí íseal**, **Fógraí imoibrithe**, **Fógraí pointí bealaigh**, **Faire nóid (tá nód ciúin)**, **Fógraí foláirimh** (teachtaireachtaí leis an gclog), **Fógraí ón ngléas** agus **Fógraí nuashonraithe**.
 
-## Built-in Documentation Browser
+## Taifeadán Doiciméadaithe Ionsuite
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Tá taifeadán doiciméadaithe ionsuite ag an aip deisce chun cabhair a fháil go tapa gan an aip a fhágáil.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Brabhsálaí doiciméad le clár ábhar](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Cuardaíonn an brabhsálaí teidil leathanaigh agus eochairfhocail ar fud an doiciméadaithe go léir:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Cuardach sa bhrabhsálaí doiciméad](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Taispeántar leathanaigh doiciméid aonair le formáidiú iomlán:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Leathanach doiciméid](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Tógáil ón Mbunchód
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Riachtanais:
+- Níl aon rud le suiteáil don JDK: íoslódálann an paicéad `./kotlin` an Kotlin Toolchain agus soláthraíonn sé a JDK féin
+- Níl gá le SDK Android do thógálacha deisce amháin
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Teorainneacha Eolais
 
-## Known Limitations
+- Níl íoslódálacha bunléarscáile as líne agus cartlanna `.mbtiles` áitiúla ar fáil ar dheasc. Tá fearann as líne ar fáil — féach [Léarscáil & Pointí Bealaigh](map-and-waypoints).
+- Oibríonn allmhairiú sraitheanna `.kml`/`.kmz`/GeoJSON — féach
+  [Léarscáil & Pointí Bealaigh](map-and-waypoints#map-layers). Oibríonn foinsí tíleanna líonra saincheaptha
+  freisin — féach [Léarscáil & Pointí Bealaigh](map-and-waypoints#adding-your-own-tile-source)
+- Is é an sreafa cothabhála USB — athshocrú monarchana nRF52/RP2040 agus uasghrádú bootloader — ar Android amháin, agus
+  ní thairgeann an aip deisce é. Úsáid an [Web Flasher](https://flasher.meshtastic.org) ina ionad
+- Níl roinnt gnéithe ar leith d'Android ar fáil (giuirléidí, cainéil fógraí áirithe)
+- Féadfaidh feidhmíocht athrú ar chrua-earraí ar ghearrshonraí a ritheann Compose Desktop. Féadfaidh an aip suas le 90% de RAM an ríomhaire a úsáid mar a heap (teastaíonn spás ó mhodheil an chúntóra agus ó na léarscáileanna); ní thógann an JVM ach an méid a úsáideann sé i ndáiríre
+- Ní thacaítear le ceangal BLE ar dheasc (oibríonn péireáil gan ceangal)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Ábhair Ghaolmhara
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Nascanna](connections) — forbhreathnú ar mhodhanna nasctha
+- [Nuashonruithe Firmware](firmware) — nuashonrú USB, BLE agus Wi-Fi san aip, mar a oibríonn siad go léir ar Android
+- [Léarscáil & Pointí Bealaigh](map-and-waypoints) — bunléarscáileanna, sraitheanna, foinsí tíleanna saincheaptha, agus cad nach ndéanann léarscáil an deisce
