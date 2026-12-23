@@ -281,7 +281,7 @@ private fun InlineSearchField(
     val scheme = MaterialTheme.colorScheme
     val filtering = textFieldState.text.isNotEmpty()
     val base = scheme.surfaceContainerHigh
-    val accent by animateColorAsState(targetValue = if (filtering) scheme.primary else scheme.outline)
+    val accent by animateColorAsState(if (filtering) scheme.primary else scheme.outline, motionSpec())
     val shape = RoundedCornerShape(SEARCH_FIELD_CORNER_DP.dp)
     val contentColor = glassContentColor(UiOptions.GROUP_SEARCH, base)
     // MT_SW: one even pane of glass with a soft gradient from the light top to the plain bottom (so it looks raised),
@@ -289,7 +289,7 @@ private fun InlineSearchField(
     val sheenTop = if (scheme.background.luminance() < DARK_LUMINANCE) SEARCH_SHEEN_DARK else SEARCH_SHEEN_LIGHT
     // As soon as something is typed the whole pane takes the gold of the theme, so it is visible that the list is
     // filtered. It is drawn over the whole pane, not only over the field, so there is no band.
-    val tint by animateFloatAsState(targetValue = if (filtering) 1f else 0f)
+    val tint by animateFloatAsState(if (filtering) 1f else 0f, motionSpec())
     Box(
         modifier =
         modifier

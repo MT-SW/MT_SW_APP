@@ -20,6 +20,8 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -393,14 +395,13 @@ private fun NavigationIconContent(
                         if (unreadMessageCount > 0) {
                             lastNonZeroCount = unreadMessageCount
                         }
+                        val badgeMotion = rememberMotionMillis() > 0
                         AnimatedVisibility(
                             visible = unreadMessageCount > 0,
                             enter =
-                            scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
-                                fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
+                            if (badgeMotion) scaleIn(motionSpec()) + fadeIn(motionSpec()) else EnterTransition.None,
                             exit =
-                            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec()) +
-                                fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+                            if (badgeMotion) scaleOut(motionSpec()) + fadeOut(motionSpec()) else ExitTransition.None,
                         ) {
                             UnreadBadge(count = lastNonZeroCount)
                         }
@@ -408,7 +409,7 @@ private fun NavigationIconContent(
                 },
             ) {
                 val newIcons = rememberUiOptions().flag(UiOptions.NAV_ICONS)
-                Crossfade(isSelected, label = "BottomBarIcon") { isSelectedState ->
+                Crossfade(isSelected, animationSpec = motionSpec(), label = "BottomBarIcon") { isSelectedState ->
                     Icon(
                         imageVector =
                         vectorResource(

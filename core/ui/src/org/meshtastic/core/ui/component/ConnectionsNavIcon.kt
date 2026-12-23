@@ -62,7 +62,11 @@ fun ConnectionsNavIcon(
 ) {
     val tint = tintOverride ?: getTint(connectionState)
 
-    Crossfade(targetState = connectionIcon(connectionState), label = "ConnectionIcon") {
+    Crossfade(
+        targetState = connectionIcon(connectionState),
+        animationSpec = motionSpec(),
+        label = "ConnectionIcon",
+    ) {
         Icon(imageVector = it, contentDescription = contentDescription, tint = tint, modifier = modifier)
     }
 }

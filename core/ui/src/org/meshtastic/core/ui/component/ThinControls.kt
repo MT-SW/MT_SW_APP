@@ -20,7 +20,6 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -89,7 +88,7 @@ fun rememberThinControls(): Boolean = rememberUiOptions()[UiOptions.CONTROL_STYL
 private const val CHOICE_FADE_MS = 450
 private const val STROKE_DP = 1.5f
 private const val DISABLED_ALPHA = 0.38f
-private const val SWITCH_ANIMATION_MILLIS = 180
+private const val SWITCH_ANIMATION_MILLIS = 250
 private const val SWITCH_WIDTH_DP = 52
 private const val SWITCH_HEIGHT_DP = 30
 private const val SWITCH_THUMB_INSET_DP = 6
@@ -132,7 +131,7 @@ private fun ThinSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val progress by animateFloatAsState(if (checked) 1f else 0f, tween(SWITCH_ANIMATION_MILLIS), label = "thinSwitch")
+    val progress by animateFloatAsState(if (checked) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinSwitch")
     val alpha = if (enabled) 1f else DISABLED_ALPHA
     val edge = lerp(thinTrackColor(), themeAccent(), progress).copy(alpha = alpha)
     val tint = themeAccent().copy(alpha = ON_TINT_ALPHA * progress * alpha)
@@ -198,7 +197,7 @@ private fun ThinCheckbox(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val progress by animateFloatAsState(if (checked) 1f else 0f, tween(SWITCH_ANIMATION_MILLIS), label = "thinCheckbox")
+    val progress by animateFloatAsState(if (checked) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinCheckbox")
     val alpha = if (enabled) 1f else DISABLED_ALPHA
     val edge = lerp(thinTrackColor(), themeAccent(), progress).copy(alpha = alpha)
     val mark = themeAccent().copy(alpha = progress * alpha)
@@ -350,7 +349,7 @@ private fun ThinRadioButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val progress by animateFloatAsState(if (selected) 1f else 0f, tween(SWITCH_ANIMATION_MILLIS), label = "thinRadio")
+    val progress by animateFloatAsState(if (selected) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinRadio")
     val alpha = if (enabled) 1f else DISABLED_ALPHA
     val edge = lerp(thinTrackColor(), themeAccent(), progress).copy(alpha = alpha)
     val mark = themeAccent().copy(alpha = progress * alpha)
@@ -455,7 +454,7 @@ fun SingleChoiceSegmentedButtonRowScope.SegmentedButton(
                 selected -> colors.activeContainerColor
                 else -> colors.inactiveContainerColor
             },
-            tween(CHOICE_FADE_MS),
+            motionSpec(CHOICE_FADE_MS),
             label = "choiceFill",
         )
     val content by
@@ -465,7 +464,7 @@ fun SingleChoiceSegmentedButtonRowScope.SegmentedButton(
                 selected -> colors.activeContentColor
                 else -> colors.inactiveContentColor
             },
-            tween(CHOICE_FADE_MS),
+            motionSpec(CHOICE_FADE_MS),
             label = "choiceText",
         )
     if (thin) {

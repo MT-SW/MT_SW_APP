@@ -18,9 +18,6 @@
 
 package org.meshtastic.core.ui.component
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -256,7 +253,7 @@ private fun TopBarActions(
     }
     // With several cards side by side (desktop, tablet) the plate and the device list appear once, on the right bar.
     DeviceBarSlot {
-        AnimatedVisibility(visible = chipVisible, enter = fadeIn(), exit = fadeOut()) {
+        SideMotion(visible = chipVisible) {
             chipNode?.let { node ->
                 NodeChip(
                     modifier = Modifier.padding(start = 16.dp),

@@ -16,7 +16,6 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -82,7 +81,7 @@ fun SwitchPreference(
         colors = currentColors,
         leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
         trailingContent = {
-            AnimatedContent(targetState = loading) { loading ->
+            SwitchMotion(targetState = loading) { loading ->
                 if (loading) {
                     ProgressSpinner(size = 24.dp)
                 } else {
@@ -109,7 +108,7 @@ fun SwitchPreferencePreview() {
 @Composable
 internal fun Modifier.switchOnGlass(on: Boolean): Modifier {
     val accent = MaterialTheme.colorScheme.primary
-    val tintAlpha by animateFloatAsState(if (on) 1f else 0f)
+    val tintAlpha by animateFloatAsState(if (on) 1f else 0f, motionSpec())
     return this.drawBehind {
         if (tintAlpha <= 0f) return@drawBehind
         val inset = SWITCH_INSET_DP.dp.toPx()

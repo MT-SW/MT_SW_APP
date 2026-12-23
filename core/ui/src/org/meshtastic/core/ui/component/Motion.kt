@@ -1,0 +1,148 @@
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+@file:Suppress("TooManyFunctions")
+
+package org.meshtastic.core.ui.component
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import org.meshtastic.core.model.UiOptions
+import kotlin.math.roundToInt
+
+/*
+ * The one place for the pace and the curve of the movements inside a screen (between screens: PageTransitions.kt,
+ * columns: DesktopThreeColumns.kt). The times here are the ones at the default slider position (×2); they follow the
+ * sliders in Look, so "no animation" is really none. The pace to match is switching the tabs (about 600 ms).
+ * Parts that open and close: ExpandMotion (MotionScale.kt).
+ */
+
+/** A part that appears, disappears or changes its size (card and window slider). */
+const val MOTION_APPEAR_MS = 600
+
+/** A state that changes in place: a colour, an icon, the fill of a bar (colour changes slider). */
+const val MOTION_CHANGE_MS = 300
+
+/** [baseMs] at the default position of the slider of [option], more or less with the slider; 0 with it off. */
+@Composable
+fun rememberMotionMillis(baseMs: Int = MOTION_CHANGE_MS, option: String = UiOptions.VALUE_MOTION_SCALE): Int =
+    (baseMs * rememberMotionScale(option) / UiOptions.motionScale(option, UiOptions.MOTION_SCALE_DEFAULT)).roundToInt()
+
+/** The spec for `animate*AsState` and the like: the common curve, or no movement at all. */
+@Composable
+fun <T> motionSpec(
+    baseMs: Int = MOTION_CHANGE_MS,
+    option: String = UiOptions.VALUE_MOTION_SCALE,
+): FiniteAnimationSpec<T> {
+    val ms = rememberMotionMillis(baseMs, option)
+    return if (ms <= 0) snap() else tween(ms, easing = Decelerate)
+}
+
+/** Something laid over the content (a banner on the map, a veil): it only fades, nothing around it moves. */
+@Composable
+fun FadeMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = if (ms <= 0) EnterTransition.None else fadeIn(tween(ms, easing = Decelerate)),
+        exit = if (ms <= 0) ExitTransition.None else fadeOut(tween(ms, easing = Decelerate)),
+    ) {
+        content()
+    }
+}
+
+/** An item of a row (a mark beside a name): the row makes room for it sideways while it fades in. */
+@Composable
+fun SideMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter =
+        if (ms <= 0) {
+            EnterTransition.None
+        } else {
+            expandHorizontally(tween(ms, easing = Decelerate)) + fadeIn(tween(ms, easing = Decelerate))
+        },
+        exit =
+        if (ms <= 0) {
+            ExitTransition.None
+        } else {
+            shrinkHorizontally(tween(ms, easing = Decelerate)) + fadeOut(tween(ms, easing = Decelerate))
+        },
+    ) {
+        content()
+    }
+}
+
+/**
+ * One content gives way to another (waiting -> result): the old one fades out first and only then the new one fades in,
+ * while the height moves to the new size. [contentKey] says what counts as another content.
+ */
+@Composable
+fun <T> SwitchMotion(
+    targetState: T,
+    modifier: Modifier = Modifier,
+    contentKey: (T) -> Any? = { it },
+    content: @Composable (T) -> Unit,
+) {
+    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    AnimatedContent(
+        targetState = targetState,
+        modifier = modifier,
+        contentKey = contentKey,
+        transitionSpec = {
+            if (ms <= 0) {
+                EnterTransition.None togetherWith ExitTransition.None using SizeTransform(clip = false) { _, _ ->
+                    snap()
+                }
+            } else {
+                val half = ms / 2
+                fadeIn(tween(half, delayMillis = half, easing = Decelerate)) togetherWith
+                    fadeOut(tween(half, easing = Decelerate)) using
+                    SizeTransform(clip = false) { _, _ -> tween(ms, easing = Decelerate) }
+            }
+        },
+        label = "switchMotion",
+    ) {
+        content(it)
+    }
+}
+
+/**
+ * The size follows the content gradually. It clips to the bounds, so not on things with a shadow - those take
+ * [smoothHeight].
+ */
+@Composable
+fun Modifier.motionSize(): Modifier {
+    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    return if (ms <= 0) this else animateContentSize(tween(ms, easing = Decelerate))
+}

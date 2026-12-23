@@ -17,7 +17,10 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -56,6 +59,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.ui.icon.Close
@@ -134,7 +138,7 @@ private fun GlassMenuButton(
     decor: FilledDecor,
     textColor: Color,
 ) {
-    val corner by animateDpAsState(if (expanded) MENU_FAB_ROUND_DP.dp else MENU_FAB_CORNER_DP.dp)
+    val corner by animateDpAsState(if (expanded) MENU_FAB_ROUND_DP.dp else MENU_FAB_CORNER_DP.dp, motionSpec())
     val shape = RoundedCornerShape(corner)
     Box(
         modifier =
@@ -161,7 +165,14 @@ private fun GlassMenuItem(
     modifier: Modifier = Modifier,
 ) {
     val shape = CircleShape
-    AnimatedVisibility(visible = expanded, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
+    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    AnimatedVisibility(
+        visible = expanded,
+        enter = if (ms > 0) fadeIn(tween(ms, easing = Decelerate)) + scaleIn(tween(ms, easing = Decelerate)) else
+            EnterTransition.None,
+        exit = if (ms > 0) fadeOut(tween(ms, easing = Decelerate)) + scaleOut(tween(ms, easing = Decelerate)) else
+            ExitTransition.None,
+    ) {
         Row(
             modifier =
             modifier

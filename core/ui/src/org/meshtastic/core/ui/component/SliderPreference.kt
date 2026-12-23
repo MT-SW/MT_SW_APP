@@ -52,7 +52,7 @@ fun <T> SliderPreference(
     val animatedValue by
         animateFloatAsState(
             targetValue = selectedIndex.coerceIn(valueRange),
-            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+            animationSpec = motionSpec(),
             label = "sliderSpring",
         )
 

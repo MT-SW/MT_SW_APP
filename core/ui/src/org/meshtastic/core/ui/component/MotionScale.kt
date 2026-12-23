@@ -62,9 +62,8 @@ private const val POP_RISE_DP = 24
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8
-private const val NUMBER_MS = 600
-private const val EXPAND_MS = 260
-private const val COLOR_MS = 400
+private const val NUMBER_MS = 900
+private const val COLOR_MS = 600
 const val MESSAGE_ARRIVE_MS = 380
 private const val ARRIVE_RISE_DP = 40
 private const val ARRIVE_MAX_SCALE = 2f
@@ -182,17 +181,13 @@ fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
 /** A colour that changes smoothly to [target] (signal quality and the like); at once when the animations are off. */
 @Composable
 fun rememberAnimatedColor(target: Color): Color {
-    val scale = rememberMotionScale(UiOptions.VALUE_MOTION_SCALE)
-    val duration = (COLOR_MS * scale).roundToInt()
-    return animateColorAsState(target, tween(duration), label = "valueColor").value
+    return animateColorAsState(target, motionSpec(COLOR_MS), label = "valueColor").value
 }
 
 /** A number that counts smoothly to [target] (battery level and the like); at once when the animations are off. */
 @Composable
 fun rememberAnimatedFloat(target: Float): Float {
-    val scale = rememberMotionScale(UiOptions.VALUE_MOTION_SCALE)
-    val duration = (NUMBER_MS * scale).roundToInt()
-    return animateFloatAsState(target, tween(duration), label = "valueNumber").value
+    return animateFloatAsState(target, motionSpec(NUMBER_MS), label = "valueNumber").value
 }
 
 /**
@@ -201,18 +196,17 @@ fun rememberAnimatedFloat(target: Float): Float {
  */
 @Composable
 fun ExpandMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
-    val ms = (EXPAND_MS * scale).roundToInt().coerceAtLeast(1)
+    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,
         enter =
-        if (scale <= 0f) {
+        if (ms <= 0) {
             EnterTransition.None
         } else {
-            expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms))
+            expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms, easing = Decelerate))
         },
-        exit = if (scale <= 0f) ExitTransition.None else shrinkVertically(tween(ms)) + fadeOut(tween(ms)),
+        exit = if (ms <= 0) ExitTransition.None else shrinkVertically(tween(ms, easing = Decelerate)) + fadeOut(tween(ms, easing = Decelerate)),
     ) {
         Column { content() }
     }
