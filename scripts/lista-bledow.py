@@ -19,6 +19,8 @@ for i, line in enumerate(lines):
         text = " ".join(filter(None, [name, line.split("=>", 1)[1].strip()[:300], at]))
     elif re.search(r"(^|\] )e: |\.kts?:\d+:\d+: .*\(standard:|: not formatted as |does not open with the license", line):
         text = line.strip()
+    elif "TaskExecutionFailed: " in line:  # zadanie budowania przerwane wyjątkiem (np. zły plik tekstów)
+        text = line.split("TaskExecutionFailed: ", 1)[1].strip()
     elif line.startswith("ERROR: "):
         text = line.strip()
     if text:
