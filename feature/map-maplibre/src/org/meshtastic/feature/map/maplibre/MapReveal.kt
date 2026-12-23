@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
@@ -60,12 +61,11 @@ private const val TILES_GRACE_MS = 350L
 private const val FADE_MS = 400
 
 /**
- * On the iPhone: the longest the cover waits for the map to be drawn, how long the map has to stay still to count as
- * drawn, a moment more for the picture to reach the screen, and the length of the cover's fading away.
+ * On the iPhone: how long after the first frame the cover waits for the tiles (they do not always report back, so it is
+ * short), a moment more for the picture to reach the screen, and the length of the cover's fading away.
  */
-private const val IOS_DRAWN_TIMEOUT_MS = 4_000L
-private const val IOS_STILL_MS = 150L
-private const val IOS_ON_SCREEN_MS = 200L
+private const val IOS_TILES_GRACE_MS = 600L
+private const val IOS_ON_SCREEN_MS = 100L
 private const val IOS_FADE_MS = 250
 
 /** Not zero: a map that is not drawn at all would not start drawing. */
@@ -120,11 +120,15 @@ private fun MapCover(mapState: MapState) {
         snapshotFlow { settled }.first { it }
         Logger.withTag("MapDrawn").i { "map cover: screen ready after ${since()} ms, building the map" }
         val drawn =
-            withTimeoutOrNull(IOS_DRAWN_TIMEOUT_MS) {
-                mapState.events.first { it is MapEvent.FrameRendered }
-                mapState.awaitStill()
-            } != null
-        Logger.withTag("MapDrawn").i { "map cover: after ${since()} ms, map drawn $drawn" }
+            withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) { mapState.events.first { it is MapEvent.FrameRendered } } != null
+        Logger.withTag("MapDrawn").i { "map cover: first frame $drawn after ${since()} ms" }
+        // Watched beside the cover, so the log says when the tiles were complete even if that is after it has gone.
+        val tiles = launch {
+            mapState.events.first { it is MapEvent.Idle }
+            Logger.withTag("MapDrawn").i { "map cover: tiles complete after ${since()} ms" }
+        }
+        val idle = withTimeoutOrNull(IOS_TILES_GRACE_MS) { tiles.join() } != null
+        Logger.withTag("MapDrawn").i { "map cover: opening after ${since()} ms, tiles ready $idle" }
         delay(IOS_ON_SCREEN_MS)
         cover.animateTo(0f, tween((IOS_FADE_MS * scale).roundToInt(), easing = LinearEasing))
         covered = false
@@ -166,14 +170,4 @@ internal fun Modifier.mapReveal(mapState: MapState): Modifier {
         shown.animateTo(1f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
     }
     return graphicsLayer { alpha = shown.value }
-}
-
-/**
- * Returns when the map has nothing more to draw. The first "idle" can come before the pictures' source is even added,
- * so it counts only when no new frame follows it.
- */
-private suspend fun MapState.awaitStill() {
-    do {
-        events.first { it is MapEvent.Idle }
-    } while (withTimeoutOrNull(IOS_STILL_MS) { events.first { it is MapEvent.FrameRendered } } != null)
 }
