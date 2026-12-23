@@ -79,8 +79,8 @@ internal fun rememberMapMayBeBuilt(): Boolean {
 
 /**
  * The box of a map with everything on it, fading in by [mapReveal]. On the iPhone the map comes late and until then
- * nothing of the box can be seen, so there it lies on a ground in the app's colour with a waiting circle: never an empty
- * dark screen. The map clears both away as it appears.
+ * nothing of the box can be seen, so there it lies on a ground in the app's colour with a waiting circle: never
+ * an empty dark screen. The map clears both away as it appears.
  */
 @Composable
 internal fun MapStage(mapState: MapState, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
