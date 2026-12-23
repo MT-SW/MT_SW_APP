@@ -19,7 +19,7 @@ The app and its in-app docs are translated on Crowdin — this page shows how to
 | Resource          | Source Location                                             | Knoten                                                                                 |
 | ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the Meshtastic protobufs |
+| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
 | User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
 | Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
 
@@ -27,7 +27,7 @@ The app and its in-app docs are translated on Crowdin — this page shows how to
 
 ## Wie man beitragen kann
 
-1. **Visit the Crowdin project.** Open the [Meshtastic Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
+1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
 2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
 3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
 4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
@@ -87,9 +87,9 @@ A page that came from Crowdin is labeled **Community translated** under its titl
 
 ## Questions?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [Meshtastic GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
 
-Thank you for helping expand the reach of Meshtastic.
+Thank you for helping expand the reach of MT_SW.
 
 ## Verwandte Themen
 

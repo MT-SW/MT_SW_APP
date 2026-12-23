@@ -42,7 +42,7 @@ Keep the last 5–8 entries and trim older ones from the bottom.
 
 **Wrzesień 2026** — [Pomiary i formatowanie](developer/measurement) — `NumberFormatter.format` stosuje ustawienia regionalne systemu; `formatInvariant` to wersja ze stałą kropką, przeznaczona dla danych, które parsuje inny system.
 
-**Wrzesień 2026** — [Styl dokumentacji](developer/documentation-style) — Sekcja 11 standardów projektowych Meshtastic jest teraz przewodnikiem stylu dla `docs/en/`; ta strona zachowuje tylko mechanikę repozytorium, formę admonicji w rendererze w aplikacji oraz reguły prozy, których standardy nie rozstrzygają.
+**Wrzesień 2026** — [Styl dokumentacji](developer/documentation-style) — Sekcja 11 standardów projektowych MT_SW jest teraz przewodnikiem stylu dla `docs/en/`; ta strona zachowuje tylko mechanikę repozytorium, formę admonicji w rendererze w aplikacji oraz reguły prozy, których standardy nie rozstrzygają.
 
 **Sierpień 2026** — [Styl dokumentacji](developer/documentation-style) — Nowa strona: wewnętrzny przewodnik stylu prozy w `docs/en/`, z identyfikatorami reguł, listą słownictwa projektu i uzasadnieniem każdej konwencji.
 

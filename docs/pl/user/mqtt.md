@@ -19,7 +19,7 @@ MQTT łączy Twoją sieć mesh z internetem, umożliwiając komunikację na odle
 Moduł MQTT łączy węzeł z brokerem MQTT, co pozwala na:
 - Docieranie wiadomości do węzłów w innych, fizycznie oddzielnych sieciach mesh przez internet
 - Integrację z automatyką domową i systemami monitoringu
-- Publikowanie pozycji węzłów na publicznej mapie Meshtastic
+- Publikowanie pozycji węzłów na publicznej mapie MT_SW
 - Własne potoki danych do logowania i alarmów
 
 ## Jak to działa
@@ -82,7 +82,7 @@ Jeśli radio nie ma własnego dostępu do internetu, może użyć aplikacji jako
 
 Przełącznik **Proxy MQTT w tej aplikacji** na górze ekranu ustawień MQTT pokazuje, czy to przekazywanie działa, i pozwala je natychmiast odciąć (lub uruchomić ponownie), bez edytowania i ponownego zapisywania konfiguracji MQTT radia. Temat główny zawierający `+` lub `#` zatrzymuje przekazywanie z komunikatem **MQTT zatrzymane: temat główny zawiera + lub #. Usuń go w ustawieniach MQTT.** Usuń ten znak, zapisz ustawienia MQTT i włącz przekazywanie ponownie, gdy węzeł połączy się ponownie.
 
-### Domyślny broker Meshtastic
+### Domyślny broker MT_SW
 
 Społeczność utrzymuje publiczny broker pod adresem `mqtt.meshtastic.org`. Jest przeznaczony do ogólnego użytku i testów.
 
@@ -122,7 +122,7 @@ Uplink i downlink to ustawienia poszczególnych kanałów, a nie ustawienia modu
 
 ## Formaty wiadomości
 
-Bramy publikują pakiety jako binarne protobufy Meshtastic w temacie `/2/e/`, którego używa mostkowanie sieci mesh między węzłami.
+Bramy publikują pakiety jako binarne protobufy MT_SW w temacie `/2/e/`, którego używa mostkowanie sieci mesh między węzłami.
 
 Firmware 2.7 i starsze może też publikować czytelny dla człowieka JSON w temacie `/2/json/` dla odbiorców spoza sieci mesh, takich jak pulpity i automatyka domowa, gdy `json_enabled` jest włączone. Firmware 2.8 usunęło obsługę JSON i ignoruje to pole. Aplikacja pokazuje **Włącz wyjście JSON** tylko dla radia ze starszym firmware albo dopóki ustawienie jest jeszcze włączone, a gdy jest włączone, własne proxy MQTT aplikacji także subskrybuje temat `/2/json/` i dekoduje te dane.
 

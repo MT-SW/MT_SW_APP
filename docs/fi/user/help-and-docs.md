@@ -3,7 +3,7 @@ title: Ohjeet jasovelluksen sisäinen dokumentaatio
 parent: Käyttöopas
 nav_order: 21
 last_updated: 2026-10-21
-description: Selaa tätä dokumentaatiota sovelluksessa, hae siitä tietoa ja kysy Meshtasticiin liittyviä kysymyksiä Chirpyltä — laitteella toimivalta tekoälyavustajalta.
+description: Selaa tätä dokumentaatiota sovelluksessa, hae siitä tietoa ja kysy MT_SW liittyviä kysymyksiä Chirpyltä — laitteella toimivalta tekoälyavustajalta.
 aliases:
   - apua
   - dokumenttiselain
@@ -13,7 +13,7 @@ aliases:
 
 # Ohjeet ja sovelluksen sisäinen dokumentaatio
 
-Sama käyttöohje sisältyy myös **sovellukseen**, joten voit lukea sitä offline-tilassa poistumatta Meshtasticista. Avaa se kohdasta **Asetukset → Ohjeet & dokumentaatio**.
+Sama käyttöohje sisältyy myös **sovellukseen**, joten voit lukea sitä offline-tilassa poistumatta MT_SWista. Avaa se kohdasta **Asetukset → Ohjeet & dokumentaatio**.
 
 ## Selaaminen
 
@@ -37,7 +37,7 @@ With the app set to a language other than English, a page that has a community t
 
 ## Chirpy — tekoälyn avustaja
 
-**Chirpy** vastaa Meshtasticia koskeviin luonnollisella kielellä esitettyihin kysymyksiin käyttäen lähteenään tätä sovellukseen sisältyvää dokumentaatiota. Napauta Chirpy-painiketta dokumentaatioselaimessa, kirjoita kysymyksesi, niin se vastaa ja linkittää aiheeseen liittyville sivuille.
+**Chirpy** vastaa MT_SW koskeviin luonnollisella kielellä esitettyihin kysymyksiin käyttäen lähteenään tätä sovellukseen sisältyvää dokumentaatiota. Napauta Chirpy-painiketta dokumentaatioselaimessa, kirjoita kysymyksesi, niin se vastaa ja linkittää aiheeseen liittyville sivuille.
 
 ![Chirpy-tekoälyavustaja vastaa kysymykseen ja näyttää linkkejä sivuille](../../assets/screenshots/docs-browser_chirpy.png)
 

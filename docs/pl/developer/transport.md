@@ -39,7 +39,7 @@ prefiks, zanim nastąpi próba połączenia.
 **Platformy:** Android, Desktop (JVM przez Kable); kod kompiluje się dla iOS, ale żadna aplikacja iOS nie jest dostarczana
 
 Podstawowy transport dla urządzeń mobilnych, dostępny także na desktopie:
-- Wykrywanie usług GATT Meshtastic
+- Wykrywanie usług GATT MT_SW
 - Odczyt/zapis pakietów protobuf oparty na charakterystykach
 - Zarządzanie stanem połączenia i automatyczne ponowne łączenie
 - Negocjacja MTU dla optymalnych rozmiarów pakietów

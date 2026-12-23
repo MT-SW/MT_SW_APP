@@ -13,11 +13,11 @@ aliases:
 
 # Telemetria ja anturit
 
-Meshtastic-radiot voivat kerätä ja jakaa anturitietoja koko verkon laajuisesti. Telemetria mahdollistaa antureilla varustettujen radioiden lähettää ympäristö-, virta- ja laitteen kuntotietoja, jotka näkyvät radion tietonäytössä ja kirjataan lokiin ajan mittaan.
+MT_SW-radiot voivat kerätä ja jakaa anturitietoja koko verkon laajuisesti. Telemetria mahdollistaa antureilla varustettujen radioiden lähettää ympäristö-, virta- ja laitteen kuntotietoja, jotka näkyvät radion tietonäytössä ja kirjataan lokiin ajan mittaan.
 
 ## Laitteen telemetriatiedot
 
-Kaikki Meshtastic-radiot raportoivat peruslaitetelemetrian:
+Kaikki MT_SW-radiot raportoivat peruslaitetelemetrian:
 
 | Metrijärjestelmä       | Kuvaus                                          | Tyypillinen vaihteluväli                                           |
 | ---------------------- | ----------------------------------------------- | ------------------------------------------------------------------ |

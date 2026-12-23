@@ -3,7 +3,7 @@ title: Home Screen Widget
 parent: Ръководство за потребители
 nav_order: 20
 last_updated: 2026-11-20
-description: Add Meshtastic home screen widgets to glance at your connected node's local stats, keep an eye on one node you pick, or read one node's sensors, without opening the app.
+description: Add MT_SW home screen widgets to glance at your connected node's local stats, keep an eye on one node you pick, or read one node's sensors, without opening the app.
 aliases:
   - widget
   - home-screen-widget
@@ -14,9 +14,9 @@ aliases:
 
 # Home Screen Widget
 
-On Android, Meshtastic provides three home screen **widgets**:
+On Android, MT_SW provides three home screen **widgets**:
 
-- **Meshtastic** shows live local statistics from your connected node.
+- **MT_SW** shows live local statistics from your connected node.
 - **Node Tracker** follows one node you choose: its battery, signal, when it was last heard, how many hops away it is, and how far it is from your connected node.
 - **Telemetry** shows one node's environment, air quality and power readings as tiles.
 
@@ -24,7 +24,7 @@ You can place as many of each as you like. Each Node Tracker and Telemetry widge
 
 ## Local Stats
 
-The **Meshtastic** widget displays the **connected node's** current local stats:
+The **MT_SW** widget displays the **connected node's** current local stats:
 
 - A **node chip** carrying the node's short name in its own colors, with the **battery** level beside it, or _Powered_ when running on external power
 - **ChUtil** — channel utilization (how busy the LoRa channel is, as a percentage)
@@ -93,8 +93,8 @@ The widget shows readings the app has already saved, so it works with no radio c
 ## Adding a Widget
 
 1. Touch & hold an empty area of your Android home screen.
-2. Tap **Widgets**, then find **Meshtastic** in the list.
-3. Drag the **Meshtastic** (local stats), **Node Tracker** or **Telemetry** widget to your home screen.
+2. Tap **Widgets**, then find **MT_SW** in the list.
+3. Drag the **MT_SW** (local stats), **Node Tracker** or **Telemetry** widget to your home screen.
 4. For a Node Tracker, pick the node to follow. Your favorites are listed first, then the most recently heard nodes; type in the search field to filter by name or node ID. Backing out without picking cancels the widget.
 5. For a Telemetry widget, the setup screen starts on your connected node when it reports any of these readings. Tap **Change node** to pick another; only nodes that have sent environment, air quality or power readings are listed, and the search field filters them by name or node ID. Turn off any reading you don't want, then tap **Save**.
 6. Resize it as needed — the layout adapts to the available space.

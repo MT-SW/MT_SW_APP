@@ -13,7 +13,7 @@ aliases:
 
 # Сообщения и каналы
 
-Meshtastic поддерживает два режима связи: **вещание по каналам** и **личные сообщения**.
+MT_SW поддерживает два режима связи: **вещание по каналам** и **личные сообщения**.
 
 ## Каналы
 
@@ -21,7 +21,7 @@ Meshtastic поддерживает два режима связи: **вещан
 
 ### Канал по умолчанию
 
-Каждая нода Meshtastic поставляется с каналом **LongFast** по умолчанию. Он зашифрован с помощью хорошо известного ключа по умолчанию, поэтому любой, кто запускает Meshtastic на том же пресете, может его прочитать.
+Каждая нода MT_SW поставляется с каналом **LongFast** по умолчанию. Он зашифрован с помощью хорошо известного ключа по умолчанию, поэтому любой, кто запускает MT_SW на том же пресете, может его прочитать.
 
 ### Безопасность канала
 
@@ -66,7 +66,7 @@ To take in someone else's channels, use the import button on the same screen: **
 
 The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
 
-A channel link shared into Meshtastic from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
 
 ### Archived Channels
 

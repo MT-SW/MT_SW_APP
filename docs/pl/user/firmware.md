@@ -116,7 +116,7 @@ Bootloadera nRF od producenta dostarczanego jako `.zip` (np. RAK WisBlock RAK463
 
 ### Kasowanie fabryczne i aktualizacja bootloadera
 
-Przy połączeniu **USB/szeregowym** urządzenia nRF52 i RP2040 można wykasować w ramach aktualizacji — to zgoda **Wykasuj urządzenie podczas aktualizacji** opisana wcześniej na tej stronie. Urządzenia nRF52 dodatkowo oferują **Zaktualizuj bootloader**, gdy dla danej płyty opublikowano zaktualizowany bootloader; urządzenia RP2040 nie mają bootloadera Adafruit, więc nigdy go nie widzą. Domyślnie instaluje najnowsze wydanie [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader).
+Przy połączeniu **USB/szeregowym** urządzenia nRF52 i RP2040 można wykasować w ramach aktualizacji — to zgoda **Wykasuj urządzenie podczas aktualizacji** opisana wcześniej na tej stronie. Urządzenia nRF52 dodatkowo oferują **Zaktualizuj bootloader**, gdy dla danej płyty opublikowano zaktualizowany bootloader; urządzenia RP2040 nie mają bootloadera Adafruit, więc nigdy go nie widzą. Domyślnie instaluje najnowsze wydanie [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader).
 
 Po dotknięciu przycisku wybierasz też, jak przy Bluetooth, **który bootloader** wgrać (zobacz niżej) i co wgrać potem: **własny plik .uf2** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu.
 
@@ -170,7 +170,7 @@ Węzeł, który po zapisie bootloadera nie wraca przez Bluetooth, można dokońc
 
 ### Co robi bootloader nRF52
 
-Wersja 2.6.0 i nowsze Meshtastic nRF52 Bootloader robi poniższe, gdy dysk aktualizacji jest widoczny.
+Wersja 2.6.0 i nowsze MT_SW nRF52 Bootloader robi poniższe, gdy dysk aktualizacji jest widoczny.
 
 - **Kopia zapasowa.** `CURRENT.UF2` na dysku to kopia zainstalowanego firmware. Skopiuj go, aby zrobić kopię zapasową, albo skopiuj z powrotem na dysk, aby zainstalować ponownie.
 - **Ekran.** W węźle z ekranem tytuł brzmi BOOTLOADER, ERASE, WRONG FILE lub NO FIRMWARE, a pasek postępu pokazuje kopiowanie.
@@ -180,7 +180,7 @@ Wersja 2.6.0 i nowsze Meshtastic nRF52 Bootloader robi poniższe, gdy dysk aktua
 - **Bezczynność.** Po 6 minutach bez aktywności aktualizacji węzeł z firmware uruchamia je. Węzeł bez firmware dalej czeka.
 - **Płyty z jednym przyciskiem.** T1000-E i MeshTracker X1 nie mają przycisku reset. Przytrzymaj przycisk przez około 3 sekundy podczas włączania węzła, aby wejść w tryb aktualizacji. Wysuń dysk z komputera, aby wyjść bez kopiowania pliku. Aktualizacja USB w aplikacji nie wymaga przycisku.
 
-W Meshtastic nRF52 Bootloader 2.6.0 i nowszym przerwana aktualizacja przez Bluetooth może zacząć się od nowa, a miejsce, w którym węzeł czeka, zależy od zasilania:
+W MT_SW nRF52 Bootloader 2.6.0 i nowszym przerwana aktualizacja przez Bluetooth może zacząć się od nowa, a miejsce, w którym węzeł czeka, zależy od zasilania:
 
 - Na baterii czeka na aktualizację przez Bluetooth, więc **Wznów aktualizację firmware** może go osiągnąć.
 - Podłączony do komputera pokazuje NO FIRMWARE i pojawia się jako dysk aktualizacji, a nie przez Bluetooth. Skopiuj na dysk plik `.uf2` firmware swojej płyty albo użyj [Web Flashera](https://flasher.meshtastic.org). Odłącz go, aby wznowić przez Bluetooth. Aktualizacja USB w aplikacji nie może tu wystartować.
@@ -271,7 +271,7 @@ W przeciwnym razie, jeśli Twoje radio się nie uruchamia:
 1. Spróbuj połączyć się z komputerem przez USB
 2. Użyj web flashera w trybie odzyskiwania/DFU
 3. Wgraj sprawdzoną wersję firmware
-4. Sprawdź Discorda Meshtastic, aby znaleźć kroki odzyskiwania dla konkretnego urządzenia
+4. Sprawdź Discorda MT_SW, aby znaleźć kroki odzyskiwania dla konkretnego urządzenia
 
 ### Ostrzeżenia o zgodności
 

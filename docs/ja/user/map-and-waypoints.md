@@ -73,7 +73,7 @@ Android XR のヘッドセットでは、Google Play 版に「**フルスペー�
 
 - **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
 - **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **Meshtastic Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
+- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
 - **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
 
 Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
@@ -141,7 +141,7 @@ Full Space asks for head tracking, and for hand tracking for the palm card. The 
 
 ## マップレイヤー
 
-マップのレイヤーのアイコンをタップすると、「**マップレイヤーを管理**」が開きます。独自のオーバーレイを `.kml`、`.kmz`、GeoJSON 形式でインポートできます。KMZ のグラウンドオーバーレイ（書き出した地形図や航空写真のタイルなど、位置情報付きの画像）も含まれ、指定された範囲に重ねて表示されます。レイヤーを追加するには、「**レイヤーを追加**」でファイルを選ぶか、Meshtastic でファイルを開くか、他のアプリからこのアプリにファイルを共有します。この方法で開いたり共有したりしたファイルは、50 MB（GeoJSON は 10 MB）を超えると拒否されます。「**ネットワークレイヤーを追加**」では、代わりに名前と、KML または GeoJSON のファイルを指す `https://` の URL を入力します（`http://` はデスクトップでも使えますが、Android では `localhost` のみ）。そのレイヤーには、シート内に専用の更新ボタンが付きます。シートは 1 つのページとしてスクロールするため、ダウンロードしたリージョンのリストが長くても、レイヤーのリストに届きます。 **Google Play** 版では、ツールバーの更新ボタンで、表示中のすべてのネットワークレイヤーを一度に再取得します。
+マップのレイヤーのアイコンをタップすると、「**マップレイヤーを管理**」が開きます。独自のオーバーレイを `.kml`、`.kmz`、GeoJSON 形式でインポートできます。KMZ のグラウンドオーバーレイ（書き出した地形図や航空写真のタイルなど、位置情報付きの画像）も含まれ、指定された範囲に重ねて表示されます。レイヤーを追加するには、「**レイヤーを追加**」でファイルを選ぶか、MT_SW でファイルを開くか、他のアプリからこのアプリにファイルを共有します。この方法で開いたり共有したりしたファイルは、50 MB（GeoJSON は 10 MB）を超えると拒否されます。「**ネットワークレイヤーを追加**」では、代わりに名前と、KML または GeoJSON のファイルを指す `https://` の URL を入力します（`http://` はデスクトップでも使えますが、Android では `localhost` のみ）。そのレイヤーには、シート内に専用の更新ボタンが付きます。シートは 1 つのページとしてスクロールするため、ダウンロードしたリージョンのリストが長くても、レイヤーのリストに届きます。 **Google Play** 版では、ツールバーの更新ボタンで、表示中のすべてのネットワークレイヤーを一度に再取得します。
 
 メモリを守るため、レイヤーのサイズには上限があります。10 MB を超える GeoJSON のレイヤーと、50 MB を超える KML または KMZ はインポート時に拒否されて描画されず、GeoJSON ではない `.json` ファイルも拒否されます。 **Google Play** 版では、マップで描画できる量より詳細なレイヤーは描画されず、そのレイヤーの名前を示すメッセージが表示されます。
 

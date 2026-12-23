@@ -3,7 +3,7 @@ title: Desktop App
 parent: User Guide
 nav_order: 14
 last_updated: 2026-11-15
-description: Install and use the Meshtastic Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
+description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
   - linux
@@ -14,7 +14,7 @@ aliases:
 
 # Desktop App
 
-This page covers installing the Meshtastic desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
 
 ## Installation
 
@@ -103,7 +103,7 @@ Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The
 
 - **Window resizing** — responsive layout adapts to window dimensions
 - **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show Meshtastic** or **Quit**
+- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**
 - **Mouse interaction** — hover states and standard desktop navigation
 
 ### Notification Preferences

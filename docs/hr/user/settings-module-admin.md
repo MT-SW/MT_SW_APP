@@ -12,7 +12,7 @@ aliases:
 
 # Settings — Modules & Admin
 
-Configure optional feature modules and perform device administration. Modules extend Meshtastic with specialized capabilities — each can be independently enabled or disabled.
+Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
 
 Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
 
@@ -381,7 +381,7 @@ the runner game. **Help & Documentation** closes the screen.
 
 **Settings → About** carries the app's own identity rather than the node's, in three sections:
 
-- **What is Meshtastic?** — a short description of the project.
+- **What is MT_SW?** — a short description of the project.
 - **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
   to where to buy one. It also lists the GitHub repository, the running app version, and
   **Acknowledgements** (see the next section).

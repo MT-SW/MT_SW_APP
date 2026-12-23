@@ -12,7 +12,7 @@ aliases:
 
 # MQTT
 
-MQTT 將您的 Meshtastic mesh 網路橋接至網際網路，實現超越無線電範圍的長距離通訊。
+MQTT 將您的 mesh 網路橋接至網際網路，實現超越無線電範圍的長距離通訊。
 
 ## 概觀
 
@@ -20,7 +20,7 @@ MQTT 模組可將您的節點連接至 MQTT 代理伺服器，實現以下功能
 
 - 透過網際網路傳送訊息至不同實體 mesh 網路上的節點
 - 與智慧家庭自動化及監控系統整合
-- 將節點位置發布至公開的 Meshtastic 地圖
+- 將節點位置發布至公開的 MT_SW 地圖
 - 自訂資料管線，用於記錄與警示通知
 
 ## 運作方式
@@ -107,7 +107,7 @@ If your node has no internet access of its own, it can use the app as its MQTT g
 
 The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
 
-### 預設 Meshtastic 代理伺服器
+### 預設 MT_SW 代理伺服器
 
 社群在 mqtt.meshtastic.org 維護一個公開的代理伺服器。此伺服器供一般使用與測試之用。
 
@@ -146,7 +146,7 @@ Uplink and downlink are per-channel settings, not MQTT module settings. Open **S
 
 ## 訊息格式
 
-Gateways publish packets as binary Meshtastic protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
 
 Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
 

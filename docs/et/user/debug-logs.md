@@ -13,7 +13,7 @@ aliases:
 
 # Arendaja logid
 
-Kui midagi töötab valesti, on rakenduse arendajalogid kõige kasulikum asi, mida saad veateatele lisada. Meshtastic can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Kui midagi töötab valesti, on rakenduse arendajalogid kõige kasulikum asi, mida saad veateatele lisada. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
 
 Ava **Arendajapaneel**, valides **Seaded → Täpsemad → Arendajapaneel**.
 

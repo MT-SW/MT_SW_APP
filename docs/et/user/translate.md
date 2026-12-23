@@ -19,7 +19,7 @@ The app and its in-app docs are translated on Crowdin — this page shows how to
 | Resource             | Allika asukoht                                              | Sõnumid                                                                                |
 | -------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | UI strings           | `core/resources/composeResources/values/strings.xml`        | Nupud, sildid, sõnumid ja kogu kasutajale nähtav tekst                                 |
-| Setting names        | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the Meshtastic protobufs |
+| Setting names        | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
 | Kasutusjuhendi lehed | `docs/en/user/*.md`                                         | Rakendusesisene dokumentatsioon kuvatakse jaotises Abi ja dokumentatsioon              |
 | Fastlane metadata    | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
 
@@ -27,7 +27,7 @@ The app and its in-app docs are translated on Crowdin — this page shows how to
 
 ## How to Contribute
 
-1. **Külasta Crowdini projekti.** Ava [Meshtastic Android Crowdini projekt](https://crowdin.com/project/meshtastic-android) ja logi sisse või loo tasuta konto.
+1. **Külasta Crowdini projekti.** Ava [MT_SW Android Crowdini projekt](https://crowdin.com/project/meshtastic-android) ja logi sisse või loo tasuta konto.
 2. **Vali keel.** Vali olemasolev keel või taotle uut, avades [GitHubi probleemi](https://github.com/meshtastic/Meshtastic-Android/issues/new).
 3. **Tõlgi stringe.** Crowdin kuvab ingliskeelse allika vasakul ja sinu tõlke paremal. Tõlki iga string ja salvesta.
 4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
@@ -87,9 +87,9 @@ A page that came from Crowdin is labeled **Community translated** under its titl
 
 ## Küsimusi?
 
-Kui on küsimusi konkreetse stringi konteksti kohta või vajad abi alustamiseks, ava arutelu lehel [Meshtastic GitHub Discussions](https://github.com/orgs/meshtastic/discussions).
+Kui on küsimusi konkreetse stringi konteksti kohta või vajad abi alustamiseks, ava arutelu lehel [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions).
 
-Thank you for helping expand the reach of Meshtastic.
+Thank you for helping expand the reach of MT_SW.
 
 ## Seotud teemad
 

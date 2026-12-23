@@ -12,11 +12,11 @@ aliases:
 
 # Measurement & Formatting
 
-How the Meshtastic Android/KMP app formats numbers, units, and locale-sensitive values.
+How the MT_SW Android/KMP app formats numbers, units, and locale-sensitive values.
 
 ## Overview
 
-All measurement data transmitted by Meshtastic nodes uses **metric units** (meters, °C, hPa, m/s, etc.). The app converts and formats these values for display with these utilities:
+All measurement data transmitted by MT_SW nodes uses **metric units** (meters, °C, hPa, m/s, etc.). The app converts and formats these values for display with these utilities:
 
 | Utility | Location | Purpose |
 |---|---|---|

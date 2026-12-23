@@ -12,7 +12,7 @@ aliases:
 
 # Asetukset — Moduulit ja ylläpito
 
-Määritä valinnaiset ominaisuusmoduulit ja suorita laitteen ylläpitotoimia. Moduulit laajentavat Meshtasticia erikoisominaisuuksilla — jokainen voidaan ottaa käyttöön tai poistaa käytöstä erikseen.
+Määritä valinnaiset ominaisuusmoduulit ja suorita laitteen ylläpitotoimia. Moduulit laajentavat MT_SW erikoisominaisuuksilla — jokainen voidaan ottaa käyttöön tai poistaa käytöstä erikseen.
 
 Enable only the modules you use. Käyttämättömien moduulien poistaminen käytöstä vähentää lähetyksen käyttöastetta, säästää akkua ja yksinkertaistaa määrityksiä. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
 
@@ -378,7 +378,7 @@ the runner game. **Help & Documentation** closes the screen.
 
 **Settings → About** carries the app's own identity rather than the node's, in three sections:
 
-- **Mikä on Meshtastic?** – lyhyt kuvaus projektista.
+- **Mikä on MT_SW?** – lyhyt kuvaus projektista.
 - **Sovellukset** — avaa **Tarvitsetko laitteiston?** -näkymän, jossa on suosittujen laitteiden karuselli ja linkit niiden ostopaikkoihin. Siellä näytetään myös GitHub-tietovarasto, käytössä oleva sovellusversio ja **Tekijätiedot** (katso seuraava osio).
 - **Project information** — links to the website, to this documentation, and to the GNU GPL v3
   license the app is released under.

@@ -7,7 +7,7 @@ has_children: true
 
 # Developer Guide
 
-Technical documentation for contributing to the Meshtastic Android and Desktop app.
+Technical documentation for contributing to the MT_SW Android and Desktop app.
 
 ## Before You Open a PR
 

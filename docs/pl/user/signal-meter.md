@@ -26,7 +26,7 @@ Za każdym razem, gdy radio LoRa odbiera wiadomość, podaje dwa pomiary:
 
 ## Dekodowanie poniżej poziomu szumu
 
-Standardowe radia, takie jak FM czy Wi-Fi, tracą sygnał w trzasku, gdy szum tła jest głośniejszy od niego (ujemny SNR). Modulacja z widmem rozproszonym w LoRa pozwala radiu wydobyć sygnał z szumu nawet wtedy, gdy szum jest głośniejszy, więc ujemne wartości SNR są w sieciach Meshtastic częste i oczekiwane — na przykład −10 dB oznacza, że sygnał jest o 10 decybeli słabszy niż szum tła.
+Standardowe radia, takie jak FM czy Wi-Fi, tracą sygnał w trzasku, gdy szum tła jest głośniejszy od niego (ujemny SNR). Modulacja z widmem rozproszonym w LoRa pozwala radiu wydobyć sygnał z szumu nawet wtedy, gdy szum jest głośniejszy, więc ujemne wartości SNR są w sieciach MT_SW częste i oczekiwane — na przykład −10 dB oznacza, że sygnał jest o 10 decybeli słabszy niż szum tła.
 
 Każdy preset modemu ma limit SNR: najniższy SNR, przy którym ten preset jest jeszcze w stanie zdekodować wiadomość. Wolniejsze presety tolerują słabszy, bardziej zaszumiony sygnał (bardziej ujemny limit, większy zasięg); szybsze presety wymagają silniejszego sygnału (mniej ujemny limit, mniejszy zasięg).
 

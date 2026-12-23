@@ -1,6 +1,6 @@
 # Documentation Structure
 
-This directory contains the source documentation for the Meshtastic Android and Desktop app.
+This directory contains the source documentation for the MT_SW Android and Desktop app.
 It serves two consumers:
 
 1. **In-app docs browser**: bundled as Compose Resources through links committed under `feature/docs/composeResources`

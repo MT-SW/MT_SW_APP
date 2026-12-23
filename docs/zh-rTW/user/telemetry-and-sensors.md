@@ -13,11 +13,11 @@ aliases:
 
 # Telemetry & Sensors
 
-Meshtastic nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
 
 ## 裝置遙測
 
-All Meshtastic nodes report basic device telemetry:
+All MT_SW nodes report basic device telemetry:
 
 | 公制（公里/公尺）     | 描述說明                                            | Typical Range                                                      |
 | ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |

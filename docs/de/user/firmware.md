@@ -13,7 +13,7 @@ aliases:
 
 # Firmwareaktualisierungen
 
-Keep your Meshtastic node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
 
 ## Checking for Updates
 
@@ -23,7 +23,7 @@ Keep your Meshtastic node up to date with the latest firmware for new features, 
 
 ![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open Meshtastic Flasher** when the app can't.
+The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
 
 ## Update Methods
 
@@ -58,7 +58,7 @@ While the update downloads, processes, uploads or verifies, the screen stays on.
 
 ![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the Meshtastic nRF52 Bootloader, which makes Bluetooth updates much faster.
+Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
 
 #### Erase device during update
 
@@ -93,7 +93,7 @@ A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't b
 
 ### Factory Erase and Bootloader Upgrade
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
 
 Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
 
@@ -136,7 +136,7 @@ A node that doesn't come back over Bluetooth after the bootloader is written can
 
 ### What the nRF52 bootloader does
 
-Version 2.6.0 and later of the Meshtastic nRF52 Bootloader does the following while the update drive is up.
+Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
 
 - **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
 - **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
@@ -169,7 +169,7 @@ Before updating:
 - [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
 - [ ] Note your current settings (they may reset on major version changes)
 - [ ] Check the release notes for breaking changes
-- [ ] Update the Meshtastic app itself, before or alongside firmware updates, to ensure compatibility
+- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
 
 ## Post-Update
 
@@ -214,7 +214,7 @@ A Bluetooth update that stops partway can leave the node waiting in bootloader m
 
 If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
 
-On the Meshtastic nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
 
 - On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
 - Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
@@ -224,7 +224,7 @@ Otherwise, if your node fails to boot:
 1. Try connecting via USB to a computer
 2. Use the web flasher in recovery/DFU mode
 3. Flash a known-good firmware version
-4. Check the Meshtastic Discord for device-specific recovery steps
+4. Check the MT_SW Discord for device-specific recovery steps
 
 ### Compatibility Warnings
 

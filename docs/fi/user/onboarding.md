@@ -12,7 +12,7 @@ aliases:
 
 # Aloittaminen
 
-Tällä sivulla kerrotaan Meshtastic Android -sovelluksen ensimmäisen käynnistyksen käyttöönotosta, mitä kukin käyttöoikeus tarkoittaa ja miten niihin voi palata myöhemmin.
+Tällä sivulla kerrotaan MT_SW Android -sovelluksen ensimmäisen käynnistyksen käyttöönotosta, mitä kukin käyttöoikeus tarkoittaa ja miten niihin voi palata myöhemmin.
 
 ## Ensimmäinen käynnistys
 
@@ -20,7 +20,7 @@ Kun avaat sovelluksen ensimmäisen kerran, se ohjaa sinut käyttöönottoon, jos
 
 ### Aloitusnäkymä
 
-Tervetulonäkymä esittelee Meshtasticin kolmella ominaisuusrivillä:
+Tervetulonäkymä esittelee MT_SW kolmella ominaisuusrivillä:
 
 |                                |                                                                                                                                        |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,9 +38,9 @@ Sovellus pyytää määrityksen aikana useita käyttöoikeuksia. Jokaisella niis
 
 ### Bluetooth-käyttöoikeus
 
-Bluetooth is the primary connection method between your phone and a Meshtastic node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
 
-- **Discovery** — find and identify Meshtastic devices near you.
+- **Discovery** — find and identify MT_SW devices near you.
 - **Configuration** — wirelessly manage your device settings and channels.
 
 On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
@@ -49,7 +49,7 @@ On Android 12 and newer, Android asks once, for **Nearby devices**, and that one
 
 > ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Käyttöoikeuden pyytäminen kahdesti voisi johtaa tilanteeseen, jossa Android lakkaa näyttämästä valintaikkunaa kokonaan (toinen hylkäys Android 11:ssä, **Älä kysy uudelleen** -valintaruutu Android 10:ssä ja sitä vanhemmissa versioissa). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
 
-Meshtastic käyttää sijaintiasi myös seuraaviin tarkoituksiin:
+MT_SW käyttää sijaintiasi myös seuraaviin tarkoituksiin:
 
 - Sijaintisi näyttäminen mesh-kartalla
 - Etäisyyksien laskeminen muihin radioihin
@@ -75,7 +75,7 @@ Notification preferences can be fine-tuned later in Android system settings — 
 
 Kriittiset hälytykset ovat korkean prioriteetin ilmoituksia, jotka ohittavat Älä häiritse -tilan — niitä käytetään mesh-verkon hätähälytyksiin ja kiireellisiin viesteihin.
 
-Tämä vaihe ei ole käyttöoikeuspyyntö. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for Meshtastic. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Tämä vaihe ei ole käyttöoikeuspyyntö. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
 
 ### Käyttöoikeuksien tarkistaminen myöhemmin
 
@@ -96,7 +96,7 @@ Tämä koskee erityisesti ilmoituksia. Jos hylkäät ne käyttöönoton aikana, 
 
 ## Määrityksen jälkeen
 
-Kun olet myöntänyt käyttöoikeudet, sovellus avaa pääkäyttöliittymän. Your first action should be connecting to a Meshtastic node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+Kun olet myöntänyt käyttöoikeudet, sovellus avaa pääkäyttöliittymän. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
 
 > 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Kaikki käyttöaikaiset käyttöoikeudet näkyvät siellä nykyisessä tilassaan sekä linkkinä niiden hallintaan, mukaan lukien ilmoitukset, joita järjestelmä ei pyydä toista kertaa automaattisesti.
 
@@ -106,7 +106,7 @@ Sovelluksen toiminnot pyytävät käyttöoikeuksia myös tarpeen mukaan. On the 
 
 The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
 
-Uusi Meshtasticissa? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
+Uusi MT_SWissa? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
 
 ## Aiheeseen liittyvät aiheet
 

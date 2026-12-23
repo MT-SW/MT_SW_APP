@@ -3,7 +3,7 @@ title: Styl dokumentacji
 parent: Przewodnik dewelopera
 nav_order: 11
 last_updated: 2026-10-21
-description: Jak działa dokumentacja tego repozytorium oraz jedna zasada prozy, którą standardy projektowe Meshtastic pozostawiają nam.
+description: Jak działa dokumentacja tego repozytorium oraz jedna zasada prozy, którą standardy projektowe MT_SW pozostawiają nam.
 aliases:
   - style
   - style-guide

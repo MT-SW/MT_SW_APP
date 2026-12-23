@@ -12,7 +12,7 @@ aliases:
 
 # Współtworzenie
 
-Wytyczne dotyczące współtworzenia projektu Meshtastic Android/Desktop (bazy kodu KMP, która kompiluje się także dla iOS).
+Wytyczne dotyczące współtworzenia projektu MT_SW Android/Desktop (bazy kodu KMP, która kompiluje się także dla iOS).
 
 ## Nazewnictwo gałęzi
 
@@ -111,6 +111,6 @@ Proza w `docs/en/` stosuje się do Sekcji 11 [Meshtastic Client Design Standards
 
 ## Uzyskiwanie pomocy
 
-- [Meshtastic Discord](https://discord.gg/meshtastic) — kanał `#app-development`
+- [MT_SW Discord](https://discord.gg/meshtastic) — kanał `#app-development`
 - GitHub Issues — zgłoszenia błędów i propozycje funkcji
 - [GitHub Discussions](https://github.com/orgs/meshtastic/discussions/categories/android) — pytania i pomysły

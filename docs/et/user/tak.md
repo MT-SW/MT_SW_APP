@@ -12,11 +12,11 @@ aliases:
 
 # TAK integratsioon
 
-Meshtastic integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between Meshtastic nodes and TAK applications like ATAK and WinTAK.
+MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
 
 ## Ülevaade
 
-TAK moodul võimaldab Meshtastic sõlmedel:
+TAK moodul võimaldab MT_SW sõlmedel:
 
 - Jaga asukohaandmeid TAK ühilduvas CoT (Cursor on Target) vormingus
 - Kuvatakse meeskonnaliikmetena TAK kaardil
@@ -33,7 +33,7 @@ TAK moodul võimaldab Meshtastic sõlmedel:
   stores it, so the app hides the TAK module entry below that version even when the role is set
   correctly. See [Firmware Updates](firmware)
 
-> ⚠️ **Warning:** The old **Meshtastic ATAK Plugin** is no longer part of this path and cannot
+> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
 > work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
 > service runs in-process only. Do not install it. Interop runs over the app's own local
 > TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
@@ -65,11 +65,11 @@ Open **Settings → Advanced → TAK Server**. These are app settings stored on 
 - **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
 - **Mesh to CoT Converter** — off by default. With the server
   running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  Meshtastic nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
+  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
   node visibility** — without it, only TAK-role nodes show up. When the connected node runs
   firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
   bridge to ATAK.
-- **TAK kärgvõrgu kanal** — valib, millisel Meshtastic kanalil väljaminev TAK liiklus saadetakse (vaikimisi: peamine kanal, indeks 0). Sissetulevat TAK liiklust võetakse vastu igalt kanalilt. Vastab iOS-i ja pärand-ATAK-i pistikprogrammi samaväärsele sättele.
+- **TAK kärgvõrgu kanal** — valib, millisel MT_SW kanalil väljaminev TAK liiklus saadetakse (vaikimisi: peamine kanal, indeks 0). Sissetulevat TAK liiklust võetakse vastu igalt kanalilt. Vastab iOS-i ja pärand-ATAK-i pistikprogrammi samaväärsele sättele.
 - **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
 - **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
 
@@ -86,11 +86,11 @@ TAKiga seotud rollidega seadistatud sõlmed käituvad tavalistest klientidest er
 
 ### CoT (Cursor on Target) vorming
 
-TAK- õnumid kasutavad kursori sihtmärgil XML-vormingut – see on sõjaline standard olukorrateadlikkuse andmete jagamiseks. Meshtastic teisendab oma sisemised protobuf-sõnumid TAK-süsteemidega ühendamisel CoT-vormingusse, seega pole käsitsi vormingu teisendamist vaja.
+TAK- õnumid kasutavad kursori sihtmärgil XML-vormingut – see on sõjaline standard olukorrateadlikkuse andmete jagamiseks. MT_SW teisendab oma sisemised protobuf-sõnumid TAK-süsteemidega ühendamisel CoT-vormingusse, seega pole käsitsi vormingu teisendamist vaja.
 
 ## Sõnumivorming (V1 / V2)
 
-Meshtastic supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
 
 | Vorming                                | Compatibility                                           | Omadused                                                                                                                                                                                                                      |
 | -------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -103,9 +103,9 @@ Sõlm edastab pärand sõlmedelt pärit V1 pakette isegi V2 kasutamise ajal, see
 
 Kui on seadistatud:
 
-- Meshtastic sõlmed ilmuvad ATAK kaardil markeritena koos kutsungi nimega
+- MT_SW sõlmed ilmuvad ATAK kaardil markeritena koos kutsungi nimega
 - Vestlussõnumid võivad ühendada kärgvõrgu ja TAK võrke
-- Asukohavärskendused liiguvad Meshtasticu ja TAKi vahel kahesuunaliselt
+- Asukohavärskendused liiguvad MT_SW ja TAKi vahel kahesuunaliselt
 - TAK jälgimisseadme sõlmed levitavad PLId automaatselt – nende asukohad kuvatakse ATAK kaartidel ilma ATAK poolse konfita
 - On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
 
@@ -124,7 +124,7 @@ Kui on seadistatud:
 ## Security Considerations
 
 > 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other Meshtastic messages — in sensitive environments, use a
+> the same channel encryption as other MT_SW messages — in sensitive environments, use a
 > channel with a non-default key.
 
 ## Seotud teemad

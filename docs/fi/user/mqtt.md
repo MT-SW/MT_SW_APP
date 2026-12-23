@@ -12,7 +12,7 @@ aliases:
 
 # MQTT
 
-MQTT yhdistää Meshtastic-mesh-verkkosi internetiin ja mahdollistaa pitkän kantaman viestinnän radioalueen ulkopuolella.
+MQTT yhdistää MT_SW-mesh-verkkosi internetiin ja mahdollistaa pitkän kantaman viestinnän radioalueen ulkopuolella.
 
 ## Yleiskatsaus
 
@@ -20,7 +20,7 @@ MQTT-moduuli yhdistää radion MQTT-välityspalvelimeen, mahdollistaen:
 
 - Viestien välittymisen eri fyysisten mesh-verkkojen välillä internetin kautta
 - Integraation kotiautomaatio- ja valvontajärjestelmiin
-- Radioiden sijaintien julkaisemisen julkiseen Meshtastic-karttaan
+- Radioiden sijaintien julkaisemisen julkiseen MT_SW-karttaan
 - Mukautetut dataputket tiedonkeruuta ja hälytyksiä varten
 
 ## Kuinka se toimii
@@ -107,7 +107,7 @@ If your node has no internet access of its own, it can use the app as its MQTT g
 
 The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
 
-### Oletus Meshtastic-välityspalvelin
+### Oletus MT_SW-välityspalvelin
 
 Yhteisö ylläpitää julkista välityspalvelinta osoitteessa `mqtt.meshtastic.org`. Tämä on tarkoitettu yleiseen käyttöön ja testaukseen.
 
@@ -146,7 +146,7 @@ Uplink and downlink are per-channel settings, not MQTT module settings. Open **S
 
 ## Viestiformaatit
 
-Gateways publish packets as binary Meshtastic protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
 
 Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
 

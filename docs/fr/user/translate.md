@@ -19,7 +19,7 @@ The app and its in-app docs are translated on Crowdin — this page shows how to
 | Ressource                       | Emplacement de la source                                    | Notes                                                                                  |
 | ------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Chaînes UI                      | `core/resources/composeResources/values/strings.xml`        | Boutons, étiquettes, messages et tout texte visible par l'utilisateur                  |
-| Setting names                   | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the Meshtastic protobufs |
+| Setting names                   | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
 | Pages du Guide de l'utilisateur | `docs/en/user/*.md`                                         | Documentation dans l'application affichée dans Aide et Documentation                   |
 | Métadonnées Fastlane            | `fastlane/metadata/android/fr-FR/`                          | Google Play listing title, description, and changelogs                                 |
 
@@ -27,7 +27,7 @@ The app and its in-app docs are translated on Crowdin — this page shows how to
 
 ## Comment contribuer
 
-1. **Visitez le projet Crowdin.** Ouvrez le [projet Meshtastic Android Crowdin](https://crowdin.com/project/meshtastic-android) et connectez-vous ou créez un compte gratuit.
+1. **Visitez le projet Crowdin.** Ouvrez le [projet MT_SW Android Crowdin](https://crowdin.com/project/meshtastic-android) et connectez-vous ou créez un compte gratuit.
 2. **Choisissez votre langue.** Sélectionnez une langue existante ou demandez-en une nouvelle en ouvrant un [problème GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new).
 3. **Traductions** Crowdin montre la source anglaise à gauche et votre traduction à droite. Traduisez chaque portion et sauvegardez.
 4. **Vérifier le contexte.** De nombreuses portions incluent des captures d'écran ou des commentaires de contexte — cochez celles-ci pour comprendre où le texte apparaît dans l'application. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
@@ -87,9 +87,9 @@ A page that came from Crowdin is labeled **Community translated** under its titl
 
 ## Des questions ?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [Meshtastic GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
 
-Thank you for helping expand the reach of Meshtastic.
+Thank you for helping expand the reach of MT_SW.
 
 ## Related Topics
 

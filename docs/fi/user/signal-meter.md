@@ -1,5 +1,5 @@
 ---
-title: Kuinka Meshtastic-signaalimittari toimii
+title: Kuinka MT_SW-signaalimittari toimii
 parent: Käyttöopas
 nav_order: 15
 last_updated: 2026-12-02
@@ -11,9 +11,9 @@ aliases:
   - rssi
 ---
 
-# Kuinka Meshtastic-signaalimittari toimii
+# Kuinka MT_SW-signaalimittari toimii
 
-Meshtasticin signaalimittari — radion vieressä näkyvät palkit tai tilaväri — lasketaan eri tavalla kuin matkapuhelimen tai WiFi-reitittimen signaalipalkit. Tällä sivulla kerrotaan, mitä se mittaa ja miksi sama lukema voi tarkoittaa eri asiaa toisessa esiasetuksessa.
+MT_SW signaalimittari — radion vieressä näkyvät palkit tai tilaväri — lasketaan eri tavalla kuin matkapuhelimen tai WiFi-reitittimen signaalipalkit. Tällä sivulla kerrotaan, mitä se mittaa ja miksi sama lukema voi tarkoittaa eri asiaa toisessa esiasetuksessa.
 
 ## RSSI ja SNR
 
@@ -26,7 +26,7 @@ Joka kerta kun LoRa-radio vastaanottaa viestin, se raportoi kaksi mittausta:
 
 ## Vastaanotto kohinatason alapuolelta
 
-Tavalliset radiot, kuten FM tai WiFi, menettävät signaalin kohinaan, kun taustakohina on sitä voimakkaampi (negatiivinen SNR). LoRan hajaspektrimodulaatio mahdollistaa signaalin vastaanottamisen kohinasta myös silloin, kun kohina on signaalia voimakkaampi, joten negatiiviset SNR-arvot ovat Meshtasticissa tavallisia ja odotettuja — esimerkiksi −10 dB tarkoittaa, että signaali on 10 desibeliä taustakohinaa heikompi.
+Tavalliset radiot, kuten FM tai WiFi, menettävät signaalin kohinaan, kun taustakohina on sitä voimakkaampi (negatiivinen SNR). LoRan hajaspektrimodulaatio mahdollistaa signaalin vastaanottamisen kohinasta myös silloin, kun kohina on signaalia voimakkaampi, joten negatiiviset SNR-arvot ovat MT_SWissa tavallisia ja odotettuja — esimerkiksi −10 dB tarkoittaa, että signaali on 10 desibeliä taustakohinaa heikompi.
 
 Jokaisella modeemiesiasetuksella on SNR-raja: pienin SNR-arvo, jolla kyseinen esiasetus pystyy vielä purkamaan viestin. Hitaammat esiasetukset sietävät heikomman ja kohinaisemman signaalin (negatiivisempi raja, pidempi kantama); nopeammat esiasetukset tarvitsevat voimakkaamman signaalin (vähemmän negatiivinen raja, lyhyempi kantama). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
 

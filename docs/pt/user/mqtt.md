@@ -12,7 +12,7 @@ aliases:
 
 # MQTT
 
-MQTT bridges your Meshtastic mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
 
 ## Overview
 
@@ -20,7 +20,7 @@ The MQTT module connects your node to an MQTT broker, allowing:
 
 - Messages to reach nodes on different physical meshes via the internet
 - Integration with home automation and monitoring systems
-- Publishing node positions to the public Meshtastic map
+- Publishing node positions to the public MT_SW map
 - Custom data pipelines for logging and alerting
 
 ## How It Works
@@ -107,7 +107,7 @@ If your node has no internet access of its own, it can use the app as its MQTT g
 
 The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
 
-### Default Meshtastic Broker
+### Default MT_SW Broker
 
 The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
 
@@ -146,7 +146,7 @@ Uplink and downlink are per-channel settings, not MQTT module settings. Open **S
 
 ## Message Formats
 
-Gateways publish packets as binary Meshtastic protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
 
 Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
 

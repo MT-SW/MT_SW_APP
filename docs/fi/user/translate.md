@@ -19,7 +19,7 @@ Sovellus ja sen sisäinen dokumentaatio käännetään Crowdinissa – tällä s
 | Resurssi            | Lähteen sijainti                                            | Viestit                                                                                |
 | ------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | UI-tekstit          | `core/resources/composeResources/values/strings.xml`        | Painikkeet, otsikot, viestit ja kaikki käyttäjälle näkyvä teksti                       |
-| Setting names       | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the Meshtastic protobufs |
+| Setting names       | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
 | Käyttöoppaan sivut  | `docs/en/user/*.md`                                         | Sovelluksen sisäinen dokumentaatio Ohjeet ja dokumentaatio -osiossa                    |
 | Fastlane-metatiedot | fastlane/metadata/android/en-US/                            | Google Play listing title, description, and changelogs                                 |
 
@@ -27,7 +27,7 @@ Sovellus ja sen sisäinen dokumentaatio käännetään Crowdinissa – tällä s
 
 ## Kuinka voi osallistua
 
-1. Avaa Meshtastic Android Crowdin -projekti (https://crowdin.com/project/meshtastic-android) ja kirjaudu sisään tai luo ilmainen tili.
+1. Avaa MT_SW Android Crowdin -projekti (https://crowdin.com/project/meshtastic-android) ja kirjaudu sisään tai luo ilmainen tili.
 2. **Valitse kielesi.** Valitse olemassa oleva kieli tai pyydä uutta avaamalla [GitHub-issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
 3. **Käännä merkkijonot.** Crowdin näyttää englanninkielisen lähteen vasemmalla ja käännöksesi oikealla. Käännä jokainen merkkijono ja tallenna.
 4. **Tarkista konteksti.** Monet merkkijonot sisältävät kuvakaappauksia tai kontekstikommentteja — tarkista nämä ymmärtääksesi, missä teksti näkyy sovelluksessa. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
@@ -87,9 +87,9 @@ A page that came from Crowdin is labeled **Community translated** under its titl
 
 ## Kysyttävää?
 
-Jos sinulla on kysyttävää tietyn merkkijonon asiayhteydestä tai tarvitset apua alkuun pääsemisessä, avaa keskustelu [Meshtastic GitHub Discussions](https://github.com/orgs/meshtastic/discussions) -sivulla.
+Jos sinulla on kysyttävää tietyn merkkijonon asiayhteydestä tai tarvitset apua alkuun pääsemisessä, avaa keskustelu [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) -sivulla.
 
-Kiitos, että autat laajentamaan Meshtasticin tavoittavuutta.
+Kiitos, että autat laajentamaan MT_SW tavoittavuutta.
 
 ## Aiheeseen liittyvät aiheet
 

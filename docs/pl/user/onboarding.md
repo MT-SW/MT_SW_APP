@@ -38,7 +38,7 @@ Podczas konfiguracji aplikacja prosi o kilka uprawnień. Każde ma konkretne zad
 
 ### Uprawnienie Bluetooth
 
-Bluetooth to główna metoda połączenia między telefonem a węzłem Meshtastic. Ekran **Bluetooth** pokazuje, co daje to uprawnienie:
+Bluetooth to główna metoda połączenia między telefonem a węzłem MT_SW. Ekran **Bluetooth** pokazuje, co daje to uprawnienie:
 - **Wykrywanie** — znajdowanie i rozpoznawanie pobliskich urządzeń.
 - **Konfiguracja** — bezprzewodowe zarządzanie ustawieniami urządzenia i kanałami.
 
@@ -97,13 +97,13 @@ Aplikacja działa na telewizorze i wystarcza sam pilot. Konfiguracja kończy si�
 
 ## Po konfiguracji
 
-Po przyznaniu uprawnień aplikacja otwiera główny interfejs. Pierwszą rzeczą powinno być połączenie z węzłem Meshtastic — zobacz [Połączenia](connections), aby poznać szczegóły. Węzeł, który nie ma jeszcze regionu LoRa, otwiera prowadzoną konfigurację przy pierwszym połączeniu — zobacz [Po pierwszym połączeniu](connections#po-pierwszym-połączeniu).
+Po przyznaniu uprawnień aplikacja otwiera główny interfejs. Pierwszą rzeczą powinno być połączenie z węzłem MT_SW — zobacz [Połączenia](connections), aby poznać szczegóły. Węzeł, który nie ma jeszcze regionu LoRa, otwiera prowadzoną konfigurację przy pierwszym połączeniu — zobacz [Po pierwszym połączeniu](connections#po-pierwszym-połączeniu).
 
 > 💡 **Wskazówka:** Jeśli podczas konfiguracji pominąłeś jakieś uprawnienia, otwórz sekcję **Uprawnienia** w **Ustawieniach** aplikacji. Każde uprawnienie jest tam wymienione ze stanem i drogą powrotną do niego — także powiadomienia, o które system nie zapyta drugi raz samodzielnie.
 
 Funkcje proszą też o uprawnienia w kontekście. Na karcie **Połączenie** karta nad listą urządzeń wyjaśnia, do czego służy uprawnienie Bluetooth, i oferuje **Przyznaj uprawnienie**; gdy Android przestanie pytać, ten przycisk zmienia się na **Otwórz ustawienia**.
 
-Nowy w Meshtastic? [Poradnik na początek](https://meshtastic.org/docs/getting-started) na meshtastic.org opisuje wybór sprzętu, wstępną konfigurację węzła i pierwszą sieć mesh.
+Nowy w MT_SW? [Poradnik na początek](https://meshtastic.org/docs/getting-started) na meshtastic.org opisuje wybór sprzętu, wstępną konfigurację węzła i pierwszą sieć mesh.
 
 ## Powiązane tematy
 

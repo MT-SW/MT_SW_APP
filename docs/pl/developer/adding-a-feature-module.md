@@ -12,7 +12,7 @@ aliases:
 
 # Dodawanie modułu funkcji
 
-Przewodnik krok po kroku tworzenia nowego modułu funkcji KMP w projekcie Meshtastic.
+Przewodnik krok po kroku tworzenia nowego modułu funkcji KMP w projekcie MT_SW.
 
 ## Utwórz katalog modułu
 

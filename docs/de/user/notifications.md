@@ -3,7 +3,7 @@ title: Benachrichtigungen
 parent: Benutzerhandbuch
 nav_order: 18
 last_updated: 2026-12-22
-description: What each Meshtastic notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
 aliases:
   - notifications
   - notification-channels
@@ -13,11 +13,11 @@ aliases:
 
 # Benachrichtigungen
 
-Meshtastic posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
 
 ## Notification categories
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for Meshtastic, where the categories sit in three groups.
+To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
 
 | Group       | Kategorie                                             | Posted for                                                                      | Tapping it opens                                          |
 | ----------- | ----------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -40,7 +40,7 @@ Alert notifications play an alarm sound. To let them through Do Not Disturb as w
 
 New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
 
-The service notification stays in the shade while Meshtastic is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
 
 On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
 
@@ -68,7 +68,7 @@ On Android 11 and newer, a message notification can also open as a floating bubb
 
 ## On a watch
 
-A Wear OS watch paired with your phone shows every Meshtastic notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether Meshtastic appears on it at all.
+A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
 
 ## Verwandte Themen
 

@@ -12,11 +12,11 @@ aliases:
 
 # TAK-integraatio
 
-Meshtastic integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between Meshtastic nodes and TAK applications like ATAK and WinTAK.
+MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
 
 ## Yleiskatsaus
 
-TAK-moduuli mahdollistaa Meshtastic-radioille:
+TAK-moduuli mahdollistaa MT_SW-radioille:
 
 - Sijaintidatan jakamisen TAK-yhteensopivassa CoT (Cursor on Target) -muodossa
 - Näkyä tiimin jäseninä TAK-karttanäkymissä
@@ -33,7 +33,7 @@ TAK-moduuli mahdollistaa Meshtastic-radioille:
   stores it, so the app hides the TAK module entry below that version even when the role is set
   correctly. See [Firmware Updates](firmware)
 
-> ⚠️ **Varoitus:** Vanha **Meshtastic ATAK Plugin** ei enää kuulu tähän kokonaisuuteen eikä toimi. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
+> ⚠️ **Varoitus:** Vanha **MT_SW ATAK Plugin** ei enää kuulu tähän kokonaisuuteen eikä toimi. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
 > service runs in-process only. Älä asenna sitä. Interop runs over the app's own local
 > TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
 
@@ -62,10 +62,10 @@ Open **Settings → Advanced → TAK Server**. These are app settings stored on 
 
 - **Enable Local TAK Server** — starts the loopback-only mTLS server on port **8089** for ATAK connections from the same device. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** and **Regenerate Certificates** appear only while it is on.
 - **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
-- **Mesh to CoT Converter** — off by default. Kun palvelin on käynnissä, se luo CoT-yhteystiedon jokaisesta radiosolmujen tietokannan radiosta, jolloin tavalliset Meshtastic-radiot näkyvät ATAK-kartalla yhteystietoina. **Tämä korvaa vanhan lisäosan näkyvyyden** — ilman tätä näkyvät vain TAK-roolin radiot. When the connected node runs
+- **Mesh to CoT Converter** — off by default. Kun palvelin on käynnissä, se luo CoT-yhteystiedon jokaisesta radiosolmujen tietokannan radiosta, jolloin tavalliset MT_SW-radiot näkyvät ATAK-kartalla yhteystietoina. **Tämä korvaa vanhan lisäosan näkyvyyden** — ilman tätä näkyvät vain TAK-roolin radiot. When the connected node runs
   firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
   bridge to ATAK.
-- **TAK-mesh-kanava** – valitsee, mitä Meshtastic-kanavaa käytetään lähtevään TAK-liikenteeseen (oletuksena ensisijainen kanava, indeksi 0) Saapuva TAK-liikenne hyväksytään miltä tahansa kanavalta. Vastaa iOS:n ja vanhan ATAK-liitännäisen vastaavaa asetusta.
+- **TAK-mesh-kanava** – valitsee, mitä MT_SW-kanavaa käytetään lähtevään TAK-liikenteeseen (oletuksena ensisijainen kanava, indeksi 0) Saapuva TAK-liikenne hyväksytään miltä tahansa kanavalta. Vastaa iOS:n ja vanhan ATAK-liitännäisen vastaavaa asetusta.
 - **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
 - **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
 
@@ -82,11 +82,11 @@ TAK-rooleilla määritetyt radiot käyttäytyvät eri tavalla kuin tavalliset cl
 
 ### CoT (Cursor on Target) -muoto
 
-TAK-viestit käyttävät Cursor on Target XML -muotoa — sotilaskäytössä olevaa standardia tilannetiedon jakamiseen. Meshtastic muuntaa sisäiset protobuf-viestinsä CoT-muotoon silloin, kun se välittää dataa TAK-järjestelmiin, joten manuaalista muunnosta ei tarvita.
+TAK-viestit käyttävät Cursor on Target XML -muotoa — sotilaskäytössä olevaa standardia tilannetiedon jakamiseen. MT_SW muuntaa sisäiset protobuf-viestinsä CoT-muotoon silloin, kun se välittää dataa TAK-järjestelmiin, joten manuaalista muunnosta ei tarvita.
 
 ## Wire Format (V1 / V2)
 
-Meshtastic supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
 
 | Muoto                                | Yhteensopivuus                                                     | Ominaisuudet                                                                                                                                                                                                                                                              |
 | ------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -99,9 +99,9 @@ Radio välittää edelleen vanhojen radioiden V1-paketteja myös käyttäessää
 
 Kun asetukset on määritetty:
 
-- Meshtastic-radiot näkyvät ATAK-kartalla merkkeinä kutsutunnuksineen
+- MT_SW-radiot näkyvät ATAK-kartalla merkkeinä kutsutunnuksineen
 - Viestit voivat välittyä mesh-verkon ja TAK-verkon välillä
-- Sijaintipäivitykset kulkevat kaksisuuntaisesti Meshtasticin ja TAK-järjestelmän välillä
+- Sijaintipäivitykset kulkevat kaksisuuntaisesti MT_SW ja TAK-järjestelmän välillä
 - TAK Tracker -radiot lähettävät PLI-sijaintia automaattisesti — niiden sijainti näkyy ATAK-kartoilla ilman erillistä ATAK-asetusta
 - On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
 
@@ -119,7 +119,7 @@ Kun asetukset on määritetty:
 
 ## Tietoturvahuomiot
 
-> 🔒 **Tietosuoja:** TAK-tiedot sisältävät sijaintisi ja kutsutunnuksesi. TAK-moduuli käyttää samaa kanavasalausta kuin muutkin Meshtastic-viestit — arkaluonteisissa ympäristöissä käytä kanavaa, jonka avain ei ole oletusarvoinen.
+> 🔒 **Tietosuoja:** TAK-tiedot sisältävät sijaintisi ja kutsutunnuksesi. TAK-moduuli käyttää samaa kanavasalausta kuin muutkin MT_SW-viestit — arkaluonteisissa ympäristöissä käytä kanavaa, jonka avain ei ole oletusarvoinen.
 
 ## Aiheeseen liittyvät aiheet
 

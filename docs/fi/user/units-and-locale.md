@@ -14,23 +14,23 @@ aliases:
 
 # Yksiköt, mittaus ja kieli- ja alueasetukset
 
-Meshtastic-sovellus näyttää lämpötilat, etäisyydet, nopeudet ja ajat automaattisesti niissä yksiköissä, jotka laitteesi on määritetty käyttämään. Jos laitteesi asetukset eivät tarjoa haluamiasi yksiköitä, sovelluksen **Yksiköt**-asetus ohittaa ne.
+MT_SW-sovellus näyttää lämpötilat, etäisyydet, nopeudet ja ajat automaattisesti niissä yksiköissä, jotka laitteesi on määritetty käyttämään. Jos laitteesi asetukset eivät tarjoa haluamiasi yksiköitä, sovelluksen **Yksiköt**-asetus ohittaa ne.
 
 ## Kuinka se toimii
 
-Meshtastic nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). Kun sovellus vastaanottaa nämä tiedot, se muuntaa ja näyttää arvot laitteesi alueasetusten mukaisessa yksikköjärjestelmässä.
+MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). Kun sovellus vastaanottaa nämä tiedot, se muuntaa ja näyttää arvot laitteesi alueasetusten mukaisessa yksikköjärjestelmässä.
 
 Androidissa mittausasetukset määräytyvät järjestelmän **Kieli ja alue** -asetusten mukaan. Työpöytäversiossa (JVM) sovellus käyttää JVM:n oletus-`Locale`-asetusta.
 
 Yksiköt seuraavat laitteesi **aluetta**, ei näytön kieltä. Pelkkä kieli, kuten **English**, sovelluksen omasta Kieli-asetuksesta tai Androidin sovelluskohtaisesta kieliasetuksesta säilyttää laitteesi alueasetuksen. Kieli, jossa on oma alue, kuten **English (Canada)**, ohittaa sen ja ottaa käyttöön kyseisen alueen yksiköt. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
 
-> 💡 **Vinkki:** Oletusarvoisesti mitään ei tarvitse määrittää – muuta järjestelmän mittausjärjestelmäasetusta, niin kaikki Meshtasticin näkymät päivittyvät automaattisesti. Jos laitteesi ei tarjoa toimivaa alue- tai mittausjärjestelmäasetusta (joissakin valmistajien Android-versioissa näin on), määritä se sovelluksessa kohdassa **Asetukset → Yksiköt**.
+> 💡 **Vinkki:** Oletusarvoisesti mitään ei tarvitse määrittää – muuta järjestelmän mittausjärjestelmäasetusta, niin kaikki MT_SW näkymät päivittyvät automaattisesti. Jos laitteesi ei tarjoa toimivaa alue- tai mittausjärjestelmäasetusta (joissakin valmistajien Android-versioissa näin on), määritä se sovelluksessa kohdassa **Asetukset → Yksiköt**.
 
 ## The node's own screen is separate
 
 **Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. Katso laitteen asetuksia koskevat ohjeet Meshtasticin [Näytön asetukset] (https://meshtastic.org/docs/configuration/radio/display) -oppaasta.
+If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. Katso laitteen asetuksia koskevat ohjeet MT_SW [Näytön asetukset] (https://meshtastic.org/docs/configuration/radio/display) -oppaasta.
 
 ## Lämpötila
 
@@ -135,7 +135,7 @@ Oletusarvoisesti sovellus käyttää laitteesi asetuksia, ja mittausjärjestelm�
 
 1. Avaa **Asetukset → Järjestelmä → Kieli ja alue**
 2. Vaihda **alueasetusta**
-3. Palaa Meshtasticiin — arvot päivittyvät välittömästi
+3. Palaa MT_SW — arvot päivittyvät välittömästi
 
 On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
 
@@ -149,7 +149,7 @@ Not every device can express every preference — some manufacturer builds ship 
 offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
 meters. Tällöin voit käyttää sovelluksen omaa asetusta:
 
-1. In Meshtastic, open **Settings → Units**
+1. In MT_SW, open **Settings → Units**
 2. Valitse **Järjestelmän oletus**, **Metrinen** tai **Imperiaalinen**
 3. Kaikki näkymät päivittyvät heti – uudelleenkäynnistystä ei tarvita
 

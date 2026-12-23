@@ -13,7 +13,7 @@ aliases:
 
 # Fehlersuchprotokolle
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. Meshtastic can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
 
 Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
 

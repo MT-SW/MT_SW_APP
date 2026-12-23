@@ -3,7 +3,7 @@ title: Kompilacje testowe i Obtainium
 parent: Przewodnik dewelopera
 nav_order: 10
 last_updated: 2026-10-21
-description: Instalacja i automatyczna aktualizacja kompilacji testowych Meshtastic z wydań GitHub za pomocą Obtainium — konfiguracje kanałów, wybór APK i format konfiguracji do udostępniania.
+description: Instalacja i automatyczna aktualizacja kompilacji testowych MT_SW z wydań GitHub za pomocą Obtainium — konfiguracje kanałów, wybór APK i format konfiguracji do udostępniania.
 aliases:
   - test-builds
   - obtainium
@@ -13,15 +13,15 @@ aliases:
 
 # Kompilacje testowe i Obtainium
 
-[Obtainium](https://github.com/ImranR98/Obtainium) instaluje i automatycznie aktualizuje aplikacje na Androida wprost z ich wydań na GitHubie — bez konta Play Store, bez zaproszenia do ścieżki testowej. Ta strona konfiguruje go dla Meshtastic i pokazuje, jak śledzić kanały **open beta**, **closed beta** lub **snapshot**.
+[Obtainium](https://github.com/ImranR98/Obtainium) instaluje i automatycznie aktualizuje aplikacje na Androida wprost z ich wydań na GitHubie — bez konta Play Store, bez zaproszenia do ścieżki testowej. Ta strona konfiguruje go dla MT_SW i pokazuje, jak śledzić kanały **open beta**, **closed beta** lub **snapshot**.
 
-Kompilacje z GitHuba są podpisane kluczem wydaniowym projektu (`CN=Kevin Hester, O=Geeksville Industries`), **a nie** kluczem Google Play — jeśli masz już zainstalowane Meshtastic ze Sklepu Play, Android odmówi aktualizacji na wierzchu. Przełączanie między wariantami `fdroid` i `google` jest w porządku: oba warianty w danym wydaniu mają *ten sam* klucz wydaniowy, więc Obtainium może przenieść cię z jednego na drugi w miejscu (sprawdzone przez zainstalowanie APK `google` na zainstalowanej kompilacji `fdroid`). Tylko *pochodzenie* kompilacji (Play czy GitHub) decyduje o tym, czy podpisy się kłócą.
+Kompilacje z GitHuba są podpisane kluczem wydaniowym projektu (`CN=Kevin Hester, O=Geeksville Industries`), **a nie** kluczem Google Play — jeśli masz już zainstalowane MT_SW ze Sklepu Play, Android odmówi aktualizacji na wierzchu. Przełączanie między wariantami `fdroid` i `google` jest w porządku: oba warianty w danym wydaniu mają *ten sam* klucz wydaniowy, więc Obtainium może przenieść cię z jednego na drugi w miejscu (sprawdzone przez zainstalowanie APK `google` na zainstalowanej kompilacji `fdroid`). Tylko *pochodzenie* kompilacji (Play czy GitHub) decyduje o tym, czy podpisy się kłócą.
 
-> ⚠️ **Ostrzeżenie:** Odinstalowanie wersji Meshtastic ze Sklepu Play czyści dane aplikacji — historia wiadomości i ustawienia na tym telefonie przepadają. Odinstaluj ją przed instalacją przez Obtainium, a potem pozostań przy Obtainium w aktualizacjach.
+> ⚠️ **Ostrzeżenie:** Odinstalowanie wersji MT_SW ze Sklepu Play czyści dane aplikacji — historia wiadomości i ustawienia na tym telefonie przepadają. Odinstaluj ją przed instalacją przez Obtainium, a potem pozostań przy Obtainium w aktualizacjach.
 
 ## Do jakich kanałów sięga Obtainium?
 
-Meshtastic dla Androida promuje kompilacje po drabince: `internal → closed → open → production`. Każdy stopień odpowiada ścieżce Google Play. Wydanie na GitHubie dla kompilacji internal jest wersją roboczą (draft), której Obtainium nie widzi; jest publikowane, gdy kompilacja jest promowana do closed lub wyżej.
+MT_SW dla Androida promuje kompilacje po drabince: `internal → closed → open → production`. Każdy stopień odpowiada ścieżce Google Play. Wydanie na GitHubie dla kompilacji internal jest wersją roboczą (draft), której Obtainium nie widzi; jest publikowane, gdy kompilacja jest promowana do closed lub wyżej.
 
 | Kanał | Ścieżka Play | Na GitHubie | Czy Obtainium może to zainstalować? |
 |---|---|---|---|

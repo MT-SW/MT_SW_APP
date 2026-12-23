@@ -13,11 +13,11 @@ aliases:
 
 # Telemetria & sensorid
 
-Meshtastic sõlmed saavad koguda ja jagada andurite andmeid kärgvõrgu kaudu. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+MT_SW sõlmed saavad koguda ja jagada andurite andmeid kärgvõrgu kaudu. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
 
 ## Device Telemetry
 
-Kõik Meshtastic sõlmed edastavad seadme põhitelemeetriat:
+Kõik MT_SW sõlmed edastavad seadme põhitelemeetriat:
 
 | Meetriline     | Kirjeldus                                       | Tüüpiline ulatus                   |
 | -------------- | ----------------------------------------------- | ---------------------------------- |

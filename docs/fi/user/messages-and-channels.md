@@ -13,7 +13,7 @@ aliases:
 
 # Viestit ja kanavat
 
-Meshtastic tukee kahta viestintätilaa: **kanavaviestit** ja **suoraviestit**.
+MT_SW tukee kahta viestintätilaa: **kanavaviestit** ja **suoraviestit**.
 
 ## Kanavat
 
@@ -21,7 +21,7 @@ Kanavat ovat jaettuja viestintäryhmiä. Kaikki radiot, jotka on määritetty sa
 
 ### Oletuskanava
 
-Every Meshtastic node comes with a default **LongFast** channel. Se on salattu tunnetulla oletusavaimella, joten kuka tahansa, joka käyttää Meshtasticia samalla esiasetuksella, voi lukea sen.
+Every MT_SW node comes with a default **LongFast** channel. Se on salattu tunnetulla oletusavaimella, joten kuka tahansa, joka käyttää MT_SW samalla esiasetuksella, voi lukea sen.
 
 ### Kanavan turvallisuus
 
@@ -66,7 +66,7 @@ To take in someone else's channels, use the import button on the same screen: **
 
 The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
 
-A channel link shared into Meshtastic from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
 
 ### Archived Channels
 

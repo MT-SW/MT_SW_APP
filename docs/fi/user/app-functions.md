@@ -13,9 +13,9 @@ aliases:
 
 # Sovellustoiminnot
 
-Sovellustoiminnot tuovat Meshtastic-ominaisuudet Android-järjestelmälle ja laitteessa toimiville tekoälyavustajille (kuten Gemini) Android App Functions -rajapinnan kautta. Kun ne ovat käytössä, avustaja voi löytää ja käynnistää mesh-toimintoja puolestasi — esimerkiksi lähettää viestin tai tarkistaa mesh-tilan — ilman että avaat sovellusta. Sovellustoiminnot ovat käytettävissä vain **Google-version Android-julkaisuissa**.
+Sovellustoiminnot tuovat MT_SW-ominaisuudet Android-järjestelmälle ja laitteessa toimiville tekoälyavustajille (kuten Gemini) Android App Functions -rajapinnan kautta. Kun ne ovat käytössä, avustaja voi löytää ja käynnistää mesh-toimintoja puolestasi — esimerkiksi lähettää viestin tai tarkistaa mesh-tilan — ilman että avaat sovellusta. Sovellustoiminnot ovat käytettävissä vain **Google-version Android-julkaisuissa**.
 
-> ℹ️ **Huomautus:** Tämä on eri asia kuin sovelluksen sisäinen **Chirpy**-avustaja. Sovellustoiminnot mahdollistavat sen, että _järjestelmän_ tekoälyavustaja voi toimia mesh-verkon kautta; Chirpy on Meshtastic-sovelluksen sisäinen keskusteluavustaja.
+> ℹ️ **Huomautus:** Tämä on eri asia kuin sovelluksen sisäinen **Chirpy**-avustaja. Sovellustoiminnot mahdollistavat sen, että _järjestelmän_ tekoälyavustaja voi toimia mesh-verkon kautta; Chirpy on MT_SW-sovelluksen sisäinen keskusteluavustaja.
 
 ## Sovellustoimintojen käyttöönotto
 

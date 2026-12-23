@@ -335,7 +335,7 @@ Sekcja **Uprawnienia** znajduje się nad sekcją **Aplikacja**, aby użytkownik,
 
 **Ustawienia → O aplikacji** zawiera informacje o samej aplikacji, a nie o węźle, w trzech sekcjach:
 
-- **Czym jest Meshtastic?** — krótki opis projektu.
+- **Czym jest MT_SW?** — krótki opis projektu.
 - **Aplikacje** — zaczyna się od **Potrzebujesz sprzętu?**, obracanej karuzeli popularnych urządzeń z odnośnikami do miejsc zakupu. Zawiera także repozytorium GitHub, uruchomioną wersję aplikacji oraz **Potwierdzenia** (zobacz następną sekcję).
 - **Informacje o projekcie** — odnośniki do strony internetowej, tej dokumentacji oraz licencji GNU GPL v3, na której wydana jest aplikacja.
 

@@ -4,7 +4,7 @@ parent: User Guide
 nav_order: |-
   1.  **Overview**
 
-      Meshtastic is a project that allows you to use inexpensive LoRa radios as a long range, off-grid, decentralized communication platform. These radios, combined with readily available and very affordable microcontrollers like the ESP32, nRF52, and RP2040, create a network that can be used to send text messages, share locations, and more without relying on cellular or WiFi infrastructure. It's perfect for hiking, camping, or any situation where you need to stay connected beyond the reach of traditional networks.
+      MT_SW is a project that allows you to use inexpensive LoRa radios as a long range, off-grid, decentralized communication platform. These radios, combined with readily available and very affordable microcontrollers like the ESP32, nRF52, and RP2040, create a network that can be used to send text messages, share locations, and more without relying on cellular or WiFi infrastructure. It's perfect for hiking, camping, or any situation where you need to stay connected beyond the reach of traditional networks.
 
   2.  **Key Components**
 
@@ -31,14 +31,14 @@ nav_order: |-
 
   5.  **Software & Firmware**
 
-      *   **Meshtastic Firmware:** The core software that runs on the microcontrollers.
-      *   **Meshtastic Mobile App:** For configuring and interacting with the devices. Available on Android and iOS.
+      *   **MT_SW Firmware:** The core software that runs on the microcontrollers.
+      *   **MT_SW Mobile App:** For configuring and interacting with the devices. Available on Android and iOS.
       *   **CLI (Command Line Interface):** For advanced configuration and debugging.
-      *   **API (Application Programming Interface):** For integrating Meshtastic with other applications.
+      *   **API (Application Programming Interface):** For integrating MT_SW with other applications.
 
   6.  **Hardware Setup**
 
-      *   **Flashing Firmware:** You'll need to flash the Meshtastic firmware onto your microcontroller. This is typically done using a USB connection and a flashing tool.
+      *   **Flashing Firmware:** You'll need to flash the MT_SW firmware onto your microcontroller. This is typically done using a USB connection and a flashing tool.
       *   **Connecting Peripherals:** Connect the LoRa radio and any other peripherals (GPS, battery) to the microcontroller.
       *   **Antenna:** Attach an appropriate antenna to the LoRa radio.
 
@@ -64,16 +64,16 @@ nav_order: |-
       *   **Emergency Communication:** Provide a backup communication system in case of emergencies.
       *   **Disaster Relief:** Establish communication networks in areas affected by disasters.
       *   **Rural Communication:** Connect communities in remote areas.
-      *   **IoT Applications:** Use Meshtastic for various IoT applications that require long-range communication.
+      *   **IoT Applications:** Use MT_SW for various IoT applications that require long-range communication.
 
   10. **Resources**
 
-      *   **Meshtastic Website:** [https://meshtastic.org/](https://meshtastic.org/)
-      *   **Meshtastic Documentation:** [https://meshtastic.org/docs/](https://meshtastic.org/docs/)
-      *   **Meshtastic Forums:** [https://meshtastic.discourse.group/](https://meshtastic.discourse.group/)
+      *   **MT_SW Website:** [https://meshtastic.org/](https://meshtastic.org/)
+      *   **MT_SW Documentation:** [https://meshtastic.org/docs/](https://meshtastic.org/docs/)
+      *   **MT_SW Forums:** [https://meshtastic.discourse.group/](https://meshtastic.discourse.group/)
   1.  **概觀**
 
-      Meshtastic 是一個專案，讓你可以使用便宜的 LoRa 無線電作為長距離、離線、去中心化的通訊平台。這些無線電，結合了容易取得且非常實惠的微控制器，像是 ESP32、nRF52 和 RP2040，創建了一個網路，可以用來傳送簡訊、分享位置等等，而不需要依賴行動網路或 WiFi 基礎設施。它非常適合健行、露營，或任何你需要保持連線，但又超出傳統網路覆蓋範圍的情況。
+      MT_SW 是一個專案，讓你可以使用便宜的 LoRa 無線電作為長距離、離線、去中心化的通訊平台。這些無線電，結合了容易取得且非常實惠的微控制器，像是 ESP32、nRF52 和 RP2040，創建了一個網路，可以用來傳送簡訊、分享位置等等，而不需要依賴行動網路或 WiFi 基礎設施。它非常適合健行、露營，或任何你需要保持連線，但又超出傳統網路覆蓋範圍的情況。
 
   2.  **主要組件**
 
@@ -100,14 +100,14 @@ nav_order: |-
 
   5.  **軟體與 Firmware**
 
-      *   **Meshtastic Firmware:** 在微控制器上執行的核心軟體。
-      *   **Meshtastic Mobile App:** 用於配置和與裝置互動。 可在 Android 和 iOS 上使用。
+      *   **MT_SW Firmware:** 在微控制器上執行的核心軟體。
+      *   **MT_SW Mobile App:** 用於配置和與裝置互動。 可在 Android 和 iOS 上使用。
       *   **CLI (Command Line Interface):** 用於進階配置和除錯。
-      *   **API (Application Programming Interface):** 用於將 Meshtastic 與其他應用程式整合。
+      *   **API (Application Programming Interface):** 用於將 MT_SW 與其他應用程式整合。
 
   6.  **硬體設定**
 
-      *   **刷入 Firmware:** 你需要將 Meshtastic firmware 刷入你的微控制器。 這通常是使用 USB 連線和刷入工具來完成的。
+      *   **刷入 Firmware:** 你需要將 MT_SW firmware 刷入你的微控制器。 這通常是使用 USB 連線和刷入工具來完成的。
       *   **連接週邊設備:** 將 LoRa 無線電和任何其他週邊設備 (GPS、電池) 連接到微控制器。
       *   **天線:** 將適當的天線連接到 LoRa 無線電。
 
@@ -133,13 +133,13 @@ nav_order: |-
       *   **緊急通訊:** 在緊急情況下提供備份通訊系統。
       *   **災害救援:** 在受災害影響的地區建立通訊網路。
       *   **農村通訊:** 連接偏遠地區的社群。
-      *   **IoT 應用:** 將 Meshtastic 用於各種需要長距離通訊的 IoT 應用。
+      *   **IoT 應用:** 將 MT_SW 用於各種需要長距離通訊的 IoT 應用。
 
   10. **資源**
 
-      *   **Meshtastic Website:** [https://meshtastic.org/](https://meshtastic.org/)
-      *   **Meshtastic Documentation:** [https://meshtastic.org/docs/](https://meshtastic.org/docs/)
-      *   **Meshtastic Forums:** [https://meshtastic.discourse.group/](https://meshtastic.discourse.group/)
+      *   **MT_SW Website:** [https://meshtastic.org/](https://meshtastic.org/)
+      *   **MT_SW Documentation:** [https://meshtastic.org/docs/](https://meshtastic.org/docs/)
+      *   **MT_SW Forums:** [https://meshtastic.discourse.group/](https://meshtastic.discourse.group/)
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
 aliases:
@@ -150,7 +150,7 @@ aliases:
 
 # # 入門指南
 
-This page covers the first-launch flow of the Meshtastic Android app, what each permission is for, and how to revisit them later.
+This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
 
 ## First Launch
 
@@ -158,7 +158,7 @@ When you open the app for the first time, the app guides you through an introduc
 
 ### Welcome Screen
 
-The welcome screen introduces Meshtastic with three feature rows:
+The welcome screen introduces MT_SW with three feature rows:
 
 |                               |                                  |
 | ----------------------------- | -------------------------------- |
@@ -176,9 +176,9 @@ The app requests several permissions during setup. Each one serves a specific pu
 
 ### Bluetooth Permission
 
-Bluetooth is the primary connection method between your phone and a Meshtastic node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
 
-- **Discovery** — find and identify Meshtastic devices near you.
+- **Discovery** — find and identify MT_SW devices near you.
 - **Configuration** — wirelessly manage your device settings and channels.
 
 On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
@@ -187,7 +187,7 @@ On Android 12 and newer, Android asks once, for **Nearby devices**, and that one
 
 > ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
 
-Meshtastic also uses your location for:
+MT_SW also uses your location for:
 
 - Showing your position on the mesh map
 - Calculating distances to other nodes
@@ -213,7 +213,7 @@ Notification preferences can be fine-tuned later in Android system settings — 
 
 Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for Meshtastic. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
 
 ### Reviewing permissions later
 
@@ -234,7 +234,7 @@ This matters most for notifications. If you decline them during setup, this row 
 
 ## After Setup
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a Meshtastic node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
 
 > 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
 
@@ -244,7 +244,7 @@ Features also ask in context. On the **Connect** tab, a card above the device li
 
 The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
 
-New to Meshtastic? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
+New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
 
 ## 相關主題
 

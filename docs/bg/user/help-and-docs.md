@@ -3,7 +3,7 @@ title: Help & In-App Docs
 parent: Ръководство за потребители
 nav_order: 21
 last_updated: 2026-10-21
-description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about Meshtastic.
+description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
 aliases:
   - help
   - docs-browser
@@ -13,7 +13,7 @@ aliases:
 
 # Help & In-App Docs
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving Meshtastic. Open it from **Settings → Help & Documentation**.
+This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
 
 ## Browsing
 
@@ -37,7 +37,7 @@ With the app set to a language other than English, a page that has a community t
 
 ## Chirpy — the AI Assistant
 
-**Chirpy** answers plain-language questions about Meshtastic using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
 
 ![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
 

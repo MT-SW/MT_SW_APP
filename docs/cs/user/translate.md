@@ -19,7 +19,7 @@ Aplikace a její dokumentace v aplikaci se překládají na Crowdin – tato str
 | Zdroj                        | Umístění zdroje                                             | Poznámka                                                                               |
 | ---------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | UI řetězce                   | `core/resources/composeResources/values/strings.xml`        | Tlačítka, popisky, zprávy a veškerý text zobrazený uživateli                           |
-| Setting names                | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the Meshtastic protobufs |
+| Setting names                | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
 | Stránky uživatelské příručky | `docs/en/user/*.md`                                         | Dokumentace v aplikaci zobrazená v části Nápověda a dokumentace                        |
 | Fastlane metadata            | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
 
@@ -27,7 +27,7 @@ Aplikace a její dokumentace v aplikaci se překládají na Crowdin – tato str
 
 ## Jak přispět
 
-1. **Navštivte projekt na Crowdinu.** Otevřete [Meshtastic Android Crowdin project](https://crowdin.com/project/meshtastic-android) a přihlaste se nebo si zdarma vytvořte účet.
+1. **Navštivte projekt na Crowdinu.** Otevřete [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) a přihlaste se nebo si zdarma vytvořte účet.
 2. **Vyberte svůj jazyk.** Vyberte některý z dostupných jazyků nebo požádejte o přidání nového jazyka založením [GitHub problému](https://github.com/meshtastic/Meshtastic-Android/issues/new).
 3. **Přeložte řetězce.** Crowdin zobrazuje vlevo anglický zdrojový text a vpravo váš překlad. Přeložte každý řetězec a uložte ho.
 4. **Zkontrolujte kontext.** Mnoho řetězců obsahuje snímky obrazovky nebo poznámky ke kontextu – podívejte se na ně, abyste zjistili, kde se text v aplikaci zobrazuje. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
@@ -87,9 +87,9 @@ A page that came from Crowdin is labeled **Community translated** under its titl
 
 ## Máte dotazy?
 
-Pokud máte dotazy ke kontextu konkrétního řetězce nebo potřebujete pomoct se začátky, založte diskuzi na stránce [Meshtastic GitHub Discussions](https://github.com/orgs/meshtastic/discussions).
+Pokud máte dotazy ke kontextu konkrétního řetězce nebo potřebujete pomoct se začátky, založte diskuzi na stránce [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions).
 
-Děkujeme, že pomáháte rozšiřovat Meshtastic.
+Děkujeme, že pomáháte rozšiřovat MT_SW.
 
 ## Související témata
 

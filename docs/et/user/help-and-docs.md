@@ -3,7 +3,7 @@ title: Help & In-App Docs
 parent: Kasutaja juhis
 nav_order: 21
 last_updated: 2026-10-21
-description: Sirvi seda dokumentatsiooni rakenduses, otsi seda ja küsi Chirpylt – seadmesisesele TI assistendile – küsimusi Meshtasticu kohta.
+description: Sirvi seda dokumentatsiooni rakenduses, otsi seda ja küsi Chirpylt – seadmesisesele TI assistendile – küsimusi MT_SW kohta.
 aliases:
   - abi
   - docs-browser
@@ -13,7 +13,7 @@ aliases:
 
 # Help & In-App Docs
 
-Sama kasutajadokumentatsioon on **rakenduse sees**, nii et saate seda lugeda võrguühenduseta ilma Meshtasticust lahkumata. Ava see menüüst **Seaded → Abi ja dokumentatsioon**.
+Sama kasutajadokumentatsioon on **rakenduse sees**, nii et saate seda lugeda võrguühenduseta ilma MT_SW lahkumata. Ava see menüüst **Seaded → Abi ja dokumentatsioon**.
 
 ## Browsing
 
@@ -37,7 +37,7 @@ With the app set to a language other than English, a page that has a community t
 
 ## Chirpy — TI assistent
 
-**Chirpy** vastab Meshtasticu kohta käivatele lihtsatele küsimustele, kasutades allikana seda komplekti kuuluvat dokumentatsiooni. Klõpsai dokumendibrauseris nuppu Chirpy, sisesta küsimus ja see vastab vastuse ja linkidega asjakohastele lehtedele.
+**Chirpy** vastab MT_SW kohta käivatele lihtsatele küsimustele, kasutades allikana seda komplekti kuuluvat dokumentatsiooni. Klõpsai dokumendibrauseris nuppu Chirpy, sisesta küsimus ja see vastab vastuse ja linkidega asjakohastele lehtedele.
 
 ![Chirpy TI assistent vastab küsimusele lehelinkide abil](../../assets/screenshots/docs-browser_chirpy.png)
 

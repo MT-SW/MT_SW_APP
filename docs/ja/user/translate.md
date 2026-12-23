@@ -19,7 +19,7 @@ aliases:
 | リソース           | ソースの場所                                                      | 備考                                         |
 | -------------- | ----------------------------------------------------------- | ------------------------------------------ |
 | UI 文字列         | `core/resources/composeResources/values/strings.xml`        | ボタン、ラベル、メッセージ、およびユーザーに表示されるすべてのテキスト        |
-| 設定の名前          | `core/resources/composeResources/values/schema_strings.xml` | Meshtastic の protobuf から生成された、ノードの設定の名前と説明 |
+| 設定の名前          | `core/resources/composeResources/values/schema_strings.xml` | MT_SW の protobuf から生成された、ノードの設定の名前と説明 |
 | ユーザーガイドのページ    | `docs/en/user/*.md`                                         | 「ヘルプとドキュメント」に表示されるアプリ内ドキュメント               |
 | Fastlane メタデータ | `fastlane/metadata/android/en-US/`                          | Google Play の掲載情報のタイトル、説明、変更履歴             |
 
@@ -27,7 +27,7 @@ aliases:
 
 ## 貢献する方法
 
-1. **Crowdin プロジェクトにアクセスします。** [Meshtastic Android の Crowdin プロジェクト](https://crowdin.com/project/meshtastic-android) を開き、サインインするか、無料アカウントを作成します。
+1. **Crowdin プロジェクトにアクセスします。** [MT_SW Android の Crowdin プロジェクト](https://crowdin.com/project/meshtastic-android) を開き、サインインするか、無料アカウントを作成します。
 2. **言語を選びます。** 既存の言語を選択するか、[GitHub の issue](https://github.com/meshtastic/Meshtastic-Android/issues/new) を作成して新しい言語をリクエストします。
 3. **文字列を翻訳します。** Crowdin では、左側に英語の原文、右側に自分の翻訳が表示されます。各文字列を翻訳して保存します。
 4. **コンテキストを確認します。** 多くの文字列には、スクリーンショットやコンテキストのコメントが含まれています。これらを確認して、テキストがアプリのどこに表示されるかを把握してください。定期的なジョブが Crowdin から翻訳を取り込んでプルリクエストを作成します。メンテナーがそれをマージし、新しいビルドが公開されると、翻訳が反映されます。
@@ -87,9 +87,9 @@ Crowdin から来たページには、アプリ内でタイトルの下に「**�
 
 ## 質問がありますか？
 
-特定の文字列のコンテキストについて質問がある場合や、始め方について助けが必要な場合は、[Meshtastic GitHub Discussions](https://github.com/orgs/meshtastic/discussions) のページでディスカッションを作成してください。
+特定の文字列のコンテキストについて質問がある場合や、始め方について助けが必要な場合は、[MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) のページでディスカッションを作成してください。
 
-Meshtastic をより多くの人に届けるためのご協力に感謝します。
+MT_SW をより多くの人に届けるためのご協力に感謝します。
 
 ## 関連トピック
 

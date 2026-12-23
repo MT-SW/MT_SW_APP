@@ -3,7 +3,7 @@ title: Test Builds & Obtainium
 parent: Developer Guide
 nav_order: 10
 last_updated: 2026-10-21
-description: Install and auto-update Meshtastic test builds from GitHub releases with Obtainium — channel configurations, APK selection, and the shareable config format.
+description: Install and auto-update MT_SW test builds from GitHub releases with Obtainium — channel configurations, APK selection, and the shareable config format.
 aliases:
   - test-builds
   - obtainium
@@ -13,15 +13,15 @@ aliases:
 
 # Test Builds & Obtainium
 
-[Obtainium](https://github.com/ImranR98/Obtainium) installs and auto-updates Android apps straight from their GitHub releases — no Play Store account, no testing-track invite. This page sets it up for Meshtastic and shows how to follow the **open beta**, **closed beta**, or **snapshot** channels.
+[Obtainium](https://github.com/ImranR98/Obtainium) installs and auto-updates Android apps straight from their GitHub releases — no Play Store account, no testing-track invite. This page sets it up for MT_SW and shows how to follow the **open beta**, **closed beta**, or **snapshot** channels.
 
-Builds from GitHub are signed with the project's release key (`CN=Kevin Hester, O=Geeksville Industries`), **not** Google Play's — if you already have Meshtastic installed from the Play Store, Android refuses to update over it. Switching between the `foss` and `google` flavors is fine: both flavors in a given release carry the *same* release key, so Obtainium can move you from one to the other in place (verified by installing the `google` APK over an installed `foss` build). Only the *origin* of a build (Play vs GitHub) determines whether the signatures clash.
+Builds from GitHub are signed with the project's release key (`CN=Kevin Hester, O=Geeksville Industries`), **not** Google Play's — if you already have MT_SW installed from the Play Store, Android refuses to update over it. Switching between the `foss` and `google` flavors is fine: both flavors in a given release carry the *same* release key, so Obtainium can move you from one to the other in place (verified by installing the `google` APK over an installed `foss` build). Only the *origin* of a build (Play vs GitHub) determines whether the signatures clash.
 
-> ⚠️ **Warning:** Uninstalling the Play Store version of Meshtastic clears the app's data — message history and settings on this phone are lost. Uninstall it before installing via Obtainium, then stay on Obtainium for updates.
+> ⚠️ **Warning:** Uninstalling the Play Store version of MT_SW clears the app's data — message history and settings on this phone are lost. Uninstall it before installing via Obtainium, then stay on Obtainium for updates.
 
 ## Which channels can Obtainium reach?
 
-Meshtastic for Android promotes builds up a ladder: `internal → closed → open → production`. Each maps to a Google Play track. An internal build's GitHub release is a draft, which Obtainium can't see; it is published when the build is promoted to closed or higher.
+MT_SW for Android promotes builds up a ladder: `internal → closed → open → production`. Each maps to a Google Play track. An internal build's GitHub release is a draft, which Obtainium can't see; it is published when the build is promoted to closed or higher.
 
 | Channel | Play track | On GitHub | Obtainium can install it? |
 |---|---|---|---|

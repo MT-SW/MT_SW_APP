@@ -12,7 +12,7 @@ aliases:
 
 # Getting Started
 
-This page covers the first-launch flow of the Meshtastic Android app, what each permission is for, and how to revisit them later.
+This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
 
 ## First Launch
 
@@ -20,7 +20,7 @@ When you open the app for the first time, the app guides you through an introduc
 
 ### Welcome Screen
 
-The welcome screen introduces Meshtastic with three feature rows:
+The welcome screen introduces MT_SW with three feature rows:
 
 |                               |                                                                                                                                      |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -38,9 +38,9 @@ The app requests several permissions during setup. Each one serves a specific pu
 
 ### Bluetooth Permission
 
-Bluetooth is the primary connection method between your phone and a Meshtastic node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
 
-- **Discovery** — find and identify Meshtastic devices near you.
+- **Discovery** — find and identify MT_SW devices near you.
 - **Configuration** — wirelessly manage your device settings and channels.
 
 On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
@@ -49,7 +49,7 @@ On Android 12 and newer, Android asks once, for **Nearby devices**, and that one
 
 > ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
 
-Meshtastic also uses your location for:
+MT_SW also uses your location for:
 
 - Showing your position on the mesh map
 - Calculating distances to other nodes
@@ -75,7 +75,7 @@ Notification preferences can be fine-tuned later in Android system settings — 
 
 Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for Meshtastic. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
 
 ### Reviewing permissions later
 
@@ -96,7 +96,7 @@ This matters most for notifications. If you decline them during setup, this row 
 
 ## After Setup
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a Meshtastic node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
 
 > 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
 
@@ -106,7 +106,7 @@ Features also ask in context. On the **Connect** tab, a card above the device li
 
 The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
 
-New to Meshtastic? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
+New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
 
 ## Related Topics
 

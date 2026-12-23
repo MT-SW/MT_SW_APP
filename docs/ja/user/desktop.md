@@ -3,7 +3,7 @@ title: デスクトップアプリ
 parent: User Guide
 nav_order: 14
 last_updated: 2026-12-22
-description: Linux、macOS、Windows で Meshtastic デスクトップアプリをインストールして使う方法。接続、機能の対応状況、キーボードショートカットを説明します。
+description: Linux、macOS、Windows で MT_SW デスクトップアプリをインストールして使う方法。接続、機能の対応状況、キーボードショートカットを説明します。
 aliases:
   - desktop
   - linux
@@ -14,7 +14,7 @@ aliases:
 
 # デスクトップアプリ
 
-このページでは、Meshtastic デスクトップアプリのインストール、ノードの接続、Android との違いを説明します。デスクトップアプリは Kotlin Multiplatform で Android とコアのコードベースを共有しているため、ほとんどの機能が Linux、macOS、Windows で同じように動作します。
+このページでは、MT_SW デスクトップアプリのインストール、ノードの接続、Android との違いを説明します。デスクトップアプリは Kotlin Multiplatform で Android とコアのコードベースを共有しているため、ほとんどの機能が Linux、macOS、Windows で同じように動作します。
 
 ## インストール
 
@@ -103,7 +103,7 @@ aliases:
 
 - **ウィンドウのサイズ変更**：レスポンシブなレイアウトがウィンドウの寸法に合わせて調整されます
 - **システムトレイ**：ウィンドウを閉じると、バックグラウンドでメッシュを動かし続けるためにシステムトレイに最小化されます。ただし、トレイのアイコンをクリックしてウィンドウを戻せる場合に限ります。 Linux では、StatusNotifierItem のトレイがあるデスクトップ環境が必要です。そのようなトレイがない場合は、閉じるとアプリが終了します
-- **Tray menu** — right-click the tray icon for **Show Meshtastic** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
+- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
 - **Unread count** — on macOS, the Dock icon shows how many messages are unread
 - **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
 - **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it

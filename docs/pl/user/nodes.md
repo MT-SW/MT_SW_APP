@@ -269,19 +269,19 @@ Wbudowane wskaźniki stanu pokazują najważniejsze metryki na pierwszy rzut oka
 
 ### Status wsparcia sprzętu
 
-Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów podaje nazwę urządzenia i oznacza jego status wsparcia, pobrany z rejestru urządzeń Meshtastic, a nie z aplikacji:
+Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów podaje nazwę urządzenia i oznacza jego status wsparcia, pobrany z rejestru urządzeń MT_SW, a nie z aplikacji:
 
 | Oznaczenie | Znaczenie |
 | --- | --- |
-| Rozeta (zielona) | **Wspierany** — sprzęt aktywnie wspierany przez projekt Meshtastic |
+| Rozeta (zielona) | **Wspierany** — sprzęt aktywnie wspierany przez projekt MT_SW |
 | Klucz francuski (błękitny) | **Sprzęt niezależnego producenta** — zbudowany i przetestowany przez niezależnego producenta, pokazywany jako osobny szczebel niezależnie od tego, czy projekt już go awansował |
-| Niezweryfikowany (czerwony) | **Wspierany przez społeczność Meshtastic** — sprzęt, którego projekt aktywnie nie wspiera, w tym starsze płytki |
+| Niezweryfikowany (czerwony) | **Wspierany przez społeczność MT_SW** — sprzęt, którego projekt aktywnie nie wspiera, w tym starsze płytki |
 
 Etykieta zawsze towarzyszy oznaczeniu, więc status nigdy nie jest przekazywany samym kolorem.
 
 ### Model 3D urządzenia
 
-Gdy internetowy flasher Meshtastic ma model 3D sprzętu węzła, obrazek urządzenia na ekranie szczegółów ma plakietkę 3D. Dotknij jej, aby otworzyć model na pełnym ekranie, gdzie przeciągnięcie go obraca. W wersjach Google Play **Zobacz w swojej przestrzeni** stawia model na prawdziwej powierzchni w prawdziwym rozmiarze przez ARCore, a na Androidzie 10 i nowszym przycisk migawki zapisuje widok w Pictures/Meshtastic. Wersje F-Droid i na komputer pokazują model bez widoku AR.
+Gdy internetowy flasher Meshtastic ma model 3D sprzętu węzła, obrazek urządzenia na ekranie szczegółów ma plakietkę 3D. Dotknij jej, aby otworzyć model na pełnym ekranie, gdzie przeciągnięcie go obraca. W wersjach Google Play **Zobacz w swojej przestrzeni** stawia model na prawdziwej powierzchni w prawdziwym rozmiarze przez ARCore, a na Androidzie 10 i nowszym przycisk migawki zapisuje widok w Pictures/MT_SW. Wersje F-Droid i na komputer pokazują model bez widoku AR.
 
 Przycisk banana (**Banan dla porównania skali**) stawia obok urządzenia banana w prawdziwym rozmiarze, w przeglądarce modelu i w widoku AR. Banan ma 185 mm (7,3 cala) wysokości, więc pokazuje, jak duże jest urządzenie. Przy każdym otwarciu modelu jest wyłączony.
 
@@ -291,7 +291,7 @@ Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów pokazuje zwijaną s
 
 Pełny, przeglądalny katalog wszystkich linków jest też dostępny w **Ustawienia → Linki urządzenia**. Pozycja jest ukryta, gdy ustawienia są otwarte dla zdalnego węzła.
 
-Niektóre z tych linków są linkami afiliacyjnymi. Oba miejsca informują o tym nad linkami: linki do produktów mogą być afiliacyjne, a zakupy mogą przynosić Meshtastic prowizję.
+Niektóre z tych linków są linkami afiliacyjnymi. Oba miejsca informują o tym nad linkami: linki do produktów mogą być afiliacyjne, a zakupy mogą przynosić MT_SW prowizję.
 
 ### Zdalny terminal
 

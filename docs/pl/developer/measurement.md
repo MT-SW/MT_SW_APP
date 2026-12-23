@@ -12,11 +12,11 @@ aliases:
 
 # Pomiary i formatowanie
 
-Jak aplikacja Meshtastic Android/KMP formatuje liczby, jednostki i wartości zależne od ustawień regionalnych.
+Jak aplikacja MT_SW Android/KMP formatuje liczby, jednostki i wartości zależne od ustawień regionalnych.
 
 ## Przegląd
 
-Wszystkie dane pomiarowe przesyłane przez węzły Meshtastic używają **jednostek metrycznych** (metry, °C, hPa, m/s itd.). Aplikacja przelicza i formatuje te wartości do wyświetlenia za pomocą tych narzędzi:
+Wszystkie dane pomiarowe przesyłane przez węzły MT_SW używają **jednostek metrycznych** (metry, °C, hPa, m/s itd.). Aplikacja przelicza i formatuje te wartości do wyświetlenia za pomocą tych narzędzi:
 
 | Narzędzie | Lokalizacja | Przeznaczenie |
 |---|---|---|

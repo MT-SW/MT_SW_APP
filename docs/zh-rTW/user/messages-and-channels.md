@@ -13,7 +13,7 @@ aliases:
 
 # 訊息與頻道
 
-Meshtastic 支援兩種通訊模式：頻道廣播與私訊。
+MT_SW 支援兩種通訊模式：頻道廣播與私訊。
 
 ## 頻道
 
@@ -21,7 +21,7 @@ Meshtastic 支援兩種通訊模式：頻道廣播與私訊。
 
 ### 預設頻道
 
-Every Meshtastic node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running Meshtastic on the same preset can read it.
+Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
 
 ### 頻道安全性
 
@@ -66,7 +66,7 @@ To take in someone else's channels, use the import button on the same screen: **
 
 The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
 
-A channel link shared into Meshtastic from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
 
 ### Archived Channels
 

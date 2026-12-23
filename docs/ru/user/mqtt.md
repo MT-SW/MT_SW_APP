@@ -12,7 +12,7 @@ aliases:
 
 # MQTT
 
-MQTT соединяет твою mesh-сеть Meshtastic с интернетом, обеспечивая связь на больших расстояниях за пределами радиодиапазона.
+MQTT соединяет твою mesh-сеть MT_SW с интернетом, обеспечивая связь на больших расстояниях за пределами радиодиапазона.
 
 ## Обзор
 
@@ -20,7 +20,7 @@ MQTT соединяет твою mesh-сеть Meshtastic с интернето�
 
 - Сообщениям достигать нод в других физических mesh-сетях через интернет
 - Интегрироваться с системами домашней автоматизации и мониторинга
-- Публиковать местоположения нод на публичной карте Meshtastic
+- Публиковать местоположения нод на публичной карте MT_SW
 - Создавать собственные каналы данных для журналирования и оповещений
 
 ## Как это работает
@@ -107,7 +107,7 @@ If your node has no internet access of its own, it can use the app as its MQTT g
 
 The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
 
-### Стандартный брокер Meshtastic
+### Стандартный брокер MT_SW
 
 Сообщество поддерживает публичный брокер по адресу `mqtt.meshtastic.org`. Он предназначен для общего использования и тестирования.
 
@@ -146,7 +146,7 @@ Uplink and downlink are per-channel settings, not MQTT module settings. Open **S
 
 ## Форматы сообщений
 
-Gateways publish packets as binary Meshtastic protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
 
 Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
 

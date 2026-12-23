@@ -13,11 +13,11 @@ aliases:
 
 # Debug Logs
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. Meshtastic can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
 
 Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report: report MT_SW bugs through **Settings → Report a bug or idea** (our Discord, groups and the mesh); only when the bug also happens in the original Meshtastic app can you report it on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report: report MT_SW bugs through **Settings → Report a bug or idea** (our Discord, groups and the mesh); only when the bug also happens in the original app can you report it on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
 
 ## The two tabs
 
