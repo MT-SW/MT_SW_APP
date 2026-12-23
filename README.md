@@ -266,6 +266,12 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 - **Najlepsze miejsce na węzeł** — aplikacja wskazuje miejsca o największym zasięgu (do wyboru 1, 3, 5 lub 8) jako ponumerowane pinezki na mapie z listą, o ile lepiej niż teraz: wokół wybranego punktu albo Twojej lokalizacji (do 20 km) oraz przy węźle z przycisku w jego szczegółach (100 m–1 km). Wejście także z „Funkcje MT_SW”. Bierze pod uwagę sam teren.
 - **Domyślne ustawienia i warstwy** — domyślnie preset Narrow Fast i częstotliwość 869,44165 MHz; wybór pasma lub zmiana presetu ustawia odpowiednią częstotliwość i szerokość kanału (2,4 GHz jako szeroki LoRa, pierwszy slot dla 433 i 470 MHz). Zasięg jest rysowany jako gęsty raster z płynną skalą kolorów (styl MeshMap Planner) i suwakiem krycia; menu warstw ma listę u góry z przewijaniem, licznik na ikonie i limit 9 warstw, a warstwy zasięgu nie są zapamiętywane po restarcie. Nagłówek: „Mesh Link Planer (by MT_SW)”.
 
+## Wersja w przeglądarce
+
+- Te same funkcje w przeglądarce; USB i Bluetooth działają w Chrome, Edge i Operze, tylko przez https albo na localhost.
+- Dziennik: panel debugowania w aplikacji albo adres strony z dopiskiem `?log` (pobiera plik także wtedy, gdy aplikacja się nie uruchamia). Zostaje tylko w przeglądarce.
+- Uruchomienie serwera: [server/web/README.md](server/web/README.md).
+
 ## Licencje i podziękowania
 
 - Połączenie z urządzeniem: biblioteka Meshtastic SDK (org.meshtastic sdk), licencja GPL-3.0.
@@ -575,6 +581,12 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 - **Exports** to PDF, CSV, KML, GeoJSON and PNG; info "i" dialogs everywhere.
 - **Best place for a node** — the app shows the spots with the widest reach (1, 3, 5 or 8) as numbered pins on the map with a list saying how much better each is: around a chosen point or your location (up to 20 km), or near a node from the button in its details (100 m–1 km). Also listed in MT_SW features. Terrain only.
 - **Defaults and layers** — the default is the Narrow Fast preset and 869.44165 MHz; choosing a band or changing the preset sets the matching frequency and channel width (2.4 GHz as wide LoRa, first slot for 433 and 470 MHz). Coverage is drawn as a dense raster with a smooth colour scale (MeshMap Planner style) and an opacity slider; the layer menu has a list on top with scrolling, a counter on the icon and a limit of 9 layers, and coverage layers are not remembered after a restart. Header: "Mesh Link Planer (by MT_SW)".
+
+## Browser version
+
+- The same features in a browser; USB and Bluetooth work in Chrome, Edge and Opera, only over https or on localhost.
+- Log: the debug panel in the app, or the page address with `?log` (saves a file even when the app does not start). It stays in the browser.
+- Running the server: [server/web/README.md](server/web/README.md).
 
 ## Licences and credits
 

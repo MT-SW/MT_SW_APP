@@ -59,6 +59,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Przeglądarka: szybsze ładowanie i dziennik.** Plik aplikacji jest mniejszy, a nasz serwer wysyła pliki skompresowane i nie łączy się od nowa dla każdego z nich. Dziennik zostaje po odświeżeniu strony; adres strony z dopiskiem ?log pobiera go także wtedy, gdy aplikacja się nie uruchamia.
 * **Mapa rysuje najwyżej 60 klatek na sekundę (wszystkie wersje).** Próba zmniejszenia obciążenia sprzętu i zacinania mapy. Reszta aplikacji bez ograniczenia. Niesprawdzone na urządzeniu.
 * **Zapis kodu QR do pliku (wszystkie wersje, 20 grudnia 2026).** Kod QR można zapisać jako obraz PNG albo SVG na Androidzie, komputerze i iPhonie/iPadzie. Format wybiera się w oknie kodu QR.
 * **Zmiany z oryginału (20 grudnia 2026).** Kod QR można zapisać jako obraz PNG. Połączenie MQTT na komputerze ufa certyfikatom systemu. Odświeżanie danych urządzeń i firmware nie powtarza zbędnych pobrań. Wybór motywu ukrywa „Dynamiczny”, gdy system go nie obsługuje.
@@ -130,6 +131,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Przeglądarka: USB i teksty po aktualizacji.** Chwilowy błąd odczytu z portu USB nie zrywa już połączenia (większy bufor portu). Po aktualizacji strony teksty są od razu z nowej wersji.
 * **Edycja kanału na małym ekranie.** Okno ustawień kanału przewija się (z paskiem po boku) i ustępuje klawiaturze, więc na małym ekranie albo przy dużym skalowaniu można dojść do dokładności lokalizacji i wpisać klucz.
 * **iPhone i iPad: aktualizacja ESP32 przez Bluetooth (OTA).** Aktualizacja urządzenia ESP32 po Bluetooth kończyła się błędem „potrzebny adres MAC”, bo system Apple podaje tylko własny identyfikator. Teraz aplikacja szuka urządzenia w trybie aktualizacji po usłudze OTA i wgrywa plik. Niesprawdzone na urządzeniu.
 * **Komputer: koniec awarii po zmniejszeniu okna.** Po zmniejszeniu okna aplikacja potrafiła się wysypać, bo przez chwilę okno nie miało żadnego rozmiaru.
@@ -1290,6 +1292,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Browser: faster loading and a log.** The app file is smaller, and our server sends the files compressed without reconnecting for each one. The log stays after a reload; the page address with ?log saves it even when the app does not start.
 * **The map draws at most 60 frames a second (all versions).** An attempt to lower the load on the hardware and the stutter of the map. The rest of the app is not limited. Not checked on a device.
 * **Saving a QR code to a file (all versions, 20 December 2026).** A QR code can be saved as a PNG or SVG image on Android, desktop and iPhone/iPad. The format is chosen in the QR code window.
 * **Changes from the original (20 December 2026).** A QR code can be saved as a PNG image. MQTT on the desktop trusts the system certificates. Refreshing device and firmware data no longer repeats needless downloads. The theme picker hides "Dynamic" when the system does not support it.
@@ -1361,6 +1364,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Browser: USB and texts after an update.** A passing read error on the USB port no longer ends the connection (larger port buffer). After the page is updated, the texts come from the new version at once.
 * **Channel editing on a small screen.** The channel settings window scrolls (with a side bar) and gives way to the keyboard, so on a small screen or with a large interface scale the position precision can be reached and the key typed in.
 * **iPhone and iPad: ESP32 update over Bluetooth (OTA).** Updating an ESP32 over Bluetooth failed with "needs the MAC address", because Apple systems give only their own identifier. The app now finds the device in update mode by its OTA service and sends the file. Not checked on a device.
 * **Desktop: no more crash when the window is minimised.** The app could crash on minimising, because for a moment the window had no size at all.
