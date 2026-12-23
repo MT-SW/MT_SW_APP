@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.reconnecting
 import org.meshtastic.core.resources.stop_connecting
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.bleScanRequiresLocationServices
@@ -116,7 +117,7 @@ fun ConnectingDeviceInfo(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            if (!detail.canConnect) ProgressSpinner(size = 40.dp)
+            SideMotion(visible = !detail.canConnect) { ProgressSpinner(size = 40.dp) }
 
             Column {
                 Text(text = deviceName, style = MaterialTheme.typography.headlineSmall)

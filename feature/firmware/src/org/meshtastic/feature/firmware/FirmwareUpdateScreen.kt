@@ -274,6 +274,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
@@ -1202,7 +1203,10 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (selectedReleaseType == FirmwareReleaseType.LOCAL && state.updateMethod !is FirmwareUpdateMethod.Unknown) {
+    ExpandMotion(
+        visible =
+        selectedReleaseType == FirmwareReleaseType.LOCAL && state.updateMethod !is FirmwareUpdateMethod.Unknown,
+    ) {
         OwnFileCard(
             unidentified =
             device.isUnidentified || (state.hardwareKindChoosable && LocalStandaloneChoice.current?.model == null),
@@ -1217,7 +1221,7 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (state.updateMethod is FirmwareUpdateMethod.Ble && !device.isEsp32Arc) {
+    ExpandMotion(visible = state.updateMethod is FirmwareUpdateMethod.Ble && !device.isEsp32Arc) {
         LocalFirmwareDfuSettings.current()
     }
 

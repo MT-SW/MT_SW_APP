@@ -124,6 +124,7 @@ import org.meshtastic.core.resources.wifi_unavailable
 import org.meshtastic.core.ui.component.AdaptiveTwoPane
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ImportKind
 import org.meshtastic.core.ui.component.ListItem
@@ -839,7 +840,7 @@ fun ConnectionsScreen(
                 radioSetupAddress = connectionAddress,
             )
 
-            if (transparentMode.active) {
+            ExpandMotion(visible = transparentMode.active) {
                 TransparentModeBanner(onClick = transparentModeViewModel::reopenNotice)
             }
 

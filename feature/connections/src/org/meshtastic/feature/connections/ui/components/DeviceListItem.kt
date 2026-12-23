@@ -60,6 +60,7 @@ import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.Rssi
+import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.BluetoothConnected
@@ -177,10 +178,12 @@ fun DeviceListItem(
                     Rssi(rssi = displayedRssi, label = rssiLabel.orEmpty())
                 }
 
-                if (connectionState.isInProgress) {
-                    ProgressSpinner(size = 32.dp)
-                } else {
-                    RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
+                SwitchMotion(targetState = connectionState.isInProgress) { inProgress ->
+                    if (inProgress) {
+                        ProgressSpinner(size = 32.dp)
+                    } else {
+                        RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
+                    }
                 }
             }
         },

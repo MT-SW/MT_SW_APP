@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 
 /**
@@ -63,7 +64,7 @@ fun DeviceSectionHeader(
             )
             trailing()
         }
-        if (showProgress) {
+        ExpandMotion(visible = showProgress) {
             IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
         }
     }
