@@ -99,10 +99,13 @@ private external val navigator: JsNavigatorSerial
 /** `navigator.serial`, or `null` on a browser/context without Web Serial support. */
 internal fun webSerialOrNull(): JsSerial? = navigator.serial
 
-private fun openOptions(baudRate: Int): JsAny = js("({ baudRate: baudRate })")
+// The browser's default receive buffer is 255 bytes: a radio's node list overruns it while the page is busy.
+private const val BUFFER_SIZE = 64 * 1024
+
+private fun openOptions(baudRate: Int, bufferSize: Int): JsAny = js("({ baudRate: baudRate, bufferSize: bufferSize })")
 
 internal suspend fun JsSerialPort.openSuspend(baudRate: Int) {
-    open(openOptions(baudRate)).awaitOrThrowException()
+    open(openOptions(baudRate, BUFFER_SIZE)).awaitOrThrowException()
 }
 
 internal suspend fun JsSerialPort.closeSuspend() {

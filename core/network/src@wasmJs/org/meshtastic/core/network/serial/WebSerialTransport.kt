@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.network.serial
 
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
@@ -70,16 +71,42 @@ class WebSerialTransport(private val portId: String, private val registry: WebSe
     }
 
     override fun frames(): Flow<Frame> = flow {
-        val input = reader ?: throw MeshtasticException.Transport("Web Serial input is closed")
+        var input = reader ?: throw MeshtasticException.Transport("Web Serial input is closed")
         val decoded = mutableListOf<Frame>()
         val assembler = SerialFrameAssembler { decoded.add(it) }
+        var errors = 0
         while (true) {
-            val result = input.readSuspend()
+            val result =
+                try {
+                    input.readSuspend()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                    input = readerAfterError(input, ++errors, e)
+                    continue
+                }
+            errors = 0
             if (result.done) throw MeshtasticException.Transport("Web Serial port reached end of stream")
             result.valueAsByteArray()?.let { assembler.feed(it) }
             for (frame in decoded) emit(frame)
             decoded.clear()
         }
+    }
+
+    /**
+     * A new reader after a failed read. An overrun, break or framing error only ends the stream: the port stays open
+     * and offers a new `readable`. A lost device offers none, and then [cause] ends the link.
+     */
+    private fun readerAfterError(
+        failed: JsReadableStreamDefaultReader,
+        errors: Int,
+        cause: Exception,
+    ): JsReadableStreamDefaultReader {
+        val stream = port?.takeIf { reader === failed }?.readable
+        if (stream == null || errors > MAX_READ_ERRORS) throw cause
+        Logger.w(cause) { "Web Serial read failed, reading again (error $errors in a row)" }
+        val _ = runCatching { failed.releaseLock() }
+        return stream.getReader().also { reader = it }
     }
 
     override suspend fun send(frame: Frame) {
@@ -103,6 +130,7 @@ class WebSerialTransport(private val portId: String, private val registry: WebSe
 
     private companion object {
         const val BAUD_RATE = 115_200
+        const val MAX_READ_ERRORS = 20
         val CLOSE_TIMEOUT = 3.seconds
     }
 }

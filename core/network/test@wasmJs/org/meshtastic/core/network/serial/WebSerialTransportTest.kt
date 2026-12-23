@@ -53,7 +53,44 @@ class WebSerialTransportTest {
         assertEquals(TransportState.Disconnected, link.state.value)
         assertTrue(isClosed(port))
     }
+
+    @Test
+    fun `a read error that leaves a new stream does not end the link`() = runTest {
+        val registry = WebSerialPortRegistry().also { it.rebind("test", overrunPort()) }
+        val link = WebSerialTransport("test", registry)
+        val received = mutableListOf<Frame>()
+
+        try {
+            link.connect()
+            assertFailsWith<MeshtasticException.Transport> {
+                link.frames().collect { received += it }
+            }
+            assertEquals(1, received.size)
+        } finally {
+            link.disconnect()
+        }
+    }
 }
+
+private fun overrunPort(): JsSerialPort = js(
+    """(() => {
+        const port = {};
+        const stream = (reads) => ({ getReader: () => ({
+            read: async () => reads.shift()(),
+            cancel: async () => {},
+            releaseLock: () => {},
+        }) });
+        const second = stream([
+            () => ({ done: false, value: new Uint8Array([0x94, 0xc3, 0, 1, 9]) }),
+            () => ({ done: true }),
+        ]);
+        port.readable = stream([() => { port.readable = second; throw new Error('BufferOverrunError'); }]);
+        port.writable = { getWriter: () => ({ write: async () => {}, releaseLock: () => {} }) };
+        port.open = async () => {};
+        port.close = async () => {};
+        return port;
+    })()""",
+)
 
 private fun fakePort(): JsSerialPort = js(
     """(() => {

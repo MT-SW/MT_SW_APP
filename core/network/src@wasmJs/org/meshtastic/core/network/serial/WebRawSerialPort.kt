@@ -18,6 +18,7 @@
 
 package org.meshtastic.core.network.serial
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -52,15 +53,28 @@ class WebRawSerialPort private constructor(private val port: JsSerialPort) {
         reader = source
         writer = checkNotNull(port.writable).getWriter()
         val target = input
-        scope.launch {
+        scope.launch { pump(source, target) }
+    }
+
+    /** Reads until the port is closed or lost. A break or overrun error only ends one stream, so reading goes on. */
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    private suspend fun pump(first: JsReadableStreamDefaultReader, target: Channel<ByteArray>) {
+        var source = first
+        var errors = 0
+        while (errors <= MAX_READ_ERRORS) {
             try {
-                while (true) {
-                    val result = source.readSuspend()
-                    if (result.done) break
-                    result.valueAsByteArray()?.let { target.trySend(it) }
-                }
+                val result = source.readSuspend()
+                if (result.done) return
+                errors = 0
+                result.valueAsByteArray()?.let { target.trySend(it) }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                // The port was closed or unplugged; the next write reports it.
+                // Closed (reader replaced) or unplugged (no new stream): the next write reports it.
+                val stream = port.readable?.takeIf { reader === source } ?: return
+                errors++
+                val _ = runCatching { source.releaseLock() }
+                source = stream.getReader().also { reader = it }
             }
         }
     }
@@ -108,6 +122,7 @@ class WebRawSerialPort private constructor(private val port: JsSerialPort) {
 
     companion object {
         private val CLOSE_TIMEOUT = 3.seconds
+        private const val MAX_READ_ERRORS = 20
 
         /** Opens the granted port [portId] at [baudRate], or null when it is unknown or cannot be opened. */
         @Suppress("TooGenericExceptionCaught", "SwallowedException")
