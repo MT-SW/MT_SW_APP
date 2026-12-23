@@ -3,6 +3,7 @@
     <string name="later_chip">Закажи</string>
     <string name="later_title">Пошаљи касније</string>
     <string name="later_available">Кад буде доступан</string>
+    <string name="later_info_channel">Порука чека на овом уређају и излази изабраног дана и сата. Апликација мора да ради и буде повезана са радиом; иначе излази касније. Може се отказати изнад поља за унос. Није у резервним копијама.</string>
     <string name="later_in_range">Кад будем у домету</string>
     <string name="later_at_time">У одређено време</string>
     <string name="later_schedule">Закажи слање</string>

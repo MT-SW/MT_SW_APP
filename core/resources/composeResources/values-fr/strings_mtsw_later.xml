@@ -3,6 +3,7 @@
     <string name="later_chip">Programmer</string>
     <string name="later_title">Envoyer plus tard</string>
     <string name="later_available">Quand il sera joignable</string>
+    <string name="later_info_channel">Le message attend sur cet appareil et part au jour et à l'heure choisis. L'application doit fonctionner et être connectée à la radio ; sinon il part plus tard. On peut l'annuler au-dessus du champ de saisie. Il n'est pas dans les sauvegardes.</string>
     <string name="later_in_range">Quand je serai à portée</string>
     <string name="later_at_time">À une heure</string>
     <string name="later_schedule">Programmer l'envoi</string>

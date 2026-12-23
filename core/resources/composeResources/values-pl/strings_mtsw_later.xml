@@ -3,6 +3,7 @@
     <string name="later_chip">Zaplanuj</string>
     <string name="later_title">Wyślij później</string>
     <string name="later_available">Gdy będzie dostępny</string>
+    <string name="later_info_channel">Wiadomość czeka w tym urządzeniu i wychodzi w wybranym dniu i godzinie. Aplikacja musi działać i być połączona z radiem; jeśli system ją uśpił (np. na iPhonie) albo radio jest odłączone, wiadomość wyjdzie po obudzeniu i połączeniu. Czekające wiadomości widać nad polem wpisywania i można je anulować. Przetrwają ponowne uruchomienie; po 7 dniach od terminu przepadają. Nie są w kopiach zapasowych, żeby nie wysłały się drugi raz.</string>
     <string name="later_in_range">Gdy będę w zasięgu</string>
     <string name="later_at_time">O godzinie</string>
     <string name="later_schedule">Zaplanuj wysłanie</string>

@@ -3,6 +3,7 @@
     <string name="later_chip">תזמון</string>
     <string name="later_title">שליחה מאוחר יותר</string>
     <string name="later_available">כשיהיה זמין</string>
+    <string name="later_info_channel">ההודעה מחכה במכשיר הזה ויוצאת ביום ובשעה שנבחרו. האפליקציה צריכה לפעול ולהיות מחוברת לרדיו; אחרת תצא מאוחר יותר. אפשר לבטל מעל שדה ההקלדה. אינה נכללת בגיבויים.</string>
     <string name="later_in_range">כשאהיה בטווח</string>
     <string name="later_at_time">בשעה מסוימת</string>
     <string name="later_schedule">תזמן שליחה</string>

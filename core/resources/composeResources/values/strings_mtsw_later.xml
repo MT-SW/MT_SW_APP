@@ -3,6 +3,7 @@
     <string name="later_chip">Schedule</string>
     <string name="later_title">Send later</string>
     <string name="later_available">When they are reachable</string>
+    <string name="later_info_channel">The message waits on this device and goes out on the chosen day and hour. The app must be running and connected to the radio; if the system has put it to sleep (for example on an iPhone) or the radio is disconnected, the message goes out after waking and connecting. Waiting messages are shown above the input and can be cancelled. They survive a restart; 7 days after their time they are dropped. They are not in backups, so that they are not sent twice.</string>
     <string name="later_in_range">When I'm in range</string>
     <string name="later_at_time">At a time</string>
     <string name="later_schedule">Schedule sending</string>

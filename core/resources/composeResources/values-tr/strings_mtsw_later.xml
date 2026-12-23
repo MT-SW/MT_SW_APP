@@ -3,6 +3,7 @@
     <string name="later_chip">Zamanla</string>
     <string name="later_title">Sonra gönder</string>
     <string name="later_available">Ulaşılabilir olunca</string>
+    <string name="later_info_channel">Mesaj bu cihazda bekler ve seçilen gün ve saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Yazı alanının üstünden iptal edilebilir. Yedeklere girmez.</string>
     <string name="later_in_range">Kapsama alanına girince</string>
     <string name="later_at_time">Belirli saatte</string>
     <string name="later_schedule">Gönderimi zamanla</string>

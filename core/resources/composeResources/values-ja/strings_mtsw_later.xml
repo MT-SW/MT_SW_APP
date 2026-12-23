@@ -3,6 +3,7 @@
     <string name="later_chip">予約</string>
     <string name="later_title">後で送信</string>
     <string name="later_available">相手と通信できるとき</string>
+    <string name="later_info_channel">メッセージはこの端末で待ち、指定した日時に送られます。アプリが動作し無線機に接続している必要があり、そうでなければ後で送られます。入力欄の上で取り消せます。バックアップには含まれません。</string>
     <string name="later_in_range">圏内に戻ったとき</string>
     <string name="later_at_time">時刻を指定</string>
     <string name="later_schedule">送信を予約</string>

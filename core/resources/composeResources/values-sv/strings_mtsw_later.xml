@@ -3,6 +3,7 @@
     <string name="later_chip">Schemalägg</string>
     <string name="later_title">Skicka senare</string>
     <string name="later_available">När personen kan nås</string>
+    <string name="later_info_channel">Meddelandet väntar på den här enheten och går iväg vald dag och tid. Appen måste köras och vara ansluten till radion; annars går det senare. Det kan avbrytas ovanför skrivfältet. Det ingår inte i säkerhetskopior.</string>
     <string name="later_in_range">När jag har täckning</string>
     <string name="later_at_time">Vid en tidpunkt</string>
     <string name="later_schedule">Schemalägg sändning</string>

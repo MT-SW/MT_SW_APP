@@ -3,6 +3,7 @@
     <string name="later_chip">Načrtuj</string>
     <string name="later_title">Pošlji pozneje</string>
     <string name="later_available">Ko bo dosegljiv</string>
+    <string name="later_info_channel">Sporočilo čaka v tej napravi in gre na izbrani dan ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Prekličete ga nad vnosnim poljem. Ni v varnostnih kopijah.</string>
     <string name="later_in_range">Ko bom v dosegu</string>
     <string name="later_at_time">Ob določeni uri</string>
     <string name="later_schedule">Načrtuj pošiljanje</string>

@@ -3,6 +3,7 @@
     <string name="later_chip">Запланировать</string>
     <string name="later_title">Отправить позже</string>
     <string name="later_available">Когда будет доступен</string>
+    <string name="later_info_channel">Сообщение ждёт на этом устройстве и уходит в выбранные день и время. Приложение должно работать и быть подключено к рации; иначе уйдёт позже. Отменить можно над полем ввода. В резервные копии не входит.</string>
     <string name="later_in_range">Когда буду в зоне</string>
     <string name="later_at_time">В заданное время</string>
     <string name="later_schedule">Запланировать отправку</string>

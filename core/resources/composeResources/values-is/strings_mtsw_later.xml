@@ -3,6 +3,7 @@
     <string name="later_chip">Tímasetja</string>
     <string name="later_title">Senda síðar</string>
     <string name="later_available">Þegar næst í viðkomandi</string>
+    <string name="later_info_channel">Skilaboðin bíða í þessu tæki og fara á völdum degi og tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.</string>
     <string name="later_in_range">Þegar ég næ sambandi</string>
     <string name="later_at_time">Á ákveðnum tíma</string>
     <string name="later_schedule">Tímasetja sendingu</string>

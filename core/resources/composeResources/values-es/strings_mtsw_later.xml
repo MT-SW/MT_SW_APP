@@ -3,6 +3,7 @@
     <string name="later_chip">Programar</string>
     <string name="later_title">Enviar más tarde</string>
     <string name="later_available">Cuando esté disponible</string>
+    <string name="later_info_channel">El mensaje espera en este dispositivo y sale el día y la hora elegidos. La app debe estar en marcha y conectada a la radio; si no, sale más tarde. Se puede cancelar encima del campo de escritura. No entra en las copias de seguridad.</string>
     <string name="later_in_range">Cuando tenga cobertura</string>
     <string name="later_at_time">A una hora</string>
     <string name="later_schedule">Programar envío</string>

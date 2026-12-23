@@ -3,6 +3,7 @@
     <string name="later_chip">Sceidealaigh</string>
     <string name="later_title">Seol níos déanaí</string>
     <string name="later_available">Nuair a bheidh sé ar fáil</string>
+    <string name="later_info_channel">Fanann an teachtaireacht ar an ngléas seo agus imíonn sí ar an lá agus ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Is féidir í a chealú os cionn an bhosca. Níl sí sna cúltacaí.</string>
     <string name="later_in_range">Nuair atá mé faoi raon</string>
     <string name="later_at_time">Ag am áirithe</string>
     <string name="later_schedule">Sceidealaigh an seoladh</string>

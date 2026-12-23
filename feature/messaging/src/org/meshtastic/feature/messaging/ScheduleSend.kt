@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.later_at_time
 import org.meshtastic.core.resources.later_available
 import org.meshtastic.core.resources.later_chip
 import org.meshtastic.core.resources.later_info
+import org.meshtastic.core.resources.later_info_channel
 import org.meshtastic.core.resources.later_schedule
 import org.meshtastic.core.resources.later_title
 import org.meshtastic.core.ui.component.Button
@@ -117,7 +118,14 @@ internal fun ScheduleSendWindow(
         title = stringResource(Res.string.later_title),
         onDismiss = onDismiss,
         compact = true,
-        info = { InfoButton(Res.string.later_title, Res.string.later_info, Res.string.auto_retry_info) },
+        info = {
+            // A channel has neither "when reachable" nor the automatic retry, so its "i" speaks of the time alone.
+            if (directChat) {
+                InfoButton(Res.string.later_title, Res.string.later_info, Res.string.auto_retry_info)
+            } else {
+                InfoButton(Res.string.later_title, Res.string.later_info_channel)
+            }
+        },
     ) {
         // A channel has no one person to wait for, so there only a time can be chosen.
         if (directChat) {

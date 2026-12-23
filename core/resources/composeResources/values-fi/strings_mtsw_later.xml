@@ -3,6 +3,7 @@
     <string name="later_chip">Ajasta</string>
     <string name="later_title">Lähetä myöhemmin</string>
     <string name="later_available">Kun hän on tavoitettavissa</string>
+    <string name="later_info_channel">Viesti odottaa tässä laitteessa ja lähtee valittuna päivänä ja kellonaikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Sen voi perua kirjoituskentän yläpuolelta. Se ei kuulu varmuuskopioihin.</string>
     <string name="later_in_range">Kun olen kantamalla</string>
     <string name="later_at_time">Tiettyyn aikaan</string>
     <string name="later_schedule">Ajasta lähetys</string>

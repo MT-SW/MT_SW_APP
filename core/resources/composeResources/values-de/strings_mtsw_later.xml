@@ -3,6 +3,7 @@
     <string name="later_chip">Planen</string>
     <string name="later_title">Später senden</string>
     <string name="later_available">Wenn erreichbar</string>
+    <string name="later_info_channel">Die Nachricht wartet auf diesem Gerät und geht am gewählten Tag zur gewählten Uhrzeit hinaus. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Abbrechen lässt sie sich über dem Eingabefeld. Sie ist nicht in Sicherungen.</string>
     <string name="later_in_range">Wenn ich in Reichweite bin</string>
     <string name="later_at_time">Zu einer Uhrzeit</string>
     <string name="later_schedule">Senden planen</string>

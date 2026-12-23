@@ -3,6 +3,7 @@
     <string name="later_chip">Plannen</string>
     <string name="later_title">Later verzenden</string>
     <string name="later_available">Als die bereikbaar is</string>
+    <string name="later_info_channel">Het bericht wacht op dit apparaat en gaat uit op de gekozen dag en tijd. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.</string>
     <string name="later_in_range">Als ik bereik heb</string>
     <string name="later_at_time">Op een tijdstip</string>
     <string name="later_schedule">Verzenden plannen</string>

@@ -3,6 +3,7 @@
     <string name="later_chip">定时</string>
     <string name="later_title">稍后发送</string>
     <string name="later_available">对方可联系时</string>
+    <string name="later_info_channel">消息在本设备上等待，在指定的日期和时间发出。应用需运行并连接电台；否则稍后发出。可在输入框上方取消。不包含在备份中。</string>
     <string name="later_in_range">我回到范围内时</string>
     <string name="later_at_time">指定时间</string>
     <string name="later_schedule">定时发送</string>

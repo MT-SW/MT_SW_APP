@@ -3,6 +3,7 @@
     <string name="later_chip">Naplánovat</string>
     <string name="later_title">Odeslat později</string>
     <string name="later_available">Až bude dostupný</string>
+    <string name="later_info_channel">Zpráva čeká v tomto zařízení a odejde ve zvolený den a čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.</string>
     <string name="later_in_range">Až budu v dosahu</string>
     <string name="later_at_time">V daný čas</string>
     <string name="later_schedule">Naplánovat odeslání</string>

@@ -3,6 +3,7 @@
     <string name="later_chip">Προγραμματισμός</string>
     <string name="later_title">Αποστολή αργότερα</string>
     <string name="later_available">Όταν είναι διαθέσιμος</string>
+    <string name="later_info_channel">Το μήνυμα περιμένει σε αυτή τη συσκευή και φεύγει την ημέρα και ώρα που επιλέξατε. Η εφαρμογή πρέπει να εκτελείται και να είναι συνδεδεμένη· αλλιώς φεύγει αργότερα. Ακυρώνεται πάνω από το πεδίο γραφής. Δεν μπαίνει στα αντίγραφα ασφαλείας.</string>
     <string name="later_in_range">Όταν έχω εμβέλεια</string>
     <string name="later_at_time">Σε ορισμένη ώρα</string>
     <string name="later_schedule">Προγραμμάτισε αποστολή</string>

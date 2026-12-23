@@ -3,6 +3,7 @@
     <string name="later_chip">Ütemezés</string>
     <string name="later_title">Küldés később</string>
     <string name="later_available">Amikor elérhető</string>
+    <string name="later_info_channel">Az üzenet ezen az eszközön vár, és a választott napon és órában megy ki. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.</string>
     <string name="later_in_range">Amikor hatótávban vagyok</string>
     <string name="later_at_time">Adott időben</string>
     <string name="later_schedule">Küldés ütemezése</string>

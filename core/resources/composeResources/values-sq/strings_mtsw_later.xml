@@ -3,6 +3,7 @@
     <string name="later_chip">Planifiko</string>
     <string name="later_title">Dërgo më vonë</string>
     <string name="later_available">Kur të jetë i arritshëm</string>
+    <string name="later_info_channel">Mesazhi pret në këtë pajisje dhe niset në ditën dhe orën e zgjedhur. Aplikacioni duhet të punojë dhe të jetë i lidhur me radion; përndryshe niset më vonë. Mund të anulohet mbi fushën e shkrimit. Nuk përfshihet në kopjet rezervë.</string>
     <string name="later_in_range">Kur të jem në rreze</string>
     <string name="later_at_time">Në një orë</string>
     <string name="later_schedule">Planifiko dërgimin</string>

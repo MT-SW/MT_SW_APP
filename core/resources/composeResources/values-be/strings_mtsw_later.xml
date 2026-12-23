@@ -3,6 +3,7 @@
     <string name="later_chip">Запланаваць</string>
     <string name="later_title">Адправіць пазней</string>
     <string name="later_available">Калі будзе даступны</string>
+    <string name="later_info_channel">Паведамленне чакае на гэтай прыладзе і выходзіць у выбраны дзень і час. Праграма павінна працаваць і быць злучана з радыё; інакш паведамленне выйдзе пазней. Яго можна скасаваць над полем уводу. У рэзервовыя копіі не трапляе.</string>
     <string name="later_in_range">Калі буду ў зоне</string>
     <string name="later_at_time">У пэўны час</string>
     <string name="later_schedule">Запланаваць адпраўку</string>

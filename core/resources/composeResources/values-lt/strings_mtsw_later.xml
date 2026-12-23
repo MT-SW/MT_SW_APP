@@ -3,6 +3,7 @@
     <string name="later_chip">Suplanuoti</string>
     <string name="later_title">Siųsti vėliau</string>
     <string name="later_available">Kai bus pasiekiamas</string>
+    <string name="later_info_channel">Žinutė laukia šiame įrenginyje ir išeina pasirinktą dieną ir valandą. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Atšaukti galima virš įvesties lauko. Į atsargines kopijas nepatenka.</string>
     <string name="later_in_range">Kai būsiu ryšio zonoje</string>
     <string name="later_at_time">Nurodytu laiku</string>
     <string name="later_schedule">Suplanuoti siuntimą</string>

@@ -3,6 +3,7 @@
     <string name="later_chip">Ajasta</string>
     <string name="later_title">Saada hiljem</string>
     <string name="later_available">Kui ta on kättesaadav</string>
+    <string name="later_info_channel">Sõnum ootab selles seadmes ja läheb teele valitud päeval ja kellaajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.</string>
     <string name="later_in_range">Kui olen levis</string>
     <string name="later_at_time">Kindlal ajal</string>
     <string name="later_schedule">Ajasta saatmine</string>

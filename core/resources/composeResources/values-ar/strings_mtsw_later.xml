@@ -3,6 +3,7 @@
     <string name="later_chip">جدولة</string>
     <string name="later_title">إرسال لاحقًا</string>
     <string name="later_available">عندما يكون متاحًا</string>
+    <string name="later_info_channel">تنتظر الرسالة على هذا الجهاز وتُرسل في اليوم والساعة المختارين. يجب أن يعمل التطبيق ويتصل بالراديو؛ وإلا تُرسل بعد ذلك. يمكن إلغاؤها فوق حقل الكتابة. لا تدخل في النسخ الاحتياطية.</string>
     <string name="later_in_range">عندما أكون في النطاق</string>
     <string name="later_at_time">في وقت محدد</string>
     <string name="later_schedule">جدولة الإرسال</string>
