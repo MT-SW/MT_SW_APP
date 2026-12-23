@@ -452,7 +452,9 @@ private fun MessageListPagedContent(
                                     fadeIn(tween(divider.stepMillis)) + expandVertically(tween(divider.stepMillis)),
                                     exit =
                                     fadeOut(tween(divider.stepMillis)) +
-                                        shrinkVertically(tween(divider.stepMillis, delayMillis = divider.stepMillis)),
+                                        shrinkVertically(
+                                            tween(divider.stepMillis, delayMillis = divider.stepMillis),
+                                        ),
                                 ) {
                                     UnreadMessagesDivider()
                                 }

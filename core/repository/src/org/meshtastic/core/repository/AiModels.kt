@@ -418,8 +418,18 @@ object AiModels {
             // Two parts of one model: the engine is given the first and finds the second beside it by its name.
             files =
             listOf(
-                part("unsloth/Qwen4-35B-A3B-GGUF", "UD-Q4_K_M", "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf", 23664),
-                part("unsloth/Qwen4-35B-A3B-GGUF", "UD-Q4_K_M", "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf", 11520),
+                part(
+                    "unsloth/Qwen4-35B-A3B-GGUF",
+                    "UD-Q4_K_M",
+                    "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+                    23664,
+                ),
+                part(
+                    "unsloth/Qwen4-35B-A3B-GGUF",
+                    "UD-Q4_K_M",
+                    "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+                    11520,
+                ),
             ),
             platforms = BOTH,
             descriptionPl =

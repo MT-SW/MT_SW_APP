@@ -87,8 +87,7 @@ internal object DesktopUiWatchdog {
     }
 
     private fun reportStuck(silentMs: Long) {
-        val stacks =
-            Thread.getAllStackTraces().entries.filter { it.key.name.startsWith("AWT-EventQueue") }
+        val stacks = Thread.getAllStackTraces().entries.filter { it.key.name.startsWith("AWT-EventQueue") }
         val where = stacks.joinToString("\n") { (thread, stack) -> describe(thread, stack, STUCK_FRAMES) }
         Logger.w(tag = TAG) { "Okno nie odpowiada od $silentMs ms. Wątek okna:\n$where" }
     }
@@ -100,19 +99,23 @@ internal object DesktopUiWatchdog {
     }
 
     private fun reportBusy(before: Map<Long, Long>, after: Map<Long, Long>, spanMs: Long) {
-        val used =
-            after.mapValues { (id, nanos) ->
-                (nanos - (before[id] ?: nanos)).coerceAtLeast(0) / NANOS_IN_MS * PERCENT / spanMs
-            }
+        val used = after.mapValues { (id, nanos) ->
+            (nanos - (before[id] ?: nanos)).coerceAtLeast(0) / NANOS_IN_MS * PERCENT / spanMs
+        }
         val total = used.values.sum()
         if (total < CPU_BUSY_PERCENT) return
         val stacks = Thread.getAllStackTraces()
         val top =
-            used.entries.sortedByDescending { it.value }.take(TOP_THREADS).mapNotNull { (id, percent) ->
-                stacks.entries.firstOrNull { it.key.threadId() == id }?.let { (thread, stack) ->
-                    "$percent% " + describe(thread, stack, BUSY_FRAMES)
+            used.entries
+                .sortedByDescending { it.value }
+                .take(TOP_THREADS)
+                .mapNotNull { (id, percent) ->
+                    stacks.entries
+                        .firstOrNull { it.key.threadId() == id }
+                        ?.let { (thread, stack) ->
+                            "$percent% " + describe(thread, stack, BUSY_FRAMES)
+                        }
                 }
-            }
         Logger.w(tag = TAG) {
             "Procesor: wątki programu razem $total% jednego rdzenia przez ${spanMs / TICK_MS} s. Najwięcej:\n" +
                 top.joinToString("\n")

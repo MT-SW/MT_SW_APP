@@ -18,8 +18,8 @@ package org.meshtastic.core.data.manager
 
 /**
  * When a message that did not get out is sent once more. One send is one ordinary send: the radio makes its own tries
- * and only then reports the failure. After a failure packets from the mesh are waited for, 2 the first time, then 5,
- * 10 and 15 after each further failure, and 15 from then on. Success starts over.
+ * and only then reports the failure. After a failure packets from the mesh are waited for, 2 the first time, then 5, 10
+ * and 15 after each further failure, and 15 from then on. Success starts over.
  */
 internal class RetryBackoff {
     /** Sends made since the last success. */

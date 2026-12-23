@@ -46,8 +46,8 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.nodeBorderStroke
 import org.meshtastic.core.ui.component.nodeTintedContainer
 import org.meshtastic.core.ui.icon.Close
-import org.meshtastic.core.ui.icon.MessageEnroute
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.MessageEnroute
 import org.meshtastic.feature.messaging.component.getMessageBubbleShape
 
 /** Over a chat once the return time is near: one tap says all is well. */

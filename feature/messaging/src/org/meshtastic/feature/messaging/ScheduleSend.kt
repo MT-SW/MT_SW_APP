@@ -107,8 +107,7 @@ internal fun ScheduleSendWindow(
     val opened = remember { nowInstant.toLocalDateTime(zone) }
     // The next full hour of a late evening is tomorrow.
     var day by rememberSaveable { mutableIntStateOf(if (opened.hour == LAST_HOUR) 1 else 0) }
-    val time =
-        rememberTimePickerState(initialHour = (opened.hour + 1) % HOURS, initialMinute = 0)
+    val time = rememberTimePickerState(initialHour = (opened.hour + 1) % HOURS, initialMinute = 0)
     val chosen =
         LocalDateTime(opened.date.plus(DatePeriod(days = day)), LocalTime(time.hour, time.minute)).toInstant(zone)
 
