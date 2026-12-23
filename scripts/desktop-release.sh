@@ -17,12 +17,20 @@ case "$(uname -s)-$(uname -m)" in
   *) echo "Nie obsługuję tego systemu: $(uname -s) $(uname -m)" >&2; exit 1 ;;
 esac
 echo "Buduję aplikację na komputer dla: $system"
+mkdir -p build/logs
+czasy=build/logs/desktopRelease-czasy.log
+: >"$czasy"
+# Godzina każdego etapu, na ekranie i w build/logs/desktopRelease-czasy.log: widać, co trwa najdłużej.
+# The time of every stage, on screen and in build/logs/desktopRelease-czasy.log: shows what takes longest.
+etap() { printf '[%s, +%4ss] %s\n' "$(date +%H:%M:%S)" "$SECONDS" "$1" | tee -a "$czasy"; }
 base=$(sed -n 's/^VERSION_NAME_BASE=//p' config.properties)
 offset=$(sed -n 's/^VERSION_CODE_OFFSET=//p' config.properties)
 # A release build; without these the desktop app is built as a debug one.
 export MESHTASTIC_BUILD_LABEL="$base" MESHTASTIC_BUILD_CHANNEL=release
 export MESHTASTIC_BUILD_CODE=$(( $(git rev-list --count HEAD) + ${offset:-0} ))
+etap "pomocnik Bluetooth"
 bash scripts/build-multiplexer.sh
+etap "kompilacja i plik jar"
 if [ "$system" = windows-x64 ]; then
   # kotlin.bat must not see Git Bash's tools: its tar reads C:\ as a host, and it has no unzip.
   winpath=$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE '^(/usr/bin|/bin|/usr/local/bin|/mingw64/bin)$|/git/(usr|mingw64)/bin$' | paste -sd: -)
@@ -32,5 +40,7 @@ else
 fi
 jar=$(find build/tasks -path '*_desktopApp_*' -name '*executable.jar' | head -n 1)
 [ -n "$jar" ] || { echo "Nie znaleziono pliku jar w build/tasks" >&2; exit 1; }
+etap "instalator"
 bash scripts/package-desktop.sh "$base" "$system" "$jar" build/desktop
+etap "koniec"
 echo "Gotowe: $(pwd)/build/desktop"

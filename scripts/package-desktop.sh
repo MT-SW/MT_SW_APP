@@ -16,6 +16,11 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$root/build/logs"
+czasy=$root/build/logs/desktopRelease-czasy.log
+# Godzina każdego etapu, na ekranie i w build/logs/desktopRelease-czasy.log: widać, co trwa najdłużej.
+# The time of every stage, on screen and in build/logs/desktopRelease-czasy.log: shows what takes longest.
+etap() { printf '[%s, +%4ss] %s\n' "$(date +%H:%M:%S)" "$SECONDS" "$1" | tee -a "$czasy"; }
 
 [ $# -eq 4 ] || { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 label=$1 id=$2 jar=$3 out=$4
@@ -47,12 +52,14 @@ find_jdk() {
   echo "no JBR SDK found: run ./kotlin package first, or set DESKTOP_JDK" >&2
   return 1
 }
+etap "instalator: szukanie Javy"
 jdk=$(find_jdk)
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/in" "$out"
 
+etap "instalator: przepakowanie programu"
 # BouncyCastle ships signed; its signature files make the JVM reject a jar that merges its classes.
 # The jar carries the map's native libraries of every system (desktopApp/module.yaml); an installer keeps its own only.
 python3 -I -X utf8 - "$jar" "$work/in/app.jar" "$id" org.meshtastic.desktop.MainKt <<'PY'
@@ -119,6 +126,7 @@ PY
 # memory). Same rule files; no obfuscation. MTSW_NO_SHRINK=true skips it (to tell whether a problem comes from it).
 shrink_jar() {
   local version=7.9.1 sha=159a5c81f7a293520496b5896e3a2b8d56dff9d8d168b893188fb1a12525c4bb jmods java_bin before after
+  etap "instalator: pobieranie ProGuard"
   curl -fsSL --retry 5 --retry-delay 10 --connect-timeout 10 --max-time 600 -o "$work/proguard.zip" \
     "https://github.com/Guardsquare/proguard/releases/download/v$version/proguard-$version.zip" || return 1
   python3 -I -X utf8 - "$work/proguard.zip" "$work/proguard.jar" "proguard-$version/lib/proguard.jar" "$sha" <<'PY' || return 1
@@ -144,6 +152,7 @@ PY
     echo "-include compose.pro"
     echo "-dontobfuscate"
   } >"$work/all.pro"
+  etap "instalator: zmniejszanie (ProGuard)"
   (cd "$work" && "$java_bin" -Xmx4g -jar proguard.jar @all.pro >proguard.log 2>&1) || {
     grep -E 'Warning|Error|error' "$work/proguard.log" | head -n 40 >&2
     return 1
@@ -157,6 +166,7 @@ if [ "${MTSW_NO_SHRINK:-}" != true ]; then
 fi
 if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/MT_SW_APP-${id%%-*}_$release.jar"; fi
 
+etap "instalator: składanie Javy (jdeps, jlink)"
 # What the app loads that jdeps may miss (reflection, JNI): the list the Gradle build pinned, plus what jdeps finds.
 pinned=java.base,java.desktop,java.instrument,java.logging,java.management,java.naming,java.net.http,java.prefs,java.sql,jdk.accessibility,jdk.crypto.ec,jdk.httpserver,jdk.security.auth,jdk.unsupported
 found=$("$jdk/bin/jdeps" --print-module-deps --ignore-missing-deps --multi-release 25 "$work/in/app.jar" 2>/dev/null | tail -1 || true)
@@ -245,6 +255,7 @@ EOF
 build_dmg() {
   local plist="$work/dist/$name.app/Contents/Info.plist" pb=/usr/libexec/PlistBuddy sign=false app="$work/dist/$name.app"
   [ "${SIGN_MACOS:-}" = true ] && sign=true
+  etap "instalator: składanie aplikacji (jpackage)"
   "$jdk/bin/jpackage" --type app-image "${common[@]}" --mac-package-name "$name" --mac-package-identifier "$bundle_id" \
     --mac-app-category public.app-category.utilities
   # The texts of the system permission windows: Polish in the plist itself (the app's main language, like on the
@@ -272,6 +283,7 @@ build_dmg() {
     -c "Add :CFBundleURLTypes:0:CFBundleURLName string MT_SW link" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string meshtastic" "$plist"
   "$pb" -c "Set :LSMinimumSystemVersion 12.0" "$plist" 2>/dev/null || "$pb" -c "Add :LSMinimumSystemVersion string 12.0" "$plist"
+  etap "instalator: podpisywanie"
   if [ "$sign" = true ]; then
     : "${APPLE_SIGNING_IDENTITY:?SIGN_MACOS needs APPLE_SIGNING_IDENTITY}"
     codesign --force --deep --timestamp --options runtime --entitlements "$root/desktopApp/entitlements.plist" \
@@ -279,11 +291,13 @@ build_dmg() {
   else
     codesign --force --deep --sign - "$app"
   fi
+  etap "instalator: kompresja pliku dmg"
   "$jdk/bin/jpackage" --type dmg --app-image "$app" --name "$name" --app-version "$version" \
     --mac-package-name "$name" --mac-package-identifier "$bundle_id" --dest "$work/dmg"
   local dmg
   dmg=$(find "$work/dmg" -maxdepth 1 -name '*.dmg')
   if [ "$sign" = true ]; then
+    etap "instalator: sprawdzenie u Apple"
     codesign --force --timestamp --sign "$APPLE_SIGNING_IDENTITY" "$dmg"
     xcrun notarytool submit "$dmg" --apple-id "${APPLE_ID:?}" --password "${APPLE_APP_SPECIFIC_PASSWORD:?}" \
       --team-id "${APPLE_TEAM_ID:?}" --wait
@@ -321,4 +335,5 @@ case $id in
     cp "$work"/dist/*.exe "$out/MT_SW_APP-windows_$release.exe"
     ;;
 esac
+etap "instalator: gotowy"
 ls -l "$out"
