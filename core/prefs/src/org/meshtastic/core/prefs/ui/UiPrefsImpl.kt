@@ -267,7 +267,7 @@ class UiPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDisp
 
     override val liveActivity: StateFlow<Boolean?> =
         dataStore.data
-            .map<Preferences, Boolean?> { it[KEY_LIVE_ACTIVITY] ?: true }
+            .map<PrefsSnapshot, Boolean?> { it[KEY_LIVE_ACTIVITY] ?: true }
             .stateIn(scope, SharingStarted.Lazily, null)
 
     override fun setLiveActivity(enabled: Boolean) {
@@ -1101,7 +1101,7 @@ class UiPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDisp
         val KEY_ANDROID_WIDGET_NODE = intPrefsKey("android-widget-node")
         val KEY_ANDROID_WIDGET_SMALL = intPrefsKey("android-widget-small")
         val KEY_ANDROID_WIDGET_SECOND = intPrefsKey("android-widget-second")
-        val KEY_LIVE_ACTIVITY = booleanPreferencesKey("live-activity")
+        val KEY_LIVE_ACTIVITY = booleanPrefsKey("live-activity")
         val KEY_WIDGET_OTHERS_LIMIT = intPrefsKey("widget-others-limit")
         val KEY_PANORAMA_QUALITY = intPrefsKey("panorama-level")
         val KEY_PANORAMA_TEXTURE = booleanPrefsKey("panorama-texture")
