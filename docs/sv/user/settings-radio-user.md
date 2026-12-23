@@ -105,8 +105,10 @@ Under **Inställningar → LoRa**. Dessa inställningar avgör var och hur noden
 | Transparent läge | Gör noden till ett rått LoRa-modem för ett annat program, till exempel meshtasticd. Appen ber dig bekräfta innan du slår på det, eftersom meddelanden, positioner, noduppdateringar och fjärradministration slutar fungera från appen medan det är på. Du kan bara ändra det på noden du är ansluten till. En fjärrnod där det är på visas skrivskyddad, eftersom fjärradministration inte når en nod i transparent läge. Firmware som inte stöder det ignorerar inställningen, och sparandet säger det. Se [Transparent läge](connections#transparent-mode) | Av |
 | Använd förinställning | Stäng av för att ställa in **Spridningsfaktor**, **Kodningshastighet** och **Bandbredd** för hand i stället för att ta dem från modemförinställningen | På |
 
-Listan över förinställningar filtreras också efter vad din region lagligen tillåter, så en förinställning som är tillåten i en region visas inte i en annan. Att byta region kan därför göra din nuvarande förinställning olaglig.
-Appen rättar det åt dig och byter till regionens egen standard i stället för att lämna en oanvändbar inställning kvar. Listan över regioner filtreras i sin tur efter vad din firmware stöder,
+Listan över förinställningar filtreras också efter vad din region lagligen tillåter,
+så en förinställning som är tillåten i en region visas inte i en annan.
+Att byta region kan därför göra din nuvarande förinställning olaglig. Appen rättar det åt dig och byter till regionens egen standard i stället för att lämna en oanvändbar inställning kvar.
+Listan över regioner filtreras i sin tur efter vad din firmware stöder,
 så regionerna som lades till i 2.8 visas bara på 2.8 eller senare, tillsammans med den region som noden redan har satt.
 
 Vissa regioner är tilldelningar för amatörradio, vars förinställningar bara licensierade operatörer får använda. På firmware 2.8 eller nyare vet appen vilka regioner det är, och gråar ut hela listan **Förinställningar** tills **Licensierad amatörradio (Ham)** slås på för noden du konfigurerar. Texten under fältet säger det medan det är gråat.
@@ -211,7 +213,8 @@ Under **Inställningar → Enhetskonfiguration → Ström**. Dessa inställninga
 
 ## Nätverkskonfiguration
 
-Under **Inställningar → Enhetskonfiguration → Nätverk**, på noder med Wi-Fi eller Ethernet. När noden är på ett nätverk visar ett kort **Aktuella anslutningar:** överst dess **Wi-Fi-IP:** eller **Ethernet-IP:**.
+Under **Inställningar → Enhetskonfiguration → Nätverk**, på noder med Wi-Fi eller Ethernet.
+När noden är på ett nätverk visar ett kort **Aktuella anslutningar:** överst dess **Wi-Fi-IP:** eller **Ethernet-IP:**.
 
 > ⚠️ **Varning:** Att slå på **WiFi aktiverat** eller **Ethernet aktiverat** avslutar Bluetooth-anslutningen mellan din telefon och noden. Anslut via nätverket igen efteråt från skärmen [Anslutningar](connections), eller stäng av Wi-Fi igen från nodens egen skärm eller över USB. Att spara den här skärmen startar alltid om noden.
 
@@ -259,13 +262,16 @@ Under **Inställningar → Säkerhet**. Skärmen är grupperad i kort: **Paketen
 
 ### Låsningsläge
 
-Låsning krypterar enhetens lagring och kräver en lösenfras för varje anslutning. Det kräver firmware som stöder det. Raden visas inte annars.
+Låsning krypterar enhetens lagring och kräver en lösenfras för varje anslutning.
+Det kräver firmware som stöder det. Raden visas inte annars.
 
 > ⚠️ **Varning:** Det finns ingen återställning av lösenfrasen. Om du förlorar den måste du radera enheten för att få tillbaka den,
 > vilket förstör dess nycklar, kanaler och inställningar.
 
-När du slår på det får du ange och bekräfta en lösenfras, och bekräfta att **det låser felsöknings-porten (SWD) på hårdvara där låsningen träder i kraft**. Den delen går inte att ångra från appen.
-Om du stänger av låsningen senare avkrypteras lagringen och enheten startar om, men porten förblir låst. För att öppna den igen krävs en fullständig chipradering med en felsökningsprobe, vilket förstör allt på enheten.
+När du slår på det får du ange och bekräfta en lösenfras, och bekräfta att **det låser felsöknings-porten (SWD) på hårdvara där låsningen träder i kraft**.
+Den delen går inte att ångra från appen.
+Om du stänger av låsningen senare avkrypteras lagringen och enheten startar om, men porten förblir låst.
+För att öppna den igen krävs en fullständig chipradering med en felsökningsprobe, vilket förstör allt på enheten.
 
 Tillsammans med lösenfrasen anger du gränserna som avslutar en session automatiskt:
 
@@ -275,7 +281,10 @@ Tillsammans med lösenfrasen anger du gränserna som avslutar en session automat
 | Timmar till utgång | Den verkliga livslängden för det upplåsta läget |
 | Sessionstak (minuter) | Ett tak per start för drifttiden i upplåst läge. 0, standard, betyder inget tak |
 
-När det är aktivt lyder raden *Aktiv — lagring krypterad, den här anslutningen autentiserad* när den är upplåst, eller *Aktiv — ange din lösenfras för att låsa upp den här anslutningen* när den inte är det. **Lås nu** avslutar den aktuella sessionen omedelbart. Upprepade felaktiga lösenfraser begränsas med en fördröjning innan du kan försöka igen.
+När det är aktivt lyder raden *Aktiv — lagring krypterad, den här anslutningen autentiserad* när den är upplåst,
+eller *Aktiv — ange din lösenfras för att låsa upp den här anslutningen* när den inte är det.
+**Lås nu** avslutar den aktuella sessionen omedelbart.
+Upprepade felaktiga lösenfraser begränsas med en fördröjning innan du kan försöka igen.
 
 ## Relaterade ämnen
 

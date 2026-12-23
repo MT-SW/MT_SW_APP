@@ -293,24 +293,29 @@ Beheer op afstand wijzigt de instellingen van een ander knooppunt via het mesh. 
 ### Back-up & herstellen
 
 **Instellingen → Back-up & herstellen** schrijft de volledige configuratie van het verbonden knooppunt naar een bestand met
-**Configuratie exporteren**, en leest een opgeslagen bestand terug met **Configuratie importeren**. Verkeersbeheerinstellingen worden
-geëxporteerd maar niet toegepast bij het importeren. Exporteer vóór een fabrieksreset, of om de instelling van het ene knooppunt
+**Configuratie exporteren**, en leest een opgeslagen bestand terug met **Configuratie importeren**.
+Verkeersbeheerinstellingen worden geëxporteerd maar niet toegepast bij het importeren.
+Exporteer vóór een fabrieksreset, of om de instelling van het ene knooppunt
 naar het andere te kopiëren. Het gedeelte wordt alleen getoond voor je eigen knooppunt, niet via beheer op afstand.
 
 Hetzelfde gedeelte maakt ook een back-up van de eigen gegevens van de app voor een knooppunt: de berichten en knooppunten
 zoals ze in de app zijn opgeslagen, niet de instellingen van het knooppunt.
 
 - **App-gegevens back-uppen** slaat die gegevens op in een bestand met de naam van het knooppunt en de datum.
-- **App-gegevens herstellen** vervangt de berichten en knooppunten van de app voor dat knooppunt door een back-up, na een bevestiging. Het accepteert alleen een onbeschadigde back-up die is gemaakt door een app met dezelfde databaseversie. Het herstel werkt pas nadat je de app opnieuw hebt gestart en opnieuw verbinding hebt gemaakt met dat knooppunt.
+- **App-gegevens herstellen** vervangt de berichten en knooppunten van de app voor dat knooppunt door een back-up, na een bevestiging.
+  Het accepteert alleen een onbeschadigde back-up die is gemaakt door een app met dezelfde databaseversie.
+  Het herstel werkt pas nadat je de app opnieuw hebt gestart en opnieuw verbinding hebt gemaakt met dat knooppunt.
 
 Beide verbreken eerst de verbinding met het knooppunt, na een vraag, en werken op de gegevens van het knooppunt dat verbonden was.
-Is er geen knooppunt verbonden, dan werken ze op het laatst verbonden knooppunt. Ze blijven uitgeschakeld, met de regel
-*Maak eerst verbinding met een radio. Er zijn nog geen appgegevens om te back-uppen of te herstellen.*, totdat de app gegevens voor een knooppunt heeft opgeslagen.
+Is er geen knooppunt verbonden, dan werken ze op het laatst verbonden knooppunt. Ze blijven uitgeschakeld,
+met de regel *Maak eerst verbinding met een radio. Er zijn nog geen appgegevens om te back-uppen of te herstellen.*, totdat
+de app gegevens voor een knooppunt heeft opgeslagen.
 
 ### Geavanceerd
 
 **Instellingen → Geavanceerd** verzamelt de hulpmiddelen die lokale status lezen of herschrijven, en wordt ook alleen voor je eigen knooppunt getoond:
-**Firmware-update** op OTA-hardware, **Knooppuntdatabase opschonen**, **TAK-server**, **Lokale meshontdekking** en het **Foutopsporingspaneel**.
+**Firmware-update** op OTA-hardware, **Knooppuntdatabase opschonen**,
+**TAK-server**, **Lokale meshontdekking** en het **Foutopsporingspaneel**.
 
 #### Knooppuntdatabase opschonen
 
@@ -318,8 +323,10 @@ Verwijdert knooppunten uit je knooppuntdatabase — uit de kopie van de app *en*
 geen opschoning die alleen het scherm betreft. De twee filters werken samen in plaats van los van elkaar; het scherm noemt
 dit *Selections are additive*.
 
-- **Knooppunten opschonen die langer dan N dagen niet zijn gezien** — geldt altijd. De schuifregelaar loopt van 7 dagen tot 365 en begint op 30; met **Alleen onbekende knooppunten opschonen** aan, daalt de ondergrens naar 0.
-- **Alleen onbekende knooppunten opschonen** — beperkt dezelfde opschoning tot knooppunten die nooit hun gebruikersinformatie hebben verzonden. De leeftijdsgrens geldt daarbovenop.
+- **Knooppunten opschonen die langer dan N dagen niet zijn gezien** — geldt altijd. De schuifregelaar loopt van 7 dagen tot
+  365 en begint op 30; met **Alleen onbekende knooppunten opschonen** aan, daalt de ondergrens naar 0.
+- **Alleen onbekende knooppunten opschonen** — beperkt dezelfde opschoning tot knooppunten die nooit hun gebruikersinformatie
+  hebben verzonden. De leeftijdsgrens geldt daarbovenop.
 
 Het scherm toont de knooppunten die voor verwijdering in de wachtrij staan terwijl je de filters verplaatst. **Nu opschonen**
 voert de verwijdering uit, na nog een bevestiging, en dat kan niet ongedaan worden gemaakt. Favoriete knooppunten, genegeerde
@@ -352,7 +359,8 @@ Het bevat, in volgorde:
 - **Systeem-AI** — verschijnt alleen waar app-functies beschikbaar zijn; zie
   [App-functies](app-functions).
 
-Een gedeelte **Machtigingen** staat boven **App**, zodat een gebruiker die tijdens de introductie een machtiging oversloeg, daar alsnog bij kan.
+Een gedeelte **Machtigingen** staat boven **App**, zodat een gebruiker
+die tijdens de introductie een machtiging oversloeg, daar alsnog bij kan.
 **Informatie** staat eronder, met **Introductie tonen**, **App-meldingen**, **Systeeminstellingen**, **Over**, de appversie en **Chirpy Hop**,
 het hardloopspel. **Help & documentatie** sluit het scherm af.
 
@@ -361,9 +369,11 @@ het hardloopspel. **Help & documentatie** sluit het scherm af.
 **Instellingen → Over** toont de eigen identiteit van de app in plaats van die van het knooppunt, in drie gedeelten:
 
 - **Wat is MT_SW?** — een korte beschrijving van het project.
-- **Apps** — opent met **Hardware nodig?**, een roulerende carrousel van populaire apparaten die doorlinkt naar waar je er een kunt kopen.
+- **Apps** — opent met **Hardware nodig?**, een roulerende carrousel van populaire apparaten die doorlinkt
+  naar waar je er een kunt kopen.
   Ook staan hier de GitHub-repository, de lopende appversie en **Dankbetuigingen** (zie het volgende gedeelte).
-- **Projectinformatie** — links naar de website, naar deze documentatie, en naar de GNU GPL v3-licentie waaronder de app wordt uitgebracht.
+- **Projectinformatie** — links naar de website, naar deze documentatie, en naar de GNU GPL v3-licentie
+  waaronder de app wordt uitgebracht.
 
 De voettekst vermeldt het auteursrecht en dat de app vrije software is zonder garantie,
 die je onder dezelfde licentie mag verspreiden.

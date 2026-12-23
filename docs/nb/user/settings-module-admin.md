@@ -51,7 +51,8 @@ Kobler mesh-meldinger til og fra en MQTT-megler for internettforbindelse. Slik u
 | Username | Brukernavn for pålogging | Den offentlige meglerens |
 
 Når du slår på **Map Reporting**, vises et samtykkekort med overskriften *Consent to Share Unencrypted Node Data
-via MQTT*, med en bryter **I agree.** under. Resten av kortet finnes ikke på skjermen før du har samtykket:
+via MQTT*, med en bryter **I agree.** under. Resten av kortet finnes ikke på skjermen
+før du har samtykket:
 
 | Innstilling | Beskrivelse |
 |---------|-------------|
@@ -80,8 +81,9 @@ Slår på seriell portkommunikasjon for eksterne enhetstilkoblinger (GPS-moduler
 Styrer summer-, LED- eller vibrasjonsvarsler på nodemaskinvaren din. Nyttig for enheter som må signalere fysisk når en melding kommer — særlig nyttig for ubemannede eller utendørs installasjoner.
 
 Det finnes to uavhengige utløsere — en innkommende **melding**, og et mottatt **bjelle**-tegn —
-og hver kan styre LED-en, summeren og vibrasjonsmotoren hver for seg, noe som gir seks brytere. Fastvaren slår på
-modulen, og velger utgangene, på maskinvare som har summer, vibrasjonsmotor eller varsel-LED; ellers er alt av fra start.
+og hver kan styre LED-en, summeren og vibrasjonsmotoren hver for seg, noe som gir seks brytere. Fastvaren
+slår på modulen og velger utgangene, på maskinvare med summer, vibrasjonsmotor eller varsel-LED;
+ellers er alt av fra start.
 
 | Innstilling | Beskrivelse |
 |---------|-------------|
@@ -115,7 +117,10 @@ Mellomlagrer meldinger for noder som var midlertidig frakoblet, og spiller dem a
 
 Automatisk verktøy for rekkeviddetest, for å vurdere linkkvaliteten mellom noder. Når den er på, sender noden jevnlig testmeldinger med tellere som øker. En mottakernode logger disse meldingene, slik at du kan gå eller kjøre bort og senere analysere på hvilken avstand meldingene sluttet å komme frem.
 
-Range Test fungerer bare på en sikret primærkanal. Så lenge primærkanalen din fortsatt bruker standard kanalnøkkel, er kontrollene for intervall og CSV deaktivert — du kan fortsatt slå av en modul som allerede er på — og ved lagring slås modulen av med makt hvis kanalen har gått tilbake til offentlig.
+Range Test fungerer bare på en sikret primærkanal. Så lenge primærkanalen fortsatt bruker standard kanalnøkkel,
+er intervall- og CSV-kontrollene deaktivert — du kan likevel slå av en modul som allerede er på — og ved lagring
+slås modulen av med makt hvis primærkanalen er gått tilbake til
+offentlig.
 
 | Innstilling | Beskrivelse | Standard |
 |---------|-------------|---------|
@@ -159,11 +164,12 @@ Forhåndsdefinerte meldinger som kan velges med nodens fysiske knapper (for node
 | Send Bell | Send et bjelle-tegn sammen med meldingen, så den mottakende nodens External Notification-modul kan lyde | Av |
 | Up/Down/Select Input | Et eget, enklere inndataoppsett med opp-/ned-/velg-knapper i stedet for en koder | Av |
 
-Noen kort med innebygde dreiekodere eller taster leveres med inndatainnstillingene allerede fylt ut. To eldre felt, **Canned message enabled** og **Allow input source**, vises bare for en node med fastvare eldre enn 2.7, eller mens de fortsatt har en verdi.
+Noen kort med innebygde dreiekodere eller taster leveres med inndatainnstillingene allerede fylt ut. To eldre felt,
+**Canned message enabled** og **Allow input source**, vises bare for en node med fastvare eldre enn 2.7, eller mens de fortsatt har en verdi.
 
 ### Audio-modul
 
-Støtte for Codec2-lyd for talekommunikasjon med lav båndbredde over mesh-nettet. Dette er en **eksperimentell** funksjon som koder tale til svært små datapakker med Codec2-kodeken. Den krever spesifikk maskinvare, en I2S-mikrofon og høyttaler, og talekvaliteten er lav.
+Codec2-lydstøtte for talekommunikasjon med lav båndbredde over mesh-nettet. Dette er en **eksperimentell** funksjon som koder tale til svært små datapakker med Codec2-kodeken. Den krever spesifikk maskinvare, en I2S-mikrofon og høyttaler, og talekvaliteten er lav.
 
 | Innstilling | Beskrivelse | Standard |
 |---------|-------------|---------|
@@ -245,11 +251,15 @@ Statusmeldingen har ingen modulskjerm. Den redigeres sammen med resten av nodens
 
 ### Mesh Beacon-modul
 
-Kringkaster en invitasjon til mesh-nettet ditt, og mottar invitasjoner fra andre. Oppføringen vises bare på noder med fastvare 2.8.0 eller nyere. Se [Local Mesh Discovery](discovery) for hele gjennomgangen.
+Kringkaster en invitasjon til mesh-nettet ditt, og mottar invitasjoner fra andre. Oppføringen vises bare på noder med fastvare 2.8.0 eller nyere. Se [Local Mesh Discovery](discovery) for hele
+gjennomgangen.
 
 ### TAK-modul
 
-Integrasjon med Team Awareness Kit for samvirke med ATAK og WinTAK. Oppføringen heter **TAK (ATAK)**. To ting må stemme før den vises i modullisten: noden kjører fastvare 2.8.0 eller nyere, og **Device Role** under **Settings → Device configuration → Device** er satt til **TAK** eller **TAK Tracker**. Se [TAK Integration](tak) for detaljert oppsett og bruk.
+Integrasjon med Team Awareness Kit for samvirke med ATAK og WinTAK. Oppføringen heter
+**TAK (ATAK)**. To ting må stemme før den vises i modullisten: noden kjører
+fastvare 2.8.0 eller nyere, og **Device Role** under **Settings → Device configuration → Device** er
+satt til **TAK** eller **TAK Tracker**. Se [TAK Integration](tak) for detaljert oppsett og bruk.
 
 ## Administrasjon
 
@@ -279,22 +289,30 @@ Fjernadministrasjon endrer en annen nodes innstillinger over mesh-nettet. Målno
 
 ### Sikkerhetskopi og gjenoppretting
 
-**Settings → Backup & Restore** skriver hele konfigurasjonen til den tilkoblede noden til en fil med **Export configuration**, og leser en lagret fil inn igjen med **Import configuration**. Innstillinger for Traffic Management eksporteres, men brukes ikke ved import. Eksporter før en fabrikkinnstilling, eller for å kopiere oppsettet fra én node til en annen. Seksjonen vises bare for din egen node, ikke ved fjernadministrasjon.
+**Settings → Backup & Restore** skriver hele konfigurasjonen til den tilkoblede noden til en fil med
+**Export configuration**, og leser en lagret fil inn igjen med **Import configuration**.
+Innstillinger for Traffic Management eksporteres, men brukes ikke ved import. Eksporter før en fabrikkinnstilling, eller for å kopiere ett nodeoppsett over på en annen. Seksjonen vises bare for din egen node, ikke ved fjernadministrasjon.
 
-Den samme seksjonen sikkerhetskopierer appens egne data for en node: meldingene og nodene slik de er lagret i appen, ikke nodens innstillinger.
+Den samme seksjonen sikkerhetskopierer appens egne data for en node: meldingene og nodene slik de er lagret i appen,
+ikke nodens innstillinger.
 
 - **Back up app data** lagrer disse dataene i en fil som er oppkalt etter noden og datoen.
-- **Restore app data** erstatter appens meldinger og noder for den noden med en sikkerhetskopi, etter en bekreftelse. Den godtar bare en uskadet sikkerhetskopi laget av en app med samme databaseversjon. Gjenopprettingen trer i kraft etter at du har startet appen på nytt og koblet til den noden igjen.
+- **Restore app data** erstatter appens meldinger og noder for den noden med en sikkerhetskopi, etter en bekreftelse. Den godtar bare en uskadet sikkerhetskopi laget av en app med samme databaseversjon.
+  Gjenopprettingen trer i kraft etter at du har startet appen på nytt og koblet til den noden igjen.
 
 Begge kobler først fra noden, etter å ha spurt, og virker på dataene til noden som var tilkoblet. Uten tilkoblet node virker de på noden som sist var tilkoblet. De er deaktivert, med linjen *Connect to a radio first. There is no app data to back up or restore yet.*, til appen har lagret data for en eller annen node.
 
 ### Avansert
 
-**Settings → Advanced** samler verktøyene som leser eller skriver om lokal tilstand, og vises også bare for din egen node: **Firmware Update** på maskinvare som støtter OTA, **Clean Node Database**, **TAK Server**, **Local Mesh Discovery** og **Debug Panel**.
+**Settings → Advanced** samler verktøyene som leser eller skriver om lokal tilstand, og vises også
+bare for din egen node: **Firmware Update** på maskinvare som støtter OTA, **Clean Node Database**,
+**TAK Server**, **Local Mesh Discovery** og **Debug Panel**.
 
 #### Clean Node Database
 
-Rydder noder ut av nodedatabasen din — fra appens kopi *og* fra nodens egen, så dette er ikke en ren visningsopprydding. De to filtrene kombineres i stedet for å virke hver for seg; skjermen sier det som *Selections are additive*.
+Rydder noder ut av nodedatabasen din — fra appens kopi *og* fra nodens egen, så dette er ikke bare en opprydding i
+visningen. De to filtrene kombineres i stedet for å virke hver for seg; skjermen sier det som
+*Selections are additive*.
 
 - **Clean up nodes last seen older than N days** — brukes alltid. Glideren går fra 7 dager til 365 og starter på 30; med **Clean up only unknown nodes** på synker minimumsverdien til 0.
 - **Clean up only unknown nodes** — begrenser den samme rydding til noder som aldri har sendt brukerinformasjonen sin. Aldersgrensen gjelder fortsatt i tillegg.
@@ -307,10 +325,12 @@ Skjermen viser nodene som står i kø for sletting når du endrer filtrene. **Cl
 
 ### App-innstillinger
 
-Seksjonen **App** på skjermen **Settings** konfigurerer appen i stedet for noden, og vises bare når din egen node er valgt. Den inneholder, i rekkefølge:
+Seksjonen **App** på skjermen **Settings** konfigurerer appen i stedet for noden, og vises
+bare når din egen node er valgt. Den inneholder, i rekkefølge:
 
 - **Allow analytics and crash reporting.** — velg å delta eller la være i diagnostikk. Bare Google Play-versjonen.
-- **Provide phone location to mesh** — del denne telefonens posisjon når noden ikke har GPS-fiks. Det krever presis posisjon: med omtrentlig posisjon tillatt spør appen om presis når du slår det på.
+- **Provide phone location to mesh** — del denne telefonens posisjon når noden ikke har GPS-fiks.
+  Det krever presis posisjon: med omtrentlig posisjon tillatt spør appen om presis når du slår det på.
   Når telefonen ligger stille, hviler GPS-en: etter tre fiks på rad i samme område, med den presisjonen noden deler sin posisjon med, slutter appen å be om posisjon til telefonen beveger seg, og noden fortsetter å kringkaste siste posisjon. GPS-en forblir på når ingen kanal deler posisjon, med full presisjon, i rollen Lost and Found, eller på en telefon uten bevegelsessensor.
 - **Compact encoding for Cyrillic** — hvordan lignende tegn i navn håndteres.
 - **Language**, **Theme** og **Units**. Foruten lys, mørk og dynamisk har **Theme** to **black and white**-temaer (lys: hvit bakgrunn og mørk tekst, mørk: svart bakgrunn og lys tekst). I dem er hele appen i gråtoner, inkludert signal, diagrammer, nodefarger og kartet. Dialoger og menyer kan fortsatt vise noen farger. **Units** er metrisk, imperisk eller følger systemet, og er
@@ -321,16 +341,21 @@ Seksjonen **App** på skjermen **Settings** konfigurerer appen i stedet for node
 - **Node Layout** — hvor mye detalj hver rad i nodelisten viser.
 - **Wi-Fi Provisioning for mPWRD-OS** — se [Connections](connections).
 - **Message Filter** — skjuler innkommende meldinger som inneholder ord du lister opp. Uten konfigurerte ord gjør den ingenting.
-- **System AI** — vises bare der appfunksjoner er tilgjengelig; se [App Functions](app-functions).
+- **System AI** — vises bare der appfunksjoner er tilgjengelig; se
+  [App Functions](app-functions).
 
-Seksjonen **Permissions** ligger over **App**, slik at en bruker som hoppet over en tillatelse under oppstarten kan gå tilbake til den. **Information** ligger under den, med **Show Introduction**, **App Notifications**, **System Settings**, **About**, appversjonen og **Chirpy Hop**, løpespillet. **Help & Documentation** avslutter skjermen.
+En seksjon **Permissions** ligger over **App**, slik at en bruker som hoppet over en tillatelse under oppstarten
+kan gå tilbake til den. **Information** ligger under den, med **Show Introduction**, **App Notifications**,
+**System Settings**, **About**, appversjonen og **Chirpy Hop**, løpespillet. **Help & Documentation**
+avslutter skjermen.
 
 ### Om
 
 **Settings → About** viser appens egen identitet i stedet for nodens, i tre seksjoner:
 
 - **What is MT_SW?** — en kort beskrivelse av prosjektet.
-- **Apps** — åpnes med **Need Hardware?**, et roterende karusell med populære enheter som lenker til der du kan kjøpe en. Den viser også GitHub-depotet, den kjørende appversjonen og **Acknowledgements** (se neste avsnitt).
+- **Apps** — åpnes med **Need Hardware?**, et roterende karusell med populære enheter som lenker til der du kan kjøpe en. Den viser også GitHub-depotet, den kjørende appversjonen og
+  **Acknowledgements** (se neste avsnitt).
 - **Project information** — lenker til nettsiden, til denne dokumentasjonen og til GNU GPL v3-lisensen appen er utgitt under.
 
 Bunnteksten oppgir opphavsretten og at appen er fri programvare uten garanti, som du kan videredistribuere under samme lisens.

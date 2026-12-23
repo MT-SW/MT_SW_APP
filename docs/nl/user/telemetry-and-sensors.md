@@ -106,11 +106,16 @@ Handig voor het bewaken van zonnelading of accugezondheid op afgelegen knooppunt
    - **Luchtkwaliteitsmetingen** — deeltjes- en CO₂-waarden
    - **Vermogensmetingen** — de spannings- en stroomwaarden per kanaal
 
-   Omgeving heeft een extra schakelaar, **Show on device screen**, om de waarden op het eigen scherm van het knooppunt te tonen, en **Display Fahrenheit** om de temperaturen daar in Fahrenheit te tonen. Vermogen heeft **Power Screen** voor hetzelfde doel.
+   Omgeving heeft een extra schakelaar, **Show on device screen**, om de waarden op het eigen scherm van het knooppunt te tonen,
+   en **Display Fahrenheit** om de temperaturen daar in Fahrenheit te tonen. Vermogen heeft
+   **Power Screen** voor hetzelfde doel.
 
 ### Een interval kiezen
 
-Dit zijn richtwaarden, geen vaste schema's. Op een druk mesh schakelt de firmware automatisch over op langere intervallen, afhankelijk van hoeveel knooppunten online zijn, dus je hoeft ze niet voor elke meshgrootte met de hand af te stellen. Verlaag het interval alleen bewust om batterij te sparen.
+Dit zijn richtwaarden, geen vaste schema's. Op een druk mesh schakelt de firmware automatisch over op langere intervallen,
+afhankelijk van hoeveel knooppunten online zijn, dus je hoeft ze niet voor elke meshgrootte met de hand af te stellen.
+Verlaag het interval alleen bewust om batterij te sparen.
+
 
 ## Luchtkwaliteitsmetingen
 

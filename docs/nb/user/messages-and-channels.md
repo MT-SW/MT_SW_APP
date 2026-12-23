@@ -112,7 +112,10 @@ Fanen **Meldinger** lister samtalene dine. Hver rad viser det du trenger å vite
 
 ### Samtalebobler
 
-På Android 11 og nyere kan et meldingsvarsel åpnes som en flytende **boble** som ligger over alt annet du gjør. Trykk på boble-ikonet på varselet for å gjøre en samtale til boble; Android husker valget per samtale, og systemets innstillinger for bobler styrer om de tilbys i det hele tatt.
+På Android 11 og nyere kan et meldingsvarsel åpnes som en flytende **boble**
+som ligger over alt annet du gjør. Trykk på boble-ikonet på varselet for å gjøre
+en samtale til boble; Android husker valget per samtale, og systemets
+innstillinger for bobler styrer om de tilbys i det hele tatt.
 
 ### Meldingsstatus
 
@@ -201,9 +204,9 @@ Meldinger støtter lett innebygd **Markdown**. Mottatte meldinger viser stilen m
 
 | Type | Syntaks | Vises som |
 |------|---------|-----------|
-| Fet | `**fet**` | **fet** |
-| Kursiv | `*kursiv*` | *kursiv* |
-| Gjennomstreking | `~~strike~~` | ~~strike~~ |
+| Fet | `**bold**` | **fet** |
+| Kursiv | `*italic*` | *kursiv* |
+| Gjennomstreking | `~~strike~~` | ~~gjennomstreket~~ |
 | Innebygd kode | `` `code` `` | monospace `code` |
 | Lenke | `[label](https://example.com)` | en klikkbar **etikett** |
 
@@ -232,19 +235,30 @@ Reaksjoner bruker mindre mesh-båndbredde enn fulle tekstmeldinger.
 
 ### Svare
 
-**Sveip en melding mot høyre** for å svare på den — skriveboksen åpnes med den meldingen sitert. Når du sveiper forbi svar-terskelen, aktiveres handlingen; slipper du før den, spretter den tilbake uten at noe sendes. Svar finnes også i handlingsarket, som åpnes ved å trykke og holde og deretter trykke **Flere meldingshandlinger**.
+**Sveip en melding mot høyre** for å svare på den — skriveboksen åpnes med den meldingen sitert.
+Når du sveiper forbi svar-terskelen, aktiveres handlingen; slipper du før den, spretter den tilbake uten at noe sendes.
+Svar finnes også i handlingsarket, som åpnes ved å trykke og holde og deretter trykke **Flere meldingshandlinger**.
 
 ### Dagsskillere
 
-Meldinger grupperes etter dag. Skilleren over første melding hver dag viser **I dag** eller **I går** for de to siste dagene, og selve datoen for eldre.
+Meldinger grupperes etter dag. Skilleren over første melding hver dag viser **I dag**
+eller **I går** for de to siste dagene, og selve datoen for eldre.
 
 ### Hopp til siste
 
-Å scrolle tilbake i en samtale viser en hopp-til-siste-knapp. Når meldinger kommer mens du er scrollet opp, viser den den siste avsenderen og legger til et antall andre uleste meldinger. Tallet er meldinger, ikke personer — fem uleste fra én person vises som navnet hans eller hennes **+4**.
+Å scrolle tilbake i en samtale viser en hopp-til-siste-knapp. Når meldinger kommer mens du er scrollet opp,
+viser den den siste avsenderen og legger til et antall andre uleste meldinger. Tallet er meldinger, ikke personer — fem uleste fra én person
+vises som navnet hans eller hennes **+4**.
 
 ### Meldingshandlinger
 
-Trykk og hold eller dobbelttrykk en melding for å åpne hurtigreaksjonslinjen, og trykk deretter **Flere meldingshandlinger** (overløpsikonet på linjen) for å åpne handlingsarket. Emoji-raden går over toppen av arket — der reaksjonene ligger. Under den vises **Signert · verifisert** på en melding hvis signatur noden din sjekket mot avsenderens nøkkel, og **Leveringsbevis**, **Leveringsbevis mislyktes** eller **Leveringsbevis ikke sjekket** vises når bekreftelsen for meldingen din hadde et leveringsbevis. Meldingens tidspunkt og leveringsstatus kommer etter det, og for en mottatt melding noden som videresendte den til deg, for eksempel **Videresendt av Ridge (0x5A)**. Ingen videresender vises for en melding som ble hørt direkte fra avsenderen, eller en som noden din fikk via MQTT. En melding som gikk over en MQTT-bro og deretter nådde noden din via LoRa, viser sin siste LoRa-videresender, hvis noden din kjører fastvare 2.7.5 eller nyere. Deretter disse handlingene:
+Trykk og hold eller dobbelttrykk en melding for å åpne hurtigreaksjonslinjen, og trykk deretter **Flere meldingshandlinger**
+(overløpsikonet på linjen) for å åpne handlingsarket. Emoji-raden går over toppen av arket — der reaksjonene ligger. Under den vises
+**Signert · verifisert** på en melding hvis signatur noden din sjekket mot avsenderens nøkkel, og **Leveringsbevis**, **Leveringsbevis mislyktes**
+eller **Leveringsbevis ikke sjekket** vises når bekreftelsen for meldingen din hadde et leveringsbevis. Meldingens tidspunkt og leveringsstatus kommer etter det,
+og for en mottatt melding noden som videresendte den til deg, for eksempel **Videresendt av Ridge (0x5A)**. Ingen videresender vises for en melding
+som ble hørt direkte fra avsenderen, eller en som noden din fikk via MQTT. En melding som gikk over en MQTT-bro og deretter nådde noden din via LoRa,
+viser sin siste LoRa-videresender, hvis noden din kjører fastvare 2.7.5 eller nyere. Deretter disse handlingene:
 
 - **Svar** — siter meldingen i svaret ditt
 - **Kopier** — kopier meldingsteksten til utklippstavlen
@@ -255,7 +269,9 @@ Trykk og hold eller dobbelttrykk en melding for å åpne hurtigreaksjonslinjen, 
 
 ### Meldingsprioritet
 
-Appen sender alle meldinger du skriver med samme, standard prioritet — det finnes ingen nød- eller varselklasse å velge, og ingenting i appen løfter en direktemelding over en kanalkringkasting. Eventuell prioritering mellom dem skjer i fastvaren, ikke her. (Appen merker noen av sine egne interne pakker, for eksempel admin- og traceroute-pakker, som pålitelige eller bakgrunnstrafikk, men det kan du ikke styre fra meldingsskriveren.)
+Appen sender alle meldinger du skriver med samme, standard prioritet — det finnes ingen nød- eller varselklasse å velge, og ingenting i appen løfter en direktemelding over en kanalkringkasting.
+Eventuell prioritering mellom dem skjer i fastvaren, ikke her. (Appen merker noen av sine egne interne pakker, for eksempel admin- og traceroute-pakker, som pålitelige eller bakgrunnstrafikk,
+men det kan du ikke styre fra meldingsskriveren.)
 
 ### Meldingsgrenser
 

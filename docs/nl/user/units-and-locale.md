@@ -145,13 +145,17 @@ Sommige telefoons bieden het menu **Regionale voorkeuren** helemaal niet en tone
 
 ### De eenheden in de app overschrijven
 
-Niet elk apparaat kan elke voorkeur weergeven — sommige fabrieksversies hebben helemaal geen regionale voorkeuren, sommige bieden maar één Engelse variant, en Britse regio's zijn voor afstand imperiaal, zelfs als je hoogte liever in meter leest. Voor die gevallen heeft de app zijn eigen schakelaar:
+Niet elk apparaat kan elke voorkeur weergeven — sommige fabrieksversies hebben helemaal geen regionale voorkeuren, sommige bieden maar één Engelse variant,
+en Britse regio's zijn voor afstand imperiaal, zelfs als je hoogte liever in meter leest. Voor die gevallen
+heeft de app zijn eigen schakelaar:
 
 1. Open in MT_SW **Instellingen → Eenheden**
 2. Kies **Systeemstandaard**, **Metrisch** of **Imperiaal**
 3. Elk scherm wordt meteen bijgewerkt — geen herstart nodig
 
-**Systeemstandaard** volgt de regio- en meetinstellingen van je telefoon of computer. Met **Metrisch** of **Imperiaal** geldt het voor alles, ook temperatuur (metrisch → °C, imperiaal → °F), zelfs waar de eigen regionale voorkeuren van het systeem iets anders zeggen. De instelling bestaat op zowel Android als desktop.
+**Systeemstandaard** volgt de regio- en meetinstellingen van je telefoon of computer. Met **Metrisch** of **Imperiaal** geldt het voor alles, ook temperatuur (metrisch → °C, imperiaal → °F),
+zelfs waar de eigen regionale voorkeuren van het systeem iets anders zeggen.
+De instelling bestaat op zowel Android als desktop.
 
 ## Gerelateerde onderwerpen
 
