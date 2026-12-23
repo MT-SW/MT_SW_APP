@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Registos de depuração
+parent: Guia do utilizador
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Ver e exportar os registos de depuração da própria aplicação a partir da aplicação, e anexar uma captura a um relatório de erro para ajudar a diagnosticar problemas — sem adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Registos de depuração
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Quando algo funciona mal, os registos de depuração da aplicação são a coisa mais útil que pode anexar a um relatório de erro. O MT_SW pode recolhê-los **por si, a partir da própria aplicação** — não precisa de `adb` nem de qualquer ferramenta de computador para os recolher.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Abra o **Painel de depuração** em **Definições → Avançado → Painel de depuração**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Se estiver a abrir um pedido, exporte os seus registos (ver [Exportar](#exporting)) e anexe o ficheiro `.txt` ao seu relatório: os erros do MT_SW reportam-se em **Definições → Reportar um erro ou ideia** (o nosso Discord, os grupos e a mesh); só quando o erro também acontece na aplicação original pode ser reportado no [registo de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de registos que cubra o momento em que o problema aconteceu transforma "não funciona" numa coisa que um programador consegue de facto seguir.
 
-## The two tabs
+## Os dois separadores
 
-The Debug Panel has three tabs:
+O Painel de depuração tem quatro separadores (**Registos do dispositivo** é um acrescento do MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pacotes** — o tráfego da mesh descodificado que o seu nó enviou e recebeu (mensagens ao nível do protocolo). Útil para diagnosticar o comportamento da mesh e do encaminhamento.
+- **Registos da aplicação** — o registo de diagnóstico da própria aplicação (*logcat* do Android), incluindo avisos, erros e rastreios de pilha da própria aplicação. Normalmente é isto que um relatório de erro precisa.
+- **Registos do dispositivo** — registos em direto enviados pelo próprio rádio (o mesmo da sua porta série), com pesquisa, cores por nível e exportação. Ative primeiro "Registos de depuração" nas definições de segurança do dispositivo. Por Bluetooth funciona com qualquer firmware; por Wi-Fi e USB só com o firmware MT_SW.
+- **Espelho** — uma vista em direto do ecrã do nó ligado com comandos remotos; ver [Espelho](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Os separadores **Pacotes** e **Registos da aplicação** têm cada um o seu próprio botão de **exportação** e produzem o seu próprio ficheiro, por isso pode levar o que for relevante — ou ambos.
 
-## Viewing packets
+## Ver os pacotes
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+O separador **Pacotes** lista cada pacote registado; toque num para o expandir, incluindo o seu conteúdo descodificado quando existe.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Pesquisa** — escreva em **Pesquisar nos registos…** para destacar as correspondências, e avance entre elas com as setas.
+- **Filtros** — acrescente os seus próprios filtros de texto, ou escolha entre **Filtros predefinidos**: o ID do seu próprio nó, o endereço de difusão `!ffffffff`, `decoded`, a data de hoje e cada nome de porta. O interruptor de correspondência alterna entre corresponder a qualquer filtro ou a todos.
+- **Definições** — o ícone de engrenagem mostra **Guardar registos da mesh**, que liga ou desliga a escrita dos pacotes no registo, e **Período de retenção do registo da mesh**, de uma hora a um ano, ou **Nunca apagar registos**.
+- **Limpar registos** — o ícone de apagar remove todos os pacotes guardados, depois de confirmar.
 
-## Viewing app logs
+## Ver os registos da aplicação
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+O separador **Registos da aplicação** mostra as linhas de registo mais recentes **apenas desta aplicação** — nunca de outras aplicações do seu telemóvel.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Pesquisa** — escreva na caixa de pesquisa para filtrar as linhas correspondentes.
+- **Filtro de nível** — os chips **V / D / I / W / E** ativam e desativam as linhas Verbose, Debug, Info, Warn e Error. Toque num nível para o ocultar; toque de novo para o repor. As linhas Fatal são sempre mostradas.
+- **Atualizar** — o ícone de atualizar volta a ler os registos mais recentes.
 
-Error and warning lines are tinted so problems stand out.
+As linhas de erro e de aviso são coloridas para que os problemas se destaquem.
 
-## Mirror
+## Espelho
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+O separador **Espelho** mostra o ecrã do nó ligado. Diz **Não ligado a um dispositivo.** sem ligação, e **O espelho do ecrã precisa de firmware mais recente** quando o nó não reporta um ecrã; o D-pad continua a enviar teclas nesse caso.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Espelho desligado / A espelhar** — o interruptor transmite o ecrã continuamente, e **Atualizar** obtém um único fotograma. Num ecrã e-ink prefira **Atualizar**, porque o ecrã atualiza devagar.
+- **D-pad** — as teclas de seta, **OK** e **Voltar** pressionam os botões do nó.
+- **Teclado** — o chip **Teclado** captura as teclas: as setas navegam, Enter é OK, Esc é voltar, e o texto escrito chega ao nó. Num nó sem ecrã tátil, tocar na imagem espelhada também alterna essa opção. Num nó com ecrã tátil, um toque ou toque prolongado na imagem envia um toque, e um deslizar envia uma direção.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+O espelhamento para quando sai do separador, e os controlos ficam desativados num nó gerido.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+O espelhamento exige firmware mais recente do que 2.8.2 num nó com BaseUI. Os nós InkHUD não podem ser espelhados, e os nós Meshtastic UI (MUI) só com firmware compilado com espelhamento MUI, que nenhuma versão ativa, e só em placas que também possam correr o BaseUI. Um nó MUI transmite para uma ligação de cada vez, por isso uma segunda aplicação não recebe imagem até a primeira parar.
 
-## Exporting
+## Exportar
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Toque no ícone de **transferir** para guardar os registos atuais num ficheiro. A aplicação mostra primeiro um aviso sobre o que o ficheiro contém — confirme-o e depois escolha onde o ficheiro fica através do seletor de ficheiros do sistema. O ficheiro tem um nome com data e hora (por exemplo `meshtastic_logcat_20260701_143312.txt`), para que exportações repetidas nunca se sobreponham. O mesmo aviso protege a exportação do separador **Pacotes**. Depois do aviso, a aplicação pergunta o formato: texto ou JSON (os mesmos dados, sem chaves nem palavras-passe, numa forma estruturada), para os registos de pacotes, os registos do dispositivo e o logcat.
 
-Attach that file to your GitHub issue.
+Anexe esse ficheiro ao seu relatório (ver acima para onde o enviar).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Privacidade:** As exportações **ocultam automaticamente** as chaves privadas, as chaves de administração, as chaves de sessão e as PSK dos canais, e suprimem os bytes brutos dos pacotes. Tudo o resto fica — o ficheiro pode conter o texto das suas mensagens, localizações precisas e detalhes dos nós. Leia-o antes de o partilhar publicamente, e partilhe-o em privado se tiver qualquer dúvida.
 
-## Desktop
+## Computador
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+A aplicação de computador não tem logcat do sistema, por isso o separador **Registos da aplicação** mostra a própria saída de registo capturada pela aplicação. A pesquisa, a filtragem e a exportação funcionam da mesma forma. As versões de produção capturam linhas Info, Warn e Error; as linhas Verbose e Debug só aparecem nas versões de desenvolvimento.
 
-## Related Topics
+## Temas relacionados
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Ajuda e documentação na aplicação](help-and-docs) — ler esta documentação offline dentro da aplicação
+- [Ligações](connections) — se o problema for ligar-se ao nó para começar

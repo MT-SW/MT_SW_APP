@@ -1,9 +1,9 @@
 ---
-title: App Functions
-parent: User Guide
+title: Funções da aplicação
+parent: Manual do Utilizador
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Disponibilize as funções da rede mesh ao sistema Android e a assistentes de IA no dispositivo, como o Gemini, para que executem fluxos da rede sem abrir a aplicação.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Funções da aplicação
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+As funções da aplicação expõem as capacidades da MT_SW ao sistema Android e a assistentes de IA no dispositivo (como o Gemini), através da API App Functions do Android. Com elas ativadas, um assistente pode descobrir e acionar fluxos da rede mesh por si — por exemplo, enviar uma mensagem ou verificar o estado da sua rede — sem que abra a aplicação. As funções da aplicação estão disponíveis **apenas nas versões Android de tipo Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Nota:** Isto é separado do assistente **Chirpy** dentro da aplicação. As funções da aplicação permitem ao assistente de IA *do sistema* atuar na sua rede mesh; o Chirpy é um assistente de conversa dentro da própria aplicação MT_SW.
 
-## Enabling App Functions
+## Ativar as funções da aplicação
 
-Control App Functions from **Settings → System AI**. The screen has:
+Controle as funções da aplicação em **Definições → IA do sistema**. O ecrã tem:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Um **interruptor principal** com o nome **"Permitir acesso da IA"**, com o subtítulo *"Permitir que os assistentes de IA do sistema (por exemplo, o Gemini) descubram e usem as funções da rede mesh"*. Quando está desligado, nenhuma função é exposta ao sistema.
+- Um **interruptor individual para cada função**, para expor apenas as capacidades que quiser.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Importante:** As funções da aplicação vêm ativadas de fábrica. Numa versão de tipo Google, o interruptor principal e todas as funções individuais, incluindo **Enviar mensagem**, começam ativados — por isso um assistente pode ler os dados da sua rede e enviar mensagens para a sua rede enquanto não desligar **Permitir acesso da IA**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+As funções estão agrupadas na secção **Funções de escrita** (funções que alteram algo ou enviam dados para a sua rede) e na secção **Funções de leitura** (funções que apenas devolvem informação).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Ecrã das funções da aplicação com o interruptor principal e os interruptores de cada função](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+A captura de ecrã tem **Enviar mensagem** e **Obter mensagens recentes** desligadas, para ilustrar o controlo função a função; numa instalação nova, todos os interruptores aparecem ligados.
 
-### Write Functions
+### Funções de escrita
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Função | O que faz |
+|----------|--------------|
+| **Enviar mensagem** | Envia uma mensagem de texto a um contacto (mensagem direta) ou a um canal. Recusa texto com mais de 228 bytes e envia no máximo cinco mensagens por minuto, por isso mantenha curtas as mensagens escritas pelo assistente. |
 
-### Read Functions
+### Funções de leitura
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Função | O que devolve |
+|----------|-----------------|
+| **Obter estado da rede** | Se está ligado a um nó e quantos nós estão online. |
+| **Obter lista de nós** | A lista dos nós da sua rede. |
+| **Obter informação dos canais** | Informação sobre os seus canais. |
+| **Obter estado do dispositivo** | Estado do nó ligado. |
+| **Obter detalhes do nó** | Informação detalhada sobre um nó específico. |
+| **Obter métricas da rede** | Telemetria e métricas da sua rede. |
+| **Obter mensagens recentes** | Mensagens recentes das suas conversas. |
+| **Obter resumo das não lidas** | Um resumo das mensagens por ler. |
 
-## Privacy
+## Privacidade
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Privacidade:** A função **Enviar mensagem** permite que um assistente envie mensagens para a sua rede em seu nome, e as funções de leitura expõem-lhe dados de nós, mensagens e métricas. Como todas começam ativadas, a escolha que faz aqui é o que desligar, e não o que ligar. Cada função tem o seu próprio interruptor, e **Permitir acesso da IA** desliga todas de uma vez.
 
-## Related Topics
+## Tópicos relacionados
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Mensagens e canais](messages-and-channels) — enviar mensagens diretamente na aplicação
+- [Nós](nodes) — a lista de nós de onde as funções de leitura retiram dados
+- [Métricas dos nós](node-metrics) — a telemetria por trás de Obter métricas da rede

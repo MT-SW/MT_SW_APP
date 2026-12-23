@@ -1,9 +1,9 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Descoberta local da rede mesh
+parent: Guia do utilizador
 nav_order: 12
-last_updated: 2026-12-03
-description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
+last_updated: 2026-11-20
+description: Explore a sua rede mesh — o analisador de descoberta local, os caminhos do traceroute, os mapas de vizinhos e as ferramentas de descoberta de nós.
 aliases:
   - discovery
   - local-mesh-discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Descoberta local da rede mesh
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+As ferramentas de descoberta ajudam a perceber **como** a sua rede mesh está ligada — que nós se ouvem uns aos outros, que caminhos seguem as mensagens e onde existem estrangulamentos ou ligações fracas.
 
-The app offers two complementary approaches:
+A aplicação oferece duas abordagens complementares:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Descoberta local da rede mesh (Analisador)** — um modo automático que faz o seu nó ligado percorrer diferentes predefinidos LoRa, escuta em cada um e classifica qual tem melhor desempenho na sua localização.
+- **Exploração manual** — traceroute, Informação de vizinhos e a lista de nós, que pode usar a qualquer momento para investigar caminhos específicos e a topologia.
 
-## Local Mesh Discovery (Scanner)
+## Descoberta local da rede mesh (Analisador)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+A descoberta local da rede mesh é um modo de análise dedicado que ajuda a encontrar o melhor predefinido de modem LoRa para a sua localização e a ver que nós estão ativos em cada predefinido. Faz o seu nó ligado percorrer um ou mais predefinidos que escolher, fica em cada um durante um tempo definido — escuta para recolher pacotes — e depois analisa e classifica os resultados.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Ligue o seu nó e abra **Definições → Avançado → Descoberta local da rede mesh**. No Android, a secção **Avançado** só aparece para um nó ligado localmente, nunca através da administração remota, e fica acinzentada até a aplicação terminar de ler a configuração do nó. Num dispositivo gerido, as suas entradas ficam desativadas, exceto o **Painel de depuração**, que lê registos locais da aplicação e continua disponível. No computador, a descoberta local da rede mesh tem a sua própria entrada no ecrã Definições, sem esta restrição.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+A descoberta altera as definições LoRa do seu nó enquanto analisa e depois restaura a sua configuração original quando termina.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Cada predefinido é analisado na rede mesh pública: o slot de frequência predefinido para esse predefinido, descodificado com o canal público predefinido. Se o seu nó usar um slot de frequência personalizado, a análise usa o slot predefinido e volta a colocar o seu slot quando termina. Se o seu canal principal tiver um nome ou uma chave personalizados, a análise muda-o para o canal público predefinido antes da primeira mudança de predefinido e restaura o seu canal quando a análise termina, seja por conclusão, por paragem ou por falha. As mudanças de canal não reiniciam o nó, por isso isto acontece de imediato no início e no fim da análise.
 
-### Setting up a scan
+### Preparar uma análise
 
-Before starting, configure these controls:
+Antes de começar, configure estes controlos:
 
-| Control               | Descrição                                                                                                                                                                                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Controlo | Descrição |
+|---------|-----------|
+| **Predefinidos LoRa** | Escolha um ou mais predefinidos para analisar. A descoberta fica em cada predefinido escolhido, por ordem. |
+| **Tempo de escuta** | Tempo de escuta em cada predefinido. Escolha entre 1, 5, 15, 30, 45, 60, 90, 120 ou 180 minutos. Tempos mais longos recolhem mais pacotes e dão uma imagem mais clara, mas demoram mais. |
+| **Manter o ecrã ativo** | Mantém o ecrã ligado durante a análise. A própria análise mantém o CPU acordado durante toda a execução e mostra a notificação **A analisar predefinidos LoRa…**, por isso continua a recolher com o ecrã desligado ou a aplicação em segundo plano. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+O botão **Iniciar análise** fica desativado — com a explicação do motivo — até a análise poder correr. Motivos comuns para estar desativado:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- O nó **não está ligado**.
+- **Nenhum predefinido** foi escolhido para analisar.
+- O predefinido escolhido usa **2,4 GHz**, que o seu hardware não suporta.
 
-### Live progress
+### Progresso em direto
 
-While a scan runs, Discovery shows its current stage:
+Enquanto uma análise corre, a descoberta mostra a fase atual:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Fase | O que está a acontecer |
+|-------|------------------|
+| **A preparar a análise** | A guardar a sua configuração LoRa atual e o canal principal, e a preparar a análise. |
+| **A mudar para \<predefinido\>** | A mudar o nó para o próximo predefinido a testar. |
+| **A religar em \<predefinido\>** | A restabelecer a ligação depois da mudança de predefinido. |
+| **A escutar em \<predefinido\>** | A escutar o predefinido atual para recolher pacotes, com uma contagem decrescente até ao passo seguinte. |
+| **A analisar resultados** | A processar os pacotes recolhidos e a classificar os predefinidos. |
+| **A restaurar o predefinido original** | A repor a sua configuração LoRa original. |
+| **A cancelar a análise** | Tocou em **Parar análise**; os resultados parciais são guardados antes de o predefinido original ser restaurado. |
+| **Análise falhou: \<motivo\>** | A análise não pôde continuar — na maioria das vezes porque o nó não voltou no espaço de um minuto após uma mudança de predefinido. Os resultados recolhidos até ali são guardados, e o predefinido original é restaurado automaticamente. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Contagem decrescente da escuta a mostrar o tempo restante no predefinido atual](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Se uma análise for interrompida — a aplicação foi fechada ou o nó desapareceu — a aplicação restaura o seu predefinido e canal principal originais na próxima vez que se ligar a esse nó, e avisa que o fez. Volte a ligar o mesmo nó para que isso aconteça; até lá, o nó fica no predefinido e canal em que a análise o deixou.
 
-### Reading the results
+### Ler os resultados
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Quando a análise termina, a descoberta apresenta um cartão de resultado por predefinido testado, mais um resumo geral.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Cartão de resultado por predefinido com classificação e métricas recolhidas](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+As métricas incluem:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Métrica | O que diz |
+|--------|-------------------|
+| Saúde RF | Qualidade geral do ambiente de rádio nesse predefinido. |
+| Utilização do canal | Quão ocupado esteve o ar durante a escuta. |
+| Tempo de emissão | Tempo de transmissão observado. |
+| Nós diretos vs. reencaminhados | Quantos nós da mesh foram ouvidos diretamente e quantos através de um repetidor. |
+| Pacotes maus / duplicados | Contagem de pacotes corrompidos e repetidos, indicando congestão ou interferência. |
 
-Additional features available from the results:
+Funcionalidades adicionais disponíveis a partir dos resultados:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Histórico de análises** — sessões guardadas que pode voltar a ver; ver ou apagar análises passadas.
+- **Mapa da descoberta** — um mapa dos nós encontrados durante a análise.
+- **Exportação de relatório** — exporta um relatório em PDF no Android, ou em texto nas outras plataformas.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+Nas versões da **Google Play**, a descoberta pode gerar um resumo de IA no próprio dispositivo (Gemini Nano) dos seus resultados. As versões FOSS usam sempre o resumo algorítmico, porque essa variante não inclui a dependência proprietária do ML Kit, por isso todas as versões dão uma interpretação legível da análise.
 
-## Mesh Beacon
+## Baliza da mesh
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+A baliza da mesh permite que os nós convidem outros a juntar-se à sua mesh. Um nó em modo baliza emite periodicamente um convite — opcionalmente a anunciar um canal, uma região e um predefinido de modem — que os nós próximos conseguem ouvir mesmo antes de partilharem uma configuração.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Configure-a em **Definições → Configuração dos módulos → Baliza da mesh**. A entrada só aparece em nós com firmware 2.8.0 ou mais recente. Uma linha **Região** apenas de leitura no topo do ecrã mostra a região que a baliza anuncia: essa região e o predefinido são sempre os que o próprio nó usa, por isso uma baliza não pode convidar ninguém para definições que o seu nó não usa.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Escutar balizas** — receber os convites emitidos por outros nós.
+- **Emitir uma baliza** — anunciar periodicamente esta mesh aos nós próximos, com uma **Mensagem** opcional de até 60 bytes, um **Intervalo de emissão** escolhido entre intervalos fixos de 1 a 72 horas, e um **Canal oferecido** escolhido entre os canais do seu próprio nó. O canal oferecido é obrigatório e, por omissão, é o seu canal principal. Na administração remota, o seletor oferece apenas o canal principal.
+- **Destinos da emissão** — onde a baliza transmite de facto. A lista tem sempre pelo menos uma linha: a primeira é a própria transmissão da baliza, não um extra. Cada linha escolhe um **Canal** e um **Predefinido de transmissão**. **Adicionar destino** acrescenta uma linha, e **Remover destino** apaga uma — remover a última linha substitui-a por uma nova predefinida em vez de deixar a lista vazia.
 
-Two conditions block beacon setup:
+Duas condições bloqueiam a configuração da baliza:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **O nó não tem região definida.** O ecrã mostra apenas *Defina a região do seu rádio antes de configurar uma baliza.* Defina primeiro a região em **Definições → LoRa**.
+- **O nó usa definições LoRa personalizadas.** Uma baliza anuncia um predefinido de modem para os outros entrarem, por isso um nó com **Usar predefinido** desligado não tem um predefinido padrão para oferecer. Nesse estado, **Emitir uma baliza** pode ser desligado mas não ligado, e as definições de emissão são apenas de leitura. Escutar balizas não é afetado.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Os convites recebidos aparecem como cartões **Convites da mesh** no ecrã Descoberta. Cada cartão mostra a mensagem do emissor, além do canal oferecido, da região, do predefinido e da qualidade do sinal, com estas ações:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Entrar** — mudar para o canal e o predefinido oferecidos (reajusta o nó e reinicia). Quando a oferta corresponde ao seu slot de frequência atual, a ação **Adicionar canal** acrescenta-o sem reinício.
+- **Descobrir** — iniciar uma análise da descoberta com o predefinido oferecido para estudar essa mesh antes de entrar (mostrado apenas quando a baliza oferece um predefinido).
+- **Dispensar** — ignorar o convite.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Os canais anunciados pelas balizas também aparecem na configuração da análise como **Canais de balizas** — escolha um para o incluir como destino da análise.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Um convite para uma mesh em que o seu nó já está é suprimido: sem cartão, sem notificação e sem entrada em **Canais de balizas**. Um canal só conta como um que já tem quando o nome e a chave coincidem com um canal do seu nó — o mesmo nome com uma chave diferente é outra mesh, por isso esse convite continua a chegar-lhe.
 
-## Manual exploration
+## Exploração manual
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+As ferramentas seguintes estão disponíveis a qualquer momento a partir dos ecrãs da lista de nós e dos detalhes do nó. Use-as para investigar caminhos específicos e construir uma imagem da topologia, em conjunto com uma análise completa ou em vez dela.
 
-### Traçar rota
+### Traceroute
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+O traceroute revela o caminho exato que uma mensagem segue desde o seu nó até qualquer outro nó da mesh, por isso é a primeira ferramenta a usar ao depurar problemas de ligação.
 
-#### Running a Traceroute
+#### Fazer um traceroute
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Vá a **Nós** e toque no nó que quer rastrear.
+2. No ecrã de detalhes do nó, encontre **Traceroute** na secção **Telemetria** e toque no seu botão de pedido. Quando chegar um resultado, um segundo botão na mesma linha abre o registo do traceroute, onde cada salto aparece com a sua qualidade de sinal.
 
-#### Reading the results
+#### Ler os resultados
 
-A traceroute result looks like this:
+Um resultado de traceroute tem este aspeto:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Cada linha `⇊` entre dois nós é um salto de repetidor, e o SNR nessa linha é a qualidade apenas desse segmento. A aplicação colore-a em relação ao limiar de desmodulação do predefinido em uso, não a um número fixo: verde acima do limiar, amarelo a menos de 5,5 dB abaixo dele, laranja a menos de 7,5 dB e vermelho para além disso. O limiar é −7,5 dB no Short Fast e melhora 2,5 dB por cada passo de fator de espalhamento, por isso é −17,5 dB no Long Fast — o mesmo SNR lê-se de forma diferente em predefinidos diferentes. Ver [Medidor de sinal](signal-meter). Um pedido que também recebe resposta acrescenta um segundo bloco em **Rota rastreada de volta até nós:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| O que observar | O que significa |
+|------------------|---------------|
+| Todos os saltos com SNR bom (verde) | Caminho saudável — as mensagens circulam de forma fiável |
+| Um salto com SNR mau (laranja ou vermelho) | Ligação fraca — este segmento de repetidor é frágil |
+| Muitos saltos (4+) | Caminho longo — considere reposicionar um nó para o encurtar |
+| Caminho diferente numa nova tentativa | A mesh está a adaptar-se — existem várias rotas, sinal de redundância |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Faça o traceroute várias vezes ao longo de alguns minutos, esperando pelo tempo de espera de 10 segundos entre pedidos. Se o caminho mudar, a sua mesh tem rotas redundantes, sinal de uma rede bem ligada. Um repetidor que não se registou na rota aparece como **Salto desconhecido**.
 
-#### Troubleshooting with Traceroute
+#### Resolver problemas com o traceroute
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Sem resposta** — o traceroute não recebeu nada de volta. O nó alvo pode estar offline, fora de alcance ou noutro canal. Verifique se os dois nós partilham pelo menos um canal com a mesma chave de cifragem.
+- **Limite de pedidos** — o seu nó recusou o pedido porque envia um traceroute de 10 em 10 segundos. O anel do botão de traceroute faz a contagem decrescente até o próximo ser permitido.
+- **O traceroute expira** — o caminho pode ser demasiado longo (excede o limite de saltos) ou um nó repetidor pode estar congestionado. Experimente aumentar o limite de saltos em **Definições → LoRa**.
+- **Não é possível mostrar o mapa do traceroute porque o nó de início ou de destino não tem informação de posição** — o caminho foi rastreado, mas uma das extremidades nunca partilhou uma posição.
+- **Caminhos assimétricos** — um traceroute de A→B pode seguir um caminho diferente de B→A. Isto é normal — a propagação de rádio nem sempre é simétrica.
 
-### Informações da vizinhança
+### Informação de vizinhos
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+O módulo Informação de vizinhos permite que cada nó emita uma lista dos nós que consegue **ouvir diretamente** (um salto). Quando vários nós partilham as suas listas de vizinhos, pode montar um mapa da topologia de toda a mesh.
 
-#### Enabling Neighbor Info
+#### Ativar a informação de vizinhos
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Vá a **Definições → Configuração dos módulos → Informação de vizinhos**.
+2. Ative o módulo.
+3. Defina o **Intervalo de atualização**. A aplicação aceita o que escrever; o firmware impõe o seu próprio mínimo e repõe um valor abaixo dele.
+4. Ative **Transmitir por LoRa**. Sem isto, a sua lista de vizinhos vai apenas para o MQTT e para esta aplicação, nunca pelo ar.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Depois de ativado e a transmitir por LoRa, o seu nó emite periodicamente a sua lista de vizinhos. Os outros nós com a Informação de vizinhos ativa fazem o mesmo.
 
-#### Viewing neighbor data
+#### Ver os dados de vizinhos
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Abra o ecrã de detalhes de um nó e encontre **Informação de vizinhos** na secção **Telemetria**. A linha aparece assim que a aplicação recebe a lista de vizinhos desse nó, ou enquanto o módulo Informação de vizinhos estiver ligado no seu nó ligado. O botão de pedido pede ao nó uma lista nova, e só aparece enquanto o seu nó ligado tiver o módulo ativo, porque o firmware descarta a informação de vizinhos num nó que o tenha desligado. O botão de registo abre o [registo de Informação de vizinhos](node-metrics#neighbor-info) do nó.
+- Cada entrada de vizinho mostra o nó que foi ouvido diretamente e a sua qualidade de sinal.
+- Combine os dados de vizinhos de vários nós para perceber a topologia completa da mesh.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Nota:** A Informação de vizinhos aumenta o uso do tempo de emissão, porque cada nó ativo emite periodicamente a sua lista de vizinhos. O firmware não aceita um intervalo inferior a 14400 segundos (4 horas) por esta razão; em meshes ocupadas, deixe no predefinido de 21600 segundos ou aumente-o ainda mais.
 
-### Node list as a discovery tool
+### A lista de nós como ferramenta de descoberta
 
-The node list's filtering and sorting make it a discovery tool of its own.
+A filtragem e a ordenação da lista de nós fazem dela uma ferramenta de descoberta por si só.
 
-#### Finding new nodes
+#### Encontrar nós novos
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Ordene por **Último contacto** para ver no topo os nós ativos mais recentemente.
+- Ative **Incluir desconhecidos** para ver os nós que apareceram na mesh mas ainda não enviaram informação de utilizador — são muitas vezes nós recém-ligados.
 
-#### Assessing connectivity
+#### Avaliar a ligação
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Ordene por **Saltos de distância** para ver quais os nós diretamente alcançáveis (0 saltos) e quais os reencaminhados.
+- Ordene por **Distância** para encontrar nós próximos e confirmar que são alcançáveis.
+- Use **Excluir MQTT** para se concentrar nos nós alcançáveis por LoRa (não pela ponte de internet).
 
-#### Infrastructure audit
+#### Auditoria da infraestrutura
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Desative **Excluir infraestrutura** para ver os nós Repetidor, Repetidor Tardio e Cliente Base.
+- Verifique a qualidade de sinal e as horas do último contacto para confirmar que os seus nós de infraestrutura estão saudáveis.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Ver [Nós](nodes) para todos os detalhes sobre as opções de filtragem e ordenação.
 
-## Tips for Mesh exploration
+## Dicas para explorar a mesh
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Comece pelo traceroute** — dá-lhe informação imediata e útil sobre um caminho específico.
+- **Ative a Informação de vizinhos nos nós principais** — sobretudo nos repetidores, para construir uma imagem da espinha dorsal.
+- **Veja o mapa** — as posições dos nós no [Mapa](map-and-waypoints), combinadas com os dados de sinal, ajudam a perceber porque é que algumas ligações são fortes e outras fracas.
+- **Compare o sinal ao longo do tempo** — use o guia do [Medidor de sinal](signal-meter) para interpretar corretamente os valores de SNR e RSSI.
 
-## Related Topics
+## Temas relacionados
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Nós](nodes) — a lista de nós que estas análises preenchem
+- [Mapa e pontos de passagem](map-and-waypoints) — ver os nós de descoberta geograficamente
+- [Medidor de sinal](signal-meter) — interpretar o SNR e o RSSI que uma análise reporta
+- [Definições — Módulos e administração](settings-module-admin) — configurar a Baliza da mesh e os módulos de Informação de vizinhos
+- [Mensagens e canais](messages-and-channels) — entrar numa mesh que encontrou e começar a falar
