@@ -33,7 +33,11 @@ import org.maplibre.compose.map.rememberMapState
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.compose.util.MaplibreComposable
 
-internal typealias MapContent = @Composable @MaplibreComposable () -> Unit
+// ktfmt puts the two annotations on a line of their own, ktlint wants one space: the formatter wins.
+@Suppress("ktlint:standard:function-type-modifier-spacing", "FunctionTypeModifierSpacing")
+internal typealias MapContent =
+    @Composable @MaplibreComposable
+    () -> Unit
 
 /**
  * MT_SW, iPhone only: the main map is kept after its screen is left, so going back does not build it again. Off the
