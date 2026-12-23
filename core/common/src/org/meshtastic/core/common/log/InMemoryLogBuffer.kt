@@ -36,18 +36,25 @@ object InMemoryLogBuffer : LogWriter() {
     private val lock = SynchronizedObject()
 
     override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
-        val line = buildString {
-            append(timeStamp()).append(' ')
-            append(severity.name.first()) // V/D/I/W/E/A — matches the viewer's level filter
-            append('/')
-            append(tag)
-            append(": ")
-            append(message)
-            if (throwable != null) {
-                append('\n')
-                append(throwable.stackTraceToString())
-            }
+        append(format(severity, message, tag, throwable))
+    }
+
+    /** One log line as the buffer keeps it. */
+    fun format(severity: Severity, message: String, tag: String, throwable: Throwable?): String = buildString {
+        append(timeStamp()).append(' ')
+        append(severity.name.first()) // V/D/I/W/E/A — matches the viewer's level filter
+        append('/')
+        append(tag)
+        append(": ")
+        append(message)
+        if (throwable != null) {
+            append('\n')
+            append(throwable.stackTraceToString())
         }
+    }
+
+    /** Adds a line made by [format], or one kept from an earlier session. */
+    fun append(line: String) {
         synchronized(lock) {
             lines.addLast(line)
             while (lines.size > MAX_LINES) lines.removeFirst()

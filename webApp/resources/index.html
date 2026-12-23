@@ -97,6 +97,10 @@
             #loading .line::after { animation-duration: 3s; }
         }
 
+        #loading a, #unsupported a {
+            color: inherit;
+        }
+
         #unsupported h1 {
             margin: 0;
             font-size: 22px;
@@ -118,10 +122,11 @@
 <body>
 <div id="webApp"></div>
 <!-- Removed by the app once Compose draws its first frame. -->
-<div id="loading" role="progressbar" aria-label="Ładowanie MT_SW_APP"><div class="logo"></div><div class="line"></div></div>
+<div id="loading" role="progressbar" aria-label="Ładowanie MT_SW_APP"><div class="logo"></div><div class="line"></div><a id="loading-log" href="?log" hidden>Długo to trwa? Pobierz dziennik</a></div>
 <div id="unsupported" hidden>
     <h1>MT_SW_APP nie może się tu uruchomić</h1>
     <p id="unsupported-reason"></p>
+    <p><a href="?log">Pobierz dziennik</a></p>
 </div>
 <noscript>
     <p style="text-align: center; padding: 24px;">MT_SW_APP wymaga JavaScript. Włącz go dla tej strony i odśwież.</p>
@@ -138,6 +143,31 @@
         } catch (e) {
             wasmOk = false;
         }
+        // The address with ?log saves the kept log without starting the app, which may be what fails.
+        if (new URLSearchParams(location.search).has("log")) {
+            var text = "";
+            try {
+                text = localStorage.getItem("mtsw-log") || "";
+            } catch (e) {
+                text = "";
+            }
+            var link = document.createElement("a");
+            link.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+            link.download = "MT_SW_APP-dziennik.txt";
+            link.textContent = "Pobierz dziennik";
+            var back = document.createElement("a");
+            back.href = location.pathname;
+            back.textContent = "Wróć do aplikacji";
+            var loading = document.getElementById("loading");
+            loading.removeAttribute("role");
+            loading.replaceChildren(link, back);
+            link.click();
+            return;
+        }
+        setTimeout(function () {
+            var late = document.getElementById("loading-log");
+            if (late) late.hidden = false;
+        }, 30000);
         var reason = null;
         if (!window.isSecureContext) {
             reason = "Potrzebne jest bezpieczne połączenie. Otwórz stronę przez https.";
