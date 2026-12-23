@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Conexiuni
+parent: Ghidul utilizatorului
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Conexiuni
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW acceptă mai multe metode de transport pentru a comunica între telefonul sau computerul dvs. și un nod.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy este metoda implicită și cea mai frecventă de conectare pe Android.
 
-### Pairing a Radio
+### Asocierea unui dispozitiv
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Porniți nodul. Majoritatea nodurilor anunță prezența prin Bluetooth imediat după pornire, deci nu există un mod de asociere de activat. Nodurile cu ecran tactil color sunt livrate cu Bluetooth oprit, așa că activați-l mai întâi din meniul de pe ecranul nodului.
+2. Deschideți aplicația și mergeți la fila **Conectare**.
+3. Atingeți **Căutați dispozitive Bluetooth**. Nodurile MT_SW din apropiere apar în listă.
+4. Selectați nodul dvs. din listă.
+5. Android vă cere să asociați dispozitivele. Dacă nodul are ecran, afișează un PIN de șase cifre. Introduceți-l în fereastra Android. Dacă nodul nu are ecran, PIN-ul este `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Căutarea dispozitivelor Bluetooth, cu un nod descoperit în listă](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Conectarea prin cod QR sau etichetă NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Unele noduri vin cu un cod de conectare, tipărit pe o etichetă sau afișat pe ecranul nodului. Scanați-l cu camera telefonului sau deschideți butonul plutitor din fila **Conectare**, atingeți **Scanați codul QR de conectare** și îndreptați camera spre cod. Același buton acceptă și linkul lipit ca adresă URL. Un cod poate veni și de pe o etichetă NFC: apropiați telefonul de eticheta care conține forma `meshtastic://meshtastic/connections` a linkului sau alegeți mai întâi **Scanați eticheta NFC de conectare** din buton. Aplicația întreabă dacă să se conecteze și arată adresa nodului, plus PIN-ul de asociere, dacă codul îl conține. Atingeți **Conectare**, iar aplicația copiază PIN-ul și asociază dispozitivele. Până la Android 16, aplicația introduce singură PIN-ul, iar dacă Android refuză, fereastra de asociere vă cere să-l introduceți. Pe Android 17, fereastra de asociere vă cere PIN-ul, iar dvs. îl lipiți. Opțiune MT_SW: dacă ați activat meniul de import din bara de sus (Setări, Funcțiile MT_SW), același meniu apare ca buton cu semnul plus în partea de sus a filei **Conectare**, în loc de butonul plutitor. Pe iPhone/iPad, meniul scanează cu camera (iOS cere permisiunea pentru cameră) sau primește linkul ca adresă URL; etichetele NFC nu sunt disponibile acolo.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Un cod scanat care nu este un cod de conectare MT_SW sau care are o adresă pe care aplicația nu o poate folosi afișează mesajul „Acest cod nu este un cod de conectare mesh.” și nu conectează la nimic. O adresă de rețea are nevoie de un nume de gazdă, iar o adresă USB are nevoie de un nume de port. Un PIN din cod care nu are șase cifre între 100000 și 999999 (deci fără zero în față) este ignorat, iar asocierea îl va cere ca de obicei.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Pentru a crea un cod de conectare pentru nodul la care sunteți conectat, atingeți **Imprimați eticheta** pe cardul conexiunii. Se tipărește o etichetă de conectare pe o imprimantă de etichete Niimbot D110 sau B1, la fel cum [un contact se tipărește ca insignă cu nume](nodes#printing-a-name-tag), cu numele nodului lângă cod, sub o bandă SCAN TO CONNECT, pe fiecare lungime de etichetă. Ultimul rând arată cum se conectează prin scanare (Bluetooth, Wi-Fi sau Ethernet, cu „PIN” când codul îl conține) și adaugă ID-ul nodului acolo unde încape; cardul pentru B1 are ID-ul nodului pe un rând separat. Butonul apare pe un telefon Android cu Bluetooth, pentru un nod conectat prin Bluetooth sau prin rețea; o conexiune USB nu are cod de distribuit.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Securitate:** Când nodul este conectat prin Bluetooth și se asociază cu un PIN fix de la 100000 la 999999, codul conține acest PIN, iar oricine scanează eticheta se poate asocia cu nodul. Dezactivați **Includeți PIN-ul de asociere** în fișa de tipărire pentru a tipări doar adresa. PIN-ul nu se tipărește niciodată ca text, iar aplicația nu îl setează și nu îl schimbă niciodată. Un nod conectat prin rețea sau unul care se asociază cu un PIN aleatoriu ori fără PIN primește un cod fără PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Pentru a schimba metoda de asociere sau pentru a activa Bluetooth pe un nod la care este oprit, deschideți **Setări → Configurare dispozitiv → Bluetooth**. Consultați [Setări — Dispozitiv și utilizator](settings-radio-user). Pentru mai multe informații, consultați [Configurarea Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) pe meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Folosiți selectorul de transport — un rând de butoane sub cardul conexiunii — pentru a comuta între transporturile Bluetooth, Rețea și USB (unul este activ în fiecare moment):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Ecranul Conexiuni cu selectorul de transport care arată Bluetooth, Rețea și USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Pe hardware fără Bluetooth LE, selectorul nu include **Bluetooth**, iar pe hardware fără gazdă USB nu include **USB**. Când **Rețea** este singurul transport rămas, selectorul este ascuns.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Sfat:** Dacă nodul nu apare, verificați că nu este deja conectat la alt telefon sau că nu se află în afara razei de acțiune.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Ecranul indică orice blochează o căutare din partea aplicației, împreună cu remedierea:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Ce vedeți | Ce înseamnă |
+|---|---|
+| Un card care cere **Dispozitive din apropiere** | Permisiunea nu a fost acordată. **Acordați permisiunea** o cere; după ce Android nu mai întreabă, butonul devine **Deschideți setările**. |
+| **Bluetooth este oprit** | Adaptorul este dezactivat — cardul deschide setările Bluetooth. |
+| **Căutarea Bluetooth necesită și serviciile de localizare** | Doar Android 11 și mai vechi: permisiunea este acordată, dar comutatorul de localizare din sistem este oprit. |
+| Fără card și **Nu s-au văzut dispozitive Bluetooth** sub titlu | Nimic de pe partea aplicației nu blochează căutarea. Nodul este în afara razei, oprit sau deja conectat în altă parte. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Explicația apare în acel card, nu în butonul de căutare: atingerea **Căutați dispozitive Bluetooth** după ce ați refuzat o dată cere din nou permisiunea direct de la Android.
 
-### Connection Status
+### Starea conexiunii
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Pictograma filei **Conectare** din bara de navigare arată starea conexiunii prin culoare:
 
-| Icon | State                    | Descriere                                                                                                                             |
-| ---- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Conectat                 | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Conectare                | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Deconectat               | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Adormirea dispozitivului | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Pictogramă | Stare | Descriere |
+|------|-------|-------------|
+| 🟢 | Conectat | Legătură activă cu nodul. Insigna arată transportul folosit: Bluetooth, Wi-Fi sau USB |
+| 🟠 | Se conectează | Se conectează, încarcă configurația nodului și lista de noduri sau se reconectează după o întrerupere, cu un numărător până la următoarea încercare |
+| 🔴 | Deconectat | Nicio conexiune activă sau aplicația a încetat să mai încerce după o eroare. Atingeți **Conectare** pentru a încerca din nou |
+| 🟡 | Dispozitiv în repaus | Un nod cu economie de energie și-a întrerupt legătura Bluetooth ca să doarmă. Aplicația așteaptă să se trezească și să se reconecteze, nu eșuează |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Acestea sunt cele patru stări pe care le modelează aplicația. „Dispozitiv în repaus” este normal pe configurațiile cu economie de energie și nu necesită nicio acțiune.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Când se conectează, un indicator arată starea curentă a conexiunii — atingeți **Opriți conectarea** pentru a renunța la încercare:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Starea de conectare](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Linia de stare arată pasul în desfășurare: conectarea la dispozitiv, apoi încărcarea configurației și a listei de noduri. Un pas care durează sub o jumătate de secundă este sărit, nu afișat clipit. După o întrerupere, aplicația numără până la următoarea încercare. Când o încercare eșuează, o linie de sub ea spune motivul:
 
-| Mesaj                                | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Mesaj | Ce trebuie făcut |
+|---|---|
+| Dispozitivul nu a fost găsit | Porniți nodul și apropiați-vă de el. |
+| Nu s-a putut conecta | Deconectați nodul de la orice altă aplicație sau dispozitiv. Altfel, apropiați-vă de el sau uitați nodul în setările Bluetooth și asociați-l din nou. |
+| Dispozitivul are nevoie de asociere | Asociați-l când sistemul o cere, cu PIN-ul de pe ecranul nodului sau cu PIN-ul fix, dacă este setat unul. |
+| Dispozitivul a respins conexiunea | De obicei lipsește asocierea: încercați din nou și introduceți PIN-ul când vi se cere. |
+| Asocierea a eșuat | Verificați PIN-ul și asociați-l din nou. |
+| Conexiunea s-a întrerupt | Apropiați-vă de nod. Aplicația continuă să încerce. |
+| Bluetooth este oprit | Porniți-l. Pe Android 11 și mai vechi, mesajul menționează și serviciile de localizare, de care are nevoie căutarea pe acele versiuni. |
 
-The platform's own error text goes to the app log, not the card.
+Textul de eroare al platformei merge în jurnalul aplicației, nu în card.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Odată conectat, cardul conexiunii arată numele nodului și versiunea firmware-ului, intensitatea semnalului prin Bluetooth și presetarea modemului LoRa și regiunea, de exemplu „Rază lungă - Rapid · Statele Unite”. Un nod cu setări personalizate ale modemului afișează **Personalizat** în locul presetării. Atingeți rândul cu presetarea pentru a deschide ecranul LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Dacă nu a fost aleasă încă niciun nod, cardul conexiunii afișează **Niciun dispozitiv selectat**. Un panou fără nimic de listat spune acest lucru sub titlu, cu un indiciu:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Rețea     | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Panou | Ce afișează |
+|---|---|
+| Bluetooth | **Nu s-au văzut dispozitive Bluetooth** și „Asigurați-vă că sunteți în raza dispozitivului.” Porniți o căutare din titlu. |
+| Rețea | **Nu s-au văzut dispozitive de rețea** și „Asigurați-vă că sunteți conectat la aceeași rețea ca dispozitivul.” Apare doar cât timp nu s-a descoperit nimic și lista **Dispozitive recente de rețea** este goală. **Adăugați dispozitiv manual…** rămâne sub el. |
+| USB | **Nu s-au detectat dispozitive USB** și „Conectați un dispozitiv cu un cablu de date USB pentru a folosi portul serial.” Într-un browser: **Nu s-au adăugat dispozitive seriale**, cu indicație spre **Adăugați dispozitiv serial…**. |
 
-### Troubleshooting Bluetooth
+### Depanarea Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Nodul nu a fost găsit:** Opriți Bluetooth și porniți-l din nou. Pe Android 11 și mai vechi, verificați și că serviciile de localizare din sistem sunt pornite. Aceste versiuni nu returnează rezultate de căutare fără ele.
+- **Căutarea Bluetooth nu a putut porni:** Încercați din nou și, dacă se repetă, opriți și porniți Bluetooth.
+- **Conexiunea se întrerupe:** Apropiați-vă de nod; verificați dacă există interferențe.
+- **Asocierea a eșuat sau nu s-a încheiat:** Verificați că permisiunea **Dispozitive din apropiere** este acordată, apoi asociați din nou.
+- **Asocierea a fost refuzată:** Uitați dispozitivul în setările Bluetooth ale Android și încercați din nou.
+- **Nu s-a putut stabili o conexiune stabilă după încercări repetate:** Aplicația a încetat să mai încerce după trei strângeri de mână eșuate. Un nod care eșuează constant aici se blochează de obicei la reconectare. Opriți și porniți nodul, apoi atingeți-l din nou în fila **Conectare** pentru a începe o încercare nouă.
 
-## USB Serial
+## Serial USB
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Conexiunile USB oferă o alternativă prin cablu, utilă pe computer sau când Bluetooth nu este disponibil.
 
-### Setup
+### Configurare
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Conectați nodul la telefon cu un cablu USB de date. Cablurile doar de încărcare nu au fire de date, iar un nod conectat printr-un astfel de cablu nu apare niciodată în listă.
+2. Aplicația cere permisiunea USB. Atingeți **Permite**.
+3. Conexiunea se stabilește automat.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Notă:** Conexiunile USB necesită suport OTG pe dispozitivele Android.
 
-### Troubleshooting USB
+### Depanarea USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Permisiunea USB a fost refuzată:** Scoateți nodul și conectați-l din nou. Android cere din nou permisiunea la reconectare.
+- **Niciun nod în listă:** Verificați că cablul transportă date, nu doar energie, și că telefonul acceptă OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Rețea)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Unele noduri MT_SW acceptă conectivitate Wi-Fi/Ethernet, permițând conexiuni bazate pe TCP prin rețeaua locală. Mai întâi aduceți nodul în rețeaua dvs. Conectați-vă la el prin Bluetooth sau USB, deschideți **Setări → Configurare dispozitiv → Rețea** și, sub **Opțiuni Wi-Fi**, activați **WiFi activat** și introduceți **SSID** și **Parola**. Ecranul Rețea apare doar pentru nodurile al căror hardware acceptă Wi-Fi sau Ethernet. Când nodul are o adresă, reveniți și conectați-vă la el prin rețea.
 
-### Connecting over the Network
+### Conectarea prin rețea
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Asigurați-vă că nodul se află în aceeași rețea locală cu telefonul sau computerul dvs.
+2. În fila **Conectare**, selectați **Rețea** în selectorul de transport.
+3. Alegeți nodul în unul din două moduri:
+   - **Căutați dispozitive de rețea**: activați această opțiune pentru descoperirea automată a nodurilor care se anunță în rețeaua locală (mDNS / `_meshtastic._tcp`). Dispozitivele descoperite apar în listă; atingeți unul pentru a vă conecta.
+   - **Adăugați dispozitiv manual…**: introduceți adresa IP (sau numele gazdei) și portul nodului (implicit: `4403`), sau o adresă `ws://` ori `wss://` pentru a ajunge la nod prin WebSocket (mai jos).
+4. Adresele de rețea folosite anterior sunt reținute sub **Dispozitive recente de rețea** pentru reconectare (țineți apăsat pentru a elimina una).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Un nod al cărui firmware servește API-ul WebSocket pentru telefon răspunde la `/api/v1/ws`. Firmware-ul lansat nu îl servește încă. Introduceți adresa sa ca URL, de exemplu `ws://192.168.1.50` sau `wss://meshtastic.local:9443`. Calea implicită este `/api/v1/ws`, iar portul merge în URL, deci câmpul pentru port nu se folosește. Nodurile folosesc un certificat autosemnat, pe care aplicația nu îl acceptă, așa că pe Android și pe computer conectați-vă cu `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Dacă nodul nu are nimic la `/api/v1/ws`, aplicația spune că firmware-ul său nu acceptă încă conexiuni WebSocket și că trebuie actualizat firmware-ul sau că trebuie conectat prin TCP. Dacă refuză conexiunea din alt motiv sau adresa are altă cale, aplicația spune să verificați că mai există calea `/api/v1/ws` și că firmware-ul nodului are API-ul WebSocket. Aplicația refuză o adresă WebSocket pe portul `4403`, API-ul TCP al nodului, și una a cărei schemă nu se potrivește cu portul: `ws://` pe `443` sau `9443`, porturile pe care firmware-ul servește TLS. Adresele care diferă doar prin majuscule în schemă sau gazdă, ori printr-un port implicit (`80` pentru `ws://`, `443` pentru `wss://`), reprezintă același dispozitiv.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Descoperirea prin rețea folosește mDNS, care funcționează doar când telefonul și nodul sunt în aceeași subrețea. Dacă telefonul nu este deloc pe Wi-Fi, aplicația avertizează că o căutare în rețea poate să nu găsească nimic. Pe Android 17 și mai nou, aplicația are nevoie de **Permisiunea rețelei locale** pentru a ajunge la un nod din propriul Wi-Fi, nu doar pentru a-l descoperi, deci introducerea adresei manual nu ocolește o permisiune refuzată. Acordați-o din cardul de pe panoul Rețea sau din secțiunea **Permisiuni** a **Setărilor**. Un nod cu adresă publică sau accesat printr-un VPN nu are nevoie de permisiune.
 
-### When to Use TCP
+### Când să folosiți TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Nodul se află în aceeași rețea locală
+- Testarea cu un nod simulat
+- Medii în care Bluetooth are probleme de interferență
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Configurarea Wi-Fi pentru mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Setări → Configurarea Wi-Fi pentru mPWRD-OS** este un instrument separat și mai restrâns. Trimite datele Wi-Fi prin Bluetooth doar către dispozitive **mPWRD-OS**, folosind protocolul lor. Nu configurează Wi-Fi pe un nod MT_SW obișnuit. Este disponibil pe Android, computer și web.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Deschideți ecranul și așteptați cât aplicația caută prin Bluetooth, apoi atingeți dispozitivul în listă. Fiecare rând arată numele dispozitivului și intensitatea semnalului, plus adresa Bluetooth, acolo unde platforma o raportează (Android și computerul cu Linux). Pe macOS, iOS și în browser, platforma ascunde adresa, deci alegeți după nume. Atingeți **Căutați din nou** dacă dispozitivul nu apare în listă. Într-un browser, **Alegeți dispozitivul** deschide lista proprie a browserului.
+2. Un link care numește un dispozitiv printr-o adresă arată mai întâi adresa și butoanele **Conectare** și **Anulare**. Comparați adresa cu cea de pe dispozitiv, apoi atingeți **Conectare**. Acolo unde platforma nu raportează adrese, linkul nu poate fi folosit: ecranul o spune, iar dvs. alegeți dispozitivul.
+3. Atingeți **Căutați rețele**, apoi alegeți o rețea din **Rețele disponibile** sau activați **Rețea ascunsă** și scrieți numele în **Numele rețelei (SSID)**.
+4. Introduceți **Parola** și atingeți **Aplicați**.
+Când dispozitivul se alătură rețelei, ecranul afișează **Dispozitiv conectat** cu **Adresa IP** a acestuia (**IP indisponibil** dacă nu a raportat una) și un card **Finalizați configurarea dispozitivului** cu autentificarea implicită și un buton **Deschideți clientul SSH**. Autentificați-vă prin SSH pentru a schimba numele de utilizator și parola implicite.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Dacă scanarea raportează **Nu s-au găsit rețele** sau eșuează complet, apropiați telefonul de dispozitiv și scanați din nou. Dacă apare **Configurația Wi-Fi nu a putut fi aplicată**, verificați parola și încercați din nou.
 
-## After Your First Connection
+## După prima conectare
 
-Being connected is not the same as being able to transmit.
+A fi conectat nu înseamnă și a putea transmite.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Un nod iese din fabrică fără regiune LoRa setată și nu transmite până nu setați una. Prima dată când conectați un astfel de nod, aplicația deschide o configurare ghidată, iar fila **Conectare** afișează un card **Setați regiunea**, care redeschide configurarea. Configurarea începe cu o introducere (**Înainte**, sau **Nu acum** pentru a ieși) și vă poartă prin patru alegeri înainte de rezumat:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Regiunea.** Căutați în listă regiunea în care vă aflați. Aplicația sugerează cea care se potrivește cu setările de limbă și regiune; confirmați-o sau alegeți alta. **Înainte** rămâne indisponibil până când alegeți o regiune.
+2. **Presetarea.** Presetarea modemului stabilește raza și viteza rețelei mesh, iar toți din rețea folosesc aceeași. **Salvați** scrie împreună regiunea și presetarea. Pe firmware mai vechi de 2.8, nodul repornește după salvare, iar configurarea continuă când se reconectează.
+3. **Numele.** Introduceți numele pe care le văd ceilalți în listele de noduri și pe hărțile lor. Pe firmware-ul care o oferă, pagina are și un **Mesaj de stare**. **Salvați** scrie numele, iar **Omiteți** trece mai departe fără salvare. Operatorii autorizați omit această pagină.
+4. **Rețele din apropiere.** Pe un nod cu modulul [Semnal Mesh](discovery#mesh-beacon), activați **Ascultați semnalele** pentru a primi invitații de la rețelele din apropiere, apoi atingeți **Alăturați-vă** sau **Adăugați canal** la una pe care ați auzit-o.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Configurarea scrie doar pe nodul la care sunteți conectat și doar cât timp conexiunea se menține. Dacă închideți configurarea, aplicația nu o mai deschide singură pentru acel nod. Odată setată regiunea, cardul nu mai apare. Ecranul **Setări** are un rând pentru propriul nod, care afișează **Configurați dispozitivul** până când regiunea este setată și **Modificați setările dispozitivului** după aceea.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Odată setată regiunea, fila vă avertizează și dacă nodul este doar de recepție: un card **Transmiterea este dezactivată**, cu textul „Acest dispozitiv poate primi, dar nu va trimite nimic prin LoRa.” Atingeți-l pentru a deschide ecranul LoRa și reactivați **Transmitere activată**. O regiune nesetată oprește deja transmisia nodului, deci aplicația menționează mai întâi acest lucru și nu afișează cardul de transmisie până nu setați o regiune.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Aceste carduri apar doar pentru nodul la care sunteți conectat, când nu este în modul gestionat și când setările sale pot fi modificate.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Pentru mai multe informații, consultați [Setări — Dispozitiv și utilizator](settings-radio-user#lora-config).
 
-### Transparent mode
+### Mod transparent
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Un nod în modul transparent este dispozitivul radio pentru alt program, cum ar fi meshtasticd. Transmite cadrele LoRa brute către acel program și nu face altceva, deci mesajele, pozițiile, actualizările nodurilor și administrarea de la distanță nu funcționează din aplicație.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Când vă conectați la un nod cu modul transparent activat, aplicația afișează o notificare cu două alegeri:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Dezactivați** scoate modul transparent și lasă neschimbată orice altă setare LoRa. Aceasta oprește orice gazdă care folosește nodul ca dispozitiv radio. Aplicația raportează succesul după ce nodul confirmă că setarea este oprită. Dacă nodul încă raportează că este pornită sau nu răspunde, notificarea spune acest lucru și oferă **Reîncercați**.
+- **Lăsați activat** închide notificarea. Un card **Modul transparent este activat** rămâne în fila **Conexiuni** pe toată durata conexiunii; atingeți-l pentru a deschide din nou notificarea. Notificarea revine și la următoarea conectare la nod.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Cât timp modul transparent este activat, editorul de mesaje este înlocuit cu o linie care spune că trimiterea este dezactivată, iar o retrimitere sau o reacție este refuzată din același motiv. Un răspuns scris într-o notificare de mesaj este refuzat și el, iar notificarea spune de ce.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Puteți schimba setarea și în **Setări → LoRa**, pe cardul **Avansate**, pentru nodul la care sunteți conectat. Dezactivarea de acolo se confirmă în același mod: notificarea citește setarea înapoi și raportează rezultatul. Activarea se confirmă și ea: salvarea se încheie după ce nodul raportează modul transparent activat. Firmware-ul care nu acceptă modul transparent ignoră setarea, iar salvarea o spune.
 
-## Live Update
+## Notificări adaptive
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Pe Android 16 și mai nou, **Setările** au un rând **Notificări adaptive** chiar deasupra secțiunii de informații (lângă gestionarea notificărilor aplicației). Acesta pune în bara de stare și în notificarea de serviciu un singur lucru pe care îl alegeți:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Starea rețelei mesh:** tot ce ține de nodul dvs. — conexiunea, câte noduri sunt online, mesajele necitite, bateria, timpul de funcționare, încărcarea canalului și timpul de emisie, traficul (trimise, primite, defecte, duplicate, retransmise), nivelul de zgomot și încărcarea hardware: procesorul (CPU), RAM-ul, memoria flash, PSRAM și intensitatea semnalului Wi-Fi (orice raportează nodul). Bara de stare arată nodurile online, de exemplu `5/12`.
+- **Urmărirea unui nod:** bateria, semnalul, rolul, încărcarea și timpul de emisie ale nodului ales, traficul, încărcarea procesorului și a memoriei (ce a trimis ultima dată nodul), când a fost auzit ultima dată, numărul de hop-uri și distanța față de nodul dvs. Bara de stare arată bateria sau de cât timp a fost auzit, când nu raportează baterie. Alegeți nodul dintr-o listă cu favoritele primele, apoi cele auzite cel mai recent, sau căutați-l după nume.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Atingeți rândul pentru a porni una, a trece la cealaltă sau a o opri. Rulează doar una în același timp, iar ea este oprită până o porniți. Pe detaliile unui nod, **Urmăriți în notificările adaptive** începe urmărirea acelui nod direct.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Cât timp rulează una, rândul spune ce afișează și are un buton **Opriți**, iar notificarea de serviciu are ea însăși acțiunea **Opriți notificările adaptive**. Oricare o oprește și lasă dispozitivul radio conectat; notificarea revine la starea obișnuită a conexiunii și la statisticile rețelei mesh.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+O legătură întreruptă o menține în funcțiune și afișează starea conexiunii până când nodul revine. Deconectarea, schimbarea nodului sau ștergerea ori ignorarea nodului urmărit o oprește. Dacă rândul spune că notificările adaptive sunt dezactivate pentru aplicație, Android o afișează ca pe o notificare obișnuită până le permiteți în setările sistemului.
 
-## Reconnection Behavior
+## Comportamentul la reconectare
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Aplicația se reconectează la ultimul nod selectat la pornire. Puteți schimba transportul din fila **Conectare** oricând.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Un nod servește o singură conexiune WebSocket la un moment dat. Când altă aplicație o preia („Altă aplicație a preluat conexiunea WebSocket a acestui dispozitiv radio”), sau când nodul o închide din cauza unui mesaj prea mare, aplicația nu se mai reconectează singură, chiar dacă rețeaua revine. Conectați-vă din nou din fila **Conectare** pentru a o relua.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Pentru a vă deconecta, atingeți butonul de deconectare din fila **Conectare**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Deconectarea de la nod](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Cardul din Setări rapide
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Pe Android puteți adăuga un card **MT_SW_APP** în Setările rapide: trageți în jos umbrela de notificări, atingeți butonul de editare (creionul) și trageți cardul la locul dorit.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Conectat** — cardul este activ și afișează numele scurt al nodului. Atingeți-l pentru a vă deconecta, la fel ca butonul de deconectare din fila **Conectare**.
+- **Se conectează** — cardul este activ și scrie „Se conectează”. Atingeți-l pentru a anula.
+- **Deconectat** sau **Dispozitiv în repaus** — cardul este inactiv. Atingeți-l pentru a vă reconecta la ultimul nod selectat.
+- **Niciun dispozitiv selectat** — atingeți cardul pentru a deschide fila **Conectare** și a alege un nod.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Deconectarea uită nodul selectat, deci după deconectare cardul deschide fila **Conectare**. Dacă Android nu permite aplicației să se reconecteze în fundal, cardul deschide aplicația, iar conexiunea pornește de acolo. Pe un telefon blocat, cardul vă cere mai întâi să-l deblocați.
 
-## Desktop Connections
+## Conexiuni pe computer
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Pe computer (Linux/macOS/Windows), aplicația acceptă:
+- **Bluetooth (BLE)** — prin biblioteca Kable; funcționează pe macOS, Linux și Windows
+- **USB Serial** — metoda principală de conexiune prin cablu
+- **TCP/IP** — pentru noduri conectate la rețea, sau [WebSocket](#websocket) cu o adresă `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Consultați [Aplicația pentru computer](desktop) pentru detaliile specifice fiecărei platforme și scurtăturile de tastatură.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Conexiuni web
 
-## Web Connections
+Aplicația web ajunge la un dispozitiv radio prin API-urile proprii ale browserului pentru Bluetooth și port serial și prin [WebSocket](#websocket) în rețea, deci ce oferă depinde de browser:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Transport | Funcționează în |
+|---|---|
+| Bluetooth | Chrome, Edge și Opera pe Windows, macOS, ChromeOS și Android. Chrome pe Linux are nevoie de `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB serial | Chrome, Edge și Opera pe computer. |
+| Rețea | Orice browser, către un nod care servește API-ul WebSocket pentru telefon. Un browser nu poate deschide conexiunea TCP pe portul `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Rețea      | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Selectorul arată doar transporturile pe care le are acest browser, iar un card spune ce lipsește și ce browsere îl au. Firefox și Safari nu au nici Bluetooth, nici port serial, deci oferă doar **Rețea**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Căutați dispozitive Bluetooth** deschide selectorul de dispozitive al browserului. Alegerea unui nod acolo reprezintă selecția, iar aplicația se conectează imediat. Un nod care cere asociere face sistemul să ceară PIN-ul, cel de pe ecranul nodului sau PIN-ul fix.
+- **USB serial:** browserul listează doar porturile pe care ați permis acestui site să le folosească, deci un nod conectat nu apare singur. **Adăugați dispozitiv serial…** deschide selectorul de porturi al browserului, filtrat la cipurile și plăcile USB serial folosite de nodurile mesh, și se conectează la portul ales. **Arătați toate porturile seriale…** îl deschide nefiltrat. O placă cunoscută apare după nume, de exemplu RAK4631, iar celelalte porturi după cip sau ID-ul USB.
+- **Rețea:** **Adăugați dispozitiv manual…** acceptă o adresă `ws://` sau `wss://`, sau doar o gazdă. O gazdă simplă pe portul `443` sau `9443`, porturile pe care firmware-ul servește TLS, se conectează cu `wss://`, iar pe portul `80` cu `ws://`; pe orice alt port folosește `wss://` când pagina a fost deschisă prin `https://` și `ws://` în celelalte cazuri. Pe meshtasticd folosiți portul `9443`: `HTTPPort` simplu ascultă doar pe nodul însuși, dacă nu este setat `HTTPBindAll`. O adresă IPv6 se scrie între paranteze drepte, de exemplu `[fd00::1]`. Într-un browser nu există căutare în rețea. O adresă `wss://` necesită mai întâi acceptarea certificatului nodului: deschideți într-un tab `https://` și adresa și portul nodului, de exemplu `https://192.168.1.50:9443`, și acceptați avertizarea. Chrome cere permisiunea de acces la rețeaua locală prima dată când o pagină deschisă prin `https://` ajunge la un nod; unele browsere blochează o adresă `ws://` dintr-o astfel de pagină, deci folosiți acolo `wss://`. Browserul nu spune paginii de ce a eșuat un WebSocket, deci mesajul aplicației listează ce să verificați pentru adresa încercată.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Subiecte înrudite
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Începerea utilizării](onboarding) — configurarea la prima pornire și permisiunile
+- [Setări — Dispozitiv și utilizator](settings-radio-user) — configurarea Bluetooth, a regiunii și a rețelei
+- [Mesaje și canale](messages-and-channels) — trimiteți primul mesaj după ce nodul este conectat
+- [Noduri](nodes) — vedeți cine mai este în rețeaua dvs. mesh
+- [Aplicația pentru computer](desktop) — detalii de conectare specifice computerului
+- [Dispozitive acceptate](https://meshtastic.org/docs/hardware/devices) — lista completă a nodurilor compatibile pe meshtastic.org

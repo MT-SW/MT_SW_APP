@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Setări — Module și administrare
+parent: Ghidul utilizatorului
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,336 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# Setări — Module și administrare
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Configurați modulele opționale de funcționalități și efectuați administrarea dispozitivului. Modulele extind MT_SW cu capacități specializate — fiecare poate fi activat sau dezactivat independent.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Activați doar modulele pe care le folosiți. Dezactivarea modulelor neutilizate reduce timpul de emisie, economisește bateria și simplifică configurarea. Un modul pe care îl așteptați poate lipsi din trei motive: rolul nodului dvs. nu îl activează, firmware-ul este mai vechi decât versiunea care l-a adăugat sau build-ul de firmware exclude modulul pentru acest hardware.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Setările modulelor folosesc un aspect pe cartonașe, cu comutatoare, liste derulante, câmpuri de text și glisoare:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Un comutator de setare în poziția activat](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![O setare cu listă derulantă, extinsă pentru a arăta lista de opțiuni](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![O setare cu câmp de text și o valoare introdusă](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Un cartonaș cu setările unui modul, cu titlul și comenzile grupate](../../assets/screenshots/settings_titled_card.png)
 
-## Configurare modul
+## Configurarea modulelor
 
-Every module lives under **Settings → Module configuration**.
+Fiecare modul se află sub **Setări → Configurare modul**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Salvarea unui ecran de modul repornește nodul: butonul se numește **Salvați și reporniți**, iar nodul nu este accesibil timp de câteva secunde după aceea. Notificarea externă și Mesh Beacon sunt excepțiile: butonul lor se numește **Salvați**. Notificarea externă poate totuși reporni nodul pentru unele modificări, în timp ce o modificare a Mesh Beacon se aplică fără repornire.
 
-### MQTT module
+### Modulul MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Leagă mesajele mesh de un broker MQTT, pentru conectivitate la internet. Așa vă extindeți mesh-ul dincolo de raza LoRa sau îl integrați cu sisteme de automatizare a casei.
 
-| Setting                        | Descriere                                                                                                                                                                                                                                                                        | Prestabilit           |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Adresă                         | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Criptare activată              | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled            | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting                  | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| Proxy-ul pentru client activat | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT activat                   | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app         | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Parolă                         | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Temă rădăcină                  | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled                    | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Nume de utilizator             | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Adresă | Adresa brokerului MQTT | `mqtt.meshtastic.org` |
+| Criptare activată | Publică pachetele încă criptate cu cheia canalului | Activat |
+| Ieșire JSON activată | Publică și citește mesajele MQTT ca JSON. Apare doar pentru un nod cu firmware mai vechi de 2.8, care a eliminat suportul JSON, sau cât timp setarea este încă activată | Dezactivat |
+| Raportarea pe hartă | Publică poziția pe harta publică — vedeți cartonașul de raportare pe hartă de mai jos | Dezactivat |
+| Proxy client MQTT | Lasă aplicația conectată să transporte traficul MQTT al nodului, în loc ca nodul să ajungă singur la broker | Dezactivat |
+| MQTT activat | Pornește puntea MQTT | Dezactivat |
+| Proxy MQTT în această aplicație | Partea din aplicație a **Proxy-ului client MQTT**: dacă această aplicație funcționează ca releu. Arată dacă releul rulează și poate fi activat doar cât timp **MQTT activat** și **Proxy client MQTT** sunt ambele pornite. Consultați [MQTT](mqtt) | — |
+| Parolă | Parola de autentificare | Cea a brokerului public |
+| Subiect rădăcină | Calea de bază a subiectelor MQTT | `msh` |
+| TLS activat | Folosește o conexiune securizată | Dezactivat |
+| Nume de utilizator | Numele de utilizator pentru autentificare | Cel al brokerului public |
 
-| Setting              | Descriere                                                                                                                                                                                |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sunt de acord        | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider     | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+Când activați **Raportarea pe hartă**, apare un cartonaș de consimțământ cu titlul *Consimțământ pentru partajarea datelor necriptate ale nodului prin MQTT*, cu un comutator **Sunt de acord.** dedesubt. Restul cartonașului nu apare pe ecran până nu acceptați:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| Setare | Descriere |
+|---------|-------------|
+| Sunt de acord. | Consimțământul explicit de a transmite datele nodului, inclusiv o poziție aproximativă, necriptate. Raportarea pe hartă nu pornește fără el |
+| Intervalul de publicare pe hartă | Cât de des se raportează. O listă derulantă cu intervale fixe, de la 1 oră la 72 de ore — nu se oferă nimic mai scurt |
+| Glisorul de precizie | Glisorul nu are o etichetă proprie. Stabilește cât de grosier se publică poziția dvs., de la 12 la 15; linia de sub el arată *±* distanța rezultată, în unitățile dvs. |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+Consultați [MQTT](mqtt) pentru un ghid detaliat de utilizare, inclusiv criptare, confidențialitate și configurarea brokerului.
 
-| Setting                                                                                          | Descriere                                                                                                                                                                                                                           | Prestabilit |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Rata baud-ului serial                                                                            | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Prestabilit |
-| Echo activat                                                                                     | Echo packets you send back over the serial port                                                                                                                                                                                     | Off         |
-| Mod serial                                                                                       | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Prestabilit |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off         |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0           |
-| Serial activat                                                                                   | Turn serial communication on                                                                                                                                                                                                        | Off         |
-| Expirat                                                                                          | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0           |
+### Modulul serial
 
-### External Notification module
+Activează comunicarea prin portul serial pentru integrări cu dispozitive externe (module GPS, senzori sau hardware personalizat). Când este activat, portul serial al nodului poate trimite și primi date protobuf sau text, permițând microcontrolerelor sau calculatoarelor externe să interacționeze cu mesh-ul.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Descriere                                                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| LED de ieșire activ ridicat                                                                                          | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| Notificare externă activată                                                                                          | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| LED ieșire (GPIO)                                                                                 | Pin the LED is wired to                                                                                                                |
-| Buzzer ieșire (GPIO)                                                                              | Pin the buzzer is wired to                                                                                                             |
-| Ieșire vibrație (GPIO)                                                                            | Pin the vibration motor is wired to                                                                                                    |
-| Sonerie                                                                                                              | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Utilizează I2S ca buzzer                                                                                             | Send the alert through an I2S audio output instead                                                                                     |
-| Utilizează buzzer PWM                                                                                                | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Viteză (baud) | Viteza portului, de la **110 Baud** la **921600 Baud** | Implicit |
+| Ecou | Trimite înapoi prin portul serial pachetele pe care le trimiteți | Dezactivat |
+| Mod | Ce protocol vorbește portul: **Implicit**, **Simplu**, **Protobufs**, **Mesaj text**, **Poziții NMEA** sau **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` și `LOGTEXT` sub numele lor din firmware | Implicit |
+| Suprascrie portul serial al consolei | Preia portul pe care îl folosește în mod normal consola de depanare | Dezactivat |
+| Pinul GPIO pentru date primite (rxd) / Pinul GPIO pentru date transmise (txd) | Pinii GPIO pentru conexiunea serială | 0 |
+| Serial activat | Pornește comunicarea serială | Dezactivat |
+| Timeout | Cât se așteaptă înainte de a trata datele primite ca pachet complet. 0 înseamnă 250 ms | 0 |
 
-### Store & Forward module
+### Modulul Notificare externă
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Controlează alertele cu buzzer, LED sau vibrație de pe hardware-ul nodului. Util pentru dispozitive care trebuie să semnaleze fizic sosirea unui mesaj — mai ales pentru instalările nesupravegheate sau în aer liber.
 
-| Setting                              | Descriere                                                                          | Prestabilit |
-| ------------------------------------ | ---------------------------------------------------------------------------------- | ----------- |
-| istoric număr maxim de retur         | Most stored messages returned per request. 0 uses 25               | 0           |
-| Fereastra de returnare a istoricului | How far back, in minutes, stored messages are returned. 0 uses 240 | 0           |
-| Numarul de inregistrari              | Most messages to store. 0 uses three quarters of the free PSRAM    | 0           |
-| Puls                                 | Periodically announce that this node is a store-and-forward server                 | Off         |
-| Server                               | Act as a store-and-forward server for the mesh                                     | Off         |
-| Store and Forward Enabled            | Turn store and forward on                                                          | Off         |
+Există doi declanșatori independenți — un **mesaj** primit și un caracter **clopoțel** primit — și fiecare poate acționa separat LED-ul, buzzer-ul și motorul de vibrații, adică șase comutatoare. Firmware-ul pornește modulul și alege ieșirile pe hardware-ul care are buzzer, motor de vibrații sau LED de notificare; în rest, totul pornește dezactivat.
 
-### Range Test module
+| Setare | Descriere |
+|---------|-------------|
+| Activ | Dacă pinul LED-ului este activ pe nivel înalt sau scăzut. Apare după ce este setat **Pinul GPIO de ieșire** |
+| Alertă la primirea unui clopoțel / Alertă GPIO buzzer la primirea unui clopoțel / Alertă GPIO motor de vibrații la primirea unui clopoțel | Ce ieșiri se activează la primirea unui caracter clopoțel |
+| Alertă la primirea unui mesaj / Alertă GPIO buzzer la primirea unui mesaj / Alertă motor de vibrații | Ce ieșiri se activează la un mesaj primit |
+| Notificare externă activată | Comutatorul general al modulului |
+| Durata ieșirii GPIO | Cât durează o singură alertă |
+| Timeout de reamintire | Repetă alerta atâta timp cât nu este confirmată. **Nesetat** dezactivează reamintirea |
+| Pinul GPIO de ieșire | Pinul la care este conectat LED-ul |
+| Pinul GPIO al buzzer-ului de ieșire | Pinul la care este conectat buzzer-ul |
+| Pinul GPIO al motorului de vibrații de ieșire | Pinul la care este conectat motorul de vibrații |
+| Ton de apel | Tonul redat pe un buzzer PWM, în RTTTL. Poate fi importat dintr-un fișier |
+| Folosește I2S ca buzzer | Trimite alerta printr-o ieșire audio I2S |
+| Folosește buzzer PWM | Acționează buzzer-ul cu PWM, ceea ce permite tonuri, nu doar o singură înălțime. Apare după ce este setat **Pinul GPIO al buzzer-ului de ieșire** |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### Modulul Store & Forward
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Păstrează în memorie mesajele pentru nodurile care au fost temporar offline, apoi le redă când acele noduri se reconectează. Esențial pentru mesh-urile în care nodurile intră și ies din rază în mod regulat — asigură că mesajele nu se pierd în timpul deconectărilor scurte. Un server are nevoie de un ESP32 cu PSRAM sau de un nod Linux `meshtasticd`. Un nod cu rolul Router sau Router Late acționează ca server chiar dacă setarea de server este dezactivată.
 
-| Setting                                                                 | Descriere                                                                                                           | Prestabilit |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Testul de gamă activat                                                  | Turn range testing on                                                                                               | Off         |
-| Salvați .CSV doar în memorie (ESP32) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off         |
-| Sender Interval                                                         | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Nesetat     |
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Limită de returnare a istoricului | Cele mai multe mesaje stocate returnate pe cerere. 0 înseamnă 25 | 0 |
+| Fereastră de returnare a istoricului | Cât de în urmă, în minute, se returnează mesajele stocate. 0 înseamnă 240 | 0 |
+| Numărul de înregistrări | Cele mai multe mesaje de stocat. 0 înseamnă trei sferturi din PSRAM-ul liber | 0 |
+| Trimite pulsul | Anunță periodic că acest nod este un server de stocare și redirecționare | Dezactivat |
+| Server | Acționează ca server de stocare și redirecționare pentru mesh | Dezactivat |
+| Store and Forward activat | Pornește store and forward | Dezactivat |
 
-### Telemetry module
+### Modulul Test de rază
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Instrument automat de testare a razei, pentru evaluarea calității legăturii dintre noduri. Când este activat, nodul transmite periodic mesaje de test cu contoare crescătoare. Un nod receptor înregistrează aceste mesaje, astfel încât puteți merge pe jos sau cu mașina și apoi să analizați la ce distanță au încetat să mai sosească mesajele.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Testul de rază funcționează doar pe un canal principal securizat. Cât timp canalul principal folosește cheia implicită, comenzile de interval și CSV rămân dezactivate — puteți totuși să opriți un modul deja activat — iar salvarea forțează dezactivarea modulului dacă canalul a revenit la public.
 
-| Setting                                                 | Descriere                                                                                                                                                                                   | Prestabilit |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Air Quality Metrics Enabled                             | Report particulate and CO₂ sensor data                                                                                                                                                      | Off         |
-| Interval actualizare măsurători de calitate a aerului   | How often to report them                                                                                                                                                                    | —           |
-| Trimite telemetrie dispozitiv                           | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off         |
-| Intervalul de actualizare a parametrilor dispozitivului | How often to report battery, uptime and channel utilization                                                                                                                                 | —           |
-| Valorile de mediu utilizează Fahrenheit                 | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off         |
-| Modul de măsurare mediu activat                         | Report the attached environment sensors                                                                                                                                                     | Off         |
-| Interval actualizare valori mediu                       | How often to report them                                                                                                                                                                    | —           |
-| Modul de măsurare putere activat                        | Report the per-channel voltage and current readings                                                                                                                                         | Off         |
-| Interval actualizare măsurători de putere               | How often to report them                                                                                                                                                                    | —           |
-| Valori pe ecran activate                                | Also show power readings on the device's display                                                                                                                                            | Off         |
-| Show air quality on device screen                       | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off         |
-| Show environment on device screen                       | Also show environment readings on the device's display                                                                                                                                      | Off         |
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Test de rază activat | Pornește testarea razei | Dezactivat |
+| Salvează | Salvează datele primite ca CSV pe sistemul de fișiere al nodului. Doar pentru nodurile ESP32 | Dezactivat |
+| Intervalul expeditorului | Timpul dintre transmisiile de test, ales dintr-o listă derulantă cu intervale fixe. **Nesetat** oprește trimiterea | Nesetat |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### Modulul Telemetrie
 
-### Canned Message module
+Controlează ce date de telemetrie partajează nodul dvs. cu mesh-ul. Telemetria include starea dispozitivului (baterie, timp de funcționare) și datele senzorilor de mediu (temperatură, umiditate, presiune).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Fiecare dintre cele patru grupuri de metrici are propriul comutator de activare și propriul interval, deci puteți raporta starea bateriei des și senzorii rar. Intervalele variază de la 30 de minute la 72 de ore.
 
-| Setting                                                                      | Descriere                                                                                                                                          | Prestabilit |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Niciunul    |
-| Mesaje                                                                       | Newline-separated list of messages                                                                                                                 | Empty       |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0           |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off         |
-| Trimite clopoțel                                                             | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off         |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off         |
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Metrici ai calității aerului activați | Raportează datele senzorilor de particule și CO₂ | Dezactivat |
+| Intervalul metricilor calității aerului | Cât de des se raportează | — |
+| Transmite metricile dispozitivului | Trimite metricile dispozitivului în mesh. Când este dezactivat, ajung doar la clienții conectați. Apare doar pe firmware 2.7.13 și mai nou | Dezactivat |
+| Intervalul metricilor dispozitivului | Cât de des se raportează bateria, timpul de funcționare și utilizarea canalului | — |
+| Afișează în Fahrenheit | Folosește °F pe ecranul dispozitivului. Este doar ecranul nodului — aplicația urmează limba telefonului dvs., vedeți [Unități și regiune](units-and-locale) | Dezactivat |
+| Metrici de mediu activați | Raportează senzorii de mediu conectați | Dezactivat |
+| Intervalul metricilor de mediu | Cât de des se raportează | — |
+| Măsurarea puterii activată | Raportează citirile de tensiune și curent pe canal | Dezactivat |
+| Intervalul metricilor de putere | Cât de des se raportează | — |
+| Ecranul de putere | Afișează și citirile de putere pe ecranul dispozitivului | Dezactivat |
+| Afișează calitatea aerului pe ecranul dispozitivului | Afișează și citirile calității aerului pe ecranul dispozitivului. Apare pentru firmware 2.7.18 și mai nou | Dezactivat |
+| Afișează mediul pe ecranul dispozitivului | Afișează și citirile de mediu pe ecranul dispozitivului | Dezactivat |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Consultați [Telemetrie și senzori](telemetry-and-sensors) pentru senzorii acceptați și recomandările de configurare.
 
-### Audio module
+### Modulul Mesaje predefinite
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Mesaje prestabilite, accesibile de la butoanele fizice ale nodului (pentru noduri cu encodere rotative, tastaturi sau alt hardware de intrare similar). Definiți o listă de mesaje de trimitere rapidă, care pot fi transmise fără telefon conectat — ideal pentru utilizarea în teren.
 
-| Setting                    | Descriere                                                                                                              | Prestabilit |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Rată de eșantionare CODEC2 | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Prestabilit |
-| CODEC 2 activat            | Turn the audio module on                                                                                               | Off         |
-| I2S Clock Pin              | GPIO pin for the I2S bit clock                                                                                         | 0           |
-| I2S Data In Pin            | GPIO pin for I2S data in                                                                                               | 0           |
-| I2S Data Out Pin           | GPIO pin for I2S data out                                                                                              | 0           |
-| I2S Word Select Pin        | GPIO pin for I2S word select                                                                                           | 0           |
-| Pin PTT                    | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0           |
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Eveniment rotativ în sens orar / Eveniment rotativ în sens antiorar / Eveniment la apăsarea encoderului | Ce eveniment de tastă produce fiecare acțiune a encoderului: **Niciunul**, **Sus**, **Jos**, **Stânga**, **Dreapta**, **Selectare**, **Înapoi** sau **Anulare** | Niciunul |
+| Mesaje | Listă de mesaje, câte unul pe linie | Gol |
+| Pinul A / Pinul B / Pinul de apăsare | Cei trei pini la care este conectat encoderul rotativ | 0 |
+| Encoder rotativ | Folosește un encoder rotativ ca dispozitiv de intrare | Dezactivat |
+| Trimite clopoțel | Trimite un caracter clopoțel împreună cu mesajul, ca modulul Notificare externă al nodului receptor să poată suna | Dezactivat |
+| Intrare Sus/Jos/Selectare | O schemă de intrare separată și mai simplă, cu butoane sus/jos/selectare, în loc de encoder | Dezactivat |
 
-### Remote Hardware module
+Unele plăci cu encodere sau taste integrate vin cu setările de intrare deja completate. Două câmpuri mai vechi, **Mesaje predefinite activate** și **Permite sursa de intrare**, apar doar pentru un nod cu firmware mai vechi de 2.7 sau cât timp au încă o valoare.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### Modulul Audio
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Suport audio Codec2 pentru comunicarea vocală cu lățime de bandă redusă prin mesh. Aceasta este o funcție **experimentală**, care codifică vocea în pachete de date foarte mici folosind codecul Codec2. Necesită hardware specific, un microfon și un difuzor I2S, iar calitatea vocii este redusă.
 
-| Setting                     | Descriere                                                       | Prestabilit |
-| --------------------------- | --------------------------------------------------------------- | ----------- |
-| Permite acces Pin nedefinit | Allow access to any GPIO pin (security risk) | Off         |
-| Pin-uri disponibile         | Up to 4 GPIO pins this node exposes for remote read/write       | Niciunul    |
-| Hardware extern activat     | Turn remote GPIO access on                                      | Off         |
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Rata de biți | Rata de biți Codec2, de la **450 bps** la **3200 bps**. Ratele mai mici folosesc mai puțină lățime de bandă și oferă un sunet mai slab | Implicit |
+| Codec2 activat | Pornește modulul audio | Dezactivat |
+| Pinul GPIO al ceasului I2S | Pinul GPIO pentru ceasul de biți I2S | 0 |
+| Pinul GPIO pentru date I2S de intrare | Pinul GPIO pentru datele I2S de intrare | 0 |
+| Pinul GPIO pentru date I2S de ieșire | Pinul GPIO pentru datele I2S de ieșire | 0 |
+| Pinul GPIO de selectare a cuvântului I2S | Pinul GPIO pentru selectarea cuvântului I2S | 0 |
+| Pinul PTT | Pinul GPIO pentru butonul de vorbire (apasă pentru a vorbi). 0 folosește GPIO 39 | 0 |
 
-### Neighbor Info module
+### Modulul Hardware de la distanță
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Control GPIO prin rețeaua mesh. Permite unui nod de la distanță să citească sau să scrie pinii GPIO ai altui nod — util pentru activarea releelor, citirea comutatoarelor sau controlul hardware-ului extern de la distanță.
 
-| Setting                     | Descriere                                                                                                                                            | Prestabilit                             |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Info vecin activat          | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Transmite peste LoRA        | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Interval de actualizare GPS | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Avertisment:** Activarea **Permite accesul la pinii nedefiniți** le dă nodurilor de la distanță acces la toți pinii GPIO, ceea ce ar putea interfera cu hardware-ul propriu al nodului. Activați-o doar pe noduri GPIO dedicate.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Permite accesul la pinii nedefiniți | Permite accesul la orice pin GPIO (risc de securitate) | Dezactivat |
+| Pinii disponibili | Până la 4 pini GPIO pe care nodul îi expune pentru citire/scriere de la distanță | Niciunul |
+| Hardware de la distanță activat | Pornește accesul GPIO de la distanță | Dezactivat |
 
-### Ambient Lighting module
+### Modulul Informații despre vecini
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Transmite informații despre vecinii auziți direct, permițând cartografierea topologiei mesh-ului. Fiecare nod activat transmite periodic o listă a celorlalte noduri pe care le poate auzi și calitatea semnalului lor.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Informații despre vecini activate | Pornește transmiterea informațiilor despre vecini | Dezactivat |
+| Transmite prin LoRa | Transmite informațiile despre vecini și prin LoRa, nu doar prin MQTT și aplicația conectată. Nu este disponibil pe un canal cu cheia și numele implicite | Dezactivat |
+| Interval de actualizare | Cât de des se transmite lista de vecini, în secunde. Minimum 4 ore | 0 (implicitul firmware-ului) |
 
-| Setting            | Descriere                                 | Prestabilit                  |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Actual             | LED drive current, 0 to 31                | 10                           |
-| Stare LED          | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+Consultați [Descoperirea locală a mesh-ului](discovery) pentru cum se folosesc datele despre vecini la explorarea topologiei mesh-ului.
 
-### Detection Sensor module
+### Modulul Iluminare ambientală
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Controlează LED-urile RGB adresabile NeoPixel sau alte LED-uri de pe hardware compatibil. Pot fi folosite ca indicatoare vizuale de stare, lumini de notificare sau efecte decorative.
 
-| Setting                                   | Descriere                                                                                                                                                         | Prestabilit                                                                          |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Senzor detectare activat                  | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| Pin GPIO de monitorizat                   | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Nume comun                                | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Trimite clopoțel                          | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Nesetat                                                                              |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+Alegeți culoarea cu rândul **Culori predefinite** al mostrei sau cu glisoarele **Roșu**, **Verde** și **Albastru**. **Avansat** deschide câmpuri numerice pentru aceleași trei valori.
 
-### Paxcounter module
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Curent | Curentul de alimentare al LED-ului, de la 0 la 31 | 10 |
+| Starea LED-ului | Pornește sau oprește LED-ul | Dezactivat |
+| Roșu / Verde / Albastru | Valorile individuale ale canalelor de culoare, de la 0 la 255 | Calculate din numărul nodului |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Modulul Senzor de detecție
 
-| Setting                                 | Descriere                                                                                                | Prestabilit                             |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| Paxcounter activat                      | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Interval de actualizare GPS             | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+Transformă nodul dvs. într-un sistem de alertă pentru senzor de mișcare sau de ușă. Când un pin GPIO detectează o schimbare de stare (mișcare detectată, ușă deschisă), nodul transmite un mesaj de alertă în mesh.
 
-### Status Message module
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Senzor de detecție activat | Pornește senzorul de detecție. Trebuie să fie activat și pentru nodurile care primesc alertele sale sau care reprezintă grafic jurnalul său | Dezactivat |
+| Pinul GPIO de monitorizat | Pinul GPIO conectat la senzor. 0 dezactivează modulul | 0 |
+| Timpul minim între transmiterile de detecție | Timpul minim între transmiterile de alertă | 0, pe care firmware-ul îl tratează ca 1 oră (12 ore pe rolurile Router) |
+| Nume | Nume personalizat pentru acest senzor, folosit în mesajele sale | Gol |
+| Trimite clopoțel | Include un caracter clopoțel în alerte | Dezactivat |
+| Intervalul de transmitere a stării | Cât de des se trimite starea senzorului, indiferent dacă s-a detectat ceva. **Nesetat** trimite doar la detecție | Nesetat |
+| Tip de declanșare | Cum se mapează starea pinului pe un eveniment de detecție: **Sus**, **Jos**, **Front ascendent**, **Front descendent**, **Ambele fronturi, sus** sau **Ambele fronturi, jos** | Sus |
+| Folosește rezistența internă de tracțiune în sus | Activează rezistența internă de tracțiune în sus a pinului | Dezactivat |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Modulul Paxcounter
 
-### Mesh Beacon module
+Contor de persoane care folosește cererile de sondare Wi-Fi și BLE. Numără dispozitivele din apropiere ascultând pasiv cererile de sondare pe care le emit telefoanele și laptopurile când caută rețele. Disponibil doar pe dispozitive ESP32. Numărările sunt aproximative, deoarece o persoană poate avea mai multe dispozitive, deci modulul este potrivit pentru estimarea traficului de persoane la trasee sau la locuri de evenimente.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Setare | Descriere | Implicit |
+|---------|-------------|---------|
+| Prag BLE (dBm) | Aceeași limită pentru anunțurile BLE | 0, pe care firmware-ul îl tratează ca −80 dBm |
+| Contor PAX activat | Pornește numărarea persoanelor. Wi-Fi și Bluetooth trebuie să fie ambele dezactivate pe nod ca să funcționeze | Dezactivat |
+| Interval de actualizare | Cât de des se raportează numărările | — |
+| Prag Wi-Fi (dBm) | Ignoră sondele Wi-Fi mai slabe decât această valoare, ca dispozitivele îndepărtate să nu fie numărate | 0, pe care firmware-ul îl tratează ca −80 dBm |
 
-### TAK module
+### Modulul Mesaj de stare
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Mesajul de stare nu are un ecran de modul. Se editează împreună cu restul identității nodului, în [Setări — Dispozitiv și utilizator](settings-radio-user#user-profile).
+
+### Modulul Mesh Beacon
+
+Transmite o invitație către mesh-ul dvs. și primește invitații de la alții. Intrarea apare doar pe nodurile cu firmware 2.8.0 sau mai nou. Consultați [Descoperirea locală a mesh-ului](discovery) pentru ghidul complet.
+
+### Modulul TAK
+
+Integrarea Team Awareness Kit pentru interoperabilitatea cu ATAK și WinTAK. Intrarea se numește **TAK (ATAK)**. Două condiții trebuie să fie îndeplinite înainte ca ea să apară în lista de module: nodul rulează firmware 2.8.0 sau mai nou, iar **Rolul dispozitivului** din **Setări → Configurarea dispozitivului → Dispozitiv** este setat la **TAK** sau **TAK Tracker**. Consultați [Integrarea TAK](tak) pentru configurarea și utilizarea detaliată.
 
 ## Administrare
 
-### Administrare la distanță
+### Administrarea de la distanță
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+Administrarea de la distanță modifică setările altui nod prin mesh. Nodul-țintă trebuie să treacă cheia publică a nodului dvs. printre intrările sale **Cheie de administrator**, setate pe ecranul său **Setări → Securitate**.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. Atingeți nodul-țintă din lista de noduri pentru a deschide ecranul său de detalii.
+2. În cartonașul **Administrare**, atingeți **Administrare de la distanță**. Aplicația stabilește mai întâi o sesiune cu nodul, afișând *Se stabilește sesiunea de la distanță…*, apoi deschide **Setările** sale.
+3. Modificați configurația.
+4. Atingeți **Salvați** sau **Salvați și reporniți**. Modificările sunt trimise prin mesh.
 
-#### Contacts and favorites on a remote node
+### Acțiuni asupra dispozitivului
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**Setări → Administrare** conține acțiuni unice, fiecare în spatele unui dialog de confirmare:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| Acțiune | Ce face |
+|---|---|
+| Setează ora | Trimite ceasul telefonului dvs. către nod |
+| Repornire | Repornește nodul |
+| Repornire în modul DFU | Repornește un nod nRF52 în bootloader, unde rămâne în afara mesh-ului până când se încarcă firmware nou sau până când este resetat. Pe bootloader 2.6.0 și mai nou, pornește firmware-ul instalat după 6 minute fără activitate de actualizare. Apare doar pentru nodurile nRF52 |
+| Oprire | Oprește nodul |
+| Resetare din fabrică | Readuce fiecare setare la valoarea implicită din fabrică |
+| Resetarea bazei de date a nodurilor | Șterge baza de date a nodurilor. Acest dialog are un comutator **Păstrați favoritele?** |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Avertisment:** Resetarea din fabrică șterge toate setările, canalele și cheile și nu poate fi anulată. Înainte de resetare, folosiți **Exportați configurația** pentru a salva setările nodului și **Salvați cheile** de pe ecranul Securitate pentru a salva cheile, ca să le puteți readuce după aceea.
 
-### Device Actions
+### Backup și restaurare
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Setări → Backup și restaurare** scrie întreaga configurație a nodului conectat într-un fișier cu **Exportați configurația**, iar un fișier salvat este citit înapoi cu **Importați configurația**. Setările Managementului traficului sunt exportate, dar nu sunt aplicate la import. Exportați înainte de o resetare din fabrică sau pentru a copia configurația unui nod pe altul. Secțiunea apare doar pentru propriul dvs. nod, nu prin administrarea de la distanță.
 
-| Action                           | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time                         | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Restartează                      | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode             | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Oprire                           | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Resetare la setările din fabrică | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| Resetare NodeDB                  | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+Aceeași secțiune face backup și pentru datele proprii ale aplicației pentru un nod: mesajele și nodurile sale, așa cum sunt stocate în aplicație, nu setările nodului.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **Salvați datele aplicației** salvează aceste date într-un fișier care poartă numele nodului și data.
+- **Restaurați datele aplicației** înlocuiește mesajele și nodurile aplicației pentru acel nod cu un backup, după confirmare. Acceptă doar un backup nealterat, făcut de o aplicație cu aceeași versiune a bazei de date. Restaurarea are efect după ce reporniți aplicația și reconectați nodul.
 
-### Copie de rezervă și restaurare
+Ambele opțiuni deconectează mai întâi nodul, după ce întreabă, și acționează asupra datelor nodului care era conectat. Dacă niciun nod nu este conectat, acționează asupra celui conectat cel mai recent. Rămân dezactivate, cu mesajul *Conectați-vă mai întâi la un dispozitiv radio. Nu există încă date ale aplicației de salvat sau restaurat.*, până când aplicația a stocat date pentru un nod.
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+### Avansat
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+**Setări → Avansat** adună instrumentele care citesc sau rescriu starea locală și sunt afișate la fel doar pentru propriul dvs. nod: **Actualizarea firmware-ului** pe hardware compatibil cu OTA, **Curățarea bazei de date a nodurilor**, **Server TAK**, **Descoperirea locală a mesh-ului** și **Panoul de depanare**.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+#### Curățarea bazei de date a nodurilor
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Elimină noduri din baza de date a nodurilor — din copia aplicației *și* din cea a nodului, deci nu este o simplă curățare de afișare. Cele două filtre se combină, în loc să acționeze separat; ecranul o spune astfel: *Selecțiile se adună.*
 
-### Avansate
+- **Curățați nodurile văzute ultima dată mai demult de N zile** — se aplică mereu. Glisorul merge de la 7 zile la 365 și pornește de la 30; cu **Curățați doar nodurile necunoscute** activat, limita inferioară scade la 0.
+- **Curățați doar nodurile necunoscute** — restrânge aceeași curățare la nodurile care nu și-au trimis niciodată informațiile despre utilizator. Limita de vechime se aplică în continuare pe deasupra.
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+Ecranul listează nodurile puse în coadă pentru ștergere pe măsură ce modificați filtrele. **Curățați acum** duce curățarea până la capăt, după încă o confirmare, și nu poate fi anulată. Nodurile favorite, nodurile ignorate și nodurile cu o cheie publică auzite în ultimele șapte zile nu sunt niciodată eliminate, indiferent de filtre — de aceea lista din coadă poate fi mai scurtă decât vă așteptați.
 
-#### Curăță baza de date a nodurilor
+#### Panoul de depanare
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Deschide filele **Pachete** și **Jurnalele aplicației** pentru vizualizarea, filtrarea și exportul ieșirii de diagnostic. Consultați [Jurnalele de depanare](debug-logs) pentru ghidul complet.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+### Setările aplicației
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Secțiunea **Aplicație** din ecranul **Setări** configurează aplicația, nu nodul, și apare doar când este selectat propriul dvs. nod. Conține, în ordine:
 
-#### Panou de depanare
+- **Permiteți analize și raportarea erorilor.** — acceptați sau refuzați diagnosticarea. Doar versiunea Google Play.
+- **Trimiteți locația telefonului în mesh** — partajează poziția acestui telefon când nodul nu are fix GPS. Are nevoie de locație precisă: cu locația aproximativă permisă, activarea cere locație precisă. Cât timp telefonul stă nemișcat, GPS-ul său se odihnește: după trei fixuri consecutive în aceeași zonă, la precizia cu care nodul dvs. își partajează poziția, aplicația încetează să mai ceară locația până când telefonul se mișcă, iar nodul continuă să transmită ultima poziție. GPS-ul rămâne pornit când niciun canal nu partajează o poziție, la precizie maximă, pe rolul Pierdut și găsit sau pe un telefon fără senzor de mișcare.
+- **Codificare compactă pentru chirilic** — cum sunt tratate caracterele asemănătoare din nume.
+- **Limba**, **Tema** și **Unitățile**. Pe lângă luminos, întunecat și dinamic, **Tema** are două teme **alb-negru** (luminos: fond alb și text închis; întunecat: fond negru și text luminos). În ele, întregul interior al aplicației este în nuanțe de gri, inclusiv semnalul, graficele, culorile nodurilor și harta. Dialogurile și meniurile pot afișa încă câteva culori. **Unitățile** sunt metrice, imperiale sau urmează sistemul și sunt intrarea către care vă trimite [Unități și regiune](units-and-locale).
+- **Afișează marcajele de timp complete ale mesajelor**.
+- **Limita cache-ului bazei de date a dispozitivului**, care stabilește cât istoric se păstrează.
+- **Exportă pachetele test de rază**, **Exportă toate pachetele** și **Exportă baza de date a nodurilor**.
+- **Aspectul nodurilor** — cât detaliu arată fiecare rând din lista de noduri.
+- **Configurarea Wi-Fi pentru mPWRD-OS** — consultați [Conexiuni](connections).
+- **Filtrul de mesaje** — ascunde mesajele primite care conțin cuvinte pe care le enumerați. Fără cuvinte configurate, nu face nimic.
+- **AI de sistem** — apare doar acolo unde funcțiile aplicației sunt disponibile; consultați [Funcțiile aplicației](app-functions).
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
-
-### App Settings
-
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
-
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
-
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+O secțiune **Permisiuni** stă deasupra **Aplicației**, ca un utilizator care a omis o permisiune la configurare să poată reveni la ea. **Informații** stă sub ea, cu **Afișează introducerea**, **Notificările aplicației**, **Setările sistemului**, **Despre**, versiunea aplicației și **Chirpy Hop**, jocul de alergare. **Ajutor și documentație** încheie ecranul.
 
 ### Despre
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Setări → Despre** conține identitatea aplicației, nu a nodului, în trei secțiuni:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Ce este MT_SW?** — o scurtă descriere a proiectului.
+- **Aplicații** — se deschide cu **Ai nevoie de hardware?**, o prezentare rotativă a unor dispozitive populare, care duce la locul unde îl puteți cumpăra. Listează și depozitul GitHub, versiunea aplicației care rulează și **Mulțumiri** (vedeți secțiunea următoare).
+- **Informații despre proiect** — leagă la site-ul web, la această documentație și la licența GNU GPL v3 sub care este lansată aplicația.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Subsolul indică drepturile de autor și faptul că aplicația este software liber, fără garanție, pe care îl puteți redistribui sub aceeași licență.
 
 ### Mulțumiri
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Accesat din **Despre**, acesta listează fiecare bibliotecă open-source livrată de aplicație, cu licența sa, generată la compilare de AboutLibraries.
 
-### Troubleshooting remote admin
+### Depanarea administrării de la distanță
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **„Nu s-a putut contacta nodul — încercați din nou sau apropiați-vă.”** Ținta poate fi în afara razei sau offline ori nu trece cheia publică a nodului dvs. printre cheile de administrator. Verificați intrările **Cheie de administrator** de pe nodul-țintă.
+- **„Conectați-vă la un dispozitiv radio pentru a administra nodurile de la distanță.”** Propriul dvs. nod nu este conectat. Reconectați-l din ecranul [Conexiuni](connections).
+- **Modificările nu se aplică** — unele setări necesită o repornire pentru a avea efect. Încercați acțiunea Repornire după salvare.
 
-## Related Topics
+## Subiecte înrudite
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Setări — Dispozitiv și utilizator](settings-radio-user) — setările de bază ale nodului și profilul de utilizator
+- [Referința modulelor de configurare](https://meshtastic.org/docs/configuration/module) — documentația detaliată a modulelor pe meshtastic.org
+- [FAQ](https://meshtastic.org/docs/faq/) — întrebări frecvente pe meshtastic.org

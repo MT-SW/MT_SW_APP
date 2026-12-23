@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Mesaje și canale
+parent: Ghidul utilizatorului
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,271 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Mesaje și canale
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW acceptă două moduri de comunicare: **difuzări pe canal** și **mesaje directe**.
 
 ## Canale
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Canalele sunt grupuri comune de comunicare. Toate nodurile configurate cu aceeași cheie de canal pot citi și trimite mesaje pe acel canal.
 
-### Default Channel
+### Canalul implicit
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Fiecare nod mesh vine cu canalul implicit **LongFast**. Este criptat cu o cheie implicită cunoscută, deci oricine din același preset îl poate citi.
 
-### Securitate canal
+### Securitatea canalului
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Fiecare canal are o pictogramă de lacăt care arată cât de bine este protejat. Atingeți pictograma ca să vedeți aceeași explicație în aplicație.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Pictogramă | Ce înseamnă |
+|------|---------------|
+| Lacăt închis verde | Canalul este criptat în mod sigur, cu o cheie AES de 128 sau 256 de biți. |
+| Lacăt deschis galben | Canalul nu este criptat în mod sigur — nu folosește nicio cheie sau o cheie cunoscută de un bajt — și nu transportă locația precisă. |
+| Lacăt deschis roșu | Nu este criptat în mod sigur, iar canalul transportă date de locație precisă. |
+| Lacăt deschis roșu cu insignă de avertizare | Nu este criptat în mod sigur, transportă date de locație precisă și trimite aceste date pe internet prin MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Lungimea cheii nu schimbă singură pictograma: o cheie de 128 de biți și una de 256 de biți afișează amândouă lacătul verde.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Securitate:** Configurați întotdeauna o cheie PSK unică pentru comunicațiile private. Canalul implicit este deschis în mod intenționat, ca utilizatorii noi să poată descoperi mesh-ul — dar pentru orice informație sensibilă creați un canal separat, criptat.
 
-### Adding a Channel
+### Adăugarea unui canal
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Conectați-vă la nodul dvs. Rândul **Canale** rămâne cenușiu până când aplicația are o conexiune — vezi [Conexiuni](connections).
+2. Deschideți **Setări**, apoi atingeți **Canale** din secțiunea **Configurare**.
+3. Atingeți butonul **+** ca să adăugați un canal. Editorul se deschide pe noua intrare.
+4. Setați numele canalului și **PSK**, apoi alegeți dacă canalul folosește legătura MQTT în sus și în jos. Când dați un nume canalului nou, aplicația generează pentru dvs. o cheie nouă de 256 de biți; pictograma de reîmprospătare de lângă **PSK** generează alta.
+5. Atingeți **Salvează** ca să închideți editorul. Modificarea există încă doar pe telefonul dvs.
+6. Atingeți **Trimite** din partea de jos a listei de canale ca să scrieți modificările pe nod. **Anulează**, sau părăsirea ecranului fără să atingeți **Trimite**, le aruncă.
+7. Opțional: partajați canalele cu persoanele care au nevoie de acces — vezi [Partajarea și importul canalelor](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Atingerea unui canal existent deschide același editor, unde puteți schimba numele, PSK, legătura MQTT în sus și în jos și precizia poziției. Pe un canal care nu este criptat în mod sigur, **Locație precisă** este dezactivată, iar glisorul de precizie se oprește la 15 biți. La firmware 2.7.13 sau mai nou, editorul are și **Oprește pe dispozitiv**, pentru nodul dvs. și prin administrarea de la distanță. Opțiunea oprește pe dispozitiv alertele sonore, LED-ul și alertele de ecran ale canalului și, în toate aplicațiile conectate la el, notificările sale — cu excepția unei alerte critice sau a unui mesaj care vă menționează. Un mesaj cu caracterul clopoțel tot declanșează alertele cu clopoțel ale dispozitivului, dacă sunt pornite. Pe fila **Mesaje**, un astfel de canal arată pictograma de oprire, iar dialogul său **Oprește notificările** spune că este oprit pe dispozitiv. Un cod de canal partajat nu transportă niciodată oprirea, iar importul păstrează opririle pe care aplicația le-a citit ultima dată de pe nodul dvs. Fiecare modificare de pe acest ecran — adăugarea, editarea, ștergerea sau mutarea unui canal într-o altă ordine — așteaptă **Trimite** în același fel.
 
-### Sharing and importing channels
+### Partajarea și importul canalelor
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Pe ecranul **Canale**, atingeți **Partajează canalele** ca să afișați un cod QR și un link pentru canalele nodului dvs. Pe Android, trimiterea linkului atașează și codul QR ca imagine. Pe desktop, **Salvează codul QR** îl salvează ca PNG, la fel ca într-un browser care nu poate trimite text. Alegeți ce face codul pe nodul celeilalte persoane, înainte să-l dați mai departe:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Înlocuiește** suprascrie fiecare canal de pe nodul ei cu ale dvs. și aplică setările LoRa ale dvs.
+- **Adaugă** păstrează canalele și setările LoRa ale ei și adaugă ale dvs. la final.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Pe un telefon Android cu Bluetooth, **Tipărește eticheta** din acest dialog tipărește codul ca etichetă de canal pe imprimanta de etichete Niimbot D110 sau B1, la fel cum se [tipărește un contact ca insignă](nodes#printing-a-name-tag). Eticheta arată numele primului canal, regiunea și presetul și spune dacă scanarea ei adaugă canale sau le înlocuiește. Un set de canale al cărui cod QR este prea dens ca să fie scanat de pe etichetă nu se tipărește; partajați mai puține canale ca să tipăriți una.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Ca să preluați canalele altcuiva, folosiți butonul de import de pe același ecran: **Scanează codul QR al canalelor partajate**, **Introdu URL-ul canalelor partajate** sau, pe un telefon cu NFC, **Scanează canalele partajate prin NFC**. Dialogul **Importă canale** listează canalele primite. Un cod făcut cu **Înlocuiește** se deschide cu **Înlocuiește** selectat, iar un cod făcut cu **Adaugă** oferă doar **Adaugă**. Comutatorul **Înlocuiește** și **Adaugă** doar alege modul: nimic nu se schimbă pe nodul dvs. până nu atingeți **Înlocuiește canalele** sau **Adaugă canale**. Un canal care trimite mesaje spre sau dinspre MQTT, sau care partajează locația, o spune pe rândul său.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Înlocuiește** șterge canalele de pe nodul dvs., apoi listează fiecare setare LoRa care se va schimba. Modificările trimiterii și primirii, de exemplu oprirea transmisiei, vin primele, în grupul lor.
+- **Adaugă** păstrează canalele și setările LoRa ale nodului dvs., vă lasă să selectați canalele primite pe care le vreți și arată câte locuri de canal sunt ocupate. Dacă selecția nu încape, o linie spune câte canale noi trebuie debifate. Doar când nodul dvs. este plin puteți debifa un canal deja existent ca să faceți loc, iar o linie roșie spune câte dintre canalele dvs. vor fi șterse. Un canal primit cu același nume ca unul de-al dvs., dar cu altă cheie, este marcat pe rândul său.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Titlul și butoanele **Anulează** și de confirmare rămân vizibile în timp ce lista se derulează. Dacă importul eșuează, de exemplu pentru că nodul s-a deconectat, un mesaj o spune și are un buton **Reîncearcă**. Până când aplicația citește canalele nodului dvs., dialogul o spune și niciunul dintre butoanele de confirmare nu se poate atinge.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Un link de canal partajat în MT_SW dintr-o altă aplicație, singur, deschide același dialog **Importă canale**. Orice alt text partajat se deschide ca mesaj de trimis.
 
-### Archived Channels
+### Canale arhivate
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+O conversație aparține canalului pe care a avut loc, nu locului pe care l-a ocupat acel canal. Când un canal iese de pe nodul dvs. — scanați alt cod QR de canal, înlocuiți cheia unui canal sau schimbați presetul modemului — conversația lui este **arhivată**, nu ștearsă și nici unită cu ceea ce ocupă acum locul.
 
-An archived conversation:
+O conversație arhivată:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- rămâne în lista **Canale** sub numele pe care îl avea canalul, sub canalele de pe nodul dvs., marcată cu o pictogramă de istoric;
+- își păstrează tot istoricul mesajelor, care se poate căuta ca de obicei;
+- este doar pentru citire — nu puteți trimite, răspunde sau reacționa, pentru că canalul nu mai este pe nodul dvs. pe care să trimiteți, iar nu este oferită ca destinație de partajare;
+- revine automat dacă readăugați exact acel canal, aducându-și mesajele înapoi în locul activ.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Schimbarea presetului modemului arhivează și canalul: presetul face parte din identitatea unui canal implicit, deci **LongFast** și **MediumFast** sunt canale diferite, chiar dacă nici numele, nici cheia nu s-au schimbat. Schimbarea doar a regiunii nu arhivează nimic.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Ca să ștergeți definitiv o conversație arhivată, glisați-o spre stânga în lista conversațiilor sau țineți apăsat pe ea și ștergeți-o din bara de acțiuni.
 
-## Direct Messages
+## Mesaje directe
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Mesajele directe (DM) merg către un anumit nod. Când ambele noduri își dețin reciproc cheile publice, nodul dvs. criptează mesajul cu cheia publică a celuilalt nod, deci nimeni altcineva din mesh nu-l poate citi — nici nodurile care au același canal ca dvs. Un nod licențiat (Ham) nu criptează niciodată: mesajele sale directe pleacă necriptate, lizibile de oricine din raza de acțiune, iar doar un nod licențiat le acceptă.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Dacă nodul dvs. nu este licențiat, trebuie să aibă deja cheia publică a celuilalt nod înainte să poată trimite un mesaj direct. Cheile circulă în informațiile nodului, pe care nodurile le difuzează periodic, deci cheia ajunge de obicei singură după ce ați auzit de acel nod. Până atunci, un nod care are propria pereche de chei — implicit — refuză trimiterea, în loc să recurgă la criptarea canalului, iar mesajul arată **Cheia destinatarului nu este disponibilă**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+O conversație cu cheie publică are o pictogramă de criptare în bara de sus. Un lacăt verde închis înseamnă că mesajul direct este protejat prin criptare cu cheie publică; o cheie roșie tăiată înseamnă că cheia publică a nodului s-a schimbat și nu mai corespunde cu cea salvată de nodul dvs. Atingeți pictograma pentru detalii. Această pictogramă descrie criptarea conversației, deci păstrează lacătele la orice versiune de firmware, în loc să arate insignele semnat sau verificat din lista nodurilor. Un răspuns primit criptat cu o cheie de canal, în loc de criptarea cu cheie publică, rămâne în aceeași conversație și are un lacăt deschis galben lângă detaliile semnalului; oricine are acea cheie de canal îl poate citi. Țineți apăsat pe mesaj pentru detalii.
 
-### Sending a Direct Message
+### Trimiterea unui mesaj direct
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Deschideți fila **Mesaje** și selectați o conversație sau țineți apăsat pe un nod din lista nodurilor și alegeți **Mesaj**.
+2. Scrieți mesajul și atingeți **Trimite**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Pe o tastatură fizică, Enter trimite mesajul, iar Shift+Enter începe un rând nou. Tasta Enter de pe tastatura de pe ecran începe întotdeauna un rând nou.
 
-### Managing the Conversation List
+### Gestionarea listei de conversații
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Fila **Mesaje** listează conversațiile dvs. Fiecare rând arată ce aveți nevoie dintr-o privire și puteți acționa direct asupra lui:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Ciornele netrimise se păstrează.** Scrieți într-o conversație și plecați fără să trimiteți, iar textul rămâne acolo când vă întoarceți. Rândul îl arată ca `Ciornă: …` în locul ultimului mesaj — o ciornă netrimisă este lucrul pentru care rândul așteaptă *de la dvs.*.
+- **Insigna necitite.** Un număr stă pe rând până deschideți conversația.
+- **Glisați spre dreapta ca să opriți notificările** (glisați din nou ca să le reactivați) și **glisați spre stânga ca să ștergeți**. Un glisaj oprește notificările până le reactivați. Ștergerea cere confirmare; oprirea arată un mesaj scurt cu **Anulează**. Aceste opriri sunt ale telefonului; un canal oprit pe dispozitiv rămâne oprit până dezactivați **Oprește pe dispozitiv** din [editorul de canal](#adding-a-channel).
+- **Țineți apăsat ca să selectați** una sau mai multe conversații, apoi folosiți bara de acțiuni ca să **Fixați**, **Marcați ca necitit**, să opriți notificările sau să ștergeți toate deodată. Oprirea din bara de acțiuni deschide **Oprește notificările**, unde alegeți **8 ore**, **1 săptămână** sau **Mereu**, ori **Reactivează**. Când toate conversațiile selectate sunt deja fixate, **Fixează** devine **Anulează fixarea**. Conversațiile fixate au un marcaj de fixare și urcă în capul **propriei secțiuni**.
+- **Pictograma (i) din capul listei** deschide un scurt ghid: ce fac atingerea, apăsarea lungă și glisarea, cum se opresc notificările și ce înseamnă etichetele de livrare.
+- **Duratele de oprire sunt aceleași peste tot:** 1 oră, 24 de ore, 2 zile, 1 săptămână, 2 săptămâni, 1 lună sau mereu (conversații private, canale și un dispozitiv pe un canal). Opririle vechi de 8 ore funcționează până expiră. Mesajele oprite se salvează în continuare; se opresc doar notificările și sunetul.
+- **Lista este împărțită în Canale și Mesaje directe**, fiecare cu antet care se poate restrânge și fiecare sortată separat — deci un mesaj direct fixat urcă în propria secțiune, nu deasupra celei de Canale.
 
-### Conversation Bubbles
+### Bulele conversațiilor
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Pe Android 11 și mai nou, o notificare de mesaj poate fi deschisă ca o **bulă** plutitoare care rămâne deasupra a orice altceva faceți. Atingeți pictograma bulei de pe notificare ca să promovați o conversație; Android reține alegerea pentru fiecare conversație, iar setările sistemului pentru bule decid dacă sunt oferite deloc.
 
-### Message States
+### Stările mesajului
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+O etichetă de stare apare doar sub **propriile** mesaje trimise (mesajele primite de la alții nu au etichetă de stare):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Livrat la Mesh                                             | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Rutare prin lanțul SF++…                                   | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmat pe lanțul SF++                                   | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Eroare                                                     | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Stare | Înseamnă |
+|-------|---------|
+| Se trimite... | În coadă sau deja predat nodului dvs., fără rezultat încă. Ambele etape au acest text, dar pictograma și culoarea se schimbă pe parcurs — un nor de încărcare galben cât timp e în coadă, o săgeată albastră după ce nodul dvs. l-a primit |
+| Livrat destinatarului | A venit o confirmare pentru un mesaj direct |
+| Livrat destinatarului · dovedit | Cea mai puternică confirmare. Confirmarea conținea o dovadă pe care doar destinatarul o putea produce. Necesită firmware 2.8.1 sau mai nou |
+| Dovada livrării a eșuat | Ceva a confirmat mesajul fără cheia pe care o deține doar destinatarul, deci confirmarea nu arată că destinatarul l-a primit |
+| Livrat în mesh | Pentru o difuzare pe canal, mesajul a ajuns în mesh (difuzările nu au confirmare pentru fiecare destinatar) |
+| Retransmis, neconfirmat de destinatar | Pentru un mesaj direct, arătat cu o culoare de avertizare — mesajul a fost retransmis, dar nu a venit încă o confirmare |
+| Se rutează prin lanțul SF++… | Rutat/reținut de lanțul Store & Forward Plus Plus |
+| Confirmat pe lanțul SF++ | Livrat confirmat prin lanțul SF++ |
+| Eroare | Livrarea a eșuat — atingeți starea pentru motivul exact (vezi [Erorile de livrare](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Atingeți starea de sub orice mesaj trimis ca să deschideți detaliile livrării. Pentru un mesaj eșuat sau pentru un mesaj direct marcat **Retransmis, neconfirmat de destinatar**, alegeți **Retrimite** ca să-l trimiteți din nou. Mesajul își păstrează locul în conversație, iar starea o ia de la capăt. **Retrimite** nu se oferă pentru **Nepotrivire canal/cheie** sau **Mesajul este prea mare pentru a fi trimis**, pe care o a doua încercare nu le rezolvă, și nici într-o conversație arhivată.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Același dialog numește nodul care a retransmis: pentru un mesaj de canal, nodul care l-a retransmis, iar pentru un mesaj direct, nodul care a retransmis confirmarea înapoi, de exemplu **Confirmare retransmisă de Ridge (0x5A)**. Un pachet transportă doar ultimul octet din ID-ul nodului care retransmite, deci numele este cea mai bună potrivire a aplicației dintre nodurile pe care le cunoaște și poate fi greșit. Nu apare nicio linie când nu s-a înregistrat niciun releu, când confirmarea a venit direct de la destinatar sau când nodul dvs. a primit-o prin MQTT. O confirmare care a trecut printr-o punte MQTT și apoi a ajuns la nodul dvs. prin LoRa numește ultimul releu LoRa, dacă nodul dvs. rulează firmware 2.7.5 sau mai nou.
 
-### Delivery Errors
+### Erorile de livrare
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Când un mesaj nu se livrează, indicatorul de eroare arată ce nu a mers:
 
-| Eroare                           | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Nici o rută                      | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Eroare | Înseamnă | Ce să faceți |
+|-------|---------|------------|
+| Nicio rută | Nu există cale până la nodul destinație | Destinatarul poate fi offline sau în afara razei mesh. Încercați mai târziu sau apropiați-vă |
+| Nicio interfață radio | Nicio interfață radio disponibilă pentru trimitere | Verificați că nodul dvs. este conectat și disponibil. |
+| Nu s-a livrat în mesh | Reîncercările s-au epuizat. Aceeași etichetă acoperă trei cauze — un releu care refuză (NAK), un simplu timeout și epuizarea retransmisiilor. Un mesaj pe care un releu l-a confirmat deja rămâne **Livrat în mesh** sau **Retransmis, neconfirmat de destinatar** când retransmisiile se termină | Apropiați-vă, îmbunătățiți semnalul sau așteptați ca lucrurile să se schimbe. Atingeți eroarea pentru cauza exactă. |
+| Limitat de viteză | Mesh-ul vă limitează pentru că trimiteți prea repede | Așteptați înainte să trimiteți din nou. |
+| Neautorizat | Destinatarul a refuzat cererea | Verificați că aveți canalul și cheile corecte pentru acel nod. |
+| Destinatarul are nevoie de cheia dvs. | Criptarea mesajului direct nu a putut fi finalizată, pentru că celălalt nod nu are încă cheia dvs. publică | Schimbați informațiile nodului — cheia circulă cu ele. Frecvent la primul mesaj direct către un contact nou. |
+| Cheia destinatarului nu este disponibilă | Nu aveți cheia publică a destinatarului | Așteptați să ajungă informațiile nodului lui sau cereți-i să le difuzeze. |
+| Mesajul criptat nu a putut fi trimis | Criptarea a eșuat pentru acest mesaj direct | Verificați că ambele noduri și-au schimbat cheile și că au versiuni compatibile de firmware. |
+| Sesiunea de administrare a expirat | O sesiune de administrare de la distanță a expirat | Redeschideți setările nodului de la distanță ca să începeți o sesiune nouă. |
+| Cheia de administrare nu este autorizată | Nodul țintă nu acceptă cheia dvs. de administrare | Verificați că cheia de administrare este aceeași pe ambele noduri. |
+| Nepotrivire canal/cheie | Canalul/cheia destinației nu se potrivesc | Verificați că ambele noduri au același canal și același PSK. |
+| Mesajul este prea mare pentru a fi trimis | Mesajul depășește dimensiunea maximă a încărcăturii | Scurtați mesajul și încercați din nou. |
+| Nu există răspuns de la aplicație | Aplicația sau modulul nu a răspuns cererii | Reîncercați sau verificați starea aplicației sau modulului destinație. |
+| Limita ciclului de transmisie | S-a atins limita regională de timp în aer | Așteptați să se reseteze fereastra ciclului de transmisie. |
+| Cerere invalidă | Cerere malformată sau invalidă | Reîncercați după ce actualizați sau reporniți aplicația, dacă problema persistă. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Sfat:** Cele mai multe erori de livrare se rezolvă singure. Dacă un nod este accesibil intermitent, mesh-ul va reîncerca. Pentru erorile persistente **Nicio rută**, verificați că nodurile Router intermediare sunt online.
 
-## Message Features
+## Funcții pentru mesaje
 
-### Quick Chat
+### Chat rapid
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Mesaje predefinite pentru comunicare rapidă, utile când scrisul nu este practic (mănuși, ecran mic, urgență):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Rândul chat-ului rapid este ascuns până îl activați. Deschideți o conversație, atingeți meniul cu trei puncte din bara de sus, apoi atingeți **Arată meniul chat rapid**. **Ascunde meniul chat rapid** pune rândul la loc.
+- Rândul are o intrare integrată, clopoțelul de alertă 🔔. Adaugă un mesaj de alertă care include caracterul clopoțel, pe care clienții care îl suportă îl marchează ca alertă. Fiecare alt buton de pe rând este unul pe care l-ați creat dumneavoastră.
+- Adăugați, editați, reordonați și ștergeți propriile intrări din același meniu cu trei puncte — atingeți **Opțiuni chat rapid**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Opțiune de chat rapid](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Fiecare intrare de chat rapid are un **Nume** — eticheta butonului, limitată la cinci caractere, scrisă cu majuscule și completată automat din textul mesajului — și **Mesajul** pe care îl transportă. Un comutator decide ce face atingerea butonului. O intrare nouă pornește pe **Trimite instant**, deci o atingere trimite mesajul direct; dezactivați comutatorul și eticheta devine **Adaugă la mesaj**, care pune textul în câmpul de scriere ca să-l editați înainte.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Dialog nou de chat rapid cu nume, mesaj și comutatorul de trimitere instantă](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Căutarea în mesaje
 
-Search covers the full history of any conversation, from the chat screen:
+Căutarea acoperă tot istoricul oricărei conversații, din ecranul de chat:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Deschideți o conversație (un canal sau un mesaj direct).
+2. Atingeți **pictograma de căutare** din bara de sus.
+3. Scrieți în câmpul **Caută în mesaje…**. Căutarea rulează pe măsură ce scrieți, în toate mesajele salvate din conversația respectivă.
+4. Folosiți contorul de rezultate **N / M** și săgețile **înapoi / înainte** ca să treceți între potriviri, care sunt evidențiate în conversație.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Bara de căutare în mesaje cu contor de rezultate și săgeți înapoi/înainte](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Căutarea rămâne în conversația din care ați deschis-o și nu ajunge la alte canale sau contacte. Caută în mesajele salvate pe telefonul dvs., deci funcționează și offline.
 
-### Message filter
+### Filtrul de mesaje
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Meniul cu trei puncte al conversației duce și la filtrul de mesaje, care ascunde mesajele ce conțin cuvinte pe care le enumerați. **Filtrul de mesaje** deschide setările lui, **Arată N filtrate** dezvăluie ce a ascuns în această conversație, iar **Dezactivează filtrul aici** îl oprește doar pentru această conversație. Vezi [Setări — Module și administrare](settings-module-admin) pentru lista de cuvinte.
 
-### Message Bubbles
+### Baloanele mesajelor
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Mesajele apar ca baloane de chat — mesajele trimise în dreapta, cele primite în stânga. Fiecare balon arată expeditorul, ora și starea livrării. Mesajele cu răspunsuri includ o previzualizare citată a mesajului original deasupra răspunsului.
 
-### Text Formatting
+### Formatarea textului
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Mesajele acceptă **Markdown** inline, ușor. Mesajele primite afișează stilul fără caracterele de sintaxă:
 
-| Tip           | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Tip | Sintaxă | Se afișează ca |
+|------|--------|------------|
+| Îngroșat | `**bold**` | **bold** |
+| Cursiv | `*italic*` | *italic* |
+| Tăiat | `~~strike~~` | ~~strike~~ |
+| Cod inline | `` `code` `` | `code` monospațiat |
+| Link | `[label](https://example.com)` | un **label** pe care se poate apăsa |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Când scrieți, atingeți câmpul de mesaj și tastați cel puțin trei caractere ca să apară o **bară de formatare** sub câmpul de scriere. Selectați text și atingeți un stil ca să-l încadrați (atingeți din nou ca să-l scoateți); fără selecție, un stil inserează o pereche goală, cu cursorul între marcaje. Butonul de link deschide un dialog în care introduceți un URL. Pe măsură ce scrieți, câmpul arată textul formatat, dar mesajul pe care îl trimiteți conține încă caracterele Markdown.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Formatarea se transmite în mesh ca simple caractere, aceiași octeți pe care îi trimite clientul Apple. Clienții care nu acceptă Markdown (aplicații mai vechi, clienți firmware simpli) afișează caracterele brute `**`/`~~`. URL-urile, adresele de e-mail și numerele de telefon sunt legate automat, indiferent dacă folosiți Markdown sau nu.
 
-### Mentions
+### Mențiunile
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Scrieți `@` când compuneți un mesaj ca să menționați un nod — un selector sugerează contactele potrivite pe măsură ce scrieți. Într-un mesaj primit, o mențiune apare ca un cip evidențiat cu numele nodului; atingeți-l ca să mergeți direct la pagina de detalii a nodului.
 
-### Reactions
+### Reacțiile
 
-React to messages with emoji:
+Reacționați la mesaje cu emoji:
+- **Țineți apăsat** pe un mesaj — sau atingeți-l de două ori — ca să ridicați deasupra balonului o bară de reacții rapide. Deschiderea barei nu trimite nimic.
+- Bara se citește de la stânga: **Mai multe acțiuni pentru mesaj** (cele trei puncte), **Mai multe reacții** (adaugă), apoi emoji-urile dvs. cele mai folosite, cea mai folosită fiind chiar lângă butonul de adăugare.
+- Atingeți un emoji din bară ca să-l trimiteți; atingeți **Mai multe reacții** ca să deschideți selectorul complet sau oriunde în afara barei ca s-o închideți fără să trimiteți nimic. O reacție este un pachet real din mesh, deci pleacă doar când alegeți un emoji.
+- Reacțiile apar sub balonul mesajului
+- Mai mulți utilizatori pot reacționa la același mesaj
+- Puteți reacționa la propriile mesaje sau la ale altora
+- Atingeți insigna unei reacții ca să vedeți cine a reacționat. O reacție primită numește nodul care a retransmis-o, iar detaliile livrării reacției dvs. numesc releul la fel cum o face pentru un mesaj trimis
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Insigne de reacții emoji afișate sub un mesaj](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Reacțiile folosesc mai puțină lățime de bandă a mesh-ului decât mesajele text complete.
 
-Reactions use less mesh bandwidth than full text messages.
+### Răspunsul
 
-### Replying
+**Glisați un mesaj spre dreapta** ca să-i răspundeți — compunerea se deschide cu mesajul citat.
+Trecerea pragului de răspuns activează acțiunea; dacă eliberați înainte de prag, revine fără să trimită nimic.
+Răspunsul este și în foaia de acțiuni, la care ajungeți ținând apăsat, apoi atingând **Mai multe acțiuni pentru mesaj**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Separatorii de zile
 
-### Day Separators
+Mesajele sunt grupate pe zile. Separatorul de deasupra primului mesaj al fiecărei zile arată **Azi** sau **Ieri** pentru cele două zile cele mai recente, iar pentru cele mai vechi, data în sine.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Mergi la cel mai recent
 
-### Jump to Latest
+Derularea înapoi printr-o conversație afișează un control de mergere la cel mai recent mesaj. Când sosesc mesaje cât timp sunteți derulat în sus, el numește ultimul expeditor și adaugă un număr al celorlalte mesaje necitite. Acest număr este de mesaje, nu de persoane: cinci mesaje necitite de la o singură persoană apar ca numele ei **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Acțiunile asupra mesajului
 
-### Message Actions
+Țineți apăsat sau atingeți de două ori un mesaj ca să deschideți bara rapidă de reacții, apoi atingeți **Mai multe acțiuni pentru mesaj** (pictograma cu trei puncte de pe bară) ca să deschideți foaia de acțiuni. Rândul de emoji rulează pe partea de sus a foii — acolo sunt reacțiile. Sub el apare **Semnat · verificat** pentru un mesaj a cărui semnătură nodul dvs. a verificat-o cu cheia expeditorului, iar **Livrare dovedită**, **Dovada livrării a eșuat** sau **Dovada livrării nu este verificată** apare când confirmarea mesajului dvs. conținea o dovadă de livrare. Urmează ora mesajului și starea livrării și, pentru un mesaj primit, nodul care vi l-a retransmis, de exemplu **Retransmis de Ridge (0x5A)**. Nu apare niciun releu pentru un mesaj auzit direct de la expeditor sau pentru unul pe care nodul dvs. l-a primit prin MQTT. Un mesaj care a trecut printr-o punte MQTT și apoi a ajuns la nodul dvs. prin LoRa arată ultimul releu LoRa, dacă nodul dvs. rulează firmware 2.7.5 sau mai nou. Apoi urmează aceste acțiuni:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Răspunde** — citează mesajul în răspunsul dvs.
+- **Copiază** — copiază textul mesajului în clipboard
+- **Traduce** — traduce un mesaj primit în limba dispozitivului dvs. și comută între textul original și cel tradus (doar pe compilația Google Play; folosește traducerea de pe dispozitiv). Prima traducere într-o limbă cere descărcarea unui model lingvistic o singură dată și vă spune dimensiunea lui, apoi traduce odată ce descărcarea se termină. Dacă descărcarea eșuează sau mesajul este deja în limba dvs., aplicația o spune în loc să traducă
+- **Selectează** — pornește selecția multiplă, ca să acționați asupra mai multor mesaje deodată
+- **Oprește mesajele de la acest dispozitiv pe acest canal** — (doar pe canale, nu pe propriile mesaje) alegeți o durată de oprire din listă. Mesajele se salvează și rămân vizibile; se opresc doar notificările și sunetul, și doar pe acel canal. Lângă numele dispozitivului oprit apare o pictogramă mică de difuzor, iar aceeași intrare din meniu devine **Reactivează acest dispozitiv pe acest canal**. Oprirea rămâne după o repornire a aplicației
+- **Șterge** — șterge mesajul de pe acest telefon. Funcționează pentru orice mesaj din conversație, al dvs. sau nu, și nu îl șterge de pe nodul sau telefonul altcuiva
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Prioritatea mesajelor
 
-### Message Priority
+Aplicația trimite fiecare mesaj pe care îl compuneți cu aceeași prioritate implicită — nu există un nivel de urgență sau de alertă de ales, iar nimic în aplicație nu ridică un mesaj direct deasupra unei difuzări pe canal. Orice prioritizare între ele se face în firmware, nu aici. (Aplicația marchează unele dintre traficele ei interne, precum pachetele de administrare și de traseu, ca fiind fiabile sau de fundal, dar asta nu este ceva ce controlați din compunerea mesajelor.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Limitele mesajelor
 
-### Message Limits
+- **Lungime maximă:** 200 de octeți (aproximativ 200 de caractere pentru text ASCII)
+- Limita de 200 de octeți se aplică compunerii din aplicație — limita încărcăturii din mesh este de 233 de octeți, deci mesajele altor expeditori (de exemplu, Funcțiile aplicației) pot sosi puțin mai lungi
+- **Limitarea ratei:** mesh-ul asigură corectitudinea timpului în aer; un volum mare de mesaje poate fi limitat
+- **Livrarea:** mesajele se reîncearcă automat dacă nu se primește nicio confirmare
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Bune practici
 
-## Best Practices
+- Folosiți canalele pentru coordonarea grupului
+- Folosiți mesajele directe pentru comunicarea privată, de la persoană la persoană
+- Păstrați mesajele scurte — lățimea de bandă a mesh-ului este limitată
+- Configurați criptarea pentru comunicările sensibile
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Teme conexe
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Noduri](nodes) — atingeți un nod ca să începeți un mesaj direct
+- [Setări — Dispozitiv și utilizator](settings-radio-user) — configurați criptarea canalelor și presetele
+- [MQTT](mqtt) — trimiteți mesajele de canal pe internet prin punte
+- [Configurarea canalelor](https://meshtastic.org/docs/configuration/radio/channels) — setări detaliate ale canalelor pe meshtastic.org

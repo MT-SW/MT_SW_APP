@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Aplicația pentru desktop
+parent: Ghidul utilizatorului
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Aplicația pentru desktop
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Această pagină acoperă instalarea aplicației MT_SW pentru desktop, conectarea unui nod și diferențele față de Android. Aplicația pentru desktop își împarte baza de cod cu Android prin Kotlin Multiplatform, deci majoritatea funcțiilor merg identic pe Linux, macOS și Windows.
 
-## Installation
+## Instalarea
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Descărcați pachetul `.deb`, `.rpm` sau `.AppImage` de pe [pagina cu versiuni](https://github.com/meshtastic/Meshtastic-Android/releases). Fiecare vine în versiune x86_64 și arm64 (aarch64).
+- Pachetul `.deb` recomandă pachetul `fonts-noto-color-emoji`. Emoji-urile sunt desenate din fonturile sistemului, deci pe un desktop minimal fără font color emoji, de exemplu Raspberry Pi OS, instalați-l, altfel emoji-urile apar ca pătrățele. Pachetele `.rpm` și `.AppImage` nu au această recomandare.
+- AppImage-ul are propriile informații de actualizare, deci AppImageUpdate și alte programe de actualizare bazate pe zsync îl pot actualiza direct la ultima versiune de producție.
+- Sau instalați din Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Sau compilați din sursă folosind `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Descărcați pachetul `.dmg` de pe [pagina cu versiuni](https://github.com/meshtastic/Meshtastic-Android/releases). Este compilat doar pentru Apple silicon.
+- Sau compilați din sursă
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Descărcați programul de instalare `.msi` sau `.exe` de pe [pagina cu versiuni](https://github.com/meshtastic/Meshtastic-Android/releases). Ambele sunt versiuni x64.
+- Sau compilați din sursă
 
-## Connecting your node
+## Conectarea nodului
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Toate cele trei tipuri de transport se află pe fila **Conectare**, la fel ca pe Android. Alegeți unul cu selectorul de transport. Pentru explicația completă, vezi [Conexiuni](connections).
 
-### USB Serial (Primary)
+### USB serial (principal)
 
-The most reliable connection method on desktop:
+Cea mai sigură metodă de conectare pe desktop:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Conectați nodul prin USB, selectați **USB** în selectorul de transport și faceți clic pe portul serial al nodului din listă. Lista se reîmprospătează singură când porturile apar și dispar.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Pentru nodurile conectate la rețea, selectați **Rețea** în selectorul de transport, apoi:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Porniți **Caută dispozitive din rețea** și faceți clic pe nodul găsit de căutare, sau
+2. Faceți clic pe **Adaugă manual un dispozitiv…** și introduceți adresa IP sau numele gazdei și portul nodului (implicit: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy este acceptat pe desktop prin biblioteca [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Asigurați-vă că sistemul are un adaptor Bluetooth și selectați **Bluetooth** în selectorul de transport.
+2. Faceți clic pe **Caută dispozitive Bluetooth**, apoi selectați nodul din listă.
 
-## Feature Parity
+## Paritatea funcțiilor
 
-| Feature                                               | Android | Desktop | Notițe                                                                                                                                                                                                                                          |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Map                                                   | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Setări                                                | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Actualizare firmware                                  | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Funcție | Android | Desktop | Observații |
+|---------|---------|---------|-------|
+| Mesagerie | ✓ | ✓ | Paritate completă |
+| Lista nodurilor | ✓ | ✓ | Paritate completă |
+| Harta | ✓ | ✓ | Hartă MapLibre interactivă, cu selectoare pentru harta de bază și straturi, plus surse de dale personalizate. Terenul offline (umbrire și curbe de nivel) poate fi descărcat; pachetele offline pentru harta de bază și arhivele locale `.mbtiles` nu pot |
+| Straturi de hartă (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Același depozit de straturi și același panou ca pe Android; fișierele importate se desenează pe harta desktop |
+| Planificatorul de site-uri | ✓ | ✓ | Calculează estimarea acoperirii în aplicație și o adaugă pe hartă ca strat, ca pe Android |
+| Setări | ✓ | ✓ | Paritate completă |
+| Bluetooth (BLE) | ✓ | ✓ | Prin Kable pe desktop |
+| Actualizare firmware | ✓ | ✓ | Actualizarea din aplicație prin USB, BLE și Wi-Fi (ESP32) funcționează ca pe Android. Procedura de întreținere prin USB — ștergerea din fabrică și actualizarea bootloader-ului pentru nRF52/RP2040 — este doar pe Android |
+| Notificări | ✓ | ✓ | Notificări native ale sistemului de operare |
+| Widget-uri | ✓ | ✗ | Doar Android |
+| Asistent AI (Chirpy) | ✓* | ✗ | Doar Android, compilația Google |
+| Funcții ale aplicației (AI-ul sistemului) | ✓† | ✗ | Doar Android, compilația Google |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy AI cere Android 14+ pe compilațiile Google, pe hardware compatibil.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Funcțiile aplicației expun acțiunile aplicației către AI-ul sistemului Android, pe compilațiile Google. Vezi [Funcțiile aplicației](app-functions).
 
-## UI Differences
+## Diferențele de interfață
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Aplicația pentru desktop folosește aceeași interfață Compose Multiplatform, cu adaptări pentru ecrane mari și pentru interacțiunea cu desktopul.
 
-### Keyboard Shortcuts
+### Scurtături de la tastatură
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Scurtăturile folosesc **⌘** (Command) pe macOS și **Ctrl** pe Windows și Linux. (Tasta Super / Windows nu este atribuită.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Scurtătură | Acțiune |
+|----------|--------|
+| **⌘/Ctrl+Q** | Închide aplicația |
+| **⌘/Ctrl+,** | Deschide Setările |
+| **⌘/Ctrl+1** | Trece la fila Mesaje |
+| **⌘/Ctrl+2** | Trece la fila Noduri |
+| **⌘/Ctrl+3** | Trece la fila Hartă |
+| **⌘/Ctrl+4** | Trece la fila Conectare |
+| **⌘/Ctrl+/** | Deschide Despre |
 
-### Window & System Tray
+### Fereastra și bara de sistem
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Redimensionarea ferestrei** — aspectul adaptiv se ajustează la dimensiunile ferestrei
+- **Bara de sistem** — închiderea ferestrei o micșorează în bara de sistem, pentru funcționarea mesh în fundal, cu condiția ca pictograma din bară să poată fi apăsată ca să readucă fereastra. Pe Linux este nevoie de un mediu desktop cu tavă StatusNotifierItem. Unde nu există o astfel de tavă, închiderea oprește aplicația
+- **Meniul din bara de sistem** — faceți clic dreapta pe pictograma din bară pentru **Arată MT_SW** sau **Închide**. Cât timp un nod este conectat, meniul arată și numele său, mesajele necitite și nivelul bateriei
+- **Numărul necitite** — pe macOS, pictograma din Dock arată câte mesaje nu au fost citite
+- **Ferestre suplimentare** — **Fereastră → Deschide harta într-o fereastră nouă** deschide harta într-o fereastră proprie, iar **Deschide în panou**, din partea de sus a unei conversații sau a detaliilor unui nod, face același lucru pentru acel ecran
+- **Panouri fixate** — **Fereastră → Fixează panoul** fixează **Telemetrie**, **Urmăritorul nodurilor** sau **Traseu** ca o fereastră mică, deasupra celorlalte aplicații. Butoanele din partea de sus îi dezactivează **Mereu deasupra**, coboară opacitatea până la 40% și o închid
+- **Aspectul reținut** — ferestrele și panourile deschise când închideți aplicația revin la locul lor la următoarea pornire
+- **Somnul** — calculatorul rămâne treaz în timpul actualizării firmware-ului și în timpul unei căutări de descoperire în mesh, dacă aceasta este setată să țină dispozitivul treaz, cât timp ecranul căutării rămâne deschis
+- **Interacțiunea cu mouse-ul** — stările de plutire și navigarea standard de desktop
 
-### Notification Preferences
+### Preferințele de notificare
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Aplicația pentru desktop are comutatoare în aplicație pentru a controla ce notificări se afișează. Le găsiți în secțiunea **Notificările aplicației** din ecranul Setări: **Notificări pentru mesajele directe**, **Notificări pentru noduri noi**, **Notificări pentru bateria slabă**, **Notificări pentru reacții**, **Notificări pentru waypoint-uri**, **Monitorizarea nodului (un nod tace)**, **Notificări de alarmă** (mesajele cu clopoțel), **Anunțuri de la dispozitiv** și **Notificări de actualizare**.
 
-## Built-in Documentation Browser
+## Browserul documentației încorporat
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Aplicația pentru desktop include un browser de documentație, pentru acces rapid la ajutor fără să părăsiți aplicația.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Browserul documentației cu cuprinsul](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Browserul caută în titlurile și cuvintele-cheie ale tuturor paginilor:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Căutarea în browserul documentației](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Paginile de documentație se afișează cu toată formatarea:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![O pagină de documentație](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Compilarea din sursă
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,21 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Cerințe:
+- Nu trebuie instalat nimic pentru JDK: wrapper-ul `./kotlin` descarcă Kotlin Toolchain și își pregătește propriul JDK
+- Nu este nevoie de Android SDK pentru compilările doar pentru desktop
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Limitări cunoscute
 
-## Known Limitations
+- Descărcările pachetelor offline pentru harta de bază și arhivele locale `.mbtiles` nu sunt disponibile pe desktop. Terenul offline este disponibil — vezi [Hartă și waypoint-uri](map-and-waypoints).
+- Importul straturilor `.kml`/`.kmz`/GeoJSON funcționează — vezi [Hartă și waypoint-uri](map-and-waypoints#map-layers). Sursele personalizate de dale de rețea funcționează și ele — vezi [Hartă și waypoint-uri](map-and-waypoints#adding-your-own-tile-source)
+- Procedura de întreținere prin USB — ștergerea din fabrică și actualizarea bootloader-ului pentru nRF52/RP2040 — este doar pentru Android, iar aplicația pentru desktop nu o oferă. Folosiți în schimb [Web Flasher](https://flasher.meshtastic.org)
+- Unele funcții specifice Android (widget-uri, anumite canale de notificare) nu sunt disponibile
+- Performanța poate varia pe hardware slab, cu Compose Desktop. Aplicația poate folosi până la 90% din memoria RAM a mașinii pentru heap (modelul asistentului și hărțile au nevoie de spațiu); JVM ia doar ce folosește efectiv
+- Asocierea BLE nu este acceptată pe desktop (asocierea funcționează fără asociere permanentă)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Teme conexe
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Conexiuni](connections) — prezentarea metodelor de conectare
+- [Actualizări firmware](firmware) — actualizarea prin USB, BLE și Wi-Fi din aplicație funcționează la fel ca pe Android
+- [Hartă și waypoint-uri](map-and-waypoints) — hărțile de bază, straturile, sursele personalizate de dale și ce nu face harta desktop

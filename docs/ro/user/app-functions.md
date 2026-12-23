@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: Funcțiile aplicației
+parent: Ghidul utilizatorului
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Funcțiile aplicației
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Funcțiile aplicației expun capacitățile MT_SW către sistemul Android și către asistenții AI de pe dispozitiv (precum Gemini), prin API-ul App Functions al Android. Când sunt activate, un asistent poate descoperi și declanșa fluxuri de lucru din rețeaua mesh în locul dvs. — de exemplu trimiterea unui mesaj sau verificarea stării rețelei mesh — fără să deschideți aplicația. Funcțiile aplicației sunt disponibile **doar pe versiunile Android de tip Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Notă:** Acestea sunt separate de asistentul **Chirpy** din aplicație. Funcțiile aplicației permit asistentului AI al *sistemului* să acționeze asupra rețelei dvs. mesh; Chirpy este un asistent conversațional în interiorul aplicației MT_SW.
 
-## Enabling App Functions
+## Activarea funcțiilor aplicației
 
-Control App Functions from **Settings → System AI**. The screen has:
+Controlați funcțiile aplicației din **Setări → AI-ul sistemului**. Ecranul conține:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Un **comutator general** cu eticheta **„Permiteți accesul AI”**, cu subtitlul *„Lăsați asistenții AI ai sistemului (de exemplu Gemini) să descopere și să folosească funcțiile rețelei mesh”*. Când este oprit, nicio funcție nu este expusă sistemului.
+- Un **comutator individual pentru fiecare funcție**, ca să expuneți doar capacitățile dorite.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Important:** Funcțiile aplicației sunt livrate pornite. Pe versiunea Google, comutatorul general și fiecare funcție individuală, inclusiv **Trimiteți mesaj**, pornesc activate — deci un asistent poate citi datele rețelei dvs. mesh și poate trimite mesaje în rețea până când opriți **Permiteți accesul AI**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funcțiile sunt grupate în secțiunea **Funcții de scriere** (funcții care schimbă ceva sau trimit date în rețeaua dvs. mesh) și secțiunea **Funcții de citire** (funcții care doar returnează informații).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Ecranul Funcțiilor aplicației cu comutatorul general și cele individuale](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Captura de ecran are **Trimiteți mesaj** și **Obțineți mesajele recente** oprite, pentru a ilustra controlul individual al fiecărei funcții; la o instalare nouă, toate comutatoarele sunt pornite.
 
-### Write Functions
+### Funcții de scriere
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funcție | Ce face |
+|----------|--------------|
+| **Trimiteți mesaj** | Trimite un mesaj text unui contact (mesaj direct) sau unui canal. Refuză textul de peste 228 de octeți și trimite cel mult cinci mesaje pe minut, deci păstrați scurte mesajele compuse de asistent. |
 
-### Read Functions
+### Funcții de citire
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funcție | Ce returnează |
+|----------|-----------------|
+| **Obțineți starea rețelei mesh** | Dacă sunteți conectat la un nod și câte noduri sunt online. |
+| **Obțineți lista de noduri** | Lista nodurilor din rețeaua dvs. mesh. |
+| **Obțineți informații despre canale** | Informații despre canalele dvs. |
+| **Obțineți starea dispozitivului** | Starea nodului dvs. conectat. |
+| **Obțineți detaliile nodului** | Informații detaliate despre un anumit nod. |
+| **Obțineți măsurătorile rețelei mesh** | Telemetria și măsurătorile din rețeaua dvs. mesh. |
+| **Obțineți mesajele recente** | Mesajele recente din conversațiile dvs. |
+| **Obțineți rezumatul necitite** | Un rezumat al mesajelor necitite. |
 
-## Privacy
+## Confidențialitate
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Confidențialitate:** Funcția **Trimiteți mesaj** permite unui asistent să trimită mesaje în rețeaua dvs. mesh în numele dvs., iar funcțiile de citire expun asistentului date despre noduri, mesaje și măsurători. Pentru că toate pornesc activate, alegerea pe care o faceți aici este ce trebuie oprit, nu ce trebuie pornit. Fiecare funcție are propriul comutator, iar **Permiteți accesul AI** le oprește pe toate deodată.
 
-## Related Topics
+## Subiecte înrudite
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Mesaje și canale](messages-and-channels) — trimiterea directă a mesajelor în aplicație
+- [Noduri](nodes) — lista de noduri din care trag funcțiile de citire
+- [Măsurătorile nodului](node-metrics) — telemetria din spatele funcției Obțineți măsurătorile rețelei mesh

@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Jurnalele de depanare
+parent: Ghidul utilizatorului
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Jurnalele de depanare
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Când ceva nu funcționează corect, jurnalele de depanare ale aplicației sunt cel mai util lucru pe care îl puteți atașa unui raport de eroare. MT_SW le poate strânge **pentru dvs., din interiorul aplicației** — nu aveți nevoie de `adb` sau de alte unelte de computer ca să le adunați.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Deschideți **Panoul de depanare** din **Setări → Avansate → Panoul de depanare**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Dacă deschideți o sesizare, exportați jurnalele (consultați [Exportarea](#exporting)) și atașați fișierul `.txt` la raport: raportați erorile MT_SW prin **Setări → Raportați o eroare sau o idee** (serverul nostru Discord, grupurile și rețeaua mesh); doar dacă eroarea apare și în aplicația originală o puteți raporta pe [lista de probleme Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). O captură de jurnal care acoperă momentul problemei transformă „nu funcționează” într-o problemă pe care un dezvoltator o poate urmări efectiv.
 
-## The two tabs
+## Cele două file
 
-The Debug Panel has three tabs:
+Panoul de depanare are patru file (**Jurnalele dispozitivului** este o adăugire MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pachete** — traficul mesh decodat pe care nodul l-a trimis și primit (mesaje la nivel de protocol). Util pentru depanarea comportamentului rețelei mesh și al rutării.
+- **Jurnalele aplicației** — jurnalul de diagnostic al aplicației (*logcat* pe Android), inclusiv avertismentele, erorile și urmele de stivă ale aplicației. De obicei acesta este ce trebuie unui raport de eroare.
+- **Jurnalele dispozitivului** — jurnale în timp real trimise chiar de dispozitivul radio (aceleași ca pe portul său serial), cu căutare, culori pe niveluri și export. Activați mai întâi „Jurnale de depanare” în setările de securitate ale dispozitivului. Prin Bluetooth funcționează cu orice firmware; prin Wi-Fi și USB doar cu firmware MT_SW.
+- **Oglindă** — o vizualizare în timp real a ecranului nodului conectat, cu comenzi de la distanță; consultați [Oglinda](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Filele **Pachete** și **Jurnalele aplicației** au fiecare propriul buton de **export** și produc fiecare propriul fișier, deci puteți lua oricare este relevant — sau pe amândouă.
 
-## Viewing packets
+## Vizualizarea pachetelor
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Fila **Pachete** listează fiecare pachet înregistrat; atingeți unul pentru a-l extinde, inclusiv conținutul său decodat, acolo unde există.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Căutare** — scrieți în **Căutați în jurnale…** pentru a evidenția potrivirile și treceți între ele cu săgețile.
+- **Filtre** — adăugați propriile filtre de text sau alegeți din **Filtre prestabilite**: ID-ul propriului nod, adresa de difuzare `!ffffffff`, `decoded`, data de azi și fiecare nume de port. Comutatorul de potrivire alternează între a se potrivi cu oricare filtru și a se potrivi cu toate.
+- **Setări** — pictograma roții dințate arată **Stocați jurnalele mesh**, care pornește sau oprește scrierea pachetelor în jurnal, și **Perioada de păstrare a jurnalului MeshLog**, de la o oră la un an, sau **Nu șterge niciodată jurnalele**.
+- **Ștergeți jurnalele** — pictograma de ștergere elimină toate pachetele stocate, după confirmare.
 
-## Viewing app logs
+## Vizualizarea jurnalelor aplicației
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Fila **Jurnalele aplicației** arată cele mai recente linii din jurnal doar ale **acestei aplicații** — niciodată ale altor aplicații de pe telefon.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Căutare** — scrieți în caseta de căutare pentru a filtra liniile potrivite.
+- **Filtru după nivel** — cipurile **V / D / I / W / E** activează sau dezactivează liniile Verbose, Debug, Info, Warn și Error. Atingeți un nivel pentru a-l ascunde; atingeți din nou pentru a-l readuce. Liniile Fatal se afișează mereu.
+- **Reîmprospătare** — pictograma de reîmprospătare recitește cele mai recente jurnale.
 
-Error and warning lines are tinted so problems stand out.
+Liniile de eroare și avertisment sunt colorate, ca problemele să iasă în evidență.
 
-## Mirror
+## Oglinda
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Fila **Oglinda** arată ecranul nodului conectat. Scrie **Nu sunteți conectat la un dispozitiv.** când nu există conexiune și **Oglindirea ecranului necesită un firmware mai nou** când nodul nu raportează un afișaj; în acest caz, D-pad-ul trimite totuși tastele.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Oglindă oprită / Se oglindește** — comutatorul transmite ecranul continuu, iar **Reîmprospătați** aduce un singur cadru. Pe un afișaj e-ink, preferați **Reîmprospătați**, pentru că ecranul se actualizează lent.
+- **D-pad** — tastele săgeată, **OK** și **Înapoi** apasă butoanele nodului.
+- **Tastatura** — cipul **Tastatura** capturează tastele: săgețile navighează, Enter este OK, Esc este înapoi, iar textul scris ajunge la nod. Pe un nod fără panou tactil, atingerea ecranului oglindit îl comută și pe acesta. Pe un nod cu ecran tactil, o atingere sau o apăsare prolungată pe imagine trimite o atingere, iar un gest de glisare trimite o direcție.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Oglindirea se oprește când părăsiți fila, iar comenzile sunt dezactivate pe un nod gestionat.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Oglindirea necesită un firmware mai nou de 2.8.2 pe un nod care rulează BaseUI. Nodurile InkHUD nu pot fi oglindite, iar nodurile Meshtastic UI (MUI) doar cu firmware compilat cu oglindire MUI, pe care nicio versiune nu o activează, și doar pe plăci care pot rula și BaseUI. Un nod MUI transmite către o singură conexiune la un moment dat, deci o a doua aplicație nu primește imagine până nu se oprește prima.
 
-## Exporting
+## Exportarea
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Atingeți pictograma **descărcare** pentru a salva jurnalele curente într-un fișier. Aplicația afișează mai întâi un avertisment despre conținutul fișierului — confirmați-l, apoi alegeți unde se salvează fișierul prin selectorul de fișiere al sistemului. Fișierul are un nume cu data și ora (de exemplu `meshtastic_logcat_20260701_143312.txt`), ca exporturile repetate să nu se suprascrie niciodată. Același avertisment protejează și exportul din fila **Pachete**. După avertisment, aplicația cere formatul: text sau JSON (aceleași date, fără chei și parole, într-o formă structurată), pentru jurnalele de pachete, jurnalele dispozitivului și logcat.
 
-Attach that file to your GitHub issue.
+Atașați acel fișier la raport (vezi mai sus unde să-l trimiteți).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Confidențialitate:** Exporturile **ascund automat** cheile private, cheile de administrare, parolele de sesiune și PSK-urile canalelor și elimină octeții brut ai pachetelor. Restul rămâne — fișierul poate conține textul mesajelor dvs., locații exacte și detalii despre noduri. Citiți-l înainte de a-l distribui public și trimiteți-l în privat dacă aveți vreo îndoială.
 
-## Desktop
+## Computer
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Aplicația pentru computer nu are logcat-ul sistemului, deci fila **Jurnalele aplicației** arată în schimb ieșirea jurnalului capturat de aplicație. Căutarea, filtrarea și exportul funcționează la fel. Versiunile de lansare captează liniile Info, Warn și Error; liniile Verbose și Debug apar doar în versiunile de dezvoltare.
 
-## Related Topics
+## Subiecte înrudite
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Ajutor și documentație în aplicație](help-and-docs) — citirea acestei documentații offline, în aplicație
+- [Conexiuni](connections) — dacă problema este conectarea la nodul dvs. în primul rând

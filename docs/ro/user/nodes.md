@@ -1,6 +1,6 @@
 ---
 title: Noduri
-parent: User Guide
+parent: Ghidul utilizatorului
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -15,279 +15,312 @@ aliases:
 
 # Noduri
 
-The Nodes screen lists every node visible on your mesh.
+Ecranul Noduri listează fiecare nod vizibil în rețeaua dvs. mesh.
 
-## Node list
+## Lista nodurilor
 
-The node list shows every node your node has heard, including:
+Lista nodurilor arată fiecare nod pe care nodul dvs. l-a auzit, inclusiv:
+- **Numele nodului** — numele lung al nodului sau numele afișat pe care i l-ați dat (vezi [Nume afișate](#display-names))
+- **Nume scurt** — identificator de 4 caractere
+- **Calitatea semnalului** — SNR, RSSI și un cuvânt despre calitate, afișate doar pentru nodurile auzite direct de nodul dvs. În aspectul Complet, un nod atins printr-un releu arată aici numărul de hopuri; un nod auzit doar prin MQTT nu arată niciuna dintre acestea
+- **Ultima auzire** — timpul trecut de la ultima comunicare
+- **Distanța** — distanța estimată (dacă sunt partajate pozițiile)
+- **Altitudinea** — altitudinea din ultima poziție a nodului, afișată doar când poziția o conține
+- **Bateria** — nivelul bateriei nodului de la distanță (dacă telemetria este activată)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Alegerea ce arată lista
 
-### Choosing what the list shows
+Lista are două densități, setate la **Setări → Aspect noduri**. **Complet** arată fiecare câmp raportat de un nod și ascunde pe cele pe care nu le-a raportat. **Compact** încape mai multe noduri pe ecran și vă lasă să alegeți singur câmpurile — **Alimentare**, **Ora ultimei auzirii**, **Ora relativă a ultimei auzirii**, **Distanța și direcția**, **Hopuri distanță**, **Semnal (doar direct)**, **Canal** și **Dispozitiv și rol**. Comutatorul **Indicatori de mediu** se aplică la ambele densități. Deasupra comutatoarelor, o previzualizare arată efectul înainte să părăsiți ecranul.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Date suplimentare sub un nod
 
-### Node Status indicators
+Linia suplimentară de sub fiecare nod are trei părți, activate în **Setări → Aspect noduri**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Indicatori de mediu** — tensiunea și curentul de la senzor (din pachetul de telemetrie de mediu sau de alimentare; tensiunea de lângă procentul bateriei nu se repetă) în partea de sus, iar sub ele toți senzorii meteo (temperatura, umiditatea, presiunea, vântul, ploaia, lumina, UV și alții). Ocupă atâtea rânduri câte sunt necesare.
+- **Statistici suplimentare → Eter** — cu etichete scurte (fără ele, când este activat „Doar pictograme”). Un nod cu număr de hopuri arată aceste date doar ca pictograme, în partea dreaptă a rândului „Hopuri”, fără linie suplimentară: utilizarea canalului și timpul de emisie (pentru nodurile altele decât al dvs., deoarece al dvs. le arată deja mai sus) și nivelul de zgomot (cu corecția LNA, dacă este setată).
+- **Statistici suplimentare → Pachete** — o linie separată la marginea dreaptă: TX, RX, B (eronat), D (duplicate) și Retr. (retransmise).
+- **Statistici suplimentare → Hardware** — o linie separată la marginea dreaptă: CPU, memoria folosită (RAM), memoria flash și PSRAM, precum și intensitatea semnalului Wi-Fi al nodului.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Toate cele trei opțiuni de statistici sunt active implicit. Se afișează doar cele mai noi date din pachetele nodului, fără istoric și fără măsurători în timp real; dacă ultimul pachet nu avea o valoare, aceasta se ia dintr-un pachet anterior. Câmpurile pe care un nod nu le trimite sunt ascunse.
 
-### Node roles
+Afișare: **Pagini** (câte o pagină pe rând; paginile se schimbă singure, iar glisarea spre stânga sau dreapta le schimbă manual și oprește pentru o clipă schimbarea automată) sau **Toate deodată**. Comutatorul **Doar pictograme (fără etichete)** funcționează independent de aspect; butonul (i) de lângă el explică pictogramele. Previzualizarea din setări reflectă toate comutatoarele deodată.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Indicatoarele stării nodului
 
-| Role                | Descriere                                                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client              | Standard end-user node                                                                                                                                 |
-| Client bază         | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client mut          | Receives but doesn't retransmit                                                                                                                        |
-| Client ascuns       | Like Client Mute, plus hides from node list                                                                                                            |
-| Ruter               | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Ruter cu întârziere | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~   | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~        | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker             | Optimized for position reporting at regular intervals                                                                                                  |
-| Senzor              | Optimized for telemetry reporting                                                                                                                      |
-| TAK                 | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| Tracker TAK         | TAK position reporting only                                                                                                                            |
-| Pierdut și găsit    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Indicator | Înseamnă |
+|-------|---------|
+| Ora ultimei auzirii în verde | Nodul a fost auzit în ultimele 2 ore |
+| Ora ultimei auzirii simplă | Nodul nu a fost auzit de peste 2 ore |
+| Ora ultimei auzirii în portocaliu, cu pictograma semnalului tăiată | Nu a fost auzit de la schimbarea setărilor LoRa ale nodului dvs., deci nu poate fi atins de aici |
+| Nume tăiat | Nod pe care l-ați ignorat |
+| ⭐ Favorit | Nod pe care l-ați marcat ca favorit. |
 
-### Choosing a role
+Nu există un nivel separat pentru „plecat”, dar starea portocalie de neatins are prioritate față de cea verde: un nod poate fi online și totuși de neatins cu setările actuale. Nodurile cunoscute doar prin MQTT nu sunt niciodată arătate ca de neatins. Starea portocalie necesită ca nodul dvs. să ruleze firmware 2.8.1 sau mai nou, prima versiune care raportează ce noduri a auzit cu setările LoRa actuale.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Culorile bateriei din listă
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Nivelul bateriei din lista nodurilor este colorat, ca să vedeți din prima privire starea alimentării. Culorile sunt aceleași ca în restul aplicației:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Culoare | Nivelul bateriei | Înseamnă |
+|-------|---------------|---------|
+| Auriu | 50% și peste (și alimentare externă) | Bun |
+| Roșu | 20% până la 49% | Acceptabil: este timpul să vă gândiți la încărcare |
+| Mov | sub 20% | Scăzut: nodul poate ieși curând din rețea |
 
-### Security indicators
+Un nod alimentat extern (adaptor, panou solar) apare ca fiind complet încărcat.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Sănătatea rețelei și culorile
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Ecranul **Sănătatea rețelei** arată cum se descurcă toate nodurile deodată. Sus se află un inel cu proporția nodurilor în stare bună, numărul de noduri din fiecare stare și câte sunt online. Fiecare filă (Alimentare, Semnal, Eter, Mediu, Resurse, Trafic, Vecini) are o pictogramă în culoarea celui mai slab nod din filă.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Culoare | Înseamnă |
+|-------|---------|
+| Auriu | Bun |
+| Roșu | Acceptabil |
+| Mov | Slab |
+| Alb (negru pe o temă deschisă) | Foarte slab |
+| Gri | Nu există date pentru evaluare |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Limitele din fiecare filă:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Alimentare**: bun: 50% sau mai mult, sau alimentare externă; acceptabil: 20-49%; slab: 5-19%; foarte slab: sub 5%.
+- **Semnal**: culoarea vine din SNR-ul ultimei recepții directe: bun de la 0 dB; acceptabil de la -7,5 la 0 dB; slab de la -15 la -7,5 dB; foarte slab sub -15 dB. Un nod fără niciun SNR (de exemplu propriul nod) se judecă după nivelul de zgomot: până la -110 dBm bun, până la -100 acceptabil, până la -90 slab, peste aceasta foarte slab. Numărul mare din listă este nivelul de zgomot, după corecția LNA dacă este setată una.
+- **Eter** (utilizarea canalului): bun: sub 15%; acceptabil: 15-25%; slab: 25-40%; foarte slab: 40% și peste.
+- **Vecini**: bun: 3 sau mai mulți; acceptabil: 2; slab: 1; foarte slab: 0.
+- **Mediu, Resurse, Trafic**: fără verdict de culoare; cartela arată câte noduri raportează date.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Butonul **Doar probleme** păstrează doar nodurile judecate slabe sau foarte slabe. Butonul (i) din bara de sus vă reamintește aceste culori și limite pentru fila selectată.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Atingerea unui nod deschide detaliile sale. Acolo puteți vedea aceleași date în patru moduri: **Linie** (cu zone colorate), **Indicator**, **Bare** și **Hartă de căldură**, iar pentru baterie, SNR și utilizarea canalului și o bandă **Timp în fiecare stare**. Pictograma **Rezumat** din bara de sus deschide un rezumat general al rețelei cu grafice; îl puteți trimite sau salva ca PDF, pagină HTML, Markdown, text sau CSV.
 
-## Quick Actions
+### Rolurile nodurilor
 
-From the node list, you can:
+Nodurile pot fi configurate cu roluri diferite, care influențează comportamentul lor în mesh:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Rol | Descriere |
+|------|-------------|
+| Client | Nod standard pentru utilizator final |
+| Client Base | Tratează traficul nodurilor favorite cu prioritate Router Late; tot celelalt trafic ca Client |
+| Client Mute | Primește, dar nu retransmite |
+| Client Hidden | Ca Client Mute, plus se ascunde din lista nodurilor |
+| Router | Prioritizează redirecționarea mesajelor; rămâne treaz pentru a retransmite |
+| Router Late | Nod de infrastructură care retransmite o singură dată, dar doar după toate celelalte moduri (asigură acoperire suplimentară) |
+| ~~Router Client~~ | ⚠️ **Învechit** (eliminat în firmware 2.3.15) — nu mai poate fi selectat; folosiți Router sau Client |
+| ~~Repeater~~ | ⚠️ **Învechit** (eliminat în firmware 2.7.11) — nu mai poate fi selectat; folosiți Router |
+| Tracker | Optimizat pentru raportarea poziției la intervale regulate |
+| Sensor | Optimizat pentru raportarea telemetriei |
+| TAK | Funcționează împreună cu sistemele TAK (trimite/primește CoT) |
+| TAK Tracker | Doar raportarea poziției TAK |
+| Lost and Found | Trimite poziția sa pe canalul implicit ca mesaj text la intervale regulate, pentru a ajuta la recuperarea unui nod pierdut |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Alegerea unui rol
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Majoritatea utilizatorilor ar trebui să păstreze rolul implicit **Client**. Luați în considerare un alt rol când:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — aveți un nod într-un loc fix, ridicat, cu alimentare sigură (acoperiș, deal). Routerele rămân treze permanent ca să retransmită mesajele altora și sunt esențiale pentru extinderea acoperirii mesh. Nu folosiți Router pe noduri portabile alimentate de baterie.
+- **Router Late** — un nod de infrastructură care retransmite mereu pachetele o singură dată, dar doar după ce toate celelalte moduri de rutare și-au văzut rândul. Oferă acoperire suplimentară pentru grupurile locale, fără să concureze cu routerele principale.
+- **Client Base** — tratează traficul de la și către nodurile dvs. favorite cu prioritate Router Late (asigurând că acele mesaje primesc acoperire suplimentară de retransmitere), iar tot restul îl tratează ca un Client obișnuit.
+- **Client Mute** — doriți să primiți traficul mesh, dar fără să contribuiți la retransmitere. Util pentru noduri doar de monitorizare sau pentru a reduce aglomerarea în zonele dense.
+- **Tracker** — un nod nesupravegheat al cărui unic scop este difuzarea poziției GPS (de exemplu, un vehicul, un animal de companie sau un bun). Intră în repaus între difuzări, ca să economisească bateria.
+- **Sensor** — un nod nesupravegheat care raportează telemetrie de mediu (temperatură, umiditate, calitatea aerului). Are un profil de consum asemănător cu Tracker.
+- **TAK / TAK Tracker** — necesare doar dacă funcționați împreună cu sisteme ATAK/WinTAK. Vezi [Integrarea TAK](tak) pentru detalii.
 
-## Sharing a contact
+> 💡 **Sfat:** Mesh-ul funcționează cel mai bine când majoritatea nodurilor sunt **Client** sau **Router**. Prea multe noduri Client Mute reduc reziliența mesh-ului; prea multe routere într-o zonă densă pot cauza aglomerare. O regulă practică: un Router la 5–10 Clienți din zona dvs.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Indicatoarele de securitate
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Fiecare nod are o pictogramă de securitate lângă nume în lista nodurilor. Atingeți-o ca să citiți ce înseamnă și alegeți **Arată toate semnificațiile** din acea fereastră pentru legenda completă. Ecranul de detalii arată aceeași stare în cuvinte, ca un rând **Securitate** care deschide aceeași fereastră.
 
-### Printing a name tag
+| Pictogramă | Înseamnă | Afișată pentru |
+|------|-----------|-----------|
+| Persoană cu scut bifat (verde) | **Contact verificat** — ați verificat cheia acestui nod față în față, schimbând coduri QR de contact, deci identitatea sa este confirmată. Cea mai puternică încredere arătată în listă. Nodul dvs. conectat o are și el | Orice versiune de firmware |
+| Pictograma nodurilor cu scut bifat (verde) | **Nod semnat** — acest nod își semnează difuzările cu cheia sa de identitate, deci identitatea sa este consecventă în timp, dar nu ați verificat-o față în față. Pe firmware 2.8 pictograma apare doar din versiune, înainte de a fi auzită vreo difuzare semnată | Firmware 2.8 sau mai nou și orice nod a cărui difuzare semnată a verificat-o nodul dvs. |
+| 🔒 Lacăt închis (verde) | **Criptare cu cheie publică**: o cheie publică este salvată și se potrivește, deci mesajele directe către acest nod sunt criptate, cu excepția cazului în care nodul dvs. este licențiat | Firmware înainte de 2.8 sau nicio versiune raportată |
+| 🔓 Lacăt deschis (galben) | **Fără cheie publică**: nu a fost primită nicio cheie publică pentru acest nod, deci nu i se poate trimite mesaj direct decât dacă nodul dvs. este licențiat. Folosiți **Solicită informațiile utilizatorului** pe pagina de detalii a nodului ca să cereți una | Firmware înainte de 2.8 sau nicio versiune raportată |
+| Cheie tăiată (roșu) | **Cheie publică nepotrivită** — după ce a fost salvată o cheie, a sosit pentru acest nod o altă cheie. Verificați înainte de a avea încredere | Orice versiune de firmware |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Fiecare nod cu firmware 2.8 sau mai nou își semnează difuzările, deci pe acel firmware starea semnată este cea de bază, iar lacătele nu se mai arată.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Mesajele directe folosesc criptarea cu cheie publică, deci nodul dvs. are nevoie de cheia publică a celuilalt nod înainte să poată trimite unul. Refuză trimiterea în loc să revină la criptarea de canal. Un nod licențiat (Ham) nu are nevoie de cheie: nu criptează niciodată, deci mesajele sale directe pleacă necriptate, iar doar un nod licențiat le acceptă. Cheile sosesc în informațiile nodului, de aceea un lacăt deschis se rezolvă de obicei singur, odată ce nodul respectiv este auzit corect.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+O nepotrivire nu înlocuiește niciodată cheia pe care o aveți deja. Aplicația păstrează prima cheie înregistrată și o refuză pe cea nouă, așa cum face și firmware-ul, astfel încât o informație de nod rătăcită sau ostilă nu poate strica în tăcere mesajele criptate către un contact. Pagina de detalii a nodului arată ambele chei, **Cheia publică salvată** și **Cheie publică nouă**; țineți apăsat pe oricare ca să o copiați.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Pe firmware 2.8, numărul nodului este derivat din cheia publică, dar o cheie care produce un număr ales este ușor de generat, deci un număr care se potrivește nu dovedește nimic. Când ambele chei produc numărul nodului, avertismentul o spune.
 
-## Display names
+Comparați ambele chei cu proprietarul înainte să aveți încredere în vreuna. Abia după ce proprietarul confirmă cheia nouă, de exemplu după resetarea unui nod cu firmware mai vechi de 2.8, țineți apăsat nodul cât timp sunteți conectat la dispozitivul dvs., alegeți **Șterge** și lăsați cele două noduri să schimbe din nou cheile. Dacă o ștergeți mai devreme, nodul dvs. va avea încredere în cheia pe care o aude prima, care poate să nu fie cheia proprietarului.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Acțiuni rapide
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Din lista nodurilor, puteți:
+- **Atingeți** un nod ca să vedeți pagina sa de detalii
+- **Apăsați și țineți** pentru acțiuni rapide:
+  - **Mesaj**, ca să deschideți un mesaj direct
+  - **Setează numele afișat**, ca să dați nodului un [nume local](#display-names)
+  - **Adaugă la favorite** sau **Scoate din favorite**
+  - **Dezactivează notificările** sau **Activează notificările**, afișate doar când nodul dvs. a raportat firmware 2.7.18 sau mai nou
+  - **Trasare rută**, care scrie **Trasare rută în** *N* **s** și rămâne dezactivată timp de 10 secunde după orice cerere de trasare a rutei
+  - **Deschide busola**, pentru un nod cu poziție
+  - **Deschide vederea mesh**, pentru un nod cu poziție, pe un telefon care acceptă [vederea mesh AR](map-and-waypoints#ar-mesh-view)
+  - **Ignoră** sau **Scoate din ignorate**
+  - **Șterge**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Cât timp un nod este ignorat, acțiunile sale de favorit, mesaj, trasare a rutei și ștergere sunt dezactivate.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Dacă apăsați și țineți **propriul nod**, primiți un meniu al său, cu doar aceste acțiuni, fiecare afișată doar cât timp nodul este conectat:
 
-## Filtering & sorting
+- **Actualizează starea** deschide ecranul de setări Utilizator cu cursorul deja în câmpul Mesajul de stare. Necesită firmware 2.7.20 sau mai nou, cu modulul Mesaj de stare inclus. Vezi [Setări — Dispozitiv și utilizator](settings-radio-user) pentru câmpul în sine.
+- **Modifică numele** deschide [Setări — Dispozitiv și utilizator](settings-radio-user), unde schimbați numele pe care nodul dvs. îl difuzează tuturor.
+- **Trimite contactul** deschide [fereastra contactului](#sharing-a-contact), pe firmware 2.6.8 sau mai nou.
 
-### Text search
+## Trimiterea unui contact
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Pe ecranul de detalii al unui nod, atingeți **Trimite contactul** ca să obțineți un link și un cod QR pentru acel nod. Din aceeași fereastră, **Trimite linkul** deschide foaia de partajare Android cu codul QR atașat ca imagine, astfel încât persoana căreia i-o trimiteți o poate scana de pe alt ecran (pe calculator, **Salvează codul QR** salvează codul ca PNG), **Scrie pe etichetă NFC** îl salvează pe o etichetă NFC inscriptibilă, iar **Copiază** îl pune în clipboard. Cât timp această fereastră este deschisă și în fața dvs., telefonul oferă același link și oricărui cititor NFC, deci cineva poate lua contactul apropiind telefonul de al dvs., fără nicio etichetă.
 
-### Filter toggles
+Trimiterea propriului contact în acest fel îl marchează ca verificat față în față, deci cine îl importă vede pictograma **Contact verificat**, nu pe cea de semnat. Retransmiterea contactului altcuiva transmite doar ce înregistrase deja aplicația dvs. despre acesta.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Tipărirea unei etichete cu numele
 
-| Filtru                      | Descriere                                                                                                                                                                                                                                                                                                                                      |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Pe un telefon Android cu Bluetooth, **Tipărește eticheta** din aceeași fereastră tipărește contactul ca etichetă cu numele pe o imprimantă de etichete Niimbot D110, încărcată cu etichete decupate de 12 mm, sau pe un Niimbot B1, încărcat cu etichete decupate de 50 mm lățime. Eticheta conține codul QR al contactului, numele său scurt și lung și ID-ul nodului. Pe un D110, un nume scurt care este un singur emoji stă în dreapta ca un ac, iar numele lung devine linia mare.
 
-### Nodes not heard on your current Settings
+Foaia de tipărire arată eticheta așa cum va fi tipărită. Alegeți **Lungime etichetă** ca să se potrivească rolei: 30 mm sau 40 mm pe un D110, unde o etichetă de 40 mm adaugă o bandă de antet, iar 30 mm, rotund de 50 mm sau 80 mm pe un B1. Un B1 tipărește un card cu o bandă de antet în partea de sus, numele și ID-ul nodului în stânga și codul QR în dreapta; cardul de 80 mm este același, doar mai mare. O etichetă rotundă are banda în partea de sus, numele scurt deasupra codului QR, iar numele lung și ID-ul nodului sub el. Foaia așază eticheta pentru D110 până când este conectată o imprimantă B1, iar de atunci pentru imprimanta folosită ultima dată. Porniți imprimanta, închideți aplicația Niimbot dacă este deschisă și atingeți imprimanta când apare sub **Imprimantă**, apoi atingeți **Tipărește**. Aplicația ține minte lungimea și imprimanta și se reconectează la acea imprimantă data următoare, când aceasta este pornită și foaia este deschisă. Imprimanta are propria conexiune Bluetooth, deci nodul dvs. rămâne conectat.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Un nume lung care ar face codul QR prea dens ca să fie scanat este scurtat doar în interiorul codului, nu pe etichetă. Un nume prea lung ca să încapă pe etichetă este tăiat cu puncte de suspensie (…). Când imprimanta se oprește, foaia spune de ce, de exemplu un capac deschis sau lipsa etichetelor.
 
-The banner offers two actions:
+Ca să adăugați contactul altcuiva, folosiți butonul de import din lista nodurilor și alegeți **Scanează codul QR al contactului**, **Scanează contactul prin NFC** sau **Introdu linkul contactului**. Aplicația vă cere să confirmați cu **Importați contactul?** și vă avertizează când contactul este deja al dvs.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Nume afișate
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Puteți da oricărui nod un nume afișat local, care înlocuiește numele său lung în lista nodurilor, în detaliile nodurilor, mesaje, notificări, hărți și în widgetul de urmărire a nodurilor. Setați-l din meniul nodului, apăsat lung (**Setează numele afișat**), sau din cartela **Nume afișat** din detaliile nodului. Salvarea unui nume gol îl șterge. Numele sunt limitate la 36 de octeți UTF-8, aceeași limită ca la aplicația Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Avatarul arată mereu numele scurt difuzat al nodului. Cât timp este setat un nume afișat, detaliile nodului arată numele lung difuzat al nodului într-un rând **Nume lung** sub nume, astfel încât numele real să rămână vizibil.
 
-### Sort options
+Numele afișate sunt stocate doar pe acest dispozitiv. Nu sunt niciodată trimise prin mesh și nu sunt predate altei aplicații, astfel încât codurile QR, partajarea contactelor, deschiderea unei poziții într-o aplicație de hărți, precum și exporturile mesajelor, bazei de noduri și GPX folosesc toate numele reale ale nodului. Copiile de rezervă ale aplicației includ numele afișate, la fel ca notițele. Ștergerea unui nod șterge și numele său afișat.
 
-| Sort                                          | Descriere                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Propriul nod poate avea și el un nume afișat, din cartela sa **Nume afișat**. Elementul **Modifică numele** din meniul apăsat lung al propriului nod face altceva: schimbă numele pe care nodul dvs. îl difuzează tuturor.
 
-## Nodes per hop
+## Filtrare și sortare
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Căutare text
 
-## Node detail
+Scrieți în câmpul **Filtrează** ca să filtrați nodurile după numele lung, numele scurt, ID-ul nodului (în hexazecimal sau zecimal) sau mesajul de stare. Lista se actualizează pe măsură ce scrieți, iar rândul de deasupra câmpului numără nodurile online, afișate și în total.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Comutatoare de filtrare
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Butonul de sortare de la capătul câmpului de căutare deschide un meniu cu opțiunile de sortare sub **Sortează după** și aceste comutatoare sub **Filtrează după**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filtru | Descriere |
+|--------|-------------|
+| **Ascunde nodurile offline** | Arată doar nodurile auzite în ultimele 2 ore |
+| **Arată doar nodurile directe** | Arată doar nodurile auzite direct de nodul dvs. prin LoRa, fără niciun releu între ele. Nodurile auzite prin MQTT sunt lăsate afară |
+| **Include necunoscute** | Arată nodurile care nu au trimis încă informațiile utilizatorului. **Activat implicit**, ca un nod auzit înainte să sosească informațiile sale să rămână vizibil; acestea au o insignă care marchează că sunt incomplete și nu li se poate trimite mesaj direct până când informațiile utilizatorului nu aduc o cheie publică, cu excepția cazului în care nodul dvs. este licențiat, iar atunci mesajul îl acceptă doar un nod licențiat |
+| **Exclude infrastructura** | Ascunde nodurile cu rol de infrastructură (Router, Router Late, Client Base și nodurile vechi Repeater) și orice nod căruia nu i se poate trimite mesaj, indiferent de rol |
+| **Exclude MQTT** | Ascunde nodurile auzite doar prin puntea MQTT de internet |
+| **Ascunde nodurile nemaiauzite** | Ascunde nodurile pe care nodul dvs. nu le-a auzit de la schimbarea setărilor LoRa. Dezactivat implicit și nu face nimic dacă nodul dvs. nu rulează firmware 2.8.1 sau mai nou |
+| **Doar semnate** | Arată doar nodurile ale căror difuzări semnate le-a auzit și verificat efectiv nodul dvs. Mai strict decât pictograma: un nod pe 2.8 apare semnat după versiunea sa de firmware înainte să sosească vreo difuzare semnată, iar un contact verificat față în față pe un firmware mai vechi nu este semnat deloc |
+| **Doar criptate** | Arată nodurile pentru care există o cheie publică potrivită, cheia de care are nevoie un mesaj direct criptat. Un nod cu nepotrivire de chei este exclus |
+| **Arată doar nodurile ignorate** | Înlocuiește lista cu nodurile pe care le-ați ignorat. Toate celelalte noduri sunt ascunse cât timp este activat, iar în partea de sus a listei apare un banner care vă duce înapoi |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Noduri nemaiauzite cu setările curente
 
-Inline status indicators show key metrics at a glance:
+Când setările LoRa ale nodului dvs. se schimbă — un alt preset, regiune sau slot de frecvență — nodurile auzite cu setările vechi rămân în listă, dar nu mai pot fi atinse. Pe firmware 2.8.1 sau mai nou, aplicația le marchează cu ora ultimei auziri portocalie și cu pictograma semnalului tăiată și arată un banner în partea de sus a listei: **N noduri nemaiauzite cu setările LoRa actuale**. Numărul nu include favoritele dvs., nodul dvs. și nodurile auzite doar prin MQTT.
 
-| Indicator       | Screenshot                                                    |
-| --------------- | ------------------------------------------------------------- |
-| Signal quality  | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level   | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count       | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Ultima recepție | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Distanță        | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Bannerul oferă două acțiuni:
 
-### Hardware support status
+- **Păstrează** închide bannerul și lasă fiecare nod la locul său. Aplicația reține alegerea pentru fiecare dintre acele noduri, deci bannerul revine doar pentru nodurile pe care nu le-ați păstrat. Un nod păstrat pe care nodul dvs. îl aude din nou este uitat și este numărat din nou după o schimbare ulterioară a setărilor.
+- **Șterge** vă cere confirmare, apoi șterge fiecare nod numărat de banner.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Șterge** este o ștergere în masă și nu există anulare, deci folosiți **Păstrează** dacă așteptați să reveniți la setările vechi. Nodurile șterse reapar dacă nodul dvs. le aude din nou.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Filtrul **Ascunde nodurile nemaiauzite** face aceeași ascundere fără să șteargă nimic.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Opțiuni de sortare
 
-### 3D device model
+| Sortare | Descriere |
+|------|-------------|
+| **Ultima auzire** | Nodurile auzite cel mai recent primele |
+| **A-Z** | Sortate după numele lung al nodului |
+| **Distanță** | Nodurile cele mai apropiate primele (necesită partajarea pozițiilor) |
+| **Hopuri distanță** | Cel mai puțin hopuri de releu primele |
+| **Canal** | Grupate după indexul canalului |
+| **prin MQTT** | Grupate după MQTT față de auzite de nod |
+| **prin favorite** (implicit) | Nodurile favorite primele, apoi restul |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Noduri pe hop
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Atingeți pictograma histogramei de hopuri din bara de sus a listei nodurilor ca să deschideți **Noduri pe hop**, un grafic cu bare al câte noduri se află la fiecare distanță în hopuri (0 = direct, 1 = la un releu distanță, și așa mai departe). Filtrați graficul după o fereastră a ultimei auziri — **Toate**, **1 oră**, **8 ore** sau **24 h** — ca să comparați ultima oră cu o perioadă mai lungă și să evaluați cât de aglomerat și cât de întins este mesh-ul dvs. local.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Detaliile nodului
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Atingerea unui nod deschide vederea de detalii cu informații complete. Vezi [Măsurători ale nodului](node-metrics) pentru detalii complete despre măsurători și telemetrie.
 
-### Device links ("I want one")
+Calitatea semnalului se evaluează în raport cu presetul modemului dvs. Același SNR poate fi bun pe un preset cu rază lungă și slab pe unul mai rapid. Culorile SNR din traseul rutei și din informațiile vecinilor folosesc și ele acel preset. Textul RSSI are propriile culori de intensitate; el influențează evaluarea calității doar când este disponibilă și o citire a nivelului de zgomot.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Cartela Detalii conține numele scurt al nodului, rolul, mesajul de stare, ID-urile, ora ultimei auziri, hopurile până la nod, timpul de funcționare, SNR și RSSI, transportul pe care a fost auzit ultima dată, starea sa de **Securitate** și cheia sa publică:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Secțiunea detaliilor nodului](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Indicatoarele de stare din linie arată principalele măsurători dintr-o privire:
 
-### Remote shell
+| Indicator | Captură de ecran |
+|-----------|------------|
+| Calitatea semnalului | ![Semnal](../../assets/screenshots/nodes_signal_info.png) |
+| Nivelul bateriei | ![Baterie](../../assets/screenshots/nodes_battery_info.png) |
+| Numărul de hopuri | ![Hopuri](../../assets/screenshots/nodes_hops_info.png) |
+| Ultima auzire | ![Ultima auzire](../../assets/screenshots/nodes_last_heard.png) |
+| Distanța | ![Distanță](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Starea suportului hardware
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Când hardware-ul unui nod este recunoscut, vederea de detalii numește dispozitivul și marchează starea sa de suport, preluată din registrul de dispozitive al proiectului original, nu din aplicație:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Marcaj | Înseamnă |
+| --- | --- |
+| Rozetă (verde) | **Suportat** — hardware pe care proiectul original îl susține activ |
+| Cheie fixă (albastru deschis) | **Hardware al creatorilor independenți** — construit și testat de un creator independent, arătat ca o treaptă separată, indiferent dacă proiectul l-a promovat deja sau nu |
+| Neverificat (roșu) | **Suportat de comunitate** — hardware pe care proiectul nu îl susține activ, inclusiv plăci vechi |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Eticheta însoțește mereu marcajul, deci starea nu este transmisă doar prin culoare.
 
-## When no nodes appear
+### Model 3D al dispozitivului
 
-The list stays empty until your node hears another node.
+Când programatorul web Meshtastic are un model 3D al hardware-ului nodului, imaginea dispozitivului de pe ecranul de detalii are o insignă 3D. Atingeți-o ca să deschideți modelul pe tot ecranul, unde o glisare îl rotește. Pe versiunile Google Play, **Vezi în spațiul tău** plasează modelul pe o suprafață reală, la dimensiune reală, prin ARCore, iar pe Android 10 și mai nou butonul de declanșare salvează vederea în Imagini/MT_SW. Versiunile FOSS și pentru calculator arată modelul fără vederea AR.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Butonul banană (**Banană pentru comparație**) pune o banană de dimensiune reală lângă dispozitiv, în vizualizatorul de modele și în vederea AR. Banana are 185 mm (7,3 in) înălțime, deci arată cât de mare este dispozitivul. Se dezactivează de fiecare dată când deschideți modelul.
 
-## Related Topics
+### Linkuri pentru dispozitive („Vreau unul”)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Când hardware-ul unui nod este recunoscut, vederea de detalii arată o secțiune pliabilă **„Vreau unul”** cu linkuri către locuri unde puteți cumpăra sau afla mai multe despre acel dispozitiv: pagina de produs a producătorului, variantele produsului și anunțurile din piețele regionale (precum AliExpress, Amazon și magazinele partenere), filtrate pentru țara dvs. Fiecare link se deschide prin serviciul de redirecționare `msh.to`. Dispozitivele fără linkuri potrivite nu afișează secțiunea.
+
+Un catalog complet, care poate fi parcurs, cu toate linkurile este disponibil și la **Setări → Linkuri pentru dispozitive**. Elementul este ascuns cât timp aveți deschise Setările pentru un nod de la distanță.
+
+Unele dintre aceste linkuri sunt linkuri de afiliere. Ambele locuri o spun deasupra linkurilor: linkurile de produse pot fi linkuri de afiliere, iar achizițiile pot aduce Meshtastic un comision.
+
+### Shell de la distanță
+
+**Deschide terminalul**, din cartela **Administrare** a nodului, deschide un shell pe un nod Linux care rulează `meshtasticd` 2.8.2 sau mai nou, transportat prin mesh. Nodul îl acceptă doar de la un nod a cărui cheie publică este în lista sa **Securitate → Cheie admin**, aceeași listă pe care o folosește administrarea de la distanță. Shell-ul este dezactivat până când operatorul nodului îl activează, cu `DMShell: true` sub `Security` în fișierul său `config.yaml`. Aplicația pornește mai întâi sesiunea de administrare dacă nu există una, iar titlul cartelei arată dacă este activă. Rândul poate apărea pe orice nod `meshtasticd` înainte ca aplicația să cunoască versiunea de firmware; un nod mai vechi refuză shell-ul când se deschide. Terminalul ocupă toată fereastra. Dacă nodul nu răspunde niciodată, ecranul o spune după un minut; un nod cu shell-ul dezactivat nu răspunde deloc.
+
+Mesh-ul transportă câteva sute de octeți pe secundă, iar terminalul este construit în jurul acestui lucru:
+
+- Odată ce nodul a repetat primul caracter al unei linii, ceea ce tastați apare **subliniat** la cursor până când nodul îl repetă înapoi. La un prompt care nu repetă, cum este o parolă, nu se arată nimic din ce tastați; în modul linie, caseta de comenzi își ascunde textul și îl ține departe de istoric.
+- Subtitlul arată timpul de dus-întors măsurat. Când nodul încetează să răspundă, o linie din partea de sus a terminalului spune cât timp a trecut de la ultima auzire.
+- Cele două rânduri de taste suplimentare oferă **ESC**, **TAB**, săgeți, **HOME**, **END**, **PGUP** și **PGDN**. **CTRL** și **ALT** sunt lipicioase: atingeți o dată ca să se aplice la următoarea tastă, de două ori ca să rămână blocate, a treia oară ca să se elibereze. **CTRL** apoi **c** întrerupe o comandă în curs. Ctrl și Alt de la o tastatură hardware funcționează ca de obicei.
+- **Modul linie**, din meniul **⋮**, vă oferă o casetă de comenzi: fiecare comandă pleacă într-o singură transmisie, **↑** și **↓** reamintesc comenzile anterioare fără a întreba nodul, iar cipurile oferă comenzi frecvente pentru o gazdă `meshtasticd`. Este cea mai ieftină cale de a folosi shell-ul pe un mesh aglomerat.
+- Meniul **⋮** lipește și din clipboard și schimbă dimensiunea textului.
+
+Culorile, liniile de progres și `clear` se afișează ca într-un terminal de calculator. Programele pe tot ecranul, cum sunt `vi` sau `top`, redesenează tot ecranul la fiecare tastă, ceea ce mesh-ul nu poate transporta, deci terminalul arată în schimb o notificare.
+
+## Când nu apare niciun nod
+
+Lista rămâne goală până când nodul dvs. aude un alt nod.
+
+- **Niciun dispozitiv conectat** — aplicația nu este conectată la un nod. Vezi [Conexiuni](connections).
+- **Se caută noduri** — nodul este conectat și ascultă, dar încă nu a sosit nimic. Verificați că regiunea și presetul modemului se potrivesc cu mesh-ul din jurul dvs. și lăsați activat **Include necunoscute**, ca un nod care nu și-a trimis încă numele să apară totuși. Vezi [Setări — Dispozitiv și utilizator](settings-radio-user).
+- Un nod pe care îl așteptați lipsește — verificați comutatoarele de filtrare. **Arată doar nodurile directe**, **Exclude MQTT** și **Exclude infrastructura** ascund fiecare o categorie întreagă de noduri.
+
+## Subiecte înrudite
+
+- [Măsurători ale nodului](node-metrics) — panouri detaliate de telemetrie pentru fiecare nod
+- [Mesaje și canale](messages-and-channels) — trimiteți un mesaj direct unui nod
+- [Hartă și repere](map-and-waypoints) — vedeți pozițiile nodurilor pe hartă
+- [Descoperirea mesh-ului local](discovery) — trasarea rutei și informațiile despre vecini pentru explorarea topologiei
+- [Măsurătorul semnalului](signal-meter) — înțelegeți ce înseamnă barele semnalului

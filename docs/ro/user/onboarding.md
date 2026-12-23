@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Primii pași
+parent: Ghidul utilizatorului
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Primii pași
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Această pagină descrie fluxul de prima pornire a aplicației MT_SW pentru Android, la ce folosește fiecare permisiune și cum o puteți revedea mai târziu.
 
-## First Launch
+## Prima pornire
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Când deschideți aplicația pentru prima dată, aceasta vă ghidează printr-un flux de introducere care configurează permisiunile și setările esențiale. Parcurgeți fiecare pas în ordine sau săriți peste el — nimic de aici nu este o ofertă unică. Fiecare permisiune poate fi verificată și acordată mai târziu din secțiunea **Permisiuni** din **Setări**, din aplicație.
 
-### Welcome Screen
+### Ecranul de bun venit
 
-The welcome screen introduces MT_SW with three feature rows:
+Ecranul de bun venit prezintă MT_SW prin trei rânduri cu funcții:
 
-|                               |                                                                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Stay Connected Anywhere**   | Comunicați în afara grilei cu prietenii și comunitatea dvs. fără serviciu celular. |
-| **Create Your Own Networks**  | Înființarea cu ușurință a rețelelor private de plasare pentru comunicații sigure și fiabile în zonele îndepărtate; |
-| **Track and Share Locations** | Partajați-vă locația în timp real și păstrați grupul coordonat cu funcții GPS integrate.           |
+| | |
+|---|---|
+| **Rămâneți conectat oriunde** | Comunicați fără rețea celulară cu prietenii și comunitatea, chiar și în zone fără acoperire. |
+| **Creați propriile rețele** | Configurați ușor rețele mesh private, pentru o comunicare sigură și fiabilă în zone izolate. |
+| **Urmăriți și partajați locațiile** | Partajați locația în timp real și mențineți grupul coordonat, cu ajutorul funcțiilor GPS integrate. |
 
-Tap **Get started** to proceed through the setup flow.
+Atingeți **Începeți** pentru a continua prin fluxul de configurare.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Ecranul de bun venit](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Permisiuni
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Aplicația solicită mai multe permisiuni în timpul configurării. Fiecare are un scop precis, iar unele sunt necesare pentru funcțiile de bază.
 
-### Bluetooth Permission
+### Permisiunea Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth este principala metodă de conectare între telefonul dvs. și un nod mesh. Ecranul **Bluetooth** arată ce vă oferă permisiunea:
+- **Descoperire** — găsiți și identificați dispozitivele MT_SW din apropiere.
+- **Configurare** — gestionați fără fir setările și canalele dispozitivului dvs.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Pe Android 12 și versiunile mai noi, Android întreabă o singură dată, pentru **Dispozitive din apropiere**, iar această acordare acoperă atât scanarea, cât și conectarea. Fără ea, va trebui să folosiți conexiunile USB sau TCP/IP. Pe echipamentele fără Bluetooth LE, configurarea sare peste acest ecran.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Permisiunea de locație
 
-### Location Permission
+> ℹ️ **Notă:** Locația nu este necesară pentru Bluetooth pe Android 12 și versiunile mai noi. **Android 11 și versiunile mai vechi** afișează un singur pas de locație, pe ecranul Bluetooth, în loc de doi — aceste versiuni tratează scanarea Bluetooth ca pe o capacitate de locație, deci aplicația cere Locația în loc de „Dispozitive din apropiere”. Dacă ați cere de două ori, v-ați apropia de punctul în care Android nu mai afișează deloc dialogul (a doua refuzare pe Android 11; caseta „Nu mai întreba” pe Android 10 și versiunile mai vechi). Pe **Android 12 și versiunile mai noi** cele două sunt separate: „Dispozitive din apropiere” este declarată cu `neverForLocation`, iar refuzul locației nu vă împiedică să găsiți sau să vă conectați la un nod.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW folosește și locația dvs. pentru:
+- Afișarea poziției dvs. pe harta mesh
+- Calcularea distanțelor până la celelalte noduri
+- Trimiterea coordonatelor GPS către ceilalți membri ai mesh-ului (dacă este activat)
 
-MT_SW also uses your location for:
+Pe Android 12 și versiunile mai noi, alegeți **Precisă** pentru a vă partaja poziția în mesh: o locație aproximativă vă arată în continuare pe hartă, dar partajarea poziției necesită locație precisă.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Acordați **„Doar când folosiți aplicația”**. Aplicația nu cere locația în fundal — `ACCESS_BACKGROUND_LOCATION` nu se află în manifestul său — deci Android nu va oferi opțiunea „Întotdeauna”, iar actualizările de poziție au loc cât timp aplicația este în prim-plan sau rulează serviciul său de prim-plan.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Refuzul lasă restul aplicației să funcționeze: pe Android 12 și versiunile mai noi, Bluetooth nu este afectat, iar dezactivate sunt doar poziția pe hartă și partajarea poziției. Pe Android 11 și versiunile mai vechi, scanarea Bluetooth se oprește și ea, deoarece aceasta este permisiunea de care Android o condiționează — iar **Serviciile de locație** ale sistemului trebuie să fie și ele pornite, pentru ca scanarea să returneze ceva.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Permisiunea pentru notificări
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Notificările vă anunță despre:
+- Mesajele primite din canale și mesajele directe
+- Noduri noi care se alătură mesh-ului
+- Baterie descărcată pe un nod îndepărtat
 
-### Notifications Permission
+Preferințele pentru notificări pot fi ajustate ulterior din setările de sistem Android — aplicația creează un canal de notificări separat pentru fiecare categorie (plus câteva interne, precum serviciul de fundal), astfel încât le puteți activa sau dezactiva individual.
 
-Notifications alert you to:
+### Permisiunea pentru alerte critice
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Alertele critice sunt notificări cu prioritate ridicată, care trec peste modul Nu deranja — pentru alerte de urgență din mesh și mesaje urgente.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Acest pas nu este o cerere de permisiune la rulare. Nu există dialog de acordare sau refuz: butonul deschide pagina setărilor de sistem pentru canalul de **Alerte de notificare** al aplicației, unde activați singur comportamentul de trecere. Atingeți **Configurați alertele critice** pentru a deschide pagina respectivă sau **Omiteți** pentru a continua — aceeași pagină o puteți deschide ulterior din setările de notificări Android pentru MT_SW. Acest pas apare doar dacă ați acordat notificările pe ecranul anterior — dacă le omiteți sau le refuzați, configurarea se încheie aici.
 
-### Critical Alerts Permission
+### Revederea permisiunilor mai târziu
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Secțiunea **Permisiuni** din **Setări** arată starea fiecărei permisiuni la rulare. Pe Android 12 și versiunile mai noi listează cinci: **Permisiunea pentru dispozitive din apropiere** (Bluetooth), **Permisiunea de locație**, **Notificările aplicației**, **Permisiunea pentru cameră** (scanarea codurilor QR de canal, de contact și de conectare) și **Permisiunea pentru rețeaua locală** (găsirea și accesarea nodurilor din rețeaua dvs. Wi-Fi). Pe echipamentele fără Bluetooth LE, rândul **Permisiunea pentru dispozitive din apropiere** lipsește. Pe Android 11 și versiunile mai vechi, un singur rând **Permisiunea de locație** acoperă Bluetooth și locația, deci sunt patru. Ultimele două nu se cer niciodată în timpul configurării, ci doar atunci când o funcție le necesită prima dată.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Secțiunea arată *Toate permisiunile sunt acordate* când toate sunt acordate, *Nimic nu necesită atenția dvs.* când unele nu au fost cerute niciodată, și numără câte sunt refuzate — caz în care se extinde singură. Atingeți rândul pentru a-l extinde sau restrânge oricând:
 
-### Reviewing permissions later
+| Stare | Ce face atingerea rândului |
+|---|---|
+| **Acordată** | Deschide pagina sistemului, ca să o verificați sau să o revocați |
+| **Nesolicitată încă** | O solicită |
+| **Refuzată — atingeți pentru a permite** | Explică la ce folosește permisiunea, apoi întreabă din nou dacă sunteți de acord |
+| **Blocată — atingeți pentru a deschide setările sistemului** | Android nu mai afișează dialogul, deci aceasta deschide pagina unde o puteți reactiva |
+| **Nu este necesară în această versiune de Android** | Nimic — permisiunea nu există pe dispozitivul dvs. |
+| **Doar aproximativă** | Apare pe rândul locației cât timp partajarea poziției este activată și Android acordă doar locația aproximativă. Partajarea necesită locație precisă |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Acest lucru contează mai ales pentru notificări. Dacă le refuzați în timpul configurării, acest rând este calea de întoarcere: Android nu mai afișează dialogul după ce ați refuzat ferm (a doua refuzare), moment în care rândul trece în **Blocată** și vă trimite la pagina setărilor de sistem. Solicitarea pentru notificări există doar pe Android 13 și versiunile mai noi — pe versiunile mai vechi notificările sunt active implicit și se gestionează din setările Android.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## După configurare
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+După ce acordați permisiunile, aplicația deschide interfața principală. Prima acțiune ar trebui să fie conectarea la un nod mesh — consultați [Conexiuni](connections) pentru instrucțiuni detaliate. Un nod care nu are încă o regiune LoRa deschide la prima conectare o configurare ghidată — consultați [După prima conexiune](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Sfat:** Dacă ați omis unele permisiuni în timpul configurării, deschideți secțiunea **Permisiuni** din **Setări**, din aplicație. Fiecare permisiune la rulare este listată acolo, cu starea actuală și o cale de revenire — inclusiv notificările, pentru care sistemul nu va mai întreba din nou singur.
 
-## After Setup
+Funcțiile cer permisiuni și din context. Pe fila **Conectare**, un card de deasupra listei de dispozitive explică la ce folosește permisiunea Bluetooth și oferă butonul **Acordați permisiunea**; după ce Android nu mai solicită, butonul devine **Deschideți setările**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Pe Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Aplicația se instalează pe Google TV și funcționează doar cu telecomanda. Configurarea se termină după pasul Bluetooth. Focalizarea apare ca un inel, iar listele de noduri și de contacte se deschid pe primul rând; **Înapoi** din conținutul unui ecran duce la fila activă, iar un al doilea **Înapoi** duce la pagina principală. Pe hartă, **Selectare** începe deplasarea cu tasta direcțională, o nouă **Selectare** mărește, ținerea apăsată micșorează, iar **Înapoi** iese. În **Canale**, fiecare canal are lângă el butoanele **Mutați în sus**, **Mutați în jos** și **Ștergeți**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Sunteți nou în rețelele mesh? [Ghidul de început](https://meshtastic.org/docs/getting-started) de pe meshtastic.org acoperă alegerea echipamentului, configurarea inițială a nodului și prima dvs. rețea mesh.
 
-## On Google TV
+## Subiecte înrudite
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Conexiuni](connections) — asociați primul dvs. nod
+- [Mesaje și canale](messages-and-channels) — trimiteți primul mesaj
+- [Noduri](nodes) — vedeți cine mai este în mesh-ul dvs.
+- [Hartă și repere](map-and-waypoints) — vedeți pozițiile nodurilor
+- [Setări — Dispozitiv și utilizator](settings-radio-user) — configurați nodul și profilul dvs. de utilizator

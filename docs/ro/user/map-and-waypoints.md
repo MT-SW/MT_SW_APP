@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Harta și waypoint-urile
+parent: Ghidul utilizatorului
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,207 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Harta și waypoint-urile
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Ecranul Hartă arată pozițiile geografice ale nodurilor din mesh-ul dvs., împreună cu waypoint-urile partajate.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+În aplicația web, harta, hărțile nodurilor, traseele, harta traceroute și harta descoperirii funcționează pe MapLibre, iar [Planificatorul de site-uri](#site-planner) și [straturile hărții](#map-layers) funcționează și ele acolo. Fișierele importate și estimările acoperirii rămân până când reîncărcați sau închideți fila browserului, iar fișierele `.kmz` nu pot fi importate. Hărțile offline și descărcările de teren sunt disponibile doar în aplicațiile Android și desktop.
 
-## Map View
+## Vizualizarea hărții
 
-The map displays:
+Harta afișează:
+- **Pozițiile nodurilor** — markere colorate pentru fiecare nod care raportează locația
+- **Waypoint-urile** — puncte de interes partajate
+- **Poziția dvs.** — locația GPS curentă
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Markerele nodurilor
 
-### Node Markers
+Fiecare nod care raportează o poziție apare ca un marker de tip **cip de nod**, care afișează numele scurt al nodului. Cipul are culoarea identității nodului (o culoare stabilă, derivată din numărul nodului) — același cip folosit în lista nodurilor, deci un nod arată la fel peste tot. Culoarea markerului **nu** codifică starea online/offline. Când poziția unui nod se actualizează în timp real, markerul său pulsează scurt. Atingerea unui cip deschide detaliile nodului.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Comenzile hărții
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Zoom** — ciupiți sau folosiți butoanele +/-
+- **Deplasare** — trageți ca să explorați
+- **Centrare** — atingeți butonul de locație ca să urmăriți poziția dvs.
+- **Atingerea unui nod** — atingeți markerul unui nod ca să vedeți detaliile
 
-### Map Controls
+Bara flotantă oferă acces rapid la busolă, la selectoarele tipului de hartă și al straturilor, la filtrele de noduri, la Planificatorul de site-uri și la urmărirea locației. Atingeți busola ca să reorientați harta cu nordul în sus sau butonul de locație ca să urmăriți poziția curentă. Cât timp harta vă urmărește, busola pornește și oprește blocarea orientării, astfel încât harta se rotește odată cu telefonul. Pe compilațiile **Google Play**, un buton de reîmprospătare se adaugă la acestea cât timp se afișează un strat de rețea; pe **FOSS** și **Desktop**, reîmprospătați un strat de rețea din propriul rând din panoul straturilor.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Bara flotantă a hărții cu busolă, filtru, reîmprospătare și comenzi de locație](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Filtrarea hărții
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Atingeți butonul de filtru din bara flotantă ca să deschideți **Filtrează harta**. **Afișare** controlează ce se desenează: **Doar favoritele**, **Arată waypoint-urile**, **Arată cercurile de precizie** și un glisor care ascunde nodurile de la care nu s-a mai primit nimic de curând. **Roluri de nod** are câte un cip pentru fiecare rol de dispozitiv, plus **Toate**, ca să arate fiecare rol; un cip selectat înseamnă că rolul respectiv se arată. **Noduri** restrânge setul mai departe, cu **Ascunde nodurile offline**, **Arată doar nodurile directe**, **Doar semnate**, **Doar criptate**, **Exclude MQTT**, **Arată nodurile ignorate** și **Include necunoscute** — aceleași reguli ca [comutatoarele de filtrare](nodes) din lista nodurilor.
 
-### Filtering the Map
+Un punct pe butonul de filtru înseamnă că cel puțin un filtru ascunde noduri — verificați-l înainte să concluzionați că mesh-ul este liniștit. Dezactivarea **Arată waypoint-urile** ascunde toate waypoint-urile, inclusiv pe ale dvs. **Arată nodurile ignorate** adaugă nodurile ignorate pe hartă, în loc să arate doar pe ele — spre deosebire de **Arată doar nodurile ignorate** din lista nodurilor.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Vizualizarea mesh AR
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Vizualizarea mesh desenează nodurile și waypoint-urile peste camera telefonului, fiecare în direcția și la înălțimea la care se află, cu distanța sa și vechimea poziției sale. Are nevoie de camera din spate și de un senzor de orientare, deci apare doar pe telefoanele Android care au ambele, atât pe compilațiile Google Play, cât și pe cele FOSS. Nu este disponibilă pe Desktop. La deschidere cere acces la cameră, apoi la locație.
 
-## AR mesh view
+Atingeți butonul vizualizării mesh (**Deschide vizualizarea mesh**) printre butoanele hărții, lângă planificator, ca să vedeți întregul mesh. Vizualizarea se deschide întâi ca **panoramă a terenului**: linia orizontului în toate direcțiile, așa cum se vede din locul unde se află nodul dvs. (poziția și înălțimea sa), cu nodurile așezate în fața ei. Schimbați locul cu butonul „De la”: nodul dvs. (implicit), acest telefon, orice alt nod cu o poziție sau o poziție introdusă manual. Înălțimea antenei se calculează implicit din altitudinea nodului („De la nod”) și poate fi setată manual (2, 5, 10, 20, 30 m). Nodurile se desenează ca pe hartă (o insignă colorată cu numele scurt), cu contur **verde** când se află deasupra crestei din fața lor și **roșu** când o creastă le ascunde. Trageți ca să întoarceți vizualizarea, alegeți raza terenului (2, 5, 15, 25, 40, 80 sau 100 km; ea doar încarcă terenul) și, separat, „Noduri până la” (25, 50, 100, 200, 500 sau 1000 km; implicit 100 km). Nodurile dincolo de raza terenului se desenează în continuare, iar sunt ascunse doar de dealurile din terenul încărcat. Atingeți un nod ca să-i deschideți detaliile. „Opțiuni” setează înălțimea antenelor nodurilor afișate, factorul orizontului radio (4/3 sau 1 pentru unul pur geometric), câmpul vizual (60°–360°), precum și afișarea doar a nodurilor din vizibilitate și a numelor. În „Opțiuni” puteți porni și **Clădiri** (dezactivat implicit): linia orizontului se ridică din cauza clădirilor din OpenStreetMap. Le descărcați o singură dată („Descarcă clădirile”, în jurul dispozitivului dvs. conectat: toate clădirile până la 15 km, doar cele înalte — opt etaje sau 20 m și mai mult — la 25, 50 sau 100 km) și sunt citite de pe dispozitiv, deci deschiderea panoramei rămâne rapidă; „Șterge clădirile salvate” le elimină. Este doar geometrie: un nod vizibil poate fi totuși în afara razei radio, lucru pe care îl decide profilul legăturii din planificator. Terenul vine din aceeași sursă ca planificatorul (este nevoie de internet), iar metoda din vizualizarea Horizon a MeshRF (GPL-3.0). Pictograma camerei de sus comută la vizualizarea cu cameră descrisă mai jos, iar din cameră reveniți la panoramă. O urmă sau un traceroute se deschid direct în vizualizarea cu cameră. Vizualizarea este filtrată de aceleași setări din **Filtrează harta** ca harta. Meniul de ținere apăsată din lista nodurilor, pagina de detalii a unui nod, foaia sa de busolă, jurnalul său de poziții și o hartă traceroute deschid și ei vizualizarea. Deschisă dintr-un nod, arată doar acel nod, plus urma sau ruta din care ați venit. Panorama se rotește odată cu telefonul (butonul **Busolă**; atingerea vizualizării oprește busola, ca să priviți cu mâna). Butonul **Mută** arată aceeași hartă ca cea principală (fundal, zoom, noduri ca insigne colorate), cu o cruce în mijloc: mutați-o și lăsați-o, iar panorama se redesenează din noul loc, oriunde în zonă (**Înapoi la nodul meu** restabilește locul implicit). Comutatorul **Doar favorite** din „Opțiuni” arată doar nodurile favorite. Nodurile care nu raportează o poziție exactă primesc **cercuri de precizie**: un cerc pe sol pe harta de mutat, un oval de mărimea incertitudinii în panoramă; le opriți din „Opțiuni”. Raza, înălțimile antenelor, factorul orizontului radio și raza nodurilor se rețin. Vizualizarea folosește aceleași culori ca restul aplicației. „Opțiuni” conține și **Teren offline**: butonul „Salvează terenul” salvează pe dispozitiv terenul din jurul locului din care priviți, pentru fiecare rază până la cea aleasă în „Cât teren să se salveze” (2, 5, 15, 25, 40, 80 sau 100 km; implicit 100 km) (ocupă între circa zece și câteva zeci de MB, iar dimensiunea se arată). Terenul salvat funcționează fără internet, iar panorama și planificatorul de legături îl folosesc pe amândouă; „Șterge terenul salvat” îl elimină. Aspectul terenului (crestele netezite, ceața din văi, textura stâncii, pădurile, lumina caldă a soarelui jos) depinde de setarea **Calitatea panoramei** din „Mai multe opțiuni”: _Automată_ (implicit: pornește de la cea mai bună și coboară singură când imaginea se bâlbâie), _Cea mai bună_, _Foarte bună_ sau _Bună_ (ușoară). Alegerea manuală oprește modul automat. Crestele au un gradient de sticlă cu un contur luminos; textura stâncii și a pădurii (granulație și pădure întunecată pe pante) se pornește separat din setarea **Textura stâncii și a pădurii** (dezactivată implicit).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Atingeți** un nod ca să-i deschideți pagina de detalii, sau un waypoint ca să-i deschideți informațiile.
+- **Țineți apăsat** pe un nod sau un waypoint ca să-l găsiți. Vizualizarea spune cât să întoarceți și să înclinați, telefonul bate din ce în ce mai des pe măsură ce vă apropiați, iar când sunteți pe țintă pulsează o dată.
+- Un nod a cărui incertitudine de poziție acoperă propriul dvs. loc nu are o direcție utilă, deci apare pe radarul de jos. Îndreptați telefonul în jos ca să măriți radarul.
+- Geofence-urile waypoint-urilor sunt conturate, iar vizualizarea spune când vă aflați în interiorul unuia.
+- Sesiunile de [măsurare a semnalului](#signal-survey) afișate pe hartă sunt pictate pe sol în jurul dvs., în aceleași culori, până la circa 300 m. Cât timp o măsurătoare înregistrează, vizualizarea o spune cu numărul de citiri, ca să puteți parcurge un traseu și să urmăriți cum se umple acoperirea.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Când telefonul dvs. nu are altitudine, țintele sunt la nivelul dvs., iar vizualizarea spune că elevația este aproximativă. Fără acces la cameră sau când telefonul este prea fierbinte, vizualizarea continuă ca o busolă.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Waypoint-uri
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Waypoint-urile sunt puncte de interes partajate, vizibile pentru toți din mesh-ul dvs.
 
-## 3D map on Android XR
+### Crearea unui waypoint
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Nodul dvs. trebuie să fie conectat — harta ignoră atingerea și ținerea apăsată cât timp nu este, pentru că salvarea unui waypoint înseamnă difuzarea lui.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Țineți apăsat pe hartă, în locul dorit.
+2. Introduceți un nume și, opțional, o descriere.
+3. Alegeți o pictogramă sau un emoji pentru waypoint.
+4. Atingeți **Trimite** ca să-l partajați în mesh.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Waypoint-urile se difuzează întotdeauna către întregul mesh, pe canalul principal. Spre deosebire de un mesaj, un waypoint nu poate fi adresat unui singur canal și nu poate fi trimis ca mesaj direct.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Proprietățile waypoint-ului
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Proprietate | Descriere |
+|----------|-------------|
+| Nume | Identificator scurt (cel mult 29 de caractere) |
+| Descriere | Descriere opțională, mai lungă |
+| Pictogramă | Emoji-ul marker vizual de pe hartă |
+| Blocat | Dacă este blocat, doar creatorul îl poate edita sau șterge |
+| Expirare | Dată și oră opționale de eliminare automată |
+| Geofence | Zonă opțională de alertă la intrare/ieșire — vezi [Geofence-urile waypoint-urilor](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Expirarea waypoint-urilor
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Un waypoint rămâne până este șters, dacă nu porniți **Expiră** în editorul de waypoint-uri. Comutatorul pornește expirarea la opt ore distanță; o schimbați cu selectoarele **Data** și **Ora**. Când trece acel moment, waypoint-ul se elimină, ceea ce se potrivește markerelor temporare, precum punctele de adunare, pericolele sau locurile de întâlnire.
 
-## Waypoints
+Waypoint-urile expirate se ascund automat de pe hartă, ca să nu încurce afișarea. Numărătoarea inversă a expirării se bazează pe ora absolută pe care ați ales-o, nu pe o durată de la momentul creării sau primirii waypoint-ului.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Geofence-urile waypoint-urilor
 
-### Creating a Waypoint
+Orice waypoint poate defini și un **geofence** — o zonă de alertă — astfel încât dvs. sau alții să fiți anunțați când un nod intră în ea sau iese din ea:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Setați o **rază a geofence-ului** din cipurile predefinite (sau **Oprit**, ca să-l dezactivați), ori atingeți **Setează zona pe hartă** ca să desenați o zonă dreptunghiulară personalizată.
+2. Odată ce o regiune este setată, activați **Anunță la intrare** și/sau **Anunță la ieșire**.
+3. Opțional, activați **Doar favorite** ca să limitați alertele la nodurile dvs. favorite.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Deoarece waypoint-urile (și geofence-urile lor) se difuzează către întregul mesh, doar **creatorul** este alertat implicit. Dacă altcineva vă partajează un waypoint cu geofence, detaliile sale vă oferă o opțiune **Anunță-mă la treceri**, ca să primiți și dvs. alertele de intrare/ieșire pentru el.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Gestionarea waypoint-urilor
 
-### Waypoint Properties
+- Atingeți un waypoint ca să vedeți numele, descrierea și raza geofence-ului. Pe compilațiile **Google Play**, prima atingere deschide balonul de informații al markerului — atingeți balonul ca să deschideți chiar waypoint-ul
+- **Waypoint-urile blocate** pot fi schimbate în mesh doar de nodul care le-a blocat
+- Waypoint-urile deblocate pot fi editate de orice membru al mesh-ului, cât timp este conectat la un nod — salvarea le difuzează din nou
+- Confirmarea unei ștergeri elimină propria copie. Ca să-l eliminați și de pe harta tuturor celorlalți, selectați **Șterge pentru toți** în dialogul de ștergere; această casetă apare doar pentru un waypoint pe care îl puteți modifica (deblocat sau blocat de dvs.) și doar cât timp sunteți conectat
 
-| Property   | Descriere                                                                      |
-| ---------- | ------------------------------------------------------------------------------ |
-| Nume       | Short identifier (max 29 characters)                        |
-| Descriere  | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Blocat     | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Straturile hărții
 
-### Waypoint Expiration
+Atingeți pictograma straturilor de pe hartă ca să deschideți **Gestionează straturile hărții**. Aici importați propriile suprapuneri în format `.kml`, `.kmz` sau GeoJSON, inclusiv suprapuneri la sol KMZ (imagini georeferențiate, precum hărți topografice sau aeriene exportate), care se întind la limitele declarate. Adăugați unul alegând un fișier cu **Adaugă strat**, deschizând un fișier cu MT_SW sau trimițând fișierul în aplicație dintr-o altă aplicație. Un fișier deschis sau trimis astfel este refuzat dacă are peste 50 MB (10 MB pentru GeoJSON). **Adaugă strat de rețea** cere în schimb un nume și un URL `https://` care indică un fișier KML sau GeoJSON (`http://` funcționează și pe Desktop, dar pe Android doar pentru `localhost`); acel strat are apoi propriul buton de reîmprospătare în panou. Panoul se derulează ca o singură pagină, deci lista straturilor rămâne accesibilă sub o listă lungă de regiuni descărcate. Pe compilațiile **Google Play**, butonul de reîmprospătare din bara de instrumente reîncarcă simultan toate straturile de rețea vizibile.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Dimensiunea unui strat este limitată pentru a proteja memoria: un strat GeoJSON de peste 10 MB și un KML sau KMZ de peste 50 MB sunt refuzate la import și nu se desenează, iar un fișier `.json` care nu este GeoJSON este refuzat. Pe compilațiile **Google Play**, un strat cu mai mult detaliu decât poate desena harta nu se desenează, iar un mesaj îi numește stratul.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Straturile importate sunt listate cu un comutator pentru a arăta sau ascunde fiecare și cu o opțiune de eliminare. Fiecare strat — importat sau suprapunere integrată — are propriul glisor de opacitate cât timp este pornit, deci o suprapunere poate fi estompată, nu doar oprită. Funcționează pe compilația Google Play, pe compilația FOSS și pe **Desktop**, care folosește același depozit de straturi și același selector de fișiere.
 
-### Waypoint Geofences
+### Planificatorul de site-uri
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Planificatorul de site-uri** estimează acoperirea RF pentru un emițător și o desenează pe hartă ca o suprapunere colorată. Deschideți-l din butonul Planificatorului de site-uri din bara hărții sau din pagina de detalii a unui nod, cu **Estimează acoperirea** (afișat doar pentru nodurile cu poziție cunoscută). Formularul are patru secțiuni:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Site / Emițător**: nume, latitudine și longitudine, **Puterea TX (W)**, **Frecvența (MHz)**, **Înălțimea antenei (m)** și **Câștigul antenei (dBi)**. Cipuri precum **Folosește locația nodului curent** și **Folosește centrul hărții** completează coordonatele.
+- **Receptor**: **Sensibilitatea receptorului (dBm)** și **Înălțimea receptorului (m)**.
+- **Opțiuni de simulare**: **Raza maximă (km)**, de la 1 la 150.
+- **Afișare**: **Paleta de culori**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Atingeți **Estimează acoperirea** ca să o rulați. Aplicația calculează singură estimarea, folosind modelul de propagare ITU-R P.1812 peste terenul Mapterhorn, pe Google Play, FOSS, Desktop și aplicația web deopotrivă. Terenul se descarcă prima dată când se estimează o zonă, deci pasul acesta are nevoie de conexiune la rețea; dacă eșuează, formularul revine cu o notă care vă cere să verificați conexiunea. Estimarea terminată se adaugă sub **Gestionează straturile hărții** ca strat de estimare a acoperirii, iar harta se mută la ea.
 
-### Managing Waypoints
+### Măsurarea semnalului
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Planificatorul de site-uri prezice acoperirea; **Măsurarea semnalului** o măsoară. Porniți **Înregistrare** la baza panoului straturilor, apoi mergeți pe jos sau cu mașina cu dispozitivul dvs. Fiecare pachet pe care dispozitivul îl aude prin LoRa se înregistrează cu intensitatea sa (RSSI și SNR) și cu locația telefonului dvs. în acel moment. Măsurătoarea doar ascultă: nu trimite nimic în mesh.
 
-## Map Layers
+![Comenzile măsurării semnalului înregistrând o sesiune, cu legenda culorilor, comutatorul hărții de căldură și două sesiuni listate](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Fiecare dată când porniți **Înregistrare** începe o sesiune nouă, iar oprirea ei o încheie. Sesiunea se desenează pe hartă pe măsură ce înregistrează: pătrate colorate de-a lungul traseului dvs., fiecare reprezentând cea mai bună citire luată în interiorul lui. Pătratele au circa 50 m pe latura lor la nivelul străzii și cresc pe măsură ce micșorați, astfel încât o măsurătoare rămâne vizibilă la scara orașului.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Culorile** evaluează cel mai bun SNR al pătratului în raport cu presetul modemului pe care a fost înregistrată sesiunea, aceeași evaluare pe care o folosește indicatorul de semnal: verde este bun, galben acceptabil, portocaliu slab și roșu prea slab ca să te bazezi pe el. Vezi [Cum funcționează indicatorul de semnal](signal-meter).
+- **Atingeți un pătrat** pentru SNR-ul și RSSI-ul său, câte citiri conține, câte noduri au fost auzite acolo și când a sosit ultima. Liniile pornesc din pătrat spre fiecare nod auzit direct acolo, în culoarea semnalului acelui nod, ca să vedeți ce nod acoperă ce stradă. O linie se termină acolo unde nodul își raportează poziția, la precizia pe care o partajează; un nod care nu partajează nicio poziție nu primește nicio linie.
+- **Arată ca hartă de căldură** înlocuiește pătratele cu o strălucire netedă, în aceleași culori. Fiecare culoare strălucește acolo unde traseul a trecut prin pătrate de acea evaluare, deci un loc la care ați stat mult nu strălucește mai tare decât unul pe lângă care ați trecut cu mașina. Pătratele nu pot fi atinse cât timp este afișată harta de căldură.
+- **În [vizualizarea mesh AR](#ar-mesh-view)** sesiunile vizibile sunt pictate pe sol în jurul dvs.
+- **Sesiunile** sunt listate sub comutator, cele mai noi primele. Ochiul arată sau ascunde o sesiune pe hartă, butonul de descărcare exportă citirile ca CSV într-un fișier ales de dvs., iar coșul de gunoi o șterge.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Înregistrarea este oprită până o porniți și rămâne pornită până o opriți sau până se închide aplicația, deci continuă să folosească locația cât timp aplicația rulează în fundal. Citirile se păstrează pe dispozitiv: rămân pe telefonul dvs. dacă nu le exportați și sunt incluse într-o copie de rezervă a bazei de date. O citire se plasează acolo unde este dispozitivul: prin GPS-ul propriu al dispozitivului, cât timp ultima sa poziție are mai puțin de 15 secunde, altfel prin poziția telefonului dvs., dacă aceasta are mai puțin de 15 secunde și este precisă la 50 m sau nu raportează deloc precizie. Un dispozitiv cu poziție fixă, sau un GPS care raportează că stă pe loc, este plasat la acea poziție. Pentru un dispozitiv conectat prin rețea, locația telefonului se folosește doar cât timp dispozitivul nu raportează o poziție proprie, pentru că acesta poate fi în altă parte. Fără niciuna, nimic nu se înregistrează; linia de sub **Înregistrare** spune ce lipsește, cu un buton ca să acordați accesul sau să deschideți setările locației. Înregistrarea este și pusă pe pauză cât timp niciun dispozitiv nu este conectat și în primele 15 secunde după conectare. Măsurarea semnalului funcționează pe Android, iPhone/iPad și desktop. Un calculator nu are locație proprie, deci folosește doar poziția GPS a dispozitivului conectat; până când dispozitivul a raportat una, linia de sub **Înregistrare** spune că o așteaptă.
 
-### Site Planner
+## Partajarea poziției
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Activarea partajării poziției
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Nodul dvs. își partajează poziția GPS pe baza:
+- **Intervalului de difuzare** — partajează poziția la un cronometru fix
+- **Poziție inteligentă** — partajează doar după ce v-ați deplasat suficient; **Interval minim** stabilește cea mai scurtă pauză între difuzări, iar **Distanța minimă** cât trebuie să vă deplasați
+- **Poziție fixă** — publică o latitudine, longitudine și altitudine pe care le introduceți manual, în loc de citirea GPS
+- **Modul GPS** — **Activat**, **Dezactivat** sau **Nu este prezent** pe acest hardware; oferit doar cât timp **Poziția fixă** este oprită
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Configurați comportamentul poziției în **Setări → Configurarea dispozitivului → Poziție**, iar salvarea ei repornește nodul. Fără conexiune, ecranul se deschide doar pentru citire, cu un mesaj care vă cere să vă conectați înainte să schimbați ceva. Pentru lista completă a câmpurilor, vezi [Setări — Dispozitiv și utilizator](settings-radio-user).
 
-### Signal Survey
+### Considerații privind confidențialitatea
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Confidențialitate:** Datele de poziție se difuzează către toate nodurile de pe canalul dvs. Dacă nu doriți să vi se partajeze locația, setați **Modul GPS** pe **Dezactivat** sau folosiți o **Poziție fixă** în altă parte. Ca să continuați să partajați o poziție fără să vă localizați exact, editați canalul în **Setări → Canale**, dezactivați **Locație precisă** și setați glisorul de sub ea — canalul publică atunci o zonă aproximativă, arătată ca ± o distanță, în loc de un punct exact. Un canal care nu este criptat în mod sigur (o cheie de un bajt, cheia implicită sau fără cheie pe canalul principal sau pe unul secundar al cărui principal este una dintre acestea) nu poate transporta locația precisă: comutatorul este dezactivat cu mesajul „Indisponibil pe un canal care nu este criptat în mod sigur”, iar glisorul se oprește la 15 biți.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Sursele hărții
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Fiecare compilație oferă un selector de hartă de bază din bara hărții. Compilațiile **Google Play** se deschid pe tipurile de hartă ale Google; compilațiile **FOSS** și **Desktop** se deschid pe stilurile vectoriale MapLibre. Mai jos în selectorul hărții de bază, toate trei oferă aceleași hărți de bază raster:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Harta de bază | Observații |
+| --- | --- |
+| Normal / Satelit / Teren / Hibrid | Doar Google Play — tipurile de hartă ale Google |
+| Liberty | Implicită pe FOSS și Desktop. Hartă stradală vectorială |
+| Positron | Doar FOSS și Desktop. Hartă vectorială cu contrast redus; păstrează markerele nodurilor lizibile peste ea |
+| Dark | Doar FOSS și Desktop. Hartă vectorială potrivită temelor întunecate |
+| OpenStreetMap | Dale stradale raster clasice |
+| OpenTopoMap | Raster topografic |
+| USGS Topo / USGS Imagery | Doar acoperire din SUA |
+| Esri Topo / Esri Imagery | Imagini topografice și din satelit |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Suprapunerile se pot comuta peste orice hartă de bază, din panoul straturilor:
 
-## Position Sharing
+- **Radar meteo** — reflectivitate NOAA NEXRAD (acoperire din SUA)
+- **Umbrire de relief** — relieful terenului dintr-o sursă online de dale, doar pe **FOSS** și **Desktop**; Google Play desenează umbrirea din terenul offline descărcat. Util ca să înțelegeți de ce eșuează o legătură, pentru că raza LoRa este limitată de teren
 
-### Enabling Position Sharing
+### Adăugarea propriei surse de dale
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notițe                                                                                             |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Întunecat                             | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Orice punct final de dale XYZ poate fi adăugat ca hartă de bază, pe fiecare variantă și pe desktop. Deschideți **Gestionează sursele personalizate de dale**, de la baza selectorului hărții de bază, și lipiți un șablon de URL care folosește `{z}`, `{x}` și `{y}` — plus `{s}` dacă furnizorul folosește subdomenii rotative. De exemplu, un serviciu cartografic național:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Pe **Android**, șablonul trebuie să folosească `https://`; `http://` simplu funcționează doar pentru `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Dalele se păstrează în cache pe disc, deci deplasarea nu redescarcă ce tocmai ați văzut.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Pe **Android**, același ecran importă și o arhivă locală `.mbtiles`, pentru utilizare complet offline.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Pe compilațiile **FOSS**, selectați mai întâi o hartă de bază vectorială — Liberty, Positron sau Dark — deoarece o descărcare este definită pentru un stil vectorial, iar **Începe descărcarea** rămâne dezactivat peste o hartă raster. Încadrați zona dorită pe ecran, apoi atingeți **Începe descărcarea** din secțiunea **Gestionarea cache-ului** a panoului straturilor: se creează un pachet în pauză care acoperă zoom-ul curent plus două niveluri mai adânci. Apăsați play pe rândul pachetului ca să-l descărcați. În timp ce baza de date offline se deschide, secțiunea arată o bară de progres. Dacă nu poate fi deschisă, secțiunea afișează **Hărțile offline nu sunt disponibile pe acest dispozitiv**, iar **Începe descărcarea** rămâne dezactivat. Dacă zona nu poate fi salvată, secțiunea afișează **Nu s-a putut salva această zonă pentru utilizare offline**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Pe **Google Play**, secțiunea **Gestionarul offline** din panoul straturilor descarcă propriile regiuni offline — ape, drumuri și limite administrative extrase din setul public de date de hartă Protomaps, desenate direct ca forme pe hartă, nu ca dale raster. Încadrați zona dorită, atingeți **Începe descărcarea** și, când se termină, porniți **Arată pe hartă** ca s-o desenați. Comutatorul este dezactivat implicit, deci o descărcare nu acoperă niciodată harta live fără să fi cerut. Fără rețea, numește și locurile și apele vizibile. **Desktop** nu are descărcări de hărți de bază offline, deși terenul offline descris mai jos funcționează și acolo.
 
-### Offline terrain
+### Terenul offline
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Umbrirea de relief și curbele de nivel pot fi descărcate și pentru utilizare offline, deci o zonă descărcată arată în continuare de ce eșuează o legătură când nu există rețea. Datele de teren vin de la Mapterhorn și sunt creditate pe hartă. Pe **Google Play**, fiecare regiune descărcată din lista **Gestionarul offline** are un buton **Descarcă terenul**. Terenul se atașează acelei regiuni și împarte limita ei de stocare, iar o zonă prea mare pentru teren vă cere să măriți sau să alegeți o regiune mai mică. Odată descărcat terenul, butonul cedează locul comutatoarelor **Umbrire de relief** și **Curbe de nivel**, ambele dezactivate până le porniți. Umbrirea se desenează la intensitate maximă cu un nivel de zoom peste cel mai adânc teren descărcat pentru acel loc, scade la jumătate de intensitate la două niveluri peste și dispare la trei; curbele de nivel continuă să se deseneze. Pe **Google Play**, pornirea **Umbririi de relief** oferă și **Umbrește văile**, dezactivat implicit, care întunecă văile și defileurile după cât cer văzut au, indiferent în ce parte sunt orientate față de lumină. Pe compilațiile **FOSS** și **Desktop**, panoul straturilor are o secțiune proprie **Teren offline**: încadrați zona, atingeți **Începe descărcarea**, iar umbrirea și curbele de nivel se desenează automat de atunci, ori de câte ori zona descărcată este pe ecran.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Lucrul offline
 
-### Going offline
+Un indicator care spune **Offline — se afișează datele hărții din cache** apare peste hartă ori de câte ori dispozitivul nu are conexiune la rețea. Pe compilațiile **Google Play**, dacă ați importat o arhivă locală `.mbtiles`, harta trece automat pe ea în momentul în care rețeaua cade — fără comutator de ținut minte — și revine când vă reconectați, atâta timp cât între timp nu ați ales singur o altă hartă de bază. Pe compilațiile **FOSS**, o zonă offline descărcată se randează singură; indicatorul are acolo doar rol informativ. **Desktop** descarcă terenul offline, dar nu pachete de hartă de bază, deci indicatorul este și acolo doar informativ.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Teme conexe
 
-## Related Topics
+- [Noduri](nodes) — vizualizați și filtrați lista nodurilor
+- [Metrici ale nodurilor](node-metrics) — calitatea semnalului și istoricul pozițiilor pentru noduri individuale
+- [Descoperirea mesh locală](discovery) — traceroute și informații despre vecini, pentru a înțelege topologia mesh-ului
+- [Unități și regiune](units-and-locale) — formatele afișării distanțelor și coordonatelor
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Stratul de propagare
+
+Setările straturilor hărții au o secțiune **Propagare (prognoza meteo)**: un strat colorat arată unde prognoza meteo extinde raza benzii radio. Are o alegere a tipului, un glisor de transparență, un glisor de oră (o prognoză pe 24 de ore) și reîmprospătare automată. Descriere: [Funcțiile MT_SW](mt-sw-features). Date: Open-Meteo.com (CC BY 4.0). Prognoza se descarcă pentru **zone**: puteți adăuga mai multe (până la 8), mai mici, mai mari, mai multe sau mai puțin detaliate (**Adaugă zonă pentru această vizualizare**, cu o alegere a detaliului: normal, detaliat, foarte detaliat). Zonele pot să se suprapună; acolo unde se suprapun, cea cu grila mai fină se desenează deasupra. Fiecare zonă poate avea un nume (un câmp de nume la adăugare; cele fără nume sunt „Zona 1, 2…”), iar când sunt mai multe, conturul lor se desenează pe hartă. Fiecare zonă se elimină separat, cu butonul ei de coș, iar **Actualizează toate zonele** le descarcă pe toate deodată, fiecare în limitele ei. Zonele se salvează pe dispozitiv; reîmprospătarea automată le actualizează pe toate împreună, odată ce cea mai veche prognoză are câteva ore.

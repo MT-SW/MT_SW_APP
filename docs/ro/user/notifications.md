@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: Notificări
+parent: Ghidul utilizatorului
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Notificări
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW afișează o notificare când ceva din rețeaua mesh are nevoie de dvs., iar aplicația nu este pe ecran: un mesaj, un nod nou, o baterie slabă sau o înștiințare de la nodul dvs. Fiecare tip este o categorie proprie de notificări Android, deci puteți dezactiva una și să le păstrați pe celelalte.
 
-## Notification categories
+## Categoriile de notificări
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Pentru a vedea categoriile, atingeți **Notificările aplicației** din secțiunea **Informații** a **Setărilor**. Se deschid setările de notificări Android pentru MT_SW, unde categoriile sunt grupate în trei secțiuni.
 
-| Group      | Category                                                                  | Posted for                                                                      | Tapping it opens                                          |
-| ---------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Mesaje     | Notificări mesaje directe                                                 | A message sent directly to you                                                  | The conversation                                          |
-| Mesaje     | Notificări mesaje difuzate                                                | A message on one of your channels                                               | The channel                                               |
-| Mesaje     | Reaction notifications                                                    | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Mesaje     | Notificări puncte de reper                                                | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Mesaje     | Notificări alerte                                                         | A critical alert from a node                                                    | The conversation                                          |
-| Mesh       | Notificări noduri noi                                                     | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh       | Mesh invitation notifications                                             | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh       | Notificări pentru baterii descărcate (noduri favorite) | A favorite node's battery running low                                           | The node's details                                        |
-| Dispozitiv | Notificările serviciului                                                  | The connection to your node while the app runs in the background                | The app                                                   |
-| Dispozitiv | Notificări pentru baterii descărcate                                      | Your node's battery running low                                                 | The node's details                                        |
-| Dispozitiv | Radio notifications                                                       | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Dispozitiv | Update and connection notifications                                       | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+Pe iPhone/iPad, acest rând se numește **Notificări (în setările iPhone-ului)** și deschide pagina aplicației din Setările iPhone-ului. Acolo sunt setările de notificare ale sistemului (sunet, bannere, insignă, ecranul de blocare) și comutatoarele pentru evenimentele care afișează o notificare: mesaj direct, noduri noi, baterie scăzută, reacții, puncte de reper și sunetul cât timp aplicația este deschisă. O modificare în setările iPhone-ului se aplică imediat, iar modificările făcute chiar de aplicație (de exemplu oprirea automată a notificărilor pentru noduri noi la un eveniment) apar și ele acolo.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Grup | Categorie | Se afișează pentru | Ce deschide atingerea |
+|---|---|---|---|
+| Mesaje | Notificări pentru mesaje directe | Un mesaj trimis direct către dvs. | Conversația |
+| Mesaje | Notificări pentru mesaje difuzate | Un mesaj pe unul dintre canalele dvs. | Canalul |
+| Mesaje | Notificări pentru reacții | O reacție cu emoji la un mesaj dintr-una dintre conversațiile dvs. | Conversația |
+| Mesaje | Notificări pentru puncte de reper | Un punct de reper partajat în rețeaua mesh sau o trecere printr-o zonă virtuală (geofence) | Punctul de reper pe hartă |
+| Mesaje | Notificări de alertă | O alertă critică de la un nod | Conversația |
+| Rețea mesh | Notificări pentru noduri noi | Un nod auzit pentru prima dată | Detaliile nodului sau lista de noduri, când sunt mai multe noi |
+| Rețea mesh | Supravegherea nodului | Un nod tăcut mai mult decât timpul stabilit pentru el în supraveghere | Detaliile nodului |
+| Rețea mesh | Notificări de invitație în rețea | O invitație de a intra într-o rețea mesh din apropiere | Descoperirea locală a rețelei mesh |
+| Rețea mesh | Notificări de baterie scăzută (noduri favorite) | Bateria unui nod favorit este aproape descărcată | Detaliile nodului |
+| Dispozitiv | Notificări de serviciu | Conexiunea cu nodul dvs. cât timp aplicația rulează în fundal | Aplicația |
+| Dispozitiv | Notificări de baterie scăzută | Bateria nodului dvs. este aproape descărcată | Detaliile nodului |
+| Dispozitiv | Notificări ale dispozitivului radio | Înștiințări de la nodul dvs., cum ar fi cereri de verificare a cheilor și avertismente de securitate | Aplicația |
+| Dispozitiv | Notificări de actualizare și conexiune | O actualizare de firmware pentru nodul dvs. sau o problemă la reconectarea la el | Actualizarea firmware-ului sau Conexiunile |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Implicit, mesajele directe, alertele și înștiințările de la nodul dvs. apar pe ecran, invitațiile în rețea mesh și notificarea de serviciu sosesc fără sunet, iar celelalte scot sunet. Android păstrează orice modificați la o categorie, iar aplicația nu o poate readuce la valoarea inițială.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Notificările de alertă redau un sunet de alarmă. Ca să treacă prin Nu deranja și în acest caz, deschideți categoria și permiteți-i să treacă peste Nu deranja; acesta este pasul pe care îl propune [Începerea utilizării](onboarding#critical-alerts-permission) în timpul configurării.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nodurile noi împart o singură notificare, care le numără și listează cele mai noi cinci. Ea sună cel mult o dată la 15 minute și se actualizează fără sunet între timp.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Notificarea de serviciu rămâne în bara de notificări cât timp MT_SW este conectat în fundal. Arată starea conexiunii și arată progresul cât timp rulează o actualizare de firmware sau o scanare de presetări. Pe Android 16 și mai nou, o puteți transforma într-o [notificare adaptivă](connections#adaptive-notifications) care arată rețeaua mesh sau un nod în bara de stare.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Pe un televizor, aplicația se deconectează de la nodul dvs. când îl părăsiți, după ce s-a încheiat orice actualizare de firmware sau scanare de presetări, și se reconectează când o deschideți din nou.
 
-## When a message notifies you
+> ℹ️ **Notă:** Aplicația pentru computer nu are categorii de notificări. În schimb, comută notificările din propriile setări, descrise în [Preferințele de notificare](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Când un mesaj vă notifică
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+O singură notificare strânge mesajele recente ale fiecărei conversații. Dacă un mesaj nou se adaugă la ea depinde de locul în care sunteți:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Citiți acea conversație:** nu se afișează nimic, deoarece mesajul este deja pe ecran.
+- **În aplicație, pe alt ecran:** notificarea se actualizează fără sunet.
+- **În alt loc:** notificarea se actualizează și vă alertează, conform setării categoriei sale.
 
-## Acting from a notification
+Dezactivarea unei conversații sau a unui canal oprește notificările lor, cu excepția unui mesaj care vă menționează. Dezactivarea unui nod oprește notificările sale chiar și când vă menționează. Cum dezactivați este explicat în [Mesaje și canale](messages-and-channels). O alertă critică vă alertează și când citiți conversația ei, iar doar dezactivarea o poate reduce la tăcere. Un canal dezactivat pe dispozitivul radio este redus la tăcere și pe telefon, cu excepția unei alerte critice sau a unui mesaj care vă menționează.
 
-A message notification has three actions:
+## Acțiuni din notificare
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+O notificare de mesaj are trei acțiuni:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Răspundeți** trimite un mesaj în acea conversație fără să deschideți aplicația. Notificarea se actualizează apoi și arată răspunsul dvs.
+- **Marcați ca citit** șterge numărul de necitite al conversației și închide notificarea.
+- **👍** reacționează la cel mai nou mesaj cu un deget mare în sus.
 
-## On a watch
+Pe Android 11 și mai nou, o notificare de mesaj se poate deschide și ca un balon plutitor, descris în [Baloanele de conversație](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Pe un ceas
 
-## Related Topics
+Un ceas Wear OS asociat cu telefonul dvs. afișează toate notificările MT_SW, cu excepția notificării de serviciu, pe care Android o păstrează pe telefon, deoarece nu dispare niciodată. O notificare de mesaj își păstrează acțiunile și pe ceas, iar **Răspundeți** de acolo poate oferi răspunsuri sugerate. Setările de notificare ale ceasului decid dacă MT_SW apare pe el.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Notificări de test
+
+În Setări (computer și telefon) există trei butoane de test: „Test alarmă (SOS)”, „Test înștiințare de la dispozitivul radio” și „Test notificare pentru nod nou”. Ele arată imediat cum arată aceste notificări și dacă ajung, fără să așteptați un eveniment real. Un tip dezactivat în setări nu ajunge nici ca test. Testul pentru supravegherea nodului se află în detaliile nodului.
+
+## Subiecte înrudite
+
+- [Mesaje și canale](messages-and-channels) — dezactivarea conversațiilor și a nodurilor, baloanele și stările mesajelor
+- [Începerea utilizării](onboarding) — pașii de configurare pentru notificări și alerte critice
+- [Actualizări de firmware](firmware) — ecranul pe care îl deschide o notificare de actualizare
+- [Descoperirea locală a rețelei mesh](discovery) — ce oferă o invitație în rețea mesh

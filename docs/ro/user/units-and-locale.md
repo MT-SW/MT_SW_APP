@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Unități, măsurare și regiune
+parent: Ghidul utilizatorului
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Unități, măsurare și regiune
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Aplicația MT_SW afișează automat temperaturile, distanțele, vitezele și orele în unitățile pe care dispozitivul dvs. este configurat să le folosească. Dacă setările dispozitivului nu pot exprima unitățile dorite, o setare **Unități** din aplicație le înlocuiește.
 
-## How It Works
+## Cum funcționează
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Nodurile mesh transmit mereu datele în **unități metrice** (metri, °C, m/s, hPa etc.). Când aplicația primește aceste date, le convertește și afișează valorile în sistemul de unități specificat de regiunea dispozitivului dvs.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Pe Android, preferințele de măsurare sunt stabilite de setările de sistem **Limbă și regiune**. Pe calculator (JVM), aplicația folosește `Locale`-ul implicit al JVM-ului.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Unitățile urmează **regiunea** dispozitivului dvs., nu limba afișată. Limbile simple — precum **Engleză** din setarea de limbă a aplicației sau din limba pe aplicație a Android — păstrează regiunea setată pe dispozitiv. O alegere care numește o regiune proprie, precum **Engleză (Canada)**, o înlocuiește și aduce cu ea unitățile acelei regiuni. Pe Android 16+, preferința de sistem **Sistemul de măsurare** înlocuiește regiunea pentru distanță, viteză și celelalte măsurători — dar nu pentru temperatură, care continuă să urmeze regiunea.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Sfat:** Implicit nu trebuie configurat nimic — schimbați preferințele de măsurare ale sistemului și fiecare ecran din MT_SW se actualizează automat. Dacă dispozitivul nu oferă o setare de regiune sau de măsurare funcțională (unele versiuni ale producătorilor nu oferă), setați în schimb **Setări → Unități** în aplicație.
 
-## The node's own screen is separate
+## Ecranul propriu al nodului este separat
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Setări → Configurația dispozitivului → Afișaj → Unități de afișare** configurează ecranul nodului, nu aplicația. Setarea **Ceas pe 12 ore** face același lucru, iar ambele se aplică doar afișajului nodului. Temperatura de pe acel ecran are propria setare, **Afișează în Fahrenheit**, din modulul Telemetrie al nodului. Vezi [referința modulului Telemetrie](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) de pe meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Dacă lista nodurilor dvs. arată mile, iar ecranul nodului arată kilometri, acesta este motivul: cele două sunt setate în locuri diferite. Schimbarea setării nodului nu modifică niciodată ce afișează aplicația. Vezi ghidul [Configurația afișajului](https://meshtastic.org/docs/configuration/radio/display) de pe meshtastic.org pentru opțiunile de pe dispozitiv.
 
-## Temperature
+## Temperatura
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Valorile de temperatură de la senzorii de mediu sunt transmise în **°C** și afișate în funcție de preferința de unitate de temperatură a dispozitivului dvs.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Indicatori de mediu cu temperatura](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Setarea dvs. | Vedeți |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Aceasta afectează toate afișările de temperatură din aplicație: telemetria de mediu a nodului, temperatura solului, punctul de rouă și axele graficelor de telemetrie.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Temperatura urmează **preferința de temperatură** a regiunii dvs., independent de sistemul de distanțe. Regiunile care amestecă sisteme funcționează corect — un telefon din Regatul Unit arată mile pentru distanță, dar **°C** pentru temperatură. Pe Android 14+, preferința regională **Temperatura** (Setări → Sistem → Limbi → Preferințe regionale) înlocuiește implicitul regiunii.
 
-## Distance & Altitude
+## Distanța și altitudinea
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Distanțele dintre noduri și altitudinile GPS sunt transmise în **metri** și sunt scalate și convertite automat.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Afișarea informațiilor despre distanță](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitudine |
-| -------------------------------- | -------------- | ---------------------- | ---------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m    |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft   |
+| Setarea dvs. | Distanță mică | Distanță mare | Altitudine |
+|---|---|---|---|
+| Metric | 350 m | 2,5 km | 1.200 m |
+| Imperial (SUA) | 1.148 ft | 1,6 mi | 3.937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Aplicația folosește scalarea naturală — distanțele scurte rămân în metri sau picioare, iar distanțele mai mari trec automat la kilometri sau mile.
 
-### Where these appear
+### Unde apar acestea
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Lista nodurilor** — distanța și direcția până la fiecare nod
+- **Detaliile nodului** — altitudinea, distanța față de poziția dvs.
+- **Harta** — distanțele până la repere, distanțele hopurilor din traseul rutei
+- **Busola** — distanța până la nodul selectat
 
 ## Viteza
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+Viteza GPS față de sol este afișată în unitatea de viteză preferată de regiunea dvs.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Setarea dvs. | Vedeți |
+|---|---|
+| Metric | 12 km/h |
+| Imperial (SUA) | 7 mph |
 
-## Vânt
+## Vântul
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Viteza vântului, rafala și calmul sunt transmise de senzor în **m/s** și convertite pentru afișare — aplicația arată unitatea pe care o folosesc prognozele meteo în regiunea dvs., nu unitatea brută a senzorului.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Setarea dvs. | Vedeți |
+|---|---|
+| Metric | 18,0 km/h |
+| Imperial (SUA) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Toate trei se citesc în aceeași unitate oriunde apar: secțiunea de mediu din Detaliile nodului, jurnalul de telemetrie de mediu și graficele.
 
-## Greutate
+## Greutatea
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Citirile de la o cântar conectat sunt transmise în **kg** și convertite pentru afișare.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Setarea dvs. | Vedeți |
+|---|---|
+| Metric | 1,50 kg |
+| Imperial (SUA) | 3,31 lb |
 
-## Rainfall
+## Precipitațiile
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Măsurătorile de precipitații (totaluri pe 1 oră și pe 24 de ore) sunt transmise în **mm** și convertite pentru afișare.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Setarea dvs. | Vedeți |
+|---|---|
+| Metric | 12,0 mm |
+| Imperial (SUA) | 0,47 in |
 
-## Units That Never Change
+## Unități care nu se schimbă niciodată
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Unele unități sunt standarde internaționale și sunt afișate la fel, indiferent de regiunea dvs.:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiație                         | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Măsurătoare | Unitate | De ce |
+|---|---|---|
+| Presiunea barometrică | hPa | Standard meteorologic internațional |
+| Cap / direcție | ° (grade) | Convenție universală de navigație |
+| Radiații | µR/h | Unitate standard de dozimetrie |
+| Coordonate GPS | grade zecimale | Standard geografic universal |
+| Umiditate, baterie, umiditatea solului | % | Universal |
+| Dimensiuni de date și viteze de transfer | B, kB, MB, GB (zecimal: 1 MB înseamnă 1.000.000 de octeți) | Se potrivește cu cifrele de spațiu de stocare afișate de Android; numărul în sine urmează formatarea regiunii dvs. |
 
-## Date & Time
+## Data și ora
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Toate marcajele de timp din aplicație — ultima auzire, orele mesajelor, jurnalele de telemetrie, axele graficelor — urmează preferințele dvs. de dată și oră ale dispozitivului.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Setare | Ce controlează | Exemplu |
+|---|---|---|
+| **Ora pe 24 de ore** | Formatul ceasului | 14:30 sau 2:30 PM |
+| **Format dată** | Ordinea datei | 09/05/2026 sau 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Aplicația folosește și **ora relativă** acolo unde are sens — de exemplu „acum 5 min” sau „acum 2 ore” în lista nodurilor — care este tradusă automat în limba dispozitivului dvs.
 
-## Changing Your Measurement System
+## Schimbarea sistemului de măsurare
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Implicit, aplicația urmează dispozitivul dvs., iar sistemul de măsurare (metric sau imperial) este legat de setarea regiunii:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Deschideți **Setările Android → Sistem → Limbă și regiune**
+2. Schimbați **Regiunea**
+3. Reveniți în MT_SW — valorile se actualizează imediat
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Pe Android 16+, preferința de sistem **Sistemul de măsurare** înlocuiește regiunea pentru distanță, viteză și celelalte măsurători — dar nu pentru temperatură. Temperatura se stabilește separat, iar pe Android 14+ o înlocuiți singur, la **Preferințe regionale → Temperatura**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Nu fiecare regiune engleză este complet metrică. **Engleză (Regatul Unit)** folosește mile și picioare pentru distanță, deci lista nodurilor arată mile, iar altitudinea în picioare. Pentru distanțe metrice, setați **Unități** din aplicație pe Metric (vezi [Înlocuirea unităților în aplicație](#overriding-the-units-in-the-app)), sau alegeți o regiune complet metrică, precum Engleză (Canada), Engleză (Irlanda) sau Engleză (Noua Zeelandă).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Unele telefoane nu oferă deloc meniul **Preferințe regionale** și listează doar Engleză (Statele Unite). Pe aceste dispozitive, folosiți setarea **Unități** a aplicației (vezi [Înlocuirea unităților în aplicație](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Înlocuirea unităților în aplicație
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Nu orice dispozitiv poate exprima orice preferință — unele versiuni ale producătorilor nu au deloc preferințe regionale, unele oferă o singură variantă de engleză, iar regiunile din Regatul Unit folosesc sistemul imperial pentru distanță, chiar dacă ați prefera să citiți altitudinea în metri. Pentru aceste cazuri, aplicația are propriul comutator:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. În MT_SW, deschideți **Setări → Unități**
+2. Alegeți **Implicit din sistem**, **Metric** sau **Imperial**
+3. Fiecare ecran se actualizează imediat — nu este nevoie de repornire
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Implicit din sistem** urmează setările de regiune și de măsurare ale telefonului sau calculatorului dvs. Forțarea **Metric** sau **Imperial** se aplică tuturor, inclusiv temperaturii (metric → °C, imperial → °F), chiar și acolo unde preferințele regionale ale sistemului spun altceva. Setarea există atât pe Android, cât și pe calculator.
 
-## Related Topics
+## Subiecte înrudite
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Măsurătorile nodului](node-metrics) — unde sunt afișate temperatura, distanța și valorile senzorilor
+- [Telemetrie și senzori](telemetry-and-sensors) — senzorii care produc aceste măsurători
+- [Măsurare și formatare](../developer/measurement) — referința pentru dezvoltatori a utilitarelor de formatare
+- [Setări — Dispozitiv și utilizator](settings-radio-user) — Configurația afișajului, care setează unitățile pe ecranul propriu al nodului
+- [Configurația afișajului](https://meshtastic.org/docs/configuration/radio/display) — setările de unități, ceas și busolă pentru ecranul propriu al nodului, pe meshtastic.org

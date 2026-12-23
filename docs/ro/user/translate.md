@@ -1,6 +1,6 @@
 ---
-title: Translate the App
-parent: User Guide
+title: Traducerea aplicației
+parent: Ghidul utilizatorului
 nav_order: 17
 last_updated: 2026-10-21
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
@@ -10,41 +10,41 @@ aliases:
   - localization
 ---
 
-# Translate the App
+# Traducerea aplicației
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+Aplicația și documentația din aplicație se traduc pe Crowdin — această pagină arată cum puteți contribui. Aplicația folosește [Crowdin](https://crowdin.com/) pentru a gestiona traducerile făcute de comunitate, atât pentru interfața utilizatorului, cât și pentru documentația din aplicație.
 
-## What Gets Translated
+## Ce se traduce
 
-| Resource          | Source Location                                             | Notițe                                                                                 |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Resursă | Locație sursă | Observații |
+|---|---|---|
+| Textele interfeței | `core/resources/composeResources/values/strings.xml` | Butoane, etichete, mesaje și tot textul vizibil pentru utilizator |
+| Numele setărilor | `core/resources/composeResources/values/schema_strings.xml` | Numele și descrierile setărilor nodului, generate din protobuf-urile mesh |
+| Pagini din ghidul utilizatorului | `docs/en/user/*.md` | Documentația din aplicație afișată în Ajutor și documentație |
+| Metadatele Fastlane | `fastlane/metadata/android/en-US/` | Titlul, descrierea și noutățile din listarea Google Play |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Notă:** Paginile ghidului dezvoltatorului sunt doar în engleză. Documentația tehnică pentru contribuitori nu se traduce.
 
-## How to Contribute
+## Cum să contribuiți
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Vizitați proiectul Crowdin.** Deschideți [proiectul Crowdin al aplicației originale](https://crowdin.com/project/meshtastic-android), conectați-vă sau creați un cont gratuit.
+2. **Alegeți limba.** Selectați o limbă existentă sau cereți una nouă deschizând o problemă în proiectul original de pe [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) (traducerile se fac în proiectul aplicației originale; pentru lucruri despre MT_SW înșiși, raportați-le la noi: Setări → Raportează o eroare sau o idee).
+3. **Traduceți textele.** Crowdin arată sursa în engleză în stânga și traducerea dvs. în dreapta. Traduceți fiecare text și salvați.
+4. **Verificați contextul.** Multe texte au capturi de ecran sau comentarii de context — uitați-vă la ele ca să înțelegeți unde apare textul în aplicație. Un job programat preia traducerile din Crowdin și deschide o cerere de includere; ele ajung în aplicație după ce un mentenant o acceptă și se lansează o versiune nouă.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **Sfat:** Păstrați traducerile scurte. Textele interfeței apar adesea în butoane, cipuri sau coloane înguste. Dacă traducerea este mult mai lungă decât originalul în engleză, abreviați acolo unde sensul rămâne clar.
 
-## Adding a New Language
+## Adăugarea unei limbi noi
 
-If your language is not listed on Crowdin:
+Dacă limba dvs. nu este pe Crowdin:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Deschideți o problemă în proiectul original de pe [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) prin care cereți limba nouă.
+2. Un mentenant adaugă limba în proiectul Crowdin.
+3. Odată adăugată, puteți începe traducerea. Aplicația oferă fiecare limbă care are un dosar de texte, deci prima sincronizare care o aduce adaugă limba în aplicație.
 
-## How Translations Are Organized
+## Cum sunt organizate traducerile
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Aplicația Android folosește **resursele Compose Multiplatform** pentru toate textele vizibile utilizatorului:
 
 ```text
 core/resources/composeResources/
@@ -57,7 +57,7 @@ core/resources/composeResources/
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Documentația din aplicație urmează un model asemănător sub `docs/`:
 
 ```text
 docs/
@@ -72,27 +72,27 @@ docs/
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Textele aplicației și paginile de documentație folosesc aceleași nume de limbi, deci `values-de` și `docs/de` conțin aceeași limbă. Cele mai multe sunt un cod simplu de limbă, care acoperă toate regiunile acelei limbi. Câteva indică o regiune sau un script acolo unde limba o cere: `pt-rBR` (portugheza, Brazilia), `zh-rTW` (chineza tradițională, unde `zh` simplu este chineza simplificată) și `b+sr+Latn` pentru sârba în alfabet latin, unde `sr` simplu este chirilic. Textele aplicației în sârbă latină sunt deocamdată suspendate; paginile de documentație se traduc normal. Norvegiana bokmål este `nb`.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Aplicația urmează limba telefonului dvs., dacă nu alegeți alta la **Limbă** în setările aplicației.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+O pagină venită de pe Crowdin este etichetată **Tradusă de comunitate** sub titlu în aplicație. Dacă o pagină nu are traducere Crowdin pentru limba dvs., compilația Android Google traduce automat sursa în engleză din mers și o etichetează **Tradusă automat**; compilațiile FOSS și desktop arată pagina în engleză. Traducerea dvs. din Crowdin înlocuiește traducerea automată imediat ce ajunge.
 
-## Translation Guidelines
+## Ghid de traducere
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Nu traduceți** termeni tehnici precum „LoRa”, „MQTT”, „BLE”, „TAK”, „SNR” sau „RSSI” — sunt universali.
+- **Păstrați intacți marcajele.** Textele precum `%1$s` sau `%d` sunt completate la rulare. Nu le eliminați și nu le reordonați decât dacă gramatica limbii dvs. o cere.
+- **Respectați tonul.** Aplicația folosește un ton prietenos și direct. Evitați limbajul prea formal.
+- **Testați, dacă se poate.** Schimbați limba telefonului și deschideți aplicația ca să vedeți cum arată traducerile în context.
 
-## Questions?
+## Întrebări?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Dacă aveți întrebări despre contextul unui anumit text sau aveți nevoie de ajutor la început, deschideți o discuție pe pagina [GitHub Discussions](https://github.com/orgs/meshtastic/discussions) a proiectului original.
 
-Thank you for helping expand the reach of MT_SW.
+Vă mulțumim că ajutați să ajungă MT_SW mai departe.
 
-## Related Topics
+## Teme conexe
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Unități și regiune](units-and-locale) — cum alege aplicația formatele numerelor, datelor și unităților pentru regiunea dvs.
+- [Ajutor și documentație](help-and-docs) — browserul documentației din aplicație unde sunt publicate aceste pagini
+- [Configurarea inițială](onboarding) — unde un utilizator nou întâlnește prima dată textele traduse
