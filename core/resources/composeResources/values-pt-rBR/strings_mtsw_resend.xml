@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Enviar quando estiver ativo</string>
+    <string name="guard_retry_in_range">Reenviar quando eu tiver sinal</string>
+    <string name="guard_wait_info_full">A mensagem fica aguardando neste celular e sai sozinha quando o rádio ouvir esta pessoa de novo. O aplicativo precisa estar em execução e conectado ao rádio. Após 7 dias ela é descartada. Ouvir alguém não garante a entrega: verifique o status da mensagem. Se a pessoa compartilha o status de atividade, a mensagem também espera até ela não constar como ausente. „Reenviar quando eu tiver sinal”: Aparece quando uma mensagem não saiu e seu rádio não ouvia ninguém, e a envia de novo (sem cópia) quando ouvir alguém.</string>
+</resources>

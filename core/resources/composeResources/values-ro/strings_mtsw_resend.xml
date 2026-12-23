@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Trimite când e activ</string>
+    <string name="guard_retry_in_range">Retrimite când am acoperire</string>
+    <string name="guard_wait_info_full">Mesajul așteaptă pe acest telefon și pleacă singur când radioul aude din nou această persoană. Aplicația trebuie să ruleze și să fie conectată la radio. După 7 zile este șters. Auzirea cuiva nu garantează livrarea: verificați starea mesajului. Dacă își partajează starea de activitate, mesajul așteaptă și până nu mai apare ca absent. „Retrimite când am acoperire”: Apare când un mesaj nu a plecat, iar radioul tău nu auzea pe nimeni, și îl trimite din nou (fără copie) când aude pe cineva.</string>
+</resources>

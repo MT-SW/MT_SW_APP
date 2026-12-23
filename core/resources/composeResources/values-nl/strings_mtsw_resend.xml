@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Verzenden als actief</string>
+    <string name="guard_retry_in_range">Opnieuw verzenden binnen bereik</string>
+    <string name="guard_wait_info_full">Het bericht wacht op deze telefoon en gaat vanzelf weg wanneer de radio deze persoon weer hoort. De app moet draaien en verbonden zijn met de radio. Na 7 dagen wordt het verwijderd. Iemand horen garandeert geen aflevering: controleer de status van het bericht. Deelt die persoon een activiteitsstatus, dan wacht het bericht ook tot die niet meer als afwezig staat. „Opnieuw verzenden binnen bereik”: Verschijnt als een bericht niet is verstuurd terwijl je radio niemand hoorde, en verzendt het opnieuw (zonder kopie) zodra je iemand hoort.</string>
+</resources>

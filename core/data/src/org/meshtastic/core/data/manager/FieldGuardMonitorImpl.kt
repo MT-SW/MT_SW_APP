@@ -22,6 +22,7 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.DateFormatter
@@ -29,14 +30,21 @@ import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.ContactKey
+import org.meshtastic.core.model.MessageStatus
+import org.meshtastic.core.model.Node
+import org.meshtastic.core.model.NodePresenceState
 import org.meshtastic.core.repository.ConnectionStateProvider
 import org.meshtastic.core.repository.FieldGuardMonitor
 import org.meshtastic.core.repository.FieldGuardPrefs
+import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.NodeManager
+import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.ReturnPlan
 import org.meshtastic.core.repository.SosController
 import org.meshtastic.core.repository.SosPrefs
+import org.meshtastic.core.repository.WaitingMessage
+import org.meshtastic.core.repository.nodePresenceFlow
 import org.meshtastic.core.repository.usecase.SendMessageUseCase
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
@@ -53,6 +61,9 @@ private const val CHECK_MS = 20_000L
 /** A waiting message is given up after a week. */
 private const val WAITING_SECONDS = 7 * 24 * 60 * 60
 
+/** How far back in a chat the failed message is looked for. */
+private const val RESEND_LOOKED_AT = 100
+
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class FieldGuardMonitorImpl(
@@ -63,6 +74,8 @@ class FieldGuardMonitorImpl(
     private val nodeManager: NodeManager,
     private val connection: ConnectionStateProvider,
     private val notifications: MeshNotificationManager,
+    private val meshLogRepository: MeshLogRepository,
+    private val packetRepository: PacketRepository,
 ) : FieldGuardMonitor {
     /** Ids already handed to the radio; the store removes them a moment later. */
     private val handled = mutableSetOf<Long>()
@@ -130,17 +143,41 @@ class FieldGuardMonitorImpl(
     private suspend fun sendWaiting() {
         val waiting = prefs.waiting.value
         if (waiting.isEmpty() || connection.connectionState.value !is ConnectionState.Connected) return
+        // The activity status the nodes share; empty when none does.
+        val presence = meshLogRepository.nodePresenceFlow().first()
         for (message in waiting) {
             if (message.id in handled) continue
-            val heard = nodeManager.nodeDBbyNodeNum[message.nodeNum]?.lastHeard ?: 0
-            if (heard > message.queuedAt) {
-                Logger.i { "Waiting message: the node is heard again, sending" }
-                handled += message.id
-                sendMessage(message.text, message.contactKey)
-                prefs.remove(message.id)
-            } else if (nowSeconds - message.queuedAt > WAITING_SECONDS) {
-                prefs.remove(message.id)
+            when {
+                nowSeconds - message.queuedAt > WAITING_SECONDS -> prefs.remove(message.id)
+
+                message.resendUuid != 0L -> resendWhenInRange(message)
+
+                (nodeManager.nodeDBbyNodeNum[message.nodeNum]?.lastHeard ?: 0) > message.queuedAt &&
+                    presence[message.nodeNum]?.state != NodePresenceState.OFFLINE -> {
+                    Logger.i { "Waiting message: the node is heard again, sending" }
+                    handled += message.id
+                    sendMessage(message.text, message.contactKey)
+                    prefs.remove(message.id)
+                }
             }
         }
+    }
+
+    /** Sends a failed message once more, in its own place in the chat, when our radio hears anyone again. */
+    private suspend fun resendWhenInRange(message: WaitingMessage) {
+        val ours = nodeManager.myNodeNum.value
+        val heardAnyone =
+            nodeManager.nodeDBbyNodeNum.values.any { it.num != ours && it.lastHeard > message.queuedAt }
+        if (!heardAnyone) return
+        // Once: a second failure is offered to the person again instead of being repeated by itself.
+        handled += message.id
+        val stillFailed =
+            packetRepository
+                .getMessagesFrom(message.contactKey, limit = RESEND_LOOKED_AT) { Node(num = 0) }
+                .first()
+                .any { it.uuid == message.resendUuid && it.status == MessageStatus.ERROR }
+        Logger.i { "Waiting message: in range again, sending the failed one again: $stillFailed" }
+        if (stillFailed) sendMessage.resend(message.resendUuid, message.contactKey)
+        prefs.remove(message.id)
     }
 }

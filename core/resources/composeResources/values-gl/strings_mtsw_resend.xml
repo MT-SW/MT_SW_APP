@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Enviar cando estea activo</string>
+    <string name="guard_retry_in_range">Reenviar cando teña cobertura</string>
+    <string name="guard_wait_info_full">A mensaxe agarda neste teléfono e sae soa cando a radio volva escoitar esta persoa. A aplicación debe estar en marcha e conectada á radio. Despois de 7 días elimínase. Escoitar a alguén non garante a entrega: comproba o estado da mensaxe. Se comparte o seu estado de actividade, tamén agarda a que non figure como ausente. „Reenviar cando teña cobertura”: Aparece cando unha mensaxe non saíu e a túa radio non oía ninguén, e envíaa outra vez (sen copia) cando oia alguén.</string>
+</resources>

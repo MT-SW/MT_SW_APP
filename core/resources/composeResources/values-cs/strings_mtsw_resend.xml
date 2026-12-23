@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Odeslat, až bude aktivní</string>
+    <string name="guard_retry_in_range">Zopakovat, až budu v dosahu</string>
+    <string name="guard_wait_info_full">Zpráva čeká v tomto telefonu a odejde sama, až rádio tuto osobu znovu uslyší. Aplikace musí běžet a být připojena k rádiu. Po 7 dnech se smaže. Slyšení někoho nezaručuje doručení: zkontrolujte stav zprávy. Pokud sdílí stav aktivity, zpráva čeká také, dokud není označen jako nepřítomný. „Zopakovat, až budu v dosahu”: Objeví se, když zpráva neodešla a vaše rádio nikoho neslyšelo, a pošle ji znovu (bez kopie), až někoho uslyší.</string>
+</resources>

@@ -35,8 +35,19 @@ data class ReturnPlan(val deadline: Long, val note: String = "", val reminded: I
     }
 }
 
-/** A message that waits until its node is heard again. [queuedAt] is epoch seconds, like a node's last heard. */
-data class WaitingMessage(val id: Long, val contactKey: String, val nodeNum: Int, val text: String, val queuedAt: Int)
+/**
+ * A message that waits: until its node is heard again (and is not reported as away), or, when [resendUuid] is set, a
+ * message that failed and is sent again once our radio hears anyone. [queuedAt] is epoch seconds, like a node's last
+ * heard.
+ */
+data class WaitingMessage(
+    val id: Long,
+    val contactKey: String,
+    val nodeNum: Int,
+    val text: String,
+    val queuedAt: Int,
+    val resendUuid: Long = 0,
+)
 
 /** Keeps the return plan and the waiting messages of this installation. */
 interface FieldGuardPrefs {

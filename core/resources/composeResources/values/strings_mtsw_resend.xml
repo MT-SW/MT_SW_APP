@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Send when active</string>
+    <string name="guard_retry_in_range">Resend when I'm in range</string>
+    <string name="guard_wait_info_full">“Send when heard”: the message waits on this phone and goes out when your radio hears this person again; if they share an activity status, it also waits until they are not marked as away. “Resend when I'm in range”: appears when a message failed while your radio heard nobody, and sends it once more (no copy) when you hear someone. The app must be running and connected to the radio. After 7 days it is dropped. Check the message status.</string>
+</resources>

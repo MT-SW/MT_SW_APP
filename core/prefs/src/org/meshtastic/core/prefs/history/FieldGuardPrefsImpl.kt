@@ -41,6 +41,9 @@ private const val ROW = '\u001E'
 private const val PLAN_FIELDS = 4
 private const val MESSAGE_FIELDS = 5
 
+/** With the message to send again, which rows saved before this did not have. */
+private const val MESSAGE_FIELDS_MAX = 6
+
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDispatchers) : FieldGuardPrefs {
@@ -88,7 +91,14 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
             dataStore.edit { prefs ->
                 prefs[WAITING] =
                     transform(decodeWaiting(prefs[WAITING])).joinToString("$ROW") {
-                        listOf(it.id, it.contactKey, it.nodeNum, it.queuedAt, it.text.filterNot(::isSeparator))
+                        listOf(
+                            it.id,
+                            it.contactKey,
+                            it.nodeNum,
+                            it.queuedAt,
+                            it.text.filterNot(::isSeparator),
+                            it.resendUuid,
+                        )
                             .joinToString("$FIELD")
                     }
             }
@@ -105,7 +115,7 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
     }
 
     private fun decodeWaiting(text: String?): List<WaitingMessage> = text.orEmpty().split(ROW).mapNotNull { row ->
-        val parts = row.split(FIELD, limit = MESSAGE_FIELDS)
+        val parts = row.split(FIELD, limit = MESSAGE_FIELDS_MAX)
         if (parts.size < MESSAGE_FIELDS) return@mapNotNull null
         WaitingMessage(
             id = parts[0].toLongOrNull() ?: return@mapNotNull null,
@@ -113,6 +123,7 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
             nodeNum = parts[2].toIntOrNull() ?: return@mapNotNull null,
             queuedAt = parts[3].toIntOrNull() ?: return@mapNotNull null,
             text = parts[4],
+            resendUuid = parts.getOrNull(MESSAGE_FIELDS)?.toLongOrNull() ?: 0,
         )
     }
 

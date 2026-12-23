@@ -129,14 +129,18 @@ import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.MENTION_TOKEN_REGEX
 import org.meshtastic.core.model.Message
+import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.model.NodePresence
+import org.meshtastic.core.model.NodePresenceState
 import org.meshtastic.core.model.QuickChatAction
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.util.MessageSplitter
 import org.meshtastic.core.model.util.getChannel
 import org.meshtastic.core.repository.WaitingMessage
+import org.meshtastic.core.repository.nodePresenceFlow
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.archived_channel_read_only
 import org.meshtastic.core.resources.assistant_dictate
@@ -208,6 +212,7 @@ import org.meshtastic.feature.messaging.component.ReplySnippet
 import org.meshtastic.feature.messaging.component.ScrollToBottomFab
 import org.meshtastic.feature.messaging.component.TranslationModelDownloadDialog
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
+import org.meshtastic.proto.Routing
 import org.meshtastic.sdk.ConnectionState
 import kotlin.math.roundToInt
 
@@ -392,6 +397,9 @@ fun MessageScreen(
     val fieldGuard = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().fieldGuardPrefs }
     val returnPlan by fieldGuard.plan.collectAsStateWithLifecycle()
     val allWaiting by fieldGuard.waiting.collectAsStateWithLifecycle()
+    val presenceLog = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().meshLogRepository }
+    val presence by
+        remember { presenceLog.nodePresenceFlow() }.collectAsStateWithLifecycle(emptyMap<Int, NodePresence>())
     // Only a direct chat has a node to wait for.
     val directNode = if (nodeId == NodeAddress.ID_BROADCAST) null else nodes.firstOrNull { it.user.id == nodeId }
 
@@ -775,25 +783,67 @@ fun MessageScreen(
                             onClearReply = { replyingToPacketId = null },
                             ourNode = ourNode,
                         )
-                        if (directNode != null) {
-                            WaitingMessages(
-                                waiting = allWaiting.filter { it.contactKey == contactKey },
-                                canQueue = messageInputState.text.isNotBlank(),
-                                onQueue = {
+                        val chatWaiting = allWaiting.filter { it.contactKey == contactKey }
+                        val status = directNode?.let { presence[it.num] }
+                        val expiry = NodePresence.EXPIRY_STEPS_MINUTES
+                        val expiryMillis =
+                            expiry[rememberUiOptions()[UiOptions.PRESENCE_EXPIRY].coerceIn(0, expiry.lastIndex)] *
+                                MILLIS_PER_MINUTE
+                        // Someone who is there now needs no "later": the message can simply be sent.
+                        val activeNow =
+                            status?.effective(nowMillis, directNode?.lastHeard ?: 0, expiryMillis) ==
+                                NodePresenceState.ONLINE
+                        // Our own latest message that did not get out, while nobody at all has been heard around it.
+                        val failed =
+                            pagedMessages.itemSnapshotList.items
+                                .firstOrNull { it.fromLocal }
+                                ?.takeIf { it.status == MessageStatus.ERROR && it.routingError in OUT_OF_RANGE_ERRORS }
+                        val cutOff =
+                            failed != null &&
+                                nodes.none {
+                                    it.num != ourNode?.num &&
+                                        it.lastHeard > failed.receivedTime / MILLIS_PER_SECOND - SILENCE_BEFORE_SECONDS
+                                }
+                        WaitingMessages(
+                            waiting = chatWaiting,
+                            offers =
+                            LaterOffers(
+                                queue = directNode != null && !activeNow && messageInputState.text.isNotBlank(),
+                                queueByActivity = status != null,
+                                resend = cutOff && chatWaiting.none { it.resendUuid == failed?.uuid },
+                            ),
+                            movementMillis =
+                            (COMPOSER_ROW_MILLIS * rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)).roundToInt(),
+                            onQueue = {
+                                directNode?.let { node ->
                                     fieldGuard.add(
                                         WaitingMessage(
                                             id = nowMillis,
                                             contactKey = contactKey,
-                                            nodeNum = directNode.num,
+                                            nodeNum = node.num,
                                             text = messageInputState.text.toString().trim(),
                                             queuedAt = nowSeconds.toInt(),
                                         ),
                                     )
                                     messageInputState.clearText()
-                                },
-                                onRemove = fieldGuard::remove,
-                            )
-                        }
+                                }
+                            },
+                            onResend = {
+                                failed?.let {
+                                    fieldGuard.add(
+                                        WaitingMessage(
+                                            id = nowMillis,
+                                            contactKey = contactKey,
+                                            nodeNum = 0,
+                                            text = it.text,
+                                            queuedAt = nowSeconds.toInt(),
+                                            resendUuid = it.uuid,
+                                        ),
+                                    )
+                                }
+                            },
+                            onRemove = fieldGuard::remove,
+                        )
                         MessageInput(
                             newestMessageId = if (pagedMessages.itemCount > 0) pagedMessages.peek(0)?.uuid else null,
                             isEnabled = connectionState is ConnectionState.Connected,
@@ -1772,6 +1822,15 @@ private const val LIST_SHOW_FALLBACK_MS = 1200L
 
 /** How long the row of tools above the field takes to open or close, at the normal message animation speed. */
 private const val COMPOSER_ROW_MILLIS = 220
+
+/** A failed message with one of these did not reach anyone, which a later try in range can change. */
+private val OUT_OF_RANGE_ERRORS =
+    setOf(Routing.Error.MAX_RETRANSMIT.value, Routing.Error.NO_ROUTE.value, Routing.Error.TIMEOUT.value)
+
+/** Nobody heard from this long before the message failed means our radio is out of range. */
+private const val SILENCE_BEFORE_SECONDS = 120
+private const val MILLIS_PER_SECOND = 1000L
+private const val MILLIS_PER_MINUTE = 60_000L
 
 /** The longest the room is held after sending, when the message does not show up in the list. */
 private const val SEND_HOLD_MS = 700L

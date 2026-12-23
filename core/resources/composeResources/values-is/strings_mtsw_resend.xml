@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Senda þegar virkur</string>
+    <string name="guard_retry_in_range">Senda aftur þegar ég næ sambandi</string>
+    <string name="guard_wait_info_full">Skilaboðin bíða í þessum síma og fara sjálf þegar útvarpið heyrir þessa manneskju aftur. Appið þarf að vera í gangi og tengt við útvarpið. Eftir 7 daga er þeim eytt. Að heyra í einhverjum tryggir ekki afhendingu: athugaðu stöðu skilaboðanna. Ef viðkomandi deilir virknistöðu bíður skilaboðið líka þar til hann er ekki merktur fjarverandi. „Senda aftur þegar ég næ sambandi”: Birtist þegar skilaboð fóru ekki og talstöðin heyrði í engum, og sendir þau aftur (án afrits) þegar hún heyrir í einhverjum.</string>
+</resources>

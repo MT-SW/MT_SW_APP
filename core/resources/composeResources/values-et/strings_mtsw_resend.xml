@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Saada, kui on aktiivne</string>
+    <string name="guard_retry_in_range">Proovi uuesti, kui olen levis</string>
+    <string name="guard_wait_info_full">Sõnum ootab selles telefonis ja saadetakse ise, kui raadio seda inimest uuesti kuuleb. Rakendus peab töötama ja olema raadioga ühendatud. Pärast 7 päeva kustutatakse see. Kellegi kuulmine ei taga kohaletoimetamist: kontrollige sõnumi olekut. Kui ta jagab aktiivsuse olekut, ootab sõnum ka seni, kuni ta pole märgitud eemalolevaks. „Proovi uuesti, kui olen levis”: Ilmub, kui sõnum ei läinud teele ja sinu raadio ei kuulnud kedagi, ning saadab selle uuesti (ilma koopiata), kui kedagi kuuleb.</string>
+</resources>

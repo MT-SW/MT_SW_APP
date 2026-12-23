@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Seol nuair atá sé gníomhach</string>
+    <string name="guard_retry_in_range">Seol arís nuair atá mé faoi raon</string>
+    <string name="guard_wait_info_full">Fanann an teachtaireacht ar an bhfón seo agus imíonn sí leis féin nuair a chloiseann an raidió an duine seo arís. Caithfidh an aip a bheith ag rith agus ceangailte leis an raidió. Tar éis 7 lá scriosfar í. Ní ráthaíonn duine a chloisteáil seachadadh: seiceáil stádas na teachtaireachta. Má roinneann sé a stádas gníomhaíochta, fanann an teachtaireacht freisin go dtí nach bhfuil sé marcáilte as láthair. „Seol arís nuair atá mé faoi raon”: Taispeántar é nuair nár imigh teachtaireacht agus nár chuala do raidió aon duine, agus seolann sé arís í (gan chóip) nuair a chloiseann sé duine éigin.</string>
+</resources>

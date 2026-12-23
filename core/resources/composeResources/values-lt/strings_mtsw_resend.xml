@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Siųsti, kai bus aktyvus</string>
+    <string name="guard_retry_in_range">Kartoti, kai būsiu ryšio zonoje</string>
+    <string name="guard_wait_info_full">Žinutė laukia šiame telefone ir išsiunčiama pati, kai radijas vėl išgirsta šį asmenį. Programa turi veikti ir būti prijungta prie radijo. Po 7 dienų ji ištrinama. Išgirdus asmenį pristatymas negarantuojamas: patikrinkite žinutės būseną. Jei jis dalijasi aktyvumo būsena, žinutė taip pat laukia, kol jis nebus pažymėtas kaip nesantis. „Kartoti, kai būsiu ryšio zonoje”: Atsiranda, kai žinutė neišėjo, o jūsų radijas nieko negirdėjo, ir išsiunčia ją dar kartą (be kopijos), kai ką nors išgirsta.</string>
+</resources>

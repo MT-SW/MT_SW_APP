@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_wait_active">Enviar quando estiver ativo</string>
+    <string name="guard_retry_in_range">Reenviar quando tiver alcance</string>
+    <string name="guard_wait_info_full">A mensagem fica à espera neste telemóvel e sai sozinha quando o rádio voltar a ouvir esta pessoa. A aplicação tem de estar em execução e ligada ao rádio. Após 7 dias é eliminada. Ouvir alguém não garante a entrega: verifique o estado da mensagem. Se a pessoa partilha o estado de atividade, a mensagem também espera até deixar de constar como ausente. „Reenviar quando tiver alcance”: Aparece quando uma mensagem não saiu e o seu rádio não ouvia ninguém, e envia-a de novo (sem cópia) quando ouvir alguém.</string>
+</resources>
