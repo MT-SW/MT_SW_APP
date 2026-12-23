@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">Léarscáil níos dorcha</string>
+    <string name="map_dark_default_info">Tarraingítear an léarscáil réamhshocraithe (OpenStreetMap) i ndathanna dorcha. Le triail a bhaint as; múchta de réir réamhshocraithe. Ní athraíonn léarscáileanna eile.</string>
+</resources>

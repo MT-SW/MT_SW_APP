@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">По-тъмна карта</string>
+    <string name="map_dark_default_info">Показва картата по подразбиране (OpenStreetMap) в тъмни цветове. За проба; по подразбиране е изключено. Другите карти не се променят.</string>
+</resources>

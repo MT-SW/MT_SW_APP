@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">Цямнейшая карта</string>
+    <string name="map_dark_default_info">Малюе стандартную карту (OpenStreetMap) у цёмных колерах. Для выпрабавання; па змаўчанні выключана. Іншыя карты не мяняюцца.</string>
+</resources>

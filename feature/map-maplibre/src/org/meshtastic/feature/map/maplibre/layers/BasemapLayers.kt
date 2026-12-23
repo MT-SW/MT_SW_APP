@@ -25,11 +25,14 @@ import org.maplibre.compose.sources.RasterDemEncoding
 import org.maplibre.compose.sources.TileSetOptions
 import org.maplibre.compose.sources.rememberRasterDemTileSource
 import org.maplibre.compose.sources.rememberRasterTileSource
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.LocalMonochrome
+import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.feature.map.layers.opacityOf
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.MapOverlay
 import org.meshtastic.feature.map.tiles.DemEncoding
+import org.meshtastic.feature.map.tiles.MapTileCatalogue
 import org.meshtastic.feature.map.tiles.RasterTileSpec
 
 internal fun RasterTileSpec.toTileSetOptions(): TileSetOptions {
@@ -58,13 +61,28 @@ internal fun RasterBasemapLayer(basemap: Basemap.Raster) {
             // and blurry without this.
             tileSize = basemap.spec.tileSize,
         )
+    val dimmed = isDimmedMap(basemap)
     // In the black-and-white themes the map tiles lose their colour too (-1 = fully desaturated).
     RasterLayer(
         id = "basemap-${basemap.id}",
         source = source,
         saturation = const(if (LocalMonochrome.current) -1f else 0f),
+        // The darker map: light and dark swap places and the colours are turned back to their own side.
+        brightnessMin = const(if (dimmed) DIM_DARKEST else 0f),
+        brightnessMax = const(if (dimmed) DIM_LIGHTEST else 1f),
+        hueRotate = const(if (dimmed) HALF_TURN else 0f),
     )
 }
+
+/** Our default map (OpenStreetMap) drawn dark, when the person turned that on; other maps keep their own look. */
+@Composable
+internal fun isDimmedMap(basemap: Basemap): Boolean =
+    basemap.id == MapTileCatalogue.OpenStreetMap.id && rememberUiOptions()[UiOptions.MAP_DARK] == 1
+
+// With these the lowest brightness is higher than the highest one, which turns the picture's brightness over.
+private const val DIM_DARKEST = 0.9f
+private const val DIM_LIGHTEST = 0.08f
+private const val HALF_TURN = 180f
 
 /**
  * Renders the toggled overlays, in registry order, above the basemap and below the mesh data.

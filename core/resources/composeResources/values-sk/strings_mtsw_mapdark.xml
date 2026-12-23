@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">Tmavšia mapa</string>
+    <string name="map_dark_default_info">Vykreslí predvolenú mapu (OpenStreetMap) v tmavých farbách. Na vyskúšanie; predvolene vypnuté. Ostatné mapy sa nemenia.</string>
+</resources>

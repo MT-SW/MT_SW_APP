@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">מפה כהה יותר</string>
+    <string name="map_dark_default_info">מציג את מפת ברירת המחדל (OpenStreetMap) בצבעים כהים. לניסיון; כבוי כברירת מחדל. מפות אחרות לא משתנות.</string>
+</resources>

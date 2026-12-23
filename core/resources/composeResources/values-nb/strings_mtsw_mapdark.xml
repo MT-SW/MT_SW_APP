@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">Mørkere kart</string>
+    <string name="map_dark_default_info">Tegner standardkartet (OpenStreetMap) i mørke farger. Til utprøving; av som standard. Andre kart endres ikke.</string>
+</resources>

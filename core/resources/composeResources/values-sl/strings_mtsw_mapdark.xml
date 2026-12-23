@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">Temnejši zemljevid</string>
+    <string name="map_dark_default_info">Privzeti zemljevid (OpenStreetMap) izriše v temnih barvah. Za preizkus; privzeto izklopljeno. Drugi zemljevidi se ne spremenijo.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">Hartë më e errët</string>
+    <string name="map_dark_default_info">E vizaton hartën e parazgjedhur (OpenStreetMap) me ngjyra të errëta. Për provë; e çaktivizuar si parazgjedhje. Hartat e tjera nuk ndryshojnë.</string>
+</resources>

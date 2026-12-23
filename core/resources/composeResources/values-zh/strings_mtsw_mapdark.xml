@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dark_default">较暗的地图</string>
+    <string name="map_dark_default_info">以深色显示默认地图（OpenStreetMap）。供试用，默认关闭。其他地图不受影响。</string>
+</resources>

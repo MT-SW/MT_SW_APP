@@ -329,6 +329,9 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val BUTTON_SIDE_RIGHT = 0
         const val BUTTON_SIDE_LEFT = 1
 
+        /** 1 = the default map is drawn dark (0 = off). */
+        const val MAP_DARK = "map.dark"
+
         /** How the radio chooser shows a dropped radio: [RADIO_ALERT_OFF], [RADIO_ALERT_DIGIT], [RADIO_ALERT_PULSE]. */
         const val RADIO_ALERT = "radios.alert"
         const val RADIO_ALERT_OFF = 0
@@ -546,6 +549,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(BUTTON_BRIGHTNESS, 0)
             put(BUTTON_OUTLINE, 1)
             put(BUTTON_SIDE, BUTTON_SIDE_RIGHT)
+            put(MAP_DARK, 0)
             put(RADIO_ALERT, RADIO_ALERT_PULSE)
             put(RADIO_ALERT_COLOR, 0)
             put(RADIO_ALERT_SPEED, 1)

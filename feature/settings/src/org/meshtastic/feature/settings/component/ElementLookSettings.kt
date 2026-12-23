@@ -137,6 +137,8 @@ import org.meshtastic.core.resources.look_preset_glass
 import org.meshtastic.core.resources.look_preset_iphone
 import org.meshtastic.core.resources.look_presets_summary
 import org.meshtastic.core.resources.look_presets_title
+import org.meshtastic.core.resources.map_dark_default
+import org.meshtastic.core.resources.map_dark_default_info
 import org.meshtastic.core.resources.message_motion_scale
 import org.meshtastic.core.resources.message_motion_style
 import org.meshtastic.core.resources.message_motion_style_fade
@@ -218,6 +220,7 @@ import org.meshtastic.core.ui.component.SliderPreference
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.icon.DisplaySettings
 import org.meshtastic.core.ui.icon.Download
+import org.meshtastic.core.ui.icon.Map
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.core.ui.icon.WavingHand
@@ -341,8 +344,32 @@ fun ElementBasicSettings(options: UiOptions, onChange: (String, Int) -> Unit) {
         summary = stringResource(Res.string.button_style_summary),
     )
     ButtonSideSetting(options, onChange)
+    DarkMapSetting(options, onChange)
     ChartStyleSettings(options, onChange)
     NodeChipStyleSettings(options, onChange)
+}
+
+/** The default map drawn dark, to try it out; off unless turned on. */
+@Composable
+private fun DarkMapSetting(options: UiOptions, onChange: (String, Int) -> Unit) {
+    val dark = options[UiOptions.MAP_DARK] == 1
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        SwitchListItem(
+            text = stringResource(Res.string.map_dark_default),
+            leadingIcon = MeshtasticIcons.Map,
+            checked = dark,
+            modifier = Modifier.weight(1f),
+            onClick = {
+                Logger.i { "Wygląd: ciemniejsza mapa ${if (dark) "wyłączona" else "włączona"}" }
+                onChange(UiOptions.MAP_DARK, if (dark) 0 else 1)
+            },
+        )
+        InfoButton(
+            Res.string.map_dark_default,
+            Res.string.map_dark_default_info,
+            tint = MaterialTheme.colorScheme.StatusYellow,
+        )
+    }
 }
 
 /** The buttons on the right (the default) or on the left, for the left-handed; it works on every screen. */
