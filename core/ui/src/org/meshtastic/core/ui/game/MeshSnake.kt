@@ -50,7 +50,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
@@ -61,9 +60,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import kotlin.math.abs
-import kotlin.math.sin
-import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
@@ -74,6 +70,10 @@ import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.resources.tv_game_hint
 import org.meshtastic.core.ui.util.LocalTvMode
+import kotlin.math.abs
+import kotlin.math.sin
+import kotlin.random.Random
+import androidx.compose.ui.graphics.lerp as lerpColor
 
 private const val COLUMNS = 13
 private const val ROWS = 17

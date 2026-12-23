@@ -60,8 +60,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.sin
-import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
@@ -78,6 +76,8 @@ import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.util.LocalTvMode
+import kotlin.math.sin
+import kotlin.random.Random
 
 /** Place relays so that the message gets from A to B past the mountains. [solved] levels open the next ones. */
 @Composable

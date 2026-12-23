@@ -67,9 +67,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.abs
-import kotlin.math.sin
-import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.game_best
@@ -79,6 +76,9 @@ import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
 import org.meshtastic.core.resources.tv_game_hint
 import org.meshtastic.core.ui.util.LocalTvMode
+import kotlin.math.abs
+import kotlin.math.sin
+import kotlin.random.Random
 
 internal enum class Falling {
     MESSAGE,
