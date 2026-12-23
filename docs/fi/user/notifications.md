@@ -13,66 +13,73 @@ aliases:
 
 # Ilmoitukset
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW lähettää ilmoituksen, kun meshissä jokin tarvitsee sinua sovelluksen ollessa piilossa: viesti, uusi solmu, matala akku tai ilmoitus solmultasi. Jokainen tyyppi on oma Android-ilmoitusluokkansa, joten voit vaientaa yhden ja pitää muut.
 
-## Notification categories
+## Ilmoitusluokat
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Nähdäksesi luokat napauta **Sovelluksen ilmoitukset** kohdasta **Tiedot** **Asetuksissa**. Se avaa MT_SW:n Android-ilmoitusasetukset, joissa luokat ovat kolmessa ryhmässä.
 
-| Group   | Category                                                                  | Posted for                                                                      | Tapping it opens                                          |
-| ------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Viestit | Suorien viestien ilmoitukset                                              | A message sent directly to you                                                  | The conversation                                          |
-| Viestit | Yleislähetysviestien ilmoitukset                                          | A message on one of your channels                                               | The channel                                               |
-| Viestit | Reaction notifications                                                    | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Viestit | Reittipisteilmoitukset                                                    | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Viestit | Hälytysilmoitukset                                                        | A critical alert from a node                                                    | The conversation                                          |
-| Verkko  | Uuden laitteen ilmoitukset                                                | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Verkko  | Mesh-verkon ilmoitukset                                                   | An invitation to join a nearby mesh                                             | Paikallisen mesh-verkon skannaus                          |
-| Verkko  | Akun vähäisen varauksen ilmoitukset (suosikkilaitteet) | A favorite node's battery running low                                           | The node's details                                        |
-| Laite   | Palveluilmoitukset                                                        | The connection to your node while the app runs in the background                | The app                                                   |
-| Laite   | Akun vähäisen varauksen ilmoitukset                                       | Your node's battery running low                                                 | The node's details                                        |
-| Laite   | Radio notifications                                                       | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Laite   | Update and connection notifications                                       | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+iPhonessa ja iPadissa tämä rivi on nimeltään **Ilmoitukset (iPhonen asetuksissa)** ja avaa sovelluksen sivun iPhonen Asetuksissa. Siellä ovat järjestelmän ilmoitusasetukset (ääni, bannerit, merkki, lukitusnäyttö) sekä kytkimet siitä, mitkä tapahtumat näyttävät ilmoituksen: suora viesti, uudet solmut, matala akku, reaktiot, reittipisteet ja ääni sovelluksen ollessa auki. Muutos iPhonen asetuksissa toimii heti, ja sovelluksen itsensä tekemät muutokset (esimerkiksi uusien solmujen ilmoitusten automaattinen sammutus tapahtumassa) näkyvät siellä.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Ryhmä | Luokka | Lähetetään kun | Napauttaminen avaa |
+|---|---|---|---|
+| Viestit | Suoraviestien ilmoitukset | Sinulle suoraan lähetetty viesti | Keskustelun |
+| Viestit | Yleislähetysviestien ilmoitukset | Viesti jollakin kanavistasi | Kanavan |
+| Viestit | Reaktioilmoitukset | Emoji-reaktio viestiin yhdessä keskusteluistasi | Keskustelun |
+| Viestit | Reittipisteilmoitukset | Meshissä jaettu reittipiste tai geoaidan ylitys | Reittipisteen kartalla |
+| Viestit | Hälytysilmoitukset | Solmun kriittinen hälytys | Keskustelun |
+| Mesh | Uuden solmun ilmoitukset | Ensimmäisen kerran kuultu solmu | Solmun tiedot, tai solmuluettelo, kun useita on uusia |
+| Mesh | Solmuvahti | Solmu on hiljaa pidempään kuin vahdissa sille asetettiin | Solmun tiedot |
+| Mesh | Mesh-kutsun ilmoitukset | Kutsu liittyä lähellä olevaan meshiin | Paikallinen mesh-löytäminen |
+| Mesh | Matalan akun ilmoitukset (suosikkisolmut) | Suosikkisolmun akku on vähissä | Solmun tiedot |
+| Laite | Palveluilmoitukset | Yhteys solmuusi, kun sovellus toimii taustalla | Sovellus |
+| Laite | Matalan akun ilmoitukset | Solmusi akku on vähissä | Solmun tiedot |
+| Laite | Radioilmoitukset | Ilmoitukset solmultasi, kuten avaintarkistuspyynnöt ja turvavaroitukset | Sovellus |
+| Laite | Päivitys- ja yhteysilmoitukset | Solmun laiteohjelmistopäivitys tai ongelma yhdistämisessä uudelleen | Laiteohjelmiston päivitys tai Yhteydet |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Oletuksena suorat viestit, hälytykset ja solmusi ilmoitukset ponnahtavat ruudulle, mesh-kutsut ja palveluilmoitus tulevat ilman ääntä, ja muut antavat äänen. Android säilyttää jokaisen luokan muutoksen, eikä sovellus voi palauttaa sitä takaisin.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Hälytysilmoitukset soittavat hälytysäänen. Jos haluat, että ne läpäisevät myös Älä häiritse -tilan, avaa luokka ja salli sen ohittaa Älä häiritse -tila. Sen askeleen tarjoaa [Aloitus](onboarding#critical-alerts-permission) asennuksen aikana.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Uudet solmut jakavat yhden ilmoituksen, joka laskee ne ja listaa uusimmat viisi. Se hälyttää enintään kerran 15 minuutissa ja päivittyy väliaikoina ilman ääntä.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Palveluilmoitus pysyy ilmoitusvarjossa, kun MT_SW on yhdistettynä taustalla. Se näyttää yhteyden tilan, ja se näyttää myös edistymisen laiteohjelmistopäivityksen tai esiasetushaun aikana. Androidilla 16 ja uudemmilla voit muuttaa sen [mukautuvaksi ilmoitukseksi](connections#adaptive-notifications), joka näyttää meshisi tai yhden solmun tilapalkissa.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+TV:llä sovellus katkaisee yhteyden solmuun, kun poistut siitä, kun mahdollinen laiteohjelmistopäivitys tai esiasetushaku on valmis, ja yhdistää uudelleen, kun avaat sen.
 
-## When a message notifies you
+> ℹ️ **Huomio:** Työpöytäsovelluksessa ei ole ilmoitusluokkia. Se kytkee ilmoitukset omista asetuksistaan, kuten kohdassa [Ilmoitusasetukset](desktop#notification-preferences) kuvataan.
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Milloin viesti ilmoittaa sinulle
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Yksi ilmoitus kerää kunkin keskustelun viimeisimmät viestit. Se, lisääkö uusi viesti siihen, riippuu siitä, missä olet:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Luet kyseistä keskustelua:** mitään ei lähetetä, koska viesti on jo ruudulla.
+- **Sovelluksessa muulla näytöllä:** ilmoitus päivittyy ilman ääntä.
+- **Muualla:** ilmoitus päivittyy ja hälyttää sinua luokkansa asetuksen mukaan.
 
-## Acting from a notification
+Keskustelun tai kanavan mykistäminen lopettaa sen ilmoitukset, paitsi viestin, joka mainitsee sinut. Solmun mykistäminen lopettaa sen ilmoitukset, vaikka se mainitsisi sinut. Mykistämisen ohjeet ovat kohdassa [Viestit ja kanavat](messages-and-channels). Kriittinen hälytys hälyttää sinua silti, kun luet sen keskustelua, ja vain mykistäminen hiljentää sen. Kanava, joka on mykistetty radiolla, on hiljaa myös puhelimessa, paitsi kriittinen hälytys tai viesti, joka mainitsee sinut.
 
-A message notification has three actions:
+## Toiminta ilmoituksesta
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Viesti-ilmoituksessa on kolme toimintoa:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Vastaa** lähettää viestin kyseiseen keskusteluun avaamatta sovellusta. Ilmoitus päivittyy näyttämään vastauksesi.
+- **Merkitse luetuksi** tyhjentää keskustelun lukemattomien määrän ja sulkee ilmoituksen.
+- **👍** reagoi uusimpaan viestiin peukalolla.
 
-## On a watch
+Androidilla 11 ja uudemmilla viesti-ilmoitus voi avautua myös kelluvana kuplana, josta kerrotaan kohdassa [Keskustelukuplat](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Kellossa
 
-## Aiheeseen liittyvät aiheet
+Puhelimeen yhdistetty Wear OS -kello näyttää kaikki MT_SW:n ilmoitukset paitsi palveluilmoituksen, jonka Android pitää puhelimella, koska se ei koskaan katoa. Viesti-ilmoitus säilyttää toimintonsa kellossa, ja **Vastaa** siellä voi tarjota ehdotettuja vastauksia. Kellon omat ilmoitusasetukset päättävät, näkyykö MT_SW kellossa lainkaan.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Testi-ilmoitukset
+
+Asetuksissa (työpöytä ja puhelin) on kolme testipainiketta: „Testi-hälytys (SOS)”, „Testi-ilmoitus radiosta” ja „Testi uuden solmun ilmoitus”. Ne näyttävät heti, miltä nämä ilmoitukset näyttävät ja saavatko ne perille, odottamatta oikeaa tapahtumaa. Tyyppi, joka on pois päältä asetuksissa, ei tule perille testinäkään. Solmuvahdin testi on solmun tiedoissa.
+
+## Aiheeseen liittyvää
+
+- [Viestit ja kanavat](messages-and-channels) — keskustelujen ja solmujen mykistäminen, kuplat ja viestien tilat
+- [Aloitus](onboarding) — asennuksen ilmoitus- ja kriittisten hälytysten vaiheet
+- [Laiteohjelmiston päivitykset](firmware) — näyttö, jonka päivitysilmoitus avaa
+- [Paikallinen mesh-löytäminen](discovery) — mitä mesh-kutsu tarjoaa

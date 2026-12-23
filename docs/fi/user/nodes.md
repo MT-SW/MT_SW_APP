@@ -1,293 +1,326 @@
 ---
-title: Laitteet
+title: Solmut
 parent: Käyttöopas
 nav_order: 4
 last_updated: 2026-12-22
-description: Selaa, suodata ja lajittele verkon radioita — tarkastele tietoja, signaalin laatua, rooleja ja pikatoimintoja.
+description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
-  - radiolista
-  - mesh-radiot
-  - vertaisradiot
-  - Hyppymääräjakauma
+  - node-list
+  - mesh-nodes
+  - peers
+  - hop-histogram
   - remote-shell
   - terminal
 ---
 
-# Laitteet
+# Solmut
 
-Radionäkymässä luetellaan kaikki mesh-verkossasi näkyvät radiot.
+Solmut-näkymä listaa kaikki verkossasi näkyvät solmut.
 
-## Node list
+## Solmuluettelo
 
-The node list shows every node your node has heard, including:
-
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
+Solmuluettelo näyttää kaikki solmut, jotka solmusi on kuullut, mukaan lukien:
+- **Solmun nimi** — solmun pitkä nimi tai antamasi näyttönimi (katso [Näyttönimet](#display-names))
 - **Lyhyt nimi** — 4-merkkinen tunniste
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Viimeksi kuultu** — aika viimeisimmästä yhteydestä
-- **Etäisyys** — arvioitu etäisyys (jos sijaintitiedot jaetaan)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Akku** — etäradion akun varaustaso (jos telemetria on käytössä)
+- **Signaalin laatu** — SNR, RSSI ja laatusana, näytetään vain solmuille, jotka solmusi kuuli suoraan. Koko-ulkoasussa releen kautta tavoitettu solmu näyttää tässä hyppyjensä määrän; solmu, joka kuultiin vain MQTT:n kautta, ei näytä kumpaakaan
+- **Viimeksi kuultu** — aika viimeisestä viestinnästä
+- **Etäisyys** — arvioitu etäisyys (jos sijainteja jaetaan)
+- **Korkeus** — korkeus solmun viimeisestä sijainnista, näytetään vain, kun sijainnissa on korkeustieto
+- **Akku** — etäsolmun akun varaustaso (jos telemetria on käytössä)
 
-### Choosing what the list shows
+### Mitä luettelo näyttää
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+Luettelossa on kaksi tiheyttä, jotka asetetaan kohdassa **Asetukset → Solmun ulkoasu**. **Koko** näyttää kaikki kentät, jotka solmu on ilmoittanut, ja piilottaa ne, joita se ei ole ilmoittanut. **Tiivis** mahtuu ruudulle useampia solmuja ja antaa valita kentät itse: **Virta**, **Viimeksi kuultu aika**, **Suhteellinen viimeksi kuultu aika**, **Etäisyys ja suunta**, **Hyppyjä**, **Signaali (vain suora)**, **Kanava** sekä **Laite ja rooli**. **Ympäristömittaukset** -kytkin koskee molempia tiheyksiä. Kytkimien yläpuolella oleva esikatselu näyttää vaikutuksen ennen kuin poistut näytöltä.
 
-### Node Status indicators
+### Solmun alla oleva lisätieto
 
-| Ilmaisin                                              | Tarkoitus                                                                           |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Radio kuultu viimeisen 2 tunnin aikana                                              |
-| Plain last-heard time                                 | Radiosta ei ole kuultu yli 2 tuntiin                                                |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Suosikki                                            | Radio, jonka olet merkinnyt suosikiksi.                             |
+Jokaisen solmun alla oleva lisärivi koostuu kolmesta osasta, jotka kytketään päälle kohdassa **Asetukset → Solmun ulkoasu**:
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+- **Ympäristömittaukset** — jännite ja virta anturista (ympäristö- tai virtatelemetriapaketista; akkuprosentin vieressä oleva jännite ei toistu) ylimpänä, ja kaikki sääanturit niiden alla (lämpötila, kosteus, paine, tuuli, sade, valo, UV ja muut). Riviä tulee niin monta kuin tarvitaan.
+- **Lisätilastot → Eetteri** — lyhyillä nimillä (ilman niitä, kun **Vain kuvakkeet (ei nimiä)** on päällä). Solmu, jolla on hyppyjen määrä, näyttää ne vain kuvakkeina "Hyppyjä"-rivin oikeasta reunasta, ilman omaa riviä: kanavan käyttöaste ja lähetysaika (muille kuin omalle solmulle, koska oma näkyy jo ylempänä) sekä kohinataso (LNA-korjauksen kanssa, jos se on asetettu).
+- **Lisätilastot → Paketit** — erillinen rivi oikeassa reunassa: TX, RX, B (huono), D (kaksoiskappaleet) ja Välit. (välitetyt).
+- **Lisätilastot → Laitteisto** — erillinen rivi oikeassa reunassa: suoritin, käytetty muisti (RAM), flash ja PSRAM sekä solmun Wi-Fi-signaalin voimakkuus.
 
-### Radioiden roolit
+Kaikki kolme tilastovaihtoehtoa ovat oletuksena päällä. Näytetään vain solmun paketeista saatu uusin tieto, ilman historiaa ja ilman reaaliaikaisia mittauksia; jos viimeisessä paketissa ei ollut arvoa, se otetaan aiemmasta paketista. Kentät, joita solmu ei lähetä, piilotetaan.
 
-Radioille voidaan määrittää erilaisia rooleja, jotka vaikuttavat niiden toimintaan verkossa:
+Näyttö: **Sivut** (yksi sivu kerrallaan; sivut vaihtuvat itsestään, ja pyyhkäisy vasemmalle tai oikealle vaihtaa ne käsin ja pysäyttää automaattisen vaihdon hetkeksi) tai **Kaikki kerralla**. Kytkin **Vain kuvakkeet (ei nimiä)** toimii ulkoasusta riippumatta; sen vieressä oleva (i)-painike selittää kuvakkeet. Asetusten esikatselu näyttää kaikki kytkimet samanaikaisesti.
 
-| Rooli             | Kuvaus                                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Tavallinen käyttäjäradio                                                                                                                                                       |
-| Client Base       | Käsittelee suosikkiradioiden liikenteen Router Late -prioriteetilla, kaiken muun liikenteen Client -prioriteetilla                                                             |
-| Client Mute       | Vastaanottaa viestejä, mutta ei lähetä niitä edelleen                                                                                                                          |
-| Client Hidden     | Kuten Client Mute, mutta piilotetaan myös radioluettelosta                                                                                                                     |
-| Router            | Priorisoi viestien välittämistä; pysyy hereillä välittääkseen viestejä                                                                                                         |
-| Router Late       | Infrastruktuuriradio, joka lähettää viestin uudelleen kerran, mutta vasta kaikkien muiden tilojen jälkeen (tarjoaa lisäpeittoa)                             |
-| ~~Router Client~~ | ⚠️ **Vanhentunut** (poistettu laiteohjelmistossa 2.3.15) — ei enää valittavissa; käytä sen sijaan Router- tai Client-roolia |
-| ~~Repeater~~      | ⚠️ **Vanhentunut** (poistettu laiteohjelmistossa 2.7.11) — ei enää valittavissa; käytä sen sijaan Router-roolia             |
-| Tracker           | Optimoitu sijainnin raportointiin säännöllisin väliajoin                                                                                                                       |
-| Sensor            | Optimoitu telemetrian raportointiin                                                                                                                                            |
-| TAK               | Yhteensopiva TAK-järjestelmien kanssa (lähettää ja vastaanottaa CoT-viestejä)                                                                               |
-| TAK Tracker       | Vain TAK-sijainnin raportointi                                                                                                                                                 |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                                                  |
+### Solmun tilailmaisimet
 
-### Choosing a role
+| Ilmaisin | Merkitys |
+|-------|---------|
+| Vihreä viimeksi kuultu aika | Solmu kuultiin viimeisen 2 tunnin aikana |
+| Tavallinen viimeksi kuultu aika | Solmua ei ole kuultu yli 2 tuntiin |
+| Oranssi viimeksi kuultu aika ja yliviivattu signaalikuvake | Solmua ei ole kuultu sen jälkeen, kun solmusi LoRa-asetukset muuttuivat, joten siihen ei voi ottaa yhteyttä täältä |
+| Yliviivattu nimi | Solmu, jonka olet jättänyt huomiotta |
+| ⭐ Suosikki | Solmu, jonka olet merkinnyt suosikiksi. |
 
-Useimpien käyttäjien kannattaa käyttää oletusarvoista **Client**-roolia. Harkitse muuta roolia seuraavissa tilanteissa:
+Erillistä "poissa"-tasoa ei ole, mutta oranssi tavoittamaton tila menee vihreän edelle: solmu voi olla linjassa ja silti olla tavoittamaton nykyisillä asetuksillasi. Solmuja, jotka tunnetaan vain MQTT:n kautta, ei merkitä koskaan tavoittamattomiksi. Oranssi tila vaatii, että solmusi on laiteohjelmassa 2.8.1 tai uudempi, koska se on ensimmäinen versio, joka ilmoittaa, mitkä solmut se on kuullut nykyisillä LoRa-asetuksillaan.
 
-- **Router** — Sinulla on radio kiinteässä, korkealla sijaitsevassa paikassa, jossa on luotettava virransyöttö (katto, mäki). Routerit pysyvät jatkuvasti hereillä välittääkseen muiden viestejä ja ovat tärkeitä verkon peittoalueen laajentamisessa. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — Infrastruktuuriradio, joka lähettää paketit uudelleen kerran, mutta vasta kaikkien muiden reititystilojen jälkeen. Tarjoaa lisäpeittoa paikallisille ryhmille kilpailematta ensisijaisten Routerien kanssa.
-- **Client Base** — Käsittelee suosikkiradioihisi menevän tai niistä tulevan liikenteen Router Late -prioriteetilla (varmistaen näille viesteille ylimääräisen välityspeiton), samalla kun kaikki muu käsitellään tavallisen Client-roolin tavoin.
-- **Client Mute** — Voit vastaanottaa verkkoliikennettä, mutta et osallistu viestien välittämiseen. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Nukkuu lähetysten välillä akun säästämiseksi.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Samanlainen virrankulutusprofiili kuin Tracker-roolissa.
-- **TAK / TAK Tracker** — Tarvitaan vain yhteensopivuuteen ATAK-/WinTAK-järjestelmien kanssa. Katso [TAK-integraatio](tak) lisätietoja varten.
+### Akun värit luettelossa
 
-> 💡 **Vinkki:** Verkko toimii parhaiten, kun suurin osa radioista käyttää **Client**- tai **Router**-roolia. Liian suuri määrä Client Mute (mykistetty) -radioita heikentää mesh-verkon vikasietoisuutta. Liian useat Router -roolin radiot tiheällä alueella voivat aiheuttaa ruuhkaa. Hyvä nyrkkisääntö on yksi Router jokaista 5–10 Client-roolia kohden alueellasi.
+Akun varaustaso solmuluettelossa on väritetty, jotta virtatilanteen näkee yhdellä silmäyksellä. Värit ovat samat kuin muualla sovelluksessa:
 
-### Security indicators
+| Väri | Akun varaustaso | Merkitys |
+|-------|---------------|---------|
+| Kulta | 50 % ja enemmän (ja ulkoinen virta) | Hyvä |
+| Punainen | 20–49 % | Tyydyttävä: on aika miettiä latausta |
+| Violetti | alle 20 % | Matala: solmu voi pian pudota verkosta |
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+Solmu, joka on ulkoisessa virrassa (sovitin, aurinkopaneeli), näkyy täyteen ladattuna.
 
-| Kuvake                                                    | Merkitys                                                                                                                                                                                                                                                                                    | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+### Verkon terveys ja värit
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+Näyttö **Verkon terveys** kertoo, miten kaikki solmut voivat yhtä aikaa. Ylhäällä on rengas, jossa on hyvässä kunnossa olevien solmujen osuus, kunkin tilan solmujen määrä ja se, kuinka monta on verkossa. Jokaisella välilehdellä (Virta, Signaali, Eetteri, Ympäristö, Resurssit, Liikenne, Naapurit) on kuvake sen välilehden huonoimman solmun värissä.
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+| Väri | Merkitys |
+|-------|---------|
+| Kulta | Hyvä |
+| Punainen | Tyydyttävä |
+| Violetti | Huono |
+| Valkoinen (vaalealla teemalla musta) | Erittäin huono |
+| Harmaa | Ei tietoja arvioon |
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+Rajat kullakin välilehdellä:
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+- **Virta**: hyvä: 50 % tai enemmän tai ulkoinen virta; tyydyttävä: 20–49 %; huono: 5–19 %; erittäin huono: alle 5 %.
+- **Signaali**: väri tulee viimeisen suoran vastaanoton SNR-arvosta: hyvä 0 dB:stä ylöspäin; tyydyttävä −7,5…0 dB; huono −15…−7,5 dB; erittäin huono alle −15 dB. Solmu, jolla ei ole lainkaan SNR-arvoa (esimerkiksi oma solmu), arvioidaan kohinatason mukaan: hyvä jos enintään −110 dBm, tyydyttävä jos enintään −100, huono jos enintään −90, sen yli erittäin huono. Luettelon suuri luku on kohinataso LNA-korjauksen jälkeen, jos sellainen on asetettu.
+- **Eetteri** (kanavan käyttöaste): hyvä: alle 15 %; tyydyttävä: 15–25 %; huono: 25–40 %; erittäin huono: 40 % ja enemmän.
+- **Naapurit**: hyvä: 3 tai enemmän; tyydyttävä: 2; huono: 1; erittäin huono: 0.
+- **Ympäristö, Resurssit, Liikenne**: ei väriarviota; kortti näyttää, kuinka moni solmu ilmoittaa tietoja.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Painike **Vain ongelmat** pitää näkyvissä vain huonoiksi tai erittäin huonoiksi arvioidut solmut. Ylärivin (i)-painike muistuttaa näistä väreistä ja rajoista valitun välilehden osalta.
+
+Kun napautat solmua, avautuu sen tiedot. Siellä samat tiedot näkyvät neljällä tavalla: **Viiva** (väritetyin vyöhykkein), **Mittari**, **Palkit** ja **Lämpökartta**. Akulle, SNR:lle ja kanavan käyttöasteelle on lisäksi **Aika kussakin tilassa** -palkki. Ylärivin **Yhteenveto**-kuvake avaa koko verkon yhteenvedon kaavioineen; sen voi jakaa tai tallentaa PDF-, HTML-, Markdown-, teksti- tai CSV-muodossa.
+
+### Solmun roolit
+
+Solmuille voi asettaa eri roolit, jotka vaikuttavat niiden käyttäytymiseen verkossa:
+
+| Rooli | Kuvaus |
+|------|-------------|
+| Client | Tavallinen loppukäyttäjän solmu |
+| Client Base | Käsittelee suosikkisolmujen liikenteen Router Late -prioriteetilla; kaikki muu liikenne kuten Client |
+| Client Mute | Vastaanottaa, mutta ei välitä eteenpäin |
+| Client Hidden | Kuten Client Mute, lisäksi piiloutuu solmuluettelosta |
+| Router | Priorisoi viestien välityksen; pysyy hereillä välittääkseen |
+| Router Late | Infrastruktuurisolmu, joka lähettää uudelleen kerran, mutta vasta kaikkien muiden tilojen jälkeen (tarjoaa lisäkattavuutta) |
+| ~~Router Client~~ | ⚠️ **Vanhentunut** (poistettu laiteohjelmassa 2.3.15) — ei enää valittavissa; käytä Routeria tai Clientiä |
+| ~~Repeater~~ | ⚠️ **Vanhentunut** (poistettu laiteohjelmassa 2.7.11) — ei enää valittavissa; käytä Routeria |
+| Tracker | Optimoitu sijainnin lähettämiseen säännöllisin väliajoin |
+| Sensor | Optimoitu telemetrian lähettämiseen |
+| TAK | Toimii yhteen TAK-järjestelmien kanssa (lähettää ja vastaanottaa CoT-viestejä) |
+| TAK Tracker | Vain TAK-sijainnin lähettäminen |
+| Lost and Found | Lähettää sijaintinsa oletuskanavalle tekstiviestinä säännöllisin väliajoin, jotta kadonnut solmu voidaan löytää |
+
+### Roolin valinta
+
+Useimpien käyttäjien kannattaa pitää oletusrooli **Client**. Harkitse muuta roolia, kun:
+
+- **Router** — sinulla on solmu kiinteässä, korkeassa paikassa vakaalla virralla (katto, mäen laki). Routerit pysyvät jatkuvasti hereillä välittääkseen viestejä muille ja ovat välttämättömiä verkon kattavuuden laajentamisessa. Älä käytä Routeria akkukäyttöisissä kädessä pidettävissä solmuissa.
+- **Router Late** — infrastruktuurisolmu, joka lähettää paketit aina kerran uudelleen, mutta vasta kun kaikki muut reititystilat ovat saaneet vuoronsa. Antaa lisäkattavuutta paikallisille klustereille kilpailematta pääreitittimien kanssa.
+- **Client Base** — käsittelee suosikkisolmujesi kanssa liikennöinnin Router Late -prioriteetilla (jolloin nämä viestit saavat lisää välityskattavuutta) ja kaiken muun tavallisena Clientinä.
+- **Client Mute** — haluat vastaanottaa verkon liikennettä, mutta et osallistua välitykseen. Hyödyllinen pelkkään seurantaan tarkoitetuille solmuille tai tiheän alueen ruuhkan vähentämiseen.
+- **Tracker** — valvomaton solmu, jonka ainoa tehtävä on lähettää GPS-sijaintinsa (esimerkiksi ajoneuvo, lemmikki tai omaisuus). Nukkuu lähetysten välillä säästääkseen akkua.
+- **Sensor** — valvomaton solmu, joka raportoi ympäristötelemetriaa (lämpötila, kosteus, ilmanlaatu). Virrankulutus on samankaltainen kuin Trackerilla.
+- **TAK / TAK Tracker** — tarvitaan vain, jos yhteistoimitaan ATAK/WinTAK-järjestelmien kanssa. Katso lisätiedot kohdasta [TAK-integraatio](tak).
+
+> 💡 **Vinkki:** Verkko toimii parhaiten, kun useimmat solmut ovat **Client**- tai **Router**-solmuja. Liian monet Client Mute -solmut heikentävät verkon kestävyyttä; liian monta Routeria tiheällä alueella voi aiheuttaa ruuhkaa. Hyvä nyrkkisääntö: yksi Router jokaista 5–10 Clientiä kohden alueellasi.
+
+### Turvallisuusilmaisimet
+
+Jokaisella solmulla on yksi turvallisuuskuvake nimensä vieressä solmuluettelossa. Napauta sitä lukeaksesi sen merkityksen ja valitse siinä ikkunassa **Näytä kaikki merkitykset** koko selitys. Solmun tietonäkymässä sama tila näkyy sanallisesti rivinä **Turvallisuus**, joka avaa saman ikkunan.
+
+| Kuvake | Merkitys | Näytetään |
+|------|-----------|-----------|
+| Henkilö ja tarkistusmerkki (vihreä) | **Vahvistettu yhteystieto** — olet vahvistanut tämän solmun avaimen henkilökohtaisesti vaihtamalla yhteystietojen QR-koodit, joten sen identiteetti on varmennettu. Vahvin luottamus, jonka luettelo näyttää. Myös oma yhdistetty solmusi saa tämän | Mikä tahansa laiteohjelmaversio |
+| Solmut-kuvake ja tarkistusmerkki (vihreä) | **Allekirjoitettu solmu** — tämä solmu allekirjoittaa lähetyksensä identiteettiavaimellaan, joten sen identiteetti pysyy yhtenäisenä ajan mittaan, mutta et ole vahvistanut sitä henkilökohtaisesti. Laiteohjelmassa 2.8 kuvake näkyy pelkän version perusteella, ennen kuin allekirjoitettua lähetystä on kuultu | Laiteohjelma 2.8 tai uudempi, ja mikä tahansa solmu, jonka allekirjoitettu lähetys solmusi on vahvistanut |
+| 🔒 Suljettu lukko (vihreä) | **Julkisen avaimen salaus**: julkinen avain on tallessa ja täsmää, joten suorat viestit tähän solmuun salataan, ellei oma solmusi ole lisensoitu | Laiteohjelma ennen 2.8, tai ei ilmoitettua versiota |
+| 🔓 Avoin lukko (keltainen) | **Ei julkista avainta**: solmulle ei ole saatu julkista avainta, joten sille ei voi lähettää suoraa viestiä, ellei oma solmusi ole lisensoitu. Pyydä sellainen solmun tietosivun kohdasta **Pyydä käyttäjätiedot** | Laiteohjelma ennen 2.8, tai ei ilmoitettua versiota |
+| Yliviivattu avain (punainen) | **Julkisen avaimen ristiriita** — tallennetun avaimen jälkeen solmulle on saapunut eri avain. Selvitä asia ennen kuin luotat siihen | Mikä tahansa laiteohjelmaversio |
+
+Jokainen laiteohjelmassa 2.8 tai uudempi solmu allekirjoittaa lähetyksensä, joten sillä laiteohjelmalla allekirjoitettu tila on perustaso eikä lukkoja näytetä.
+
+Suorat viestit käyttävät julkisen avaimen salausta, joten solmusi tarvitsee toisen solmun julkisen avaimen ennen kuin voi lähettää sen. Se kieltäytyy lähetyksestä sen sijaan, että palaisi kanavan salaukseen. Lisensoitu (Ham) solmu ei tarvitse avainta: se ei koskaan salaa, joten sen suorat viestit lähtevät salaamattomina, ja vain lisensoitu solmu hyväksyy ne. Avaimet saapuvat solmun tietojen mukana, minkä vuoksi avoin lukko yleensä poistuu itsestään, kun solmusta kuullaan kunnolla.
+
+Ristiriita ei koskaan korvaa avainta, jonka jo omistat. Sovellus säilyttää ensimmäisen tallennetun avaimen ja hylkää uuden, kuten laiteohjelmakin tekee, joten satunnainen tai vihamielinen solmun tieto ei voi hiljaa rikkoa salattua viestintää yhteystiedon kanssa. Solmun tietosivu näyttää molemmat avaimet, **Tallennettu julkinen avain** ja **Uusi julkinen avain**; kummankin voi kopioida painamalla pitkään.
+
+Laiteohjelmassa 2.8 solmun numero johdetaan julkisesta avaimesta, mutta avaimen, joka tuottaa valitun numeron, on helppo luoda, joten täsmäävä numero ei todista mitään. Kun molemmat avaimet tuottavat saman solmunumeron, varoitus kertoo tämän.
+
+Vertaa molempia avaimia omistajan kanssa ennen kuin luotat kumpaankaan. Vasta kun omistaja vahvistaa uuden avaimen, esimerkiksi solmun nollauksen jälkeen laiteohjelmalla vanhempi kuin 2.8, paina solmua pitkään kun olet yhteydessä radioosi, valitse **Poista** ja anna kahden solmun vaihtaa avaimet uudelleen. Jos poistat sen aiemmin, solmusi luottaa siihen avaimeen, jonka se kuulee ensin, eikä se välttämättä ole omistajan avain.
 
 ## Pikatoiminnot
 
-Radioluettelosta voit:
+Solmuluettelosta voit:
+- **Napauttaa** solmua nähdäksesi sen tietosivun
+- **Painaa pitkään** pikatoimintoja varten:
+  - **Viesti**, avataksesi suoran viestin
+  - **Aseta näyttönimi**, antaaksesi solmulle [paikallisen nimen](#display-names)
+  - **Lisää suosikkeihin** tai **Poista suosikeista**
+  - **Mykistä ilmoitukset** tai **Poista mykistys**, näytetään vain, kun oma solmusi on ilmoittanut laiteohjelmasta 2.7.18 tai uudemmasta
+  - **Reittijälki**, joka näyttää **Reittijälki N s kuluttua** ja pysyy pois käytöstä 10 sekuntia jokaisen reittijäljityspyynnön jälkeen
+  - **Avaa kompassi**, sijainnin omaavalle solmulle
+  - **Avaa verkkonäkymä**, sijainnin omaavalle solmulle puhelimella, joka tukee [AR-verkkonäkymää](map-and-waypoints#ar-mesh-view)
+  - **Jätä huomiotta** tai **Poista huomiotta jätetyistä**
+  - **Poista**
 
-- **Napauttaa** radiota avataksesi sen tietosivun
-- **Kosketa ja pidä painettuna** nähdäksesi pikatoiminnot:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+Kun solmu on jätetty huomiotta, sen suosikki-, viesti-, reittijälki- ja poistotoiminnot ovat pois käytöstä.
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+Kun painat pitkään **omaa solmuasi**, saat sen oman valikon, jossa on vain nämä toiminnot, kukin näkyy vain, kun solmu on yhdistetty:
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+- **Päivitä tila** avaa Käyttäjä-asetukset-näytön, ja tilakenttä on jo valmiiksi kohdistettuna. Se vaatii laiteohjelman 2.7.20 tai uudemman, jossa Tilaviesti-moduuli on mukana. Katso [Asetukset — Radio ja käyttäjä](settings-radio-user) itse kentästä.
+- **Muokkaa nimeä** avaa [Asetukset – Radio ja käyttäjä](settings-radio-user), jossa muutat nimen, jonka solmusi lähettää kaikille.
+- **Jaa yhteystieto** avaa [yhteystietoikkunan](#sharing-a-contact) laiteohjelmassa 2.6.8 tai uudemmassa.
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+## Yhteystiedon jakaminen
 
-## Sharing a contact
+Solmun tietonäytössä napauta **Jaa yhteystieto** saadaksesi linkin ja QR-koodin tälle solmulle. Samasta ikkunasta **Jaa linkki** avaa Android-jakovalikon, jossa QR-koodi on liitteenä kuvana, jotta vastaanottaja voi skannata sen toiselta näytöltä (työpöydällä **Tallenna QR-koodi** tallentaa koodin PNG-kuvana), **Kirjoita NFC-tunnisteeseen** tallentaa sen kirjoitettavaan NFC-tunnisteeseen ja **Kopioi** vie sen leikepöydälle. Kun tämä ikkuna on auki ja edessäsi, puhelin tarjoaa saman linkin myös kaikille NFC-lukijoille, joten joku voi ottaa yhteystiedon koskettamalla puhelintaan omaasi ilman tunnistetta.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+Oman yhteystietosi jakaminen näin merkitsee sen henkilökohtaisesti vahvistetuksi, joten sen tuova näkee kuvakkeen **Vahvistettu yhteystieto** eikä allekirjoitettua kuvaketta. Toisen henkilön yhteystiedon välittäminen siirtää vain sen, mitä sovelluksesi on jo tallentanut hänestä.
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+### Nimikyltin tulostaminen
 
-### Printing a name tag
+Android-puhelimessa, jossa on Bluetooth, **Tulosta tarra** samassa ikkunassa tulostaa yhteystiedon nimikylttinä Niimbot D110 -tarrakirjoittimelle, jossa on 12 mm leikattuja tarroja, tai Niimbot B1 -kirjoittimelle, jossa on 50 mm leveitä leikattuja tarroja. Kyltissä on yhteystiedon QR-koodi, lyhyt ja pitkä nimi sekä solmutunnus. D110:llä yksi emoji lyhyenä nimenä istuu oikealla kuin neula, ja pitkä nimi tulee suureksi riviksi.
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Tulostusnäkymä näyttää tarran juuri siinä muodossa, jossa se tulostuu. Valitse **Tarran pituus** rullan mukaan: D110:llä 30 mm tai 40 mm, jolloin 40 mm tarrassa on otsikkokaista, ja B1:llä 30 mm, 50 mm pyöreä tai 80 mm. B1 tulostaa kortin, jonka yläreunassa on otsikkokaista, nimet ja solmutunnus vasemmalla ja QR-koodi oikealla; 80 mm kortti on sama, mutta suurempi. Pyöreässä tarrassa kaistale on yläreunassa, lyhyt nimi QR-koodin yllä ja pitkä nimi sekä solmutunnus sen alla. Näkymä asettelee tarran D110:lle, kunnes B1 on yhdistetty, ja siitä lähtien viimeksi käytetylle kirjoittimelle. Kytke kirjoitin päälle, sulje Niimbot-sovellus, jos se on auki, ja napauta kirjoitinta, kun se ilmestyy kohtaan **Kirjoitin**, ja napauta sitten **Tulosta**. Sovellus muistaa pituuden ja kirjoittimen ja yhdistää siihen uudelleen seuraavan kerran, kun se on päällä ja näkymä auki. Kirjoittimella on oma Bluetooth-yhteys, joten solmusi pysyy yhdistettynä.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Liian pitkä pitkä nimi, joka tekisi QR-koodista liian tiheän skannattavaksi, lyhennetään vain koodin sisällä, ei tarrassa. Liian pitkä nimi, joka ei mahdu tarraan, katkaistaan pisteillä (…). Kun kirjoitin pysähtyy, näkymä kertoo syyn, esimerkiksi auki olevan kannen tai loppuneet tarrat.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Jos haluat lisätä jonkun muun yhteystiedon, käytä solmuluettelon tuontipainiketta ja valitse **Skannaa jaettu yhteystieto QR-koodilla**, **Skannaa jaettu yhteystieto NFC:llä** tai **Syötä jaetun yhteystiedon osoite**. Sovellus pyytää vahvistamaan kysymyksellä **Tuodaanko jaettu yhteystieto?** ja varoittaa, jos yhteystieto on jo tallessa.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+## Näyttönimet
 
-## Display names
+Voit antaa mille tahansa solmulle paikallisen näyttönimen, joka korvaa sen pitkän nimen solmuluettelossa, solmun tiedoissa, viesteissä, ilmoituksissa, kartoilla ja solmuseurantawidgetissä. Aseta se solmun pitkän painalluksen valikosta (**Aseta näyttönimi**) tai kortista **Näyttönimi** solmun tiedoissa. Tyhjän nimen tallentaminen poistaa sen. Nimet ovat enintään 36 tavua UTF-8-muodossa, sama raja kuin Apple-sovelluksessa.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+Avatar näyttää aina solmun lähettämän lyhyen nimen. Kun näyttönimi on asetettu, solmun tiedoissa näytetään nimen alla rivillä **Pitkä nimi** solmun lähettämä pitkä nimi, jotta todellinen nimi pysyy luettavana.
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Näyttönimet tallennetaan vain tälle laitteelle. Niitä ei koskaan lähetetä verkkoon tai luovuteta toiselle sovellukselle, joten QR-koodit, yhteystietojen jakaminen, sijainnin avaaminen karttasovelluksessa sekä viesti-, solmutietokanta- ja GPX-viennit käyttävät solmun todellista nimeä. Sovelluksen varmuuskopiot sisältävät näyttönimet, samoin kuin muistiinpanot. Solmun poistaminen poistaa myös sen näyttönimen.
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Myös omalle solmullesi voi antaa näyttönimen kortista **Näyttönimi**. Kohta **Muokkaa nimeä** oman solmusi pitkän painalluksen valikossa tekee jotain muuta: se muuttaa nimen, jonka solmusi lähettää kaikille.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+## Suodatus ja lajittelu
 
-## Filtering & sorting
+### Tekstihaku
 
-### Text search
+Kirjoita kenttään **Suodatin** suodattaaksesi solmuja pitkän nimen, lyhyen nimen, solmutunnuksen (heksadesimaalina tai desimaalina) tai tilaviestin mukaan. Luettelo päivittyy kirjoittaessasi, ja kentän yläpuolella oleva rivi laskee verkossa olevat, näytetyt ja kaikki solmut.
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+### Suodatinkytkimet
 
-### Filter toggles
+Hakukentän lopussa oleva lajittelupainike avaa valikon, jossa lajitteluvaihtoehdot ovat kohdassa **Lajittele**, ja nämä kytkimet kohdassa **Suodata**.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+| Suodatin | Kuvaus |
+|--------|-------------|
+| **Piilota offline-solmut** | Näytä vain solmut, jotka on kuultu viimeisen 2 tunnin aikana |
+| **Näytä vain suoraan yhteydessä olevat solmut** | Näytä vain solmut, jotka solmusi kuuli suoraan LoRa:lla ilman välissä olevaa releetä. MQTT:n kautta kuulluat solmut jätetään pois |
+| **Sisällytä tuntemattomat** | Näytä solmut, jotka eivät ole vielä lähettäneet käyttäjätietoja. **Oletuksena päällä**, jotta ennen tietojen saapumista kuultu solmu pysyy näkyvissä; nämä saavat merkin, joka kertoo tietojen olevan puutteellisia, eikä niille voi lähettää suoraa viestiä, ennen kuin käyttäjätiedot tuovat julkisen avaimen, ellei oma solmusi ole lisensoitu. Lisensoitu solmu vastaanottaa viestin vain, jos oma solmusi on lisensoitu |
+| **Sulje pois infrastruktuuri** | Piilota infrastruktuurirooliset solmut (Router, Router Late, Client Base ja vanhat Repeater-solmut) ja kaikki solmut, joille ei voi lähettää viestiä, roolista riippumatta |
+| **Sulje pois MQTT** | Piilota solmut, jotka on kuultu vain MQTT-internetsillan kautta |
+| **Piilota kuulemattomat solmut** | Piilota solmut, joita oma solmusi ei ole kuullut LoRa-asetusten muuttumisen jälkeen. Oletuksena pois päältä, eikä tee mitään, ellei solmusi käytä laiteohjelmaa 2.8.1 tai uudempaa |
+| **Vain allekirjoitetut** | Näytä vain solmut, joiden allekirjoitettuja lähetyksiä solmusi on oikeasti kuullut ja vahvistanut. Tiukempi kuin kuvake: solmu 2.8:ssa näkyy allekirjoitettuna laiteohjelmaversionsa perusteella, ennen kuin allekirjoitettu lähetys saapuu, ja vanhemmalla laiteohjelmalla henkilökohtaisesti vahvistettu yhteystieto ei ole lainkaan allekirjoitettu |
+| **Vain salatut** | Näytä solmut, joilla on tallessa vastaava julkinen avain, eli avain, jota salattu suora viesti tarvitsee. Avainristiriidan omaava solmu jätetään pois |
+| **Näytä vain huomiotta jätetyt solmut** | Korvaa luettelo solmuilla, jotka olet jättänyt huomiotta. Kaikki muut solmut piilotetaan tämän ollessa päällä, ja luettelon yläreunaan ilmestyy banneri, joka vie takaisin |
 
-| Suodatus                          | Kuvaus                                                                                                                                                                                                                                                                                                                                                              |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**            | Näytä vain radiot, joista on kuultu viimeisten 2 tunnin aikana                                                                                                                                                                                                                                                                                                      |
-| **Only show direct nodes**        | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                                                    |
-| **Näytä tuntemattomat**           | Näytä radiot, jotka eivät ole vielä lähettäneet käyttäjätietoja. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Ohita infrastruktuurilaitteet** | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                                              |
-| **Rajaa MQTT pois**               | Piilottaa radiot, joista on kuultu vain MQTT-internetsillan kautta                                                                                                                                                                                                                                                                                                  |
-| **Hide unheard nodes**            | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                                            |
-| **Signed only**                   | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                                        |
-| **Encrypted only**                | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                                                    |
-| **Only show ignored Nodes**       | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                                         |
+### Solmut, joita ei ole kuultu nykyisillä asetuksilla
 
-### Nodes not heard on your current Settings
+Kun solmusi LoRa-asetukset muuttuvat, esimerkiksi eri esiasetus, alue tai taajuuslohko, vanhoilla asetuksilla kuullut solmut ovat yhä luettelossa, mutta niihin ei enää voi ottaa yhteyttä. Laiteohjelmassa 2.8.1 tai uudemmassa sovellus merkitsee ne oranssilla viimeksi kuultu -ajalla ja yliviivatulla signaalikuvakkeella ja näyttää luettelon yläreunassa bannerin: **N solmua ei kuultu nykyisillä LoRa-asetuksillasi**. Laskuri ei sisällä suosikkejasi, omaa solmuasi eikä solmuja, jotka on kuultu vain MQTT:n kautta.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Banneri tarjoaa kaksi toimintoa:
 
-The banner offers two actions:
+- **Säilytä** sulkee bannerin ja jättää kaikki solmut paikoilleen. Sovellus muistaa valinnan kullekin solmulle, joten banneri palaa vain solmuille, joita et ole säilyttänyt. Säilytetty solmu, jonka solmusi kuulee uudelleen, unohdetaan, ja se lasketaan uudelleen myöhemmän asetusmuutoksen jälkeen.
+- **Poista** pyytää vahvistuksen ja poistaa kaikki bannerin laskemat solmut.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+**Poista** on joukkopoisto eikä sitä voi peruuttaa, joten käytä **Säilytä**-toimintoa, jos aiot palata vanhoihin asetuksiin. Poistetut solmut ilmestyvät uudelleen, jos solmusi kuulee ne.
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+**Piilota kuulemattomat solmut** -suodatin piilottaa samat solmut poistamatta mitään.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+### Lajitteluvaihtoehdot
 
-### Sort options
+| Lajittelu | Kuvaus |
+|------|-------------|
+| **Viimeksi kuultu** | Viimeksi kuullut solmut ensin |
+| **A–Ö** | Lajiteltu solmun pitkän nimen mukaan |
+| **Etäisyys** | Lähimmät solmut ensin (vaatii sijaintien jakamisen) |
+| **Hyppyjä** | Vähiten releitä ensin |
+| **Kanava** | Ryhmitelty kanavaindeksin mukaan |
+| **MQTT:n kautta** | Ryhmitelty MQTT:n ja suoran kuulemisen mukaan |
+| **Suosikin kautta** (oletus) | Suosikkisolmut ensin, sitten muut |
 
-| Lajittelu                                     | Kuvaus                                                                            |
-| --------------------------------------------- | --------------------------------------------------------------------------------- |
-| **Last heard**                                | Näytä viimeksi kuullut radiot ensin                                               |
-| **A-Z**                                       | Lajiteltu radion pitkän nimen mukaan                                              |
-| **Etäisyys**                                  | Lähimpänä olevat radiot ensin (edellyttää sijainnin jakamista) |
-| **Hyppyjä**                                   | Vähiten välityshyppyjä vaativat radiot ensin                                      |
-| **Kanava**                                    | Ryhmitelty kanavaindeksin mukaan                                                  |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                                    |
-| **via Favorite** (default) | Favorited nodes first, then the rest                                              |
+## Solmut hyppyjen mukaan
 
-## Nodes per hop
+Napauta sovellusrivin hyppykaavio-kuvaketta solmuluettelossa avataksesi **Solmut hyppyjen mukaan** -näkymän, pylväskaavion siitä, kuinka monta solmua on kullakin hyppyetäisyydellä (0 = suora, 1 = yksi relee välissä ja niin edelleen). Suodata kaavio viimeksi kuultu -ajanjaksolla — **Kaikki**, **1 tunti**, **8 tuntia** tai **24 h** — vertaillaksesi viimeistä tuntia pidempään ajanjaksoon ja arvioidaksesi, kuinka vilkas ja levinnyt paikallinen verkkosi on.
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+## Solmun tiedot
 
-## Node detail
+Solmua napauttamalla avautuu tietonäkymä, jossa on kattavat tiedot. Katso [Solmun mittarit](node-metrics) kaikki tiedot mittareista ja telemetriasta.
 
-Radion napauttaminen avaa tietonäkymän, jossa on kattavat tiedot. Katso [Radion mittarit](node-metrics) saadaksesi täydelliset tiedot mittareista ja telemetriasta.
+Signaalin laatu arvioidaan modeemin esiasetuksen mukaan. Sama SNR voi olla hyvä pitkän kantaman esiasetuksella ja heikko nopeammalla. Myös traceroute- ja naapuritietojen SNR-värit käyttävät tätä esiasetusta. RSSI-tekstillä on omat voimakkuusvärinsä; se vaikuttaa laatuarvioon vain, kun myös kohinatasolukema on saatavilla.
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Tiedot-kortissa näkyy solmun lyhyt nimi, rooli, tilaviesti, tunnukset, viimeksi kuultu aika, hyppyjä, käynnissäoloaika, SNR ja RSSI, kuljetus, jonka kautta se kuultiin viimeksi, sen **Turvallisuus**-tila sekä julkinen avain:
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+![Solmun tietojen osio](../../assets/screenshots/nodes_detail_section.png)
 
-![Radion tietonäkymän osio](../../assets/screenshots/nodes_detail_section.png)
+Rivin tilailmaisimet näyttävät tärkeimmät mittarit yhdellä silmäyksellä:
 
-Rivinsisäiset tilailmaisimet näyttävät tärkeimmät tiedot yhdellä silmäyksellä:
-
-| Ilmaisin        | Kuvakaappaus                                                      |
-| --------------- | ----------------------------------------------------------------- |
-| Signaalin laatu | ![Signaali](../../assets/screenshots/nodes_signal_info.png)       |
-| Akun varaus     | ![Akku](../../assets/screenshots/nodes_battery_info.png)          |
-| Hyppymäärä      | ![Hypyt](../../assets/screenshots/nodes_hops_info.png)            |
+| Ilmaisin | Kuvakaappaus |
+|-----------|------------|
+| Signaalin laatu | ![Signaali](../../assets/screenshots/nodes_signal_info.png) |
+| Akun varaus | ![Akku](../../assets/screenshots/nodes_battery_info.png) |
+| Hyppyjen määrä | ![Hyppyjä](../../assets/screenshots/nodes_hops_info.png) |
 | Viimeksi kuultu | ![Viimeksi kuultu](../../assets/screenshots/nodes_last_heard.png) |
-| Etäisyys        | ![Etäisyys](../../assets/screenshots/nodes_distance_info.png)     |
+| Etäisyys | ![Etäisyys](../../assets/screenshots/nodes_distance_info.png) |
 
-### Hardware support status
+### Laitteiston tuen tila
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+Kun solmun laitteisto tunnistetaan, tietonäkymä nimeää laitteen ja merkitsee sen tukitilan. Tieto tulee alkuperäisen projektin laiterekisteristä, ei sovelluksesta:
 
-| Mark                                 | Merkitys                                                                                                                                        |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+| Merkki | Merkitys |
+| --- | --- |
+| Ruusuke (vihreä) | **Tuettu** — laitteisto, jota alkuperäinen projekti aktiivisesti tukee |
+| Jakoavain (taivaansininen) | **Itsenäisen valmistajan laitteisto** — itsenäisen valmistajan rakentama ja testaama, näytetään omalla portaallaan riippumatta siitä, onko projekti jo nostanut sen |
+| Varmistamaton (punainen) | **Yhteisön tukema** — laitteisto, jota projekti ei aktiivisesti tue, mukaan lukien vanhat kortit |
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+Merkin kanssa näkyy aina teksti, joten tila ei välity pelkällä värillä.
 
-### 3D device model
+### 3D-laitemalli
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+Kun Meshtastic-web-flasherilla on 3D-malli solmun laitteistosta, tietonäytön laitekuvassa on 3D-merkki. Napauta sitä avataksesi mallin koko näytön kokoisena; vetämällä malli kääntyy. Google Play -versioissa **Näytä omassa tilassasi** asettaa mallin oikeassa koossa todelliselle pinnalle ARCoren avulla, ja Android 10:stä alkaen suljinpainike tallentaa näkymän kansioon Kuvat/MT_SW. FOSS- ja työpöytäversiot näyttävät mallin ilman AR-näkymää.
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Banaanipainike (**Banaani mittakaavaksi**) asettaa oikeankokoisen banaanin laitteen viereen sekä mallikatselimessa että AR-näkymässä. Banaani on 185 mm (7,3 tuumaa) korkea, joten se näyttää laitteen koon. Se on pois päältä aina, kun avaat mallin.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+### Laitelinkit ("Haluan yhden")
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Kun solmun laitteisto tunnistetaan, tietonäkymä näyttää taitettavan osion **"Haluan yhden"**, jossa on linkit paikkoihin, joista laitteen voi ostaa tai josta siitä voi lisätä tietoa: valmistajan tuotesivu, tuotevariantit ja alueelliset markkinapaikkailmoitukset (kuten AliExpress, Amazon ja tuetut jälleenmyyjät), suodatettuna maasi mukaan. Jokainen linkki avautuu `msh.to`-uudelleenohjauspalvelun kautta. Laitteilla, joille ei ole sopivia linkkejä, osiota ei näytetä.
 
-### Device links ("I want one")
+Täydellinen selattava hakemisto kaikista linkeistä on myös kohdassa **Asetukset → Laitelinkit**. Kohta on piilotettu, kun avaat asetukset etäsolmulle.
 
-Kun radion laitteisto tunnistetaan, tietonäkymä näyttää avattavan **"Haluan sellaisen"** -osion, jossa on linkkejä laitteen ostamiseen tai lisätietojen hankkimiseen: valmistajan tuotesivu, tuoteversiot sekä alueelliset kauppapaikkalistaukset (esim. AliExpress, Amazon ja tuetut jälleenmyyjät), suodatettuna maasi mukaan. Jokainen linkki avautuu mesh.to -uudelleenohjauspalvelun kautta. Laitteet, joille ei löydy vastaavia linkkejä, eivät näytä tätä osiota.
+Osa linkeistä on kumppanilinkkejä. Molemmat paikat kertovat tästä linkkien yläpuolella: tuotelinkit voivat olla kumppanilinkkejä, ja ostoksista voi saada Meshtasticille palkkion.
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+### Etäkuori
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+**Avaa pääte**, solmun **Ylläpito**-kortissa, avaa komentokehotteen Linux-solmulle, jossa on `meshtasticd` 2.8.2 tai uudempi. Yhteys kulkee verkon kautta. Solmu hyväksyy sen vain solmulta, jonka julkinen avain on sen **Turvallisuus → Ylläpitäjän avain** -listalla, samalla listalla kuin etähallinta käyttää. Kuori on pois päältä, ellei solmun ylläpitäjä kytke sitä päälle asettamalla `config.yaml`-tiedoston kohtaan `Security` rivin `DMShell: true`. Sovellus käynnistää ensin ylläpitoistunnon, jos sellaista ei ole, ja kortin otsikko kertoo, onko se aktiivinen. Rivi voi näkyä millä tahansa `meshtasticd`-solmulla ennen kuin sovellus tietää sen laiteohjelmaversion; vanhempi solmu kieltäytyy kuoresta, kun se avataan. Pääte vie koko ikkunan. Jos solmu ei koskaan vastaa, näyttö kertoo siitä minuutin kuluttua; solmu, jonka kuori on pois päältä, ei vastaa mitään.
 
-### Remote shell
+Verkko kuljettaa muutaman sadan tavun sekunnissa, ja pääte on rakennettu sen mukaan:
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+- Kun solmu on kaiuttanut rivin ensimmäisen merkin, kirjoittamasi teksti näkyy **alleviivattuna** kursorissa, kunnes solmu kaiuttaa sen takaisin. Kehotteessa, joka ei kaiuta, kuten salasanakehotteessa, kirjoitettua ei näytetä ollenkaan; rivitilassa komentokenttä peittää tekstin eikä tallenna sitä historiaan.
+- Alaotsikko näyttää mitatun kierrosajan. Kun solmu lakkaa vastaamasta, päätteen yläreunan rivi kertoo, kuinka kauan sitten sitä kuultiin viimeksi.
+- Kaksi lisänäppäinriviä antavat **ESC**, **TAB**, nuolet, **HOME**, **END**, **PGUP** ja **PGDN**. **CTRL** ja **ALT** ovat tahmeita: napauta kerran soveltaaksesi seuraavaan näppäimeen, kahdesti lukitaksesi, kolmannen kerran vapauttaaksesi. **CTRL** ja sitten **c** keskeyttää käynnissä olevan komennon. Laitteiston näppäimistön Ctrl ja Alt toimivat tavalliseen tapaan.
+- **Rivitila**, **⋮**-valikossa, antaa komentokentän: jokainen komento lähtee yhdellä lähetyksellä, **↑** ja **↓** hakevat aiemmat komennot kysymättä solmulta, ja sirut tarjoavat yleisiä komentoja `meshtasticd`-isännälle. Se on halvin tapa käyttää kuorta kiireisessä verkossa.
+- **⋮**-valikosta voi myös liittää leikepöydältä ja muuttaa tekstin kokoa.
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Väri, edistymisrivit ja `clear` näkyvät samalla tavalla kuin tavallisessa työpöytäpäätteessä. Koko ruudun ohjelmat, kuten `vi` tai `top`, piirtävät koko ruudun uudelleen jokaisesta näppäimestä, mitä verkko ei kanna, joten pääte näyttää siitä ilmoituksen.
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+## Kun solmuja ei näy
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Luettelo pysyy tyhjänä, kunnes solmusi kuulee toisen solmun.
 
-## When no nodes appear
+- **Laitetta ei ole yhdistetty** — sovellus ei ole yhteydessä solmuun. Katso [Yhteydet](connections).
+- **Solmuja etsitään** — solmu on yhdistetty ja kuuntelee, mutta mitään ei ole vielä tullut. Tarkista, että sen alue ja modeemin esiasetus vastaavat ympärilläsi olevaa verkkoa, ja pidä **Sisällytä tuntemattomat** päällä, jotta solmu, joka ei ole vielä lähettänyt nimeään, näkyy silti. Katso [Asetukset — Radio ja käyttäjä](settings-radio-user).
+- Odottamasi solmu puuttuu — tarkista suodatinkytkimet. **Näytä vain suoraan yhteydessä olevat solmut**, **Sulje pois MQTT** ja **Sulje pois infrastruktuuri** piilottavat kukin kokonaisen solmuryhmän.
 
-The list stays empty until your node hears another node.
+## Aiheeseen liittyvät sivut
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
-
-## Aiheeseen liittyvät aiheet
-
-- [Radion mittarit](node-metrics) — yksityiskohtaiset telemetriakoontinäytöt jokaiselle radiolle
-- [Viestit ja kanavat](messages-and-channels) — lähetä yksityisviesti radiolle
-- [Kartta ja reittipisteet](map-and-waypoints) — tarkastele radioiden sijainteja kartalla
-- [Paikallinen mesh-verkon etsintä](discovery) — reitiselvitys ja naapuritiedot verkon rakenteen hahmottamiseen
-- [Signaalimittari](signal-meter) — ymmärrä, mitä signaalipalkit tarkoittavat
+- [Solmun mittarit](node-metrics) — yksityiskohtaiset telemetrianäkymät kullekin solmulle
+- [Viestit ja kanavat](messages-and-channels) — lähetä suora viesti solmulle
+- [Kartta ja reittipisteet](map-and-waypoints) — näytä solmujen sijainnit maantieteellisesti
+- [Paikallisen verkon löytäminen](discovery) — traceroute ja naapuritiedot topologian tutkimiseen
+- [Signaalimittari](signal-meter) — mitä signaalipalkit tarkoittavat

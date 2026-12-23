@@ -1,213 +1,213 @@
 ---
-title: Radion mittarit
+title: Solmun mittarit
 parent: Käyttöopas
 nav_order: 5
-last_updated: 2026-12-03
-description: Telemetrianäkymät jokaiselle verkon radiolle — laitteen kunto, ympäristöanturit, ilmanlaatu, signaalin laatu, virta, reitinselvitys ja sijaintihistoria.
+last_updated: 2026-11-20
+description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
-  - mittarit
-  - telemetria
-  - laitteen mittarit
-  - signaali
+  - metrics
+  - telemetry
+  - device-metrics
+  - signal
 ---
 
-# Radion mittarit
+# Solmun mittarit
 
-Radion tietonäyttö tarjoaa kattavat telemetria- ja mittaritiedot jokaiselle verkon radiolle.
+Solmun tietonäyttö tarjoaa kattavan telemetrian ja mittarit jokaiselle meshin solmulle.
 
-## Mittareiden tarkastelu
+## Mittarien katselu
 
-1. Siirry kohtaan **Radiot**.
-2. Napauta radiota, jota haluat tarkastella.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Siirry kohtaan **Solmut**.
+2. Napauta solmua, jonka haluat tarkastaa.
+3. Vieritä **Telemetria**-osioon ja etsi haluamasi ryhmä — **Signaalin laatu**, **Laitemittarit**, **Ympäristömittarit**, **Ilmanlaatumittarit**, **Tehomittarit**, **Sijainti** ja muut.
+4. Napauta rivin päivityspainiketta pyytääksesi solmulta tuoreen lukeman. Sen vieressä oleva kaaviopainike avaa ryhmän historian ja näkyy, kun solmu on raportoinut tämäntyyppistä telemetriaa.
 
-![Radion tietonäyttö – paikallinen laite](../../assets/screenshots/nodes_detail_local.png)
+![Solmun tietonäyttö — paikallinen laite](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+**Sijainti**-rivi laajenee näyttämään paikkatiedot solmuille, jotka jakavat GPS-tietoa:
 
-![Sijaintivälilehden sisältö](../../assets/screenshots/nodes_position.png)
+![Sijainnin tiedot rivin sisällä](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Huomautus:** Mittarit näkyvät vain, jos etäradio on lähettänyt ne. Mittarit päivittyvät kunkin radion telemetria-asetuksissa määritetyin väliajoin.
+> ℹ️ **Huomautus:** Mittarit ovat saatavilla vain, kun etäsolmu on ne raportoinut. Mittarit päivittyvät solmun telemetria-asetuksissa määritettyjen välien mukaan.
 
-## Laitteen mittausloki
+## Laitemittarit
 
-Perustoimintatiedot, jotka jokainen radio raportoi:
+Jokaisen solmun raportoima perustieto käyttötilasta:
 
-| Metrijärjestelmä       | Kuvaus                                                   |
-| ---------------------- | -------------------------------------------------------- |
-| Akun varaustaso        | Nykyinen akun varaustaso                                 |
-| Jännite                | Akun jännitelukema                                       |
-| Kanavan käyttöaste     | Percentage of local airtime in use                       |
-| Lähetysajan käyttöaste | Percentage of the last hour this node spent transmitting |
-| Käyttöaika             | Aika viimeisestä uudelleenkäynnistyksestä                |
+| Mittari | Kuvaus |
+|--------|-------------|
+| Akun varaustaso | Akun nykyinen prosenttiosuus |
+| Jännite | Akun jännitelukema |
+| ChUtil | Prosenttiosuus paikallisesta ilmaajasta käytössä |
+| AirUtil | Prosenttiosuus viimeisestä tunnista, jonka solmu lähetti |
+| Käyttöaika | Aika viimeisestä uudelleenkäynnistyksestä |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Laitemittareilla ei ole kortteja solmun tietonäytöllä. Käytä sen rivin kaaviopainiketta avataksesi Laitemittarit-näytön, jossa akun varaustaso, jännite, ChUtil ja AirUtil on piirretty ajan yli ja jokainen lukema — käyttöaika mukaan lukien — on listattu aikaleimoineen alapuolella. Valitse aikaväli näytön yläosasta ja käytä sovelluspalkin tallennuskuvaketta viedäksesi näkyvän historian CSV-muodossa.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Vinkki:** Missä ryhmä näyttää kortteja — Ympäristö, Ilmanlaatu ja Teho — paina korttia pitkään kopioidaksesi sen arvon leikepöydälle. Kaavionäytöllä nipistä zoomataksesi aikaakselia.
 
-## Ympäristöarvot
+## Ympäristömittarit
 
-Ympäristöanturien tiedot (edellyttää yhteensopivaa laitteistoa):
+Ympäristöanturidata (vaatii yhteensopivan laitteiston):
 
-| Metrijärjestelmä                    | Anturiesimerkkejä     |
-| ----------------------------------- | --------------------- |
-| Lämpötila                           | BME280, BME680, SHT31 |
-| Kosteus                             | BME280, BME680, SHT31 |
-| Barometrinen paine                  | BME280, BMP280        |
-| Kaasuvastus                         | BME680                |
-| IAQ (ilmanlaatu) | BME680                |
+| Mittari | Anturiesimerkit |
+|--------|-----------------|
+| Lämpötila | BME280, BME680, SHT31 |
+| Kosteus | BME280, BME680, SHT31 |
+| Ilmanpaine | BME280, BMP280 |
+| Kaasuvastus | BME680 |
+| IAQ (ilmanlaatu) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Ympäristömittareista piirretään aikakaaviot, yksi kaavio yksikköä kohti, pinottuina: lämpötila, kosteus, paine, ja jokainen muu solmun raportoima lukema saa oman kaavionsa, jossa yksikkö on Y-akselilla. Kosteus ja maaperän kosteus kulkevat 0–100 %:n välillä. Yksikkö ilman dataa ei saa kaaviota.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+BME680:n **IAQ (sisäilman laatu)** -indeksi on yksi 0–500+ arvo, joka lasketaan kaasuvastuksesta, ja se näytetään seitsemän kaistan asteikolla. Jokaisella kaistalla on väri ja nimi:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Erinomainen         |
-| 51–100     | Hyvä                |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Nimi |
+|-----|-------|
+| 0–50 | Erinomainen |
+| 51–100 | Hyvä |
+| 101–150 | Hieman saastunut |
+| 151–200 | Kohtalaisen saastunut |
+| 201–250 | Voimakkaasti saastunut |
+| 251–350 | Erittäin saastunut |
+| 351 ja yli | Äärimmäisen saastunut |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Solmun tietonäytöllä **IAQ**-laatta johtaa ympäristölukemia. Se näyttää arvon kaistan nimen kanssa, kuten **120 (Hieman saastunut)**, kaistan värillä, ja gradienttipalkki merkitsee arvon kohdan asteikolla. Napauta sitä avataksesi selitteen.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![IAQ-selite, jossa luetellaan seitsemän kaistaa väreineen](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Vinkki:** Ympäristömittarit edellyttävät etäradioon liitettyä anturia. Kaikki radiot eivät raportoi ympäristötietoja. Katso [Telemetria ja anturit](telemetry-and-sensors) saadaksesi täydellisen luettelon tuetuista antureista.
+> 💡 **Vinkki:** Ympäristömittarit vaativat etäsolmuun kytketyn anturin. Kaikki solmut eivät raportoi ympäristödataa. Katso [Telemetria ja anturit](telemetry-and-sensors) täydestä luettelosta tuetuista antureista.
 
 ## Ilmanlaatumittarit
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Ilmanlaatu on oma mittarinäkymänsä solmuille, joissa on hiukkas-, kaasuindeksi- tai CO₂-anturi. Se on **erillään BME680 IAQ -lukemasta**, joka on listattu ympäristömittareiden alla — IAQ on yksi kaasuvastuksesta johdettu indeksi, kun taas Ilmanlaatu-näkymä piirtää hiukkas-, VOC-, NOx- ja CO₂-mittaukset.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Indeksit tulevat ensin, sitten CO₂ ja sen jälkeen raakahiukkaslukemat: AQI, VOC-indeksi, NOx-indeksi, CO₂, PM2.5, PM1.0, PM10.
 
-| Metrijärjestelmä      | Yksikkö     | Kuvaus                                                                                                                                                                                                                                                                                          |
-| --------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA-indeksi | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500       | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500       | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm         | Hiilidioksidipitoisuus                                                                                                                                                                                                                                                                          |
-| PM2.5 | µg/m³       | Enintään 2,5 mikrometrin kokoiset hiukkaset                                                                                                                                                                                                                                                     |
-| PM1.0 | µg/m³       | Enintään 1,0 mikrometrin kokoiset hiukkaset                                                                                                                                                                                                                                                     |
-| PM10                  | µg/m³       | Enintään 10 mikrometrin kokoiset hiukkaset                                                                                                                                                                                                                                                      |
-| CO₂ lämpötila         | °C / °F     | CO₂ anturin ilmoittama lämpötila (esim. SCD4x)                                                                                                                                                                                                               |
-| CO₂ kosteus           | %           | CO₂ anturin ilmoittama suhteellinen ilmankosteus                                                                                                                                                                                                                                                |
+| Mittari | Yksikkö | Kuvaus |
+|--------|------|-------------|
+| AQI | EPA-indeksi | EPA **NowCast** AQI, joka lasketaan solmun viimeaikaisesta PM2.5-historiasta, värikoodatulla vakavuusnimellä ja gradienttipalkilla. Lukemat keskiarvoistetaan kellotunneittain, kuten EPA tekee, ja AQI näkyy, kun viimeisistä kolmesta kellotunnista kahdessa on lukema. |
+| VOC-indeksi | 1–500 | Sensirion VOC-indeksi (SGP40, SGP41, SEN5x): **Normaali** enintään 100, **Kohtalainen** enintään 250, **Korkea** enintään 400, **Erittäin korkea** sen yli, gradienttipalkilla |
+| NOx-indeksi | 1–500 | Sensirion NOx-indeksi (SGP41, SEN5x): **Normaali** enintään 20, **Kohtalainen** enintään 150, **Korkea** enintään 300, **Erittäin korkea** sen yli, gradienttipalkilla |
+| CO₂ | ppm | Hiilidioksidipitoisuus |
+| PM2.5 | µg/m³ | Hiukkaset, joiden koko on enintään 2,5 mikrometriä |
+| PM1.0 | µg/m³ | Hiukkaset, joiden koko on enintään 1,0 mikrometriä |
+| PM10 | µg/m³ | Hiukkaset, joiden koko on enintään 10 mikrometriä |
+| CO₂-lämpötila | °C / °F | CO₂-anturin itsensä raportoima lämpötila (esim. SCD4x) |
+| CO₂-kosteus | % | CO₂-anturin raportoima suhteellinen kosteus |
 
-CO₂-lukemat on värikoodattu vakavuuden mukaan, joten ilmanlaadun näkee yhdellä silmäyksellä:
+CO₂-lukemat on värikoodattu vakavuuden mukaan, jotta ilmanlaadun voi lukea yhdellä silmäyksellä:
 
-| Taajuusalue | CO₂-pitoisuus (ppm) | Väri           |
-| ----------- | -------------------------------------- | -------------- |
-| Hyvä        | < 1000        | Vihreä         |
-| Tunkkainen  | < 2000        | Keltainen      |
-| Huono       | < 5000        | Oranssi        |
-| Vaarallinen | < 30000       | Punainen       |
-| Evakuoi     | ≥ 30000                                | Tummanpunainen |
+| Kaista | CO₂-alue (ppm) | Väri |
+|------|-----------------|-------|
+| Hyvä | < 1000 | Vihreä |
+| Tukala | < 2000 | Meripihka |
+| Huono | < 5000 | Oranssi |
+| Vaarallinen | < 30000 | Punainen |
+| Poistu | ≥ 30000 | Tummanpunainen |
 
-![Ilmanlaatulukemat värikoodatulla CO₂-vakavuusasteella](../../assets/screenshots/node-metrics_air_quality.png)
+![Ilmanlaatulukemat värikoodatulla CO₂-vakavuudella](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. Ilmanlaatu-näkymässä voit:
+**Ilmanlaatumittarit**-rivi on aina listattu solmun tietonäytöllä; sen kaaviopainike näkyy, kun solmu on raportoinut ilmanlaatutelemetriaa. Ilmanlaatu-näkymästä voit:
 
-- Valita kaavioille **aikajakson**. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Suodattaa **mittarisiruilla** — vain mittarit, joista on dataa, näytetään. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Päivittää ja pyytää** uusimmat ilmanlaatutelemetriatiedot.
-- **Viedä CSV-tiedostoon** analysoitavaksi taulukkolaskentaohjelmassa.
+- Valita **aikavälin** kaavioille. Hiukkaslukemat jakavat yhden akselin, joka on skaalattu niin, että nollalukemat pysyvät näkyvissä, ja CO₂:lla on oma akselinsa oikealla, jotta se ei tasoita niitä.
+- Suodattaa **mittarivalinnoilla** — näkyviin tulevat vain mittarit, joissa on dataa. Kun lokissa on AQI, kaavio alkaa indekseistä ja CO₂:sta, ja hiukkaslukemat pysyvät pois kaaviosta ja niiden lokimerkinnöistä, joissa on AQI. Valinnan, jonka kytket päälle tai pois, tila säilyy, kun avaat näkymän seuraavan kerran; Ympäristö-kaavion selitteen valinnat toimivat samoin.
+- Napauttaa solmun tietonäytöllä **AQI**-, **VOC-indeksi**- tai **NOx-indeksi**-laattaa avataksesi sen selitteen.
+- **Päivitä / pyydä** viimeisin ilmanlaatutelemetria.
+- **Vie CSV-muotoon** analysoitavaksi taulukkolaskennassa.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Katso [Telemetria ja anturit](telemetry-and-sensors) tuetusta ilmanlaatulaitteistosta.
 
 ## Signaalin laatu
 
 Radiosignaalin laatutiedot:
 
-| Metrijärjestelmä | Kuvaus                                                                                                                    |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| SNR              | Signaali-kohinasuhde (suurempi SNR on parempi)                                                         |
-| RSSI             | Vastaanotetun signaalin voimakkuusindikaattori (RSSI) (lähempänä nollaa on parempi) |
-| Kohinataso       | Paikallinen taustakohina dBm-arvona (negatiivisempi on hiljaisempi)                                    |
+| Mittari | Kuvaus |
+|--------|-------------|
+| SNR | Signaali-kohinasuhde (korkeampi on parempi) |
+| RSSI | Vastaanotetun signaalin voimakkuus (lähempänä nollaa on parempi) |
+| Kohinataso | Paikallinen RF-taustakohina dBm:nä (negatiivisempi on hiljaisempi) |
 
-### Signaalin laadun viitearvot
+### Signaalin laadun viite
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Signaalin laatu arvioidaan **SNR:stä suhteessa aktiivisen LoRa-modeemin esiasetuksen demodulaatiorajaan**, ei kiinteistä kynnyksistä — tietty SNR merkitsee eri asioita eri esiasetuksilla (esimerkiksi −16 dB on Hyvä Long Fast -esiasetuksella mutta Ei mitään Short Fast -esiasetuksella). Kun RSSI ja kohinatasolukema ovat molemmat saatavilla, sovellus arvioi myös niiden eron esiasetuksen rajaa vasten ja käyttää huonompaa arvioa. Muuten RSSI on vain näyttöä varten. Taulukossa *raja* on esiasetuksen SNR-raja.
 
-| Laatu       | Kriteerit                     |
-| ----------- | ----------------------------- |
-| Hyvä        | SNR above the limit           |
-| Kohtalainen | alle 5,5 dB rajan alapuolella |
-| Huono       | 5,5–7,5 dB rajan alapuolella  |
-| ei mitään   | yli 7,5 dB rajan alapuolella  |
+| Laatu | Kriteeri |
+|---------|----------|
+| Hyvä | SNR on esiasetuksen rajan yläpuolella |
+| Tyydyttävä | alle 5,5 dB rajan alapuolella |
+| Huono | 5,5 dB – 7,5 dB rajan alapuolella |
+| Ei mitään | yli 7,5 dB rajan alapuolella |
 
-Katso [Signaalimittarin toiminta](signal-meter), jos haluat täydellisen selityksen.
+Katso [Signaalimittarin ymmärtäminen](signal-meter) täydestä selityksestä.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Yhdistetyn solmusi paikalliset tilastot näkyvät myös Signaalin laatu -osiossa, kun ne ovat saatavilla. Nämä lokit sisältävät kohinatason, liikennelaskurit, välityslaskurit, verkossa olevien solmujen määrät ja käyttöajan. Kohinatason kaaviossa on katkoviiva −85 dBm:n kohdalla, joka auttaa tunnistamaan vilkkaan RF-ympäristön.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Tyhjennä** — poista tämän radion Local Stats -lokit
-- **Tallenna** — vie näkyvä Local Stats -historia CSV-tiedostoon
+- **Pyydä** — pyydä yhdistetyltä solmulta tuore Paikalliset tilastot -telemetriaraportti
+- **Tyhjennä** — poista kyseisen solmun Paikalliset tilastot -lokit
+- **Tallenna** — vie näkyvä Paikalliset tilastot -historia CSV-muodossa
 
-## Virranhallinnan arvot
+## Tehomittarit
 
-Virranhallintatelemetria (edellyttää INA-anturia tai yhteensopivaa laitteistoa):
+Virranhallintatelemetria (vaatii INA-anturin tai yhteensopivan laitteiston):
 
-| Metrijärjestelmä | Kuvaus                                        |
-| ---------------- | --------------------------------------------- |
-| Jännite          | Kanavakohtainen jännitelukema                 |
-| Virta            | Kanavakohtainen virrankulutus milliampeereina |
+| Mittari | Kuvaus |
+|--------|-------------|
+| Jännite | Kanavakohtainen jännitelukema |
+| Virta | Kanavakohtainen kulutus milliampeereina |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Solmun tietonäytöllä on kortti jokaiselle kanavalle, joka raportoi dataa, enintään kahdeksan, sen nimen alla jonka annoit kanavalle tai nimellä **Kanava** *N*. Kanava, joka raportoi vain jännitteen tai vain virran, näyttää vain sen lukeman. **Tehomittarit**-rivin kaaviopainike avaa kaaviosivun. Se listaa valintapalat jokaiselle kanavalle, joka raportoi dataa, enintään kahdeksan, ja piirtää valitsemasi kanavan. Käytä valintapalojen alla olevaa nimikenttää antaaksesi kanavalle oman nimen, kuten Aurinko tai Akku. Sovellus ei laske jännitteestä ja virrasta wattilukemaa.
 
-## Reitinselvitys
+## Reittiseuranta
 
-Reitinselvitys näyttää viestin kulkeman reitin verkossa:
+Reittiseuranta näyttää polun, jonka viesti kulkee meshin läpi:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. Sovellus lähettää reitinselvityspyynnön kohderadiolle. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Solmun tietonäytön **Telemetria**-osiosta napauta **Reittiseuranta**-rivin päivityspainiketta. Et voi jäljittää omaa solmuasi. Sovellus lähettää enintään yhden reittiseurannan 10 sekunnin välein mihin tahansa solmuun, ja solmuluettelon painamalla pidettävän valikon **Jäljitä reitti** jakaa saman jäähtymisajan.
+2. Sovellus lähettää reittiseurantapyynnön kohdesolmulle. Pyyntö näyttää **Odotetaan vastausta** historiassa, kunnes se ratkeaa.
+3. Tulokset näyttävät jokaisen hypyn sen SNR:n kanssa.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Painikkeen rengas näyttää sekunnit, jotka ovat jäljellä ennen seuraavan pyynnön sallimista, ja solmuluettelon **Jäljitä reitti** näyttää **Jäljitä reitti N s kuluttua** samalla odotusajalla.
 
-### Reitinselvityksen tulosten lukeminen
+### Reittiseurannan tulosten lukeminen
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Reittiseuranta on kierros, joten jokaisessa tallennetussa tuloksessa on hyppymäärä kumpaankin suuntaan, **Eteenpäin-hypyt** ja **Paluuhypyt**, sekä **Kierrosaika** sekunneissa. Tulos, joka on merkitty **Suora**, saavutti kohteen ilman välissä olevaa relettä. Napauta tulosta lukeaksesi kohteeseen suuntautuvan ja sinulle takaisin jäljitetyn reitin, jokaisen hypyn SNR:n kanssa. Tuo näkymä tarjoaa **Näytä kartalla** -toiminnon, joka piirtää saman polun: kohteeseen suuntautuva reitti yhtenäisenä ja takaisin sinulle katkoviivana, kunhan lähtö- ja kohdesolmut ovat molemmat jakaneet sijaintinsa.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Relé, joka ei tallentanut itseään reittiin, näkyy **Tuntematon hyppy** -merkintänä, ja relé, josta solmullasi ei ole tietoa, näkyy solmutunnuksenaan, kuten `!a1b2c3d4`. Hyppy, jonka solmu on viimeksi kuultu MQTT:n kautta, on merkitty `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Historia säilyttää myös reittiseurannat, joita tämä sovellus ei pyytänyt:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Havaittu** merkitsee vastausta tältä solmulta pyyntöön, joka tehtiin muualla, kuten solmusi omalta näytöltä aloitetusta. Siinä on hyppymäärät mutta ei kierrosaikaa, ja sen pisteet kaaviossa ovat onttoja renkaita.
+- **Jäljittänyt** *solmu* merkitsee reittiseurantaa, jonka tuo solmu ajoi omaan solmuusi. Se näyttää saapuvan reitin kunkin hypyn SNR:n kanssa, mutta ei paluureittiä, kierrosaikaa eikä karttaa, eikä se ole kaaviossa.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Tulos, joka on merkitty **No Response**, tarkoittaa, että kohde ei vastannut kahden minuutin kuluessa tai mesh ilmoitti, ettei pyyntöä voitu toimittaa. Kohde voi olla kantaman ulkopuolella, nukkumassa tai määritetty olemaan vastaamatta. Odota 10 sekunnin jäähtymisajan loppuun ja yritä uudelleen; jos se epäonnistuu jatkuvasti, lähetä ensin suora viesti varmistaaksesi, että solmu on ylipäätään tavoitettavissa.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Tulos, joka on merkitty **Rate limited**, tarkoittaa, että solmusi hylkäsi pyynnön, koska se lähettää yhden reittiseurannan 10 sekunnin välein. Odota jäähtymisaika ja yritä uudelleen.
 
-## Sijainnin Loki
+## Sijaintiloki
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+**Sijainti**-rivin kaaviopainike avaa solmun sijaintihistorian: sen jäljen kartalla ja luettelon jokaisesta sijaintiraportista leveysasteineen, pituusasteineen, näkyvissä olevine satelliitteineen, korkeuksineen, nopeuksineen, suuntineen ja aikaleimoineen. Sovelluspalkista voit:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Vie GPX** tallentaaksesi jäljen GPX-tiedostona. Raportit ilman GPS-kiintopistettä jätetään pois.
+- Tallentaa luettelon CSV-muodossa.
+- **Tyhjennä** tallennettu jälki vahvistuksen jälkeen. Tätä ei voi perua.
+- Pyytää etäsolmulta tuoreen sijainnin.
 
-## Naapuritieto
+## Naapritiedot
 
-Näyttää, mitkä radiot tietty radio voi kuulla suoraan, mikä auttaa ymmärtämään verkon topologiaa. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Näyttää, mitkä solmut tietty solmu voi suoraan kuulla, mikä on hyödyllistä meshin topologian ymmärtämisessä. **Naapritiedot**-rivi ilmestyy, kun solmun naapuriluettelo on saapunut sovellukseen, tai kun moduuli on päällä yhdistetylle solmullesi. Sen loki piirtää naapurimäärän ja keskimääräisen SNR:n kullekin raportille ja listaa jokaisen raportin sekä jokaisen pyynnön, johon ei tullut vastausta. Katso [Paikallinen mesh-haku](discovery#neighbor-info) moduulin käyttöönotosta.
 
-## Isäntälaitteen mittausarvot
+## Isäntämittarit
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Solmut, jotka käyttävät MT_SW:tä Linux-isännällä, kuten Raspberry Pi:llä, raportoivat isännän oman kunnon — vapaan muistin, vapaan levytilan, yhden, viiden ja viidentoista minuutin kuormituskeskiarvot sekä sen, kuinka kauan isäntä on ollut käynnissä. **Isäntämittarit**-rivi on aina listattu; sen kaaviopainike näkyy, kun solmu on raportoinut ne.
 
-## Pax mittarit
+## PAX-mittarit
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+PAX-laskurimoduulia käyttävä solmu raportoi, kuinka monta Wi-Fi- ja Bluetooth-laitetta se näki lähellä, väkimääräarviona, ja piirtää kaksi lukua niiden kokonaissumman kanssa. **PAX-mittarit**-rivi on aina listattu; sen kaaviopainike näkyy, kun solmu on raportoinut ne. Luvut ovat laitteita, eivät ihmisiä.
 
-## Aiheeseen liittyvät aiheet
+## Aiheeseen liittyvät
 
-- [Radiot](nodes) — radioluettelo, suodatus ja lajittelu
-- [Telemetria ja anturit](telemetry-and-sensors) — tuetut anturit ja määritykset
-- [Signaalimittari](signal-meter) — miten signaalin laatu lasketaan SNR- ja RSSI-arvoista
-- [Paikallinen mesh-verkon etsintä](discovery) — reitiselvityksen tiedot ja naapuritiedot
-- [Yksiköt ja aluekohtaiset asetukset](units-and-locale) — lämpötilan, etäisyyden ja nopeuden näyttömuodot
+- [Solmut](nodes) — solmuluettelo, suodatus ja lajittelu
+- [Telemetria ja anturit](telemetry-and-sensors) — tuetut anturit ja asetukset
+- [Signaalimittari](signal-meter) — miten signaalin laatu lasketaan SNR:stä ja RSSI:stä
+- [Paikallinen mesh-haku](discovery) — reittiseurannan yksityiskohdat ja naapritiedot
+- [Yksiköt ja kieli](units-and-locale) — lämpötilan, etäisyyden ja nopeuden näyttömuodot

@@ -1,78 +1,79 @@
 ---
-title: Virheenjäljityslokitiedot
+title: Vianetsintälokit
 parent: Käyttöopas
 nav_order: 22
-last_updated: 2026-11-15
-description: Tarkastele ja vie sovelluksen omat virheenjäljityslokitiedot suoraan sovelluksesta ja liitä lokitiedot GitHub-vikaraporttiin ongelmien selvittämisen helpottamiseksi — adb:tä ei tarvita.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
-  - debug-lokitiedot
+  - debug-logs
   - logcat
-  - sovelluslokitiedot
-  - vikailmoitus
+  - app-logs
+  - bug-report
 ---
 
-# Virheenjäljityslokitiedot
+# Vianetsintälokit
 
-Kun jokin toimii odottamattomasti, sovelluksen virheenjäljityslokitiedot ovat hyödyllisin liite vikaraporttiin. MT_SW voi kerätä ne **puolestasi suoraan sovelluksessa** — niiden keräämiseen ei tarvita `adb`:tä eikä työpöydän työkaluja.
+Kun jokin toimii väärin, sovelluksen vianetsintälokit ovat yksittäin hyödyllisin asia, jonka voit liittää virheilmoitukseen. MT_SW voi kerätä ne **puolestasi sovelluksen sisältä** — et tarvitse `adb`:tä tai mitään työpöytätyökaluja niiden keräämiseen.
 
-Avaa **Virheenjäljityspaneeli** kohdasta **Asetukset → Lisäasetukset → Virheenjäljityspaneeli**.
+Avaa **Vianetsintäpaneeli** kohdasta **Asetukset → Lisäasetukset → Vianetsintäpaneeli**.
 
-Jos teet vikailmoituksen, vie lokit (katso [Lokien vieminen](#exporting)) ja liitä `.txt`-tiedosto raporttiisi [MT_SW-Androidin vikaseurannassa](https://github.com/meshtastic/Meshtastic-Android/issues). Lokitietotallenne, joka kattaa hetken jolloin ongelma ilmeni, auttaa muuttamaan "ei toimi" -kuvauksen sellaiseksi, jonka kehittäjä pystyy oikeasti selvittämään.
+Jos teet ilmoituksen, vie lokit (katso [Vienti](#exporting)) ja liitä `.txt`-tiedosto ilmoitukseesi: raportoi MT_SW:n virheet kohdasta **Asetukset → Ilmoita virheestä tai ideasta** (Discord, ryhmät ja mesh); Meshtastic-Android-ongelmaseurantaan [Meshtastic-Android-ongelmat](https://github.com/meshtastic/Meshtastic-Android/issues) voi ilmoittaa vain silloin, kun virhe esiintyy myös alkuperäisessä sovelluksessa. Lokitallenne, joka kattaa hetken, jolloin ongelma tapahtui, muuttaa "ei toimi" -ilmoituksen asiaksi, jonka kehittäjä voi oikeasti jäljittää.
 
 ## Kaksi välilehteä
 
-The Debug Panel has three tabs:
+Vianetsintäpaneelissa on neljä välilehteä (**Laitelokit** on MT_SW:n lisäys):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Hyödyllinen mesh-verkon ja reitityksen toiminnan diagnosointiin.
-- **Sovelluslokitiedot** — sovelluksen oma diagnostiikkaloki (Androidin _logcat_), joka sisältää varoitukset, virheet ja pinoseurannat itse sovelluksesta. Tätä tarvitaan yleensä vikaraportissa.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paketit** — solmusi lähettämät ja vastaanottamat dekoodatut mesh-liikenteen paketit (protokollatason viestit). Hyödyllinen mesh- ja reititysongelmien selvittämiseen.
+- **Sovelluslokit** — sovelluksen oma diagnostiikkaloki (Android *logcat*), mukaan lukien varoitukset, virheet ja pinojäljet itse sovelluksesta. Tämä on yleensä se, mitä virheilmoitus tarvitsee.
+- **Laitelokit** — radion itsensä lähettämät reaaliaikaiset lokit (sama kuin sen sarjaportissa), haulla, tasovärein ja viennillä. Ota ensin käyttöön „Vianetsintälokit” laitteen tietoturva-asetuksista. Bluetoothin yli se toimii minkä tahansa laiteohjelmiston kanssa; Wi-Fi:n ja USB:n yli vain MT_SW-laiteohjelmistolla.
+- **Peili** — yhdistetyn solmun näytön reaaliaikainen näkymä kaukosäätimillä; katso [Peili](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Välilehdillä **Paketit** ja **Sovelluslokit** on kummallakin oma **vienti**-painike ja oma tiedosto, joten voit ottaa kumman tahansa tarvitset — tai molemmat.
 
-## Viewing packets
+## Pakettien katselu
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Välilehti **Paketit** listaa jokaisen tallennetun paketin. Napauta yhtä laajentaaksesi sen, myös dekoodatun hyötykuorman, jos sellainen on.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Haku** — kirjoita kenttään **Hae lokeista…** korostaaksesi osumat ja siirry niiden välillä nuolilla.
+- **Suodattimet** — lisää omia tekstisuodattimia tai valitse **Esiasetetut suodattimet**: oma solmutunnuksesi, yleislähetysosoite `!ffffffff`, `decoded`, tämän päivän päivämäärä ja jokainen porttinimi. Osumakytkin vaihtaa sen välillä, osuuko mikä tahansa suodatin vai kaikki.
+- **Asetukset** — vaihde-kuvake näyttää **Tallenna mesh-lokit**, joka kytkee paketeiden kirjoittamisen lokiin päälle tai pois, ja **MeshLog-säilytysaika**, yhdestä tunnista vuoteen, tai **Älä koskaan poista lokeja**.
+- **Tyhjennä lokit** — roskakori-kuvake poistaa kaikki tallennetut paketit vahvistuksen jälkeen.
 
-## Sovelluslokitietojen tarkastelu
+## Sovellusten lokien katselu
 
-**Sovelluksen lokit** -välilehdellä näkyvät tämän **sovelluksen** uusimmat lokirivit — ei koskaan muiden puhelimesi sovellusten.
+Välilehti **Sovelluslokit** näyttää vain **tämän sovelluksen** viimeisimmät lokirivit — ei koskaan muiden sovellusten lokeja puhelimellasi.
 
-- **Haku** — kirjoita hakukenttään suodattaaksesi vastaavat lokirivit.
-- **Tasosuodatin** — **V / D / I / W / E** -painikkeilla voit näyttää tai piilottaa Verbose-, Debug-, Info-, Warn- ja Error-lokirivit. Piilota taso napauttamalla sitä. Napauta uudelleen, niin se tulee takaisin näkyviin. Vakavat virheet näytetään aina.
-- **Päivitä** — päivityskuvake lukee uusimmat lokitiedot uudelleen.
+- **Haku** — kirjoita hakukenttään suodattaaksesi osumat sisältävät rivit.
+- **Tasosuodatin** — **V / D / I / W / E** -sirut kytkevät Verbose-, Debug-, Info-, Warn- ja Error-rivit päälle tai pois. Napauta tasoa piilottaaksesi sen; napauta uudelleen palauttaaksesi. Fatal-rivit näytetään aina.
+- **Päivitä** — päivityskuvake lukee uusimmat lokit uudelleen.
 
-Virhe- ja varoitusrivit on korostettu, jotta ongelmat erottuvat paremmin.
+Virhe- ja varoitusrivit on värjätty, jotta ongelmat erottuvat.
 
-## Mirror
+## Peili
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Välilehti **Peili** näyttää yhdistetyn solmun näytön. Ilman yhteyttä se lukee **Ei yhdistettynä laitteeseen.** ja kun solmu ei ilmoita näyttöä, se lukee **Näyttöpeili vaatii uudemman laiteohjelmiston**; silloinkin D-padi lähettää näppäimiä.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Peili pois / Peilataan** — kytkin suoratoistaa näytön jatkuvasti, ja **Päivitä** hakee yhden kuvan. E-ink-näytöllä suosi **Päivitä**-painiketta, koska näyttö päivittyy hitaasti.
+- **D-padi** — nuolinäppäimet, **OK** ja **Takaisin** painavat solmun painikkeita.
+- **Näppäimistö** — **Näppäimistö**-siru sieppaa näppäimet: nuolet liikuttavat, Enter on OK, Esc on takaisin, ja kirjoitettu teksti menee solmuun. Solmussa ilman kosketusnäyttöä peilatun näytön napauttaminen vaihtaa myös sitä. Kosketusta tukevassa solmussa kuvan napautus tai pitkä painallus lähettää kosketuksen, ja pyyhkäisy lähettää yhden suunnan.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Peilaus pysähtyy, kun poistut välilehdeltä, ja säätimet ovat pois hallitussa solmussa.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Peilaus vaatii laiteohjelmiston uudemman kuin 2.8.2 solmussa, jossa on BaseUI. InkHUD-solmuja ei voi peilata, ja Meshtastic UI (MUI) -solmut vain laiteohjelmistolla, joka on koottu MUI-peilauksella (mitään julkaisua ei kytke sitä päälle), ja vain piirilevyillä, jotka voivat myös ajaa BaseUI:ta. MUI-solmu suoratoistaa yhteen yhteyteen kerrallaan, joten toinen sovellus ei saa kuvaa, ennen kuin ensimmäinen lopettaa.
 
-## Lokien vienti
+## Vienti
 
-Napauta **latauskuvaketta** tallentaaksesi nykyiset lokitiedot tiedostoon. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Napauta **lataa**-kuvaketta tallentaaksesi nykyiset lokit tiedostoon. Sovellus näyttää ensin varoituksen siitä, mitä tiedosto sisältää — vahvista se, ja valitse sitten järjestelmän tiedostonvalitsimella, minne tiedosto menee. Tiedoston nimessä on aikaleima (esimerkiksi `meshtastic_logcat_20260701_143312.txt`), joten toistuvat viennit eivät koskaan ylikirjoita toisiaan. Sama varoitus suojaa **Paketit**-välilehden viennin. Varoituksen jälkeen sovellus kysyy muodon: teksti tai JSON (samat tiedot ilman avaimia ja salasanoja, jäsennellyssä muodossa), pakettilokeille, laitelokeille ja logcatille.
 
-Liitä tämä tiedosto GitHub-vikaraporttiisi.
+Liitä tiedosto ilmoitukseesi (katso yllä, minne lähetetään).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Yksityisyys:** Viennit **peittävät** automaattisesti yksityiset avaimet, ylläpitoavaimet, istunnon tunnussanat ja kanavien PSK:t sekä estävät raakojen pakettien tavut. Kaikki muu säilyy — tiedosto voi sisältää viestisi tekstin, tarkat sijainnit ja solmujen tiedot. Lue se ennen julkista jakamista, ja jaa yksityisesti, jos olet epävarma.
 
 ## Työpöytä
 
-Työpöytäsovelluksessa ei ole järjestelmän logcat-lokitietoa, joten **Sovelluslokit**-välilehti näyttää sen sijaan sovelluksen itse keräämät lokit. Haku, suodatus ja vienti toimivat samalla tavalla. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Työpöytäsovelluksessa ei ole järjestelmän logcat-lokia, joten välilehti **Sovelluslokit** näyttää sovelluksen oman tallennetun lokitulosteen. Haku, suodatus ja vienti toimivat samalla tavalla. Julkaisuversiot tallentavat Info-, Warn- ja Error-rivit; Verbose- ja Debug-rivit näkyvät vain kehitysversioissa.
 
-## Aiheeseen liittyvät aiheet
+## Aiheeseen liittyvää
 
-- [Ohjeet ja sovelluksen sisäinen dokumentaatio](help-and-docs) — tämän dokumentaation lukeminen offline-tilassa sovelluksessa
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Ohje ja sovelluksen sisäiset ohjeet](help-and-docs) — tämän dokumentaation lukeminen offline sovelluksen sisällä
+- [Yhteydet](connections) — jos ongelma on yhteyden muodostaminen solmuun

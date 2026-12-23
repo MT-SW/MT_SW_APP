@@ -3,267 +3,266 @@ title: Yhteydet
 parent: Käyttöopas
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
   - tcp
   - websocket
-  - pariliitos
+  - pairing
 ---
 
 # Yhteydet
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW tukee useita siirtotapoja, joilla puhelin tai tietokone voi viestiä solmun kanssa.
 
 ## Bluetooth (BLE)
 
 Bluetooth Low Energy on oletus ja yleisin yhteystapa Androidilla.
 
-### Radion pariliittäminen
+### Radion parilliminen
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Avaa sovellus ja siirry **Yhdistä**-välilehdelle.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Kytke solmu päälle. Useimmat solmut mainostavat itseään Bluetoothin kautta heti käynnistyttyään, joten parilliseen tilaan ei tarvitse siirtyä. Solmut, joissa on värillinen kosketusnäyttö, toimitetaan Bluetooth pois päältä, joten kytke se ensin päälle solmun omasta näytön valikosta.
+2. Avaa sovellus ja siirry välilehdelle **Yhdistä**.
+3. Napauta **Hae Bluetooth-laitteita**. Lähellä olevat mesh-solmut ilmestyvät luetteloon.
+4. Valitse solmu luettelosta.
+5. Android pyytää parilliskoodin. Jos solmussa on näyttö, se näyttää kuusinumeroisen PIN-koodin. Kirjoita se Androidin ikkunaan. Jos solmussa ei ole näyttöä, PIN-koodi on `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Bluetooth-laitteiden haku, luettelossa löydetty solmu](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Yhdistäminen QR-koodilla tai NFC-tunnisteella
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Osassa solmuista on yhdistyskoodi, joka on painettu tarraan tai näkyy solmun näytöllä. Skannaa se puhelimen kameralla tai avaa välilehden **Yhdistä** kelluva painike, napauta **Skannaa yhdistyskoodin QR-koodi** ja osoita koodiin. Sama painike hyväksyy myös linkin, joka on liitetty URL-osoitteena. Koodi voi tulla myös NFC-tunnisteesta: pidä puhelin tunnisteen päällä, jossa on linkin muoto `meshtastic://meshtastic/connections`, tai valitse ensin painikkeesta **Skannaa yhdistyskoodi NFC:llä**. Sovellus kysyy, halutaanko yhdistää, ja näyttää solmun osoitteen sekä parilliskoodin, jos koodissa sellainen on. Napauta **Yhdistä**, niin sovellus kopioi PIN-koodin ja parilliuttaa laitteen. Androidiin 16 asti sovellus syöttää PIN-koodin itse, ja jos Android ei sitä hyväksy, parilliikkuna kysyy sitä. Androidilla 17 parilliikkuna kysyy koodin, ja liität sen itse. MT_SW-valinta: jos olet kytkenyt tuontivalikon päälle yläpalkissa (Asetukset, MT_SW-ominaisuudet), sama valikko on välilehden **Yhdistä** yläosan plus-painike kelluvan painikkeen sijaan. iPhonella ja iPadilla valikko skannaa kameralla (iOS pyytää kameran käyttöluvan) tai ottaa linkin URL-osoitteena. NFC-tunnisteet eivät ole siellä käytettävissä.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Skannattu koodi, joka ei ole mesh-yhdistyskoodi, tai jonka osoitetta sovellus ei voi käyttää, näyttää viestin „Tämä koodi ei ole mesh-yhdistyskoodi.” eikä yhdistä mihinkään. Verkko-osoite tarvitsee isäntänimen ja USB-osoite portin nimen. Koodin PIN-koodi, joka ei ole kuusinumeroinen luku väliltä 100000–999999 (eli ei alussa nollaa), jätetään huomiotta, ja parilliuksessa se kysytään tavalliseen tapaan.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Jos haluat tehdä yhdistyskoodin solmulle, johon olet yhdistetty, napauta yhteyskortissa **Tulosta tarra**. Se tulostaa yhdistystarran Niimbot D110- tai B1-tarratulostimella samalla tavalla kuin [yhteystieto tulostetaan nimikylttinä](nodes#printing-a-name-tag). Solmun nimet ovat koodin vieressä otsikon SCAN TO CONNECT alla kaikilla tarranpituuksilla. Alarivi kertoo, miten skannaus yhdistää (Bluetooth, Wi-Fi tai Ethernet, ja „PIN”, jos koodissa on PIN-koodi), ja lisää solmun tunnuksen, jos se mahtuu. B1-kortissa solmun tunnus on omalla rivillään. Painike näkyy Android-puhelimella, jossa on Bluetooth, ja solmulle, joka on yhdistetty Bluetoothilla tai verkon kautta. USB-yhteydessä ei ole koodia jaettavaksi.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Turvallisuus:** Kun solmu on yhdistetty Bluetoothilla ja parittuu kiinteällä PIN-koodilla väliltä 100000–999999, koodi sisältää tämän PIN-koodin, ja kuka tahansa, joka skannaa tarran, voi parittua solmun kanssa. Poista **Sisällytä parilliskoodi** tulostuslomakkeesta, jos haluat tulostaa pelkän osoitteen. PIN-koodia ei koskaan tulosteta tekstinä, eikä sovellus aseta tai muuta sitä. Verkon kautta yhdistetty solmu tai solmu, joka parittuu satunnaisella PIN-koodilla tai ilman sitä, saa koodin ilman PIN-koodia.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Jos haluat vaihtaa parilliustavan tai kytkeä Bluetoothin päälle solmulle, jossa se on pois päältä, avaa **Asetukset → Laitteen asetukset → Bluetooth**. Katso [Asetukset — Radio ja käyttäjä](settings-radio-user). Lisätietoja on meshtastic.orgin sivulla [Bluetooth-asetukset](https://meshtastic.org/docs/configuration/radio/bluetooth).
 
-Vaihda bluetooth-, verkko- ja USB-yhteyksien välillä käyttämällä yhteyskortin alapuolella olevaa yhteysvalitsinta (vain yksi yhteystapa voi olla aktiivinen kerrallaan):
+Käytä siirtotavan valitsinta, eli yhteyskortin alla olevaa painikeriviä, vaihtaaksesi Bluetooth-, Verkko- ja USB-siirtotapojen välillä (kerrallaan on aktiivinen vain yksi):
 
-![Yhteydet-näkymä, jossa yhteystavan valitsin näyttää Bluetooth-, Verkko- ja USB-vaihtoehdot](../../assets/screenshots/connections_transport_filters.png)
+![Yhteydet-näkymä, siirtotavan valitsin näyttää Bluetoothin, Verkon ja USB:n](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Laitteistossa ilman Bluetooth LE -tukea valitsimesta puuttuu **Bluetooth**, ja laitteistossa ilman USB-isäntää valitsimesta puuttuu **USB**. Kun **Verkko** on ainoa jäljellä oleva siirtotapa, valitsin piilotetaan.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Vinkki:** Jos solmu ei näy, tarkista, ettei se ole jo yhdistettynä toiseen puhelimeen tai ettei se ole kantaman ulkopuolella.
 
-Näytössä kerrotaan kaikki sovelluksen puolella olevat syyt, jotka estävät haun, sekä niiden ratkaisut:
+Näyttö kertoo nimeltä, mikä sovelluksen puolella estää haun, ja mitä voit tehdä asialle:
 
-| Näet seuraavan                                                           | Mitä se tarkoittaa                                                                                                                                                                           |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kortti pyytää **Lähistön laitteet** -käyttöoikeutta                      | Käyttöoikeutta ei ole myönnetty. **Myönnä käyttöoikeus** pyytää sitä. Kun Android lakkaa kysymästä, painikkeeksi muuttuu **Avaa asetukset**. |
-| **Bluetooth on pois käytöstä**                                           | Bluetooth-sovitin on poistettu käytöstä – kortti avaa Bluetooth-asetukset.                                                                                                   |
-| **Bluetooth-laitteiden haku edellyttää myös sijaintipalvelujen käyttöä** | Vain Android 11:ssä ja vanhemmissa versioissa: käyttöoikeus on myönnetty, mutta järjestelmän sijaintipalvelut ovat pois käytöstä.            |
-| No card, and **No Bluetooth devices seen** under the header              | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                                    |
+| Mitä näet | Mitä se tarkoittaa |
+|---|---|
+| Kortti, joka pyytää **Lähellä olevat laitteet** -lupaa | Lupaa ei ole annettu. **Myönnä lupa** pyytää sitä. Kun Android lopettaa kysymisen, painike muuttuu **Avaa asetukset** -painikkeeksi. |
+| **Bluetooth on pois päältä** | Sovitin on poistettu käytöstä — kortti avaa Bluetooth-asetukset. |
+| **Bluetooth-haku vaatii myös sijaintipalvelut** | Vain Android 11 ja vanhemmat: lupa on annettu, mutta järjestelmän sijaintikytkin on pois päältä. |
+| Ei korttia, ja otsikon alla lukee **Bluetooth-laitteita ei ole nähty** | Mikään puolella ei estä hakua. Solmu on kantaman ulkopuolella, pois päältä tai jo yhdistettynä muualle. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Selitys on tuossa kortissa, ei hakupainikkeessa: jos olet kieltäytynyt kerran, napauttamalla **Hae Bluetooth-laitteita** Android kysyy lupaa uudelleen suoraan.
 
 ### Yhteyden tila
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Välilehden **Yhdistä** kuvake navigointipalkissa näyttää yhteyden tilan värillä:
 
-| Ikoni | Tila                 | Kuvaus                                                                                                                                |
-| ----- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢    | Yhdistetty           | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠    | Yhdistetään          | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴    | Ei yhdistetty        | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡    | Laite on lepotilassa | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Kuvake | Tila | Kuvaus |
+|------|-------|-------------|
+| 🟢 | Yhdistetty | Aktiivinen yhteys solmuun. Merkki näyttää käytössä olevan siirtotavan: Bluetooth, Wi-Fi tai USB |
+| 🟠 | Yhdistetään | Yhdistetään, ladataan solmun asetuksia ja solmuluetteloa tai yhdistetään uudelleen pudotuksen jälkeen, ja seuraavaan yritykseen on laskuri |
+| 🔴 | Ei yhteyttä | Ei aktiivista yhteyttä, tai sovellus lopetti yrittämisen virheen jälkeen. Yritä uudelleen napauttamalla **Yhdistä** |
+| 🟡 | Laite nukkuu | Virransäästävä solmu katkaisi Bluetooth-yhteyden nukkuakseen. Sovellus odottaa, että se herää ja yhdistyy uudelleen, eikä yhdistämistä ole epäonnistunut |
 
-Nämä ovat neljä yhteystilaa, joita sovellus käyttää. "Laite lepotilassa" on normaali virransäästöasetuksissa eikä vaadi mitään toimenpiteitä.
+Sovellus tuntee nämä neljä tilaa. „Laite nukkuu” on normaali tila virransäästöasetuksilla eikä vaadi toimenpiteitä.
 
-Yhteyttä muodostettaessa tilailmaisin näyttää nykyisen yhteyden tilan — napauta **Lopeta yhteyden muodostaminen** keskeyttääksesi yrityksen:
+Yhdistäessä tilailmaisin näyttää nykyisen tilan. Napauta **Lopeta yhdistäminen** keskeyttääksesi yrityksen:
 
-![Yhdistämisen tila](../../assets/screenshots/connections_connecting.png)
+![Yhdistymisen tila](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Tilarivi kertoo käynnissä olevan vaiheen: yhdistetään radioon, sitten ladataan sen asetukset ja solmuluettelo. Vaihe, joka kestää alle puoli sekuntia, ohitetaan eikä näy välähdyksenä. Pudotuksen jälkeen laskuri kertoo, milloin seuraava yritys tehdään. Kun yritys epäonnistuu, sen alla oleva rivi kertoo syyn:
 
-| Viesti                               | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Viesti | Mitä tehdä |
+|---|---|
+| Radiota ei löydy | Kytke solmu päälle ja tule lähemmäs. |
+| Yhdistäminen ei onnistunut | Irrota solmu muista sovelluksista ja laitteista. Muuten tule lähemmäs tai unohda solmu Bluetooth-asetuksissa ja parita uudelleen. |
+| Radio tarvitsee parilliuksen | Parita, kun järjestelmä kysyy, PIN-koodilla solmun näytöltä tai sen kiinteällä PIN-koodilla, jos sellainen on asetettu. |
+| Radio katkaisi yhteyden | Yleensä parilliuksesta puuttuu: yritä uudelleen ja anna PIN-koodi, kun sitä kysytään. |
+| Parilliminen epäonnistui | Tarkista PIN-koodi ja parita uudelleen. |
+| Yhteys katkesi | Tule lähemmäs. Sovellus yrittää jatkuvasti uudelleen. |
+| Bluetooth on pois päältä | Kytke se päälle. Androidilla 11 ja vanhemmilla viesti mainitsee myös sijaintipalvelut, joita haku siellä tarvitsee. |
 
-The platform's own error text goes to the app log, not the card.
+Alustan oma virhetieto menee sovelluksen lokiin, ei kortille.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Kun yhteys on muodostettu, yhteyskortti näyttää solmun nimen ja laiteohjelmiston version, signaalin voimakkuuden Bluetoothin yli sekä LoRa-moduulin esiasetuksen ja alueen, esimerkiksi „Pitkä kantama – nopea · Yhdysvallat”. Solmu, jolla on omat modeemiasetukset, näyttää esiasetuksen sijasta **Mukautettu**. Napauta esiasetusriviä avataksesi LoRa-näytön.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Jos solmua ei ole vielä valittu, yhteyskortissa lukee **Laitetta ei ole valittu**. Paneeli, jossa ei ole mitään listattavaa, kertoo sen otsikon alla vihjeen kanssa:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Verkko    | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Paneeli | Mitä se näyttää |
+|---|---|
+| Bluetooth | **Bluetooth-laitteita ei ole nähty** ja „Varmista, että olet laitteen kantamalla.” Aloita haku otsikosta. |
+| Verkko | **Verkkolaitteita ei ole nähty** ja „Varmista, että olet samassa verkossa kuin laite.” Näkyy vain, kun mitään ei ole löydetty ja **Viimeisimmät verkkolaitteet** on tyhjä. **Lisää laite käsin…** on sen alapuolella. |
+| USB | **USB-laitteita ei havaittu** ja „Yhdistä laite USB-datakaapelilla käyttääksesi sarjaporttia.” Selaimessa **Sarjalaitteita ei ole lisätty**, ja ohjeena **Lisää sarjalaite…**. |
 
 ### Bluetoothin vianmääritys
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Paritus hylätty:** Poista laite Androidin Bluetooth-asetuksista ja yritä uudelleen.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Solmua ei löydy:** Kytke Bluetooth pois päältä ja takaisin päälle. Androidilla 11 ja vanhemmilla tarkista myös, että järjestelmän sijaintipalvelut ovat päällä. Nuo versiot eivät palauta hakutuloksia ilman niitä.
+- **Bluetooth-haku ei käynnistynyt:** Yritä uudelleen, ja jos ongelma toistuu, kytke Bluetooth pois päältä ja takaisin päälle.
+- **Yhteys katkeilee:** Tule lähemmäs solmua ja tarkista häiriölähteet.
+- **Parilliminen epäonnistui tai ei valmistunut:** Tarkista, että **Lähellä olevat laitteet** -lupa on annettu, ja parita uudelleen.
+- **Parilliminen hylättiin:** Unohda laite Androidin Bluetooth-asetuksista ja yritä uudelleen.
+- **Vakaata yhteyttä ei saatu toistuvista yrityksistä huolimatta:** Sovellus lopetti yrittämisen kolmen epäonnistuneen kättelyn jälkeen. Solmu, joka epäonnistuu jatkuvasti, kaatuu yleensä uudelleenyhdistyksessä. Katkaise solmusta virta ja käynnistä se uudelleen, napauta sitten sitä välilehdellä **Yhdistä**, niin alkaa uusi yritys.
 
-## USB-sarjaporttiyhteys
+## USB-sarjayhteys
 
-USB-yhteydet tarjoavat langallisen vaihtoehdon, hyödyllinen työpöytäkäytössä tai kun Bluetooth ei ole käytettävissä.
+USB-yhteys on langallinen vaihtoehto, hyödyllinen työpöydällä tai silloin, kun Bluetooth ei ole käytettävissä.
 
-### Asetukset
+### Asennus
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
+1. Yhdistä solmu puhelimeesi USB-datakaapelilla. Pelkän latauksen kaapelit eivät kuljeta datalinjoja, eikä solmu sellaisella kaapelilla näy luettelossa koskaan.
+2. Sovellus pyytää USB-lupaa. Napauta **Salli**.
 3. Yhteys muodostetaan automaattisesti.
 
-> ℹ️ **Huomautus:** USB-yhteydet edellyttävät Android-laitteissa OTG-tukea.
+> ℹ️ **Huomio:** USB-yhteys vaatii Android-laitteissa OTG-tuen.
 
-### Troubleshooting USB
+### USB:n vianmääritys
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB-lupa evätty:** Irrota solmu ja kytke se uudelleen. Android kysyy lupaa uudelleen yhdistäessä.
+- **Solmua ei ole luettelossa:** Tarkista, että kaapeli siirtää dataa eikä vain virtaa, ja että puhelin tukee OTG:tä.
 
-## TCP/IP (Verkko)
+## TCP/IP (verkko)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Osa mesh-solmuista tukee Wi-Fi- tai Ethernet-yhteyttä, jolloin paikallisen verkon kautta voi muodostaa TCP-yhteyden. Vie solmu ensin verkkoosi. Yhdistä siihen Bluetoothin tai USB:n kautta, avaa **Asetukset → Laitteen asetukset → Verkko**, ja kohdassa **Wi-Fi-asetukset** kytke **WiFi käytössä** päälle ja anna **SSID** sekä **Salasana**. Verkkonäyttö näkyy vain solmuille, joiden laitteisto tukee Wi-Fi:tä tai Ethernetiä. Kun solmulla on osoite, palaa tänne ja yhdistä siihen verkon kautta.
 
 ### Yhdistäminen verkon kautta
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Löydetyt laitteet näkyvät luettelossa; yhdistä napauttamalla haluamaasi laitetta.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Varmista, että solmu on samassa paikallisessa verkossa kuin puhelin tai tietokone.
+2. Valitse välilehdellä **Yhdistä** siirtotavan valitsimesta **Verkko**.
+3. Valitse solmu jollakin kahdesta tavasta:
+   - **Hae verkkolaitteita**: kytke tämä päälle, jotta paikallisessa verkossa itseään mainostavat solmut löytyvät automaattisesti (mDNS / `_meshtastic._tcp`). Löydetyt laitteet näkyvät luettelossa, ja yhdistät napauttamalla yhtä niistä.
+   - **Lisää laite käsin…**: anna solmun IP-osoite (tai isäntänimi) ja portti (oletus: `4403`), tai `ws://`- tai `wss://`-URL-osoite, jolla tavoitat solmun WebSocketin kautta (alla).
+4. Aiemmin käytetyt verkko-osoitteet muistetaan kohdassa **Viimeisimmät verkkolaitteet**, jotta yhteyden voi muodostaa uudelleen (pidä painettuna poistaaksesi yhden).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Solmu, jonka laiteohjelmisto tarjoaa WebSocket-puhelinliittymän, vastaa osoitteessa `/api/v1/ws`. Julkaistu laiteohjelmisto ei vielä tarjoa sitä. Anna sen osoite URL-muodossa, kuten `ws://192.168.1.50` tai `wss://meshtastic.local:9443`. Polku on oletuksena `/api/v1/ws`, ja portti kirjoitetaan URL-osoitteeseen, joten porttikenttää ei käytetä. Solmuissa on itse allekirjoitettu varmenne, jota sovellus ei luota, joten Androidilla ja työpöydällä yhdistä `ws://`-osoitteella.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Jos solmulla ei ole mitään osoitteessa `/api/v1/ws`, sovellus kertoo, ettei sen laiteohjelmisto vielä tue WebSocket-yhteyksiä, ja neuvoo päivittämään laiteohjelmiston tai yhdistämään TCP:n kautta. Jos yhteys evätään jostain muusta syystä, tai osoitteen polku on eri, sovellus neuvoo tarkistamaan, että polku on `/api/v1/ws` ja että solmun laiteohjelmistossa on WebSocket-liittymä. Sovellus hylkää WebSocket-osoitteen portissa `4403`, joka on solmun TCP-liittymä, ja osoitteen, jonka järjestelmä ei sovi porttiin: `ws://` portissa `443` tai `9443`, joissa laiteohjelmisto tarjoaa TLS:n. Osoitteet, jotka eroavat vain skeeman tai isännän kirjainkoon suhteen, tai oletusportin (`80` `ws://`:lle, `443` `wss://`:lle) suhteen, ovat sama laite.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Verkkohaku käyttää mDNS:ää, joka toimii vain, kun sekä puhelin että solmu ovat samassa aliverkossa. Jos puhelin ei ole lainkaan Wi-Fi-verkossa, sovellus varoittaa, että verkkohaku ei välttämättä löydä mitään. Androidilla 17 ja uudemmilla sovellus tarvitsee **Paikallisen verkon lupa** -luvan, jotta se voi tavoittaa solmun omassa Wi-Fi-verkossa lainkaan, ei vain löytääkseen sen, joten osoitteen kirjoittaminen käsin ei kiertä evättyä lupaa. Myönnä lupa Verkko-paneelin kortista tai **Asetusten** kohdasta **Käyttöoikeudet**. Julkisessa osoitteessa oleva solmu tai VPN:n kautta tavoitettu solmu ei tarvitse lupaa.
 
-### Milloin TCP-yhteyttä kannattaa käyttää
+### Milloin käyttää TCP:tä
 
-- Node is on the same local network
-- Testing with a simulated node
-- Ympäristöt, joissa Bluetoothissa on häiriöongelmia
+- Solmu on samassa paikallisessa verkossa
+- Testaus simuloidulla solmulla
+- Ympäristöt, joissa Bluetoothissa on häiriöitä
 
-### WiFi-määritys mPWRD-OS:lle
+### Wi-Fi-asennus mPWRD-OS:lle
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Asetukset → Wi-Fi-asennus mPWRD-OS:lle** on erillinen ja kapeampi työkalu. Se lähettää Wi-Fi-tunnukset Bluetoothin yli vain **mPWRD-OS**-laitteille niiden omalla protokollalla. Se ei määritä Wi-Fi:tä tavalliselle mesh-solmulle. Se on käytettävissä Androidilla, työpöydällä ja selaimessa.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Kirjaudu SSH-yhteydellä muuttaaksesi oletuskäyttäjätunnuksen ja salasanan.
+1. Avaa näyttö ja odota, kun sovellus etsii Bluetoothilla, ja napauta sitten laitettasi luettelossa. Jokaisella rivillä näkyy laitteen nimi ja signaalin voimakkuus sekä sen Bluetooth-osoite, jos alusta sen kertoo (Android ja työpöytä Linuxilla). macOS:llä, iOS:llä ja selaimessa alusta piilottaa osoitteen, joten valitse nimen perusteella. Napauta **Hae uudelleen**, jos laitetta ei näy. Selaimessa **Valitse laite** avaa selaimen oman luettelon.
+2. Linkki, joka nimeää laitteen osoitteella, näyttää ensin osoitteen sekä painikkeet **Yhdistä** ja **Peruuta**. Vertaa osoitetta laitteen osoitteeseen ja napauta sitten **Yhdistä**. Jos alusta ei kerro osoitteita, linkkiä ei voi käyttää: näyttö kertoo sen, ja valitset laitteen itse.
+3. Napauta **Hae verkkoja** ja valitse verkko kohdasta **Käytettävissä olevat verkot**, tai kytke **Piilotettu verkko** päälle ja kirjoita nimi kenttään **Verkon nimi (SSID)**.
+4. Anna **Salasana** ja napauta **Ota käyttöön**.
+Kun laite liittyy verkkoon, näyttö näyttää **Laite yhdistetty** -tilan ja sen **IP-osoitteen** (**IP ei saatavilla**, jos laite ei sitä ilmoittanut), sekä kortin **Viimeistele laitteen asetukset**, jossa on oletuskirjautuminen ja painike **Avaa SSH-asiakas**. Kirjaudu SSH:lla vaihtaaksesi oletuskäyttäjätunnuksen ja salasanan.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Jos haku ilmoittaa **Verkkoja ei löytynyt** tai epäonnistuu kokonaan, tuo puhelin lähemmäs laitetta ja hae uudelleen. Jos tulee **Wi-Fi-asetusten käyttöönotto epäonnistui**, tarkista salasana ja yritä uudelleen.
 
-## After Your First Connection
+## Ensimmäisen yhteyden jälkeen
 
-Being connected is not the same as being able to transmit.
+Yhteyden muodostaminen ei tarkoita, että voi lähettää.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Tehdasasetuksilla solmulle ei ole asetettu LoRa-aluetta, eikä se lähetä, ennen kuin asetat sen. Kun yhdistät tällaisen solmun ensimmäistä kertaa, sovellus avaa ohjatun asennuksen, ja välilehdellä **Yhdistä** näkyy kortti **Aseta alueesi**, joka avaa asennuksen uudelleen. Asennus alkaa esittelyllä (**Seuraava**, tai **Ei nyt** poistuaksesi) ja vie sinut neljän valinnan läpi ennen yhteenvetoa:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Alue.** Hae luettelosta alue, jolla olet. Sovellus ehdottaa kieli- ja aluenasetustesi mukaista; vahvista se tai valitse toinen. **Seuraava** pysyy pois käytöstä, kunnes alue on valittu.
+2. **Esiasetus.** Modeemin esiasetus määrittää meshin kantaman ja nopeuden, ja kaikki meshissä käyttävät samaa. **Tallenna** kirjoittaa alueen ja esiasetuksen yhdessä. Laiteohjelmistossa vanhempi kuin 2.8 solmu käynnistyy uudelleen tallennuksen jälkeen, ja asennus jatkuu, kun yhteys palaa.
+3. **Nimi.** Anna nimet, joita muut näkevät solmuluetteloissaan ja kartoillaan. Laiteohjelmistossa, joka sen tarjoaa, sivulla on myös **Tilaviesti**. **Tallenna** kirjoittaa nimet, ja **Ohita** siirtyy eteenpäin tallentamatta. Lisensoidut operaattorit ohittavat tämän sivun.
+4. **Lähellä olevat meshit.** Solmulla, jossa on [Mesh-majakka](discovery#mesh-beacon) -moduuli, kytke **Kuuntele majakoita** päälle, jotta saat lähellä olevien meshien kutsut, ja napauta sitten sellaisen kohdalla **Liity** tai **Lisää kanava**, jonka olet kuullut.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Asennus kirjoittaa vain siihen solmuun, johon olet yhdistetty, ja vain niin kauan kuin yhteys pysyy. Jos suljet asennuksen, sovellus ei avaa sitä uudelleen tälle solmulle omin päin. Kun alue on asetettu, kortti ei enää näy. Asetukset-näytössä on oma solmu -rivi, jossa lukee **Aseta radio**, kunnes alue on asetettu, ja sen jälkeen **Muokkaa radioasetuksia**.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Kun alue on asetettu, välilehti varoittaa myös, jos solmu on vain vastaanottava: kortti **Lähetys on pois käytöstä** kertoo: „Tämä laite voi vastaanottaa, mutta ei lähetä mitään LoRa-verkossa.” Napauta sitä avataksesi LoRa-näytön ja kytkeäksesi **Lähetys käytössä** takaisin päälle. Asettamaton alue estää jo solmua lähettämästä, joten sovellus mainitsee sen ensin, eikä näytä lähetyskorttia, ennen kuin alue on asetettu.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Nämä kortit näkyvät vain solmulle, johon olet yhdistetty, kun se ei ole hallitussa tilassa ja sen asetukset ovat muokattavissa.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Lisätietoja on kohdassa [Asetukset — Radio ja käyttäjä](settings-radio-user#lora-config).
 
-### Transparent mode
+### Läpinäkyvä tila
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Läpinäkyvässä tilassa oleva solmu on radio toiselle ohjelmalle, kuten meshtasticd:lle. Se välittää raa'at LoRa-kehykset tuolle ohjelmalle eikä tee mitään muuta, joten viestit, sijainnit, solmupäivitykset ja etähallinta eivät toimi sovelluksesta.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Kun yhdistät solmuun, jossa läpinäkyvä tila on päällä, sovellus näyttää ilmoituksen kahdella vaihtoehdolla:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Sammuta** poistaa läpinäkyvän tilan ja jättää kaikki muut LoRa-asetukset ennalleen. Tämä lopettaa minkä tahansa isännän, joka käyttää solmua radionaan. Sovellus ilmoittaa onnistumisesta, kun solmu vahvistaa asetuksen olevan pois päältä. Jos solmu ilmoittaa edelleen päällä olevaksi tai ei vastaa, ilmoitus kertoo sen ja tarjoaa **Yritä uudelleen**.
+- **Jätä päälle** sulkee ilmoituksen. Kortti **Läpinäkyvä tila on päällä** pysyy välilehdellä **Yhteydet** koko yhteyden ajan, ja napauttamalla sitä avaat ilmoituksen uudelleen. Ilmoitus tulee myös näkyviin, kun seuraavan kerran yhdistät solmuun.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Kun läpinäkyvä tila on päällä, viestikenttä korvataan rivillä, joka kertoo, että lähetys on pois käytöstä, ja uudelleenlähetys tai reaktio evätään samalla syyllä. Ilmoitukseen kirjoitettu vastaus evätään myös, ja ilmoitus kertoo syyn.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Voit muuttaa asetusta myös kohdassa **Asetukset → LoRa**, kortilla **Lisäasetukset**, sille solmulle, johon olet yhdistetty. Sen kytkeminen pois päältä vahvistetaan samalla tavalla: ilmoitus lukee asetuksen takaisin ja kertoo tuloksen. Päälle kytkeminen vahvistetaan myös: tallennus valmistuu, kun solmu ilmoittaa läpinäkyvän tilan päälle. Laiteohjelmisto, joka ei tue läpinäkyvää tilaa, jättää asetuksen huomiotta, ja tallennus kertoo siitä.
 
-## Live Update
+## Mukautuvat ilmoitukset
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Androidilla 16 ja uudemmilla **Asetuksissa** on rivi **Mukautuvat ilmoitukset** heti tietoosion yläpuolella (ilmoitusten hallinnan vieressä). Se laittaa tilapalkkiin ja palveluilmoitukseen yhden asian, jonka valitset:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Mesh-tila:** kaikki solmustasi — yhteys, kuinka monta solmua on verkossa, lukemattomat viestit, akku, käyttöaika, kanavan kuormitus ja ilmaisaika, liikenne (lähetetyt, vastaanotetut, virheelliset, kaksoiskappaleet, välitetyt), kohina ja laitteiston kuormitus: prosessori (CPU), RAM, flash, PSRAM ja Wi-Fi-signaalin voimakkuus (kaikki, mitä solmu ilmoittaa). Tilapalkki näyttää verkossa olevat solmut, esimerkiksi `5/12`.
+- **Seuraa solmua:** valitun solmun akku, signaali, rooli, kanavan kuormitus ja ilmaisaika, liikenne sekä prosessorin ja muistin kuormitus (mitä solmu viimeksi lähetti), milloin sitä viimeksi kuultiin, sen hypyt ja etäisyys omasta solmustasi. Tilapalkki näyttää sen akun, tai kuinka kauan sitten sitä kuultiin, jos se ei ilmoita akkua. Valitse solmu luettelosta, jossa suosikit ovat ensin, sitten viimeksi kuullut, tai hae se nimellä.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Napauta riviä käynnistääksesi toisen, vaihtaaksesi toiseen tai lopettaaksesi. Vain yksi toimii kerrallaan, ja se on pois päältä, kunnes käynnistät sen. Solmun tiedoissa **Seuraa mukautuvissa ilmoituksissa** aloittaa seurannan suoraan kyseiselle solmulle.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Kun jokin on käynnissä, rivi kertoo, mitä se näyttää, ja siinä on painike **Lopeta**. Palveluilmoituksessa on myös toiminto **Lopeta mukautuvat ilmoitukset**. Kumpikin lopettaa sen ja jättää radion yhdistettynä. Ilmoitus palaa tavalliseen yhteystilaansa ja mesh-tilastoihin.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Katkennut yhteys pitää sen käynnissä ja näyttää yhteyden tilan, kunnes solmu palaa. Yhteyden katkaiseminen, solmun vaihtaminen tai seurattavan solmun poistaminen tai sivuuttaminen lopettaa sen. Jos rivi kertoo, että mukautuvat ilmoitukset on sovellukselle kytketty pois päältä, Android näyttää sen tavallisena ilmoituksena, kunnes sallit ne järjestelmäasetuksissa.
 
 ## Uudelleenyhdistämisen toiminta
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Sovellus yhdistää uudelleen viimeksi valittuun solmuun käynnistyksessä. Voit vaihtaa siirtotapaa välilehdeltä **Yhdistä** milloin tahansa.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Solmu palvelee kerrallaan yhtä WebSocket-yhteyttä. Kun toinen sovellus ottaa sen („Toinen sovellus otti tämän radion WebSocket-yhteyden”), tai solmu sulkee yhteyden liian suuren viestin vuoksi, sovellus ei yhdistä itse uudelleen, vaikka verkko palaisi. Yhdistä uudelleen välilehdeltä **Yhdistä**, niin otat yhteyden takaisin.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Katkaise yhteys napauttamalla välilehden **Yhdistä** katkaisupainiketta:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Yhteyden katkaiseminen solmusta](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Pikaasetuslaatta
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Androidilla voit lisätä pikaasetuksiin laatan **MT_SW_APP**: vedä ilmoitusvarjo alas, napauta muokkauspainiketta (kynä) ja vedä laatta paikalleen.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Yhdistetty** — laatta on päällä ja näyttää solmusi lyhyen nimen. Napauta sitä katkaistaksesi yhteyden, sama kuin välilehden **Yhdistä** katkaisupainike.
+- **Yhdistetään** — laatta on päällä ja lukee „Yhdistetään”. Napauta peruuttaaksesi.
+- **Ei yhteyttä** tai **Laite nukkuu** — laatta on pois päältä. Napauta yhdistääksesi uudelleen viimeksi valittuun solmuun.
+- **Laitetta ei ole valittu** — napauta laattaa avataksesi välilehden **Yhdistä** ja valitaksesi solmun.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Yhteyden katkaiseminen unohtaa valitun solmun, joten katkaisun jälkeen laatta avaa välilehden **Yhdistä**. Jos Android ei anna sovelluksen yhdistää taustalla, laatta avaa sovelluksen, ja yhteys alkaa sieltä. Lukitulla puhelimella laatta pyytää avaamaan lukituksen ensin.
 
-## Työpöytäyhteydet
+## Työpöydän yhteydet
 
 Työpöydällä (Linux/macOS/Windows) sovellus tukee:
-
 - **Bluetooth (BLE)** — Kable-kirjaston kautta; toimii macOS:llä, Linuxilla ja Windowsilla
-- **USB-sarjaportti** — ensisijainen langallinen yhteystapa
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+- **USB-sarjayhteys** — ensisijainen langallinen yhteystapa
+- **TCP/IP** — verkkoon kytketyille solmuille, tai [WebSocket](#websocket) `ws://`-URL-osoitteella
 
-Katso [Työpöytäsovellus](desktop) alustakohtaiset tiedot ja pikanäppäimet.
+Katso alustakohtaiset tiedot ja pikanäppäimet kohdasta [Työpöytäsovellus](desktop).
 
-## Web Connections
+## Verkkoyhteydet
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+Verkkosovellus tavoittaa radion selaimen omien Bluetooth- ja sarjaliittymien kautta sekä [WebSocketin](#websocket) yli verkossa, joten käytettävissä oleva riippuu selaimesta:
 
-| Kuljetus   | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Verkko     | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+| Siirtotapa | Toimii selaimessa |
+|---|---|
+| Bluetooth | Chrome, Edge ja Opera Windowsilla, macOS:llä, ChromeOS:llä ja Androidilla. Chrome Linuxilla tarvitsee `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB-sarja | Chrome, Edge ja Opera tietokoneella. |
+| Verkko | Jokainen selain solmulle, joka tarjoaa WebSocket-puhelinliittymän. Selain ei voi avata TCP-yhteyttä portissa `4403`. |
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+Valitsin näyttää vain ne siirtotavat, jotka tässä selaimessa ovat, ja kortti kertoo, mitä puuttuu ja mitkä selaimet sen tukevat. Firefoxissa ja Safarissa ei ole Bluetoothia eikä sarjaliittymää, joten niissä on tarjolla vain **Verkko**.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+- **Bluetooth:** **Hae Bluetooth-laitteita** avaa selaimen laitevalitsimen. Solmun valitseminen siellä on valinta, ja sovellus yhdistää heti. Solmu, joka vaatii parilliuksen, pyytää järjestelmän kautta PIN-koodia, eli solmun näytöllä olevaa tai sen kiinteää PIN-koodia.
+- **USB-sarja:** selain listaa vain portit, jotka olet sallinut tälle sivustolle, joten kytketty solmu ei ilmesty itsestään. **Lisää sarjalaite…** avaa selaimen porttivalitsimen, rajattuna USB-sarjapiireihin ja kortteihin, joita mesh-solmut käyttävät, ja yhdistää valitsemaasi porttiin. **Näytä kaikki sarjaportit…** avaa sen ilman rajausta. Tunnettu kortti näkyy nimellä, kuten RAK4631, ja muut portit sirunsa tai USB-tunnuksensa mukaan.
+- **Verkko:** **Lisää laite käsin…** hyväksyy `ws://`- tai `wss://`-URL-osoitteen tai pelkän isäntänimen. Pelkkä isäntänimi portissa `443` tai `9443`, joissa laiteohjelmisto tarjoaa TLS:n, yhdistää `wss://`-osoitteella, ja portissa `80` `ws://`-osoitteella. Muissa porteissa se käyttää `wss://`-osoitetta, jos sivu itse avattiin `https://`-osoitteella, ja muuten `ws://`-osoitetta. meshtasticd:llä käytä porttia `9443`: sen tavallinen `HTTPPort` kuuntelee vain solmua itseään, ellei `HTTPBindAll` ole päällä. IPv6-osoite kirjoitetaan hakasulkeisiin, kuten `[fd00::1]`. Selaimessa ei ole verkkohakua. `wss://`-osoite tarvitsee ensin solmun varmenteen hyväksymisen: avaa välilehdessä `https://` ja solmun osoite sekä portti, kuten `https://192.168.1.50:9443`, ja hyväksy varoitus. Chrome kysyy lupaa paikalliseen verkkoon ensimmäisen kerran, kun `https://`-osoitteella avattu sivu tavoittaa solmun. Jotkin selaimet estävät `ws://`-osoitteen tällaiselta sivulta, joten käytä siellä `wss://`-osoitetta. Selain ei kerro sivulle, miksi WebSocket-yhteys epäonnistui, joten sovelluksen viesti luettelee, mitä tarkistaa sille osoitteelle, jota se yritti.
 
-## Aiheeseen liittyvät aiheet
+## Aiheeseen liittyvää
 
-- [Aloitus](onboarding) — ensikäynnistyksen käyttöönotto ja käyttöoikeudet
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Radiot](nodes) — katso, ketkä muut ovat mesh-verkossasi
+- [Aloitus](onboarding) — ensimmäisen käynnistyksen asennus ja luvat
+- [Asetukset — Radio ja käyttäjä](settings-radio-user) — Bluetooth-, alue- ja verkkoasetukset
+- [Viestit ja kanavat](messages-and-channels) — ensimmäisen viestin lähettäminen, kun solmu on yhdistetty
+- [Solmut](nodes) — näe, kuka muu on meshissäsi
 - [Työpöytäsovellus](desktop) — työpöytäkohtaiset yhteystiedot
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Tuetut laitteet](https://meshtastic.org/docs/hardware/devices) — täysi luettelo yhteensopivista solmuista meshtastic.orgissa
