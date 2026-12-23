@@ -130,6 +130,11 @@ data class AiModelInfo(
     val descriptionPl: String = "",
     val descriptionEn: String = "",
     val pageUrl: String = "",
+    /**
+     * True for a model that a newer one took over: it is listed only for people who already have it, so their choice
+     * keeps working until they download the new one.
+     */
+    val replaced: Boolean = false,
 ) {
     /** True when the engine of this model exists on the platform the app runs on. */
     val engineReady: Boolean
@@ -165,6 +170,8 @@ object AiModels {
     const val BIELIK_45B = "bielik-4_5b-q8"
     const val BIELIK_7B = "bielik-minitron-7b-q4"
     const val BIELIK_11B = "bielik-11b-v3-q4"
+    const val BIELIK_11B_32 = "bielik-11b-v32-q4"
+    const val QWEN4_35B = "qwen4-35b-a3b-q4"
     const val PLLUM_12B = "pllum-12b-q4"
     const val QWEN_27B = "qwen38-27b-q4"
     const val GPT_OSS_20B = "gpt-oss-20b-mxfp4"
@@ -221,6 +228,10 @@ object AiModels {
 
     private fun hf(repo: String, name: String, mb: Int, kind: AiFileKind = AiFileKind.MODEL) =
         AiModelFile("$HF$repo/resolve/main/$name", name, mb, kind)
+
+    /** One part of a model split into several files, which lie in [folder] of the repository. */
+    private fun part(repo: String, folder: String, name: String, mb: Int) =
+        AiModelFile("$HF$repo/resolve/main/$folder/$name", name, mb)
 
     // ---- GGUF models run by llama.cpp (computer and phone) ----
 
@@ -402,6 +413,7 @@ object AiModels {
     val QwenMoe =
         AiModelInfo(
             id = QWEN_35B,
+            replaced = true,
             quietThinking = false,
             name = "Qwen 3.6 35B A3B",
             family = "Qwen",
@@ -418,6 +430,32 @@ object AiModels {
             descriptionEn =
             "A very large model that uses only part of itself while working (3 billion parameters). Only for computers with a lot of RAM.",
             pageUrl = "${HF}unsloth/Qwen3.6-35B-A3B-GGUF",
+        )
+
+    val Qwen4Moe: AiModelInfo =
+        AiModelInfo(
+            id = QWEN4_35B,
+            quietThinking = false,
+            name = "Qwen4 35B A3B",
+            family = "Qwen",
+            engine = AiEngine.LLAMA_CPP,
+            roles = TEXT,
+            sizeMb = 23664 + 11520,
+            ramMb = 27000,
+            minDeviceRamGb = 32,
+            license = AiLicense.APACHE_2_0,
+            // Two parts of one model: the engine is given the first and finds the second beside it by its name.
+            files =
+            listOf(
+                part("unsloth/Qwen4-35B-A3B-GGUF", "UD-Q4_K_M", "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf", 23664),
+                part("unsloth/Qwen4-35B-A3B-GGUF", "UD-Q4_K_M", "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf", 11520),
+            ),
+            platforms = BOTH,
+            descriptionPl =
+            "Bardzo duży model, który w trakcie pracy używa tylko części (3 mld parametrów). Tylko dla komputerów z dużą ilością RAM.",
+            descriptionEn =
+            "A very large model that uses only part of itself while working (3 billion parameters). Only for computers with a lot of RAM.",
+            pageUrl = "${HF}unsloth/Qwen4-35B-A3B-GGUF",
         )
 
     val Qwen27b =
@@ -507,6 +545,7 @@ object AiModels {
     val Bielik11b =
         AiModelInfo(
             id = BIELIK_11B,
+            replaced = true,
             name = "Bielik 11B v3",
             family = "Bielik",
             engine = AiEngine.LLAMA_CPP,
@@ -521,6 +560,25 @@ object AiModels {
             descriptionPl = "Polski model od SpeakLeash, najlepsza polszczyzna w tej liście.",
             descriptionEn = "A Polish model from SpeakLeash, the best Polish in this list.",
             pageUrl = "${HF}speakleash/Bielik-11B-v3.0-Instruct-GGUF",
+        )
+
+    val Bielik11b32: AiModelInfo =
+        AiModelInfo(
+            id = BIELIK_11B_32,
+            name = "Bielik 11B v3.2",
+            family = "Bielik",
+            engine = AiEngine.LLAMA_CPP,
+            roles = TEXT,
+            sizeMb = 6724,
+            ramMb = 8500,
+            minDeviceRamGb = 12,
+            license = AiLicense.APACHE_2_0,
+            files =
+            listOf(hf("speakleash/Bielik-11B-v3.2-Instruct-GGUF", "Bielik-11B-v3.2-Instruct.Q4_K_M.gguf", 6724)),
+            platforms = BOTH,
+            descriptionPl = "Polski model od SpeakLeash, najlepsza polszczyzna w tej liście.",
+            descriptionEn = "A Polish model from SpeakLeash, the best Polish in this list.",
+            pageUrl = "${HF}speakleash/Bielik-11B-v3.2-Instruct-GGUF",
         )
 
     val Pllum12b =
@@ -819,11 +877,13 @@ object AiModels {
             Qwen2b,
             Qwen4b,
             Qwen9b,
+            Qwen4Moe,
             QwenMoe,
             Qwen27b,
             Bielik15b,
             Bielik45b,
             Bielik7b,
+            Bielik11b32,
             Bielik11b,
             DeepSeek15b,
             DeepSeek7b,

@@ -179,7 +179,8 @@ class AiModelStoreImpl(
                     ?.filter { f ->
                         f.isFile &&
                             (f.name.endsWith(".gguf") || f.name.endsWith(".gguf.part")) &&
-                            f.name.removeSuffix(".part") !in keep
+                            // An unfinished download of a replaced model cannot be continued: it is no longer listed.
+                            (f.name.removeSuffix(".part") !in keep || (model.replaced && f.name.endsWith(".part")))
                     }
                     ?.forEach { f ->
                         bytes += f.length()
