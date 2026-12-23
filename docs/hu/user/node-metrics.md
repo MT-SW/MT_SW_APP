@@ -1,9 +1,9 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Csomóponti mérőszámok
+parent: Felhasználói útmutató
 nav_order: 5
-last_updated: 2026-12-03
-description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
+last_updated: 2026-11-20
+description: Telemetriai műszerfalak minden mesh-csomóponthoz — eszköz állapota, környezeti érzékelők, levegőminőség, jelminőség, teljesítmény, traceroute és pozícióelőzmények.
 aliases:
   - metrics
   - telemetry
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Csomóponti mérőszámok
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+A csomópont-részletező képernyő minden mesh-csomóponthoz átfogó telemetriai adatokat és mérőszámokat mutat.
 
-## Viewing Metrics
+## Mérőszámok megtekintése
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Nyisd meg a **Csomópontok** képernyőt.
+2. Koppints a megvizsgálni kívánt csomópontra.
+3. Görgess a **Telemetria** részhez, és keresd meg a kívánt kategóriát — **Jelminőség**, **Eszközmérések**, **Környezeti mérések**, **Levegőminőségi mérések**, **Teljesítménymérések**, **Pozíció** és a többi.
+4. Egy sor frissítés gombjára koppintva kérd el a csomóponttól a friss értéket. A mellette lévő diagram-gomb megnyitja az adott kategória előzményeit, és csak akkor jelenik meg, ha a csomópont már jelentett ilyen típusú telemetriát.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Csomópont-részletek — helyi eszköz](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+A **Pozíció** sor kinyílik, és megmutatja a GPS-t megosztó csomópontok helyadatait:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Pozíció beágyazott tartalma](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Megjegyzés:** A mérőszámok csak akkor érhetők el, ha a távoli csomópont jelentette őket. A mérőszámok a csomópont telemetriai beállításaiban megadott időközönként frissülnek.
 
-## Eszközmetrikák
+## Eszközmérések
 
-Basic operating information reported by each node:
+Minden csomópont által jelentett alapvető működési adatok:
 
-| Metric        | Leírás                                                   |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Feszültség    | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Működési idő  | Time since last reboot                                   |
+| Mérőszám | Leírás |
+|--------|-------------|
+| Akkumulátor szintje | Az aktuális akkumulátor-töltöttség százalékban |
+| Feszültség | Az akkumulátor feszültségének értéke |
+| ChUtil | A helyi levegőidő hány százaléka van használatban |
+| AirUtil | Az utolsó óra hány százalékában adott a csomópont |
+| Üzemidő | Az utolsó újraindítás óta eltelt idő |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Az eszközmérések a csomópont-részletező képernyőn nem jelennek meg kártyaként. A sorában lévő diagram-gombbal nyisd meg az Eszközmérések képernyőt: itt az akkumulátor szintje, a feszültség, a ChUtil és az AirUtil időbeli grafikonon látszik, az összes érték — beleértve az üzemidőt is — pedig az időbélyegével együtt alatta listázva. A képernyő tetején válassz időkeretet, a címsor mentés ikonjával pedig a látható előzményeket CSV-fájlba exportálhatod.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Tipp:** Ahol a kategória kártyákat mutat — Környezeti, Levegőminőségi és Teljesítmény —, tartsd lenyomva a kártyát, hogy az értéket a vágólapra másold. Diagram-képernyőn csippentéssel nagyíthatod az időtengelyt.
 
-## Környezeti metrikák
+## Környezeti mérések
 
-Environmental sensor data (requires compatible hardware):
+Környezeti érzékelők adatai (kompatibilis hardver szükséges):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Hőmérséklet                          | BME280, BME680, SHT31 |
-| Páratartalom                         | BME280, BME680, SHT31 |
-| Légnyomás                            | BME280, BMP280        |
-| Gázellenállás                        | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Mérőszám | Érzékelő példák |
+|--------|-----------------|
+| Hőmérséklet | BME280, BME680, SHT31 |
+| Páratartalom | BME280, BME680, SHT31 |
+| Légnyomás | BME280, BMP280 |
+| Gázellenállás | BME680 |
+| IAQ (levegőminőség) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+A környezeti mérések időben, mértékegységenként egy-egy grafikonon, egymás alatt jelennek meg: a hőmérséklet, a páratartalom, a nyomás, és minden más olvasat, amelyet a csomópont jelent, saját grafikont kap, a Y tengelyen a mértékegységgel. A páratartalom és a talajnedvesség 0 és 100% között fut. Ha egy mértékegységhez nincs adat, nem kap grafikont.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+A BME680 **IAQ (beltéri levegőminőség)** index egyetlen, 0–500+ közötti érték, amelyet a gázellenállásból számolnak, és hétsávos skálán mutatnak. Minden sávnak van színe és felirata:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Jó                  |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Felirat |
+|-----|-------|
+| 0–50 | Kiváló |
+| 51–100 | Jó |
+| 101–150 | Enyhén szennyezett |
+| 151–200 | Mérsékelten szennyezett |
+| 201–250 | Erősen szennyezett |
+| 251–350 | Súlyosan szennyezett |
+| 351 és felette | Rendkívül szennyezett |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+A csomópont-részletező képernyőn az **IAQ** csempe vezeti a környezeti értékeket. Megmutatja az értéket a sávjának feliratával, például **120 (Enyhén szennyezett)** formában, a sáv színében, és egy színátmenetes sáv jelöli, hol helyezkedik el az érték a skálán. Koppints rá a jelmagyarázat megnyitásához.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![IAQ-jelmagyarázat a hét sávval és azok színeivel](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Tipp:** A környezeti mérésekhez érzékelőnek kell csatlakoznia a távoli csomóponthoz. Nem minden csomópont jelent környezeti adatot. A támogatott érzékelők teljes listájáért lásd a [Telemetria és érzékelők](telemetry-and-sensors) oldalt.
 
-## Air Quality Metrics
+## Levegőminőségi mérések
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+A levegőminőség a részecske-, gázindex- vagy CO₂-érzékelővel felszerelt csomópontok külön mérőszámnézete. Ez **különbözik** a Környezeti mérések alatt felsorolt BME680 IAQ-értéktől — az IAQ egyetlen gázellenállásból származó index, a levegőminőségi nézet pedig a részecske-, VOC-, NOx- és CO₂-méréseket ábrázolja.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Az indexek jönnek először, utána a CO₂, majd a nyers részecskeértékek: AQI, VOC-index, NOx-index, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Leírás                                                                                                                                                                                                                                                                                          |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Mérőszám | Mértékegység | Leírás |
+|--------|------|-------------|
+| AQI | EPA-index | Az EPA **NowCast** AQI a csomópont legutóbbi PM2.5-előzményeiből számolva, súlyossági színes felirattal és színátmenetes sávval. Az értékek óránként átlagolódnak, ahogy az EPA teszi, és az AQI akkor látszik, ha az utolsó 3 óra közül 2-ben van adat |
+| VOC-index | 1–500 | Sensirion VOC-index (SGP40, SGP41, SEN5x): **Normális** 100-ig, **Mérsékelt** 250-ig, **Magas** 400-ig, e fölött **Nagyon magas**, színátmenetes sávval |
+| NOx-index | 1–500 | Sensirion NOx-index (SGP41, SEN5x): **Normális** 20-ig, **Mérsékelt** 150-ig, **Magas** 300-ig, e fölött **Nagyon magas**, színátmenetes sávval |
+| CO₂ | ppm | Szén-dioxid-koncentráció |
+| PM2.5 | µg/m³ | 2,5 mikronnál kisebb részecskék |
+| PM1.0 | µg/m³ | 1,0 mikronnál kisebb részecskék |
+| PM10 | µg/m³ | 10 mikronnál kisebb részecskék |
+| CO₂ hőmérséklete | °C / °F | A CO₂-érzékelő saját hőmérséklete (pl. SCD4x) |
+| CO₂ páratartalma | % | A CO₂-érzékelő által jelentett relatív páratartalom |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+A CO₂-értékek súlyosság szerint színezettek, hogy egy pillantással olvashasd a levegőminőséget:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Jó       | < 1000    | Zöld     |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Piros    |
-| Evacuate | ≥ 30000                            | Dark red |
+| Sáv | CO₂-tartomány (ppm) | Szín |
+|------|-----------------|-------|
+| Jó | < 1000 | Zöld |
+| Dohos | < 2000 | Borostyán |
+| Rossz | < 5000 | Narancs |
+| Veszélyes | < 30000 | Piros |
+| Evakuálás | ≥ 30000 | Sötétpiros |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Levegőminőségi értékek színkódolt CO₂-súlyossággal](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+A **Levegőminőségi mérések** sor mindig szerepel a csomópont-részletező képernyőn; diagram-gombja akkor jelenik meg, amint a csomópont levegőminőségi telemetriát jelentett. A levegőminőségi nézetből a következőket teheted:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Válassz **időkeretet** a grafikonokhoz. A részecske-értékek közös tengelyen vannak, amelyet úgy skálázunk, hogy a nulla értékek látszanak maradjanak, a CO₂-nak pedig saját tengelye van jobbra, hogy ne lapítsa le őket.
+- Szűrj a **mérőszám-chipekkel** — csak azok a mérőszámok látszanak, amelyekhez van adat. Amíg a naplóban van AQI, a grafikon az indexekkel és a CO₂-val indul, a részecske-értékek pedig nem kerülnek a grafikonra, és kiesnek azokból a naplóbejegyzésekből, amelyekhez tartozik AQI. Egy chip be- vagy kikapcsolt állapota megmarad, amikor legközelebb megnyitod a nézetet; a Környezeti grafikon jelmagyarázat-chipjei ugyanígy működnek.
+- Koppints a csomópont részletező képernyőjén lévő **AQI**, **VOC-index** vagy **NOx-index** csempére a jelmagyarázat megnyitásához.
+- **Frissítés / kérés** a legfrissebb levegőminőségi telemetriáért.
+- **Exportálás CSV-be** táblázatkezelőben való elemzéshez.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+A támogatott levegőminőségi hardverekről lásd a [Telemetria és érzékelők](telemetry-and-sensors) oldalt.
 
 ## Jelminőség
 
-Radio signal quality information:
+LoRa-jelminőségi információk:
 
-| Metric      | Leírás                                                                         |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Mérőszám | Leírás |
+|--------|-------------|
+| SNR | Jel-zaj viszony (minél magasabb, annál jobb) |
+| RSSI | Vett jelerősség-jelzés (minél közelebb 0-hoz, annál jobb) |
+| Zajszint | Helyi háttér-RF-zaj dBm-ben (minél negatívabb, annál csendesebb) |
 
-### Signal Quality Reference
+### A jelminőség viszonyítási alapja
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+A jelminőséget az **SNR az aktív LoRa-modem-előbeállítás demodulációs küszöbéhez képest** adja, nem rögzített határértékek alapján — egy adott SNR más-más jelent az előbeállítások között (például a −16 dB Jó a Long Fast-on, de Nincs a Short Fast-on). Ha az RSSI és egy zajszint-érték is rendelkezésre áll, az alkalmazás a különbségüket is értékeli az előbeállítás határához képest, és a rosszabb értékelést használja. Egyébként az RSSI csak megjelenítésre szolgál. A táblázatban a *határ* az előbeállítás SNR-határát jelenti.
 
-| Quality   | Criteria                                                         |
-| --------- | ---------------------------------------------------------------- |
-| Jó        | SNR above the limit                                              |
-| Megfelelő | less than 5.5 dB below the limit                 |
-| Rossz     | 5.5 dB to 7.5 dB below the limit |
-| Semmi     | more than 7.5 dB below the limit                 |
+| Minőség | Feltétel |
+|---------|----------|
+| Jó | Az SNR az előbeállítás határa felett van |
+| Megfelelő | Legfeljebb 5,5 dB-lel a határ alatt |
+| Rossz | 5,5 dB-től 7,5 dB-ig a határ alatt |
+| Nincs | Több mint 7,5 dB-lel a határ alatt |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+A teljes magyarázatért lásd a [Jelerősségmérő megértése](signal-meter) oldalt.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+A csatlakoztatott csomópontodról származó helyi statisztikák is megjelennek a Jelminőség alatt, ha elérhetők. Ezek a naplók tartalmazzák a zajszintet, a forgalmi számlálókat, a továbbítási számlálókat, az online csomópontok számát és az üzemidőt. A zajszint-diagram szaggatott referencia-vonala −85 dBm-nél van, hogy segítsen azonosítani a zsúfolt RF-környezetet.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Kérés** — friss Helyi statisztika telemetriai jelentés kérése a csatlakoztatott csomóponttól
+- **Törlés** — az adott csomóponthoz tartozó Helyi statisztika-naplók eltávolítása
+- **Mentés** — a látható Helyi statisztika-előzmények exportálása CSV-be
 
-## Tápellátási metrikák
+## Teljesítménymérések
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Teljesítménykezelési telemetria (INA-érzékelő vagy kompatibilis hardver szükséges):
 
-| Metric      | Leírás                         |
-| ----------- | ------------------------------ |
-| Feszültség  | Per-channel voltage reading    |
-| Áramerősség | Per-channel draw, in milliamps |
+| Mérőszám | Leírás |
+|--------|-------------|
+| Feszültség | Csatornánkénti feszültségérték |
+| Áramerősség | Csatornánkénti áramfelvétel milliamperben |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+A csomópont-részletező képernyő minden olyan csatornához mutat egy kártyát, amely jelentett adatot, legfeljebb nyolcat, a csatornának adott néven vagy **Csatorna** *N* névvel. Ha egy csatorna csak feszültséget vagy csak áramerősséget jelentett, csak az az érték látszik. A **Teljesítménymérések** sorának diagram-gombja a grafikon-képernyőt nyitja meg. Itt minden adatot jelentő csatornához egy chip tartozik, legfeljebb nyolc, és a kiválasztott csatornát ábrázolja. A chipek alatti címke-mezővel adhatsz a csatornának saját nevet, például Napelem vagy Akkumulátor. Az alkalmazás feszültségből és áramerősségből nem számol wattértéket.
 
 ## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+A traceroute megmutatja, milyen úton megy egy üzenet a mesh-en keresztül:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. A csomópont-részletező képernyő **Telemetria** részében koppints a **Traceroute** sor frissítés gombjára. Saját csomópontodra nem indíthatsz traceroute-ot. Az alkalmazás legfeljebb 10 másodpercenként egy traceroute-ot küld, bármely csomópontra, és a csomóponti lista érintéssel-tartásos menüjében lévő **Útvonal követése** ugyanezt a várakozást használja.
+2. Az alkalmazás traceroute-kérést küld a célcsomópontnak. A kérés előzményeiben **Várakozás válaszra** felirat látszik, amíg le nem zárul.
+3. Az eredmények minden ugrást megmutatnak a saját SNR-ével.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+A traceroute-gomb gyűrűje megmutatja, hány másodperc van hátra a következő kérés engedélyezéséig, a csomóponti lista **Útvonal követése** felirata pedig **Útvonal követése ennyi múlva: N s** szöveget mutat ugyanerre a várakozásra.
 
-### Reading Traceroute Results
+### A traceroute-eredmények olvasása
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+A traceroute oda-vissza út, ezért minden mentett eredmény tartalmaz irányonkénti ugrásszámot, **Előre ugrások** és **Vissza ugrások** néven, valamint az **Oda-vissza idő** másodpercben. A **Közvetlen** jelölésű eredmény a célt továbbító nélkül érte el. Koppints egy eredményre, hogy elolvasd a célnak küldött és a hozzád visszaküldött útvonalat, minden ugrás SNR-ével. Ez a nézet a **Megjelenítés a térképen** gombot kínálja, amely ugyanezt az utat rajzolja ki: a célig tartó útvonal folytonos, a visszaút szaggatott vonallal, feltéve, hogy a kiindulási és a célcsomópont mindkettő megosztott már pozíciót.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Ha egy továbbító nem rögzítette magát az útvonalban, **Ismeretlen ugrás** néven jelenik meg, ha pedig a csomópontodnak nincs róla bejegyzése, a csomópont azonosítójaként, például `!a1b2c3d4` alakban. Az olyan ugrás, amelynek csomópontját utoljára MQTT-n keresztül hallották, `(MQTT)` jelölést kap.
 
-The history also keeps traceroutes this app didn't request:
+Az előzmények azokat a traceroute-okat is megőrzik, amelyeket ez az alkalmazás nem kért:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- A **Megfigyelt** jelölés azt jelenti, hogy ez a csomópont válaszolt egy máshol indított kérésre, például a saját csomópontod képernyőjéről indítottra. Van ugrásszáma, de oda-vissza ideje nincs, és a grafikonon a pontjai üres gyűrűk.
+- A **Követte: *csomópont*** jelölés azt jelenti, hogy az a csomópont futtatott traceroute-ot a tiédhez. Megmutatja a bejövő útvonalat minden ugrás SNR-ével, de visszaútvonalat, oda-vissza időt és térképet nem, és nem kerül a grafikonra.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+A **Nincs válasz** jelölésű eredmény azt jelenti, hogy a cél két percen belül nem válaszolt, vagy a mesh jelezte, hogy a kérés nem kézbesíthető. A cél lehet hatótávon kívül, alvó állapotban, vagy úgy beállítva, hogy ne válaszoljon. Várd meg, amíg lejár a 10 másodperces várakozás, és próbáld újra; ha tartósan nem sikerül, előbb küldj közvetlen üzenetet, hogy kiderüljön, egyáltalán elérhető-e a csomópont.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+A **Sebességkorlát** jelölésű eredmény azt jelenti, hogy a csomópontod visszautasította a kérést, mert 10 másodpercenként csak egy traceroute-ot küld. Várj a várakozás lejártáig, és próbáld újra.
 
 ## Pozíciónapló
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+A **Pozíció** sor diagram-gombja a csomópont pozícióelőzményeit nyitja meg: a nyomvonalát a térképen, és minden pozícióbejelentés listáját a szélességi és hosszúsági fokkal, a látható műholdak számával, a magassággal, a sebességgel, az iránnyal és az időbélyeggel. A címsorból teheted:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **GPX exportálása** a nyomvonal GPX-fájlba mentéséhez. A GPS-jel nélküli bejelentések kimaradnak.
+- A lista mentése CSV-be.
+- A rögzített nyomvonal **Törlése**, megerősítés után. Ez nem vonható vissza.
+- Friss pozíció kérése egy távoli csomóponttól.
 
 ## Szomszéd-információ
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Megmutatja, mely csomópontokat hallhatja közvetlenül egy adott csomópont, ami hasznos a mesh topológiájának megértéséhez. A **Szomszéd-információ** sor akkor jelenik meg, amikor az adott csomópont szomszédlistája eljutott az alkalmazáshoz, vagy amikor a modul be van kapcsolva a csatlakoztatott csomópontodon. Naplója jelentésenként ábrázolja a szomszédok számát és az átlagos SNR-t, és felsorolja minden jelentést, valamint minden olyan kérést, amelyre nem érkezett válasz. A modul bekapcsolásáról lásd a [Helyi mesh-felderítés](discovery#neighbor-info) oldalt.
 
-## Host Metrics
+## Gazdagép-mérések
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Linuxos gazdagépen, például Raspberry Pi-n futó MT_SW-t használó csomópontok jelentik a gazdagép saját állapotát: a szabad memóriát, a szabad lemezterületet, az egy, öt és tizenöt perces terhelési átlagot, és azt, hogy mióta fut a gazdagép. A **Gazdagép-mérések** sor mindig szerepel; diagram-gombja akkor jelenik meg, amikor a csomópont jelentette ezeket.
 
-## PAX Metrics
+## PAX-mérések
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+A PAX-számláló modult futtató csomópont jelenti, hány Wi-Fi- és Bluetooth-eszközt látott a közelben, tömegnagyság-becslésként, és a két számot a főösszeggel együtt ábrázolja. A **PAX-mérések** sor mindig szerepel; diagram-gombja akkor jelenik meg, amikor a csomópont jelentette ezeket. A számok eszközökre vonatkoznak, nem emberekre.
 
-## Related Topics
+## Kapcsolódó témák
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Csomópontok](nodes) — csomóponti lista, szűrés és rendezés
+- [Telemetria és érzékelők](telemetry-and-sensors) — támogatott érzékelők és beállítás
+- [Jelerősségmérő](signal-meter) — hogyan számolódik a jelminőség az SNR-ből és az RSSI-ből
+- [Helyi mesh-felderítés](discovery) — a traceroute részletei és a szomszéd-információ
+- [Mértékegységek és nyelvi beállítások](units-and-locale) — hőmérséklet, távolság és sebesség megjelenítési formátumai

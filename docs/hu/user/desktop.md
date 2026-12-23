@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Asztali alkalmazás
+parent: Felhasználói útmutató
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Asztali alkalmazás
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Ez a lap az MT_SW asztali alkalmazás telepítését, egy csomópont csatlakoztatását és azt írja le, miben tér el az Androidtól. Az asztali alkalmazás az alapkódját a Kotlin Multiplatformon keresztül osztja meg az Androiddal, így a legtöbb funkció Linuxon, macOS-en és Windowsban ugyanúgy működik.
 
-## Installation
+## Telepítés
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Töltsd le a `.deb`, `.rpm` vagy `.AppImage` csomagot a [kiadások oldaláról](https://github.com/meshtastic/Meshtastic-Android/releases). Mindegyik x86_64 és arm64 (aarch64) változatban érhető el.
+- A `.deb` ajánlja a `fonts-noto-color-emoji` csomagot. Az emodzsikat a rendszer betűtípusaiból rajzolják, így minimális asztalon, színes emodzsi-betűtípus nélkül — például Raspberry Pi OS-en — telepítsd, különben az emodzsik helyett négyzetek jelennek meg. A `.rpm` és az `.AppImage` nem tartalmaz ilyen ajánlást.
+- Az AppImage saját frissítési adatokat hordoz, így az AppImageUpdate és más zsync-alapú frissítők a helyén, a legújabb éles kiadásra frissíthetik.
+- Vagy telepítsd a Flathubról: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Vagy építsd forrásból a `./kotlin run -m desktopApp` paranccsal
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Töltsd le a `.dmg` csomagot a [kiadások oldaláról](https://github.com/meshtastic/Meshtastic-Android/releases). Csak Apple szilíciumra készült.
+- Vagy építsd forrásból
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Töltsd le a `.msi` vagy `.exe` telepítőt a [kiadások oldaláról](https://github.com/meshtastic/Meshtastic-Android/releases). Mindkettő x64 változat.
+- Vagy építsd forrásból
 
-## Connecting your node
+## A csomópontod csatlakoztatása
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Mindhárom átviteli mód a **Csatlakozás** lapon található, ugyanúgy, mint Androidon. Az átviteli választóval válassz egyet. A teljes útmutatóért lásd: [Kapcsolatok](connections).
 
-### USB Serial (Primary)
+### USB soros (elsődleges)
 
-The most reliable connection method on desktop:
+A legmegbízhatóbb kapcsolódási mód asztali gépen:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Csatlakoztasd a csomópontodat USB-n, válaszd az **USB**-t az átviteli választóban, majd kattints a csomópont soros portjára a listában. A lista magától frissül, ahogy portok jelennek meg és tűnnek el.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Hálózatra kötött csomópontokhoz válaszd a **Hálózat**ot az átviteli választóban, majd tedd az egyiket:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Kapcsold be a **Hálózati eszközök keresése** opciót, és kattints a keresés által talált csomópontra, vagy
+2. Kattints az **Eszköz kézi hozzáadása…** gombra, és add meg a csomópont IP-címét vagy hosztnevét és portját (alapértelmezett: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+A Bluetooth Low Energy asztali gépen a [Kable](https://github.com/JuulLabs/kable) könyvtárral támogatott:
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Győződj meg róla, hogy a rendszerben van Bluetooth-adapter, és válaszd a **Bluetooth**-t az átviteli választóban.
+2. Kattints a **Bluetooth-eszközök keresése** gombra, majd válaszd ki a csomópontodat a listából.
 
-## Feature Parity
+## Funkciók egyezése
 
-| Feature                                               | Android | Desktop | Jegyzetek                                                                                                                                                                                                                                       |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Térkép                                                | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Beállítások                                           | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Funkció | Android | Asztali | Megjegyzések |
+|---------|---------|---------|-------|
+| Üzenetküldés | ✓ | ✓ | Teljes egyezés |
+| Csomópontlista | ✓ | ✓ | Teljes egyezés |
+| Térkép | ✓ | ✓ | Interaktív MapLibre-térkép, alaptérkép- és átfedésválasztóval, valamint egyéni csempeforrásokkal. Az offline terep (domborzati árnyékolás és szintvonalak) letölthető; offline alaptérkép-csomagok és helyi `.mbtiles` archívumok nem |
+| Térképrétegek (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Ugyanaz a rétegtár és lap, mint Androidon; az importált fájlok az asztali térképen is megjelennek |
+| Site Planner | ✓ | ✓ | A lefedettség-becslést az alkalmazás számolja ki, és rétegként a térképre teszi, mint Androidon |
+| Beállítások | ✓ | ✓ | Teljes egyezés |
+| Bluetooth (BLE) | ✓ | ✓ | Asztali gépen a Kable-lel |
+| Firmware-frissítés | ✓ | ✓ | Az alkalmazáson belüli USB-, BLE- és Wi-Fi- (ESP32) frissítés ugyanúgy működik, mint Androidon. Az USB-karbantartási folyamat — nRF52/RP2040 gyári törlés és rendszerbetöltő-frissítés — csak Androidon érhető el |
+| Értesítések | ✓ | ✓ | Natív operációs rendszer-értesítések |
+| Widgetek | ✓ | ✗ | Csak Androidon |
+| MI-asszisztens (Chirpy) | ✓* | ✗ | Csak Google-változatú Androidon |
+| Alkalmazásfunkciók (rendszer-MI) | ✓† | ✗ | Csak Google-változatú Androidon |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*A Chirpy MI-hez Android 14 vagy újabb kell a Google-változatú buildeken, támogatott hardveren.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Az alkalmazásfunkciók alkalmazásműveleteket tesznek elérhetővé az Android rendszer-MI-jének a Google-változatú buildeken. Lásd: [Alkalmazásfunkciók](app-functions).
 
-## UI Differences
+## Felületi különbségek
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Az asztali alkalmazás ugyanazt a Compose Multiplatform felületet használja, nagyobb képernyőkre és asztali kezelésre igazítva.
 
-### Keyboard Shortcuts
+### Billentyűparancsok
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+A parancsok macOS-en a **⌘** (Command) billentyűt, Windowson és Linuxon a **Ctrl** billentyűt használják. (A Super / Windows billentyű nincs hozzárendelve.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Billentyűparancs | Művelet |
+|----------|--------|
+| **⌘/Ctrl+Q** | Kilépés az alkalmazásból |
+| **⌘/Ctrl+,** | Beállítások megnyitása |
+| **⌘/Ctrl+1** | Váltás az Üzenetek lapra |
+| **⌘/Ctrl+2** | Váltás a Csomópontok lapra |
+| **⌘/Ctrl+3** | Váltás a Térkép lapra |
+| **⌘/Ctrl+4** | Váltás a Csatlakozás lapra |
+| **⌘/Ctrl+/** | Névjegy megnyitása |
 
-### Window & System Tray
+### Ablak és rendszertálca
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Ablakméretezés** — az alkalmazkodó elrendezés követi az ablak méretét
+- **Rendszertálca** — az ablak bezárása a rendszertálcára kicsinyíti, hogy a háló a háttérben működjön, feltéve, hogy a tálcaikonra kattintva vissza lehet hozni az ablakot. Linuxon ehhez olyan asztali környezet kell, amelynek van StatusNotifierItem tálcája. Ahol nincs ilyen tálca, a bezárás kilépteti az alkalmazást
+- **Tálcamenü** — jobb gombbal kattints a tálcaikonra: **MT_SW megjelenítése** vagy **Kilépés**. Amíg csomópont csatlakozik, a menü a nevét, az olvasatlan üzeneteket és az akkumulátorszintet is mutatja
+- **Olvasatlan-szám** — macOS-en a Dock-ikon mutatja, hány üzenet olvasatlan
+- **További ablakok** — az **Ablak → Térkép megnyitása új ablakban** a térképet saját ablakában nyitja meg, a beszélgetés vagy egy csomópont részletei tetején lévő **Megnyitás panelben** pedig ugyanezt teszi az adott képernyőre
+- **Rögzített táblák** — az **Ablak → Tábla rögzítése** a **Telemetria**, a **Csomópont-követő** vagy az **Útvonalkövetés** táblát kis ablakként rögzíti, amely más alkalmazások fölött marad. Az ablak tetején lévő gombok kikapcsolják a **Mindig felül** beállítást, az átlátszatlanságot 40%-ra csökkentik, és bezárják
+- **Megjegyzett elrendezés** — a kilépéskor nyitva lévő ablakok és táblák a következő indításkor ugyanott jelennek meg, ahol voltak
+- **Alvás** — a számítógép ébren marad firmware-frissítés közben, és egy hálózati felderítő keresés alatt is, ha az úgy van beállítva, hogy ébren tartsa az eszközt, amíg a keresési képernyő nyitva van
+- **Egérkezelés** — kurzorra reagáló állapotok és szokásos asztali navigáció
 
-### Notification Preferences
+### Értesítési beállítások
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Az asztali alkalmazás alkalmazáson belüli kapcsolókat ad, amelyekkel szabályozhatod, mely értesítések jelenjenek meg. Az **Alkalmazás-értesítések** részben találod a Beállítások képernyőn: **Közvetlen üzenet értesítések**, **Új csomópont értesítések**, **Alacsony akkumulátor-értesítések**, **Reakció-értesítések**, **Útpont-értesítések**, **Csomópont-őrző (egy csomópont néma)**, **Riasztás-értesítések** (a harangos üzenetek), **Értesítések az eszköztől** és **Frissítés-értesítések**.
 
-## Built-in Documentation Browser
+## Beépített dokumentációböngésző
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Az asztali alkalmazás beépített dokumentációböngészőt tartalmaz, hogy a súgótartalmat az alkalmazás elhagyása nélkül érd el.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Dokumentációböngésző tartalomjegyzékkel](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+A böngésző az összes dokumentáció oldalcímeit és kulcsszavait keresi:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Keresés a dokumentációböngészőben](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Az egyes dokumentációs oldalak teljes formázással jelennek meg:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Egy dokumentációs oldal](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Építés forrásból
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,23 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Követelmények:
+- A JDK-hoz nem kell semmit telepíteni: a `./kotlin` burkoló letölti a Kotlin Toolchaint, és saját JDK-t biztosít
+- Csak asztali buildhez nincs szükség Android SDK-ra
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Ismert korlátok
 
-## Known Limitations
+- Az offline alaptérkép-letöltések és a helyi `.mbtiles` archívumok nem érhetők el asztali gépen. Az offline terep igen — lásd: [Térkép és útpontok](map-and-waypoints).
+- A `.kml`/`.kmz`/GeoJSON rétegimport működik — lásd
+  [Térkép és útpontok](map-and-waypoints#map-layers). Az egyéni hálózati csempeforrások is működnek — lásd
+  [Térkép és útpontok](map-and-waypoints#adding-your-own-tile-source)
+- Az USB-karbantartási folyamat — nRF52/RP2040 gyári törlés és rendszerbetöltő-frissítés — csak Androidon érhető el, az asztali alkalmazás nem kínálja. Helyette használd a [webes flasher](https://flasher.meshtastic.org) eszközt
+- Néhány Android-specifikus funkció (widgetek, bizonyos értesítési csatornák) nem érhető el
+- A teljesítmény gyengébb hardveren eltérő lehet a Compose Desktopon. Az alkalmazás a gép RAM-jának akár 90%-át használhatja a memóriahalmához (az asszisztens modelljének és a térképeknek hely kell); a JVM csak azt veszi igénybe, amit ténylegesen használ
+- A BLE-kötés (bonding) nem támogatott asztali gépen (a párosítás kötés nélkül működik)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Kapcsolódó témák
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Kapcsolatok](connections) — a kapcsolódási módok áttekintése
+- [Firmware-frissítések](firmware) — az alkalmazáson belüli USB-, BLE- és Wi-Fi-frissítés ugyanúgy működik, mint Androidon
+- [Térkép és útpontok](map-and-waypoints) — alaptérképek, rétegek, egyéni csempeforrások, és az, amit az asztali térkép nem tud

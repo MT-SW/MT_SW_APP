@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Mértékegységek, mérések és területi beállítások
+parent: Felhasználói útmutató
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Mértékegységek, mérések és területi beállítások
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Az MT_SW alkalmazás automatikusan abban a mértékegységben jeleníti meg a hőmérsékletet, a távolságokat, a sebességeket és az időt, amelyre a készüléked be van állítva. Ha a készülék beállításai nem tudják kifejezni a kívánt mértékegységeket, az alkalmazásban lévő **Mértékegységek** beállítás felülírja őket.
 
-## How It Works
+## Hogyan működik
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+A mesh-csomópontok mindig **metrikus egységekben** (méter, °C, m/s, hPa stb.) küldenek adatot. Amikor az alkalmazás megkapja ezeket, átszámolja és abban a mértékrendszerben jeleníti meg, amelyet a készüléked területi beállítása ír elő.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Androidon a mérési beállításaidat a rendszer **Nyelv és régió** beállításai határozzák meg. Asztali gépen (JVM) az alkalmazás a JVM alapértelmezett `Locale`-ját használja.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+A mértékegységek a készülék **régiójához** igazodnak, nem a megjelenítési nyelvhez. Az egyszerű nyelvek — például az **angol** az alkalmazás saját nyelvbeállításában vagy az Android alkalmazásonkénti nyelvként — megtartják a készülékeden beállított régiót. Egy saját régiót nevező választás, például az **angol (Kanada)**, felülírja azt, és magával hozza annak a régiónak a mértékegységeit. Android 16-tól a rendszerszintű **Mértékrendszer** beállítás felülírja a régiót a távolság, a sebesség és a többi mérés esetében — de a hőmérsékletet nem, az továbbra is a régiót követi.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Tipp:** Alapesetben nincs mit beállítani — változtasd meg a rendszer mérési beállításait, és az MT_SW minden képernyője automatikusan frissül. Ha a készülékeden nincs működő régió- vagy mérési beállítás (egyes gyártói verziókban nincs), a **Beállítások → Mértékegységek** menüt állítsd be az alkalmazásban.
 
-## The node's own screen is separate
+## A csomópont saját képernyője külön van
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+A **Beállítások → Eszközkonfiguráció → Kijelző → Kijelző mértékegységei** a csomóponton lévő képernyőt állítja be, nem az alkalmazást. A **12 órás óra** beállítás is ezt teszi, és mindkettő csak a csomópont kijelzőjére hat. A hőmérséklet ezen a képernyőn külön beállítása a **Fahrenheit kijelzése**, a csomópont Telemetria moduljában. Lásd a [Telemetria modul leírását](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) a meshtastic.org oldalon.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Ha a csomóponttáblában mérföldek szerepelnek, miközben a csomópont képernyőjén kilométerek, ennek ez az oka: a kettőt különböző helyen állítják be. A csomópont beállításának megváltoztatása soha nem változtatja meg azt, amit az alkalmazás megjelenít. Az eszközoldali lehetőségekért lásd a [Kijelző-konfiguráció](https://meshtastic.org/docs/configuration/radio/display) útmutatót a meshtastic.org oldalon.
 
 ## Hőmérséklet
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+A környezeti érzékelők hőmérsékleti értékei **°C**-ban érkeznek, és az eszközöd hőmérsékleti mértékegység-beállítása szerint jelennek meg.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Környezeti mérések hőmérséklettel](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Beállításod | Ezt látod |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Ez az alkalmazás minden hőmérsékleti kijelzését érinti: a csomópont környezeti telemetriáját, a talajhőmérsékletet, a harmatpontot és a telemetriagrafikonok tengelyeit.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+A hőmérséklet a területi **hőmérsékleti beállítást** követi, függetlenül a távolságrendszertől. A vegyes rendszereket használó területi beállítások is helyesen működnek — egy brit telefon távolságot mérföldben mutat, hőmérsékletet viszont **°C**-ban. Android 14-től a **Hőmérséklet** területi beállítás (Beállítások → Rendszer → Nyelvek → Területi beállítások) felülírja a területi alapértelmezést.
 
-## Distance & Altitude
+## Távolság és magasság
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+A csomópontok közötti távolságok és a GPS-magasságok **méterben** érkeznek, és automatikusan átszámolódnak és skálázódnak.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Távolságkijelzés](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Magasság |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Beállításod | Rövid távolság | Nagy távolság | Magasság |
+|---|---|---|---|
+| Metrikus | 350 m | 2,5 km | 1 200 m |
+| Imperiális (US) | 1 148 ft | 1,6 mi | 3 937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Az alkalmazás természetes skálázást használ: a rövid távolságok méterben vagy lábban maradnak, a hosszabbak automatikusan kilométerre vagy mérföldre váltanak.
 
-### Where these appear
+### Hol jelennek meg
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Csomóponttábla** — távolság és irány minden csomóponthoz
+- **Csomópont részletei** — magasság, távolság a pozíciódtól
+- **Térkép** — útpont-távolságok, traceroute-ugrástávolságok
+- **Iránytű** — távolság a kiválasztott csomóponthoz
 
 ## Sebesség
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+A GPS-es talajsebesség a területi beállításod szerint preferált sebességegységben jelenik meg.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Beállításod | Ezt látod |
+|---|---|
+| Metrikus | 12 km/h |
+| Imperiális (US) | 7 mph |
 
 ## Szél
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+A szélsebességet, a széllökést és a szélcsendet az érzékelő **m/s**-ban adja, és megjelenítéskor átszámolódik — az alkalmazás azt az egységet mutatja, amelyet az időjárás-előrejelzések a régiódban használnak, nem a nyers érzékelői egységet.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Beállításod | Ezt látod |
+|---|---|
+| Metrikus | 18,0 km/h |
+| Imperiális (US) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Mindhárom ugyanabban az egységben látszik mindenhol: a Csomópont részletei környezeti szakaszában, a Környezeti telemetria naplójában és a grafikonokon.
 
-## Súly
+## Tömeg
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Egy csatlakoztatott mérlegről érkező értékek **kg**-ban jönnek, és megjelenítéskor átszámolódnak.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Beállításod | Ezt látod |
+|---|---|
+| Metrikus | 1,50 kg |
+| Imperiális (US) | 3,31 lb |
 
-## Rainfall
+## Csapadék
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+A csapadékmérések (1 órás és 24 órás összeg) **mm**-ben érkeznek, és megjelenítéskor átszámolódnak.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Beállításod | Ezt látod |
+|---|---|
+| Metrikus | 12,0 mm |
+| Imperiális (US) | 0,47 in |
 
-## Units That Never Change
+## Változatlan mértékegységek
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Néhány mértékegység nemzetközi szabvány, ezért területi beállítástól függetlenül ugyanúgy jelenik meg:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Sugárzás                         | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Mennyiség | Egység | Miért |
+|---|---|---|
+| Légnyomás | hPa | Nemzetközi meteorológiai szabvány |
+| Irány / csapágyszög | ° (fok) | Egyetemes navigációs szokás |
+| Sugárzás | µR/h | Szabványos dózisegység |
+| GPS-koordináták | tizedes fok | Egyetemes földrajzi szabvány |
+| Páratartalom, akkumulátor, talajnedvesség | % | Egyetemes |
+| Adatméretek és átviteli sebességek | B, kB, MB, GB (decimális: 1 MB = 1 000 000 bájt) | Megegyezik az Androidon látható tárhelyadatokkal; maga a szám a területi számformázást követi |
 
-## Date & Time
+## Dátum és idő
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Az alkalmazás minden időbélyege — utoljára hallva, üzenetidők, telemetriai naplók, grafikontengelyek — az eszközöd dátum- és időbeállításait követi.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Beállítás | Mit szabályoz | Példa |
+|---|---|---|
+| **24 órás idő** | Órarendszer | 14:30 vagy 2:30 PM |
+| **Dátumformátum** | Dátumsorrend | 09/05/2026 vagy 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Az alkalmazás ott használ **relatív időt**, ahol értelme van — például „5 perce” vagy „2 órája” a csomóponttáblában —, ami automatikusan lefordítódik az eszközöd nyelvére.
 
-## Changing Your Measurement System
+## A mérési rendszer megváltoztatása
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Alapesetben az alkalmazás követi az eszközödet, és a mérési rendszer (metrikus vagy imperiális) a régióbeállításodhoz kötődik:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Nyisd meg az **Android-beállítások → Rendszer → Nyelv és régió** menüt
+2. Változtasd meg a **Régiót**
+3. Térj vissza az MT_SW-hez — az értékek azonnal frissülnek
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Android 16-tól a rendszerszintű **Mértékrendszer** beállítás felülírja a régiót a távolság, a sebesség és a többi mérés esetében — de a hőmérsékletet nem. A hőmérsékletet külön oldják fel: Android 14-től a **Területi beállítások → Hőmérséklet** alatt önállóan felülírható.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Nem minden angol régió teljesen metrikus. Az **angol (Egyesült Királyság)** távolságban mérföldet és lábat használ, így a csomóponttáblában mérföld és láb magasság jelenik meg. Metrikus távolságokhoz állítsd az alkalmazás **Mértékegységek** beállítását metrikusra (lásd: [Mértékegységek felülírása az alkalmazásban](#overriding-the-units-in-the-app)), vagy válassz teljesen metrikus régiót, például az angol (Kanada), angol (Írország) vagy angol (Új-Zéland) lehetőséget.
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Néhány telefon egyáltalán nem kínálja a **Területi beállítások** menüt, és csak az angol (Egyesült Államok) lehetőséget listázza. Ezeken használd az alkalmazás **Mértékegységek** beállítását (lásd: [Mértékegységek felülírása az alkalmazásban](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Mértékegységek felülírása az alkalmazásban
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Nem minden eszköz tud minden beállítást kifejezni — egyes gyártói verziók egyáltalán nem tartalmaznak területi beállításokat, mások csak egy angol változatot kínálnak, a brit régiók távolságban akkor is imperiálisak, ha inkább méterben olvasnád a magasságot. Ezekre az esetekre az alkalmazásnak saját kapcsolója van:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. Az MT_SW-ben nyisd meg a **Beállítások → Mértékegységek** menüt
+2. Válaszd a **Rendszer alapértelmezése**, a **Metrikus** vagy az **Imperiális** lehetőséget
+3. Minden képernyő azonnal frissül — nincs szükség újraindításra
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+A **Rendszer alapértelmezése** a telefonod vagy számítógéped régió- és mérési beállításait követi. A **Metrikus** vagy **Imperiális** kényszerítése mindenre vonatkozik, a hőmérsékletre is (metrikus → °C, imperiális → °F), akkor is, ha a rendszer saját területi beállításai mást mondanának. A beállítás Androidon és asztali gépen egyaránt megvan.
 
-## Related Topics
+## Kapcsolódó témák
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Csomópont-mérőszámok](node-metrics) — hol jelennek meg a hőmérséklet, a távolság és az érzékelőértékek
+- [Telemetria és érzékelők](telemetry-and-sensors) — az érzékelők, amelyek ezeket a méréseket adják
+- [Mérés és formázás](../developer/measurement) — fejlesztői referencia a formázó segédfüggvényekhez
+- [Beállítások — Eszköz és felhasználó](settings-radio-user) — a Kijelző-konfiguráció, amely a csomópont saját képernyőjén állítja a mértékegységeket
+- [Kijelző-konfiguráció](https://meshtastic.org/docs/configuration/radio/display) — mértékegységek, óra és iránytű beállításai a csomópont saját képernyőjéhez, a meshtastic.org oldalon

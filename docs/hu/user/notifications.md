@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: Értesítések
+parent: Felhasználói útmutató
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Értesítések
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+Az MT_SW értesítést küld, ha a meshen valami rád szorul, miközben az alkalmazás nincs látótávolságon belül: üzenet, új csomópont, alacsony akkumulátor vagy értesítés a csomópontodtól. Minden típus külön Android-értesítési kategória, így az egyiket elnémíthatod, a többit megtartva.
 
-## Notification categories
+## Értesítési kategóriák
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+A kategóriák megtekintéséhez koppints az **Alkalmazás-értesítések** sorra a **Beállítások** **Információ** szakaszában. Ez megnyitja az Android értesítési beállításait az MT_SW-hez, ahol a kategóriák három csoportban találhatók.
 
-| Group    | Category                                                                  | Posted for                                                                      | Tapping it opens                                          |
-| -------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Üzenetek | Közvetlen üzenet értesítések                                              | A message sent directly to you                                                  | The conversation                                          |
-| Üzenetek | Sugárzott üzenet értesítések                                              | A message on one of your channels                                               | The channel                                               |
-| Üzenetek | Reaction notifications                                                    | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Üzenetek | Útpont-értesítések                                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Üzenetek | Riasztási értesítések                                                     | A critical alert from a node                                                    | The conversation                                          |
-| Mesh     | Új állomás értesítések                                                    | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh     | Mesh invitation notifications                                             | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh     | Alacsony töltöttségű értesítések (kedvenc csomópontok) | A favorite node's battery running low                                           | The node's details                                        |
-| Eszköz   | Szolgáltatás értesítések                                                  | The connection to your node while the app runs in the background                | The app                                                   |
-| Eszköz   | Alacsony töltöttség értesítések                                           | Your node's battery running low                                                 | The node's details                                        |
-| Eszköz   | Radio notifications                                                       | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Eszköz   | Update and connection notifications                                       | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+iPhone/iPad-en ez a sor **Értesítések (iPhone-beállításokban)** néven szerepel, és megnyitja az alkalmazás oldalát az iPhone Beállításaiban. Itt van a rendszer értesítési beállítása (hang, bannerek, jelvény, zárolási képernyő), valamint a kapcsolók, amelyek megadják, mely események jelenjenek meg értesítésként: közvetlen üzenet, új csomópontok, alacsony akkumulátor, reakciók, útpontok és a hang, amikor az alkalmazás nyitva van. Az iPhone-beállításokban tett változtatás azonnal érvényesül, és az alkalmazás saját változtatásai (például az új csomópont-értesítések automatikus kikapcsolása egy eseménynél) is ott jelennek meg.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Csoport | Kategória | Ezért küldjük | Koppintásra ez nyílik meg |
+|---|---|---|---|
+| Üzenetek | Közvetlen üzenet értesítések | Neked közvetlenül küldött üzenet | A beszélgetés |
+| Üzenetek | Általános üzenet értesítések | Az egyik csatornád üzenete | A csatorna |
+| Üzenetek | Reakció értesítések | Egy üzenetre adott emoji-reakció valamelyik beszélgetésedben | A beszélgetés |
+| Üzenetek | Útpont értesítések | Megosztott útpont a meshen, vagy geokerítés-átlépés | Az útpont a térképen |
+| Üzenetek | Riasztás értesítések | Kritikus riasztás egy csomóponttól | A beszélgetés |
+| Mesh | Új csomópont értesítések | Először hallott csomópont | A csomópont részletei, vagy a csomóponti lista, ha több új van |
+| Mesh | Csomópont-őr | Csomópont, amely hosszabb ideig néma, mint az őrben beállított idő | A csomópont részletei |
+| Mesh | Mesh-meghívó értesítések | Meghívás egy közeli meshbe | Helyi mesh-felfedezés |
+| Mesh | Alacsony akkumulátor értesítések (kedvenc csomópontok) | Egy kedvenc csomópont akkumulátora fogy | A csomópont részletei |
+| Eszköz | Szolgáltatási értesítések | A csomópontoddal fennálló kapcsolat, amíg az alkalmazás a háttérben fut | Az alkalmazás |
+| Eszköz | Alacsony akkumulátor értesítések | A csomópontod akkumulátora fogy | A csomópont részletei |
+| Eszköz | Eszközértesítések | Értesítések a csomópontodtól, például kulcs-ellenőrzési kérések és biztonsági figyelmeztetések | Az alkalmazás |
+| Eszköz | Frissítési és kapcsolati értesítések | Firmware-frissítés a csomópontodhoz, vagy újracsatlakozási probléma | Firmware-frissítés, vagy Csatlakozások |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Alapból a közvetlen üzenetek, a riasztások és a csomópontodtól érkező értesítések felugranak a képernyőn, a mesh-meghívók és a szolgáltatási értesítés hang nélkül érkezik, a többi pedig hangot ad. Az Android megjegyzi, amit egy kategórián változtatsz, az alkalmazás pedig nem tudja visszaállítani.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+A riasztás értesítések riasztóhangot játszanak. Ha a „Ne zavarjanak” módban is át akarod engedni őket, nyisd meg a kategóriát, és engedélyezd, hogy felülírja a „Ne zavarjanak” módot — ezt a lépést a beállításnál a [Első lépések](onboarding#critical-alerts-permission) ajánlja fel.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Az új csomópontok egyetlen közös értesítést kapnak, amely megszámolja őket, és az legfrissebb ötöt listázza. Legfeljebb 15 percenként egyszer riaszt, a köztes frissítések hang nélkül jönnek.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+A szolgáltatási értesítés a sávban marad, amíg az MT_SW a háttérben csatlakoztatva van. Mutatja a kapcsolat állapotát, és a folyamatot is, amíg firmware-frissítés vagy előbeállítás-keresés fut. Android 16-tól kezdve [adaptív értesítéssé](connections#adaptive-notifications) alakíthatod, amely a meshedet vagy egy csomópontot mutatja az állapotsávban.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+TV-n az alkalmazás kilépéskor lekapcsolódik a csomópontodról, miután bármilyen firmware-frissítés vagy előbeállítás-keresés befejeződött, és amikor újra megnyitod, újracsatlakozik.
 
-## When a message notifies you
+> ℹ️ **Megjegyzés:** Az asztali alkalmazásnak nincsenek értesítési kategóriái. Helyette a saját beállításaiból kapcsolja az értesítéseket, amit a [Értesítési beállítások](desktop#notification-preferences) fejezet ír le.
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Amikor egy üzenet értesít
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Egy értesítés gyűjti össze minden beszélgetés legutóbbi üzeneteit. Az, hogy egy új üzenet hozzáadódik-e, attól függ, hol vagy:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Azt a beszélgetést olvasod:** semmi nem jelenik meg, mert az üzenet már a képernyődön van.
+- **Az alkalmazásban, más képernyőn:** az értesítés hang nélkül frissül.
+- **Bárhol máshol:** az értesítés frissül, és értesít, a kategóriája beállítása szerint.
 
-## Acting from a notification
+Egy beszélgetés vagy csatorna némítása megszünteti az értesítéseit, kivéve, ha az üzenet megemlít téged. Egy csomópont némítása akkor is megszünteti az értesítéseit, ha megemlít téged. A némítás módját a [Üzenetek és csatornák](messages-and-channels) fejezet írja le. A kritikus riasztás akkor is értesít, ha éppen azt a beszélgetést olvasod; csak a némítás hallgattatja el. Az eszközön némított csatorna a telefonon is néma, kivéve a kritikus riasztást vagy azt az üzenetet, amely megemlít téged.
 
-A message notification has three actions:
+## Műveletek egy értesítésből
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Az üzenetértesítésnek három művelete van:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Válasz** üzenetet küld abba a beszélgetésbe anélkül, hogy megnyitnád az alkalmazást. Az értesítés ezután frissül, és megmutatja a válaszodat.
+- **Olvasottnak jelölés** törli a beszélgetés olvasatlan számlálóját, és elveti az értesítést.
+- **👍** a legújabb üzenetre hüvelykujjas reakciót ad.
 
-## On a watch
+Android 11-től kezdve egy üzenetértesítés lebegő buborékként is megnyitható, amelyet a [Beszélgetési buborékok](messages-and-channels#conversation-bubbles) ír le.
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Órán
 
-## Related Topics
+A telefonoddal párosított Wear OS óra az összes MT_SW-értesítést megjeleníti, kivéve a szolgáltatási értesítést, amelyet az Android a telefonon tart, mert soha nem tűnik el. Az üzenetértesítés műveletei az órán is megmaradnak, és az órán a **Válasz** felajánlhat javasolt válaszokat. Az óra saját értesítési beállításai döntik el, hogy egyáltalán megjelenik-e rajta az MT_SW.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Tesztértesítések
+
+A Beállításokban (asztali gépen és telefonon) három tesztgomb van: „Riasztás tesztelése (SOS)”, „Értesítés tesztelése az eszköztől” és „Új csomópont értesítésének tesztelése”. Ezek azonnal megmutatják, hogyan néznek ki az értesítések, és hogy egyáltalán megérkeznek-e, anélkül, hogy valódi eseményre várnál. A beállításokban kikapcsolt típus tesztként sem érkezik meg. A csomópont-őr tesztje a csomópont részleteiben van.
+
+## Kapcsolódó témák
+
+- [Üzenetek és csatornák](messages-and-channels) — beszélgetések és csomópontok némítása, buborékok és üzenetállapotok
+- [Első lépések](onboarding) — az értesítési és kritikus riasztási lépések a beállításnál
+- [Firmware-frissítések](firmware) — a képernyő, amelyet egy frissítési értesítés megnyit
+- [Helyi mesh-felfedezés](discovery) — mit kínál egy mesh-meghívás

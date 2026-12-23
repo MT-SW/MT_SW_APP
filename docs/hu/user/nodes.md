@@ -1,6 +1,6 @@
 ---
 title: Csomópontok
-parent: User Guide
+parent: Felhasználói útmutató
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -15,279 +15,312 @@ aliases:
 
 # Csomópontok
 
-The Nodes screen lists every node visible on your mesh.
+A Csomópontok képernyő felsorolja a meshen látható összes csomópontot.
 
-## Node list
+## Csomópontlista
 
-The node list shows every node your node has heard, including:
+A csomópontlista minden csomópontot megmutat, amelyet a csomópontod hallott, többek között:
+- **Csomópont neve** — a csomópont hosszú neve, vagy az a név, amelyet te adtál neki (lásd: [Megjelenített nevek](#display-names))
+- **Rövid név** — 4 karakteres azonosító
+- **Jelminőség** — SNR, RSSI és egy minőségi szó, csak azoknál a csomópontoknál, amelyeket a csomópontod közvetlenül hallott. A Teljes elrendezésben az átjátszón keresztül elért csomópont helyette az ugrásszámát mutatja; a csak MQTT-n hallott csomópont egyiket sem
+- **Utoljára hallva** — az utolsó kommunikáció óta eltelt idő
+- **Távolság** — becsült távolság (ha a pozíciók meg vannak osztva)
+- **Magasság** — a csomópont utolsó pozíciójából származó magasság, csak akkor látszik, ha az a pozíció tartalmazza
+- **Akkumulátor** — a távoli csomópont töltöttségi szintje (ha a telemetria be van kapcsolva)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### A lista tartalmának kiválasztása
 
-### Choosing what the list shows
+A listának két sűrűsége van, a **Beállítások → Csomópont-elrendezés** menüben. A **Teljes** mindent megmutat, amit a csomópont jelentett, a nem jelentett mezőket elrejti. A **Tömör** több csomópontot fér ki a képernyőre, és a mezőket te választod ki: **Teljesítmény**, **Utoljára hallva időpontja**, **Utoljára hallva (relatív)**, **Távolság és irány**, **Ugrásszám**, **Jel (csak közvetlen)**, **Csatorna**, valamint **Eszköz és szerep**. A **Környezeti mérések** kapcsoló mindkét sűrűségnél működik. A kapcsolók fölötti előnézet megmutatja a hatást, mielőtt kilépsz a képernyőről.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Extra adatok a csomópont alatt
 
-### Node Status indicators
+A minden csomópont alatti extra sor három részből áll, ezeket a **Beállítások → Csomópont-elrendezés** menüben kapcsolhatod be:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Környezeti mérések** — feszültség és áram az érzékelőtől (a környezeti vagy teljesítmény-telemetriacsomagból; az akkumulátor százaléka melletti feszültség nem ismétlődik) a sor tetején, alatta pedig az összes időjárás-érzékelő (hőmérséklet, páratartalom, légnyomás, szél, eső, fény, UV és mások). Annyi sort foglal, amennyi kell.
+- **Extra statisztika → Éter** — rövid címkékkel (ezek nélkül, ha az „Csak ikonok” be van kapcsolva). Az ugrásszámmal rendelkező csomópont ezeket csak ikonként mutatja, az „Ugrások” sor jobb oldaláról, külön sor nélkül: a csatornakihasználtságot és a levegőidőt (más csomópontoknál; a tiéd már feljebb megjelenik), valamint a zajszintet (LNA-korrekcióval, ha be van állítva).
+- **Extra statisztika → Csomagok** — külön sor a jobb szélen: TX, RX, B (hibás), D (duplikált) és Tov. (továbbított).
+- **Extra statisztika → Hardver** — külön sor a jobb szélen: CPU, használt memória (RAM), flash és PSRAM, valamint a csomópont Wi-Fi-jelerőssége.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Mindhárom statisztikai beállítás alapból be van kapcsolva. Csak a csomópont csomagjaiból származó legfrissebb adat látszik, előzmények és élő mérések nélkül; ha az utolsó csomag nem tartalmazott értéket, azt egy korábbiból veszik. A csomópont által nem küldött mezők el vannak rejtve.
 
-### Node roles
+Megjelenítés: **Oldalak** (egyszerre egy oldal; az oldalak maguktól váltanak, balra vagy jobbra húzva kézzel is lapozhatsz, és ilyenkor az automatikus váltás egy pillanatra szünetel) vagy **Mind egyszerre**. A **Csak ikonok (címkék nélkül)** kapcsoló az elrendezéstől függetlenül működik; mellette lévő (i) gomb magyarázza az ikonokat. Az előnézet a beállításokban egyszerre mutatja az összes kapcsoló hatását.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Csomópont-állapotjelzők
 
-| Szerepkör              | Leírás                                                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Kliens                 | Standard end-user node                                                                                                                                 |
-| Client Base            | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Néma Kliens            | Receives but doesn't retransmit                                                                                                                        |
-| Rejtett Kliens         | Like Client Mute, plus hides from node list                                                                                                            |
-| Router                 | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Késő Router            | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~      | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~           | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker                | Optimized for position reporting at regular intervals                                                                                                  |
-| Szenzor                | Optimized for telemetry reporting                                                                                                                      |
-| TAK                    | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker            | TAK position reporting only                                                                                                                            |
-| Elveszett és Megkerült | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Jelző | Jelentés |
+|-------|---------|
+| Zöld utolsó hallás időpontja | A csomópont az elmúlt 2 órában hallatszott |
+| Egyszerű utolsó hallás időpontja | A csomópont több mint 2 órája nem hallatszott |
+| Narancs utolsó hallás időpontja, áthúzott jelikonnal | Azóta nem hallatszott, hogy az eszközöd LoRa-beállításai megváltoztak, így innen nem érhető el |
+| Áthúzott név | Olyan csomópont, amelyet figyelmen kívül hagytál |
+| ⭐ Kedvenc | Olyan csomópont, amelyet kedvencnek jelöltél. |
 
-### Choosing a role
+Nincs külön „távol” szint, de a narancs, elérhetetlen állapot megelőzi a zöldet: egy csomópont lehet online, és mégis elérhetetlen a jelenlegi beállításaiddal. A csak MQTT-n ismert csomópontok soha nem jelennek meg elérhetetlenként. A narancs állapothoz a csomópontodon 2.8.1-es vagy újabb firmware kell, ez az első kiadás, amely jelenti, mely csomópontokat hallotta a jelenlegi LoRa-beállításán.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Akkumulátor-színek a listán
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+A csomópontlista akkumulátor-szintje színezett, hogy egy pillantással lásd az energiahelyzetet. A színek ugyanazok, mint az alkalmazás többi részén:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Szín | Töltöttségi szint | Jelentés |
+|-------|---------------|---------|
+| Arany | 50% felett (és külső áram) | Jó |
+| Piros | 20% és 49% között | Elfogadható: ideje gondolni a töltésre |
+| Lila | 20% alatt | Alacsony: a csomópont hamarosan kieshet a hálózatból |
 
-### Security indicators
+A külső áramforrásról (adapter, napelem) működő csomópont teljesen feltöltöttnek látszik.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Hálózati állapot és színek
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+A **Hálózati állapot** képernyő egyszerre mutatja, hogy minden csomópont hogy van. Tetején egy gyűrű mutatja a jó állapotú csomópontok arányát, az egyes állapotokban lévő csomópontok számát, valamint azt, hány van online. Minden fül (Teljesítmény, Jel, Éter, Környezet, Erőforrások, Forgalom, Szomszédok) ikonja a fülön lévő legrosszabb csomópont színét viseli.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Szín | Jelentés |
+|-------|---------|
+| Arany | Jó |
+| Piros | Elfogadható |
+| Lila | Gyenge |
+| Fehér (világos témán fekete) | Nagyon gyenge |
+| Szürke | Nincs adat az ítélethez |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Határértékek fülenként:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Teljesítmény**: jó: 50% vagy több, vagy külső áram; elfogadható: 20–49%; gyenge: 5–19%; nagyon gyenge: 5% alatt.
+- **Jel**: a szín az utolsó közvetlen vétel SNR-jéből származik: jó 0 dB-től; elfogadható −7,5 és 0 dB között; gyenge −15 és −7,5 dB között; nagyon gyenge −15 dB alatt. Olyan csomópontot, amelynek nincs SNR-je (például a sajátod), a zajszintje alapján ítélnek meg: −110 dBm-ig jó, −100 dBm-ig elfogadható, −90 dBm-ig gyenge, e fölött nagyon gyenge. A listán lévő nagy szám a zajszint, LNA-korrekcióval, ha van beállítva.
+- **Éter** (csatornakihasználtság): jó: 15% alatt; elfogadható: 15–25%; gyenge: 25–40%; nagyon gyenge: 40% és több.
+- **Szomszédok**: jó: 3 vagy több; elfogadható: 2; gyenge: 1; nagyon gyenge: 0.
+- **Környezet, Erőforrások, Forgalom**: nincs színes ítélet; a kártya azt mutatja, hány csomópont küld adatot.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+A **Csak a problémások** gomb csak a gyengének vagy nagyon gyengének ítélt csomópontokat tartja meg. A felső sáv (i) gombja a kiválasztott fülhöz emlékeztet ezekre a színekre és határértékekre.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Egy csomópontra koppintva megnyílnak a részletei. Ott ugyanazokat az adatokat négyféleképpen láthatod: **Vonal** (színes zónákkal), **Mérőóra**, **Oszlopok** és **Hőtérkép**, az akkumulátornál, az SNR-nél és a csatornakihasználtságnál pedig még egy **Idő az egyes állapotokban** sávot. A felső sáv **Összefoglaló** ikonja megnyitja a teljes hálózati összefoglalót grafikonokkal; megoszthatod, vagy PDF, HTML-oldal, Markdown, szöveg vagy CSV formában mentheted.
 
-## Quick Actions
+### Csomópont-szerepek
 
-From the node list, you can:
+A csomópontokat különböző szerepekre állíthatod, ezek befolyásolják a mesh-viselkedésüket:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Szerep | Leírás |
+|------|-------------|
+| Client | Szokásos végfelhasználói csomópont |
+| Client Base | A kedvencnek jelölt csomópontok forgalmát Router Late prioritással kezeli; minden más forgalmat Client-ként |
+| Client Mute | Fogad, de nem továbbít |
+| Client Hidden | Mint a Client Mute, plusz elrejti a csomóponttáblából |
+| Router | Előnyben részesíti az üzenetek továbbítását; ébren marad az átjátszáshoz |
+| Router Late | Infrastruktúra-csomópont, amely csak az összes többi mód után sugároz újra egyszer (kiegészítő lefedettséget ad) |
+| ~~Router Client~~ | ⚠️ **Elavult** (a 2.3.15-ös firmware-ben eltávolították) — már nem választható; használd helyette a Routert vagy a Clientet |
+| ~~Repeater~~ | ⚠️ **Elavult** (a 2.7.11-es firmware-ben eltávolították) — már nem választható; használd helyette a Routert |
+| Tracker | Rendszeres időközönkénti pozícióküldésre optimalizálva |
+| Sensor | Telemetria küldésére optimalizálva |
+| TAK | Együttműködik a TAK-rendszerekkel (CoT-t küld és fogad) |
+| TAK Tracker | Csak TAK-pozícióküldés |
+| Lost and Found | Rendszeres időközönként elküldi a pozícióját az alapcsatornára szöveges üzenetként, hogy segítsen egy elveszett csomópont megtalálásában |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Szerep kiválasztása
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+A legtöbb felhasználó maradjon az alapértelmezett **Client** szerepnél. Válassz másikat, ha:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — rögzített, magas helyen, megbízható árammal van a csomópontod (tető, dombtető). A routerek folyamatosan ébren maradnak, hogy másoknak üzeneteket továbbítsanak, és elengedhetetlenek a mesh lefedettségének bővítéséhez. Ne használj Routert akkumulátoros, kézi csomóponton.
+- **Router Late** — olyan infrastruktúra-csomópont, amely mindig egyszer újrasugároz csomagokat, de csak az összes többi útválasztási mód után. Kiegészítő lefedettséget ad a helyi csoportoknak anélkül, hogy a fő routerekkel versengene.
+- **Client Base** — a kedvenc csomópontjaiddal be- és kimenő forgalmat Router Late prioritással kezeli (így ezek az üzenetek extra átjátszási lefedettséget kapnak), minden mást normál Clientként kezel.
+- **Client Mute** — szeretnéd fogadni a mesh-forgalmat, de nem szeretnél részt venni az átjátszásban. Hasznos csak figyelő csomópontoknál, vagy sűrű területen a torlódás csökkentésére.
+- **Tracker** — felügyelet nélküli csomópont, amelynek egyetlen célja a GPS-pozíciójának sugárzása (például jármű, háziállat vagy eszköz). A sugárzások között alszik, hogy kímélje az akkumulátort.
+- **Sensor** — felügyelet nélküli csomópont, amely környezeti telemetriát (hőmérséklet, páratartalom, levegőminőség) jelent. Energiaprofilja hasonló a Trackeréhez.
+- **TAK / TAK Tracker** — csak akkor kell, ha ATAK/WinTAK rendszerekkel működsz együtt. Részletekért lásd: [TAK-integráció](tak).
 
-## Sharing a contact
+> 💡 **Tipp:** A mesh akkor működik a legjobban, ha a csomópontok többsége **Client** vagy **Router**. Túl sok Client Mute csökkenti a mesh ellenálló képességét; túl sok Router sűrű területen torlódást okozhat. Általános szabály: 5–10 Client-enként egy Router a környéken.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Biztonsági jelzések
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Minden csomópont egy biztonsági ikont visel a neve mellett a csomóponttáblában. Koppints rá, hogy elolvasd, mit jelent, a párbeszédablakban pedig a **Minden jelentés megmutatása** gombbal teljes jelmagyarázatot kapsz. A részletek képernyő ugyanezt az állapotot szavakkal mutatja, egy **Biztonság** sorként, amely ugyanazt a párbeszédablakot nyitja meg.
 
-### Printing a name tag
+| Ikon | Jelentés | Megjelenik |
+|------|-----------|-----------|
+| Személy pajzzsal és pipával (zöld) | **Ellenőrzött kapcsolat** — a csomópont kulcsát személyesen ellenőrizted kapcsolat-QR-kódok cseréjével, így a személyazonossága megerősített. A listán ez a legerősebb bizalmi szint. A saját csatlakoztatott csomópontod is ezt viseli | Bármely firmware-verzió |
+| Csomópontok ikonja pajzzsal és pipával (zöld) | **Aláírt csomópont** — ez a csomópont az identitáskulcsával írja alá a sugárzásait, így a személyazonossága idővel következetes, de te személyesen nem ellenőrizted. A 2.8-as firmware-en az ikon már csak a verzió alapján megjelenik, mielőtt bármilyen aláírt sugárzást hallottál volna | 2.8-as vagy újabb firmware, és minden olyan csomópont, amelynek aláírt sugárzását a csomópontod ellenőrizte |
+| 🔒 Zárt lakat (zöld) | **Nyilvános kulcsú titkosítás**: nyilvános kulcs van eltárolva, és egyezik, így az ennek a csomópontnak küldött közvetlen üzenetek titkosítottak, hacsak a saját csomópontod nincs engedélyhez kötve | 2.8 előtti firmware, vagy nincs megadott verzió |
+| 🔓 Nyitott lakat (sárga) | **Nincs nyilvános kulcs**: ehhez a csomóponthoz nem érkezett nyilvános kulcs, ezért nem lehet közvetlen üzenetet küldeni neki, hacsak a saját csomópontod nincs engedélyhez kötve. Egyet a csomópont részletei oldalon a **Felhasználói információ kérése** gombbal kérhetsz | 2.8 előtti firmware, vagy nincs megadott verzió |
+| Áthúzott kulcs (piros) | **A nyilvános kulcs nem egyezik** — egy eltárolt kulcs után másik kulcs érkezett ehhez a csomóponthoz. Vizsgáld meg, mielőtt megbízol benne | Bármely firmware-verzió |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Minden 2.8-as vagy újabb firmware-es csomópont aláírja a sugárzásait, így ezen a firmware-en az aláírt állapot az alap, és a lakatok nem látszanak.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+A közvetlen üzenetek nyilvános kulcsú titkosítást használnak, ezért a csomópontodnak szüksége van a másik csomópont nyilvános kulcsára, mielőtt küldhet egyet. Inkább megtagadja a küldést, mintsem csatornatitkosításra váltana. Az engedéllyel rendelkező (Ham) csomópontnak nincs szüksége kulcsra: soha nem titkosít, ezért közvetlen üzenetei titkosítatlanul mennek ki, és csak engedéllyel rendelkező csomópont fogadja el őket. A kulcsok a csomópont-információban érkeznek, ezért a nyitott lakat általában magától megszűnik, amint erről a csomópontról rendesen hallasz.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Az eltérés soha nem cseréli le a már birtokolt kulcsot. Az alkalmazás megtartja az első rögzített kulcsot, és elutasítja az újat, ahogy a firmware is teszi, így egy eltévedt vagy rosszindulatú csomópont-információ nem törheti meg csendben a titkosított üzenetküldést egy partnerrel. A csomópont részletei oldala mindkét kulcsot mutatja, **Tárolt nyilvános kulcs** és **Új nyilvános kulcs** néven; bármelyiken koppints és tartsd lenyomva a másoláshoz.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+A 2.8-as firmware-en a csomópontszám a nyilvános kulcsból származik, de egy kiválasztott számot adó kulcsot könnyű előállítani, ezért az egyező szám semmit nem bizonyít. Ha mindkét kulcs ugyanazt a csomópontszámot adja, a figyelmeztetés ezt kimondja.
 
-## Display names
+Mindkét kulcsot ellenőrizd a tulajdonossal, mielőtt bármelyikben megbíznál. Csak akkor, ha a tulajdonos megerősíti az új kulcsot (például egy 2.8 előtti firmware-es csomópont visszaállítása után), koppints és tartsd lenyomva a csomópontot, miközben csatlakozol az eszközödhöz, válaszd az **Eltávolítás** lehetőséget, és hagyd, hogy a két csomópont újra kicserélje a kulcsait. Ha ennél korábban törlöd, a csomópontod bármelyik kulcsban megbízik, amelyet először hall, és ez nem biztos, hogy a tulajdonosé.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Gyors műveletek
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+A csomóponttáblából a következőket teheted:
+- **Koppints** egy csomópontra, hogy megnézd a részletek oldalát
+- **Koppints és tartsd lenyomva** a gyors műveletekhez:
+  - **Üzenet**, közvetlen üzenet megnyitásához
+  - **Megjelenített név beállítása**, hogy helyi [nevet](#display-names) adj a csomópontnak
+  - **Hozzáadás a kedvencekhez** vagy **Eltávolítás a kedvencekből**
+  - **Értesítések némítása** vagy **Némítás feloldása**, csak akkor látszik, ha a saját csomópontod 2.7.18-as vagy újabb firmware-t jelentett
+  - **Útvonal követése**, amely így olvasható: **Útvonal követése ennyi után: N s**, és minden útvonalkérés után 10 másodpercig nem használható
+  - **Iránytű megnyitása**, pozícióval rendelkező csomópontnál
+  - **Mesh-nézet megnyitása**, pozícióval rendelkező csomópontnál, olyan telefonon, amely támogatja az [AR mesh-nézetet](map-and-waypoints#ar-mesh-view)
+  - **Figyelmen kívül hagyás** vagy **Eltávolítás a figyelmen kívül hagyottak közül**
+  - **Eltávolítás**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Míg egy csomópont figyelmen kívül van hagyva, a kedvenc, üzenet, útvonalkövetés és eltávolítás műveletei nem használhatók.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Ha ehelyett a **saját csomópontodon** koppintasz és tartod lenyomva, saját menüt kapsz, csak ezekkel a műveletekkel; mindegyik csak akkor látszik, ha a csomópont csatlakozva van:
 
-## Filtering & sorting
+- **Állapot frissítése** megnyitja a Felhasználói beállítások képernyőt, a kurzor már az Állapotüzenet mezőben van. Ehhez 2.7.20-as vagy újabb firmware kell, benne az Állapotüzenet modullal. A mezőről lásd: [Beállítások — Eszköz és felhasználó](settings-radio-user).
+- **Név szerkesztése** megnyitja a [Beállítások — Eszköz és felhasználó](settings-radio-user) képernyőt, ahol megváltoztathatod azt a nevet, amelyet a csomópontod mindenkinek sugároz.
+- **Kapcsolat megosztása** megnyitja a [kapcsolat-párbeszédablakot](#sharing-a-contact), 2.6.8-as vagy újabb firmware-en.
 
-### Text search
+## Kapcsolat megosztása
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+A csomópont részletei képernyőjén koppints a **Kapcsolat megosztása** gombra, hogy hivatkozást és QR-kódot kapj ahhoz a csomóponthoz. Ugyanebből a párbeszédablakból a **Hivatkozás megosztása** megnyitja az Android megosztó lapot, a QR-kód képként csatolva, így a címzett egy másik képernyőről be tudja olvasni (asztali gépen a **QR-kód mentése** PNG-ként menti a kódot); a **Írás NFC-címkére** egy írható NFC-címkére menti; a **Másolás** pedig a vágólapra teszi. Amíg ez a párbeszédablak nyitva van és előtted van, a telefon ugyanezt a hivatkozást bármely NFC-olvasónak is felajánlja, így valaki úgy is átveheti a kapcsolatot, hogy a telefonját a tiédhez érinti, címke nélkül.
 
-### Filter toggles
+A saját kapcsolatodat így megosztva személyesen ellenőrzöttnek jelölöd, így aki importálja, a **Ellenőrzött kapcsolat** ikont látja, nem az aláírtat. Más kapcsolatának továbbadásakor csak azt adod tovább, amit az alkalmazásod már tudott róla.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Névkártya nyomtatása
 
-| Filter                      | Leírás                                                                                                                                                                                                                                                                                                                                         |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Bluetooth-os Android telefonon ugyanebben a párbeszédablakban a **Címke nyomtatása** a kapcsolatot névkártyaként nyomtatja ki egy 12 mm-es vágott címkékkel töltött Niimbot D110 címkenyomtatón, vagy egy 50 mm széles vágott címkékkel töltött Niimbot B1-en. A kártya tartalmazza a kapcsolat QR-kódját, a rövid és hosszú nevét, valamint a csomópontazonosítóját. D110-en az egyetlen emotikonból álló rövid név tűként a jobb oldalon ül, a hosszú név pedig a nagy sor lesz.
 
-### Nodes not heard on your current Settings
+A nyomtatási lap azt mutatja, hogyan fog kinyomtatódni a címke. Válaszd ki a **Címke hossza** értéket a tekercshez: D110-en 30 mm vagy 40 mm (a 40 mm címke fejléc-sávot ad hozzá), B1-en 30 mm, 50 mm kerek vagy 80 mm. A B1 a fejléc-sávval a teteje mentén nyomtat kártyát, a nevek és a csomópontazonosító balra, a QR-kód jobbra kerül; az 80 mm-es kártya ugyanez, csak nagyobb. A kerek címkén a sáv a teteje mentén fut, a rövid név a QR-kód fölött, a hosszú név és a csomópontazonosító alatta. A lap a D110-re rendezi el a címkét, amíg nincs csatlakoztatva B1, utána pedig az utoljára használt nyomtatóra. Kapcsold be a nyomtatót, zárd be a Niimbot alkalmazást, ha nyitva van, és koppints a nyomtatóra, amikor megjelenik a **Nyomtató** alatt, majd koppints a **Nyomtatás** gombra. Az alkalmazás megjegyzi a hosszt és a nyomtatót, és legközelebb, amikor a nyomtató be van kapcsolva és a lap nyitva van, újra csatlakozik hozzá. A nyomtatónak saját Bluetooth-kapcsolata van, így a csomópontod kapcsolata megmarad.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+A hosszú név, amely túl sűrűvé tenné a QR-kódot az olvasáshoz, csak a kódon belül rövidül, a címkén nem. A címkére nem férő nevet három ponttal vágja le (…). Ha a nyomtató leáll, a lap megmondja az okát, például nyitott fedél vagy elfogyott címke.
 
-The banner offers two actions:
+Más kapcsolatának hozzáadásához használd a csomóponttábla importáló gombját, és válaszd a **Megosztott kapcsolat QR-kódjának beolvasása**, **Megosztott kapcsolat beolvasása NFC-n** vagy **Megosztott kapcsolat URL-jének megadása** lehetőséget. Az alkalmazás a **Megosztott kapcsolat importálása?** kérdéssel kéri a megerősítést, és figyelmeztet, ha a kapcsolat már nálad van.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Megjelenített nevek
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Bármelyik csomópontnak adhatsz helyi megjelenített nevet, amely a hosszú nevét felváltja a csomóponttáblában, a csomópont részleteiben, az üzenetekben, az értesítésekben, a térképeken és a csomópont-követő widgetben. Hosszú nyomással a csomópont menüjéből (**Megjelenített név beállítása**) vagy a csomópont részleteiben lévő **Megjelenített név** kártyáról állíthatod be. Üres név mentése törli. A nevek legfeljebb 36 bájt UTF-8 kódolásúak, ugyanaz a korlát, mint az Apple alkalmazásban.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Az avatár mindig a csomópont sugárzott rövid nevét mutatja. Amíg megjelenített név van beállítva, a csomópont részletei a sugárzott hosszú nevet mutatják a név alatti **Hosszú név** sorban, így a valódi név olvasható marad.
 
-### Sort options
+A megjelenített nevek csak ezen az eszközön tárolódnak. Soha nem küldik el a meshen, és nem adják át más alkalmazásnak, így a QR-kódok, a kapcsolatmegosztás, a pozíció megnyitása térképalkalmazásban, valamint az üzenet-, csomópontadatbázis- és GPX-exportok mind a csomópont valódi nevét használják. Az alkalmazás-biztonsági mentések tartalmazzák a megjelenített neveket, a jegyzetekhez hasonlóan. Csomópont eltávolításakor a megjelenített neve is törlődik.
 
-| Sort                                          | Leírás                                                             |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+A saját csomópontodnak is lehet megjelenített neve, a saját **Megjelenített név** kártyáján. A saját csomópontod hosszú nyomás menüjének **Név szerkesztése** eleme mást csinál: azt a nevet változtatja meg, amelyet a csomópontod mindenkinek sugároz.
 
-## Nodes per hop
+## Szűrés és rendezés
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Szöveges keresés
 
-## Node detail
+Írj a **Szűrő** mezőbe, hogy hosszú név, rövid név, csomópontazonosító (hexadecimálisan vagy decimálisan) vagy állapotüzenet szerint szűrd a csomópontokat. A lista írás közben frissül, a mező feletti sor pedig megszámolja az online, a megjelenített és az összes csomópontot.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Szűrőkapcsolók
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+A keresőmező végén lévő rendezés gomb menüt nyit: a **Rendezés** alatt a rendezési lehetőségekkel, a **Szűrés** alatt pedig ezekkel a kapcsolókkal.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Szűrő | Leírás |
+|--------|-------------|
+| **Offline csomópontok elrejtése** | Csak az elmúlt 2 órában hallott csomópontokat mutatja |
+| **Csak közvetlen csomópontok** | Csak azokat a csomópontokat mutatja, amelyeket a csomópontod közvetlenül, LoRán hallott, átjátszó nélkül. Az MQTT-n hallottak kimaradnak |
+| **Ismeretlenek is** | Azokat a csomópontokat mutatja, amelyek még nem küldtek felhasználói információt. **Alapból be van kapcsolva**, így az információ megérkezése előtt hallott csomópont látszik maradni; ezek hiányosságot jelző jelvényt viselnek, és nem lehet nekik közvetlen üzenetet küldeni, amíg felhasználói információjuk nem hoz nyilvános kulcsot, hacsak a saját csomópontod nincs engedélyhez kötve; ekkor csak az engedéllyel rendelkező csomópont fogadja el az üzenetet |
+| **Infrastruktúra kizárása** | Elrejti az infrastruktúra-szerepű csomópontokat (Router, Router Late, Client Base és a régi Repeater csomópontok), valamint minden olyan csomópontot, amelynek nem lehet üzenetet küldeni, bármilyen szerepe is van |
+| **MQTT kizárása** | Elrejti azokat a csomópontokat, amelyeket csak az MQTT internet-hídon keresztül hallottak |
+| **Nem hallott csomópontok elrejtése** | Elrejti azokat a csomópontokat, amelyeket a saját csomópontod azóta nem hallott, hogy LoRa-beállításai megváltoztak. Alapból ki van kapcsolva, és csak 2.8.1-es vagy újabb firmware-en tesz valamit |
+| **Csak aláírt** | Csak azokat a csomópontokat mutatja, amelyek aláírt sugárzásait a csomópontod ténylegesen hallotta és ellenőrizte. Szigorúbb az ikonnál: a 2.8-as csomópont a firmware-verziója alapján aláírtnak látszik, mielőtt bármilyen aláírt sugárzás megérkezne, a régebbi firmware-en személyesen ellenőrzött kapcsolat pedig egyáltalán nem aláírt |
+| **Csak titkosítható** | Olyan csomópontokat mutat, amelyekhez van megfelelő nyilvános kulcs tárolva, azaz a titkosított közvetlen üzenethez szükséges kulcs. A kulcs-eltérésű csomópont kimarad |
+| **Csak a figyelmen kívül hagyott csomópontok** | A listát a figyelmen kívül hagyott csomópontjaiddal helyettesíti. Ez alatt minden más csomópont rejtve van, és egy szalag jelenik meg a lista tetején, amellyel visszatérhetsz |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Csomópontok, amelyeket a jelenlegi beállításaid mellett nem hallottál
 
-Inline status indicators show key metrics at a glance:
+Ha a csomópontod LoRa-beállításai megváltoznak — másik előbeállítás, régió vagy frekvenciahely —, a régi beállítások mellett hallott csomópontok a listában maradnak, de már nem érhetők el. A 2.8.1-es vagy újabb firmware-en az alkalmazás narancs utolsó-hallás idővel és áthúzott jelikonnal jelöli meg őket, és egy szalagot mutat a lista tetején: **N csomópont nem hallatszott a jelenlegi LoRa-beállításaid mellett**. A szám nem számolja a kedvenceidet, a saját csomópontodat és a csak MQTT-n hallott csomópontokat.
 
-| Indicator        | Screenshot                                                    |
-| ---------------- | ------------------------------------------------------------- |
-| Signal quality   | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level    | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count        | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Utoljára hallott | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Távolság         | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+A szalag két műveletet kínál:
 
-### Hardware support status
+- **Megtartás** elrejti a szalagot, és minden csomópont a helyén marad. Az alkalmazás minden ilyen csomópontnál megjegyzi a döntést, így a szalag csak azokért a csomópontokért tér vissza, amelyeket nem tartottál meg. Egy megtartott csomópont, amelyet a csomópontod újra hall, elfelejtődik, és egy későbbi beállítás-változáskor újra beleszámít.
+- **Eltávolítás** megerősítést kér, majd törli a szalag által számolt összes csomópontot.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+Az **Eltávolítás** tömeges törlés, visszavonni nem lehet, ezért használd a **Megtartás** lehetőséget, ha valószínű, hogy visszaváltasz a régi beállításokra. Az eltávolított csomópontok újra megjelennek, ha a csomópontod újra hallja őket.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+A **Nem hallott csomópontok elrejtése** szűrő ugyanezt a rejtést végzi, törlés nélkül.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Rendezési lehetőségek
 
-### 3D device model
+| Rendezés | Leírás |
+|------|-------------|
+| **Utoljára hallva** | A legutóbb hallott csomópontok elöl |
+| **A–Z** | Hosszú név szerint rendezve |
+| **Távolság** | A legközelebbi csomópontok elöl (pozíciómegosztás szükséges) |
+| **Ugrások száma** | A legkevesebb átjátszási ugrás elöl |
+| **Csatorna** | Csatornaindex szerint csoportosítva |
+| **MQTT-n keresztül** | MQTT szerint vagy csomópont által hallottként csoportosítva |
+| **Kedvencen keresztül** (alapértelmezett) | Először a kedvencek, utána a többi |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Csomópontok ugrásonként
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+A csomóponttábla fejlécében lévő ugrás-hisztogram ikonra koppintva megnyílik a **Csomópontok ugrásonként** nézet, egy oszlopdiagram arról, hány csomópont van az egyes ugrástávolságokon (0 = közvetlen, 1 = egy átjátszóval, és így tovább). A diagramot szűrheted az utoljára hallott időablakra — **Összes**, **1 óra**, **8 óra** vagy **24 óra** —, hogy összehasonlítsd az utolsó órát egy hosszabb időszakkal, és lásd, mennyire zsúfolt és széttagolt a helyi meshed.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Csomópont részletei
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Csomópontra koppintva megnyílik a részletes nézet. A mérőszámokról és a telemetriáról teljes leírást a [Csomópont-mérőszámok](node-metrics) oldalon találsz.
 
-### Device links ("I want one")
+A jelminőséget a modem-előbeállításodhoz képest értékeli. Ugyanaz az SNR jó lehet egy nagy hatótávú előbeállításon, és gyenge egy gyorsabbon. A traceroute és a szomszédinformáció SNR-színei is ezt az előbeállítást használják. Az RSSI-szöveg saját erősség-színekkel rendelkezik; csak akkor befolyásolja a minőségi besorolást, ha zajszint-érték is rendelkezésre áll.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+A Részletek kártya tartalmazza a csomópont rövid nevét, szerepét, állapotüzenetét, azonosítóit, az utoljára hallott idejét, ugrásszámát, üzemidejét, SNR-jét és RSSI-jét, azt az átvitelt, amelyen utoljára hallották, a **Biztonság** állapotát és nyilvános kulcsát:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Csomópont-részletek szakasz](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Beágyazott állapotjelzők mutatják a fontos mérőszámokat egy pillantásra:
 
-### Remote shell
+| Jelző | Képernyőkép |
+|-----------|------------|
+| Jelminőség | ![Jel](../../assets/screenshots/nodes_signal_info.png) |
+| Akkumulátor-szint | ![Akkumulátor](../../assets/screenshots/nodes_battery_info.png) |
+| Ugrásszám | ![Ugrások](../../assets/screenshots/nodes_hops_info.png) |
+| Utoljára hallva | ![Utoljára hallva](../../assets/screenshots/nodes_last_heard.png) |
+| Távolság | ![Távolság](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Hardver támogatási állapota
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Ha a csomópont hardverét felismerik, a részletek nézet megnevezi az eszközt, és megjelöli a támogatási állapotát. Ezt az eredeti projekt eszközregiszteréből veszi, nem az alkalmazásból:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Jelölés | Jelentés |
+| --- | --- |
+| Rozetta (zöld) | **Támogatott** — az eredeti projekt aktívan támogatott hardvere |
+| Kulcs (égkék) | **Független készítő hardvere** — független készítő építette és tesztelte; saját fokozatként szerepel, akkor is, ha a projekt még nem emelte elő |
+| Nem ellenőrzött (piros) | **Közösség által támogatott** — olyan hardver, amelyet a projekt nem támogat aktívan, beleértve a régi kártyákat is |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+A címke mindig a jelölés mellett áll, így az állapotot soha nem csak a szín közvetíti.
 
-## When no nodes appear
+### 3D-s eszközmodell
 
-The list stays empty until your node hears another node.
+Ha a webes flasher rendelkezik a csomópont hardverének 3D-s modelljével, a részletek képernyőn az eszköz képén 3D-jelvény jelenik meg. Koppints rá, és a modell teljes képernyőn nyílik meg, ahol húzással forgatható. A Google Play-s verziókon a **Megnézés a saját terünkben** ARCore segítségével valós felületre, valós méretben helyezi el a modellt; Android 10-es és újabb rendszeren a rögzítő gomb a nézetet a Képek/MT_SW mappába menti. A FOSS- és asztali verziók a modellt AR-nézet nélkül mutatják.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+A banán gomb (**Banán méretarányhoz**) valós méretű banánt állít az eszköz mellé, a modellnézegetőben és az AR-nézetben. A banán 185 mm (7,3 hüvelyk) magas, így megmutatja, mekkora az eszköz. Minden alkalommal kikapcsolva indul, amikor megnyitod a modellt.
 
-## Related Topics
+### Eszközlinkek („Ilyet szeretnék”)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Ha a csomópont hardverét felismerik, a részletek nézet egy összecsukható **„Ilyet szeretnék”** szakaszt mutat, amely arra az oldalra mutató linkeket tartalmazza, ahol megvásárolhatod az eszközt vagy többet megtudhatsz róla: a gyártó termékoldalát, a termékváltozatokat és a regionális piactéri hirdetéseket (például AliExpress, Amazon és támogatott kiskereskedők), az országodra szűrve. Minden link az `msh.to` átirányító szolgáltatáson keresztül nyílik meg. Az egyező linkkel nem rendelkező eszközöknél a szakasz nem jelenik meg.
+
+Az összes link böngészhető teljes könyvtára a **Beállítások → Eszközlinkek** menüpontban is elérhető. Az elem el van rejtve, amíg távoli csomópont beállításai vannak megnyitva.
+
+Ezek közül néhány társult (affiliate) link. Mindkét helyen fent megmondják: a termékhivatkozások lehetnek társult linkek, és a vásárlások jutalékot hozhatnak a Meshtastic projektnek.
+
+### Távoli shell
+
+Az **Adminisztráció** kártyán lévő **Terminál megnyitása** gomb a mesh-en keresztül átvitt shellt nyit meg egy `meshtasticd` 2.8.2-es vagy újabb verziót futtató Linux csomóponton. A csomópont csak olyan csomóponttól fogadja el, amelynek nyilvános kulcsa szerepel a **Biztonság → Admin kulcs** listáján — ugyanazon a listán, amelyet a távoli adminisztráció is használ. A shell alapból ki van kapcsolva, amíg a csomópont üzemeltetője be nem kapcsolja a `config.yaml` fájljában a `Security` alatt lévő `DMShell: true` beállítással. Ha még nincs admin-munkamenet, az alkalmazás előbb elindítja azt, a kártya címe pedig megmutatja, hogy aktív-e. A sor bármelyik `meshtasticd` csomóponton megjelenhet, mielőtt az alkalmazás ismeri a firmware-verzióját; a régebbi csomópont megnyitáskor elutasítja a shellt. A terminál az egész ablakot elfoglalja. Ha a csomópont sosem válaszol, a képernyő egy perc után megmondja; a kikapcsolt shellű csomópont semmire sem válaszol.
+
+A mesh másodpercenként néhány száz bájtot visz, és a terminált ehhez igazították:
+
+- Miután a csomópont visszaírta egy sor első karakterét, amit beírsz, az **aláhúzva** jelenik meg a kurzornál, amíg a csomópont vissza nem írja. Olyan promptnál, amely nem visszhangoz, például jelszónál, semmi sem látszik abból, amit beírsz; soros módban a parancsmező elrejti a szöveget, és kihagyja az előzményekből.
+- Az alcím a mért oda-vissza időt mutatja. Ha a csomópont nem válaszol, a terminál tetején egy sor megmondja, mennyi ideje hallották utoljára.
+- A két sor extra billentyű: **ESC**, **TAB**, nyilak, **HOME**, **END**, **PGUP** és **PGDN**. A **CTRL** és az **ALT** ragadós: egyszer koppintva a következő billentyűre hat, kétszer rögzül, harmadszor feloldódik. A **CTRL**, majd **c** megszakítja a futó parancsot. A hardveres billentyűzet Ctrl és Alt gombja a szokásos módon működik.
+- A **Soros mód**, a **⋮** menüben parancsmezőt ad: minden parancs egy adásban megy ki, a **↑** és **↓** a korábbi parancsokat hívja elő anélkül, hogy a csomópontot kérdezné, a chipek pedig gyakori parancsokat kínálnak `meshtasticd` gazdagépekhez. Forgalmas meshen ez a legolcsóbb módja a shell használatának.
+- A **⋮** menü a vágólapról is beilleszt, és a szöveg méretét is állítja.
+
+A színek, a folyamatjelző sorok és a `clear` úgy jelennek meg, ahogy egy asztali terminálban. A teljes képernyős programok, például a `vi` vagy a `top`, minden billentyűre az egész képernyőt újrarajzolják, amit a mesh nem bír el, ezért a terminál erről értesítést mutat.
+
+## Ha nem jelenik meg csomópont
+
+A lista addig üres marad, amíg a csomópontod nem hall másik csomópontot.
+
+- **Nincs eszköz csatlakoztatva** — az alkalmazás nincs csomóponthoz kapcsolva. Lásd: [Kapcsolatok](connections).
+- **Csomópontok keresése** — a csomópont csatlakozik és hallgat, de még nem érkezett semmi. Ellenőrizd, hogy régiója és modem-előbeállítása egyezik-e a környékeden lévő meshsel, és hagyd bekapcsolva az **Ismeretlenek is** kapcsolót, hogy az a csomópont is megjelenjen, amely még nem küldte el a nevét. Lásd: [Beállítások — Eszköz és felhasználó](settings-radio-user).
+- Egy várt csomópont hiányzik — ellenőrizd a szűrőkapcsolókat. A **Csak közvetlen csomópontok**, az **MQTT kizárása** és az **Infrastruktúra kizárása** egyenként egy egész csomópont-kategóriát rejt el.
+
+## Kapcsolódó témák
+
+- [Csomópont-mérőszámok](node-metrics) — részletes telemetria-műszerfalak minden csomóponthoz
+- [Üzenetek és csatornák](messages-and-channels) — közvetlen üzenet küldése csomópontnak
+- [Térkép és útpontok](map-and-waypoints) — csomópontok pozíciójának földrajzi megjelenítése
+- [Helyi mesh-felfedezés](discovery) — traceroute és szomszédinformáció a topológia feltárásához
+- [Jelerősség-mérő](signal-meter) — mit jelentenek a jelsávok

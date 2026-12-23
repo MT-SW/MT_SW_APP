@@ -1,294 +1,269 @@
 ---
-title: Settings — Radio & User
-parent: User Guide
+title: Beállítások — Eszköz és felhasználó
+parent: Felhasználói útmutató
 nav_order: 7
 last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
 aliases:
-  - beállítások
+  - settings
   - radio-config
   - user-config
   - lora
 ---
 
-# Settings — Radio & User
-
-Configure your node's user identity, region and LoRa parameters, position and power behavior, network and Bluetooth connectivity, and security settings.
-
-## How these screens work
-
-Everything here is on the **Settings** screen. **User**, **LoRa**, **Channels** and **Security** are
-listed there directly, under **Configuration**. **Device**, **Position**, **Power**, **Network**,
-**Display** and **Bluetooth** are one level down, under **Settings → Device configuration**.
-**Network** appears only on nodes with Wi-Fi or Ethernet, and **Bluetooth** only on nodes with Bluetooth.
+# Beállítások — Eszköz és felhasználó
 
-The **Search settings** field at the top of the **Settings** screen finds a setting by its name, its
-description, or a related term such as _ttl_ for **Hop Limit**. Choosing a result opens the screen
-that holds the setting, scrolls to it, and highlights it for a moment. While you administer a
-remote node, the results leave out this phone's own app settings.
-
-With no node connected, the screens still open and show the settings last read from your own node,
-under the line _Connect to a radio to change these settings._ The controls stay disabled until a
-node connects.
-
-Settings use standard preference controls — dropdowns, toggles, and sliders:
-
-| Control  | Screenshot                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| Dropdown | ![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png) |
-| Toggle   | ![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)                        |
-| Slider   | ![A slider setting with its current numeric value shown](../../assets/screenshots/settings_slider.png)      |
-
-## User Settings
-
-### User Profile
-
-On **Settings → User**. The screen also shows the read-only **Node ID** and **Hardware model**.
-
-| Setting                                         | Leírás                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Alapértelmezett     |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Licensed amateur radio (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Off                 |
-| Hosszú név                                      | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes#display-names)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Set by the firmware |
-| Rövid név                                       | Up to four characters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Set by the firmware |
-| Status Message                                  | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                          | Üres                |
-| Nem üzenetképes                                 | Marks the node as unmonitored or infrastructure, one nobody should try to message. This app shows it with an icon in the node list. Firmware 2.6.9 or newer is needed to change it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Off                 |
-
-### Applying changes
-
-The footer appears as soon as you change something. **Discard** throws the change away, and the other button writes it to the node: it reads **Save & restart** on the screens the firmware applies with a reboot — Position, Network, Bluetooth, Security, and most module screens — and **Save** everywhere else.
-
-The status message is saved with the same **Save**, but it never reboots the node — and, like the
-rest of this screen, it can be edited on a remote node you administer. For your own node there is a
-shortcut while it is connected: touch & hold your node in the [node list](nodes.md) and choose
-**Update status**. Older firmware and a disconnected node have no shortcut — the field itself is
-still the way in.
-
-## Eszközbeállítások
-
-On **Settings → Device configuration → Device**. These settings set the node's role on the mesh and its local hardware behavior.
-
-| Setting                                | Leírás                                                                                                                                                                                                                                                                                                                                                                                                                                           | Alapértelmezett                      |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Button GPIO / Buzzer GPIO              | Advanced: which pins the user button and the PWM buzzer are wired to                                                                                                                                                                                                                                                                                                                                                             | 0 (board default) |
-| Eszköz szerepköre                      | Node behavior: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker**, or **Lost and Found**. The description of the selected role appears under the field. Choosing **Router** or **Router Late** opens a dialog where you confirm you have read the device-role guidance before **Accept** is enabled | Kliens                               |
-| Disable LED Heartbeat                  | Controls the blinking status LED. Despite the label, the switch is on while the LED blinks                                                                                                                                                                                                                                                                                                                                       | On (LED blinks)   |
-| Dupla koppintás mint gomb              | Treat a double tap on a supported accelerometer as a button press                                                                                                                                                                                                                                                                                                                                                                                | Off                                  |
-| Csomópont-információ sugárzási időköze | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours                                                                                                                                                                                                                                                                                                             | 3 hours                              |
-| Újrasugárzási mód                      | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles                                                                                                                                                   | Összes                               |
-| Időzóna                                | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it                                                                                                                                                                                                                                               | Üres                                 |
-| Háromszori kattintás – ad hoc ping     | Send a position on the primary channel when the user button is triple-clicked                                                                                                                                                                                                                                                                                                                                                                    | On                                   |
-
-## LoRa beállítások
-
-On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
-
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
-
-| Setting                            | Leírás                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Alapértelmezett                                                                                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bandwidth (kHz) | Manual mode only: the channel bandwidth in kHz, typed in directly. On the 2.4 GHz region the app offers a list of the bandwidths your node supports instead, headed by **Default (812.5 kHz)**. A stored value that isn't on that list shows as _Unsupported_ and blocks saving until you pick a supported one                                                                                                                                                                                            | From preset                                                                                                                                        |
-| Kódolási ráta                      | Manual mode only: 5 to 8, the denominator of 4/n. More redundancy costs airtime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Coding Rate Override               | Preset mode only, firmware 2.7.18 or newer: raises the preset's coding rate for more error correction while keeping its bandwidth and spread factor. Only rates above the preset's own are offered, and a preset already at 4/8 has none. Nodes on the same preset still hear each other, but every packet takes longer on air and uses more of the duty cycle. Switching to a preset that already meets the override resets it to the preset default                                                        | Preset default                                                                                                                                     |
-| Frekvencia felülbírálása           | Overrides the computed operating frequency outright, in MHz. It doesn't offset the calculated value. While it is 0 the field shows the computed frequency with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                            | 0 (use calculated)                                                                                                              |
-| Frekvencia sáv                     | Which slot within the region's band to use. At 0 the region picks the slot, usually from the primary channel name, and the field shows that slot with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                                                     | 0 (automatic)                                                                                                                   |
-| Ugrások száma                      | How many times a message may be repeated before it stops being forwarded, 0 to 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 3                                                                                                                                                  |
-| MQTT figyelmen kívül hagyása       | Drop packets that arrived from MQTT rather than over the air. The firmware turns this on for you whenever you set a region that has a duty-cycle limit — the EU bands, Thailand, and Ukraine 433                                                                                                                                                                                                                                                                                                                                                                                             | Off, until you set a duty-cycle-limited region                                                                                                     |
-| MQTT jóváhagyás                    | Allow your packets to be forwarded to MQTT by gateways                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Off                                                                                                                                                |
-| Duty Cycle felülbírálása           | Ignores the region's duty-cycle limit. Illegal in most regions; turn it on only where your license permits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Off                                                                                                                                                |
-| PA ventilátor letiltva             | Turn off the power-amplifier fan. Shown only on hardware that has one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Off                                                                                                                                                |
-| Előbeállítások                     | Speed and range tradeoff, listed by full name such as **Long Range - Fast**. See [Modem presets](#modem-presets)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Long Fast. When a node on firmware 2.8 or newer is first set to the United States region, the app picks Long Turbo |
-| Régió                              | Regulatory region for frequency bands. You must set this before transmitting. On firmware 2.8 or newer, the first region set also creates the node's identity key and gives it a new node number                                                                                                                                                                                                                                                                                                                                                             | Unset (must configure)                                                                                                          |
-| RX fokozott erősítés               | Extra receive gain on SX126x radios; costs a little current                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | On                                                                                                                                                 |
-| Szórási Faktor                     | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Adás engedélyezve                  | Turning this off makes the node receive-only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-| Adásteljesítmény                   | In dBm. 0 uses the highest power legal for the region, which suits most nodes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 0 (region max)                                                                                                                  |
-| Transparent Mode                   | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections#transparent-mode) | Off                                                                                                                                                |
-| Előbeállítás használata            | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-
-The preset list is also filtered to what your region legally permits, so a preset allowed in one
-region doesn't appear in another. Changing region can therefore leave your current preset
-illegal — the app repairs it for you, switching to the region's own default rather than leaving an
-unusable setting in place. The region list itself is filtered by what your firmware supports, so
-the regions added in 2.8 appear only on 2.8 or later, alongside whichever region the node already has set.
-
-Some regions are amateur radio allocations whose presets only licensed operators may use. On firmware 2.8 or newer the app knows which regions those are and grays the whole **Presets** list out until **Licensed amateur radio (Ham)** is turned on for the node you are configuring; the text under the field says so while it is grayed out.
-
-### Modem presets
-
-The Lite, Narrow, Medium Turbo, and Tiny presets need firmware 2.8 or newer — the app hides them on older nodes.
-
-This table uses the short names. The **Presets** dropdown spells each one out, such as **Long Range - Fast**, **Short Range - Turbo** and **Lite - Slow**.
-
-The **SNR Limit** values are negative on purpose. LoRa can decode signals _below_ the noise floor, so a more-negative limit means the preset tolerates a weaker, noisier signal (more range). See [How the Signal Meter Works](signal-meter) for the full explanation.
-
-| Preset         | Range                   | Sebesség                  | SNR Limit                | Best For                                                                                                                                                                                                      |
-| -------------- | ----------------------- | ------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short Turbo    | ~1 km   | 21.9 kbps | −7.5 dB  | Dense urban with line-of-sight; data-heavy applications                                                                                                                                                       |
-| Short Fast     | ~3 km   | 10.9 kbps | −7.5 dB  | Urban neighborhoods; buildings within a few blocks                                                                                                                                                            |
-| Short Slow     | ~5 km   | 6.25 kbps | −10 dB                   | Suburban short-range; moderate building density                                                                                                                                                               |
-| Medium Fast    | ~5 km   | 3.52 kbps | −12.5 dB | Suburban areas; moderate building density                                                                                                                                                                     |
-| Medium Slow    | ~8 km   | 1.95 kbps | −15 dB                   | Suburban/rural; moderate range with slower speed                                                                                                                                                              |
-| Long Turbo     | ~10 km  | 1.34 kbps | −17.5 dB | Similar range to Long Fast but with 500 kHz bandwidth; faster throughput                                                                                                                                      |
-| Long Fast      | ~10 km  | 1.1 kbps  | −17.5 dB | **General use (default)** — balanced range and speed                                                                                                                                       |
-| Long Moderate  | ~20 km  | 0.34 kbps | −17.5 dB | Rural with some terrain; occasional use                                                                                                                                                                       |
-| Lite Fast      | ~5 km   | 1.76 kbps | −12.5 dB | EU 866 MHz SRD band (125 kHz BW); comparable to Medium Fast                                                                                                                                |
-| Lite Slow      | ~10 km  | 0.98 kbps | −15 dB                   | EU 866 MHz SRD band (125 kHz BW); comparable to Long Fast                                                                                                                                  |
-| Narrow Fast    | ~5 km   | 2.28 kbps | −7.5 dB  | EU 868 MHz band (62.5 kHz BW); avoids interference with other devices                                                                                                      |
-| Narrow Slow    | ~10 km  | 1.30 kbps | −10 dB                   | EU 868 MHz band (62.5 kHz BW); comparable to Long Fast                                                                                                                     |
-| Medium Turbo   | ~5 km   | 7.0 kbps  | −12.5 dB | Like Medium Fast but with 500 kHz bandwidth; not legal in every region. Needs firmware 2.8 or newer                                                                           |
-| Tiny Fast      | ~10 km  | 0.68 kbps | −7.5 dB  | Amateur bands that cap occupied bandwidth; these presets use 15.6 kHz. Needs firmware 2.8 or newer, an SX126x or SX127x radio, and a TCXO of ±5 ppm or better |
-| Tiny Slow      | ~20 km  | 0.33 kbps | −10 dB                   | Same band restrictions as Tiny Fast, longer range. Same firmware, node, and TCXO requirements                                                                                                 |
-| Long Slow      | ~30 km  | 0.18 kbps | −20 dB                   | Deprecated. Still selectable, but may be removed in a future firmware release                                                                                                                 |
-| Very Long Slow | ~40+ km | 0.09 kbps | −20 dB                   | Deprecated. Firmware 2.6.5 and newer no longer support it                                                                                                     |
-
-#### Choosing a modem preset
-
-The modem preset controls the fundamental tradeoff between **range** and **data rate**:
-
-- **Slower presets** use more spreading, making signals decodable at weaker signal levels (lower SNR limit). This means longer range but fewer bytes per second.
-- **Faster presets** pack more data per transmission but require a stronger signal to decode.
-
-**Practical guidance:**
-
-- **Urban mesh (many nodes, short distances):** Use **Long Fast** (default) or **Short Fast**. Higher speed means less airtime congestion when many nodes share the channel.
-- **Rural/sparse mesh (few nodes, long distances):** Use **Long Moderate**. Range matters more than speed when nodes are far apart.
-- **EU 866/868 MHz regulatory compliance:** Use **Lite Fast**, **Lite Slow**, **Narrow Fast**, or **Narrow Slow** — these are optimized for the EU SRD/868 MHz bands with narrower bandwidths.
-- **Fixed infrastructure links:** Use **Short Turbo** or **Long Turbo** for dedicated point-to-point links with good antennas and line-of-sight.
-- **Mixed environments:** Stick with **Long Fast** — it's the community default and ensures compatibility with others in your area.
-
-All nodes on the same channel must use the same modem preset. Nodes with mismatched presets can't communicate even if they share the same frequency and encryption key.
-
-The range estimates in the [Modem Presets](#modem-presets) table assume flat terrain and modest antennas. Elevation advantage (hilltop, rooftop) dramatically increases effective range. A well-placed Router with Long Fast can often outperform a ground-level node with Long Slow.
-
-## Kijelző beállítások
-
-On **Settings → Device configuration → Display**. These control the **node's own screen**, not the app's.
-
-| Setting                           | Leírás                                                                                                                                                                                                                                                                                     | Alapértelmezett                                           |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 12 órás időformátum használata    | Show the node's clock as 12-hour rather than 24-hour                                                                                                                                                                                                                                       | Off                                                       |
-| Mindig észak felé mutasson        | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | Off                                                       |
-| Félkövér címsor                   | Draw the screen's heading text in bold                                                                                                                                                                                                                                                     | Off                                                       |
-| Karusszel időköz                  | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes                                                                                                                                                  | Nincs beállítva                                           |
-| Iránytű tájolás                   | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant                                                                                                                                                             | 0°                                                        |
-| Kijelző mód                       | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays**                                                                                                             | Default, or color on nodes with a color screen            |
-| Mértékegységek megjelenítése      | **Metric** or **Imperial** on the node's screen                                                                                                                                                                                                                                            | Metric                                                    |
-| Kijelző megfordítása              | Flip the display for an inverted mounting                                                                                                                                                                                                                                                  | Off                                                       |
-| Long Node Names                   | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later                                                                                                                                      | Off                                                       |
-| Message Bubbles                   | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later                                                                                                                                                         | On for a color screen 200 pixels or larger, otherwise Off |
-| OLED típus                        | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated**                                                                                                                               | Detect Automatically                                      |
-| Kijelző bekapcsolva ennyi ideig   | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On**                                                                                                                                                          | 10 minutes                                                |
-| Érintésre vagy mozgásra ébresztés | Light the screen when the node is tapped or moved. Needs an accelerometer                                                                                                                                                                                                  | Off                                                       |
-
-## Pozíció beállítások
-
-On **Settings → Device configuration → Position**. These settings decide where the node's position comes from and how often it is shared.
-
-| Setting                                                | Leírás                                                                                                                                                                                                           | Alapértelmezett                                                                                                         |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Sugárzási időköz                                       | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours                                                                                                  | 1 óra                                                                                                                   |
-| Rögzített pozíció                                      | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | Off                                                                                                                     |
-| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value                                              | 0                                                                                                                       |
-| GPS mód (fizikai hardver)           | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on                                                                                                             | Depends on the hardware                                                                                                 |
-| Minimális távolság                                     | In meters. With **Smart Position** on, how far you must move before a broadcast is considered                                                                                                    | 100 m                                                                                                                   |
-| Minimális időköz                                       | With **Smart Position** on, the shortest gap between broadcasts once the distance is met                                                                                                                         | 5 minutes                                                                                                               |
-| Pozíció jelzők (flags)              | A group of checkboxes choosing which fields ride along with a position, such as altitude, its reference and precision, satellites in view, and timestamp                                                         | **Altitude**, **Altitude is Mean Sea Level**, **Vehicle speed**, **Vehicle heading**, **DOP**, **Number of satellites** |
-| Intelligens pozíció                                    | Broadcast based on movement rather than purely on the clock                                                                                                                                                      | On                                                                                                                      |
-| Frissítési időköz                                      | How often the node asks its GPS for a fix. Hidden while **Fixed Position** is on                                                                                                                 | 2 minutes                                                                                                               |
-
-## Energia-beállítások
-
-On **Settings → Device configuration → Power**. These settings trade battery life against availability.
-
-| Setting                                          | Leírás                                                                                                                                                                                     | Alapértelmezett |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| ADC szorzó felülbírálása                         | Turn on a manual correction for battery-voltage readings                                                                                                                                   | Off             |
-| ADC szorzó felülbírálási arány                   | The correction factor itself, shown only while the override is on                                                                                                                          | —               |
-| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted                                                                                                                                  | 0               |
-| Minimum Wake Time                                | The shortest time the node stays awake once woken                                                                                                                                          | 10 seconds      |
-| Energiatakarékos mód engedélyezése               | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | Off             |
-| Leállítás áramszünet esetén                      | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30                                   | Nincs beállítva |
-| Super Deep Sleep Duration                        | How long the deepest sleep state lasts                                                                                                                                                     | —               |
-| Bluetooth-várakozás időtartama                   | How long to wait for a phone to connect before sleeping                                                                                                                                    | 1 minute        |
-
-## Hálózati beállítások
-
-On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
-on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
-
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
-
-| Setting                     | Leírás                                                                                                                                                                                                                                                                                                                                                         | Alapértelmezett           |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| IPv4 mód                    | **DHCP**, or **Static** with the four address fields that follow                                                                                                                                                                                                                                                                                               | DHCP                      |
-| Ethernet engedélyezve       | Use a wired connection. Shown only on hardware that has Ethernet                                                                                                                                                                                                                                                                               | Off                       |
-| IP / Gateway / Subnet / DNS | The static address, shown only when **Address Mode** is **Static**                                                                                                                                                                                                                                                                                             | —                         |
-| NTP szerver                 | Time synchronization server                                                                                                                                                                                                                                                                                                                                    | `meshtastic.pool.ntp.org` |
-| Jelszó                      | Network password. Appears only once **WiFi Enabled** is on                                                                                                                                                                                                                                                                                     | —                         |
-| rsyslog szerver             | Remote logging server                                                                                                                                                                                                                                                                                                                                          | —                         |
-| SSID                        | Network name to connect to. Appears only once **WiFi Enabled** is on. **Scan Wi-Fi QR code** fills it and **Password** from a standard Wi-Fi QR code; on Android, holding the phone against a Wi-Fi NFC tag while this screen is open fills them the same way, and the app offers to open system settings if NFC is turned off | —                         |
-| UDP broadcasting            | Share mesh traffic with other nodes over the local network                                                                                                                                                                                                                                                                                                     | Off                       |
-| WiFi Enabled                | Connect the node to Wi-Fi                                                                                                                                                                                                                                                                                                                                      | Off                       |
-
-![Network Config with a static IPv4 address entered](../../assets/screenshots/settings_ipv4_field.png)
-
-## Bluetooth beállítások
-
-On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
-
-| Setting                | Leírás                                                                                                                                                                                                                                                                                                                      | Alapértelmezett                                                           |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Bluetooth engedélyezve | Turn the node's Bluetooth on or off                                                                                                                                                                                                                                                                                         | On, except on some nodes with a color screen                              |
-| Fixed Pin              | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456                                                                    |
-| Párosítási mód         | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)**                                                                                                                                                                                                                                                | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
-
-## Biztonsági beállítások
-
-On **Settings → Security**. The screen is grouped into cards: **Packet authenticity**, **Direct Message Key** (your node's key pair), **Admin Keys**, **Logs**, and **Administration**.
-
-| Setting                             | Leírás                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Alapértelmezett              |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Admin kulcs                         | Public keys permitted to administer this node remotely, up to three                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Semmi                        |
-| Backup Keys                         | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Hibakeresési napló API engedélyezve | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Off                          |
-| Delete Key Backup                   | Remove the stored key backup from this phone                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —                            |
-| Felügyelt mód                       | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | Off                          |
-| Privát kulcs                        | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it                                                                                                                                                                                                                                                                                                                                                                            | Generated by the node        |
-| Protection level                    | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation                                                                                                                                                                                                                                                                                             | Compatible                   |
-| Nyilvános kulcs                     | Your node's public key (read-only)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Derived from the private key |
-| Privát kulcs újragenerálása         | Issues a new keypair for this node, behind a confirmation. Every peer that knew your old key must learn the new one                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| Restore Keys                        | Write the backed-up keys back to the node (available once a backup exists)                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Soros konzol                        | Serial console over the Stream API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | On                           |
-
-### Lockdown Mode
-
-Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
-supporting firmware; the row doesn't appear otherwise.
-
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
-
-Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
-(SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.
-Turning lockdown off later decrypts your storage and reboots the device, but the port stays locked.
-Reopening it takes a full chip erase with a debug probe, which destroys everything on the device.
-
-Alongside the passphrase you set the limits that end a session automatically:
-
-| Field                                    | What it does                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Boots remaining                          | How many device boots the unlocked state survives. Starts at 50           |
-| Hours until expiry                       | Wall-clock lifetime of the unlocked state                                                 |
-| Session cap (minutes) | A per-boot uptime cap on the unlocked state. 0, the default, means no cap |
-
-Once active, the row reads _Active — storage encrypted, this connection authenticated_ when
-unlocked, or _Active — enter your passphrase to unlock this connection_ when not. **Lock Now**
-ends the current session immediately. Repeated wrong passphrases are rate-limited with a
-back-off before you can try again.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — optional feature modules and device administration
-- [Signal Meter](signal-meter) — how modem presets affect signal quality thresholds
-- [LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora) — detailed LoRa settings reference on meshtastic.org
-- [Initial configuration](https://meshtastic.org/docs/getting-started/initial-config) — region setup guide on meshtastic.org
+Állítsd be a csomópontod felhasználói azonosítóját, régióját és LoRa-paramétereit, a pozíció- és energiaviselkedését, a hálózati és Bluetooth-kapcsolatát, valamint a biztonsági beállításokat.
+
+## Hogyan működnek ezek a képernyők
+
+Minden a **Beállítások** képernyőn van. A **Felhasználó**, **LoRa**, **Csatornák** és **Biztonság** itt közvetlenül látszik, a **Konfiguráció** alatt. Az **Eszköz**, **Pozíció**, **Energia**, **Hálózat**, **Kijelző** és **Bluetooth** eggyel lejjebb van, a **Beállítások → Eszközkonfiguráció** alatt. A **Hálózat** csak Wi-Fi-s vagy Ethernetes csomóponton, a **Bluetooth** pedig csak Bluetooth-os csomóponton jelenik meg.
+
+A **Beállítások keresése** mező a **Beállítások** képernyő tetején egy beállítást a neve, a leírása vagy egy kapcsolódó kifejezés alapján talál meg, például a *ttl* kifejezés az **Ugrásszám** (Hop Limit) beállítást. Egy találatra koppintva megnyílik a beállítást tartalmazó képernyő, odagörget hozzá, és egy pillanatra kiemeli. Távoli csomópont adminisztrálásakor a találatok kihagyják ennek a telefonnak az alkalmazásbeállításait.
+
+Ha nincs csomópont csatlakoztatva, a képernyők akkor is megnyílnak, és a saját csomópontodtól utoljára beolvasott beállításokat mutatják a *Csatlakozz eszközhöz a beállítások módosításához.* sor alatt. A vezérlők addig le vannak tiltva, amíg csomópont nem csatlakozik.
+
+A beállítások a szokásos vezérlőelemeket használják — legördülő listákat, kapcsolókat és csúszkákat:
+
+| Vezérlő | Képernyőkép |
+|---------|------------|
+| Legördülő lista | ![Legördülő beállítás, kinyitva a lehetőségek listájával](../../assets/screenshots/settings_dropdown.png) |
+| Kapcsoló | ![Kapcsoló beállítás bekapcsolt állapotban](../../assets/screenshots/settings_switch.png) |
+| Csúszka | ![Csúszka beállítás az aktuális számértékkel](../../assets/screenshots/settings_slider.png) |
+
+## Felhasználói beállítások
+
+### Felhasználói profil
+
+A **Beállítások → Felhasználó** menüben. A képernyő a csak olvasható **Csomópontazonosítót** és a **Hardvermodellt** is mutatja.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| Engedélyezett rádióamatőr (Ham) | Kapcsold be, ha van rádióamatőr engedélyed. A bekapcsolás megerősítő párbeszédablak mögött áll, mert az engedélyezett mód eltávolítja a csatornatitkosítási kulcsokat, és minden forgalmat egyszerű szövegként küld. Az aláírást támogató firmware-en az összefoglaló hozzáteszi, hogy az aláírt NodeInfo a hívójelet a csomópont kulcsához köti anélkül, hogy bizonyítaná az engedély birtoklását, és hogy az aláírás a változásokat észleli, de nem teszi privátté a forgalmat, és nem állítja meg az ismétlést (replay). A saját csomópontodon ezután a **Hosszú név** címkét **Hívójel**re (legfeljebb 7 karakter) írja át, és egy külön, opcionális **Hosszú név** mezőt ad hozzá, amely a hívójel után kerül. Távoli adminisztrációnál a mező **Hosszú név** marad | Ki |
+| Hosszú név | A név, amelyet a csomópontod sugároz. 2.8-as vagy újabb firmware-en legfeljebb 24 bájt, régebbi firmware-en 39. Más csomópont átnevezéséhez csak ezen az eszközön lásd: [Megjelenített nevek](nodes#display-names) | A firmware állítja be |
+| Rövid név | Legfeljebb négy karakter | A firmware állítja be |
+| Állapotüzenet | Rövid, nyilvános szabad szöveges állapot, amelyet más csomópontok a csomópontod mellett mutatnak, legfeljebb 80 bájt, a mezőben lévő **✕** gombbal törölhető. A csomópont akkor sugározza a meshen, amikor megváltoztatod, és 12 óránként újra. 2.7.20-as vagy újabb firmware kell hozzá, régebbi firmware-en nincs | Üres |
+| Nem üzenhető | Megjelöli a csomópontot felügyelet nélkülinek vagy infrastruktúrának, akinek senki ne próbáljon üzenni. Az alkalmazás ezt ikonnal mutatja a csomóponttáblában. A módosításhoz 2.6.9-es vagy újabb firmware kell | Ki |
+
+### Módosítások alkalmazása
+
+A lábléc, amint változtatsz valamit, megjelenik. Az **Elvetés** eldobja a változtatást, a másik gomb pedig kiírja a csomópontra: a firmware újraindítással alkalmazza, ezeken a képernyőkön **Mentés és újraindítás** felirat áll — ilyen a Pozíció, Hálózat, Bluetooth, Biztonság és a legtöbb modulképernyő —, minden másnál **Mentés**.
+
+Az állapotüzenetet ugyanazzal a **Mentés** gombbal mented, de sosem indítja újra a csomópontot — és, mint ennek a képernyőnek a többi része, távolról is szerkeszthető, ha távoli csomópontot adminisztrálsz. A saját csomópontodhoz van egy parancsikon, amíg csatlakozva van: a [csomóponttáblában](nodes.md) tartsd lenyomva a csomópontodat, és válaszd az **Állapot frissítése** lehetőséget. A régebbi firmware-nél és a nem csatlakoztatott csomópontnál nincs parancsikon — a mező maga az út.
+
+## Eszköz-konfiguráció
+
+A **Beállítások → Eszközkonfiguráció → Eszköz** menüben. Ezek a beállítások határozzák meg a csomópont szerepét a meshen és a helyi hardver működését.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| Gomb GPIO / Hangjelző GPIO | Haladó: mely lábakra van kötve a felhasználói gomb és a PWM-hangjelző | 0 (kártya alapértelmezett) |
+| Eszközszerep | A csomópont viselkedése: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker** vagy **Lost and Found**. A kiválasztott szerep leírása a mező alatt jelenik meg. A **Router** vagy **Router Late** választásakor párbeszédablak nyílik, ahol megerősíted, hogy elolvastad az eszközszerep-útmutatót, mielőtt az **Elfogadás** aktív lesz | Client |
+| LED-es életjel letiltása | Az állapot-LED villogásának vezérlése. A címke ellenére a kapcsoló akkor van bekapcsolva, amikor a LED villog | Bekapcsolva (a LED villog) |
+| Dupla koppintás gombként | Támogatott gyorsulásmérőn a dupla koppintást gombnyomásnak tekinti | Ki |
+| Csomópont-információ sugárzási időköze | Milyen gyakran jelenti be újra magát a csomópont. Rögzített időközök legördülő listája: **Nincs beállítva**, majd 3–72 óra | 3 óra |
+| Továbbküldési mód | Mely csomagokat továbbítja a csomópont: **Mind**, **Mind, dekódolás nélkül**, **Csak helyi**, **Csak ismert**, **Egyik sem** vagy **Csak alap portnumok**. A kiválasztott mód leírása a mező alatt jelenik meg. Az **Egyik sem** nem engedélyezett a Router szerepekkel | Mind |
+| Időzóna | POSIX-időzóna-szöveg a csomópont képernyőjén és naplójában lévő dátumokhoz. Az **Ezen eszköz időzónájának használata** a futtató telefonról vagy számítógépről tölti ki, a **✕** törli | Üres |
+| Hármas kattintásos ad hoc ping | Pozíció küldése az elsődleges csatornán, amikor a felhasználói gombot háromszor megnyomják | Bekapcsolva |
+
+## LoRa-konfiguráció
+
+A **Beállítások → LoRa** menüben. Ezek döntik el, hogy a csomópont hol és hogyan ad. A régió, az előbeállítás és a kézi modem-beállítások az **Opciók** kártyán vannak. A többi a **Speciális** alatt található.
+
+> ⚠️ **Fontos:** A helytelen régió használata sértheti a helyi rádiós szabályokat. Részletekért lásd a [régióbeállítási útmutatót](https://meshtastic.org/docs/getting-started/initial-config) a meshtastic.org oldalon.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| Sávszélesség (kHz) | Csak kézi mód: a csatorna sávszélessége kHz-ben, közvetlenül beírva. A 2,4 GHz-es régióban az alkalmazás ehelyett a csomópont által támogatott sávszélességek listáját kínálja, élén **Alapértelmezett (812,5 kHz)**. A listán nem szereplő tárolt érték *Nem támogatott* jelzést kap, és blokkolja a mentést, amíg nem választasz támogatottat | Az előbeállításból |
+| Kódolási arány | Csak kézi mód: 5 és 8 között, a 4/n nevezője. A nagyobb redundancia több levegőidőbe kerül | Az előbeállításból |
+| Kódolási arány felülbírálása | Csak előbeállítás-módban, 2.7.18-as vagy újabb firmware-en: megemeli az előbeállítás kódolási arányát a jobb hibajavítás érdekében, miközben sávszélességét és szóródási tényezőjét megtartja. Csak az előbeállításénál magasabb arányok érhetők el, a már 4/8-as előbeállításnál pedig nincs ilyen. Az ugyanazon előbeállításon lévő csomópontok továbbra is hallják egymást, de minden csomag tovább tart a levegőn, és többet használ a munkaciklusból. Ha olyan előbeállításra váltasz, amely már kielégíti a felülbírálást, az visszaáll az előbeállítás alapértékére | Előbeállítás alapértéke |
+| Frekvencia-felülbírálás | Közvetlenül felülírja a kiszámított működési frekvenciát MHz-ben. Nem a kiszámított érték eltolása. Amíg 0, a mező mellett az **Auto** felirattal a kiszámított frekvenciát mutatja | 0 (kiszámított használata) |
+| Frekvenciahely | Melyik hely használható a régió sávján belül. 0-nál a régió választ, általában az elsődleges csatorna neve alapján, és a mező mellett az **Auto** felirattal mutatja a helyet | 0 (automatikus) |
+| Ugrásszám | Hányszor ismételhető meg egy üzenet, mielőtt már nem továbbítják, 0 és 7 között | 3 |
+| MQTT figyelmen kívül hagyása | Eldobja azokat a csomagokat, amelyek MQTT-n érkeztek, nem levegőn. A firmware ezt automatikusan bekapcsolja, amikor olyan régiót állítasz be, amelynek van munkaciklus-korlátja — az EU-sávok, Thaiföld és Ukrajna 433 | Ki, amíg munkaciklus-korlátos régiót nem állítasz be |
+| MQTT-re rendben | Engedélyezi, hogy az átjárók továbbítsák a csomagjaidat MQTT-re | Ki |
+| Munkaciklus felülbírálása | Figyelmen kívül hagyja a régió munkaciklus-korlátját. A legtöbb régióban tilos; csak ott kapcsold be, ahol az engedélyed megengedi | Ki |
+| PA-ventilátor letiltva | Kikapcsolja a teljesítményerősítő ventilátorát. Csak olyan hardveren jelenik meg, amelyen van ilyen | Ki |
+| Előbeállítások | Sebesség és hatótávolság közötti kompromisszum, teljes nevükön, például **Long Range - Fast**. Lásd: [Modem-előbeállítások](#modem-presets) | Long Fast. Amikor egy 2.8-as vagy újabb firmware-es csomópontot először az Egyesült Államok régiójára állítasz, az alkalmazás a Long Turbo-t választja |
+| Régió | A frekvenciasávok szabályozási régiója. Adás előtt be kell állítanod. 2.8-as vagy újabb firmware-en az első beállított régió létrehozza a csomópont identitáskulcsát, és új csomópontszámot ad neki | Nincs beállítva (be kell állítani) |
+| RX-erősítés (boosted) | Extra vételi erősítés SX126x rádión; kis áramfelvétellel jár | Bekapcsolva |
+| Szóródási tényező | Csak kézi mód: 5 és 12 között. A magasabb érték messzebbre visz, de lassabban. SX127x (RF95) rádión a firmware nem fogadja el az 5-öt és a 6-ot, helyette 11-et használ | Az előbeállításból |
+| Adás engedélyezve | Kikapcsolva a csomópont csak vesz | Bekapcsolva |
+| Adóteljesítmény | dBm-ben. A 0 a régióban legális legnagyobb teljesítményt használja, ez a legtöbb csomópontnak megfelel | 0 (régió maximuma) |
+| Átlátszó mód | A csomópontot nyers LoRa-modemmé teszi egy másik program, például a meshtasticd számára. Bekapcsolás előtt az alkalmazás megerősítést kér, mert bekapcsolva az üzenetküldés, a pozíciók, a csomópont-frissítések és a távoli adminisztráció leáll az alkalmazásból. Csak a csatlakoztatott csomóponton módosíthatod; a bekapcsolt állapotú távoli csomópont csak olvashatóan látszik, mert a távoli adminisztráció nem ér el átlátszó módban lévő csomópontot. Az át nem támogató firmware figyelmen kívül hagyja a beállítást, és a mentés ezt megmondja. Lásd: [Átlátszó mód](connections#transparent-mode) | Ki |
+| Előbeállítás használata | Kikapcsolva a **Szóródási tényező**, a **Kódolási arány** és a **Sávszélesség** kézzel állítható, nem az előbeállításból veszi őket | Bekapcsolva |
+
+Az előbeállítások listáját szintén arra szűri, amit a régiód jogilag megenged, így az egyik régióban engedélyezett előbeállítás nem jelenik meg egy másikban. A régió váltása így hagyhatja a jelenlegi előbeállítást illegálisan — az alkalmazás ezt megjavítja: a régió saját alapértelmezettjére vált, és nem hagy használhatatlan beállítást. A régiók listáját is a firmware támogatása szűri, így a 2.8-ban hozzáadott régiók csak 2.8-on vagy újabbon jelennek meg, a csomóponton már beállított régióval együtt.
+
+Néhány régió amatőr rádiós kiosztás, amelynek előbeállításait csak engedéllyel rendelkező üzemeltetők használhatják. A 2.8-as vagy újabb firmware-en az alkalmazás tudja, mely régiók ezek, és az egész **Előbeállítások** listát szürkére színezi, amíg a konfigurált csomópontodon be nincs kapcsolva az **Engedélyezett rádióamatőr (Ham)**; a mező alatti szöveg ilyenkor ezt megmondja.
+
+### Modem-előbeállítások
+
+A Lite, Narrow, Medium Turbo és Tiny előbeállításokhoz 2.8-as vagy újabb firmware kell — az alkalmazás régebbi csomópontokon elrejti őket.
+
+Ez a táblázat a rövid neveket használja. Az **Előbeállítások** legördülő lista mindegyiket kiírja, például **Long Range - Fast**, **Short Range - Turbo** és **Lite - Slow**.
+
+Az **SNR-korlát** értékei szándékosan negatívak. A LoRa a zajszint *alatti* jeleket is dekódolhat, ezért a negatívabb korlát azt jelenti, hogy az előbeállítás gyengébb, zajosabb jelet is elvisel (nagyobb hatótáv). A teljes magyarázatért lásd: [Hogyan működik a jelerősség-mérő](signal-meter).
+
+| Előbeállítás | Hatótáv | Sebesség | SNR-korlát | Legjobb erre |
+|--------|-------|-------|-----------|----------|
+| Short Turbo | ~1 km | 21,9 kbps | −7,5 dB | Sűrű városi, látóvonalas terület; adatigényes alkalmazások |
+| Short Fast | ~3 km | 10,9 kbps | −7,5 dB | Városi környékek; néhány háztömbnyi épület |
+| Short Slow | ~5 km | 6,25 kbps | −10 dB | Külvárosi rövid hatótáv; közepes épületsűrűség |
+| Medium Fast | ~5 km | 3,52 kbps | −12,5 dB | Külvárosi területek; közepes épületsűrűség |
+| Medium Slow | ~8 km | 1,95 kbps | −15 dB | Külváros/vidék; közepes hatótáv, lassabb sebesség |
+| Long Turbo | ~10 km | 1,34 kbps | −17,5 dB | A Long Fast-hoz hasonló hatótáv, de 500 kHz sávszélességgel; gyorsabb átvitel |
+| Long Fast | ~10 km | 1,1 kbps | −17,5 dB | **Általános használat (alapértelmezett)** — kiegyensúlyozott hatótáv és sebesség |
+| Long Moderate | ~20 km | 0,34 kbps | −17,5 dB | Vidék, némi domborzattal; alkalmi használat |
+| Lite Fast | ~5 km | 1,76 kbps | −12,5 dB | EU 866 MHz SRD-sáv (125 kHz sávszélesség); hasonló a Medium Fast-hoz |
+| Lite Slow | ~10 km | 0,98 kbps | −15 dB | EU 866 MHz SRD-sáv (125 kHz sávszélesség); hasonló a Long Fast-hoz |
+| Narrow Fast | ~5 km | 2,28 kbps | −7,5 dB | EU 868 MHz-sáv (62,5 kHz sávszélesség); elkerüli más eszközök zavarását |
+| Narrow Slow | ~10 km | 1,30 kbps | −10 dB | EU 868 MHz-sáv (62,5 kHz sávszélesség); hasonló a Long Fast-hoz |
+| Medium Turbo | ~5 km | 7,0 kbps | −12,5 dB | Mint a Medium Fast, de 500 kHz sávszélességgel; nem minden régióban engedélyezett. 2.8-as vagy újabb firmware kell |
+| Tiny Fast | ~10 km | 0,68 kbps | −7,5 dB | Olyan amatőr sávok, amelyek korlátozzák a foglalt sávszélességet; ezek az előbeállítások 15,6 kHz-et használnak. 2.8-as vagy újabb firmware, SX126x vagy SX127x rádió és legalább ±5 ppm pontosságú TCXO kell |
+| Tiny Slow | ~20 km | 0,33 kbps | −10 dB | Ugyanazok a sávkorlátozások, mint a Tiny Fast, nagyobb hatótávval. Ugyanaz a firmware-, csomópont- és TCXO-követelmény |
+| Long Slow | ~30 km | 0,18 kbps | −20 dB | Elavult. Még kiválasztható, de egy későbbi firmware-kiadásban eltávolíthatják |
+| Very Long Slow | ~40+ km | 0,09 kbps | −20 dB | Elavult. A 2.6.5-ös és újabb firmware már nem támogatja |
+
+#### Modem-előbeállítás kiválasztása
+
+A modem-előbeállítás a **hatótáv** és az **adatsebesség** közötti alapvető kompromisszumot szabályozza:
+
+- **A lassabb előbeállítások** több szóródást használnak, ezért gyengébb jelszinten is dekódolhatók (alacsonyabb SNR-korlát). Ez nagyobb hatótávot, de kevesebb bájtot jelent másodpercenként.
+- **A gyorsabb előbeállítások** több adatot visznek egy adásban, de a dekódoláshoz erősebb jel kell.
+
+**Gyakorlati tanácsok:**
+
+- **Városi mesh (sok csomópont, rövid távolságok):** használd a **Long Fast**-ot (alapértelmezett) vagy a **Short Fast**-ot. A nagyobb sebesség kevesebb levegőidő-torlódást jelent, amikor sok csomópont osztozik a csatornán.
+- **Vidéki/ritka mesh (kevés csomópont, nagy távolságok):** használd a **Long Moderate**-ot. Ha a csomópontok messze vannak egymástól, a hatótáv fontosabb a sebességnél.
+- **EU 866/868 MHz szabályozási megfelelés:** használd a **Lite Fast**-ot, a **Lite Slow**-t, a **Narrow Fast**-ot vagy a **Narrow Slow**-t — ezek az EU SRD/868 MHz sávokra vannak optimalizálva, keskenyebb sávszélességgel.
+- **Rögzített infrastruktúra-kapcsolatok:** használd a **Short Turbo**-t vagy a **Long Turbo**-t dedikált pont-pont kapcsolatokhoz, jó antennákkal és látóvonallal.
+- **Vegyes környezetek:** maradj a **Long Fast**-nál — ez a közösség alapértelmezettje, és a környéken lévőkkel való kompatibilitást biztosítja.
+
+Minden azonos csatornán lévő csomópontnak ugyanazt a modem-előbeállítást kell használnia. Az eltérő előbeállítású csomópontok nem tudnak kommunikálni, még ha ugyanazt a frekvenciát és titkosítási kulcsot használják is.
+
+A [Modem-előbeállítások](#modem-presets) táblázat hatótáv-becslései sík terepet és szerény antennákat feltételeznek. A magassági előny (dombtető, tető) jelentősen megnöveli a hatékony hatótávot. Egy jól elhelyezett Router Long Fast-tal gyakran felülmúlja a talajszinti Long Slow csomópontot.
+
+## Kijelző-konfiguráció
+
+A **Beállítások → Eszközkonfiguráció → Kijelző** menüben. Ezek a **csomópont saját képernyőjét** vezérlik, nem az alkalmazásét.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| 12 órás óra | A csomópont óráját 12 órás, nem 24 órás formátumban mutatja | Ki |
+| Mindig észak felé mutat | Csak 2.7.1-nél régebbi firmware-es csomóponton látszik, vagy amíg a beállítás még be van kapcsolva. A 2.7.1-es és újabb firmware figyelmen kívül hagyja: az iránytű stílusát a csomóponton, az **Iránytű** menüben választod ki | Ki |
+| Félkövér fejléc | A képernyő fejlécszövegét félkövéren rajzolja | Ki |
+| Körforgás időköze | Milyen gyakran lép a csomópont magától a következő képernyőre: **Nincs beállítva** (soha), vagy 15 másodperctől 15 percig | Nincs beállítva |
+| Iránytű tájolása | Forgatási eltolás az iránytű-rózsához: **0°**, **90°**, **180°** vagy **270°**, mindegyik **Fordított** változattal | 0° |
+| Kijelzőmód | A képernyő elrendezése: **Alapértelmezett 128x64 képernyő-elrendezés**, **2 színes kijelzőre optimalizálva**, **Fordított felső sáv 2 színes kijelzőhöz** vagy **TFT teljes színű kijelzők** | Alapértelmezett, vagy színes képernyős csomóponton szín |
+| Kijelző mértékegységei | **Metrikus** vagy **Imperiális** a csomópont képernyőjén | Metrikus |
+| Kép forgatása | A kijelző megfordítása fordított beszerelésnél | Ki |
+| Hosszú csomópontnevek | A teljes csomópontnevek megjelenítése a rövid nevek helyett a csomópont képernyőjén. 2.7.13-as és újabb firmware-en látszik | Ki |
+| Üzenetbuborékok | Az üzenetek buborékként való rajzolása a csomópont képernyőjén. 2.7.19-es és újabb firmware-en látszik | Bekapcsolva 200 pixel vagy nagyobb színes képernyőn, egyébként ki |
+| OLED típusa | Felülírja az automatikus OLED-felismerést: **Automatikus felismerés**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128** vagy **SH1107 forgatott** | Automatikus felismerés |
+| Képernyő bekapcsolva marad | Mennyi ideig világít a kijelző egy gombnyomás vagy egy fogadott üzenet után: 15 másodperctől 1 óráig, vagy **Mindig bekapcsolva** | 10 perc |
+| Képernyő ébresztése koppintásra vagy mozgásra | A csomópont megkoppintásakor vagy mozgatásakor kigyullad a képernyő. Gyorsulásmérő kell hozzá | Ki |
+
+## Pozíció-konfiguráció
+
+A **Beállítások → Eszközkonfiguráció → Pozíció** menüben. Ezek döntik el, honnan jön a csomópont pozíciója, és milyen gyakran osztja meg.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| Sugárzási időköz | A leghosszabb idő, amíg a csomópont nem sugározza a pozícióját: **Nincs beállítva**, vagy 1 perctől 72 óráig | 1 óra |
+| Rögzített pozíció | Kézzel megadott **szélesség**, **hosszúság** és **magasság** sugárzása élő GPS-pozíció helyett. A **Beállítás ennek az eszköznek a helyzetéből** a futtató telefonról vagy böngészőből tölti ki őket | Ki |
+| GPS-engedélyező GPIO / GPS-vevő GPIO / GPS-adó GPIO | Haladó: a lábak, amelyekre egy bővítő GPS-modul van kötve. A gyártó által bekötött GPS-es kártyákon rejtve van, hacsak egy láb már nem kapott értéket | 0 |
+| GPS-mód | **Engedélyezett**, **Letiltott** vagy **Nincs jelen**. Rejtve, amíg a **Rögzített pozíció** be van kapcsolva | A hardvertől függ |
+| Minimális távolság | Méterben. Az **Okos pozíció** bekapcsolva azt mutatja, mennyit kell elmozdulnod, mielőtt a sugárzás számít | 100 m |
+| Minimális időköz | Az **Okos pozíció** bekapcsolva a legrövidebb időköz a sugárzások között, miután a távolság teljesült | 5 perc |
+| Pozíciójelzők | Jelölőnégyzetek csoportja: melyik mezők utazzanak a pozícióval, például magasság, hivatkozás és pontosság, látható műholdak és időbélyeg | **Magasság**, **A magasság tengerszint feletti**, **Jármű sebessége**, **Jármű iránya**, **DOP**, **Műholdak száma** |
+| Okos pozíció | A sugárzás mozgás alapján történik, nem pusztán az órától függően | Bekapcsolva |
+| Frissítési időköz | Milyen gyakran kéri a csomópont a GPS-étől a pozíciót. A **Rögzített pozíció** bekapcsolva rejtve | 2 perc |
+
+## Energia-konfiguráció
+
+A **Beállítások → Eszközkonfiguráció → Energia** menüben. Ezek a beállítások cserélik az akkumulátor-üzemidőt és az elérhetőséget.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| ADC-szorzó felülírása | Kézi korrekció bekapcsolása az akkumulátorfeszültség-mérésekhez | Ki |
+| ADC-felülírás | Maga a korrekciós tényező, csak a felülírás bekapcsolt állapotában látszik | — |
+| Akkumulátor INA_2XX I2C-címe | Külső INA-sorozatú teljesítményérzékelő címe, ha van beszerelve | 0 |
+| Minimális ébrenléti idő | A legrövidebb idő, amíg a csomópont ébren marad, miután felébredt | 10 másodperc |
+| Energiatakarékos mód | Lehetőleg mindent alszik. A Tracker és Sensor szerepeknél ez a LoRa-rádiót is magában foglalja. Nem olyan csomópontra való, amelyet az alkalmazással használsz, vagy amelyiken nincs felhasználói gomb | Ki |
+| Leállítás áramkimaradáskor | Mennyi idővel azután kapcsol ki a csomópont, hogy a külső áramot eltávolították. A **Nincs beállítva** kikapcsolja, a 30 másodpercnél rövidebb értékek pedig 30-ra nőnek | Nincs beállítva |
+| Szuper mély alvás időtartama | Mennyi ideig tart a legmélyebb alvási állapot | — |
+| Bluetooth-várakozási idő | Mennyit vár arra, hogy telefon csatlakozzon, mielőtt elalszik | 1 perc |
+
+## Hálózat-konfiguráció
+
+A **Beállítások → Eszközkonfiguráció → Hálózat** menüben, Wi-Fi-s vagy Ethernetes csomóponton. Ha a csomópont hálózaton van, a tetején lévő **Jelenlegi kapcsolatok:** kártya mutatja a **Wi-Fi IP:** vagy az **Ethernet IP:** címét.
+
+> ⚠️ **Figyelem:** A **Wi-Fi engedélyezve** vagy az **Ethernet engedélyezve** bekapcsolása megszakítja a Bluetooth-kapcsolatot a telefonod és a csomópont között. Utána a [Kapcsolatok](connections) képernyőről csatlakozz újra a hálózaton, vagy kapcsold ki újra a Wi-Fi-t a csomópont saját képernyőjéről vagy USB-n keresztül. Ennek a képernyőnek a mentése mindig újraindítja a csomópontot is.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| Címmód | **DHCP**, vagy **Statikus** a következő négy címmezővel | DHCP |
+| Ethernet engedélyezve | Vezetékes kapcsolat használata. Csak Ethernetes hardveren látszik | Ki |
+| IP / Átjáró / Alhálózat / DNS | A statikus cím, csak akkor látszik, ha a **Címmód** **Statikus** | — |
+| NTP-szerver | Időszinkronizációs szerver | `meshtastic.pool.ntp.org` |
+| Jelszó | Hálózati jelszó. Csak a **Wi-Fi engedélyezve** bekapcsolása után jelenik meg | — |
+| Rsyslog-szerver | Távoli naplózó szerver | — |
+| SSID | A csatlakozni kívánt hálózat neve. Csak a **Wi-Fi engedélyezve** bekapcsolása után jelenik meg. A **Wi-Fi-hálózat kiválasztása a listából** a telefon vagy számítógép környékén lévő 2,4 GHz-es hálózatokat mutatja (az aktuális hálózat a tetején, a lakat jelöli a jelszavasakat). Jelszavas hálózat kiválasztása után egy külön ablak kéri a jelszót, és a **Csatlakozás** után a rádió azonnal megkapja a hálózatot és a jelszót, és csatlakozik (mint a **Küldés** esetén); jelszó nélküli hálózathoz azonnal kapcsolódik. Az alkalmazás soha nem olvassa ki a telefon mentett jelszavait. A **Wi-Fi QR-kód beolvasása** egy szabványos Wi-Fi QR-kódból kitölti az **SSID**-t és a **Jelszót**; Androidon, ha ez a képernyő nyitva van, a telefont egy Wi-Fi NFC-címkéhez tartva ugyanígy kitöltődnek, és az alkalmazás felajánlja a rendszerbeállítások megnyitását, ha az NFC ki van kapcsolva | — |
+| UDP-szórás | A mesh-forgalom megosztása más csomópontokkal a helyi hálózaton | Ki |
+| Wi-Fi engedélyezve | A csomópont Wi-Fi-hez csatlakoztatása | Ki |
+
+![Hálózat-konfiguráció megadott statikus IPv4-címmel](../../assets/screenshots/settings_ipv4_field.png)
+
+## Bluetooth-konfiguráció
+
+A **Beállítások → Eszközkonfiguráció → Bluetooth** menüben, Bluetooth-os csomópontokon.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| Bluetooth engedélyezve | A csomópont Bluetooth-ját be- vagy kikapcsolja | Bekapcsolva, kivéve néhány színes kijelzős csomópontot |
+| Rögzített PIN-kód | Párosítási PIN-kód, a **Rögzített PIN** móddal használva. Hat számjegy kell, 100000 és 999999 között, így vezető nulla nem megengedett. A mező pirosra vált, és a **Mentés** letiltódik, ha érvénytelenre szerkesztetted a PIN-t, vagy ha a **Párosítási mód** **Rögzített PIN**, és a PIN érvénytelen | 123456 |
+| Párosítási mód | **Véletlen PIN**, **Rögzített PIN** vagy **Nincs PIN (Just Works)** | **Véletlen PIN** kijelzős csomópontokon, **Rögzített PIN** kijelző nélkülieken |
+
+## Biztonsági konfiguráció
+
+A **Beállítások → Biztonság** menüben. A képernyő kártyákba van csoportosítva: **Csomagok hitelessége**, **Közvetlen üzenet kulcsa** (a csomópontod kulcspárja), **Adminkulcsok**, **Naplók** és **Adminisztráció**.
+
+| Beállítás | Leírás | Alapérték |
+|---------|-------------|---------|
+| Adminkulcs | Nyilvános kulcsok, amelyek távolról adminisztrálhatják ezt a csomópontot, legfeljebb háromig | Nincs |
+| Biztonsági mentési kulcsok | A csomópont kulcsainak titkosított mentése ezen a telefonon. Csak a saját csomópontodhoz, és nem az asztali alkalmazásban | — |
+| Hibakeresési naplók | Élő hibakeresési naplózás kimenete soros porton, valamint a pozícióval kitakart csomópontnaplók megtekintése és exportja Bluetooth-on | Ki |
+| Kulcsmentés törlése | A tárolt kulcsmentés eltávolítása erről a telefonról | — |
+| Felügyelt eszköz | A teljes Konfiguráció-listát zárolja, nem csak a csatornákat — a csomóponton minden beállítás csak olvasható, és csak egy adminisztrátor változtathat bármit. Csak akkor választható, ha egy **Adminkulcs** 32 bájtos kulcsot tartalmaz, és ha olyan mentés történik, amelyben már nincs 32 bájtos adminkulcs, kikapcsol. Az alkalmazás csak a hosszt ellenőrzi, ezért bekapcsolás előtt győződj meg róla, hogy egy adminisztrátor-eszköz birtokolja a hozzá tartozó privát kulcsot. Ha minden adminkulcsot elveszítesz, az egyetlen visszaállítás a csomópont törlése a [webes flasherrel](https://flasher.meshtastic.org) | Ki |
+| Privát kulcs | A csomópontod privát kulcsa (óvatosan kezeld). Távoli adminisztrációval másik csomópontot nézve kitakarva látszik — a firmware nem küldi el | A csomópont generálja |
+| Védelmi szint | Hogyan kezelik az aláíratlan csomagokat: **Szigorú — hitelesítés kötelező**, **Kiegyensúlyozott — a hitelesítettet részesíti előnyben** vagy **Kompatibilis — az aláíratlant is elfogadja**. Csomagaláírást támogató firmware kell; a **Szigorú** megerősítést kér | Kompatibilis |
+| Nyilvános kulcs | A csomópontod nyilvános kulcsa (csak olvasható) | A privát kulcsból származik |
+| Privát kulcs újragenerálása | Új kulcspárt állít ki a csomóponthoz, megerősítés után. Minden társnak, aki ismerte a régi kulcsodat, meg kell tanulnia az újat | — |
+| Kulcsok visszaállítása | A biztonsági mentett kulcsok visszaírása a csomópontra (csak ha van mentés) | — |
+| Soros konzol | Soros konzol a Stream API-n keresztül | Bekapcsolva |
+
+### Lezárási mód
+
+A lezárás titkosítja az eszköz tárolóját, és kapcsolatonként jelmondatot kér. Támogató firmware kell hozzá; különben a sor nem jelenik meg.
+
+> ⚠️ **Figyelem:** A jelmondat nem állítható vissza. Elvesztése azt jelenti, hogy az eszközt törölni kell a visszaszerzéséhez, ami megsemmisíti a kulcsait, csatornáit és beállításait.
+
+A bekapcsoláskor be kell állítanod és meg kell erősítened egy jelmondatot, és el kell fogadnod, hogy **ez lezárja a hibakereső (SWD) portot azon a hardveren, ahol a zárolás érvénybe lép**. Ez a rész az alkalmazásból nem visszafordítható. A lezárás később történő kikapcsolása visszafejti a tárolódat és újraindítja az eszközt, de a port zárva marad. Újranyitása teljes chip-törléssel jár hibakereső-szondával, ami mindent megsemmisít az eszközön.
+
+A jelmondat mellett beállítod azokat a korlátokat, amelyek automatikusan lezárják a munkamenetet:
+
+| Mező | Mit csinál |
+|---|---|
+| Hátralévő indítások | Hány eszközindításon marad túl a feloldott állapot. 50-től indul |
+| Lejáratig hátralévő órák | A feloldott állapot falióra szerinti élettartama |
+| Munkamenet-korlát (perc) | Indításonkénti üzemidő-korlát a feloldott állapotra. A 0, az alapérték, nincs korlát |
+
+Aktív állapotban a sor *Aktív — tárolás titkosítva, ez a kapcsolat hitelesítve* feliratot mutat, ha fel van oldva, vagy *Aktív — add meg a jelmondatot a kapcsolat feloldásához*, ha nincs. A **Zárolás most** azonnal véget vet a jelenlegi munkamenetnek. A többszöri hibás jelmondatot az alkalmazás visszatartási idővel korlátozza, mielőtt újra próbálhatnál.
+
+## Kapcsolódó témák
+
+- [Beállítások — Modulok és adminisztráció](settings-module-admin) — opcionális funkciómodulok és eszközadminisztráció
+- [Jelerősség-mérő](signal-meter) — hogyan befolyásolják a modem-előbeállítások a jelminőségi küszöböket
+- [LoRa-konfiguráció](https://meshtastic.org/docs/configuration/radio/lora) — részletes LoRa-beállítási referencia a meshtastic.org oldalon
+- [Kezdeti konfiguráció](https://meshtastic.org/docs/getting-started/initial-config) — régióbeállítási útmutató a meshtastic.org oldalon

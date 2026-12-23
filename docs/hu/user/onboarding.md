@@ -1,117 +1,114 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Első lépések
+parent: Felhasználói útmutató
 nav_order: 1
 last_updated: 2026-12-18
-description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
+description: Az első indítás beállítása — engedélyek, bevezető folyamat és a következő lépések a csomópont csatlakoztatása után.
 aliases:
   - first-launch
   - setup
   - intro
 ---
 
-# Getting Started
+# Első lépések
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Ez az oldal az MT_SW Android-alkalmazás első indítási folyamatát írja le, azt, hogy melyik engedély mire való, és hogyan térhetsz vissza hozzájuk később.
 
-## First Launch
+## Első indítás
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Amikor először nyitod meg az alkalmazást, egy bemutató folyamat végigvezet, amely beállítja a legfontosabb engedélyeket és beállításokat. Minden lépést sorrendben végezz el, vagy hagyd ki — ez a rész nem egyszeri ajánlat. Minden engedélyt később is áttekinthetsz és megadhatsz az alkalmazás **Beállítások** képernyőjének **Engedélyek** részében.
 
-### Welcome Screen
+### Üdvözlő képernyő
 
-The welcome screen introduces MT_SW with three feature rows:
+Az üdvözlő képernyő három funkciósorral mutatja be az MT_SW-t:
 
-|                               |                                                                                                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Kommunikálj a barátaiddal és a közösségeddel mobilhálózat nélkül, a hálózaton kívül is.                             |
-| **Create Your Own Networks**  | Egyszerűen állíts be privát mesh hálózatokat a biztonságos és megbízható kommunikáció érdekében távoli területeken. |
-| **Track and Share Locations** | Oszd meg a helyzeted valós időben, és tartsd összehangoltan a csoportot a beépített GPS-funkciókkal.                |
+| | |
+|---|---|
+| **Maradj kapcsolatban bárhol** | Kommunikálj mobilhálózat nélkül is a barátaiddal és a közösségeddel. |
+| **Hozz létre saját hálózatokat** | Könnyen beállíthatsz privát mesh-hálózatokat biztonságos és megbízható kommunikációhoz távoli területeken. |
+| **Kövesd és oszd meg a helyzetet** | Oszd meg a helyzetedet valós időben, és tartsd összehangban a csoportodat a beépített GPS-funkciókkal. |
 
-Tap **Get started** to proceed through the setup flow.
+A beállítási folyamat folytatásához koppints a **Kezdés** gombra.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Üdvözlő képernyő](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Engedélyek
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Az alkalmazás a beállítás során több engedélyt kér. Mindegyiknek konkrét célja van, és néhány az alapvető működéshez szükséges.
 
-### Bluetooth Permission
+### Bluetooth-engedély
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+A Bluetooth az elsődleges kapcsolódási mód a telefonod és egy mesh-csomópont között. A **Bluetooth** képernyő megmutatja, mit ad neked az engedély:
+- **Felfedezés** — közeli MT_SW-eszközök megtalálása és azonosítása.
+- **Konfigurálás** — az eszköz beállításainak és csatornáinak vezeték nélküli kezelése.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Android 12-es és újabb verziókon az Android egyszer kéri a **Közeli eszközök** engedélyt, és ez az egy engedély fedi a keresést és a kapcsolódást is. Enélkül USB- vagy TCP-kapcsolatot kell használnod. Olyan hardveren, amelyen nincs Bluetooth LE, a beállítás kihagyja ezt a képernyőt.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Helyadat-engedély
 
-### Location Permission
+> ℹ️ **Megjegyzés:** Android 12-es és újabb verziókon a Bluetoothhoz nem kell helyadat. **Android 11-es és régebbi verziókon** egy helylépés van, a Bluetooth képernyőn, nem kettő — ezek a kiadások a Bluetooth-keresést helyadat-képességnek tekintik, ezért az alkalmazás a „Közeli eszközök” helyett a Helyadatot kéri. Kétszeri kérés azt a pontot közelítené, ahol az Android már egyáltalán nem mutatja a párbeszédablakot (Android 11-en a második elutasítás után; Android 10-en és régebbin a „Ne kérdezd újra” jelölőnégyzetnél). Android 12-es és újabb verziókon a két engedély külön van: a „Közeli eszközök” `neverForLocation` jelöléssel van deklarálva, és ha elutasítod a helyadatot, attól még megtalálhatsz és csatlakozhatsz csomóponthoz.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+Az MT_SW a helyadatodat ezekre is használja:
+- A pozíciód megjelenítése a mesh-térképen
+- Távolságok számítása más csomópontokig
+- A GPS-koordinátáid megosztása más mesh-tagokkal (ha engedélyezve van)
 
-MT_SW also uses your location for:
+Android 12-es és újabb verziókon a pozíció mesh-megosztásához válaszd a **Pontos** lehetőséget: a hozzávetőleges engedély is megmutat a térképen, de a pozíciómegosztáshoz pontos helyadat kell.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Add meg a **„Csak az alkalmazás használata közben”** engedélyt. Az alkalmazás nem kér háttérben futó helyadatot — az `ACCESS_BACKGROUND_LOCATION` nincs a manifestjében —, ezért az Android nem kínál „Mindig” lehetőséget, és a pozíció-frissítések akkor történnek, amikor az alkalmazás előtérben fut, vagy előtérszolgáltatást futtat.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Ha elutasítod, a többi funkció továbbra is működik: Android 12-es és újabb verziókon a Bluetooth nem érintett, csak a térképes pozíció és a pozíciómegosztás tiltott le. Android 11-es és régebbi verziókon a Bluetooth-keresés is leáll, mert ehhez az engedélyhez van kötve az Android — és a kereséshez be kell kapcsolni a rendszer **Helymeghatározási szolgáltatásait** is.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Értesítések engedélye
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Az értesítések figyelmeztetnek:
+- Bejövő üzenetekre csatornákról és közvetlen üzenetekből
+- Új csomópontok csatlakozására a mesh-hez
+- Alacsony akkumulátorszintre egy távoli csomóponton
 
-### Notifications Permission
+Az értesítési beállítások később finomhangolhatók az Android rendszerbeállításaiban — az alkalmazás kategóriánként külön értesítési csatornát hoz létre (plusz néhány belső csatornát, például a háttérszolgáltatásét), így egyenként is engedélyezheted vagy elnémíthatod őket.
 
-Notifications alert you to:
+### Kritikus riasztások engedélye
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+A kritikus riasztások nagy prioritású értesítések, amelyek átütnek a Ne zavarjanak módon — vészhelyzeti mesh-riasztásokhoz és sürgős üzenetekhez.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Ez a lépés nem futásidejű engedélykérés. Nincs engedélyező vagy elutasító párbeszédablak: a gomb az alkalmazás **Riasztási értesítések** csatornájának Android-beállítási oldalát nyitja meg, ahol te magad kapcsolod be az áttörést. Koppints a **Kritikus riasztások beállítása** gombra ennek az oldalnak a megnyitásához, vagy a **Kihagyás** gombra a továbblépéshez — ugyanez az oldal később is elérhető az Android értesítési beállításaiból, az MT_SW-nél. Ez a lépés csak akkor jelenik meg, ha az előző képernyőn megadtad az értesítéseket; ha kihagyod vagy elutasítod őket, a beállítás ott véget ér.
 
-### Critical Alerts Permission
+### Engedélyek utólagos áttekintése
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+A **Beállítások** képernyő **Engedélyek** része összefoglalja, hogy az egyes futásidejű engedélyek hol állnak. Android 12-es és újabb verziókon öt sort mutat: **Közeli eszközök engedély** (Bluetooth), **Helyadat-engedély**, **Alkalmazás-értesítések**, **Kamera-engedély** (csatorna-, kontaktus- és csatlakozókód-QR-kódok beolvasásához) és **Helyi hálózati engedély** (a csomópontok megtalálásához és eléréséhez a Wi-Fi-hálózatodon). Olyan hardveren, amelyen nincs Bluetooth LE, a **Közeli eszközök engedély** sor kimarad. Android 11-es és régebbi verziókon egyetlen **Helyadat-engedély** sor fedi a Bluetooth-t és a helyadatot, így négy sor van. Az utolsó kettőt a beállítás során soha nem kérik, csak akkor, amikor egy funkció először igényli őket.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+A rész *Minden engedélyezve* feliratot mutat, ha minden engedély megvan, *Nincs teendőd* feliratot, ha van olyan, amelyet még soha nem kértek, és egy számot, ha valamelyik megtagadott — ilyenkor a rész magától kinyílik. A sor koppintásával bármikor kinyithatod vagy becsukhatod:
 
-### Reviewing permissions later
+| Állapot | Mit csinál a sor koppintása |
+|---|---|
+| **Engedélyezve** | Megnyitja a rendszeroldalt, hogy megnézhesd vagy visszavonhasd |
+| **Még nem kérdezték** | Kéri az engedélyt |
+| **Megtagadva — koppints az engedélyezéshez** | Elmagyarázza, mire való az engedély, majd újra kérdez, ha egyetértesz |
+| **Letiltva — koppints a rendszerbeállítások megnyitásához** | Az Android már nem mutatja a párbeszédablakát, ezért ez a rendszeroldalt nyitja meg, ahol visszakapcsolhatod |
+| **Ezen az Android-verzión nincs szükség rá** | Semmi — ez az engedély nem létezik a telefonodon |
+| **Csak hozzávetőleges** | A helyadat sorában látszik, amikor a pozíciómegosztás be van kapcsolva, az Android pedig csak hozzávetőleges helyadatot ad. A megosztáshoz pontos helyadat kell |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Ez leginkább az értesítéseknél fontos. Ha a beállítás során elutasítod őket, ez a sor az út vissza: az Android azután már nem mutatja a párbeszédablakot, hogy határozottan elutasítottad (másodszor), és ekkor a sor **Letiltva** állapotba vált, és a rendszerbeállítások oldalára visz. Az értesítési kérés csak Android 13-as és újabb verziókon létezik — régebbi verziókon az értesítések alapértelmezetten be vannak kapcsolva, és az Android saját beállításaiban kezelhetők.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## A beállítás után
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Az engedélyek megadása után az alkalmazás megnyitja a fő felületet. Az első lépésed legyen mesh-csomópont csatlakoztatása — részletes útmutatóért lásd a [Csatlakozások](connections) oldalt. Az a csomópont, amelynek még nincs LoRa-régiója, az első csatlakozáskor vezetett beállítást indít — lásd az [Első csatlakozás után](connections#after-your-first-connection) részt.
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Tipp:** Ha a beállítás során kihagytál engedélyeket, nyisd meg az alkalmazás **Beállítások** képernyőjének **Engedélyek** részét. Minden futásidejű engedély ott van felsorolva az aktuális állapotával és egy visszaút-lehetőséggel — beleértve az értesítéseket is, amelyekre a rendszer nem kérdez rá magától másodszor.
 
-## After Setup
+A funkciók a szükség pillanatában is kérnek engedélyt. A **Csatlakozás** fülön a listában lévő eszközök fölötti kártya elmagyarázza, mire való a Bluetooth-engedély, és felajánlja az **Engedély megadása** gombot; amint az Android már nem kérdez, ez a gomb **Beállítások megnyitása** lesz.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Google TV-n
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Az alkalmazás telepíthető Google TV-re, és csak a távirányítóval is működik. A beállítás a Bluetooth-lépés után véget ér. A fókusz gyűrűként látszik, a csomópont- és a kontaktuslista az első sorukon nyílik meg, a képernyő tartalmából a **Vissza** az aktív fülre visz, a második **Vissza** pedig a főképernyőre. A térképen a **Kiválasztás** a D-pad-del való mozgatást indítja, újabb **Kiválasztás** nagyít, nyomva tartva kicsinyít, a **Vissza** pedig kilép. A **Csatornák** képernyőn minden csatornánál ott van a **Mozgatás felfelé**, a **Mozgatás lefelé** és a **Törlés** gomb.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Új vagy a mesh-hálózatokban? A meshtastic.org [kezdő útmutatója](https://meshtastic.org/docs/getting-started) a hardverválasztásról, a csomópont kezdeti beállításáról és az első mesh-hálózatodról szól.
 
-## On Google TV
+## Kapcsolódó témák
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Csatlakozások](connections) — az első csomópont párosítása
+- [Üzenetek és csatornák](messages-and-channels) — az első üzenet elküldése
+- [Csomópontok](nodes) — ki más van a mesh-hálózatodon
+- [Térkép és útpontok](map-and-waypoints) — a csomópontok pozíciójának megtekintése
+- [Beállítások — Eszköz és felhasználó](settings-radio-user) — a csomópont és a felhasználói profil beállítása

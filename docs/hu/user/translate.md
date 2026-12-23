@@ -1,6 +1,6 @@
 ---
-title: Translate the App
-parent: User Guide
+title: Az alkalmazás fordítása
+parent: Felhasználói útmutató
 nav_order: 17
 last_updated: 2026-10-21
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
@@ -10,41 +10,41 @@ aliases:
   - localization
 ---
 
-# Translate the App
+# Az alkalmazás fordítása
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+Az alkalmazást és az alkalmazáson belüli súgót a Crowdinen fordítják — ez a lap mutatja meg, hogyan szállhatsz be. Az alkalmazás a [Crowdint](https://crowdin.com/) használja a közösségi fordítások kezelésére, mind a felhasználói felülethez, mind az alkalmazáson belüli dokumentációhoz.
 
-## What Gets Translated
+## Mi kerül lefordításra
 
-| Resource          | Source Location                                             | Jegyzetek                                                                              |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Erőforrás | Forrás helye | Megjegyzés |
+|---|---|---|
+| Felhasználói felület szövegei | `core/resources/composeResources/values/strings.xml` | Gombok, címkék, üzenetek és minden felhasználónak látható szöveg |
+| Beállítások nevei | `core/resources/composeResources/values/schema_strings.xml` | A csomópont beállításainak nevei és leírásai, a mesh-protobufokból generálva |
+| Felhasználói útmutató oldalai | `docs/en/user/*.md` | A Súgóban és dokumentációban megjelenő, alkalmazáson belüli dokumentáció |
+| Fastlane-metaadatok | `fastlane/metadata/android/en-US/` | A Google Play-lista címe, leírása és változásnaplója |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Megjegyzés:** A fejlesztői útmutató oldalai csak angolul vannak. A közreműködőknek szánt, kódközpontú dokumentáció nincs lefordítva.
 
-## How to Contribute
+## Hogyan segíthetsz
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Látogasd meg a Crowdin-projektet.** Nyisd meg az [eredeti alkalmazás Crowdin-projektjét](https://crowdin.com/project/meshtastic-android), és jelentkezz be, vagy hozz létre egy ingyenes fiókot.
+2. **Válaszd ki a nyelvedet.** Válassz egy meglévő nyelvet, vagy kérj újat úgy, hogy hibajegyet nyitsz az eredeti projektben a [GitHubon](https://github.com/meshtastic/Meshtastic-Android/issues/new) (a fordítások az eredeti alkalmazás projektjében futnak; az MT_SW-t érintő dolgokat nekünk jelezd: Beállítások → Hiba vagy ötlet jelentése).
+3. **Fordítsd a szövegeket.** A Crowdin bal oldalon mutatja az angol forrást, a jobb oldalon a fordításodat. Fordíts le minden szöveget, és mentsd.
+4. **Nézd át a kontextust.** Sok szöveghez tartozik kép vagy kontextus-megjegyzés — ezeket nézd meg, hogy lásd, hol jelenik meg a szöveg az alkalmazásban. Egy ütemezett feladat lehúzza a fordításokat a Crowdinről, és nyit egy pull requestet; ezek akkor kerülnek ki, ha egy karbantartó összefésüli, és megjelenik egy új build.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **Tipp:** Tartsd rövidnek a fordításokat. A felhasználói felület szövegei gyakran gombokban, chipekben vagy keskeny oszlopokban jelennek meg. Ha a fordítás lényegesen hosszabb az angol eredetinél, érdemes rövidíteni, ha a jelentés így is érthető marad.
 
-## Adding a New Language
+## Új nyelv hozzáadása
 
-If your language is not listed on Crowdin:
+Ha a nyelved nincs a Crowdinen:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Nyiss hibajegyet az eredeti projektben a [GitHubon](https://github.com/meshtastic/Meshtastic-Android/issues/new), és kérd az új nyelvet.
+2. Egy karbantartó hozzáadja a nyelvet a Crowdin-projekthez.
+3. Miután hozzáadták, elkezdheted a fordítást. Az alkalmazás minden olyan nyelvet kínál, amelynek van szövegmappája, így az első szinkronizálás, amely a tiedet behozza, hozzáadja az alkalmazáshoz.
 
-## How Translations Are Organized
+## Hogyan vannak a fordítások rendezve
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Az Android-alkalmazás a **Compose Multiplatform erőforrásait** használja minden felhasználónak látható szöveghez:
 
 ```text
 core/resources/composeResources/
@@ -57,7 +57,7 @@ core/resources/composeResources/
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Az alkalmazáson belüli dokumentáció hasonló mintát követ a `docs/` alatt:
 
 ```text
 docs/
@@ -72,27 +72,27 @@ docs/
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Az alkalmazás- és dokumentációs oldalak ugyanazokat a nyelvkódokat használják, így a `values-de` és a `docs/de` ugyanazt a nyelvet tartalmazza. A legtöbb egyszerű nyelvkód, amely a nyelv minden régióját lefedi. Néhány régiót vagy írásmódot is megnevez, ahol a nyelvnek szüksége van rá: `pt-rBR` (portugál, Brazília), `zh-rTW` (kínai, hagyományos; a sima `zh` az egyszerűsített), és `b+sr+Latn` a latin írású szerbhez, ahol a sima `sr` cirill. A latin írású szerb alkalmazás-szövegek egyelőre szünetelnek; a dokumentációs oldalai a szokásos módon fordítódnak. A norvég bokmål a `nb`.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Az alkalmazás a telefonod nyelvét követi, hacsak nem választasz egyet az alkalmazás beállításainak **Nyelv** pontjában.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+A Crowdinről érkező oldal címe alatt az alkalmazásban **Közösség fordította** felirat látszik. Ha egy oldalnak nincs Crowdin-fordítása a nyelvedhez, a Google-változatú Android-build az angol forrást menet közben gépileg lefordítja, és **Automatikusan fordítva** felirattal jelöli; a FOSS- és asztali buildek az angol oldalt mutatják. A Crowdin-fordításod felülírja a gépi fordítást, amint megérkezik.
 
-## Translation Guidelines
+## Fordítási irányelvek
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Ne fordítsd** az olyan technikai kifejezéseket, mint a „LoRa”, „MQTT”, „BLE”, „TAK”, „SNR” vagy „RSSI” — ezek mindenütt ugyanúgy használatosak.
+- **Hagyd érintetlenül a helyőrzőket.** Az olyan szövegekbe, mint a `%1$s` vagy a `%d`, futásidőben kerülnek be az értékek. Ne távolítsd el és ne cseréld fel őket, hacsak a nyelvtanod nem kívánja.
+- **Igazodj a hangnemhez.** Az alkalmazás barátságos, közvetlen hangot használ. Kerüld a túl hivatalos nyelvezetet.
+- **Teszteld, ha tudod.** Válts a telefonod nyelvére, és nyisd meg az alkalmazást, hogy lásd, hogyan néznek ki a fordítások a helyükön.
 
-## Questions?
+## Kérdésed van?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Ha kérdésed van egy konkrét szöveg kontextusáról, vagy segítség kell a kezdéshez, nyiss megbeszélést az [eredeti projekt GitHub Discussions](https://github.com/orgs/meshtastic/discussions) oldalán.
 
-Thank you for helping expand the reach of MT_SW.
+Köszönjük, hogy segítesz az MT_SW elérését bővíteni.
 
-## Related Topics
+## Kapcsolódó témák
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Mértékegységek és területi beállítások](units-and-locale) — hogyan választja ki az alkalmazás a szám-, dátum- és mértékegység-formátumot a régiódhoz
+- [Súgó és dokumentáció](help-and-docs) — az alkalmazáson belüli dokumentációböngésző, ahová ezek az oldalak kerülnek
+- [Első lépések](onboarding) — ahol egy új felhasználó először találkozik a lefordított szövegekkel

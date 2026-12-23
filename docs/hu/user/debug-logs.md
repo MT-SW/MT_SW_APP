@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Hibakereső naplók
+parent: Felhasználói útmutató
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Hibakereső naplók
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Ha valami nem úgy működik, ahogy kellene, az alkalmazás hibakereső naplói a leghasznosabb dolog, amit csatolhatsz egy hibajelentéshez. Az MT_SW **az alkalmazáson belülről, helyetted** tudja rögzíteni őket — nincs szükséged `adb`-re vagy semmilyen asztali eszközre a gyűjtéshez.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Nyisd meg a **Hibakereső panelt** a **Beállítások → Speciális → Hibakereső panel** menüpontból.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Ha hibát jelentesz, exportáld a naplóidat (lásd [Exportálás](#exporting)), és csatold a `.txt` fájlt a jelentésedhez: az MT_SW hibáit a **Beállítások → Hiba vagy ötlet jelentése** menüpontján keresztül jelezd (a Discordunkon, a csoportokban és a meshen); csak akkor jelentheted a [Meshtastic-Android hibakövetőjében](https://github.com/meshtastic/Meshtastic-Android/issues), ha a hiba az eredeti alkalmazásban is előfordul. Egy olyan naplórögzítés, amely lefedi a probléma pillanatát, a „nem működik” üzenetből olyan dolgot csinál, amit a fejlesztő valóban nyomon tud követni.
 
-## The two tabs
+## A két fül
 
-The Debug Panel has three tabs:
+A Hibakereső panelnek négy füle van (az **Eszközök naplói** az MT_SW saját kiegészítése):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Csomagok** — a csomópontodnak küldött és tőle kapott dekódolt mesh-forgalom (protokollszintű üzenetek). Hasznos a mesh- és útvonalazási viselkedés hibáinak felderítéséhez.
+- **Alkalmazásnaplók** — az alkalmazás saját diagnosztikai naplója (Android *logcat*), beleértve az alkalmazás figyelmeztetéseit, hibáit és veremkiíratásait. Ez általában az, amire egy hibajelentéshez szükség van.
+- **Eszközök naplói** — az eszköz által küldött élő naplók (ugyanazok, mint a soros portján), kereséssel, szintszínekkel és exporttal. Először engedélyezd a „Hibakeresési naplók” opciót az eszköz biztonsági beállításaiban. Bluetoothon bármilyen firmware-rel működik; Wi-Fi-n és USB-n csak MT_SW firmware-rel.
+- **Tükör** — a csatlakoztatott csomópont képernyőjének élő nézete távirányítással; lásd [Tükör](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+A **Csomagok** és az **Alkalmazásnaplók** fülnek saját **exportáló** gombjuk van, és külön fájlt készítenek, így azt töltheted le, ami fontos — vagy mindkettőt.
 
-## Viewing packets
+## Csomagok megtekintése
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+A **Csomagok** fül minden rögzített csomagot listáz; koppints rá a kibontásához, beleértve a dekódolt tartalmat, ha van.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Keresés** — írj a **Keresés a naplókban…** mezőbe a találatok kiemeléséhez, a nyilakkal pedig lépkedhetsz közöttük.
+- **Szűrők** — adj hozzá saját szöveges szűrőket, vagy válassz a **Előre beállított szűrők** közül: a saját csomópontazonosítódat, a szórási címet `!ffffffff`, a `decoded` szót, a mai dátumot, és minden portnevet. Az egyező kapcsoló váltja, hogy bármelyik szűrőnek vagy az összesnek kell-e megfelelnie.
+- **Beállítások** — a fogaskerék ikon mögött a **Mesh-naplók tárolása** áll, amely be- és kikapcsolja a csomagok naplóba írását, valamint a **MeshLog megőrzési ideje**, egytől egy évig, vagy a **Naplók soha ne törlődjenek** lehetőség.
+- **Naplók törlése** — a törlés ikon megerősítés után eltávolít minden tárolt csomagot.
 
-## Viewing app logs
+## Alkalmazásnaplók megtekintése
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Az **Alkalmazásnaplók** fül csak **ennek az alkalmazásnak** a legutóbbi naplósorait mutatja — a telefonodon lévő más alkalmazásokét soha.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Keresés** — írj a keresőmezőbe, hogy csak a megfelelő sorok maradjanak.
+- **Szintszűrő** — a **V / D / I / W / E** gombok be- és kikapcsolják a Verbose, Debug, Info, Warn és Error sorokat. Koppints egy szintre, hogy elrejtsd; koppints újra, hogy visszakerüljön. A Fatal sorok mindig láthatók.
+- **Frissítés** — a frissítés ikon újraolvassa a legfrissebb naplókat.
 
-Error and warning lines are tinted so problems stand out.
+A hiba- és figyelmeztető sorok színezve vannak, hogy a problémák kiemelkedjenek.
 
-## Mirror
+## Tükör
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+A **Tükör** fül a csatlakoztatott csomópont képernyőjét mutatja. Ha nincs kapcsolat, a **Nincs csatlakoztatva eszközhöz.** üzenet látszik; ha a csomópont nem jelent kijelzőt, a **A képernyő-tükrözéshez újabb firmware kell** üzenet jelenik meg — ilyenkor is küldenek billentyűket az iránypad.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Tükör ki / Tükrözés** — a kapcsoló folyamatosan továbbítja a képernyőt, a **Frissítés** pedig egy képkockát hoz le. E-papír kijelzőn inkább a **Frissítés** gombot használd, mert a képernyő lassan frissül.
+- **Iránypad** — a nyílbillentyűk, az **OK** és a **Vissza** a csomópont gombjait nyomják meg.
+- **Billentyűzet** — a **Billentyűzet** gomb elfogja a billentyűket: a nyilak navigálnak, az Enter az OK, az Esc a vissza, és a begépelt szöveg eljut a csomóponthoz. Érintőpanel nélküli csomóponton a tükrözött képernyőre koppintva is ki-be kapcsolható. Érintésre képes csomóponton a képre koppintás vagy lenyomva tartás érintést küld, a húzás pedig egy irányt.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+A tükrözés leáll, amint elhagyod a fület, és a vezérlők ki vannak kapcsolva felügyelt csomóponton.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+A tükrözéshez a BaseUI-t futtató csomóponton 2.8.2-nél újabb firmware kell. Az InkHUD-csomópontokat nem lehet tükrözni, a Meshtastic UI (MUI) csomópontokat pedig csak olyan firmware-rel, amelyet MUI-tükrözéssel építettek, és amelyet egyetlen kiadás sem engedélyez, és csak olyan kártyákon, amelyek a BaseUI-t is tudják futtatni. Az MUI-csomópont egyszerre egy kapcsolaton keresztül továbbít, ezért egy második alkalmazás csak akkor kap képet, ha az első leáll.
 
-## Exporting
+## Exportálás
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Koppints a **letöltés** ikonra az aktuális naplók fájlba mentéséhez. Az alkalmazás először figyelmeztetést mutat arról, mit tartalmaz a fájl — erősítsd meg, majd a rendszer fájlválasztóján keresztül válaszd ki, hová kerüljön a fájl. A fájl neve időbélyeget kap (például `meshtastic_logcat_20260701_143312.txt`), így az ismételt exportok sosem írják felül egymást. Ugyanez a figyelmeztetés védi a **Csomagok** fül exportját is. A figyelmeztetés után az alkalmazás a formátumot kérdezi: szöveg vagy JSON (ugyanazok az adatok, kulcsok és jelszavak nélkül, strukturált formában), a csomagnaplókhoz, az eszköznaplókhoz és a logcathez.
 
-Attach that file to your GitHub issue.
+Csatold ezt a fájlt a jelentésedhez (lásd fent, hova küldd).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Adatvédelem:** Az exportok automatikusan **kitakarják** a privát kulcsokat, az adminkulcsokat, a munkamenet-jelszavakat és a csatorna-PSK-kat, és elnyomják a nyers csomagbájtokat. Minden más megmarad — a fájl tartalmazhatja az üzenetszövegeidet, a pontos helyeidet és a csomópontok adatait. Nyilvános megosztás előtt olvasd el, és ha bármi kétséges, csak privátban oszd meg.
 
-## Desktop
+## Asztali gép
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Az asztali alkalmazásnak nincs rendszerszintű logcatje, ezért az **Alkalmazásnaplók** fül az alkalmazás saját rögzített naplókimenetét mutatja. A keresés, a szűrés és az export ugyanúgy működik. A kiadási verziók az Info, Warn és Error sorokat rögzítik; a Verbose és Debug sorok csak fejlesztői verziókban jelennek meg.
 
-## Related Topics
+## Kapcsolódó témák
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Súgó és beépített dokumentáció](help-and-docs) — ennek a dokumentációnak az offline olvasása az alkalmazáson belül
+- [Csatlakozások](connections) — ha az a probléma, hogy egyáltalán nem tudsz csatlakozni a csomópontodhoz

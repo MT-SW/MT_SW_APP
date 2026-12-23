@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Térkép és útpontok
+parent: Felhasználói útmutató
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,207 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Térkép és útpontok
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+A Térkép képernyő a háló csomópontjainak földrajzi helyzetét mutatja, a megosztott útpontokkal együtt.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+A webalkalmazásban a térkép, a csomóponttérképek, a nyomvonalak, az ugrásútvonal-térkép és a felderítési térkép MapLibre-on működik, és a [Helyszíntervező](#site-planner) és a [térképrétegek](#map-layers) is ott működnek. Az importált fájlok és a lefedettség-becslések addig maradnak meg, amíg újra nem töltöd vagy be nem zárod a böngészőlapot, a `.kmz` fájlokat pedig nem lehet importálni. Az offline térképek és a terep-letöltések csak az Android- és az asztali alkalmazásban érhetők el.
 
-## Map View
+## Térképnézet
 
-The map displays:
+A térkép megjeleníti:
+- **Csomópontok helyzete** — színes jelölők minden csomópontnak, amely jelent helyzetet
+- **Útpontok** — megosztott érdekes helyek
+- **A te helyzeted** — a jelenlegi GPS-helyzeted
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Csomópont-jelölők
 
-### Node Markers
+Minden csomópont, amely helyzetet jelent, a csomópont rövid nevét mutató **csomópont-chipként** jelenik meg. A chip a csomópont saját azonosító színében van (a csomópontszámból származó, állandó szín) — ugyanaz a chip, mint a csomópontlistában, így a csomópont mindenhol ugyanúgy néz ki. A jelölő színe **nem** jelzi, hogy a csomópont online vagy offline. Ha egy csomópont helyzete élőben frissül, a jelölője röviden pulzál. A chipre koppintva megnyílnak a csomópont részletei.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Térkép-vezérlők
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Nagyítás** — csippentéssel vagy a +/- gombokkal
+- **Mozgatás** — húzd az oldal felfedezéséhez
+- **Középre** — koppints a helymeghatározó gombra, hogy kövesse a helyzetedet
+- **Csomópont-koppintás** — koppints egy csomópont-jelölőre a részletek megtekintéséhez
 
-### Map Controls
+A lebegő eszköztár gyors elérést ad az iránytűhöz, a térkép- és rétegválasztóhoz, a csomópontszűrőkhöz, a Helyszíntervezőhöz és a helykövetéshez. Koppints az iránytűre, hogy visszaállítsd az észak felfelé állást, vagy a helymeghatározó gombra, hogy kövesse a jelenlegi helyzetedet. Amíg a térkép követ téged, az iránytű a fejirány-zárat kapcsolja be és ki, így a térkép a telefonnal együtt fordul. A **Google Play** verzióban, ha hálózati réteg látszik, egy frissítés gomb is csatlakozik az eszköztárhoz; a **FOSS** és az **asztali** verzióban a hálózati réteget a rétegek lapján, a saját sorából frissítsd.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Térkép lebegő eszköztára az iránytűvel, a szűrővel, a frissítéssel és a helymeghatározó vezérlőkkel](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### A térkép szűrése
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Koppints a lebegő eszköztár szűrő gombjára a **Térkép szűrése** megnyitásához. A **Megjelenítés** szabályozza, mi rajzolódjon ki: **Csak kedvencek**, **Útpontok mutatása**, **Pontossági körök mutatása**, valamint egy csúszka, amely elrejti azokat a csomópontokat, amelyekről régen nem érkezett hír. A **Csomópont-szerepek** szerepenként egy chipet kínál, plusz az **Összes** chipet, hogy minden szerep látszódjon; a kiválasztott chip azt jelenti, hogy az a szerep látszik. A **Csomópontok** tovább szűkíti a készletet: **Offline csomópontok elrejtése**, **Csak közvetlen csomópontok mutatása**, **Csak aláírtak**, **Csak titkosítottak**, **MQTT kizárása**, **Figyelmen kívül hagyott csomópontok mutatása** és **Ismeretlenek hozzáadása** — ugyanazok a szabályok, mint a csomópontlista [szűrőkapcsolói](nodes).
 
-### Filtering the Map
+A szűrő gombon lévő pont azt jelzi, hogy legalább egy szűrő elrejt csomópontokat — nézd meg, mielőtt azt gondolnád, hogy a háló csendes. Ha az **Útpontok mutatása** kikapcsolt, minden útpont eltűnik, a sajátod is. A **Figyelmen kívül hagyott csomópontok mutatása** hozzáadja őket a térképhez, nem csak őket mutatja — ellentétben a csomópontlista **Csak figyelmen kívül hagyott csomópontok** kapcsolójával.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## AR mesh-nézet
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+A mesh-nézet a csomópontokat és az útpontokat a telefon kamerája fölé rajzolja, mindegyiket abban az irányban és abban a magasságban, ahol áll, a távolságával és a helyzete korával együtt. Hátsó kamera és tájolásérzékelő kell hozzá, ezért csak olyan Android-telefonokon jelenik meg, amelyeken mindkettő megvan, a Google Play és a FOSS verzióban egyaránt. Asztali gépen nem érhető el. Megnyitáskor először a kamera-hozzáférést kéri, utána a helymeghatározást.
 
-## AR mesh view
+Koppints a térkép gombjai közül a mesh-nézet gombra (**Mesh-nézet megnyitása**), a tervező mellett, hogy lásd a teljes hálózatot. A nézet először **terrain-panorámaként** nyílik meg: a látóhatár körben, ahogyan az a csomópontod helyéről látszik (a helyzetéből és a magasságából), a csomópontokkal rajta. A helyet a „Honnan” gombbal változtathatod meg: a csomópontod (az alapértelmezett), ez a telefon, bármelyik másik, helyzettel rendelkező csomópont, vagy egy kézzel beírt helyzet. Az antenna magasságát alapértelmezetten a csomópont magasságából számolja ki a program („Csomópontból”), de kézzel is beállíthatod (2, 5, 10, 20, 30 m). A csomópontokat úgy rajzolja, mint a térképen (színes jelvény a rövid nevükkel): **zöld** körvonallal, ha az előttük lévő gerinc fölé emelkednek, és **pirossal**, ha egy gerinc takarja őket. Húzással forgathatod a nézetet, kiválaszthatod a terep sugarát (2, 5, 15, 25, 40, 80 vagy 100 km; csak a terepet tölti be), és külön a „Csomópontok eddig” értéket (25, 50, 100, 200, 500 vagy 1000 km; alapértelmezetten 100 km). A terep sugarán túli csomópontok is megjelennek, és csak a betöltött terepen belüli dombok takarják el őket. Koppints egy csomópontra a részleteinek megnyitásához. A „Lehetőségek” beállítja a megjelenített csomópontok antennáinak magasságát, a rádióhorizont-tényezőt (4/3, vagy 1 a tisztán geometriai számításhoz), a látómezőt (60°–360°), valamint azt, hogy csak a látótávolságban lévő csomópontok és a nevek látszódjanak. A „Lehetőségek”-ben be is kapcsolhatod az **Épületek** opciót (alapból ki): ilyenkor az OpenStreetMap épületei emelik a látóhatárt. Egyszer letöltöd őket („Épületek letöltése”, a csatlakoztatott eszközöd körül: minden épület 15 km-ig, csak a magasak — nyolc emelet vagy 20 m és magasabbak — 25, 50 vagy 100 km-ig), és az eszközről olvassa be őket, így a panoráma megnyitása gyors marad; az „Mentett épületek törlése” eltávolítja őket. Ez csak geometria: egy látható csomópont attól még lehet rádiótávolságon kívül, amit a tervező kapcsolati profilja dönt el. A terep ugyanabból a forrásból jön, mint a tervezőé (internet kell), a módszer pedig a MeshRF Horizon nézetéből származik (GPL-3.0). A tetején lévő kamera-ikon a lent leírt kameranézetre vált, a kameranézetből visszalépve pedig újra a panorámához jutsz. Nyomvonal vagy ugrásútvonal egyenesen a kameranézetben nyílik meg. A nézetet ugyanaz a **Térkép szűrése** beállítás szűri, mint a térképet. A csomóponttlista érintés-és-tartás menüje, egy csomópont részletoldala, iránytű-lapja, helyzetnaplója és egy ugrásútvonal-térkép is megnyitja a nézetet. Csomópontból megnyitva csak azt a csomópontot mutatja, plusz azt a nyomvonalat vagy útvonalat, ahonnan jöttél. A panoráma a telefonnal együtt fordul (**Iránytű** gomb; a nézet érintése kikapcsolja az iránytűt, hogy kézzel körülnézhess). A **Mozgatás** gomb ugyanazt a térképet mutatja, mint a fő térkép (alaptérkép, nagyítás, csomópontok színes jelvényekkel), középen egy kereszttel: mozgasd, majd engedd el, és a panoráma az új helyről rajzolódik újra, a terület bármely pontjáról (a **Vissza a csomópontomhoz** visszaállítja az alapértelmezett helyet). A „Lehetőségek” **Csak kedvencek** kapcsolója csak a kedvenc csomópontokat mutatja. Azok a csomópontok, amelyek nem pontos helyzetet jelentenek, **pontossági köröket** kapnak: földi kört a mozgató térképen, a bizonytalanság méretének megfelelő ovált a panorámán; a „Lehetőségek”-ben ki lehet kapcsolni. A tartomány, az antennamagasságok, a rádióhorizont-tényező és a csomópont-tartomány megmarad. A nézet ugyanazokat a színeket használja, mint az alkalmazás többi része. A „Lehetőségek” tartalmazza az **Offline terep** részt is: a „Terep mentése” gomb az eszközön menti azt a terepet, amelyet onnan látsz, ahol állsz, a „Mennyi terepet mentsek” beállításban kiválasztott sugárig (2, 5, 15, 25, 40, 80 vagy 100 km; alapból 100 km) (nagyjából tíz és néhány tucat MB közötti méret, a méret ki van írva). A mentett terep internet nélkül is működik, a panoráma és a kapcsolattervező is ezt használja; a „Mentett terep törlése” eltávolítja. A terep kinézetét (simított gerincek, völgyi köd, sziklatextúra, erdők, meleg, alacsony napfény) a „Továbbiak” alatti **Panoráma minősége** beállítás határozza meg: _Automatikus_ (alapértelmezett: a legjobbal indul, és magától lép lejjebb, ha akadozik a kép), _Legjobb_, _Nagyon jó_ vagy _Jó_ (könnyű). Kézi választás kikapcsolja az automatikus módot. A gerincek üveges átmenetet kapnak, világos körvonallal; a szikla- és erdőtextúrát (szemcsézettség és sötét erdő a lejtőkön) külön a **Szikla- és erdőtextúra** beállítás kapcsolja be (alapból ki).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Koppints** egy csomópontra a részletes oldalának megnyitásához, vagy egy útpontra az adatainak megnyitásához.
+- **Érintsd és tartsd** egy csomópontot vagy útpontot, hogy megtaláld. A nézet megmondja, merre és mennyit fordulj, és dönts, a telefon kattan, ahogy közelebb fordulsz, és egyszer megpulzál, amint célba értél.
+- Az a csomópont, amelynek helyzetbizonytalansága lefedi a saját helyedet, nem ad értelmes irányt, ezért a lenti radaron jelenik meg. Tartsd a telefont lefelé, hogy a radar nagyobb legyen.
+- Az útpont-geokerítések körvonallal vannak jelölve, a nézet pedig jelzi, ha egy ilyen területen belül vagy.
+- A térképen látszó [jelerősség-felmérési](#signal-survey) munkamenetek a körülötted lévő talajra vannak festve, ugyanazokkal a színekkel, kb. 300 m-ig. Amíg egy felmérés rögzít, a nézet ezt az olvasások számával jelzi, így végigsétálhatsz egy útvonalon, és nézheted, ahogy a lefedettség kitöltődik.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Ha a telefonod helyzetének nincs magassága, a célok vízszintesen állnak veled szemben, és a nézet jelzi, hogy a magasság csak megközelítő. Kamera-hozzáférés nélkül, vagy ha a telefon túl meleg, a nézet iránytűként működik tovább.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Útpontok
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Az útpontok megosztott érdekes helyek, a háló minden tagja látja őket.
 
-## 3D map on Android XR
+### Útpont létrehozása
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+A csomópontodnak csatlakozva kell lennie — a térkép figyelmen kívül hagyja az érintés-és-tartást, ha nincs csatlakozás, mert az útpont mentése azt jelenti, hogy szétküldöd.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Érintsd és tartsd a térképet a kívánt helyen.
+2. Add meg a nevet és a nem kötelező leírást.
+3. Válassz ikont vagy emodzsit az útpontnak.
+4. Koppints a **Küldés** gombra, hogy megoszd a hálóval.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Az útpontok mindig a teljes hálóba mennek ki, az elsődleges csatornán. Az üzenettel ellentétben egy útpont nem címezhető egyetlen csatornára, és nem küldhető közvetlen üzenetként.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Az útpont tulajdonságai
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Tulajdonság | Leírás |
+|----------|-------------|
+| Név | Rövid azonosító (legfeljebb 29 karakter) |
+| Leírás | Nem kötelező, hosszabb leírás |
+| Ikon | Vizuális jelölő emodzsi a térképen |
+| Zárolt | Zárolt állapotban csak a létrehozó szerkesztheti vagy törölheti |
+| Lejárat | Nem kötelező automatikus törlési dátum és időpont |
+| Geokerítés | Nem kötelező belépési/kilépési riasztási terület — lásd [Útpont-geokerítések](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Az útpont lejárata
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Az útpont addig marad, amíg törölik, hacsak az útpontszerkesztőben be nem kapcsolod a **Lejár** opciót. A kapcsoló a lejáratot nyolc órával később kezdi; a **Dátum** és az **Idő** választóval módosíthatod. Ha az idő letelik, az útpont eltávolításra kerül — ez jó ideiglenes jelölőknek, például gyülekezési pontoknak, veszélyeknek vagy találkozóhelyeknek.
 
-## Waypoints
+A lejárt útpontok automatikusan rejtve maradnak a térképen, hogy ne zsúfolják a képet. A lejárati visszaszámlálás a te kiválasztott abszolút időpontodon alapul, nem egy olyan időtartamon, amely az útpont létrehozásától vagy vételétől számít.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Útpont-geokerítések
 
-### Creating a Waypoint
+Bármelyik útpont definiálhat **geokerítést** is — egy riasztási területet —, így te vagy mások értesítést kaptok, amikor egy csomópont belép vagy kilép belőle:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Állíts be egy **geokerítés-sugarat** a előre beállított chipekből (vagy a **Ki** értéket, hogy letiltsd), vagy koppints a **Terület beállítása a térképen** gombra, és rajzolj helyette egy egyéni téglalap alakú területet.
+2. Ha a terület be van állítva, kapcsold be a **Értesítés belépéskor** és/vagy a **Értesítés kilépéskor** opciót.
+3. Nem kötelező: kapcsold be a **Csak kedvencek** opciót, hogy a riasztások csak a kedvenc csomópontjaidra korlátozódjanak.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Mivel az útpontok (és a geokerítéseik) a teljes hálóba mennek, alapértelmezetten csak a **létrehozó** kap riasztást. Ha valaki más megoszt veled egy geokerítéses útpontot, annak részletnézete kínál egy **Értesítés a átlépésekről** hozzájárulást, hogy te is kaphass belépési/kilépési riasztásokat.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Útpontok kezelése
 
-### Waypoint Properties
-
-| Property   | Leírás                                                                         |
-| ---------- | ------------------------------------------------------------------------------ |
-| Név        | Short identifier (max 29 characters)                        |
-| Leírás     | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Zárolt     | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
-
-### Waypoint Expiration
-
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
-
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
-
-### Waypoint Geofences
-
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
-
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
-
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
-
-### Managing Waypoints
-
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+- Koppints egy útpontra a nevének, leírásának és geokerítés-sugarának megtekintéséhez. Az **Google Play** verzióban az első koppintás a jelölő információs buborékját nyitja meg — koppints a buborékra magának az útpontnak a megnyitásához.
+- A **zárolt útpontokat** a hálón csak az a csomópont módosíthatja, amelyik zárolta őket.
+- A nem zárolt útpontokat bármelyik hálótag szerkesztheti, amíg csatlakozva van egy csomóponthoz — a mentés újra szétküldi az útpontot.
+- Az törlés megerősítése csak a te példányodat távolítja el. Ha a többi ember térképéről is el akarod távolítani, válaszd a **Törlés mindenkitől** lehetőséget a törlési párbeszédablakban; ez a jelölőnégyzet csak olyan útpontnál jelenik meg, amelyet módosíthatsz (nem zárolt, vagy te zároltad), és csak akkor, ha csatlakozva vagy.
 
 ## Térképrétegek
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Koppints a térkép rétegek ikonjára a **Térkép rétegeinek kezelése** megnyitásához. Importálhatod a saját rétegeidet `.kml`, `.kmz` vagy GeoJSON formátumban, beleértve a KMZ föld feletti rétegeket is (georeferált képek, például exportált topográfiai vagy légi csempék), amelyek a megadott határaikra vetülnek. Hozzáadni úgy lehet, hogy a **Réteg hozzáadása** gombbal fájlt választasz, az MT_SW-ben fájlt nyitsz, vagy egy másik alkalmazásból megosztod az alkalmazásba. Az így megnyitott vagy megosztott fájlt az alkalmazás elutasítja, ha nagyobb 50 MB-nál (GeoJSON esetén 10 MB-nál). A **Hálózati réteg hozzáadása** ehelyett nevet és egy KML- vagy GeoJSON-fájlra mutató `https://` URL-t kér (a `http://` is működik asztali gépen, de Androidon csak a `localhost` esetén); az ilyen réteg a lapon saját frissítés gombbal rendelkezik. A lap egy oldalként görgethető, így a rétegek listája a letöltött régiók hosszú listája alatt is elérhető marad. A **Google Play** verzióban az eszköztár frissítés gombja egyszerre tölti újra az összes látható hálózati réteget.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+A rétegek mérete korlátozott a memória védelmében: a 10 MB-nál nagyobb GeoJSON-réteget és a 50 MB-nál nagyobb KML- vagy KMZ-réteget az importálás elutasítja, és nem rajzolódik ki, a nem GeoJSON-tartalmú `.json` fájlt pedig szintén elutasítja. A **Google Play** verzióban az olyan réteg, amelynek több a részlete, mint amennyi a térképen kirajzolható, kirajzolatlan marad, és egy üzenet megnevezi a réteget.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Az importált rétegek listája mindegyikhez kapcsolót ad a megjelenítéshez/elrejtéshez, és lehetőséget az eltávolításhoz. Minden réteg — az importált vagy a beépített átfedés — saját átlátszatlanság-csúszkával rendelkezik, amíg be van kapcsolva, így egy átfedés el is halványítható, nem csak kikapcsolható. Ez működik a Google Play verzióban, a FOSS verzióban és az **asztali** alkalmazásban is, amely ugyanazt a rétegtárat és fájlválasztót használja.
 
-### Site Planner
+### Helyszíntervező
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+A **Helyszíntervező** a jeladó rádiólefedettségét becsüli meg, és színkódolt átfedésként rajzolja a térképre. A térképeszköztár Helyszíntervező gombjával nyisd meg, vagy egy csomópont részletoldaláról az **Lefedettség becslése** gombbal (csak az ismert helyzetű csomópontoknál látszik). Az űrlap négy részből áll:
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+- **Helyszín / Adó**: név, szélességi és hosszúsági fok, **Adóteljesítmény (W)**, **Frekvencia (MHz)**, **Antenna magassága (m)** és **Antenna nyereség (dBi)**. Olyan chipek, mint a **Jelenlegi csomópont helyének használata** és a **Térképközép használata**, kitöltik a koordinátákat.
+- **Vevő**: **Vevőérzékenység (dBm)** és **Vevő magassága (m)**.
+- **Szimulációs beállítások**: **Maximális hatótáv (km)**, 1 és 150 között.
+- **Megjelenítés**: **Színpaletta**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Az **Lefedettség becslése** gombra koppintva fut le. Az alkalmazás maga számolja ki a becslést az ITU-R P.1812 terjedési modellel, a Mapterhorn terepadatai felett, egyaránt a Google Play, a FOSS, az asztali és a webalkalmazásban. A terep egy terület első becslésekor töltődik le, így ehhez a lépéshez hálózati kapcsolat kell; ha ez nem sikerül, az űrlap visszatér egy megjegyzéssel, hogy ellenőrizd a kapcsolatot. A kész becslés a **Térképrétegek kezelése** alatt a lefedettség-becslés rétegként kerül be, és a térkép odaugrik.
 
-### Signal Survey
+### Jelerősség-felmérés
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+A Helyszíntervező előre jelzi a lefedettséget; a **jelerősség-felmérés** megméri azt. Kapcsold be a **Rögzítés** kapcsolót a rétegek lapjának alján, majd sétálj vagy vezess az eszközöddel. A rádió minden csomagját, amelyet a LoRa-n hall, a jelerősségével (RSSI és SNR) és a telefonod akkori helyzetével naplózza. A felmérés csak figyel: semmit nem küld a hálóra.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+![A jelerősség-felmérés vezérlői egy munkamenetet rögzítenek, a színmagyarázattal, a hőtérkép-kapcsolóval és két listázott munkamenettel](../../assets/screenshots/map_signal_survey.png)
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Minden alkalommal, amikor bekapcsolod a **Rögzítés** kapcsolót, új munkamenet indul, és kikapcsolása lezárja. A munkamenet a térképen rögzítés közben rajzolódik ki: színes négyzetek az útvonaladon, mindegyik a bennük készült legtisztább olvasatot képviseli. Az utcaszinten a négyzetek nagyjából 50 m szélesek, és a kicsinyítéssel nőnek, így a felmérés városi méretben is látható marad.
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+- A **színek** a négyzet legjobb SNR-értékét a munkamenet rögzítésekor használt modemprofilhoz mérik, ugyanazzal az értékeléssel, amelyet a jelerősség-mérő használ: a zöld a jó, a sárga a megfelelő, a narancs a gyenge, a piros pedig túl gyenge ahhoz, hogy számítani lehessen rá. Lásd: [Így működik a jelerősség-mérő](signal-meter).
+- **Koppints egy négyzetre** az SNR- és RSSI-értékekért, azért, hogy hány olvasatot tartalmaz, hány csomópontot hallottak ott, és mikor érkezett az utolsó. Vonalak mennek a négyzettől az ott közvetlenül hallott csomópontokig, az adott csomópont jelének színében, így látszik, melyik csomópont melyik utcát fedi le. A vonal ott ér véget, ahol a csomópont megadja a helyzetét, a megosztott pontossággal; az a csomópont, amely nem oszt meg helyzetet, nem kap vonalat.
+- A **Hőtérképként mutatja** a négyzeteket a színeikkel azonos, sima fényre cseréli. Minden szín ott izzik, ahol az útvonal az adott besorolású négyzeteken haladt át, így az a hely, ahol sokáig álltál, nem izzik erősebben, mint az, amelyen csak elhajtottál. Hőtérkép közben a négyzetekre nem lehet koppintani.
+- A **mesh-nézet** (lásd [AR mesh-nézet](#ar-mesh-view)) a látható munkamenetek a körülötted lévő talajra festve látszanak.
+- A **munkamenetek** a kapcsoló alatt listázódnak, a legújabb legelöl. A szem ikon megjeleníti vagy elrejti a munkamenetet a térképen, a letöltés gomb az olvasatokat CSV-fájlba exportálja egy általad választott helyre, a kuka pedig törli.
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+A rögzítés addig ki van kapcsolva, amíg be nem kapcsolod, és addig marad bekapcsolva, amíg ki nem kapcsolod vagy az alkalmazás be nem zárul, így háttérben is használja a helyzetet, amíg az alkalmazás fut. Az olvasatok eszközönként vannak tárolva. Az eszközödön maradnak, hacsak nem exportálod őket, és benne vannak az adatbázis-mentésben. Egy olvasat ott kerül rögzítésre, ahol a rádió van: a rádió saját GPS-ével, amíg az utolsó helymeghatározása 15 másodpercnél frissebb, különben a telefonod helymeghatározásával, ha az 15 másodpercnél frissebb és 50 m pontos, vagy nincs pontosságot jelentve. A rögzített helyzetű rádiót, vagy azt, amelynek a GPS-e mozdulatlanságot jelez, az adott helyzetben rögzíti. Hálózaton csatlakozó rádió esetén a telefon helyzetét csak akkor használja, ha a rádió nem jelent saját helyzetet, mert a rádió máshol is lehet. Ha egyik sincs, semmi nem naplózódik; a **Rögzítés** alatti sor megmondja, mi hiányzik, egy gombbal a hozzáférés megadásához vagy a helybeállítások megnyitásához. A rögzítés szünetel akkor is, ha nincs csatlakoztatott rádió, és az első 15 másodpercben csatlakozás után. A jelerősség-felmérés Androidon, iPhone/iPad-en és asztali gépen működik. A számítógépnek nincs saját helyzete, ezért csak a csatlakoztatott rádió GPS-helyzetét használja; amíg a rádió nem jelentett egyet, a **Rögzítés** alatti sor azt mutatja, hogy erre vár.
 
-## Position Sharing
+## Helyzetmegosztás
 
-### Enabling Position Sharing
+### A helyzetmegosztás bekapcsolása
 
-Your node shares its GPS position based on:
+A csomópontod a GPS-helyzetét a következők alapján osztja meg:
+- **Közzétételi időköz** — a helyzet megosztása fix időzítővel
+- **Okos helyzet** — csak akkor oszt meg, ha eléggé elmozdultál; a **Minimális időköz** adja meg a két közzététel közötti legrövidebb időt, a **Minimális távolság** pedig azt, hogy mennyit kell mozdulnod
+- **Rögzített helyzet** — egy kézzel megadott szélességi fok, hosszúsági fok és magasság közzététele a GPS-leolvasás helyett
+- **GPS-mód** — **Engedélyezve**, **Letiltva** vagy **Nincs jelen ezen a hardveren**; csak akkor kínálja, ha a **Rögzített helyzet** ki van kapcsolva
 
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
+A helyzet viselkedését a **Beállítások → Eszközkonfiguráció → Helyzet** menüben állítsd be; a mentés újraindítja a csomópontot. Kapcsolat nélkül a képernyő csak olvasható módban nyílik meg, egy kérdéssel, hogy csatlakozz, mielőtt bármit módosítasz. A teljes mezőlistáért lásd: [Beállítások — Rádió és felhasználó](settings-radio-user).
 
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
+### Adatvédelmi szempontok
 
-### Privacy Considerations
+> 🔒 **Adatvédelem:** A helyzeti adatok minden csomópontnak elmennek a csatornádon. Ha nem akarod megosztani a helyzetedet, állítsd a **GPS-módot** **Letiltva** értékre, vagy használj egy **Rögzített helyzetet** máshol. Ha úgy akarsz helyzetet megosztani, hogy nem jelölöd meg magad pontosan, szerkeszd a csatornát a **Beállítások → Csatornák** menüben, kapcsold ki a **Pontos helymeghatározás** opciót, és állítsd be alatta a csúszkát — a csatorna ekkor egy megközelítő területet tesz közzé, ±távolságként mutatva, nem pedig egy pontos helyet. Olyan csatornán, amely nincs biztonságosan titkosítva (egy bájtos kulcs, az alapértelmezett kulcs, vagy nincs kulcs az elsődleges csatornán, vagy egy másodlagos csatornán, amelynek az elsődlegese ilyen), nem lehet pontos helyzetet küldeni: a kapcsoló le van tiltva, ezzel a szöveggel: „Nem érhető el olyan csatornán, amely nincs biztonságosan titkosítva”, a csúszka pedig 15 bitnél megáll.
 
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
+## Térképforrások
 
-## Map Sources
+Minden verzió kínál alaptérkép-választót a térképeszköztárról. A **Google Play** verziók Google saját térképtípusaival nyílnak meg; a **FOSS** és az **asztali** verziók a MapLibre vektoros stílusaival. Lejjebb az alaptérkép-választóban mindhárom ugyanazokat a raszteres alaptérképeket kínálja:
 
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
+| Alaptérkép | Megjegyzés |
+| --- | --- |
+| Normál / Műhold / Terep / Hibrid | Csak Google Play — Google saját térképtípusai |
+| Liberty | Alapértelmezett a FOSS és az asztali verzión. Vektoros utcatérkép |
+| Positron | Csak FOSS és asztali. Alacsony kontrasztú vektoros térkép; rajta is olvashatóak a csomópont-jelölők |
+| Dark | Csak FOSS és asztali. Sötét témákhoz illő vektoros térkép |
+| OpenStreetMap | Klasszikus raszteres utcai csempék |
+| OpenTopoMap | Raszteres topográfiai |
+| USGS Topo / USGS Imagery | Csak az USA-ban érhető el |
+| Esri Topo / Esri Imagery | Topográfiai és műholdképek |
 
-| Base map                              | Jegyzetek                                                                                          |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Sötét                                 | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
+Az átfedések bármelyik alaptérkép fölé kapcsolhatók a rétegek lapjáról:
 
-Overlays can be toggled on top of any base map, from the layers sheet:
+- **Időjárási radar** — NOAA NEXRAD reflektivitás (az USA-ban)
+- **Domborzati árnyékolás (hillshade)** — terepdombormű egy online csempeforrásból, csak a **FOSS** és az **asztali** verzión; a Google Play a domborzati árnyékolást a letöltött offline terepből rajzolja. Hasznos annak megértéséhez, miért bukik el egy kapcsolat, mert a LoRa-hatótávot a terep korlátozza
 
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
+### Saját csempeforrás hozzáadása
 
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Bármely XYZ-csempevégpont alaptérképként hozzáadható, minden verzión és az asztali gépen. Nyisd meg a **Saját csempeforrások kezelése** részt az alaptérkép-választó alján, és illessz be egy URL-sablont, amely `{z}`, `{x}` és `{y}` helyőrzőket használ — plusz `{s}`-t, ha a szolgáltató váltakozó aldomaint használ. Például egy nemzeti térképszolgáltatás:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Androidon a sablonnak `https://`-t kell használnia; a sima `http://` csak a `localhost` esetén működik.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+A csempék a lemezen gyorsítótárba kerülnek, így a mozgatás nem tölti le újra azt, amit éppen néztél.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Androidon ugyanezen a képernyőn egy helyi `.mbtiles` archívum is importálható a teljesen offline használathoz.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+A **FOSS** buildeken előbb válassz egy vektoros alaptérképet — Liberty, Positron vagy Dark —, mert a letöltés egy vektoros stílushoz van kötve, és a **Letöltés indítása** raszteres stílus fölött letiltva marad. Állítsd be a képernyőn a kívánt területet, majd koppints a **Letöltés indítása** gombra a rétegek lap **Gyorsítótár-kezelő** részében: ez egy szüneteltetett csomagot hoz létre, amely a jelenlegi nagyítást és még két szinttel mélyebbet fed le. A csomag során lévő lejátszás gombbal indítsd a letöltést. Amíg az offline adatbázis megnyílik, a rész egy folyamatjelzőt mutat. Ha nem nyitható meg, a rész ezt írja: **Offline térképek nem érhetők el ezen az eszközön**, és a **Letöltés indítása** letiltva marad. Ha a területet nem lehet elmenteni, a rész ezt írja: **Ezt a területet nem lehet offline használatra menteni**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+A **Google Play** verzióban a rétegek lapjának **Offline-kezelő** része saját offline régiókat tölt le — vizeket, utakat és közigazgatási határokat, amelyeket a nyilvános Protomaps alaptérkép-adatkészletből nyernek ki, és közvetlenül térképalakzatként rajzolnak, nem raszteres csempeként. Állítsd be a kívánt területet, koppints a **Letöltés indítása** gombra, és amint befejeződött, kapcsold be a **Megjelenítés a térképen** kapcsolót a kirajzoláshoz. A kapcsoló alapból ki van kapcsolva, így a letöltés sosem takarja el az élő térképet kérés nélkül. Hálózat nélkül a látható helyek és vizek nevét is megadja. Az **asztali** verzióban nincsenek offline alaptérkép-letöltések, de a következő szakaszban leírt offline terep ott működik.
 
-### Offline terrain
+### Offline terep
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+A domborzati árnyékolás és a szintvonalak szintén letölthetők offline használatra, így egy letöltött terület hálózat nélkül is megmutatja, miért bukik el egy kapcsolat. A terepadatok a Mapterhorntól származnak, és a térképen fel vannak tüntetve. A **Google Play** verzióban minden letöltött régió mellett, az **Offline-kezelő** listájában van egy **Terep letöltése** gomb. A terep ehhez a régióhoz kapcsolódik, és ugyanazt a tárhelykorlátot osztja, a túl nagy területre pedig a rendszer felkéri, hogy nagyíts rá, vagy válassz kisebb régiót. Miután a terep letöltődött, a gomb helyét a **Domborzati árnyékolás** és a **Szintvonalak** kapcsolók veszik át, mindkettő ki van kapcsolva, amíg be nem kapcsolod. A domborzati árnyékolás teljes erővel rajzolódik egy szinttel a letöltött terep legmélyebb szintje után ugyanarra a helyre, két szinttel később félerővel halványodik, és három szintnél eltűnik; a szintvonalak továbbra is rajzolódnak. A **Google Play** verzióban a **Domborzati árnyékolás** bekapcsolása felkínálja a **Völgyek árnyékolása** opciót is, alapból kikapcsolva, amely a völgyeket és szurdokokat sötétíti aszerint, hogy mennyi égboltot látnak, bármelyik irányba néznek is a fény felé. A **FOSS** és az **asztali** verzióban a rétegek lapján külön **Offline terep** rész van: állítsd be a területet, koppints a **Letöltés indítása** gombra, és a domborzati árnyékolás és a szintvonalak onnantól automatikusan megjelennek, valahányszor a letöltött terület látszik.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Offline működés
 
-### Going offline
+Az **Offline — gyorsítótárazott térképadatok megjelenítése** felirat a térkép fölött jelenik meg, valahányszor az eszköznek nincs hálózati kapcsolata. A **Google Play** verzióban, ha importáltál egy helyi `.mbtiles` archívumot, a térkép a hálózat megszakadásának pillanatában automatikusan arra vált — nincs emlékezni való kapcsoló —, és újra visszavált, amint újracsatlakozol, feltéve, hogy közben nem választottál másik alaptérképet. A **FOSS** verzióban a letöltött offline terület a saját maga által tovább rajzolódik; a felirat ott csak tájékoztató. Az **asztali** verzió offline terepet tölt le, de alaptérkép-csomagokat nem, így a felirat ott is csak tájékoztató.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Kapcsolódó témák
 
-## Related Topics
+- [Csomópontok](nodes) — a csomópontlista megtekintése és szűrése
+- [Csomóponti mérőszámok](node-metrics) — egyes csomópontok jelminősége és helyzettörténete
+- [Helyi háló-felderítés](discovery) — ugrásútvonal és szomszédinformáció a háló szerkezetének megértéséhez
+- [Mértékegységek és területi beállítások](units-and-locale) — távolság- és koordinátamegjelenítési formátumok
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Terjedési réteg
+
+A térképrétegek beállításai között van egy **Terjedés (időjárás-előrejelzés)** rész: egy színes réteg mutatja, hol bővíti az időjárás a rádiósávod hatótávját. Van benne típusválasztás, átlátszóság-csúszka, óracsúszka (24 órás előrejelzés) és automatikus frissítés. Leírás: [MT_SW funkciók](mt-sw-features). Adatok: Open-Meteo.com (CC BY 4.0). Az előrejelzés **területekre** töltődik le: több is hozzáadható (legfeljebb 8), kisebbek, nagyobbak, többé vagy kevésbé részletesek (**Terület hozzáadása ehhez a nézethez**, a részletesség választásával: normál, részletes, nagyon részletes). A területek átfedhetnek; ahol átfednek, a finomabb rácsú rajzolódik felül. Minden terület nevet kaphat (név mező a hozzáadáskor; a névtelenek „1. terület, 2…” néven szerepelnek), és ha több van belőlük, a körvonalaik ki vannak rajzolva a térképen. Minden területet külön, a kuka gombjával lehet eltávolítani, a **Minden terület frissítése** pedig mindet egyszerre tölti le, mindegyiket a saját határain belül. A területek az eszközön mentődnek; az automatikus frissítés mindet együtt frissíti, amint a legrégebbi előrejelzés néhány órás lesz.

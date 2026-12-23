@@ -1,134 +1,121 @@
 ---
-title: TAK Integration
-parent: User Guide
+title: TAK-integráció
+parent: Felhasználói útmutató
 nav_order: 10
 last_updated: 2026-11-15
-description: Interoperate with ATAK and WinTAK — CoT position sharing, TAK roles, and plugin setup.
+description: Együttműködés az ATAK-kal és a WinTAK-kal — CoT pozíciómegosztás, TAK-szerepek és bővítménybeállítás.
 aliases:
   - tak
   - atak
   - team-awareness-kit
 ---
 
-# TAK Integration
+# TAK-integráció
 
-MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
+Az MT_SW integrálódik a Team Awareness Kit (TAK) ökoszisztémába, így a mesh-csomópontok együttműködhetnek az olyan TAK-alkalmazásokkal, mint az ATAK és a WinTAK.
 
-## Overview
+## Áttekintés
 
-The TAK module allows MT_SW nodes to:
+A TAK-modul lehetővé teszi, hogy a mesh-csomópontok:
+- pozícióadatot osszanak meg TAK-kompatibilis CoT (Cursor on Target) formátumban
+- csapattagként jelenjenek meg a TAK-térképeken
+- TAK PLI (Position Location Information) üzeneteket fogadjanak
 
-- Share position data in TAK-compatible CoT (Cursor on Target) format
-- Appear as team members on TAK map displays
-- Receive TAK PLI (Position Location Information) messages
+## Beállítás
 
-## Setup
+### Előfeltételek
 
-### Prerequisites
+- Telepítve legyen az ATAK (Android Team Awareness Kit), az iTAK vagy a WinTAK
+- A csomópont **Eszközszerep** (Eszközkonfiguráció) beállítása **TAK** vagy **TAK Tracker** legyen — ettől jelenik meg egyáltalán a TAK-modul a Modulkonfigurációban
+- A csomóponton 2.8.0-s vagy újabb firmware legyen. A korábbi firmware elfogad egy TAK-konfigurációs írást, de soha nem tárolja, ezért az alkalmazás az alábbi verzió alatt elrejti a TAK-modul bejegyzését akkor is, ha a szerep helyesen van beállítva. Lásd a [Firmware-frissítések](firmware) oldalt
 
-- ATAK (Android Team Awareness Kit), iTAK, or WinTAK installed
-- Your node's **Device Role** (Device configuration) set to **TAK** or **TAK Tracker** — this is what makes the
-  TAK module appear in Module configuration at all
-- Firmware 2.8.0 or newer on the node. Earlier firmware accepts a TAK config write and never
-  stores it, so the app hides the TAK module entry below that version even when the role is set
-  correctly. See [Firmware Updates](firmware)
+> ⚠️ **Figyelem:** A **régi ATAK-bővítmény** már nem része ennek az útvonalnak, és nem működik.
+> A cross-process AIDL API-n keresztül kapcsolódott, amelyet az alkalmazás 2.8.0-s verziójában eltávolítottak; a mesh-szolgáltatás csak folyamaton belül fut.
+> Ne telepítsd.
+> Az együttműködés az alkalmazás saját helyi TAK-szerverén és a Mesh–CoT átalakítón keresztül történik, az alábbi szakaszokban leírtak szerint, ugyanazon a telefonon futó standard ATAK-kal vagy ugyanazon a számítógépen futó WinTAK-kal.
 
-> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
-> work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
-> service runs in-process only. Do not install it. Interop runs over the app's own local
-> TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
+### Konfiguráció
 
-### Configuration
+Nyisd meg a **Beállítások → Modulkonfiguráció → TAK (ATAK)** menüpontot. A modul saját beállításai a TAK-azonosságod — itt nincs külön be- és kikapcsoló, mert az Eszközkonfiguráció **Eszközszerep** beállítása kapcsolja be a TAK-ot. A csomópontod ezt az azonosságot sugározza, és ez jelenik meg a TAK-térképeken.
 
-Navigate to **Settings → Module configuration → TAK (ATAK)**. The module's own settings are your TAK identity —
-there is no separate enable switch here, because the **Device Role** setting in Device configuration is what
-turns TAK on. Your node broadcasts this identity, which appears on TAK maps.
+| Beállítás | Leírás | Alapértelmezett |
+|---------|-------------|---------|
+| Szerep | Az operatív szereped a csapatban: Csapattag, Csapatvezető, Főhadiszállás, Mesterlövész, Orvos, Előretolt megfigyelő, RTO vagy K9 | Alapértelmezett (Csapattag) |
+| Csapat | A csapatszínöd a TAK-térképen, a 14 szabványos TAK-csapatszín egyike, például Kék, Piros, Cián vagy Zöld | Alapértelmezett (Cián) |
 
-| Setting   | Leírás                                                                                                                         | Alapértelmezett                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| Szerepkör | Your operational role within the team: Team Member, Team Lead, HQ, Sniper, Medic, Forward Observer, RTO, or K9 | Default (Team Member) |
-| Team      | Your team color on the TAK map, one of the 14 standard TAK team colors such as Blue, Red, Cyan, or Green                       | Default (Cyan)        |
+A TAK-hívójeled nem külön beállítás. A firmware a csomópontod hosszú nevét használja.
 
-Your TAK callsign isn't a separate setting. The firmware uses your node's long name.
+A csapatszínek a szabványos TAK-csapatszínek, ezért egyeztesd a csapatoddal a TAK-ban, hogy egységes csapatbeosztást használjatok.
 
-Team colors are the standard TAK team colors, so coordinate with your TAK team to use consistent team assignments.
+### Helyi TAK-szerver
 
-### Local TAK Server
+Az alkalmazás helyi **TAK-szervert** is futtathat, így az ATAK ugyanezen a **telefonon**, a WinTAK az alkalmazás asztali verzióját futtató számítógépen, vagy az ATAK/iTAK ugyanezen az iPhone-on vagy iPaden közvetlenül csatlakozhat távoli TAK-szerver nélkül. A szerver csak a localhost-hoz kötődik (`127.0.0.1:8089`), és TLS-t használ kölcsönös tanúsítvány-hitelesítéssel (mTLS), ezért más eszközökről a hálózaton nem érhető el.
 
-The app can also run a **local TAK server** so ATAK on the **same phone**, or WinTAK on the same computer running the desktop app, can connect directly without a remote TAK server. The server binds to localhost only (`127.0.0.1:8089`) and uses TLS with mutual certificate authentication (mTLS), so it is not reachable from other devices on the network.
+Nyisd meg a **Beállítások → Speciális → TAK-szerver** menüpontot. Ezek az eszközön tárolt alkalmazásbeállítások, ezért vannak a **Firmware-frissítés** és a **Hibakeresési panel** mellett, nem a TAK-modul konfigurációjában — és ezért nincs szükség sem TAK-szerepre, sem 2.8.0-s firmware-re. Az Android 17-es és újabb verzióin a szerver bekapcsolásakor az alkalmazás kéri a helyi hálózati engedélyt, amelyre a socket megnyitásához van szükség, és ha egyszer már elutasítottad, előbb elmagyarázza, miért kell. Ha az Android nem kéri újra, az alkalmazás visszakapcsolja a szervert, és felajánlja az alkalmazás beállításainak megnyitását:
 
-Open **Settings → Advanced → TAK Server**. These are app settings stored on this phone, which is why they sit next to **Firmware Update** and **Debug Panel** rather than under the TAK module config — and why they need neither a TAK role nor firmware 2.8.0. On Android 17 and newer, turning the server on asks for the local network permission it needs to open its socket, and explains why first if you declined once. If Android will not ask again, the app turns the server back off and offers to open app settings:
+![Helyi TAK-szerver beállításai a be-/kikapcsoló kapcsolóval és az exportálás lehetőséggel](../../assets/screenshots/tak_server_enabled.png)
 
-![Local TAK Server settings with enable toggle and export option](../../assets/screenshots/tak_server_enabled.png)
+- **Helyi TAK-szerver engedélyezése** — elindítja a csak helyi (loopback) mTLS-szervert a **8089**-es porton az ugyanazon eszközről érkező ATAK-kapcsolatokhoz. A **Mesh–CoT átalakító**, a **TAK mesh-csatorna**, az **Exportálás** és a **Tanúsítványok újragenerálása** csak akkor látszik, ha a szerver be van kapcsolva.
+- **Állapot** — a kapcsoló alatt: *Ki*, *TAK-szerver indítása*, *Figyel: 127.0.0.1:8089 — várakozás ATAK-ra*, a helyi kliens-kapcsolatok száma, *A TAK-szerver nem fut*, vagy *A TAK-szerver nem indítható. Kapcsold ki, majd be újra a próbálkozáshoz.* Ha egy kliens azért utasítódik el, mert a tanúsítványa nem ehhez a telepítéshez tartozik, az állapot alatt figyelmeztetés jelenik meg; exportáld újra a csomagot, és importáld az ATAK-ba.
+- **Mesh–CoT átalakító** — alapértelmezetten ki van kapcsolva. Ha a szerver fut, minden csomóponthoz, amely az adatbázisodban van, szintetikus CoT-kontaktust hoz létre, így a sima mesh-csomópontok is megjelennek az ATAK-térképen kontaktusként. **Ez váltotta fel a régi bővítmény csomóponti láthatóságát** — enélkül csak a TAK-szerepű csomópontok jelennek meg. Ha a csatlakoztatott csomópont 2.8.0-nál régebbi firmware-t futtat, és a kapcsoló be van kapcsolva, a kapcsoló alatti értesítés jelzi, hogy csak a pozíció- és csevegőüzenetek kerülnek át az ATAK-ba.
+- **TAK mesh-csatorna** — kiválasztja, melyik mesh-csatornán menjen ki a TAK-forgalom (alapértelmezetten az elsődleges csatorna, 0-s index). A bejövő TAK-forgalmat bármely csatornáról elfogadja. Megegyezik az iOS-en és a régi ATAK-bővítményben lévő megfelelő beállítással.
+- **TAK-adatcsomag exportálása** — egy `.zip` adatcsomagot készít, amelyet az ATAK importálhat, hogy csatlakozzon ehhez a szerverhez. A felső sáv megosztás ikonja ugyanezt teszi. A csomagban lévő tanúsítványok egyediek ehhez a telepítéshez.
+- **Tanúsítványok újragenerálása** — megerősítés után új szerver- és kliensazonosítót állít ki. Minden korábban exportált csomag megszűnik működni, ezért exportáld újra, és importáld újra az ATAK-ba.
+## TAK-szerepek
 
-- **Enable Local TAK Server** — starts the loopback-only mTLS server on port **8089** for ATAK connections from the same device. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** and **Regenerate Certificates** appear only while it is on.
-- **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
-- **Mesh to CoT Converter** — off by default. With the server
-  running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
-  node visibility** — without it, only TAK-role nodes show up. When the connected node runs
-  firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
-  bridge to ATAK.
-- **TAK Mesh Channel** — selects which MT_SW channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
-- **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
-- **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
+A TAK-hoz kapcsolódó szerepekkel konfigurált csomópontok a szokásos kliensektől eltérően működnek:
 
-## TAK Roles
+| Szerep | Leírás |
+|------|------|
+| **TAK** | ATAK-eszközzel párosított csomópontnak. Kikapcsolja a sok rutin sugárzást, hogy a CoT-csomagfolyam kapjon elsőbbséget. |
+| **TAK Tracker** | Automatikusan sugározza a TAK PLI-t a pozíciókonfiguráció szerinti időközzel, és kikapcsolja a sok rutin sugárzást. Felügyelet nélküli pozíciójelzőkhöz való, például járművekhez és felszerelésekhez. |
 
-Nodes configured with TAK-related roles behave differently from standard clients:
+> 💡 **Tipp:** A **TAK Tracker** szerepet olyan eszközökön használd, amelyeknek csak a pozíciót kell jelenteniük (például járműbe szerelt csomópont). A **TAK** szerepet olyan eszközökön, ahol a felhasználók aktívan részt vesznek a TAK-műveletekben.
 
-| Szerepkör       | Leírás                                                                                                                                                                                                                            |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TAK**         | For a node paired with an ATAK device. Turns off many routine broadcasts to favor the CoT packet stream.                                                                                          |
-| **TAK Tracker** | Broadcasts TAK PLI automatically, at the interval set by the position configuration, and turns off many routine broadcasts. Suited to unattended position beacons such as vehicles and equipment. |
+### CoT (Cursor on Target) formátum
 
-> 💡 **Tip:** Use **TAK Tracker** for devices that only need to report position (e.g., a node mounted in a vehicle). Use **TAK** for devices where users actively participate in TAK operations.
+A TAK-üzenetek a Cursor on Target XML-formátumot használják — ez egy katonai szabvány a helyzetfelismerési adatok megosztására. Az MT_SW a belső protobuf-üzeneteit CoT-formátumra alakítja át a TAK-rendszerek felé, így nincs szükség kézi formátumátalakításra.
 
-### CoT (Cursor on Target) Format
+## Adatformátum (V1 / V2)
 
-TAK messages use the Cursor on Target XML format — a military standard for sharing situational awareness data. MT_SW converts its internal protobuf messages to CoT format when bridging to TAK systems, so no manual format conversion is needed.
+Az MT_SW két TAK-adatformátumot támogat, amelyeket automatikusan a csatlakoztatott csomópont firmware-je alapján választ — nincs szükség kézi beállításra:
 
-## Wire Format (V1 / V2)
+| Formátum | Kompatibilitás | Funkciók |
+|--------|--------------|----------|
+| V1 (régi) | 2.7.x és régebbi firmware | Nyers protobuf-kódolás a 72-es porton. Csak pozíciómegosztást (PLI) és csevegést (GeoChat) támogat — az alakzatok, jelölők, útvonalak és más típusos CoT-események elvesznek |
+| V2 (jelenlegi) | 2.8.0+ firmware | Tömör, zstd-tömörített kódolás a 78-as porton. A V1 összes funkciója mellett alakzatokat, jelölőket, útvonalakat, repülőgépeket, casevac-, vészhelyzeti és feladat-CoT-típusokat ad hozzá |
 
-MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+A csomópont a régebbi csomópontok régi V1-csomagjait továbbra is továbbítja akkor is, ha maga V2-t futtat, így a vegyes firmware-es mesh-hálózatok is működnek.
 
-| Format                          | Compatibility                                            | Features                                                                                                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| V1 (Legacy)  | Firmware 2.7.x and older | Bare protobuf encoding on port 72. Supports position sharing (PLI) and chat (GeoChat) only — shapes, markers, routes, and other typed CoT events are dropped |
-| V2 (Current) | Firmware 2.8.0+          | Compact, zstd-compressed encoding on port 78. Adds shapes, markers, routes, aircraft, casevac, emergency, and task CoT types on top of everything V1 supports                                      |
+## Használat ATAK-kal
 
-A node still relays legacy V1 packets from older nodes even while running V2 itself, so mixed-firmware meshes keep working.
+Beállítás után:
+- a mesh-csomópontok jelölőként jelennek meg az ATAK-térképen, hívójellel
+- a csevegőüzenetek átjuthatnak a mesh- és a TAK-hálózat között
+- a pozíciófrissítések kétirányúan áramlanak az MT_SW és a TAK között
+- a TAK Tracker csomópontok automatikusan sugározzák a PLI-t — pozíciójuk az ATAK-térképen látszik, ATAK-oldali beállítás nélkül
+- Androidon a meshből érkező útvonalak `.zip` adatcsomagként is mentődnek a **Letöltések** mappába; az ATAK-ba importálva hozzáadják az útvonalat. Ugyanazon útvonal frissítése felülírja a fájlját, nem készít másolatot. Az alkalmazás újratelepítése után az útvonal első frissítése egy átnevezett másolatot ment, a későbbi frissítések pedig ezt írják felül. Android 9-es és régebbi verzióin a fájl helyette az alkalmazás saját mappájába, az `Android/data` alá kerül. Az asztali alkalmazás nem ment útvonalfájlokat
 
-## Usage with ATAK
+> ℹ️ **Megjegyzés:** A TAK-integrációhoz meghatározott csomópontszerepek szükségesek. A szokásos kliens-csomópontok nem vesznek automatikusan részt a TAK-műveletekben — bár a **Mesh–CoT átalakító** bekapcsolásával kontaktusként még megjelennek az ATAK-térképen.
 
-Once configured:
+## Hibaelhárítás
 
-- MT_SW nodes appear as markers on the ATAK map with callsign labels
-- Chat messages can bridge between mesh and TAK networks
-- Position updates flow bidirectionally between MT_SW and TAK
-- TAK Tracker nodes broadcast PLI automatically — their positions appear on ATAK maps without any ATAK-side configuration
-- On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
+| Probléma | Ok | Megoldás |
+|---------|-------------|---------|
+| A csomópont nem jelenik meg az ATAK-térképen | Rossz Eszközszerep-beállítás, vagy a Mesh–CoT átalakító ki van kapcsolva | Állítsd a csomópont **Eszközszerep**-ét TAK-ra vagy TAK Trackerre. Hogy a sima (nem TAK-szerepű) csomópontok is megjelenjenek, kapcsold be a **Mesh–CoT átalakító**t a **Beállítások → Speciális → TAK-szerver** alatt |
+| A pozíciófrissítések elavultak | A GPS-jel elveszett, vagy az időköz túl hosszú | Ellenőrizd a GPS állapotát; csökkentsd a pozíciósugárzási időközt a Pozíciókonfigurációban |
+| Az ATAK „nincs kapcsolatban”-ot mutat | A helyi TAK-szerver ki van kapcsolva, vagy az ATAK máshová mutat | Ellenőrizd, hogy a **Helyi TAK-szerver engedélyezése** be van-e kapcsolva, és az ATAK a `127.0.0.1:8089`-hez csatlakozik-e — ha nem vagy biztos, importáld újra az exportált adatcsomagot |
+| Alakzatok, jelölők vagy útvonalak nem jutnak át | A küldő csomópont régi V1-en (2.7.x vagy régebbi firmware) fut | Frissítsd a küldő csomópont firmware-ét 2.8.0+-ra a V2 adatformátumhoz |
+| A CoT-adatok nem áramlanak | Csatornaeltérés | Minden TAK-csomópontnak ugyanazon a csatornán kell lennie, egyező titkosítással |
 
-> ℹ️ **Note:** TAK integration requires specific node roles. Standard client nodes don't automatically participate in TAK operations — though with **Mesh to CoT Converter** enabled they still appear on the ATAK map as contacts.
+## Biztonsági szempontok
 
-## Troubleshooting
+> 🔒 **Adatvédelem:** A TAK-adatok megosztják a pozíciódat és a hívójeled.
+> A TAK-modul ugyanazt a csatornatitkosítást használja, mint a többi mesh-üzenet —
+> érzékeny környezetben használj nem alapértelmezett kulcsú csatornát.
 
-| Problem                                 | Cause                                                                                                     | Solution                                                                                                                                                                                                               |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node doesn't appear on ATAK map         | Wrong Device Role setting, or Mesh to CoT Converter off                                                   | Set the node's **Device Role** to TAK or TAK Tracker. For ordinary (non-TAK-role) nodes to appear, also enable **Mesh to CoT Converter** under **Settings → Advanced → TAK Server** |
-| Position updates are stale              | GPS fix lost or interval too long                                                                         | Check GPS status; reduce position broadcast interval in Position Config                                                                                                                                                |
-| ATAK shows "disconnected"               | The local TAK server is off, or ATAK is pointed elsewhere                                                 | Check **Enable Local TAK Server** is on, and that ATAK is connecting to `127.0.0.1:8089` — re-import the exported data package if unsure                                                                               |
-| Shapes, markers, or routes not bridging | Sending node is on legacy V1 (firmware 2.7.x or older) | Update the sending node's firmware to 2.8.0+ for V2 wire format                                                                                                                        |
-| CoT data not flowing                    | Channel mismatch                                                                                          | All TAK nodes must be on the same channel with matching encryption                                                                                                                                                     |
+## Kapcsolódó témák
 
-## Security Considerations
-
-> 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other MT_SW messages — in sensitive environments, use a
-> channel with a non-default key.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — TAK module configuration
-- [Nodes](nodes) — TAK and TAK Tracker roles in the node list
-- [Map & Waypoints](map-and-waypoints) — node positions on the map
+- [Beállítások — Modulok és rendszergazdai funkciók](settings-module-admin) — a TAK-modul konfigurációja
+- [Csomópontok](nodes) — a TAK és a TAK Tracker szerepek a csomóponti listában
+- [Térkép és útpontok](map-and-waypoints) — a csomópontok pozíciói a térképen

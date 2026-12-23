@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Csatlakozások
+parent: Felhasználói útmutató
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Csatlakozások
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+Az MT_SW több átviteli módot támogat, hogy a telefonod vagy a számítógéped és egy csomópont között kommunikálhass.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+A Bluetooth Low Energy az alapértelmezett és leggyakoribb kapcsolódási mód Androidon.
 
-### Pairing a Radio
+### Eszköz párosítása
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Kapcsold be a csomópontot. A legtöbb csomópont már az indulás után hirdetni kezdi magát Bluetoothon, ezért nincs külön párosító mód, amit be kellene állítani. A színes érintőképernyős csomópontokon Bluetooth ki van kapcsolva, ezért először a csomópont saját képernyős menüjéből kapcsold be.
+2. Nyisd meg az alkalmazást, és lépj a **Csatlakozás** fülre.
+3. Koppints a **Bluetooth-eszközök keresése** gombra. A közeli mesh-csomópontok megjelennek a listában.
+4. Válaszd ki a csomópontodat a listából.
+5. Az Android párosítást kér. Ha a csomópontodnak van képernyője, azon hatjegyű PIN-kód látszik. Ezt írd be az Android párbeszédablakba. Ha a csomópontnak nincs képernyője, a PIN-kód `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Bluetooth-eszközök keresése, a listában egy megtalált csomóponttal](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Csatlakozás QR-kódról vagy NFC-címkéről
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Egyes csomópontok csatlakozási kóddal érkeznek, amely egy címkén van nyomtatva, vagy a csomópont képernyőjén jelenik meg. Olvasd be a telefon kamerájával, vagy nyisd meg a **Csatlakozás** fülön lévő lebegő gombot, koppints a **Csatlakozási kód QR-kódjának beolvasása** lehetőségre, és irányítsd a kamerát a kódra. Ugyanez a gomb a URL-ként beillesztett linket is elfogadja. A kód NFC-címkéről is jöhet: tartsd a telefont olyan címkéhez, amelyen a `meshtastic://meshtastic/connections` alakú link van, vagy a gombról előbb válaszd az **NFC-s csatlakozási kód beolvasása** lehetőséget. Az alkalmazás megkérdezi, csatlakozzon-e, és megmutatja a csomópont címét, valamint a párosító PIN-kódot, ha a kód tartalmazza. Koppints a **Csatlakozás** gombra, az alkalmazás átmásolja a PIN-kódot, és elvégzi a párosítást. Android 16-ig az alkalmazás maga írja be a PIN-kódot, és ha az Android ezt nem engedi, a párosító ablak kéri tőled; Android 17-en a párosító ablak kéri, és te illeszted be. MT_SW-beállítás: ha bekapcsoltad a felső sávban az importmenüt (Beállítások, MT_SW funkciók), ugyanez a menü a **Csatlakozás** fül tetején lévő plusz gomb lesz a lebegő gomb helyett. iPhone/iPad-en a menü kamerával olvas (az iOS kéri a kamera engedélyét), vagy URL-ként fogadja a linket; NFC-címkék ott nem érhetők el.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+A beolvasott kód, ha nem mesh csatlakozási kód, vagy olyan címet tartalmaz, amelyet az alkalmazás nem tud használni, ezt írja ki: „Ez a kód nem mesh csatlakozási kód.”, és nem csatlakozik semmihez. Hálózati címhez kell a gazdagép, USB-címhez pedig a portnév. Az a PIN-kód a kódban, amely nem hatjegyű szám 100000 és 999999 között (így nem kezdődhet nullával), figyelmen kívül marad, és a párosítás a szokásos módon kéri majd.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Ha csatlakozási kódot szeretnél készíteni a csatlakoztatott csomóponthoz, koppints a kapcsolatkártyán a **Címke nyomtatása** gombra. Niimbot D110 vagy B1 címkenyomtatón csatlakozási címkét nyomtat, ugyanúgy, ahogy a [kontakt névcímkeként nyomtatódik](nodes#printing-a-name-tag), a kód mellett a csomópont neveivel, minden címkehosszon a SCAN TO CONNECT (olvasd be a csatlakozáshoz) sávban. Az alsó sor megmondja, hogyan csatlakozik a beolvasás (Bluetooth, Wi-Fi vagy Ethernet, és ha a kód tartalmaz PIN-kódot, a „PIN” szóval), és ahol elfér, hozzáadja a csomópont azonosítóját; a B1 kártyáján a csomópont azonosítója külön sorban áll. A gomb Bluetooth-os Android telefonon jelenik meg, Bluetoothon vagy hálózaton csatlakoztatott csomóponthoz; USB-kapcsolathoz nincs megosztható kód.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Biztonság:** Ha a csomópont Bluetoothon van csatlakoztatva, és rögzített, 100000 és 999999 közötti PIN-kóddal párosít, a kód tartalmazza ezt a PIN-kódot, és bárki, aki beolvassa a címkét, párosíthat a csomóponttal. A nyomtatási lapon kapcsold ki az **PIN-kód nyomtatása** lehetőséget, ha csak a címet akarod kinyomtatni. A PIN-kódot sosem nyomtatjuk ki szövegként, és az alkalmazás sosem állítja be és nem változtatja meg. Hálózaton csatlakoztatott csomóponthoz, vagy olyanhoz, amely véletlen PIN-kóddal vagy PIN-kód nélkül párosít, PIN-kód nélküli kód készül.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+A párosítási mód megváltoztatásához, vagy ha be szeretnéd kapcsolni a Bluetootht olyan csomóponton, amelyen kikapcsolva érkezett, nyisd meg a **Beállítások → Eszközkonfiguráció → Bluetooth** menüpontot. Lásd: [Beállítások — Eszköz és felhasználó](settings-radio-user). További információ: [Bluetooth-konfiguráció](https://meshtastic.org/docs/configuration/radio/bluetooth) a meshtastic.org oldalon.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Az átviteli-választóval, vagyis a kapcsolatkártya alatti szegmentált gombsorral válts a Bluetooth, a Hálózat és az USB átvitel között (egyszerre mindig csak egy aktív):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Csatlakozások képernyő az átviteli-választóval: Bluetooth, Hálózat és USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Olyan hardveren, amelyen nincs Bluetooth LE, a választóból hiányzik a **Bluetooth**, és olyan hardveren, amelyen nincs USB-gazda, hiányzik az **USB**. Ha a **Hálózat** az egyetlen megmaradt átviteli mód, a választó el van rejtve.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Tipp:** Ha a csomópontod nem jelenik meg, ellenőrizd, hogy nincs-e már csatlakoztatva másik telefonhoz, vagy hatótávolságon kívül van-e.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+A képernyő megnevezi azt, ami az alkalmazás oldalán blokkolja a keresést, és mellé írja a megoldást:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Amit látsz | Mit jelent |
+|---|---|
+| Kártya, amely a **Közeli eszközök** engedélyét kéri | Az engedély nincs megadva. A **Engedély megadása** gomb kéri; ha az Android már nem kérdez, a gomb **Beállítások megnyitása** lesz. |
+| **A Bluetooth ki van kapcsolva** | Az adapter le van tiltva — a kártya megnyitja a Bluetooth-beállításokat. |
+| **A Bluetooth-keresés helyszolgáltatást is igényel** | Csak Android 11 és régebbi verziókon: az engedély megvan, de a rendszer helyszolgáltatás kapcsoló ki van kapcsolva. |
+| Nincs kártya, és a fejléc alatt **Nem láttunk Bluetooth-eszközt** | Az alkalmazás oldalán semmi sem blokkolja a keresést. A csomópont hatótávolságon kívül van, ki van kapcsolva, vagy már másik helyen csatlakozik. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+A magyarázat a kártyán van, nem a keresés gombján: ha egyszer már elutasítottad, a **Bluetooth-eszközök keresése** gombra koppintva az Android újra közvetlenül kérdez.
 
-### Connection Status
+### Kapcsolat állapota
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+A **Csatlakozás** fül ikonja a navigációs sávban színnel mutatja a kapcsolat állapotát:
 
-| Icon | State            | Leírás                                                                                                                                |
-| ---- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Csatlakoztatva   | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Csatlakozás…     | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Szétkapcsolva    | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Az eszköz alszik | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ikon | Állapot | Leírás |
+|------|---------|--------|
+| 🟢 | Csatlakoztatva | Aktív kapcsolat a csomóponttal. A jelvény mutatja a használt átvitelt: Bluetooth, Wi-Fi vagy USB |
+| 🟠 | Csatlakozás folyamatban | Csatlakozás, a csomópont konfigurációjának és csomóponti listájának betöltése, vagy újracsatlakozás megszakadás után, visszaszámlálással a következő próbálkozásig |
+| 🔴 | Nincs csatlakoztatva | Nincs aktív kapcsolat, vagy az alkalmazás hiba után abbahagyta a próbálkozást. Koppints a **Csatlakozás** gombra az újrapróbálkozáshoz |
+| 🟡 | Eszköz alszik | Az energiatakarékos csomópont elaludt, és megszakította a Bluetooth-kapcsolatát. Az alkalmazás vár, hogy felébredjen és újracsatlakozzon, ez nem hiba |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Ez a négy állapot, amelyet az alkalmazás kezel. Az „Eszköz alszik” állapot energiatakarékos beállításoknál normális, és nem igényel beavatkozást.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Csatlakozás közben a státuszjelző mutatja az aktuális állapotot — a kísérlet félbeszakításához koppints a **Csatlakozás megszakítása** gombra:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Csatlakozási állapot](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Az állapotsor azt mondja meg, melyik lépés tart éppen: csatlakozás az eszközhöz, majd a konfigurációja és csomóponti listája betöltése. Az fél másodpercnél rövidebb lépés kimarad, és nem villan fel. Megszakadás után visszaszámlál a következő próbálkozásig. Ha egy próbálkozás nem sikerül, alatta egy sor megmondja, miért:
 
-| Üzenet                               | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Üzenet | Mit tegyél |
+|---|---|
+| Eszköz nem található | Kapcsold be a csomópontot, és menj közelebb. |
+| Nem sikerült csatlakozni | Válaszd le a csomópontot minden más alkalmazásról és eszközről. Ellenkező esetben menj közelebb, vagy felejtsd el a csomópontot a Bluetooth-beállításokban, és párosítsd újra. |
+| Az eszköz párosítást igényel | Párosíts, amikor a rendszer kéri, a csomópont képernyőjén látható PIN-kóddal, vagy rögzített PIN-kóddal, ha van beállítva. |
+| Az eszköz megtagadta a kapcsolatot | Általában hiányzó párosítás: próbáld újra, és amikor kéri, add meg a PIN-kódot. |
+| A párosítás nem sikerült | Ellenőrizd a PIN-kódot, és párosíts újra. |
+| A kapcsolat megszakadt | Menj közelebb. Az alkalmazás folyamatosan újrapróbálkozik. |
+| A Bluetooth ki van kapcsolva | Kapcsold be. Android 11 és régebbi verziókon az üzenet a helyszolgáltatásra is utal, mert a keresés ott ehhez kötött. |
 
-The platform's own error text goes to the app log, not the card.
+A platform saját hibaszövege az alkalmazás naplójába kerül, nem a kártyára.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Csatlakozás után a kapcsolatkártya mutatja a csomópont nevét és firmware-verzióját, a Bluetooth-os jelerősségét, valamint a LoRa-modempréset és a régiót, például „Long Range - Fast · United States”. Egyedi modembeállítás esetén a préset helyett az **Egyedi** látszik. A préset sorára koppintva megnyílik a LoRa képernyő.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Ha még nincs csomópont kiválasztva, a kapcsolatkártya ezt írja: **Nincs kiválasztott eszköz**. Ahol nincs mit listázni, a fejléc alatt ez áll, egy tippel:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Hálózat   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Panel | Mit mutat |
+|---|---|
+| Bluetooth | **Nem láttunk Bluetooth-eszközt**, és az „Ellenőrizd, hogy az eszköz hatótávolságon belül van.” Keresést a fejlécből indíthatsz. |
+| Hálózat | **Nem láttunk hálózati eszközt**, és az „Ellenőrizd, hogy ugyanahhoz a hálózathoz csatlakozol-e, mint az eszköz.” Csak akkor látszik, ha még semmi nem került felfedezésre, és a **Legutóbbi hálózati eszközök** üres. Alatta marad az **Eszköz hozzáadása kézzel…** gomb. |
+| USB | **Nem találtunk USB-eszközt**, és a „Csatlakoztass eszközt USB-adatkábellel a soros használathoz.” Böngészőben: **Nincs soros eszköz hozzáadva**, a **Soros eszköz hozzáadása…** gombra mutatva. |
 
-### Troubleshooting Bluetooth
+### Bluetooth hibaelhárítás
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **A csomópont nem található:** Kapcsold ki, majd vissza a Bluetootht. Android 11 és régebbi verziókon ellenőrizd azt is, hogy a rendszer helyszolgáltatása be van-e kapcsolva. Ezek a verziók ezek nélkül nem adnak keresési eredményt.
+- **A Bluetooth-keresés nem tudott elindulni:** Próbáld újra, és ha megismétlődik, kapcsold ki, majd be a Bluetootht.
+- **A kapcsolat megszakad:** Menj közelebb a csomóponthoz, és nézd meg, nincs-e interferencia.
+- **A párosítás nem sikerült, vagy nem fejeződött be:** Ellenőrizd, hogy meg van-e adva a **Közeli eszközök** engedély, majd párosíts újra.
+- **A párosítást elutasították:** Felejtsd el az eszközt az Android Bluetooth-beállításaiban, és próbáld újra.
+- **Ismételt próbálkozás után sem sikerül stabil kapcsolatot létrehozni:** Az alkalmazás három sikertelen kézfogás után abbahagyta az újrapróbálkozást. Az a csomópont, amely itt folyamatosan hibázik, általában újracsatlakozáskor összeomlik. Kapcsold ki és be a csomópontot, majd a **Csatlakozás** fülön koppints rá, hogy új próbálkozást indíts.
 
-## USB Serial
+## USB soros
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Az USB-kapcsolat vezetékes alternatíva, asztali géphez hasznos, vagy ha a Bluetooth nem elérhető.
 
-### Setup
+### Beállítás
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Csatlakoztasd a csomópontot a telefonhoz USB-adatkábellel. A csak töltő kábelekben nincsenek adatvezetékek, és az ilyen kábelen lévő csomópont soha nem jelenik meg a listában.
+2. Az alkalmazás USB-engedélyt kér. Koppints az **Engedélyezés** gombra.
+3. A kapcsolat automatikusan létrejön.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Megjegyzés:** Az USB-kapcsolathoz Android-eszközön OTG-támogatás szükséges.
 
-### Troubleshooting USB
+### USB hibaelhárítás
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Az USB-engedélyt megtagadták:** Húzd ki a csomópontot, majd dugd vissza. Újracsatlakozáskor az Android újra kérdez.
+- **Nincs csomópont a listában:** Ellenőrizd, hogy a kábel adatot visz-e, nem csak áramot, és hogy a telefon támogatja-e az OTG-t.
 
-## TCP/IP (Network)
+## TCP/IP (hálózat)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Egyes mesh-csomópontok támogatják a Wi-Fi/Ethernet kapcsolatot, így TCP-alapú kapcsolat jöhet létre a helyi hálózaton. Először a csomópontot kell a hálózatodra kötni. Csatlakozz hozzá Bluetoothon vagy USB-n, nyisd meg a **Beállítások → Eszközkonfiguráció → Hálózat** menüpontot, és a **Wi-Fi-beállítások** alatt kapcsold be a **WiFi engedélyezése** opciót, majd add meg az **SSID**-t és a **Jelszó** mezőt. A Hálózat képernyő csak olyan csomópontoknál jelenik meg, amelyek hardvere támogatja a Wi-Fi-t vagy az Ethernetet. Amint a csomópontnak van címe, térj vissza, és csatlakozz hozzá hálózaton keresztül.
 
-### Connecting over the Network
+### Csatlakozás hálózaton keresztül
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Ellenőrizd, hogy a csomópont ugyanazon a helyi hálózaton van-e, mint a telefonod vagy a számítógéped.
+2. A **Csatlakozás** fülön válaszd a **Hálózat** lehetőséget az átviteli-választóban.
+3. Válaszd ki a csomópontot kétféleképpen:
+   - **Hálózati eszközök keresése**: kapcsold be, hogy automatikusan megtalálja azokat a csomópontokat, amelyek magukat hirdetik a helyi hálózaton (mDNS / `_meshtastic._tcp`). A talált eszközök megjelennek a listában; koppints rá a csatlakozáshoz.
+   - **Eszköz hozzáadása kézzel…**: add meg a csomópont IP-címét (vagy gazdagépnevét) és portját (alapértelmezett: `4403`), vagy egy `ws://` vagy `wss://` URL-t a WebSocketen keresztüli eléréshez (lásd lent).
+4. A korábban használt hálózati címek a **Legutóbbi hálózati eszközök** alatt maradnak az újracsatlakozáshoz (tartsd lenyomva egy címet az eltávolításhoz).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Az a csomópont, amelynek firmware-je kiszolgálja a WebSocket telefonos API-t, a `/api/v1/ws` címen válaszol. A kiadott firmware ezt még nem szolgálja ki. Add meg a címét URL-ként, például `ws://192.168.1.50` vagy `wss://meshtastic.local:9443`. Az útvonal alapértelmezetten `/api/v1/ws`, a portot pedig az URL tartalmazza, ezért a portmező nem használt. A csomópontok önaláírt tanúsítványt használnak, amelyet az alkalmazás nem fogad el megbízhatónak, ezért Androidon és asztali gépen `ws://`-sel csatlakozz.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Ha a csomópontnál a `/api/v1/ws` címen nincs semmi, az alkalmazás azt írja, hogy a firmware még nem támogatja a WebSocket-kapcsolatokat, és frissíteni kell a firmware-t, vagy TCP-n kell csatlakozni. Ha más okból utasítja el a kapcsolatot, vagy a címnek más az útvonala, az alkalmazás azt írja, hogy ellenőrizd, az útvonal `/api/v1/ws`-e, és hogy a csomópont firmware-jében van-e WebSocket API. Az alkalmazás nem fogad el WebSocket-címet a `4403` porton, a csomópont TCP API-ján, és nem fogad el olyan címet sem, amelynek a séma nem illik a porthoz: `ws://` a `443` vagy `9443` porton, ahol a firmware TLS-t szolgál ki. Azok a címek, amelyek csak a séma vagy a gazdagép betűinek nagyságában térnek el, vagy alapértelmezett portban (`80` a `ws://`-hez, `443` a `wss://`-hez), ugyanarra az eszközre mutatnak.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+A hálózati felfedezés mDNS-t használ, amely csak akkor működik, ha a telefon és a csomópont ugyanazon az alhálózaton van. Ha a telefon egyáltalán nincs Wi-Fi-n, az alkalmazás figyelmeztet, hogy a hálózati keresés nem talál semmit. Android 17-től kezdve az alkalmazásnak a **Helyi hálózati engedély** kell ahhoz, hogy elérje a csomópontot a saját Wi-Fi-d hálózatán, nem csak a felfedezéshez, így a cím kézi beírása nem kerüli meg a megtagadott engedélyt. Ezt a Hálózat panel kártyájáról vagy a **Beállítások** **Engedélyek** részéből add meg. Nyilvános címen lévő vagy VPN-en át elért csomóponthoz nincs szükség engedélyre.
 
-### When to Use TCP
+### Mikor használd a TCP-t
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- A csomópont ugyanazon a helyi hálózaton van
+- Szimulált csomóponttal való teszteléshez
+- Olyan környezetben, ahol a Bluetooth interferencia-problémákkal küzd
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Wi-Fi-beállítás mPWRD-OS-hez
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+A **Beállítások → Wi-Fi-beállítás mPWRD-OS-hez** egy külön, szűkebb eszköz. Wi-Fi-hitelesítő adatokat küld Bluetoothon, kizárólag **mPWRD-OS** eszközöknek, a saját protokolljukon keresztül. Hétköznapi mesh-csomópont Wi-Fi-jét nem állítja be. Androidon, asztali gépen és weben érhető el.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Nyisd meg a képernyőt, és várj, amíg az alkalmazás Bluetoothon keres, majd koppints az eszközödre a listában. Minden sor mutatja az eszköz nevét és jelerősségét, valamint a Bluetooth-címét, ha a platform megadja (Android, és Linux-on az asztali gép). macOS-en, iOS-en és böngészőben a platform elrejti a címet, ezért névvel válassz. Koppints az **Újrakeresés** gombra, ha az eszköz nem szerepel a listában. Böngészőben az **Eszköz kiválasztása** megnyitja a böngésző saját listáját.
+2. Ha a link címmel nevez meg egy eszközt, a címet és először a **Csatlakozás** és **Mégse** gombokat mutatja. Hasonlítsd össze a címet az eszközön lévővel, majd koppints a **Csatlakozás** gombra. Ha a platform nem ad meg címeket, a link nem használható: a képernyő ezt megmondja, és neked kell kiválasztanod az eszközt.
+3. Koppints a **Hálózatok keresése** gombra, majd válassz egy hálózatot az **Elérhető hálózatok** közül, vagy kapcsold be a **Rejtett hálózat** opciót, és írd be a nevet a **Hálózat neve (SSID)** mezőbe.
+4. Add meg a **Jelszó** mezőt, és koppints az **Alkalmazás** gombra.
+Amikor az eszköz csatlakozik a hálózathoz, a képernyő megjeleníti az **Eszköz csatlakoztatva** üzenetet az **IP-címével** (**IP nem elérhető**, ha nem jelentett címet), valamint egy **Eszköz beállításának befejezése** kártyát az alapértelmezett bejelentkezési adatokkal és egy **SSH-kliens megnyitása** gombbal. SSH-n jelentkezz be, ha meg szeretnéd változtatni az alapértelmezett felhasználónevet és jelszót.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Ha a keresés a **Nem találtunk hálózatot** üzenettel áll le, vagy teljesen meghiúsul, menj közelebb az eszközhöz, és keress újra. Ha a **Wi-Fi-konfiguráció alkalmazása sikertelen** üzenet jön, ellenőrizd a jelszót, és próbáld újra.
 
-## After Your First Connection
+## Az első csatlakozás után
 
-Being connected is not the same as being able to transmit.
+A csatlakoztatottság nem egyenlő azzal, hogy tudsz adást küldeni.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+A csomópont gyárilag nincs LoRa-régióhoz rendelve, és addig nem ad, amíg nem állítasz be egyet. Amikor először csatlakozol egy ilyen csomóponthoz, az alkalmazás vezetett beállítást nyit, a **Csatlakozás** fülön pedig az **Állítsd be a régiót** kártya látszik, amely ismét megnyitja. A beállítás egy bevezetővel indul (**Tovább**, vagy **Most nem** a kilépéshez), és négy választáson visz végig, mielőtt összefoglalót kapsz:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Régió.** Keress a listában arra a régióra, ahol vagy. Az alkalmazás azt javasolja, amely a nyelvi és régió-beállításaidnak megfelel; erősítsd meg, vagy válassz másikat. A **Tovább** addig nem érhető el, amíg nincs régió kiválasztva.
+2. **Préset.** A modemprofil határozza meg a mesh hatótávolságát és sebességét, és mindenki ugyanazt használja a meshen. A **Mentés** egyszerre írja ki a régiót és a presetet. 2.8-nál régebbi firmware-nél a csomópont mentés után újraindul, és a beállítás attól folytatódik, hogy újra csatlakozik.
+3. **Név.** Add meg azokat a neveket, amelyeket mások látnak a csomóponti listáikban és a térképeiken. Ha a firmware támogatja, az oldalon megjelenik egy **Állapotüzenet** is. A **Mentés** a neveket írja ki, a **Kihagyás** mentés nélkül tovább visz. Engedéllyel rendelkező operátorok kihagyják ezt az oldalt.
+4. **Közeli meshek.** A [Mesh-jeladó](discovery#mesh-beacon) modullal rendelkező csomóponton kapcsold be a **Jeladók figyelése** opciót, hogy meghívókat kapj a közeli meshektől, majd koppints a **Csatlakozás** vagy a **Csatorna hozzáadása** gombra arra, amelyről hallottál.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+A beállítás csak a csatlakoztatott csomópontra ír, és csak amíg a kapcsolat fennáll. Ha bezárod a beállítást, az alkalmazás nem nyitja meg újra magától ugyanannak a csomópontnak. Miután a régió be van állítva, a kártya már nem látszik. A **Beállítások** képernyőn a saját csomópontodhoz tartozó sor a régió beállításáig **Eszköz beállítása**, utána **Eszköz-beállítások szerkesztése** feliratot mutat.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Ha a régió be van állítva, a fül akkor is figyelmeztet, ha a csomópont csak fogadásra képes: egy **Adás letiltva** kártya jelenik meg, ezen ez áll: „Ez az eszköz tud fogadni, de LoRa-n nem küld semmit.” Koppints rá, hogy megnyisd a LoRa képernyőt, és újra kapcsold be az **Adás engedélyezése** opciót. A be nem állított régió már önmagában leállítja az adást, ezért az alkalmazás ezt említi először, és a régió beállításáig visszatartja az adás-kártyát.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Ezek a kártyák csak azon csomópontnál jelennek meg, amelyhez éppen csatlakozol, ha az nincs felügyelt módban, és a beállításai írhatók.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+További információ: [Beállítások — Eszköz és felhasználó](settings-radio-user#lora-config).
 
-### Transparent mode
+### Átlátszó mód
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Az átlátszó módban lévő csomópont egy másik program, például a meshtasticd eszközja. Nyers LoRa-kereteket ad át annak a programnak, és mást nem csinál, ezért az üzenetküldés, a pozíciók, a csomópont-frissítések és a távoli adminisztráció nem működnek az alkalmazásból.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Ha olyan csomóponthoz csatlakozol, amelyen az átlátszó mód be van kapcsolva, az alkalmazás egy értesítést mutat két lehetőséggel:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Kikapcsolás** törli az átlátszó módot, és minden más LoRa-beállítást úgy hagy, ahogy volt. Ezzel leáll minden gazdagép, amely a csomópontot eszközként használja. Az alkalmazás sikert jelent, amint a csomópont visszaigazolja, hogy a beállítás ki van kapcsolva. Ha a csomópont még mindig bekapcsoltként jelzi, vagy nem válaszol, az értesítés ezt megmondja, és felajánlja az **Újrapróbálkozás** gombot.
+- **Bekapcsolva hagyás** bezárja az értesítést. Az **Az átlátszó mód be van kapcsolva** kártya a **Kapcsolatok** fülön marad a kapcsolat teljes ideje alatt; koppints rá, hogy újra megnyisd az értesítést. Az értesítés legközelebb is megjelenik, amikor csatlakozol a csomóponthoz.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Amíg az átlátszó mód be van kapcsolva, az üzenetszerkesztő helyén egy sor áll, amely szerint a küldés ki van kapcsolva, és az újraküldés vagy reakció ugyanezzel az indokkal el van utasítva. Az értesítésben beírt válasz is el van utasítva, és az értesítés megmondja az okát.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+A beállítást a **Beállítások → LoRa** képernyőn is megváltoztathatod, a **Haladó** kártyán, a csatlakoztatott csomópontnál. Ott is ugyanúgy megerősítődik a kikapcsolás: az értesítés visszaolvassa a beállítást, és jelzi az eredményt. A bekapcsolás is megerősítődik: a mentés akkor fejeződik be, amikor a csomópont jelzi, hogy az átlátszó mód be van kapcsolva. Az átlátszó módot nem támogató firmware figyelmen kívül hagyja a beállítást, és a mentés ezt megmondja.
 
-## Live Update
+## Adaptív értesítések
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Android 16-tól kezdve a **Beállítások**-ban közvetlenül az információs szakasz felett van egy **Adaptív értesítések** sor (az alkalmazás értesítéskezelése mellett). Ez egyetlen általad választott dolgot tesz az állapotsávba és a szolgáltatási értesítésbe:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Mesh-állapot:** mindent a csomópontodról — a kapcsolatot, hány csomópont van online, az olvasatlan üzeneteket, az akkumulátort, az üzemidőt, a csatorna terhelését és az adásidőt, a forgalmat (küldött, fogadott, hibás, duplikált, továbbított), a zajszintet, valamint a hardver terhelését: processzor (CPU), RAM, flash, PSRAM és a Wi-Fi jelerősségét (amit a csomópont jelent). Az állapotsáv az online csomópontokat mutatja, például `5/12`.
+- **Csomópont követése:** a kiválasztott csomópont akkumulátorát, jelét, szerepét, csatornaterhelését és adásidejét, forgalmát, valamint processzor- és memóriaterhelését (amit az a csomópont legutoljára küldött), azt, mikor hallottad utoljára, az ugrásainak számát és a csomóponttól mért távolságát. Az állapotsáv a csomópont akkumulátorát mutatja, vagy azt, hogy mennyi ideje hallottad, ha nem jelent akkumulátort. A csomópontot listából választhatod ki, előbb a kedvencek, utána a legutóbb hallottak szerint, vagy név szerint kereshetsz.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Koppints a sorra, hogy elindítsd az egyik módot, átválts a másikra, vagy leállítsd. Egyszerre csak egy fut, és alapból ki van kapcsolva, amíg el nem indítod. A csomópont részleteiben a **Követés az adaptív értesítésekben** azonnal elkezdi a csomópont követését.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Amíg fut, a sor leírja, mit mutat, és van egy **Leállítás** gombja. A szolgáltatási értesítésen is van egy **Adaptív értesítések leállítása** művelet. Bármelyik leállítja, és a eszköz csatlakoztatva marad; az értesítés visszatér a szokásos kapcsolati állapotra és mesh-statisztikára.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Megszakadt kapcsolat esetén a követés tovább fut, és a csomópont visszatérésig a kapcsolat állapotát mutatja. A kapcsolat bontása, a csomópont váltása, valamint a követett csomópont törlése vagy figyelmen kívül hagyása leállítja. Ha a sor azt mondja, hogy az adaptív értesítések ki vannak kapcsolva az alkalmazásnál, az Android hagyományos értesítésként mutatja, amíg a rendszerbeállításokban engedélyezed.
 
-## Reconnection Behavior
+## Újracsatlakozás
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Az alkalmazás indításkor az utoljára kiválasztott csomóponthoz csatlakozik újra. Átviteli módot bármikor válthatsz a **Csatlakozás** fülön.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Egy csomópont egyszerre csak egy WebSocket-kapcsolatot szolgál ki. Ha egy másik alkalmazás átveszi („Egy másik alkalmazás átvette ennek a eszköznek a WebSocket-kapcsolatát”), vagy a csomópont túl nagy üzenet miatt zárja le, az alkalmazás nem csatlakozik újra magától, még akkor sem, ha a hálózat visszatér. Ha vissza szeretnéd venni, csatlakozz újra a **Csatlakozás** fülről.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+A kapcsolat bontásához koppints a **Csatlakozás** fülön lévő bontás gombra:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Kapcsolat bontása a csomópontról](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Gyorsbeállítások csempe
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Androidon hozzáadhatsz egy **MT_SW_APP** csempét a Gyorsbeállításokhoz: húzd le az értesítési sávot, koppints a szerkesztés (ceruza) gombra, és húzd a csempét a helyére.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Csatlakoztatva** — a csempe be van kapcsolva, és a csomópont rövid nevét mutatja. Koppints rá a bontáshoz, ugyanúgy, mint a **Csatlakozás** fül bontás gombja.
+- **Csatlakozás folyamatban** — a csempe be van kapcsolva, és ezt írja: „Csatlakozás”. Koppints rá a megszakításhoz.
+- **Nincs csatlakoztatva** vagy **Eszköz alszik** — a csempe ki van kapcsolva. Koppints rá, hogy újracsatlakozz az utoljára kiválasztott csomóponthoz.
+- **Nincs kiválasztott eszköz** — koppints a csempére, hogy megnyisd a **Csatlakozás** fület, és válassz egy csomópontot.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+A bontás elfelejti a kiválasztott csomópontot, ezért bontás után a csempe a **Csatlakozás** fület nyitja meg. Ha az Android nem engedi, hogy az alkalmazás a háttérben csatlakozzon újra, a csempe helyette megnyitja az alkalmazást, és onnan indul a kapcsolat. Zárolt telefonon a csempe előbb kéri a feloldást.
 
-## Desktop Connections
+## Asztali csatlakozások
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Asztali gépen (Linux/macOS/Windows) az alkalmazás támogatja:
+- **Bluetooth (BLE)** — a Kable könyvtáron keresztül; működik macOS-en, Linuxon és Windowson
+- **USB soros** — az elsődleges vezetékes kapcsolat
+- **TCP/IP** — hálózatra csatlakoztatott csomópontokhoz, vagy [WebSocket](#websocket) `ws://` URL-lel
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Platformspecifikus részletekért és billentyűparancsokért lásd: [Asztali alkalmazás](desktop).
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Webes csatlakozások
 
-## Web Connections
+A webalkalmazás a böngésző saját Bluetooth- és soros API-ján, valamint hálózaton a [WebSocket](#websocket) felett éri el az eszközt, ezért a kínálat a böngészőtől függ:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Átvitel | Működik ezekben |
+|---|---|
+| Bluetooth | Chrome, Edge és Opera Windowson, macOS-en, ChromeOS-en és Androidon. Linuxon a Chrome-hoz a `chrome://flags/#enable-experimental-web-platform-features` kell. |
+| USB soros | Chrome, Edge és Opera számítógépen. |
+| Hálózat | Minden böngészőben, olyan csomóponthoz, amely kiszolgálja a WebSocket telefonos API-t. A böngésző nem tud TCP-kapcsolatot nyitni a `4403` porton. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Hálózat    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+A választó csak azokat az átviteli módokat mutatja, amelyek ebben a böngészőben elérhetők, és egy kártya megnevezi, mi hiányzik, és melyik böngésző támogatja. A Firefoxnak és a Safarinak nincs Bluetoothja és soros portja, ezért csak a **Hálózat** lehetőséget kínálják.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** a **Bluetooth-eszközök keresése** megnyitja a böngésző eszközválasztóját. Ha ott egy csomópontot választasz, az a kiválasztás, és az alkalmazás azonnal csatlakozik. Ha a csomópont párosítást igényel, a rendszer kéri a PIN-kódját: a csomópont képernyőjén lévőt vagy a rögzített PIN-kódot.
+- **USB soros:** a böngésző csak azokat a portokat listázza, amelyeket ennek a webhelynek engedélyeztél, ezért a csatlakoztatott csomópont magától nem jelenik meg. A **Soros eszköz hozzáadása…** megnyitja a böngésző portválasztóját, szűrve azokra az USB-soros chipekre és kártyákra, amelyeket a mesh-csomópontok használnak, és a kiválasztott portra csatlakozik. A **Összes soros port megjelenítése…** szűrés nélkül nyitja meg. Az ismert kártya névvel jelenik meg, például RAK4631, a többi portot chipje vagy USB-azonosítója alapján mutatja.
+- **Hálózat:** az **Eszköz hozzáadása kézzel…** `ws://` vagy `wss://` URL-t vagy csupasz gazdagépet fogad el. A csupasz gazdagép a `443` vagy `9443` porton (amelyeken a firmware TLS-t szolgál ki) `wss://`-sel, a `80` porton `ws://`-sel csatlakozik; minden más porton `wss://`-et használ, ha maga az oldal `https://`-en lett megnyitva, és egyébként `ws://`-et. A meshtasticd-n a `9443` portot használd: a sima `HTTPPort` csak magán a csomóponton hallgat, hacsak nincs beállítva a `HTTPBindAll`. Az IPv6-cím szögletes zárójelbe kerül, például `[fd00::1]`. Böngészőben nincs hálózati keresés. Egy `wss://` címhez előbb el kell fogadni a csomópont tanúsítványát: nyisd meg egy fülön a `https://`-t és a csomópont címét és portját, például `https://192.168.1.50:9443`, és fogadd el a figyelmeztetést. A Chrome először kérdezi, hogy engedélyezed-e a helyi hálózati hozzáférést, amikor `https://`-en megnyitott oldal először ér el egy csomópontot; egyes böngészők ilyen oldalról blokkolják a `ws://` címet, ezért ott használj `wss://`-et. A böngésző nem mondja meg az oldalnak, miért nem sikerült a WebSocket, ezért az alkalmazás üzenete felsorolja, mit ellenőrizz a megpróbált címhez.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Kapcsolódó témák
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Első lépések](onboarding) — az első indítás beállítása és engedélyei
+- [Beállítások — Eszköz és felhasználó](settings-radio-user) — Bluetooth-, régió- és hálózati konfiguráció
+- [Üzenetek és csatornák](messages-and-channels) — első üzenet küldése, amint a csomópont csatlakozott
+- [Csomópontok](nodes) — lásd, ki más van a meshedben
+- [Asztali alkalmazás](desktop) — asztali csatlakozási részletek
+- [Támogatott eszközök](https://meshtastic.org/docs/hardware/devices) — a kompatibilis csomópontok teljes listája a meshtastic.org oldalon
