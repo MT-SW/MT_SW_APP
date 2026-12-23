@@ -25,17 +25,67 @@ import org.meshtastic.core.repository.AssistantMemory
 import org.meshtastic.core.repository.MemoryNote
 import org.meshtastic.feature.messaging.translation.AssistantHistoryStore
 import org.meshtastic.feature.messaging.translation.StoredChat
+import org.meshtastic.feature.messaging.translation.safeAssistantMemoryName
 
-class NoAssistantMemory : AssistantMemory {
-    override val notes: StateFlow<List<MemoryNote>> = MutableStateFlow(emptyList())
+/** The notes of the assistant, kept in this browser's storage; the same limits as the files elsewhere. */
+class BrowserAssistantMemory : AssistantMemory {
+    private val json = Json { ignoreUnknownKeys = true }
+    private val state = MutableStateFlow(load())
+    override val notes: StateFlow<List<MemoryNote>> = state
 
-    override fun save(name: String, text: String) = Unit
+    override fun save(name: String, text: String) {
+        val clean = safeAssistantMemoryName(name)
+        if (clean.isEmpty()) return
+        val byUser = clean == AssistantMemory.USER_NOTE
+        val body = text.trim().take(if (byUser) USER_MAX else LEARNED_MAX)
+        val others = state.value.filterNot { it.name == clean }
+        val isNew = others.size == state.value.size
+        if (body.isNotEmpty() && isNew && !byUser && state.value.count { !it.byUser } >= MAX_LEARNED) return
+        keep(if (body.isEmpty()) others else (others + MemoryNote(clean, body, byUser)).sortedBy { it.name })
+    }
 
-    override fun delete(name: String) = Unit
+    override fun delete(name: String) {
+        val clean = safeAssistantMemoryName(name)
+        keep(state.value.filterNot { it.name == clean })
+    }
 
-    override fun clearLearned() = Unit
+    override fun clearLearned() = keep(state.value.filter { it.byUser })
 
-    override fun promptText(maxChars: Int): String = ""
+    override fun promptText(maxChars: Int): String {
+        val out = StringBuilder()
+        for (note in state.value.sortedByDescending { it.byUser }) {
+            val line =
+                if (note.byUser) {
+                    "User's own instructions (always follow them): ${note.text}"
+                } else {
+                    "${note.name}: ${note.text}"
+                }
+            if (out.length + line.length + 1 > maxChars) break
+            out.append(line).append('\n')
+        }
+        return out.toString().trim()
+    }
+
+    private fun load(): List<MemoryNote> = localStorage
+        .getItem(NOTES_KEY)
+        ?.let { saved -> runCatching { json.decodeFromString<Map<String, String>>(saved) }.getOrNull() }
+        .orEmpty()
+        .map { (name, text) -> MemoryNote(name, text, name == AssistantMemory.USER_NOTE) }
+        .sortedBy { it.name }
+
+    private fun keep(all: List<MemoryNote>) {
+        val saved =
+            runCatching { localStorage.setItem(NOTES_KEY, json.encodeToString(all.associate { it.name to it.text })) }
+        if (saved.isFailure) Logger.w { "Assistant memory: the browser storage is full" }
+        state.value = all
+    }
+
+    private companion object {
+        const val NOTES_KEY = "mtsw_assistant_memory"
+        const val USER_MAX = 1500
+        const val LEARNED_MAX = 700
+        const val MAX_LEARNED = 8
+    }
 }
 
 /** Conversations with the assistant, kept in this browser's storage; never sent anywhere. */
