@@ -275,6 +275,8 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 
 - Te same funkcje w przeglądarce; USB i Bluetooth działają w Chrome, Edge i Operze, tylko przez https albo na localhost.
 - Dziennik: panel debugowania w aplikacji albo adres strony z dopiskiem `?log` (pobiera plik także wtedy, gdy aplikacja się nie uruchamia). Zostaje tylko w przeglądarce.
+- „Zgłoś błąd lub pomysł” (Funkcje MT_SW) pobiera plik z opisem i dziennikiem do dołączenia w grupie.
+- Symulacja łącza i panorama pobierają teren przez serwer strony, więc potrzebny jest `server.py` z tej samej wersji.
 - Uruchomienie serwera: [server/web/README.md](server/web/README.md).
 
 ## Licencje i podziękowania
@@ -596,6 +598,8 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 
 - The same features in a browser; USB and Bluetooth work in Chrome, Edge and Opera, only over https or on localhost.
 - Log: the debug panel in the app, or the page address with `?log` (saves a file even when the app does not start). It stays in the browser.
+- "Report a bug or idea" (MT_SW features) downloads one file with the note and the log, to attach in the group.
+- The link planner and the panorama fetch terrain through the page's server, so use the `server.py` of the same version.
 - Running the server: [server/web/README.md](server/web/README.md).
 
 ## Licences and credits

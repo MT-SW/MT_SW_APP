@@ -133,6 +133,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Wersja w przeglądarce.** Symulacja łącza i panorama znów pobierają teren (zamiast „brak internetu”; potrzebny nowy `server.py`); zapisane radio USB odnajduje się po zmianie numeru portu; dłuższy czas na odpowiedź radia po HTTP; działa „Zgłoś błąd lub pomysł” (pobiera plik z dziennikiem).
 * **Płynniejsze przejście na mapę, wiadomości i pole pisania (wszystkie wersje).** Mapa zaczyna się rozjaśniać od razu po dotknięciu i robi to stopniowo, w kolorze wybranej mapy. Pole pisania i dymki poruszają się razem, jednym ruchem: przy wejściu w rozmowę i przy otwieraniu oraz chowaniu rzędu z tłumaczeniem i formatowaniem. Nowa wiadomość i ta nad nią przesuwają się równo, bez szarpnięcia.
 * **Ciemna mapa przy ciemnym motywie (wszystkie wersje).** Dopóki nie wybierzesz mapy z listy, przy ciemnym motywie domyślna mapa jest ciemna („OpenStreetMap – ciemna”), a przy jasnym jasna. Własny wybór zostaje.
 * **Koniec ciemnego paska na dole i płynniejsze zakładki (wszystkie wersje).** Miejsce na dolny pasek należy teraz do każdego ekranu i porusza się razem z nim. Przełączanie tłumacz ↔ asystent i zakładek w Zdrowiu sieci jest animowane. Po wysłaniu wiadomości dymki nie opadają już przed wjazdem nowej.
@@ -1376,6 +1377,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Browser version.** The link planner and the panorama fetch terrain again (instead of "no internet"; needs the new `server.py`); a saved USB radio is found after its port number changed; a radio gets longer to answer over HTTP; "Report a bug or idea" works (downloads a file with the log).
 * **Smoother move to the map, messages and the message field (all versions).** The map starts to brighten as soon as you tap and does so gradually, in the colour of the chosen map. The message field and the bubbles move together, as one: when a conversation opens and when the row with translation and formatting opens or closes. A new message and the one above it move in step, without a jerk.
 * **A dark map in a dark theme (all versions).** Until you pick a map from the list, the default map is dark (“OpenStreetMap – dark”) in a dark theme and light in a light one. Your own choice stays.
 * **No more dark strip at the bottom, smoother tabs (all versions).** The room for the bottom bar now belongs to each screen and moves with it. Switching translator ↔ assistant and the Network health tabs is animated. After sending, the bubbles no longer drop before the new one comes in.
