@@ -46,6 +46,7 @@ import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -119,6 +120,7 @@ import org.meshtastic.core.ui.component.NodeExtraConfig
 import org.meshtastic.core.ui.component.NodeItem
 import org.meshtastic.core.ui.component.NodeItemCompact
 import org.meshtastic.core.ui.component.Quality
+import org.meshtastic.core.ui.component.ScreenFacts
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.ShareContactDialog
@@ -447,6 +449,7 @@ fun NodeListScreen(
                 FloatingBarUnderlap()
                 // On a TV, the screen opens on its first node rather than the filter field.
                 val firstRowFocus = rememberTvListEntryFocus()
+                SideEffect { ScreenFacts.items = nodes.size }
                 ScrollbarLazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),

@@ -233,8 +233,6 @@ private fun MeshtasticNavDisplayHost(
         backStack.add(fallbackRoot)
     }
 
-    ScreenStallLog(backStack.lastOrNull()?.rumViewName().orEmpty())
-
     // Track the top-of-backstack destination as a RUM view. Datadog's dd-sdk-android-compose
     // NavigationViewTrackingEffect only supports Jetpack Navigation, so Nav3 is wired manually here.
     // No-op when [analytics] is null (foss/desktop hosts and the intro flow pass nothing).
@@ -328,6 +326,8 @@ private fun rememberPageTransitions(
     val pageStyle = options[UiOptions.PAGE_MOTION_STYLE]
     val pageScale = options[UiOptions.PAGE_MOTION_SCALE]
     val motionTracker = remember { NavMotionTracker() }
+    val top = backStack.lastOrNull()
+    ScreenTransitionLog(top to backStack.size) { motionTracker.describe(pageStyle, pageScale) }
     motionTracker.update(backStack)
     LaunchedEffect(pageStyle, pageScale) {
         Logger.i {

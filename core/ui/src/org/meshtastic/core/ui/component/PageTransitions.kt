@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
-import co.touchlab.kermit.Logger
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.navigation.rumViewName
 import kotlin.math.roundToInt
@@ -72,6 +71,25 @@ internal class NavMotionTracker {
     private var root: NavKey? = null
     private var top: NavKey? = null
     private var size = 0
+    private var from: NavKey? = null
+
+    /** True after the back gesture drove the transition that is under way. */
+    var gesture = false
+
+    /** The last change for the log: route names only. */
+    fun describe(style: Int, scaleIndex: Int): String {
+        val how =
+            when {
+                from == null -> "start"
+                gesture && kind == NavMotionKind.POP -> "back gesture"
+                kind == NavMotionKind.POP -> "back"
+                kind == NavMotionKind.TAB -> "tab"
+                else -> "open"
+            }
+        gesture = false
+        return "${from?.rumViewName() ?: "-"} -> ${top?.rumViewName() ?: "-"} ($how, tab ${root?.rumViewName()}, " +
+            "depth $size, style $style, scale ${UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, scaleIndex)})"
+    }
 
     fun update(stack: List<NavKey>) {
         val newRoot = stack.firstOrNull()
@@ -87,6 +105,10 @@ internal class NavMotionTracker {
         touchesMap = isMap(newTop) || isMap(oldTop)
         entersMap = isMap(newTop) && !isMap(oldTop)
         leavesMap = isMap(oldTop) && !isMap(newTop)
+        from = oldTop
+        // Before the new screen is built, so that what it tells the log about itself is not wiped afterwards.
+        ScreenFacts.items = null
+        ScreenFacts.settledAt = null
         root = newRoot
         top = newTop
         size = stack.size
@@ -299,12 +321,6 @@ internal fun pageTransitionSpec(
     scaleIndex: Int,
     originalFade: FiniteAnimationSpec<Float>,
 ): AnimatedContentTransitionScope<Scene<NavKey>>.() -> ContentTransform = {
-    Logger.d {
-        "Screen transition: ${tracker.kind}, map=${tracker.touchesMap}, style=$style, scale=${UiOptions.motionScale(
-            UiOptions.PAGE_MOTION_SCALE,
-            scaleIndex,
-        )}"
-    }
     pageTransition(
         tracker.kind,
         tracker.touchesMap,
@@ -323,6 +339,7 @@ internal fun pagePredictiveTransitionSpec(
     scaleIndex: Int,
     originalFade: FiniteAnimationSpec<Float>,
 ): AnimatedContentTransitionScope<Scene<NavKey>>.(Int) -> ContentTransform = {
+    tracker.gesture = true
     pageTransition(
         NavMotionKind.POP,
         tracker.touchesMap,

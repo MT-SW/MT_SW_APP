@@ -26,6 +26,7 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
 import org.meshtastic.core.model.UiOptions
 import kotlin.math.roundToInt
+import kotlin.time.TimeSource
 
 /**
  * False while the screen is still sliding in, true once the transition has run its course (at once when the screen
@@ -41,6 +42,7 @@ fun rememberScreenSettled(fraction: Float = 1f): Boolean {
             val waitMs = (ENTER_MS * scale * fraction).roundToInt().toLong()
             delay(waitMs)
             settled = true
+            ScreenFacts.settledAt = TimeSource.Monotonic.markNow()
             Logger.d { "Screen settled after $waitMs ms, the heavy parts are drawn now" }
         }
     }

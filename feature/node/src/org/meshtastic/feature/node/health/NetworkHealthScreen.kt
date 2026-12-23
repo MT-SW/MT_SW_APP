@@ -37,6 +37,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -66,6 +67,7 @@ import org.meshtastic.core.ui.component.FullScreenLoading
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticSearchBar
+import org.meshtastic.core.ui.component.ScreenFacts
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.rememberScreenSettled
@@ -99,6 +101,7 @@ fun NetworkHealthScreen(
     val settled = rememberScreenSettled(ROWS_SHOWN_AT)
     var rowsShown by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(settled) { if (settled) rowsShown = true }
+    SideEffect { ScreenFacts.items = uiState.nodes.size }
     val rowsAlpha by animateFloatAsState(if (rowsShown) 1f else 0f, tween(FOLD_MILLIS), label = "rows")
     val listState = rememberLazyListState()
     var showInfo by remember { mutableStateOf(false) }
