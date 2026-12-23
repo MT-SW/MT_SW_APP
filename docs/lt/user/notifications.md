@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: Pranešimai
+parent: Naudotojo vadovas
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Pranešimai
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW rodo pranešimą, kai mesh tinkle kažkas reikalauja jūsų dėmesio, o programa nematoma: žinutė, naujas mazgas, mažas akumuliatoriaus lygis arba pranešimas iš jūsų mazgo. Kiekviena rūšis turi savo Android pranešimų kategoriją, todėl galite nutildyti vieną ir palikti kitas.
 
-## Notification categories
+## Pranešimų kategorijos
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Norėdami pamatyti kategorijas, **Nustatymuose** skyriuje **Informacija** palieskite **Programos pranešimai**. Atsidarys Android MT_SW pranešimų nustatymai, kur kategorijos išdėstytos trijose grupėse.
 
-| Group    | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Messages | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| Messages | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| Messages | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Messages | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Messages | Alert notifications                                           | A critical alert from a node                                                    | The conversation                                          |
-| Mesh     | Naujo įtaiso pranešimas                                       | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh     | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh     | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| Device   | Paslaugos pranešimai                                          | The connection to your node while the app runs in the background                | The app                                                   |
-| Device   | Low battery notifications                                     | Your node's battery running low                                                 | The node's details                                        |
-| Device   | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Device   | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+iPhone/iPad įrenginiuose ši eilutė vadinasi **Pranešimai (iPhone nustatymuose)** ir atveria programos puslapį iPhone nustatymuose. Ten yra sistemos pranešimų nustatymai (garsas, baneriai, ženklelis, užrakinimo ekranas) ir jungikliai, kurie įvykiai rodo pranešimą: tiesioginė žinutė, nauji mazgai, mažas akumuliatoriaus lygis, reakcijos, žymės ir garsas, kai programa atidaryta. Pakeitimas iPhone nustatymuose veikia iš karto, o pačios programos atlikti pakeitimai (pavyzdžiui, automatinis naujų mazgų pranešimų išjungimas renginio metu) ten rodomi.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Grupė | Kategorija | Rodoma, kai | Palietus atveriama |
+|---|---|---|---|
+| Žinutės | Tiesioginių žinučių pranešimai | Žinutė, išsiųsta tiesiogiai jums | Pokalbis |
+| Žinutės | Transliacijos žinučių pranešimai | Žinutė jūsų kanale | Kanalas |
+| Žinutės | Reakcijų pranešimai | Emodzi reakcija į žinutę jūsų pokalbiuose | Pokalbis |
+| Žinutės | Žymių pranešimai | Mesh tinkle bendrinama žymė arba geofence kirtimas | Žymė žemėlapyje |
+| Žinutės | Signalo pranešimai | Kritinis signalas iš mazgo | Pokalbis |
+| Mesh | Naujų mazgų pranešimai | Pirmą kartą girdimas mazgas | Mazgo duomenys arba mazgų sąrašas, kai naujų keli |
+| Mesh | Mazgo stebėjimas | Mazgas tyli ilgiau, nei nustatyta stebėjimui | Mazgo duomenys |
+| Mesh | Mesh kvietimo pranešimai | Kvietimas prisijungti prie netoliese esančio mesh | Vietinis Mesh aptikimas |
+| Mesh | Mažo akumuliatoriaus pranešimai (mėgstami mazgai) | Mėgstamo mazgo akumuliatorius senka | Mazgo duomenys |
+| Įrenginys | Tarnybos pranešimai | Ryšys su jūsų mazgu, kol programa veikia fone | Programa |
+| Įrenginys | Mažo akumuliatoriaus pranešimai | Jūsų mazgo akumuliatorius senka | Mazgo duomenys |
+| Įrenginys | Įrenginio pranešimai | Pranešimai iš jūsų mazgo, pavyzdžiui, raktų patvirtinimo užklausos ir saugumo įspėjimai | Programa |
+| Įrenginys | Atnaujinimo ir ryšio pranešimai | Programinės įrangos atnaujinimas jūsų mazgui arba problema prisijungiant iš naujo | Programinės įrangos atnaujinimas arba Ryšiai |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Pagal numatytuosius nustatymus tiesioginės žinutės, signalai ir pranešimai iš jūsų mazgo iššoka ekrane, mesh kvietimai ir tarnybos pranešimas ateina be garso, o likę skleidžia garsą. Android išsaugo tai, ką pakeičiate kategorijoje, o programa to atstatyti negali.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Signalų pranešimai groja signalinį garsą. Kad jie praeitų ir per Netrikdyti, atverkite kategoriją ir leiskite jai perrašyti Netrikdyti – tai žingsnis, kurį [Pradžia](onboarding#critical-alerts-permission) siūlo sąrankos metu.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nauji mazgai turi vieną pranešimą, kuris juos suskaičiuoja ir išvardija penkis naujausius. Jis įspėja ne dažniau kaip kartą per 15 minučių, o tarp tų kartų atsinaujina be garso.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Tarnybos pranešimas lieka pranešimų skydelyje, kol MT_SW prijungta fone. Jame rodoma ryšio būsena, o vykstant programinės įrangos atnaujinimui arba išankstinių nustatymų nuskaitymui – ir eiga. Android 16 ir naujesnėse versijose galite jį paversti [adaptyviu pranešimu](connections#adaptive-notifications), kuris būsenos juostoje rodo jūsų mesh arba vieną mazgą.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Televizoriuje programa atsijungia nuo jūsų mazgo, kai ją palikote, kai baigiasi bet koks programinės įrangos atnaujinimas ar išankstinių nustatymų nuskaitymas, ir vėl prisijungia, kai ją atidarote.
 
-## When a message notifies you
+> ℹ️ **Pastaba:** Darbalaukio programoje nėra pranešimų kategorijų. Ji pranešimus jungia savo nustatymuose, aprašytuose [Pranešimų nuostatos](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Kada žinutė jums praneša
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Vienas pranešimas surenka kiekvieno pokalbio naujausias žinutes. Ar nauja žinutė jį papildo, priklauso nuo to, kur esate:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Skaitote tą pokalbį:** nieko nerodoma, nes žinutė jau ekrane.
+- **Programoje, kitame ekrane:** pranešimas atsinaujina be garso.
+- **Bet kur kitur:** pranešimas atsinaujina ir įspėja pagal tos kategorijos nustatymą.
 
-## Acting from a notification
+Pokalbio ar kanalo nutildymas sustabdo jo pranešimus, išskyrus žinutę, kurioje jus paminėjo. Mazgo nutildymas sustabdo jo pranešimus net tada, kai jis jus mini. Kaip nutildyti, rasite [Žinutės ir kanalai](messages-and-channels) puslapyje. Kritinis signalas jus įspėja net tada, kai skaitote jo pokalbį, ir jį nutildo tik nutildymas. Įrenginyje nutildytas kanalas telefone taip pat tylimas, išskyrus kritinį signalą ar žinutę, kurioje jus paminėjo.
 
-A message notification has three actions:
+## Veiksmai iš pranešimo
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Žinutės pranešimas turi tris veiksmus:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Atsakyti** išsiunčia žinutę tam pokalbiui neatidarius programos. Tada pranešimas atsinaujina ir rodo jūsų atsakymą.
+- **Pažymėti kaip perskaitytą** panaikina pokalbio neskaitytų žinučių skaičių ir paslepia pranešimą.
+- **👍** reaguoja į naujausią žinutę pakeltu nykščiu.
 
-## On a watch
+Android 11 ir naujesnėse versijose žinutės pranešimas taip pat gali atsidaryti kaip plaukiojantis burbulas, aprašytas [Pokalbių burbuluose](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Laikrodyje
 
-## Related Topics
+Su telefonu susietas Wear OS laikrodis rodo visus MT_SW pranešimus, išskyrus tarnybos pranešimą, kurį Android palieka telefone, nes jis niekada nedingsta. Žinutės pranešimas laikrodyje išlaiko savo veiksmus, o **Atsakyti** čia gali siūlyti pasiūlytus atsakymus. Laikrodžio paties pranešimų nustatymai lemia, ar MT_SW apskritai į jį patenka.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Bandomieji pranešimai
+
+Nustatymuose (darbalaukyje ir telefone) yra trys bandymo mygtukai: „Bandomasis signalas (SOS)“, „Bandomasis pranešimas iš įrenginio“ ir „Bandomasis naujo mazgo pranešimas“. Jie iš karto parodo, kaip šie pranešimai atrodo ir ar apskritai ateina, nelaukiant tikro įvykio. Rūšis, išjungta nustatymuose, bandomojo pranešimo taip pat negauna. Mazgo stebėjimo bandymas yra mazgo duomenyse.
+
+## Susijusios temos
+
+- [Žinutės ir kanalai](messages-and-channels) – pokalbių ir mazgų nutildymas, burbulai ir žinučių būsenos
+- [Pradžia](onboarding) – pranešimų ir kritinių signalų žingsniai sąrankoje
+- [Programinės įrangos atnaujinimai](firmware) – ekranas, kurį atveria atnaujinimo pranešimas
+- [Vietinis Mesh aptikimas](discovery) – ką siūlo mesh kvietimas

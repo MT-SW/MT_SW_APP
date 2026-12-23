@@ -1,6 +1,6 @@
 ---
-title: Translate the App
-parent: User Guide
+title: Programos vertimas
+parent: Naudotojo vadovas
 nav_order: 17
 last_updated: 2026-10-21
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
@@ -10,41 +10,41 @@ aliases:
   - localization
 ---
 
-# Translate the App
+# Programos vertimas
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+Programa ir jos dokumentacija verčiami per Crowdin – šis puslapis parodo, kaip prisidėti. Programa naudoja [Crowdin](https://crowdin.com/), kad tvarkytų bendruomenės vertimus ir vartotojo sąsajai, ir programos dokumentacijai.
 
-## What Gets Translated
+## Kas verčiama
 
-| Resource          | Source Location                                             | Notes                                                                                  |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Išteklius | Šaltinio vieta | Pastabos |
+|---|---|---|
+| Sąsajos tekstai | `core/resources/composeResources/values/strings.xml` | Mygtukai, etiketės, pranešimai ir visas naudotojui matomas tekstas |
+| Nustatymų pavadinimai | `core/resources/composeResources/values/schema_strings.xml` | Mazgo nustatymų pavadinimai ir aprašymai, sugeneruoti iš mesh protobuf |
+| Naudotojo vadovo puslapiai | `docs/en/user/*.md` | Programos dokumentacija, rodoma skyriuje Pagalba ir dokumentacija |
+| Fastlane metaduomenys | `fastlane/metadata/android/en-US/` | Google Play įrašo pavadinimas, aprašymas ir pakeitimų žurnalai |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Pastaba:** Kūrėjo vadovo puslapiai yra tik anglų kalba. Kodui skirta dokumentacija, skirta prisidedantiems, nėra verčiama.
 
-## How to Contribute
+## Kaip prisidėti
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Apsilankykite Crowdin projekte.** Atverkite [pirminės programos Crowdin projektą](https://crowdin.com/project/meshtastic-android) ir prisijunkite arba sukurkite nemokamą paskyrą.
+2. **Pasirinkite savo kalbą.** Pasirinkite esamą kalbą arba paprašykite naujos atidarydami problemą pirminiame projekte [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) (vertimai vykdomi pirminės programos projekte; dėl pačios MT_SW praneškite mums: Nustatymai → Pranešti apie klaidą ar idėją).
+3. **Išverskite tekstus.** Crowdin kairėje rodo anglišką šaltinį, o dešinėje – jūsų vertimą. Išverskite kiekvieną tekstą ir išsaugokite.
+4. **Peržiūrėkite kontekstą.** Daugelyje tekstų yra ekrano nuotraukų arba konteksto komentarų – pažiūrėkite juos, kad suprastumėte, kur tekstas rodomas programoje. Suplanuota užduotis atsisiunčia vertimus iš Crowdin ir atidaro pull request; jie pasirodo, kai pagrindinis kūrėjas jį sujungia ir išleidžiama nauja versija.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **Patarimas:** Vertimus laikykite trumpus. Sąsajos tekstai dažnai rodomi mygtukuose, žymose ar siauruose stulpeliuose. Jei vertimas gerokai ilgesnis nei anglų originalas, apsvarstykite galimybę sutrumpinti, jei prasmė lieka aiški.
 
-## Adding a New Language
+## Naujos kalbos pridėjimas
 
-If your language is not listed on Crowdin:
+Jei jūsų kalbos nėra Crowdin:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Atidarykite problemą pirminiame projekte [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) ir paprašykite naujos lokalės.
+2. Pagrindinis kūrėjas prideda kalbą prie Crowdin projekto.
+3. Kai kalba pridėta, galite pradėti versti. Programa siūlo kiekvieną kalbą, turinčią tekstų aplanką, todėl pirmasis sinchronizavimas, į kurį įtraukiama jūsų kalba, ją įtraukia ir į programą.
 
-## How Translations Are Organized
+## Kaip organizuojami vertimai
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Android programa visiems naudotojui matomiems tekstams naudoja **Compose Multiplatform išteklius**:
 
 ```text
 core/resources/composeResources/
@@ -57,7 +57,7 @@ core/resources/composeResources/
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Programos dokumentacija laikosi panašaus modelio aplanke `docs/`:
 
 ```text
 docs/
@@ -72,27 +72,27 @@ docs/
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Programos tekstai ir dokumentacijos puslapiai naudoja tuos pačius lokalių pavadinimus, todėl `values-de` ir `docs/de` yra ta pati kalba. Dauguma jų yra tik kalbos kodas, kuris apima visus tos kalbos regionus. Kai kuriose kalbose reikia nurodyti regioną arba raštą: `pt-rBR` (portugalų, Brazilija), `zh-rTW` (kinų, tradicinė; paprastas `zh` yra supaprastinta) ir `b+sr+Latn` serbų lotyniškam raštui, kai paprastas `sr` yra kirilica. Serbų lotyniškų raštų programos tekstai kol kas sustabdyti; jos dokumentacijos puslapiai verčiami įprastai. Norvegų bokmål yra `nb`.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Programa seka jūsų telefono kalbą, nebent pasirinksite kitą skyriuje **Kalba** programos nustatymuose.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+Puslapis, gautas iš Crowdin, žymimas **Bendruomenės vertimas** po pavadinimu programoje. Jei puslapis neturi Crowdin vertimo jūsų kalba, Android versija su Google (Google variantas) anglišką šaltinį išverčia automatiškai ir žymi **Automatinis vertimas**; FOSS ir kompiuterio versijose rodomas anglų puslapis. Jūsų Crowdin vertimas pakeičia mašininį, kai tik jis pasirodo.
 
-## Translation Guidelines
+## Vertimo gairės
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Neverskite** techninių terminų, tokių kaip „LoRa“, „MQTT“, „BLE“, „TAK“, „SNR“ ar „RSSI“ – jie visur vienodi.
+- **Išsaugokite žymeklius.** Tekstai, tokie kaip `%1$s` ar `%d`, užpildomi veikimo metu. Nepašalinkite jų ir nekeiskite jų tvarkos, nebent to reikalauja jūsų kalbos gramatika.
+- **Laikykitės tono.** Programa kalba draugiškai ir tiesiai. Venkite pernelyg oficialios kalbos.
+- **Išbandykite, jei įmanoma.** Pakeiskite savo telefono kalbą ir atidarykite programą, kad pamatytumėte, kaip vertimai atrodo kontekste.
 
-## Questions?
+## Klausimai?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Jei turite klausimų apie konkretaus teksto kontekstą arba reikia pagalbos pradedant, atidarykite diskusiją pirminio projekto [GitHub Discussions](https://github.com/orgs/meshtastic/discussions) puslapyje.
 
-Thank you for helping expand the reach of MT_SW.
+Ačiū, kad padedate plėsti MT_SW pasiekiamumą.
 
-## Related Topics
+## Susijusios temos
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Vienetai ir vietovė](units-and-locale) – kaip programa parenka skaičių, datos ir vienetų formatus jūsų regionui
+- [Pagalba ir dokumentacija](help-and-docs) – programos dokumentacijos naršyklė, kurioje skelbiami šie puslapiai
+- [Pradžia](onboarding) – kur naujas naudotojas pirmą kartą susiduria su išverstais tekstais

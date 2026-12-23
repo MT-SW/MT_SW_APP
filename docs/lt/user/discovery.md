@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Vietinio mesh tinklo atradimas
+parent: Naudotojo vadovas
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Vietinio mesh tinklo atradimas
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Atradimo įrankiai padeda suprasti, **kaip** jūsų mesh tinklas sujungtas — kurie mazgai girdi vienas kitą, kokiais keliais keliauja žinutės ir kur yra sąrašai ar silpnos grandys.
 
-The app offers two complementary approaches:
+Programa siūlo du papildomus būdus:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Vietinio mesh tinklo atradimas (skeneris)** — automatinis režimas, kuris prijungtą mazgą perjungia per skirtingus LoRa profilius, klausosi kiekvieno ir surikiuoja, kuris profilis geriausiai veikia jūsų vietoje.
+- **Rankinis tyrinėjimas** — maršruto sekimas, kaimynų informacija ir mazgų sąrašas, kuriuos galite naudoti bet kada, norėdami ištirti konkrečius kelius ir topologiją.
 
-## Local Mesh Discovery (Scanner)
+## Vietinis mesh tinklo atradimas (skeneris)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Vietinis mesh tinklo atradimas yra specialus skenavimo režimas, padedantis rasti geriausią LoRa modemo profilį jūsų vietai ir pamatyti, kurie mazgai aktyvūs kiekviename profilyje. Jis prijungtą mazgą perjungia per vieną ar daugiau jūsų pasirinktų profilių, kiekviename užsibuna — klausosi nustatytą laiką — kad surinktų paketus, tada analizuoja ir surikiuoja rezultatus.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Prijunkite savo mazgą, tada atverkite **Nustatymai → Išplėstiniai → Vietinio mesh tinklo atradimas**. Android sistemoje skiltis **Išplėstiniai** rodoma tik vietiniu būdu prijungtam mazgui, niekada nuotoliniu administravimu, ir lieka pilkai neaktyvi, kol programa baigia nuskaityti mazgo konfigūraciją. Valdomame įrenginyje jos įrašai išjungti, išskyrus **Derinimo skydelį**, kuris skaito vietinius programos žurnalus ir lieka prieinamas. Darbalaukyje vietinis mesh tinklo atradimas turi savo įrašą Nustatymų ekrane be tokio apribojimo.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Atradimas skenavimo metu keičia jūsų mazgo LoRa nustatymus, o baigęs atkuria pradinę konfigūraciją.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Kiekvienas profilis skenuojamas viešame mesh tinkle: numatytasis to profilio dažnio lizdas, dekoduojama numatytuoju viešuoju kanalu. Jei jūsų mazgas naudoja savo dažnio lizdą, skenavimas naudoja numatytąjį lizdą ir baigęs grąžina jūsų lizdą. Jei jūsų pagrindinis kanalas turi savo pavadinimą ar raktą, skenavimas prieš pirmą profilio keitimą perjungia jį į numatytąjį viešąjį kanalą ir grąžina jūsų kanalą, kai skenavimas baigiasi — ar jis užbaigtas, jūs jį sustabdėte, ar jis nepavyko. Kanalų keitimas mazgo neperkrauna, todėl tai įvyksta iš karto skenavimo pradžioje ir pabaigoje.
 
-### Setting up a scan
+### Skenavimo paruošimas
 
-Before starting, configure these controls:
+Prieš pradėdami sukonfigūruokite šiuos valdiklius:
 
-| Control               | Aprašymas                                                                                                                                                                                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Valdiklis | Aprašymas |
+|---------|-------------|
+| **LoRa profiliai** | Pasirinkite vieną ar daugiau profilių skenavimui. Atradimas po eilės užsibuna kiekviename pasirinktame profilyje. |
+| **Klausymosi laikas** | Laikas klausytis kiekviename profilyje. Pasirinkite iš 1, 5, 15, 30, 45, 60, 90, 120 ar 180 minučių. Ilgesnis klausymosi laikas surenka daugiau paketų ir duoda aiškesnį vaizdą, bet trunka ilgiau. |
+| **Laikyti ekraną budintį** | Ekranas lieka įjungtas skenavimui. Pats skenavimas visą laiką laiko CPU budėjimo užraktą ir rodo pranešimą **Skenuojami LoRa profiliai…**, todėl renka duomenis ir su išjungtu ekranu ar programai fone. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Mygtukas **Pradėti skenavimą** lieka neaktyvus — su paaiškinimu, kodėl — kol skenavimas gali prasidėti. Dažniausios neaktyvumo priežastys:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Mazgas **neprijungtas**.
+- Skenavimui **nepasirinktas joks profilis**.
+- Pasirinktas profilis naudoja **2,4 GHz**, kurios jūsų aparatinė įranga nepalaiko.
 
-### Live progress
+### Gyvas progresas
 
-While a scan runs, Discovery shows its current stage:
+Skenavimui vykstant, atradimas rodo dabartinį etapą:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Etapas | Kas vyksta |
+|-------|------------------|
+| **Ruošiamas skenavimas** | Išsaugoma dabartinė LoRa konfigūracija ir pagrindinis kanalas bei ruošiamasi skenavimui. |
+| **Perjungiama į \<profilis\>** | Mazgas perjungiamas į kitą testuojamą profilį. |
+| **Prisijungiama iš naujo su \<profilis\>** | Po profilio pakeitimo iš naujo užmezgamas ryšys. |
+| **Klausomasi \<profilis\>** | Klausomasi dabartiniame profilyje, renkant paketus, su atgaline laiko skaitykle iki kito žingsnio. |
+| **Analizuojami rezultatai** | Apdorojami surinkti paketai ir surikiuoti profiliai. |
+| **Grąžinamas pagrindinis profilis** | Atkuriama pradinė LoRa konfigūracija. |
+| **Nutraukiamas skenavimas** | Paspaudėte **Sustabdyti skenavimą**; dalinis rezultatas išsaugomas prieš atkuriant pradinį profilį. |
+| **Skenavimas nepavyko: \<priežastis\>** | Skenavimas negalėjo tęstis — dažniausiai todėl, kad mazgas neatsigavo per minutę po profilio pakeitimo. Iki tol surinkti rezultatai išsaugomi, o pradinis profilis grąžinamas automatiškai. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Klausymosi atgalinė skaitiklis, rodantis likusį laiką dabartiniame profilyje](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Jei skenavimas nutrūksta — programa uždaroma arba mazgas dingsta — programa kitą kartą prisijungus prie to mazgo atkuria jūsų pradinį profilį ir pagrindinį kanalą ir apie tai praneša. Prijunkite tą patį mazgą, kad taip atsitiktų; kol to nepadarysite, mazgas lieka ant to profilio ir kanalo, kuriuos paliko skenavimas.
 
-### Reading the results
+### Rezultatų skaitymas
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Baigus skenavimą, atradimas pateikia kiekvieno testuoto profilio rezultatų kortelę ir bendrą santrauką.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Kiekvieno profilio rezultatų kortelė su reitingu ir surinktais rodikliais](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Rodikliai apima:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Rodiklis | Ką jis sako |
+|--------|-------------------|
+| RF sveikata | Bendra radijo aplinkos kokybė tame profilyje. |
+| Kanalo užimtumas | Kiek užimtas buvo eteris klausymosi metu. |
+| Oro laikas | Stebėtas perdavimo laikas. |
+| Tiesioginiai ir persiųsti mazgai | Kiek mesh mazgų girdėta tiesiogiai, o kiek per tarpinį mazgą. |
+| Blogi / dubliuoti paketai | Sugadintų ir pakartotų paketų skaičiai, rodantys perkrovą ar trikdžius. |
 
-Additional features available from the results:
+Papildomos funkcijos, pasiekiamos iš rezultatų:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Skenavimo istorija** — išsaugoti seansai, prie kurių galite grįžti; peržiūrėkite ar ištrinkite ankstesnius skenavimus.
+- **Atradimo žemėlapis** — skenavimo metu rastų mazgų žemėlapis.
+- **Ataskaitos eksportas** — eksportuokite ataskaitą kaip PDF Android sistemoje arba kaip tekstą kitose platformose.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+**Google Play** versijose atradimas gali sugeneruoti santrauką dirbtiniu intelektu įrenginyje (Gemini Nano) pagal jūsų rezultatus. FOSS versijos visada naudoja algoritminę santrauką, nes ta versija neturi patentuotos ML Kit priklausomybės, todėl kiekviena versija pateikia suprantamą skenavimo interpretaciją.
 
-## Mesh Beacon
+## Mesh signalas
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Mesh signalas leidžia mazgams kviesti kitus prisijungti prie jų mesh tinklo. Signalą skleidžiantis mazgas reguliariai transliuoja kvietimą — pasirinktinai nurodydamas kanalą, regioną ir modemo profilį — kurį netoliese esantys mazgai gali girdėti net prieš bendrindami konfigūraciją.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Konfigūruokite jį per **Nustatymai → Modulių konfigūracija → Mesh signalas**. Įrašas atsiranda tik mazguose su programine įranga 2.8.0 ar naujesne. Ekrano viršuje esanti tik skaitoma eilutė **Regionas** rodo regioną, kurį skelbia signalas: tas regionas ir profilis visada yra tie, kuriuos pats mazgas naudoja, todėl signalas negali pakviesti nieko į nustatymus, kurių jūsų mazgas neveikia.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Klausytis signalų** — gauti kitų mazgų transliuojamus kvietimus.
+- **Skleisti signalą** — periodiškai skelbti šį mesh tinklą netoliese esantiems mazgams, su pasirinktine **Žinute** iki 60 baitų, **Transliacijos intervalu**, pasirenkamu iš fiksuotų intervalų nuo 1 valandos iki 72 valandų, ir **Siūlomu kanalu**, pasirenkamu iš jūsų mazgo kanalų. Siūlomas kanalas privalomas ir pagal numatymą yra jūsų pagrindinis kanalas. Nuotoliniu administravimu rinkiklis siūlo tik pagrindinį kanalą.
+- **Transliacijos taikiniai** — kur signalas iš tikrųjų siunčiamas. Sąraše visada yra bent viena eilutė: pirmoji yra paties signalo perdavimas, o ne papildomas. Kiekviena eilutė pasirenka **Kanalą** ir **Siuntimo profilį**. **Pridėti taikinį** prideda eilutę, o **Pašalinti taikinį** ją ištrina — pašalinus paskutinę eilutę, ji pakeičiama nauja numatytąja, o ne sąrašas tuščiai ištuštinamas.
 
-Two conditions block beacon setup:
+Signalo paruošimą blokuoja dvi sąlygos:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Mazgui nenustatytas regionas.** Ekrane rodoma tik *Prieš nustatydami signalą, nustatykite savo įrenginio regioną.* Pirmiausia nustatykite regioną **Nustatymai → LoRa**.
+- **Mazgas naudoja pasirinktinius LoRa nustatymus.** Signalas skelbia modemo profilį, kad kiti galėtų prisijungti, todėl mazgas su išjungtu **Naudoti profilį** neturi standartinio profilio, kurį galėtų pasiūlyti. Tokioje būsenoje **Skleisti signalą** galima išjungti, bet ne įjungti, o transliacijos nustatymai rodomi tik skaitomi. Klausymasis signalų neveikia.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Gauti kvietimai atsiranda kaip kortelės **Mesh kvietimai** atradimo ekrane. Kiekvienoje kortelėje rodoma siuntėjo žinutė, siūlomas kanalas, regionas, profilis ir signalo kokybė, su šiais veiksmais:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Prisijungti** — perjungti į siūlomą kanalą ir profilį (mazgas perderinamas ir perkraunamas). Kai pasiūlymas atitinka jūsų dabartinį dažnio lizdą, veiksmas **Pridėti kanalą** jį prideda be perkrovimo.
+- **Atrasti** — paleisti atradimo skenavimą su siūlomu profiliu, kad galėtumėte apžiūrėti tą mesh tinklą prieš prisijungdami (rodoma tik tada, kai signalas siūlo profilį).
+- **Atmesti** — ignoruoti kvietimą.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Kanalai, kuriuos skelbia signalai, skenavimo paruošime taip pat rodomi kaip **Signalų kanalai** — pasirinkite vieną, kad jis būtų įtrauktas kaip skenavimo taikinys.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Kvietimas į mesh tinklą, kuriame jūsų mazgas jau yra, nerodomas: nėra kortelės, pranešimo ir įrašo **Signalų kanalai**. Kanalas laikomas jau turimu tik tada, kai sutampa ir jo pavadinimas, ir raktas su kanalu jūsų mazge — tas pats pavadinimas su kitu raktu yra kitas mesh tinklas, todėl tas kvietimas jus pasieks.
 
-## Manual exploration
+## Rankinis tyrinėjimas
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Toliau išvardyti įrankiai visada prieinami iš mazgų sąrašo ir mazgo informacijos ekranų. Naudokite juos konkretiems keliams tirti ir topologijos vaizdui kurti, kartu su pilnu skenavimu arba vietoj jo.
 
-### Žinutės kelias
+### Maršruto sekimas
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Maršruto sekimas parodo tikslų kelią, kuriuo žinutė keliauja nuo jūsų mazgo iki bet kurio kito mesh mazgo, todėl tai pirmasis įrankis, kurį verta pasiimti ryšio problemoms ieškoti.
 
-#### Running a Traceroute
+#### Maršruto sekimo paleidimas
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Eikite į **Mazgai** ir palieskite mazgą, kurį norite sekti.
+2. Mazgo informacijos ekrane skiltyje **Telemetrija** raskite **Maršruto sekimas** ir paspauskite jo užklausos mygtuką. Gavus rezultatą, ta pati eilutė turi antrą mygtuką, kuris atveria maršruto sekimo žurnalą, kuriame kiekvienas šuolis išvardytas su savo signalo kokybe.
 
-#### Reading the results
+#### Rezultatų skaitymas
 
-A traceroute result looks like this:
+Maršruto sekimo rezultatas atrodo taip:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Kiekviena eilutė `⇊` tarp dviejų mazgų yra vienas tarpinis šuolis, o joje nurodytas SNR rodo tik tos atkarpos kokybę. Programa ją nuspalvina pagal naudojamo profilio demoduliavimo ribą, o ne pagal fiksuotą skaičių: žalia virš ribos, geltona per 5,5 dB žemiau jos, oranžinė per 7,5 dB, o toliau — raudona. Riba yra −7,5 dB Short Fast profilyje ir pagerėja 2,5 dB kiekvienam sklaidos koeficiento žingsniui, todėl Long Fast profilyje ji yra −17,5 dB — tas pats SNR skirtinguose profiliuose rodomas skirtingai. Žr. [Signalo matuoklis](signal-meter). Užklausa, į kurią taip pat gaunamas atsakymas, prideda antrą bloką su antrašte **Maršrutas sekamas atgal iki mūsų:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Ką tikrinti | Ką tai reiškia |
+|------------------|---------------|
+| Visi šuoliai rodo gerą SNR (žalia) | Sveikas kelias — žinutės keliauja patikimai |
+| Vienas šuolis rodo prastą SNR (oranžinė ar raudona) | Silpna grandis — ši tarpinio mazgo atkarpa trapi |
+| Daug šuolių (4+) | Ilgas kelias — apsvarstykite mazgo perkėlimą, kad jį sutrumpintumėte |
+| Kitas kelias kartojant | Mesh tinklas prisitaiko — yra kelios trasos, tai rodo atsarginį ryšį |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Maršrutą sekite kelis kartus per kelias minutes, palaukdami 10 sekundžių atšilimo laiko tarp užklausų. Jei kelias keičiasi, jūsų mesh tinklas turi atsarginių trasų — tai gerai sujungto tinklo požymis. Tarpinis mazgas, kuris maršrute neįrašė savęs, rodomas kaip **Nežinomas šuolis**.
 
-#### Troubleshooting with Traceroute
+#### Maršruto sekimo trikčių šalinimas
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Nėra atsakymo** — maršruto sekimas negavo nieko atgal. Tikslinis mazgas gali būti neprisijungęs, už ryšio ribų ar kitame kanale. Patikrinkite, ar abu mazgai turi bent vieną kanalą su tuo pačiu šifravimo raktu.
+- **Užklausų riba** — jūsų mazgas atsisakė užklausos, nes siunčia vieną maršruto sekimą kas 10 sekundžių. Žiedas aplink maršruto sekimo mygtuką skaičiuoja atgal iki kito leidimo.
+- **Maršruto sekimas baigiasi pagal laiką** — kelias gali būti per ilgas (viršija šuolių ribą) arba tarpinis mazgas perkrautas. Pabandykite padidinti šuolių ribą **Nustatymai → LoRa**.
+- **Maršruto sekimo žemėlapio rodyti negalima, nes pradžios ar paskirties mazgas neturi pozicijos informacijos** — kelias buvo sekamas, bet vienas galas niekada nebendrino pozicijos.
+- **Nesimetriniai keliai** — maršrutas A→B gali eiti kitu keliu nei B→A. Tai normalu — radijo sklidimas ne visada simetriškas.
 
-### Neighbor Info
+### Kaimynų informacija
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Kaimynų informacijos modulis leidžia kiekvienam mazgui transliuoti sąrašą mazgų, kuriuos jis gali **tiesiogiai girdėti** (vienas šuolis). Kai keli mazgai dalijasi savo kaimynų sąrašais, galite surinkti viso mesh tinklo topologijos žemėlapį.
 
-#### Enabling Neighbor Info
+#### Kaimynų informacijos įjungimas
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Eikite į **Nustatymai → Modulių konfigūracija → Kaimynų informacija**.
+2. Įjunkite modulį.
+3. Nustatykite **Atnaujinimo intervalas**. Programa priima tai, ką įvedate; programinė įranga taiko savo mažiausią reikšmę ir reikšmę, mažesnę už ją, pakeičia.
+4. Įjunkite **Siųsti per LoRa**. Be to, jūsų kaimynų sąrašas keliauja tik į MQTT ir į šią programą, niekada eteriu.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Įjungtas ir siunčiantis per LoRa, jūsų mazgas reguliariai transliuoja savo kaimynų sąrašą. Kiti mazgai su įjungta Kaimynų informacija daro tą patį.
 
-#### Viewing neighbor data
+#### Kaimynų duomenų peržiūra
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Atverkite mazgo informacijos ekraną ir skiltyje **Telemetrija** raskite **Kaimynų informacija**. Eilutė atsiranda, kai programa gavo to mazgo kaimynų sąrašą, arba kol Kaimynų informacijos modulis įjungtas jūsų prijungtam mazgui. Jos užklausos mygtukas prašo mazgo naujo sąrašo ir rodomas tik tada, kai jūsų prijungtas mazgas turi įjungtą modulį, nes programinė įranga išmeta kaimynų informaciją iš mazgo, kuriame modulis išjungtas. Jos žurnalo mygtukas atveria mazgo [Kaimynų informacijos žurnalą](node-metrics#neighbor-info).
+- Kiekvienas kaimynų įrašas rodo tiesiogiai girdėtą mazgą ir jo signalo kokybę.
+- Sujunkite kelių mazgų kaimynų duomenis, kad suprastumėte visą mesh tinklo topologiją.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Pastaba:** kaimynų informacija padidina eterio naudojimą, nes kiekvienas įjungtas mazgas reguliariai transliuoja savo kaimynų sąrašą. Dėl to programinė įranga nepriima trumpesnio intervalo nei 14400 sekundžių (4 valandos); užimtuose mesh tinkluose palikite numatytąsias 21600 sekundžių arba padidinkite dar labiau.
 
-### Node list as a discovery tool
+### Mazgų sąrašas kaip atradimo įrankis
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Mazgų sąrašo filtravimas ir rūšiavimas leidžia jį naudoti kaip atskirą atradimo įrankį.
 
-#### Finding new nodes
+#### Naujų mazgų paieška
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Rūšiuokite pagal **Paskutinį kartą girdėti**, kad naujausiai aktyvūs mazgai būtų viršuje.
+- Įjunkite **Įtraukti nežinomus**, kad matytumėte mazgus, kurie pasirodė mesh tinkle, bet dar nesiuntė naudotojo informacijos — tai dažnai naujai įjungti mazgai.
 
-#### Assessing connectivity
+#### Ryšio įvertinimas
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Rūšiuokite pagal **Šuoliai iki mazgo**, kad matytumėte, kurie mazgai pasiekiami tiesiogiai (0 šuolių), o kurie per tarpinį mazgą.
+- Rūšiuokite pagal **Atstumas**, kad rastumėte artimus mazgus ir patikrintumėte, ar jie pasiekiami.
+- Naudokite **Išskirti MQTT**, kad sutelktumėte dėmesį į mazgus, pasiekiamus per LoRa (ne per interneto tiltą).
 
-#### Infrastructure audit
+#### Infrastruktūros auditas
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Išjunkite **Išskirti infrastruktūrą**, kad matytumėte Maršrutuotojo, Maršrutuotojo (vėlyvas) ir Kliento (bazinio) mazgus.
+- Patikrinkite jų signalo kokybę ir paskutinio girdėjimo laikus, kad įsitikintumėte, jog infrastruktūros mazgai sveiki.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Išsamiau apie filtravimo ir rūšiavimo parinktis žr. [Mazgai](nodes).
 
-## Tips for Mesh exploration
+## Patarimai mesh tinklui tyrinėti
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Pradėkite nuo maršruto sekimo** — jis duoda tuoj pat naudingos informacijos apie konkretų kelią.
+- **Įjunkite kaimynų informaciją pagrindiniuose mazguose** — ypač maršrutuotojuose, kad suprastumėte pagrindinę magistralę.
+- **Žiūrėkite žemėlapį** — mazgų pozicijos [Žemėlapyje](map-and-waypoints) kartu su signalo duomenimis padeda suprasti, kodėl vieni ryšiai stiprūs, kiti silpni.
+- **Lyginkite signalą laikui bėgant** — naudokite [Signalo matuoklio](signal-meter) vadovą, kad teisingai interpretuotumėte SNR ir RSSI reikšmes.
 
-## Related Topics
+## Susijusios temos
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Mazgai](nodes) — mazgų sąrašas, kurį užpildo šie skenavimai
+- [Žemėlapis ir taškai](map-and-waypoints) — atrasti mazgai geografiškai
+- [Signalo matuoklis](signal-meter) — SNR ir RSSI, kuriuos pateikia skenavimas, interpretacija
+- [Nustatymai — Moduliai ir administravimas](settings-module-admin) — Mesh signalo ir Kaimynų informacijos modulių konfigūravimas
+- [Žinutės ir kanalai](messages-and-channels) — prisijunkite prie rasto mesh tinklo ir pradėkite kalbėtis

@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Vienetai, matavimai ir vietovė
+parent: Naudotojo vadovas
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Vienetai, matavimai ir vietovė
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+MT_SW programa automatiškai rodo temperatūras, atstumus, greičius ir laikus vienetais, kuriuos naudoja jūsų įrenginys. Jei įrenginio nustatymai negali išreikšti norimų vienetų, programos nustatymas **Vienetai** juos pakeičia.
 
-## How It Works
+## Kaip tai veikia
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Mesh mazgai visada perduoda duomenis **metrinėmis vienetais** (metrai, °C, m/s, hPa ir t. t.). Kai programa gauna šiuos duomenis, ji juos konvertuoja ir rodo pagal tai, kokią vienetų sistemą nurodo jūsų įrenginio vietovė.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Android sistemoje matavimų nuostatas nustato sistemos nustatymai **Kalba ir regionas**. Darbalaukyje (JVM) programa naudoja JVM numatytąją `Locale` vietovę.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Vienetai seka jūsų įrenginio **regioną**, o ne rodymo kalbą. Paprastos kalbos — pavyzdžiui, **English** programos kalbos nustatyme ar Android kalbos nustatyme atskirai programai — išlaiko jūsų įrenginio nustatytą regioną. Pasirinkimas, nurodantis savo regioną, pavyzdžiui, **English (Canada)**, jį perrašo ir atneša to regiono vienetus. Android 16+ sistemos **Matavimo sistema** nuostata perrašo regioną atstumams, greičiams ir kitiems matavimams — bet ne temperatūrai, kuri ir toliau seka regioną.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Patarimas:** pagal numatymą nieko konfigūruoti nereikia — pakeiskite sistemos matavimo nuostatas, ir kiekvienas MT_SW ekranas atsinaujins automatiškai. Jei įrenginys nesiūlo veikiančio regiono ar matavimo nustatymo (kai kurios gamintojų versijos to neturi), vietoj to programoje nustatykite **Nustatymai → Vienetai**.
 
-## The node's own screen is separate
+## Mazgo ekranas yra atskiras
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Nustatymai → Įrenginio konfigūracija → Ekranas → Ekrano vienetai** konfigūruoja ekraną mazge, o ne programą. Taip pat **12 valandų laikrodis** nustatymas, ir abu taikomi tik mazgo ekranui. Temperatūra tame ekrane turi savo nustatymą **Rodyti Farenheitą** mazgo Telemetrijos modulyje. Žr. [Telemetrijos modulio nuorodą](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) svetainėje meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Jei mazgų sąraše rodomos mylios, o mazgo ekrane — kilometrai, štai kodėl: abu nustatyti skirtingose vietose. Pakeitus mazgo nustatymą, programoje rodomas turinys niekada nepasikeičia. Įrenginio pusės parinktims žr. [Ekrano konfigūracijos](https://meshtastic.org/docs/configuration/radio/display) vadovą svetainėje meshtastic.org.
 
 ## Temperatūra
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Aplinkos jutiklių temperatūros vertės perduodamos kaip **°C** ir rodomos pagal jūsų įrenginio temperatūros vieneto nuostatą.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Aplinkos rodikliai su temperatūra](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Jūsų nustatymas | Ką matote |
+|---|---|
+| Celsijus | 22°C |
+| Farenheitas | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Tai veikia visus temperatūros rodinius programoje: mazgo aplinkos telemetriją, dirvos temperatūrą, rasos tašką ir telemetrijos diagramų ašis.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Temperatūra seka jūsų vietovės **temperatūros nuostatą**, nepriklausomai nuo atstumų sistemos. Vietovės, kuriose sistemos maišomos, veikia teisingai — Didžiosios Britanijos telefonas rodo mylias atstumui, bet **°C** temperatūrai. Android 14+ **Temperatūra** regiono nuostata (Nustatymai → Sistema → Kalbos → Regiono nuostatos) perrašo vietovės numatytąją reikšmę.
 
-## Distance & Altitude
+## Atstumas ir aukštis
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Atstumai tarp mazgų ir GPS aukščiai perduodami kaip **metrai** ir automatiškai pritaikomi bei konvertuojami.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Atstumo informacijos rodymas](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Jūsų nustatymas | Mažas atstumas | Didelis atstumas | Aukštis |
+|---|---|---|---|
+| Metrinė | 350 m | 2,5 km | 1 200 m |
+| Imperinė (JAV) | 1 148 ft | 1,6 mi | 3 937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Programa naudoja natūralų mastelį — trumpi atstumai lieka metrais ar pėdomis, o ilgesni automatiškai persijungia į kilometrus ar mylias.
 
-### Where these appear
+### Kur tai rodoma
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Mazgų sąrašas** — atstumas ir kryptis iki kiekvieno mazgo
+- **Mazgo informacija** — aukštis, atstumas nuo jūsų pozicijos
+- **Žemėlapis** — tarpinių taškų atstumai, maršruto sekimo šuolių atstumai
+- **Kompasas** — atstumas iki pasirinkto mazgo
 
-## Speed
+## Greitis
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+GPS žemės greitis rodomas jūsų vietovės pageidaujamu greičio vienetu.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Jūsų nustatymas | Ką matote |
+|---|---|
+| Metrinė | 12 km/h |
+| Imperinė (JAV) | 7 mph |
 
-## Wind
+## Vėjas
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Vėjo greitis, gūsis ir rimtis jutiklio perduodami kaip **m/s** ir konvertuojami rodymui — programa rodo vienetą, kurį jūsų regione naudoja orų prognozės, o ne neapdorotą jutiklio vienetą.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Jūsų nustatymas | Ką matote |
+|---|---|
+| Metrinė | 18,0 km/h |
+| Imperinė (JAV) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Visi trys rodomi tuo pačiu vienetu, kur bebūtų: mazgo informacijos aplinkos skyriuje, aplinkos telemetrijos žurnale ir diagramose.
 
-## Weight
+## Svoris
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Prijungtų svarstyklių rodmenys perduodami kaip **kg** ir konvertuojami rodymui.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Jūsų nustatymas | Ką matote |
+|---|---|
+| Metrinė | 1,50 kg |
+| Imperinė (JAV) | 3,31 lb |
 
-## Rainfall
+## Kritulių kiekis
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Kritulių matavimai (1 valandos ir 24 valandų sumos) perduodami kaip **mm** ir konvertuojami rodymui.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Jūsų nustatymas | Ką matote |
+|---|---|
+| Metrinė | 12,0 mm |
+| Imperinė (JAV) | 0,47 in |
 
-## Units That Never Change
+## Vienetai, kurie niekada nesikeičia
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Kai kurie vienetai yra tarptautiniai standartai ir rodomi vienodai, nepriklausomai nuo jūsų vietovės:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Matavimas | Vienetas | Kodėl |
+|---|---|---|
+| Atmosferos slėgis | hPa | Tarptautinis meteorologijos standartas |
+| Kryptis / pelengas | ° (laipsniai) | Universali navigacijos konvencija |
+| Spinduliuotė | µR/h | Standartinis dozimetrijos vienetas |
+| GPS koordinatės | dešimtainiai laipsniai | Universalus geografinis standartas |
+| Drėgmė, baterija, dirvos drėgmė | % | Universalu |
+| Duomenų dydžiai ir perdavimo greičiai | B, kB, MB, GB (dešimtainiai: 1 MB yra 1 000 000 baitų) | Atitinka saugyklos skaičius, kuriuos rodo Android; pats skaičius formatuojamas pagal jūsų vietovės formatą |
 
-## Date & Time
+## Data ir laikas
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Visi laiko žymekliai programoje — paskutinį kartą girdėta, žinučių laikai, telemetrijos žurnalai, diagramų ašys — seka jūsų įrenginio datos ir laiko nuostatas.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Nustatymas | Ką valdo | Pavyzdys |
+|---|---|---|
+| **24 valandų laikas** | Laikrodžio formatas | 14:30 ar 2:30 PM |
+| **Datos formatas** | Datos tvarka | 09/05/2026 ar 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Programa taip pat naudoja **santykinį laiką**, kai tai prasminga — pavyzdžiui, „prieš 5 min.“ ar „prieš 2 val.“ mazgų sąraše — kuris automatiškai lokalizuojamas į jūsų įrenginio kalbą.
 
-## Changing Your Measurement System
+## Matavimo sistemos keitimas
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Pagal numatymą programa seka jūsų įrenginį, o matavimo sistema (metrinė ar imperinė) susieta su regiono nustatymu:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Atverkite **Android nustatymai → Sistema → Kalba ir regionas**
+2. Pakeiskite **Regioną**
+3. Grįžkite į MT_SW — vertės atsinaujina iš karto
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Android 16+ sistemos **Matavimo sistema** nuostata perrašo regioną atstumams, greičiams ir kitiems matavimams — bet ne temperatūrai. Temperatūra nustatoma atskirai, o Android 14+ ją galima perrašyti atskirai skiltyje **Regiono nuostatos → Temperatūra**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Ne kiekvienas anglų regionas yra visiškai metrinis. **English (United Kingdom)** atstumui naudoja mylias ir pėdas, todėl mazgų sąraše rodomos mylios, o aukštis — pėdomis. Metriniams atstumams nustatykite programos **Vienetai** nuostatą į Metrinė (žr. [Vienetų perrašymas programoje](#overriding-the-units-in-the-app)) arba pasirinkite visiškai metrinį regioną, pavyzdžiui, English (Canada), English (Ireland) ar English (New Zealand).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Kai kurie telefonai visai nesiūlo meniu **Regiono nuostatos** ir išvardija tik English (United States). Tokiuose įrenginiuose naudokite programos nustatymą **Vienetai** (žr. [Vienetų perrašymas programoje](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Vienetų perrašymas programoje
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Ne kiekvienas įrenginys gali išreikšti kiekvieną nuostatą — kai kurios gamintojų versijos regiono nuostatų visai neturi, kai kurios siūlo tik vieną anglų kalbos variantą, o Didžiosios Britanijos regionai atstumui naudoja imperines vienetus, net jei norėtumėte aukštį skaityti metrais. Tokiems atvejams programa turi savo jungiklį:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. MT_SW programoje atverkite **Nustatymai → Vienetai**
+2. Pasirinkite **Sistemos numatytasis**, **Metrinė** arba **Imperinė**
+3. Kiekvienas ekranas atsinaujina iš karto — paleisti iš naujo nereikia
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Sistemos numatytasis** seka jūsų telefono ar kompiuterio regiono ir matavimo nustatymus. Priverstinai pasirinkus **Metrinė** ar **Imperinė**, tai taikoma viskam, įskaitant temperatūrą (metrinė → °C, imperinė → °F), net jei sistemos regiono nuostatos sako ką kita. Nustatymas yra tiek Android, tiek darbalaukio versijose.
 
-## Related Topics
+## Susijusios temos
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Mazgo rodikliai](node-metrics) — kur rodomos temperatūros, atstumo ir jutiklių vertės
+- [Telemetrija ir jutikliai](telemetry-and-sensors) — jutikliai, kurie pateikia šiuos matavimus
+- [Matavimai ir formatavimas](../developer/measurement) — kūrėjų nuoroda apie formatavimo įrankius
+- [Nustatymai — Įrenginys ir naudotojas](settings-radio-user) — ekrano konfigūracija, kuri nustato vienetus mazgo ekrane
+- [Ekrano konfigūracija](https://meshtastic.org/docs/configuration/radio/display) — vienetų, laikrodžio ir kompaso nustatymai mazgo ekranui, svetainėje meshtastic.org

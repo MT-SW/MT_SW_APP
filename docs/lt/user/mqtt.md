@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Naudotojo vadovas
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,154 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT sujungia jūsų mesh tinklą su internetu, leisdamas ryšį dideliais atstumais, už radijo ryšio zonos ribų.
 
-## Overview
+## Apžvalga
 
-The MQTT module connects your node to an MQTT broker, allowing:
+MQTT modulis prijungia jūsų mazgą prie MQTT brokerio, leisdamas:
+- Žinutes pasiekti mazgus skirtinguose fiziniuose tinkluose per internetą
+- Integraciją su namų automatika ir stebėjimo sistemomis
+- Mazgų pozicijų skelbimą viešajame tinklo žemėlapyje
+- Pasirinktinius duomenų srautus žurnalams ir įspėjimams
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Kaip tai veikia
 
 ```text
 [Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Šliuzo mazgas, turintis prieigą prie interneto (Wi-Fi ar Ethernet), skelbia tinklo žinutes MQTT temoje. Nuotoliniai šliuzai, prenumeruojantys tą pačią temą, tas žinutes įleidžia į savo vietinį tinklą.
 
-## Configuration
+## Konfigūravimas
 
-### Enabling MQTT
+### MQTT įjungimas
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Eikite į **Nustatymai → Modulių konfigūracija → MQTT**.
+2. Įjunkite **MQTT įjungtas**.
+3. Sukonfigūruokite brokerio ryšį:
 
-| Setting                 | Aprašymas                                                                                                                                                   | Default                                                                                                |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Nustatymas | Aprašymas | Numatytasis |
+|---------|-------------|---------|
+| **Adresas** | MQTT brokerio serverio vardas. Tuščias laukas reiškia viešąjį brokerį | mqtt.meshtastic.org |
+| **Naudotojo vardas** | Brokerio autentifikavimas | meshdev |
+| **Slaptažodis** | Brokerio autentifikavimas | large4cats |
+| **Šifravimas įjungtas** | Siunčiami paketai vis dar šifruojami kanalo raktu | Įjungta |
+| **JSON išvestis įjungta** | Rodoma tik mazgui su programine įranga senesne nei 2.8, arba kol nustatymas dar įjungtas. Žr. [Žinučių formatai](#message-formats) | Išjungta |
+| **TLS įjungtas** | Saugus ryšys su brokeriu | Išjungta |
+| **Šakninė tema** | Pagrindinė žinučių tema. Bet kurio rašto raidės priimamos. Tuščias laukas naudoja programinės įrangos numatytąją reikšmę | `msh`, kurią mazgas perrašo į `msh/<REGION>`, kai nustatote regioną naudodami viešąjį brokerį |
+| **MQTT kliento tarpinis serveris** | Perduoti MQTT per prijungtą programą | Išjungta |
+| **Pranešimas žemėlapiui** | Skelbti poziciją viešajame žemėlapyje | Išjungta |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Šakninė tema, kurios mazgas nepriimtų, paverčia lauką raudonu ir blokuoja **Įrašyti**: tarpai ar valdymo simboliai, `+` ar `#`, pabaigoje esantis brūkšnys /, du brūkšniai iš eilės arba paskutinė dalis `2`. Lauke telpa daugiausia 31 baitas (æ, ø ir å skaičiuojami kaip du), o rašant daugiau nei tai — ignoruojama.
 
-### Connection Status and Test Connection
+### Ryšio būsena ir ryšio bandymas
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Viršuje MQTT nustatymų ekrane rodoma šios programos vykdomo tarpinio serverio būsena:
+**Prijungta**, **Jungiamasi…**, **Jungiamasi iš naujo…**, **Atjungta** arba **Neaktyvus**. Rodoma **Neaktyvus**, kai programa nieko netarpina, o tai įprasta, kai mazgas pasiekia brokerį per savo Wi-Fi ar Ethernet. Paties mazgo ryšys su brokeriu čia nerodomas.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Kai brokeris priima ryšį, bet atsisako prenumeratos, būsenoje nurodomos atmestos temos ir brokerio priežastis: *Prijungta, bet brokeris atmetė visas temas*, kai nieko nesuteikta, arba *Prijungta, bet brokeris atmetė* ir po to temos, kai tik kelios. Dažniausia priežastis — brokerio prieigos kontrolės sąrašas.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Bandyti ryšį** patikrina brokerį prieš įrašant nustatymus mazge ir parodo gedimo tipą: pavadinimas neišsprendžiamas, TCP ryšys atmetamas, TLS nepavyksta, bandymas baigiasi pagal laiką arba brokeris atmeta jūsų prisijungimo duomenis, nurodydamas priežastį.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Darbalaukyje brokeris su privačios sertifikavimo institucijos sertifikatu veikia, kai operacinė sistema tą instituciją patiki. Pridėję instituciją, iš naujo paleiskite programą.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+Žiniatinklio programoje naršyklė su brokeriu gali susisiekti tik per WebSocket. Naudojant paprastą brokerio adresą, įskaitant numatytąjį `mqtt.meshtastic.org`, **Bandyti ryšį** ir **Raskite temas netoli jūsų** sustoja su pranešimu „Naršyklė MQTT pasiekia tik per WebSocket. Nustatykite brokerio adresą į jo wss:// URL.“, ir taip pat būsena, kai **MQTT kliento tarpinis serveris** leidžia programai tarpinį ryšį; be jo būsena lieka **Neaktyvus**. Tai liečia tik tai, prie ko pati programa jungiasi; mazgas, pasiekiantis brokerį per savo Wi-Fi, nepakinta.
 
-### Find Topics Near You
+### Raskite temas netoli jūsų
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Regiono tema (`msh/US`) perduoda kiekvieną šliuzą regione. **Raskite temas netoli jūsų**, po šakninės temos lauku, klausosi brokerio vieną minutę ir sąraše rodo siauresnes šakninės temas, naudojamas aplink jus, su mazgų, girdėtų kiekvienoje, skaičiumi.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Netoli jūsų** rodo regioną, tada šalį, kai brokeris rodo ją naudojamą (`msh/EU_868/DE`), tada jūsų valstiją ar provinciją ir miestą, pavadintus pagal mazgo poziciją arba, jei jos nėra, pagal telefono ar kompiuterio, kuriuo naudojatės, vietą. Vietovių pavadinimus pateikia to įrenginio geokoderis, kur jis yra (Android), o jis gali juos tikrinti internete; pati vieta niekada nepasiekia brokerio. Bendruomenės šakninės temos, kurių pavadinimai nesako, kur jos yra (`msh/US/DMV`), rodomos, kai aptarnauja jūsų vietovę, pagal katalogą, kurį programa atnaujina iš Meshtastic API.
+- **Aktyvios temos** rodo kiekvieną kitą girdėtą šakninę temą. Pirmos rodomos šakninės temos jūsų valstijoje ar mieste, po jų — kaimyninių valstijų, o tada likusios.
+- **Pasirinktinė tema** priima bet kokią šakninę temą, kurią mazgas priima: iki 31 baito (raidės kaip æ, ø ir å skaičiuojamos po du), be galinio brūkšnio /, be `+` ar `#`. Pasiūlymai išlaiko jūsų vietovės raides, todėl šakninė tema, pavyzdžiui, `msh/EU_868/NO/Østlandet`, pasiūloma ir įrašoma taip, kaip parašyta.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Ieškiklis tik prenumeruoja ir nieko neskelbia. Pasirinkus temą, užpildomas šakninės temos laukas, ir nieko nepasiekia mazgo, kol neįrašysite. Jam reikia nustatyto LoRa regiono. Be vietos arba darbalaukyje jis vis tiek parodo regioną ir kiekvieną girdimą šakninę temą.
 
-### MQTT Proxy in This App
+### MQTT tarpinis serveris šioje programoje
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Jei jūsų mazgas neturi savo prieigos prie interneto, jis gali naudoti programą kaip savo MQTT šliuzą. Modulio konfigūracijoje įjunkite **MQTT įjungtas** ir **MQTT kliento tarpinis serveris**. Tada programa perduoda MQTT srautą tarp mazgo ir brokerio per jūsų telefono ar kompiuterio interneto ryšį.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Perjungiklis **MQTT tarpinis serveris šioje programoje** viršuje MQTT nustatymų ekrane rodo, ar šis tarpinis serveris veikia, ir leidžia jį iš karto išjungti (ar vėl paleisti), nekeičiant ir neįrašant iš naujo mazgo MQTT konfigūracijos. Šakninė tema, kurioje yra `+` ar `#`, sustabdo tarpinį serverį su pranešimu **MQTT sustabdytas: šakninėje temoje yra + arba #. Pašalinkite jį MQTT nustatymuose.** Pašalinkite simbolį, įrašykite MQTT nustatymus ir, kai mazgas vėl prisijungs, vėl įjunkite tarpinį serverį.
 
-### Default MT_SW Broker
+### Numatytasis viešasis brokeris
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Bendruomenė palaiko viešąjį brokerį `mqtt.meshtastic.org`. Jis skirtas bendram naudojimui ir bandymams.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Kai ši programa tarpina MQTT mazgui, ryšiai su tuo brokeriu visada naudoja TLS per 8883 prievadą, net jei **TLS įjungtas** išjungta. Tą atnaujinimą atlieka pati programa, o perjungiklis tai nurodo. Mazgas, pasiekiantis brokerį per savo Wi-Fi ar Ethernet, nieko neprimeta: jis naudoja **TLS įjungtas** kaip įrašyta, todėl įjunkite jį patys, kitaip mazgas prisijungs be šifravimo per 1883 prievadą. Bet kuriam kitam brokeriui perjungiklis lemia abiem atvejais. Prievadas, įrašytas adrese, pavyzdžiui, `broker.example.com:8884`, išlaikomas; be jo TLS naudoja 8883, o paprasti ryšiai — 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Privatumas:** žinutes viešajame brokeryje gali perskaityti kiekvienas, kas prenumeruoja. Privačioms žinutėms visada naudokite kanalo šifravimą.
 
-### Private Broker
+### Privatus brokeris
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Norėdami geresnio privatumo ir kontrolės, galite paleisti savo MQTT brokerį:
+- Mosquitto (lengvas, atviro kodo)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Sukonfigūruokite savo mazgą, kad jis nurodytų į jūsų privatų brokerį su tinkamais prisijungimo duomenimis.
 
-## Map Reporting
+## Pozicijų skelbimas žemėlapyje
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Kai **Pranešimas žemėlapiui** įjungtas, jūsų mazgas reguliariai skelbia žemėlapio pranešimą brokeriui. Pranešimas siunčiamas neužšifruotas, kokius bebūtų jūsų kanalų raktai, ir turi jūsų mazgo ID, ilgą ir trumpą vardą, apytikslę vietą, aparatinės įrangos modelį, vaidmenį, programinės įrangos versiją, LoRa regioną, modemo profilį ir pagrindinio kanalo pavadinimą.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Įjungus atsiranda sutikimo kortelė. Įjunkite **Sutinku.** ir pasirinkite **Žemėlapio skelbimo intervalą** — bent valandą; ekranas neįrašys, kol to nepadarysite. Slankiklis be savo etiketės nustato pozicijos tikslumą nuo 12 iki 15, o programa parodo gautą tikslumą kaip ± atstumą, kad galėtumėte skelbti apytikslę, o ne tikslią vietą.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Pranešimai atsiranda [meshmap.net](https://meshmap.net) ir panašiose bendruomenės žemėlapių paslaugose.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Privatumas:** žemėlapio pranešimą gali perskaityti kiekvienas, kas prenumeruoja brokerį. Jei nenorite skelbti savo apytikslės vietos, palikite **Pranešimas žemėlapiui** išjungtą.
 
-## Uplink vs Downlink
+## Siuntimas į MQTT ir gavimas iš MQTT
 
-| Direction    | Aprašymas                        |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Kryptis | Aprašymas |
+|-----------|-------------|
+| **Siuntimas į MQTT** | Žinutės iš tinklo → MQTT brokeris |
+| **Gavimas iš MQTT** | Žinutės iš MQTT brokerio → tinklas |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Siuntimas ir gavimas yra kiekvieno kanalo nustatymai, o ne MQTT modulio nustatymai. Atverkite **Nustatymai → Kanalai**, palieskite kanalą ir naudokite **MQTT siuntimas įjungtas** ir **MQTT gavimas įjungtas**. Kiekvienam kanalui, kurį norite perduoti į išorę, reikia įjungto siuntimo, o kiekvienam kanalui, į kurį norite įleisti MQTT srautą, — įjungto gavimo.
 
-## Message Formats
+## Žinučių formatai
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Šliuzai paketus skelbia kaip dvejetainius tinklo protobuf duomenis temoje `/2/e/` — ją naudoja mazgas–mazgas tinklo sujungimas.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Programinė įranga 2.7 ir senesnė taip pat gali skelbti žmogui suprantamą JSON temoje `/2/json/` tinklo išorės naudotojams, pavyzdžiui, skydeliams ir namų automatikai, kai įjungtas `json_enabled`. Programinė įranga 2.8 JSON palaikymą pašalino ir šį lauką ignoruoja. Programa rodo **JSON išvestis įjungta** tik mazgui su senesne programine įranga arba kol nustatymas dar įjungtas; kol jis įjungtas, programos MQTT tarpinis serveris taip pat prenumeruoja `/2/json/` temą ir iššifruoja tas žinutes.
 
-## Encryption & Privacy
+## Šifravimas ir privatumas
 
-Understanding the layered encryption model:
+Supraskite sluoksniuotą šifravimo modelį:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Kanalo šifravimas** vyksta tinkle *prieš* MQTT. Jei jūsų kanalas turi PSK, MQTT turinys jau užšifruotas — brokeris ir bet kurie prenumeratoriai mato tik šifruotą tekstą.
+2. **Šifravimas įjungtas** (modulio nustatymas) lemia, kurią paketo kopiją šliuzas skelbia — tai ne papildomas sluoksnis. Palikus įjungtą, brokeris gauna paketą, vis dar užšifruotą jūsų kanalo raktu. Išjungus, šliuzas skelbia iššifruotą paketą, todėl kiekvienas, kas prenumeruoja temą, skaito jūsų žinutes be šifravimo. Išjunkite tik tada, kai brokeris yra jūsų ir norite paprastų turinių skydeliui.
+3. **TLS** šifruoja TCP ryšį su pačiu brokeriu, apsaugodamas nuo tinklo lygio slaptos klausymosi.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Saugumas:** numatytasis viešasis kanalas turi gerai žinomą raktą. Žinutės numatytajame kanale, siunčiamos per MQTT, iš esmės yra **neužšifruotos** — jas gali iššifruoti bet kas. Privačioms žinutėms visada naudokite savo PSK.
 
-## Best Practices
+## Geriausia praktika
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Naudokite kanalo lygio šifravimą (PSK) kanaluose, kurie jungiasi prie MQTT
+- Neįjunkite MQTT mazge be savo prieigos prie interneto, nebent įjungtas **MQTT kliento tarpinis serveris** (mazgas kaupia žinutes, kurių negali išsiųsti, ir eikvoja atmintį)
+- Jautriems diegimams naudokite privatų brokerį
+- Būkite atidūs eterio laikui, kai iš užimtų MQTT temų gavimo siunčiate žinutes — kiekviena gauta žinutė naudoja radijo eterio laiką jūsų vietiniame tinkle
+- Apsvarstykite įjungti tik siuntimą, jei norite tik stebėti savo tinklą nuotoliniu būdu, be žinučių grąžinimo
 
-## Troubleshooting
+## Trikčių šalinimas
 
-### MQTT Not Connecting
+### MQTT nesijungia
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Patikrinkite Wi-Fi** — šliuzo mazgas turi turėti aktyvų interneto ryšį (Wi-Fi ar Ethernet). MQTT per pačią LoRa radijo jungtį neveikia.
+- **Patikrinkite prisijungimo duomenis** — su neteisingais duomenimis dauguma brokerių tyliai nepavyksta — patikrinkite, ar nėra tarpų pabaigoje.
+- **Ugniasienė** — 1883 prievadas (MQTT) arba 8883 (MQTT per TLS) turi būti pasiekiamas. Kai kuriuose tinkluose leidžiamas tik žiniatinklio srautas (prievadai 80 ir 443).
+- **DNS išsprendimas** — jei naudojate savo brokerio serverio vardą, patikrinkite, ar mazgas jį gali išspręsti. Pabandykite tiesiogiai brokerio IP adresą.
 
-### Messages Not Bridging
+### Žinutės netarpinamos
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Patikrinkite siuntimo ir gavimo nustatymus** — jei įjungtas tik siuntimas, žinutės eina iš tinklo į MQTT, bet ne atgal. Įjunkite gavimą priimančiame šliuze.
+- **Kanalų neatitikimas** — abu šliuzai turi naudoti tą patį kanalą su tuo pačiu PSK. Neatitikimas reiškia, kad žinutės užšifruotos skirtingais raktais ir atrodo kaip šiukšlės.
+- **Temų neatitikimas** — abu šliuzai turi naudoti visiškai tą pačią šakninę temą. Viešajame brokeryje regiono nustatymas perrašo numatytąją šakninę temą į `msh/<REGION>` (pavyzdžiui, `msh/US`), todėl šliuzai skirtinguose regionuose nesusitinka, kol abiem nenurodysite tos pačios aiškios šakninės temos. Programinė įranga 2.8.0 ir senesnė taip pat perrašo šakninę temą, prasidedančią `msh`, privačiame brokeryje.
+- **Ignoruoti MQTT įjungta** — regione su darbo ciklo riba mazgas, nustatant regioną, įjungia **Ignoruoti MQTT** (LoRa konfigūracija, **Išplėstiniai**) ir tada atmeta kiekvieną paketą, pasiekusį jį per MQTT. Išjunkite jį priimančiuose mazguose, o ne tik šliuze.
+- **Leisti MQTT išjungta** — viešajame brokeryje šliuzas perduoda kitų mazgų paketus tik tada, kai siunčiantis mazgas turi įjungtą **Leisti MQTT** (LoRa konfigūracija, **Išplėstiniai**). Jūsų pačių srautas tarpinamas bet kuriuo atveju; jūsų kaimynų — ne, kol jie nepasirinks.
 
-## Related Topics
+## Susijusios temos
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Nustatymai — Moduliai ir administravimas](settings-module-admin) — MQTT modulio konfigūracijos nuoroda
+- [Žinutės ir kanalai](messages-and-channels) — kanalų šifravimas ir PSK nustatymas
+- [MQTT integracijos vadovas](https://meshtastic.org/docs/software/integrations/mqtt) — išsami MQTT dokumentacija svetainėje meshtastic.org

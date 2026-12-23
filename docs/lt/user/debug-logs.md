@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Derinimo žurnalai
+parent: Naudotojo vadovas
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Derinimo žurnalai
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Kai kas nors veikia netinkamai, geriausia, ką galite pridėti prie klaidos pranešimo, – programos derinimo žurnalai. MT_SW gali juos surinkti **už jus, pačioje programoje** – jums nereikia `adb` ar jokių kompiuterio įrankių, kad juos surinktumėte.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Derinimo skydelį atverkite per **Nustatymai → Išplėstiniai → Derinimo skydelis**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Jei teikiate pranešimą, eksportuokite žurnalus (žr. [Eksportavimas](#exporting)) ir pridėkite `.txt` failą prie pranešimo: MT_SW klaidas praneškite per **Nustatymai → Pranešti apie klaidą ar idėją** (mūsų Discord, grupės ir mesh); tik tada, kai klaida pasireiškia ir originalioje programoje, galite ją pranešti [Meshtastic-Android problemų sekimo sistemoje](https://github.com/meshtastic/Meshtastic-Android/issues). Žurnalo įrašas, apimantis problemos momentą, paverčia „neveikia“ į kažką, ką kūrėjas iš tikrųjų gali atsekti.
 
-## The two tabs
+## Dvi skiltys
 
-The Debug Panel has three tabs:
+Derinimo skydelyje yra keturios skirtukai (**Įrenginio žurnalai** – MT_SW papildymas):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paketai** – iššifruotas mesh srautas, kurį jūsų mazgas išsiuntė ir gavo (protokolo lygio pranešimai). Naudinga diagnozuojant mesh ir maršrutizavimo elgesį.
+- **Programos žurnalai** – paties programos diagnostikos žurnalas (Android *logcat*), įskaitant pačios programos įspėjimus, klaidas ir steko pėdsakus. Paprastai būtent to reikia klaidos pranešimui.
+- **Įrenginio žurnalai** – tiesioginiai pačio įrenginio siunčiami žurnalai (tie patys, kaip jo nuoseklioje prievadoje), su paieška, lygių spalvomis ir eksportu. Pirmiausia įjunkite „Derinimo žurnalai“ įrenginio saugumo nustatymuose. Per Bluetooth jie veikia su bet kuria programine įranga; per Wi-Fi ir USB – tik su MT_SW programine įranga.
+- **Veidrodis** – tiesioginis prijungto mazgo ekrano vaizdas su nuotoliniais valdikliais; žr. [Veidrodis](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Skirtukuose **Paketai** ir **Programos žurnalai** yra po savo mygtuką **eksportuoti** ir kiekvienas sukuria savo failą, todėl galite paimti tą, kuris svarbus, – arba abu.
 
-## Viewing packets
+## Paketų peržiūra
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Skirtuke **Paketai** išvardyti kiekvienas įrašytas paketas; palieskite jį, kad išskleistumėte, įskaitant iššifruotą turinį, jei jis yra.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Paieška** – įrašykite **Ieškoti žurnaluose…**, kad paryškintumėte atitikmenis, ir juos peršokite rodyklėmis.
+- **Filtrai** – pridėkite savo teksto filtrus arba pasirinkite iš **Parengtų filtrų**: savo mazgo ID, transliacijos adresą `!ffffffff`, `decoded`, šiandienos datą ir kiekvieno prievado pavadinimą. Atitikties jungiklis perjungia tarp atitikties bet kuriam filtrui ir atitikties visiems.
+- **Nustatymai** – krumpliaračio piktograma rodo **Saugoti mesh žurnalus**, kuris įjungia arba išjungia paketų įrašymą į žurnalą, ir **MeshLog saugojimo laikotarpis** – nuo vienos valandos iki metų arba **Niekada neištrinti žurnalų**.
+- **Išvalyti žurnalus** – šiukšliadėžės piktograma pašalina visus išsaugotus paketus po patvirtinimo.
 
-## Viewing app logs
+## Programos žurnalų peržiūra
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Skirtuke **Programos žurnalai** rodomos naujausios žurnalo eilutės tik **iš šios programos** – niekada iš kitų jūsų telefono programų.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Paieška** – įrašykite į paieškos lauką, kad filtruotumėte atitinkančias eilutes.
+- **Lygio filtras** – žymos **V / D / I / W / E** perjungia Verbose, Debug, Info, Warn ir Error eilutes. Palieskite lygį, kad jį paslėptumėte; palieskite dar kartą, kad jį grąžintumėte. Fatal eilutės visada rodomos.
+- **Atnaujinti** – atnaujinimo piktograma iš naujo nuskaito naujausius žurnalus.
 
-Error and warning lines are tinted so problems stand out.
+Klaidų ir įspėjimų eilutės nuspalvintos, kad problemos išsiskirtų.
 
-## Mirror
+## Veidrodis
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Skirtuke **Veidrodis** rodomas prijungto mazgo ekranas. Jei ryšio nėra, rodoma **Neprijungta prie įrenginio.**, o jei mazgas nepraneša apie ekraną, rodoma **Ekrano veidrodžiui reikia naujesnės programinės įrangos** – tokiu atveju D-pad vis tiek siunčia klavišus.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Veidrodis išjungtas / Rodoma** – jungiklis nuolat perduoda ekraną, o **Atnaujinti** paima vieną kadrą. Elektroninio popieriaus ekrane geriau naudoti **Atnaujinti**, nes ekranas atsinaujina lėtai.
+- **D-pad** – rodyklių klavišai, **OK** ir **Atgal** paspaudžia mazgo mygtukus.
+- **Klaviatūra** – žymė **Klaviatūra** perima klavišus: rodyklės naršo, Enter yra OK, Esc yra atgal, o įvestas tekstas pasiekia mazgą. Mazge be jutiklinio ekrano bakstelėjus veidrodinį vaizdą taip pat perjungiama ši funkcija. Mazge su jutikliniu ekranu bakstelėjimas arba paspaudimas ir laikymas siunčia palietimą, o perbraukimas siunčia vieną kryptį.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Veidrodis sustoja, kai išeinate iš skirtuko, o valdikliai išjungti valdomame mazge.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Veidrodžiui reikia programinės įrangos, naujesnės nei 2.8.2, mazge, kuriame veikia BaseUI. InkHUD mazgų negalima rodyti veidrodyje, o Meshtastic UI (MUI) mazgus – tik su programine įranga, sukurta su MUI veidrodžiu (to nejungia nė vienas leidimas), ir tik plokštėse, kurios gali veikti ir su BaseUI. MUI mazgas perduoda vaizdą vienu metu tik vienam ryšiui, todėl kita programa vaizdo negaus, kol pirmoji nesustos.
 
-## Exporting
+## Eksportavimas
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Palieskite **atsisiuntimo** piktogramą, kad išsaugotumėte dabartinius žurnalus į failą. Programa pirmiausia parodo įspėjimą apie failo turinį – patvirtinkite jį, tada sistemos failų naršyklėje pasirinkite, kur failas bus išsaugotas. Failas pavadinamas laiko žyma (pavyzdžiui, `meshtastic_logcat_20260701_143312.txt`), todėl pakartotiniai eksportai niekada neperrašo vienas kito. Tas pats įspėjimas taikomas ir skirtuko **Paketai** eksportui. Po įspėjimo programa paklausia formato: tekstinio arba JSON (tie patys duomenys, be raktų ir slaptažodžių, struktūrizuota forma) paketų žurnalams, įrenginio žurnalams ir logcat.
 
-Attach that file to your GitHub issue.
+Pridėkite tą failą prie pranešimo (žr. aukščiau, kur jį siųsti).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Privatumas:** Eksportuojant automatiškai **paslepiami** privatūs raktai, administratoriaus raktai, sesijos slaptažodžiai ir kanalų PSK, o neapdoroti paketų baitai nerodomi. Viskas kita lieka – faile gali būti jūsų žinučių tekstas, tikslios vietos ir mazgų duomenys. Prieš viešai dalydamiesi perskaitykite jį, o jei abejojate – dalykitės privačiai.
 
-## Desktop
+## Darbalaukis
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Darbalaukio programoje nėra sistemos logcat, todėl skirtuke **Programos žurnalai** rodomas pačios programos surinktas žurnalo išvestis. Paieška, filtravimas ir eksportas veikia taip pat. Leidimo versijos įrašo Info, Warn ir Error eilutes; Verbose ir Debug eilutės rodomos tik kūrimo versijose.
 
-## Related Topics
+## Susijusios temos
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Pagalba ir dokumentacija programoje](help-and-docs) – šios dokumentacijos skaitymas neprisijungus programoje
+- [Ryšiai](connections) – jei problema yra prisijungimas prie jūsų mazgo iš pat pradžių

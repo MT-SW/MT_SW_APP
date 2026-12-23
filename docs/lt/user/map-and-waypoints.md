@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Žemėlapis ir žymės
+parent: Naudotojo vadovas
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Žemėlapis ir žymės
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Žemėlapio ekrane rodomos jūsų mesh tinklo mazgų geografinės pozicijos kartu su bendrinamomis žymėmis.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Žiniatinklio programoje žemėlapis, mazgų žemėlapiai, takai, maršruto žymėjimo žemėlapis ir aptikimo žemėlapis veikia MapLibre pagrindu, o [Vietos planuotojas](#site-planner) ir [žemėlapio sluoksniai](#map-layers) veikia ir čia. Importuoti failai ir padengimo įvertinimai išlieka tol, kol perkraunate arba uždarote naršyklės skirtuką, o `.kmz` failų importuoti negalima. Neprisijungus veikiantys žemėlapiai ir reljefo atsisiuntimai yra tik Android ir darbalaukio programose.
 
-## Map View
+## Žemėlapio rodinys
 
-The map displays:
+Žemėlapyje rodoma:
+- **Mazgų pozicijos** – spalvoti žymekliai kiekvienam mazgui, kuris praneša vietą
+- **Žymės** – bendrinami įdomūs taškai
+- **Jūsų pozicija** – jūsų dabartinė GPS vieta
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Mazgų žymekliai
 
-### Node Markers
+Kiekvienas mazgas, kuris praneša poziciją, rodomas kaip **mazgo žetonas** su mazgo trumpuoju pavadinimu. Žetonas nudažytas pagal paties mazgo tapatybės spalvą (pastovią spalvą, gaunamą iš jo mazgo numerio) – tą patį žetoną naudoja mazgų sąrašas, todėl mazgas visur atrodo vienodai. Žymeklio spalva **nerodo** prisijungimo arba atsijungimo būsenos. Kai mazgo pozicija atnaujinama tiesiogiai, jo žymeklis trumpam pulsuoja. Palietus žetoną, atsiveria to mazgo duomenys.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Žemėlapio valdymas
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Didinimas** – suspauskite pirštais arba naudokite +/- mygtukus
+- **Slinkimas** – tempkite, kad tyrinėtumėte
+- **Centras** – palieskite vietos mygtuką, kad sektumėte savo poziciją
+- **Mazgo palietimas** – palieskite mazgo žymeklį, kad pamatytumėte duomenis
 
-### Map Controls
+Plaukiojanti įrankių juosta suteikia greitą prieigą prie kompaso, žemėlapio tipo ir sluoksnių rinkiklių, mazgų filtrų, Vietos planuotojo ir vietos sekimo. Palieskite kompasą, kad vėl orientuotumėte į šiaurę viršuje, arba palieskite vietos mygtuką, kad sektumėte savo dabartinę poziciją. Kol žemėlapis seka jus, kompaso mygtukas vietoj to įjungia ir išjungia krypties fiksavimą, todėl žemėlapis sukasi kartu su telefonu. **Google Play** versijose, kol rodomas tinklo sluoksnis, prie jų prisijungia atnaujinimo mygtukas; **FOSS** ir **Darbalaukio** versijose tinklo sluoksnį atnaujinkite iš jo paties eilutės sluoksnių lape.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Žemėlapio plaukiojanti įrankių juosta su kompaso, filtro, atnaujinimo ir vietos valdikliais](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Žemėlapio filtravimas
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Palieskite filtro mygtuką plaukiojančioje įrankių juostoje, kad atvertumėte **Filtruoti žemėlapį**. **Rodymas** valdo, kas piešiama: **Tik mėgstamiausi**, **Rodyti žymes**, **Rodyti tikslumo apskritimus** ir slankiklis, kuris paslepia mazgus, iš kurių seniai nebuvo girdėta. **Mazgų vaidmenys** – tai žetonas kiekvienam įrenginio vaidmeniui, o **Visi** rodo visus vaidmenis; pažymėtas žetonas reiškia, kad tas vaidmuo rodomas. **Mazgai** dar labiau susiaurina rinkinį su **Slėpti neprisijungusius mazgus**, **Rodyti tik tiesioginius mazgus**, **Tik pasirašyti**, **Tik šifruoti**, **Neįtraukti MQTT**, **Rodyti ignoruojamus mazgus** ir **Įtraukti nežinomus** – tomis pačiomis taisyklėmis kaip mazgų sąrašo [filtro jungikliai](nodes).
 
-### Filtering the Map
+Taškas ant filtro mygtuko reiškia, kad bent vienas filtras slepia mazgus – patikrinkite jį prieš padarydami išvadą, kad mesh tinklas tylus. Išjungus **Rodyti žymes**, paslepiamos visos žymės, įskaitant jūsų pačių. **Rodyti ignoruojamus mazgus** prideda juos į žemėlapį, o ne rodo tik juos – skirtingai nei mazgų sąrašo **Rodyti tik ignoruojamus mazgus**.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## AR tinklo rodinys
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Tinklo rodinys piešia mazgus ir žymes ant telefono kameros vaizdo, kiekvieną kryptimi ir aukštyje, kur jis yra, su atstumu ir jo pozicijos amžiumi. Jam reikia galinės kameros ir orientacijos jutiklio, todėl jis rodomas tik Android telefonuose, kuriuose yra abu, tiek Google Play, tiek FOSS versijose. Darbalaukyje jo nėra. Atsidarius jis pirmiausia paprašo leidimo naudoti kamerą, o paskui – vietos.
 
-## AR mesh view
+Palieskite tinklo rodinio mygtuką (**Atverti tinklo rodinį**) tarp žemėlapio mygtukų, šalia planuotojo, kad pamatytumėte visą tinklą. Rodinys pirmiausia atsidaro kaip **reljefo panorama**: horizontas visomis kryptimis, matomas iš vietos, kur stovi jūsų mazgas (jo pozicija ir aukštis), su ant jo pastatytais mazgais. Vietą keičiate mygtuku „Nuo“: jūsų mazgas (numatytasis), šis telefonas, bet kuris kitas mazgas su pozicija arba ranka įvesta pozicija. Antenos aukštis pagal numatytuosius nustatymus apskaičiuojamas iš mazgo aukščio („Nuo mazgo“), o rankiniu būdu gali būti nustatomas (2, 5, 10, 20, 30 m). Mazgai piešiami kaip žemėlapyje (spalvotas ženkliukas su trumpuoju pavadinimu), su **žaliu** kontūru, kai jie stovi virš kalagūbrio priekyje, ir **raudonu**, kai kalnagūbris juos slepia. Tempkite, kad pasuktumėte rodinį, pasirinkite reljefo intervalą (2, 5, 15, 25, 40, 80 arba 100 km; tik įkelia reljefą) ir atskirai „Mazgai iki“ (25, 50, 100, 200, 500 arba 1000 km; pagal numatytuosius 100 km; mazgai už reljefo intervalo vis tiek piešiami ir slepiami tik kalvų, esančių įkeltame reljefe, būtų). Palieskite mazgą, kad atvertumėte jo duomenis. „Parinktys“ nustato rodomų mazgų antenų aukštį, radijo horizonto koeficientą (4/3 arba 1 grynai geometriniam), matymo lauką (60°–360°) ir tik matomų mazgų bei vardų rodymą. „Parinktyse“ taip pat galite įjungti **Pastatus** (pagal numatytuosius išjungta): skaidrių linija pakeliama OpenStreetMap pastatais. Juos atsisiunčiate vieną kartą („Atsisiųsti pastatus“, aplink jūsų prijungtą įrenginį: visi pastatai iki 15 km, tik aukštieji – aštuoni aukštai arba 20 m ir daugiau – esant 25, 50 arba 100 km), ir jie nuskaitomi iš įrenginio, todėl panoramos atidarymas lieka greitas; „Ištrinti išsaugotus pastatus“ juos pašalina. Tai tik geometrija: mazgas matomas gali būti vis tiek už radijo zonos, ką nusprendžia planuotojo ryšio profilis. Reljefas gaunamas iš to paties šaltinio kaip planuotojo (reikia interneto), o metodas – iš MeshRF Horizon vaizdo (GPL-3.0). Viršuje esanti kameros piktograma perjungia į žemiau aprašytą kameros rodinį, o iš kameros grįžimas veda atgal į panoramą. Takas arba maršruto žymėjimas atsidaro tiesiai kameros rodinyje. Rodinys filtruojamas pagal tuos pačius **Filtruoti žemėlapį** nustatymus kaip žemėlapis. Mazgų sąrašo meniu (palaikyti) mazgo išsamaus puslapio, jo kompaso lapo, pozicijų žurnalo ir maršruto žymėjimo žemėlapio atveriamas taip pat rodinys. Atverus iš mazgo, rodomas tik tas mazgas ir takas arba maršrutas, iš kurio atėjote. Panorama sukasi kartu su telefonu (mygtukas **Kompasas**; palietus rodinį kompasas išjungiamas, kad galėtumėte žvalgytis ranka). Mygtukas **Perkelti** rodo tą patį žemėlapį kaip pagrindinis (pagrindinis sluoksnis, mastelis, mazgai spalvotais ženkliukais) su kryžiumi viduryje: perkelkite jį ir paleiskite, ir panorama perbraižoma iš naujos vietos, bet kurioje srityje (**Grįžti prie mano mazgo** atkuria numatytą vietą). Jungiklis **Tik mėgstamiausi** „Parinktyse“ rodo tik mėgstamus mazgus. Mazgams, kurie neperduoda tikslios pozicijos, rodomi **tikslumo apskritimai**: žemės apskritimas perkėlimo žemėlapyje, elipsė, atitinkanti neapibrėžtumo dydį, panoramoje; išjunkite juos „Parinktyse“. Intervalas, antenų aukščiai, radijo horizonto koeficientas ir mazgų intervalas įsimenami. Rodinys naudoja tas pačias spalvas kaip ir kita programa. „Parinktyse“ taip pat yra **Neprisijungus veikiantis reljefas**: mygtukas „Išsaugoti reljefą“ įrenginyje išsaugo reljefą aplink vietą, iš kurios žiūrite, kiekvienam intervalui iki pasirinkto „Kiek reljefo išsaugoti“ (2, 5, 15, 25, 40, 80 arba 100 km; pagal numatytuosius 100 km) (užima maždaug dešimt ar kelias dešimtis MB, dydis rodomas). Išsaugotas reljefas veikia be interneto, ir panorama bei ryšio planuotojas jį naudoja; „Ištrinti išsaugotą reljefą“ jį pašalina. Reljefo išvaizdą (sušvelnintus kalnagūbrius, slėnių rūką, uolų tekstūrą, miškus, šiltą žemos saulės šviesą) lemia nustatymas **Panoramos kokybė** skiltyje „Daugiau parinkčių“: _Automatinė_ (numatytoji: pradeda nuo geriausios ir pati žemėja, kai vaizdas trūkinėja), _Geriausia_, _Labai gera_ arba _Gera_ (lengva). Rankinis pasirinkimas išjungia automatinį režimą. Kalnagūbriai turi stiklinį gradientą su šviesiu kontūru; uolų ir miškų tekstūra (grūdėtumas ir tamsus miškas šlaituose) įjungiama atskirai nustatymu **Uolų ir miškų tekstūra** (pagal numatytuosius išjungta).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Palieskite** mazgą, kad atvertumėte jo išsamų puslapį, arba žymę, kad atvertumėte jos informaciją.
+- **Palaikykite** mazgą arba žymę, kad ją surastumėte. Rodinys parodo, kiek pasukti ir pakreipti, telefonas spragteli artėjant, o pasiekus tikslą pulsuoja vieną kartą.
+- Mazgas, kurio pozicijos neapibrėžtumas apima jūsų pačių vietą, neturi prasmingos krypties, todėl vietoj to patenka į radarą apačioje. Nukreipkite telefoną žemyn, kad padidintumėte radarą.
+- Žymių geofences apibrėžtos kontūru, o rodinys praneša, kai esate viduje.
+- [Signalo apklausos](#signal-survey) sesijos, rodomos žemėlapyje, nudažomos ant žemės aplink jus tomis pačiomis spalvomis, iki maždaug 300 m. Kol apklausa įrašoma, rodinys tai nurodo įrašų skaičiumi, todėl galite eiti maršrutu ir stebėti, kaip užpildomas padengimas.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Kai jūsų telefono pozicija neturi aukščio, taikiniai rodomi lygiai su jumis ir rodinys praneša, kad kylis yra apytikslis. Jei nėra leidimo naudoti kamerą arba telefonas pernelyg karštas, rodinys tęsiasi kaip kompasas.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Žymės
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Žymės yra bendrinami įdomūs taškai, matomi visiems jūsų mesh tinkle.
 
-## 3D map on Android XR
+### Žymės kūrimas
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Jūsų mazgas turi būti prijungtas – žemėlapis ignoruoja palaikymą, kai jis neprijungtas, nes žymės išsaugojimas reiškia jos transliavimą.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Palaikykite žemėlapį norimoje vietoje.
+2. Įveskite pavadinimą ir pasirenkamą aprašymą.
+3. Pasirinkite žymei piktogramą / emodzi.
+4. Palieskite **Siųsti**, kad bendrintumėte su mesh tinklu.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Žymės visada transliuojamos visam mesh tinklui pagrindiniame kanale. Skirtingai nei žinutė, žymės negalima nukreipti į vieną kanalą arba siųsti kaip tiesioginę žinutę.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Žymės savybės
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Savybė | Aprašymas |
+|----------|-------------|
+| Pavadinimas | Trumpas identifikatorius (ne daugiau kaip 29 simboliai) |
+| Aprašymas | Pasirenkamas ilgesnis aprašymas |
+| Piktograma | Žemėlapio vaizdinis žymeklis emodzi |
+| Užrakinta | Jei užrakinta, redaguoti arba ištrinti gali tik kūrėjas |
+| Galiojimo pabaiga | Pasirenkama automatinio pašalinimo data ir laikas |
+| Geofence | Pasirenkama įėjimo / išėjimo įspėjimo sritis – žr. [Žymių geofences](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Žymės galiojimo pabaiga
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Žymė išlieka, kol ją ištrinate, nebent žymių redaktoriuje įjungiate **Baigia galioti**. Jungiklis pradeda galiojimo pabaigą po aštuonių valandų; pakeiskite ją su **Data** ir **Laikas** rinkikliais. Kai tas laikas praeina, žymė pašalinama, o tai tinka laikinoms žymėms, pavyzdžiui, sąjūdžio taškams, pavojams ar susitikimo vietoms.
 
-## Waypoints
+Pasibaigusios žymės automatiškai paslepiamos žemėlapyje, kad jos neužgožtų vaizdo. Galiojimo pabaigos skaičiavimas remiasi absoliučiu laiku, kurį pasirinkote, o ne trukme nuo to, kai žymė buvo sukurta ar gauta.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Žymių geofences
 
-### Creating a Waypoint
+Bet kuri žymė taip pat gali apibrėžti **geofence** – įspėjimo sritį – todėl jūs ar kiti gausite pranešimą, kai mazgas į ją įeina arba iš jos išeina:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Nustatykite **geofence spindulį** iš išankstinių nustatymų žetonų (arba **Išjungta**, kad išjungtumėte), arba palieskite **Nustatyti sritį žemėlapyje**, kad nubrėžtumėte pasirinktinę stačiakampę sritį.
+2. Kai sritis nustatyta, įjunkite **Pranešti apie įėjimą** ir (arba) **Pranešti apie išėjimą**.
+3. Pasirinktinai įjunkite **Tik mėgstamiesiems**, kad įspėjimai būtų siunčiami tik jūsų mėgstamiems mazgams.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Kadangi žymės (ir jų geofences) transliuojamos visam mesh tinklui, pagal numatytuosius nustatymus įspėjamas tik **kūrėjas**. Jei kas nors kitas su jumis bendrina žymę su geofence, jos išsamus rodinys siūlo **Pranešti man apie kirtimus** pasirinkimą, kad galėtumėte gauti įėjimo ir išėjimo įspėjimus ir jai.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Žymių tvarkymas
 
-### Waypoint Properties
+- Palieskite žymę, kad pamatytumėte jos pavadinimą, aprašymą ir geofence spindulį. **Google Play** versijose pirmas palietimas atveria žymeklio informacijos balionėlį – palieskite balionėlį, kad atvertumėte pačią žymę
+- **Užrakintas žymes** mesh tinkle gali pakeisti tik mazgas, kuris jas užrakino
+- Neužrakintas žymes gali redaguoti bet kuris mesh tinklo narys, kol esate prisijungę prie mazgo – išsaugojus žymė transliuojama iš naujo
+- Patvirtinus trynimą pašalinama jūsų pačių kopija. Norėdami ją pašalinti ir iš visų kitų žemėlapių, trynimo lange pasirinkite **Ištrinti visiems**; šis langelis rodomas tik žymei, kurią galite keisti (neužrakintai arba jūsų užrakintai), ir tik kol esate prisijungę
 
-| Property    | Aprašymas                                                                      |
-| ----------- | ------------------------------------------------------------------------------ |
-| Pavadinimas | Short identifier (max 29 characters)                        |
-| Aprašymas   | Optional longer description                                                    |
-| Icon        | Visual marker emoji on the map                                                 |
-| Užrakintas  | If locked, only the creator can edit or delete                                 |
-| Expiration  | Optional auto-remove date and time                                             |
-| Geofence    | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Žemėlapio sluoksniai
 
-### Waypoint Expiration
+Palieskite žemėlapio sluoksnių piktogramą, kad atvertumėte **Tvarkyti žemėlapio sluoksnius**. Čia importuojami jūsų paties perdangos `.kml`, `.kmz` arba GeoJSON formatu, įskaitant KMZ žemės perdangas (pagal koordinates susietus vaizdus, pavyzdžiui, eksportuotus topografinius ar aerofotografinius plytelių vaizdus), kurios uždengia savo nurodytas ribas. Pridėkite vieną pasirinkdami failą su **Pridėti sluoksnį**, atverdami failą su MT_SW arba bendrindami jį į programą iš kitos programos. Failas, atvertas ar bendrintas šiuo būdu, atmetamas, jei jis didesnis nei 50 MB (GeoJSON – 10 MB). **Pridėti tinklo sluoksnį** vietoj to priima pavadinimą ir `https://` URL, nurodantį KML ar GeoJSON failą (`http://` veikia ir darbalaukyje, bet Android sistemoje tik `localhost`); tada tas sluoksnis turi savo atnaujinimo mygtuką lape. Lapas slenka kaip vienas puslapis, todėl sluoksnių sąrašas lieka pasiekiamas po ilgu atsisiųstų regionų sąrašu. **Google Play** versijose įrankių juostos atnaujinimo mygtukas vienu metu iš naujo gauna visus matomus tinklo sluoksnius.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Sluoksnio dydis ribojamas, kad būtų apsaugota atmintis: GeoJSON sluoksnis, didesnis nei 10 MB, ir KML arba KMZ, didesnis nei 50 MB, atmetami importuojant ir nepiešiami, o `.json` failas, kuris nėra GeoJSON, atmetamas. **Google Play** versijose sluoksnis, turintis daugiau detalių, nei žemėlapis gali nupiešti, nepiešiamas, o pranešime nurodomas sluoksnis.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Importuoti sluoksniai išvardijami su jungikliu kiekvienam rodyti / slėpti ir galimybe pašalinti. Kiekvienas sluoksnis – importuotas arba įtaisytas perdanga – turi savo nepermatomumo slankiklį, kol įjungtas, todėl perdangą galima išblukinti, o ne tik išjungti. Tai veikia **Google Play** versijoje, FOSS versijoje ir **Darbalaukyje**, kuris dalijasi ta pačia sluoksnių saugykla ir failų rinkikliu.
 
-### Waypoint Geofences
+### Vietos planuotojas
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Vietos planuotojas** įvertina RF padengimą siųstuvui ir piešia jį žemėlapyje kaip spalvotą perdangą. Atverkite jį iš Vietos planuotojo mygtuko žemėlapio įrankių juostoje arba iš mazgo išsamaus puslapio su **Įvertinti padengimą** (rodoma tik mazgams su žinoma pozicija). Forma turi keturias dalis:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Vieta / siųstuvas**: pavadinimas, platuma ir ilguma, **TX galia (W)**, **Dažnis (MHz)**, **Antenos aukštis (m)** ir **Antenos stiprinimas (dBi)**. Žetonai, tokie kaip **Naudoti dabartinę mazgo vietą** ir **Naudoti žemėlapio centrą**, užpildo koordinates.
+- **Imtuvas**: **Imtuvo jautrumas (dBm)** ir **Imtuvo aukštis (m)**.
+- **Modeliavimo parinktys**: **Didžiausias nuotolis (km)**, nuo 1 iki 150.
+- **Rodymas**: **Spalvų paletė**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Palieskite **Įvertinti padengimą**, kad jį paleistumėte. Programa įvertinimą apskaičiuoja pati, naudodama ITU-R P.1812 sklidimo modelį per Mapterhorn reljefą, vienodai Google Play, FOSS, Darbalaukio ir žiniatinklio programose. Reljefas atsisiunčiamas pirmą kartą įvertinus sritį, todėl šiam žingsniui reikia interneto ryšio; jei nepavyksta, forma grįžta su pastaba patikrinti ryšį. Baigtas įvertinimas pridedamas prie **Tvarkyti žemėlapio sluoksnius** kaip padengimo įvertinimo sluoksnis, o žemėlapis į jį pereina.
 
-### Managing Waypoints
+### Signalo apklausa
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Vietos planuotojas prognozuoja padengimą; **Signalo apklausa** jį matuoja. Įjunkite **Įrašyti** lapo apačioje, tada eikite ar važiuokite su savo įrenginiu. Kiekvienas paketas, kurį įrenginys girdi per LoRa, įrašomas su signalo stiprumu (RSSI ir SNR) ir jūsų telefono vieta tuo metu. Apklausa tik klauso: į mesh tinklą nieko nesiunčia.
 
-## Map Layers
+![Signalo apklausos valdikliai, įrašantys sesiją, su spalvų legenda, šilumos žemėlapio jungikliu ir dviem sąrašuose esančiomis sesijomis](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Kiekvienas įjungimas **Įrašyti** pradeda naują sesiją, o išjungimas ją baigia. Sesija piešiama žemėlapyje, kol įrašoma: spalvoti kvadratai palei jūsų maršrutą, kiekvienas atstovauja geriausiam joje paimtam matavimui. Kvadratai gatvės lygyje yra maždaug 50 m pločio ir didėja, kai tolinate, todėl apklausa išlieka matoma miesto mastu.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Spalvos** įvertina kvadrato geriausią SNR pagal modemo nustatymą, kuriuo sesija įrašyta, – tą patį vertinimą naudoja signalo matuoklis: žalia – gera, geltona – patenkinama, oranžinė – bloga, o raudona – per silpna, kad į ją būtų galima remtis. Žr. [Kaip veikia signalo matuoklis](signal-meter).
+- **Palieskite kvadratą**, kad pamatytumėte jo SNR ir RSSI, kiek matavimų jame yra, kiek mazgų ten buvo girdėta ir kada gautas paskutinis. Linijos eina nuo kvadrato iki kiekvieno ten tiesiogiai girdėto mazgo, nudažytos to mazgo signalo spalva, todėl matote, kuris mazgas padengia kurią gatvę. Linija baigiasi ten, kur mazgas praneša savo poziciją, su tiksluma, kokia ji bendrinama; mazgas, kuris nebendrina pozicijos, linijos negauna.
+- **Rodyti kaip šilumos žemėlapį** pakeičia kvadratus švelniu švytėjimu tomis pačiomis spalvomis. Kiekviena spalva švyti ten, kur maršrutas ėjo per to įvertinimo kvadratus, todėl vieta, kurioje stovėjote ilgai, nešviečia ryškiau nei ta, pro kurią tik pravažiavote. Kol rodomas šilumos žemėlapis, kvadratų paspausti negalima.
+- **[AR tinklo rodinyje](#ar-mesh-view)** matomos sesijos nudažomos ant žemės aplink jus.
+- **Sesijos** išvardytos po jungikliu, naujausios pirmos. Akis parodo arba paslepia sesiją žemėlapyje, atsisiuntimo mygtukas eksportuoja jos matavimus kaip CSV į pasirinktą failą, o šiukšliadėžė ją ištrina.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Įrašymas išjungtas, kol jo neįjungiate, ir lieka įjungtas, kol jo neišjungiate arba kol programa neišsijungia, todėl vietą ji naudoja, kol programa veikia fone. Matavimai saugomi pagal įrenginį. Jie lieka jūsų įrenginyje, nebent juos eksportuojate, ir įtraukiami į duomenų bazės atsarginę kopiją. Matavimas įrašomas ten, kur yra įrenginys: pagal paties įrenginio GPS, kol jo paskutinis nustatymas yra senesnis nei 15 sekundžių, kitaip pagal jūsų telefono nustatymą, jei jis yra senesnis nei 15 sekundžių ir tikslus iki 50 m arba visai nepraneša tikslumo. Įrenginys su fiksuota pozicija arba GPS, kuris praneša, kad stovi vietoje, įrašomas toje pozicijoje. Įrenginiui, prijungtam per tinklą, telefono vieta naudojama tik tada, kai pats įrenginys nepraneša savo pozicijos, nes jis gali būti kitoje vietoje. Kai nėra nei vieno, nieko neįrašoma; eilutė po **Įrašyti** nurodo, kas trūksta, su mygtuku suteikti prieigą arba atverti vietos nustatymus. Įrašymas taip pat sustabdomas, kol nėra prijungto įrenginio, ir pirmas 15 sekundžių po prisijungimo. Signalo apklausa veikia Android, iPhone/iPad ir darbalaukyje. Kompiuteris neturi savo vietos, todėl naudoja tik prijungto įrenginio GPS poziciją; kol įrenginys jos nepraneša, eilutė po **Įrašyti** nurodo, kad laukiama.
 
-### Site Planner
+## Pozicijos bendrinimas
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Pozicijos bendrinimo įjungimas
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Jūsų mazgas bendrina savo GPS poziciją pagal:
+- **Transliavimo intervalas** – bendrinti poziciją pagal fiksuotą laikmatį
+- **Išmanioji pozicija** – bendrinti tik tada, kai nuvažiavote pakankamai toli; **Mažiausias intervalas** nustato trumpiausią tarpą tarp transliacijų, o **Mažiausias atstumas** – kiek turite nuvažiuoti
+- **Fiksuota pozicija** – skelbti platumą, ilgumą ir aukštį, kuriuos įvedate ranka, o ne GPS rodmenis
+- **GPS režimas** – **Įjungta**, **Išjungta** arba **Nėra šioje įrangoje**; siūloma tik tada, kai **Fiksuota pozicija** išjungta
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Pozicijos elgseną konfigūruokite **Nustatymai → Įrenginio konfigūracija → Pozicija**; išsaugojus ją, mazgas paleidžiamas iš naujo. Be ryšio ekranas atsidaro tik skaitymui, su raginimu prisijungti prieš ką nors keičiant. Pilną laukų sąrašą rasite [Nustatymai — įrenginys ir naudotojas](settings-radio-user).
 
-### Signal Survey
+### Privatumo aspektai
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Privatumas:** Pozicijos duomenys transliuojami visiems jūsų kanalo mazgams. Jei nenorite, kad jūsų vieta būtų bendrinama, nustatykite **GPS režimas** į **Išjungta** arba naudokite **Fiksuotą poziciją** kitur. Norėdami toliau bendrinti poziciją nenurodydami tikslios vietos, redaguokite kanalą **Nustatymai → Kanalai**, išjunkite **Tiksli vieta** ir nustatykite slankiklį po ja – tada kanalas skelbia apytikslę sritį, rodomą kaip ± atstumas, o ne tikslų tašką. Kanalas, kuris nėra saugiai šifruotas (vieno baito raktas, numatytasis raktas arba jokio rakto pagrindiniame kanale arba antriniame kanale, kurio pagrindinis yra vienas iš šių), negali perduoti tikslios vietos: jungiklis išjungtas su užrašu „Nepasiekiama kanale, kuris nėra saugiai šifruotas“, o slankiklis sustoja ties 15 bitų.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Žemėlapio šaltiniai
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Kiekviena versija siūlo bazinio žemėlapio rinkiklį iš žemėlapio įrankių juostos. **Google Play** versijos
+atsidaro su Google savo žemėlapio tipais; **FOSS** ir **Darbalaukio** versijos atsidaro su MapLibre vektorinėmis
+temomis. Toliau bazinio žemėlapio rinkiklyje visos trys siūlo tuos pačius rastrinius bazinius žemėlapius:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Bazinis žemėlapis | Pastabos |
+| --- | --- |
+| Įprastas / Palydovinis / Reljefas / Hibridinis | Tik Google Play – Google savo žemėlapio tipai |
+| Liberty | Numatytasis FOSS ir Darbalaukyje. Vektorinis gatvių žemėlapis |
+| Positron | Tik FOSS ir Darbalaukyje. Mažo kontrasto vektorinis žemėlapis; per jį mazgų žymekliai lieka įskaitomi |
+| Dark | Tik FOSS ir Darbalaukyje. Vektorinis žemėlapis, tinkantis tamsioms temoms |
+| OpenStreetMap | Klasikinės rastrinės gatvių plytelės |
+| OpenTopoMap | Rastrinis topografinis |
+| USGS Topo / USGS Imagery | Tik JAV |
+| Esri Topo / Esri Imagery | Topografiniai ir palydoviniai vaizdai |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Perdangas galima įjungti virš bet kurio bazinio žemėlapio iš sluoksnių lapo:
 
-## Position Sharing
+- **Oro radaras** – NOAA NEXRAD atspindžio duomenys (JAV)
+- **Šešėliuotas reljefas** – reljefas iš internetinio plytelių šaltinio, tik **FOSS** ir **Darbalaukyje**; Google
+  Play šešėliuotą reljefą piešia iš atsisiųsto neprisijungus veikiančio reljefo. Naudinga suprasti, kodėl ryšys
+  nepavyksta, nes LoRa nuotolį riboja reljefas
 
-### Enabling Position Sharing
+### Savo plytelių šaltinio pridėjimas
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Tamsi                                 | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Bet kuris XYZ plytelių galutinis taškas gali būti pridėtas kaip bazinis žemėlapis, visose versijose ir darbalaukyje. Atverkite
+**Tvarkyti pasirinktinius plytelių šaltinius** bazinio žemėlapio rinkiklio apačioje ir įklijuokite URL šabloną su `{z}`,
+`{x}` ir `{y}` – ir `{s}`, jei teikėjas naudoja besisukančius subdomenus. Pavyzdžiui, nacionalinė kartografijos tarnyba:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+**Android** sistemoje šablonas turi naudoti `https://`; paprastas `http://` veikia tik `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Plytelės saugomos diske, todėl slenkant nebeatsisiunčiama tai, ką ką tik žiūrėjote.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+**Android** sistemoje ta pati ekrano dalis taip pat importuoja vietinį `.mbtiles` archyvą, skirtą visiškai neprisijungus naudoti.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+**FOSS** versijose pirmiausia pasirinkite vektorinį bazinį žemėlapį – Liberty, Positron arba Dark – nes atsisiuntimas
+apibrėžtas pagal vektorinį stilių, o **Pradėti atsisiuntimą** rastriniame išjungtas. Sufokusuokite norimą sritį ekrane,
+tada sluoksnių lapo skiltyje **Talpyklos tvarkyklė** paspauskite **Pradėti atsisiuntimą**: tai sukuria pristabdytą paketą,
+apimantį dabartinį mastelį ir dar du lygius giliau. Paketo eilutėje paspauskite paleidimo mygtuką, kad atsisiųstumėte.
+Kol atidaroma neprisijungus veikianti duomenų bazė, skiltyje rodoma eigos juosta. Jei jos atidaryti nepavyksta,
+skiltyje rašoma **Neprisijungus veikiantys žemėlapiai šiame įrenginyje nepasiekiami** ir **Pradėti atsisiuntimą** lieka
+išjungtas. Jei srities išsaugoti nepavyksta, skiltyje rašoma **Šios srities nepavyko išsaugoti neprisijungus naudoti**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+**Google Play** versijoje sluoksnių lapo skiltis **Neprisijungusio režimo tvarkyklė** vietoj to atsisiunčia savo neprisijungus veikiančius
+regionus – vandenį, kelius ir administracines ribas, išgautus iš vieša Protomaps bazinio žemėlapio duomenų rinkinio ir piešiamus
+tiesiogiai kaip žemėlapio formos, o ne rastrinės plytelės. Sufokusuokite norimą sritį, paspauskite **Pradėti atsisiuntimą** ir, kai jis
+baigiasi, įjunkite **Rodyti žemėlapyje**, kad jį nupieštumėte. Jungiklis pagal numatytuosius nustatymus išjungtas, todėl atsisiuntimas niekada
+nepridengia tiesioginio žemėlapio be jūsų leidimo. Be tinklo jis taip pat įvardija matomas vietoves ir vandens telkinius. **Darbalaukyje**
+neprisijungus veikiančių bazinių žemėlapių atsisiuntimų nėra, nors toliau aprašytas neprisijungus veikiantis reljefas ten veikia.
 
-### Offline terrain
+### Neprisijungus veikiantis reljefas
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Šešėliuotą reljefą ir aukščio horizontales taip pat galima atsisiųsti naudoti neprisijungus, todėl atsisiųsta sritis vis tiek rodo,
+kodėl ryšys nepavyksta, kai nėra tinklo. Reljefo duomenis teikia Mapterhorn, o žemėlapyje nurodomas jo autorius. **Google Play**
+versijoje kiekvienas atsisiųstas regionas **Neprisijungusio režimo tvarkyklės** sąraše turi mygtuką **Atsisiųsti reljefą**. Reljefas
+priklauso tam regionui ir naudoja tą pačią saugyklos ribą, o per didelė sritis reljefui prašo priartinti arba pasirinkti mažesnį
+regioną. Atsisiuntus reljefą, mygtukas virsta jungikliais **Šešėliuotas reljefas** ir **Horizontalės**, abu išjungti, kol juos įjungsite.
+Šešėliuotas reljefas piešiamas visu stiprumu vienu mastelio lygiu giliau nei giliausias tai vietai atsisiųstas reljefas, iki
+pusės stiprumo nukrenta dviem lygiais giliau ir dingsta trečiame; horizontalės ir toliau piešiamos. **Google Play** versijoje įjungus
+**Šešėliuotas reljefas** taip pat siūloma **Šešeliuoti slėnius**, pagal numatytuosius išjungta, kuris paryškina slėnius ir tarpeklius
+pagal tai, kiek dangaus jie mato, nepriklausomai nuo to, į kurią pusę jie nukreipti šviesos atžvilgiu. **FOSS** ir **Darbalaukio**
+versijose sluoksnių lape yra atskira skiltis **Neprisijungus veikiantis reljefas**: sufokusuokite sritį, paspauskite
+**Pradėti atsisiuntimą**, ir nuo to laiko šešėliuotas reljefas bei horizontalės piešiamos automatiškai, kai atsisiųsta sritis matoma ekrane.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Veikimas neprisijungus
 
-### Going offline
+Ekrane virš žemėlapio rodoma piliulė **Neprisijungus – rodomi talpykloje saugomi žemėlapio duomenys**, kai įrenginys
+neturi tinklo ryšio. **Google Play** versijose, jei importavote vietinį `.mbtiles` archyvą, žemėlapis į jį
+persijungia automatiškai tą akimirką, kai tinklas nutrūksta – jokio jungiklio prisiminti nereikia – ir persijungia
+atgal, kai vėl prisijungiate, jei tuo tarpu nepasirinkote kito bazinio žemėlapio. **FOSS** versijose atsisiųsta
+neprisijungus veikianti sritis atvaizduojama savaime; piliulė ten tik informacinė. **Darbalaukis** atsisiunčia
+neprisijungus veikiantį reljefą, bet ne bazinių žemėlapių paketus, todėl piliulė ten taip pat tik informacinė.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Susijusios temos
 
-## Related Topics
+- [Mazgai](nodes) – peržiūrėkite ir filtruokite savo mazgų sąrašą
+- [Mazgų metrikos](node-metrics) – signalo kokybė ir pozicijos istorija atskiriems mazgams
+- [Vietinis Mesh aptikimas](discovery) – maršruto žymėjimas ir kaimyno informacija mesh topologijai suprasti
+- [Vienetai ir vietovė](units-and-locale) – atstumų ir koordinačių rodymo formatai
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Sklidimo sluoksnis
+
+Žemėlapio sluoksnių nustatymuose yra skiltis **Sklidimas (orų prognozė)**: spalvotas sluoksnis rodo, kur oras išplečia jūsų įrenginio dažnių juostos nuotolį. Yra pasirinkimas, kokio tipo, permatomumo slankiklis, valandos slankiklis (24 valandų prognozė) ir automatinis atnaujinimas. Aprašymas: [MT_SW funkcijos](mt-sw-features). Duomenys: Open-Meteo.com (CC BY 4.0). Prognozė atsisiunčiama **sritims**: galite pridėti kelias (iki 8), mažesnes, didesnes, smulkesnio ar stambesnio detalumo (**Pridėti sritį šiam vaizdui**, su detalumo pasirinkimu: įprastas, detalus, labai detalus). Sritys gali persidengti; kur jos persidengia, viršuje piešiama ta, kurios tinklelis smulkesnis. Kiekvieną sritį galima pavadinti (vardo laukas pridedant; nepavadintos vadinasi „Sritis 1, 2…“), o kelioms sritims žemėlapyje piešiami jų kontūrai. Kiekviena sritis pašalinama atskirai savo šiukšliadėžės mygtuku, o **Atnaujinti visas sritis** atsisiunčia visas iš karto, kiekvieną savo ribose. Sritys išsaugomos įrenginyje; automatinis atnaujinimas atnaujina jas visas kartu, kai seniausia prognozė yra kelių valandų senumo.

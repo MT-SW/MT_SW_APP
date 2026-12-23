@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Darbalaukio programa
+parent: Naudotojo vadovas
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Darbalaukio programa
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Šiame puslapyje aprašoma, kaip įdiegti MT_SW darbalaukio programą, prijungti mazgą ir kuo ji skiriasi nuo Android. Darbalaukio programa dalijasi savo pagrindiniu kodu su Android per Kotlin Multiplatform, todėl dauguma funkcijų veikia vienodai Linux, macOS ir Windows sistemose.
 
-## Installation
+## Įdiegimas
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Atsisiųskite `.deb`, `.rpm` arba `.AppImage` paketą iš [leidimų puslapio](https://github.com/meshtastic/Meshtastic-Android/releases). Kiekvienas pateikiamas x86_64 ir arm64 (aarch64) versijoms.
+- `.deb` paketas rekomenduoja `fonts-noto-color-emoji` paketą. Emodzi piešiami sistemos šriftais, todėl minimalioje darbalaukio sistemoje be spalvoto emodzi šrifto, pavyzdžiui, Raspberry Pi OS, įdiekite jį, kitaip emodzi bus rodomi kaip kvadratėliai. `.rpm` ir `.AppImage` tokios rekomendacijos neturi.
+- AppImage turi savo atnaujinimo informaciją, todėl AppImageUpdate ir kiti zsync pagrindu veikiantys atnaujintojai gali jį atnaujinti vietoje iki naujausio gamybinio leidimo.
+- Arba įdiekite iš Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Arba sukurkite iš šaltinio naudodami `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Atsisiųskite `.dmg` paketą iš [leidimų puslapio](https://github.com/meshtastic/Meshtastic-Android/releases). Jis sukurtas tik Apple silicon procesoriams.
+- Arba sukurkite iš šaltinio
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Atsisiųskite `.msi` arba `.exe` diegimo programą iš [leidimų puslapio](https://github.com/meshtastic/Meshtastic-Android/releases). Abi yra x64 versijos.
+- Arba sukurkite iš šaltinio
 
-## Connecting your node
+## Mazgo prijungimas
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Visi trys ryšio būdai yra skirtuke **Prisijungti**, kaip ir Android. Pasirinkite vieną su ryšio būdo pasirinkimu. Visą eigą rasite [Ryšiai](connections) puslapyje.
 
-### USB Serial (Primary)
+### USB nuoseklusis (pagrindinis)
 
-The most reliable connection method on desktop:
+Patikimiausias ryšio būdas darbalaukyje:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Prijunkite mazgą USB, pasirinkite **USB** ryšio būdo pasirinkime ir spustelėkite mazgo nuoseklųjį prievadą sąraše. Sąrašas pats atsinaujina, kai prievadai atsiranda ir dingsta.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Tinklu prijungtiems mazgams pasirinkite **Tinklas** ryšio būdo pasirinkime, tada arba:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Įjunkite **Ieškoti tinklo įrenginių** ir spustelėkite mazgą, kurį randa paieška, arba
+2. Spustelėkite **Pridėti įrenginį rankiniu būdu…** ir įveskite mazgo IP adresą arba vardą ir prievadą (numatytasis: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy darbalaukyje palaikoma per [Kable](https://github.com/JuulLabs/kable) biblioteką:
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Įsitikinkite, kad sistemoje yra Bluetooth adapteris, ir ryšio būdo pasirinkime pasirinkite **Bluetooth**.
+2. Spustelėkite **Ieškoti Bluetooth įrenginių**, tada pasirinkite savo mazgą sąraše.
 
-## Feature Parity
+## Funkcijų atitiktis
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Map                                                   | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Settings                                              | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Funkcija | Android | Darbalaukis | Pastabos |
+|----------|---------|-------------|----------|
+| Žinutės | ✓ | ✓ | Pilna atitiktis |
+| Mazgų sąrašas | ✓ | ✓ | Pilna atitiktis |
+| Žemėlapis | ✓ | ✓ | Interaktyvus MapLibre žemėlapis su bazinio žemėlapio ir perdangos pasirinkimu bei savais plytelių šaltiniais. Galima atsisiųsti neprisijungus veikiantį reljefą (šešėliavimą ir horizontales), bet neprisijungus veikiančių bazinių žemėlapių paketų ir vietinių `.mbtiles` archyvų – ne |
+| Žemėlapio sluoksniai (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Tas pats sluoksnių saugykla ir lapas kaip Android; importuoti failai rodomi darbalaukio žemėlapyje |
+| Vietos planuotojas | ✓ | ✓ | Programoje apskaičiuoja padengimo įvertį ir prideda jį prie žemėlapio kaip sluoksnį, kaip Android |
+| Nustatymai | ✓ | ✓ | Pilna atitiktis |
+| Bluetooth (BLE) | ✓ | ✓ | Per Kable darbalaukyje |
+| Programinės įrangos atnaujinimas | ✓ | ✓ | Programoje veikiantis USB, BLE ir Wi-Fi (ESP32) atnaujinimas veikia taip pat kaip Android. USB priežiūros eiga – nRF52/RP2040 gamyklinis trynimas ir įkrovos programos atnaujinimas – tik Android |
+| Pranešimai | ✓ | ✓ | Vietiniai OS pranešimai |
+| Valdikliai | ✓ | ✗ | Tik Android |
+| DI asistentas (Chirpy) | ✓* | ✗ | Tik Android su Google variantu |
+| Programos funkcijos (sistemos DI) | ✓† | ✗ | Tik Android su Google variantu |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy DI reikalauja Android 14+ Google varianto versijose su palaikoma technine įranga.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Programos funkcijos atveria programos veiksmus Android sistemos DI Google varianto versijose. Žr. [Programos funkcijos](app-functions).
 
-## UI Differences
+## Sąsajos skirtumai
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Darbalaukio programa naudoja tą pačią Compose Multiplatform sąsają, pritaikytą didesniems ekranams ir darbalaukio valdymui.
 
-### Keyboard Shortcuts
+### Klaviatūros spartieji klavišai
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Spartieji klavišai naudoja **⌘** (Command) macOS sistemoje ir **Ctrl** Windows bei Linux sistemose. (Super / Windows klavišas nepriskirtas.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Sparčiasis klavišas | Veiksmas |
+|---------------------|----------|
+| **⌘/Ctrl+Q** | Išeiti iš programos |
+| **⌘/Ctrl+,** | Atverti Nustatymus |
+| **⌘/Ctrl+1** | Perjungti į skirtuką Žinutės |
+| **⌘/Ctrl+2** | Perjungti į skirtuką Mazgai |
+| **⌘/Ctrl+3** | Perjungti į skirtuką Žemėlapis |
+| **⌘/Ctrl+4** | Perjungti į skirtuką Prisijungti |
+| **⌘/Ctrl+/** | Atverti Apie |
 
-### Window & System Tray
+### Langas ir sistemos sritis
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Lango keitimo dydis** – prisitaikantis išdėstymas keičiasi pagal lango matmenis
+- **Sistemos sritis** – uždarius langą jis sumažinamas į sistemos sritį, kad mesh veiktų fone, jei sistemos srities piktogramą galima spustelėti ir langą atverti vėl. Linux sistemoje tam reikia darbalaukio aplinkos su StatusNotifierItem sritimi. Kur tokios srities nėra, uždarius programa išsijungia
+- **Srities meniu** – dešiniuoju pelės klavišu spustelėkite srities piktogramą, kad pamatytumėte **Rodyti MT_SW** arba **Išeiti**. Kai mazgas prijungtas, meniu rodo ir jo pavadinimą, neskaitytas žinutes bei baterijos lygį
+- **Neskaitytų skaičius** – macOS sistemoje Dock piktograma rodo, kiek žinučių neskaityta
+- **Daugiau langų** – **Langas → Atverti žemėlapį naujame lange** atveria žemėlapį atskirame lange, o **Atverti skydelyje** viršuje esančiame pokalbyje ar mazgo duomenyse daro tą patį tam ekranui
+- **Prisegtos lentos** – **Langas → Prisegti lentą** prisega **Telemetriją**, **Mazgų sekiklį** arba **Maršruto žymėjimą** kaip mažą langą, kuris lieka virš kitų programų. Mygtukai viršuje išjungia **Visada viršuje**, sumažina nepermatomumą iki 40 % ir uždaro jį
+- **Įsimenamas išdėstymas** – langai ir lentos, atvirieji išeinant iš programos, kitą kartą paleidžiant atsiranda ten, kur buvo
+- **Miegas** – kompiuteris nesumiega programinės įrangos atnaujinimo metu ir mesh įrenginių paieškos metu, jei nustatyta palaikyti įrenginio budėjimą, tol, kol paieškos ekranas atviras
+- **Pelės sąveika** – žymeklio būsenos ir įprasta darbalaukio navigacija
 
-### Notification Preferences
+### Pranešimų nuostatos
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Darbalaukio programoje yra programos jungikliai, kuriais valdoma, kurie pranešimai rodomi. Juos rasite Nustatymų ekrano skyriuje **Programos pranešimai**: **Tiesioginių žinučių pranešimai**, **Naujų mazgų pranešimai**, **Mažo akumuliatoriaus pranešimai**, **Reakcijų pranešimai**, **Žymių pranešimai**, **Mazgo stebėjimas (mazgas tyli)**, **Signalo pranešimai** (žinutės su varpeliu), **Pranešimai iš įrenginio** ir **Atnaujinimų pranešimai**.
 
-## Built-in Documentation Browser
+## Įtaisyta dokumentacijos naršyklė
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Darbalaukio programoje yra įtaisyta dokumentacijos naršyklė, kad pagalbos turinys būtų greitai pasiekiamas neišeinant iš programos.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Dokumentacijos naršyklė su turinio rodiniu](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Naršyklė ieško puslapių pavadinimų ir raktinių žodžių visoje dokumentacijoje:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Paieška dokumentacijos naršyklėje](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Atskiri dokumentacijos puslapiai rodomi su visu formatavimu:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Dokumentacijos puslapis](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Kūrimas iš šaltinio
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Reikalavimai:
+- JDK diegti nereikia: `./kotlin` apvalkalas atsisiunčia Kotlin Toolchain ir pats paruošia savo JDK
+- Darbalaukio versijoms skirtam kūrimui Android SDK nereikia
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Žinomi apribojimai
 
-## Known Limitations
+- Atsisiunčiami neprisijungus veikiantys bazinių žemėlapių paketai ir vietiniai `.mbtiles` archyvai darbalaukyje neprieinami. Neprisijungus veikiantis reljefas prieinamas – žr. [Žemėlapis ir žymės](map-and-waypoints).
+- `.kml`/`.kmz`/GeoJSON sluoksnių importas veikia – žr.
+  [Žemėlapis ir žymės](map-and-waypoints#map-layers). Veikia ir savi tinklo plytelių šaltiniai –
+  žr. [Žemėlapis ir žymės](map-and-waypoints#adding-your-own-tile-source)
+- USB priežiūros eiga – nRF52/RP2040 gamyklinis trynimas ir įkrovos programos atnaujinimas – tik Android, o darbalaukio programa jos nesiūlo.
+  Vietoj jos naudokite [Web Flasher](https://flasher.meshtastic.org) (žiniatinklio įrašymo įrankį)
+- Kai kurios tik Android funkcijos (valdikliai, konkretūs pranešimų kanalai) nepasiekiamos
+- Našumas gali skirtis silpnesnės įrangos kompiuteriuose, kuriuose veikia Compose Desktop. Programa gali naudoti iki 90 % kompiuterio RAM atminties krūvai (asistento modeliui ir žemėlapiams reikia vietos); JVM paima tik tiek, kiek iš tikrųjų naudoja
+- BLE susiejimas (bonding) darbalaukyje nepalaikomas (susiejimas veikia be jo)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Susijusios temos
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Ryšiai](connections) – ryšio būdų apžvalga
+- [Programinės įrangos atnaujinimai](firmware) – programoje veikiantys USB, BLE ir Wi-Fi atnaujinimai veikia taip pat kaip Android
+- [Žemėlapis ir žymės](map-and-waypoints) – bazinai žemėlapiai, sluoksniai, savi plytelių šaltiniai ir ko darbalaukio žemėlapis nedaro

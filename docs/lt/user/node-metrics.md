@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Mazgo rodikliai
+parent: Naudotojo vadovas
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Mazgo rodikliai
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Mazgo informacijos ekrane pateikiama išsami kiekvieno jūsų mesh tinklo mazgo telemetrija ir rodikliai.
 
-## Viewing Metrics
+## Rodiklių peržiūra
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Eikite į **Mazgai**.
+2. Palieskite mazgą, kurį norite patikrinti.
+3. Slinkite iki skilties **Telemetrija** ir raskite norimą kategoriją — **Signalo kokybė**, **Įrenginio rodikliai**, **Aplinkos rodikliai**, **Oro kokybės rodikliai**, **Galios rodikliai**, **Pozicija** ir kitas.
+4. Palieskite eilutės atnaujinimo mygtuką, kad paprašytumėte mazgo naujo rodmens. Šalia esantis diagramos mygtukas atveria tos kategorijos istoriją ir pasirodo, kai mazgas pranešė tokio tipo telemetriją.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Mazgo informacija — vietinis įrenginys](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Eilutė **Pozicija** išsiskleidžia ir rodo vietos duomenis mazgams, kurie bendrina GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Pozicijos turinys eilutėje](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Pastaba:** rodikliai prieinami tik tada, kai nuotolinis mazgas juos pranešė. Rodikliai atsinaujina pagal kiekvieno mazgo telemetrijos nustatytus intervalus.
 
-## Device Metrics
+## Įrenginio rodikliai
 
-Basic operating information reported by each node:
+Pagrindinė kiekvieno mazgo pranešama veikimo informacija:
 
-| Metric        | Aprašymas                                                |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Voltage       | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| Rodiklis | Aprašymas |
+|--------|-------------|
+| Baterijos lygis | Dabartinis baterijos procentas |
+| Įtampa | Baterijos įtampos rodmuo |
+| ChUtil | Vietinio eterio laiko dalis, kuri naudojama |
+| AirUtil | Paskutinės valandos dalis, kurią šis mazgas praleido perduodamas |
+| Veikimo laikas | Laikas nuo paskutinio paleidimo iš naujo |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Įrenginio rodikliai mazgo informacijos ekrane kortelių neturi. Naudokite diagramos mygtuką jų eilutėje, kad atvertumėte Įrenginio rodiklių ekraną, kur baterijos lygis, įtampa, ChUtil ir AirUtil pavaizduoti laike, o kiekvienas rodmuo — įskaitant veikimo laiką — išvardytas su laiko žyma po jais. Ekrano viršuje pasirinkite laiko intervalą, o programos juostoje esančia įrašymo piktograma matomą istoriją eksportuokite kaip CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Patarimas:** kur kategorija vis dėlto rodo korteles — Aplinkos, Oro kokybės ir Galios — palieskite ir laikykite kortelę, kad nukopijuotumėte jos vertę į iškarpinę. Diagramų ekrane spauskite dviem pirštais, kad priartintumėte laiko ašį.
 
-## Environment Metrics
+## Aplinkos rodikliai
 
-Environmental sensor data (requires compatible hardware):
+Aplinkos jutiklių duomenys (reikia suderinamos aparatinės įrangos):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Temperatūra                          | BME280, BME680, SHT31 |
-| Drėgmė                               | BME280, BME680, SHT31 |
-| Barometric Pressure                  | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Rodiklis | Jutiklių pavyzdžiai |
+|--------|-----------------|
+| Temperatūra | BME280, BME680, SHT31 |
+| Drėgmė | BME280, BME680, SHT31 |
+| Atmosferos slėgis | BME280, BMP280 |
+| Dujų varža | BME680 |
+| IAQ (oro kokybė) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Aplinkos rodikliai braižomi laike, po vieną diagramą kiekvienam vienetui, sudėtą viena ant kitos: temperatūra, drėgmė, slėgis, o kiekvienas kitas mazgo pranešamas rodmuo gauna savo diagramą su vienetu Y ašyje. Drėgmė ir dirvos drėgmė eina nuo 0 iki 100%. Vienetas be duomenų diagramos negauna.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+BME680 **IAQ (oro kokybės patalpose)** indeksas yra viena 0–500+ vertė, apskaičiuota pagal dujų varžą, rodoma septynių juostų skalėje. Kiekviena juosta turi spalvą ir etiketę:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Geras               |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Etiketė |
+|-----|-------|
+| 0–50 | Puikus |
+| 51–100 | Geras |
+| 101–150 | Šiek tiek užterštas |
+| 151–200 | Vidutiniškai užterštas |
+| 201–250 | Stipriai užterštas |
+| 251–350 | Labai stipriai užterštas |
+| 351 ir daugiau | Ypač stipriai užterštas |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Mazgo informacijos ekrane **IAQ** plytelė pirmauja tarp aplinkos rodmenų. Ji rodo vertę su juostos etikete, pavyzdžiui, **120 (Šiek tiek užterštas)**, juostos spalva, o gradiento juosta parodo, kur vertė patenka skalėje. Palieskite ją, kad atvertumėte legendą.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![IAQ legenda su septyniomis juostomis ir jų spalvomis](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Patarimas:** aplinkos rodikliams reikia nuotoliniam mazgui prijungto jutiklio. Ne visi mazgai pateikia aplinkos duomenis. Pilną palaikomų jutiklių sąrašą žr. [Telemetrija ir jutikliai](telemetry-and-sensors).
 
-## Air Quality Metrics
+## Oro kokybės rodikliai
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Oro kokybė yra atskiras rodiklių rodinys mazgams, turintiems kietųjų dalelių, dujų indekso ar CO₂ jutiklį. Jis **atskiras nuo BME680 IAQ rodmens**, išvardyto Aplinkos rodikliuose — IAQ yra viena iš dujų varžos išvesta indeksas, o Oro kokybės rodinys braižo kietąsias daleles, LOJ, NOx ir CO₂ matavimus.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Pirmiausia rodomi indeksai, po jų CO₂, o tada neapdoroti kietųjų dalelių rodmenys: AQI, LOJ indeksas, NOx indeksas, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Aprašymas                                                                                                                                                                                                                                                                                       |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Rodiklis | Vienetas | Aprašymas |
+|--------|------|-------------|
+| AQI | EPA indeksas | EPA **NowCast** AQI, apskaičiuotas pagal mazgo neseniai užfiksuotą PM2.5 istoriją, su spalva pažymėta rimtumo etikete ir gradiento juosta. Rodmenys vidurkinami pagal valandą, kaip daro EPA, o AQI rodomas, kai paskutinėse 3 valandose yra rodmuo bent 2 valandoms |
+| LOJ indeksas | 1–500 | Sensirion LOJ indeksas (SGP40, SGP41, SEN5x): **Normalus** iki 100, **Vidutinis** iki 250, **Aukštas** iki 400, o daugiau — **Labai aukštas**, su gradiento juosta |
+| NOx indeksas | 1–500 | Sensirion NOx indeksas (SGP41, SEN5x): **Normalus** iki 20, **Vidutinis** iki 150, **Aukštas** iki 300, o daugiau — **Labai aukštas**, su gradiento juosta |
+| CO₂ | ppm | Anglies dvideginio koncentracija |
+| PM2.5 | µg/m³ | Kietosios dalelės iki 2,5 mikrono |
+| PM1.0 | µg/m³ | Kietosios dalelės iki 1,0 mikrono |
+| PM10 | µg/m³ | Kietosios dalelės iki 10 mikronų |
+| CO₂ temperatūra | °C / °F | CO₂ jutiklio pačio pranešama temperatūra (pvz., SCD4x) |
+| CO₂ drėgmė | % | CO₂ jutiklio pranešama santykinė drėgmė |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+CO₂ rodmenys nuspalvinti pagal rimtumą, kad oro kokybę galėtumėte įvertinti vienu žvilgsniu:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Geras    | < 1000    | Green    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Raudona  |
-| Evacuate | ≥ 30000                            | Dark red |
+| Juosta | CO₂ intervalas (ppm) | Spalva |
+|------|-----------------|-------|
+| Geras | < 1000 | Žalia |
+| Sunkus oras | < 2000 | Gintarinė |
+| Prastas | < 5000 | Oranžinė |
+| Nesaugus | < 30000 | Raudona |
+| Evakuotis | ≥ 30000 | Tamsiai raudona |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Oro kokybės rodmenys su CO₂ rimtumu, nuspalvintu pagal spalvas](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Eilutė **Oro kokybės rodikliai** visada rodoma mazgo informacijos ekrane; jos diagramos mygtukas pasirodo, kai mazgas pranešė oro kokybės telemetriją. Iš Oro kokybės rodinio galite:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Pasirinkti diagramų **laiko intervalą**. Kietųjų dalelių rodmenys dalijasi viena ašimi, mastelis parenkamas taip, kad nuliniai rodmenys liktų matomi, o CO₂ turi savo ašį dešinėje, todėl jos nesuplokština kitų.
+- Filtruoti **rodiklių žymas** — rodomi tik rodikliai, turintys duomenų. Kol žurnale yra AQI, diagrama prasideda nuo indeksų ir CO₂, o kietųjų dalelių rodmenys lieka nuo diagramos ir nuo tų žurnalo įrašų, kurie turi AQI. Žymė, kurią įjungiate ar išjungiate, išlieka tokia ir kitą kartą atidarius rodinį; Aplinkos diagramos legendos žymos veikia taip pat.
+- Palieskite plytelę **AQI**, **LOJ indeksas** ar **NOx indeksas** mazgo informacijos ekrane, kad atvertumėte jos legendą.
+- **Atnaujinti / paprašyti** naujausios oro kokybės telemetrijos.
+- **Eksportuoti į CSV**, kad analizuotumėte skaičiuoklėje.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Palaikomą oro kokybės aparatinę įrangą žr. [Telemetrija ir jutikliai](telemetry-and-sensors).
 
 ## Signalo kokybė
 
-Radio signal quality information:
+Radijo signalo kokybės informacija:
 
-| Metric      | Aprašymas                                                                      |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Rodiklis | Aprašymas |
+|--------|-------------|
+| SNR | Signalo ir triukšmo santykis (kuo didesnis, tuo geriau) |
+| RSSI | Gauto signalo stiprumo indikatorius (kuo arčiau 0, tuo geriau) |
+| Triukšmo lygis | Vietinis foninis RF triukšmas dBm (kuo neigiamesnis, tuo tyliau) |
 
-### Signal Quality Reference
+### Signalo kokybės nuoroda
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Signalo kokybė įvertinama pagal **SNR, palyginus su aktyvaus LoRa modemo profilio demoduliavimo riba**, o ne pagal fiksuotas ribas — tas pats SNR skirtinguose profiliuose reiškia skirtingus dalykus (pavyzdžiui, −16 dB Long Fast profilyje įvertinamas kaip Geras, o Short Fast — kaip Nėra). Kai yra ir RSSI, ir triukšmo lygio rodmuo, programa taip pat įvertina jų skirtumą pagal profilio ribą ir naudoja blogesnį įvertinimą. Kitu atveju RSSI yra tik rodmuo. Lentelėje *riba* yra profilio SNR riba.
 
-| Quality    | Criteria                                                         |
-| ---------- | ---------------------------------------------------------------- |
-| Geras      | SNR above the limit                                              |
-| Pakankamas | less than 5.5 dB below the limit                 |
-| Silpnas    | 5.5 dB to 7.5 dB below the limit |
-| Nėra       | more than 7.5 dB below the limit                 |
+| Kokybė | Kriterijai |
+|---------|----------|
+| Geras | SNR didesnis nei profilio riba |
+| Patenkinamas | mažiau nei 5,5 dB žemiau ribos |
+| Blogas | nuo 5,5 dB iki 7,5 dB žemiau ribos |
+| Nėra | daugiau nei 7,5 dB žemiau ribos |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Visą paaiškinimą žr. [Signalo matuoklio veikimas](signal-meter).
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Jūsų prijungto mazgo vietinė statistika taip pat rodoma Signalo kokybėje, kai ji prieinama. Šiuose žurnaluose yra triukšmo lygis, srauto skaitikliai, perdavimo skaitikliai, prisijungusių mazgų skaičiai ir veikimo laikas. Triukšmo lygio diagramoje brūkšnine linija pažymėta −85 dBm atskaitos linija, padedanti atpažinti užimtą RF aplinką.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Paprašyti** — paprašyti prijungto mazgo naujos vietinės statistikos telemetrijos ataskaitos
+- **Išvalyti** — pašalinti to mazgo vietinės statistikos žurnalus
+- **Įrašyti** — eksportuoti matomą vietinės statistikos istoriją kaip CSV
 
-## Power Metrics
+## Galios rodikliai
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Galios valdymo telemetrija (reikia INA jutiklio ar suderinamos aparatinės įrangos):
 
-| Metric  | Aprašymas                      |
-| ------- | ------------------------------ |
-| Voltage | Per-channel voltage reading    |
-| Current | Per-channel draw, in milliamps |
+| Rodiklis | Aprašymas |
+|--------|-------------|
+| Įtampa | Kiekvieno kanalo įtampos rodmuo |
+| Srovė | Kiekvieno kanalo sunaudojama srovė miliamperais |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Mazgo informacijos ekrane rodoma kortelė kiekvienam kanalui, kuris pranešė duomenis, iki aštuonių, pavadinimu, kurį suteikėte kanalui, arba **Kanalas** *N*. Kanalas, pranešęs tik įtampą ar tik srovę, rodo tik tą rodmenį. Diagramos mygtukas eilutėje **Galios rodikliai** atveria diagramų ekraną. Jame išvardytas žymos kiekvienam kanalui, pranešusiam duomenis, iki aštuonių, ir braižomas pasirinktas. Naudokite žymų apačioje esantį etikečių lauką, kad kanalui suteiktumėte savo pavadinimą, pavyzdžiui, Saulė ar Baterija. Programa iš įtampos ir srovės vatų neskaičiuoja.
 
-## Žinutės kelias
+## Maršruto sekimas
 
-Traceroute shows the path a message takes through the mesh:
+Maršruto sekimas parodo kelią, kuriuo žinutė keliauja per mesh tinklą:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Mazgo informacijos ekrano skiltyje **Telemetrija** palieskite eilutės **Maršruto sekimas** atnaujinimo mygtuką. Savo mazgo maršruto sekti negalima. Programa siunčia daugiausia vieną maršruto sekimą kas 10 sekundžių bet kuriam mazgui, o mazgų sąrašo meniu, palietus ir laikant, **Maršruto sekimas** naudoja tą patį atšilimo laiką.
+2. Programa siunčia maršruto sekimo užklausą tiksliniam mazgui. Užklausa istorijoje rodo **Laukiama atsakymo**, kol nusistovi.
+3. Rezultatuose rodomas kiekvienas šuolis su savo SNR.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Maršruto sekimo mygtuko žiedas rodo sekundes iki kitos leidžiamos užklausos, o mazgų sąrašo **Maršruto sekimas** rodo **Maršruto sekimas po** *N* **s** per tą patį laukimą.
 
-### Reading Traceroute Results
+### Maršruto sekimo rezultatų skaitymas
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Maršruto sekimas yra gražinimo kelionė, todėl kiekviename išsaugotame rezultate yra šuolių skaičius kiekviena kryptimi, **Pirmyn šuoliai** ir **Atgal šuoliai**, ir **Gražinimo laikas** sekundėmis. Rezultatas, pažymėtas **Tiesioginis**, pasiekė tikslą be tarpinio mazgo. Palieskite rezultatą, kad perskaitytumėte maršrutą, sekamą link paskirties, ir maršrutą, sekamą atgal iki jūsų, su kiekvieno šuolio SNR. Šiame rodinyje yra **Rodyti žemėlapyje**, kuris nubraižo tą patį kelią: maršrutas link paskirties nubrėžiamas ištisine linija, o maršrutas atgal iki jūsų — brūkšnine, jei pradžios ir paskirties mazgai abu bendrino poziciją.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Tarpinis mazgas, kuris maršrute neįrašė savęs, rodomas kaip **Nežinomas šuolis**, o tarpinis mazgas, apie kurį jūsų mazgas neturi įrašo, rodomas kaip jo mazgo ID, pavyzdžiui, `!a1b2c3d4`. Šuolis, kurio mazgas paskutinį kartą girdėtas per MQTT, pažymimas `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Istorijoje taip pat išsaugomi maršrutų sekimai, kurių ši programa neužsakė:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Stebėta** pažymi šio mazgo atsakymą į užklausą, pateiktą kitur, pavyzdžiui, pradėtą iš jūsų mazgo ekrano. Jame yra šuolių skaičiai, bet nėra gražinimo laiko, o taškai diagramoje rodomi kaip tuščiaviduriai žiedai.
+- **Sekė** *mazgas* pažymi maršrutą, kurį tas mazgas nusekė iki jūsų. Rodomas gaunamasis maršrutas su kiekvieno šuolio SNR, bet nėra grįžtamojo maršruto, gražinimo laiko ir žemėlapio, ir jis nerodomas diagramoje.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Rezultatas, pažymėtas **Nėra atsakymo**, reiškia, kad tikslas neatsakė per dvi minutes arba mesh tinklas pranešė, kad užklausos nepavyko pristatyti. Tikslinis mazgas gali būti už ryšio ribų, miegantis ar sukonfigūruotas neatsakyti. Palaukite, kol pasibaigs 10 sekundžių atšilimas, ir bandykite dar kartą; jei vis nepavyksta, pirmiausia išsiųskite tiesioginę žinutę, kad patikrintumėte, ar mazgas apskritai pasiekiamas.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Rezultatas, pažymėtas **Užklausų riba**, reiškia, kad jūsų mazgas atsisakė užklausos, nes siunčia vieną maršruto sekimą kas 10 sekundžių. Palaukite atšilimo ir bandykite dar kartą.
 
-## Pozicijos  duomenų žurnalas
+## Pozicijos žurnalas
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Diagramos mygtukas eilutėje **Pozicija** atveria mazgo pozicijos istoriją: jo trajektoriją žemėlapyje ir kiekvieno pozicijos pranešimo sąrašą su platuma, ilguma, matomais palydovais, aukščiu, greičiu, kryptimi ir laiko žyma. Programos juostoje galite:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Eksportuoti GPX**, kad trajektoriją išsaugotumėte kaip GPX failą. Pranešimai be GPS nustatymo praleidžiami.
+- Išsaugoti sąrašą kaip CSV.
+- **Išvalyti** įrašytą trajektoriją po patvirtinimo. To neįmanoma atšaukti.
+- Paprašyti nuotolinio mazgo naujos pozicijos.
 
-## Neighbor Info
+## Kaimynų informacija
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Rodo, kuriuos mazgus konkretus mazgas gali tiesiogiai girdėti — naudinga suprasti mesh topologiją. Eilutė **Kaimynų informacija** atsiranda, kai to mazgo kaimynų sąrašas pasiekė programą, arba kol modulis įjungtas jūsų prijungtam mazgui. Jos žurnale braižomas kiekvieno pranešimo kaimynų skaičius ir vidutinis SNR, o taip pat išvardijamas kiekvienas pranešimas ir kiekviena užklausa, į kurią neatsakyta. Modulio įjungimą žr. [Vietinio mesh tinklo atradimas](discovery#neighbor-info).
 
-## Host Metrics
+## Pagrindinio kompiuterio rodikliai
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Mazgai, veikiantys su MT_SW Linux pagrindiniame kompiuteryje, pavyzdžiui, Raspberry Pi, pateikia paties pagrindinio kompiuterio būklę — laisvą atmintį, laisvą diską, vienos, penkių ir penkiolikos minučių apkrovos vidurkius ir tai, kiek laiko pagrindinis kompiuteris veikia. Eilutė **Pagrindinio kompiuterio rodikliai** visada rodoma; jos diagramos mygtukas atsiranda, kai mazgas juos pranešė.
 
-## PAX Metrics
+## PAX rodikliai
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Mazgas, veikiantis su PAX skaitiklio moduliu, praneša, kiek Wi-Fi ir Bluetooth įrenginių matė netoliese, kaip minios dydžio įvertinimą, ir braižo abu skaičius kartu su jų suma. Eilutė **PAX rodikliai** visada rodoma; jos diagramos mygtukas atsiranda, kai mazgas juos pranešė. Skaičiai — tai įrenginių, o ne žmonių skaičius.
 
-## Related Topics
+## Susijusios temos
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Mazgai](nodes) — mazgų sąrašas, filtravimas ir rūšiavimas
+- [Telemetrija ir jutikliai](telemetry-and-sensors) — palaikomi jutikliai ir konfigūravimas
+- [Signalo matuoklis](signal-meter) — kaip signalo kokybė apskaičiuojama iš SNR ir RSSI
+- [Vietinio mesh tinklo atradimas](discovery) — maršruto sekimo detalės ir kaimynų informacija
+- [Vienetai ir vietovė](units-and-locale) — temperatūros, atstumo ir greičio rodymo formatai

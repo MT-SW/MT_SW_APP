@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Pagalba ir dokumentacija programoje
+parent: Naudotojo vadovas
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Pagalba ir dokumentacija programoje
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Ši pati naudotojo dokumentacija pateikiama **programos viduje**, todėl ją galite skaityti neprisijungę, neišeidami iš MT_SW. Atverkite ją per **Nustatymai → Pagalba ir dokumentacija**.
 
-## Browsing
+## Naršymas
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Dokumentacijos naršyklėje rodomas visų naudotojo vadovo puslapių sąrašas. Palieskite puslapį, kad jį perskaitytumėte; paveikslėliai ir nuorodos veikia taip pat, kaip čia.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Programos dokumentacijos naršyklės turinys](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Paieška
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Palieskite paieškos lauką dokumentacijos naršyklės viršuje, kad atvertumėte paieškos rodinį visame ekrane. Rašykite, kad filtruotumėte puslapius pagal pavadinimą ir raktinius žodžius – rezultatai atsinaujina rašant, tiesiai po tuo pačiu lauku. Rodyklė atgal arba klaviatūros paieškos mygtukas uždaro rodinį. Lauko nebesimato, kai slenkate puslapių sąrašu žemyn, ir jis vėl pasirodo, kai slenkate aukštyn.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Paieška programos dokumentacijoje](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Puslapis, atvertas naršyklėje:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Dokumentacijos puslapis, atvaizduotas programoje](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Puslapiai jūsų kalba
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Kai programos kalba nėra anglų, puslapis, turintis bendruomenės vertimą, atsiveria ta kalba, o po pavadinimu rodoma žymė **Bendruomenės vertimas**. Android versijoje su Google, jei puslapis neturi bendruomenės vertimo, jis atsiveria anglų kalba ir telefone yra išverčiamas automatiškai; tada rodoma žymė **Automatinis vertimas**. FOSS ir kompiuterio versijose tokie puslapiai rodomi anglų kalba.
 
-## Chirpy — the AI Assistant
+## Chirpy – DI asistentas
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** atsako į klausimus paprasta kalba apie MT_SW, remdamasis šia įtraukta dokumentacija. Palieskite Chirpy mygtuką dokumentacijos naršyklėje, įrašykite klausimą, o jis atsakys ir pateiks nuorodas į atitinkamus puslapius.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![DI asistentas Chirpy atsako į klausimą ir pateikia puslapių nuorodas](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy veikia tik Android versijoje su Google. FOSS ir kompiuterio versijose asistento mygtuko visai nėra – taip pat ir telefone, kurio techninė įranga negali paleisti įrenginyje veikiančio modelio. Naršymas ir pačios dokumentacijos paieška veikia įprastai visose platformose.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Privatumas:** Palaikomuose telefonuose su Google variantu Chirpy veikia **įrenginyje** naudodamas Gemini Nano – jūsų klausimai niekada neišeina iš jūsų telefono. Mažas modelis atsisiunčiamas pirmą kartą naudojant.
 
-## Related Topics
+## Susijusios temos
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Programos vertimas](translate) – kaip šie puslapiai išverčiami į kitas kalbas
+- [Programos funkcijos](app-functions) – atskira sistemos DI integracija (kitokia nei Chirpy)

@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Kaip veikia MT_SW signalo matuoklis
+parent: Naudotojo vadovas
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Kaip veikia MT_SW signalo matuoklis
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Signalo matuoklis — juostos ar būsenos spalva prie mazgo — skaičiuojamas kitaip nei juostos mobiliajame telefone ar Wi-Fi maršrutizatoriuje. Šis puslapis paaiškina, ką jis matuoja ir kodėl tas pats rodmuo skirtinguose profiliuose gali reikšti ką kita.
 
-## RSSI and SNR
+## RSSI ir SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Kiekvieną kartą, kai LoRa radijas priima žinutę, jis pateikia du matavimus:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (gauto signalo stiprumo indikatorius)** — neapdorota galia, pasiekianti anteną.
+- **SNR (signalo ir triukšmo santykis)** — kiek signalas viršija foninį triukšmą.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Patarimas:** įsivaizduokite RSSI kaip tai, kaip garsiai kalba draugas, o SNR — kaip lengvai galite išgirsti jo balsą kambario triukšme. Draugas, rėkiantis roko koncerte, gali būti garsus (aukštas RSSI), bet nesuprantamas (prastas SNR), o šnabždesys tyloje bibliotekoje — silpnas (žemas RSSI), bet visiškai aiškus (puikus SNR).
 
-## Decoding Below the Noise Floor
+## Dekodavimas žemiau triukšmo lygio
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Įprasti radijai, pavyzdžiui, FM ar Wi-Fi, praranda signalą triukšmui, kai foninis triukšmas stipresnis už jį (neigiamas SNR). LoRa sklaidos spektro moduliacija leidžia radijui išgauti signalą iš triukšmo net tada, kai triukšmas stipresnis, todėl neigiamos SNR reikšmės LoRa yra įprastos ir tikėtinos — pavyzdžiui, −10 dB reiškia, kad signalas 10 decibelų silpnesnis už foninį triukšmą.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Kiekvienas modemo profilis turi SNR ribą: mažiausią SNR, kuriuo tas profilis dar gali dekoduoti žinutę. Lėtesni profiliai toleruoja silpnesnį, triukšmingesnį signalą (neigiamesnė riba, didesnis nuotolis); greitesniams profiliams reikia stipresnio signalo (mažiau neigiama riba, trumpesnis nuotolis).
 
-## Rating Signal Quality
+## Signalo kokybės įvertinimas
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Programa įvertina signalo kokybę (Nėra, Blogas, Patenkinamas arba Geras) pagal SNR, palyginus su aktyvaus profilio SNR riba. Kai yra ir RSSI, ir triukšmo lygio rodmuo, ji taip pat įvertina skirtumą tarp jų pagal tą ribą ir naudoja blogesnį įvertinimą. Kitu atveju naudoja vien SNR.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Rankinės LoRa konfigūracijos atveju (be profilio) riba priklauso nuo tos konfigūracijos sklaidos koeficiento (SF), kaip ir profiliui su tuo pačiu SF. Siauros ir lite juostos turi savo ribas (siaura nuo −3/−7/−12 dB esant SF7, lite nuo −5/−10/−15 dB esant SF9), kurios mažinamos 2,5 dB kiekvienam didesniam SF.
 
-| Level      | Bars | Criteria                                                       | Meaning                                                                                             |
-| ---------- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Geras      | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Pakankamas | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Silpnas    | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Nėra       | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Kadangi įvertinimas priklauso nuo profilio, tas pats SNR skirtinguose profiliuose įvertinamas skirtingai. SNR −16 dB Long Fast profilyje (SNR riba −17,5 dB) įvertinamas kaip Geras, o Short Fast profilyje (SNR riba −7,5 dB) — kaip Nėra. Tarkime, `riba` yra aktyvaus profilio SNR riba:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Lygis | Juostos | Kriterijai | Reikšmė |
+|-------|------|----------|---------|
+| Geras | Visos | SNR didesnis nei `riba` | Patogiai virš demoduliavimo ribos — sveikas ryšys. |
+| Patenkinamas | 3 | mažiau nei 5,5 dB žemiau `riba` | Dekoduojama, bet artėja prie ribos. |
+| Blogas | 2 | nuo 5,5 dB iki 7,5 dB žemiau `riba` | Ant profilio galimybių ribos. |
+| Nėra | 1 | daugiau nei 7,5 dB žemiau `riba` | Gerokai žemiau profilio ribos; tolesni šio mazgo paketai greičiausiai prarasti. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Piktograma niekada nebūna tuščia, todėl juostas skaičiuokite atidžiai: viena juosta reiškia Nėra, o ne silpną, bet tinkamą ryšį, o Geras — tai vientisas kylis, o ne juostų rinkinys. Pilka trijų juostų piktograma su užrašu Nežinoma yra kitokia būsena — paketas neturėjo jokio SNR matavimo, o tai nėra tas pats, kas išmatuoti ir rasti per silpną.
 
-## Diagnosing Local Interference
+> ℹ️ **Pastaba:** maršruto sekimo ir kaimynų informacijos SNR spalvos taip pat naudoja aktyvaus profilio ribas. RSSI tekstas turi atskiras stiprumo spalvas: žalia virš −115 dBm, geltona virš −120 dBm, oranžinė virš −126 dBm, o raudona ties −126 dBm arba žemiau.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Vietinių trikdžių diagnostika
 
-## Where Signal Information Appears
+Puikus RSSI kartu su vieno ar dviejų juostų įvertinimu (Nėra ar Blogas) rodo vietinius trikdžius, o ne atstumą. Pigus maitinimo šaltinis, triukšmingas kompiuteris ar netoliese esantis siųstuvas gali sukurti pakankamai trikdžių, kad nuslopintų kitaip stiprų signalą.
 
-In the app, signal data appears in several places:
+## Kur rodoma signalo informacija
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+Programoje signalo duomenys rodomi keliose vietose:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Mazgų sąrašas** — signalo juostų piktograma, rodoma tik mazgams, kuriuos jūsų mazgas girdi tiesiogiai per LoRa. Mazgas, pasiekiamas per tarpinį mazgą, vietoj to rodo savo šuolių skaičių, nes jūsų mazgo išmatuotas SNR aprašo paskutinį šuolį, o ne visą kelią
+- **Mazgo informacija** — SNR, RSSI ir kokybės žodis kortelėje **Išsami informacija** ekrano viršuje
+- **Maršruto sekimas** — kiekvieno šuolio signalo kokybė kiekvienam tarpiniam mazgui
+- **Signalo kokybė** — istoriniai SNR ir RSSI duomenys rodiklių diagramose
 
-## Related Topics
+![Mazgo sąrašo įrašas, rodantis gerą signalo įvertinimą: 12,5 dB SNR, −42 dBm RSSI ir žalią signalo stiprumo piktogramą](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Susijusios temos
+
+- [Mazgai](nodes) — kur signalo juostos rodomos mazgų sąraše
+- [Mazgo rodikliai](node-metrics) — SNR/RSSI istorija ir kiekvieno mazgo signalo kokybės nuoroda
+- [Nustatymai — Įrenginys ir naudotojas](settings-radio-user) — modemo profiliai ir jų SNR ribos

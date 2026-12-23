@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Pradžia
+parent: Naudotojo vadovas
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Pradžia
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Šis puslapis aprašo MT_SW Android programos pirmo paleidimo eigą, kam reikalingas kiekvienas leidimas ir kaip vėliau į juos grįžti.
 
-## First Launch
+## Pirmas paleidimas
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Kai pirmą kartą atidarote programą, ji veda per įvadinę eigą, kuri sukonfigūruoja pagrindinius leidimus ir nustatymus. Atlikite kiekvieną žingsnį eilės tvarka arba praleiskite jį — čia niekas nėra vienkartinis pasiūlymas. Kiekvieną leidimą galite peržiūrėti ir suteikti vėliau skiltyje **Leidimai** programos **Nustatymai**.
 
-### Welcome Screen
+### Sveikinimo ekranas
 
-The welcome screen introduces MT_SW with three feature rows:
+Sveikinimo ekrane pristatoma MT_SW su trimis funkcijų eilutėmis:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Būkite ryšyje bet kur** | Bendraukite be mobiliojo ryšio tinklo su draugais ir bendruomene. |
+| **Kurkite savo tinklus** | Lengvai sukurkite privačius mesh tinklus saugiam ir patikimam ryšiui atokiose vietovėse. |
+| **Sekite ir dalykitės vietomis** | Dalykitės savo vieta realiuoju laiku ir koordinuokite grupę su integruotomis GPS funkcijomis. |
 
-Tap **Get started** to proceed through the setup flow.
+Palieskite **Pradėti**, kad pereitumėte per paruošimo eigą.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Sveikinimo ekranas](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Leidimai
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Programa paruošimo metu prašo kelių leidimų. Kiekvienas jų turi konkretų tikslą, o kai kurie būtini pagrindinei funkcijai.
 
-### Bluetooth Permission
+### Bluetooth leidimas
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth yra pagrindinis ryšio būdas tarp jūsų telefono ir mesh mazgo. Ekrane **Bluetooth** parodoma, ką jums duoda šis leidimas:
+- **Atradimas** — rasti ir atpažinti netoliese esančius MT_SW įrenginius.
+- **Konfigūravimas** — belaidžiu būdu tvarkyti įrenginio nustatymus ir kanalus.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Android 12 ir naujesnėse versijose Android klausia vieną kartą, dėl **Įrenginiai netoliese**, ir šis vienas suteikimas apima ir paiešką, ir prisijungimą. Be jo reikės naudoti USB ar TCP ryšius. Aparatinėje įrangoje be Bluetooth LE paruošimas šį ekraną praleidžia.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Vietos leidimas
 
-### Location Permission
+> ℹ️ **Pastaba:** Android 12 ir naujesnėse versijose vieta Bluetooth veikimui nebūtina. **Android 11 ir senesnėse** versijose vietos žingsnis yra vienas, Bluetooth ekrane, o ne du — tos versijos Bluetooth paiešką laiko vietos funkcija, todėl programa prašo Vietos, o ne „Įrenginiai netoliese“. Prašymas du kartus priartintų prie taško, kai Android nebesiūlo dialogo visai (antras atsisakymas Android 11; žymimasis langelis „Daugiau neklausti“ Android 10 ir senesnėse). **Android 12 ir naujesnėje** abu leidimai atskiri: „Įrenginiai netoliese“ deklaruojami kaip `neverForLocation`, todėl atsisakius vietos vis tiek galite rasti mazgą ir prisijungti prie jo.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW vietą naudoja ir:
+- Jūsų pozicijai rodyti mesh žemėlapyje
+- Atstumams iki kitų mazgų skaičiuoti
+- GPS koordinatėms bendrinti su kitais mesh nariais (jei įjungta)
 
-MT_SW also uses your location for:
+Android 12 ir naujesnėje versijoje pasirinkite **Tiksli**, kad bendrintumėte savo poziciją su mesh tinklu: apytikslis leidimas jus vis tiek parodo žemėlapyje, bet pozicijos bendrinimui reikia tikslios vietos.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Suteikite **„Naudojant programą“**. Programa nekreipiasi dėl vietos fone — `ACCESS_BACKGROUND_LOCATION` jos manifeste nėra — todėl Android nesiūlo parinkties „Visada“, o pozicijos atnaujinamos, kol programa veikia priekiniame plane arba vykdo savo priekinio plano tarnybą.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Atsisakius likusi programos dalis veikia toliau: Android 12 ir naujesnėje versijoje Bluetooth nepaveikiamas, o išjungiami tik žemėlapio pozicija ir pozicijos bendrinimas. Android 11 ir senesnėje versijoje sustoja ir Bluetooth paieška, nes būtent nuo šio leidimo ji priklauso — be to, kad paieška ką nors grąžintų, sistemoje turi būti įjungtos **Vietos paslaugos**.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Pranešimų leidimas
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Pranešimai jus įspėja apie:
+- Gaunamas žinutes iš kanalų ir tiesiogines žinutes
+- Naujus mazgus, prisijungiančius prie mesh tinklo
+- Žemą baterijos lygį nuotoliniame mazge
 
-### Notifications Permission
+Pranešimų nuostatas vėliau galima smulkiai sureguliuoti Android sistemos nustatymuose — programa sukuria atskirą pranešimų kanalą kiekvienai kategorijai (ir keletą vidinių, pavyzdžiui, fono tarnybai), todėl galite juos įjungti ar nutildyti atskirai.
 
-Notifications alert you to:
+### Kritinių įspėjimų leidimas
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Kritiniai įspėjimai yra aukšto prioriteto pranešimai, kurie pralaužia režimą Netrukdyti — skirti skubiems mesh įspėjimams ir pilnoms žinutėms.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Šis žingsnis nėra vykdymo metu rodomas leidimo klausimas. Nėra suteikimo ar atsisakymo dialogo: mygtukas atveria Android sistemos nustatymų puslapį programos kanalui **Įspėjimo pranešimai**, kur patys įjungiate pralaužimo elgseną. Palieskite **Konfigūruoti kritinius įspėjimus**, kad atvertumėte tą puslapį, arba **Praleisti**, kad pereitumėte toliau — tą patį puslapį vėliau galite pasiekti per Android pranešimų nustatymus MT_SW. Šis žingsnis rodomas tik tada, kai ankstesniame ekrane suteikėte pranešimus; jei juos praleidžiate ar atsisakote, paruošimas tuo ir baigiasi.
 
-### Critical Alerts Permission
+### Leidimų peržiūra vėliau
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Skiltis **Leidimai** programos **Nustatymai** apibendrina, kokia kiekvieno vykdymo metu prašomo leidimo būklė. Android 12 ir naujesnėje versijoje ji išvardija penkis: **Leidimas įrenginiams netoliese** (Bluetooth), **Vietos leidimas**, **Programos pranešimai**, **Kameros leidimas** (kanalų, kontaktų ir prisijungimo kodų QR nuskaitymui) ir **Vietinio tinklo leidimas** (mazgų paieškai ir pasiekimui jūsų Wi-Fi tinkle). Aparatinėje įrangoje be Bluetooth LE eilutė **Leidimas įrenginiams netoliese** praleidžiama. Android 11 ir senesnėje versijoje viena eilutė **Vietos leidimas** apima ir Bluetooth, ir vietą, todėl jų yra keturios. Paskutiniai du paruošimo metu niekada neprašomi — tik tada, kai funkcija juos pirmą kartą reikalauja.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Skiltis rodo *Visi leidimai suteikti*, kai suteikti visi leidimai, *Nieko nereikia jūsų dėmesio*, kai kai kurie niekada nebuvo prašyti, ir nurodo skaičių, kai kuris nors atsisakytas — tada ji pati išsiskleidžia. Eilutę bet kada galite išskleisti arba suskleisti paliesdami ją:
 
-### Reviewing permissions later
+| Būsena | Ką daro eilutės palietimas |
+|---|---|
+| **Suteikta** | Atveria sistemos puslapį, kad galėtumėte peržiūrėti ar atšaukti |
+| **Dar neprašyta** | Prašo jo |
+| **Atsisakyta — palieskite, kad leistumėte** | Paaiškina, kam reikalingas leidimas, ir paklausia dar kartą, jei sutinkate |
+| **Užblokuota — palieskite, kad atvertumėte sistemos nustatymus** | Android neberodo savo dialogo, todėl atveriamas puslapis, kuriame galite jį vėl įjungti |
+| **Šioje Android versijoje nereikalinga** | Nieko — leidimo jūsų įrenginyje nėra |
+| **Tik apytikslė** | Rodoma vietos eilutėje, kol įjungtas pozicijos bendrinimas, o Android suteikia tik apytikslę vietą. Bendrinimui reikia tikslios vietos |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Tai svarbiausia pranešimams. Jei paruošimo metu juos atsisakėte, ši eilutė yra kelias atgal: Android nebeberodo dialogo, kai tvirtai atsisakėte (antras atsisakymas), ir tada ši eilutė persijungia į **Užblokuota** ir nukreipia į sistemos nustatymų puslapį. Pranešimų klausimas egzistuoja tik Android 13 ir naujesnėse versijose — senesnėse versijose pranešimai pagal numatymą įjungti ir valdomi Android nustatymais.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Po paruošimo
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Suteikus leidimus, programa atveria pagrindinę sąsają. Pirmas veiksmas turėtų būti prisijungimas prie mesh mazgo — išsamias instrukcijas žr. [Ryšiai](connections). Mazgas, kuriam dar nenustatytas LoRa regionas, pirmą kartą prisijungus atveria vedamąjį paruošimą — žr. [Po pirmo prisijungimo](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Patarimas:** jei paruošimo metu praleidote kai kuriuos leidimus, programoje atverkite skiltį **Leidimai** programos **Nustatymai**. Ten išvardytas kiekvienas vykdymo metu prašomas leidimas su dabartine būkle ir keliu atgal — įskaitant pranešimus, dėl kurių sistema pati daugiau neklaus.
 
-## After Setup
+Funkcijos klausia ir kontekste. Skirtuke **Prisijungti** kortelė virš įrenginių sąrašo paaiškina, kam reikalingas Bluetooth leidimas, ir siūlo **Suteikti leidimą**; kai Android nebeklausia, šis mygtukas tampa **Atverti nustatymus**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Programa įdiegiama Google TV ir veikia tik su nuotolinio valdymo pultu. Paruošimas baigiasi po Bluetooth žingsnio. Fokusas rodomas žiedu, o mazgų ir kontaktų sąrašai atsiveria pirmoje eilutėje; **Atgal** iš ekrano turinio perkelia į aktyvų skirtuką, o antras **Atgal** grąžina į pradžią. Žemėlapyje **Pasirinkti** pradeda slinkti nuotolinio valdymo rodyklėmis, dar kartą **Pasirinkti** priartina, palaikymas nutolina, o **Atgal** išeina. Skiltyje **Kanalai** prie kiekvieno kanalo yra **Perkelti aukštyn**, **Perkelti žemyn** ir **Ištrinti**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Pirmą kartą su mesh tinklais? Svetainės meshtastic.org [pradžios vadovas](https://meshtastic.org/docs/getting-started) aprašo aparatinės įrangos pasirinkimą, pradinę mazgo konfigūraciją ir pirmą mesh tinklo sąranką.
 
-## On Google TV
+## Susijusios temos
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Ryšiai](connections) — susiekite pirmą mazgą
+- [Žinutės ir kanalai](messages-and-channels) — išsiųskite pirmą žinutę
+- [Mazgai](nodes) — pamatykite, kas dar yra jūsų mesh tinkle
+- [Žemėlapis ir taškai](map-and-waypoints) — žiūrėkite mazgų pozicijas
+- [Nustatymai — Įrenginys ir naudotojas](settings-radio-user) — sukonfigūruokite savo mazgą ir naudotojo profilį
