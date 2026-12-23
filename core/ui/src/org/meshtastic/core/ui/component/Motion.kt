@@ -51,6 +51,12 @@ const val MOTION_APPEAR_MS = 750
 /** A state that changes in place: a colour, an icon, the fill of a bar (colour changes slider). */
 const val MOTION_CHANGE_MS = 300
 
+/**
+ * How much longer than the rest the things that slide take (large windows, games, screens, parts coming from the side):
+ * the eye follows their whole way, so at the same time they looked hurried.
+ */
+const val SLIDE_SLOWER = 1.3f
+
 /** [baseMs] at the default position of the slider of [option], more or less with the slider; 0 with it off. */
 @Composable
 fun rememberMotionMillis(baseMs: Int = MOTION_CHANGE_MS, option: String = UiOptions.VALUE_MOTION_SCALE): Int =
@@ -91,7 +97,7 @@ fun <T : Any> FadeMotion(value: T?, modifier: Modifier = Modifier, content: @Com
 /** An item of a row (a mark beside a name): the row makes room for it sideways while it fades in. */
 @Composable
 fun SideMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    val ms = rememberMotionMillis((MOTION_APPEAR_MS * SLIDE_SLOWER).toInt(), UiOptions.POP_MOTION_SCALE)
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,

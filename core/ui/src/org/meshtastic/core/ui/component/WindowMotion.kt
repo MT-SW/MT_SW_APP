@@ -121,8 +121,10 @@ internal constructor(
 /** The movement of one window, by the card and window slider and style in Look. */
 @Composable
 fun rememberWindowMotion(kind: WindowKind, baseCloseMs: Int = CLOSE_MS): WindowMotion {
-    val openMs = rememberMotionMillis(OPEN_MS, UiOptions.POP_MOTION_SCALE)
-    val closeMs = rememberMotionMillis(baseCloseMs, UiOptions.POP_MOTION_SCALE)
+    // A window that slides from the bottom takes longer than one growing out of the middle.
+    val slower = if (kind == WindowKind.BOTTOM) SLIDE_SLOWER else 1f
+    val openMs = rememberMotionMillis((OPEN_MS * slower).toInt(), UiOptions.POP_MOTION_SCALE)
+    val closeMs = rememberMotionMillis((baseCloseMs * slower).toInt(), UiOptions.POP_MOTION_SCALE)
     val smoothClose = LocalSmoothClose.current
     val style = rememberUiOptions()[UiOptions.POP_MOTION_STYLE]
     val scope = rememberCoroutineScope()

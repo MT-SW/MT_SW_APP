@@ -35,6 +35,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.component.SLIDE_SLOWER
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import kotlin.math.roundToInt
@@ -60,7 +61,7 @@ private const val HIDDEN_ALPHA = 0.01f
 internal fun Modifier.mapReveal(mapState: MapState): Modifier {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val shown = remember(mapState) { Animatable(HIDDEN_ALPHA) }
-    val settled by rememberUpdatedState(rememberScreenSettled())
+    val settled by rememberUpdatedState(rememberScreenSettled(1f / SLIDE_SLOWER))
     NativeMapFade(mapState) { shown.value }
     LaunchedEffect(mapState) {
         var idle = false

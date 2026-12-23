@@ -107,8 +107,8 @@ private const val MAP_ROUTE_PREFIX = "MapRoute"
  * showed up already part of the way through the animation, which looked like a jerk.
  */
 private const val START_DELAY_MS = 90
-private const val ENTER_MS = 450
-private const val EXIT_MS = 380
+private const val ENTER_MS = 585
+private const val EXIT_MS = 495
 private const val TAB_ENTER_MS = 300
 private const val TAB_EXIT_MS = 150
 private const val FADE_ENTER_MS = 220
