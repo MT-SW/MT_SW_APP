@@ -20,3 +20,6 @@ package org.meshtastic.feature.map.maplibre
 
 /** True where the map is a view of the system, shown through a hole in the app's own drawing (iPhone, iPad). */
 internal expect val mapUnderCover: Boolean
+
+/** Calls [release] when the system says it is short of memory (only where a map is kept, see [KeptMap]). */
+internal expect fun watchLowMemory(release: () -> Unit)

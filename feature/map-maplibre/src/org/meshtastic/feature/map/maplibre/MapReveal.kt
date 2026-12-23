@@ -68,6 +68,13 @@ private const val IOS_TILES_GRACE_MS = 600L
 private const val IOS_ON_SCREEN_MS = 100L
 private const val IOS_FADE_MS = 250
 
+/**
+ * A map kept from the last visit: the cover (without a circle) opens as soon as the screen has come in and the map has
+ * drawn a frame. The part of the entrance to wait for, and the longest wait for that frame.
+ */
+private const val KEPT_SCREEN_STANDS_AT = 0.42f
+private const val KEPT_FRAME_TIMEOUT_MS = 400L
+
 /** Not zero: a map that is not drawn at all would not start drawing. */
 private const val HIDDEN_ALPHA = 0.01f
 
@@ -112,26 +119,39 @@ private fun MapCover(mapState: MapState) {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val cover = remember(mapState) { Animatable(1f) }
     var covered by remember(mapState) { mutableStateOf(true) }
-    val settled by rememberUpdatedState(rememberScreenSettled(MAP_BUILT_AT))
+    val kept = remember(mapState) { KeptMap.wasShown(mapState) }
+    val settled by
+        rememberUpdatedState(rememberScreenSettled(if (kept) KEPT_SCREEN_STANDS_AT else MAP_BUILT_AT))
     LaunchedEffect(mapState) {
         val start = TimeSource.Monotonic.markNow()
 
         fun since() = start.elapsedNow().inWholeMilliseconds
         snapshotFlow { settled }.first { it }
-        Logger.withTag("MapDrawn").i { "map cover: screen ready after ${since()} ms, building the map" }
-        val drawn =
-            withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) { mapState.events.first { it is MapEvent.FrameRendered } } != null
-        Logger.withTag("MapDrawn").i { "map cover: first frame $drawn after ${since()} ms" }
-        // Watched beside the cover, so the log says when the tiles were complete even if that is after it has gone.
-        val tiles = launch {
-            mapState.events.first { it is MapEvent.Idle }
-            Logger.withTag("MapDrawn").i { "map cover: tiles complete after ${since()} ms" }
+        if (kept) {
+            val frame =
+                withTimeoutOrNull(KEPT_FRAME_TIMEOUT_MS) {
+                    mapState.events.first { it is MapEvent.FrameRendered }
+                } != null
+            Logger.withTag("MapDrawn").i { "map cover: kept map, frame $frame after ${since()} ms" }
+        } else {
+            Logger.withTag("MapDrawn").i { "map cover: screen ready after ${since()} ms, building the map" }
+            val drawn =
+                withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) {
+                    mapState.events.first { it is MapEvent.FrameRendered }
+                } != null
+            Logger.withTag("MapDrawn").i { "map cover: first frame $drawn after ${since()} ms" }
+            // Watched beside the cover, so the log says when the tiles were complete even if that is after it has gone.
+            val tiles = launch {
+                mapState.events.first { it is MapEvent.Idle }
+                Logger.withTag("MapDrawn").i { "map cover: tiles complete after ${since()} ms" }
+            }
+            val idle = withTimeoutOrNull(IOS_TILES_GRACE_MS) { tiles.join() } != null
+            Logger.withTag("MapDrawn").i { "map cover: opening after ${since()} ms, tiles ready $idle" }
+            delay(IOS_ON_SCREEN_MS)
         }
-        val idle = withTimeoutOrNull(IOS_TILES_GRACE_MS) { tiles.join() } != null
-        Logger.withTag("MapDrawn").i { "map cover: opening after ${since()} ms, tiles ready $idle" }
-        delay(IOS_ON_SCREEN_MS)
         cover.animateTo(0f, tween((IOS_FADE_MS * scale).roundToInt(), easing = LinearEasing))
         covered = false
+        KeptMap.shown(mapState)
         Logger.withTag("MapDrawn").i { "map cover: gone after ${since()} ms" }
     }
     if (covered) {
@@ -142,7 +162,7 @@ private fun MapCover(mapState: MapState) {
                 .background(MaterialTheme.colorScheme.surfaceContainer),
             contentAlignment = Alignment.Center,
         ) {
-            ProgressSpinner()
+            if (!kept) ProgressSpinner()
         }
     }
 }

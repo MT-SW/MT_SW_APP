@@ -19,3 +19,6 @@
 package org.meshtastic.feature.map.maplibre
 
 internal actual val mapUnderCover: Boolean = false
+
+// No map is kept here.
+internal actual fun watchLowMemory(release: () -> Unit) = Unit

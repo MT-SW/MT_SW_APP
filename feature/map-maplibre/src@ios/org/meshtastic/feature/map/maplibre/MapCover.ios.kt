@@ -18,4 +18,20 @@
 
 package org.meshtastic.feature.map.maplibre
 
+import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSOperationQueue
+import platform.UIKit.UIApplicationDidReceiveMemoryWarningNotification
+
 internal actual val mapUnderCover: Boolean = true
+
+internal actual fun watchLowMemory(release: () -> Unit) {
+    // Watched for as long as the app runs, so the observer is never taken back.
+    val _ =
+        NSNotificationCenter.defaultCenter.addObserverForName(
+            name = UIApplicationDidReceiveMemoryWarningNotification,
+            `object` = null,
+            queue = NSOperationQueue.mainQueue,
+        ) { _ ->
+            release()
+        }
+}

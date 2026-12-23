@@ -74,7 +74,6 @@ import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MapUiOptions
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.RenderOptions
-import org.maplibre.compose.map.rememberMapState
 import org.maplibre.compose.material3.LocationIndicatorDefaults
 import org.maplibre.compose.material3.LocationIndicatorLayer
 import org.maplibre.compose.overlay.include
@@ -253,7 +252,7 @@ fun rememberMeshMapState(
 
     InstallRadarSmoothing()
     val mapState =
-        rememberMapState(baseStyle = basemap.toBaseStyle(), initialCameraPosition = initialCameraPosition) {
+        rememberMainMapState(baseStyle = basemap.toBaseStyle(), initialCameraPosition = initialCameraPosition) {
             val state = checkNotNull(LocalMapState.current)
             // Whole zoom levels only: the contour tiles follow the level, not every frame of a pinch.
             val zoomLevel by remember(state) { derivedStateOf { state.cameraPosition.zoom.toInt() } }
