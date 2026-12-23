@@ -165,7 +165,7 @@ Eftir uppfærslu sýnir forritið sjálft gluggann "Hvað er nýtt í forritinu"
 
 Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: aðeins á ákveðnum tíma), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.
 
-Eftir villu bíður forritið eftir 2 pökkum af netinu og sendir einu sinni; eftir fleiri mistök bíður það eftir 5, 10 og síðan alltaf 15 pökkum. Árangur fer aftur í 2. Ein skilaboð í einu, aðeins frá síðustu 24 klukkustundum. Hafi aðeins staðfestingin týnst getur viðtakandinn fengið þau tvisvar. Aðeins í spjalli við einn aðila, ekki í rásum.
+Eftir villu bíður forritið eftir 2 pökkum af netinu og sendir einu sinni; eftir fleiri mistök bíður það eftir 5, 10 og síðan alltaf 15 pökkum. Árangur fer aftur í 2. Ein skilaboð í einu, aðeins frá síðustu 24 klukkustundum. Hafi aðeins staðfestingin týnst getur viðtakandinn fengið þau tvisvar.
 
 ## Vakt hnúts
 

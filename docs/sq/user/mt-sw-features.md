@@ -165,7 +165,7 @@ Ndërsa mbahet butoni SOS, në mes të ekranit shfaqet një buton i madh që pul
 
 Mesazhi pret në këtë pajisje dhe niset kur radioja e dëgjon sërish personin dhe ai nuk shënohet si mungues (në kanal: vetëm në një orë), ose në orën e zgjedhur. Aplikacioni duhet të punojë dhe të jetë i lidhur me radion; përndryshe niset më vonë. Mund të anulohet mbi fushën e shkrimit. Nuk përfshihet në kopjet rezervë.
 
-Pas një gabimi aplikacioni pret 2 paketa nga rrjeti dhe dërgon një herë; pas dështimeve të tjera pret 5, 10 dhe më pas gjithmonë 15. Suksesi kthehet te 2. Një mesazh në herë, vetëm të 24 orëve të fundit. Nëse humbi vetëm konfirmimi, marrësi mund ta marrë dy herë. Vetëm në biseda me një person, jo në kanale.
+Pas një gabimi aplikacioni pret 2 paketa nga rrjeti dhe dërgon një herë; pas dështimeve të tjera pret 5, 10 dhe më pas gjithmonë 15. Suksesi kthehet te 2. Një mesazh në herë, vetëm të 24 orëve të fundit. Nëse humbi vetëm konfirmimi, marrësi mund ta marrë dy herë.
 
 ## Roja e nyjës
 

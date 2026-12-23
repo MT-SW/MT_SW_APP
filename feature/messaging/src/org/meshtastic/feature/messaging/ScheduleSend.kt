@@ -119,11 +119,11 @@ internal fun ScheduleSendWindow(
         onDismiss = onDismiss,
         compact = true,
         info = {
-            // A channel has neither "when reachable" nor the automatic retry, so its "i" speaks of the time alone.
+            // A channel has no "when reachable", so its "i" speaks of the time alone there.
             if (directChat) {
                 InfoButton(Res.string.later_title, Res.string.later_info, Res.string.auto_retry_info)
             } else {
-                InfoButton(Res.string.later_title, Res.string.later_info_channel)
+                InfoButton(Res.string.later_title, Res.string.later_info_channel, Res.string.auto_retry_info)
             }
         },
     ) {

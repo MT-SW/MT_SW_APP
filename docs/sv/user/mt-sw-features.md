@@ -165,7 +165,7 @@ Medan SOS-knappen hålls nedtryckt visas en stor pulserande knapp mitt på skär
 
 Meddelandet väntar på den här enheten och går iväg när radion hör personen igen och den inte är markerad som borta (i en kanal: bara vid en tidpunkt), eller vid vald tid. Appen måste köras och vara ansluten till radion; annars går det senare. Det kan avbrytas ovanför skrivfältet. Det ingår inte i säkerhetskopior.
 
-Efter ett fel väntar appen på 2 paket från nätet och skickar en gång; efter fler misslyckanden väntar den på 5, 10 och sedan alltid 15. Lyckad sändning går tillbaka till 2. Ett meddelande i taget, bara från senaste dygnet. Gick bara kvittensen förlorad kan mottagaren få det två gånger. Bara i chattar med en person, inte i kanaler.
+Efter ett fel väntar appen på 2 paket från nätet och skickar en gång; efter fler misslyckanden väntar den på 5, 10 och sedan alltid 15. Lyckad sändning går tillbaka till 2. Ett meddelande i taget, bara från senaste dygnet. Gick bara kvittensen förlorad kan mottagaren få det två gånger.
 
 ## Nodvakt
 

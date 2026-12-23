@@ -165,7 +165,7 @@ Dok držite dugme SOS, u sredini ekrana se pojavljuje veliko pulsirajuće dugme;
 
 Poruka čeka na ovom uređaju i izlazi kad radio ponovo čuje osobu i ona nije označena kao odsutna (na kanalu: samo u određeno vreme), ili u izabrano vreme. Aplikacija mora da radi i bude povezana sa radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u rezervnim kopijama.
 
-Posle greške aplikacija čeka 2 paketa iz mreže i šalje jednom; posle novih neuspeha čeka 5, 10, a zatim uvek 15 paketa. Uspeh vraća na 2. Jedna po jedna poruka, samo iz poslednja 24 sata. Ako se izgubila samo potvrda, primalac je može dobiti dvaput. Samo u razgovorima sa jednom osobom, ne na kanalima.
+Posle greške aplikacija čeka 2 paketa iz mreže i šalje jednom; posle novih neuspeha čeka 5, 10, a zatim uvek 15 paketa. Uspeh vraća na 2. Jedna po jedna poruka, samo iz poslednja 24 sata. Ako se izgubila samo potvrda, primalac je može dobiti dvaput.
 
 ## Nadzor čvora
 

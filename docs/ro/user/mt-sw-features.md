@@ -165,7 +165,7 @@ Cât timp butonul SOS este ținut apăsat, în mijlocul ecranului apare un buton
 
 Mesajul așteaptă pe acest dispozitiv și pleacă atunci când radioul aude din nou persoana și ea nu apare ca absentă (pe canal: doar la o oră), sau la ora aleasă. Aplicația trebuie să ruleze și să fie conectată la radio; altfel pleacă mai târziu. Se poate anula deasupra câmpului de scris. Nu intră în copiile de rezervă.
 
-După o eroare aplicația așteaptă 2 pachete din rețea și trimite o dată; după alte eșecuri așteaptă 5, 10 și apoi mereu 15. Reușita revine la 2. Câte un mesaj, doar din ultimele 24 de ore. Dacă s-a pierdut doar confirmarea, destinatarul îl poate primi de două ori. Doar în conversațiile cu o persoană, nu pe canale.
+După o eroare aplicația așteaptă 2 pachete din rețea și trimite o dată; după alte eșecuri așteaptă 5, 10 și apoi mereu 15. Reușita revine la 2. Câte un mesaj, doar din ultimele 24 de ore. Dacă s-a pierdut doar confirmarea, destinatarul îl poate primi de două ori.
 
 ## Paznicul nodului
 

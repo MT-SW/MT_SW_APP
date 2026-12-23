@@ -33,7 +33,6 @@ import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.Node
-import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.NodePresence
 import org.meshtastic.core.model.NodePresenceState
 import org.meshtastic.core.repository.ConnectionStateProvider
@@ -207,16 +206,14 @@ class FieldGuardMonitorImpl(
     }
 
     /**
-     * With the automatic retry on: failed messages of chats with one person are sent once more, one at a time, at the
-     * pace of [RetryBackoff]. Never a message older than a day.
+     * With the automatic retry on: failed messages are sent once more, one at a time, at the pace of [RetryBackoff].
+     * Never a message older than a day.
      */
     private suspend fun retryFailed() {
         if (!prefs.autoRetry.value || connection.connectionState.value !is ConnectionState.Connected) return
         val failed = mutableListOf<Pair<String, Message>>()
         var found = false
         for (contact in packetRepository.getContacts().first().keys) {
-            // Channels are left alone: only a chat with one person is retried.
-            if (ContactKey(contact).addressString == NodeAddress.ID_BROADCAST) continue
             val own =
                 packetRepository
                     .getMessagesFrom(contact, limit = RESEND_LOOKED_AT) { Node(num = 0) }

@@ -165,7 +165,7 @@ Med držanjem gumba SOS se sredi zaslona pojavi velik utripajoč gumb; bela črt
 
 Sporočilo čaka v tej napravi in gre, ko radio osebo spet sliši in ni označena kot odsotna (v kanalu: le ob določeni uri), ali ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Prekličete ga nad vnosnim poljem. Ni v varnostnih kopijah.
 
-Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat. Samo v pogovorih z eno osebo, ne v kanalih.
+Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat.
 
 ## Stražar vozlišča
 

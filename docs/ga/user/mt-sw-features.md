@@ -165,7 +165,7 @@ Tá scáileán "SOS" ag "Gnéithe MT_SW" le cnaipe mór dearg (an cnaipe céanna
 
 Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann an raidió an duine arís agus nach bhfuil sé as láthair (i gcainéal: ag am áirithe amháin), nó ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Is féidir í a chealú os cionn an bhosca. Níl sí sna cúltacaí.
 
-Tar éis earráide fanann an aip le 2 phaicéad ón líonra agus seolann uair amháin; tar éis teipeanna eile fanann le 5, 10 agus ina dhiaidh sin le 15 i gcónaí. Téann rath ar ais go 2. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó. I gcomhráite le duine amháin, ní i gcainéil.
+Tar éis earráide fanann an aip le 2 phaicéad ón líonra agus seolann uair amháin; tar éis teipeanna eile fanann le 5, 10 agus ina dhiaidh sin le 15 i gcónaí. Téann rath ar ais go 2. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó.
 
 ## Faire nóid
 

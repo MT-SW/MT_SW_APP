@@ -165,7 +165,7 @@ Když držíte tlačítko SOS, uprostřed obrazovky se objeví velké pulzujíc�
 
 Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.
 
-Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát. Jen v rozhovorech s jedním člověkem, ne v kanálech.
+Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.
 
 ## Hlídač uzlu
 

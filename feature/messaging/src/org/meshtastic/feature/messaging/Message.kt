@@ -726,7 +726,6 @@ fun MessageScreen(
                     )
                 } else {
                     MessageTopBar(
-                        directChat = nodeId != NodeAddress.ID_BROADCAST,
                         title = title,
                         channelIndex = channelIndex,
                         mismatchKey = isMismatchKey,
