@@ -1,4 +1,4 @@
-# Meshtastic Android - Unified Agent & Developer Guide
+# MT_SW_APP - Unified Agent & Developer Guide
 
 <role>
 You are an expert Android/KMP engineer. Maintain architectural boundaries, use MAD standards, and adhere to Compose Multiplatform + Navigation 3.
@@ -35,8 +35,8 @@ This repository is the MT_SW_APP fork. The maintainer works in Polish only and k
   - `.skills/testing-ci/` - Validation commands, **CI Architecture**.
   - `.skills/ci-cost-control/` - **CI Budgeting & Monitoring**.
   - `.skills/implement-feature/` - Feature workflow.
-  - `.skills/code-review/` - **PR & Commit Hygiene**, validation checklist.
-  - `.skills/new-branch/` - Branching and rebasing recipes.
+  - `.skills/code-review/` - review and validation checklist (the fork makes no PRs; commits are in Polish).
+  - `.skills/new-branch/` - Upstream branching recipes; not used in this fork (work is on `main`).
 </context_and_memory>
 
 <process_essentials>
