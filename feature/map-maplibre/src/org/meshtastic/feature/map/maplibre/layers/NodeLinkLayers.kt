@@ -120,14 +120,14 @@ private fun HollowLinkLayer(id: String, source: GeoJsonSource, opacity: Float) {
         join = const(LineJoin.Round)
         color = feature[COLOR].convertToColor(const(Color.Gray))
         width = const((HOLLOW_EDGE_DP * 2 + HOLLOW_GAP_DP).dp)
-        opacity = const(opacity)
+        this.opacity = const(opacity)
     }
     LineLayer(id = "$id-core", source = source) {
         cap = const(LineCap.Round)
         join = const(LineJoin.Round)
         color = const(Color.White)
         width = const(HOLLOW_GAP_DP.dp)
-        opacity = const(HOLLOW_CORE_OPACITY)
+        this.opacity = const(HOLLOW_CORE_OPACITY)
     }
 }
 

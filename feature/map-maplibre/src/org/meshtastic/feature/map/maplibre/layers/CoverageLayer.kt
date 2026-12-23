@@ -78,8 +78,8 @@ private fun CoverageLevel(level: Int, color: Color, areas: List<CoverageArea>, o
             )
         }
     FillLayer(id = "$COVERAGE_LAYER_ID-level-$level", source = source) {
-        color = const(color)
-        opacity = const(opacity)
+        this.color = const(color)
+        this.opacity = const(opacity)
     }
 }
 

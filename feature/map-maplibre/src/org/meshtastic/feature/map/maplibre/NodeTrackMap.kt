@@ -452,7 +452,7 @@ private fun TrackPointLayer(
 ) {
     val source = rememberFeatureSource(points, snrByTime) { pointFeatures(points, snrByTime) }
     CircleLayer(id = "track-points", source = source) {
-        color =
+        this.color =
             if (snrByTime == null) {
                 const(color)
             } else {
@@ -500,12 +500,12 @@ private fun CompareTrackLayer(points: List<TrackPoint>, color: Color) {
     LineLayer(id = "compare-line", source = lineSource) {
         cap = const(LineCap.Round)
         join = const(LineJoin.Round)
-        color = const(color)
+        this.color = const(color)
         width = const(3.dp)
     }
     val pointSource = rememberFeatureSource(points, "compare") { pointFeatures(points) }
     CircleLayer(id = "compare-points", source = pointSource) {
-        color = const(color)
+        this.color = const(color)
         radius = const(4.dp)
         strokeColor = const(Color.White)
         strokeWidth = const(1.dp)

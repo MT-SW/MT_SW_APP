@@ -147,7 +147,7 @@ private fun RegionLayer(
         }
     val source = rememberImageSource(quad, prepared)
     RasterLayer(id = "$PROPAGATION_LAYER_ID-${region.id}", source = source) {
-        opacity = const(opacity)
+        this.opacity = const(opacity)
     }
 }
 

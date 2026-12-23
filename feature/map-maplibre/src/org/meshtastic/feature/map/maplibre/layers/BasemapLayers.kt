@@ -66,8 +66,9 @@ internal fun RasterBasemapLayer(basemap: Basemap.Raster) {
         )
     val dimmed = basemap.id == Basemaps.OpenStreetMapDark.id
     // In the black-and-white themes the map tiles lose their colour too (-1 = fully desaturated).
+    val monochrome = LocalMonochrome.current
     RasterLayer(id = "basemap-${basemap.id}", source = source) {
-        saturation = const(if (LocalMonochrome.current) -1f else 0f)
+        saturation = const(if (monochrome) -1f else 0f)
         // The darker map: light and dark swap places and the colours are turned back to their own side.
         brightnessMin = const(if (dimmed) DIM_DARKEST else 0f)
         brightnessMax = const(if (dimmed) DIM_LIGHTEST else 1f)
