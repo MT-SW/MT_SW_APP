@@ -27,7 +27,9 @@ settings:
     KOTLIN_CLI_WRAPPER_PATH: ../kotlin
     # Kompilator iOS (Release) potrzebuje dużo pamięci, a narzędzie daje mu domyślnie tylko 3 GB.
     # The iOS release compiler needs a lot of memory; the toolchain gives it only 3 GB by default.
-    _JAVA_OPTIONS: -Xmx12g
+    # TieredStopAtLevel=4: narzędzie wyłącza pełne przyspieszanie Javy (dobre dla krótkich zadań), a to trwa kilkadziesiąt minut.
+    # The toolchain stops the JVM's JIT at level 1 (meant for short jobs); this link runs for tens of minutes.
+    _JAVA_OPTIONS: -Xmx12g -XX:TieredStopAtLevel=4
     CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
     STRING_CATALOG_GENERATE_SYMBOLS: YES
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
