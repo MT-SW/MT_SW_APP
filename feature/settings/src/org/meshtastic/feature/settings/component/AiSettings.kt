@@ -418,13 +418,7 @@ internal fun AiSettings() {
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         )
     }
-    // A model that a newer one took over is listed only while it is on the device (or still coming).
-    val models =
-        AiModels.forRole(role).filter {
-            !it.replaced ||
-                states[it.id] == TranslatorModelState.Ready ||
-                states[it.id] is TranslatorModelState.Downloading
-        }
+    val models = AiModels.forRole(role)
     if (models.isEmpty()) {
         Text(
             text = stringResource(Res.string.ai_models_empty),

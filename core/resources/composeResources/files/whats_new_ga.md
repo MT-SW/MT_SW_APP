@@ -106,7 +106,7 @@
 - **Bluetooth: leabharlann Kable 0.46.0 nua (gach leagan).** Nuair nach n-éireoidh le nascadh ar Android ag socrú mhéid an phaicéid, téann an iarracht eile gan an iarratas sin. Léann ríomhaire méid an phaicéid ón ngléas. Le seiceáil ar ghléasanna.
 - **Nuashonrú firmware: níos mó iarrachtaí tar éis teip (gach leagan).** Nuair nach dtaispeánann gléas nRF52 é féin i mód nuashonraithe, iarrann an aip air é sin a dhéanamh go dtí ocht n-uaire. „Bain triail eile as” tar éis nuashonrú ESP32 a theip nascann sé leis an ngléas ar dtús. Trí Wi-Fi cuardaíonn sé an gléas níos faide (10 s in ionad 3 s). Nuair nach mbogann nuashonrú nRF52 trí Bluetooth, tagann cnaipe „Nuashonraigh trí USB” (le comhad féin iarrtar comhad .uf2). Trí Wi-Fi glactar le freagra ón ngléas nuashonraithe amháin.
 - **Innill AI níos nuaí (gach leagan).** Úsáideann an cúntóir, an t-aistritheoir agus an dictéáil llama.cpp b13665 agus whisper.cpp 1.9.6. Íoslódálfaidh an aip an innill as an nua. Nuashonraíodh Wire (OnDemand agus Sniffer) go 7.2.2 freisin.
-- Samhlacha nua le híoslódáil: Bielik 11B v3.2, Qwen4 35B A3B. Má tá na cinn roimhe seo agat (Bielik 11B v3, Qwen 3.6), is féidir leat iad a úsáid fós.
+- Samhlacha nua le híoslódáil: Bielik 11B v3.2, Qwen4 35B A3B. Baineann an aip na cinn roimhe seo (Bielik 11B v3, Qwen 3.6) léi féin; íoslódálann tú féin na cinn nua.
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 ## fix | Earráidí a ceartaíodh
 - Leagan brabhsálaí: Ní thaispeánann Safari 27.2 leathanach bán a thuilleadh, athluchtaíonn an insamhlú naisc agus an panorama an tír-raon arís, agus ní bhriseann earráid USB ghearr an nasc a thuilleadh.

@@ -106,7 +106,7 @@
 - **Bluetooth: újabb Kable 0.46.0 könyvtár (minden verzió).** Ha a csatlakozás Androidon a csomagméret egyeztetésénél nem sikerül, a következő próbálkozás e kérés nélkül megy. A számítógép a csomagméretet az eszköztől olvassa ki. Eszközökön ellenőrizendő.
 - **Firmware-frissítés: több újrapróbálkozás sikertelen után (minden verzió).** Ha az nRF52-eszköz nem jelenik meg frissítési módban, az alkalmazás még legfeljebb nyolcszor kéri ezt tőle. Az ESP32 sikertelen frissítése utáni „Újrapróbálás” előbb csatlakozik az eszközhöz. Wi-Fi-n keresztül tovább keresi az eszközt (10 s 3 s helyett). Ha az nRF52 frissítése Bluetooth-on nem indul el, megjelenik az „Frissítés USB-n keresztül” gomb (saját fájlnál .uf2 fájlt kér). Wi-Fi-n keresztül csak a frissítendő eszköz válaszát fogadjuk el.
 - **Újabb AI-motorok (minden verzió).** Az asszisztens, a fordító és a diktálás a llama.cpp b13665 és a whisper.cpp 1.9.6 verzióját használja. Az alkalmazás újra letölti a motort. A Wire (OnDemand és Sniffer) is 7.2.2-re frissült.
-- Új letölthető modellek: Bielik 11B v3.2, Qwen4 35B A3B. Akinek megvannak a korábbiak (Bielik 11B v3, Qwen 3.6), továbbra is használhatja őket.
+- Új letölthető modellek: Bielik 11B v3.2, Qwen4 35B A3B. A korábbiakat (Bielik 11B v3, Qwen 3.6) az alkalmazás magától törli; az újakat te töltöd le.
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 ## fix | Javított hibák
 - Böngészős változat: a Safari 27.2 már nem mutat üres oldalt, a kapcsolatszimuláció és a panoráma újra betölti a terepet, és a rövid USB-hiba már nem szakítja meg a kapcsolatot.

@@ -106,7 +106,7 @@
 - **Bluetooth: nyere Kable-bibliotek 0.46.0 (alle versjoner).** Når tilkobling på Android mislykkes ved fastsetting av pakkestørrelse, går neste forsøk uten denne forespørselen. Datamaskinen leser pakkestørrelsen fra enheten. Må kontrolleres på enheter.
 - **Firmware-oppdatering: flere forsøk etter feil (alle versjoner).** Når en nRF52-enhet ikke viser seg i oppdateringsmodus, ber appen den om dette inntil åtte ganger. «Prøv igjen» etter en mislykket ESP32-oppdatering kobler først til enheten. Over Wi-Fi leter den lenger etter enheten (10 s i stedet for 3 s). Når en nRF52-oppdatering over Bluetooth ikke går i gang, vises knappen «Oppdater via USB» (ved egen fil ber den om en .uf2-fil). Over Wi-Fi godtas bare svar fra enheten som oppdateres.
 - **Nyere AI-motorer (alle versjoner).** Assistenten, oversetteren og diktering bruker llama.cpp b13665 og whisper.cpp 1.9.6. Appen henter motoren på nytt. Wire (OnDemand og Sniffer) er også oppdatert til 7.2.2.
-- Nye modeller å laste ned: Bielik 11B v3.2, Qwen4 35B A3B. Har du de forrige (Bielik 11B v3, Qwen 3.6), kan du fortsette å bruke dem.
+- Nye modeller å laste ned: Bielik 11B v3.2, Qwen4 35B A3B. De forrige (Bielik 11B v3, Qwen 3.6) fjerner appen selv; de nye laster du ned selv.
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 ## fix | Rettede feil
 - Nettleserversjon: Safari 27.2 viser ikke lenger en tom side, lenkesimuleringen og panoramaet henter terrenget igjen, og en kort USB-feil bryter ikke lenger forbindelsen.

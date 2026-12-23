@@ -106,7 +106,7 @@
 - **Bluetooth: biblioteka më e re Kable 0.46.0 (të gjitha versionet).** Kur lidhja në Android nuk ka sukses te përcaktimi i madhësisë së paketës, provimi i radhës shkon pa atë kërkesë. Kompjuteri e lexon madhësinë e paketës nga pajisja. Për t'u kontrolluar në pajisje.
 - **Përditësimi i firmware-it: më shumë prova pas dështimit (të gjitha versionet).** Kur pajisja nRF52 nuk shfaqet në modalitetin e përditësimit, aplikacioni ia kërkon këtë deri në tetë herë. „Provo sërish” pas përditësimit të dështuar të ESP32 lidhet së pari me pajisjen. Përmes Wi-Fi kërkon pajisjen më gjatë (10 s në vend të 3 s). Kur përditësimi nRF52 përmes Bluetooth nuk fillon, shfaqet butoni „Përditëso përmes USB” (me skedar të vet kërkon skedarin .uf2). Përmes Wi-Fi pranohet vetëm përgjigjja nga pajisja që përditësohet.
 - **Motorë më të rinj AI (të gjitha versionet).** Asistenti, përkthyesi dhe diktimi përdorin llama.cpp b13665 dhe whisper.cpp 1.9.6. Aplikacioni do ta shkarkojë motorin nga e para. Përditësohet gjithashtu Wire (OnDemand dhe Sniffer) në 7.2.2.
-- Modele të reja për shkarkim: Bielik 11B v3.2, Qwen4 35B A3B. Kush i ka të mëparshmet (Bielik 11B v3, Qwen 3.6), mund t'i përdorë ende.
+- Modele të reja për shkarkim: Bielik 11B v3.2, Qwen4 35B A3B. Të mëparshmet (Bielik 11B v3, Qwen 3.6) aplikacioni i heq vetë; të rejat i shkarkoni vetë.
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 ## fix | Gabimet e korrigjuara
 - Versioni për shfletuesin: Safari 27.2 nuk shfaq më faqe bosh, simulimi i lidhjes dhe panorama ngarkojnë sërish terrenin, dhe një gabim i shkurtër USB nuk e ndërpret më lidhjen.

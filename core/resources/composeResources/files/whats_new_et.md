@@ -106,7 +106,7 @@
 - **Bluetooth: uuem Kable 0.46.0 teek (kõik versioonid).** Kui Androidil ühendamine ei õnnestu paketi suuruse määramisel, läheb järgmine katse ilma selle päringuta. Arvuti loeb paketi suuruse seadmelt. Seadmetel kontrollimata.
 - **Püsivara värskendus: rohkem katseid pärast ebaõnnestumist (kõik versioonid).** Kui nRF52 seade ei ilmu värskendusrežiimis, palub rakendus seda kuni kaheksa korda veel. „Proovi uuesti” pärast ebaõnnestunud ESP32 värskendust ühendub esmalt seadmega. Wi-Fi kaudu otsib seadet kauem (10 s 3 s asemel). Kui nRF52 värskendus Bluetoothi kaudu ei liigu, ilmub nupp „Uuenda USB kaudu” (oma faili puhul küsib .uf2 faili). Wi-Fi kaudu võetakse vastu ainult uuendatava seadme vastus.
 - **Uuemad AI mootorid (kõik versioonid).** Assistent, tõlk ja diktaat kasutavad llama.cpp b13665 ja whisper.cpp 1.9.6. Rakendus laadib mootori uuesti alla. Uuendatud on ka Wire (OnDemand ja Sniffer) versioonini 7.2.2.
-- Uued allalaaditavad mudelid: Bielik 11B v3.2, Qwen4 35B A3B. Kellel on eelmised (Bielik 11B v3, Qwen 3.6), saab neid edasi kasutada.
+- Uued allalaaditavad mudelid: Bielik 11B v3.2, Qwen4 35B A3B. Eelmised (Bielik 11B v3, Qwen 3.6) eemaldab rakendus ise; uued laadid alla ise.
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 ## fix | Parandatud vead
 - Brauseriversioon: Safari 27.2 ei näita enam tühja lehte, lingi simulatsioon ja panoraam laadivad jälle maastiku ning lühike USB-viga ei katkesta enam ühendust.

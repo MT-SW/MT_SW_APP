@@ -106,7 +106,7 @@
 - **Bluetooth: daha yeni Kable 0.46.0 kitaplığı (tüm sürümler).** Android'de bağlantı paket boyutunu belirlerken başarısız olursa, bir sonraki deneme bu istek olmadan yapılır. Bilgisayar paket boyutunu cihazdan okur. Cihazlarda doğrulanacak.
 - **Yazılım güncellemesi: başarısızlıktan sonra daha fazla deneme (tüm sürümler).** nRF52 cihazı güncelleme modunda görünmezse, uygulama cihazdan bunu en fazla sekiz kez daha ister. Başarısız ESP32 güncellemesinden sonra „Yeniden dene” önce cihaza bağlanır. Wi-Fi üzerinden cihazı daha uzun arar (3 sn yerine 10 sn). Bluetooth üzerinden nRF52 güncellemesi çalışmazsa „USB ile güncelle” düğmesi çıkar (kendi dosyada .uf2 ister). Wi-Fi üzerinden yalnızca güncellenen cihazın yanıtı kabul edilir.
 - **Daha yeni yapay zekâ motorları (tüm sürümler).** Asistan, çevirmen ve sesle yazma llama.cpp b13665 ve whisper.cpp 1.9.6 kullanır. Uygulama motoru baştan indirecek. Wire (OnDemand ve Sniffer) de 7.2.2 sürümüne güncellendi.
-- İndirilebilecek yeni modeller: Bielik 11B v3.2, Qwen4 35B A3B. Öncekilere (Bielik 11B v3, Qwen 3.6) sahip olanlar onları kullanmaya devam edebilir.
+- İndirilebilecek yeni modeller: Bielik 11B v3.2, Qwen4 35B A3B. Uygulama öncekileri (Bielik 11B v3, Qwen 3.6) kendisi siler; yenileri siz indirirsiniz.
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 ## fix | Düzeltilen hatalar
 - Tarayıcı sürümü: Safari 27.2 artık boş sayfa göstermiyor, bağlantı simülasyonu ve panorama araziyi yeniden alıyor, kısa bir USB hatası artık bağlantıyı koparmıyor.

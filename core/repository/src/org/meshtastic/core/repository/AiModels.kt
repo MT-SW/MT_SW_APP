@@ -130,11 +130,6 @@ data class AiModelInfo(
     val descriptionPl: String = "",
     val descriptionEn: String = "",
     val pageUrl: String = "",
-    /**
-     * True for a model that a newer one took over: it is listed only for people who already have it, so their choice
-     * keeps working until they download the new one.
-     */
-    val replaced: Boolean = false,
 ) {
     /** True when the engine of this model exists on the platform the app runs on. */
     val engineReady: Boolean
@@ -165,11 +160,9 @@ object AiModels {
     const val QWEN_2B = "qwen35-2b-q4"
     const val QWEN_4B = "qwen35-4b-q4"
     const val QWEN_9B = "qwen35-9b-q4"
-    const val QWEN_35B = "qwen36-35b-a3b-q4"
     const val BIELIK_15B = "bielik-1_5b-q8"
     const val BIELIK_45B = "bielik-4_5b-q8"
     const val BIELIK_7B = "bielik-minitron-7b-q4"
-    const val BIELIK_11B = "bielik-11b-v3-q4"
     const val BIELIK_11B_32 = "bielik-11b-v32-q4"
     const val QWEN4_35B = "qwen4-35b-a3b-q4"
     const val PLLUM_12B = "pllum-12b-q4"
@@ -410,28 +403,6 @@ object AiModels {
             pageUrl = "${HF}unsloth/Qwen3.5-9B-GGUF",
         )
 
-    val QwenMoe =
-        AiModelInfo(
-            id = QWEN_35B,
-            replaced = true,
-            quietThinking = false,
-            name = "Qwen 3.6 35B A3B",
-            family = "Qwen",
-            engine = AiEngine.LLAMA_CPP,
-            roles = TEXT,
-            sizeMb = 22630,
-            ramMb = 25000,
-            minDeviceRamGb = 32,
-            license = AiLicense.APACHE_2_0,
-            files = listOf(hf("unsloth/Qwen3.6-35B-A3B-GGUF", "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf", 22630)),
-            platforms = BOTH,
-            descriptionPl =
-            "Bardzo duży model, który w trakcie pracy używa tylko części (3 mld parametrów). Tylko dla komputerów z dużą ilością RAM.",
-            descriptionEn =
-            "A very large model that uses only part of itself while working (3 billion parameters). Only for computers with a lot of RAM.",
-            pageUrl = "${HF}unsloth/Qwen3.6-35B-A3B-GGUF",
-        )
-
     val Qwen4Moe: AiModelInfo =
         AiModelInfo(
             id = QWEN4_35B,
@@ -540,26 +511,6 @@ object AiModels {
             descriptionPl = "Polski model od SpeakLeash, odchudzona wersja 11B: dobra polszczyzna, mniejsze wymagania.",
             descriptionEn = "A Polish model from SpeakLeash, a slimmed-down 11B: good Polish, lower requirements.",
             pageUrl = "${HF}speakleash/Bielik-Minitron-7B-v3.0-Instruct-GGUF",
-        )
-
-    val Bielik11b =
-        AiModelInfo(
-            id = BIELIK_11B,
-            replaced = true,
-            name = "Bielik 11B v3",
-            family = "Bielik",
-            engine = AiEngine.LLAMA_CPP,
-            roles = TEXT,
-            sizeMb = 6724,
-            ramMb = 8500,
-            minDeviceRamGb = 12,
-            license = AiLicense.APACHE_2_0,
-            files =
-            listOf(hf("speakleash/Bielik-11B-v3.0-Instruct-GGUF", "Bielik-11B-v3.0-Instruct.Q4_K_M.gguf", 6724)),
-            platforms = BOTH,
-            descriptionPl = "Polski model od SpeakLeash, najlepsza polszczyzna w tej liście.",
-            descriptionEn = "A Polish model from SpeakLeash, the best Polish in this list.",
-            pageUrl = "${HF}speakleash/Bielik-11B-v3.0-Instruct-GGUF",
         )
 
     val Bielik11b32: AiModelInfo =
@@ -878,13 +829,11 @@ object AiModels {
             Qwen4b,
             Qwen9b,
             Qwen4Moe,
-            QwenMoe,
             Qwen27b,
             Bielik15b,
             Bielik45b,
             Bielik7b,
             Bielik11b32,
-            Bielik11b,
             DeepSeek15b,
             DeepSeek7b,
             DeepSeek8b,
@@ -930,6 +879,8 @@ object AiModels {
     val retiredModelIds: List<String> =
         listOf(
             "qwen35-35b-a3b-q4",
+            "qwen36-35b-a3b-q4",
+            "bielik-11b-v3-q4",
             // Removed for licence reasons (Llama and Gemma licences are not GPL-compatible to offer): files are
             // deleted.
             DEEPSEEK_LLAMA_8B,

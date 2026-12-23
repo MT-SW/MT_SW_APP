@@ -57,7 +57,15 @@ private const val CHUNK_BYTES = 256 * 1024
 @Suppress("TooManyFunctions")
 class IosAiModelStore(baseDir: String) : AiModelStore {
     private val fs = FileSystem.SYSTEM
-    private val root: Path = (baseDir + "/ai-models").toPath().also { fs.createDirectories(it) }
+    private val root: Path =
+        (baseDir + "/ai-models").toPath().also { dir ->
+            fs.createDirectories(dir)
+            // Models that a newer one replaced are removed (the new one is downloaded only when a person asks).
+            AiModels.retiredModelIds.forEach { id ->
+                runCatching { fs.deleteRecursively(dir / id, mustExist = false) }
+                    .onFailure { Logger.w(tag = "IosAiModelStore", throwable = it) { "Could not remove $id" } }
+            }
+        }
     private val jobs = HashMap<String, Job>()
     private val _states = MutableStateFlow(initialStates())
     override val states: StateFlow<Map<String, TranslatorModelState>> = _states

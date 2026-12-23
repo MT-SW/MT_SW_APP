@@ -106,7 +106,7 @@
 - **Bluetooth: nýrra Kable 0.46.0 bókasafn (allar útgáfur).** Þegar tenging á Android mistekst við ákvörðun á stærð pakka fer næsta tilraun án þeirrar beiðni. Tölva les stærð pakka úr tækinu. Á eftir að prófa á tækjum.
 - **Uppfærsla fastbúnaðar: fleiri tilraunir eftir bilun (allar útgáfur).** Þegar nRF52-tæki birtist ekki í uppfærsluham biður forritið það um það allt að átta sinnum í viðbót. „Reyna aftur“ eftir misheppnaða uppfærslu ESP32 tengist fyrst tækinu. Yfir Wi-Fi leitar það lengur að tækinu (10 s í stað 3 s). Þegar uppfærsla nRF52 yfir Bluetooth fer ekki í gang birtist hnappurinn „Uppfæra yfir USB“ (við eigin skrá er beðið um .uf2-skrá). Yfir Wi-Fi er aðeins tekið við svari frá tækinu sem er uppfært.
 - **Nýrri gervigreindarvélar (allar útgáfur).** Aðstoðarmaðurinn, þýðandinn og raddinnsláttur nota llama.cpp b13665 og whisper.cpp 1.9.6. Forritið sækir vélina aftur. Wire (OnDemand og Sniffer) er einnig uppfært í 7.2.2.
-- Ný líkön til niðurhals: Bielik 11B v3.2, Qwen4 35B A3B. Þau sem eiga fyrri líkönin (Bielik 11B v3, Qwen 3.6) geta notað þau áfram.
+- Ný líkön til niðurhals: Bielik 11B v3.2, Qwen4 35B A3B. Forritið fjarlægir fyrri líkönin (Bielik 11B v3, Qwen 3.6) sjálft; ný sækir þú sjálf(ur).
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 ## fix | Lagfærðar villur
 - Vafraútgáfa: Safari 27.2 sýnir ekki lengur autt síðu, tengingarhermun og víðmynd sækja landslagið aftur, og stutt USB-villa slítur ekki lengur tenginguna.

@@ -106,7 +106,7 @@
 - **Bluetooth: libreria Kable 0.46.0 più recente (tutte le versioni).** Quando il collegamento su Android non riesce durante la negoziazione della dimensione del pacchetto, il tentativo successivo avviene senza questa richiesta. Il computer legge la dimensione del pacchetto dal dispositivo. Da verificare sui dispositivi.
 - **Aggiornamento firmware: più tentativi dopo un errore (tutte le versioni).** Quando un dispositivo nRF52 non compare in modalità di aggiornamento, l'app glielo chiede fino a otto volte. “Riprova” dopo un aggiornamento ESP32 fallito si collega prima al dispositivo. Via Wi-Fi cerca il dispositivo più a lungo (10 s invece di 3 s). Quando l'aggiornamento nRF52 via Bluetooth non parte, compare il pulsante “Aggiorna via USB” (con file proprio chiede un file .uf2). Via Wi-Fi viene accettata solo la risposta del dispositivo aggiornato.
 - **Motori AI più recenti (tutte le versioni).** Assistente, traduttore e dettatura usano llama.cpp b13665 e whisper.cpp 1.9.6. L'app scaricherà di nuovo il motore. Aggiornato anche Wire (OnDemand e Sniffer) alla 7.2.2.
-- Nuovi modelli da scaricare: Bielik 11B v3.2, Qwen4 35B A3B. Chi ha i precedenti (Bielik 11B v3, Qwen 3.6) può continuare a usarli.
+- Nuovi modelli da scaricare: Bielik 11B v3.2, Qwen4 35B A3B. L’app rimuove da sola i precedenti (Bielik 11B v3, Qwen 3.6); i nuovi li scarichi tu.
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 ## fix | Errori corretti
 - Versione per il browser: Safari 27.2 non mostra più una pagina vuota, la simulazione del collegamento e il panorama tornano a caricare il terreno, e un breve errore USB non interrompe più la connessione.

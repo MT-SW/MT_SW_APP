@@ -106,7 +106,7 @@
 - **Bluetooth: novšia knižnica Kable 0.46.0 (všetky verzie).** Keď pripojenie na Androide nezvládne zistiť veľkosť paketu, ďalší pokus ide bez tohto kroku. Počítač číta veľkosť paketu zo zariadenia. Treba overiť na zariadeniach.
 - **Aktualizácia firmvéru: viac pokusov po neúspechu (všetky verzie).** Keď sa zariadenie nRF52 neukáže v režime aktualizácie, aplikácia ho požiada o to ešte až osemkrát. Pri pokuse po neúspešnej aktualizácii ESP32 sa najprv pokúsi spojiť so zariadením. Cez Wi-Fi hľadá zariadenie dlhšie (10 s namiesto 3 s). Keď aktualizácia nRF52 cez Bluetooth nerozbehne, objaví sa tlačidlo „Aktualizovať cez USB“ (pri vlastnom súbore žiada súbor .uf2). Cez Wi-Fi sa prijíma len odpoveď od aktualizovaného zariadenia.
 - **Novšie AI motory (všetky verzie).** Asistent, prekladateľ a diktovanie používajú llama.cpp b13665 a whisper.cpp 1.9.6. Aplikácia motor stiahne znova. Aktualizovaný je aj Wire (OnDemand a Sniffer) na verziu 7.2.2.
-- Nové modely na stiahnutie: Bielik 11B v3.2, Qwen4 35B A3B. Kto má predchádzajúce (Bielik 11B v3, Qwen 3.6), môže ich ďalej používať.
+- Nové modely na stiahnutie: Bielik 11B v3.2, Qwen4 35B A3B. Predchádzajúce (Bielik 11B v3, Qwen 3.6) aplikácia sama odstráni; nové si stiahnete sami.
 - Zoznam uzlov a správy: zariadenie, ktoré paket preposlalo, je zobrazené ako malá plaketa vo svojej farbe s krátkym názvom namiesto obyčajného textu.
 ## fix | Opravené chyby
 - Verzia pre prehliadač: Safari 27.2 už nezobrazuje prázdnu stránku, simulácia odkazu a panoráma znova načítavajú terén a krátka chyba USB už nepreruší pripojenie.
