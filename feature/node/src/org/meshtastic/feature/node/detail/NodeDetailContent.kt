@@ -19,8 +19,10 @@
 package org.meshtastic.feature.node.detail
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,8 +31,10 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -43,9 +47,10 @@ import org.meshtastic.core.resources.loading
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalCardGroup
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
+import org.meshtastic.core.ui.component.MOTION_APPEAR_MS
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
-import org.meshtastic.core.ui.component.popIn
+import org.meshtastic.core.ui.component.motionSpec
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.feature.node.component.ActiveAlertSection
 import org.meshtastic.feature.node.component.AdministrationSection
@@ -123,7 +128,10 @@ fun NodeDetailList(
     FloatingBarUnderlap()
     // The heavy cards (readings, charts, administration) are drawn only when the screen has slid in, and then grow in
     // gently; until then a plain space of about their height keeps the list from jumping.
-    val settled = rememberScreenSettled()
+    val settled = rememberScreenSettled(DETAILS_SHOWN_AT)
+    // The cards that wait for the screen come in from nothing, all together and only once (not again while scrolling).
+    val appear by animateFloatAsState(if (settled) 1f else 0f, motionSpec(MOTION_APPEAR_MS), label = "details")
+    val appearing = Modifier.graphicsLayer { alpha = appear }
     Box(modifier = modifier.fillMaxSize()) {
         ScrollbarLazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -154,7 +162,7 @@ fun NodeDetailList(
                     Spacer(Modifier.height(DEVICE_ACTIONS_PLACEHOLDER_DP.dp))
                     return@item
                 }
-                Box(Modifier.popIn()) {
+                Box(appearing) {
                     DeviceActions(
                         node = node,
                         ourNode = ourNode,
@@ -173,27 +181,29 @@ fun NodeDetailList(
                 }
             }
             if (!settled) return@ScrollbarLazyColumn
-            item { DisplayNameSection(node = node, onSaveDisplayName = onSaveDisplayName) }
-            item { NotesSection(node = node, onSaveNotes = onSaveNotes) }
+            item { Column(appearing) { DisplayNameSection(node = node, onSaveDisplayName = onSaveDisplayName) } }
+            item { Column(appearing) { NotesSection(node = node, onSaveNotes = onSaveNotes) } }
             // Our own node is always "heard", so the alert makes sense only for the other nodes.
             if (!uiState.metricsState.isLocal) {
-                item { SilenceAlertSection(nodeNum = node.num) }
-                item { ActiveAlertSection(nodeNum = node.num) }
-                item { AvailabilityHistorySection(nodeNum = node.num) }
+                item { Column(appearing) { SilenceAlertSection(nodeNum = node.num) } }
+                item { Column(appearing) { ActiveAlertSection(nodeNum = node.num) } }
+                item { Column(appearing) { AvailabilityHistorySection(nodeNum = node.num) } }
             }
             if (!uiState.metricsState.isManaged) {
                 item {
-                    AdministrationSection(
-                        node = node,
-                        metricsState = uiState.metricsState,
-                        onAction = onAction,
-                        onFirmwareSelect = onFirmwareSelect,
-                        sessionStatus = uiState.sessionStatus,
-                        isEnsuringSession = uiState.isEnsuringSession,
-                        gpioPins = uiState.gpioPins,
-                        gpioAdminSupported = uiState.gpioAdminSupported,
-                        remoteAdminKnown = uiState.remoteAdminKnown,
-                    )
+                    Column(appearing) {
+                        AdministrationSection(
+                            node = node,
+                            metricsState = uiState.metricsState,
+                            onAction = onAction,
+                            onFirmwareSelect = onFirmwareSelect,
+                            sessionStatus = uiState.sessionStatus,
+                            isEnsuringSession = uiState.isEnsuringSession,
+                            gpioPins = uiState.gpioPins,
+                            gpioAdminSupported = uiState.gpioAdminSupported,
+                            remoteAdminKnown = uiState.remoteAdminKnown,
+                        )
+                    }
                 }
             }
         }
@@ -202,3 +212,6 @@ fun NodeDetailList(
 
 /** About the height of the node's cards of readings and actions, held as an empty space while the screen slides in. */
 private const val DEVICE_ACTIONS_PLACEHOLDER_DP = 520
+
+/** The part of the screen's entrance after which the rest of the cards starts to show. */
+private const val DETAILS_SHOWN_AT = 0.5f

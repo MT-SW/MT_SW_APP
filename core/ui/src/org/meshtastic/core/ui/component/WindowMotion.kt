@@ -50,8 +50,10 @@ private const val CLOSE_MS = 420
 /** A window whose answer did not close it comes back after this long. */
 private const val RETURN_AFTER_MS = 400L
 private const val PREPARE_FRAMES = 2
-private const val GROW_FROM = 0.95f
-private const val SLIDE_SHARE = 0.15f
+private const val GROW_FROM = 0.2f
+
+/** The window is fully opaque after this part of the way (1 / the number), the rest is growth alone. */
+private const val FADE_SPEED = 1.6f
 private const val RISE_DP = 14
 
 class WindowMotion
@@ -64,6 +66,9 @@ internal constructor(
 ) {
     val progress = Animatable(if (openMs > 0) 0f else 1f)
     private var closing = false
+
+    /** The height of the screen in pixels: a large window slides in from beyond its bottom edge. */
+    var screenHeight = 0
 
     suspend fun open() {
         // The first frames of a new window are the slow ones; time starts to run after them.
@@ -90,20 +95,24 @@ internal constructor(
 
     val modifier: Modifier =
         Modifier.graphicsLayer {
-            val p = progress.value
-            alpha = p.coerceIn(0f, 1f)
+            val p = progress.value.coerceIn(0f, 1f)
             val left = 1f - p
             when {
-                style == UiOptions.POP_MOTION_FADE -> Unit
+                style == UiOptions.POP_MOTION_FADE -> alpha = p
 
-                kind == WindowKind.BOTTOM -> translationY = size.height * SLIDE_SHARE * left
+                // Solid all the way: it starts just below the edge of the screen and simply slides out.
+                kind == WindowKind.BOTTOM -> translationY = (screenHeight + size.height) / 2f * left
 
-                style == UiOptions.POP_MOTION_RISE -> translationY = RISE_DP.dp.toPx() * left
-
+                // It unfolds out of the middle from almost nothing, and folds back into it.
                 else -> {
-                    val grow = GROW_FROM + (1f - GROW_FROM) * p
-                    scaleX = grow
-                    scaleY = grow
+                    alpha = (p * FADE_SPEED).coerceAtMost(1f)
+                    if (style == UiOptions.POP_MOTION_RISE) {
+                        translationY = RISE_DP.dp.toPx() * left
+                    } else {
+                        val grow = GROW_FROM + (1f - GROW_FROM) * p
+                        scaleX = grow
+                        scaleY = grow
+                    }
                 }
             }
         }

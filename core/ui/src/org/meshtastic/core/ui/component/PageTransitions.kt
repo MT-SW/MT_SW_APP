@@ -107,8 +107,8 @@ private const val MAP_ROUTE_PREFIX = "MapRoute"
  * showed up already part of the way through the animation, which looked like a jerk.
  */
 private const val START_DELAY_MS = 90
-private const val ENTER_MS = 380
-private const val EXIT_MS = 240
+private const val ENTER_MS = 450
+private const val EXIT_MS = 380
 private const val TAB_ENTER_MS = 300
 private const val TAB_EXIT_MS = 150
 private const val FADE_ENTER_MS = 220
@@ -117,8 +117,8 @@ private const val MAP_FADE_MS = 240
 
 /** Not zero: a map that is not drawn at all would not start drawing until the fade begins. */
 private const val MAP_START_ALPHA = 0.01f
-private const val SLIDE_IN_SHARE = 0.25f
-private const val SLIDE_BACK_SHARE = 0.15f
+private const val SLIDE_IN_SHARE = 0.14f
+private const val SLIDE_BACK_SHARE = 0.08f
 private const val RISE_SHARE = 0.09f
 private const val DEPTH_IN = 0.07f
 private const val DEPTH_OUT = 0.04f

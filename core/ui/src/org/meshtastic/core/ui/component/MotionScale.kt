@@ -59,7 +59,7 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
 import kotlin.math.roundToInt
 
 private const val POP_MS = 320
-private const val POP_FROM_SCALE = 0.95f
+private const val POP_FROM_SCALE = 0.4f
 private const val POP_RISE_DP = 14
 private const val POP_PREPARE_FRAMES = 2
 private const val REVEAL_MS = 700

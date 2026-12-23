@@ -20,9 +20,11 @@ import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -146,8 +148,10 @@ fun ModalBottomSheet(
     // A narrow window (neighbours, a traceroute) grows out of the middle; a large one slides up from below and goes
     // back there before it is taken away.
     val motion = rememberWindowMotion(if (standardWidth) WindowKind.CENTER else WindowKind.BOTTOM)
+    motion.screenHeight = containerSize.height
     val dismissSmoothly = { motion.close(onDismissRequest) }
     WindowDialog(motion, onDismissRequest = dismissSmoothly, properties = dialogProperties) {
+        SheetFrame(fullScreen = !standardWidth, onOutsideTap = dismissSmoothly) {
         Surface(
             modifier =
             modifier
@@ -163,6 +167,8 @@ fun ModalBottomSheet(
                 .popupRim(windowShape)
                 // A swipe down anywhere on the window closes it.
                 .windowSwipeDownToClose(dismissSmoothly)
+                // A tap on the window itself must not reach the frame around it, which closes the window.
+                .pointerInput(Unit) { detectTapGestures {} }
                 // Like the sheet it replaces, the window can be dismissed through accessibility and tests.
                 .semantics { dismiss { dismissSmoothly().let { true } } },
             shape = windowShape,
@@ -206,6 +212,26 @@ fun ModalBottomSheet(
                 }
             }
         }
+        }
+    }
+}
+
+/**
+ * The window of a large sheet takes the whole screen, so the sheet can slide all the way from its bottom edge (a window
+ * only as big as the sheet would cut it off). A tap beside the sheet closes it, as before.
+ */
+@Composable
+private fun SheetFrame(fullScreen: Boolean, onOutsideTap: () -> Unit, content: @Composable () -> Unit) {
+    if (!fullScreen) {
+        content()
+        return
+    }
+    val close = rememberUpdatedState(onOutsideTap)
+    Box(
+        modifier = Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { close.value() } },
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
     }
 }
 
