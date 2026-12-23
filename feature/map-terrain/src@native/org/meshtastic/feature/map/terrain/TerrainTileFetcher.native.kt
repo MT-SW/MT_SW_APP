@@ -61,32 +61,21 @@ actual fun openTerrainTileFetcher(pmtilesUrl: String): TerrainTileFetcher? = Ios
 @OptIn(ExperimentalForeignApi::class)
 private class IosPmtilesTerrainTileFetcher(private val url: String) : TerrainTileFetcher {
 
-    private class Header(
-        val rootOffset: Long,
-        val rootLength: Long,
-        val leafOffset: Long,
-        val tileDataOffset: Long,
-        val internalGzip: Boolean,
-        val tileGzip: Boolean,
-    )
-
-    private class Entry(val tileId: Long, val offset: Long, val length: Long, val runLength: Long)
-
     /** The archive version is not tracked on iPhone/iPad (the server tag is not read), so it is always unknown. */
     override val version: String? = null
 
     private val lock = NSLock()
-    private var header: Header? = null
-    private val directories = HashMap<Long, List<Entry>>()
+    private var header: PmtilesHeader? = null
+    private val directories = HashMap<Long, List<PmtilesEntry>>()
 
-    override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
-        val id = tileId(zoom, x, y)
+    override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
+        val id = pmtilesTileId(zoom, x, y)
         val h = loadHeader()
         var dirOffset = h.rootOffset
         var dirLength = h.rootLength
-        repeat(MAX_DEPTH) {
+        repeat(PMTILES_MAX_DEPTH) {
             val entries = loadDirectory(h, dirOffset, dirLength)
-            val entry = findEntry(entries, id) ?: return null
+            val entry = findPmtilesEntry(entries, id) ?: return null
             if (entry.runLength > 0) {
                 val raw = readRange(h.tileDataOffset + entry.offset, entry.length) ?: return null
                 return if (h.tileGzip) gunzip(raw) else raw
@@ -99,25 +88,14 @@ private class IosPmtilesTerrainTileFetcher(private val url: String) : TerrainTil
 
     override fun close() = Unit
 
-    private fun loadHeader(): Header {
+    private fun loadHeader(): PmtilesHeader {
         lock.lock()
         try {
             header?.let {
                 return it
             }
-            val b = readRange(0, HEADER_BYTES) ?: error("PMTiles: no header")
-            check(b.size >= HEADER_BYTES && b[0] == 'P'.code.toByte() && b[1] == 'M'.code.toByte()) {
-                "PMTiles: bad header"
-            }
-            val parsed =
-                Header(
-                    rootOffset = le64(b, 8),
-                    rootLength = le64(b, 16),
-                    leafOffset = le64(b, 40),
-                    tileDataOffset = le64(b, 56),
-                    internalGzip = b[97].toInt() == COMPRESSION_GZIP,
-                    tileGzip = b[98].toInt() == COMPRESSION_GZIP,
-                )
+            val b = readRange(0, PMTILES_HEADER_BYTES) ?: error("PMTiles: no header")
+            val parsed = parsePmtilesHeader(b)
             header = parsed
             return parsed
         } finally {
@@ -125,7 +103,7 @@ private class IosPmtilesTerrainTileFetcher(private val url: String) : TerrainTil
         }
     }
 
-    private fun loadDirectory(h: Header, offset: Long, length: Long): List<Entry> {
+    private fun loadDirectory(h: PmtilesHeader, offset: Long, length: Long): List<PmtilesEntry> {
         lock.lock()
         try {
             directories[offset]?.let {
@@ -135,7 +113,7 @@ private class IosPmtilesTerrainTileFetcher(private val url: String) : TerrainTil
             lock.unlock()
         }
         val raw = readRange(offset, length) ?: error("PMTiles: directory unavailable")
-        val parsed = parseDirectory(if (h.internalGzip) gunzip(raw) else raw)
+        val parsed = parsePmtilesDirectory(if (h.internalGzip) gunzip(raw) else raw)
         lock.lock()
         try {
             directories[offset] = parsed
@@ -143,93 +121,6 @@ private class IosPmtilesTerrainTileFetcher(private val url: String) : TerrainTil
             lock.unlock()
         }
         return parsed
-    }
-
-    private fun parseDirectory(data: ByteArray): List<Entry> {
-        var pos = 0
-
-        fun varint(): Long {
-            var result = 0L
-            var shift = 0
-            while (true) {
-                val byte = data[pos++].toInt() and 0xFF
-                result = result or ((byte and 0x7F).toLong() shl shift)
-                if (byte and 0x80 == 0) return result
-                shift += 7
-            }
-        }
-        val count = varint().toInt()
-        val ids = LongArray(count)
-        var last = 0L
-        for (i in 0 until count) {
-            last += varint()
-            ids[i] = last
-        }
-        val runs = LongArray(count) { varint() }
-        val lengths = LongArray(count) { varint() }
-        val entries = ArrayList<Entry>(count)
-        var prevEnd = 0L
-        for (i in 0 until count) {
-            val raw = varint()
-            val offset = if (raw == 0L && i > 0) prevEnd else raw - 1
-            entries.add(Entry(ids[i], offset, lengths[i], runs[i]))
-            prevEnd = offset + lengths[i]
-        }
-        return entries
-    }
-
-    private fun findEntry(entries: List<Entry>, id: Long): Entry? {
-        var m = 0
-        var n = entries.size - 1
-        while (m <= n) {
-            val k = (n + m) ushr 1
-            val c = id - entries[k].tileId
-            if (c > 0) {
-                m = k + 1
-            } else if (c < 0) {
-                n = k - 1
-            } else {
-                return entries[k]
-            }
-        }
-        if (n >= 0) {
-            val e = entries[n]
-            if (e.runLength == 0L || id - e.tileId < e.runLength) return e
-        }
-        return null
-    }
-
-    /** Hilbert-curve tile id, as the PMTiles v3 spec defines it. */
-    private fun tileId(zoom: Int, x: Int, y: Int): Long {
-        var acc = 0L
-        for (z in 0 until zoom) acc += 1L shl (2 * z)
-        val n = 1L shl zoom
-        var tx = x.toLong()
-        var ty = y.toLong()
-        var d = 0L
-        var s = n / 2
-        while (s > 0) {
-            val rx = if (tx and s > 0) 1L else 0L
-            val ry = if (ty and s > 0) 1L else 0L
-            d += s * s * ((3 * rx) xor ry)
-            if (ry == 0L) {
-                if (rx == 1L) {
-                    tx = n - 1 - tx
-                    ty = n - 1 - ty
-                }
-                val t = tx
-                tx = ty
-                ty = t
-            }
-            s /= 2
-        }
-        return acc + d
-    }
-
-    private fun le64(b: ByteArray, at: Int): Long {
-        var v = 0L
-        for (i in 7 downTo 0) v = (v shl 8) or (b[at + i].toLong() and 0xFF)
-        return v
     }
 
     private fun readRange(offset: Long, length: Long): ByteArray? {
@@ -315,9 +206,6 @@ private class IosPmtilesTerrainTileFetcher(private val url: String) : TerrainTil
     }
 
     private companion object {
-        const val HEADER_BYTES = 127L
-        const val MAX_DEPTH = 4
-        const val COMPRESSION_GZIP = 2
         const val HTTP_PARTIAL = 206L
         const val REQUEST_TIMEOUT_SECONDS = 30.0
         const val GZIP_WINDOW_BITS = 31

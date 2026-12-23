@@ -67,7 +67,7 @@ class TerrainRegionExtractor(
         val version: String?
             get() = null
 
-        fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray?
+        suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray?
     }
 
     fun download(bounds: GeoBounds, maxZoom: Int): Flow<TerrainDownloadState> = flow {
@@ -208,7 +208,7 @@ class TerrainRegionExtractor(
                 override val version: String?
                     get() = fetcher.version
 
-                override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? = fetcher.fetchTile(zoom, x, y)
+                override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? = fetcher.fetchTile(zoom, x, y)
 
                 override fun close() = fetcher.close()
             }

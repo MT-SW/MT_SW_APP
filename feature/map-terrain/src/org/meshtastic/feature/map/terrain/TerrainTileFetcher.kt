@@ -26,7 +26,7 @@ interface TerrainTileFetcher : AutoCloseable {
     val version: String?
 
     /** Raw tile bytes (WebP, Terrarium-encoded) at [zoom]/[x]/[y] — google/osm XYZ convention — or `null` if absent. */
-    fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray?
+    suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray?
 }
 
 /** Opens the remote PMTiles archive at [pmtilesUrl], or returns `null` when the host has no archive there (404). */

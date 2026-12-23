@@ -37,7 +37,7 @@ private class FakeFetcher(var fail: Boolean = false, var absent: Boolean = false
 
     override val version: String? = null
 
-    override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
+    override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
         calls++
         if (fail) throw Exception("offline")
         return if (absent) null else ByteArray(1)

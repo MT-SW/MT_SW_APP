@@ -39,7 +39,7 @@ private class PmtilesTerrainTileFetcher(pmtilesUrl: String) : TerrainTileFetcher
     override val version: String?
         get() = channel.etag
 
-    override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
+    override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
         val raw = reader.getTile(zoom, x, y) ?: return null
         return if (reader.tileCompression == Constants.COMPRESSION_GZIP) {
             gunzipBounded(raw, MAX_DECOMPRESSED_TILE_BYTES)

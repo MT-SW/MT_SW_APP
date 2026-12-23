@@ -42,7 +42,7 @@ class TerrainRegionExtractorTest {
         private val hasCoverage: Boolean,
         private val requested: MutableList<TileIndex> = mutableListOf(),
     ) : TerrainRegionExtractor.TileArchive {
-        override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
+        override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? {
             requested += TileIndex(zoom, x, y)
             return if (hasCoverage) byteArrayOf(1) else null
         }
@@ -123,7 +123,7 @@ class TerrainRegionExtractorTest {
                 object : TerrainRegionExtractor.TileArchive {
                     override val version: String = "etag-of-$url"
 
-                    override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray = byteArrayOf(1)
+                    override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray = byteArrayOf(1)
 
                     override fun close() = Unit
                 }
@@ -146,7 +146,7 @@ class TerrainRegionExtractorTest {
         val extractor =
             TerrainRegionExtractor(store) { _ ->
                 object : TerrainRegionExtractor.TileArchive {
-                    override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? = null
+                    override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? = null
 
                     override fun close() = Unit
                 }
@@ -176,7 +176,7 @@ class TerrainRegionExtractorTest {
             val changesNow = remaining-- > 0
             var fetched = 0
             object : TerrainRegionExtractor.TileArchive {
-                override fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? =
+                override suspend fun fetchTile(zoom: Int, x: Int, y: Int): ByteArray? =
                     if (changesNow && fetched++ > 0) throw ArchiveChangedException() else byteArrayOf(1)
 
                 override fun close() = Unit

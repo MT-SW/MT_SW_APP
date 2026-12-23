@@ -46,6 +46,8 @@ IDLE_SECONDS = 60
 COMPRESSED_TYPES = (".wasm", ".js", ".mjs", ".json", ".html", ".css", ".svg", ".ttf", ".otf", ".cvr", ".glb", ".hdr")
 RELAY_HOSTS = {
     "api.meshtastic.org",
+    # Teren (symulacja łącza, panorama): pobierany kawałkami.
+    "download.mapterhorn.com",
     # Past channel messages ("Uzupełnij z sieci"): the example pages of the app.
     "meshview.mt-sw.pl",
     "lorastats.pl",
@@ -383,7 +385,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if foreign or not allowed(url):
             self.send_error(403)
             return
-        if not RELAY_SLOTS.acquire(blocking=False):
+        # Krótkie czekanie: teren to wiele małych kawałków po kolei.
+        if not RELAY_SLOTS.acquire(timeout=10):
             self.send_error(503)
             return
         try:
@@ -393,7 +396,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def download(self, url, body):
         opener = urllib.request.build_opener(CheckedRedirect)
-        request = urllib.request.Request(url, method="GET" if body else "HEAD", headers={"User-Agent": "MT_SW-web"})
+        headers = {"User-Agent": "MT_SW-web"}
+        wanted = self.headers.get("Range")
+        if wanted:
+            headers["Range"] = wanted
+        request = urllib.request.Request(url, method="GET" if body else "HEAD", headers=headers)
         started = False
         try:
             with opener.open(request, timeout=30) as reply:
@@ -401,7 +408,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if length and int(length) > MAX_RELAY:
                     self.send_error(413)
                     return
-                self.send_response(200)
+                self.send_response(reply.status)
+                if reply.headers.get("Content-Range"):
+                    self.send_header("Content-Range", reply.headers["Content-Range"])
                 self.send_header("Content-Type", reply.headers.get("Content-Type", "application/octet-stream"))
                 if length:
                     self.send_header("Content-Length", length)
