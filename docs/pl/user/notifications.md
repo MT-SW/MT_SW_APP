@@ -45,6 +45,8 @@ Powiadomienie usługi pozostaje w panelu powiadomień, dopóki MT_SW jest połą
 
 > ℹ️ **Uwaga:** Aplikacja na komputer nie ma kategorii powiadomień. Zamiast tego włącza powiadomienia we własnych ustawieniach, opisanych w [Preferencje powiadomień](desktop#notification-preferences).
 
+Na telewizorze aplikacja rozłącza się z węzłem, gdy z niej wyjdziesz (najpierw kończy trwającą aktualizację oprogramowania lub skanowanie ustawień), i łączy się ponownie po otwarciu.
+
 ## Kiedy wiadomość wysyła powiadomienie
 
 Jedno powiadomienie zbiera ostatnie wiadomości każdej rozmowy. To, czy nowa wiadomość do niego dołącza, zależy od tego, gdzie jesteś:
