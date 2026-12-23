@@ -80,8 +80,13 @@ object Basemaps {
         (listOf(Liberty, Positron, Dark) + catalogueRasters).sortedByDescending {
             it.id == MapTileCatalogue.OpenStreetMap.id
         } +
-            // Last on purpose: the chosen map is remembered by its place in this list.
+            // Last on purpose: the chosen map is remembered by its place in this list, so the places never move. The menu
+            // shows its own order, see [inMenuOrder].
             OpenStreetMapDark
+
+    /** The order in the menu: the dark version of our default map stands right under it. */
+    val inMenuOrder: List<Basemap> =
+        listOf(all.first(), OpenStreetMapDark) + all.drop(1).filterNot { it.id == OpenStreetMapDark.id }
 
     val default: Basemap = all.first { it.id == MapTileCatalogue.OpenStreetMap.id }
 

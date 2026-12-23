@@ -88,7 +88,7 @@ internal fun rememberBasemapSelection(
 
     return BasemapSelection(
         current = current,
-        builtIns = Basemaps.all,
+        builtIns = Basemaps.inMenuOrder,
         customs = customs,
         onSelect = { chosen ->
             if (customs.any { it.id == chosen.id }) {
