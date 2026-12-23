@@ -79,7 +79,7 @@ class DiscoverySummaryGenerator {
     fun buildSessionPrompt(session: DiscoverySessionEntity, presetResults: List<DiscoveryPresetResultEntity>): String =
         buildString {
             appendLine(
-                "Analyze this Meshtastic mesh radio discovery scan and recommend the best modem preset. " +
+                "Analyze this LoRa mesh radio discovery scan and recommend the best modem preset. " +
                     "Be concise (3-4 sentences).",
             )
             appendLine()
@@ -104,7 +104,7 @@ class DiscoverySummaryGenerator {
     fun buildPresetPrompt(result: DiscoveryPresetResultEntity): String = buildString {
         appendLine(
             "Briefly summarize (1-2 sentences) the performance of the ${result.presetName} " +
-                "Meshtastic modem preset based on this scan data.",
+                "LoRa modem preset based on this scan data.",
         )
         appendLine()
         val ref = LoRaPresetReference.formatReference(result.presetName)

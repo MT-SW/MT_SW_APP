@@ -86,7 +86,7 @@ internal fun linuxInhibitCommand(desktop: String, pid: String): Array<String> {
     }
 }
 
-private const val WHO = "Meshtastic"
+private const val WHO = "MT_SW"
 private const val WHY = "Keeping the screen awake"
 
 private fun processHold(vararg command: String): AutoCloseable {

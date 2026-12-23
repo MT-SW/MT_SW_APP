@@ -247,7 +247,7 @@ class DiscoverySummaryGeneratorTest {
     fun sessionPromptContainsInstructions() {
         val p = preset(name = "LongFast", uniqueNodes = 5)
         val result = generator.buildSessionPrompt(session(), listOf(p))
-        assertContains(result, "Analyze this Meshtastic mesh radio discovery scan")
+        assertContains(result, "Analyze this LoRa mesh radio discovery scan")
         assertContains(result, "recommend the best modem preset")
         assertContains(result, "concise")
     }

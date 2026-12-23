@@ -90,7 +90,7 @@ class CommonGetDiscoveredDevicesUseCase(
             val defaultName = safeCatchingAll {
                 stringResolver.resolve(Res.string.meshtastic)
             }
-                .getOrDefault("Meshtastic")
+                .getOrDefault("MT_SW")
             val processedTcp = processTcpServices(resolved, recentList, defaultName)
             val discoveredTcpAddresses = processedTcp.mapTo(mutableSetOf()) { it.fullAddress }
 

@@ -27,7 +27,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private const val PICTURES_RELATIVE_PATH = "Pictures/Meshtastic"
+private const val PICTURES_RELATIVE_PATH = "Pictures/MT_SW"
 private const val JPEG_QUALITY = 92
 
 /**

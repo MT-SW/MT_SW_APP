@@ -63,7 +63,7 @@ object TAKDataPackageGenerator {
         credentials: TakDataPackageCredentials,
         serverHost: String = "127.0.0.1",
         port: Int = DEFAULT_TAK_PORT,
-        description: String = "Meshtastic TAK Server",
+        description: String = "MT_SW TAK Server",
     ): ByteArray {
         val prefContent = generateConfigPref(serverHost, port, credentials.password, description)
         val manifestContent = generateManifest(uid = Uuid.random().toString(), description = description)
@@ -82,7 +82,7 @@ object TAKDataPackageGenerator {
         serverHost: String = "127.0.0.1",
         port: Int = DEFAULT_TAK_PORT,
         certPassword: String,
-        description: String = "Meshtastic TAK Server",
+        description: String = "MT_SW TAK Server",
     ): String {
         val prefs =
             TAKPreferencesXml(
@@ -126,7 +126,7 @@ object TAKDataPackageGenerator {
             )
     }
 
-    internal fun generateManifest(uid: String, description: String = "Meshtastic TAK Server"): String = buildString {
+    internal fun generateManifest(uid: String, description: String = "MT_SW TAK Server"): String = buildString {
         appendLine("""<MissionPackageManifest version="2">""")
         appendLine("  <Configuration>")
         appendLine("""    <Parameter name="uid" value="${description.xmlEscaped()}.$uid"/>""")

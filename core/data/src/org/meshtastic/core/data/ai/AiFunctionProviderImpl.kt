@@ -62,7 +62,7 @@ class AiFunctionProviderImpl(
             // Check connection
             if (serviceRepository.connectionState.value != ConnectionState.Connected) {
                 return@withTimeout SendMessageResult.NotConnected(
-                    "Not connected to a Meshtastic radio. Please connect first.",
+                    "Not connected to a mesh radio. Please connect first.",
                 )
             }
 
@@ -145,7 +145,7 @@ class AiFunctionProviderImpl(
     @Suppress("ReturnCount", "TooGenericExceptionCaught")
     override suspend fun getNodeList(): GetNodeListResult = withTimeout(OPERATION_TIMEOUT) {
         if (serviceRepository.connectionState.value != ConnectionState.Connected) {
-            return@withTimeout GetNodeListResult.NotConnected("Not connected to a Meshtastic radio.")
+            return@withTimeout GetNodeListResult.NotConnected("Not connected to a mesh radio.")
         }
 
         try {
@@ -171,7 +171,7 @@ class AiFunctionProviderImpl(
     @Suppress("ReturnCount", "TooGenericExceptionCaught")
     override suspend fun getChannelInfo(): GetChannelInfoResult = withTimeout(OPERATION_TIMEOUT) {
         if (serviceRepository.connectionState.value != ConnectionState.Connected) {
-            return@withTimeout GetChannelInfoResult.NotConnected("Not connected to a Meshtastic radio.")
+            return@withTimeout GetChannelInfoResult.NotConnected("Not connected to a mesh radio.")
         }
 
         try {
@@ -221,7 +221,7 @@ class AiFunctionProviderImpl(
     @Suppress("ReturnCount", "TooGenericExceptionCaught")
     override suspend fun getNodeDetails(nodeId: String): GetNodeDetailsResult = withTimeout(OPERATION_TIMEOUT) {
         if (serviceRepository.connectionState.value != ConnectionState.Connected) {
-            return@withTimeout GetNodeDetailsResult.NotConnected("Not connected to a Meshtastic radio.")
+            return@withTimeout GetNodeDetailsResult.NotConnected("Not connected to a mesh radio.")
         }
 
         try {
@@ -276,7 +276,7 @@ class AiFunctionProviderImpl(
     @Suppress("ReturnCount", "TooGenericExceptionCaught")
     override suspend fun getMeshMetrics(): GetMeshMetricsResult = withTimeout(OPERATION_TIMEOUT) {
         if (serviceRepository.connectionState.value != ConnectionState.Connected) {
-            return@withTimeout GetMeshMetricsResult.NotConnected("Not connected to a Meshtastic radio.")
+            return@withTimeout GetMeshMetricsResult.NotConnected("Not connected to a mesh radio.")
         }
 
         try {

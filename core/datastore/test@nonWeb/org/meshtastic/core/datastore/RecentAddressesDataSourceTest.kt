@@ -229,9 +229,9 @@ class RecentAddressesDataSourceTest {
 
         assertEquals(2, result.size)
         assertEquals("192.168.1.50", result[0].address)
-        assertEquals("Meshtastic", result[0].name)
+        assertEquals("MT_SW", result[0].name)
         assertEquals("10.0.0.2", result[1].address)
-        assertEquals("Meshtastic", result[1].name)
+        assertEquals("MT_SW", result[1].name)
     }
 
     @Test
@@ -290,7 +290,7 @@ class RecentAddressesDataSourceTest {
 
         assertEquals(2, result.size)
         assertEquals("10.0.0.1", result[0].address)
-        assertEquals("Meshtastic", result[0].name)
+        assertEquals("MT_SW", result[0].name)
         assertEquals("10.0.0.2", result[1].address)
         logs.assertNotLogged("10.0.0.1", "10.0.0.2", "BadEntryName", "10.9.9.9")
     }
