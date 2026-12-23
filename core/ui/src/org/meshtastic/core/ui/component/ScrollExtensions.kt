@@ -16,43 +16,57 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.Composable
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.meshtastic.core.model.UiOptions
 import kotlin.math.abs
 
 private const val SCROLL_TO_TOP_INDEX = 0
-private const val FAST_SCROLL_THRESHOLD = 10
-private const val FAR_SCROLL_BASE_MS = 700
-private const val FAR_SCROLL_PER_ITEM_MS = 12
-private const val FAR_SCROLL_MAX_MS = 2200
+
+/** The most rows the eye follows on the way; from farther the list first steps closer. */
+private const val GLIDE_ROWS = 8
+
+/** How long the glide over [GLIDE_ROWS] takes at the default position of the slider. */
+const val SCROLL_GLIDE_MS = 1400
+
+/** The part of the time a glide takes however short it is; the rest grows with the way. */
+private const val GLIDE_SHORTEST = 0.5f
+
+/** [SCROLL_GLIDE_MS] as the slider of the list movements has it; 0 with the animations off. */
+@Composable fun rememberScrollGlideMillis(): Int = rememberMotionMillis(SCROLL_GLIDE_MS, UiOptions.LIST_MOTION_SCALE)
 
 /**
  * Executes the smart scroll-to-top policy.
  *
  * Policy:
- * - If the first visible item is already at index 0, do nothing.
- * - Otherwise, smoothly animate the list back to the first item.
+ * - If the list already stands at its very top, do nothing.
+ * - Otherwise, glide calmly back to the first item.
  */
-fun LazyListState.smartScrollToTop(coroutineScope: CoroutineScope) {
-    smartScrollToIndex(coroutineScope = coroutineScope, targetIndex = SCROLL_TO_TOP_INDEX)
+fun LazyListState.smartScrollToTop(coroutineScope: CoroutineScope, glideMs: Int = SCROLL_GLIDE_MS) {
+    smartScrollToIndex(coroutineScope = coroutineScope, targetIndex = SCROLL_TO_TOP_INDEX, glideMs = glideMs)
 }
 
 /**
- * Scrolls to the [targetIndex] while applying the same fast-scroll optimisation used by [smartScrollToTop].
+ * Scrolls to the [targetIndex] at a calm pace, the same however long the list is.
  *
- * If the destination is far away, the list slides there in one smooth movement of a fixed time and then animates the
- * final segment, so there is no sudden jump.
+ * A far destination is first approached at once, up to [GLIDE_ROWS] rows from it, and only the rest is a movement: over
+ * hundreds of rows any movement of a bearable length is a blur.
  *
  * @param coroutineScope Scope used to perform the scroll operations.
  * @param targetIndex Absolute index that should end up at the top of the viewport.
+ * @param glideMs How long the longest glide takes, see [rememberScrollGlideMillis]; 0 goes there at once.
  */
-fun LazyListState.smartScrollToIndex(coroutineScope: CoroutineScope, targetIndex: Int) {
-    if (targetIndex < 0 || firstVisibleItemIndex == targetIndex) {
+fun LazyListState.smartScrollToIndex(
+    coroutineScope: CoroutineScope,
+    targetIndex: Int,
+    glideMs: Int = SCROLL_GLIDE_MS,
+) {
+    if (targetIndex < 0 || (firstVisibleItemIndex == targetIndex && firstVisibleItemScrollOffset == 0)) {
         return
     }
     coroutineScope.launch {
@@ -61,24 +75,28 @@ fun LazyListState.smartScrollToIndex(coroutineScope: CoroutineScope, targetIndex
             return@launch
         }
         val clampedTarget = targetIndex.coerceIn(0, totalItems - 1)
+        if (glideMs <= 0) {
+            scrollToItem(clampedTarget)
+            return@launch
+        }
         val difference = clampedTarget - firstVisibleItemIndex
-        if (abs(difference) > FAST_SCROLL_THRESHOLD) {
-            // A far goal: one smooth slide, longer for a farther goal. Every frame the rest of the way is measured
-            // again from the real list (row heights are only known as they appear), so the slide neither stops short
-            // nor changes speed; the short final segment below lands exactly on the target.
-            val durationMs =
-                (FAR_SCROLL_BASE_MS + FAR_SCROLL_PER_ITEM_MS * abs(difference)).coerceAtMost(FAR_SCROLL_MAX_MS)
-            Logger.d { "Scroll: smooth slide over $difference items, $durationMs ms" }
-            val start = remainingPx(clampedTarget)
-            if (start != 0f) {
-                scroll {
-                    animate(0f, 1f, animationSpec = tween(durationMs, easing = FastOutSlowInEasing)) { progress, _ ->
-                        scrollBy(remainingPx(clampedTarget) - start * (1f - progress))
-                    }
+        if (abs(difference) > GLIDE_ROWS) {
+            scrollToItem((clampedTarget - if (difference > 0) GLIDE_ROWS else -GLIDE_ROWS).coerceAtLeast(0))
+        }
+        val way = (abs(clampedTarget - firstVisibleItemIndex) / GLIDE_ROWS.toFloat()).coerceAtMost(1f)
+        val durationMs = (glideMs * (GLIDE_SHORTEST + (1f - GLIDE_SHORTEST) * way)).toInt()
+        Logger.d { "Scroll: glide over $difference items, $durationMs ms" }
+        // Every frame the rest of the way is measured again from the real list (row heights are only known as they
+        // appear), so the glide neither stops short nor changes speed.
+        val start = remainingPx(clampedTarget)
+        if (start != 0f) {
+            scroll {
+                animate(0f, 1f, animationSpec = tween(durationMs, easing = Decelerate)) { progress, _ ->
+                    scrollBy(remainingPx(clampedTarget) - start * (1f - progress))
                 }
             }
         }
-        animateScrollToItem(index = clampedTarget)
+        scrollToItem(clampedTarget)
     }
 }
 

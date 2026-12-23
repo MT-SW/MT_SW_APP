@@ -145,6 +145,7 @@ import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.motionItem
+import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.smartScrollToTop
 import org.meshtastic.core.ui.component.withShadowInset
@@ -201,10 +202,11 @@ fun ContactsScreen(
     val contactsListState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
 
+    val glideMs by rememberUpdatedState(rememberScrollGlideMillis())
     LaunchedEffect(scrollToTopEvents) {
         scrollToTopEvents?.collectLatest { event ->
             if (event == ScrollToTopEvent.ConversationsTabPressed) {
-                contactsListState.smartScrollToTop(coroutineScope)
+                contactsListState.smartScrollToTop(coroutineScope, glideMs)
             }
         }
     }

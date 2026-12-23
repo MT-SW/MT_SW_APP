@@ -132,6 +132,7 @@ import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
+import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.smartScrollToTop
 import org.meshtastic.core.ui.component.withShadowInset
@@ -296,6 +297,7 @@ fun NodeListScreen(
     var searchText by rememberSaveable { mutableStateOf(viewModel.nodeFilterText) }
     var searchReset by remember { mutableIntStateOf(0) }
 
+    val glideMs by rememberUpdatedState(rememberScrollGlideMillis())
     LaunchedEffect(scrollToTopEvents) {
         scrollToTopEvents?.collectLatest { event ->
             if (event == ScrollToTopEvent.NodesTabPressed) {
@@ -304,7 +306,7 @@ fun NodeListScreen(
                 searchText = ""
                 searchReset++
                 viewModel.nodeFilterText = ""
-                listState.smartScrollToTop(coroutineScope)
+                listState.smartScrollToTop(coroutineScope, glideMs)
             }
         }
     }
