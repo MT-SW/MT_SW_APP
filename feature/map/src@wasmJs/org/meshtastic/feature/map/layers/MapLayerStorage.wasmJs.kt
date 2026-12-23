@@ -62,20 +62,19 @@ private fun restoreAndKeep(files: FakeFileSystem) {
             }
         }
     every(SAVE_EVERY_MS) {
-        val now =
-            runCatching {
-                var length = 0
-                files
-                    .listOrNull(directory)
-                    .orEmpty()
-                    .filter { files.metadata(it).isRegularFile }
-                    .mapNotNull { path ->
-                        val line = path.name + "\t" + Base64.encode(files.read(path) { readByteArray() })
-                        line.takeIf { length + it.length <= MAX_STORED_CHARS }?.also { length += it.length }
-                    }
-                    .joinToString("\n")
-            }
-                .getOrNull()
+        val now = runCatching {
+            var length = 0
+            files
+                .listOrNull(directory)
+                .orEmpty()
+                .filter { files.metadata(it).isRegularFile }
+                .mapNotNull { path ->
+                    val line = path.name + "\t" + Base64.encode(files.read(path) { readByteArray() })
+                    line.takeIf { length + it.length <= MAX_STORED_CHARS }?.also { length += it.length }
+                }
+                .joinToString("\n")
+        }
+            .getOrNull()
         if (now != null && now != saved) {
             saved = now
             if (!writeStored(STORE_KEY, now)) Logger.w { "Map layers: too large to keep in the browser" }

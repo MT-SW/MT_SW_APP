@@ -136,6 +136,7 @@ import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.list_motion_scale
 import org.meshtastic.core.resources.list_motion_style
 import org.meshtastic.core.resources.list_reorder_delay
+import org.meshtastic.core.resources.live_activity_switch
 import org.meshtastic.core.resources.local_stats_title
 import org.meshtastic.core.resources.log_folder_app_button
 import org.meshtastic.core.resources.log_retention_days
@@ -162,7 +163,6 @@ import org.meshtastic.core.resources.node_color_title
 import org.meshtastic.core.resources.node_layout_neighbors
 import org.meshtastic.core.resources.node_layout_section_title
 import org.meshtastic.core.resources.node_silence_alert
-import org.meshtastic.core.resources.live_activity_switch
 import org.meshtastic.core.resources.notification_test_title
 import org.meshtastic.core.resources.own_interval_chart
 import org.meshtastic.core.resources.own_interval_save

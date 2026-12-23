@@ -31,10 +31,11 @@ actual fun applyAppIcon(style: String) {
 }
 
 @Suppress("UnusedParameter") // read by name inside the js() body
-private fun setTabIcon(path: String): Unit = js(
-    """{
+private fun setTabIcon(path: String): Unit =
+    js(
+        """{
         try { localStorage.setItem('mtsw-icon', path); } catch (e) {}
         const link = document.querySelector('link[rel="icon"]');
         if (link) { link.type = path.endsWith('.svg') ? 'image/svg+xml' : 'image/png'; link.href = path; }
     }""",
-)
+    )
