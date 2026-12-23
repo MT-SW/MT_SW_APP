@@ -1,5 +1,7 @@
 # 6 | Versiunea v6 (2.8.6)
 ## new | Funcții noi
+- **Trimite mai târziu.** Mesajul așteaptă pe acest dispozitiv și pleacă atunci când radioul aude din nou persoana și ea nu apare ca absentă (pe canal: doar la o oră), sau la ora aleasă. Aplicația trebuie să ruleze și să fie conectată la radio; altfel pleacă mai târziu. Se poate anula deasupra câmpului de scris. Nu intră în copiile de rezervă.
+- **Reîncercare automată.** După o eroare aplicația așteaptă 2 pachete din rețea și trimite o dată; după alte eșecuri așteaptă 5, 10 și apoi mereu 15. Reușita revine la 2. Câte un mesaj, doar din ultimele 24 de ore. Dacă s-a pierdut doar confirmarea, destinatarul îl poate primi de două ori.
 - **Widgeturile aplicației originale s-au întors (Android, iPhone/iPad).** Statistici locale, Urmărire nod, Telemetrie.
 - Widgets: Mesaje, Urmărire rută, Harta nodurilor (Android, iPhone/iPad). Conectează-te, Hartă: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Găsește cel mai bun loc (MT_SW Planner).** Caută în jurul punctului locul cu cea mai mare acoperire (doar relieful). Cel mai bun loc din apropiere.
@@ -22,6 +24,8 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- **Viteza de derulare a listelor.** Cât de repede revine sus lista de noduri sau de conversații când apăsați din nou pe fila ei. Spre dreapta mai lent și mai calm, spre stânga mai rapid; la capătul din stânga lista sare imediat. De departe, lista sare întâi mai aproape, apoi alunecă lin restul drumului.
+- **Hartă.** OpenStreetMap mai clară pe ecrane dense; pe iPhone și iPad harta revine fără așteptare.
 - **Drumeții: butonul „Arată pe hartă” sub grafice.** Atingând un grafic, butonul pune pe traseu un marcaj în acel moment; atingerea marcajului îl șterge.
 - **Dispozitiv USB care nu răspunde.** După 10 încercări eșuate, aplicația nu mai încearcă să se conecteze și afișează eroarea, în loc să încerce la nesfârșit.
 - **Multiplexer pe Linux: PIN-ul dispozitivului.** Când sistemul cere un PIN la asociere, aplicația afișează o fereastră în care se introduce acesta.

@@ -1,5 +1,7 @@
 # 6 | Versión v6 (2.8.6)
 ## new | Nuevas funciones
+- **Enviar más tarde.** El mensaje espera en este dispositivo y sale cuando la radio vuelve a oír a la persona y no figura como ausente (en un canal: solo a una hora), o a la hora elegida. La app debe estar en marcha y conectada a la radio; si no, sale más tarde. Se puede cancelar encima del campo de escritura. No entra en las copias de seguridad.
+- **Reintento automático.** Tras un error la app espera 2 paquetes de la red y envía una vez; tras nuevos fallos espera 5, 10 y desde entonces siempre 15. Un envío correcto vuelve a 2. Un mensaje cada vez, solo de las últimas 24 horas. Si solo se perdió la confirmación, el destinatario puede recibirlo dos veces.
 - **Vuelven los widgets de la aplicación original (Android, iPhone/iPad).** Estadísticas locales, Seguimiento de nodo, Telemetría.
 - Widgets: Mensajes, Traza de ruta, Mapa de nodos (Android, iPhone/iPad). Conectar, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Buscar el mejor sitio (MT_SW Planner).** Busca alrededor del punto el sitio con más alcance (solo el terreno). Mejor sitio cercano.
@@ -22,6 +24,8 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **Velocidad de desplazamiento de las listas.** Lo rápido que la lista de nodos o de chats vuelve arriba al pulsar otra vez su pestaña. Hacia la derecha, más lento y tranquilo; hacia la izquierda, más rápido; en el extremo izquierdo la lista salta al instante. Desde lejos, primero se acerca y luego se desliza suavemente el resto.
+- **Mapa.** OpenStreetMap más nítido en pantallas densas; en iPhone y iPad el mapa vuelve sin esperas.
 - **Excursiones: botón «Mostrar en el mapa» bajo los gráficos.** Al tocar un gráfico, el botón marca en la ruta ese instante; tocar la marca la quita.
 - **Dispositivo por USB que no responde.** Tras 10 intentos fallidos, la aplicación deja de conectarse y muestra el error en lugar de reintentar sin fin.
 - **Multiplexer en Linux: PIN del dispositivo.** Cuando el sistema pide un PIN al emparejar, la aplicación muestra una ventana para escribirlo.

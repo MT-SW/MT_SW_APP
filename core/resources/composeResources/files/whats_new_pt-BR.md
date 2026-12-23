@@ -1,5 +1,7 @@
 # 6 | Versão v6 (2.8.6)
 ## new | Novos recursos
+- **Enviar depois.** A mensagem espera neste aparelho e sai quando o rádio ouvir a pessoa de novo e ela não constar como ausente (em um canal: só em um horário), ou no horário escolhido. O app precisa estar aberto e conectado ao rádio; senão sai depois. Dá para cancelar acima do campo de texto. Não entra nos backups.
+- **Reenvio automático.** Após um erro o app espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um sucesso volta para 2. Uma mensagem por vez, só das últimas 24 horas. Se só a confirmação se perdeu, o destinatário pode receber duas vezes.
 - **Os widgets do aplicativo original voltaram (Android, iPhone/iPad).** Estatísticas locais, Rastreio de nó, Telemetria.
 - Widgets: Mensagens, Rastreamento de rota, Mapa de nós (Android, iPhone/iPad). Conectar, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Encontrar o melhor local (MT_SW Planner).** Procura ao redor do ponto o local com maior alcance (apenas o terreno). Melhor local próximo.
@@ -22,6 +24,8 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- **Velocidade de rolagem das listas.** Com que rapidez a lista de nós ou de conversas volta ao topo quando você toca de novo na aba. Para a direita, mais devagar e calmo; para a esquerda, mais rápido; na ponta esquerda a lista salta na hora. De longe, primeiro ela se aproxima e depois desliza suavemente o resto.
+- **Mapa.** OpenStreetMap mais nítido em telas densas; no iPhone e iPad o mapa volta sem espera.
 - **Trilhas: botão "Mostrar no mapa" abaixo dos gráficos.** Ao tocar em um gráfico, o botão marca o trajeto naquele instante; tocar na marca a remove.
 - **Dispositivo USB que não responde.** Após 10 tentativas sem sucesso, o app deixa de tentar conectar e mostra o erro, em vez de tentar sem parar.
 - **Multiplexer no Linux: PIN do dispositivo.** Quando o sistema pede um PIN ao parear, o app mostra uma janela para digitá-lo.

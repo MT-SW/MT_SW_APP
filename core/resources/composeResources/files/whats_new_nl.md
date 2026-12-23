@@ -1,5 +1,7 @@
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
+- **Later verzenden.** Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: alleen op een tijdstip), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.
+- **Automatisch opnieuw.** Na een fout wacht de app op 2 pakketten uit het netwerk en verzendt één keer; na meer mislukkingen op 5, 10 en daarna altijd 15. Succes zet terug naar 2. Eén bericht tegelijk, alleen van de laatste 24 uur. Ging alleen de bevestiging verloren, dan kan het dubbel aankomen.
 - **De widgets van de originele app zijn terug (Android, iPhone/iPad).** Lokale statistieken, Node volgen, Telemetrie.
 - Widgets: Berichten, Routetracering, Knooppuntenkaart (Android, iPhone/iPad). Verbinden, Kaart: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Beste plek zoeken (MT_SW Planner).** Zoekt rond het punt de plek met het grootste bereik (alleen het terrein). Beste plek in de buurt.
@@ -22,6 +24,8 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **Scrollsnelheid van lijsten.** Hoe snel de knooppunten- of chatlijst teruggaat naar boven als je nogmaals op het tabblad drukt. Naar rechts langzamer en rustiger, naar links sneller; helemaal links springt de lijst meteen. Van ver springt de lijst eerst dichterbij en glijdt dan de rest.
+- **Kaart.** Scherpere OpenStreetMap op fijne schermen; op iPhone en iPad is de kaart zonder wachten terug.
 - **Wandelingen: knop „Toon op kaart“ onder de grafieken.** Bij het aantikken van een grafiek zet de knop op de route een markering op dat moment; aantikken van de markering verwijdert die.
 - **Apparaat via USB dat niet reageert.** Na 10 mislukte pogingen stopt de app met verbinden en meldt een fout, in plaats van eindeloos opnieuw te proberen.
 - **Multiplexer op Linux: pincode van het apparaat.** Wanneer het systeem bij koppelen om een pincode vraagt, toont de app een venster om die in te voeren.

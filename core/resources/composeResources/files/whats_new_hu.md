@@ -1,5 +1,7 @@
 # 6 | Verzió v6 (2.8.6)
 ## new | Új funkciók
+- **Küldés később.** Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.
+- **Automatikus újraküldés.** Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja.
 - **Visszatértek az eredeti alkalmazás widgetjei (Android, iPhone/iPad).** Helyi statisztika, Csomópont követése, Telemetria.
 - Widgets: Üzenetek, Útvonalkövetés, Csomóponttérkép (Android, iPhone/iPad). Csatlakozás, Térkép: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **A legjobb hely keresése (MT_SW Planner).** A pont körül a legnagyobb hatótávú helyet keresi (csak a domborzat alapján). Legjobb hely a közelben.
@@ -22,6 +24,8 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Listák görgetési sebessége.** Milyen gyorsan tér vissza a csomópontok vagy beszélgetések listája a tetejére, ha újra megnyomod a fülét. Jobbra lassabb és nyugodtabb, balra gyorsabb; a bal szélen a lista azonnal odaugrik. Messziről a lista először közelebb ugrik, majd a maradék utat simán csúszva teszi meg.
+- **Térkép.** Élesebb OpenStreetMap a sűrű kijelzőkön; iPhone-on és iPaden a térkép várakozás nélkül tér vissza.
 - **Túrák: „Megjelenítés a térképen“ gomb a diagramok alatt.** Diagramra koppintva a gomb az útvonalon abban a pillanatban jelölőt helyez el; a jelölőre koppintva eltávolítja.
 - **USB-n csatlakoztatott eszköz, amely nem válaszol.** 10 sikertelen próbálkozás után az alkalmazás abbahagyja a csatlakozást és hibát jelez, ahelyett hogy végtelenül próbálkozna.
 - **Multiplexer Linuxon: az eszköz PIN-kódja.** Ha a rendszer párosításkor PIN-kódot kér, az alkalmazás ablakot jelenít meg a beírásához.

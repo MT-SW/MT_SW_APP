@@ -1,5 +1,7 @@
 # 6 | Verzia v6 (2.8.6)
 ## new | Nové funkcie
+- **Odoslať neskôr.** Správa čaká v tomto zariadení a odíde, keď rádio človeka znova počuje a nie je označený ako neprítomný (v kanáli: len v určený čas), alebo vo zvolený čas. Aplikácia musí bežať a byť pripojená k rádiu; inak odíde neskôr. Zrušiť ju možno nad poľom na písanie. Nie je v zálohách.
+- **Automatické opakovanie.** Po chybe aplikácia čaká na 2 pakety zo siete a pošle raz; po ďalších neúspechoch čaká na 5, 10 a potom vždy na 15 paketov. Úspech vracia na 2. Po jednej správe, len za posledných 24 hodín. Ak sa stratilo iba potvrdenie, príjemca ju môže dostať dvakrát.
 - **Widgety z pôvodnej aplikácie sú späť (Android, iPhone/iPad).** Miestne štatistiky, Sledovanie uzla, Telemetria.
 - Widgets: Správy, Sledovanie trasy, Mapa uzlov (Android, iPhone/iPad). Pripojiť, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Nájsť najlepšie miesto (MT_SW Planner).** Hľadá okolo bodu miesto s najväčším dosahom (len podľa terénu). Najlepšie miesto v okolí.
@@ -22,6 +24,8 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- **Rýchlosť posúvania zoznamov.** Ako rýchlo sa zoznam uzlov alebo konverzácií vráti hore po ďalšom stlačení jeho karty. Doprava pomalšie a pokojnejšie, doľava rýchlejšie; na ľavom konci zoznam skočí hneď. Z veľkej diaľky najprv preskočí bližšie a zvyšok cesty plynulo dôjde.
+- **Mapa.** Ostrejšia OpenStreetMap na jemných displejoch; na iPhone a iPade sa mapa vracia bez čakania.
 - **Výlety: tlačidlo „Zobraziť na mape“ pod grafmi.** Po dotyku grafu tlačidlo označí na trase značku v danom okamihu; dotyk značky ju odstráni.
 - **Zariadenie cez USB, ktoré neodpovedá.** Po 10 neúspešných pokusoch aplikácia prestane pripájať a ohlási chybu, namiesto toho aby skúšala donekonečna.
 - **Multiplexer v Linuxe: PIN zariadenia.** Keď systém pri párovaní požiada o PIN, aplikácia zobrazí okno na jeho zadanie.

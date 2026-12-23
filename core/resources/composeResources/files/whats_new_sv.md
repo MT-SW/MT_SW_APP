@@ -1,5 +1,7 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nya funktioner
+- **Skicka senare.** Meddelandet väntar på den här enheten och går iväg när radion hör personen igen och den inte är markerad som borta (i en kanal: bara vid en tidpunkt), eller vid vald tid. Appen måste köras och vara ansluten till radion; annars går det senare. Det kan avbrytas ovanför skrivfältet. Det ingår inte i säkerhetskopior.
+- **Automatiskt nytt försök.** Efter ett fel väntar appen på 2 paket från nätet och skickar en gång; efter fler misslyckanden väntar den på 5, 10 och sedan alltid 15. Lyckad sändning går tillbaka till 2. Ett meddelande i taget, bara från senaste dygnet. Gick bara kvittensen förlorad kan mottagaren få det två gånger.
 - **Originalappens widgetar är tillbaka (Android, iPhone/iPad).** Lokal statistik, Nodspårning, Telemetri.
 - Widgets: Meddelanden, Ruttspårning, Nodkarta (Android, iPhone/iPad). Anslut, Karta: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Hitta bästa platsen (MT_SW Planner).** Söker runt punkten efter platsen med störst räckvidd (endast terrängen). Bästa platsen i närheten.
@@ -22,6 +24,8 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- **Rullningshastighet för listor.** Hur snabbt nod- eller chattlistan går tillbaka till toppen när du trycker på fliken igen. Åt höger långsammare och lugnare, åt vänster snabbare; längst till vänster hoppar listan direkt. Långt ifrån hoppar den först närmare och glider resten av vägen.
+- **Karta.** Skarpare OpenStreetMap på täta skärmar; på iPhone och iPad kommer kartan tillbaka utan väntan.
 - **Vandringar: knappen »Visa på karta« under graferna.** När du trycker på en graf sätter knappen en markering på rutten just då; tryck på markeringen för att ta bort den.
 - **Enhet via USB som inte svarar.** Efter 10 misslyckade försök slutar appen att ansluta och visar ett fel i stället för att försöka utan slut.
 - **Multiplexer på Linux: enhetens PIN-kod.** När systemet begär en PIN-kod vid ihopparning visar appen ett fönster där du kan skriva in den.

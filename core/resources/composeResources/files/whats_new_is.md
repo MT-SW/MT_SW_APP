@@ -1,5 +1,7 @@
 # 6 | Útgáfa v6 (2.8.6)
 ## new | Nýir eiginleikar
+- **Senda síðar.** Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: aðeins á ákveðnum tíma), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.
+- **Sjálfvirk endursending.** Eftir villu bíður forritið eftir 2 pökkum af netinu og sendir einu sinni; eftir fleiri mistök bíður það eftir 5, 10 og síðan alltaf 15 pökkum. Árangur fer aftur í 2. Ein skilaboð í einu, aðeins frá síðustu 24 klukkustundum. Hafi aðeins staðfestingin týnst getur viðtakandinn fengið þau tvisvar.
 - **Græjur upprunalega forritsins eru komnar aftur (Android, iPhone/iPad).** Staðbundin tölfræði, Hnútavöktun, Fjarmælingar.
 - Widgets: Skilaboð, Leiðarrakning, Hnútakort (Android, iPhone/iPad). Tengjast, Kort: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Finna besta staðinn (MT_SW Planner).** Leitar í kringum punktinn að staðnum með mesta drægni (aðeins landslag). Besti staður í nágrenninu.
@@ -22,6 +24,8 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- **Skrunhraði lista.** Hversu hratt listinn yfir hnúta eða samtöl fer aftur efst þegar þú ýtir aftur á flipann. Til hægri hægar og rólegar, til vinstri hraðar; lengst til vinstri stekkur listinn strax. Úr fjarlægð stekkur hann fyrst nær og rennur svo mjúklega restina.
+- **Kort.** Skarpara OpenStreetMap á þéttum skjám; á iPhone og iPad birtist kortið aftur án biðar.
 - **Gönguferðir: hnappurinn „Sýna á korti“ undir gröfunum.** Þegar smellt er á graf setur hnappurinn merki á leiðina á þeirri stundu; smellt á merkið fjarlægir það.
 - **Tæki um USB sem svarar ekki.** Eftir 10 misheppnaðar tilraunir hættir forritið að tengjast og tilkynnir villu í stað þess að reyna endalaust.
 - **Multiplexer á Linux: PIN-númer tækisins.** Þegar kerfið biður um PIN-númer við pörun sýnir forritið glugga til að slá það inn.

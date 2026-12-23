@@ -1,5 +1,7 @@
 # 6 | v6 versija (2.8.6)
 ## new | Naujos funkcijos
+- **Siųsti vėliau.** Žinutė laukia šiame įrenginyje ir išeina, kai radijas vėl išgirsta žmogų ir jis nepažymėtas kaip nesantis (kanale: tik nurodytu laiku), arba pasirinktu laiku. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Atšaukti galima virš įvesties lauko. Į atsargines kopijas nepatenka.
+- **Automatinis kartojimas.** Po klaidos programa laukia 2 paketų iš tinklo ir išsiunčia vieną kartą; po kitų nesėkmių laukia 5, 10, o vėliau visada 15 paketų. Sėkmė grąžina į 2. Po vieną žinutę, tik paskutinių 24 valandų. Jei dingo tik patvirtinimas, gavėjas gali gauti du kartus.
 - **Grįžo originalios programos valdikliai (Android, iPhone/iPad).** Vietinė statistika, Mazgo stebėjimas, Telemetrija.
 - Widgets: Žinutės, Maršruto sekimas, Mazgų žemėlapis (Android, iPhone/iPad). Prisijungti, Žemėlapis: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Rasti geriausią vietą (MT_SW Planner).** Aplink tašką ieško vietos su didžiausiu veikimo nuotoliu (tik pagal reljefą). Geriausia vieta netoliese.
@@ -22,6 +24,8 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Sąrašų slinkimo greitis.** Kaip greitai mazgų ar pokalbių sąrašas grįžta į viršų dar kartą paspaudus jo kortelę. Į dešinę lėčiau ir ramiau, į kairę greičiau; kairiajame gale sąrašas peršoka iš karto. Iš toli sąrašas pirmiausia peršoka arčiau, o likusį kelią nuslysta sklandžiai.
+- **Žemėlapis.** Ryškesnis OpenStreetMap tankiuose ekranuose; iPhone ir iPad žemėlapis sugrįžta nelaukiant.
 - **Žygiai: mygtukas „Rodyti žemėlapyje“ po grafikais.** Palietus grafiką, mygtukas maršrute pažymi tą akimirką; palietus žymę, ji pašalinama.
 - **USB įrenginys, kuris neatsako.** Po 10 nesėkmingų bandymų programa nustoja jungtis ir praneša apie klaidą, o ne bando be galo.
 - **Multiplexer Linux sistemoje: įrenginio PIN kodas.** Kai sistema susiejimo metu paprašo PIN kodo, programa parodo langą jam įvesti.

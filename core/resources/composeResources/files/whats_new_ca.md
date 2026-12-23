@@ -1,5 +1,7 @@
 # 6 | Versió v6 (2.8.6)
 ## new | Funcions noves
+- **Envia més tard.** El missatge espera en aquest dispositiu i surt quan la ràdio torna a sentir la persona i no consta com a absent (en un canal: només a una hora), o a l'hora triada. L'aplicació ha d'estar en marxa i connectada a la ràdio; si no, surt més tard. Es pot cancel·lar damunt del camp d'escriptura. No entra a les còpies de seguretat.
+- **Reintent automàtic.** Després d'un error l'aplicació espera 2 paquets de la xarxa i envia una vegada; després de nous errors n'espera 5, 10 i a partir d'aleshores 15. Un enviament correcte torna a 2. Un missatge cada vegada, només de les últimes 24 hores. Si només s'ha perdut la confirmació, el destinatari el pot rebre dues vegades.
 - **Han tornat els ginys de l’aplicació original (Android, iPhone/iPad).** Estadístiques locals, Seguiment de node, Telemetria.
 - Widgets: Missatges, Traçat de ruta, Mapa de nodes (Android, iPhone/iPad). Connecta, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Troba el millor lloc (MT_SW Planner).** Busca al voltant del punt el lloc amb més abast (només el terreny). Millor lloc a prop.
@@ -22,6 +24,8 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- **Velocitat de desplaçament de les llistes.** Com de ràpid torna a dalt la llista de nodes o de converses quan tornes a prémer la seva pestanya. Cap a la dreta, més lent i tranquil; cap a l’esquerra, més ràpid; a l’extrem esquerre la llista hi salta de cop. Des de lluny, primer s’acosta i després llisca suaument la resta.
+- **Mapa.** OpenStreetMap més nítid en pantalles denses; a l'iPhone i l'iPad el mapa torna sense esperes.
 - **Excursions: botó «Mostra al mapa» sota els gràfics.** En tocar un gràfic, el botó marca la ruta en aquell moment; en tocar la marca, aquesta queda eliminada.
 - **Dispositiu per USB que no respon.** Després de 10 intents fallits, aquesta aplicació deixa de connectar-se i mostra l error en lloc de provar-ho sense parar.
 - **Multiplexer a Linux: PIN del dispositiu.** Quan el sistema demana un PIN en aparellar, aquesta aplicació mostra una finestra per escriure-lo.

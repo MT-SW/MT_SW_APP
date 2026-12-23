@@ -1,5 +1,7 @@
 # 6 | Vèsyon v6 (2.8.6)
 ## new | Nouvo fonksyon
+- **Voye pita.** Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: sèlman nan yon lè), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Ou ka anile li anlè bwat ekriti a. Li pa nan sovgad yo.
+- **Eseye ankò otomatik.** Apre yon erè app la tann 2 pake nan rezo a epi voye yon fwa; apre lòt echèk li tann 5, 10 epi apre sa toujou 15. Siksè retounen nan 2. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.
 - **Widget aplikasyon orijinal la retounen (Android, iPhone/iPad).** Estatistik lokal, Swiv yon nœud, Telemetri.
 - Widgets: Mesaj, Trase wout, Kat nœud yo (Android, iPhone/iPad). Konekte, Kat: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Jwenn pi bon kote a (MT_SW Planner).** Li chèche bò pwen an kote ki rive pi lwen (teren sèlman). Pi bon kote toupre.
@@ -22,6 +24,8 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- **Vitès defilman lis yo.** Ki vitès lis nœud yo oswa konvèsasyon yo tounen anwo lè ou peze onglè li ankò. Adwat pi dousman, agòch pi vit; nan bout goch la lis la sote touswit. Depi lwen, lis la sote pi pre anvan, epi li glise rès chemen an.
+- **Kat.** OpenStreetMap pi klè sou ekran dans; sou iPhone ak iPad kat la tounen san tann.
 - **Randone: bouton « Montre sou kat la » anba graf yo.** Lè ou tape sou yon graf, bouton an make wout la nan moman sa a; tape sou make a retire li.
 - **Aparèy USB ki pa reponn.** Apre 10 tantativ ki echwe, aplikasyon an sispann konekte epi li rapòte erè a olye li eseye san fen.
 - **Multiplexer sou Linux: PIN aparèy la.** Lè sistèm nan mande yon PIN pandan jumelaj, aplikasyon an montre yon fenèt pou antre li.

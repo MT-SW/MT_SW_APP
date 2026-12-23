@@ -1,5 +1,7 @@
 # 6 | Version v6 (2.8.6)
 ## new | Neue Funktionen
+- **Später senden.** Die Nachricht wartet auf diesem Gerät und geht hinaus, wenn das Funkgerät die Person wieder hört und sie nicht als abwesend gilt (im Kanal: nur zu einer Uhrzeit), oder zur gewählten Zeit. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Abbrechen lässt sie sich über dem Eingabefeld. Sie ist nicht in Sicherungen.
+- **Automatisch wiederholen.** Nach einem Fehler wartet die App auf 2 Pakete aus dem Netz und sendet einmal; nach weiteren Fehlschlägen auf 5, 10 und dann immer 15 Pakete. Ein Erfolg setzt auf 2 zurück. Eine Nachricht nach der anderen, nur aus den letzten 24 Stunden. Ging nur die Bestätigung verloren, kann sie doppelt ankommen.
 - **Die Widgets der Original-App sind zurück (Android, iPhone/iPad).** Lokale Statistik, Knotenverfolgung, Telemetrie.
 - Widgets: Nachrichten, Routenverfolgung, Knotenkarte (Android, iPhone/iPad). Verbinden, Karte: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Besten Standort finden (MT_SW Planner).** Sucht um den Punkt den Ort mit der größten Reichweite (nur Gelände). Bester Standort in der Nähe.
@@ -22,6 +24,8 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Scrolltempo der Listen.** Wie schnell die Knoten- oder Chatliste nach oben zurückkehrt, wenn du ihren Tab erneut drückst. Weiter rechts langsamer und ruhiger, weiter links schneller; ganz links springt die Liste sofort. Von weit unten springt sie erst näher heran und gleitet den Rest.
+- **Karte.** Schärfere OpenStreetMap auf dichten Bildschirmen; auf iPhone und iPad ist die Karte ohne Warten wieder da.
 - **Wanderungen: Schaltfläche „Auf Karte zeigen“ unter den Diagrammen.** Nach dem Tippen auf ein Diagramm setzt die Schaltfläche eine Markierung auf die Route zu diesem Zeitpunkt; Tippen auf die Markierung entfernt sie.
 - **Gerät über USB, das nicht antwortet.** Nach 10 fehlgeschlagenen Versuchen verbindet sich die App nicht mehr und meldet den Fehler, statt endlos weiterzuprobieren.
 - **Multiplexer unter Linux: PIN des Geräts.** Wenn das System beim Koppeln eine PIN verlangt, zeigt die App ein Fenster zur Eingabe.

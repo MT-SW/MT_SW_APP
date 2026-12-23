@@ -1,5 +1,7 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
+- **Send later (all versions).** While typing, a clock button “Schedule” sits beside “Translate”: send at a chosen day and hour, and in a direct chat also “When they are reachable”. Waiting messages are shown above the input and can be cancelled.
+- **Automatic retry (chats and channels).** Turn it on in the chat ⋮ menu or in MT_SW features. A failed message of the last 24 hours is sent again after 2 packets received from the mesh, after further failures after 5, 10 and then always 15.
 - **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, Node tracker, Telemetry.
 - Widgets: Messages, Traceroute, Node map (Android, iPhone/iPad). Connect, Map: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Find the best place (MT_SW Planner).** Looks around the point for the spot that reaches the most ground (terrain only). Best place nearby.
@@ -22,6 +24,8 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Calmer list scrolling.** Pressing the node or message tab again takes the list back to the top calmly; set the speed with the “List scrolling speed” slider in MT_SW features → Look.
+- **Map.** Sharper OpenStreetMap on dense screens (light and dark); on iPhone and iPad the map comes back without waiting.
 - **Hikes: "Show on map" under the charts.** After touching a chart, the button marks that moment on the route; a tap on the mark removes it.
 - **A silent device on USB.** After 10 failed attempts the app stops connecting and reports the error instead of retrying forever.
 - **Multiplexer on Linux: the device PIN.** When the system asks for a PIN while pairing, the app shows a window to type it.

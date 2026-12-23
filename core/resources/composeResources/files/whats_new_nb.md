@@ -1,5 +1,7 @@
 # 6 | Versjon v6 (2.8.6)
 ## new | Nye funksjoner
+- **Send senere.** Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: bare på et klokkeslett), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. Den kan avbrytes over skrivefeltet. Den er ikke med i sikkerhetskopier.
+- **Automatisk nytt forsøk.** Etter en feil venter appen på 2 pakker fra nettet og sender én gang; etter flere feil venter den på 5, 10 og deretter alltid 15. Vellykket sending går tilbake til 2. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.
 - **Widgetene fra originalappen er tilbake (Android, iPhone/iPad).** Lokal statistikk, Nodesporing, Telemetri.
 - Widgets: Meldinger, Ruteforfølging, Nodekart (Android, iPhone/iPad). Koble til, Kart: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Finn beste sted (MT_SW Planner).** Søker rundt punktet etter stedet med størst rekkevidde (kun terrenget). Beste sted i nærheten.
@@ -22,6 +24,8 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Rullehastighet for lister.** Hvor raskt node- eller samtalelisten går til toppen når du trykker på fanen igjen. Mot høyre saktere og roligere, mot venstre raskere; helt til venstre hopper listen dit med en gang. Fra langt nede hopper den først nærmere og glir resten av veien.
+- **Kart.** Skarpere OpenStreetMap på tette skjermer; på iPhone og iPad kommer kartet tilbake uten venting.
 - **Turer: knappen «Vis på kart» under diagrammene.** Når du trykker på et diagram, setter knappen en markering på ruten på det tidspunktet; trykk på markeringen fjerner den.
 - **Enhet over USB som ikke svarer.** Etter 10 mislykkede forsøk slutter appen å koble til og viser en feil, i stedet for å prøve i det uendelige.
 - **Multiplexer på Linux: PIN-koden til enheten.** Når systemet ber om PIN-kode ved paring, viser appen et vindu der du kan skrive den inn.

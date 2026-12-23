@@ -1,5 +1,7 @@
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
+- **Invia più tardi.** Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.
+- **Ritenta automaticamente.** Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.
 - **Tornano i widget dell’app originale (Android, iPhone/iPad).** Statistiche locali, Monitoraggio nodo, Telemetria.
 - Widgets: Messaggi, Tracciamento percorso, Mappa dei nodi (Android, iPhone/iPad). Connetti, Mappa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Trova il posto migliore (MT_SW Planner).** Cerca intorno al punto il posto con la portata maggiore (solo il terreno). Posto migliore vicino.
@@ -22,6 +24,8 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **Velocità di scorrimento degli elenchi.** Con che rapidità l’elenco dei nodi o delle chat torna in cima quando premi di nuovo la sua scheda. Verso destra più lento e calmo, verso sinistra più veloce; all’estremo sinistro l’elenco salta subito. Da lontano prima si avvicina e poi scorre dolcemente per il resto.
+- **Mappa.** OpenStreetMap più nitida sugli schermi densi; su iPhone e iPad la mappa torna senza attese.
 - **Escursioni: pulsante «Mostra sulla mappa» sotto i grafici.** Toccando un grafico, il pulsante segna sul percorso il momento scelto; toccando il segno, il segno viene rimosso.
 - **Dispositivo USB che non risponde.** Dopo 10 tentativi falliti, questa app smette di connettersi e segnala un errore, invece di riprovare senza fine.
 - **Multiplexer su Linux: PIN del dispositivo.** Quando il sistema chiede un PIN in fase di accoppiamento, questa app mostra una finestra per inserirlo.

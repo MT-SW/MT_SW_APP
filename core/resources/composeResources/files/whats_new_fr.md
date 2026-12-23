@@ -1,5 +1,7 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nouvelles fonctionnalités
+- **Envoyer plus tard.** Le message attend sur cet appareil et part quand la radio réentend la personne et qu'elle n'est pas marquée absente (dans un canal : seulement à une heure), ou à l'heure choisie. L'application doit fonctionner et être connectée à la radio ; sinon il part plus tard. On peut l'annuler au-dessus du champ de saisie. Il n'est pas dans les sauvegardes.
+- **Renvoi automatique.** Après une erreur, l'application attend 2 paquets du réseau et envoie une fois ; après d'autres échecs elle en attend 5, 10 puis toujours 15. Une réussite revient à 2. Un message à la fois, des dernières 24 heures seulement. Si seule la confirmation s'est perdue, le destinataire peut le recevoir deux fois.
 - **Les widgets de l’application d’origine sont de retour (Android, iPhone/iPad).** Statistiques locales, Suivi de nœud, Télémétrie.
 - Widgets: Messages, Suivi d’itinéraire, Carte des nœuds (Android, iPhone/iPad). Se connecter, Carte: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Trouver le meilleur endroit (MT_SW Planner).** Cherche autour du point l’endroit qui porte le plus loin (terrain seul). Meilleur endroit à proximité.
@@ -22,6 +24,8 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- **Vitesse de défilement des listes.** La rapidité avec laquelle la liste des nœuds ou des discussions revient en haut quand vous appuyez de nouveau sur son onglet. Vers la droite, plus lent et calme ; vers la gauche, plus rapide ; tout à gauche, la liste y saute aussitôt. De loin, elle se rapproche d’abord puis glisse en douceur.
+- **Carte.** OpenStreetMap plus nette sur les écrans denses ; sur iPhone et iPad la carte revient sans attente.
 - **Randonnées : bouton « Afficher sur la carte » sous les graphiques.** Après un appui sur un graphique, le bouton place un repère sur le parcours à cet instant ; un appui sur le repère le supprime.
 - **Appareil USB qui ne répond pas.** Après 10 échecs, cette application arrête les tentatives de connexion et signale une erreur, au lieu de réessayer sans fin.
 - **Multiplexeur sous Linux : code PIN de l appareil.** Quand le système demande un code PIN pendant le jumelage, cette application affiche une fenêtre pour le saisir.

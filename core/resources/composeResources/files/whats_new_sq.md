@@ -1,5 +1,7 @@
 # 6 | Versioni v6 (2.8.6)
 ## new | Veçori të reja
+- **Dërgo më vonë.** Mesazhi pret në këtë pajisje dhe niset kur radioja e dëgjon sërish personin dhe ai nuk shënohet si mungues (në kanal: vetëm në një orë), ose në orën e zgjedhur. Aplikacioni duhet të punojë dhe të jetë i lidhur me radion; përndryshe niset më vonë. Mund të anulohet mbi fushën e shkrimit. Nuk përfshihet në kopjet rezervë.
+- **Riprovim automatik.** Pas një gabimi aplikacioni pret 2 paketa nga rrjeti dhe dërgon një herë; pas dështimeve të tjera pret 5, 10 dhe më pas gjithmonë 15. Suksesi kthehet te 2. Një mesazh në herë, vetëm të 24 orëve të fundit. Nëse humbi vetëm konfirmimi, marrësi mund ta marrë dy herë.
 - **Widget-et e aplikacionit origjinal u kthyen (Android, iPhone/iPad).** Statistikat lokale, Ndjekja e nyjës, Telemetria.
 - Widgets: Mesazhet, Ndjekja e rrugës, Harta e nyjeve (Android, iPhone/iPad). Lidhu, Harta: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Gjej vendin më të mirë (MT_SW Planner).** Kërkon rreth pikës vendin me shtrirjen më të madhe (vetëm terreni). Vendi më i mirë afër.
@@ -22,6 +24,8 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Shpejtësia e rrëshqitjes së listave.** Sa shpejt kthehet në krye lista e nyjeve ose e bisedave kur shtypni sërish skedën e saj. Djathtas më ngadalë dhe më qetë, majtas më shpejt; në skajin e majtë lista kërcen menjëherë. Nga larg, lista fillimisht afrohet dhe pastaj rrëshqet butë pjesën tjetër.
+- **Harta.** OpenStreetMap më e qartë në ekrane të dendura; në iPhone dhe iPad harta kthehet pa pritje.
 - **Shëtitjet: butoni „Shfaq në hartë“ nën grafikët.** Me prekjen e një grafiku, butoni vendos një shenjë në rrugë për atë moment; prekja e shenjës e heq atë.
 - **Pajisje me USB që nuk përgjigjet.** Pas 10 përpjekjeve të dështuara, aplikacioni ndalon lidhjen dhe raporton gabimin, në vend që të provojë pa fund.
 - **Multiplexer në Linux: PIN i pajisjes.** Kur sistemi kërkon PIN gjatë çiftimit, aplikacioni shfaq një dritare për ta shkruar.

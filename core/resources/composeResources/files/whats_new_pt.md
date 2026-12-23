@@ -1,5 +1,7 @@
 # 6 | Versão v6 (2.8.6)
 ## new | Novas funcionalidades
+- **Enviar mais tarde.** A mensagem espera neste dispositivo e sai quando o rádio voltar a ouvir a pessoa e ela não constar como ausente (num canal: só a uma hora), ou à hora escolhida. A aplicação tem de estar a funcionar e ligada ao rádio; caso contrário sai mais tarde. Pode ser cancelada acima do campo de texto. Não entra nas cópias de segurança.
+- **Reenvio automático.** Após um erro a aplicação espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um êxito volta a 2. Uma mensagem de cada vez, só das últimas 24 horas. Se apenas a confirmação se perdeu, o destinatário pode recebê-la duas vezes.
 - **Os widgets da aplicação original estão de volta (Android, iPhone/iPad).** Estatísticas locais, Seguimento de nó, Telemetria.
 - Widgets: Mensagens, Traceroute, Mapa de nós (Android, iPhone/iPad). Ligar, Mapa: Centro de Controlo / Definições rápidas. Live Activity, MBTiles (iPhone/iPad).
 - **Encontrar o melhor local (MT_SW Planner).** Procura à volta do ponto o local com maior alcance (apenas o terreno). Melhor local próximo.
@@ -22,6 +24,8 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- **Velocidade de deslocamento das listas.** A rapidez com que a lista de nós ou de conversas volta ao topo quando prime de novo o separador. Para a direita, mais lento e calmo; para a esquerda, mais rápido; na ponta esquerda a lista salta de imediato. De longe, primeiro aproxima-se e depois desliza suavemente o resto.
+- **Mapa.** OpenStreetMap mais nítido em ecrãs densos; no iPhone e iPad o mapa volta sem espera.
 - **Caminhadas: botão "Mostrar no mapa" por baixo dos gráficos.** Ao tocar num gráfico, o botão assinala no percurso esse momento; tocar na marca remove-a.
 - **Dispositivo USB que não responde.** Após 10 tentativas falhadas, a aplicação deixa de ligar e comunica o erro, em vez de tentar sem parar.
 - **Multiplexer no Linux: PIN do dispositivo.** Quando o sistema pede um PIN ao emparelhar, a aplicação mostra uma janela para o introduzir.

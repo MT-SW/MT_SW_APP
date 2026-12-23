@@ -63,6 +63,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 * **Listy wyboru rozwijają się spod przycisku (wszystkie wersje).** Lista ma szerokość przycisku i wysuwa się spod niego wolniej, tak że widać rozwijanie; przy zamykaniu zwija się z powrotem. Gdy tekst się nie mieści, lista płynnie rozszerza się z szerokości przycisku. Długie listy się przewijają i nie wychodzą poza ekran.
 * **Spokojniejsze przewijanie list (wszystkie wersje).** Ponowne naciśnięcie zakładki węzłów lub wiadomości przewija listę na górę spokojnie, zamiast przelatywać (z daleka najpierw przeskakuje bliżej). Szybkość ustawisz suwakiem „Szybkość przewijania list” w Funkcje MT_SW → Wygląd.
+* **Szybki powrót na mapę (iPhone i iPad).** Po pierwszym otwarciu mapa zostaje w pamięci (bez rysowania w tle) i wraca bez czekania; przy braku pamięci telefonu jest zwalniana.
 * **Przeglądarka: szybsze ładowanie i dziennik.** Plik aplikacji jest mniejszy, a nasz serwer wysyła pliki skompresowane i nie łączy się od nowa dla każdego z nich. Dziennik zostaje po odświeżeniu strony; adres strony z dopiskiem ?log pobiera go także wtedy, gdy aplikacja się nie uruchamia.
 * **Mapa rysuje najwyżej 60 klatek na sekundę (wszystkie wersje).** Próba zmniejszenia obciążenia sprzętu i zacinania mapy. Reszta aplikacji bez ograniczenia. Niesprawdzone na urządzeniu.
 * **Zapis kodu QR do pliku (wszystkie wersje, 20 grudnia 2026).** Kod QR można zapisać jako obraz PNG albo SVG na Androidzie, komputerze i iPhonie/iPadzie. Format wybiera się w oknie kodu QR.
@@ -1316,6 +1317,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 * **Lists unroll from under their button (all versions).** A list is as wide as its button and slides out from under it more slowly, so the unrolling is visible; on closing it rolls back. When a text does not fit, the list widens smoothly from the width of the button. Long lists scroll and never leave the screen.
 * **Calmer list scrolling (all versions).** Pressing the node or message tab again now takes the list back to the top calmly instead of rushing (from far down it first steps closer). Set the speed with the “List scrolling speed” slider in MT_SW features → Look.
+* **A quick return to the map (iPhone and iPad).** After the first opening the map stays in memory (nothing is drawn in the background) and comes back without waiting; it is released when the phone runs low on memory.
 * **Browser: faster loading and a log.** The app file is smaller, and our server sends the files compressed without reconnecting for each one. The log stays after a reload; the page address with ?log saves it even when the app does not start.
 * **The map draws at most 60 frames a second (all versions).** An attempt to lower the load on the hardware and the stutter of the map. The rest of the app is not limited. Not checked on a device.
 * **Saving a QR code to a file (all versions, 20 December 2026).** A QR code can be saved as a PNG or SVG image on Android, desktop and iPhone/iPad. The format is chosen in the QR code window.

@@ -1,5 +1,7 @@
 # 6 | Leagan v6 (2.8.6)
 ## new | Gnéithe nua
+- **Seol níos déanaí.** Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann an raidió an duine arís agus nach bhfuil sé as láthair (i gcainéal: ag am áirithe amháin), nó ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Is féidir í a chealú os cionn an bhosca. Níl sí sna cúltacaí.
+- **Atriail uathoibríoch.** Tar éis earráide fanann an aip le 2 phaicéad ón líonra agus seolann uair amháin; tar éis teipeanna eile fanann le 5, 10 agus ina dhiaidh sin le 15 i gcónaí. Téann rath ar ais go 2. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó.
 - **Tá giuirléidí an bhunaip ar ais (Android, iPhone/iPad).** Staitisticí áitiúla, Rianú nóid, Teiliméadracht.
 - Widgets: Teachtaireachtaí, Rianú bealaigh, Léarscáil na nód (Android, iPhone/iPad). Ceangail, Léarscáil: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Aimsigh an áit is fearr (MT_SW Planner).** Lorgaíonn sé timpeall an phointe an áit is mó raon (an tír-raon amháin). An áit is fearr in aice láimhe.
@@ -22,6 +24,8 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- **Luas scrollaithe na liostaí.** Cé chomh tapa agus a fhilleann liosta na nód nó na gcomhráite ar an mbarr nuair a bhrúnn tú a chluaisín arís. Ar dheis níos moille agus níos suaimhní, ar chlé níos tapúla; ag an gceann clé léimeann an liosta láithreach. I bhfad síos, léimeann sé níos gaire ar dtús agus sleamhnaíonn an chuid eile.
+- **Léarscáil.** OpenStreetMap níos géire ar scáileáin dhlútha; ar iPhone agus iPad filleann an léarscáil gan moill.
 - **Siúlóidí: cnaipe „Taispeáin ar an léarscáil“ faoi na gráif.** Nuair a bhrúitear ar ghraf, cuireann an cnaipe marcóir ar an mbealach ag an nóiméad sin; baintear an marcóir nuair a bhrúitear air.
 - **Gléas ar USB nach bhfreagraíonn.** Tar éis 10 iarracht theipthe stopann an feidhmchlár ag nascadh agus tuairiscíonn sé an earráid, in ionad iarracht a dhéanamh gan deireadh.
 - **Multiplexer ar Linux: PIN gléis.** Nuair a iarrann an córas PIN le linn péireála, taispeánann an feidhmchlár fuinneog chun é a iontráil.

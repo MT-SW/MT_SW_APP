@@ -1,5 +1,7 @@
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
+- **Sonra gönder.** Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: yalnızca belirli saatte) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Yazı alanının üstünden iptal edilebilir. Yedeklere girmez.
+- **Otomatik yineleme.** Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.
 - **Özgün uygulamanın araçları geri döndü (Android, iPhone/iPad).** Yerel istatistikler, Düğüm takibi, Telemetri.
 - Widgets: Mesajlar, Rota izleme, Düğüm haritası (Android, iPhone/iPad). Bağlan, Harita: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **En iyi yeri bul (MT_SW Planner).** Noktanın çevresinde en geniş kapsama sahip yeri arar (yalnızca arazi). Yakındaki en iyi yer.
@@ -22,6 +24,8 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Liste kaydırma hızı.** Sekmesine tekrar bastığınızda düğüm veya sohbet listesinin en üste ne kadar hızlı döndüğü. Sağa doğru daha yavaş ve sakin, sola doğru daha hızlı; en solda liste hemen atlar. Uzaktaysa liste önce yakına atlar, kalan yolu akıcı biçimde kayar.
+- **Harita.** Yoğun ekranlarda daha keskin OpenStreetMap; iPhone ve iPad'de harita beklemeden geri gelir.
 - **Yürüyüşler: grafiklerin altındaki „Haritada göster“ düğmesi.** Bir grafiğe dokunulduğunda düğme, rotada o anı işaretler; işarete dokunmak onu kaldırır.
 - **USB üzerinden yanıt vermeyen cihaz.** 10 başarısız denemeden sonra uygulama bağlanmayı durdurur ve sonsuza kadar denemek yerine hatayı bildirir.
 - **Linux üzerinde Multiplexer: cihaz PIN kodu.** Sistem eşleştirme sırasında PIN kodu isterse uygulama bunu girmek için bir pencere gösterir.

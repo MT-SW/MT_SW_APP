@@ -1,5 +1,7 @@
 # 6 | Versioon v6 (2.8.6)
 ## new | Uued funktsioonid
+- **Saada hiljem.** Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: ainult kindlal ajal), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.
+- **Automaatne kordus.** Pärast viga ootab rakendus võrgust 2 paketti ja saadab korra; pärast järgmisi ebaõnnestumisi ootab 5, 10 ja siis alati 15 paketti. Õnnestumine viib tagasi 2 juurde. Üks sõnum korraga, ainult viimase 24 tunni omad. Kui kadus vaid kinnitus, võib saaja selle kaks korda saada.
 - **Algse rakenduse vidinad on tagasi (Android, iPhone/iPad).** Kohalik statistika, Sõlme jälgimine, Telemeetria.
 - Widgets: Sõnumid, Marsruudi jälgimine, Sõlmede kaart (Android, iPhone/iPad). Ühenda, Kaart: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Leia parim koht (MT_SW Planner).** Otsib punkti ümbrusest suurima levialaga koha (ainult maastik). Parim koht lähedal.
@@ -22,6 +24,8 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- **Loendite kerimiskiirus.** Kui kiiresti sõlmede või vestluste loend üles naaseb, kui vajutad uuesti selle vahekaardile. Paremale aeglasem ja rahulikum, vasakule kiirem; vasakus otsas hüppab loend kohe. Kaugelt hüppab loend kõigepealt lähemale ja libiseb ülejäänud tee sujuvalt.
+- **Kaart.** Teravam OpenStreetMap tihedatel ekraanidel; iPhone'is ja iPadis tuleb kaart tagasi ootamata.
 - **Matkad: nupp „Näita kaardil“ diagrammide all.** Diagrammi puudutamisel paneb nupp marsruudile selle hetke märgi; märgi puudutamine eemaldab selle.
 - **USB-seade, mis ei vasta.** Pärast 10 ebaõnnestunud katset lõpetab rakendus ühendamise ja teatab veast, selle asemel et lõputult proovida.
 - **Multiplexer Linuxis: seadme PIN-kood.** Kui süsteem paaristamisel PIN-koodi küsib, näitab rakendus akent selle sisestamiseks.

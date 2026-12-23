@@ -1,5 +1,7 @@
 # 6 | Različica v6 (2.8.6)
 ## new | Nove funkcije
+- **Pošlji pozneje.** Sporočilo čaka v tej napravi in gre, ko radio osebo spet sliši in ni označena kot odsotna (v kanalu: le ob določeni uri), ali ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Prekličete ga nad vnosnim poljem. Ni v varnostnih kopijah.
+- **Samodejno ponavljanje.** Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat.
 - **Gradniki izvirne aplikacije so se vrnili (Android, iPhone/iPad).** Lokalna statistika, Sledenje vozlišču, Telemetrija.
 - Widgets: Sporočila, Sledenje poti, Zemljevid vozlišč (Android, iPhone/iPad). Poveži, Zemljevid: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Poišči najboljše mesto (MT_SW Planner).** Okoli točke išče mesto z največjim dosegom (samo teren). Najboljše mesto v bližini.
@@ -22,6 +24,8 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Hitrost drsenja seznamov.** Kako hitro se seznam vozlišč ali pogovorov vrne na vrh po ponovnem pritisku na njegov zavihek. Desno počasneje in mirneje, levo hitreje; na levem koncu seznam skoči takoj. Od daleč seznam najprej skoči bliže, preostanek poti pa gladko prepelje.
+- **Zemljevid.** Ostrejši OpenStreetMap na gostih zaslonih; na iPhonu in iPadu se zemljevid vrne brez čakanja.
 - **Pohodi: gumb „Pokaži na zemljevidu“ pod grafikoni.** Ob dotiku grafikona gumb na poti označi tisti trenutek; dotik oznake jo odstrani.
 - **Naprava prek USB, ki ne odgovarja.** Po 10 neuspelih poskusih aplikacija preneha povezovati in sporoči napako, namesto da bi poskušala brez konca.
 - **Multiplexer v Linuxu: PIN naprave.** Ko sistem pri seznanjanju zahteva PIN, aplikacija prikaže okno za njegov vnos.

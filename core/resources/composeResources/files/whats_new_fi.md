@@ -1,5 +1,7 @@
 # 6 | Versio v6 (2.8.6)
 ## new | Uudet toiminnot
+- **Lähetä myöhemmin.** Viesti odottaa tässä laitteessa ja lähtee, kun radio kuulee henkilön taas eikä häntä ole merkitty poissa olevaksi (kanavalla: vain tiettyyn aikaan), tai valittuna aikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Sen voi perua kirjoituskentän yläpuolelta. Se ei kuulu varmuuskopioihin.
+- **Automaattinen uusinta.** Virheen jälkeen sovellus odottaa verkosta 2 pakettia ja lähettää kerran; seuraavien epäonnistumisten jälkeen 5, 10 ja siitä eteenpäin aina 15 pakettia. Onnistuminen palauttaa kahteen. Viesti kerrallaan, vain viimeisen vuorokauden viestit. Jos vain kuittaus katosi, vastaanottaja voi saada viestin kahdesti.
 - **Alkuperäisen sovelluksen widgetit ovat palanneet (Android, iPhone/iPad).** Paikalliset tilastot, Solmun seuranta, Telemetria.
 - Widgets: Viestit, Reitin seuranta, Solmukartta (Android, iPhone/iPad). Yhdistä, Kartta: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Etsi paras paikka (MT_SW Planner).** Etsii pisteen ympäriltä laajimman kantaman paikan (vain maasto). Paras paikka lähellä.
@@ -22,6 +24,8 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Luetteloiden vieritysnopeus.** Kuinka nopeasti solmu- tai keskusteluluettelo palaa ylös, kun painat sen välilehteä uudelleen. Oikealle hitaampi ja rauhallisempi, vasemmalle nopeampi; vasemmassa päässä luettelo hyppää heti. Kaukaa luettelo hyppää ensin lähemmäs ja liukuu loppumatkan.
+- **Kartta.** Terävämpi OpenStreetMap tarkoilla näytöillä; iPhonessa ja iPadissa kartta palaa odottamatta.
 - **Vaellukset: „Näytä kartalla“ -painike kaavioiden alla.** Kun kaaviota kosketetaan, painike merkitsee reittiin kyseisen hetken; merkin koskettaminen poistaa sen.
 - **USB-laite, joka ei vastaa.** Kymmenen epäonnistuneen yrityksen jälkeen sovellus lopettaa yhdistämisen ja ilmoittaa virheestä sen sijaan, että yrittäisi loputtomiin.
 - **Multiplexer Linuxilla: laitteen PIN-koodi.** Kun järjestelmä pyytää PIN-koodia parittamisessa, sovellus näyttää ikkunan koodin kirjoittamista varten.

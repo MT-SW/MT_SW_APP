@@ -1,5 +1,7 @@
 # 6 | Verze v6 (2.8.6)
 ## new | Nové funkce
+- **Odeslat později.** Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.
+- **Automatické opakování.** Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.
 - **Widgety z původní aplikace jsou zpět (Android, iPhone/iPad).** Místní statistiky, Sledování uzlu, Telemetrie.
 - Widgets: Zprávy, Sledování trasy, Mapa uzlů (Android, iPhone/iPad). Připojit, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Najít nejlepší místo (MT_SW Planner).** Hledá kolem bodu místo s největším dosahem (jen podle terénu). Nejlepší místo poblíž.
@@ -22,6 +24,8 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Rychlost posouvání seznamů.** Jak rychle se seznam uzlů nebo konverzací vrátí nahoru po dalším stisknutí jeho karty. Doprava pomaleji a klidněji, doleva rychleji; na levém konci seznam skočí hned. Z velké dálky nejprve přeskočí blíž a zbytek cesty plynule dojede.
+- **Mapa.** Ostřejší OpenStreetMap na jemných displejích; na iPhonu a iPadu se mapa vrací bez čekání.
 - **Výlety: tlačítko „Zobrazit na mapě“ pod grafy.** Po dotyku grafu tlačítko označí na trase značku v tu chvíli; dotyk značky ji odstraní.
 - **Zařízení přes USB, které neodpovídá.** Po 10 neúspěšných pokusech aplikace přestane se připojovat a ohlásí chybu, místo aby zkoušela donekonečna.
 - **Multiplexer na Linuxu: PIN zařízení.** Když systém při párování požádá o PIN, aplikace zobrazí okno pro jeho zadání.

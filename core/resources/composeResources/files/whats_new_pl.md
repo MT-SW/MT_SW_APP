@@ -1,5 +1,7 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Wyślij później (wszystkie wersje).** Przy pisaniu obok „Przetłumacz” jest przycisk z zegarem „Zaplanuj”: wyślij o wybranym dniu i godzinie, a w rozmowie z jedną osobą także „Gdy będzie dostępny”. Czekające wiadomości widać nad polem i można je anulować.
+- **Automatyczne ponawianie (rozmowy i kanały).** Włączasz w menu ⋮ rozmowy albo w Funkcje MT_SW. Nieudana wiadomość z ostatnich 24 godzin idzie ponownie po 2 odebranych z sieci pakietach, po kolejnych błędach po 5, 10, a dalej zawsze 15.
 - **Widżety z oryginału wróciły (Android, iPhone/iPad).** Statystyki lokalne, Śledzenie węzła, Telemetria.
 - Widgets: Wiadomości, Trasa, Mapa węzłów (Android, iPhone/iPad). Połącz, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Znajdź najlepsze miejsce (MT_SW Planner).** Szuka wokół punktu miejsca o największym zasięgu (bierze pod uwagę sam teren). Najlepsze miejsce w pobliżu.
@@ -22,6 +24,8 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Spokojniejsze przewijanie list.** Ponowne naciśnięcie zakładki węzłów lub wiadomości przewija listę na górę spokojnie; szybkość ustawisz suwakiem „Szybkość przewijania list” w Funkcje MT_SW → Wygląd.
+- **Mapa.** Ostrzejsza OpenStreetMap na gęstych ekranach (jasna i ciemna); na iPhonie i iPadzie powrót na mapę bez czekania.
 - **Wędrówki: „Pokaż na mapie” pod wykresami.** Po dotknięciu wykresu przycisk stawia na trasie znacznik w tej chwili; dotknięcie znacznika go usuwa.
 - **Urządzenie przez USB, które nie odpowiada.** Po 10 nieudanych próbach aplikacja przestaje się łączyć i mówi o błędzie, zamiast próbować bez końca.
 - **Multiplexer na Linuksie: PIN urządzenia.** Gdy system prosi o PIN przy parowaniu, aplikacja pokazuje okno do jego wpisania.

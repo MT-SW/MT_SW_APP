@@ -1,5 +1,7 @@
 # 6 | Verzija v6 (2.8.6)
 ## new | Nove funkcije
+- **Pošalji kasnije.** Poruka čeka na ovom uređaju i izlazi kad radio ponovno čuje osobu i ona nije označena kao odsutna (na kanalu: samo u određeno vrijeme), ili u odabrano vrijeme. Aplikacija mora raditi i biti povezana s radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u sigurnosnim kopijama.
+- **Automatsko ponavljanje.** Nakon pogreške aplikacija čeka 2 paketa iz mreže i šalje jednom; nakon daljnjih neuspjeha čeka 5, 10, a zatim uvijek 15 paketa. Uspjeh vraća na 2. Jedna po jedna poruka, samo iz zadnja 24 sata. Ako se izgubila samo potvrda, primatelj je može dobiti dvaput.
 - **Widgeti izvorne aplikacije su se vratili (Android, iPhone/iPad).** Lokalna statistika, Praćenje čvora, Telemetrija.
 - Widgets: Poruke, Praćenje rute, Karta čvorova (Android, iPhone/iPad). Poveži, Karta: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Pronađi najbolje mjesto (MT_SW Planner).** Traži oko točke mjesto s najvećim dometom (samo teren). Najbolje mjesto u blizini.
@@ -22,6 +24,8 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- **Brzina pomicanja popisa.** Koliko se brzo popis čvorova ili razgovora vraća na vrh nakon ponovnog pritiska na njegovu karticu. Udesno sporije i mirnije, ulijevo brže; na lijevom kraju popis skoči odmah. Iz daljine popis najprije skoči bliže, a ostatak puta glatko dovrši.
+- **Karta.** Oštriji OpenStreetMap na gustim zaslonima; na iPhoneu i iPadu karta se vraća bez čekanja.
 - **Planinarenja: gumb „Prikaži na karti“ ispod grafikona.** Dodirom grafikona gumb na ruti označi taj trenutak; dodir oznake je uklanja.
 - **Uređaj preko USB-a koji ne odgovara.** Nakon 10 neuspjelih pokušaja aplikacija prestaje se povezivati i prijavljuje grešku umjesto beskonačnog ponavljanja.
 - **Multiplexer na Linuxu: PIN uređaja.** Kad sustav pri uparivanju traži PIN, aplikacija prikazuje prozor za njegov unos.
