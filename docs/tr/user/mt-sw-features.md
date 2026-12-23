@@ -163,7 +163,7 @@ SOS düğmesi basılı tutulurken ekranın ortasında büyük, nabız gibi atan 
 
 ## Sonra gönder · Otomatik yineleme
 
-Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: yalnızca belirli saatte) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Bekleyen mesaj sohbetin altında, saatiyle birlikte „Zamanlandı“ işaretli bir balon olarak durur; balondaki çarpı onu iptal eder. Sohbetin üstündeki sarı „i“, sonra göndermeyi ve yeniden denemeyi açıklar; yeniden deneme açıkken ⋮ düğmesi sarıdır. Yedeklere girmez.
+Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: yalnızca belirli saatte) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Bekleyen mesaj sohbetin altında, saatiyle birlikte „Zamanlandı“ işaretli bir balon olarak durur; balondaki çarpı onu iptal eder. Sohbetin üstündeki „i“, sonra göndermeyi ve yeniden denemeyi açıklar; yeniden deneme açıkken ⋮ düğmesi sarıdır. Yedeklere girmez.
 
 Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.
 

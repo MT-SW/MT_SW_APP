@@ -1,7 +1,7 @@
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
 - **Sol el düğmeleri solaklar için.** MT_SW özellikleri → Görünüm → „Düğmeler solda“ düğmeleri sol tarafa taşır.
-- **Sonra gönder.** Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: yalnızca belirli saatte) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Bekleyen mesaj sohbetin altında, saatiyle birlikte „Zamanlandı“ işaretli bir balon olarak durur; balondaki çarpı onu iptal eder. Sohbetin üstündeki sarı „i“, sonra göndermeyi ve yeniden denemeyi açıklar; yeniden deneme açıkken ⋮ düğmesi sarıdır. Yedeklere girmez.
+- **Sonra gönder.** Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: yalnızca belirli saatte) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Bekleyen mesaj sohbetin altında, saatiyle birlikte „Zamanlandı“ işaretli bir balon olarak durur; balondaki çarpı onu iptal eder. Sohbetin üstündeki „i“, sonra göndermeyi ve yeniden denemeyi açıklar; yeniden deneme açıkken ⋮ düğmesi sarıdır. Yedeklere girmez.
 - **Otomatik yineleme.** Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.
 - **Özgün uygulamanın araçları geri döndü (Android, iPhone/iPad).** Yerel istatistikler, Düğüm takibi, Telemetri.
 - Widgets: Mesajlar, Rota izleme, Düğüm haritası (Android, iPhone/iPad). Bağlan, Harita: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

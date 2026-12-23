@@ -3,13 +3,15 @@
     <string name="later_chip">予約</string>
     <string name="later_title">後で送信</string>
     <string name="later_available">相手と通信できるとき</string>
-    <string name="later_info_channel">メッセージはこの端末で待ち、指定した日時に送られます。アプリが動作し無線機に接続している必要があり、そうでなければ後で送られます。待機中のメッセージはチャットの下部に、時刻付きの「予約済み」マーク付きの吹き出しとして表示されます。吹き出しのバツ印で取り消せます。バックアップには含まれません。</string>
+    <string name="later_info_available">メッセージはこの端末で待ち、わが無線機が再びこの人を受信し、不在と表示されていないときに送られます。</string>
+    <string name="later_info_time">メッセージは選んだ日時に送られます。チャンネルでは時刻のみ選べます。</string>
+    <string name="later_info_waiting">チャットの下部に、時刻付きの吹き出しとして表示されます。吹き出しのバツ印で取り消せます。アプリが動作し無線機に接続している必要があり、システムがスリープさせた場合（iPhoneなど）や無線機が切断されている場合は、起床と接続の後に送られます。再起動しても残り、時刻から7日後に破棄されます。バックアップには含まれません（二重送信を防ぐため）。</string>
     <string name="later_in_range">圏内に戻ったとき</string>
     <string name="later_at_time">時刻を指定</string>
     <string name="later_schedule">送信を予約</string>
     <string name="auto_retry_title">自動再送</string>
-    <string name="later_info">メッセージはこの端末で待ち、相手を再び受信し不在でないとき（チャンネルでは時刻指定のみ）、または指定時刻に送られます。アプリが動作し無線機に接続している必要があり、そうでなければ後で送られます。待機中のメッセージはチャットの下部に、時刻付きの「予約済み」マーク付きの吹き出しとして表示されます。吹き出しのバツ印で取り消せます。バックアップには含まれません。</string>
     <string name="auto_retry_info">エラーの後、ネットワークのパケットを2個受信してから1回送ります。失敗が続くと5個、10個、以後は常に15個待ちます。成功すると2個に戻ります。1件ずつ、過去24時間分のみ。確認応答だけが失われた場合、相手に2回届くことがあります。</string>
+    <string name="auto_retry_about">エラーの後、ネットワークのパケットを2個受信してから1回送ります。失敗が続くと5個、10個、以後は常に15個待ちます。成功すると2個に戻ります。1件ずつ、過去24時間分のみ。確認応答だけが失われた場合、相手に2回届くことがあります。</string>
     <string name="auto_retry_turn_off">自動再送をオフにする</string>
     <string name="auto_retry_turn_on">自動再送をオンにする</string>
     <string name="later_status">予約済み</string>

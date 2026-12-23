@@ -3,13 +3,15 @@
     <string name="later_chip">Agendar</string>
     <string name="later_title">Enviar mais tarde</string>
     <string name="later_available">Quando estiver disponível</string>
-    <string name="later_info_channel">A mensagem espera neste dispositivo e sai no dia e hora escolhidos. A aplicação tem de estar a funcionar e ligada ao rádio; caso contrário sai mais tarde. Uma mensagem em espera fica no fim da conversa como um balão marcado «Agendada» com a hora; a cruz no balão cancela-a. Não entra nas cópias de segurança.</string>
+    <string name="later_info_available">A mensagem espera neste dispositivo e sai quando o nosso rádio volta a ouvir esta pessoa e ela não está marcada como ausente.</string>
+    <string name="later_info_time">A mensagem sai no dia e na hora escolhidos. Num canal só se pode escolher a hora.</string>
+    <string name="later_info_waiting">Fica em baixo na conversa como um balão com a sua hora; a cruz no balão cancela-a. A aplicação tem de estar a correr e ligada ao rádio; se o sistema a adormeceu (por exemplo num iPhone) ou o rádio está desligado, a mensagem sai depois de acordar e ligar. Sobrevive a um reinício; 7 dias depois da hora é eliminada. Não entra nas cópias de segurança, para não ser enviada duas vezes.</string>
     <string name="later_in_range">Quando tiver alcance</string>
     <string name="later_at_time">A uma hora</string>
     <string name="later_schedule">Agendar envio</string>
     <string name="auto_retry_title">Reenvio automático</string>
-    <string name="later_info">A mensagem espera neste dispositivo e sai quando o rádio voltar a ouvir a pessoa e ela não constar como ausente (num canal: só a uma hora), ou à hora escolhida. A aplicação tem de estar a funcionar e ligada ao rádio; caso contrário sai mais tarde. Uma mensagem em espera fica no fim da conversa como um balão marcado «Agendada» com a hora; a cruz no balão cancela-a. Não entra nas cópias de segurança.</string>
     <string name="auto_retry_info">Após um erro a aplicação espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um êxito volta a 2. Uma mensagem de cada vez, só das últimas 24 horas. Se apenas a confirmação se perdeu, o destinatário pode recebê-la duas vezes.</string>
+    <string name="auto_retry_about">Após um erro a aplicação espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um êxito volta a 2. Uma mensagem de cada vez, só das últimas 24 horas. Se apenas a confirmação se perdeu, o destinatário pode recebê-la duas vezes.</string>
     <string name="auto_retry_turn_off">Desativar o reenvio automático</string>
     <string name="auto_retry_turn_on">Ativar o reenvio automático</string>
     <string name="later_status">Agendada</string>

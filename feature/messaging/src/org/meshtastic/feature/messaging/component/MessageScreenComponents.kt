@@ -23,6 +23,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,6 +50,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,7 +74,8 @@ import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.QuickChatAction
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.alert_bell_text
-import org.meshtastic.core.resources.auto_retry_info
+import org.meshtastic.core.resources.auto_retry_about
+import org.meshtastic.core.resources.auto_retry_title
 import org.meshtastic.core.resources.auto_retry_turn_off
 import org.meshtastic.core.resources.auto_retry_turn_on
 import org.meshtastic.core.resources.cancel
@@ -91,8 +94,12 @@ import org.meshtastic.core.resources.filter_settings
 import org.meshtastic.core.resources.filter_show_count
 import org.meshtastic.core.resources.jump_to_latest_from
 import org.meshtastic.core.resources.jump_to_latest_from_and_more
-import org.meshtastic.core.resources.later_info
-import org.meshtastic.core.resources.later_info_channel
+import org.meshtastic.core.resources.later_at_time
+import org.meshtastic.core.resources.later_available
+import org.meshtastic.core.resources.later_info_available
+import org.meshtastic.core.resources.later_info_time
+import org.meshtastic.core.resources.later_info_waiting
+import org.meshtastic.core.resources.later_status
 import org.meshtastic.core.resources.later_title
 import org.meshtastic.core.resources.messages_read_all
 import org.meshtastic.core.resources.messages_read_visible
@@ -120,7 +127,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.component.ExtendedFloatingActionButton
 import org.meshtastic.core.ui.component.FloatingActionButton
-import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticTextDialog
 import org.meshtastic.core.ui.component.NodeKeyStatusIcon
@@ -141,6 +148,7 @@ import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.FilterList
 import org.meshtastic.core.ui.icon.FilterListOff
 import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.KeyboardArrowDown
 import org.meshtastic.core.ui.icon.KeyboardArrowUp
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -156,7 +164,6 @@ import org.meshtastic.core.ui.icon.Unmuted
 import org.meshtastic.core.ui.icon.Visibility
 import org.meshtastic.core.ui.icon.VisibilityOff
 import org.meshtastic.core.ui.icon.VolumeUp
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardSection
@@ -475,13 +482,7 @@ fun MessageTopBar(
                 contentDescription = stringResource(Res.string.search_messages),
             )
         }
-        // What "send later" and the automatic retry do; a channel has no person to wait for.
-        InfoButton(
-            Res.string.later_title,
-            if (directChat) Res.string.later_info else Res.string.later_info_channel,
-            Res.string.auto_retry_info,
-            tint = MaterialTheme.colorScheme.StatusYellow,
-        )
+        LaterInfoButton(directChat)
         MessageTopBarActions(
             showQuickChat = showQuickChat,
             onToggleQuickChat = onToggleQuickChat,
@@ -538,7 +539,7 @@ private fun MessageTopBarActions(
             Icon(
                 imageVector = MeshtasticIcons.More,
                 contentDescription = stringResource(Res.string.overflow_menu),
-                tint = if (retrying) MaterialTheme.colorScheme.StatusYellow else LocalContentColor.current,
+                tint = if (retrying) MaterialTheme.colorScheme.primary else LocalContentColor.current,
             )
         }
         OverFlowMenu(
@@ -594,6 +595,32 @@ private fun OverFlowMenu(
     }
 }
 
+/** The "i" of the bar, grey like the other icons of it: what "send later" and the automatic retry do, part by part. */
+@Composable
+private fun LaterInfoButton(directChat: Boolean) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    IconButton(onClick = { open = true }) {
+        Icon(imageVector = MeshtasticIcons.Info, contentDescription = stringResource(Res.string.later_title))
+    }
+    if (open) {
+        // No title over the window: the parts have their own headings.
+        InfoWindow(title = "", onDismiss = { open = false }) {
+            if (directChat) InfoPart(Res.string.later_available, Res.string.later_info_available)
+            InfoPart(Res.string.later_at_time, Res.string.later_info_time)
+            InfoPart(Res.string.later_status, Res.string.later_info_waiting)
+            InfoPart(Res.string.auto_retry_title, Res.string.auto_retry_about)
+        }
+    }
+}
+
+@Composable
+private fun InfoPart(heading: StringResource, body: StringResource) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(heading), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
 /** Whether failed messages are sent again by themselves; false without the app graph (previews). */
 @Composable
 private fun autoRetryOn(): Boolean {
@@ -611,7 +638,7 @@ private fun AutoRetryMenuGroup(onDismiss: () -> Unit) {
     val title = stringResource(if (on) Res.string.auto_retry_turn_off else Res.string.auto_retry_turn_on)
     DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
         DropdownMenuItem(
-            text = { Text(title, color = if (on) MaterialTheme.colorScheme.StatusYellow else Color.Unspecified) },
+            text = { Text(title, color = if (on) MaterialTheme.colorScheme.primary else Color.Unspecified) },
             onClick = {
                 onDismiss()
                 prefs.setAutoRetry(!on)
@@ -620,7 +647,7 @@ private fun AutoRetryMenuGroup(onDismiss: () -> Unit) {
                 Icon(
                     imageVector = MeshtasticIcons.Refresh,
                     contentDescription = null,
-                    tint = if (on) MaterialTheme.colorScheme.StatusYellow else LocalContentColor.current,
+                    tint = if (on) MaterialTheme.colorScheme.primary else LocalContentColor.current,
                 )
             },
         )

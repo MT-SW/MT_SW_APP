@@ -48,7 +48,6 @@ import org.meshtastic.core.ui.component.nodeTintedContainer
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MessageEnroute
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.feature.messaging.component.getMessageBubbleShape
 
 /** Over a chat once the return time is near: one tap says all is well. */
@@ -107,12 +106,12 @@ internal fun WaitingBubbles(waiting: List<WaitingMessage>, nodeColor: Color, onR
                             MeshtasticIcons.MessageEnroute,
                             contentDescription = null,
                             modifier = Modifier.size(14.dp),
-                            tint = MaterialTheme.colorScheme.StatusYellow,
+                            tint = MaterialTheme.colorScheme.primary,
                         )
                         Text(
                             stringResource(Res.string.later_status) + " · " + moment,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.StatusYellow,
+                            color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(start = 4.dp).weight(1f, fill = false),
                         )
                         IconButton(onClick = { onRemove(message.id) }) {

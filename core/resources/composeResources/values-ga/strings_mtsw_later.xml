@@ -3,13 +3,15 @@
     <string name="later_chip">Sceidealaigh</string>
     <string name="later_title">Seol níos déanaí</string>
     <string name="later_available">Nuair a bheidh sé ar fáil</string>
-    <string name="later_info_channel">Fanann an teachtaireacht ar an ngléas seo agus imíonn sí ar an lá agus ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Seasann teachtaireacht ag fanacht ag bun na comhrá mar bholgán marcáilte „Sceidealaithe“ lena am; cealaíonn an crosán sa bholgán é. Níl sí sna cúltacaí.</string>
+    <string name="later_info_available">Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann ár raidió an duine seo arís agus nuair nach bhfuil sé marcáilte mar as baile.</string>
+    <string name="later_info_time">Imíonn an teachtaireacht ar an lá agus ar an uair roghnaithe. I gcainéal ní féidir ach uair a roghnú.</string>
+    <string name="later_info_waiting">Seasann sí ag bun comhrá mar bhuaball lena ham; cealaíonn an crosaire sa bhuaball í. Caithfidh an aip a bheith ag rith agus nasctha leis an raidió; má chuir an córas ina codladh í (mar shampla ar iPhone) nó má tá an raidió dínasctha, imíonn an teachtaireacht tar éis di dúiseacht agus nascadh. Maireann sí ó atosú; 7 lá tar éis an ama sin cailltear í. Ní bhíonn sí sna cúltacaí, ionas nach seolfar faoi dhó í.</string>
     <string name="later_in_range">Nuair atá mé faoi raon</string>
     <string name="later_at_time">Ag am áirithe</string>
     <string name="later_schedule">Sceidealaigh an seoladh</string>
     <string name="auto_retry_title">Atriail uathoibríoch</string>
-    <string name="later_info">Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann an raidió an duine arís agus nach bhfuil sé as láthair (i gcainéal: ag am áirithe amháin), nó ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Seasann teachtaireacht ag fanacht ag bun na comhrá mar bholgán marcáilte „Sceidealaithe“ lena am; cealaíonn an crosán sa bholgán é. Níl sí sna cúltacaí.</string>
     <string name="auto_retry_info">Tar éis earráide fanann an aip le 2 phaicéad ón líonra agus seolann uair amháin; tar éis teipeanna eile fanann le 5, 10 agus ina dhiaidh sin le 15 i gcónaí. Téann rath ar ais go 2. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó.</string>
+    <string name="auto_retry_about">Tar éis earráide fanann an aip le 2 phaicéad ón líonra agus seolann uair amháin; tar éis teipeanna eile fanann le 5, 10 agus ina dhiaidh sin le 15 i gcónaí. Téann rath ar ais go 2. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó.</string>
     <string name="auto_retry_turn_off">Múch an atriail uathoibríoch</string>
     <string name="auto_retry_turn_on">Cuir an atriail uathoibríoch ar siúl</string>
     <string name="later_status">Sceidealaithe</string>

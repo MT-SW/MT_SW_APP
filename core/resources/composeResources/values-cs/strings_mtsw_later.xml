@@ -3,13 +3,15 @@
     <string name="later_chip">Naplánovat</string>
     <string name="later_title">Odeslat později</string>
     <string name="later_available">Až bude dostupný</string>
-    <string name="later_info_channel">Zpráva čeká v tomto zařízení a odejde ve zvolený den a čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Čekající zpráva stojí dole v konverzaci jako bublina označená „Naplánovaná“ se svým časem; křížek v bublině ji zruší. Není v zálohách.</string>
+    <string name="later_info_available">Zpráva čeká v tomto zařízení a odejde, až nás rádio znovu uslyší tuto osobu a ona není označena jako nepřítomná.</string>
+    <string name="later_info_time">Zpráva odejde ve zvolený den a čas. V kanálu lze zvolit jen čas.</string>
+    <string name="later_info_waiting">Stojí dole v konverzaci jako bublina s časem; křížek v bublině ji zruší. Aplikace musí běžet a být připojena k rádiu; pokud ji systém uspal (například na iPhonu) nebo je rádio odpojené, zpráva odejde po probuzení a připojení. Přežije restart; 7 dní po čase se zahodí. Nepatří do záloh, aby se neodeslala dvakrát.</string>
     <string name="later_in_range">Až budu v dosahu</string>
     <string name="later_at_time">V daný čas</string>
     <string name="later_schedule">Naplánovat odeslání</string>
     <string name="auto_retry_title">Automatické opakování</string>
-    <string name="later_info">Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Čekající zpráva stojí dole v konverzaci jako bublina označená „Naplánovaná“ se svým časem; křížek v bublině ji zruší. Není v zálohách.</string>
     <string name="auto_retry_info">Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.</string>
+    <string name="auto_retry_about">Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.</string>
     <string name="auto_retry_turn_off">Vypnout automatické opakování</string>
     <string name="auto_retry_turn_on">Zapnout automatické opakování</string>
     <string name="later_status">Naplánovaná</string>

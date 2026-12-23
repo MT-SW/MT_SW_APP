@@ -3,13 +3,15 @@
     <string name="later_chip">Programar</string>
     <string name="later_title">Enviar máis tarde</string>
     <string name="later_available">Cando estea dispoñible</string>
-    <string name="later_info_channel">A mensaxe agarda neste dispositivo e sae no día e hora escollidos. A aplicación debe estar en marcha e conectada á radio; se non, sae máis tarde. A mensaxe en espera aparece ao final da conversa como unha burbulla marcada «Programada» coa súa hora; a cruz da burbulla cancélaa. Non entra nas copias de seguridade.</string>
+    <string name="later_info_available">A mensaxe agarda neste dispositivo e sae cando a nosa radio volva escoitar a esta persoa e non estea marcada como ausente.</string>
+    <string name="later_info_time">A mensaxe sae no día e a hora escollidos. Nun canal só se pode escoller unha hora.</string>
+    <string name="later_info_waiting">Queda na parte inferior da conversa como unha burbulla coa súa hora; a cruz da burbulla cancélaa. A aplicación debe estar en marcha e conectada á radio; se o sistema a durmiu (por exemplo nun iPhone) ou a radio está desconectada, a mensaxe sae tras espertar e conectar. Sobrevive a un reinicio; 7 días despois da súa hora descártase. Non entra nas copias de seguridade, para que non se envíe dúas veces.</string>
     <string name="later_in_range">Cando teña cobertura</string>
     <string name="later_at_time">A unha hora</string>
     <string name="later_schedule">Programar envío</string>
     <string name="auto_retry_title">Reintento automático</string>
-    <string name="later_info">A mensaxe agarda neste dispositivo e sae cando a radio volve oír a persoa e non figura como ausente (nunha canle: só a unha hora), ou á hora escollida. A aplicación debe estar en marcha e conectada á radio; se non, sae máis tarde. A mensaxe en espera aparece ao final da conversa como unha burbulla marcada «Programada» coa súa hora; a cruz da burbulla cancélaa. Non entra nas copias de seguridade.</string>
     <string name="auto_retry_info">Tras un erro a aplicación agarda 2 paquetes da rede e envía unha vez; tras novos fallos agarda 5, 10 e desde entón sempre 15. Un envío correcto volve a 2. Unha mensaxe cada vez, só das últimas 24 horas. Se só se perdeu a confirmación, o destinatario pode recibila dúas veces.</string>
+    <string name="auto_retry_about">Tras un erro a aplicación agarda 2 paquetes da rede e envía unha vez; tras novos fallos agarda 5, 10 e desde entón sempre 15. Un envío correcto volve a 2. Unha mensaxe cada vez, só das últimas 24 horas. Se só se perdeu a confirmación, o destinatario pode recibila dúas veces.</string>
     <string name="auto_retry_turn_off">Desactivar o reintento automático</string>
     <string name="auto_retry_turn_on">Activar o reintento automático</string>
     <string name="later_status">Programada</string>

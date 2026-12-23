@@ -3,13 +3,15 @@
     <string name="later_chip">Načrtuj</string>
     <string name="later_title">Pošlji pozneje</string>
     <string name="later_available">Ko bo dosegljiv</string>
-    <string name="later_info_channel">Sporočilo čaka v tej napravi in gre na izbrani dan ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Sporočilo na čakanju je na dnu pogovora kot mehurček, označen z »Načrtovano« in svojim časom; križec v mehurčku ga prekliče. Ni v varnostnih kopijah.</string>
+    <string name="later_info_available">Sporočilo čaka v tej napravi in gre, ko naše radio znova sliši to osebo in ta ni označena kot odsotna.</string>
+    <string name="later_info_time">Sporočilo gre na izbrani dan in uro. V kanalu se lahko izbere samo ura.</string>
+    <string name="later_info_waiting">Stoji na dnu pogovora kot balonček s časom; križec na balončku ga prekliče. Aplikacija mora delovati in biti povezana z radiem; če jo je sistem uspaval (na primer na iPhonu) ali je radio odklopljen, sporočilo gre po prebujanju in povezavi. Preživi ponovni zagon; 7 dni po svojem času se izgubi. Ni v varnostnih kopijah, da ne bi bilo poslano dvakrat.</string>
     <string name="later_in_range">Ko bom v dosegu</string>
     <string name="later_at_time">Ob določeni uri</string>
     <string name="later_schedule">Načrtuj pošiljanje</string>
     <string name="auto_retry_title">Samodejno ponavljanje</string>
-    <string name="later_info">Sporočilo čaka v tej napravi in gre, ko radio osebo spet sliši in ni označena kot odsotna (v kanalu: le ob določeni uri), ali ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Sporočilo na čakanju je na dnu pogovora kot mehurček, označen z »Načrtovano« in svojim časom; križec v mehurčku ga prekliče. Ni v varnostnih kopijah.</string>
     <string name="auto_retry_info">Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat.</string>
+    <string name="auto_retry_about">Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat.</string>
     <string name="auto_retry_turn_off">Izklopi samodejno ponavljanje</string>
     <string name="auto_retry_turn_on">Vklopi samodejno ponavljanje</string>
     <string name="later_status">Načrtovano</string>

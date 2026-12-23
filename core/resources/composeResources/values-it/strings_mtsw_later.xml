@@ -3,13 +3,15 @@
     <string name="later_chip">Programma</string>
     <string name="later_title">Invia più tardi</string>
     <string name="later_available">Quando è raggiungibile</string>
-    <string name="later_info_channel">Il messaggio aspetta su questo dispositivo e parte nel giorno e all'ora scelti. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Un messaggio in attesa sta in fondo alla chat come un fumetto contrassegnato «Programmato» con il suo orario; la croce nel fumetto lo annulla. Non è nei backup.</string>
+    <string name="later_info_available">Il messaggio resta su questo dispositivo e parte quando la nostra radio sente di nuovo questa persona e non risulta assente.</string>
+    <string name="later_info_time">Il messaggio parte nel giorno e nel momento scelti. In un canale si può scegliere solo un orario.</string>
+    <string name="later_info_waiting">Sta in fondo alla chat come una bolla con il suo orario; la croce sulla bolla lo annulla. Il programma deve essere in funzione e connesso alla radio; se il sistema lo ha messo in pausa (per esempio su iPhone) o la radio è disconnessa, il messaggio parte dopo il risveglio e la connessione. Sopravvive a un riavvio; 7 giorni dopo il suo orario viene eliminato. Non è incluso nei backup, così non viene inviato due volte.</string>
     <string name="later_in_range">Quando sono a portata</string>
     <string name="later_at_time">A un orario</string>
     <string name="later_schedule">Programma l'invio</string>
     <string name="auto_retry_title">Ritenta automaticamente</string>
-    <string name="later_info">Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Un messaggio in attesa sta in fondo alla chat come un fumetto contrassegnato «Programmato» con il suo orario; la croce nel fumetto lo annulla. Non è nei backup.</string>
     <string name="auto_retry_info">Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.</string>
+    <string name="auto_retry_about">Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.</string>
     <string name="auto_retry_turn_off">Disattiva il nuovo tentativo automatico</string>
     <string name="auto_retry_turn_on">Attiva il nuovo tentativo automatico</string>
     <string name="later_status">Programmato</string>

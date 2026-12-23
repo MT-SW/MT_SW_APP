@@ -3,13 +3,15 @@
     <string name="later_chip">Programează</string>
     <string name="later_title">Trimite mai târziu</string>
     <string name="later_available">Când poate fi contactat</string>
-    <string name="later_info_channel">Mesajul așteaptă pe acest dispozitiv și pleacă în ziua și la ora alese. Aplicația trebuie să ruleze și să fie conectată la radio; altfel pleacă mai târziu. Un mesaj în așteptare stă jos în conversație, ca un balon marcat „Programat” cu ora lui; crucea din balon îl anulează. Nu intră în copiile de rezervă.</string>
+    <string name="later_info_available">Mesajul așteaptă pe acest dispozitiv și pleacă atunci când radioul nostru aude din nou această persoană și nu este marcată ca absentă.</string>
+    <string name="later_info_time">Mesajul pleacă în ziua și la ora alese. Într-un canal se poate alege doar ora.</string>
+    <string name="later_info_waiting">Stă jos în conversație ca un balon cu ora lui; crucea din balon îl anulează. Aplicația trebuie să ruleze și să fie conectată la radio; dacă sistemul a pus-o în repaus (de exemplu pe iPhone) sau radioul este deconectat, mesajul pleacă după trezire și conectare. Rezistă la repornire; la 7 zile după ora lui se șterge. Nu intră în copiile de rezervă, ca să nu fie trimis de două ori.</string>
     <string name="later_in_range">Când am acoperire</string>
     <string name="later_at_time">La o oră</string>
     <string name="later_schedule">Programează trimiterea</string>
     <string name="auto_retry_title">Reîncercare automată</string>
-    <string name="later_info">Mesajul așteaptă pe acest dispozitiv și pleacă atunci când radioul aude din nou persoana și ea nu apare ca absentă (pe canal: doar la o oră), sau la ora aleasă. Aplicația trebuie să ruleze și să fie conectată la radio; altfel pleacă mai târziu. Un mesaj în așteptare stă jos în conversație, ca un balon marcat „Programat” cu ora lui; crucea din balon îl anulează. Nu intră în copiile de rezervă.</string>
     <string name="auto_retry_info">După o eroare aplicația așteaptă 2 pachete din rețea și trimite o dată; după alte eșecuri așteaptă 5, 10 și apoi mereu 15. Reușita revine la 2. Câte un mesaj, doar din ultimele 24 de ore. Dacă s-a pierdut doar confirmarea, destinatarul îl poate primi de două ori.</string>
+    <string name="auto_retry_about">După o eroare aplicația așteaptă 2 pachete din rețea și trimite o dată; după alte eșecuri așteaptă 5, 10 și apoi mereu 15. Reușita revine la 2. Câte un mesaj, doar din ultimele 24 de ore. Dacă s-a pierdut doar confirmarea, destinatarul îl poate primi de două ori.</string>
     <string name="auto_retry_turn_off">Dezactivează reîncercarea automată</string>
     <string name="auto_retry_turn_on">Activează reîncercarea automată</string>
     <string name="later_status">Programat</string>

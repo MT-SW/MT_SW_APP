@@ -163,7 +163,7 @@ Az „MT_SW funkciók" között van egy „SOS" képernyő egy nagy piros gombba
 
 ## Küldés később · Automatikus újraküldés
 
-Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A várakozó üzenet a beszélgetés alján buborékként áll, „Ütemezve” jelöléssel és az idejével; a buborékban lévő kereszt törli. A beszélgetés tetején lévő sárga „i” a későbbi küldést és az újrapróbálkozást írja le; amíg az újrapróbálkozás be van kapcsolva, a ⋮ gomb sárga. A biztonsági mentésekben nincs benne.
+Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A várakozó üzenet a beszélgetés alján buborékként áll, „Ütemezve” jelöléssel és az idejével; a buborékban lévő kereszt törli. A beszélgetés tetején lévő „i” a későbbi küldést és az újrapróbálkozást írja le; amíg az újrapróbálkozás be van kapcsolva, a ⋮ gomb sárga. A biztonsági mentésekben nincs benne.
 
 Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja.
 

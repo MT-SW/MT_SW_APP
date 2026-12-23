@@ -3,13 +3,15 @@
     <string name="later_chip">Planen</string>
     <string name="later_title">Später senden</string>
     <string name="later_available">Wenn erreichbar</string>
-    <string name="later_info_channel">Die Nachricht wartet auf diesem Gerät und geht am gewählten Tag zur gewählten Uhrzeit hinaus. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Eine wartende Nachricht steht unten im Chat als Blase mit der Markierung „Geplant“ und ihrer Uhrzeit; das Kreuz in der Blase bricht sie ab. Sie ist nicht in Sicherungen.</string>
+    <string name="later_info_available">Die Nachricht wartet auf diesem Gerät und geht raus, wenn unser Funkgerät diese Person wieder hört und sie nicht als abwesend markiert ist.</string>
+    <string name="later_info_time">Die Nachricht geht am gewählten Tag und zur gewählten Stunde raus. Im Kanal kann nur eine Uhrzeit gewählt werden.</string>
+    <string name="later_info_waiting">Sie steht unten im Chat als Sprechblase mit ihrer Zeit; das Kreuz in der Sprechblase bricht sie ab. Die App muss laufen und mit dem Funkgerät verbunden sein; hat das System sie schlafen gelegt (zum Beispiel auf dem iPhone) oder ist das Funkgerät getrennt, geht die Nachricht nach dem Aufwachen und Verbinden raus. Sie übersteht einen Neustart; 7 Tage nach ihrer Zeit verfällt sie. Sie ist nicht in den Sicherungen, damit sie nicht zweimal gesendet wird.</string>
     <string name="later_in_range">Wenn ich in Reichweite bin</string>
     <string name="later_at_time">Zu einer Uhrzeit</string>
     <string name="later_schedule">Senden planen</string>
     <string name="auto_retry_title">Automatisch wiederholen</string>
-    <string name="later_info">Die Nachricht wartet auf diesem Gerät und geht hinaus, wenn das Funkgerät die Person wieder hört und sie nicht als abwesend gilt (im Kanal: nur zu einer Uhrzeit), oder zur gewählten Zeit. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Eine wartende Nachricht steht unten im Chat als Blase mit der Markierung „Geplant“ und ihrer Uhrzeit; das Kreuz in der Blase bricht sie ab. Sie ist nicht in Sicherungen.</string>
     <string name="auto_retry_info">Nach einem Fehler wartet die App auf 2 Pakete aus dem Netz und sendet einmal; nach weiteren Fehlschlägen auf 5, 10 und dann immer 15 Pakete. Ein Erfolg setzt auf 2 zurück. Eine Nachricht nach der anderen, nur aus den letzten 24 Stunden. Ging nur die Bestätigung verloren, kann sie doppelt ankommen.</string>
+    <string name="auto_retry_about">Nach einem Fehler wartet die App auf 2 Pakete aus dem Netz und sendet einmal; nach weiteren Fehlschlägen auf 5, 10 und dann immer 15 Pakete. Ein Erfolg setzt auf 2 zurück. Eine Nachricht nach der anderen, nur aus den letzten 24 Stunden. Ging nur die Bestätigung verloren, kann sie doppelt ankommen.</string>
     <string name="auto_retry_turn_off">Automatisches Wiederholen ausschalten</string>
     <string name="auto_retry_turn_on">Automatisches Wiederholen einschalten</string>
     <string name="later_status">Geplant</string>

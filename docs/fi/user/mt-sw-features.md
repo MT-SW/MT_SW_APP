@@ -169,7 +169,7 @@ Vastaanotto: toisen MT_SW_APP-kopion lähettämä SOS (siinä on piilotettu merk
 
 ## Lähetä myöhemmin · Automaattinen uusinta
 
-Viesti odottaa tässä laitteessa ja lähtee, kun radio kuulee henkilön taas eikä häntä ole merkitty poissa olevaksi (kanavalla: vain tiettyyn aikaan), tai valittuna aikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Odottava viesti näkyy keskustelun alareunassa kuplana, jossa on merkintä „Ajastettu“ ja sen aika; kuplan rasti peruu sen. Keskustelun yläosassa oleva keltainen „i“ kuvaa myöhemmin lähettämisen ja uudelleenyrityksen; kun uudelleenyritys on päällä, ⋮-painike on keltainen. Se ei kuulu varmuuskopioihin.
+Viesti odottaa tässä laitteessa ja lähtee, kun radio kuulee henkilön taas eikä häntä ole merkitty poissa olevaksi (kanavalla: vain tiettyyn aikaan), tai valittuna aikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Odottava viesti näkyy keskustelun alareunassa kuplana, jossa on merkintä „Ajastettu“ ja sen aika; kuplan rasti peruu sen. Keskustelun yläosassa oleva „i“ kuvaa myöhemmin lähettämisen ja uudelleenyrityksen; kun uudelleenyritys on päällä, ⋮-painike on keltainen. Se ei kuulu varmuuskopioihin.
 
 Virheen jälkeen sovellus odottaa verkosta 2 pakettia ja lähettää kerran; seuraavien epäonnistumisten jälkeen 5, 10 ja siitä eteenpäin aina 15 pakettia. Onnistuminen palauttaa kahteen. Viesti kerrallaan, vain viimeisen vuorokauden viestit. Jos vain kuittaus katosi, vastaanottaja voi saada viestin kahdesti.
 

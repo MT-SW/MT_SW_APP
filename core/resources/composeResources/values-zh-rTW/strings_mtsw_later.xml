@@ -3,13 +3,15 @@
     <string name="later_chip">排程</string>
     <string name="later_title">稍後傳送</string>
     <string name="later_available">對方可聯絡時</string>
-    <string name="later_info_channel">訊息在此裝置等待，在指定的日期與時間送出。應用程式需執行中並連接無線電；否則稍後送出。等待中的訊息會以標示「已排程」與時間的氣泡顯示在聊天底部；點氣泡中的叉號即可取消。不包含在備份中。</string>
+    <string name="later_info_available">訊息在此裝置等待，等我們的無線電再次聽到對方且對方未標示為離開時送出。</string>
+    <string name="later_info_time">訊息在選定的日期與時間送出。在頻道中只能指定時間。</string>
+    <string name="later_info_waiting">訊息會以標示時間的氣泡顯示在聊天底部，點氣泡中的叉號即可取消。應用程式需執行中並連接無線電；若系統讓應用程式休眠（例如在 iPhone 上）或無線電斷線，訊息會在喚醒並連線後送出。重新啟動後仍會保留；超過預定時間 7 天後將被刪除。訊息不包含在備份中，以免重複送出。</string>
     <string name="later_in_range">我回到範圍內時</string>
     <string name="later_at_time">指定時間</string>
     <string name="later_schedule">排程傳送</string>
     <string name="auto_retry_title">自動重試</string>
-    <string name="later_info">訊息在此裝置等待，當無線電再次聽到對方且對方未標示為離開時（頻道中：僅能指定時間），或在指定時間送出。應用程式需執行中並連接無線電；否則稍後送出。等待中的訊息會以標示「已排程」與時間的氣泡顯示在聊天底部；點氣泡中的叉號即可取消。不包含在備份中。</string>
     <string name="auto_retry_info">發生錯誤後，應用程式等收到 2 個網路封包再傳送一次；再次失敗則依序等 5、10，之後一律 15 個。成功後回到 2 個。一次一則，僅限最近 24 小時。若只是確認遺失，對方可能收到兩次。</string>
+    <string name="auto_retry_about">發生錯誤後，應用程式等收到 2 個網路封包再傳送一次；再次失敗則依序等 5、10，之後一律 15 個。成功後回到 2 個。一次一則，僅限最近 24 小時。若只是確認遺失，對方可能收到兩次。</string>
     <string name="auto_retry_turn_off">關閉自動重試</string>
     <string name="auto_retry_turn_on">開啟自動重試</string>
     <string name="later_status">已排程</string>

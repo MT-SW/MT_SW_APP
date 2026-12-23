@@ -3,13 +3,15 @@
     <string name="later_chip">Planifye</string>
     <string name="later_title">Voye pita</string>
     <string name="later_available">Lè li disponib</string>
-    <string name="later_info_channel">Mesaj la tann sou aparèy sa a epi li soti jou ak lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Yon mesaj k ap tann parèt anba konvèsasyon an kòm yon bil make « Planifye » ak lè li; kwa ki sou bil la anile li. Li pa nan sovgad yo.</string>
+    <string name="later_info_available">Mesaj la ap tann sou aparèy sa a epi li ale lè radyo nou an tande moun sa a ankò epi yo pa make kòm absan.</string>
+    <string name="later_info_time">Mesaj la ale nan jou ak lè ou chwazi yo. Nan yon chanèl ou ka chwazi sèlman yon lè.</string>
+    <string name="later_info_waiting">Li rete nan pati anba konvèsasyon an kòm yon bil ak lè li; kwa ki nan bil la anile li. Aplikasyon an dwe mache epi konekte ak radyo a; si sistèm nan dòmi li (pa egzanp sou iPhone) oswa radyo a dekonekte, mesaj la ale apre yo reveye li epi konekte li. Li siviv yon rekòmanse; 7 jou apre lè li a, li disparèt. Li pa nan sovgad yo, pou li pa voye de fwa.</string>
     <string name="later_in_range">Lè m nan ranje a</string>
     <string name="later_at_time">Nan yon lè</string>
     <string name="later_schedule">Planifye voye a</string>
     <string name="auto_retry_title">Eseye ankò otomatik</string>
-    <string name="later_info">Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: sèlman nan yon lè), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Yon mesaj k ap tann parèt anba konvèsasyon an kòm yon bil make « Planifye » ak lè li; kwa ki sou bil la anile li. Li pa nan sovgad yo.</string>
     <string name="auto_retry_info">Apre yon erè app la tann 2 pake nan rezo a epi voye yon fwa; apre lòt echèk li tann 5, 10 epi apre sa toujou 15. Siksè retounen nan 2. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.</string>
+    <string name="auto_retry_about">Apre yon erè app la tann 2 pake nan rezo a epi voye yon fwa; apre lòt echèk li tann 5, 10 epi apre sa toujou 15. Siksè retounen nan 2. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.</string>
     <string name="auto_retry_turn_off">Dezaktive eseye ankò otomatik</string>
     <string name="auto_retry_turn_on">Aktive eseye ankò otomatik</string>
     <string name="later_status">Planifye</string>

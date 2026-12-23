@@ -3,13 +3,15 @@
     <string name="later_chip">Zamanla</string>
     <string name="later_title">Sonra gönder</string>
     <string name="later_available">Ulaşılabilir olunca</string>
-    <string name="later_info_channel">Mesaj bu cihazda bekler ve seçilen gün ve saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Bekleyen mesaj sohbetin altında, saatiyle birlikte „Zamanlandı“ işaretli bir balon olarak durur; balondaki çarpı onu iptal eder. Yedeklere girmez.</string>
+    <string name="later_info_available">Mesaj bu cihazda bekler ve radyomuz bu kişiyi yeniden duyduğunda ve kişi uzakta olarak işaretlenmemişse gider.</string>
+    <string name="later_info_time">Mesaj seçilen gün ve saatte gider. Kanalda yalnızca saat seçilebilir.</string>
+    <string name="later_info_waiting">Sohbetin altında saatiyle birlikte bir balon olarak bekler; balondaki çarpı onu iptal eder. Uygulamanın çalışıyor ve radyoya bağlı olması gerekir; sistem onu uyku moduna aldıysa (örneğin iPhone cihazında) veya radyo bağlı değilse, mesaj uyanıp bağlandıktan sonra gider. Yeniden başlatmadan sonra da kalır; zamanından 7 gün sonra silinir. Çift gönderilmemesi için yedeklemelere dahil edilmez.</string>
     <string name="later_in_range">Kapsama alanına girince</string>
     <string name="later_at_time">Belirli saatte</string>
     <string name="later_schedule">Gönderimi zamanla</string>
     <string name="auto_retry_title">Otomatik yineleme</string>
-    <string name="later_info">Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: yalnızca belirli saatte) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Bekleyen mesaj sohbetin altında, saatiyle birlikte „Zamanlandı“ işaretli bir balon olarak durur; balondaki çarpı onu iptal eder. Yedeklere girmez.</string>
     <string name="auto_retry_info">Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.</string>
+    <string name="auto_retry_about">Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.</string>
     <string name="auto_retry_turn_off">Otomatik yinelemeyi kapat</string>
     <string name="auto_retry_turn_on">Otomatik yinelemeyi aç</string>
     <string name="later_status">Zamanlandı</string>

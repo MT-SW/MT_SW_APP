@@ -3,13 +3,15 @@
     <string name="later_chip">Planlegg</string>
     <string name="later_title">Send senere</string>
     <string name="later_available">Når personen kan nås</string>
-    <string name="later_info_channel">Meldingen venter på denne enheten og går ut på valgt dag og klokkeslett. Appen må kjøre og være koblet til radioen; ellers går den ut senere. En ventende melding står nederst i samtalen som en boble merket «Planlagt» med klokkeslettet sitt; krysset i boblen avbryter den. Den er ikke med i sikkerhetskopier.</string>
+    <string name="later_info_available">Meldingen venter på denne enheten og går ut når radioen vår hører denne personen igjen og personen ikke er merket som borte.</string>
+    <string name="later_info_time">Meldingen går ut på valgt dag og klokkeslett. I en kanal kan bare et klokkeslett velges.</string>
+    <string name="later_info_waiting">Den står nederst i samtalen som en boble med tidspunktet sitt; krysset i boblen avbryter den. Appen må kjøre og være koblet til radioen; hvis systemet har satt den i dvale (for eksempel på iPhone) eller radioen er frakoblet, går meldingen ut etter at den har våknet og koblet til. Den overlever en omstart; 7 dager etter tidspunktet blir den slettet. Den er ikke med i sikkerhetskopiene, for at den ikke skal sendes to ganger.</string>
     <string name="later_in_range">Når jeg har dekning</string>
     <string name="later_at_time">På et klokkeslett</string>
     <string name="later_schedule">Planlegg sending</string>
     <string name="auto_retry_title">Automatisk nytt forsøk</string>
-    <string name="later_info">Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: bare på et klokkeslett), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. En ventende melding står nederst i samtalen som en boble merket «Planlagt» med klokkeslettet sitt; krysset i boblen avbryter den. Den er ikke med i sikkerhetskopier.</string>
     <string name="auto_retry_info">Etter en feil venter appen på 2 pakker fra nettet og sender én gang; etter flere feil venter den på 5, 10 og deretter alltid 15. Vellykket sending går tilbake til 2. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.</string>
+    <string name="auto_retry_about">Etter en feil venter appen på 2 pakker fra nettet og sender én gang; etter flere feil venter den på 5, 10 og deretter alltid 15. Vellykket sending går tilbake til 2. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.</string>
     <string name="auto_retry_turn_off">Slå av automatisk nytt forsøk</string>
     <string name="auto_retry_turn_on">Slå på automatisk nytt forsøk</string>
     <string name="later_status">Planlagt</string>

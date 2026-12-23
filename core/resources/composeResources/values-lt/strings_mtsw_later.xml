@@ -3,13 +3,15 @@
     <string name="later_chip">Suplanuoti</string>
     <string name="later_title">Siųsti vėliau</string>
     <string name="later_available">Kai bus pasiekiamas</string>
-    <string name="later_info_channel">Žinutė laukia šiame įrenginyje ir išeina pasirinktą dieną ir valandą. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Laukianti žinutė pokalbio apačioje rodoma kaip burbulas, pažymėtas „Suplanuota“ ir jos laiku; burbulo kryžiukas ją atšaukia. Į atsargines kopijas nepatenka.</string>
+    <string name="later_info_available">Žinutė laukia šiame įrenginyje ir išeina, kai mūsų radijas vėl išgirsta šį asmenį ir jis nepažymėtas kaip nesantis.</string>
+    <string name="later_info_time">Žinutė išeina pasirinktą dieną ir valandą. Kanale galima pasirinkti tik laiką.</string>
+    <string name="later_info_waiting">Ji stovi pokalbio apačioje kaip burbulas su savo laiku; burbulo kryžiukas ją atšaukia. Programėlė turi veikti ir būti prijungta prie radijo; jei sistema ją užmigdė (pavyzdžiui, iPhone) arba radijas atjungtas, žinutė išeina pabudus ir prisijungus. Ji išlieka paleidus iš naujo; praėjus 7 dienoms nuo laiko ji pašalinama. Ji nepatenka į atsargines kopijas, kad nebūtų išsiųsta du kartus.</string>
     <string name="later_in_range">Kai būsiu ryšio zonoje</string>
     <string name="later_at_time">Nurodytu laiku</string>
     <string name="later_schedule">Suplanuoti siuntimą</string>
     <string name="auto_retry_title">Automatinis kartojimas</string>
-    <string name="later_info">Žinutė laukia šiame įrenginyje ir išeina, kai radijas vėl išgirsta žmogų ir jis nepažymėtas kaip nesantis (kanale: tik nurodytu laiku), arba pasirinktu laiku. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Laukianti žinutė pokalbio apačioje rodoma kaip burbulas, pažymėtas „Suplanuota“ ir jos laiku; burbulo kryžiukas ją atšaukia. Į atsargines kopijas nepatenka.</string>
     <string name="auto_retry_info">Po klaidos programa laukia 2 paketų iš tinklo ir išsiunčia vieną kartą; po kitų nesėkmių laukia 5, 10, o vėliau visada 15 paketų. Sėkmė grąžina į 2. Po vieną žinutę, tik paskutinių 24 valandų. Jei dingo tik patvirtinimas, gavėjas gali gauti du kartus.</string>
+    <string name="auto_retry_about">Po klaidos programa laukia 2 paketų iš tinklo ir išsiunčia vieną kartą; po kitų nesėkmių laukia 5, 10, o vėliau visada 15 paketų. Sėkmė grąžina į 2. Po vieną žinutę, tik paskutinių 24 valandų. Jei dingo tik patvirtinimas, gavėjas gali gauti du kartus.</string>
     <string name="auto_retry_turn_off">Išjungti automatinį kartojimą</string>
     <string name="auto_retry_turn_on">Įjungti automatinį kartojimą</string>
     <string name="later_status">Suplanuota</string>

@@ -163,7 +163,7 @@ Mentre manteniu premut el botó SOS, apareix al mig de la pantalla un botó gran
 
 ## Envia més tard · Reintent automàtic
 
-El missatge espera en aquest dispositiu i surt quan la ràdio torna a sentir la persona i no consta com a absent (en un canal: només a una hora), o a l'hora triada. L'aplicació ha d'estar en marxa i connectada a la ràdio; si no, surt més tard. El missatge en espera es mostra a la part inferior de la conversa com una bombolla marcada «Programat» amb la seva hora; la creu de la bombolla el cancel·la. La «i» groga a la part superior de la conversa descriu enviar més tard i el reintent; mentre el reintent és activat, el botó ⋮ és groc. No entra a les còpies de seguretat.
+El missatge espera en aquest dispositiu i surt quan la ràdio torna a sentir la persona i no consta com a absent (en un canal: només a una hora), o a l'hora triada. L'aplicació ha d'estar en marxa i connectada a la ràdio; si no, surt més tard. El missatge en espera es mostra a la part inferior de la conversa com una bombolla marcada «Programat» amb la seva hora; la creu de la bombolla el cancel·la. La «i» a la part superior de la conversa descriu enviar més tard i el reintent; mentre el reintent és activat, el botó ⋮ és groc. No entra a les còpies de seguretat.
 
 Després d'un error l'aplicació espera 2 paquets de la xarxa i envia una vegada; després de nous errors n'espera 5, 10 i a partir d'aleshores 15. Un enviament correcte torna a 2. Un missatge cada vegada, només de les últimes 24 hores. Si només s'ha perdut la confirmació, el destinatari el pot rebre dues vegades.
 
