@@ -143,12 +143,16 @@ fun ModalBottomSheet(
         Brush.verticalGradient(listOf(Color.White.copy(alpha = GLASS_SHEEN_TOP), Color.White.copy(alpha = 0f)))
     LaunchedEffect(Unit) { Logger.i { "Okno: otwarte, tło ${if (overWindow) "z okna pod spodem" else "z motywu"}" } }
     val dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
-    Dialog(onDismissRequest = onDismissRequest, properties = dialogProperties) {
+    // A narrow window (neighbours, a traceroute) grows out of the middle; a large one slides up from below and goes
+    // back there before it is taken away.
+    val motion = rememberWindowMotion(if (standardWidth) WindowKind.CENTER else WindowKind.BOTTOM)
+    val dismissSmoothly = { motion.close(onDismissRequest) }
+    Dialog(onDismissRequest = dismissSmoothly, properties = dialogProperties) {
         Surface(
             modifier =
             modifier
-                // MT_SW: the window grows and fades in by the card and window animation scale (Look settings).
-                .popIn()
+                // MT_SW: the window moves and fades by the card and window animation scale (Look settings).
+                .then(motion.modifier)
                 .padding((if (standardWidth) STANDARD_MARGIN_DP else WINDOW_MARGIN_DP).dp)
                 .widthIn(max = (if (standardWidth) STANDARD_WIDTH_DP else WINDOW_MAX_WIDTH_DP).dp)
                 .fillMaxWidth()
@@ -158,9 +162,9 @@ fun ModalBottomSheet(
                 .elementLook(UiOptions.GROUP_DIALOGS, windowShape)
                 .popupRim(windowShape)
                 // A swipe down anywhere on the window closes it.
-                .windowSwipeDownToClose(onDismissRequest)
+                .windowSwipeDownToClose(dismissSmoothly)
                 // Like the sheet it replaces, the window can be dismissed through accessibility and tests.
-                .semantics { dismiss { onDismissRequest().let { true } } },
+                .semantics { dismiss { dismissSmoothly().let { true } } },
             shape = windowShape,
             color = Color.Transparent,
             // A clear surface gives no text colour of its own (it came out black, unreadable on a dark theme).
@@ -188,7 +192,7 @@ fun ModalBottomSheet(
                             IconButton(
                                 onClick = {
                                     Logger.i { "Okno: zamknięte krzyżykiem" }
-                                    onDismissRequest()
+                                    dismissSmoothly()
                                 },
                                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = CROSS_END_DP.dp),
                             ) {

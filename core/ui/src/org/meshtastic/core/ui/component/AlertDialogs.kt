@@ -174,7 +174,10 @@ fun MeshtasticDialog(
     val appDensity = LocalDensity.current
     val scrollState = rememberScrollState()
 
-    BasicAlertDialog(onDismissRequest = { if (dismissable) onDismiss?.invoke() }, modifier = modifier) {
+    // The window goes away with a movement and only then passes the answer on.
+    val motion = rememberWindowMotion(WindowKind.CENTER)
+    val dismiss: (() -> Unit)? = onDismiss?.let { { motion.close(it) } }
+    BasicAlertDialog(onDismissRequest = { if (dismissable) dismiss?.invoke() }, modifier = modifier) {
         CompositionLocalProvider(LocalDensity provides appDensity) {
             // MT_SW: the look the person chose for dialogs (plain, with depth, see-through or glass).
             val dialogLook = rememberUiOptions().element(UiOptions.GROUP_DIALOGS)
@@ -187,7 +190,7 @@ fun MeshtasticDialog(
                 }
             Surface(
                 modifier =
-                Modifier.popIn()
+                motion.modifier
                     .widthIn(min = 280.dp, max = 560.dp)
                     .elementLook(UiOptions.GROUP_DIALOGS, RoundedCornerShape(28.dp))
                     // MT_SW: every dialog has the gradient sheen and a thin rim (at least 1 dp) like the other
@@ -202,7 +205,7 @@ fun MeshtasticDialog(
             ) {
                 Box {
                     if (choices.isNotEmpty() && dismissable && onDismiss != null) {
-                        IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
+                        IconButton(onClick = { dismiss?.invoke() }, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
                             Icon(
                                 imageVector = MeshtasticIcons.Close,
                                 contentDescription = stringResource(Res.string.close),
@@ -244,8 +247,10 @@ fun MeshtasticDialog(
                                             Button(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 onClick = {
-                                                    action()
-                                                    onDismiss?.invoke()
+                                                    motion.close {
+                                                        action()
+                                                        onDismiss?.invoke()
+                                                    }
                                                 },
                                             ) {
                                                 Text(text = choice)
@@ -266,7 +271,7 @@ fun MeshtasticDialog(
                                 val remoteStart = if (tvMode) Modifier.focusRequester(initialFocus) else Modifier
                                 if (onDismiss != null) {
                                     OutlinedButton(
-                                        onClick = onDismiss,
+                                        onClick = { dismiss?.invoke() },
                                         modifier = Modifier.testTag(DIALOG_DISMISS_BUTTON_TAG).then(remoteStart),
                                     ) {
                                         Text(text = dismissButtonText ?: stringResource(Res.string.cancel))
@@ -274,7 +279,7 @@ fun MeshtasticDialog(
                                 }
                                 if (onConfirm != null) {
                                     Button(
-                                        onClick = onConfirm,
+                                        onClick = { motion.close(onConfirm) },
                                         modifier =
                                         Modifier.padding(start = 4.dp)
                                             .testTag(DIALOG_CONFIRM_BUTTON_TAG)
@@ -386,9 +391,11 @@ fun AlertDialog(
         }
     // The dialog opens in its own window, which would lose the in-app scale; its content gets it back.
     val appDensity = LocalDensity.current
+    // Its own buttons answer at once; a tap outside or "back" takes the window away with a movement.
+    val motion = rememberWindowMotion(WindowKind.CENTER)
     BasicAlertDialog(
-        onDismissRequest = onDismissRequest,
-        modifier = modifier.elementLook(UiOptions.GROUP_DIALOGS, shape).popupRim(shape),
+        onDismissRequest = { motion.close(onDismissRequest) },
+        modifier = motion.modifier.then(modifier).elementLook(UiOptions.GROUP_DIALOGS, shape).popupRim(shape),
         properties = properties,
     ) {
         ProvideAppDensity(appDensity) {

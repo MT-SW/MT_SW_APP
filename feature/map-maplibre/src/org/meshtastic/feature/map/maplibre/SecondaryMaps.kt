@@ -64,6 +64,7 @@ import org.meshtastic.core.resources.snr
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.you
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.util.DiscoveryMapNode
@@ -317,9 +318,12 @@ fun MapLibreDiscoveryMap(
 /** Name and signal for the discovered node the user tapped. Draws nothing when nothing is selected. */
 @Composable
 private fun DiscoveryNodeCard(node: DiscoveryMapNode?, modifier: Modifier = Modifier) {
-    if (node == null) return
+    FadeMotion(value = node, modifier = modifier) { DiscoveryNodeDetail(it) }
+}
 
-    Card(modifier = modifier.popIn(node)) {
+@Composable
+private fun DiscoveryNodeDetail(node: DiscoveryMapNode) {
+    Card(modifier = Modifier.popIn(node)) {
         Column(modifier = Modifier.padding(CARD_PADDING.dp)) {
             Text(
                 text = node.longName ?: node.shortName ?: stringResource(Res.string.unknown),

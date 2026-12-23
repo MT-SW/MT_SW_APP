@@ -164,6 +164,7 @@ fun MeshtasticAppShell(
             LocalMeshActivity provides uiViewModel.meshActivity,
             LocalNodePresence provides nodePresence,
             LocalAppBarExtras provides appBarExtras,
+            LocalSmoothClose provides true,
             LocalSosBarSlots provides remember { SosBarSlots() },
             LocalDeviceBarSlots provides remember { SosBarSlots() },
         ) {
