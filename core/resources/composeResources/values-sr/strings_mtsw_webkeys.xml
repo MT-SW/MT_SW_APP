@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Из безбедносних разлога ова опција није доступна у прегледачу. Користите апликацију на телефону или рачунару.</string>
+    <string name="web_passphrase_not_kept">Из безбедносних разлога прегледач не памти лозинку. Памти је апликација на телефону или рачунару.</string>
+</resources>

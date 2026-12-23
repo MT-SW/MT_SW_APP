@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">لأسباب أمنية، هذا الخيار غير متاح في المتصفح. استخدم التطبيق على الهاتف أو الكمبيوتر.</string>
+    <string name="web_passphrase_not_kept">لأسباب أمنية لا يتذكر المتصفح كلمة المرور. يتذكرها التطبيق على الهاتف أو الكمبيوتر.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Iz varnostnih razlogov ta možnost v brskalniku ni na voljo. Uporabite aplikacijo v telefonu ali računalniku.</string>
+    <string name="web_passphrase_not_kept">Iz varnostnih razlogov si brskalnik gesla ne zapomni. Zapomni si ga aplikacija v telefonu ali računalniku.</string>
+</resources>

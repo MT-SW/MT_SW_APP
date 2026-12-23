@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Turvallisuussyistä tämä toiminto ei ole käytettävissä selaimessa. Käytä sovellusta puhelimessa tai tietokoneessa.</string>
+    <string name="web_passphrase_not_kept">Turvallisuussyistä selain ei muista salasanaa. Puhelimen tai tietokoneen sovellus muistaa sen.</string>
+</resources>

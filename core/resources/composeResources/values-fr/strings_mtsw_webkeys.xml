@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Pour des raisons de sécurité, cette option n’est pas disponible dans le navigateur. Utilisez l’application sur un téléphone ou un ordinateur.</string>
+    <string name="web_passphrase_not_kept">Pour des raisons de sécurité, le navigateur ne mémorise pas le mot de passe. L’application sur téléphone ou ordinateur le mémorise.</string>
+</resources>

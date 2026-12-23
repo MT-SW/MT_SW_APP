@@ -33,8 +33,8 @@ import org.meshtastic.core.navigation.WifiProvisionRoute
  * @property tak the TAK module screen and the local TAK server exist; a page cannot run a server.
  * @property databasePerDevice each radio keeps its own app database; false where one database holds every radio.
  * @property deviceLocation this device can supply a location for "set fixed position from phone".
- * @property keyBackup the Security screen offers backup and restore of this device's own key file. Desktop and web
- *   deliberately do not: web storage is readable by any script on the origin.
+ * @property keyBackup the app keeps secrets on this device: the backup of the radio's own keys and the remembered
+ *   lockdown passphrases. False on web, whose storage any script on the origin can read; the screens say so there.
  * @property appIntro the shell shows the app introduction, so Settings can replay it.
  * @property notificationToggles the shell's notifications honor the in-app category switches; Android uses its system
  *   notification channels instead.

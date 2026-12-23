@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Për arsye sigurie, ky opsion nuk është i disponueshëm në shfletues. Përdorni aplikacionin në telefon ose kompjuter.</string>
+    <string name="web_passphrase_not_kept">Për arsye sigurie, shfletuesi nuk e mban mend fjalëkalimin. E mban mend aplikacioni në telefon ose kompjuter.</string>
+</resources>

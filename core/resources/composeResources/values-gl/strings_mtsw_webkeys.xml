@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Por motivos de seguranza, esta opción non está dispoñible no navegador. Usa a aplicación no teléfono ou no ordenador.</string>
+    <string name="web_passphrase_not_kept">Por motivos de seguranza, o navegador non lembra o contrasinal. Lémbrao a aplicación no teléfono ou no ordenador.</string>
+</resources>

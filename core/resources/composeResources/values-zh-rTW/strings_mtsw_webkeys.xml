@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">基於安全考量，瀏覽器中不提供此選項。請使用手機或電腦上的應用程式。</string>
+    <string name="web_passphrase_not_kept">基於安全考量，瀏覽器不會記住密碼。手機或電腦上的應用程式會記住。</string>
+</resources>

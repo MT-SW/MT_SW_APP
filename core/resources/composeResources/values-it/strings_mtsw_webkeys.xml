@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Per motivi di sicurezza questa opzione non è disponibile nel browser. Usa l’app su telefono o computer.</string>
+    <string name="web_passphrase_not_kept">Per motivi di sicurezza il browser non ricorda la password. La ricorda l’app su telefono o computer.</string>
+</resources>

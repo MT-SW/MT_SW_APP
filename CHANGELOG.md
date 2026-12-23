@@ -133,6 +133,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Przeglądarka: bezpieczeństwo.** W przeglądarce kopia kluczy urządzenia i zapamiętywanie haseł blokady nie są dostępne ze względów bezpieczeństwa; aplikacja mówi o tym w tych miejscach.
 * **Przeglądarka: brakujące funkcje.** Syrena alarmu SOS; wybieranie kilku zdjęć naraz i zdjęcie z kamerki; odsłuch dzwonka; wybrana ikona jako ikona karty; asystent pamięta notatki; wbudowane listy wersji oprogramowania i sprzętu; warstwy .kmz i zapamiętywanie warstw; obejrzane kawałki mapy i terenu działają bez internetu (nie ma przycisku pobierania całego obszaru); widok z kamery z nakładką sieci na telefonie i tablecie; drukowanie etykiet; wygładzony radar pogodowy; ustawienia modułu TAK; synchronizacja statystyk między radiami.
 * **Wersja w przeglądarce.** Symulacja łącza i panorama znów pobierają teren (zamiast „brak internetu”; potrzebny nowy `server.py`); zapisane radio USB odnajduje się po zmianie numeru portu; dłuższy czas na odpowiedź radia po HTTP; działa „Zgłoś błąd lub pomysł” (pobiera plik z dziennikiem).
 * **Płynniejsze przejście na mapę, wiadomości i pole pisania (wszystkie wersje).** Mapa zaczyna się rozjaśniać od razu po dotknięciu i robi to stopniowo, w kolorze wybranej mapy. Pole pisania i dymki poruszają się razem, jednym ruchem: przy wejściu w rozmowę i przy otwieraniu oraz chowaniu rzędu z tłumaczeniem i formatowaniem. Nowa wiadomość i ta nad nią przesuwają się równo, bez szarpnięcia.
@@ -1378,6 +1379,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Browser: security.** In the browser the backup of the device keys and remembering lockdown passphrases are not available for security reasons; the app says so in those places.
 * **Browser: missing features.** SOS alarm siren; picking several photos at once and a photo from the camera; ringtone preview; the chosen icon as the tab icon; the assistant keeps its notes; bundled firmware and hardware lists; .kmz layers and layers kept after a reload; map and terrain already looked at work without internet (there is no button to download a whole area); camera view with the mesh overlay on phones and tablets; label printing; smoothed weather radar; TAK module settings; statistics sync between radios.
 * **Browser version.** The link planner and the panorama fetch terrain again (instead of "no internet"; needs the new `server.py`); a saved USB radio is found after its port number changed; a radio gets longer to answer over HTTP; "Report a bug or idea" works (downloads a file with the log).
 * **Smoother move to the map, messages and the message field (all versions).** The map starts to brighten as soon as you tap and does so gradually, in the colour of the chosen map. The message field and the bubbles move together, as one: when a conversation opens and when the row with translation and formatting opens or closes. A new message and the one above it move in step, without a jerk.

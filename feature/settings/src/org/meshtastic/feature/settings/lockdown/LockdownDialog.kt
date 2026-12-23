@@ -41,9 +41,11 @@ import org.meshtastic.core.resources.lockdown_lock_reason
 import org.meshtastic.core.resources.lockdown_passphrase
 import org.meshtastic.core.resources.lockdown_set_passphrase
 import org.meshtastic.core.resources.lockdown_submit
+import org.meshtastic.core.resources.web_passphrase_not_kept
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.feature.settings.settingsPlatform
 
 /**
  * Non-dismissable lockdown authentication dialog.
@@ -117,6 +119,13 @@ fun LockdownDialog(
                     else -> {}
                 }
 
+                if (!settingsPlatform.keyBackup) {
+                    Text(
+                        text = stringResource(Res.string.web_passphrase_not_kept),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Spacer(modifier = Modifier.height(SPACING_DP.dp))
+                }
                 LockdownPassphraseField(
                     value = passphrase,
                     onValueChange = { passphrase = it },

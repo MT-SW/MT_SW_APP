@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">З міркувань безпеки ця функція недоступна в браузері. Скористайтеся застосунком на телефоні або комп’ютері.</string>
+    <string name="web_passphrase_not_kept">З міркувань безпеки браузер не запам’ятовує пароль. Його запам’ятовує застосунок на телефоні або комп’ютері.</string>
+</resources>

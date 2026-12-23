@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_keys_unavailable">Pou rezon sekirite, opsyon sa a pa disponib nan navigatè a. Sèvi ak aplikasyon an sou telefòn oswa òdinatè.</string>
+    <string name="web_passphrase_not_kept">Pou rezon sekirite, navigatè a pa sonje modpas la. Aplikasyon an sou telefòn oswa òdinatè sonje li.</string>
+</resources>

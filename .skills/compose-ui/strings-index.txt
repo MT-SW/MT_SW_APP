@@ -5327,6 +5327,8 @@ web_diag_no
 web_diag_switch
 web_diag_title
 web_diag_yes
+web_keys_unavailable
+web_passphrase_not_kept
 web_serial_unsupported
 web_transports_unsupported
 website

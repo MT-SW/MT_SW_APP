@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.DateFormatter
@@ -42,6 +43,7 @@ import org.meshtastic.core.resources.key_backup_choice
 import org.meshtastic.core.resources.restore_keys
 import org.meshtastic.core.resources.restore_keys_confirmation
 import org.meshtastic.core.resources.restore_keys_pick_backup
+import org.meshtastic.core.resources.web_keys_unavailable
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.icon.Delete
@@ -123,6 +125,30 @@ fun SecurityKeyBackupActions(
         enabled = enabled && backups.isNotEmpty(),
         icon = MeshtasticIcons.Delete,
         onClick = { showDeleteDialog = true },
+    )
+}
+
+/** Where the key backup is not offered (the browser): the same entry, which explains why when it is opened. */
+@Composable
+fun SecurityKeyBackupUnavailable() {
+    var showInfo by rememberSaveable { mutableStateOf(false) }
+    if (showInfo) {
+        MeshtasticResourceDialog(
+            titleRes = Res.string.backup_keys,
+            messageRes = Res.string.web_keys_unavailable,
+            onDismiss = { showInfo = false },
+        )
+    }
+    HorizontalDivider()
+    NodeActionButton(
+        modifier = Modifier.padding(horizontal = 8.dp),
+        title = stringResource(Res.string.backup_keys),
+        enabled = true,
+        icon = MeshtasticIcons.Save,
+        onClick = {
+            Logger.i { "Key backup: not offered here, explanation shown" }
+            showInfo = true
+        },
     )
 }
 

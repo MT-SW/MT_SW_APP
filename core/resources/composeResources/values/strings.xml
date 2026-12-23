@@ -5429,6 +5429,8 @@
     <string name="web_diag_switch">Send diagnostics</string>
     <string name="web_diag_title">Help find errors?</string>
     <string name="web_diag_yes">Send</string>
+    <string name="web_keys_unavailable">For security reasons this option is not available in the browser. Use the app on a phone or computer.</string>
+    <string name="web_passphrase_not_kept">For security reasons the browser does not remember the passphrase. The app on a phone or computer remembers it.</string>
     <string name="web_serial_unsupported">This browser has no USB serial access. USB works in Chrome, Edge and Opera on a computer.</string>
     <string name="web_transports_unsupported">This browser has no Bluetooth or USB serial access, so it reaches a radio only over the network. Bluetooth and USB work in Chrome, Edge and Opera on a computer, and Bluetooth also in Chrome on Android.</string>
     <string name="website">Website</string>

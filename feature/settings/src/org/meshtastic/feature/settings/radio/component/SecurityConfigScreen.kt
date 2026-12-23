@@ -188,6 +188,9 @@ fun SecurityConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                         enabled = state.connected,
                         securityConfig = securityConfig,
                     )
+                } else if (state.isLocal) {
+                    // The browser keeps no copy of the keys; the entry stays, and says why.
+                    SecurityKeyBackupUnavailable()
                 }
             }
         }
