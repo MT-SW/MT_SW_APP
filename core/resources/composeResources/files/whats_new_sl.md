@@ -1,7 +1,7 @@
 # 6 | Različica v6 (2.8.6)
 ## new | Nove funkcije
 - **Gumbi na levi za levičarje.** Funkcije MT_SW → Videz → „Gumbi na levi“ premakne gumbe na levo stran.
-- **Pošlji pozneje.** Sporočilo čaka v tej napravi in gre, ko radio osebo spet sliši in ni označena kot odsotna (v kanalu: le ob določeni uri), ali ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Prekličete ga nad vnosnim poljem. Ni v varnostnih kopijah.
+- **Pošlji pozneje.** Sporočilo čaka v tej napravi in gre, ko radio osebo spet sliši in ni označena kot odsotna (v kanalu: le ob določeni uri), ali ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Sporočilo na čakanju je na dnu pogovora kot mehurček, označen z »Načrtovano« in svojim časom; križec v mehurčku ga prekliče. Rumeni »i« na vrhu pogovora opisuje pošiljanje pozneje in ponovni poskus; medtem ko je ponovni poskus vklopljen, je gumb ⋮ rumen. Ni v varnostnih kopijah.
 - **Samodejno ponavljanje.** Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat.
 - **Gradniki izvirne aplikacije so se vrnili (Android, iPhone/iPad).** Lokalna statistika, Sledenje vozlišču, Telemetrija.
 - Widgets: Sporočila, Sledenje poti, Zemljevid vozlišč (Android, iPhone/iPad). Poveži, Zemljevid: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

@@ -1,7 +1,7 @@
 # 6 | Verze v6 (2.8.6)
 ## new | Nové funkce
 - **Tlačítka vlevo pro leváky.** Funkce MT_SW → Vzhled → „Tlačítka vlevo“ přesune tlačítka na levou stranu.
-- **Odeslat později.** Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.
+- **Odeslat později.** Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Čekající zpráva stojí dole v konverzaci jako bublina označená „Naplánovaná“ se svým časem; křížek v bublině ji zruší. Žluté „i“ nahoře v konverzaci popisuje odeslání později a opakování; dokud je opakování zapnuté, tlačítko ⋮ je žluté. Není v zálohách.
 - **Automatické opakování.** Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.
 - **Widgety z původní aplikace jsou zpět (Android, iPhone/iPad).** Místní statistiky, Sledování uzlu, Telemetrie.
 - Widgets: Zprávy, Sledování trasy, Mapa uzlů (Android, iPhone/iPad). Připojit, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

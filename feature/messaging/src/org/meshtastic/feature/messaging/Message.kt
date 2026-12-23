@@ -727,6 +727,7 @@ fun MessageScreen(
                 } else {
                     MessageTopBar(
                         title = title,
+                        directChat = directNode != null,
                         channelIndex = channelIndex,
                         mismatchKey = isMismatchKey,
                         onNavigateBack = {
@@ -802,10 +803,6 @@ fun MessageScreen(
                             onClearReply = { replyingToPacketId = null },
                             ourNode = ourNode,
                         )
-                        WaitingMessages(
-                            waiting = allWaiting.filter { it.contactKey == contactKey },
-                            onRemove = fieldGuard::remove,
-                        )
                         MessageInput(
                             newestMessageId = if (pagedMessages.itemCount > 0) pagedMessages.peek(0)?.uuid else null,
                             isEnabled = connectionState is ConnectionState.Connected,
@@ -863,10 +860,12 @@ fun MessageScreen(
                         canReact = !isRetiredChannel && !sendBlockedByTransparentMode,
                         canSend = !isRetiredChannel && !sendBlockedByTransparentMode,
                         senderMutes = senderMutes,
+                        waiting = allWaiting.filter { it.contactKey == contactKey },
                         reveal = reveal,
                     ),
                     handlers =
                     MessageListHandlers(
+                        onRemoveWaiting = fieldGuard::remove,
                         onUnreadChanged = { messageUuid, timestamp ->
                             onEvent(MessageScreenEvent.ClearUnreadCount(messageUuid, timestamp))
                         },

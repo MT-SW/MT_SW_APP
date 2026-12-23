@@ -1,7 +1,7 @@
 # 6 | Verzió v6 (2.8.6)
 ## new | Új funkciók
 - **Gombok balra a balkezeseknek.** MT_SW funkciók → Megjelenés → „Gombok balra“ a gombokat a bal oldalra helyezi.
-- **Küldés később.** Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.
+- **Küldés később.** Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A várakozó üzenet a beszélgetés alján buborékként áll, „Ütemezve” jelöléssel és az idejével; a buborékban lévő kereszt törli. A beszélgetés tetején lévő sárga „i” a későbbi küldést és az újrapróbálkozást írja le; amíg az újrapróbálkozás be van kapcsolva, a ⋮ gomb sárga. A biztonsági mentésekben nincs benne.
 - **Automatikus újraküldés.** Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja.
 - **Visszatértek az eredeti alkalmazás widgetjei (Android, iPhone/iPad).** Helyi statisztika, Csomópont követése, Telemetria.
 - Widgets: Üzenetek, Útvonalkövetés, Csomóponttérkép (Android, iPhone/iPad). Csatlakozás, Térkép: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

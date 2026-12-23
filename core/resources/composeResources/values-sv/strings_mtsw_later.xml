@@ -3,13 +3,14 @@
     <string name="later_chip">Schemalägg</string>
     <string name="later_title">Skicka senare</string>
     <string name="later_available">När personen kan nås</string>
-    <string name="later_info_channel">Meddelandet väntar på den här enheten och går iväg vald dag och tid. Appen måste köras och vara ansluten till radion; annars går det senare. Det kan avbrytas ovanför skrivfältet. Det ingår inte i säkerhetskopior.</string>
+    <string name="later_info_channel">Meddelandet väntar på den här enheten och går iväg vald dag och tid. Appen måste köras och vara ansluten till radion; annars går det senare. Ett väntande meddelande står längst ner i chatten som en bubbla märkt „Schemalagd“ med sin tid; krysset i bubblan avbryter det. Det ingår inte i säkerhetskopior.</string>
     <string name="later_in_range">När jag har täckning</string>
     <string name="later_at_time">Vid en tidpunkt</string>
     <string name="later_schedule">Schemalägg sändning</string>
     <string name="auto_retry_title">Automatiskt nytt försök</string>
-    <string name="later_info">Meddelandet väntar på den här enheten och går iväg när radion hör personen igen och den inte är markerad som borta (i en kanal: bara vid en tidpunkt), eller vid vald tid. Appen måste köras och vara ansluten till radion; annars går det senare. Det kan avbrytas ovanför skrivfältet. Det ingår inte i säkerhetskopior.</string>
+    <string name="later_info">Meddelandet väntar på den här enheten och går iväg när radion hör personen igen och den inte är markerad som borta (i en kanal: bara vid en tidpunkt), eller vid vald tid. Appen måste köras och vara ansluten till radion; annars går det senare. Ett väntande meddelande står längst ner i chatten som en bubbla märkt „Schemalagd“ med sin tid; krysset i bubblan avbryter det. Det ingår inte i säkerhetskopior.</string>
     <string name="auto_retry_info">Efter ett fel väntar appen på 2 paket från nätet och skickar en gång; efter fler misslyckanden väntar den på 5, 10 och sedan alltid 15. Lyckad sändning går tillbaka till 2. Ett meddelande i taget, bara från senaste dygnet. Gick bara kvittensen förlorad kan mottagaren få det två gånger.</string>
     <string name="auto_retry_turn_off">Stäng av automatiskt nytt försök</string>
     <string name="auto_retry_turn_on">Slå på automatiskt nytt försök</string>
+    <string name="later_status">Schemalagd</string>
 </resources>

@@ -1,7 +1,7 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
 - **Buttons on the left for the left-handed.** MT_SW features → Look → “Buttons on the left” moves the buttons to the left side.
-- **Send later (all versions).** While typing, a clock button “Schedule” sits beside “Translate”: send at a chosen day and hour, and in a direct chat also “When they are reachable”. Waiting messages are shown above the input and can be cancelled.
+- **Send later (all versions).** While typing, a clock button “Schedule” sits beside “Translate”: send at a chosen day and hour, and in a direct chat also “When they are reachable”. A waiting message stands at the bottom of the chat as a bubble marked “Scheduled” with its time; the cross in the bubble cancels it. The yellow “i” at the top of the chat describes sending later and the retry; while the retry is on, the ⋮ button is yellow.
 - **Automatic retry (chats and channels).** Turn it on in the chat ⋮ menu or in MT_SW features. A failed message of the last 24 hours is sent again after 2 packets received from the mesh, after further failures after 5, 10 and then always 15.
 - **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, Node tracker, Telemetry.
 - Widgets: Messages, Traceroute, Node map (Android, iPhone/iPad). Connect, Map: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

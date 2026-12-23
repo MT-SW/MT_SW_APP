@@ -1,7 +1,7 @@
 # 6 | Vèsyon v6 (2.8.6)
 ## new | Nouvo fonksyon
 - **Bouton agoch pou moun ki sèvi ak men goch.** Fonksyon MT_SW → Aparans → « Bouton yo agoch » deplase bouton yo sou bò goch la.
-- **Voye pita.** Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: sèlman nan yon lè), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Ou ka anile li anlè bwat ekriti a. Li pa nan sovgad yo.
+- **Voye pita.** Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: sèlman nan yon lè), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Yon mesaj k ap tann parèt anba konvèsasyon an kòm yon bil make « Planifye » ak lè li; kwa ki sou bil la anile li. Ti « i » jòn ki anlè konvèsasyon an dekri voye pita ak re-eseye a; lè re-eseye a aktive, bouton ⋮ a vire jòn. Li pa nan sovgad yo.
 - **Eseye ankò otomatik.** Apre yon erè app la tann 2 pake nan rezo a epi voye yon fwa; apre lòt echèk li tann 5, 10 epi apre sa toujou 15. Siksè retounen nan 2. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.
 - **Widget aplikasyon orijinal la retounen (Android, iPhone/iPad).** Estatistik lokal, Swiv yon nœud, Telemetri.
 - Widgets: Mesaj, Trase wout, Kat nœud yo (Android, iPhone/iPad). Konekte, Kat: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

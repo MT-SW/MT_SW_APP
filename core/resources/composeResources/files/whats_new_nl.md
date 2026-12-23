@@ -1,7 +1,7 @@
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
 - **Knoppen links voor linkshandigen.** Functies van MT_SW → Uiterlijk → «Knoppen links» verplaatst de knoppen naar de linkerkant.
-- **Later verzenden.** Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: alleen op een tijdstip), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.
+- **Later verzenden.** Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: alleen op een tijdstip), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Een wachtend bericht staat onderaan de chat als bubbel met het label „Gepland“ en het tijdstip; het kruisje in de bubbel annuleert het. De gele „i“ bovenaan de chat beschrijft later verzenden en opnieuw proberen; zolang opnieuw proberen aan staat, is de ⋮-knop geel. Het zit niet in back-ups.
 - **Automatisch opnieuw.** Na een fout wacht de app op 2 pakketten uit het netwerk en verzendt één keer; na meer mislukkingen op 5, 10 en daarna altijd 15. Succes zet terug naar 2. Eén bericht tegelijk, alleen van de laatste 24 uur. Ging alleen de bevestiging verloren, dan kan het dubbel aankomen.
 - **De widgets van de originele app zijn terug (Android, iPhone/iPad).** Lokale statistieken, Node volgen, Telemetrie.
 - Widgets: Berichten, Routetracering, Knooppuntenkaart (Android, iPhone/iPad). Verbinden, Kaart: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

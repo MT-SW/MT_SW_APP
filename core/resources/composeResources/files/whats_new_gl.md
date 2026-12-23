@@ -1,7 +1,7 @@
 # 6 | Versión v6 (2.8.6)
 ## new | Novas funcións
 - **Botóns á esquerda para zurdos.** Funcións MT_SW → Aspecto → «Botóns á esquerda» move os botóns ao lado esquerdo.
-- **Enviar máis tarde.** A mensaxe agarda neste dispositivo e sae cando a radio volve oír a persoa e non figura como ausente (nunha canle: só a unha hora), ou á hora escollida. A aplicación debe estar en marcha e conectada á radio; se non, sae máis tarde. Pódese cancelar enriba do campo de escritura. Non entra nas copias de seguridade.
+- **Enviar máis tarde.** A mensaxe agarda neste dispositivo e sae cando a radio volve oír a persoa e non figura como ausente (nunha canle: só a unha hora), ou á hora escollida. A aplicación debe estar en marcha e conectada á radio; se non, sae máis tarde. A mensaxe en espera aparece ao final da conversa como unha burbulla marcada «Programada» coa súa hora; a cruz da burbulla cancélaa. A «i» amarela na parte superior da conversa describe o envío máis tarde e o reintento; mentres o reintento está activo, o botón ⋮ é amarelo. Non entra nas copias de seguridade.
 - **Reintento automático.** Tras un erro a aplicación agarda 2 paquetes da rede e envía unha vez; tras novos fallos agarda 5, 10 e desde entón sempre 15. Un envío correcto volve a 2. Unha mensaxe cada vez, só das últimas 24 horas. Se só se perdeu a confirmación, o destinatario pode recibila dúas veces.
 - **Volven os widgets da aplicación orixinal (Android, iPhone/iPad).** Estatísticas locais, Seguimento de nodo, Telemetría.
 - Widgets: Mensaxes, Seguimento de ruta, Mapa de nodos (Android, iPhone/iPad). Conectar, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

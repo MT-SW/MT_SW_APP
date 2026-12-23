@@ -3,13 +3,14 @@
     <string name="later_chip">Ütemezés</string>
     <string name="later_title">Küldés később</string>
     <string name="later_available">Amikor elérhető</string>
-    <string name="later_info_channel">Az üzenet ezen az eszközön vár, és a választott napon és órában megy ki. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.</string>
+    <string name="later_info_channel">Az üzenet ezen az eszközön vár, és a választott napon és órában megy ki. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A várakozó üzenet a beszélgetés alján buborékként áll, „Ütemezve” jelöléssel és az idejével; a buborékban lévő kereszt törli. A biztonsági mentésekben nincs benne.</string>
     <string name="later_in_range">Amikor hatótávban vagyok</string>
     <string name="later_at_time">Adott időben</string>
     <string name="later_schedule">Küldés ütemezése</string>
     <string name="auto_retry_title">Automatikus újraküldés</string>
-    <string name="later_info">Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.</string>
+    <string name="later_info">Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A várakozó üzenet a beszélgetés alján buborékként áll, „Ütemezve” jelöléssel és az idejével; a buborékban lévő kereszt törli. A biztonsági mentésekben nincs benne.</string>
     <string name="auto_retry_info">Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja.</string>
     <string name="auto_retry_turn_off">Automatikus újraküldés kikapcsolása</string>
     <string name="auto_retry_turn_on">Automatikus újraküldés bekapcsolása</string>
+    <string name="later_status">Ütemezve</string>
 </resources>

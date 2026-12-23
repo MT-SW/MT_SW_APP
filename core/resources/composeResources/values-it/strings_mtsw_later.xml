@@ -3,13 +3,14 @@
     <string name="later_chip">Programma</string>
     <string name="later_title">Invia più tardi</string>
     <string name="later_available">Quando è raggiungibile</string>
-    <string name="later_info_channel">Il messaggio aspetta su questo dispositivo e parte nel giorno e all'ora scelti. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.</string>
+    <string name="later_info_channel">Il messaggio aspetta su questo dispositivo e parte nel giorno e all'ora scelti. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Un messaggio in attesa sta in fondo alla chat come un fumetto contrassegnato «Programmato» con il suo orario; la croce nel fumetto lo annulla. Non è nei backup.</string>
     <string name="later_in_range">Quando sono a portata</string>
     <string name="later_at_time">A un orario</string>
     <string name="later_schedule">Programma l'invio</string>
     <string name="auto_retry_title">Ritenta automaticamente</string>
-    <string name="later_info">Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.</string>
+    <string name="later_info">Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Un messaggio in attesa sta in fondo alla chat come un fumetto contrassegnato «Programmato» con il suo orario; la croce nel fumetto lo annulla. Non è nei backup.</string>
     <string name="auto_retry_info">Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.</string>
     <string name="auto_retry_turn_off">Disattiva il nuovo tentativo automatico</string>
     <string name="auto_retry_turn_on">Attiva il nuovo tentativo automatico</string>
+    <string name="later_status">Programmato</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -52,18 +53,15 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowInstant
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.auto_retry_info
 import org.meshtastic.core.resources.later_at_time
 import org.meshtastic.core.resources.later_available
 import org.meshtastic.core.resources.later_chip
-import org.meshtastic.core.resources.later_info
-import org.meshtastic.core.resources.later_info_channel
 import org.meshtastic.core.resources.later_schedule
 import org.meshtastic.core.resources.later_title
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.GlassChoiceChip
-import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -94,8 +92,8 @@ internal fun ScheduleChip(visible: Boolean, onClick: () -> Unit) {
 }
 
 /**
- * The small window of "send later": at a chosen day and hour and, in a direct chat, when the person can be reached. [onTime] gets epoch
- * seconds.
+ * The small window of "send later": at a chosen day and hour and, in a direct chat, when the person can be reached.
+ * [onTime] gets epoch seconds.
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -118,23 +116,13 @@ internal fun ScheduleSendWindow(
         title = stringResource(Res.string.later_title),
         onDismiss = onDismiss,
         compact = true,
-        info = {
-            // A channel has no "when reachable", so its "i" speaks of the time alone there.
-            if (directChat) {
-                InfoButton(Res.string.later_title, Res.string.later_info, Res.string.auto_retry_info)
-            } else {
-                InfoButton(Res.string.later_title, Res.string.later_info_channel, Res.string.auto_retry_info)
-            }
-        },
     ) {
-        // A channel has no one person to wait for, so there only a time can be chosen.
-        if (directChat) {
-            Button(onClick = onWhenAvailable, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text(stringResource(Res.string.later_available))
-            }
-        }
         Text(stringResource(Res.string.later_at_time), style = MaterialTheme.typography.titleSmall)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Room between the rows too: the chips have no touch box of their own and would sit on each other.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             repeat(DAYS_AHEAD) { ahead ->
                 val at = LocalDateTime(opened.date.plus(DatePeriod(days = ahead)), opened.time).toInstant(zone)
                 GlassChoiceChip(onClick = { day = ahead }, selected = day == ahead) {
@@ -143,12 +131,19 @@ internal fun ScheduleSendWindow(
             }
         }
         TimeInput(state = time, modifier = Modifier.align(Alignment.CenterHorizontally))
-        Button(
-            onClick = { onTime(chosen.epochSeconds) },
-            enabled = chosen > nowInstant,
-            modifier = Modifier.align(buttonsAlignment()),
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, buttonsAlignment()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(stringResource(Res.string.later_schedule))
+            // A channel has no one person to wait for, so there only a time can be chosen.
+            if (directChat) {
+                OutlinedButton(onClick = onWhenAvailable) { Text(stringResource(Res.string.later_available)) }
+            }
+            // A window left open can fall behind the clock; a time already gone is not planned.
+            Button(onClick = { if (chosen > nowInstant) onTime(chosen.epochSeconds) }, enabled = chosen > nowInstant) {
+                Text(stringResource(Res.string.later_schedule))
+            }
         }
     }
 }

@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -48,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -76,6 +78,7 @@ import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.Reaction
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.hasDisplayName
+import org.meshtastic.core.repository.WaitingMessage
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
@@ -106,6 +109,7 @@ internal fun isSameGroup(older: Message, newer: Message): Boolean = older.fromLo
     abs(newer.displayTime - older.displayTime) <= GROUPING_WINDOW_MILLIS
 
 internal data class MessageListHandlers(
+    val onRemoveWaiting: (Long) -> Unit = {},
     val onUnreadChanged: (Long, Long) -> Unit,
     val onSendReaction: (String, Int) -> Unit,
     val onClickChip: (Node) -> Unit,
@@ -141,6 +145,8 @@ internal data class MessageListPagedState(
     val canSend: Boolean = true,
     /** Active per-sender mutes (see SenderMutePrefs); keyed by conversation and sender. */
     val senderMutes: Map<String, Long> = emptyMap(),
+    /** Messages of this conversation that wait to be sent; they stand below the newest one. */
+    val waiting: List<WaitingMessage> = emptyList(),
 )
 
 private fun MutableState<Set<Long>>.toggle(uuid: Long) {
@@ -300,6 +306,31 @@ private fun MessageListPagedContent(
         onBackCompleted = { openReactionBarFor = null },
     )
 
+    // A message just planned is shown at once.
+    var waitingCount by remember { mutableIntStateOf(state.waiting.size) }
+    LaunchedEffect(state.waiting.size) {
+        if (state.waiting.size > waitingCount) listState.animateScrollToItem(0)
+        waitingCount = state.waiting.size
+    }
+    // The waiting ones hang under the newest message that is drawn, so the positions in the list stay as they are.
+    val waitingUnder =
+        if (state.waiting.isEmpty()) {
+            -1
+        } else {
+            (0 until state.messages.itemCount).firstOrNull { index ->
+                val shown = state.messages.peek(index)
+                shown != null && state.reveal?.holds(shown) != true && shown.uuid !in splitReassembly.suppressed
+            } ?: -1
+        }
+    val waitingBubbles: @Composable () -> Unit = {
+        val own = state.ourNode?.colors?.second
+        WaitingBubbles(
+            waiting = state.waiting,
+            nodeColor = own?.let { Color(it) } ?: MaterialTheme.colorScheme.primary,
+            onRemove = handlers.onRemoveWaiting,
+        )
+    }
+
     Box(
         modifier =
         modifier.fillMaxSize().pointerInput(Unit) {
@@ -314,6 +345,10 @@ private fun MessageListPagedContent(
             reverseLayout = true,
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
+            // No message to hang under: the waiting ones are a row of their own.
+            if (state.waiting.isNotEmpty() && waitingUnder < 0) {
+                item(key = "waiting", contentType = "waiting") { waitingBubbles() }
+            }
             items(
                 count = state.messages.itemCount,
                 key = state.messages.itemKey { it.uuid },
@@ -391,7 +426,7 @@ private fun MessageListPagedContent(
                             Modifier
                         }
                     val itemModifier =
-                        baseModifier.arriveIn(isNewMessage, message.fromLocal, message.uuid) { running ->
+                        Modifier.arriveIn(isNewMessage, message.fromLocal, message.uuid) { running ->
                             arriving += if (running) 1 else -1
                             if (!running) arrived += message.uuid
                         }
@@ -405,42 +440,46 @@ private fun MessageListPagedContent(
                             state.messages.loadState.append.endOfPaginationReached
                         }
 
-                    Column(modifier = itemModifier) {
-                        if (startsNewDay) DateSeparator(timestampMillis = message.displayTime)
-                        if (isFirstUnread) {
-                            // Already there with a message that comes in, so they move as one; it leaves slowly, and
-                            // the messages close up only after it has faded.
-                            AnimatedVisibility(
-                                visible = divider.visible,
-                                enter = fadeIn(tween(divider.stepMillis)) + expandVertically(tween(divider.stepMillis)),
-                                exit =
-                                fadeOut(tween(divider.stepMillis)) +
-                                    shrinkVertically(tween(divider.stepMillis, delayMillis = divider.stepMillis)),
-                            ) {
-                                UnreadMessagesDivider()
+                    Column(modifier = baseModifier) {
+                        Column(modifier = itemModifier) {
+                            if (startsNewDay) DateSeparator(timestampMillis = message.displayTime)
+                            if (isFirstUnread) {
+                                // Already there with a message that comes in, so they move as one; it leaves slowly,
+                                // and the messages close up only after it has faded.
+                                AnimatedVisibility(
+                                    visible = divider.visible,
+                                    enter =
+                                    fadeIn(tween(divider.stepMillis)) + expandVertically(tween(divider.stepMillis)),
+                                    exit =
+                                    fadeOut(tween(divider.stepMillis)) +
+                                        shrinkVertically(tween(divider.stepMillis, delayMillis = divider.stepMillis)),
+                                ) {
+                                    UnreadMessagesDivider()
+                                }
                             }
+                            RenderPagedChatMessageRow(
+                                splitReassembly = splitReassembly,
+                                message = message,
+                                state = state,
+                                nodeMap = nodeMap,
+                                handlers = handlers,
+                                inSelectionMode = inSelectionMode,
+                                coroutineScope = coroutineScope,
+                                haptics = haptics,
+                                isDirectMessageConversation = isDirectMessageConversation,
+                                listState = listState,
+                                onShowStatusDialog = onShowStatusDialog,
+                                onShowReactions = onShowReactions,
+                                modifier = bubbleModifier,
+                                showUserName = !hasSamePrev,
+                                hasSamePrev = hasSamePrev,
+                                hasSameNext = hasSameNext,
+                                quickEmojis = quickEmojis,
+                                openReactionBarFor = openReactionBarFor,
+                                onOpenReactionBarChange = { openReactionBarFor = it },
+                            )
                         }
-                        RenderPagedChatMessageRow(
-                            splitReassembly = splitReassembly,
-                            message = message,
-                            state = state,
-                            nodeMap = nodeMap,
-                            handlers = handlers,
-                            inSelectionMode = inSelectionMode,
-                            coroutineScope = coroutineScope,
-                            haptics = haptics,
-                            isDirectMessageConversation = isDirectMessageConversation,
-                            listState = listState,
-                            onShowStatusDialog = onShowStatusDialog,
-                            onShowReactions = onShowReactions,
-                            modifier = bubbleModifier,
-                            showUserName = !hasSamePrev,
-                            hasSamePrev = hasSamePrev,
-                            hasSameNext = hasSameNext,
-                            quickEmojis = quickEmojis,
-                            openReactionBarFor = openReactionBarFor,
-                            onOpenReactionBarChange = { openReactionBarFor = it },
-                        )
+                        if (index == waitingUnder) waitingBubbles()
                     }
                 }
             }

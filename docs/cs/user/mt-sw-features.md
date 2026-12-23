@@ -163,7 +163,7 @@ Když držíte tlačítko SOS, uprostřed obrazovky se objeví velké pulzujíc�
 
 ## Odeslat později · Automatické opakování
 
-Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.
+Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Čekající zpráva stojí dole v konverzaci jako bublina označená „Naplánovaná“ se svým časem; křížek v bublině ji zruší. Žluté „i“ nahoře v konverzaci popisuje odeslání později a opakování; dokud je opakování zapnuté, tlačítko ⋮ je žluté. Není v zálohách.
 
 Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.
 

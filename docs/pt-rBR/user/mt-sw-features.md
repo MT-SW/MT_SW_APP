@@ -163,7 +163,7 @@ Enquanto o botão SOS é mantido pressionado, aparece no centro da tela um grand
 
 ## Enviar depois · Reenvio automático
 
-A mensagem espera neste aparelho e sai quando o rádio ouvir a pessoa de novo e ela não constar como ausente (em um canal: só em um horário), ou no horário escolhido. O app precisa estar aberto e conectado ao rádio; senão sai depois. Dá para cancelar acima do campo de texto. Não entra nos backups.
+A mensagem espera neste aparelho e sai quando o rádio ouvir a pessoa de novo e ela não constar como ausente (em um canal: só em um horário), ou no horário escolhido. O app precisa estar aberto e conectado ao rádio; senão sai depois. Uma mensagem aguardando fica no fim do chat como um balão marcado «Agendada» com o horário; o X no balão cancela. O «i» amarelo no topo do chat descreve enviar depois e a nova tentativa; enquanto a nova tentativa estiver ligada, o botão ⋮ fica amarelo. Não entra nos backups.
 
 Após um erro o app espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um sucesso volta para 2. Uma mensagem por vez, só das últimas 24 horas. Se só a confirmação se perdeu, o destinatário pode receber duas vezes.
 

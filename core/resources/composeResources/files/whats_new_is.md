@@ -1,7 +1,7 @@
 # 6 | Útgáfa v6 (2.8.6)
 ## new | Nýir eiginleikar
 - **Hnappar vinstra megin fyrir örvhenta.** MT_SW eiginleikar → Útlit → „Hnappar vinstra megin“ færir hnappana yfir á vinstri hlið.
-- **Senda síðar.** Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: aðeins á ákveðnum tíma), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.
+- **Senda síðar.** Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: aðeins á ákveðnum tíma), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Bíðandi skilaboð standa neðst í samtalinu sem blaðra merkt „Tímasett“ með tíma sínum; krossinn í blöðrunni hættir við þau. Gula „i“-ið efst í samtalinu lýsir sendingu síðar og endursendingu; meðan endursending er kveikt er ⋮-hnappurinn gulur. Þau eru ekki í afritum.
 - **Sjálfvirk endursending.** Eftir villu bíður forritið eftir 2 pökkum af netinu og sendir einu sinni; eftir fleiri mistök bíður það eftir 5, 10 og síðan alltaf 15 pökkum. Árangur fer aftur í 2. Ein skilaboð í einu, aðeins frá síðustu 24 klukkustundum. Hafi aðeins staðfestingin týnst getur viðtakandinn fengið þau tvisvar.
 - **Græjur upprunalega forritsins eru komnar aftur (Android, iPhone/iPad).** Staðbundin tölfræði, Hnútavöktun, Fjarmælingar.
 - Widgets: Skilaboð, Leiðarrakning, Hnútakort (Android, iPhone/iPad). Tengjast, Kort: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

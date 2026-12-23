@@ -1,7 +1,7 @@
 # 6 | Versjon v6 (2.8.6)
 ## new | Nye funksjoner
 - **Knapper til venstre for venstrehendte.** MT_SW-funksjoner → Utseende → «Knapper til venstre» flytter knappene til venstre side.
-- **Send senere.** Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: bare på et klokkeslett), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. Den kan avbrytes over skrivefeltet. Den er ikke med i sikkerhetskopier.
+- **Send senere.** Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: bare på et klokkeslett), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. En ventende melding står nederst i samtalen som en boble merket «Planlagt» med klokkeslettet sitt; krysset i boblen avbryter den. Den gule «i»-en øverst i samtalen forklarer sending senere og ny forsøk; mens nytt forsøk er på, er ⋮-knappen gul. Den er ikke med i sikkerhetskopier.
 - **Automatisk nytt forsøk.** Etter en feil venter appen på 2 pakker fra nettet og sender én gang; etter flere feil venter den på 5, 10 og deretter alltid 15. Vellykket sending går tilbake til 2. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.
 - **Widgetene fra originalappen er tilbake (Android, iPhone/iPad).** Lokal statistikk, Nodesporing, Telemetri.
 - Widgets: Meldinger, Ruteforfølging, Nodekart (Android, iPhone/iPad). Koble til, Kart: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

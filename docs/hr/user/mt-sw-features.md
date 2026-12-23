@@ -163,7 +163,7 @@ Dok držite gumb SOS, u sredini zaslona pojavljuje se veliki pulsirajući gumb, 
 
 ## Pošalji kasnije · Automatsko ponavljanje
 
-Poruka čeka na ovom uređaju i izlazi kad radio ponovno čuje osobu i ona nije označena kao odsutna (na kanalu: samo u određeno vrijeme), ili u odabrano vrijeme. Aplikacija mora raditi i biti povezana s radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u sigurnosnim kopijama.
+Poruka čeka na ovom uređaju i izlazi kad radio ponovno čuje osobu i ona nije označena kao odsutna (na kanalu: samo u određeno vrijeme), ili u odabrano vrijeme. Aplikacija mora raditi i biti povezana s radiom; inače izlazi kasnije. Poruka na čekanju stoji pri dnu razgovora kao oblačić označen „Zakazano“ i svojim vremenom; križić u oblačiću je otkazuje. Žuto „i“ na vrhu razgovora opisuje slanje kasnije i ponovni pokušaj; dok je ponovni pokušaj uključen, gumb ⋮ je žut. Nije u sigurnosnim kopijama.
 
 Nakon pogreške aplikacija čeka 2 paketa iz mreže i šalje jednom; nakon daljnjih neuspjeha čeka 5, 10, a zatim uvijek 15 paketa. Uspjeh vraća na 2. Jedna po jedna poruka, samo iz zadnja 24 sata. Ako se izgubila samo potvrda, primatelj je može dobiti dvaput.
 

@@ -1,7 +1,7 @@
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
 - **Pulsanti a sinistra per i mancini.** Funzioni MT_SW → Aspetto → «Pulsanti a sinistra» sposta i pulsanti sul lato sinistro.
-- **Invia più tardi.** Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.
+- **Invia più tardi.** Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Un messaggio in attesa sta in fondo alla chat come un fumetto contrassegnato «Programmato» con il suo orario; la croce nel fumetto lo annulla. La «i» gialla in alto nella chat descrive invio posticipato e nuovo tentativo; mentre il nuovo tentativo è attivo, il pulsante ⋮ è giallo. Non è nei backup.
 - **Ritenta automaticamente.** Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.
 - **Tornano i widget dell’app originale (Android, iPhone/iPad).** Statistiche locali, Monitoraggio nodo, Telemetria.
 - Widgets: Messaggi, Tracciamento percorso, Mappa dei nodi (Android, iPhone/iPad). Connetti, Mappa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

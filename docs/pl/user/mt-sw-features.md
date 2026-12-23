@@ -163,7 +163,7 @@ W „Funkcjach MT_SW” jest ekran „SOS” z dużym czerwonym przyciskiem (to 
 
 ## Wyślij później i automatyczne ponawianie
 
-Przy pisaniu obok przycisku „Przetłumacz” pojawia się przycisk z zegarem „Zaplanuj”. W okienku wybierasz „O godzinie” — dzień (do tygodnia naprzód) i godzinę — a w rozmowie z jedną osobą także „Gdy będzie dostępny” (radio słyszy tę osobę i nie jest ona oznaczona jako nieobecna). W kanale jest tylko godzina. Czekające wiadomości widać nad polem wpisywania i można je anulować. Przetrwają ponowne uruchomienie; po 7 dniach od terminu przepadają i nie są w kopiach zapasowych.
+Przy pisaniu obok przycisku „Przetłumacz” pojawia się przycisk z zegarem „Zaplanuj”. W okienku wybierasz „O godzinie” — dzień (do tygodnia naprzód) i godzinę — a w rozmowie z jedną osobą także „Gdy będzie dostępny” (radio słyszy tę osobę i nie jest ona oznaczona jako nieobecna). W kanale jest tylko godzina. Czekająca wiadomość stoi na dole rozmowy jako dymek ze statusem „Zaplanowana” i terminem; anulujesz ją krzyżykiem w dymku. Żółte „i” na górze rozmowy opisuje wysyłanie później i ponawianie; gdy ponawianie jest włączone, przycisk ⋮ jest żółty. Przetrwają ponowne uruchomienie; po 7 dniach od terminu przepadają i nie są w kopiach zapasowych.
 
 „Automatyczne ponawianie” (włącz w menu ⋮ rozmowy albo w „Funkcjach MT_SW”, domyślnie wyłączone). Jedna próba to zwykłe wysłanie: radio samo powtarza je kilka razy i dopiero potem zgłasza błąd. Po błędzie aplikacja czeka, aż radio odbierze z sieci 2 pakiety, i wysyła raz; po kolejnych nieudanych próbach czeka na 5, 10, a potem już zawsze na 15 pakietów. Udane wysłanie wraca do 2. Wiadomości idą po jednej, tylko z ostatnich 24 godzin. Gdy zginęło samo potwierdzenie, odbiorca może dostać wiadomość drugi raz.
 

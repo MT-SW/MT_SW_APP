@@ -3,13 +3,14 @@
     <string name="later_chip">Ajasta</string>
     <string name="later_title">Saada hiljem</string>
     <string name="later_available">Kui ta on kättesaadav</string>
-    <string name="later_info_channel">Sõnum ootab selles seadmes ja läheb teele valitud päeval ja kellaajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.</string>
+    <string name="later_info_channel">Sõnum ootab selles seadmes ja läheb teele valitud päeval ja kellaajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Ootav sõnum on vestluse all mullina, millel on märge „Ajastatud“ ja selle kellaaeg; mulli ristike tühistab selle. Varukoopiatesse ei lähe.</string>
     <string name="later_in_range">Kui olen levis</string>
     <string name="later_at_time">Kindlal ajal</string>
     <string name="later_schedule">Ajasta saatmine</string>
     <string name="auto_retry_title">Automaatne kordus</string>
-    <string name="later_info">Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: ainult kindlal ajal), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.</string>
+    <string name="later_info">Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: ainult kindlal ajal), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Ootav sõnum on vestluse all mullina, millel on märge „Ajastatud“ ja selle kellaaeg; mulli ristike tühistab selle. Varukoopiatesse ei lähe.</string>
     <string name="auto_retry_info">Pärast viga ootab rakendus võrgust 2 paketti ja saadab korra; pärast järgmisi ebaõnnestumisi ootab 5, 10 ja siis alati 15 paketti. Õnnestumine viib tagasi 2 juurde. Üks sõnum korraga, ainult viimase 24 tunni omad. Kui kadus vaid kinnitus, võib saaja selle kaks korda saada.</string>
     <string name="auto_retry_turn_off">Lülita automaatne kordus välja</string>
     <string name="auto_retry_turn_on">Lülita automaatne kordus sisse</string>
+    <string name="later_status">Ajastatud</string>
 </resources>

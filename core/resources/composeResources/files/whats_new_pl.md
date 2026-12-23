@@ -1,7 +1,7 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
 - **Przyciski po lewej dla leworęcznych.** Funkcje MT_SW → Wygląd → „Przyciski po lewej” przenosi przyciski na lewą stronę.
-- **Wyślij później (wszystkie wersje).** Przy pisaniu obok „Przetłumacz” jest przycisk z zegarem „Zaplanuj”: wyślij o wybranym dniu i godzinie, a w rozmowie z jedną osobą także „Gdy będzie dostępny”. Czekające wiadomości widać nad polem i można je anulować.
+- **Wyślij później (wszystkie wersje).** Przy pisaniu obok „Przetłumacz” jest przycisk z zegarem „Zaplanuj”: wyślij o wybranym dniu i godzinie, a w rozmowie z jedną osobą także „Gdy będzie dostępny”. Czekająca wiadomość stoi na dole rozmowy jako dymek ze statusem „Zaplanowana” i terminem; anulujesz ją krzyżykiem w dymku. Żółte „i” na górze rozmowy opisuje wysyłanie później i ponawianie; gdy ponawianie jest włączone, przycisk ⋮ jest żółty.
 - **Automatyczne ponawianie (rozmowy i kanały).** Włączasz w menu ⋮ rozmowy albo w Funkcje MT_SW. Nieudana wiadomość z ostatnich 24 godzin idzie ponownie po 2 odebranych z sieci pakietach, po kolejnych błędach po 5, 10, a dalej zawsze 15.
 - **Widżety z oryginału wróciły (Android, iPhone/iPad).** Statystyki lokalne, Śledzenie węzła, Telemetria.
 - Widgets: Wiadomości, Trasa, Mapa węzłów (Android, iPhone/iPad). Połącz, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).

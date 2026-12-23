@@ -3,13 +3,14 @@
     <string name="later_chip">定时</string>
     <string name="later_title">稍后发送</string>
     <string name="later_available">对方可联系时</string>
-    <string name="later_info_channel">消息在本设备上等待，在指定的日期和时间发出。应用需运行并连接电台；否则稍后发出。可在输入框上方取消。不包含在备份中。</string>
+    <string name="later_info_channel">消息在本设备上等待，在指定的日期和时间发出。应用需运行并连接电台；否则稍后发出。等待中的消息会以带有“已定时”标记和时间的气泡显示在聊天底部；点击气泡中的叉号即可取消。不包含在备份中。</string>
     <string name="later_in_range">我回到范围内时</string>
     <string name="later_at_time">指定时间</string>
     <string name="later_schedule">定时发送</string>
     <string name="auto_retry_title">自动重试</string>
-    <string name="later_info">消息在本设备上等待，当电台再次听到对方且对方未标记为离开时（频道中：仅能指定时间），或在指定时间发出。应用需运行并连接电台；否则稍后发出。可在输入框上方取消。不包含在备份中。</string>
+    <string name="later_info">消息在本设备上等待，当电台再次听到对方且对方未标记为离开时（频道中：仅能指定时间），或在指定时间发出。应用需运行并连接电台；否则稍后发出。等待中的消息会以带有“已定时”标记和时间的气泡显示在聊天底部；点击气泡中的叉号即可取消。不包含在备份中。</string>
     <string name="auto_retry_info">出错后，应用等收到 2 个网络数据包再发送一次；再次失败则依次等 5、10，之后一直是 15 个。成功后回到 2 个。一次一条，仅限最近 24 小时。如果只是确认丢失，对方可能收到两次。</string>
     <string name="auto_retry_turn_off">关闭自动重试</string>
     <string name="auto_retry_turn_on">开启自动重试</string>
+    <string name="later_status">已定时</string>
 </resources>
