@@ -171,7 +171,7 @@ Svaka izgradnja nudi birač osnovne mape sa trake mape. Verzije **Google Play** 
 | Osnovna mapa | Napomene |
 | --- | --- |
 | Normal / Satellite / Terrain / Hybrid | Samo Google Play — Google-ovi sopstveni tipovi mapa |
-| Liberty | Podrazumevano na FOSS-u i računaru. Vektorska uličnaя mapa |
+| Liberty | Podrazumevano na FOSS-u i računaru. Vektorska ulična mapa |
 | Positron | Samo FOSS i računar. Vektorska mapa niskog kontrasta; čini oznake čvorova čitljivim preko nje |
 | Dark | Samo FOSS i računar. Vektorska mapa pogodna za tamne teme |
 | OpenStreetMap | Klasične rasterske ulične pločice |
