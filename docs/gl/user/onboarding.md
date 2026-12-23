@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Primeiros pasos
+parent: Guía de usuario
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Primeiros pasos
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Esta páxina explica o percorrido do primeiro inicio da aplicación Android de MT_SW, para que serve cada permiso e como revisalos máis tarde.
 
-## First Launch
+## Primeiro inicio
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Cando abres a aplicación por primeira vez, a aplicación lévache por un percorrido de introdución que configura os permisos e os axustes esenciais. Completa cada paso por orde ou sáltao — nada aquí é unha oferta de unha soa vez. Cada permiso pódese revisar e conceder máis tarde desde a sección **Permisos** de **Axustes** dentro da aplicación.
 
-### Welcome Screen
+### Pantalla de benvida
 
-The welcome screen introduces MT_SW with three feature rows:
+A pantalla de benvida presenta MT_SW con tres filas de funcións:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Mantente conectado en calquera lugar** | Comunícate sen cobertura móbil cos teus amigos e a túa comunidade. |
+| **Crea as túas propias redes** | Configura facilmente redes de malla privadas para unha comunicación segura e fiable en zonas remotas. |
+| **Localiza e comparte posicións** | Comparte a túa localización en tempo real e mantén coordinado o teu grupo coas funcións GPS integradas. |
 
-Tap **Get started** to proceed through the setup flow.
+Toca **Comezar** para seguir o percorrido de configuración.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Pantalla de benvida](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Permisos
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+A aplicación pide varios permisos durante a configuración. Cada un serve para un fin concreto, e algúns son necesarios para o funcionamento básico.
 
-### Bluetooth Permission
+### Permiso de Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+O Bluetooth é o método de conexión principal entre o teu teléfono e un nodo da malla. A pantalla **Bluetooth** mostra o que che dá o permiso:
+- **Descubrimento** — atopar e identificar dispositivos MT_SW próximos.
+- **Configuración** — xestionar sen cables os axustes e as canles do teu dispositivo.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+En Android 12 e posteriores, Android pregunta unha vez, por **Dispositivos próximos**, e esa única concesión cubre tanto o escaneo como a conexión. Sen ela, terás que usar conexións USB ou TCP. No hardware sen Bluetooth LE, a configuración omite esta pantalla.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Permiso de localización
 
-### Location Permission
+> ℹ️ **Nota:** a localización non é necesaria para o Bluetooth en Android 12 e posteriores. **Android 11 e anteriores** mostran un só paso de localización, na pantalla do Bluetooth, en vez de dous — esas versións tratan un escaneo Bluetooth como unha función de localización, así que a aplicación pide Localización en vez de «Dispositivos próximos». Preguntar dúas veces acercaría o punto en que Android deixa de ofrecer o diálogo (unha segunda negativa en Android 11; a casilla «Non volver preguntar» en Android 10 e anteriores). En **Android 12 e posteriores** os dous son separados: «Dispositivos próximos» declárase como `neverForLocation`, e rexeitar a Localización non impide atopar nin conectarse a un nodo.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW usa tamén a túa localización para:
+- Mostrar a túa posición no mapa da malla
+- Calcular as distancias aos outros nodos
+- Compartir as túas coordenadas GPS cos outros membros da malla (se está activado)
 
-MT_SW also uses your location for:
+En Android 12 e posteriores, escolle **Precisa** para compartir a túa posición coa malla: unha concesión aproximada aínda te mostra no mapa, pero compartir a posición necesita localización precisa.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Concede **«Mentres se usa a aplicación»**. A aplicación non pide localización en segundo plano — `ACCESS_BACKGROUND_LOCATION` non está no seu manifesto — así que Android non ofrecerá a opción «Sempre», e as actualizacións de posición ocorren mentres a aplicación está en primeiro plano ou executando o seu servizo en primeiro plano.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Se rexeitas, o resto da aplicación segue funcionando: en Android 12 e posteriores, o Bluetooth non se ve afectado e só se desactivan a posición no mapa e o compartir posición. En Android 11 e anteriores, o escaneo Bluetooth tamén se detén, porque ese é o permiso que Android usa como condición, e os **Servizos de localización** do sistema tamén teñen que estar activados para que un escaneo devolva algo.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Permiso de notificacións
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+As notificacións avísanche de:
+- Mensaxes entrantes das canles e das mensaxes directas
+- Novos nodos que se unen á malla
+- Batería baixa nun nodo remoto
 
-### Notifications Permission
+As preferencias de notificación pódense axustar máis tarde nos axustes do sistema Android — a aplicación crea un canal de notificacións separado por categoría (e algúns internos, como o do servizo en segundo plano), así que podes activalos ou silencialos un a un.
 
-Notifications alert you to:
+### Permiso de alertas críticas
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+As alertas críticas son notificacións de alta prioridade que atravesan o Non molestar — para alertas de emerxencia da malla e mensaxes urxentes.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Este paso non é unha petición de permiso en tempo de execución. Non hai diálogo de concesión ou denegación: o botón abre a páxina de axustes do sistema Android do canal **Alertas de notificación** da aplicación, onde activas por ti mesmo o comportamento de atravesar. Toca **Configurar alertas críticas** para abrir esa páxina, ou **Saltar** para seguir — podes chegar á mesma páxina máis tarde desde os axustes de notificacións de Android para MT_SW. Este paso aparece só se concedeches as notificacións na pantalla anterior — se as saltas ou rexeitas, a configuración remata aí.
 
-### Critical Alerts Permission
+### Revisar os permisos máis tarde
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+A sección **Permisos** de **Axustes** resume en que estado está cada permiso en tempo de execución. En Android 12 e posteriores enumera cinco: **Permiso de dispositivos próximos** (Bluetooth), **Permiso de localización**, **Notificacións da aplicación**, **Permiso de cámara** (para escanear os códigos QR de canles, contactos e de conexión) e **Permiso de rede local** (para atopar e chegar aos nodos na túa rede Wi-Fi). No hardware sen Bluetooth LE, a fila **Permiso de dispositivos próximos** omítese. En Android 11 e anteriores unha única fila **Permiso de localización** cubre o Bluetooth e a localización, polo que son catro. As dúas últimas nunca se piden durante a configuración, só cando unha función as necesita por primeira vez.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+A sección di *Todo permitido* cando todos os permisos están concedidos, *Nada precisa a túa atención* cando algúns nunca se pediron, e indica un número cando algún está denegado — caso no que se despregue por si soa. Toca a fila para despregala ou pregala en calquera momento:
 
-### Reviewing permissions later
+| Estado | Que fai tocar a fila |
+|---|---|
+| **Permitido** | Abre a páxina do sistema, para revisalo ou revogalo |
+| **Aínda non solicitado** | Pídeo |
+| **Denegado — selecciona para permitir** | Explica para que serve o permiso, e despois volve preguntar se aceptas |
+| **Bloqueado — selecciona para abrir os axustes do sistema** | Android xa non mostra o seu diálogo, así que isto abre a páxina onde o podes volver activar |
+| **Non requirido nesta versión de Android** | Nada — o permiso non existe no teu dispositivo |
+| **Só aproximado** | Mostrado na fila de localización mentres o compartir posición está activo e Android concede só a localización aproximada. Compartir necesita localización precisa |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Isto é o máis importante para as notificacións. Se as rexeitas durante a configuración, esta fila é o camiño de volta: Android deixa de mostrar o diálogo cando as rexeitaches con firmeza (unha segunda negativa), e nese momento esta fila pasa a **Bloqueado** e lévate á páxina de axustes do sistema. O aviso de notificacións só existe en Android 13 e posteriores — nas versións anteriores as notificacións están activadas por defecto e xestionadas desde os axustes propios de Android.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Despois da configuración
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Despois de conceder os permisos, a aplicación abre a interface principal. A túa primeira acción debería ser conectar a un nodo da malla — ver [Conexións](connections) para as instrucións detalladas. Un nodo que aínda non ten rexión LoRa abre unha configuración guiada a primeira vez que o conectas — ver [Despois da primeira conexión](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Consello:** se saltaches algún permiso durante a configuración, abre a sección **Permisos** de **Axustes** na aplicación. Todos os permisos en tempo de execución aparecen aí co seu estado actual e cun xeito de volver a eles — incluídas as notificacións, para as que o sistema non volverá preguntar por si mesmo.
 
-## After Setup
+As funcións tamén piden no contexto. Na lapela **Conectar**, unha tarxeta enriba da lista de dispositivos explica para que serve o permiso de Bluetooth e ofrece **Conceder permiso**; cando Android deixa de preguntar, ese botón pasa a ser **Abrir axustes**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## En Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+A aplicación instálase en Google TV e funciona só co mando. A configuración remata despois do paso de Bluetooth. O foco móstrase como un anel, e as listas de nodos e contactos abren na súa primeira fila; **Atrás** desde o contido dunha pantalla leva á lapela activa, e un segundo **Atrás** leva ao inicio. No mapa, **Seleccionar** comeza a desprazarse co mando direccional, **Seleccionar** de novo amplía, mantelo preme aleja, e **Atrás** sae. En **Canles**, cada canle ten **Subir**, **Baixar** e **Eliminar** ao seu lado.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Novo nas redes de malla? A [guía de primeiros pasos](https://meshtastic.org/docs/getting-started) en meshtastic.org cobre a elección do hardware, a configuración inicial do nodo e a túa primeira configuración de malla.
 
-## On Google TV
+## Temas relacionados
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Conexións](connections) — emparellar o teu primeiro nodo
+- [Mensaxes e canais](messages-and-channels) — enviar a túa primeira mensaxe
+- [Nodos](nodes) — ver quen máis está na túa malla
+- [Mapa e puntos de referencia](map-and-waypoints) — ver as posicións dos nodos
+- [Axustes — Dispositivo e usuario](settings-radio-user) — configurar o teu nodo e o teu perfil de usuario
