@@ -1,9 +1,9 @@
 ---
-title: App Functions
-parent: User Guide
+title: Appfunksjoner
+parent: Brukerveiledning
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Gjør mesh-funksjoner tilgjengelige for Android-systemet og AI-assistenter på enheten, som Gemini, slik at de kan kjøre mesh-arbeidsflyter uten å åpne appen.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Appfunksjoner
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Appfunksjoner gjør MT_SW-funksjoner tilgjengelige for Android-systemet og for AI-assistenter på enheten (som Gemini), gjennom Androids API for appfunksjoner. Når de er slått på, kan en assistent finne og utløse mesh-arbeidsflyter for deg — for eksempel sende en melding eller sjekke statusen til mesh-nettet — uten at du åpner appen. Appfunksjoner finnes **bare i Android-versjoner fra Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Merk:** Dette er adskilt fra den innebygde assistenten **Chirpy** i appen. Appfunksjoner lar *system-AI-assistenten* handle på mesh-nettet ditt; Chirpy er en samtaleassistent inne i selve MT_SW-appen.
 
-## Enabling App Functions
+## Slå på appfunksjoner
 
-Control App Functions from **Settings → System AI**. The screen has:
+Styr appfunksjoner under **Innstillinger → System-AI**. Skjermen har:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- En **hovedbryter** merket **«Tillat AI-tilgang»**, med undertittelen *«La system-AI-assistenter (f.eks. Gemini) finne og bruke mesh-funksjoner»*. Når den er av, vises ingen funksjoner for systemet.
+- En **egen bryter for hver funksjon**, slik at du kan åpne bare de funksjonene du vil.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Viktig:** Appfunksjoner er slått på fra start. På en Android-versjon fra Google er hovedbryteren og hver enkelt funksjon, **Send melding** inkludert, på fra start — så en assistent kan lese mesh-dataene dine og sende meldinger til mesh-nettet ditt helt til du slår av **Tillat AI-tilgang**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funksjonene er gruppert i seksjonen **Skrivefunksjoner** (funksjoner som endrer noe eller sender data til mesh-nettet ditt) og seksjonen **Lesefunksjoner** (funksjoner som bare returnerer informasjon).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Skjermen for appfunksjoner med hovedbryter og bryter for hver funksjon](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Skjermbildet har **Send melding** og **Hent nylige meldinger** slått av for å vise kontroll per funksjon; en ny installasjon viser alle bryterne på.
 
-### Write Functions
+### Skrivefunksjoner
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funksjon | Hva den gjør |
+|----------|--------------|
+| **Send melding** | Sender en tekstmelding til en kontakt (direktemelding) eller til en kanal. Den avviser tekst over 228 byte, og sender høyst fem meldinger i minuttet, så hold meldinger som assistenten skriver, korte. |
 
-### Read Functions
+### Lesefunksjoner
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funksjon | Hva den returnerer |
+|----------|--------------------|
+| **Hent mesh-status** | Om du er koblet til en node, og hvor mange noder som er på nett. |
+| **Hent nodeliste** | Listen over noder i mesh-nettet ditt. |
+| **Hent kanalinformasjon** | Informasjon om kanalene dine. |
+| **Hent enhetsstatus** | Status for noden du er koblet til. |
+| **Hent nodedetaljer** | Detaljert informasjon om en bestemt node. |
+| **Hent mesh-målinger** | Telemetri og målinger fra mesh-nettet ditt. |
+| **Hent nylige meldinger** | Nylige meldinger fra samtalene dine. |
+| **Hent sammendrag av uleste** | Et sammendrag av uleste meldinger. |
 
-## Privacy
+## Personvern
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Personvern:** Funksjonen **Send melding** lar en assistent sende meldinger til mesh-nettet ditt på dine vegne, og lesefunksjonene gir den tilgang til node-, melding- og målingsdata. Fordi alle er slått på fra start, er valget du gjør her det du slår av, ikke det du slår på. Hver funksjon har sin egen bryter, og **Tillat AI-tilgang** slår alle av samtidig.
 
-## Related Topics
+## Relaterte emner
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Meldinger og kanaler](messages-and-channels) — sende meldinger direkte i appen
+- [Noder](nodes) — nodelisten lesefunksjonene henter fra
+- [Nodemålinger](node-metrics) — telemetrien bak Hent mesh-målinger

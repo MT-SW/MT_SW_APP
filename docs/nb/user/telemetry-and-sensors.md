@@ -1,9 +1,9 @@
 ---
-title: Telemetry & Sensors
+title: Telemetri og sensorer
 parent: User Guide
 nav_order: 9
 last_updated: 2026-11-15
-description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
+description: Sensordata på mesh-nettet — støttede miljø-, luftkvalitets- og strømsensorer, samt veiledninger for oppsett og visning.
 aliases:
   - sensors
   - environment
@@ -11,147 +11,142 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetri og sensorer
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+mesh-noder kan samle inn og dele sensordata på tvers av mesh-nettet. Telemetri gjør at noder med sensorer kan kringkaste miljø-, strøm- og enhetshelseinformasjon, som vises på nodedetaljskjermen og loggføres over tid.
 
-## Device Telemetry
+## Enhetstelemetri
 
-All MT_SW nodes report basic device telemetry:
+Alle mesh-noder rapporterer grunnleggende enhetstelemetri:
 
-| Metric        | Beskrivelse                                     | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Voltage       | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Uptime        | Seconds since last boot                         | Varies                                                             |
+| Måling | Beskrivelse | Typisk område |
+|--------|-------------|---------------|
+| Battery Level | Ladeprosent | 0–100 % |
+| Voltage | Batterispenning | 3,0–4,2 V (LiPo) |
+| ChUtil | % av lokal lufttid i bruk | 0–100 % |
+| AirUtil | % av den siste timen denne noden har sendt | 0–100 % |
+| Uptime | Sekunder siden siste oppstart | Varierer |
 
-## Environment Sensors
+## Miljøsensorer
 
-Supported environmental sensors:
+Støttede miljøsensorer:
 
-### Temperature & Humidity
+### Temperatur og luftfuktighet
 
-| Sensor  | Temperatur | Luftfuktighet | Pressure | Notes                   |
-| ------- | ---------- | ------------- | -------- | ----------------------- |
-| BME280  | ✓          | ✓             | ✓        | Recommended all-in-one  |
-| BME680  | ✓          | ✓             | ✓        | Adds gas resistance/IAQ |
-| SHT31   | ✓          | ✓             | —        | High accuracy           |
-| MCP9808 | ✓          | —             | —        | Precision temperature   |
-| LPS22   | —          | —             | ✓        | Pressure only           |
+| Sensor | Temperatur | Luftfuktighet | Trykk | Merknader |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Anbefalt, alt-i-ett |
+| BME680 | ✓ | ✓ | ✓ | Legger til gassmotstand/IAQ |
+| SHT31 | ✓ | ✓ | — | Høy nøyaktighet |
+| MCP9808 | ✓ | — | — | Presis temperatur |
+| LPS22 | — | — | ✓ | Bare trykk |
 
-### Air Quality
+### Luftkvalitet
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Sensor | Måling | Merknader |
+|--------|--------|-----------|
+| BME680 | Gassmotstand / IAQ | Flyktige organiske forbindelser |
+| PMSA003I | PM1.0, PM2.5, PM10 | Se [Luftkvalitetsmålinger](#luftkvalitetsmålinger) |
+| SEN55 | PM, VOC, NOx, temperatur, luftfuktighet | Flersensor. Dens VOC- og NOx-indekser vises som kort og diagramserier |
+| SEN6x | PM, CO₂, temperatur, luftfuktighet | Statusregisteret eksporteres alltid; når det melder en feil (vifte, RH&T, gass, CO₂, HCHO eller PM), vises feilnavnene som et Sensor Status-kort og på hver luftkvalitetslogg-linje |
 
-### Soil
+### Jord
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Måling | Enhet | Merknader |
+|--------|-------|-----------|
+| Soil Temp | °C / °F | Rapporteres sammen med jordfuktighet fra jordsonder |
+| Soil Moist | % | Volumetrisk vanninnhold |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Begge vises som infokort på nodedetaljskjermen, ved siden av de andre miljøavlesningene.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Jordsonde- og vannkvalitetssonde-kjemi (pH, konduktivitet, saltholdighet, NPK, oppløst oksygen, ORP, turbiditet, nitrat, ammonium, oksygenbehov, solinnstråling) vises som en rad med **Soil & Water**-infokort på nodedetaljskjermen så snart en node rapporterer noe av det, og er tatt med i eksporten av nodedatabasen. Den har ingen diagram- eller loggskjerm, og raden har ingen knapp for å be om data.
 
-### Light & UV
+### Lys og UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Sensor | Måling |
+|--------|--------|
+| OPT3001 | Omgivende lys (lux) |
+| VEML7700 | Omgivende lys (lux) |
+| LTR390 | UV-indeks |
 
-### Weather and Other Readings
+### Vær og andre avlesninger
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiation                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Weight                                                 | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Distanse                                               | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Måling | Enhet | Hvor den vises |
+|--------|-------|----------------|
+| Vindhastighet | km/t eller mph | Kort og diagram. Sensorer rapporterer meter per sekund; appen konverterer til enheten du har valgt, og diagrammet bruker samme enhet som kortet |
+| Vindretning, vindkast og vindstille | grader, km/t eller mph | Listet med hver avlesning på skjermen Environment Metrics; ikke i diagram |
+| Nedbør, siste time og siste 24 timer | mm eller in | Listet med hver avlesning på skjermen Environment Metrics; ikke i diagram |
+| Lyn, slag siste time og stormavstand | antall, km eller mi | Kort og listet med hver avlesning på skjermen Environment Metrics; ikke i diagram. Fra en AS3935-detektor. Stormavstand er alltid i km eller mi, siden detektoren oppgir hele kilometer |
+| Stråling | µR/h | Kort og diagram |
+| Vekt | kg eller lb | Bare kort — lastceller, for eksempel en bikubevekt |
+| Avstand | mm eller in | Bare kort — vannstand, fra en avstandssensor |
+| Duggpunkt | °C eller °F | Bare kort — beregnet fra temperatur og luftfuktighet |
+| 1-Wire-temperatur | °C eller °F | Kort og diagram, opptil åtte DS18B20-lignende prober |
+| ADC-spenning | V | Kort og diagram, opptil åtte rå analoge kanaler |
 
-## Power Metrics
+## Strømmålinger
 
-Nodes with INA-series power sensors can report:
+Noder med INA-serie strømsensorer kan rapportere:
 
-| Metric  | Beskrivelse                     |
-| ------- | ------------------------------- |
-| Voltage | Per-channel voltage reading     |
-| Current | Per-channel current draw, in mA |
+| Måling | Beskrivelse |
+|--------|-------------|
+| Voltage | Spenningsavlesning per kanal |
+| Current | Strømtrekk per kanal, i mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Nodedetaljskjermen viser skrivebeskyttede kort for hver kanal som har rapportert data, opptil åtte. Bruk diagramknappen på raden **Power Metrics** for å åpne diagramskjermen, som viser en brikke for hver kanal som har rapportert data — opptil åtte — og tegner den du velger. Gi kanalen nytt navn der, i etikettfeltet under brikkene, til noe som Solar eller Battery. Det finnes ingen egen wattavlesning; appen tegner spenning og strøm, og beregner ikke effekt fra dem.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Nyttig for å overvåke solladning eller batterihelse på fjerntliggende noder.
 
-## Configuring Telemetry
+## Konfigurere telemetri
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Gå til **Settings → Module configuration → Telemetry**.
+2. Hver måle-gruppe har sin egen bryter og sitt eget intervall:
+   - **Device Metrics** — batteri, spenning, oppetid, ChUtil og AirUtil. Bryteren **Broadcast Device Metrics** vises bare på fastvare 2.7.13 og nyere. Når den er av, slutter noden å kringkaste disse målingene til mesh-nettet, men sender dem fortsatt til den tilkoblede appen; på eldre fastvare kan du endre intervallet, men ikke stoppe kringkastingen
+   - **Environment Metrics** — temperatur, luftfuktighet, trykk og de andre sensoravlesningene
+   - **Air Quality Metrics** — partikkel- og CO₂-avlesninger
+   - **Power Metrics** — spennings- og strømavlesninger per kanal
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Environment har en ekstra bryter, **Show on device screen**, for å vise avlesningene på nodens egen skjerm, og **Display Fahrenheit** for å vise temperaturene der i Fahrenheit. Power har **Power Screen** til samme formål.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Velge intervall
 
-### Choosing an Interval
+Dette er veiledende verdier, ikke faste tidsplaner. På et overbelastet mesh-nett går fastvaren automatisk over til lengre intervaller basert på hvor mange noder som er på nett, så du trenger ikke å justere dem manuelt etter nettstørrelse. Forleng dem bevisst bare for å spare batteri.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
+## Luftkvalitetsmålinger
 
-## Air Quality Metrics
+Noder med partikkel- eller CO₂-sensorer rapporterer luftkvalitetsdata:
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+| Måling | Enhet | Beskrivelse |
+|--------|-------|-------------|
+| PM1.0 | µg/m³ | Ultrafine partikler |
+| PM2.5 | µg/m³ | Fine partikler |
+| PM10 | µg/m³ | Grove partikler |
+| VOC Index | 1–500 | Flyktige organiske forbindelser, fra en Sensirion SGP40, SGP41 eller SEN5x |
+| NOx Index | 1–500 | Nitrogenoksider, fra en Sensirion SGP41 eller SEN5x |
+| CO₂ | ppm | Karbondioksidkonsentrasjon |
 
-| Metric                | Unit  | Beskrivelse                                                        |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+CO₂-sensorer som SCD4x rapporterer også sin egen temperatur og luftfuktighet, som vises sammen med avlesningene over. Fra PM2.5-historikken utleder appen i tillegg en **EPA NowCast AQI**-verdi.
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+CO₂-avlesningen er fargekodet etter alvorlighet (Good → Stuffy → Poor → Unsafe → Evacuate). Se [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for de nøyaktige ppm-områdene, fargene og AQI-detaljene.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Luftkvalitetsdata kan vises som infokort på nodedetaljskjermen, tegnes over tid og eksporteres til CSV.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+## Vise telemetri
 
-## Viewing Telemetry
-
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Gå til **Nodes** og velg en node.
+2. Seksjonen **Telemetry** viser en rad for hver måletype — Device, Environment, Air Quality, Power, Host, PAX og resten — enten noden har rapportert den eller ikke. En rad fylles med avlesninger og får en diagramknapp når noden har sendt den typen telemetri. En tom rad betyr at ingenting har kommet, ikke at sensoren mangler. **Soil & Water** er unntaket: raden vises bare etter at noden har rapportert jord- eller vannavlesninger.
+3. Bruk diagramknappen på en rad for å åpne historikken for den måletypen, der du kan velge tidsramme. Skjermene Device, Environment, Air Quality, Power, Signal Quality og Position eksporterer også avlesningene sine til CSV.
 
 ![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Feilsøking
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Ingen miljødata vises?** Fjernnoden må ha en fysisk sensor koblet til (f.eks. BME280 på I2C). Enhetstelemetri (batteri, oppetid) er alltid tilgjengelig, men miljømålinger krever maskinvare.
+- **Utdaterte avlesninger?** Sjekk rapporteringsintervallet — svært lange intervaller (7200 s og mer) betyr at data oppdateres sjelden. Kontroller også at fjernnoden fortsatt er på nett.
+- **Sensorkonflikt på I2C-bussen?** Noen sensorer deler I2C-adresser. Hvis du har flere sensorer på samme buss, sjekk om adressene kolliderer i nodens serielle feilsøkingsutdata.
 
-## Related Topics
+## Relaterte emner
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Node Metrics](node-metrics) — vis telemetridata på nodedetaljskjermen
+- [Settings — Modules & Admin](settings-module-admin) — konfigurasjon av telemetrimodulen
+- [Units & Locale](units-and-locale) — visningsenheter for temperatur og trykk

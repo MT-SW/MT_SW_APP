@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Tilkoblinger
+parent: Brukerveiledning
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Koble telefonen, datamaskinen eller nettleseren til en mesh-node over Bluetooth, USB, TCP/IP eller WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Tilkoblinger
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW støtter flere overføringsmetoder for å kommunisere mellom telefonen eller datamaskinen din og en node.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy er standardmetoden og den vanligste tilkoblingsmetoden på Android.
 
-### Pairing a Radio
+### Koble til en radio
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Slå på noden. De fleste noder annonserer seg over Bluetooth så snart de har startet, så det finnes ingen paringsmodus å gå inn i. Noder med fargetouchskjerm leveres med Bluetooth slått av, så slå det på fra nodens egen skjermmeny først.
+2. Åpne appen og gå til fanen **Koble til**.
+3. Trykk på **Søk etter Bluetooth-enheter**. Mesh-noder i nærheten vises i listen.
+4. Velg noden din fra listen.
+5. Android ber deg om å pare. Hvis noden har en skjerm, viser den en PIN-kode med seks siffer. Skriv den inn i Android-dialogen. Hvis noden ikke har skjerm, er PIN-koden `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Søk etter Bluetooth-enheter, med en oppdaget node i listen](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Koble til med en QR-kode eller NFC-brikke
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Noen noder leveres med en tilkoblingskode, skrevet på en etikett eller vist på nodens skjerm. Skann den med telefonens kamera, eller åpne den flytende knappen på fanen **Koble til**, trykk på **Skann tilkoblingskode (QR)** og hold den mot koden. Den samme knappen tar også imot lenken limt inn som en URL. En kode kan også komme fra en NFC-brikke: Hold telefonen mot en brikke som inneholder `meshtastic://meshtastic/connections`-formen av lenken, eller velg **Skann tilkoblingskode (NFC)** fra knappen først. Appen spør om den skal koble til, og viser nodens adresse, pluss paringskoden hvis koden har en. Trykk på **Koble til**, så kopierer appen PIN-koden og parer. Til og med Android 16 skriver appen PIN-koden inn for deg, og hvis Android avviser det, spør paringsdialogen i stedet; på Android 17 spør paringsdialogen, og du limer inn koden. MT_SW-valg: Hvis du har slått på importmenyen i topplinjen (Innstillinger, MT_SW-funksjoner), er samme meny plusknappen øverst på fanen **Koble til** i stedet for den flytende knappen. På iPhone/iPad skanner menyen med kameraet (iOS ber om kameratillatelse) eller tar imot lenken som en URL; NFC-brikker er ikke tilgjengelige der.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+En skannet kode som ikke er en mesh-tilkoblingskode, eller en kode med en adresse appen ikke kan bruke, viser «Den koden er ikke en mesh-tilkoblingskode.» og kobler til ingenting. En nettverksadresse må ha en vert, og en USB-adresse må ha et portnavn. En PIN-kode i koden som ikke er seks siffer fra 100000 til 999999 (så ingen ledende null), ignoreres, og paringen spør om den som vanlig.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+For å lage en tilkoblingskode for noden du er tilkoblet, trykk på **Skriv ut etikett** på tilkoblingskortet. Den skriver ut en tilkoblingsetikett på en Niimbot D110- eller B1-etikettskriver, på samme måte som [en kontakt skrives ut som et navneskilt](nodes#printing-a-name-tag), med nodens navn ved siden av koden under et bånd med SKANN FOR Å KOBLE TIL på alle etikettlengder. Bunnlinjen forteller hvordan skanning kobler til (Bluetooth, Wi-Fi eller Ethernet, med «PIN» når koden har en), og legger til node-ID der det passer; et B1-kort har node-ID på en egen linje. Knappen vises på en Android-telefon med Bluetooth, for en node tilkoblet over Bluetooth eller nettverket; en USB-tilkobling har ingen kode å dele.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Sikkerhet:** Når noden er tilkoblet over Bluetooth og parer med en fast PIN fra 100000 til 999999, bærer koden den PIN-koden, og alle som skanner etiketten kan pare med noden. Slå av **Ta med paringskoden** i utskriftsarket for å skrive ut bare adressen. PIN-koden skrives aldri ut som tekst, og appen setter eller endrer den aldri. En node tilkoblet over nettverket, eller en som parer med en tilfeldig PIN eller ingen PIN, får en kode uten PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+For å endre paringsmetoden, eller slå på Bluetooth for en node som leveres med det av, åpne **Innstillinger → Enhetskonfigurasjon → Bluetooth**. Se [Innstillinger — Radio og bruker](settings-radio-user). For mer informasjon, se [Bluetooth-konfigurasjon](https://meshtastic.org/docs/configuration/radio/bluetooth) på meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Bruk transportvelgeren — en rad med segmentknapper under tilkoblingskortet — for å bytte mellom Bluetooth-, Nettverk- og USB-transport (bare én er aktiv om gangen):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Tilkoblingsskjermen med transportvelgeren som viser Bluetooth, Nettverk og USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+På maskinvare uten Bluetooth LE utelater velgeren **Bluetooth**, og på maskinvare uten USB-vert utelater den **USB**. Når **Nettverk** er den eneste transporten som er igjen, skjules velgeren.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Tips:** Hvis noden ikke vises, sjekk at den ikke allerede er koblet til en annen telefon, eller at den er utenfor rekkevidde.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Skjermen forklarer alt på appens side som hindrer et søk, med løsningen ved siden av:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Det du ser | Hva det betyr |
+|---|---|
+| Et kort som ber om **Enheter i nærheten** | Tillatelsen er ikke gitt. **Gi tillatelse** ber om den; når Android slutter å spørre, blir knappen **Åpne innstillinger**. |
+| **Bluetooth er av** | Adapteren er deaktivert — kortet åpner Bluetooth-innstillingene. |
+| **Bluetooth-søk krever også posisjonstjenester** | Bare Android 11 og eldre: tillatelsen er gitt, men systemets posisjonsbryter er av. |
+| Ingen kort, og **Ingen Bluetooth-enheter sett** under overskriften | Ingenting på denne siden hindrer søket. Noden er utenfor rekkevidde, av, eller allerede koblet til et annet sted. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Forklaringen står i kortet, ikke i søkeknappen: Å trykke på **Søk etter Bluetooth-enheter** etter at du har sagt nei én gang, spør Android igjen direkte.
 
-### Connection Status
+### Tilkoblingsstatus
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Ikonet for **Koble til**-fanen i navigasjonsfeltet viser tilkoblingstilstanden med farge:
 
-| Icon | State       | Beskrivelse                                                                                                                           |
-| ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected   | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting  | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Frakoblet   | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Enhet sover | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ikon | Tilstand | Beskrivelse |
+|------|-------|-------------|
+| 🟢 | Tilkoblet | Aktiv forbindelse til noden. Merket viser transporten i bruk: Bluetooth, Wi-Fi eller USB |
+| 🟠 | Kobler til | Kobler til, laster nodens konfigurasjon og nodeliste, eller kobler til igjen etter et brudd med en nedtelling til neste forsøk |
+| 🔴 | Frakoblet | Ingen aktiv tilkobling, eller appen sluttet å prøve etter en feil. Trykk på **Koble til** for å prøve igjen |
+| 🟡 | Enheten sover | En node med strømsparing kuttet Bluetooth-forbindelsen for å sove. Appen venter på at den skal våkne og koble til igjen, og feiler ikke |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Dette er de fire tilstandene appen modellerer. «Enheten sover» er normalt med strømsparende innstillinger og krever ingen handling.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Når den kobler til, viser en statusindikator gjeldende tilkoblingstilstand — trykk på **Stopp tilkobling** for å avbryte forsøket:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Tilkoblingsstatus](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Statuslinjen viser hvilket trinn som pågår: å koble til radioen, deretter laste konfigurasjonen og nodelisten. Et trinn som varer under et halvt sekund hoppes over i stedet for å blinke. Etter et brudd teller den ned til neste forsøk. Når et forsøk mislykkes, forklarer en linje under det hvorfor:
 
-| Melding                              | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Melding | Hva du bør gjøre |
+|---|---|
+| Fant ikke radioen | Slå på noden og flytt deg nærmere. |
+| Kunne ikke koble til | Koble noden fra andre apper eller enheter. Ellers: flytt deg nærmere, eller glem noden i Bluetooth-innstillingene og par på nytt. |
+| Radioen må pares | Par når systemet spør, med PIN-koden på nodens skjerm, eller dens faste PIN-kode hvis en er satt. |
+| Radioen avsluttet tilkoblingen | Vanligvis en manglende paring: prøv igjen og skriv inn PIN-koden når du blir bedt om det. |
+| Paringen mislyktes | Sjekk PIN-koden og par på nytt. |
+| Tilkoblingen brøt | Flytt deg nærmere. Appen fortsetter å prøve. |
+| Bluetooth er av | Slå det på. På Android 11 og eldre nevner meldingen også posisjonstjenester, som søk krever der. |
 
-The platform's own error text goes to the app log, not the card.
+Plattformens egen feiltekst går til applogg, ikke til kortet.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Når du er tilkoblet, viser tilkoblingskortet nodens navn og fastvareversjon, signalstyrken over Bluetooth, og LoRa-modemets forhåndsinnstilling og region, for eksempel «Long Range - Fast · USA». En node med egne modeminnstillinger viser **Egendefinert** i stedet for forhåndsinnstillingen. Trykk på forhåndsinnstillingsraden for å åpne LoRa-skjermen.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Når ingen node er valgt ennå, står det **Ingen enhet valgt** på tilkoblingskortet. Et panel uten noe å vise sier det under overskriften, med et hint:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Panel | Hva det viser |
+|---|---|
+| Bluetooth | **Ingen Bluetooth-enheter sett**, og «Sørg for at du er innenfor rekkevidde av enheten.» Start et søk fra overskriften. |
+| Nettverk | **Ingen nettverksenheter sett**, og «Sørg for at du er koblet til samme nettverk som enheten.» Vises bare mens ingenting er oppdaget og **Nylig brukte nettverksenheter** er tom. **Legg til enhet manuelt…** står under den. |
+| USB | **Ingen USB-enheter oppdaget**, og «Koble til en enhet med en USB-datakabel for å bruke seriell.» I en nettleser: **Ingen seriell enhet lagt til**, med en henvisning til **Legg til seriell enhet…**. |
 
-### Troubleshooting Bluetooth
+### Feilsøking av Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Fant ikke noden:** Slå Bluetooth av og på igjen. På Android 11 og eldre, sjekk også at systemets posisjonstjenester er på. Disse versjonene gir ikke søkeresultater uten dem.
+- **Bluetooth-søket kunne ikke starte:** Prøv igjen, og slå Bluetooth av og på hvis det gjentar seg.
+- **Tilkoblingen brytes:** Flytt deg nærmere noden; se etter interferens.
+- **Paring mislyktes, eller paringen ble ikke fullført:** Sjekk at tillatelsen **Enheter i nærheten** er gitt, og par deretter på nytt.
+- **Paring ble avvist:** Glem enheten i Android-innstillingene for Bluetooth og prøv igjen.
+- **Kunne ikke etablere en stabil tilkobling etter gjentatte forsøk:** Appen sluttet å prøve etter tre mislykkede håndtrykk. En node som stadig feiler her krasjer vanligvis ved gjenoppkobling. Slå av strømmen til noden, og trykk deretter på den igjen på fanen **Koble til** for å starte et nytt forsøk.
 
-## USB Serial
+## USB-seriell
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB-tilkoblinger gir et kablet alternativ, nyttig for skrivebord eller når Bluetooth ikke er tilgjengelig.
 
-### Setup
+### Oppsett
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Koble noden til telefonen med en USB-datakabel. Kabler som bare lader har ingen datalinjer, og en node på en slik kabel vises aldri i listen.
+2. Appen ber om USB-tillatelse. Trykk på **Tillat**.
+3. Tilkoblingen opprettes automatisk.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Merk:** USB-tilkoblinger krever OTG-støtte på Android-enheter.
 
-### Troubleshooting USB
+### Feilsøking av USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB-tillatelse nektet:** Koble noden fra og til igjen. Android spør igjen ved ny tilkobling.
+- **Ingen node i listen:** Sjekk at kabelen overfører data og ikke bare strøm, og at telefonen støtter OTG.
 
-## TCP/IP (Network)
+## TCP/IP (nettverk)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Noen mesh-noder støtter Wi-Fi/Ethernet-tilkobling, som gjør det mulig med TCP-baserte tilkoblinger over ditt lokale nettverk. Kom først med noden på nettverket ditt. Koble til den over Bluetooth eller USB, åpne **Innstillinger → Enhetskonfigurasjon → Nett**, og under **Wi-Fi-valg** slå på **WiFi aktivert** og skriv inn **SSID** og **Passord**. Nett-skjermen vises bare for noder der maskinvaren støtter Wi-Fi eller Ethernet. Når noden har en adresse, kom tilbake og koble til den over nettverket.
 
-### Connecting over the Network
+### Koble til over nettverket
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Sørg for at noden er på samme lokale nettverk som telefonen eller datamaskinen din.
+2. På fanen **Koble til**, velg **Nettverk** i transportvelgeren.
+3. Velg noden på en av to måter:
+   - **Søk etter nettverksenheter**: slå dette på for å finne noder som annonserer seg selv på det lokale nettverket automatisk (mDNS / `_meshtastic._tcp`). Oppdagede enheter vises i listen; trykk på en for å koble til.
+   - **Legg til enhet manuelt…**: skriv inn nodens IP-adresse (eller vertsnavn) og port (standard: `4403`), eller en `ws://`- eller `wss://`-URL for å nå den over WebSocket (se under).
+4. Tidligere brukte nettverksadresser huskes under **Nylig brukte nettverksenheter** for gjenoppkobling (trykk og hold for å fjerne en).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+En node der fastvaren serverer WebSocket-API for telefonen svarer på `/api/v1/ws`. Utgitt fastvare serverer det ikke ennå. Skriv inn adressen som en URL, for eksempel `ws://192.168.1.50` eller `wss://meshtastic.local:9443`. Stien er `/api/v1/ws` som standard, og porten står i URL-en, så portfeltet brukes ikke. Noder bruker et selvsignert sertifikat som appen ikke stoler på, så på Android og skrivebord kobler du til med `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Hvis noden ikke har noe på `/api/v1/ws`, sier appen at fastvaren ikke støtter WebSocket-tilkoblinger ennå, og at du bør oppdatere fastvaren eller koble til over TCP. Hvis den nekter tilkoblingen av en annen grunn, eller adressen har en annen sti, sier appen at du bør sjekke at stien er `/api/v1/ws` og at nodens fastvare har WebSocket-API-et. Appen avviser en WebSocket-adresse på port `4403`, nodens TCP-API, og en adresse der skjemaet ikke passer til porten: `ws://` på `443` eller `9443`, portene fastvaren bruker for TLS. Adresser som bare skiller seg i store/små bokstaver i skjemaet eller verten, eller i en standardport (`80` for `ws://`, `443` for `wss://`), er samme enhet.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Nettverksoppdagelse bruker mDNS, som bare fungerer når både telefonen og noden er på samme undernett. Hvis telefonen ikke er på Wi-Fi i det hele tatt, advarer appen om at et nettverkssøk kanskje ikke finner noe. På Android 17 og nyere trenger appen **tillatelsen for lokalt nettverk** for å nå en node på ditt eget Wi-Fi i det hele tatt, ikke bare for å oppdage den, så å skrive inn adressen for hånd omgår ikke en avslått tillatelse. Gi den fra kortet på Nett-panelet, eller fra delen **Tillatelser** i **Innstillinger**. En node på en offentlig adresse, eller nådd over et VPN, trenger ingen tillatelse.
 
-### When to Use TCP
+### Når du bør bruke TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Noden er på samme lokale nettverk
+- Testing med en simulert node
+- Miljøer der Bluetooth har interferensproblemer
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Wi-Fi-klargjøring for mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Innstillinger → Wi-Fi-klargjøring for mPWRD-OS** er et eget, smalere verktøy. Det sender Wi-Fi-innloggingsdata over Bluetooth til **mPWRD-OS**-enheter bare, ved hjelp av deres egen protokoll. Det konfigurerer ikke Wi-Fi på en vanlig mesh-node. Det er tilgjengelig på Android, skrivebord og nett.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Åpne skjermen og vent mens appen søker over Bluetooth, og trykk deretter på enheten din i listen. Hver rad viser enhetens navn og signalstyrke, og Bluetooth-adressen der plattformen rapporterer en (Android, og skrivebord på Linux). På macOS, iOS og i nettleseren skjuler plattformen adressen, så velg etter navn. Trykk på **Søk på nytt** hvis enheten ikke står i listen. I en nettleser åpner **Velg enhet** nettleserens egen liste.
+2. En lenke som angir en enhet etter adresse viser den adressen og knappene **Koble til** og **Avbryt** først. Sammenlign adressen med den på enheten, og trykk deretter på **Koble til**. Der plattformen ikke rapporterer adresser, kan ikke lenken brukes: skjermen sier det, og du velger enheten selv.
+3. Trykk på **Søk etter nettverk**, og velg deretter et nettverk fra **Tilgjengelige nettverk**, eller slå på **Skjult nettverk** og skriv inn navnet i **Nettverksnavn (SSID)**.
+4. Skriv inn **Passord** og trykk på **Bruk**.
+Når enheten blir med på nettverket, viser skjermen **Enhet tilkoblet** med dens **IP-adresse** (**IP utilgjengelig** når den ikke rapporterte en), og et kort **Fullfør oppsett av enhet** med standardinnlogging og en knapp **Åpne SSH-klient**. Logg inn over SSH for å endre standard brukernavn og passord.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Hvis søket melder **Fant ingen nettverk** eller mislykkes helt, flytt telefonen nærmere enheten og søk på nytt. Hvis **Kunne ikke bruke Wi-Fi-konfigurasjonen** kommer tilbake, sjekk passordet og prøv igjen.
 
-## After Your First Connection
+## Etter den første tilkoblingen
 
-Being connected is not the same as being able to transmit.
+Å være tilkoblet er ikke det samme som å kunne sende.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+En node forlater fabrikken uten LoRa-region satt, og den sender ikke før du setter en. Første gang du kobler til en slik node, åpner appen et veiledet oppsett, og fanen **Koble til** viser et kort **Velg region** som åpner det igjen. Oppsettet åpner med en introduksjon (**Neste**, eller **Ikke nå** for å avslutte) og tar deg gjennom fire valg før et sammendrag:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Region.** Søk i listen etter regionen du er i. Appen foreslår den som passer til språk- og regioninnstillingene dine; bekreft den eller velg en annen. **Neste** er utilgjengelig til en region er valgt.
+2. **Forhåndsinnstilling.** Modem-forhåndsinnstillingen setter rekkevidde og hastighet på mesh, og alle på et mesh bruker samme. **Lagre** skriver region og forhåndsinnstilling sammen. På fastvare eldre enn 2.8 starter noden på nytt etter lagring, og oppsettet fortsetter når den kobler til igjen.
+3. **Navn.** Skriv inn navnene andre ser i nodelistene og på kartene sine. På fastvare som tilbyr det, har siden også en **Statusmelding**. **Lagre** skriver navnene, og **Hopp over** går videre uten å lagre. Lisensierte operatører hopper over denne siden.
+4. **Mesh i nærheten.** På en node med [Mesh-fyr](discovery#mesh-beacon)-modulen, slå på **Lytt etter fyr** for å holde invitasjoner fra mesh i nærheten, og trykk deretter på **Bli med** eller **Legg til kanal** på en du har hørt.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Oppsettet skriver bare til noden du er tilkoblet, og bare mens den tilkoblingen holder. Hvis du lukker oppsettet, åpner appen det ikke igjen for den noden av seg selv. Når regionen er satt, vises ikke kortet lenger. Innstillingsskjermen har en rad for din egen node som sier **Klargjør radio** til regionen er satt, og **Rediger radioinnstillinger** etterpå.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Når regionen er satt, varsler fanen også hvis noden bare kan motta: et kort **Sending er deaktivert**, med teksten «Denne enheten kan motta, men sender ikke noe over LoRa.» Trykk på det for å åpne LoRa-skjermen og slå **Sending aktivert** på igjen. En usatt region stopper allerede noden fra å sende, så appen nevner det først og holder sendekortet tilbake til du har satt en region.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Disse kortene vises bare for noden du er tilkoblet til, når den ikke er i administrert modus og innstillingene kan endres.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+For mer informasjon, se [Innstillinger — Radio og bruker](settings-radio-user#lora-config).
 
-### Transparent mode
+### Transparent modus
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+En node i transparent modus er radioen for et annet program, for eksempel meshtasticd. Den sender rå LoRa-rammer videre til det programmet og gjør ikke noe annet, så meldinger, posisjoner, nodeoppdateringer og fjernadministrasjon fungerer ikke fra appen.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Når du kobler til en node som har transparent modus på, viser appen et varsel med to valg:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Slå av** fjerner transparent modus og lar alle andre LoRa-innstillinger være som de var. Dette stopper enhver vert som bruker noden som sin radio. Appen melder suksess når noden bekrefter at innstillingen er av. Hvis noden fortsatt melder at den er på, eller ikke svarer, sier varselet det og tilbyr **Prøv igjen**.
+- **La stå på** lukker varselet. Et kort **Transparent modus er på** blir stående på fanen **Tilkoblinger** resten av tilkoblingen; trykk på det for å åpne varselet igjen. Varselet kommer også tilbake neste gang du kobler til noden.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Mens transparent modus er på, erstattes meldingsskriveren av en linje om at sending er av, og et nytt sendeforsøk eller en reaksjon avvises med samme begrunnelse. Et svar skrevet i et meldingsvarsel avvises også, og et varsel sier hvorfor.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Du kan også endre innstillingen under **Innstillinger → LoRa**, i kortet **Avansert**, for noden du er tilkoblet. Å slå den av der bekreftes på samme måte: varselet leser innstillingen tilbake og melder resultatet. Å slå den på bekreftes også: lagringen er ferdig når noden melder transparent modus på. Fastvare som ikke støtter transparent modus ignorerer innstillingen, og lagringen sier det.
 
-## Live Update
+## Adaptive varsler
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+På Android 16 og nyere har **Innstillinger** en rad for **Adaptive varsler** rett over infoseksjonen (ved siden av appens varselhåndtering). Den legger én ting du velger i statuslinjen og tjenestevarselet:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Mesh-status:** alt om noden din — tilkoblingen, hvor mange noder som er på nett, uleste meldinger, batteri, oppetid, kanalbelastning og luftetid, trafikk (sendt, mottatt, feil, duplikater, videresendt), støynivå og maskinvarebelastningen: prosessor (CPU), RAM, flash, PSRAM og Wi-Fi-signalstyrke (alt det noden rapporterer). Statuslinjen viser nodene på nett, for eksempel `5/12`.
+- **Følg en node:** den valgte nodens batteri, signal, rolle, kanalbelastning og luftetid, trafikk og belastning på prosessor og minne (det noden sist sendte), når den sist ble hørt, dens hopp og avstanden fra noden din. Statuslinjen viser batteriet, eller hvor lenge siden den ble hørt når den ikke rapporterer batteri. Velg noden fra en liste med favoritter først, deretter den sist hørte, eller søk etter den med navn.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Trykk på raden for å starte en, bytte til den andre, eller stoppe den. Bare én kjører om gangen, og den er av til du starter den. På en nodes detaljer starter **Følg i adaptive varsler** rett og slett å følge den noden.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Mens en kjører, sier raden hva den viser og har en knapp **Stopp**, og tjenestevarselet selv har en handling **Stopp adaptive varsler**. Begge avslutter den og lar radioen være tilkoblet; varselet går tilbake til vanlig tilkoblingstilstand og mesh-statistikk.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Et brudd i forbindelsen holder den i gang og viser tilkoblingstilstanden til noden er tilbake. Å koble fra, bytte node, eller slette eller ignorere den fulgte noden stopper den. Hvis raden sier at adaptive varsler er slått av for appen, viser Android det som et vanlig varsel til du tillater dem i systeminnstillingene.
 
-## Reconnection Behavior
+## Oppførsel ved gjenoppkobling
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Appen kobler til den sist valgte noden ved oppstart. Du kan bytte transport fra fanen **Koble til** når som helst.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+En node betjener bare én WebSocket-tilkobling om gangen. Når en annen app tar den («En annen app tok WebSocket-tilkoblingen til denne radioen»), eller noden lukker den på grunn av en melding som var for stor, kobler ikke appen til igjen av seg selv, selv når nettverket kommer tilbake. Koble til igjen fra fanen **Koble til** for å ta den tilbake.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+For å koble fra, trykk på frakoblingsknappen på fanen **Koble til**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Koble fra noden](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Hurtiginnstillingsflis
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+På Android kan du legge til en flis **MT_SW_APP** i hurtiginnstillingene: dra ned varselpanelet, trykk på redigeringsknappen (blyant), og dra flisen på plass.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Tilkoblet** — flisen er på og viser nodens korte navn. Trykk for å koble fra, det samme som frakoblingsknappen på fanen **Koble til**.
+- **Kobler til** — flisen er på og står «Kobler til». Trykk for å avbryte.
+- **Frakoblet** eller **Enheten sover** — flisen er av. Trykk for å koble til den noden du valgte sist.
+- **Ingen enhet valgt** — trykk på flisen for å åpne fanen **Koble til** og velge en node.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Å koble fra glemmer den valgte noden, så etter en frakobling åpner flisen fanen **Koble til**. Hvis Android ikke lar appen koble til i bakgrunnen, åpner flisen appen i stedet, og tilkoblingen starter derfra. På en låst telefon ber flisen deg låse opp først.
 
-## Desktop Connections
+## Skrivebordstilkoblinger
 
-On Desktop (Linux/macOS/Windows), the app supports:
+På skrivebord (Linux/macOS/Windows) støtter appen:
+- **Bluetooth (BLE)** — via Kable-biblioteket; fungerer på macOS, Linux og Windows
+- **USB-seriell** — primær kablet tilkoblingsmetode
+- **TCP/IP** — for noder tilkoblet nettverket, eller [WebSocket](#websocket) med en `ws://`-URL
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Se [Skrivebordsappen](desktop) for plattformspesifikke detaljer og tastatursnarveier.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Nettleser-tilkoblinger
 
-## Web Connections
+Nettappen når en radio gjennom nettleserens egne Bluetooth- og seriell-API-er, og over [WebSocket](#websocket) på nettverket, så det den tilbyr avhenger av nettleseren:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Transport | Fungerer i |
+|---|---|
+| Bluetooth | Chrome, Edge og Opera på Windows, macOS, ChromeOS og Android. Chrome på Linux krever `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB-seriell | Chrome, Edge og Opera på en datamaskin. |
+| Nettverk | Alle nettlesere, til en node som serverer WebSocket-API-et for telefonen. En nettleser kan ikke åpne TCP-tilkoblingen på port `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Velgeren viser bare transportene denne nettleseren har, og et kort sier hva som mangler og hvilke nettlesere som har det. Firefox og Safari har verken Bluetooth eller seriell, så de tilbyr bare **Nettverk**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Søk etter Bluetooth-enheter** åpner nettleserens enhetsvelger. Å velge en node der er valget, og appen kobler til med en gang. En node som må pares får systemet til å spørre etter PIN-koden, den på nodens skjerm eller dens faste PIN.
+- **USB-seriell:** nettleseren viser bare portene du har tillatt dette nettstedet å bruke, så en tilkoblet node vises ikke av seg selv. **Legg til seriell enhet…** åpner nettleserens portvelger, filtrert til USB-seriell-brikkene og kortene mesh-noder bruker, og kobler til porten du velger. **Vis alle serielle porter…** åpner den ufiltrert. Et kjent kort vises med navn, for eksempel RAK4631, og andre porter med brikke- eller USB-ID.
+- **Nettverk:** **Legg til enhet manuelt…** tar en `ws://`- eller `wss://`-URL, eller bare en vert. En ren vert på port `443` eller `9443`, portene fastvaren bruker for TLS, kobler til med `wss://`, og på port `80` med `ws://`; på en annen port bruker den `wss://` når siden selv ble åpnet over `https://`, og ellers `ws://`. På meshtasticd bruk port `9443`: dens vanlige `HTTPPort` lytter bare på selve noden med mindre `HTTPBindAll` er satt. En IPv6-adresse skrives i hakeparenteser, for eksempel `[fd00::1]`. Det finnes ikke noe nettverkssøk i en nettleser. En `wss://`-adresse krever at nodens sertifikat er godkjent først: åpne `https://` og nodens adresse og port i en fane, for eksempel `https://192.168.1.50:9443`, og godta advarselen. Chrome spør om tillatelse til lokalt nettverk første gang en side åpnet over `https://` når en node; noen nettlesere blokkerer en `ws://`-adresse fra en slik side, så bruk `wss://` der. En nettleser forteller ikke siden hvorfor en WebSocket mislyktes, så appens melding lister opp hva du bør sjekke for adressen den prøvde.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Relaterte emner
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Komme i gang](onboarding) — førstegangsoppsett og tillatelser
+- [Innstillinger — Radio og bruker](settings-radio-user) — Bluetooth-, region- og nettverkskonfigurasjon
+- [Meldinger og kanaler](messages-and-channels) — send din første melding når noden er tilkoblet
+- [Noder](nodes) — se hvem andre som er på mesh-nettet ditt
+- [Skrivebordsappen](desktop) — tilkoblingsdetaljer for skrivebord
+- [Støttede enheter](https://meshtastic.org/docs/hardware/devices) — full liste over kompatible noder på meshtastic.org

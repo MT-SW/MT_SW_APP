@@ -1,9 +1,9 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Lokal meshoppdagelse
+parent: Brukerveiledning
 nav_order: 12
-last_updated: 2026-12-03
-description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
+last_updated: 2026-11-20
+description: Utforsk meshnettet ditt — skanneren for lokal meshoppdagelse, rutesporing, naboekart og verktøy for å oppdage noder.
 aliases:
   - discovery
   - local-mesh-discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Lokal meshoppdagelse
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Oppdagelsesverktøyene hjelper deg å forstå **hvordan** meshnettet ditt er koblet sammen — hvilke noder som kan høre hverandre, hvilke veier meldinger tar, og hvor det finnes flaskehalser eller svake lenker.
 
-The app offers two complementary approaches:
+Appen tilbyr to utfyllende måter:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Lokal meshoppdagelse (skanner)** — en automatisk modus som bytter den tilkoblede noden din gjennom ulike LoRa-forhåndsinnstillinger, lytter på hver av dem og rangerer hvilken som fungerer best der du er.
+- **Manuell utforskning** — rutesporing, naboinfo og nodelisten, som du kan bruke når som helst for å undersøke bestemte veier og topologien.
 
-## Local Mesh Discovery (Scanner)
+## Lokal meshoppdagelse (skanner)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Lokal meshoppdagelse er en egen skannemodus som hjelper deg å finne den beste LoRa-modemforhåndsinnstillingen for stedet ditt og se hvilke noder som er aktive på hver forhåndsinnstilling. Den bytter den tilkoblede noden din gjennom én eller flere forhåndsinnstillinger du velger, blir på hver i en fastsatt tid — lytter i en bestemt tid — for å samle pakker, og analyserer og rangerer deretter resultatene.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Koble til noden din, og åpne deretter **Innstillinger → Avansert → Lokal meshoppdagelse**. På Android vises seksjonen **Avansert** bare for en lokalt tilkoblet node, aldri over fjernadministrasjon, og den er nedtonet inntil appen er ferdig med å lese konfigurasjonen til noden. På en administrert enhet er oppføringene deaktivert, unntatt **Feilsøkingspanel**, som leser logger lokalt i appen og alltid er tilgjengelig. På datamaskin har lokal meshoppdagelse en egen oppføring på innstillingsskjermen, uten slik sperre.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Oppdagelsen endrer LoRa-innstillingene til noden mens den skanner, og gjenoppretter deretter den opprinnelige konfigurasjonen når den er ferdig.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Hver forhåndsinnstilling skannes på det offentlige meshnettet: standard frekvensplass for den forhåndsinnstillingen, dekodet med den offentlige standardkanalen. Hvis noden din bruker en egendefinert frekvensplass, bruker skanningen standardplassen og setter din plass tilbake når den er ferdig. Hvis hovedkanalen din har et egendefinert navn eller nøkkel, bytter skanningen den til den offentlige standardkanalen før den første forhåndsinnstillingsendringen, og gjenoppretter kanalen din når skanningen avsluttes — enten den fullføres, du stopper den, eller den mislykkes. Kanalendringer starter ikke noden på nytt, så dette skjer med en gang ved start og slutt av skanningen.
 
-### Setting up a scan
+### Sette opp en skanning
 
-Before starting, configure these controls:
+Før du starter, still inn disse kontrollene:
 
-| Control               | Beskrivelse                                                                                                                                                                                                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Kontroll | Beskrivelse |
+|---------|-------------|
+| **LoRa-forhåndsinnstillinger** | Velg én eller flere forhåndsinnstillinger å skanne. Oppdagelsen lytter på hver valgte forhåndsinnstilling etter tur. |
+| **Lyttetid** | Tid å lytte på hver forhåndsinnstilling. Velg mellom 1, 5, 15, 30, 45, 60, 90, 120 eller 180 minutter. Lengre lyttetid samler flere pakker og gir et tydeligere bilde, men tar lengre tid. |
+| **Hold skjermen våken** | Holder skjermen på under skanningen. Selve skanningen holder en CPU-vekklås hele tiden og viser et varsel **Skanner LoRa-forhåndsinnstillinger…**, så den fortsetter å samle data med skjermen av eller appen i bakgrunnen. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Knappen **Start skanning** er deaktivert — med en forklaring på hvorfor — inntil skanningen kan kjøres. Vanlige grunner til at den er deaktivert:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Noden er **ikke tilkoblet**.
+- **Ingen forhåndsinnstillinger** er valgt for skanning.
+- Den valgte forhåndsinnstillingen bruker **2,4 GHz**, som maskinvaren din ikke støtter.
 
-### Live progress
+### Fremdrift i sanntid
 
-While a scan runs, Discovery shows its current stage:
+Mens en skanning kjører, viser oppdagelsen gjeldende trinn:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Trinn | Hva som skjer |
+|-------|------------------|
+| **Forbereder skanning** | Lagrer den gjeldende LoRa-konfigurasjonen og hovedkanalen din, og gjør klart til å skanne. |
+| **Bytter til \<forhåndsinnstilling\>** | Bytter noden til neste forhåndsinnstilling som skal testes. |
+| **Kobler til igjen på \<forhåndsinnstilling\>** | Gjenoppretter forbindelsen etter forhåndsinnstillingsendringen. |
+| **Lytter på \<forhåndsinnstilling\>** | Lytter på gjeldende forhåndsinnstilling for å samle pakker, med en nedtelling til neste trinn. |
+| **Analyserer resultater** | Behandler de innsamlede pakkene og rangerer forhåndsinnstillingene. |
+| **Gjenoppretter hjemmeforhåndsinnstilling** | Setter den opprinnelige LoRa-konfigurasjonen din tilbake. |
+| **Avbryter skanning** | Du trykket **Stopp skanning**; delresultater lagres før den opprinnelige forhåndsinnstillingen gjenopprettes. |
+| **Skanning mislyktes: \<årsak\>** | Skanningen kunne ikke fortsette — oftest fordi noden ikke kom tilbake innen ett minutt etter en forhåndsinnstillingsendring. Resultatene som er samlet så langt lagres, og den opprinnelige forhåndsinnstillingen gjenopprettes automatisk. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Nedtelling som viser gjenstående tid på gjeldende forhåndsinnstilling](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Hvis en skanning avbrytes — appen lukkes, eller noden forsvinner — gjenoppretter appen den opprinnelige forhåndsinnstillingen og hovedkanalen din neste gang den kobler til den noden igjen, og sier fra at den har gjort det. Koble til samme node igjen for at det skal skje; inntil du gjør det, blir noden stående på den forhåndsinnstillingen og kanalen skanningen etterlot den på.
 
-### Reading the results
+### Lese resultatene
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Når skanningen er ferdig, viser oppdagelsen et resultatkort per forhåndsinnstilling den testet, pluss et samlet sammendrag.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Resultatkort per forhåndsinnstilling med rangering og innsamlede målinger](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Målingene inkluderer:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Måling | Hva den forteller deg |
+|--------|-------------------|
+| RF-helse | Samlet kvalitet på radiomiljøet på den forhåndsinnstillingen. |
+| Kanalbruk | Hvor travle luftbølgene var under lyttetiden. |
+| Luftetid | Observert sendetid. |
+| Direkte vs. videresendte noder | Hvor mange meshnoder som ble hørt direkte, og hvor mange via en repeater. |
+| Dårlige / dupliserte pakker | Antall ødelagte og gjentatte pakker, som tyder på overbelastning eller interferens. |
 
-Additional features available from the results:
+Ekstra funksjoner tilgjengelig fra resultatene:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Skannehistorikk** — lagrede økter du kan se igjen; vis eller slett tidligere skanninger.
+- **Oppdagelseskart** — et kart over nodene som ble funnet under skanningen.
+- **Eksport av rapport** — eksporter en rapport som PDF på Android, eller som tekst på andre plattformer.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+På **Google Play**-versjoner kan oppdagelsen lage et AI-sammendrag på enheten (Gemini Nano) av resultatene dine. FOSS-versjoner bruker alltid det algoritmiske sammendraget, fordi den varianten utelater den proprietære ML Kit-avhengigheten, slik at alle versjoner gir en lesbar tolkning av skanningen.
 
-## Mesh Beacon
+## Mesh-fyr
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Mesh-fyr lar noder invitere andre til å bli med i meshnettet sitt. En node som sender fyr, kringkaster med jevne mellomrom en invitasjon — eventuelt med en kanal, region og modemforhåndsinnstilling — som nærliggende noder kan høre, selv før de deler en konfigurasjon.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Sett det opp under **Innstillinger → Modulkonfigurasjon → Mesh-fyr**. Oppføringen vises bare på noder med fastvare 2.8.0 eller nyere. En skrivebeskyttet rad **Region** øverst på skjermen viser regionen fyret annonserer: den regionen, og forhåndsinnstillingen, er alltid de noden selv bruker, slik at et fyr ikke kan invitere noen til innstillinger din node ikke kjører.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Lytt etter fyr** — motta invitasjoner kringkastet av andre noder.
+- **Kringkast et fyr** — annonser dette meshnettet til nærliggende noder med jevne mellomrom, med en valgfri **Melding** på opptil 60 byte, et **Kringkastingsintervall** valgt blant faste intervaller mellom 1 time og 72 timer, og en **Tilbudt kanal** valgt fra nodens egne kanaler. Den tilbudte kanalen er påkrevd, og står som standard på hovedkanalen din. Over fjernadministrasjon tilbyr velgeren bare hovedkanalen.
+- **Kringkastingsmål** — hvor fyret faktisk sender. Listen har alltid minst én rad: den første er fyrets egen sending, ikke et ekstra. Hver rad velger en **Kanal** og en **Sendeforhåndsinnstilling**. **Legg til mål** legger til en rad, og **Fjern mål** sletter en — å fjerne den siste raden erstatter den med en ny standardrad i stedet for å tømme listen.
 
-Two conditions block beacon setup:
+To forhold hindrer oppsett av fyr:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Noden har ingen region satt.** Skjermen viser bare *Angi radioens region før du setter opp et fyr.* Sett regionen under **Innstillinger → LoRa** først.
+- **Noden bruker egendefinerte LoRa-innstillinger.** Et fyr annonserer en modemforhåndsinnstilling for andre å bli med på, så en node med **Bruk forhåndsinnstilling** slått av har ingen standardforhåndsinnstilling å tilby. I den tilstanden kan **Kringkast et fyr** slås av, men ikke på, og kringkastingsinnstillingene er skrivebeskyttet. Å lytte etter fyr påvirkes ikke.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Mottatte invitasjoner vises som kort **Mesh-invitasjoner** på skjermen Oppdagelse. Hvert kort viser avsenderens melding, pluss den tilbudte kanalen, regionen, forhåndsinnstillingen og signalkvaliteten, med disse handlingene:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Bli med** — bytt til den tilbudte kanalen og forhåndsinnstillingen (innstiller noden på nytt og starter den på nytt). Når tilbudet samsvarer med din nåværende frekvensplass, legger handlingen **Legg til kanal** den til uten omstart.
+- **Oppdag** — start en oppdagelsesskanning med den tilbudte forhåndsinnstillingen, så du kan undersøke det meshnettet før du blir med (vises bare når fyret tilbyr en forhåndsinnstilling).
+- **Avvis** — ignorer invitasjonen.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Kanaler annonsert av fyr dukker også opp i skannerens oppsett som **Fyrkanaler** — velg en for å ta den med som skannemål.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+En invitasjon til et meshnett din node allerede er på, undertrykkes: ingen kort, ingen varsel og ingen oppføring under **Fyrkanaler**. En kanal regnes som en du allerede har bare når både navnet og nøkkelen stemmer med en kanal på noden din — samme navn med en annen nøkkel er et annet meshnett, så den invitasjonen når deg fortsatt.
 
-## Manual exploration
+## Manuell utforskning
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Følgende verktøy er tilgjengelige når som helst fra skjermene Nodeliste og Nodedetaljer. Bruk dem til å undersøke bestemte veier og bygge et bilde av topologien, ved siden av eller i stedet for en full skanning.
 
-### Traceroute
+### Rutesporing
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Rutesporing viser den nøyaktige veien en melding tar fra noden din til en hvilken som helst annen node i meshnettet, og er derfor det første verktøyet du bør ta frem når du feilsøker tilkoblingsproblemer.
 
-#### Running a Traceroute
+#### Kjøre en rutesporing
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Gå til **Noder** og trykk på noden du vil spore.
+2. På nodens detaljskjerm finner du **Rutesporing** i seksjonen **Telemetri** og trykker på forespørselsknappen. Når et resultat kommer, åpner en andre knapp på samme rad rutesporingsloggen, der hvert hopp vises med signalkvaliteten sin.
 
-#### Reading the results
+#### Lese resultatene
 
-A traceroute result looks like this:
+Et rutesporingsresultat ser slik ut:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Hver `⇊`-linje mellom to noder er ett videresendingshopp, og SNR på linjen er kvaliteten på bare det segmentet. Appen farger den mot demoduleringsgulvet til forhåndsinnstillingen i bruk, ikke et fast tall: grønn over gulvet, gul innenfor 5,5 dB under det, oransje innenfor 7,5 dB, og rød utover det. Gulvet er −7,5 dB på Short Fast og forbedres med 2,5 dB per spreading-factor-trinn, så det er −17,5 dB på Long Fast — den samme SNR leses ulikt på ulike forhåndsinnstillinger. Se [Signalmåler](signal-meter). En forespørsel som også får et svar, legger til en andre blokk under **Route traced back to us:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Hva du skal se etter | Hva det betyr |
+|------------------|---------------|
+| Alle hopp viser god SNR (grønn) | Sunn vei — meldinger flyter pålitelig |
+| Ett hopp viser dårlig SNR (oransje eller rød) | Svak lenke — dette videresendingssegmentet er skjørt |
+| Mange hopp (4+) | Lang vei — vurder å flytte en node for å korte den ned |
+| Annen vei ved nytt forsøk | Meshnettet tilpasser seg — flere ruter finnes, et tegn på redundans |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Kjør rutesporing flere ganger i løpet av noen minutter, og vent ut nedkjølingen på 10 sekunder mellom forespørslene. Hvis veien endrer seg, har meshnettet redundante ruter, et tegn på et godt forbundet nettverk. En repeater som ikke registrerte seg selv i ruten, vises som **Ukjent hopp**.
 
-#### Troubleshooting with Traceroute
+#### Feilsøking med rutesporing
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Ingen svar** — rutesporingen fikk ingenting tilbake. Målnoden kan være frakoblet, utenfor rekkevidde eller på en annen kanal. Sjekk at begge nodene deler minst én kanal med samme krypteringsnøkkel.
+- **Begrenset (rate limited)** — noden din avslo forespørselen, fordi den sender én rutesporing hvert 10. sekund. Ringen på rutesporingsknappen teller ned til neste er tillatt.
+- **Rutesporing avbrytes etter tidsfrist** — veien kan være for lang (overskrider hoppgrensen), eller en repeater er overbelastet. Prøv å øke hoppgrensen under **Innstillinger → LoRa**.
+- **Kan ikke vise rutesporingskart fordi start- eller målnoden ikke har posisjonsinformasjon** — veien ble sporet, men én ende har aldri delt en posisjon.
+- **Asymmetriske veier** — en rutesporing fra A→B kan ta en annen vei enn B→A. Dette er normalt — radiospredning er ikke alltid symmetrisk.
 
-### Neighbor Info
+### Naboinfo
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Naboinfo-modulen lar hver node kringkaste en liste over nodene den **kan høre direkte** (ett hopp). Når flere noder deler nabolistene sine, kan du sette sammen et topologikart over hele meshnettet.
 
-#### Enabling Neighbor Info
+#### Aktivere naboinfo
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Gå til **Innstillinger → Modulkonfigurasjon → Naboinfo**.
+2. Slå på modulen.
+3. Still inn **Oppdateringsintervall**. Appen godtar det du skriver; fastvaren håndhever sitt eget minimum og tilbakestiller en verdi under det.
+4. Slå på **Send over LoRa**. Uten den går nabolisten din bare til MQTT og til denne appen, aldri over luften.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Når den er aktivert og sender over LoRa, kringkaster noden din nabolisten sin med jevne mellomrom. Andre noder med naboinfo aktivert gjør det samme.
 
-#### Viewing neighbor data
+#### Se nabodata
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Åpne en nodes detaljskjerm og finn **Naboinfo** i seksjonen **Telemetri**. Raden vises når appen har mottatt den nodens nabolisten, eller mens naboinfo-modulen er på for din tilkoblede node. Forespørselsknappen ber noden om en fersk liste, og vises bare mens din tilkoblede node har modulen på, fordi fastvaren kaster naboinfo på en node som har den av. Loggknappen åpner nodens [naboinfologg](node-metrics#neighbor-info).
+- Hver naboopføring viser noden som ble hørt direkte, og signalkvaliteten.
+- Kombiner nabodata fra flere noder for å forstå hele meshtopologien.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Merk:** Naboinfo øker bruken av luftetid, fordi hver aktiverte node med jevne mellomrom kringkaster nabolisten sin. Fastvaren godtar ikke et kortere intervall enn 14400 sekunder (4 timer) av den grunn; på travle meshnett bør du la det stå på standardverdien 21600 sekunder eller øke den ytterligere.
 
-### Node list as a discovery tool
+### Nodelisten som oppdagelsesverktøy
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Filtrering og sortering på nodelisten gjør den til et oppdagelsesverktøy i seg selv.
 
-#### Finding new nodes
+#### Finne nye noder
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Sorter etter **Sist hørt** for å se de nylig aktive nodene øverst.
+- Slå på **Inkluder ukjente** for å se noder som har dukket opp i meshnettet, men ikke har sendt brukerinfo ennå — dette er ofte nystartede noder.
 
-#### Assessing connectivity
+#### Vurdere tilkobling
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Sorter etter **Hopp unna** for å se hvilke noder som er direkte nåbare (0 hopp) kontra videresendt.
+- Sorter etter **Avstand** for å finne nærliggende noder og bekrefte at de er nåbare.
+- Bruk **Ekskluder MQTT** for å fokusere på noder som nås over LoRa (ikke via internettbroen).
 
-#### Infrastructure audit
+#### Infrastrukturrevisjon
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Slå av **Ekskluder infrastruktur** for å se Router-, Router Late- og Klientbase-noder.
+- Sjekk signalkvaliteten og tidspunktene for sist hørt for å bekrefte at infrastrukturnodene dine er friske.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Se [Noder](nodes) for fullstendige detaljer om filtrering og sortering.
 
-## Tips for Mesh exploration
+## Tips for utforsking av meshnettet
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Start med rutesporing** — den gir deg øyeblikkelig, handlingsrettet informasjon om en bestemt vei.
+- **Aktiver naboinfo på nøkkelnoder** — spesielt routere, for å bygge et bilde av ryggraden.
+- **Sjekk kartet** — nodeposisjoner på [Kartet](map-and-waypoints) sammen med signaldata hjelper deg å forstå hvorfor noen lenker er sterke og andre svake.
+- **Sammenlign signal over tid** — bruk [Signalmåler](signal-meter)-veiledningen for å tolke SNR- og RSSI-verdier riktig.
 
-## Related Topics
+## Relaterte emner
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Noder](nodes) — nodelisten disse skanningene fyller
+- [Kart og veipunkter](map-and-waypoints) — se oppdagede noder geografisk
+- [Signalmåler](signal-meter) — tolk SNR og RSSI en skanning rapporterer
+- [Innstillinger — moduler og admin](settings-module-admin) — konfigurer mesh-fyr- og naboinfo-modulene
+- [Meldinger og kanaler](messages-and-channels) — bli med i et meshnett du fant og begynn å snakke sammen

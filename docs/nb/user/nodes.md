@@ -1,9 +1,9 @@
 ---
-title: Nodes
-parent: User Guide
+title: Noder
+parent: Brukerveiledning
 nav_order: 4
 last_updated: 2026-12-22
-description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
+description: Bla gjennom, filtrer og sorter mesh-noder — se detaljer, signalkvalitet, roller og hurtighandlinger.
 aliases:
   - node-list
   - mesh-nodes
@@ -13,281 +13,324 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# Noder
 
-The Nodes screen lists every node visible on your mesh.
+Skjermbildet Noder viser alle noder som er synlige i meshnettet ditt.
 
-## Node list
+## Nodeliste
 
-The node list shows every node your node has heard, including:
+Nodelisten viser alle noder som noden din har hørt, inkludert:
+- **Nodenavn** — nodens lange navn, eller visningsnavnet du ga den (se [Visningsnavn](#display-names))
+- **Kortnavn** — 4-tegns identifikator
+- **Signalkvalitet** — SNR, RSSI og et kvalitetsord, vises bare for noder som din node hørte direkte. I layouten Fullstendig vises i stedet antall hopp for en node som nås via en repeater; en node som bare er hørt over MQTT viser ingen av delene
+- **Sist hørt** — tid siden siste kommunikasjon
+- **Avstand** — anslått avstand (hvis posisjoner deles)
+- **Høyde** — høyde fra nodens siste posisjon, vises bare når den posisjonen har en høyde
+- **Batteri** — batterinivå for ekstern node (hvis telemetri er aktivert)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Velge hva listen viser
 
-### Choosing what the list shows
+Listen har to tettheter, som stilles inn under **Innstillinger → Nodelayout**. **Fullstendig** viser alle felt en node har rapportert, og skjuler de den ikke har. **Kompakt** får plass til flere noder på skjermen, og lar deg velge feltene selv — **Strøm**, **Sist hørt-tid**, **Relativ sist hørt-tid**, **Avstand og retning**, **Hopp unna**, **Signal (kun direkte)**, **Kanal** og **Enhet og rolle**. Bryteren **Miljømålinger** gjelder for begge tettheter. En forhåndsvisning over bryterne viser effekten før du forlater skjermen.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Ekstra data under en node
 
-### Node Status indicators
+Den ekstra linjen under hver node har tre deler, som slås på under **Innstillinger → Nodelayout**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Miljømålinger** — spenning og strøm fra sensoren (fra miljø- eller strømtelemetripakken; spenningen ved siden av batteriprosenten gjentas ikke) øverst, og alle værsensorer under den (temperatur, luftfuktighet, trykk, vind, regn, lys, UV og andre). Den tar så mange linjer som trengs.
+- **Ekstra statistikk → Eter** — med korte etiketter (uten dem når «Kun ikoner» er på). En node med antall hopp viser dem bare som ikoner, fra høyre side av linjen «Hopp», uten ekstra linje: kanalbruk og luftetid (for andre noder enn din, siden din allerede vises høyere oppe) og støygulvet (med LNA-korreksjon, hvis den er satt).
+- **Ekstra statistikk → Pakker** — egen linje helt til høyre: TX, RX, B (dårlige), D (duplikater) og Vid. (videresendt).
+- **Ekstra statistikk → Maskinvare** — egen linje helt til høyre: CPU, brukt minne (RAM), flash og PSRAM, og nodens Wi-Fi-signalstyrke.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Alle tre statistikkvalgene er på som standard. Bare de nyeste dataene fra nodens pakker vises, uten historikk og uten målinger i sanntid; hvis siste pakke manglet en verdi, hentes den fra en tidligere pakke. Felt som en node ikke sender, skjules.
 
-### Node roles
+Visning: **Sider** (én side om gangen; sidene bytter seg selv, og sveip til venstre eller høyre bytter dem manuelt og stopper den automatiske endringen en stund) eller **Alle samtidig**. Bryteren **Kun ikoner (uten etiketter)** virker uavhengig av layouten; knappen (i) ved siden av forklarer ikonene. Forhåndsvisningen i innstillingene viser alle bryterne samtidig.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Statusindikatorer for noder
 
-| Role              | Beskrivelse                                                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Indikator | Betydning |
+|-------|---------|
+| Grønn sist-hørt-tid | Node hørt de siste 2 timene |
+| Vanlig sist-hørt-tid | Node ikke hørt på over 2 timer |
+| Oransje sist-hørt-tid med gjennomstreket signalikon | Ikke hørt siden LoRa-innstillingene på noden din ble endret, så den kan ikke nås herfra |
+| Gjennomstreket navn | Node du har ignorert |
+| ⭐ Favoritt | Node du har merket som favoritt. |
 
-### Choosing a role
+Det finnes ikke noe eget nivå for «borte», men den oransje tilstanden «ikke nåbar» går foran den grønne: en node kan være
+på nett og likevel være utilgjengelig med dine nåværende innstillinger. Noder som bare er kjent via MQTT, vises aldri som
+utilgjengelige. Den oransje tilstanden krever at noden din kjører fastvare 2.8.1 eller nyere, den første utgaven som
+rapporterer hvilke noder den har hørt på sine nåværende LoRa-innstillinger.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Batterifarger på listen
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Batterinivået på nodelisten er farget, slik at du ser strømstatusen med en gang. Fargene er de samme som ellers i appen:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Farge | Batterinivå | Betydning |
+|-------|---------------|---------|
+| Gull | 50 % og over (og ekstern strøm) | Bra |
+| Rød | 20 % til 49 % | Greit: tid til å tenke på lading |
+| Lilla | under 20 % | Lavt: noden kan snart falle av nettet |
 
-### Security indicators
+En node på ekstern strøm (adapter, solcellepanel) vises som fulladet.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Nettverkshelse og farger
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Skjermbildet **Nettverkshelse** viser hvordan alle nodene har det samtidig. Øverst er en ring med andelen noder i god form, antall noder i hver tilstand og hvor mange som er på nett. Hver fane (Strøm, Signal, Eter, Miljø, Ressurser, Trafikk, Naboer) har et ikon i fargen til den verste noden på den fanen.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Farge | Betydning |
+|-------|---------|
+| Gull | Bra |
+| Rød | Greit |
+| Lilla | Dårlig |
+| Hvit (svart på lyst tema) | Svært dårlig |
+| Grå | Ingen data å vurdere ut fra |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Grenser på hver fane:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Strøm**: bra: 50 % eller mer, eller ekstern strøm; greit: 20–49 %; dårlig: 5–19 %; svært dårlig: under 5 %.
+- **Signal**: fargen kommer fra SNR for siste direkte mottak: bra fra 0 dB; greit fra -7,5 til 0 dB; dårlig fra -15 til -7,5 dB; svært dårlig under -15 dB. En node uten noen SNR (for eksempel din egen) vurderes ut fra støygulvet: opptil -110 dBm bra, opptil -100 greit, opptil -90 dårlig, over det svært dårlig. Det store tallet på listen er støygulvet, etter LNA-korreksjon hvis den er satt.
+- **Eter** (kanalbruk): bra: under 15 %; greit: 15–25 %; dårlig: 25–40 %; svært dårlig: 40 % og mer.
+- **Naboer**: bra: 3 eller flere; greit: 2; dårlig: 1; svært dårlig: 0.
+- **Miljø, Ressurser, Trafikk**: ingen fargevurdering; kortet viser hvor mange noder som rapporterer data.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Knappen **Bare problemer** beholder bare nodene som er vurdert som dårlige eller svært dårlige. Knappen (i) i topplinjen minner deg om disse fargene og grensene for den valgte fanen.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Når du trykker på en node, åpnes detaljene. Der kan du se de samme dataene på fire måter: **Linje** (med fargede soner), **Måler**, **Stolper** og **Varmekart**, og for batteri, SNR og kanalbruk også en **Tid i hver tilstand**-stripe. Ikonet **Sammendrag** i topplinjen åpner et samlet sammendrag av nettverket med diagrammer; du kan dele det eller lagre det som PDF, HTML-side, Markdown, tekst eller CSV.
 
-## Quick Actions
+### Noderoller
 
-From the node list, you can:
+Noder kan settes opp med ulike roller som påvirker hvordan de oppfører seg i meshnettet:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Rolle | Beskrivelse |
+|------|-------------|
+| Klient | Vanlig sluttbrukernode |
+| Klientbase | Behandler trafikk til favorittnoder med prioritet som Router Late; all annen trafikk som Klient |
+| Klient stille | Mottar, men videresender ikke |
+| Klient skjult | Som Klient stille, og skjules i nodelisten |
+| Router | Prioriterer videresending av meldinger; holder seg våken for å videresende |
+| Router Late | Infrastrukturnode som sender på nytt én gang, men først etter alle andre moduser (gir ekstra dekning) |
+| ~~Routerklient~~ | ⚠️ **Utgått** (fjernet i fastvare 2.3.15) — kan ikke velges lenger; bruk Router eller Klient i stedet |
+| ~~Repeater~~ | ⚠️ **Utgått** (fjernet i fastvare 2.7.11) — kan ikke velges lenger; bruk Router i stedet |
+| Sporer | Optimalisert for posisjonsrapportering med faste mellomrom |
+| Sensor | Optimalisert for telemetrirapportering |
+| TAK | Samvirker med TAK-systemer (sender/mottar CoT) |
+| TAK-sporer | Bare TAK-posisjonsrapportering |
+| Lost and Found | Sender posisjonen sin til standardkanalen som tekstmelding med faste mellomrom, for å hjelpe med å finne en tapt node |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Velge en rolle
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+De fleste bør beholde standardrollen **Klient**. Vurder en annen rolle når:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — Du har en node på et fast, høyt sted med pålitelig strøm (tak, topp). Routere holder seg våkne hele tiden for å videresende meldinger for andre og er avgjørende for å utvide meshdekningen. Ikke bruk Router på batteridrevne håndholdte noder.
+- **Router Late** — En infrastrukturnode som alltid sender pakker på nytt én gang, men bare etter at alle andre rutingmoduser har fått sin tur. Gir ekstra dekning for lokale grupper uten å konkurrere med de primære routerne.
+- **Klientbase** — Behandler trafikk til og fra favorittnodene dine med prioritet som Router Late (slik at disse meldingene får ekstra videresending), mens alt annet håndteres som en vanlig Klient.
+- **Klient stille** — Du vil motta meshtrafikk, men ikke bidra med videresending. Nyttig for noder som bare brukes til overvåking, eller for å redusere overbelastning i tette områder.
+- **Sporer** — En ubemannet node som bare skal sende GPS-posisjonen sin (for eksempel et kjøretøy, et kjæledyr eller en eiendel). Sover mellom sendingene for å spare batteri.
+- **Sensor** — En ubemannet node som rapporterer miljø-telemetri (temperatur, luftfuktighet, luftkvalitet). Har en lik strømprofil som Sporer.
+- **TAK / TAK-sporer** — Bare nødvendig hvis du samvirker med ATAK/WinTAK-systemer. Se [TAK-integrasjon](tak) for detaljer.
 
-## Sharing a contact
+> 💡 **Tips:** Meshnettet fungerer best når de fleste nodene er **Klient** eller **Router**. For mange Klient stille-noder svekker meshens motstandsdyktighet; for mange routere i et tett område kan gi overbelastning. En god tommelfingerregel er én router per 5–10 klienter i området ditt.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Sikkerhetsindikatorer
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Hver node har ett sikkerhetsikon ved siden av navnet i nodelisten. Trykk på det for å lese hva det betyr, og velg **Vis alle betydninger** i dialogen for hele forklaringen. Detaljskjermen viser den samme tilstanden med ord, som en rad **Sikkerhet** som åpner den samme dialogen.
 
-### Printing a name tag
+| Ikon | Betydning | Vises for |
+|------|-----------|-----------|
+| Person med skjold med hake (grønn) | **Verifisert kontakt** — du har verifisert nodens nøkkel personlig ved å utveksle kontakt-QR-koder, så identiteten er bekreftet. Den sterkeste tilliten listen viser. Din egen tilkoblede node har den også | Alle fastvareversjoner |
+| Noder-ikon med skjold med hake (grønn) | **Signert node** — denne noden signerer kringkastingene sine med identitetsnøkkelen sin, så identiteten er konsekvent over tid, men du har ikke verifisert den personlig. På fastvare 2.8 vises ikonet bare ut fra versjonen, før noen signert kringkasting er hørt | Fastvare 2.8 eller nyere, og alle noder der din node har verifisert en signert kringkasting |
+| 🔒 Lukket lås (grønn) | **Offentlig nøkkelkryptering**: en offentlig nøkkel er lagret og stemmer, så direktemeldinger til denne noden er kryptert, med mindre din egen node er lisensiert | Fastvare før 2.8, eller ingen rapportert versjon |
+| 🔓 Åpen lås (gul) | **Ingen offentlig nøkkel**: ingen offentlig nøkkel er mottatt for denne noden, så den kan ikke få direktemeldinger med mindre din egen node er lisensiert. Bruk **Be om brukerinfo** på nodens detaljside for å be om en | Fastvare før 2.8, eller ingen rapportert versjon |
+| Gjennomstreket nøkkel (rød) | **Offentlig nøkkel stemmer ikke** — en annen nøkkel kom for denne noden etter at en var lagret. Undersøk før du stoler på den | Alle fastvareversjoner |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Alle noder på fastvare 2.8 eller nyere signerer kringkastingene sine, så på den fastvaren er den signerte tilstanden utgangspunktet, og låsene vises ikke.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Direktemeldinger bruker kryptering med offentlig nøkkel, så noden din trenger den andre nodens offentlige nøkkel før den kan sende en. Den nekter å sende i stedet for å falle tilbake til kanalkryptering. En lisensiert (ham-)node trenger ingen nøkkel: den krypterer aldri, så dens direktemeldinger sendes ukryptert, og bare en lisensiert node tar imot dem. Nøkler kommer inne i nodeinfo, og derfor forsvinner en åpen lås vanligvis av seg selv når noden er hørt på ordentlig.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+En uoverensstemmelse erstatter aldri nøkkelen du allerede har. Appen beholder den første nøkkelen som ble registrert og avviser den nye, slik fastvaren gjør, så en tilfeldig eller fiendtlig nodeinfo ikke stille og rolig kan ødelegge krypterte meldinger til en kontakt. Nodens detaljside viser begge nøklene, **Offentlig nøkkel lagret** og **Ny offentlig nøkkel**; trykk og hold på en av dem for å kopiere den.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+På fastvare 2.8 utledes nodenummeret fra den offentlige nøkkelen, men en nøkkel som gir et valgt nummer er lett å lage, så et samsvarende nummer beviser ingenting. Når begge nøklene gir nodenummeret, sier advarselen det.
 
-## Display names
+Sammenlign begge nøklene med eieren før du stoler på noen av dem. Først når eieren bekrefter den nye nøkkelen, for eksempel etter å ha tilbakestilt en node på fastvare eldre enn 2.8, trykk og hold på noden mens du er tilkoblet radioen din, velg **Fjern** og la de to nodene utveksle nøkler på nytt. Å fjerne den tidligere betyr at noden din stoler på den nøkkelen den hører først, som kanskje ikke er eierens nøkkel.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Hurtighandlinger
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Fra nodelisten kan du:
+- **Trykke** på en node for å se detaljsiden
+- **Trykke og holde** for hurtighandlinger:
+  - **Melding**, for å åpne en direktemelding
+  - **Angi visningsnavn**, for å gi noden et [lokalt navn](#display-names)
+  - **Legg til i favoritter** eller **Fjern fra favoritter**
+  - **Slå av varsler** eller **Slå på**, vises bare når noden din har rapportert fastvare 2.7.18 eller nyere
+  - **Ruteporing**, som viser **Ruteporing om** *N* **s** og er deaktivert i 10 sekunder etter enhver forespørsel om ruteporing
+  - **Åpne kompass**, for en node med posisjon
+  - **Åpne mesh-visning**, for en node med posisjon på en telefon som støtter [AR-meshvisningen](map-and-waypoints#ar-mesh-view)
+  - **Ignorer** eller **Fjern fra ignorerte**
+  - **Fjern**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Mens en node er ignorert, er handlingene for favoritt, melding, ruteporing og fjerning deaktivert.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Trykk og hold på **din egen node** i stedet, så får du en egen meny med bare disse handlingene, og hver vises bare mens noden er tilkoblet:
 
-## Filtering & sorting
+- **Oppdater status** åpner skjermbildet Brukerinnstillinger med markøren allerede i feltet Statusmelding. Det krever fastvare 2.7.20 eller nyere med statusmelding-modulen. Se [Innstillinger — Radio og bruker](settings-radio-user) for selve feltet.
+- **Rediger navn** åpner [Innstillinger – Radio og bruker](settings-radio-user), der du endrer navnet noden din kringkaster til alle.
+- **Del kontakt** åpner [kontaktdialogen](#sharing-a-contact), på fastvare 2.6.8 eller nyere.
 
-### Text search
+## Dele en kontakt
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+På en nodes detaljskjerm trykker du på **Del kontakt** for å lage en lenke og en QR-kode for den noden. Fra samme dialog åpner **Del lenke** Android-delingsarket med QR-koden vedlagt som bilde, slik at personen du sender den til kan skanne den fra en annen skjerm (på datamaskin lagrer **Lagre QR-kode** koden som PNG i stedet). **Skriv til NFC-brikke** lagrer den på en skrivbar NFC-brikke, og **Kopier** legger den på utklippstavlen. Mens dialogen er åpen og foran deg, tilbyr telefonen også den samme lenken til enhver NFC-leser, slik at noen kan ta kontakten ved å holde telefonen sin mot din, uten noen brikke.
 
-### Filter toggles
+Når du deler din egen kontakt på denne måten, merkes den som verifisert personlig, slik at den som importerer den ser ikonet **Verifisert kontakt** i stedet for det signerte. Videresending av en annen persons kontakt sender bare videre det appen allerede hadde registrert om dem.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Skrive ut en navnelapp
 
-| Filter                      | Beskrivelse                                                                                                                                                                                                                                                                                                                                    |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+På en Android-telefon med Bluetooth skriver **Skriv ut etikett** i samme dialog ut kontakten som en navnelapp på en Niimbot D110-etikettskriver med 12 mm stanset etikett, eller på en Niimbot B1 med 50 mm brede stansede etiketter. Lappen har kontaktens QR-kode, kort og langt navn, og nodeID. På en D110 står et kortnavn som bare er én emoji til høyre som en nål, og det lange navnet blir den store linjen.
 
-### Nodes not heard on your current Settings
+Utskriftsarket viser etiketten slik den blir skrevet ut. Velg **Etikettlengde** så den passer til rullen: 30 mm eller 40 mm på en D110, der en 40 mm etikett får et toppbånd, og 30 mm, 50 mm rund eller 80 mm på en B1. En B1 skriver ut et kort med et toppbånd over hele toppen, navnene og nodeID til venstre og QR-koden til høyre; 80 mm-kortet er det samme, bare større. En rund etikett har båndet over toppen, kortnavnet over QR-koden, og det lange navnet og nodeID under den. Arket legger ut etiketten for D110 helt til en B1 er tilkoblet, og fra da av for skriveren som sist ble brukt. Slå på skriveren, lukk Niimbot-appen hvis den er åpen, og trykk på skriveren når den vises under **Skriver**, og trykk deretter på **Skriv ut**. Appen husker lengden og skriveren, og kobler til den skriveren igjen neste gang den er på og arket er åpent. Skriveren har sin egen Bluetooth-forbindelse, så noden din forblir tilkoblet.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Et langt navn som ville gjort QR-koden for tett til å skanne, forkortes bare inne i koden, ikke på etiketten. Et navn som er for langt til å få plass på etiketten, kuttes med en ellipse (…). Når skriveren stopper, sier arket hvorfor, for eksempel åpent deksel eller tomme etiketter.
 
-The banner offers two actions:
+For å legge til en annen persons kontakt bruker du importknappen i nodelisten og velger **Skann delt kontakt-QR-kode**, **Skann delt kontakt via NFC** eller **Skriv inn lenke til delt kontakt**. Appen ber deg bekrefte med **Importere delt kontakt?**, og varsler deg når kontakten er en du allerede har.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Visningsnavn
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Du kan gi en node et lokalt visningsnavn som erstatter det lange navnet i nodelisten, nodedetaljer, meldinger, varsler, kart og widgeten for nodesporing. Angi det fra nodens meny ved langt trykk (**Angi visningsnavn**) eller fra kortet **Visningsnavn** i nodedetaljene. Å lagre et tomt navn fjerner det. Navn er begrenset til 36 byte UTF-8, samme grense som i Apple-appen.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Avataren viser alltid nodens kringkastede kortnavn. Mens et visningsnavn er angitt, viser nodedetaljene nodens kringkastede lange navn på en rad **Langt navn** under navnet, slik at det virkelige navnet fortsatt er lesbart.
 
-### Sort options
+Visningsnavn lagres bare på denne enheten. De sendes aldri over meshnettet og gis aldri videre til en annen app, så QR-koder, kontaktdeling, åpning av en posisjon i en kartapp, og eksport av meldinger, nodedatabasen og GPX bruker alle nodens virkelige navn. Sikkerhetskopier av appen inkluderer visningsnavn, på samme måte som notater. Å fjerne en node fjerner også visningsnavnet hennes.
 
-| Sort                                          | Beskrivelse                                                        |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Din egen node kan også ha et visningsnavn, fra kortet **Visningsnavn**. Elementet **Rediger navn** i din egen nodes meny ved langt trykk gjør noe annet: det endrer navnet noden din kringkaster til alle.
 
-## Nodes per hop
+## Filtrering og sortering
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Tekstsøk
 
-## Node detail
+Skriv i feltet **Filter** for å filtrere noder etter langt navn, kortnavn, nodeID (i heks eller desimal) eller statusmelding. Listen oppdateres mens du skriver, og linjen over feltet teller nodene på nett, vist og totalt.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Filterbrytere
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Sorteringsknappen på slutten av søkefeltet åpner en meny med sorteringsvalgene under **Sorter etter** og disse bryterne under **Filtrer etter**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filter | Beskrivelse |
+|--------|-------------|
+| **Skjul frakoblede noder** | Vis bare noder hørt de siste 2 timene |
+| **Vis bare direkte noder** | Vis bare noder din node hørte direkte over LoRa, uten noen repeater imellom. Noder hørt over MQTT utelates |
+| **Inkluder ukjente** | Vis noder som ikke har sendt brukerinfo ennå. **På som standard**, så en node hørt før infoen kommer, fortsatt er synlig; disse har en merkelapp som markerer dem som ufullstendige, og kan ikke få direktemeldinger før brukerinfoen gir en offentlig nøkkel, med mindre din egen node er lisensiert, og da tar bare en lisensiert node imot meldingen |
+| **Ekskluder infrastruktur** | Skjul noder med infrastrukturrolle (Router, Router Late, Klientbase og eldre Repeater-noder) og alle noder som ikke kan få meldinger, uansett rolle |
+| **Ekskluder MQTT** | Skjul noder som bare er hørt via MQTT-internettbroen |
+| **Skjul ikke-hørte noder** | Skjul noder din egen node ikke har hørt siden LoRa-innstillingene ble endret. Av som standard, og gjør ingenting med mindre noden din kjører fastvare 2.8.1 eller nyere |
+| **Bare signerte** | Vis bare noder der din node faktisk har hørt og verifisert de signerte kringkastingene. Strengere enn ikonet: en node på 2.8 vises som signert ut fra fastvareversjonen før noen signert kringkasting kommer, og en kontakt verifisert personlig på eldre fastvare er ikke signert i det hele tatt |
+| **Bare kryptert** | Vis noder med en samsvarende offentlig nøkkel lagret, nøkkelen en kryptert direktemelding trenger. En node med nøkkel som ikke stemmer, utelates |
+| **Vis bare ignorerte noder** | Erstatt listen med nodene du har ignorert. Alle andre noder skjules mens dette er på, og en banner øverst i listen tar deg tilbake |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Noder ikke hørt på dagens innstillinger
 
-Inline status indicators show key metrics at a glance:
+Når LoRa-innstillingene på noden din endres — en annen forhåndsinnstilling, region
+eller frekvensplass — står noder som ble hørt under de gamle innstillingene fortsatt i listen,
+men kan ikke lenger nås. På fastvare 2.8.1 eller nyere merker appen dem med en oransje
+sist-hørt-tid og et gjennomstreket signalikon, og viser en banner øverst i listen:
+**N noder ikke hørt på dine nåværende LoRa-innstillinger**. Antallet utelater favorittene dine, din egen node og noder som bare er hørt over MQTT.
 
-| Indicator      | Screenshot                                                    |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level  | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Sist hørt      | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Distanse       | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Banneren tilbyr to handlinger:
 
-### Hardware support status
+- **Behold** lukker banneren og lar alle nodene stå. Appen husker valget for hver av disse nodene,
+  så banneren kommer tilbake bare for noder du ikke har beholdt. En beholdt node som din node hører igjen,
+  glemmes, og telles på nytt etter en senere endring av innstillingene.
+- **Fjern** ber om bekreftelse, og sletter deretter alle nodene banneren telte.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Fjern** er en massesletting, og det finnes ingen angre-funksjon, så bruk **Behold** hvis du forventer å bytte tilbake til de gamle innstillingene.
+Fjernede noder dukker opp igjen hvis din node hører dem på nytt.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Filteret **Skjul ikke-hørte noder** skjuler på samme måte, uten å slette noe.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Sorteringsvalg
 
-### 3D device model
+| Sortering | Beskrivelse |
+|------|-------------|
+| **Sist hørt** | Sist hørte noder først |
+| **A–Å** | Sortert etter nodens lange navn |
+| **Avstand** | Nærmeste noder først (krever at posisjon deles) |
+| **Hopp unna** | Færrest videresendingshopp først |
+| **Kanal** | Gruppert etter kanalindeks |
+| **via MQTT** | Gruppert etter MQTT mot noder hørt direkte |
+| **via favoritt** (standard) | Favorittnoder først, deretter resten |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Noder per hopp
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Trykk på ikonet for hopphistogram i topplinjen på nodelisten for å åpne **Noder per hopp**, et søylediagram over hvor mange noder som ligger på hver hopp-avstand (0 = direkte, 1 = én repeater unna, og så videre). Filtrer diagrammet til et vindu for sist hørt — **Alle**, **1 time**, **8 timer** eller **24 t** — for å sammenligne siste time med en lengre periode og vurdere hvor travelt og spredt det lokale meshnettet ditt er.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Nodedetaljer
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Når du trykker på en node, åpnes detaljvisningen med omfattende informasjon. Se [Nodemålinger](node-metrics) for fullstendige detaljer om målinger og telemetri.
 
-### Device links ("I want one")
+Signalkvaliteten vurderes mot modemforhåndsinnstillingen din. Den samme SNR kan være bra på en langdistanse-forhåndsinnstilling og dårlig på en raskere. Farger for SNR i ruteporing og naboinfo bruker den forhåndsinnstillingen også. RSSI-teksten har sine egne styrkefarger; den påvirker bare kvalitetsvurderingen når en avlesning av støygulvet også er tilgjengelig.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Kortet Detaljer viser nodens kortnavn, rolle, statusmelding, ID-er, tidspunkt for sist hørt, antall hopp unna, oppetid, SNR og RSSI, transporten den sist ble hørt over, tilstanden **Sikkerhet**, og den offentlige nøkkelen:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Seksjon med nodedetaljer](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Innebygde statusindikatorer viser nøkkelmålinger med et blikk:
 
-### Remote shell
+| Indikator | Skjermbilde |
+|-----------|------------|
+| Signalkvalitet | ![Signal](../../assets/screenshots/nodes_signal_info.png) |
+| Batterinivå | ![Batteri](../../assets/screenshots/nodes_battery_info.png) |
+| Antall hopp | ![Hopp](../../assets/screenshots/nodes_hops_info.png) |
+| Sist hørt | ![Sist hørt](../../assets/screenshots/nodes_last_heard.png) |
+| Avstand | ![Avstand](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Status for maskinvarestøtte
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Når en nodes maskinvare er gjenkjent, viser detaljvisningen navnet på enheten og markerer støttestatusen, hentet fra det opprinnelige prosjektets enhetsregister og ikke fra appen:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Merke | Betydning |
+| --- | --- |
+| Rosett (grønn) | **Støttet** — maskinvare det opprinnelige prosjektet aktivt støtter |
+| Skiftenøkkel (himmelblå) | **Uavhengig produsentmaskinvare** — bygget og testet av en uavhengig produsent, vist som et eget trinn enten prosjektet har forfremmet den ennå eller ikke |
+| Uverifisert (rød) | **Støttet av fellesskapet** — maskinvare prosjektet ikke aktivt støtter, inkludert eldre kort |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Merkelappen følger alltid merket, så status formidles aldri bare med farge.
 
-## When no nodes appear
+### 3D-modell av enheten
 
-The list stays empty until your node hears another node.
+Når Meshtastic-nettflasheren har en 3D-modell av nodens maskinvare, har enhetsbildet på detaljskjermen en 3D-merkelapp. Trykk på den for å åpne modellen på full skjerm, der du kan dreie den ved å dra. På Google Play-versjoner plasserer **Vis i rommet ditt** modellen på en ekte overflate i ekte størrelse via ARCore, og på Android 10 og nyere lagrer lukkerknappen visningen i Bilder/MT_SW. FOSS- og datamaskinversjoner viser modellen uten AR-visningen.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Bananknappen (**Banan for skala**) stiller en banan i ekte størrelse ved siden av enheten, i modellvisningen og i AR-visningen. Bananen er 185 mm (7,3 tommer) høy, så den viser hvor stor enheten er. Den er av hver gang du åpner modellen.
 
-## Related Topics
+### Enhetslenker («Jeg vil ha en»)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Når en nodes maskinvare er gjenkjent, viser detaljvisningen en sammenleggbar seksjon **«Jeg vil ha en»** med lenker til steder der du kan kjøpe eller lese mer om enheten: leverandørens produktside, produktvarianter og regionale markedsplassoppføringer (som AliExpress, Amazon og støttede forhandlere), filtrert til landet ditt. Hver lenke åpnes via omdirigeringstjenesten `msh.to`. Enheter uten tilhørende lenker viser ikke seksjonen.
+
+En fullstendig, søkbar katalog over alle lenker finnes også under **Innstillinger → Enhetslenker**. Elementet er skjult mens du har Innstillinger åpne for en ekstern node.
+
+Noen av disse er tilknyttede lenker. Begge stedene sier det over lenkene: produktlenker kan være tilknyttede lenker, og kjøp kan gi Meshtastic en provisjon.
+
+### Fjernskall
+
+**Åpne terminal**, i nodens kort **Administrasjon**, åpner et skall på en Linux-node som kjører `meshtasticd` 2.8.2 eller nyere, sendt over meshnettet. Noden godtar det bare fra en node hvis offentlige nøkkel står i listen **Sikkerhet → Admin-nøkkel**, den samme listen fjernadministrasjon bruker. Skallet er av med mindre nodens operatør slår det på, med `DMShell: true` under `Security` i `config.yaml`. Appen starter først den administrative økten hvis det ikke finnes en, og tittelen på kortet viser om den er aktiv. Raden kan vises på alle `meshtasticd`-noder før appen kjenner fastvareversjonen; en eldre node avviser skallet når det åpnes. Terminalen tar hele vinduet. Hvis noden aldri svarer, sier skjermen det etter ett minutt; en node med skallet av svarer ikke i det hele tatt.
+
+Meshnettet bærer noen hundre byte per sekund, og terminalen er bygget rundt det:
+
+- Når noden har ekkoet første tegn på en linje, vises det du skriver **understreket** ved markøren til noden ekkoer det tilbake. Ved en ledetekst som ikke ekkoer, som et passord, vises ingenting av det du skriver; i linjemodus skjuler kommandoboksen teksten og holder den unna historikken.
+- Undertittelen viser den målte rundturstiden. Når noden slutter å svare, sier en linje øverst i terminalen hvor lenge siden den sist ble hørt.
+- De to radene med ekstra taster gir **ESC**, **TAB**, piltaster, **HOME**, **END**, **PGUP** og **PGDN**. **CTRL** og **ALT** er klebrige: trykk én gang for å bruke dem på neste tast, to ganger for å låse, en tredje gang for å slippe. **CTRL** og så **c** avbryter en kjørende kommando. Ctrl og Alt på et fysisk tastatur fungerer som vanlig.
+- **Linjemodus**, i **⋮**-menyen, gir deg en kommandoboks: hver kommando sendes i én overføring, **↑** og **↓** henter tidligere kommandoer uten å spørre noden, og brikker tilbyr vanlige kommandoer for en `meshtasticd`-vert. Det er den billigste måten å bruke skallet på et travelt meshnett.
+- **⋮**-menyen limer også inn fra utklippstavlen og endrer tekststørrelsen.
+
+Farger, fremdriftslinjer og `clear` vises som i en terminal på datamaskin. Fullskjermprogrammer som `vi` eller `top` tegner hele skjermen på nytt for hver tast, noe meshnettet ikke kan bære, så terminalen viser en melding i stedet.
+
+## Når ingen noder vises
+
+Listen er tom til noden din hører en annen node.
+
+- **Ingen enhet tilkoblet** — appen er ikke koblet til en node. Se [Tilkoblinger](connections).
+- **Søker etter noder** — noden er tilkoblet og lytter, men ingenting har kommet ennå. Sjekk at regionen og modemforhåndsinnstillingen stemmer med meshnettet rundt deg, og la **Inkluder ukjente** være på, så en node som ikke har sendt navnet sitt ennå fortsatt vises. Se [Innstillinger — Radio og bruker](settings-radio-user).
+- En node du forventer mangler — sjekk filterbryterne. **Vis bare direkte noder**, **Ekskluder MQTT** og **Ekskluder infrastruktur** skjuler hver en hel kategori noder.
+
+## Relaterte emner
+
+- [Nodemålinger](node-metrics) — detaljerte telemetri-paneler for hver node
+- [Meldinger og kanaler](messages-and-channels) — send en direktemelding til en node
+- [Kart og veipunkter](map-and-waypoints) — se nodeposisjoner geografisk
+- [Lokal meshoppdagelse](discovery) — ruteporing og naboinfo for å utforske topologien
+- [Signalmåler](signal-meter) — forstå hva signalstolpene betyr

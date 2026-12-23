@@ -1,9 +1,9 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Meldinger og kanaler
+parent: Brukerveiledning
 nav_order: 3
 last_updated: 2026-12-22
-description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
+description: Send og motta meldinger, administrer kanaler, konfigurer kryptering, søk i samtaler, og bruk hurtigchat, reaksjoner og meldingshandlinger.
 aliases:
   - channels
   - direct-messages
@@ -11,302 +11,269 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Meldinger og kanaler
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW støtter to kommunikasjonsmodi: **kanalkringkastinger** og **direktemeldinger**.
 
-## Channels
+## Kanaler
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Kanaler er delte kommunikasjonsgrupper. Alle noder som er konfigurert med samme kanalnøkkel kan lese og sende meldinger på den kanalen.
 
-### Default Channel
+### Standardkanal
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Hver mesh-node kommer med en standardkanal, **LongFast**. Den er kryptert med en kjent standardnøkkel, så alle på samme preset kan lese den.
 
-### Channel Security
+### Kanalsikkerhet
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Hver kanal har et låsikon som viser hvor godt den er beskyttet. Trykk på ikonet for å se den samme forklaringen i appen.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Ikon | Hva det betyr |
+|------|---------------|
+| Grønn lukket lås | Kanalen er trygt kryptert, med enten en 128-bits eller en 256-bits AES-nøkkel. |
+| Gul åpen lås | Kanalen er ikke trygt kryptert — den bruker ingen nøkkel, eller en kjent énbyte-nøkkel — og den bærer ikke presis posisjon. |
+| Rød åpen lås | Ikke trygt kryptert, og kanalen bærer presise posisjonsdata. |
+| Rød åpen lås med varselmerke | Ikke trygt kryptert, bærer presise posisjonsdata, og sender disse dataene til internett over MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Nøkkellengden alene endrer ikke ikonet: både en 128-bits og en 256-bits nøkkel viser det grønne låsikonet.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Sikkerhet:** Konfigurer alltid en unik PSK for private samtaler. Standardkanalen er bevisst åpen, slik at nye brukere kan finne mesh-nettet — men du bør lage en egen kryptert kanal for alt som er sensitivt.
 
-### Adding a Channel
+### Legge til en kanal
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Koble til noden din. Raden **Kanaler** er nedtonet til appen har en forbindelse — se [Tilkoblinger](connections).
+2. Gå til **Innstillinger**, og trykk deretter **Kanaler** under **Konfigurasjon**.
+3. Trykk på **+**-knappen for å legge til en kanal. Redigeringen åpnes på den nye oppføringen.
+4. Angi kanalnavnet og **PSK**, og velg om kanalen skal bruke MQTT-uplink og -downlink. Når du gir en ny kanal navn, lages det automatisk en ny 256-bits nøkkel; oppdateringsikonet ved siden av **PSK** lager en ny.
+5. Trykk **Lagre** for å lukke redigeringen. Endringen ligger fortsatt bare på telefonen din.
+6. Trykk **Send** nederst i kanallisten for å skrive endringene til noden. **Avbryt**, eller å forlate skjermen uten å trykke **Send**, kaster dem bort.
+7. Valgfritt: del kanalene med de som trenger tilgang — se [Dele og importere kanaler](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Å trykke på en eksisterende kanal åpner samme redigering, der du kan endre navnet, PSK, MQTT-uplink og -downlink, og posisjonsnøyaktigheten. På en kanal som ikke er trygt kryptert, er **Presis posisjon** deaktivert, og glidebryteren for nøyaktighet stopper på 15 bit. Fra fastvare 2.7.13 har redigeringen også **Demp på radioen**, for din egen node og via ekstern admin. Den demper kanalens summer, LED og skjermvarsler på radioen, og varslene i alle apper som er koblet til den, unntatt et kritisk varsel eller en melding som nevner deg. En melding med et bjelletegn utløser fortsatt radioens bjellevarsler, hvis de er på. På fanen **Meldinger** viser en slik kanal demp-ikonet, og dialogen **Demp varsler** sier at den er dempet på radioen. En delt kanalkode inneholder aldri en demping, og ved import beholdes dempingene appen sist leste fra noden din. Alle endringer på denne skjermen — legge til, redigere, slette eller dra en kanal i ny rekkefølge — venter på **Send** på samme måte.
 
-### Sharing and importing channels
+### Dele og importere kanaler
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+På skjermen **Kanaler** trykker du **Del kanaler** for å vise en QR-kode og en lenke til kanalene på noden din. På Android legges QR-koden også ved som bilde når du deler lenken. På datamaskin lagrer **Lagre QR-kode** koden som PNG, slik det gjøres i en nettleser som ikke kan dele tekst. Velg hva koden gjør på den andre personens node før du deler den:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Erstatt** overskriver alle kanaler på deres node med dine og bruker dine LoRa-innstillinger.
+- **Legg til** beholder deres kanaler og LoRa-innstillinger og legger til dine.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+På en Android-telefon med Bluetooth skriver **Skriv ut etikett** i denne dialogen koden ut som en kanaletikett på en Niimbot D110- eller B1-etikettskriver, på samme måte som en [kontakt skrives ut som navneskilt](nodes#printing-a-name-tag). Etiketten viser første kanal, dens region og preset, og sier om skanning legger til kanaler eller erstatter dem. Et sett kanaler der QR-koden er for tett til å skannes fra etiketten, skrives ikke ut; del færre kanaler for å skrive ut en.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+For å ta imot andres kanaler bruker du importknappen på samme skjerm: **Skann QR-kode for delte kanaler**, **Skriv inn lenke til delte kanaler**, eller, på en telefon med NFC, **Skann delte kanaler via NFC**. Dialogen **Importer kanaler** viser de innkommende kanalene. En kode laget med **Erstatt** åpnes med **Erstatt** valgt, en kode laget med **Legg til** tilbyr bare **Legg til**, og knappene **Erstatt** og **Legg til** velger bare modus: ingenting endres på noden din før du trykker **Erstatt kanaler** eller **Legg til kanaler**. En kanal som videresender meldinger til eller fra MQTT, eller deler posisjonen din, sier det på sin rad.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Erstatt** fjerner kanalene på noden din, og lister deretter alle LoRa-innstillinger som endres. Endringer i sending og mottak, for eksempel å slå av sending, kommer først i sin egen gruppe.
+- **Legg til** beholder kanalene og LoRa-innstillingene på noden din, lar deg velge hvilke innkommende kanaler du vil ha, og viser hvor mange kanalplasser som er i bruk. Hvis utvalget ikke får plass, står det hvor mange nye kanaler du må fjerne haken fra. Bare når noden din er full kan du fjerne haken fra en kanal som allerede finnes der, for å gjøre plass, og en rød linje sier da hvor mange av kanalene dine som fjernes. En innkommende kanal med samme navn som en av dine, men en annen nøkkel, merkes på raden.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Tittelen og knappene **Avbryt** og bekreft holdes synlige mens listen ruller. Hvis importen mislykkes, for eksempel fordi noden koblet fra, sier en melding det med en knapp **Prøv igjen**. Helt til appen har lest kanalene på noden din, sier dialogen det, og ingen av bekreftelsesknappene kan trykkes.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+En kanallenke som deles inn i MT_SW fra en annen app, åpner alene den samme dialogen **Importer kanaler**. Annen delt tekst åpnes som en melding som kan sendes.
 
-### Archived Channels
+### Arkiverte kanaler
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+En samtale hører til kanalen den ble ført på, ikke til plassen kanalen hadde. Når en kanal forlater noden din — du skanner en annen kanal-QR, bytter nøkkelen til en kanal, eller bytter modem-preset — blir samtalen **arkivert** i stedet for slettet eller slått sammen med det som tar plassen.
 
-An archived conversation:
+En arkivert samtale:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- ligger i listen **Kanaler** under navnet kanalen hadde, under kanalene på noden din, merket med et historikkikon;
+- beholder hele meldingshistorikken sin, og kan søkes i som vanlig;
+- er skrivebeskyttet — du kan ikke sende, svare eller reagere, fordi kanalen ikke lenger finnes på noden å sende på, og den tilbys ikke som delingsmål;
+- kommer tilbake automatisk hvis du legger til nøyaktig den samme kanalen igjen, og flytter meldingene tilbake til den aktive plassen.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Å bytte modem-preset arkiverer også kanalen: presetet er en del av identiteten til en standardkanal, så **LongFast** og **MediumFast** er ulike kanaler, selv om verken navn eller nøkkel er endret. Å bare endre region arkiverer ingenting.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+For å fjerne en arkivert samtale for godt, sveip den til venstre i samtalelisten, eller trykk og hold den og slett den fra handlingslinjen.
 
-## Direct Messages
+## Direktemeldinger
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Direktemeldinger (DM) går til én bestemt node. Når begge nodene har hverandres offentlige nøkler, krypterer noden din meldingen med den andre nodens offentlige nøkkel, slik at ingen andre i mesh-nettet kan lese den — heller ikke noder som deler kanalen din. En lisensiert (ham-)node krypterer aldri: direktemeldingene går ukryptert ut, kan leses av alle innen rekkevidde, og bare en lisensiert node tar imot dem.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Hvis ikke noden din er lisensiert, må den allerede ha den andre nodens offentlige nøkkel før den kan sende en DM. Nøkler sendes i nodeinfo, som noder kringkaster med jevne mellomrom, så nøkkelen kommer vanligvis av seg selv når du har hørt fra noden. Inntil det skjer, nekter en node som har sitt eget nøkkelpar — standard — å sende i stedet for å falle tilbake til kanalkryptering, og meldingen viser **Mottakernøkkel utilgjengelig**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+En samtale med offentlig nøkkel har et krypteringsikon i toppraden. Et grønt lukket lås-ikon betyr at direktemeldingen er beskyttet med offentlig nøkkelkryptering; en rød, gjennomstreket nøkkel betyr at nodens offentlige nøkkel har endret seg og ikke lenger stemmer med den som noden din lagret. Trykk på ikonet for detaljer. Dette ikonet beskriver samtalens kryptering, så det beholder låsene på alle fastvareversjoner i stedet for å vise de signerte eller verifiserte merkene fra nodelisten. Et svar som kommer kryptert med en kanalnøkkel i stedet for offentlig nøkkelkryptering, blir i samme samtale og får et gult åpent lås-ikon ved siden av signaldetaljene; alle med den kanalnøkkelen kan lese det. Hold inne meldingen for detaljer.
 
-### Sending a Direct Message
+### Sende en direktemelding
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Åpne fanen **Meldinger** og velg en samtale, eller trykk og hold en node i nodelisten og velg **Melding**.
+2. Skriv meldingen og trykk **Send**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+På et fysisk tastatur sender Enter meldingen og Shift+Enter starter en ny linje. Enter-tasten på skjermtastaturet starter alltid en ny linje.
 
-### Managing the Conversation List
+### Administrere samtalelisten
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Fanen **Meldinger** lister samtalene dine. Hver rad viser det du trenger å vite med et blikk, og du kan handle på den direkte:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Usendte utkast overlever.** Skriv i en samtale og gå uten å sende, og teksten er der når du kommer tilbake. Raden viser den som `Utkast: …` i stedet for siste melding — et usendt utkast er det raden venter på *deg* for.
+- **Ulest-merke.** Et tall ligger på raden til du åpner samtalen.
+- **Sveip til høyre for å dempe** (sveip igjen for å slå på lyden) og **sveip til venstre for å slette**. Et sveip demper til du slår på lyden igjen. Sletting spør først; demping viser en melding med **Angre**. Disse dempingene er telefonens egne; en kanal dempet på radioen forblir dempet til du slår av **Demp på radioen** i [kanalredigeringen](#adding-a-channel).
+- **Trykk og hold for å velge** en eller flere samtaler, og bruk handlingslinjen til å **Fest**, **Merk som ulest**, dempe eller slette dem samlet. Dempeknappen på handlingslinjen åpner **Demp varsler**, der du velger **8 timer**, **1 uke** eller **Alltid**, eller **Slå på lyd**. Når alle valgte samtaler allerede er festet, blir **Fest** til **Løsne**. Festede samtaler har et festemerke og flyttes øverst i **sin egen seksjon**.
+- **(i)-ikonet øverst i listen** åpner en kort veiledning: hva trykk, trykk og hold og sveip gjør, hvordan du demper, og hva leveringsmerkene betyr.
+- **Dempetidene er like overalt:** 1 time, 24 timer, 2 dager, 1 uke, 2 uker, 1 måned eller alltid (private samtaler, kanaler og en enhet på en kanal). Eldre 8-timers demping virker til den utløper. Dempede meldinger lagres fortsatt; bare varsler og lyd er av.
+- **Listen er delt i Kanaler og Direktemeldinger**, hver med en sammenleggbar overskrift og hver sortert for seg — slik at en festet direktemelding stiger innen sin egen seksjon, ikke over kanalseksjonen.
 
-### Conversation Bubbles
+### Samtalebobler
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+På Android 11 og nyere kan et meldingsvarsel åpnes som en flytende **boble** som ligger over alt annet du gjør. Trykk på boble-ikonet på varselet for å gjøre en samtale til boble; Android husker valget per samtale, og systemets innstillinger for bobler styrer om de tilbys i det hele tatt.
 
-### Message States
+### Meldingsstatus
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+En statusetikett vises bare under **dine egne** utgående meldinger (innkommende meldinger fra andre viser ingen statusetikett):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Feil                                                       | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Status | Betydning |
+|--------|-----------|
+| Sender... | I kø eller allerede overlevert til noden din, ennå ikke avgjort i den ene eller andre retningen. Begge stadiene har samme tekst, men ikonet og fargen endrer seg etter hvert — en gul opplastingssky mens den står i kø, en blå pil når noden din har den |
+| Levert til mottaker | En bekreftelse kom tilbake for en direktemelding |
+| Levert til mottaker · bevist | Den sterkeste bekreftelsen. Bekreftelsen hadde et bevis som bare mottakeren kunne ha laget. Krever fastvare 2.8.1 eller nyere |
+| Leveringsbevis mislyktes | Noe bekreftet meldingen uten nøkkelen som bare mottakeren har, så bekreftelsen viser ikke at mottakeren fikk den |
+| Levert til mesh | For en kanalkringkasting nådde meldingen mesh-nettet (kringkastinger har ingen bekreftelse per mottaker) |
+| Videresendt, ikke bekreftet av mottaker | For en direktemelding, vist i advarselsfarge — meldingen ble videresendt, men ingen bekreftelse har kommet tilbake ennå |
+| Ruter via SF++-kjede… | Ruting og buffring via Store & Forward Plus Plus-kjeden |
+| Bekreftet på SF++-kjede | Bekreftet levert via SF++-kjeden |
+| Feil | Levering mislyktes — trykk på statusen for den konkrete årsaken (se [Leveringsfeil](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Trykk på statusen under en melding du sendte for å åpne leveringsdetaljene. For en mislykket melding, eller en direktemelding merket **Videresendt, ikke bekreftet av mottaker**, velg **Send på nytt** for å sende den igjen. Meldingen beholder plassen sin i samtalen, og statusen starter på nytt. **Send på nytt** tilbys ikke for **Kanal/nøkkel-mismatch** eller **Meldingen er for stor til å sendes**, som et nytt forsøk ikke løser, eller i en arkivert samtale.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Samme dialog viser hvilken node som videresendte: for en kanalmelding noden som videresendte den, og for en direktemelding noden som videresendte bekreftelsen tilbake, for eksempel **Bekreftelse videresendt av Ridge (0x5A)**. En pakke bærer bare siste byte av videresenderens node-ID, så navnet er appens beste treff blant nodene den kjenner, og kan være feil. Ingen linje vises når ingen videresending ble registrert, når bekreftelsen kom direkte fra mottakeren, eller når noden din fikk den via MQTT. En bekreftelse som gikk over en MQTT-bro og deretter nådde noden din via LoRa, navngir sin siste LoRa-videresender, hvis noden din kjører fastvare 2.7.5 eller nyere.
 
-### Delivery Errors
+### Leveringsfeil
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Når en melding ikke leveres, viser feilindikatoren hva som gikk galt:
 
-| Feil                             | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Ingen rute                       | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Feil | Betydning | Hva du gjør |
+|------|-----------|-------------|
+| Ingen rute | Det finnes ingen vei til målnoden | Mottakeren kan være frakoblet eller utenfor mesh-rekkevidde. Prøv senere eller flytt nærmere. |
+| Ingen radiogrensesnitt | Ingen radiogrensesnitt tilgjengelig for sending | Kontroller at noden din er koblet til og tilgjengelig. |
+| Kunne ikke levere til mesh | Forsøkene er brukt opp. Samme etikett dekker tre underliggende årsaker — en videresender som avviser (NAK), en vanlig tidsavbrudd, og tomme retransmisjoner. En melding en videresender allerede har bekreftet, beholder **Levert til mesh** eller **Videresendt, ikke bekreftet av mottaker** når retransmisjonene går tomme | Flytt nærmere, forbedre signalet, eller vent til forholdene blir bedre. Trykk på feilen for den konkrete årsaken. |
+| Hastighetsbegrenset | Mesh-nettet strupper deg fordi du sender for raskt | Vent før du sender igjen. |
+| Ikke autorisert | Mottakeren avslo forespørselen | Kontroller at du har riktig kanal og riktige nøkler for den noden. |
+| Mottaker trenger nøkkelen din | Direktemeldingskryptering kunne ikke fullføres fordi den andre noden ikke har din offentlige nøkkel ennå | Utveksle nodeinfo — nøkkelen følger med. Vanlig ved første DM til en ny kontakt. |
+| Mottakernøkkel utilgjengelig | Du har ikke mottakerens offentlige nøkkel | Vent på at nodeinfoen deres kommer, eller be dem kringkaste den. |
+| Kunne ikke sende kryptert melding | Kryptering mislyktes for denne direktemeldingen | Kontroller at begge nodene har utvekslet nøkler og er på kompatibel fastvare. |
+| Admin-økten utløpt | En ekstern admin-økt fikk tidsavbrudd | Åpne innstillingene til den eksterne noden på nytt for å starte en ny økt. |
+| Admin-nøkkel ikke autorisert | Målnoden godtar ikke admin-nøkkelen din | Kontroller at admin-nøkkelen stemmer på begge nodene. |
+| Kanal/nøkkel-mismatch | Målkanalen/nøkkelen stemmer ikke | Kontroller at begge nodene deler samme kanal og PSK. |
+| Meldingen er for stor til å sendes | Meldingen overskrider maksimal nyttelaststørrelse | Forkort meldingen og prøv igjen. |
+| Ingen respons fra appen | App eller plugin svarte ikke på forespørselen | Prøv igjen, eller kontroller tilstanden til målappen eller modulen. |
+| Duty cycle-grense | Regional grense for sendetid er nådd | Vent til duty cycle-vinduet er tilbakestilt. |
+| Ugyldig forespørsel | Feilformatert eller ugyldig forespørsel | Prøv igjen etter å ha oppdatert eller startet appen på nytt, hvis dette vedvarer. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Tips:** De fleste leveringsfeil løser seg selv. Hvis en node av og til er nåbar, prøver mesh-nettet på nytt. Ved vedvarende **Ingen rute**-feil, kontroller at mellomliggende ruternoder er på nett.
 
-## Message Features
+## Meldingsfunksjoner
 
-### Quick Chat
+### Hurtigchat
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Forhåndsdefinerte meldinger for rask kommunikasjon, nyttig når det er upraktisk å skrive (hansker, liten skjerm, hastesituasjoner):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Hurtigchat-raden er skjult til du slår den på. Åpne en samtale, trykk på menyen med tre prikker i toppraden, og trykk deretter **Vis hurtigchat-meny**. **Skjul hurtigchat-meny** legger raden bort igjen.
+- Raden har ett innebygd element, 🔔-varselbjellen. Den legger til en varselmelding med et bjelletegn, som klienter som støtter det markerer som varsel. Alle andre knapper på raden er laget av deg.
+- Legg til, rediger, flytt og slett dine egne elementer fra samme meny med tre prikker — trykk **Hurtigchat-valg**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Hurtigchat-valg](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Hvert hurtigchat-element har et **Navn** — knappens tekst, maks fem tegn, alltid med store bokstaver, og fylt ut automatisk fra meldingsteksten — og **Melding** den bærer. En bryter avgjør hva trykk på knappen gjør. Et nytt element starter på **Send med én gang**, så et trykk sender meldingen med en gang; slår du av bryteren, endres etiketten til **Legg til i melding**, som setter teksten i inndatafeltet slik at du kan redigere den først.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Ny hurtigchat-dialog med navn, melding og bryter for send med én gang](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Søke i meldinger
 
-Search covers the full history of any conversation, from the chat screen:
+Søk dekker hele historikken i en samtale, fra chatskjermen:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Åpne en samtale (en kanal eller en direktemelding).
+2. Trykk på **søkeikonet** i toppraden.
+3. Skriv i feltet **Søk i meldinger…**. Søket kjører mens du skriver, på tvers av alle lagrede meldinger i samtalen.
+4. Bruk telleren **N / M** og **forrige/neste-pilene** for å hoppe mellom treffene, som er markert i samtalen.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Søkefelt for meldinger med teller for treff og piler forrige/neste](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Søket holder seg innenfor samtalen du åpnet det fra, og når ikke andre kanaler eller kontakter. Det søker i meldingene som er lagret på telefonen din, så det fungerer uten nett.
 
-### Message filter
+### Meldingsfilter
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Samtalens meny med tre prikker har også meldingsfilteret, som skjuler meldinger som inneholder ord du oppgir. **Meldingsfilter** åpner innstillingene, **Vis N filtrerte** viser det som er skjult i denne samtalen, og **Slå av filter her** slår det av for denne samtalen alene. Se [Innstillinger — Moduler og admin](settings-module-admin) for ordlisten.
 
-### Message Bubbles
+### Meldingsbobler
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Meldinger vises som chatbobler — sendte meldinger til høyre, mottatte til venstre. Hver boble viser avsender, tidspunkt og leveringsstatus. Meldinger med svar har en sitatforhåndsvisning av originalmeldingen over svaret.
 
-### Text Formatting
+### Tekstformatering
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Meldinger støtter lett innebygd **Markdown**. Mottatte meldinger viser stilen med syntakstegnene fjernet:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Type | Syntaks | Vises som |
+|------|---------|-----------|
+| Fet | `**fet**` | **fet** |
+| Kursiv | `*kursiv*` | *kursiv* |
+| Gjennomstreking | `~~strike~~` | ~~strike~~ |
+| Innebygd kode | `` `code` `` | monospace `code` |
+| Lenke | `[label](https://example.com)` | en klikkbar **etikett** |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Når du skriver, sett fokus i meldingsfeltet og skriv minst tre tegn for å vise en **formateringslinje** under feltet. Marker tekst og trykk en stil for å pakke den inn (trykk igjen for å fjerne den); uten markering setter en stil inn et tomt par med markøren mellom tegnene. Lenkeknappen åpner en dialog for å skrive inn en nettadresse. Mens du skriver, viser feltet den formaterte teksten, men meldingen du sender inneholder fortsatt Markdown-tegnene.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Formatering sendes som bokstavelige tegn på mesh-nettet, de samme bytene som Apple-klienten sender. Klienter som ikke støtter Markdown (eldre apper, enkle fastvareklienter) viser de rå `**`/`~~`-tegnene. Nettadresser, e-postadresser og telefonnumre lenkes automatisk, enten du bruker Markdown eller ikke.
 
-### Mentions
+### Omtaler
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Skriv `@` mens du skriver for å nevne en node — en velger foreslår passende kontakter mens du skriver. I en mottatt melding vises en omtale som en uthevet brikke med nodens navn; trykk på den for å hoppe rett til nodens detaljside.
 
-### Reactions
+### Reaksjoner
 
-React to messages with emoji:
+Reager på meldinger med emoji:
+- **Trykk og hold** en melding — eller dobbelttrykk den — for å vise en hurtigreaksjonslinje over boblen. Å åpne linjen sender ingenting.
+- Linjen leser fra venstre: **Flere meldingshandlinger** (tre prikker), **Flere reaksjoner** (legg til), deretter dine mest brukte emojier, den mest brukte rett ved siden av legg til-knappen.
+- Trykk på en emoji i linjen for å sende den; trykk **Flere reaksjoner** for å åpne hele velgeren, eller hvor som helst utenfor linjen for å lukke den uten å sende. En reaksjon er en ekte mesh-pakke, så den sendes bare når du velger en emoji.
+- Reaksjoner vises under meldingsboblen
+- Flere brukere kan reagere på samme melding
+- Du kan reagere på dine egne meldinger eller andres
+- Trykk på en reaksjonsbrikke for å se hvem som reagerte. En mottatt reaksjon nevner noden som videresendte den, og leveringsdetaljene for din egen reaksjon nevner videresenderen på samme måte som for en sendt melding
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Emoji-reaksjonsmerker under en melding](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Reaksjoner bruker mindre mesh-båndbredde enn fulle tekstmeldinger.
 
-Reactions use less mesh bandwidth than full text messages.
+### Svare
 
-### Replying
+**Sveip en melding mot høyre** for å svare på den — skriveboksen åpnes med den meldingen sitert. Når du sveiper forbi svar-terskelen, aktiveres handlingen; slipper du før den, spretter den tilbake uten at noe sendes. Svar finnes også i handlingsarket, som åpnes ved å trykke og holde og deretter trykke **Flere meldingshandlinger**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Dagsskillere
 
-### Day Separators
+Meldinger grupperes etter dag. Skilleren over første melding hver dag viser **I dag** eller **I går** for de to siste dagene, og selve datoen for eldre.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Hopp til siste
 
-### Jump to Latest
+Å scrolle tilbake i en samtale viser en hopp-til-siste-knapp. Når meldinger kommer mens du er scrollet opp, viser den den siste avsenderen og legger til et antall andre uleste meldinger. Tallet er meldinger, ikke personer — fem uleste fra én person vises som navnet hans eller hennes **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Meldingshandlinger
 
-### Message Actions
+Trykk og hold eller dobbelttrykk en melding for å åpne hurtigreaksjonslinjen, og trykk deretter **Flere meldingshandlinger** (overløpsikonet på linjen) for å åpne handlingsarket. Emoji-raden går over toppen av arket — der reaksjonene ligger. Under den vises **Signert · verifisert** på en melding hvis signatur noden din sjekket mot avsenderens nøkkel, og **Leveringsbevis**, **Leveringsbevis mislyktes** eller **Leveringsbevis ikke sjekket** vises når bekreftelsen for meldingen din hadde et leveringsbevis. Meldingens tidspunkt og leveringsstatus kommer etter det, og for en mottatt melding noden som videresendte den til deg, for eksempel **Videresendt av Ridge (0x5A)**. Ingen videresender vises for en melding som ble hørt direkte fra avsenderen, eller en som noden din fikk via MQTT. En melding som gikk over en MQTT-bro og deretter nådde noden din via LoRa, viser sin siste LoRa-videresender, hvis noden din kjører fastvare 2.7.5 eller nyere. Deretter disse handlingene:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Svar** — siter meldingen i svaret ditt
+- **Kopier** — kopier meldingsteksten til utklippstavlen
+- **Oversett** — oversett en mottatt melding til enhetens språk, og bytt mellom original og oversatt tekst (kun Google Play-versjonen; bruker oversettelse på enheten). Den første oversettelsen til et språk ber om å laste ned en engangs språkmodell og viser størrelsen, og oversetter etter at nedlastingen er ferdig. Hvis nedlastingen mislykkes, eller meldingen allerede er på ditt språk, sier appen det i stedet for å oversette
+- **Velg** — start flervalg, slik at du kan handle på flere meldinger samtidig
+- **Demp meldinger fra denne enheten på denne kanalen** — (kun kanaler, ikke på dine egne meldinger) velg en dempetid fra listen. Meldingene lagres og er fortsatt synlige; bare varsler og lyd er av, og bare på den ene kanalen. Et lite høyttalerikon vises ved siden av den dempede enhetens navn, og samme menyvalg blir til **Slå på lyd for denne enheten på denne kanalen**. Dempingen overlever en omstart av appen
+- **Slett** — fjern meldingen fra denne telefonen. Det virker på enhver melding i samtalen, din eller ikke, og fjerner den ikke fra noens andre node eller telefon
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Meldingsprioritet
 
-### Message Priority
+Appen sender alle meldinger du skriver med samme, standard prioritet — det finnes ingen nød- eller varselklasse å velge, og ingenting i appen løfter en direktemelding over en kanalkringkasting. Eventuell prioritering mellom dem skjer i fastvaren, ikke her. (Appen merker noen av sine egne interne pakker, for eksempel admin- og traceroute-pakker, som pålitelige eller bakgrunnstrafikk, men det kan du ikke styre fra meldingsskriveren.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Meldingsgrenser
 
-### Message Limits
+- **Maks lengde:** 200 byte (omtrent 200 tegn for ASCII-tekst)
+- Grensen på 200 byte gjelder skriveren i appen — selve mesh-nyttelasten er 233 byte, så meldinger fra andre avsendere (f.eks. App Functions) kan komme litt lengre
+- **Hastighetsbegrensning:** Mesh-nettet fordeler sendetid rettferdig; stor meldingsmengde kan bli strupet
+- **Levering:** Meldinger sendes automatisk på nytt hvis ingen bekreftelse kommer
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Beste praksis
 
-## Best Practices
+- Bruk kanaler til gruppekoordinering
+- Bruk direktemeldinger til private samtaler person til person
+- Hold meldingene korte — båndbredden i mesh-nettet er begrenset
+- Konfigurer kryptering for sensitive samtaler
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Relaterte emner
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Noder](nodes) — trykk på en node for å starte en direktemelding
+- [Innstillinger — Radio og bruker](settings-radio-user) — konfigurer kanalkryptering og presets
+- [MQTT](mqtt) — bro kanalmeldinger til internett
+- [Kanalkonfigurasjon](https://meshtastic.org/docs/configuration/radio/channels) — detaljerte kanalinnstillinger på meshtastic.org

@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Feilsøkingslogger
+parent: Brukerveiledning
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Vis og eksporter appens egne feilsøkingslogger fra inne i appen, og legg en opptak til en feilrapport for å hjelpe med å finne feil — uten adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Feilsøkingslogger
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Når noe oppfører seg feil, er appens feilsøkingslogger det mest nyttige du kan legge ved en feilrapport. MT_SW kan samle dem **for deg, fra inne i appen** — du trenger ikke `adb` eller noe verktøy på datamaskinen for å hente dem.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Åpne **Feilsøkingspanelet** fra **Innstillinger → Avansert → Feilsøkingspanel**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Hvis du sender inn en sak, eksporter loggene dine (se [Eksportere](#exporting)) og legg den vedlagte `.txt`-filen til rapporten din: rapporter MT_SW-feil via **Innstillinger → Rapporter feil eller idé** (vår Discord, grupper og meshnettet); bare når feilen også skjer i den opprinnelige appen, kan du rapportere den i [Meshtastic-Android-feilsporeren](https://github.com/meshtastic/Meshtastic-Android/issues). En loggopptak som dekker øyeblikket problemet oppstod, gjør «det fungerer ikke» om til noe en utvikler faktisk kan spore.
 
-## The two tabs
+## De to fanene
 
-The Debug Panel has three tabs:
+Feilsøkingspanelet har fire faner (**Enhetslogger** er et tillegg fra MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pakker** — den dekodede meshtrafikken noden din har sendt og mottatt (meldinger på protokollnivå). Nyttig for å feilsøke mesh- og rutingoppførsel.
+- **Applogger** — appens egen diagnostikklogg (Android *logcat*), inkludert advarsler, feil og stakkspor fra selve appen. Dette er vanligvis det en feilrapport trenger.
+- **Enhetslogger** — direkte logger sendt av radioen selv (det samme som på den serielle porten), med søk, nivåfarger og eksport. Slå først på «Feilsøkingslogger» i sikkerhetsinnstillingene for enheten. Over Bluetooth fungerer den med all fastvare; over Wi-Fi og USB bare med MT_SW-fastvare.
+- **Speil** — en direkte visning av den tilkoblede nodens skjerm med fjernkontroller; se [Speil](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Fanene **Pakker** og **Applogger** har hver sin egen **eksportknapp** og lager sin egen fil, så du kan ta den som er relevant — eller begge.
 
-## Viewing packets
+## Vise pakker
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Fanen **Pakker** lister hver loggført pakke; trykk på en for å utvide den, inkludert den dekodede innholdet der det finnes.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Søk** — skriv i **Søk i logger…** for å markere treff, og gå mellom dem med pilene.
+- **Filtre** — legg til dine egne tekstfiltre, eller velg fra **Forhåndsvalgte filtre**: din egen nodeID, kringkastingsadressen `!ffffffff`, `decoded`, dagens dato, og hvert portnavn. Treffbryteren veksler mellom å matche noen av filtrene og å matche alle.
+- **Innstillinger** — tannhjulikonet viser **Lagre mesh-logger**, som slår på eller av skriving av pakker til loggen, og **Oppbevaringstid for MeshLog**, fra én time til ett år, eller **Slett aldri logger**.
+- **Tøm logger** — søppelbøtteikonet fjerner alle lagrede pakker, etter at du har bekreftet.
 
-## Viewing app logs
+## Vise applogger
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Fanen **Applogger** viser de nyeste logglinjene fra **bare denne appen** — aldri andre apper på telefonen din.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Søk** — skriv i søkefeltet for å filtrere til treffende linjer.
+- **Nivåfilter** — brikkene **V / D / I / W / E** slår av og på Verbose, Debug, Info, Warn og Error. Trykk på et nivå for å skjule det; trykk igjen for å vise det. Fatal-linjer vises alltid.
+- **Oppdater** — oppdateringsikonet leser de nyeste loggene på nytt.
 
-Error and warning lines are tinted so problems stand out.
+Feil- og advarselslinjer er farget, så problemer skiller seg ut.
 
-## Mirror
+## Speil
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Fanen **Speil** viser skjermen til den tilkoblede noden. Den står **Ikke koblet til en enhet.** uten tilkobling, og **Skjermspeiling krever nyere fastvare** når noden ikke rapporterer en skjerm; retningstastene sender fortsatt taster i det tilfellet.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Speil av / Speiler** — bryteren strømmer skjermen kontinuerlig, og **Oppdater** henter ett bilde. På en e-blekk-skjerm foretrekk **Oppdater**, siden skjermen oppdateres sakte.
+- **Retningstaster** — piltastene, **OK** og **Tilbake** trykker på nodens knapper.
+- **Tastatur** — brikken **Tastatur** fanger taster: piltastene navigerer, Enter er OK, Esc er tilbake, og skrevet tekst når noden. På en node uten berøringsskjerm veksler også et trykk på den speilede skjermen. På en node med berøring sender et trykk eller et langt trykk på bildet en berøring, og et sveip sender én retning.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Speiling stopper når du forlater fanen, og kontrollene er av på en administrert node.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Speiling krever fastvare nyere enn 2.8.2 på en node som kjører BaseUI. InkHUD-noder kan ikke speiles, og Meshtastic UI (MUI)-noder bare på fastvare bygget med MUI-speiling, som ingen utgave aktiverer, og bare på kort som også kan kjøre BaseUI. En MUI-node streamer til én forbindelse om gangen, så en andre app får ikke noe bilde før den første stopper.
 
-## Exporting
+## Eksportere
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Trykk på **nedlastings**-ikonet for å lagre de gjeldende loggene til en fil. Appen viser først en advarsel om hva filen inneholder — bekreft den, og velg deretter hvor filen skal, gjennom systemets filvelger. Filen får et tidsstempel i navnet (for eksempel `meshtastic_logcat_20260701_143312.txt`), så gjentatte eksporter aldri overskriver hverandre. Den samme advarselen beskytter eksporten fra fanen **Pakker**. Etter advarselen spør appen om format: tekst eller JSON (de samme dataene, uten nøkler og passord, i en strukturert form), for pakkeloggene, enhetsloggene og logcat.
 
-Attach that file to your GitHub issue.
+Legg den filen ved rapporten din (se ovenfor for hvor den skal sendes).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Personvern:** Eksporter **fjerner** automatisk private nøkler, admin-nøkler, øktpassnøkler og kanal-PSK-er, og holder rå pakkebytes utenfor. Alt annet beholdes — filen kan inneholde meldingsteksten din, nøyaktige posisjoner og nodedetaljer. Les den før du deler den offentlig, og del privat hvis du er i tvil.
 
-## Desktop
+## Datamaskin
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Datamaskinappen har ingen systemlogcat, så fanen **Applogger** viser appens egne innsamlede loggutdata i stedet. Søk, filtrering og eksport fungerer på samme måte. Utgivelsesversjoner samler Info-, Warn- og Error-linjer; Verbose- og Debug-linjer vises bare i utviklingsversjoner.
 
-## Related Topics
+## Relaterte emner
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Hjelp og dokumentasjon i appen](help-and-docs) — lese denne dokumentasjonen offline inne i appen
+- [Tilkoblinger](connections) — hvis problemet er å koble til noden din i utgangspunktet

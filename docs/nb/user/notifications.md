@@ -1,9 +1,9 @@
 ---
-title: Notifications
-parent: User Guide
+title: Varsler
+parent: Brukerveiledning
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Hva hvert MT_SW-varsel er til, hvordan du kan dempe én type uten de andre, og hva du kan gjøre fra et meldingsvarsel eller en klokke.
 aliases:
   - notifications
   - notification-channels
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Varsler
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW sender et varsel når noe i mesh-nettet trenger deg mens appen ikke er i synsfeltet: en melding, en ny node, lavt batteri, eller en beskjed fra noden din. Hver type er en egen Android-varselkategori, så du kan dempe én og beholde resten.
 
-## Notification categories
+## Varselkategorier
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+For å se kategoriene trykker du **Appvarsler** under **Informasjon** i **Innstillinger**. Da åpnes Androids varselinnstillinger for MT_SW, der kategoriene står i tre grupper.
 
-| Group    | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Messages | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| Messages | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| Messages | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Messages | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Messages | Alert notifications                                           | A critical alert from a node                                                    | The conversation                                          |
-| Mesh     | Varsel om nye noder                                           | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh     | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh     | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| Device   | Tjeneste meldinger                                            | The connection to your node while the app runs in the background                | The app                                                   |
-| Device   | Low battery notifications                                     | Your node's battery running low                                                 | The node's details                                        |
-| Device   | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Device   | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+På iPhone/iPad heter raden **Varsler (i iPhone-innstillingene)**, og den åpner appens side i iPhone-innstillingene. Der finnes systemets varselinnstillinger (lyd, bannere, merke, låseskjerm) og bryterne for hvilke hendelser som viser et varsel: direktemelding, nye noder, lavt batteri, reaksjoner, veipunkter og lyden mens appen er åpen. En endring i iPhone-innstillingene virker med en gang, og endringer appen gjør selv (for eksempel at varsler om nye noder slås av automatisk på et arrangement) vises der.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Gruppe | Kategori | Sendes for | Å trykke på den åpner |
+|---|---|---|---|
+| Meldinger | Varsler for direktemeldinger | En melding sendt direkte til deg | Samtalen |
+| Meldinger | Varsler for kringkastingsmeldinger | En melding på en av kanalene dine | Kanalen |
+| Meldinger | Reaksjonsvarsler | En emoji-reaksjon på en melding i en av samtalene dine | Samtalen |
+| Meldinger | Veipunktvarsler | Et veipunkt delt på mesh-nettet, eller en kryssing av et geografisk gjerde | Veipunktet på kartet |
+| Meldinger | Varsler for alarm | Et kritisk varsel fra en node | Samtalen |
+| Mesh | Varsler for nye noder | En node hørt for første gang | Nodens detaljer, eller nodelisten når flere er nye |
+| Mesh | Nodevakthund | En node stille lengre enn det som er satt for den i vakthunden | Nodens detaljer |
+| Mesh | Varsler om mesh-invitasjon | En invitasjon til å bli med i et mesh-nett i nærheten | Lokal mesh-oppdagelse |
+| Mesh | Varsler om lavt batteri (favorittnoder) | Et favorittnodes batteri som er i ferd med å gå tomt | Nodens detaljer |
+| Enhet | Tjenestevarsler | Forbindelsen til noden din mens appen kjører i bakgrunnen | Appen |
+| Enhet | Varsler om lavt batteri | Batteriet på noden din er i ferd med å gå tomt | Nodens detaljer |
+| Enhet | Radiovarsler | Beskjeder fra noden din, for eksempel forespørsler om nøkkelverifisering og sikkerhetsadvarsler | Appen |
+| Enhet | Oppdaterings- og tilkoblingsvarsler | En fastvareoppdatering for noden din, eller et problem med å koble til igjen | Fastvareoppdatering, eller Tilkoblinger |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Som standard vises direktemeldinger, alarmer og beskjeder fra noden din på skjermen, mesh-invitasjoner og tjenestevarselet kommer uten lyd, og resten lager en lyd. Android beholder det du endrer på en kategori, og appen kan ikke tilbakestille det.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Alarmvarsler spiller en alarmlyd. Vil du at de også skal slippe gjennom Ikke forstyrr, åpner du kategorien og tillater at den overstyrer Ikke forstyrr — det er steget [Kom i gang](onboarding#critical-alerts-permission) tilbyr under oppsettet.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nye noder deler ett varsel, som teller dem og lister de fem nyeste. Det varsler høyst én gang hvert 15. minutt og oppdateres uten lyd mellom dem.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Tjenestevarselet blir liggende i varselpanelet mens MT_SW er tilkoblet i bakgrunnen. Det viser tilkoblingsstatus, og viser også fremdrift mens en fastvareoppdatering eller en forhåndsvalgsskanning kjører. På Android 16 og nyer kan du gjøre det om til et [adaptivt varsel](connections#adaptive-notifications) som viser mesh-nettet ditt eller én node i statuslinjen.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+På en TV kobler appen fra noden din når du forlater den, når eventuell fastvareoppdatering eller forhåndsvalgsskanning er ferdig, og kobler til igjen når du åpner den.
 
-## When a message notifies you
+> ℹ️ **Merk:** Skrivebordsappen har ingen varselkategorier. Den slår varsler av og på fra sine egne innstillinger i stedet, beskrevet i [Varselinnstillinger](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Når en melding varsler deg
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Ett varsel samler de siste meldingene i hver samtale. Om en ny melding legger seg til der, avhenger av hvor du er:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Leser du den samtalen:** ingenting vises, siden meldingen allerede er på skjermen.
+- **I appen, på en annen skjerm:** varselet oppdateres uten lyd.
+- **Andre steder:** varselet oppdateres og varsler deg slik kategorien er satt.
 
-## Acting from a notification
+Å dempe en samtale eller en kanal stanser varslene fra den, unntatt en melding som nevner deg. Å dempe en node stanser varslene fra den, selv når den nevner deg. Hvordan du demper, står i [Meldinger og kanaler](messages-and-channels). Et kritisk varsel varsler deg fortsatt mens du leser samtalen, og bare demping stanser det. En kanal dempet på radioen er også stille på telefonen, unntatt et kritisk varsel eller en melding som nevner deg.
 
-A message notification has three actions:
+## Handle fra et varsel
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Et meldingsvarsel har tre handlinger:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Svar** sender en melding til samtalen uten å åpne appen. Varselet oppdateres så det viser svaret ditt.
+- **Merk som lest** fjerner samtalens antall uleste og lukker varselet.
+- **👍** reagerer på den nyeste meldingen med tommel opp.
 
-## On a watch
+På Android 11 og nyer kan et meldingsvarsel også åpnes som en flytende boble, beskrevet i [Samtalebobler](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## På en klokke
 
-## Related Topics
+En Wear OS-klokke koblet til telefonen din viser alle MT_SW-varsler unntatt tjenestevarselet, som Android holder på telefonen fordi det aldri forsvinner. Et meldingsvarsel beholder handlingene sine på klokken, og **Svar** der kan tilby forslag til svar. Klokkens egne varselinnstillinger avgjør om MT_SW i det hele tatt vises på den.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Testvarsler
+
+I Innstillinger (skrivebord og telefon) finnes tre testknapper: «Test alarm (SOS)», «Test beskjed fra radioen» og «Test varsel om ny node». De viser med en gang hvordan varslene ser ut, og om de kommer frem i det hele tatt, uten å vente på en ekte hendelse. En type som er slått av i innstillingene, kommer heller ikke som test. Testen for nodevakthunden ligger i nodens detaljer.
+
+## Relaterte emner
+
+- [Meldinger og kanaler](messages-and-channels) — demping av samtaler og noder, bobler og meldingsstatus
+- [Kom i gang](onboarding) — varsel- og alarmstegene i oppsettet
+- [Fastvareoppdateringer](firmware) — skjermen et oppdateringsvarsel åpner
+- [Lokal mesh-oppdagelse](discovery) — hva en mesh-invitasjon tilbyr

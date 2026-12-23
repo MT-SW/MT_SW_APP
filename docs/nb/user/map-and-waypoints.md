@@ -1,9 +1,9 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Kart og veipunkter
+parent: Brukerveiledning
 nav_order: 6
 last_updated: 2026-12-22
-description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
+description: Vis nodeposisjoner på kartet, lag og del veipunkter, administrer kartlag, Site Planner og signalmålinger, og kontroller posisjonsdeling og personvern.
 aliases:
   - map
   - waypoints
@@ -16,264 +16,208 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Kart og veipunkter
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Kartskjermen viser de geografiske posisjonene til nodene i mesh-nettet ditt, sammen med delte veipunkter.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+I nettappen kjører kartet, nodekartene, sporene, traceroute-kartet og oppdagelseskartet på MapLibre, og [Site Planner](#site-planner) og [kartlag](#map-layers) fungerer der også. Importerte filer og dekningsestimater varer til du laster inn siden på nytt eller lukker nettleserfanen, og `.kmz`-filer kan ikke importeres. Frakoblede kart og terrengnedlastinger finnes bare i Android- og skrivebordsappene.
 
-## Map View
+## Kartvisning
 
-The map displays:
+Kartet viser:
+- **Nodeposisjoner** — fargede markører for hver node som rapporterer posisjon
+- **Veipunkter** — delte interessepunkter
+- **Din posisjon** — din nåværende GPS-posisjon
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Nodemarkører
 
-### Node Markers
+Hver node som rapporterer en posisjon vises som en **nodebrikke** med nodens korte navn. Brikken får nodens egen identitetsfarge (en stabil farge avledet fra nodenummeret) — den samme brikken som i nodelisten, så en node ser lik ut overalt. Markørfargen viser **ikke** om noden er på eller av nett. Når en nodes posisjon oppdateres live, pulserer markøren kort. Trykk på en brikke for å åpne nodens detaljer.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Kartkontroller
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Zoom** — klyp eller bruk knappene +/-
+- **Panorering** — dra for å utforske
+- **Midtstill** — trykk på posisjonsknappen for å følge din posisjon
+- **Nodetrykk** — trykk på en nodemarkør for å se detaljene
 
-### Map Controls
+Den flytende verktøylinjen gir raskt tilgang til kompasset, velgerne for karttype og lag, nodefiltre, Site Planner og posisjonssporing. Trykk på kompasset for å rette kartet mot nord, eller trykk på posisjonsknappen for å følge din nåværende posisjon. Mens kartet følger deg, slår kompasset i stedet retningslåsen av og på, slik at kartet roterer med telefonen. På **Google Play**-versjoner kommer en oppdateringsknapp med når et nettverkslag vises; på **FOSS** og **skrivebord** oppdaterer du et nettverkslag fra sin egen rad i lagarket i stedet.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Flytende verktøylinje på kartet med kompass, filter, oppdatering og posisjonskontroller](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Filtrere kartet
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Trykk på filterknappen i den flytende verktøylinjen for å åpne **Filtrer kart**. **Vis** styrer hva som tegnes: **Bare favoritter**, **Vis veipunkter**, **Vis presisjonssirkler**, og en glidebryter som skjuler noder du ikke har hørt fra på en stund. **Noderoller** er en brikke per enhetsrolle, pluss **Alle** for å vise hver rolle; en valgt brikke betyr at rollen vises. **Noder** snevrer utvalget ytterligere inn med **Skjul noder som er av nett**, **Vis bare direkte noder**, **Bare signerte**, **Bare kryptert**, **Ekskluder MQTT**, **Vis ignorerte noder** og **Inkluder ukjente** — de samme reglene som for nodelistens [filterbrytere](nodes).
 
-### Filtering the Map
+En prikk på filterknappen betyr at minst ett filter skjuler noder — sjekk den før du konkluderer med at mesh-nettet er stille. Når du slår av **Vis veipunkter**, skjules alle veipunkter, også dine egne. **Vis ignorerte noder** legger dem til på kartet i stedet for å vise bare dem — i motsetning til **Vis bare ignorerte noder** i nodelisten.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Mesh-visning i AR
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Mesh-visningen tegner noder og veipunkter over telefonens kamera, hver i retningen og på høyden der de står, med avstand og alderen på posisjonen. Den krever et bakkamera og en retningssensor, så den vises bare på Android-telefoner som har begge deler, i både Google Play- og FOSS-versjonene. Den finnes ikke på skrivebord. Når du åpner den, spør den først om kameratilgang og deretter om posisjon.
 
-## AR mesh view
+Trykk på knappen for mesh-visning (**Åpne mesh-visning**) blant kartknappene, ved siden av planleggeren, for å se hele mesh-nettet. Visningen åpnes først som **terrengpanorama**: horisonten rundt, sett fra der noden din står (posisjon og høyde), med nodene plassert mot den. Du endrer stedet med knappen «Fra»: noden din (standard), denne telefonen, en hvilken som helst annen node med posisjon, eller en posisjon du skriver inn selv. Antennehøyden beregnes som standard ut fra nodens høyde over havet («Fra node») og kan settes manuelt (2, 5, 10, 20 eller 30 m). Nodene tegnes som på kartet (en farget merkelapp med det korte navnet), med en **grønn** kant når de står over ryggen foran dem, og en **rød** når en rygg skjuler dem. Dra for å dreie visningen, velg terrengområdet (2, 5, 15, 25, 40, 80 eller 100 km; det laster bare terreng) og separat «Noder opptil» (25, 50, 100, 200, 500 eller 1000 km; 100 km som standard; noder utenfor terrengområdet tegnes fortsatt, og skjules bare av åser innenfor det lastede terrenget). Trykk på en node for å åpne detaljene. «Valg» setter høyden på antennene til nodene som vises, radiohorisont-faktoren (4/3, eller 1 for en ren geometrisk), synsfeltet (60°–360°), og om bare noder i sikte og navnene vises. Under «Valg» kan du også slå på **Bygninger** (av som standard): horisonten heves av bygningene i OpenStreetMap. Du laster dem ned én gang («Last ned bygninger», rundt den tilkoblede radioen: alle bygninger opptil 15 km, bare de høye — åtte etasjer eller 20 m og oppover — ved 25, 50 eller 100 km), og de leses fra enheten, så det er raskt å åpne panoramaet; «Slett lagrede bygninger» fjerner dem. Det er bare geometri: en node i sikte kan fortsatt være utenfor radiorekkevidde, og det avgjør linjeprofilen i planleggeren. Terrenget kommer fra samme kilde som planleggeren (du trenger internett), og metoden fra horisontvisningen i MeshRF (GPL-3.0). Kameraikonet øverst bytter til kameravisningen beskrevet nedenfor, og fra kameraet går du tilbake til panoramaet. Et spor eller en traceroute åpnes rett i kameravisningen. Visningen filtreres av de samme innstillingene i **Filtrer kart** som kartet. Nodelistens meny for trykk og hold, en nodes detaljside, dens kompassark, posisjonsloggen og et traceroute-kart åpner også visningen. Åpnet fra en node viser den bare den noden, pluss sporet eller ruten du kom fra. Panoramaet dreier seg med telefonen (knappen **Kompass**; et trykk på visningen slår kompasset av, så du kan se deg rundt for hånd). Knappen **Flytt** viser det samme kartet som hovedkartet (bakgrunnskart, zoom, noder som fargede merkelapper) med et kryss i midten: flytt det og slipp, så tegnes panoramaet på nytt fra det nye stedet, hvor som helst i området (**Tilbake til min node** gjenoppretter standardstedet). Bryteren **Bare favoritter** under «Valg» viser bare favorittnoder. Noder som ikke rapporterer en eksakt posisjon får **nøyaktighetssirkler**: en bakkesirkel på flyttekartet, en oval på størrelse med usikkerheten i panoramaet; slå dem av under «Valg». Området, antennehøydene, radiohorisont-faktoren og nodeområdet huskes. Visningen bruker de samme fargene som resten av appen. Under «Valg» finnes også **Frakoblet terreng**: knappen «Lagre terreng» lagrer terrenget rundt stedet du ser fra, på enheten, for hvert område opp til det som er valgt under «Hvor mye terreng skal lagres» (2, 5, 15, 25, 40, 80 eller 100 km; 100 km som standard). Det tar omtrent ti til noen titalls MB, og størrelsen vises. Det lagrede terrenget fungerer uten internett, og både panoramaet og linjeplanleggeren bruker det; «Slett lagret terreng» fjerner det. Utseendet på terrenget (glatte rygger, dalytåke, bergstruktur, skog, varmt lavt sollys) avhenger av innstillingen **Panorama-kvalitet** under «Flere valg»: _Automatisk_ (standard: starter på det beste og går ned av seg selv når bildet hakker), _Best_, _Veldig god_ eller _God_ (lett). Et manuelt valg slår av den automatiske modusen. Ryggene har en glassgradient med en lys kant; bergs- og skogstrukturen (korn og mørk skog i skråningene) slås på separat med innstillingen **Bergs- og skogstruktur** (av som standard).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Trykk** på en node for å åpne detaljsiden, eller på et veipunkt for å åpne informasjonen om det.
+- **Trykk og hold** på en node eller et veipunkt for å finne det. Visningen sier hvor mye du skal dreie og vippe, telefonen tikker etter hvert som du nærmer deg, og den pulserer en gang når du er på målet.
+- En node hvis posisjonsusikkerhet dekker din egen plass har ingen meningsfull retning, så den havner på radaren nederst i stedet. Pek telefonen ned for å forstørre radaren.
+- Geografiske gjerder rundt veipunkter tegnes opp, og visningen sier fra når du er innenfor ett.
+- [Signalmålingsøkter](#signal-survey) som vises på kartet, tegnes på bakken rundt deg, i samme farger, ut til omtrent 300 m. Mens en måling tas opp, sier visningen det med antall målinger, så du kan gå en rute og se dekningen fylles inn.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Når telefonens posisjon ikke har høyde, står mål på linje med deg, og visningen sier at høyden er omtrentlig. Uten kameratilgang, eller når telefonen er for varm, fortsetter visningen som et kompass.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Veipunkter
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Veipunkter er delte interessepunkter, synlige for alle i mesh-nettet ditt.
 
-## 3D map on Android XR
+### Lage et veipunkt
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Noden din må være tilkoblet — kartet ignorerer et trykk og hold når den ikke er det, fordi lagring av et veipunkt betyr at det kringkastes.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Trykk og hold på kartet der du vil ha det.
+2. Skriv inn et navn og eventuelt en beskrivelse.
+3. Velg et ikon/en emoji for veipunktet.
+4. Trykk **Send** for å dele det med mesh-nettet.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Veipunkter kringkastes alltid til hele mesh-nettet på hovedkanalen. Til forskjell fra en melding kan et veipunkt ikke rettes mot én kanal eller sendes som direktemelding.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Egenskaper for veipunkter
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Egenskap | Beskrivelse |
+|----------|-------------|
+| Navn | Kort identifikator (maks 29 tegn) |
+| Beskrivelse | Valgfri lengre beskrivelse |
+| Ikon | Synlig markør-emoji på kartet |
+| Låst | Hvis det er låst, kan bare skaperen redigere eller slette det |
+| Utløp | Valgfri dato og klokkeslett for automatisk fjerning |
+| Geografisk gjerde | Valgfritt område for varsel ved inn- og utgang — se [Geografiske gjerder for veipunkter](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Utløp for veipunkter
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Et veipunkt består til det slettes, med mindre du slår på **Utløper** i veipunktredigeringen. Bryteren setter utløpet åtte timer frem i tid; endre det med velgerne **Dato** og **Klokkeslett**. Når tidspunktet har passert, fjernes veipunktet. Det passer for midlertidige markører som samlingspunkter, faresoner eller møtesteder.
 
-## Waypoints
+Utløpte veipunkter skjules automatisk fra kartet, så de ikke roter til bildet. Nedtellingen for utløp bygger på det absolutte tidspunktet du valgte, ikke på en varighet fra da veipunktet ble laget eller mottatt.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Geografiske gjerder for veipunkter
 
-### Creating a Waypoint
+Ethvert veipunkt kan også definere et **geografisk gjerde** — et varselområde — slik at du eller andre får beskjed når en node går inn i det eller ut av det:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Sett en **radius for det geografiske gjerdet** med forhåndsvalgbrikkene (eller **Av** for å slå det av), eller trykk **Sett område på kartet** for å tegne et eget rektangulært område i stedet.
+2. Når et område er satt, slår du på **Varsle ved inngang** og/eller **Varsle ved utgang**.
+3. Valgfritt: slå på **Bare favoritter** for å begrense varslene til dine favorittnoder.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Siden veipunkter (og deres geografiske gjerder) kringkastes til hele mesh-nettet, varsles bare **skaperen** som standard. Hvis noen andre deler et veipunkt med geografisk gjerde med deg, tilbyr detaljvisningen en **Varsle meg om kryssinger**-valg, slik at du også kan få inn- og utgangsvarsler for det.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Administrere veipunkter
 
-### Waypoint Properties
+- Trykk på et veipunkt for å se navn, beskrivelse og radius for det geografiske gjerdet. På **Google Play**-versjoner åpner første trykk markørens informasjonsboble — trykk på boblen for å åpne selve veipunktet
+- **Låste veipunkter** kan bare endres i mesh-nettet av noden som låste dem
+- Ulåste veipunkter kan redigeres av alle i mesh-nettet mens du er tilkoblet en node — lagring kringkaster veipunktet på nytt
+- Når du bekrefter en sletting, fjernes din egen kopi. For å fjerne det også fra alles andre kart, velg **Slett for alle** i slettedialogen; den boksen vises bare for et veipunkt du kan endre (ulåst, eller låst av deg), og bare mens du er tilkoblet
 
-| Property    | Beskrivelse                                                                    |
-| ----------- | ------------------------------------------------------------------------------ |
-| Navn        | Short identifier (max 29 characters)                        |
-| Beskrivelse | Optional longer description                                                    |
-| Icon        | Visual marker emoji on the map                                                 |
-| Låst        | If locked, only the creator can edit or delete                                 |
-| Expiration  | Optional auto-remove date and time                                             |
-| Geofence    | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Kartlag
 
-### Waypoint Expiration
+Trykk på lagikonet på kartet for å åpne **Administrer kartlag**. Her importerer du egne overlegg i formatet `.kml`, `.kmz` eller GeoJSON, inkludert KMZ-bakkeoverlegg (georefererte bilder, for eksempel eksporterte topografiske eller flyfoto-fliser), som legges over kartet på de angitte grensene. Legg til et lag ved å velge en fil med **Legg til lag**, åpne en fil med MT_SW, eller dele den inn i appen fra en annen app. En fil som åpnes eller deles på denne måten avvises hvis den er over 50 MB (10 MB for GeoJSON). **Legg til nettverkslag** tar i stedet et navn og en `https://`-adresse som peker på en KML- eller GeoJSON-fil (`http://` fungerer også på skrivebord, men på Android bare for `localhost`); laget har da sin egen oppdateringsknapp i arket. Arket ruller som én side, slik at laglisten forblir synlig under en lang liste med nedlastede områder. På **Google Play**-versjoner oppdaterer verktøylinjens oppdateringsknapp alle synlige nettverkslag samtidig.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Størrelsen på et lag er begrenset for å beskytte minnet: et GeoJSON-lag over 10 MB og et KML- eller KMZ-lag over 50 MB avvises ved import og tegnes ikke, og en `.json`-fil som ikke er GeoJSON avvises. På **Google Play**-versjoner tegnes ikke et lag med mer detalj enn kartet har plass til, og en melding sier hvilket lag det gjelder.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
-
-### Waypoint Geofences
-
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
-
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
-
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
-
-### Managing Waypoints
-
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
-
-## Map Layers
-
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
-
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
-
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Importerte lag står i en liste med en bryter for å vise/skjule hvert lag og et valg for å fjerne det. Hvert lag — importert eller innebygd overlegg — har sin egen glidebryter for gjennomsiktighet når det er slått på, slik at et overlegg kan dempes i stedet for bare slås av. Dette virker på Google Play-versjonen, FOSS-versjonen og **skrivebord**, som deler det samme lageret og filvelgeren.
 
 ### Site Planner
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+**Site Planner** anslår RF-dekning for en sender og tegner den på kartet som et fargekodet overlegg. Åpne den med Site Planner-knappen i kartverktøylinjen, eller fra en nodes detaljside med **Anslå dekning** (vises bare for noder med kjent posisjon). Skjemaet har fire seksjoner:
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+- **Sted / sender**: navn, breddegrad og lengdegrad, **Sendereffekt (W)**, **Frekvens (MHz)**, **Antennehøyde (m)** og **Antennegevinst (dBi)**. Brikker som **Bruk nodens nåværende posisjon** og **Bruk kartets midte** fyller inn koordinatene.
+- **Mottaker**: **Mottakerfølsomhet (dBm)** og **Mottakerhøyde (m)**.
+- **Simuleringsvalg**: **Maks rekkevidde (km)**, fra 1 til 150.
+- **Visning**: **Fargepalett**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Trykk **Anslå dekning** for å kjøre den. Appen beregner anslaget selv, med propagasjonsmodellen ITU-R P.1812 over Mapterhorn-terreng, på Google Play, FOSS, skrivebord og nettappen likt. Terrenget lastes ned første gang et område beregnes, så det trinnet krever nettforbindelse; hvis det mislykkes, kommer skjemaet tilbake med en beskjed om å sjekke forbindelsen. Det ferdige anslaget legges til under **Administrer kartlag** som et lag for dekningsanslag, og kartet flytter seg til det.
 
-### Signal Survey
+### Signalmåling
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+Site Planner forutsier dekning; **signalmåling** måler den. Slå på **Ta opp** nederst i lagarket, og gå eller kjør med radioen. Hver pakke radioen hører over LoRa logges med signalstyrke (RSSI og SNR) og telefonens posisjon på det øyeblikket. Målingen lytter bare: den sender ingenting inn i mesh-nettet.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+![Kontroller for signalmåling som tar opp en økt, med fargeforklaring, bryter for varmekart og to økter i listen](../../assets/screenshots/map_signal_survey.png)
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Hver gang du slår på **Ta opp** starter en ny økt, og når du slår den av, avsluttes økten. Økten tegnes på kartet mens den tas opp: fargede ruter langs ruten din, der hver rute står for den beste målingen som ble tatt innenfor den. Rutene er omtrent 50 m på gatenivå og blir større når du zoomer ut, så en måling forblir synlig i byskala.
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+- **Farger** vurderer rutens beste SNR mot modem-presetet økten ble tatt opp på, den samme vurderingen som signalmåleren bruker: grønn er god, gul er grei, oransje er dårlig, og rød er for svak til å stole på. Se [Slik fungerer signalmåleren](signal-meter).
+- **Trykk på en rute** for å se SNR og RSSI, hvor mange målinger den har, hvor mange noder som ble hørt der, og når den siste kom. Linjer går fra ruten til hver node som ble hørt der direkte, i fargen til nodens signal, slik at du ser hvilken node som dekker hvilken gate. En linje ender der noden rapporterer sin posisjon, med den nøyaktigheten den deler; en node som ikke deler noen posisjon får ingen linje.
+- **Vis som varmekart** bytter rutene ut med en jevn glød i de samme fargene. Hver farge gløder der ruten gikk gjennom ruter med den vurderingen, så et sted du sto lenge, gløder ikke sterkere enn et du kjørte forbi. Ruter kan ikke trykkes på mens varmekartet vises.
+- **I [mesh-visningen i AR](#ar-mesh-view)** tegnes de synlige øktene på bakken rundt deg.
+- **Økter** listes under bryteren, nyeste først. Øyet viser eller skjuler en økt på kartet, nedlastingsknappen eksporterer målingene som CSV til en fil du velger, og søppelbøtta sletter den.
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Opptak er av til du slår det på, og forblir på til du slår det av eller appen avsluttes, så det bruker posisjon mens appen kjører i bakgrunnen. Målinger lagres per radio. De blir på enheten din med mindre du eksporterer dem, og de er med i en databasesikkerhetskopi. En måling plasseres der radioen står: av radioens egen GPS så lenge dens siste posisjon er under 15 sekunder gammel, ellers av telefonens posisjon hvis den er under 15 sekunder gammel og nøyaktig innen 50 m, eller ikke oppgir nøyaktighet i det hele tatt. En radio med fast posisjon, eller en GPS som melder at den står stille, plasseres på den posisjonen. For en radio tilkoblet over nettverk brukes telefonens posisjon bare mens radioen ikke rapporterer en posisjon selv, siden radioen kan stå et annet sted. Uten noen av dem logges ingenting; linjen under **Ta opp** sier hva som mangler, med en knapp for å gi tilgang eller åpne posisjonsinnstillingene. Opptaket pauses også mens ingen radio er tilkoblet og de første 15 sekundene etter tilkobling. Signalmåling fungerer på Android, iPhone/iPad og skrivebord. En datamaskin har ingen egen posisjon, så den bruker bare GPS-posisjonen til den tilkoblede radioen; til radioen har rapportert en, sier linjen under **Ta opp** at den venter på den.
 
-## Position Sharing
+## Posisjonsdeling
 
-### Enabling Position Sharing
+### Slå på posisjonsdeling
 
-Your node shares its GPS position based on:
+Noden din deler sin GPS-posisjon basert på:
+- **Kringkastingsintervall** — del posisjonen med en fast timer
+- **Smart posisjon** — del bare når du har flyttet deg langt nok; **Minste intervall** setter kortest tid mellom kringkastinger, og **Minste avstand** hvor langt du må flytte deg
+- **Fast posisjon** — publiser en breddegrad, lengdegrad og høyde du skriver inn selv, i stedet for GPS-avlesningen
+- **GPS-modus** — **Aktivert**, **Deaktivert** eller **Ikke til stede** på denne maskinvaren; tilbys bare mens **Fast posisjon** er av
 
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
+Still inn posisjonsoppførselen under **Innstillinger → Enhetskonfigurasjon → Posisjon**, og når du lagrer den, starter noden på nytt. Uten forbindelse åpnes skjermen skrivebeskyttet, med en melding om å koble til før noe endres. For hele listen over felt, se [Innstillinger — Radio og bruker](settings-radio-user).
 
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
+### Personvern
 
-### Privacy Considerations
+> 🔒 **Personvern:** Posisjonsdata kringkastes til alle noder på kanalen din. Hvis du ikke vil at posisjonen din deles, sett **GPS-modus** til **Deaktivert**, eller bruk en **Fast posisjon** et annet sted. For å fortsette å dele en posisjon uten å peke ut deg nøyaktig, rediger kanalen under **Innstillinger → Kanaler**, slå av **Presis posisjon**, og sett glidebryteren under den — kanalen publiserer da et omtrentlig område, vist som ± en avstand, i stedet for et eksakt punkt. En kanal som ikke er trygt kryptert (en énbyte-nøkkel, standardnøkkelen, eller ingen nøkkel på hovedkanalen eller på en sekundær kanal der hovedkanalen er en av disse) kan ikke bære presis posisjon: bryteren er deaktivert med «Ikke tilgjengelig på en kanal som ikke er trygt kryptert», og glidebryteren stopper på 15 bit.
 
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
+## Kartkilder
 
-## Map Sources
+Alle versjoner tilbyr en velger for bakgrunnskart fra kartverktøylinjen. **Google Play**-versjoner åpner med Googles egne karttyper; **FOSS** og **skrivebord** åpner med MapLibres vektorstiler. Lenger ned i velgeren for bakgrunnskart tilbyr alle tre de samme rasterbakgrunnskartene:
 
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
+| Bakgrunnskart | Merknader |
+| --- | --- |
+| Normal / Satellitt / Terreng / Hybrid | Bare Google Play — Googles egne karttyper |
+| Liberty | Standard på FOSS og skrivebord. Vektorbasert gatekart |
+| Positron | Bare FOSS og skrivebord. Vektorkart med lav kontrast; nodemarkørene forblir lesbare over det |
+| Dark | Bare FOSS og skrivebord. Vektorkart tilpasset mørke temaer |
+| OpenStreetMap | Klassiske rasterbaserte gateflisser |
+| OpenTopoMap | Rasterbasert topografisk kart |
+| USGS Topo / USGS Imagery | Bare USA |
+| Esri Topo / Esri Imagery | Topografisk kart og satellittbilder |
 
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Mørk                                  | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
+Overlegg kan slås på over ethvert bakgrunnskart, fra lagarket:
 
-Overlays can be toggled on top of any base map, from the layers sheet:
+- **Værradar** — NOAA NEXRAD-refleksjon (dekning i USA)
+- **Skyggerelieff** — terrengrelieff fra en nettbasert flisekilde, bare på **FOSS** og **skrivebord**; Google Play tegner skyggerelieff fra nedlastet frakoblet terreng i stedet. Nyttig for å forstå hvorfor en forbindelse svikter, siden LoRa-rekkevidden begrenses av terrenget
 
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
+### Legge til en egen flisekilde
 
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Ethvert XYZ-flisendepunkt kan legges til som bakgrunnskart, på alle versjoner og på skrivebord. Åpne **Administrer egne flisekilder** nederst i velgeren for bakgrunnskart, og lim inn en URL-mal med `{z}`, `{x}` og `{y}` — pluss `{s}` hvis leverandøren bruker roterende underdomener. For eksempel en nasjonal kartjeneste:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+På **Android** må malen bruke `https://`; vanlig `http://` fungerer bare for `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Fliser lagres i mellomlager på disken, så panorering laster ikke ned på nytt det du nettopp så på.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+På **Android** importerer den samme skjermen også et lokalt `.mbtiles`-arkiv for fullt frakoblet bruk.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+På **FOSS**-versjoner velger du først et vektorbakgrunnskart — Liberty, Positron eller Dark — siden en nedlasting er definert mot en vektorstil, og **Start nedlasting** forblir deaktivert over et rasterkart. Ramm inn området du vil ha på skjermen, og trykk deretter **Start nedlasting** i seksjonen **Hurtigbufferadministrator** i lagarket: det lager en pakke på pause som dekker det nåværende zoomnivået pluss to nivåer dypere. Trykk play på pakkens rad for å laste den ned. Mens den frakoblede databasen åpnes, viser seksjonen en fremdriftslinje. Hvis den ikke kan åpnes, står det **Frakoblede kart er ikke tilgjengelige på denne enheten** i seksjonen, og **Start nedlasting** forblir deaktivert. Hvis området ikke kan lagres, står det **Kunne ikke lagre dette området for frakoblet bruk** i seksjonen.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+På **Google Play** laster seksjonen **Frakoblet-administrator** i lagarket i stedet ned sine egne frakoblede områder — vann, veier og administrative grenser hentet fra det offentlige Protomaps-grunnkartet, tegnet direkte som kartformer i stedet for rasterfliser. Ramm inn området du vil ha, trykk **Start nedlasting**, og når den er ferdig, slå på **Vis på kartet** for å tegne den. Bryteren er av som standard, så en nedlasting aldri dekker det levende kartet uten at du har bedt om det. Uten nett nevner den også stedene og vannene i synsfeltet. **Skrivebord** har ingen nedlasting av frakoblede bakgrunnskart, selv om det frakoblede terrenget beskrevet neste gang fungerer der.
 
-### Offline terrain
+### Frakoblet terreng
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Skyggerelieff og høydekurver kan også lastes ned for frakoblet bruk, slik at et nedlastet område fortsatt viser hvorfor en forbindelse svikter når det ikke finnes nett. Terrengdataene kommer fra Mapterhorn og krediteres på kartet. På **Google Play** har hver nedlastet region i listen **Frakoblet-administrator** en knapp **Last ned terreng**. Terrenget knyttes til regionen og deler dens lagringsgrense, og et område som er for stort for terreng ber deg zoome inn eller velge en mindre region. Når terrenget er lastet ned, erstattes knappen av bryterne **Skyggerelieff** og **Høydekurver**, begge av til du slår dem på. Skyggerelieff tegnes med full styrke til ett zoomnivå forbi det dypeste terrenget som er lastet ned for stedet, toner ut til halv styrke to nivåer forbi og er borte etter tre; høydekurver fortsetter å tegnes.
+På **Google Play** tilbyr **Skyggerelieff**, når den er på, også **Skyggelegg daler**, av som standard, som mørkelegger daler og kløfter etter hvor lite himmel de ser, uansett hvilken vei de vender mot lyset. På **FOSS** og **skrivebord** har lagarket en egen seksjon **Frakoblet terreng**: ramm inn området, trykk **Start nedlasting**, og skyggerelieff og høydekurver tegnes automatisk fra da av, når det nedlastede området er i synsfeltet.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Gå frakoblet
 
-### Going offline
+En pille med teksten **Frakoblet — viser lagrede kartdata** vises over kartet når enheten ikke har nettforbindelse. På **Google Play**-versjoner, hvis du har importert et lokalt `.mbtiles`-arkiv, bytter kartet automatisk til det i det øyeblikket nettet forsvinner — ingen bryter å huske — og bytter tilbake når du er koblet til igjen, så lenge du ikke har valgt et annet bakgrunnskart selv i mellomtiden. På **FOSS**-versjoner fortsetter et nedlastet frakoblet område å tegnes av seg selv; pillen er der bare for informasjon. **Skrivebord** laster ned frakoblet terreng, men ingen pakker med bakgrunnskart, så pillen er også bare informativ der.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Relaterte emner
 
-## Related Topics
+- [Noder](nodes) — vis og filtrer nodelisten din
+- [Nodemålinger](node-metrics) — signalkvalitet og posisjonshistorikk for enkeltnoder
+- [Lokal mesh-oppdagelse](discovery) — traceroute og naboinformasjon for å forstå mesh-topologien
+- [Enheter og språk](units-and-locale) — visningsformater for avstand og koordinater
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Propagasjonslag
+
+Innstillingene for kartlag har en seksjon **Propagasjon (værvarsel)**: et fargelagt lag viser hvor været utvider rekkevidden til radiobåndet ditt. Den har et valg av type, en gjennomsiktighetsglidebryter, en timeglidebryter (et 24-timers varsel) og automatisk oppdatering. Beskrivelse: [MT_SW-funksjoner](mt-sw-features). Data: Open-Meteo.com (CC BY 4.0). Varselet lastes ned for **områder**: du kan legge til flere (opptil 8), mindre, større, mer eller mindre detaljerte (**Legg til område for denne visningen**, med et valg av detaljnivå: normal, detaljert, svært detaljert). Områder kan overlappe; der de gjør det, tegnes det med det finere rutenettet øverst. Hvert område kan få et navn (et navnefelt når du legger til; uten navn heter de «Område 1, 2…»), og når det er flere av dem, tegnes konturene deres på kartet. Hvert område fjernes for seg med søppelbøtta, og **Oppdater alle områder** laster ned dem alle samtidig, hver innenfor sine egne grenser. Områdene lagres på enheten; automatisk oppdatering fornyer dem alle samtidig når det eldste varselet er noen timer gammelt.
