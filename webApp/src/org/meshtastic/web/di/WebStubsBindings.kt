@@ -51,13 +51,13 @@ import org.meshtastic.feature.docs.translation.NoOpDocTranslator
 import org.meshtastic.feature.map.hud.CameraPoseProvider
 import org.meshtastic.feature.map.hud.PhonePressureProvider
 import org.meshtastic.feature.node.compass.CompassHeadingProvider
+import org.meshtastic.web.platform.WebCameraPoseProvider
 import org.meshtastic.web.platform.WebCompassHeadingProvider
 import org.meshtastic.web.platform.WebFileService
 import org.meshtastic.web.platform.WebLocationRepository
 import org.meshtastic.web.platform.WebLocationService
 import org.meshtastic.web.platform.WebMeshLocationManager
 import org.meshtastic.web.platform.WebPhoneLocationProvider
-import org.meshtastic.web.stub.NoopCameraPoseProvider
 import org.meshtastic.web.stub.NoopLocaleChangeNotifier
 import org.meshtastic.web.stub.NoopLockdownPassphraseStore
 import org.meshtastic.web.stub.NoopPhonePressureProvider
@@ -97,7 +97,7 @@ object WebStubsBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun provideCameraPoseProvider(): CameraPoseProvider = NoopCameraPoseProvider()
+    fun provideCameraPoseProvider(): CameraPoseProvider = WebCameraPoseProvider()
 
     @Provides
     @SingleIn(AppScope::class)

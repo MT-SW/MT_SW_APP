@@ -17,5 +17,12 @@
 package org.meshtastic.core.ui.util
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 
-@Composable actual fun rememberMeshHudSupported(): Boolean = false
+/** The camera view needs a camera and motion sensors: offered on touch devices, not on a computer. */
+@Composable actual fun rememberMeshHudSupported(): Boolean = remember { hasCameraAndSensors() }
+
+private fun hasCameraAndSensors(): Boolean = js(
+    "!!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && " +
+        "typeof DeviceOrientationEvent !== 'undefined' && navigator.maxTouchPoints > 0",
+)
