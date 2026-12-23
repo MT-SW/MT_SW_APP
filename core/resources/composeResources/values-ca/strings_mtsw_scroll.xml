@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Velocitat de desplaçament de les llistes</string>
+    <string name="scroll_motion_scale_info">Com de ràpid torna a dalt la llista de nodes o de converses quan tornes a prémer la seva pestanya. Cap a la dreta, més lent i tranquil; cap a l’esquerra, més ràpid; a l’extrem esquerre la llista hi salta de cop. Des de lluny, primer s’acosta i després llisca suaument la resta.</string>
+</resources>

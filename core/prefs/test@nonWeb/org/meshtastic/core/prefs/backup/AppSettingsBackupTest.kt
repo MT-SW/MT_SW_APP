@@ -114,6 +114,7 @@ class AppSettingsBackupTest {
         from.ui.edit {
             it[booleanPreferencesKey("floating-nav-bar")] = true
             it[intPreferencesKey("ui-option-navbar.look")] = 3
+            it[intPreferencesKey("ui-option-motion.scrollScale")] = 10
             it[stringPreferencesKey("font-family-name")] = "Inter"
             it[longPreferencesKey("some-long")] = 1_234_567_890_123L
             it[booleanPreferencesKey("live-activity")] = false
@@ -130,6 +131,7 @@ class AppSettingsBackupTest {
         val ui = to.ui.data.first()
         assertEquals(true, ui[booleanPreferencesKey("floating-nav-bar")])
         assertEquals(3, ui[intPreferencesKey("ui-option-navbar.look")])
+        assertEquals(10, ui[intPreferencesKey("ui-option-motion.scrollScale")])
         assertEquals("Inter", ui[stringPreferencesKey("font-family-name")])
         assertEquals(1_234_567_890_123L, ui[longPreferencesKey("some-long")])
         assertEquals(false, ui[booleanPreferencesKey("live-activity")])

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Luas scrollaithe na liostaí</string>
+    <string name="scroll_motion_scale_info">Cé chomh tapa agus a fhilleann liosta na nód nó na gcomhráite ar an mbarr nuair a bhrúnn tú a chluaisín arís. Ar dheis níos moille agus níos suaimhní, ar chlé níos tapúla; ag an gceann clé léimeann an liosta láithreach. I bhfad síos, léimeann sé níos gaire ar dtús agus sleamhnaíonn an chuid eile.</string>
+</resources>

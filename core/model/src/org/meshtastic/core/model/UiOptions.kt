@@ -201,6 +201,9 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
          */
         const val LIST_MOTION_SCALE = "motion.listScale"
 
+        /** How long a list glides back to its top after its tab is pressed again; further right = slower. */
+        const val SCROLL_MOTION_SCALE = "motion.scrollScale"
+
         /**
          * How the list rows move: [LIST_MOTION_SLIDE_FADE] (slide to the new place and fade), [LIST_MOTION_SLIDE] or
          * [LIST_MOTION_FADE].
@@ -526,6 +529,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(POP_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(POP_MOTION_STYLE, POP_MOTION_GROW)
             put(LIST_MOTION_SCALE, MOTION_SCALE_DEFAULT)
+            put(SCROLL_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(ROUTE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(CHART_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(LIST_MOTION_STYLE, LIST_MOTION_SLIDE_FADE)

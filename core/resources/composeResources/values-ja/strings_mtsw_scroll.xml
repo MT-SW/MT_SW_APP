@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">リストのスクロール速度</string>
+    <string name="scroll_motion_scale_info">タブをもう一度押したとき、ノード一覧や会話一覧が先頭に戻る速さです。右ほどゆっくり、左ほど速くなり、左端ではすぐに移動します。遠い場合は、まず近くへ移動してから残りをなめらかにスクロールします。</string>
+</resources>

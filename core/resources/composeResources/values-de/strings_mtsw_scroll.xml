@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Scrolltempo der Listen</string>
+    <string name="scroll_motion_scale_info">Wie schnell die Knoten- oder Chatliste nach oben zurückkehrt, wenn du ihren Tab erneut drückst. Weiter rechts langsamer und ruhiger, weiter links schneller; ganz links springt die Liste sofort. Von weit unten springt sie erst näher heran und gleitet den Rest.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Rýchlosť posúvania zoznamov</string>
+    <string name="scroll_motion_scale_info">Ako rýchlo sa zoznam uzlov alebo konverzácií vráti hore po ďalšom stlačení jeho karty. Doprava pomalšie a pokojnejšie, doľava rýchlejšie; na ľavom konci zoznam skočí hneď. Z veľkej diaľky najprv preskočí bližšie a zvyšok cesty plynulo dôjde.</string>
+</resources>

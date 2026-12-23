@@ -25,10 +25,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.meshtastic.core.ui.assistant.assistantHighlight
+import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.theme.AppTheme
 import kotlin.math.roundToInt
 
@@ -41,6 +43,8 @@ fun <T> SliderPreference(
     onValueChange: (T) -> Unit,
     modifier: Modifier = Modifier,
     summary: String? = null,
+    icon: ImageVector? = null,
+    info: (@Composable () -> Unit)? = null,
 ) {
     if (items.isEmpty()) return
 
@@ -65,6 +69,8 @@ fun <T> SliderPreference(
             )
         },
         overlineContent = { Text(text = title) },
+        leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
+        trailingContent = info,
         supportingContent = {
             Column {
                 summary?.let { Text(text = it, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) }

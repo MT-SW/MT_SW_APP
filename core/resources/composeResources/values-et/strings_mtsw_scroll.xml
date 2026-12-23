@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Loendite kerimiskiirus</string>
+    <string name="scroll_motion_scale_info">Kui kiiresti sõlmede või vestluste loend üles naaseb, kui vajutad uuesti selle vahekaardile. Paremale aeglasem ja rahulikum, vasakule kiirem; vasakus otsas hüppab loend kohe. Kaugelt hüppab loend kõigepealt lähemale ja libiseb ülejäänud tee sujuvalt.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">목록 스크롤 속도</string>
+    <string name="scroll_motion_scale_info">탭을 다시 눌렀을 때 노드 목록이나 대화 목록이 맨 위로 돌아가는 속도입니다. 오른쪽일수록 느리고 차분하며, 왼쪽일수록 빠릅니다. 왼쪽 끝에서는 즉시 이동합니다. 멀리 있으면 먼저 가까이 건너뛴 뒤 나머지를 부드럽게 이동합니다.</string>
+</resources>

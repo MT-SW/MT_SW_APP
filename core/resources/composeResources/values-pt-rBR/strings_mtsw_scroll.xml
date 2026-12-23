@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Velocidade de rolagem das listas</string>
+    <string name="scroll_motion_scale_info">Com que rapidez a lista de nós ou de conversas volta ao topo quando você toca de novo na aba. Para a direita, mais devagar e calmo; para a esquerda, mais rápido; na ponta esquerda a lista salta na hora. De longe, primeiro ela se aproxima e depois desliza suavemente o resto.</string>
+</resources>

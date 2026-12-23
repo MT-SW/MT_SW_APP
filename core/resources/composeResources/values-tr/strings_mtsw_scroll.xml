@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Liste kaydırma hızı</string>
+    <string name="scroll_motion_scale_info">Sekmesine tekrar bastığınızda düğüm veya sohbet listesinin en üste ne kadar hızlı döndüğü. Sağa doğru daha yavaş ve sakin, sola doğru daha hızlı; en solda liste hemen atlar. Uzaktaysa liste önce yakına atlar, kalan yolu akıcı biçimde kayar.</string>
+</resources>

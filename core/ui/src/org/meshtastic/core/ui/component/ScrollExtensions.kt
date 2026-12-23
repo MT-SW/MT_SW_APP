@@ -37,8 +37,8 @@ const val SCROLL_GLIDE_MS = 1400
 /** The part of the time a glide takes however short it is; the rest grows with the way. */
 private const val GLIDE_SHORTEST = 0.5f
 
-/** [SCROLL_GLIDE_MS] as the slider of the list movements has it; 0 with the animations off. */
-@Composable fun rememberScrollGlideMillis(): Int = rememberMotionMillis(SCROLL_GLIDE_MS, UiOptions.LIST_MOTION_SCALE)
+/** [SCROLL_GLIDE_MS] as the slider of the scrolling in Look has it; 0 with it off. */
+@Composable fun rememberScrollGlideMillis(): Int = rememberMotionMillis(SCROLL_GLIDE_MS, UiOptions.SCROLL_MOTION_SCALE)
 
 /**
  * Executes the smart scroll-to-top policy.

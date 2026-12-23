@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Luetteloiden vieritysnopeus</string>
+    <string name="scroll_motion_scale_info">Kuinka nopeasti solmu- tai keskusteluluettelo palaa ylös, kun painat sen välilehteä uudelleen. Oikealle hitaampi ja rauhallisempi, vasemmalle nopeampi; vasemmassa päässä luettelo hyppää heti. Kaukaa luettelo hyppää ensin lähemmäs ja liukuu loppumatkan.</string>
+</resources>

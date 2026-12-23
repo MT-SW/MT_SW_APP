@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Velocidade de desprazamento das listas</string>
+    <string name="scroll_motion_scale_info">A rapidez coa que a lista de nodos ou de conversas volve arriba ao premer de novo a súa lapela. Cara á dereita, máis lento e tranquilo; cara á esquerda, máis rápido; no extremo esquerdo a lista salta ao instante. Desde lonxe, primeiro achégase e despois esvara suavemente o resto.</string>
+</resources>

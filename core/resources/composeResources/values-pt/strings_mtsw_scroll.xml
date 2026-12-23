@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Velocidade de deslocamento das listas</string>
+    <string name="scroll_motion_scale_info">A rapidez com que a lista de nós ou de conversas volta ao topo quando prime de novo o separador. Para a direita, mais lento e calmo; para a esquerda, mais rápido; na ponta esquerda a lista salta de imediato. De longe, primeiro aproxima-se e depois desliza suavemente o resto.</string>
+</resources>

@@ -29,6 +29,7 @@ import org.meshtastic.core.resources.ic_keyboard_arrow_down
 import org.meshtastic.core.resources.ic_keyboard_arrow_left
 import org.meshtastic.core.resources.ic_keyboard_arrow_right
 import org.meshtastic.core.resources.ic_keyboard_arrow_up
+import org.meshtastic.core.resources.ic_mtsw_scroll_speed
 import org.meshtastic.core.resources.ic_open_in_full
 
 val MeshtasticIcons.ArrowBack: ImageVector
@@ -39,6 +40,8 @@ val MeshtasticIcons.KeyboardArrowDown: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_keyboard_arrow_down)
 val MeshtasticIcons.KeyboardArrowUp: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_keyboard_arrow_up)
+val MeshtasticIcons.ScrollSpeed: ImageVector
+    @Composable get() = styledVectorResource(Res.drawable.ic_mtsw_scroll_speed)
 val MeshtasticIcons.KeyboardArrowLeft: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_keyboard_arrow_left)
 val MeshtasticIcons.KeyboardArrowRight: ImageVector

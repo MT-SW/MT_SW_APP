@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">清單捲動速度</string>
+    <string name="scroll_motion_scale_info">再次按下分頁時，節點清單或對話清單回到頂端的速度。越往右越慢越平穩，越往左越快；最左端會立即跳到頂端。距離很遠時，清單會先跳到附近，再平順地捲完剩下的部分。</string>
+</resources>

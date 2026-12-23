@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Skrunhraði lista</string>
+    <string name="scroll_motion_scale_info">Hversu hratt listinn yfir hnúta eða samtöl fer aftur efst þegar þú ýtir aftur á flipann. Til hægri hægar og rólegar, til vinstri hraðar; lengst til vinstri stekkur listinn strax. Úr fjarlægð stekkur hann fyrst nær og rennur svo mjúklega restina.</string>
+</resources>

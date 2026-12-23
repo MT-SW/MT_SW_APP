@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scroll_motion_scale">Hitrost drsenja seznamov</string>
+    <string name="scroll_motion_scale_info">Kako hitro se seznam vozlišč ali pogovorov vrne na vrh po ponovnem pritisku na njegov zavihek. Desno počasneje in mirneje, levo hitreje; na levem koncu seznam skoči takoj. Od daleč seznam najprej skoči bliže, preostanek poti pa gladko prepelje.</string>
+</resources>

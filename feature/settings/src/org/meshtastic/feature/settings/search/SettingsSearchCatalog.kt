@@ -205,6 +205,7 @@ import org.meshtastic.core.resources.restore_look
 import org.meshtastic.core.resources.ring_style_thin
 import org.meshtastic.core.resources.route_motion_scale
 import org.meshtastic.core.resources.route_motion_style
+import org.meshtastic.core.resources.scroll_motion_scale
 import org.meshtastic.core.resources.single_instance_title
 import org.meshtastic.core.resources.skip_bad_time_chart_points
 import org.meshtastic.core.resources.smart_features_title
@@ -497,6 +498,7 @@ object SettingsSearchCatalog {
             Res.string.pop_motion_style to SettingsRoute.ElementLook,
             Res.string.list_motion_scale to SettingsRoute.ElementLook,
             Res.string.list_motion_style to SettingsRoute.ElementLook,
+            Res.string.scroll_motion_scale to SettingsRoute.ElementLook,
             Res.string.list_reorder_delay to SettingsRoute.ElementLook,
             Res.string.message_motion_scale to SettingsRoute.ElementLook,
             Res.string.message_reveal to SettingsRoute.ElementLook,

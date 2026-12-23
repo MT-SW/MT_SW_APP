@@ -31,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
@@ -208,6 +209,8 @@ import org.meshtastic.core.resources.route_motion_style
 import org.meshtastic.core.resources.route_motion_style_both
 import org.meshtastic.core.resources.route_motion_style_fade
 import org.meshtastic.core.resources.route_motion_style_thicken
+import org.meshtastic.core.resources.scroll_motion_scale
+import org.meshtastic.core.resources.scroll_motion_scale_info
 import org.meshtastic.core.resources.value_motion_scale
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.ExpandMotion
@@ -219,6 +222,7 @@ import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.icon.DisplaySettings
 import org.meshtastic.core.ui.icon.Download
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.ScrollSpeed
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.core.ui.icon.WavingHand
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
@@ -688,6 +692,20 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         onChange,
     )
     MotionScaleSlider(Res.string.list_motion_scale, UiOptions.LIST_MOTION_SCALE, options, onChange)
+    MotionScaleSlider(
+        title = Res.string.scroll_motion_scale,
+        option = UiOptions.SCROLL_MOTION_SCALE,
+        options = options,
+        onChange = onChange,
+        icon = MeshtasticIcons.ScrollSpeed,
+        info = {
+            InfoButton(
+                Res.string.scroll_motion_scale,
+                Res.string.scroll_motion_scale_info,
+                tint = MaterialTheme.colorScheme.StatusYellow,
+            )
+        },
+    )
     ListReorderDelayDropdown(options, onChange)
     MotionStyleDropdown(
         Res.string.message_motion_style,
@@ -798,6 +816,8 @@ private fun MotionScaleSlider(
     option: String,
     options: UiOptions,
     onChange: (String, Int) -> Unit,
+    icon: ImageVector? = null,
+    info: (@Composable () -> Unit)? = null,
 ) {
     SliderPreference(
         title = stringResource(title),
@@ -818,6 +838,8 @@ private fun MotionScaleSlider(
             onChange(option, it)
         },
         summary = stringResource(Res.string.page_motion_scale_summary),
+        icon = icon,
+        info = info,
     )
 }
 
