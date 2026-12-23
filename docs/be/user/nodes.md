@@ -1,6 +1,6 @@
 ---
-title: Nodes
-parent: User Guide
+title: Вузлы
+parent: Кіраўніцтва карыстальніка
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,314 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# Вузлы
 
-The Nodes screen lists every node visible on your mesh.
+Экран «Вузлы» паказвае ўсе вузлы, якія відаць у вашай mesh-сетцы.
 
-## Node list
+## Спіс вузлоў
 
-The node list shows every node your node has heard, including:
+Спіс вузлоў паказвае ўсе вузлы, пра якія чуў ваш вузел, у тым ліку:
+- **Назва вузла** — доўгая назва вузла або адлюстроўваемая назва, якую вы далі (гл. [Адлюстроўваемыя назвы](#display-names))
+- **Кароткая назва** — 4-знакавы ідэнтыфікатар
+- **Якасць сігналу** — SNR, RSSI і слоўнае вызначэнне якасці, паказваецца толькі для вузлоў, пра якія ваш вузел чуў напрамую. У поўным макеце вузел, які дасягаецца праз рэтранслятар, тут паказвае колькасць пераходаў; вузел, пра які чулі толькі праз MQTT, не паказвае ніводнага з гэтых значэнняў
+- **Апошні раз чуты** — час з апошняй сувязі
+- **Адлегласць** — прыблізная адлегласць (калі вузлы дзеляцца пазіцыяй)
+- **Вышыня** — вышыня па апошняй пазіцыі вузла, паказваецца толькі калі ў ёй ёсць вышыня
+- **Батарэя** — узровень зараду аддаленага вузла (калі ўключана тэлеметрыя)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Што паказвае спіс
 
-### Choosing what the list shows
+Спіс мае два шчыльнасці, якія задаюцца ў **Налады → Макет вузлоў**. **Поўны** паказвае кожнае поле, якое вузел перадаў, і хавае тыя, якіх няма. **Кампактны** змяшчае на экране больш вузлоў, і вы самі выбіраеце палі — **Харчаванне**, **Час апошняга прыёму**, **Адноснасць часу апошняга прыёму**, **Адлегласць і напрамак**, **Пераходаў наперадзе**, **Сігнал (толькі напрамую)**, **Канал** і **Прылада і роля**. Пераключальнік **Метрыкі асяроддзя** дзейнічае для абедзвюх шчыльнасцяў. Папярэдні прагляд над пераключальнікамі паказвае вынік, перш чым вы выйдзеце з экрана.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Дадатковыя даныя пад вузлом
 
-### Node Status indicators
+Дадатковы радок пад кожным вузлом мае тры часткі, якія ўключаюцца ў **Налады → Макет вузлоў**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Метрыкі асяроддзя** — напружанне і ток з датчыка (з пакета асяроддзя або харчавання; напружанне побач з працэнтам зараду не паўтараецца) уверсе, а пад імі ўсе метэаданчыкі (тэмпература, вільготнасць, ціск, вецер, дождж, святло, УФ і іншыя). Занімае столькі радкоў, колькі трэба.
+- **Дадатковая статыстыка → Эфір** — з кароткімі подпісамі (без іх, калі ўключана «Толькі значкі»). Вузел з колькасцю пераходаў паказвае гэтыя даныя толькі значкамі, справа ад радка «Пераходы», без дадатковага радка: загружанасць канала і час у эфіры (для вузлоў, акрамя вашага, бо ваш ужо паказаны вышэй) і ўзровень шуму (з карэкцыяй LNA, калі яна задана).
+- **Дадатковая статыстыка → Пакеты** — асобны радок справа: TX, RX, B (drop), D (дублікаты) і Перасл. (рэтранслявана).
+- **Дадатковая статыстыка → Абсталяванне** — асобны радок справа: ЦП, выкарыстаная памяць (RAM), flash і PSRAM, а таксама сіла Wi-Fi сігналу вузла.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Усе тры варыянты статыстыкі ўключаны па змаўчанні. Паказваюцца толькі самыя новыя даныя з пакетаў вузла, без гісторыі і без жывых вымярэнняў; калі ў апошнім пакеце няма значэння, яно бярэцца з больш ранняга. Палі, якія вузел не дасылае, хаваюцца.
 
-### Node roles
+Паказ: **Старонкі** (па адной старонцы; старонкі мяняюцца самі, а гортанне ўлева або ўправа мяняе іх уручную і на імгненне спыняе аўтаматычную змену) або **Усе адразу**. Пераключальнік **Толькі значкі (без подпісаў)** працуе незалежна ад макета; кнопка (i) побач растлумачвае значкі. Папярэдні прагляд у наладах адлюстроўвае ўсе пераключальнікі адразу.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Паказчыкі стану вузла
 
-| Role              | Апісанне                                                                                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CLIENT            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| CLIENT MUTE       | Receives but doesn't retransmit                                                                                                                        |
-| CLIENT HIDDEN     | Like Client Mute, plus hides from node list                                                                                                            |
-| ROUTER            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| ROUTER LATE       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| TRACKER           | Optimized for position reporting at regular intervals                                                                                                  |
-| SENSOR            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK TRACKER       | TAK position reporting only                                                                                                                            |
-| LOST AND FOUND    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Паказчык | Значэнне |
+|-------|---------|
+| Зялёны час апошняга прыёму | Вузел чуўся на працягу апошніх 2 гадзін |
+| Звычайны час апошняга прыёму | Вузел не чуўся больш за 2 гадзіны |
+| Аранжавы час апошняга прыёму з перакрэсленым значком сігналу | Вузел не чуўся з моманту змены LoRa-налад вашага вузла, таму яго нельга дасягнуць адсюль |
+| Перакрэсленая назва | Вузел, які вы ігнаруеце |
+| ⭐ Абранае | Вузел, які вы пазначылі як абранае. |
 
-### Choosing a role
+Асобнага статусу «адсутнічае» няма, але аранжавы стан недасяжнасці мае перавагу над зялёным: вузел можа быць у сеткі і пры гэтым быць недасяжным на вашых бягучых наладах. Вузлы, вядомыя толькі праз MQTT, ніколі не паказваюцца як недасяжныя. Аранжавы стан патрабуе, каб ваш вузел працаваў на прашыўцы 2.8.1 або навейшай — гэта першая версія, якая паведамляе, пра якія вузлы чула на сваіх бягучых LoRa-наладах.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Колеры зараду на спісе
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Узровень зараду на спісе вузлоў афарбаваны, каб вы бачылі стан харчавання адразу. Колеры тыя самыя, што і ўсюды ў праграме:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Колер | Узровень зараду | Значэнне |
+|-------|---------------|---------|
+| Залаты | 50% і вышэй (і знешняе харчаванне) | Добра |
+| Чырвоны | ад 20% да 49% | Прыдатна: час падумаць пра зарадку |
+| Фіялетавы | менш за 20% | Нізкі: вузел можа хутка выпасці з сеткі |
 
-### Security indicators
+Вузел на знешнім харчаванні (адаптар, сонечная панэль) паказваецца як цалкам зараджаны.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Здароўе сеткі і колеры
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Экран **Здароўе сеткі** паказвае, як спраўляюцца ўсе вузлы разам. Уверсе — кольцо з доляй вузлоў у добрым стане, колькасць вузлоў у кожным стане і колькі з іх у сеткі. Кожная ўкладка (Харчаванне, Сігнал, Эфір, Асяроддзе, Рэсурсы, Трафік, Суседзі) мае значок у колеры найгоршага вузла на гэтай укладцы.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Колер | Значэнне |
+|-------|---------|
+| Залаты | Добра |
+| Чырвоны | Прыдатна |
+| Фіялетавы | Дрэнна |
+| Белы (чорны на светлай тэме) | Вельмі дрэнна |
+| Шэры | Няма даных для ацэнкі |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Межы на кожнай укладцы:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Харчаванне**: добра: 50% і больш, або знешняе харчаванне; прыдатна: 20-49%; дрэнна: 5-19%; вельмі дрэнна: менш за 5%.
+- **Сігнал**: колер залежыць ад SNR апошняга прамога прыёму: добра ад 0 дБ; прыдатна ад -7.5 да 0 дБ; дрэнна ад -15 да -7.5 дБ; вельмі дрэнна ніжэй за -15 дБ. Вузел без жоднага SNR (напрыклад, ваш уласны) ацэньваецца па ўзроўні шуму: да -110 дБм добра, да -100 прыдатна, да -90 дрэнна, вышэй за гэта вельмі дрэнна. Вялікая лічба на спісе — гэта ўзровень шуму, пасля карэкцыі LNA, калі яна задана.
+- **Эфір** (загружанасць канала): добра: менш за 15%; прыдатна: 15-25%; дрэнна: 25-40%; вельмі дрэнна: 40% і больш.
+- **Суседзі**: добра: 3 і больш; прыдатна: 2; дрэнна: 1; вельмі дрэнна: 0.
+- **Асяроддзе, Рэсурсы, Трафік**: колеравай ацэнкі няма; картка паказвае, колькі вузлоў дасылаюць даныя.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Кнопка **Толькі праблемныя** пакідае толькі вузлы, ацэненыя як дрэнныя або вельмі дрэнныя. Кнопка (i) у верхняй панэлі нагадвае гэтыя колеры і межы для выбранай укладкі.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Націсканне на вузел адкрывае яго падрабязнасці. Там тыя самыя даныя можна паглядзець чатырма спосабамі: **Лінія** (з каляровымі зонамі), **Шкала**, **Слупкі** і **Цеплавая карта**, а для батарэі, SNR і загружанасці канала таксама паласа **Час у кожным стане**. Значок **Зводка** ў верхняй панэлі адкрывае агульную зводку сеткі з дыяграмамі; яе можна падзяліцца або захаваць як PDF, HTML-старонку, Markdown, тэкст або CSV.
 
-## Quick Actions
+### Роля вузлоў
 
-From the node list, you can:
+Вузлам можна задаць розныя ролі, якія ўплываюць на іх паводзіны ў mesh:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Роля | Апісанне |
+|------|-------------|
+| Кліент | Стандартны вузел карыстальніка |
+| Базавы кліент | Трафік абранага вузла мае прыярытэт Позні рэтранслятар; увесь астатні трафік — як у кліента |
+| Кліент без гуку | Прымае, але не рэтранслюе |
+| Схаваны кліент | Як Кліент без гуку, плюс схаваны са спісу вузлоў |
+| Рэтранслятар | Аддае перавагу перасылцы паведамленняў; не засынае, каб рэтранслюваць |
+| Позні рэтранслятар | Інфраструктурны вузел, які перасылае адзін раз, але толькі пасля ўсіх іншых рэжымаў (дае дадатковае покрыццё) |
+| ~~Кліент-рэтранслятар~~ | ⚠️ **Састарэла** (выдалена ў прашыўцы 2.3.15) — больш недаступна; выкарыстоўвайце Рэтранслятар або Кліент |
+| ~~Рэпетытар~~ | ⚠️ **Састарэла** (выдалена ў прашыўцы 2.7.11) — больш недаступна; выкарыстоўвайце Рэтранслятар |
+| Трэкер | Аптымізаваны для перадачы пазіцыі з рэгулярнымі інтэрваламі |
+| Датчык | Аптымізаваны для перадачы тэлеметрыі |
+| TAK | Працуе разам з сістэмамі TAK (адпраўляе і прымае CoT) |
+| TAK-трэкер | Толькі перадача пазіцыі TAK |
+| Знайсці і вярнуць | Раз за пэўны час адпраўляе сваю пазіцыю ў канал па змаўчанні як тэкставае паведамленне, каб дапамагчы вярнуць страчаны вузел |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Выбар ролі
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Большасць карыстальнікаў павінна пакінуць ролю па змаўчанні **Кліент**. Разгледзьце іншую ролю, калі:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Рэтранслятар** — у вас вузел на нерухомым узвышшы з надзейным харчаваннем (дах, узгорак). Рэтранслятары застаюцца актыўнымі без перапынку, каб перасылаць паведамленні іншым, і яны важныя для пашырэння покрыцця mesh. Не выкарыстоўвайце Рэтранслятар на ручных вузлах з батарэяй.
+- **Позні рэтранслятар** — інфраструктурны вузел, які заўсёды перасылае пакеты адзін раз, але толькі пасля таго, як усе іншыя рэжымы маршрутызацыі адпрацавалі. Дае дадатковае покрыццё лакальным групам, не канкуруючы з асноўнымі рэтранслятарамі.
+- **Базавы кліент** — трафік да абранага вузла і ад яго мае прыярытэт Позні рэтранслятар (так яны атрымліваюць дадатковае рэтрансляванне), а ўсё астатняе апрацоўвае звычайны Кліент.
+- **Кліент без гуку** — вы хочаце атрымліваць трафік mesh, але не ўдзельнічаць у рэтрансляцыі. Карысна для вузлоў толькі для назірання або каб памяншаць перагрузку ў шчыльных месцах.
+- **Трэкер** — вузел без нагляду, мэта якога — толькі перадача GPS-пазіцыі (напрыклад, аўто, гадаванец або маёмасць). Засынае паміж перадачамі, каб беражыць батарэю.
+- **Датчык** — вузел без нагляду, які перадае тэлеметрыю асяроддзя (тэмпература, вільготнасць, якасць паветра). Профіль харчавання падобны да Трэкера.
+- **TAK / TAK-трэкер** — патрэбны толькі пры працы з сістэмамі ATAK/WinTAK. Падрабязнасці гл. у [Інтэграцыя з TAK](tak).
 
-## Sharing a contact
+> 💡 **Порада:** mesh працуе лепш за ўсё, калі большасць вузлоў — **Кліент** або **Рэтранслятар**. Занадта шмат вузлоў Кліент без гуку зніжае ўстойлівасць mesh; занадта шмат рэтранслятараў у шчыльным месцы можа стварыць перагрузку. Практычнае правіла: адзін рэтранслятар на 5–10 кліентаў у вашай зоне.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Паказчыкі бяспекі
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Кожны вузел мае адзін значок бяспекі побач з назвай у спісе вузлоў. Націсніце на яго, каб прачытаць значэнне, і абярыце **Паказаць усе значэнні** ў гэтым вакне для поўнай легенды. Экран падрабязнасцяў паказвае той самы стан словамі, у радку **Бяспека**, які адкрывае тое самае вакно.
 
-### Printing a name tag
+| Значок | Значэнне | Паказваецца для |
+|------|---------|-----------|
+| Чалавек з шчытом і галачкай (зялёны) | **Пацверджаны кантакт** — вы пацвердзілі ключ гэтага вузла асабіста, абменьваючыся QR-кодамі кантактаў, таму яго асабістасць пацверджана. Найвышэйшая даверанасць у спісе. Ваш уласны падключаны вузел таксама мае гэты значок | Любая версія прашыўкі |
+| Значок вузлоў з шчытом і галачкай (зялёны) | **Падпісаны вузел** — гэты вузел падпісвае свае трансляцыі сваім ключом асобы, таму яго асабістасць застаецца адзінай у часе, але вы не пацвердзілі яе асабіста. На прашыўцы 2.8 значок з'яўляецца толькі па версіі, яшчэ да таго, як пачута хоць адна падпісаная трансляцыя | Прашыўка 2.8 або навейшая, і любы вузел, чыю падпісаную трансляцыю ваш вузел пацвердзіў |
+| 🔒 Зачынены замок (зялёны) | **Шыфраванне публічным ключом**: публічны ключ захаваны і супадае, таму прамыя паведамленні гэтаму вузлу шыфруюцца, калі толькі ваш уласны вузел не ліцэнзаваны | Прашыўка раней за 2.8 або версія не паведамлена |
+| 🔓 Адчынены замок (жоўты) | **Няма публічнага ключа**: для гэтага вузла не атрымана ніякага публічнага ключа, таму прамыя паведамленні не адпраўляюцца, калі толькі ваш уласны вузел не ліцэнзаваны. Націсніце **Запытаць інфармацыю пра карыстальніка** на старонцы падрабязнасцяў вузла, каб атрымаць яго | Прашыўка раней за 2.8 або версія не паведамлена |
+| Перакрэслены ключ (чырвоны) | **Разыходжанне публічнага ключа** — пасля таго, як быў захаваны ключ, для гэтага вузла прыйшоў іншы ключ. Перш чым давяраць, разбярыцеся | Любая версія прашыўкі |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Кожны вузел на прашыўцы 2.8 або навейшай падпісвае свае трансляцыі, таму на гэтай прашыўцы базавым станам з'яўляецца падпісаны стан, а замкі не паказваюцца.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Прамыя паведамленні выкарыстоўваюць шыфраванне публічным ключом, таму вашаму вузлу патрэбны публічны ключ іншага вузла, перш чым ён зможа адправіць такое паведамленне. Вузел адмаўляе ў адпраўцы, а не пераходзіць на шыфраванне канала. Ліцэнзаваны (аматарскі) вузел не мае ключа: ён ніколі не шыфруе, таму яго прамыя паведамленні ідуць незашыфраванымі, і прымае іх толькі ліцэнзаваны вузел. Ключы прыходзяць у інфармацыі пра вузел, таму адчынены замок звычайна зніка сам, калі пра гэты вузел ужо належным чынам чуюць.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Разыходжанне ніколі не замяняе ключ, які вы ўжо маеце. Праграма захоўвае першы запісаны ключ і адмаўляе ў новым, як і прашыўка, таму выпадковая або варожая інфармацыя пра вузел не зможа ціха парушыць зашыфраванае паведамленне з кантактам. На старонцы падрабязнасцяў вузла паказаны абодва ключы, **Захаваны публічны ключ** і **Новы публічны ключ**; націсніце і ўтрымлівайце любы з іх, каб скапіяваць.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+На прашыўцы 2.8 нумар вузла вылічаецца з публічнага ключа, але ключ, які дае выбраны нумар, лёгка згенераваць, таму супадзенне нумара нічога не даказвае. Калі абодва ключы даюць нумар вузла, папярэджанне пра гэта кажа.
 
-## Display names
+Перад тым як давяраць любому з ключоў, параўнайце іх з уладальнікам. Толькі калі ўладальнік пацвердзіць новы ключ, напрыклад пасля скіду вузла на прашыўцы старэй за 2.8, націсніце і ўтрымлівайце вузел, калі ён падключаны да вашай прылады, абярыце **Выдаліць** і дайце двум вузлам зноў абмяняцца ключамі. Калі выдаліць раней, ваш вузел будзе давяраць таму ключу, які пачуе першым, а гэта можа быць не ключ уладальніка.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Хуткія дзеянні
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+У спісе вузлоў вы можаце:
+- **Націснуць** на вузел, каб адкрыць яго старонку падрабязнасцяў
+- **Націснуць і ўтрымліваць** для хуткіх дзеянняў:
+  - **Паведамленне**, каб адкрыць прамое паведамленне
+  - **Задаць адлюстроўваемую назву**, каб даць вузлу [лакальную назву](#display-names)
+  - **Дадаць у абраныя** або **Выдаліць з абраных**
+  - **Адключыць апавяшчэнні** або **Уключыць**, паказваецца толькі пасля таго, як ваш вузел паведаміў пра прашыўку 2.7.18 або навейшую
+  - **Трасіроўка маршруту**, якая мае надпіс **Трасіроўка маршруту праз** *N* **с** і застаецца недаступнай 10 секунд пасля любога запыту трасіроўкі
+  - **Адкрыць компас**, для вузла з пазіцыяй
+  - **Адкрыць від mesh**, для вузла з пазіцыяй на тэлефоне, які падтрымлівае [AR-від mesh](map-and-waypoints#ar-mesh-view)
+  - **Ігнараваць** або **Выдаліць з ігнараваных**
+  - **Выдаліць**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Пакуль вузел ігнаруецца, яго дзеянні «абраныя», «паведамленне», «трасіроўка маршруту» і «выдаліць» недаступныя.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Націсніце і ўтрымлівайце **свой уласны вузел**, і вы атрымаеце ўласнае меню з гэтымі дзеяннямі, кожнае з якіх паказваецца толькі пры падлучаным вузле:
 
-## Filtering & sorting
+- **Абнавіць статус** адкрывае экран налад карыстальніка з курсорам ужо ў полі Статус. Патрэбна прашыўка 2.7.20 або навейшая з модулем статусу. Пра само поле гл. [Налады — Прылада і карыстальнік](settings-radio-user).
+- **Змяніць назву** адкрывае [Налады — Прылада і карыстальнік](settings-radio-user), дзе вы мяняеце назву, якую ваш вузел трансліруе ўсім.
+- **Падзяліцца кантактам** адкрывае [вакно кантакту](#sharing-a-contact), на прашыўцы 2.6.8 або навейшай.
 
-### Text search
+## Абмен кантактам
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+На экране падрабязнасцяў вузла націсніце **Падзяліцца кантактам**, каб атрымаць спасылку і QR-код для гэтага вузла. У тым самым вакне **Падзяліцца спасылкай** адкрывае акно агульнага доступу Android з QR-кодам у выглядзе карцінкі, каб атрымальнік мог адсканаваць яго з іншага экрана (на кампутары **Захаваць QR-код** захоўвае код як PNG), **Запісаць на NFC-метку** захоўвае яго на запісвальную NFC-метку, а **Капіраваць** змяшчае яго ў буфер абмену. Пакуль гэта вакно адкрыта і на экране, тэлефон прапануе тую самую спасылку і любому NFC-чытальніку, таму хтосьці можа ўзяць кантакт, проста прыклаўшы свой тэлефон да вашага, без ніякай меткі.
 
-### Filter toggles
+Падзяліцца ўласным кантактам такім спосабам пазначае яго як пацверджаны асабіста, таму той, хто яго імпартуе, убачыць значок **Пацверджаны кантакт**, а не значок падпісанага вузла. Перасылка чужога кантакту перадае толькі тое, што ваша праграма ўжо запісала пра гэты вузел.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Друк імянной кляйкі
 
-| Фільтраваць                 | Апісанне                                                                                                                                                                                                                                                                                                                                       |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+На Android-тэлефоне з Bluetooth пункт **Друк этыкеткі** ў тым жа вакне друкуе кантакт як імянную кляйку на прынтары этыкетак Niimbot D110 з 12-мм выразанымі этыкеткамі або на Niimbot B1 з 50-мм шырокімі выразанымі этыкеткамі. Кляйка мае QR-код кантакту, кароткую і доўгую назву і ідэнтыфікатар вузла. На D110 кароткая назва, якая складаецца з аднаго эмодзі, стаіць справа, як булаўка, а доўгая назва становіцца вялікім радком.
 
-### Nodes not heard on your current Settings
+Экран друку паказвае этыкетку такой, якой яна будзе надрукавана. Абярыце **Даўжыня этыкеткі**, каб адпавядаць рулону: 30 мм або 40 мм на D110, дзе 40-мм этыкетка дадае загалоўны пояс, і 30 мм, круглая 50 мм або 80 мм на B1. B1 друкуе картку з загалоўным поясам уверсе, назвамі і ідэнтыфікатарам вузла злева і QR-кодам справа; 80-мм картка такая ж, толькі большая. Круглая этыкетка мае пояс уверсе, кароткую назву над QR-кодам, а доўгую назву і ідэнтыфікатар пад ім. Экран размяшчае этыкетку для D110, пакуль не падлучаны B1, а потым — для прынтара, які выкарыстоўваўся апошнім. Уключыце прынтар, закрыйце праграму Niimbot, калі яна адкрыта, і націсніце на прынтар, калі ён з'явіцца ў **Прынтар**, а потым націсніце **Друкаваць**. Праграма запамінае даўжыню і прынтар і падлучаецца да гэтага прынтара зноў, калі той уключаны і экран адкрыты. У прынтара ўласнае Bluetooth-злучэнне, таму ваш вузел застаецца падлучаным.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Доўгая назва, з-за якой QR-код стаў бы занадта шчыльным для сканавання, скарачаецца толькі ўнутры кода, але не на этыкетцы. Назва, якая не змяшчаецца на этыкетку, абрэзаецца з шматкроп'ем (…). Калі прынтар спыняецца, экран кажа, чаму: напрыклад, адкрыта накрыўка або няма этыкетак.
 
-The banner offers two actions:
+Каб дадаць чужы кантакт, выкарыстоўвайце кнопку імпарту ў спісе вузлоў і абярыце **Сканаваць QR-код агульнага кантакту**, **Сканаваць агульны кантакт праз NFC** або **Уставіць URL агульнага кантакту**. Праграма просіць пацвердзіць праз **Імпартаваць агульны кантакт?** і папярэджвае, калі кантакт ужо ёсць у вас.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Адлюстроўваемыя назвы
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Любому вузлу можна задаць лакальную адлюстроўваемую назву, якая замяняе доўгую назву ў спісе вузлоў, у падрабязнасцях вузла, паведамленнях, апавяшчэннях, на картах і ў віджэце трэкера вузлоў. Задайце яе праз меню вузла па доўгім націсканні (**Задаць адлюстроўваемую назву**) або з карткі **Адлюстроўваемая назва** ў падрабязнасцях вузла. Калі захаваць пустую назву, яна выдаляецца. Назвы абмежаваныя 36 байтамі UTF-8, як і ў праграмы для Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Аватар заўсёды паказвае трансляваную кароткую назву вузла. Пакуль задана адлюстроўваемая назва, у падрабязнасцях вузла трансляваная доўгая назва паказваецца ў радку **Доўгая назва** пад імем, каб сапраўдная назва заставалася бачнай.
 
-### Sort options
+Адлюстроўваемыя назвы захоўваюцца толькі на гэтай прыладзе. Яны ніколі не адпраўляюцца па mesh і не перадаюцца іншай праграме, таму QR-коды, абмен кантактамі, адкрыццё пазіцыі ў картаграфічнай праграме і экспарт паведамленняў, базы вузлоў і GPX выкарыстоўваюць сапраўдную назву вузла. Рэзервовыя копіі праграмы адлюстроўваемыя назвы ўключаюць, гэтак жа як нататкі. Выдаленне вузла таксама выдаляе яго адлюстроўваемую назву.
 
-| Sort                                          | Апісанне                                                           |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Ваш уласны вузел таксама можа мець адлюстроўваемую назву, з карткі **Адлюстроўваемая назва**. Пункт **Змяніць назву** ў меню вашага вузла па доўгім націсканні робіць іншае: мяняе назву, якую ваш вузел трансліруе ўсім.
 
-## Nodes per hop
+## Фільтраванне і сартаванне
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Пошук па тэксце
 
-## Node detail
+Увядзіце тэкст у поле **Фільтр**, каб адфільтраваць вузлы па доўгай назве, кароткай назве, ідэнтыфікатары вузла (у шаснаццатковым або дзесятковым фармаце) або статусным паведамленні. Спіс абнаўляецца падчас уводу, а радок над полем лічыць вузлы ў сетцы, паказаныя і ўсяго.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Пераключальнікі фільтраў
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Кнопка сартавання ў канцы поля пошуку адкрывае меню з варыянтамі сартавання ў **Сартаваць па** і гэтымі пераключальнікамі ў **Фільтраваць па**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Фільтр | Апісанне |
+|--------|-------------|
+| **Схаваць вузлы не ў сетцы** | Паказваць толькі вузлы, пра якія чулі на працягу апошніх 2 гадзін |
+| **Паказваць толькі прамыя вузлы** | Паказваць толькі вузлы, пра якія ваш вузел чуў напрамую праз LoRa, без рэтранслятара па дарозе. Вузлы, пра якія чулі праз MQTT, не паказваюцца |
+| **Уключаць невядомыя** | Паказваць вузлы, якія яшчэ не адправілі інфармацыю пра карыстальніка. **Уключана па змаўчанні**, таму вузел, пра які чулі да прыходу яго інфармацыі, застаецца бачным; такія вузлы маюць значок, які пазначае іх як няпоўныя, і да іх нельга адправіць прамое паведамленне, пакуль іх інфармацыя пра карыстальніка не прынясе публічны ключ, калі толькі ваш уласны вузел не ліцэнзаваны; тады паведамленне прымае толькі ліцэнзаваны вузел |
+| **Выключыць інфраструктуру** | Схаваць вузлы з роляй інфраструктуры (Рэтранслятар, Позні рэтранслятар, Базавы кліент і састарэлыя вузлы Рэпетытар) і любы вузел, якому нельга напісаць, незалежна ад яго ролі |
+| **Выключыць MQTT** | Схаваць вузлы, пра якія чулі толькі праз інтэрнэт-мост MQTT |
+| **Схаваць вузлы, пра якія не чулі** | Схаваць вузлы, пра якія ваш вузел не чуў з моманту змены LoRa-налад. Па змаўчанні выключана, і працуе толькі тады, калі ваш вузел працуе на прашыўцы 2.8.1 або навейшай |
+| **Толькі падпісаныя** | Паказваць толькі вузлы, чыю падпісаную трансляцыю ваш вузел сапраўды чуў і пацвердзіў. Гэта строжэй за значок: вузел на 2.8 паказваецца як падпісаны па версіі прашыўкі, яшчэ да прыходу падпісанай трансляцыі, а кантакт, пацверджаны асабіста на старой прашыўцы, зусім не падпісаны |
+| **Толькі зашыфраваныя** | Паказваць вузлы з адпаведным публічным ключом, які патрэбны для зашыфраванага прамога паведамлення. Вузел з разыходжаннем ключа выключаецца |
+| **Паказваць толькі ігнараваныя вузлы** | Замяніць спіс вузлоў на тыя, якія вы ігнаруеце. Пакуль гэта ўключана, усе іншыя вузлы схаваны, а ў верхняй частцы спісу з'яўляецца радок, які вяртае вас назад |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Вузлы, пра якія не чулі на бягучых наладах
 
-Inline status indicators show key metrics at a glance:
+Калі LoRa-налады вашага вузла мяняюцца — іншая папярэдняя налада, рэгіён або частата — вузлы, пра якія чулі на старых наладах, застаюцца ў спісе, але да іх больш не дацягнуцца. На прашыўцы 2.8.1 або навейшай праграма пазначае іх аранжавым часам апошняга прыёму і перакрэсленым значком сігналу, а ўверсе спісу паказвае радок: **N вузлоў, пра якія не чулі на вашых бягучых LoRa-наладах**. Лік не ўключае вашыя абраныя, ваш уласны вузел і вузлы, пра якія чулі толькі праз MQTT.
 
-| Indicator         | Screenshot                                                    |
-| ----------------- | ------------------------------------------------------------- |
-| Signal quality    | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level     | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count         | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Апошні раз пачуты | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Адлегласць        | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Радок прапануе два дзеянні:
 
-### Hardware support status
+- **Пакінуць** закрывае радок і пакідае кожны вузел на месцы. Праграма запамінае выбар для кожнага такога вузла, таму радок вяртаецца толькі для вузлоў, якія вы не пакінулі. Пакінуты вузел, пра які ваш вузел зноў чуе, забываецца і пасля наступнай змены налад зноў ліку.
+- **Выдаліць** патрабуе пацверджання, а потым выдаляе кожны вузел, які лічыўся ў радку.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Выдаліць** — гэта масавае выдаленне без магчымасці адмены, таму выкарыстоўвайце **Пакінуць**, калі чакаеце, што вернецеся да старых налад. Выдаленыя вузлы зноў з'явяцца, калі ваш вузел пачуе іх зноў.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Фільтр **Схаваць вузлы, пра якія не чулі** робіць тое ж схаванне, але нічога не выдаляе.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Варыянты сартавання
 
-### 3D device model
+| Сартаванне | Апісанне |
+|------|-------------|
+| **Апошні раз чуты** | Спачатку вузлы, пра якія чулі нядаўна |
+| **А–Я** | Па доўгай назве вузла |
+| **Адлегласць** | Спачатку бліжэйшыя вузлы (патрэбна дзяленне пазіцыяй) |
+| **Пераходаў наперадзе** | Спачатку вузлы з найменшай колькасцю рэтрансляцый |
+| **Канал** | Групы па індэксе канала |
+| **праз MQTT** | Групы: праз MQTT або чутыя вузлом |
+| **праз абранае** (па змаўчанні) | Спачатку абраныя вузлы, потым астатнія |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Вузлы па пераходах
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Націсніце значок гістаграмы пераходаў у панэлі праграмы спісу вузлоў, каб адкрыць **Вузлы па пераходах**, слупкавую дыяграму таго, колькі вузлаў знаходзіцца на кожнай адлегласці ў пераходах (0 = напрамую, 1 = праз адзін рэтранслятар і гэтак далей). Фільтруйце дыяграму па вокне апошняга прыёму — **Усё**, **1 гадзіна**, **8 гадзін** або **24 гадз.** — каб параўнаць апошнюю гадзіну з больш доўгім перыядам і ацаніць, наколькі ўтаймаваны і рассеяны ваш мясцовы mesh.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Падрабязнасці вузла
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Націсканне на вузел адкрывае падрабязны выгляд з поўнай інфармацыяй. Пра паказчыкі і тэлеметрыю гл. [Паказчыкі вузла](node-metrics).
 
-### Device links ("I want one")
+Якасць сігналу ацэньваецца ў адносінах да вашай налады мадэма. Той самы SNR можа быць добрым на налядзе вялікага радыусу і дрэнным на хуткай. Колеры SNR у трасіроўцы маршруту і даных пра суседзяў таксама выкарыстоўваюць гэтую наладу. Тэкст RSSI мае свае колеры сілы; ён уплывае на ацэнку якасці толькі тады, калі даступна і паказанне ўзроўню шуму.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Картка **Падрабязнасці** змяшчае кароткую назву вузла, роль, статуснае паведамленне, ідэнтыфікатары, час апошняга прыёму, колькасць пераходаў, час работы, SNR і RSSI, транспарт, праз які яго апошні раз чулі, стан **Бяспека** і публічны ключ:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Раздзел падрабязнасцяў вузла](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Убудаваныя паказчыкі стану паказваюць ключавыя паказчыкі адным позіркам:
 
-### Remote shell
+| Паказчык | Скрыншот |
+|-----------|------------|
+| Якасць сігналу | ![Сігнал](../../assets/screenshots/nodes_signal_info.png) |
+| Узровень батарэі | ![Батарэя](../../assets/screenshots/nodes_battery_info.png) |
+| Колькасць пераходаў | ![Пераходы](../../assets/screenshots/nodes_hops_info.png) |
+| Апошні раз чуты | ![Апошні раз чуты](../../assets/screenshots/nodes_last_heard.png) |
+| Адлегласць | ![Адлегласць](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Стан падтрымкі абсталявання
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Калі абсталяванне вузла распазнана, падрабязны выгляд называе прыладу і паказвае стан яе падтрымкі, узяты з рэестра прылад першапачатковага праекта, а не з праграмы:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Пазнака | Значэнне |
+| --- | --- |
+| Разетка (зялёны) | **Падтрымліваецца** — абсталяванне, якое першапачатковы праект актыўна падтрымлівае |
+| Ключ (блакітны) | **Незалежнае абсталяванне вытворцы** — сабрана і пратэставана незалежным вытворцам, паказваецца як асобная ступень, незалежна ад таго, ці прасунуў яе праект |
+| Не праверана (чырвоны) | **Падтрымліваецца супольнасцю** — абсталяванне, якое праект актыўна не падтрымлівае, у тым ліку састарэлыя платы |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Пазнака заўсёды суправаджае значок, таму стан ніколі не перадаецца толькі колерам.
 
-## When no nodes appear
+### 3D-мадэль прылады
 
-The list stays empty until your node hears another node.
+Калі вэб-прашывальшчык Meshtastic мае 3D-мадэль абсталявання вузла, выява прылады на экране падрабязнасцяў мае значок 3D. Націсніце на яго, каб адкрыць мадэль на ўвесь экран, дзе перацягванне яе паварочвае. На зборках для Google Play **Паглядзець у сваёй прасторы** ставіць мадэль на рэальную паверхню ў натуральным памеры праз ARCore, а на Android 10 і навейшым кнопка затвора захоўвае выяву ў Pictures/MT_SW. Зборкі FOSS і кампутара паказваюць мадэль без AR-выгляду.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Кнопка з бананам (**Банан для маштабу**) ставіць банан натуральнага памеру побач з прыладай у праглядальніку мадэлі і ў AR-выглядзе. Банан мае 185 мм (7.3 цалі) у вышыню, таму паказвае, наколькі вялікая прылада. Пры кожным адкрыцці мадэлі ён выключаны.
 
-## Related Topics
+### Спасылкі на прыладу («Хачу такую»)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Калі абсталяванне вузла распазнана, падрабязны выгляд паказвае раздзел **«Хачу такую»**, які можна згортваць, са спасылкамі, дзе можна купіць або даведацца больш пра гэтую прыладу: старонка прадукту вытворцы, варыянты прадукту і месцавыя аб'явы на гандлёвых пляцоўках (напрыклад, AliExpress, Amazon і падтрымліваемых рознічных гандлёвых пляцоўках), адфільтраваныя па вашай краіне. Кожная спасылка адкрываецца праз сэрвіс перанакіравання `msh.to`. Прылады без адпаведных спасылак гэтага раздзелу не паказваюць.
+
+Поўны праглядны каталог усіх спасылак таксама даступны ў **Налады → Спасылкі на прылады**. Пункт схаваны, пакуль у наладах адкрыты налады аддаленага вузла.
+
+Некаторыя з гэтых спасылак — партнёрскія. Абодва месцы пра гэта кажуць над спасылкамі: спасылкі на прадукты могуць быць партнёрскімі, а з купляў Meshtastic можа атрымаць камісію.
+
+### Аддалены shell
+
+**Адкрыць тэрмінал** у картцы **Адміністраванне** вузла адкрывае shell на вузле Linux, на якім працуе `meshtasticd` 2.8.2 або навейшы, які перадаецца праз mesh. Вузел прымае такое злучэнне толькі ад вузла, чыї публічны ключ ёсць у яго спісе **Бяспека → Ключ адміністратара**, таму ж, што і для аддаленага адміністравання. Shell выключаны, пакуль аператар вузла яго не ўключыць, з `DMShell: true` у раздзеле `Security` у яго `config.yaml`. Праграма спачатку пачынае сеанс адміністратара, калі яго няма, а загаловак карткі паказвае, ці ён актыўны. Радок можа з'явіцца на любым вузле `meshtasticd` да таго, як праграма даведаецца яго версію прашыўкі; больш стары вузел адмаўляе ў shell пры адкрыцці. Тэрмінал займае ўсё акно. Калі вузел не адказвае, экран пра гэта паведамляе праз хвіліну; вузел з выключаным shell нічога не адказвае.
+
+Mesh перадае некалькі сотняў байтаў у секунду, і тэрмінал пабудаваны з улікам гэтага:
+
+- Калі вузел вярнуў першы сімвал радка, тое, што вы друкуеце, з'яўляецца **падкрэсленым** пры курсоры, пакуль вузел не вярне гэта назад. У радку, які не вяртае сімвалы, напрыклад пароль, нічога з друкаванага не паказваецца; у лінейным рэжыме поле каманды хавае тэкст і не захоўвае яго ў гісторыі.
+- Падзагаловак паказвае выміраны час туды і назад. Калі вузел перастае адказваць, радок уверсе тэрмінала кажа, колькі часу таму яго апошні раз чулі.
+- Два радкі дадатковых клавіш даюць **ESC**, **TAB**, стрэлкі, **HOME**, **END**, **PGUP** і **PGDN**. **CTRL** і **ALT** — ліпкія: націсніце адзін раз, каб прымяніць да наступнага клавіша, двойчы, каб зафіксаваць, і трэці раз, каб адпусціць. **CTRL**, а потым **c**, перарывае работу каманды. Ctrl і Alt апаратнай клавіятуры працуюць звычайна.
+- **Лінейны рэжым** у меню **⋮** дае поле каманды: кожная каманда адпраўляецца адной перадачай, **↑** і **↓** вяртаюць раней уведзеныя каманды без запыту да вузла, а кнопкі прапануюць распаўсюджаныя каманды для хаста `meshtasticd`. Гэта самы танны спосаб выкарыстання shell у загружаным mesh.
+- Меню **⋮** таксама ўстаўляе тэкст з буфера абмену і мяняе памер тэксту.
+
+Колеры, радкі прагрэсу і `clear` адлюстроўваюцца так, як у тэрміналу на кампутары. Праграмы на ўвесь экран, напрыклад `vi` або `top`, перамалёўваюць увесь экран пры кожным націску, чаго mesh не вытрымлівае, таму тэрмінал паказвае паведамленне.
+
+## Калі вузлы не з'яўляюцца
+
+Спіс застаецца пустым, пакуль ваш вузел не пачуе іншы вузел.
+
+- **Прылада не падлучана** — праграма не падлучана да вузла. Гл. [Злучэнні](connections).
+- **Пошук вузлоў** — вузел падлучаны і слухае, але пакуль нічога не прыйшло. Праверце, ці супадаюць яго рэгіён і папярэдняя налада мадэма з mesh вакол вас, і пакіньце **Уключаць невядомыя** уключаным, каб вузел, які яшчэ не адправіў сваю назву, усё роўна з'яўляўся. Гл. [Налады — Прылада і карыстальнік](settings-radio-user).
+- Чаканы вузел адсутнічае — праверце пераключальнікі фільтраў. **Паказваць толькі прамыя вузлы**, **Выключыць MQTT** і **Выключыць інфраструктуру** кожны хаваюць цэлую катэгорыю вузлоў.
+
+## Звязаныя тэмы
+
+- [Паказчыкі вузла](node-metrics) — падрабязныя панэлі тэлеметрыі для кожнага вузла
+- [Паведамленні і каналы](messages-and-channels) — адпраўце прамое паведамленне вузлу
+- [Карта і пазнакі](map-and-waypoints) — паглядзіце пазіцыі вузлоў на карце
+- [Лакальнае выяўленне mesh](discovery) — трасіроўка маршруту і даныя пра суседзяў для вывучэння тапалогіі
+- [Шкала сігналу](signal-meter) — зразумейце, што азначаюць слупкі сігналу

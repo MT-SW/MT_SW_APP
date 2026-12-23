@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Адзінкі, вымярэнні і лакаль
+parent: Кіраўніцтва карыстальніка
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Адзінкі, вымярэнні і лакаль
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Праграма MT_SW аўтаматычна паказвае тэмпературу, адлегласці, хуткасці і час у адзінках, якія наладжаны на вашай прыладзе. Калі налады прылады не могуць паказаць патрэбныя адзінкі, налада **Адзінкі** ў праграме іх замяняе.
 
-## How It Works
+## Як гэта працуе
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Вузлы mesh заўсёды перадаюць даныя ў **метрычных адзінках** (метры, °C, м/с, гПа і г.д.). Калі праграма атрымлівае гэтыя даныя, яна пераўтварае і паказвае значэнні ў той сістэме адзінак, якую задае лакаль вашай прылады.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+На Android вашы налады вымярэнняў вызначае сістэмная настройка **Мова і рэгіён**. На кампутары (JVM) праграма выкарыстоўвае стандартны `Locale` JVM.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Адзінкі залежаць ад **рэгіёну** вашай прылады, а не ад мовы экрана. Простыя мовы — напрыклад **English** у уласнай наладзе мовы праграмы або ў мове праграмы на Android — захоўваюць рэгіён, які заданы на прыладзе. Варыянт, у назве якога ёсць уласны рэгіён, напрыклад **English (Canada)**, яго замяняе і прыносіць з сабой адзінкі гэтага рэгіёну. На Android 16+ агульнасістэмная налада **Сістэма вымярэнняў** замяняе рэгіён для адлегласці, хуткасці і іншых вымярэнняў, але не для тэмпературы — тая працягвае ісці за рэгіёнам.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Порада:** Па змаўчанні нічога наладжваць не трэба — змяніце сістэмныя налады вымярэнняў, і кожны экран MT_SW абновіцца аўтаматычна. Калі ваша прылада не мае працуючай налады рэгіёну або вымярэнняў (некаторыя зборкі вытворцаў не маюць), задайце ў праграме **Налады → Адзінкі**.
 
-## The node's own screen is separate
+## Экран вузла — асобны
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Налады → Канфігурацыя прылады → Экран → Адзінкі экрана** наладжвае экран вузла, а не праграму. **12-гадзінны гадзіннік** таксама, і абедзве налады дзейнічаюць толькі на экране вузла. Тэмпература на гэтым экране мае сваю наладу **Паказваць Фарэнгейты**, якая знаходзіцца ў модулі Тэлеметрыі вузла. Гл. [даведнік модуля Тэлеметрыя](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) на meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Калі ваш спіс вузлоў паказвае мілі, а экран вузла — кіламетры, прычына ў гэтым: абедзве налады задаюцца ў розных месцах. Змена налады вузла ніколі не мяняе тое, што паказвае праграма. Параметры прылады-вузла гл. ў кіраўніцтве [Канфігурацыя экрана](https://meshtastic.org/docs/configuration/radio/display) на meshtastic.org.
 
 ## Тэмпература
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Значэнні тэмпературы з датчыкаў асяроддзя перадаюцца ў **°C** і паказваюцца згодна з налядам адзінкі тэмпературы вашай прылады.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Метрыкі асяроддзя з тэмпературай](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Ваша налада | Вы бачыце |
+|---|---|
+| Цэльсій | 22°C |
+| Фарэнгейт | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Гэта датычыць усіх паказаў тэмпературы ў праграме: тэлеметрыі асяроддзя вузла, тэмпературы глебы, кропкі расы і восей дыяграм тэлеметрыі.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Тэмпература ідзе за **наладай тэмпературы** лакалі, незалежна ад сістэмы адлегласцяў. Лакалі са змешанымі сістэмамі працуюць правільна: тэлефон з Вялікабрытаніі паказвае мілі для адлегласці, але **°C** для тэмпературы. На Android 14+ рэгіянальная налада **Тэмпература** (Налады → Сістэма → Мовы → Рэгіянальныя налады) замяняе стандарт лакалі.
 
-## Distance & Altitude
+## Адлегласць і вышыня
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Адлегласці паміж вузламі і вышыні GPS перадаюцца ў **метрах** і аўтаматычна маштабуюцца і пераўтвараюцца.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Паказ інфармацыі пра адлегласць](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Ваша налада | Малая адлегласць | Вялікая адлегласць | Вышыня |
+|---|---|---|---|
+| Метрычная | 350 м | 2.5 км | 1,200 м |
+| Імперская (ЗША) | 1,148 фт | 1.6 мі | 3,937 фт |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Праграма выкарыстоўвае натуральнае маштабаванне: кароткія адлегласці застаюцца ў метрах або футах, а большыя аўтаматычна пераходзяць у кіламетры або мілі.
 
-### Where these appear
+### Дзе яны з'яўляюцца
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Спіс вузлоў** — адлегласць і напрамак да кожнага вузла
+- **Падрабязнасці вузла** — вышыня, адлегласць ад вашай пазіцыі
+- **Карта** — адлегласці да пазнак, адлегласці пераходаў трасіроўкі маршруту
+- **Компас** — адлегласць да абранага вузла
 
 ## Хуткасць
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+Хуткасць GPS паказваецца ў пераважнай для лакалі адзінцы хуткасці.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Ваша налада | Вы бачыце |
+|---|---|
+| Метрычная | 12 км/г |
+| Імперская (ЗША) | 7 міль/г |
 
-## Wind
+## Вецер
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Хуткасць ветру, парыў і зацішша перадаюцца датчыкам у **м/с** і пераўтвараюцца для паказу — праграма паказвае адзінку, якую ў вашым рэгіёне выкарыстоўваюць прагнозы надвор'я, а не неапрацаваную адзінку датчыка.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Ваша налада | Вы бачыце |
+|---|---|
+| Метрычная | 18.0 км/г |
+| Імперская (ЗША) | 11.2 міль/г |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Усе тры паказваюцца ў адной адзінцы ўсюды, дзе з'яўляюцца: у раздзеле асяроддзя падрабязнасцяў вузла, у журнале тэлеметрыі асяроддзя і на дыяграмах.
 
-## Weight
+## Вага
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Паказанні падлучаных вагаў перадаюцца ў **кг** і пераўтвараюцца для паказу.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Ваша налада | Вы бачыце |
+|---|---|
+| Метрычная | 1.50 кг |
+| Імперская (ЗША) | 3.31 фунта |
 
-## Rainfall
+## Ападкі
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Вымярэнні ападкаў (сумы за 1 гадзіну і за 24 гадзіны) перадаюцца ў **мм** і пераўтвараюцца для паказу.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Ваша налада | Вы бачыце |
+|---|---|
+| Метрычная | 12.0 мм |
+| Імперская (ЗША) | 0.47 дюйма |
 
-## Units That Never Change
+## Адзінкі, якія не мяняюцца
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Некаторыя адзінкі — міжнародныя стандарты, і яны паказваюцца аднолькава незалежна ад лакалі:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Вымярэнне | Адзінка | Чаму |
+|---|---|---|
+| Атмасферны ціск | гПа | Міжнародны метэаралагічны стандарт |
+| Курс / пеленг | ° (градусы) | Універсальная навігацыйная норма |
+| Радыяцыя | µR/h | Стандартная адзінка дазіметрыі |
+| GPS-каардынаты | дзесятковыя градусы | Універсальны геаграфічны стандарт |
+| Вільготнасць, батарэя, вільгаць глебы | % | Універсальна |
+| Памеры даных і хуткасці перадачы | B, kB, MB, GB (дзесятковыя: 1 MB — гэта 1,000,000 байтаў) | Адпавядае лічбам сховішча, якія паказвае Android; сама лічба ідзе за фарматаваннем вашай лакалі |
 
-## Date & Time
+## Дата і час
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Усе адзнакі часу ў праграме — апошні прыём, часы паведамленняў, журналы тэлеметрыі, восі дыяграм — ідуць за наладамі даты і часу вашай прылады.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Налада | Што кіруе | Прыклад |
+|---|---|---|
+| **24-гадзінны час** | Фармат гадзінніка | 14:30 або 2:30 PM |
+| **Фармат даты** | Парадак дат | 09/05/2026 або 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Праграма таксама выкарыстоўвае **адноснаны час** там, дзе гэта мае сэнс — напрыклад, «5 хв таму» або «2 гадзіны таму» ў спісе вузлоў, — які аўтаматычна лакалізуецца на мову вашай прылады.
 
-## Changing Your Measurement System
+## Змена сістэмы вымярэнняў
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Па змаўчанні праграма ідзе за прыладай, а сістэма вымярэнняў (метрычная або імперская) звязана з наладай рэгіёну:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Адкрыйце **Налады Android → Сістэма → Мова і рэгіён**
+2. Змяніце **Рэгіён**
+3. Вярніцеся ў MT_SW — значэнні абнавяцца адразу
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+На Android 16+ агульнасістэмная налада **Сістэма вымярэнняў** замяняе рэгіён для адлегласці, хуткасці і іншых вымярэнняў, але не для тэмпературы. Тэмпература вызначаецца асобна, а на Android 14+ вы замяняеце яе асобна ў **Рэгіянальныя налады → Тэмпература**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Не кожны англійскі рэгіён цалкам метрычны. **English (United Kingdom)** выкарыстоўвае мілі і футы для адлегласці, таму спіс вузлоў паказвае мілі, а вышыню ў футах. Для метрычных адлегласцяў задайце ў наладзе **Адзінкі** праграмы значэнне Метрычная (гл. [Замена адзінак у праграме](#overriding-the-units-in-the-app)) або абярыце цалкам метрычны рэгіён, напрыклад English (Canada), English (Ireland) або English (New Zealand).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Некаторыя тэлефоны не маюць меню **Рэгіянальныя налады** і пералічваюць толькі English (United States). На такіх прыладах выкарыстоўвайце наладу **Адзінкі** праграмы (гл. [Замена адзінак у праграме](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Замена адзінак у праграме
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Не кожная прылада можа паказаць кожную налады — некаторыя зборкі вытворцаў наогул не маюць рэгіянальных налад, некаторыя прапануюць толькі адзін варыянт англійскай, а рэгіёны Вялікабрытаніі для адлегласці імперскія, нават калі вы хацелі б чытаць вышыню ў метрах. Для гэтых выпадкаў у праграмы ёсць уласны пераключальнік:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. У MT_SW адкрыйце **Налады → Адзінкі**
+2. Абярыце **Стандарт сістэмы**, **Метрычная** або **Імперская**
+3. Кожны экран абнаўляецца адразу — перазапуск не патрэбны
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Стандарт сістэмы** ідзе за наладамі вымярэнняў і рэгіёну вашага тэлефона або кампутара. Калі прымусова выбраць **Метрычная** або **Імперская**, гэта дзейнічае на ўсё, у тым ліку на тэмпературу (метрычная → °C, імперская → °F), нават там, дзе рэгіянальныя налады сістэмы кажуць іншае. Налада ёсць і на Android, і на кампутары.
 
-## Related Topics
+## Звязаныя тэмы
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Падрабязнасці вузла](node-metrics) — дзе паказваюцца тэмпература, адлегласць і значэнні датчыкаў
+- [Тэлеметрыя і датчыкі](telemetry-and-sensors) — датчыкі, якія даюць гэтыя вымярэнні
+- [Вымярэнні і фарматаванне](../developer/measurement) — даведнік распрацоўшчыка па ўтылітах фарматавання
+- [Налады — Прылада і карыстальнік](settings-radio-user) — канфігурацыя экрана, якая задае адзінкі на экране вузла
+- [Канфігурацыя экрана](https://meshtastic.org/docs/configuration/radio/display) — налады адзінак, гадзінніка і компаса для экрана вузла на meshtastic.org

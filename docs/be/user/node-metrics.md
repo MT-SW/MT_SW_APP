@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Паказчыкі вузла
+parent: Кіраўніцтва карыстальніка
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Паказчыкі вузла
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Экран падрабязнасцяў вузла дае поўную тэлеметрыю і паказчыкі для кожнага вузла вашай mesh.
 
-## Viewing Metrics
+## Прагляд паказчыкаў
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Перайдзіце ў **Вузлы**.
+2. Націсніце на вузел, які хочаце праверыць.
+3. Пракруціце да раздзела **Тэлеметрыя** і знайдзіце патрэбную катэгорыю — **Якасць сігналу**, **Метрыкі прылады**, **Метрыкі асяроддзя**, **Метрыкі якасці паветра**, **Метрыкі харчавання**, **Пазіцыя** і іншыя.
+4. Націсніце кнопку абнаўлення ў радку, каб запытаць у вузла свежае паказанне. Побач кнопка дыяграмы адкрывае гісторыю гэтай катэгорыі і з'яўляецца, як толькі вузел паведаміў такі від тэлеметрыі.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Падрабязнасці вузла — лакальная прылада](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Радок **Пазіцыя** разгортваецца і паказвае даныя пра месцазнаходжанне для вузлоў, якія дзеляцца GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Змест пазіцыі ўбудавана](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Нататка:** Паказчыкі даступныя толькі тады, калі іх паведаміў аддалены вузел. Паказчыкі абнаўляюцца з інтэрваламі, якія задаюцца ў наладах тэлеметрыі кожнага вузла.
 
-## Device Metrics
+## Метрыкі прылады
 
-Basic operating information reported by each node:
+Асноўная эксплуатацыйная інфармацыя, якую паведамляе кожны вузел:
 
-| Metric        | Апісанне                                                 |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Voltage       | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| Вымярэнне | Апісанне |
+|--------|-------------|
+| Узровень батарэі | Бягучы працэнт зараду батарэі |
+| Напружанне | Паказанне напружання батарэі |
+| ChUtil | Працэнт уласнага часу ў эфіры, які выкарыстоўваецца |
+| AirUtil | Працэнт апошняй гадзіны, калі вузел перадаваў |
+| Час працы | Час з моманту апошняга перазапуску |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Метрыкі прылады не маюць картак на экране падрабязнасцяў вузла. Выкарыстоўвайце кнопку дыяграмы ў яе радку, каб адкрыць экран Метрыкі прылады, дзе ўзровень батарэі, напружанне, ChUtil і AirUtil адлюстраваны на графіку з цягам часу, а кожнае паказанне — уключна з часам працы — пералічана з пазнакай часу пад ім. Выберыце перыяд уверсе экрана, а для экспарту бачнай гісторыі ў CSV выкарыстоўвайце значок захавання ў верхняй панэлі.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Порада:** Там, дзе катэгорыя ўсё ж паказвае карткі — Асяроддзе, Якасць паветра і Харчаванне, — націсніце і ўтрымлівайце картку, каб скапіяваць яе значэнне ў буфер абмену. На экране дыяграмы сціскайце пальцамі, каб змяніць маштаб восі часу.
 
-## Environment Metrics
+## Метрыкі асяроддзя
 
-Environmental sensor data (requires compatible hardware):
+Даныя экалагічнага датчыка (патрабуецца сумяшчальнае абсталяванне):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Тэмпература                          | BME280, BME680, SHT31 |
-| Вільготнасць                         | BME280, BME680, SHT31 |
-| Barometric Pressure                  | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Вымярэнне | Прыклады датчыкаў |
+|--------|-----------------|
+| Тэмпература | BME280, BME680, SHT31 |
+| Вільготнасць | BME280, BME680, SHT31 |
+| Атмасферны ціск | BME280, BMP280 |
+| Супраціў газу | BME680 |
+| IAQ (якасць паветра) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Метрыкі асяроддзя прадстаўлены дыяграмамі з цягам часу — адна дыяграма на адзінку, складзеныя адна пад адной: тэмпература, вільготнасць, ціск, і кожнае іншае паказанне, якое паведамляе вузел, мае сваю дыяграму з адзінкай на восі Y. Вільготнасць і вільготнасць глебы ідуць ад 0 да 100%. Адзінка без даных дыяграмы не мае.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+Індэкс **IAQ (якасць паветра ў памяшканні)** BME680 — гэта адно значэнне 0–500+, вылічанае па супраціву газу і паказанае на шкале з сямі дыяпазонаў. Кожны дыяпазон мае колер і подпіс:
 
-| Якасць паветра | Label               |
-| -------------- | ------------------- |
-| 0–50           | Excellent           |
-| 51–100         | Good                |
-| 101–150        | Lightly Polluted    |
-| 151–200        | Moderately Polluted |
-| 201–250        | Heavily Polluted    |
-| 251–350        | Severely Polluted   |
-| 351 and up     | Extremely Polluted  |
+| IAQ | Подпіс |
+|-----|-------|
+| 0–50 | Выдатна |
+| 51–100 | Добра |
+| 101–150 | Нязначна забруджана |
+| 151–200 | Умерана забруджана |
+| 201–250 | Моцна забруджана |
+| 251–350 | Вельмі моцна забруджана |
+| 351 і вышэй | Надзвычай забруджана |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+На экране падрабязнасцяў вузла плітка **IAQ** стаіць першай сярод паказанняў асяроддзя. Яна паказвае значэнне з подпісам дыяпазону, напрыклад **120 (Нязначна забруджана)**, у колеры дыяпазону, з градыентнай паласой, якая адзначае, дзе значэнне знаходзіцца на шкале. Націсніце на яе, каб адкрыць легенду.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Легенда IAQ са сямю дыяпазонамі і іх колерамі](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Порада:** Метрыкі асяроддзя патрабуюць датчыка, падлучанага да аддаленага вузла. Не ўсе вузлы паведамляюць даныя асяроддзя. Поўны спіс падтрымліваемых датчыкаў гл. у [Тэлеметрыя і датчыкі](telemetry-and-sensors).
 
-## Air Quality Metrics
+## Метрыкі якасці паветра
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Якасць паветра — асобны від паказчыкаў для вузлоў з датчыкам часціц, індэксу газаў або CO₂. Ён **асобны ад паказання IAQ BME680**, пералічанага ў Метрыках асяроддзя: IAQ — гэта адзін індэкс, вылічаны па супраціву газу, а від Якасці паветра дыяграмуе вымярэнні часціц, VOC, NOx і CO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Індэксы ідуць першымі, потым CO₂, потым неапрацаваныя паказанні часціц: AQI, індэкс VOC, індэкс NOx, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Апісанне                                                                                                                                                                                                                                                                                        |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Вымярэнне | Адзінка | Апісанне |
+|--------|--------|-------------|
+| AQI | Індэкс EPA | Індэкс EPA **NowCast** AQI, вылічаны па апошняй гісторыі PM2.5 вузла, з падпісам ступені небяспекі ў колеры і градыентнай паласой. Паказанні ўсярэдняюцца па гадзінах, як робіць EPA, а AQI паказваецца, пакуль 2 з апошніх 3 гадзін маюць паказанне. |
+| Індэкс VOC | 1–500 | Індэкс VOC Sensirion (SGP40, SGP41, SEN5x): **Норма** да 100, **Умерана** да 250, **Высока** да 400, **Вельмі высока** вышэй, з градыентнай паласой |
+| Індэкс NOx | 1–500 | Індэкс NOx Sensirion (SGP41, SEN5x): **Норма** да 20, **Умерана** да 150, **Высока** да 300, **Вельмі высока** вышэй, з градыентнай паласой |
+| CO₂ | ppm | Канцэнтрацыя вуглякіслага газу |
+| PM2.5 | µg/m³ | Часціцы да 2.5 мікраметра |
+| PM1.0 | µg/m³ | Часціцы да 1.0 мікраметра |
+| PM10 | µg/m³ | Часціцы да 10 мікраметраў |
+| Тэмпература CO₂ | °C / °F | Тэмпература, якую паведамляе сам датчык CO₂ (напрыклад, SCD4x) |
+| Вільготнасць CO₂ | % | Адносная вільготнасць, якую паведамляе датчык CO₂ |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+Паказанні CO₂ афарбаваны па ступені небяспекі, каб якасць паветра можна было зразумець адразу:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Good     | < 1000    | Зялёны   |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Чырвоны  |
-| Evacuate | ≥ 30000                            | Dark red |
+| Дыяпазон | Дыяпазон CO₂ (ppm) | Колер |
+|------|-----------------|-------|
+| Добра | < 1000 | Зялёны |
+| Душна | < 2000 | Бурштынавы |
+| Дрэнна | < 5000 | Аранжавы |
+| Небяспечна | < 30000 | Чырвоны |
+| Эвакуацыя | ≥ 30000 | Цёмна-чырвоны |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Паказанні якасці паветра з колерамі ступені небяспекі CO₂](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Радок **Метрыкі якасці паветра** заўсёды пералічаны на экране падрабязнасцяў вузла; яго кнопка дыяграмы з'яўляецца, як толькі вузел паведаміў тэлеметрыю якасці паветра. З выгляду Якасці паветра можна:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Выбраць **перыяд** для дыяграм. Паказанні часціц маюць адну вось, маштаб якой захоўвае нулявыя паказанні бачнымі, а CO₂ мае ўласную вось справа, каб не згладжваць іх.
+- Фільтраваць праз **чыпы метрык** — паказваюцца толькі метрыкі, у якіх ёсць даныя. Пакуль у журнале ёсць AQI, дыяграма пачынаецца з індэксаў і CO₂, а паказанні часціц не ідуць на дыяграму і не трапляюць у запісы журнала, якія маюць AQI. Чып, які вы ўключылі або выключылі, захоўвае стан і пры наступным адкрыцці гэтага выгляду; чыпы легенды дыяграмы асяроддзя працуюць так жа.
+- Націснуць на плітку **AQI**, **Індэкс VOC** або **Індэкс NOx** на экране падрабязнасцяў вузла, каб адкрыць яе легенду.
+- **Абнавіць / запытаць** апошнюю тэлеметрыю якасці паветра.
+- **Экспартаваць у CSV** для аналізу ў табліцах.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Гл. [Тэлеметрыя і датчыкі](telemetry-and-sensors) пра падтрымліваемае абсталяванне якасці паветра.
 
-## Якасць сігнала
+## Якасць сігналу
 
-Radio signal quality information:
+Інфармацыя пра якасць радыёсігналу:
 
-| Metric              | Апісанне                                                                       |
-| ------------------- | ------------------------------------------------------------------------------ |
-| сігнал-шум          | Signal-to-Noise Ratio (higher is better)                    |
-| адносная магутнасць | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor         | Local background RF noise in dBm (more negative is quieter) |
+| Вымярэнне | Апісанне |
+|--------|-------------|
+| SNR | Сігнал да шуму (чым вышэй, тым лепш) |
+| RSSI | Індыкатар магутнасці прынятага сігналу (чым бліжэй да 0, тым лепш) |
+| Узровень шуму | Лакальны фонавы ВЧ-шум у дБм (чым больш адмоўны, тым ціхей) |
 
-### Signal Quality Reference
+### Даведнік якасці сігналу
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Якасць сігналу ацэньваецца па **SNR адносна мяжы дэмадуляцыі актыўнай папярэдняй налады мадэма LoRa**, а не па фіксаваных парогах — адзін і той жа SNR азначае розныя рэчы на розных папярэдніх наладах (напрыклад, −16 дБ ацэньваецца як Добра на Long Fast, але як Няма на Short Fast). Калі даступныя і RSSI, і паказанне ўзроўню шуму, праграма таксама ацэньвае розніцу паміж імі адносна ліміту папярэдняй налады і выкарыстоўвае горшую ацэнку. Інакш RSSI толькі паказваецца. У табліцы *ліміт* — гэта ліміт SNR папярэдняй налады.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| Good    | SNR above the limit                                              |
-| Fair    | less than 5.5 dB below the limit                 |
-| Bad     | 5.5 dB to 7.5 dB below the limit |
-| Нічога  | more than 7.5 dB below the limit                 |
+| Якасць | Крытэрый |
+|---------|----------|
+| Добра | SNR вышэй за ліміт папярэдняй налады |
+| Прыдатна | менш за 5.5 дБ ніжэй за ліміт |
+| Дрэнна | ад 5.5 дБ да 7.5 дБ ніжэй за ліміт |
+| Няма | больш за 7.5 дБ ніжэй за ліміт |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Гл. [Як працуе шкала сігналу](signal-meter) для поўнага тлумачэння.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Лакальная статыстыка з падключанага вузла таксама паказваецца ў Якасці сігналу, калі яна даступна. Гэтыя журналы ўключаюць узровень шуму, лічыльнікі трафіку, лічыльнікі рэтрансляцый, колькасць вузлоў у сетцы і час працы. На дыяграме ўзроўню шуму пункцірная прамая адзначае −85 дБм, каб было лягчэй распазнаць загружанае радыёасяроддзе.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Запыт** — запытаць у падключанага вузла свежую справаздачу лакальнай статыстыкі тэлеметрыі
+- **Ачысціць** — выдаліць журналы лакальнай статыстыкі для гэтага вузла
+- **Захаваць** — экспартаваць бачную гісторыю лакальнай статыстыкі ў CSV
 
-## Power Metrics
+## Метрыкі харчавання
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Тэлеметрыя кіравання харчаваннем (патрабуецца датчык INA або сумяшчальнае абсталяванне):
 
-| Metric  | Апісанне                       |
-| ------- | ------------------------------ |
-| Voltage | Per-channel voltage reading    |
-| 3       | Per-channel draw, in milliamps |
+| Вымярэнне | Апісанне |
+|--------|-------------|
+| Напружанне | Паказанне напружання па канале |
+| Ток | Спажыванне па канале, у мілііямперах |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+На экране падрабязнасцяў вузла паказваецца картка для кожнага канала, які паведаміў даныя, — да васьмі — пад назвай, якую вы далі каналу, або **Канал** *N*. Канал, які паведаміў толькі напружанне або толькі ток, паказвае толькі гэта паказанне. Кнопка дыяграмы ў радку **Метрыкі харчавання** адкрывае экран дыяграмы. Там ёсць чып для кожнага канала, які паведаміў даныя, — да васьмі, — і дыяграма абранага. Выкарыстоўвайце поле падпісу пад чыпамі, каб даць каналу ўласную назву, напрыклад Сонца або Батарэя. Праграма не вылічае магутнасць у ватах з напружання і току.
 
 ## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+Трасіроўка маршруту паказвае шлях паведамлення праз mesh:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. На раздзеле **Тэлеметрыя** экрана падрабязнасцяў вузла націсніце кнопку абнаўлення ў радку **Трасіроўка маршруту**. Прасачыць свой уласны вузел нельга. Праграма адпраўляе не болей за адну трасіроўку кожныя 10 секунд, да любога вузла, і пункт **Трасіроўка маршруту** ў меню па доўгім націсканні спісу вузлоў падзяляе гэтае адкладанне.
+2. Праграма адпраўляе запыт трасіроўкі на вузел прызначэння. У гісторыі запыт паказвае **Чаканне адказу**, пакуль не завершыцца.
+3. Вынікі паказваюць кожны пераход з яго SNR.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Кальцо на кнопцы трасіроўкі паказвае секунды, якія засталіся да наступнага дазволенага запыту, а **Трасіроўка маршруту** ў спісе вузлоў чытаецца як **Трасіроўка маршруту праз** *N* **с** на працягу таго ж чакання.
 
-### Reading Traceroute Results
+### Чытанне вынікаў трасіроўкі
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Трасіроўка маршруту — гэта цыкл туды і назад, таму кожны захаваны вынік мае колькасць пераходаў у кожным напрамку, **Пераходы туды** і **Пераходы назад**, а таксама час **Цыкл туды-назад** у секундах. Вынік з адзнакай **Напрамую** дасягнуў вузла прызначэння без рэтранслятара паміж імі. Націсніце на вынік, каб прачытаць маршрут, прасачаны да пункту прызначэння, і маршрут, прасачаны назад да вас, з SNR кожнага пераходу. Гэты выгляд мае **Паказаць на карце**, які малюе той самы шлях: маршрут да пункту прызначэння суцэльны, а маршрут назад да вас — пункцірам, калі пачатковы і прызначаны вузлы абодва падзялілі пазіцыяй.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Рэтранслятар, які не запісаў сябе ў маршруце, паказваецца як **Невядомы пераход**, а рэтранслятар, пра які ваш вузел нічога не ведае, паказваецца як яго ID вузла, напрыклад `!a1b2c3d4`. Пераход, вузел якога апошні раз чулі праз MQTT, адзначаецца `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Гісторыя таксама захоўвае трасіроўкі, якія гэта праграма не запытвала:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Назірана** пазначае адказ ад гэтага вузла на запыт, зроблены ў іншым месцы, напрыклад запушчаны з экрана вашага ўласнага вузла. У яго ёсць колькасць пераходаў, але няма часу цыкла, і яго кропкі на дыяграме — пустыя кольцы.
+- **Прасачаў** *вузел* пазначае трасіроўку, якую той вузел выканаў да вашага. Яна паказвае ўваходны маршрут з SNR кожнага пераходу, але без зваротнага маршруту, без часу цыкла і без карты, і не ідзе на дыяграму.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Вынік з адзнакай **Няма адказу** азначае, што вузел прызначэння не адказаў на працягу дзвюх хвілін, або mesh паведаміла, што запыт не можа быць дастаўлены. Вузел можа быць па-за дасяжнасцю, у рэжыме сну або наладжаны не адказваць. Пачакайце, пакуль скончыцца 10-секундная затрымка, і паўтарыце спробу; калі памылка паўтараецца, спачатку адпраўце прамое паведамленне, каб пераканацца, што вузел наогул дасягальны.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Вынік з адзнакай **Абмежаванне частаты** азначае, што ваш вузел адхіліў запыт, бо ён адпраўляе адну трасіроўку кожныя 10 секунд. Пачакайце затрымку і паўтарыце спробу.
 
-## Гісторыя месцазнаходжання
+## Журнал месцазнаходжання
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Кнопка дыяграмы ў радку **Пазіцыя** адкрывае гісторыю пазіцый вузла: яго трэк на карце і спіс кожнага паведамлення пра пазіцыю з шыротай, даўготой, бачнымі спадарожнікамі, вышынёй, хуткасцю, курсам і часам. З верхняй панэлі можна:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Экспартаваць GPX**, каб захаваць трэк як файл GPX. Паведамленні без GPS-фіксацыі не ўключаюцца.
+- Захаваць спіс у CSV.
+- **Ачысціць** запісаны трэк пасля пацверджання. Гэта нельга адмяніць.
+- Запытаць у аддаленага вузла свежую пазіцыю.
 
-## Neighbor Info
+## Інфармацыя пра суседзяў
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Паказвае, якія вузлы дадзены вузел можа напрамую чуць, — карысна для разумення тапалогіі mesh. Радок **Інфармацыя пра суседзяў** з'яўляецца, як толькі спіс суседзяў гэтага вузла дайшоў да праграмы, або пакуль модуль уключаны для падключанага вузла. Яго журнал дыяграмуе колькасць суседзяў і сярэдні SNR кожнага паведамлення і пералічвае кожнае паведамленне і кожны запыт, на які не было адказу. Гл. [Лакальнае выяўленне mesh](discovery#neighbor-info) пра ўключэнне модуля.
 
-## Host Metrics
+## Метрыкі хоста
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Вузлы, якія запускаюць MT_SW на хосце Linux, напрыклад на Raspberry Pi, паведамляюць уласны стан хоста — вольную памяць, вольнае месца на дыску, сярэднюю нагрузку за адну, пяць і пятнаццаць хвілін, і колькі часу хост працуе. Радок **Метрыкі хоста** заўсёды пералічаны; яго кнопка дыяграмы з'яўляецца, як толькі вузел іх паведаміў.
 
-## PAX Metrics
+## Метрыкі PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Вузел з модулем лічыльніка PAX паведамляе, колькі прылад Wi-Fi і Bluetooth ён бачыў побач, як ацэнку колькасці людзей, і дыяграмуе два лічбы разам з іх сумай. Радок **Метрыкі PAX** заўсёды пералічаны; яго кнопка дыяграмы з'яўляецца, як толькі вузел іх паведаміў. Лічбы адносяцца да прылад, а не да людзей.
 
-## Related Topics
+## Звязаныя тэмы
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Вузлы](nodes) — спіс вузлоў, фільтраванне і сартаванне
+- [Тэлеметрыя і датчыкі](telemetry-and-sensors) — падтрымліваемыя датчыкі і налада
+- [Шкала сігналу](signal-meter) — як якасць сігналу вылічваецца па SNR і RSSI
+- [Лакальнае выяўленне mesh](discovery) — падрабязнасці трасіроўкі маршруту і інфармацыя пра суседзяў
+- [Адзінкі і лакаль](units-and-locale) — фарматы адлюстравання тэмпературы, адлегласці і хуткасці

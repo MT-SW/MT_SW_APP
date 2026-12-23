@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Як працуе шкала сігналу MT_SW
+parent: Кіраўніцтва карыстальніка
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Як працуе шкала сігналу MT_SW
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Шкала сігналу — слупкі або колер стану побач з вузлом — вылічваецца інакш, чым слупкі на тэлефоне або Wi-Fi-маршрутызатары. Гэтая старонка тлумачыць, што яна вымярае і чаму той самы паказчык на іншай папярэдняй наладзе можа азначаць іншае.
 
-## RSSI and SNR
+## RSSI і SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Кожны раз, калі радыёмодуль LoRa прымае паведамленне, ён паведамляе два вымярэнні:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Received Signal Strength Indicator)** — неапрацаваная магутнасць, якая трапляе ў антэну.
+- **SNR (Signal-to-Noise Ratio)** — наколькі сігнал перавышае фонавы шум.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Порада:** Уявіце RSSI як тое, наколькі гучна гаворыць сябар, а SNR — як лёгка вы выдзеліце яго голас з гоману ў пакоі. Сябар, які крычыць на рок-канцэрце, можа быць гучным (высокі RSSI), але незразумелым (кепскі SNR), а шэпт у ціхай бібліятэцы ледзь чутны (нізкі RSSI), але абсалютна выразны (выдатны SNR).
 
-## Decoding Below the Noise Floor
+## Дэкадаванне ніжэй за ўзровень шуму
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Звычайныя радыёмодулі, як FM або Wi-Fi, губляюць сігнал у перашкодах, калі фонавы шум гучнейшы за яго (адмоўны SNR). Мадуляцыя з пашырэннем спектру LoRa дазваляе вытягнуць сігнал з шуму нават тады, калі той гучнейшы, таму адмоўныя значэнні SNR на LoRa звычайныя і чаканыя — напрыклад, −10 дБ азначае, што сігнал на 10 дэцыбел слабейшы за фонавы шум.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Кожная папярэдняя налада мадэма мае ліміт SNR: найменшы SNR, пры якім гэтая налада яшчэ можа дэкадаваць паведамленне. Павольнейшыя налады трымаюць слабейшы, больш шумны сігнал (больш адмоўны ліміт, большы радыус); хутчэйшыя патрабуюць мацнейшага сігналу (менш адмоўны ліміт, меншы радыус).
 
-## Rating Signal Quality
+## Ацэнка якасці сігналу
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Праграма ацэньвае якасць сігналу (Няма, Дрэнна, Прыдатна або Добра) па SNR адносна ліміту SNR актыўнай папярэдняй налады. Калі даступныя і RSSI, і паказанне ўзроўню шуму, яна таксама ацэньвае розніцу паміж імі адносна таго ж ліміту і выкарыстоўвае горшую ацэнку. Інакш выкарыстоўваецца толькі SNR.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Пры ручнай канфігурацыі LoRa (без папярэдняй налады) аснова вызначаецца каэфіцыентам пашырэння (SF) гэтай канфігурацыі, як для папярэдняй налады з тым самым SF. У вузкіх і Lite дыяпазонаў свае ліміты (вузкі — ад -3/-7/-12 дБ пры SF7, Lite — ад -5/-10/-15 дБ пры SF9), якія зніжаюцца на 2.5 дБ для кожнага больш высокага SF.
 
-| Level  | Bars | Criteria                                                       | Meaning                                                                                             |
-| ------ | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Good   | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Fair   | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Bad    | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Нічога | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Паколькі ацэнка адносная да папярэдняй налады, той самы SNR ацэньваецца па-рознаму на розных папярэдніх наладах. SNR −16 дБ ацэньваецца як Добра на Long Fast (ліміт SNR −17.5 дБ), але як Няма на Short Fast (ліміт SNR −7.5 дБ). Няхай `limit` будзе лімітам SNR актыўнай папярэдняй налады:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Узровень | Слупкі | Крытэрый | Значэнне |
+|-------|------|---------|---------|
+| Добра | Усе | SNR вышэй за `limit` | Выразна вышэй за мяжу дэмадуляцыі — здаровае злучэнне. |
+| Прыдатна | 3 | менш за 5.5 дБ ніжэй за `limit` | Дэкадуецца, але набліжаецца да мяжы. |
+| Дрэнна | 2 | ад 5.5 дБ да 7.5 дБ ніжэй за `limit` | На мяжы таго, што папярэдняя налада можа аднавіць. |
+| Няма | 1 | больш за 7.5 дБ ніжэй за `limit` | Далёка ніжэй за мяжу папярэдняй налады; наступныя пакеты ад гэтага вузла, хутчэй за ўсё, страцяцца. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Значок ніколі не застаецца пустым, таму лічыце слупкі ўважліва: адзін слупок азначае Няма, а не слабую, але карысную сувязь, а Добра — суцэльны клін, а не набор слупкоў. Шэры трохслупковы значок з подпісам Невядома — іншы стан: пакет не нёс ніякага вымярэння SNR, што не тое самае, што вымераць і знайсці яго занадта слабым.
 
-## Diagnosing Local Interference
+> ℹ️ **Нататка:** Колеры SNR у трасіроўцы маршруту і ў даных пра суседзяў таксама выкарыстоўваюць ліміты актыўнай папярэдняй налады. Тэкст RSSI мае асобныя колеры сілы: зялёны вышэй за −115 дБм, жоўты вышэй за −120 дБм, аранжавы вышэй за −126 дБм, а чырвоны — пры −126 дБм і ніжэй.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Дыягностыка лакальных перашкод
 
-## Where Signal Information Appears
+Добры RSSI ў спалучэнні з ацэнкай з адным або двума слупкамі (Няма або Дрэнна) паказвае на лакальныя перашкоды, а не на адлегласць. Танны блок жыўлення, шумны кампутар або перадатчык побач могуць стварыць дастатковы гоман, каб заглушыць іначай моцны сігнал.
 
-In the app, signal data appears in several places:
+## Дзе з'яўляюцца даныя пра сігнал
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+У праграме даныя пра сігнал з'яўляюцца ў некалькіх месцах:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Спіс вузлоў** — значок слупкоў сігналу, паказваецца толькі для вузлоў, пра якія ваш вузел чуў напрамую праз LoRa. Вузел, дасягнуты праз рэтранслятар, паказвае замест гэтага колькасць пераходаў, бо SNR, які вымераў ваш вузел, апісвае апошні пераход, а не ўвесь шлях
+- **Падрабязнасці вузла** — SNR, RSSI і слоўная ацэнка якасці ў карцы **Падрабязнасці** уверсе экрана
+- **Трасіроўка маршруту** — якасць сігналу па кожным пераходзе для кожнага рэтранслятара
+- **Якасць сігналу** — гістарычныя даныя SNR і RSSI ў дыяграмах вымярэнняў
 
-## Related Topics
+![Запіс спісу вузлоў з ацэнкай сігналу Добра: SNR 12.5 дБ, RSSI −42 дБм і зялёны значок сілы сігналу](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Звязаныя тэмы
+
+- [Вузлы](nodes) — дзе слупкі сігналу з'яўляюцца ў спісе вузлоў
+- [Паказчыкі вузла](node-metrics) — гісторыя SNR/RSSI і даведнік якасці сігналу для кожнага вузла
+- [Налады — Прылада і карыстальнік](settings-radio-user) — папярэднія налады мадэма і іх ліміты SNR

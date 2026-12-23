@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Налады — Модулі і адміністраванне
+parent: Кіраўніцтва карыстальніка
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,336 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# Налады — Модулі і адміністраванне
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Наладзьце дадатковыя модулі функцый і выканайце адміністраванне прылады. Модулі пашыраюць MT_SW спецыяльнымі магчымасцямі — кожны можна ўключыць або выключыць незалежна.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Уключайце толькі тыя модулі, якімі карыстаецеся. Выключэнне невыкарыстоўваных модуляў памяншае час у эфіры, эканоміць батарэю і спрашчае канфігурацыю. Модуль, які вы чакаеце, можа адсутнічаць з трох прычын: роля вашага вузла яго не ўключае, прашыўка старэйшая за выпуск, які яго дадаў, або зборка прашыўкі выключае яго для гэтага абсталявання.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Налады модуляў выкарыстоўваюць разметку на картках з пераключальнікамі, выпадальнымі спісамі, тэкставымі полямі і паўзункамі:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Налада-пераключальнік у становішчы «ўключана»](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Налада-выпадальны спіс, разгорнуты, з спісам варыянтаў](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Налада-тэкставае поле з уведзеным значэннем](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Картка налад модуля з назвай і згрупаванымі элементамі кіравання](../../assets/screenshots/settings_titled_card.png)
 
-## Module configuration
+## Канфігурацыя модуляў
 
-Every module lives under **Settings → Module configuration**.
+Кожны модуль знаходзіцца ў **Налады → Канфігурацыя модуляў**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Захаванне экрана модуля перазапускае вузел: кнопка мае надпіс **Захаваць і перазапусціць**, і вузел некаторы час пасля гэтага недаступны. Знешняе апавяшчэнне і Маяк mesh — выключэнні: у іх кнопка мае надпіс **Захаваць**. Знешняе апавяшчэнне можа ўсё ж перазапусціць вузел пры некаторых зменах, а змена Маяка mesh прымяняецца без перазапуску.
 
-### MQTT module
+### Модуль MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Злучае паведамленні mesh з брокерам MQTT і назад для доступу ў інтэрнэт. Так вы пашыраеце сваю mesh за межы радыусу LoRa або інтэгруеце яе з сістэмамі аўтаматызацыі дому.
 
-| Setting                | Апісанне                                                                                                                                                                                                                                                                         | Default               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Address                | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Encryption Enabled     | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| MQTT Client Proxy      | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT Enabled           | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Пароль                 | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root Topic             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled            | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Імя карыстальніка      | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Адрас | Адрас брокера MQTT | `mqtt.meshtastic.org` |
+| Шыфраванне ўключана | Пакеты, якія публікуюцца, па-ранейшаму зашыфраваны ключом канала | Уключана |
+| Вываду JSON уключаны | Публікаваць і прымаць паведамленні MQTT у фармаце JSON. Паказваецца толькі для вузла з прашыўкай старэйшай за 2.8, якая выдаліла падтрымку JSON, або пакуль налада яшчэ ўключана | Выключана |
+| Перадача на карту | Публікаваць пазіцыю на публічнай карце — гл. картку перадачы на карту ніжэй | Выключана |
+| Проксі кліента MQTT | Дазволіць падключанай праграме перадаваць MQTT-трафік вузла, замест таго каб вузел сам злучаўся з брокерам | Выключана |
+| MQTT уключаны | Уключыць мост MQTT | Выключана |
+| Проксі MQTT у гэтай праграме | Праграмны бок **Проксі кліента MQTT**: ці выконвае гэтая праграма функцыю рэтранслятара. Паказвае, ці працуе рэтранслятар, і можа быць уключаны толькі тады, калі **MQTT уключаны** і **Проксі кліента MQTT** абодва ўключаны. Гл. [MQTT](mqtt) | — |
+| Пароль | Пароль аўтэнтыфікацыі | Пароль публічнага брокера |
+| Корань тэмы | Базавы шлях тэмы MQTT | `msh` |
+| TLS уключана | Выкарыстоўваць бяспечнае злучэнне | Выключана |
+| Імя карыстальніка | Імя карыстальніка для аўтэнтыфікацыі | Імя публічнага брокера |
 
-| Setting                  | Апісанне                                                                                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I agree. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+Калі ўключыць **Перадачу на карту**, з'явіцца картка згоды з загалоўкам *Згода на перадачу незашыфраваных даных вузла праз MQTT*, пад якой ёсць пераключальнік **Пагаджаюся.** Астатнія элементы карткі не адлюстроўваюцца, пакуль вы не пагадзіліся:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| Налада | Апісанне |
+|---------|-------------|
+| Пагаджаюся. | Відавочная згода на перадачу даных вашага вузла, у тым ліку прыблізнай пазіцыі, незашыфраванымі. Без яе перадача на карту не пачынаецца |
+| Інтэрвал публікацыі на карце | Як часта паведамляць. Выпадальны спіс фіксаваных інтэрвалаў ад 1 да 72 гадзін — карацейшыя не прапануюцца |
+| Паўзунок дакладнасці | У паўзунка няма ўласнай пазнакі. Ён задае, наколькі грубавата публікуецца ваша пазіцыя, ад 12 да 15; радок пад ім паказвае *±* адпаведную адлегласць у вашых адзінках |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+Гл. [MQTT](mqtt), там падрабязнае кіраўніцтва па выкарыстанні, у тым ліку шыфраванне, прыватнасць і налада брокера.
 
-| Setting                                                                                          | Апісанне                                                                                                                                                                                                                            | Default |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Baud                                                                                             | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Default |
-| Echo                                                                                             | Echo packets you send back over the serial port                                                                                                                                                                                     | Off     |
-| Mode                                                                                             | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Default |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off     |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Serial Enabled                                                                                   | Turn serial communication on                                                                                                                                                                                                        | Off     |
-| Скончыўся час чакання                                                                            | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+### Модуль Serial
 
-### External Notification module
+Уключае сувязь праз серыйны порт для знешніх прылад (GPS-модулі, датчыкі або ўласнае абсталяванне). Пасля ўключэння серыйны порт вузла можа адпраўляць і прымаць даныя protobuf або тэкст, што дазваляе знешнім мікракантролерам або кампутарам узаемадзейнічаць з mesh.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Апісанне                                                                                                                               |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Active                                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| External Notification Enabled                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Output pin GPIO                                                                                                      | Pin the LED is wired to                                                                                                                |
-| Output pin buzzer GPIO                                                                                               | Pin the buzzer is wired to                                                                                                             |
-| Output pin vibra GPIO                                                                                                | Pin the vibration motor is wired to                                                                                                    |
-| Ringtone                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Use I2S As Buzzer                                                                                                    | Send the alert through an I2S audio output instead                                                                                     |
-| Use PWM Buzzer                                                                                                       | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Хуткасць | Хуткасць порта, ад **110 Бод** да **921600 Бод** | Стандартна |
+| Эхо | Вяртаць у серыйны порт пакеты, якія вы адпраўляеце | Выключана |
+| Рэжым | Які пратакол гаворыць порт: **Стандартны**, **Просты**, **Protobufs**, **Тэкставае паведамленне**, **Пазіцыі NMEA** або **CalTopo**, а таксама `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` і `LOGTEXT` пад назвамі прашыўкі | Стандартны |
+| Перавызначыць серыйны порт кансолі | Перахапіць порт, які звычайна выкарыстоўвае кансоль адладкі | Выключана |
+| GPIO-пін прыёму даных (rxd) / GPIO-пін перадачы даных (txd) | GPIO-піны для серыйнага злучэння | 0 |
+| Serial уключаны | Уключыць серыйную сувязь | Выключана |
+| Тайм-аўт | Колькі чакаць, перш чым лічыць прынятыя даныя поўным пакетам. 0 выкарыстоўвае 250 мс | 0 |
 
-### Store & Forward module
+### Модуль знешняга апавяшчэння
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Кіруе зумарам, святлодыёдам або вібрацыяй на абсталяванні вузла. Карысна для прылад, якія павінны фізічна сігналізаваць пра прыход паведамлення — асабліва для ўстановак без нагляду або на вуліцы.
 
-| Setting                   | Апісанне                                                                           | Default |
-| ------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0       |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Number of records         | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Send Heartbeat            | Periodically announce that this node is a store-and-forward server                 | Off     |
-| Сервер                    | Act as a store-and-forward server for the mesh                                     | Off     |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off     |
+Ёсць два незалежныя спускавыя механізмы — уваходнае **паведамленне** і атрыманы знак **званка** — і кожны з іх можа асобна кіраваць святлодыёдам, зумарам і вібрамотарам, таму ўсяго шэсць пераключальнікаў. Прашыўка ўключае модуль і выбірае выхады на абсталяванні, якое мае зумар, вібрамотар або святлодыёд апавяшчэння; на іншым усё пачынаецца выключаным.
 
-### Range Test module
+| Налада | Апісанне |
+|---------|-------------|
+| Актыўны | Ці з'яўляецца святлодыёдны пін актыўным у высокім або нізкім стане. Паказваецца, калі заданы **GPIO выхаду** |
+| Апавяшчаць пры атрыманні званка / GPIO зумар апавяшчае пры атрыманні званка / GPIO вібрамотар апавяшчае пры атрыманні званка | Якія выхады спрацоўваюць пры прыёме знака званка |
+| Апавяшчаць пры атрыманні паведамлення / GPIO зумар апавяшчае пры паведамленні / Апавяшчэнне вібрамотарам | Якія выхады спрацоўваюць пры прыходзячым паведамленні |
+| Знешняе апавяшчэнне ўключана | Галоўны пераключальнік модуля |
+| Працягласць выхаду GPIO | Як доўга трывае адно апавяшчэнне |
+| Тайм-аўт нагадвання | Паўтараць апавяшчэнне на працягу гэтага часу, пакуль яно не будзе пацверджана. **Не задана** выключае нагадванні |
+| GPIO-пін выхаду | Пін, да якога падключаны святлодыёд |
+| GPIO-пін выхаду зумара | Пін, да якога падключаны зумар |
+| GPIO-пін выхаду вібрацыі | Пін, да якога падключаны вібрамотар |
+| Мелодыя | Тон, які гучыць на ШІМ-зумары, у RTTTL. Можна імпартаваць з файла |
+| Выкарыстоўваць I2S як зумар | Адправіць апавяшчэнне праз аўдыявыхад I2S |
+| Выкарыстоўваць ШІМ-зумар | Кіраваць зумарам праз ШІМ, што дазваляе тоны, а не адзін выспа. Паказваецца, калі заданы **GPIO-пін выхаду зумара** |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### Модуль Store & Forward
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Буферызуе паведамленні для вузлоў, якія на некаторы час адключаліся, і потым перадае іх зноў, калі гэтыя вузлы вяртаюцца. Важны для сетак mesh, дзе вузлы рэгулярна выходзяць з радыусу і вяртаюцца, — гарантуе, што паведамленні не губляюцца пры кароткіх разрывах. Сервер патрабуе ESP32 з PSRAM або вузла Linux `meshtasticd`. Вузел з роляй Рэтранслятар або Позні рэтранслятар дзейнічае як сервер, нават калі налада сервера выключана.
 
-| Setting            | Апісанне                                                                                                            | Default |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | ------- |
-| Range Test Enabled | Turn range testing on                                                                                               | Off     |
-| Запісаць           | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off     |
-| Sender Interval    | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Unset   |
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Максімум вяртанняў гісторыі | Найбольш захаваных паведамленняў, якія вяртаюцца на адзін запыт. 0 выкарыстоўвае 25 | 0 |
+| Акно вяртання гісторыі | Як далёка назад, у хвілінах, вяртаюцца захаваныя паведамленні. 0 выкарыстоўвае 240 | 0 |
+| Колькасць запісаў | Найбольш паведамленняў для захавання. 0 выкарыстоўвае тры чвэрці свабоднай PSRAM | 0 |
+| Адпраўляць сігнал жыцця | Перыядычна паведамляць, што гэты вузел з'яўляецца серверам захавання і перадачы | Выключана |
+| Сервер | Дзейнічаць як сервер захавання і перадачы для mesh | Выключана |
+| Store and Forward уключаны | Уключыць захаванне і перадачу | Выключана |
 
-### Telemetry module
+### Модуль Range Test
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Аўтаматычны інструмент праверкі радыусу для ацэнкі якасці сувязі паміж вузламі. Пасля ўключэння вузел перыядычна адпраўляе тэставыя паведамленні з лічыльнікамі, якія павялічваюцца. Прымаючы вузел запісвае гэтыя паведамленні, і вы можаце пайсці або паехаць прэч, а потым прааналізаваць, на якой адлегласці паведамленні перасталі прыходзіць.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Range Test працуе толькі на абароненым асноўным канале. Пакуль асноўны канал выкарыстоўвае стандартны ключ канала, элементы інтэрвалу і CSV недаступныя — уключаны модуль можна выключыць, — а захаванне прымусова выключае модуль, калі канал вярнуўся да публічнага.
 
-| Setting                           | Апісанне                                                                                                                                                                                    | Default |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Air Quality Metrics Enabled       | Report particulate and CO₂ sensor data                                                                                                                                                      | Off     |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off     |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Display Fahrenheit                | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off     |
-| Environment Metrics Enabled       | Report the attached environment sensors                                                                                                                                                     | Off     |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Power Measurement Enabled         | Report the per-channel voltage and current readings                                                                                                                                         | Off     |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —       |
-| Power Screen                      | Also show power readings on the device's display                                                                                                                                            | Off     |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off     |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off     |
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Range Test уключаны | Уключыць праверку радыусу | Выключана |
+| Захаваць | Запісваць атрыманыя тэставыя даныя ў CSV у файлавай сістэме самога вузла. Толькі вузлы ESP32 | Выключана |
+| Інтэрвал адпраўніка | Час паміж тэставымі перадачамі, абраны з выпадальнага спісу фіксаваных інтэрвалаў. **Не задана** спыняе адпраўку | Не задана |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### Модуль Тэлеметрыя
 
-### Canned Message module
+Кантралюе, якія даныя тэлеметрыі вузел дзеліцца з mesh. Тэлеметрыя ўключае стан прылады (батарэя, час працы) і даныя датчыкаў асяроддзя (тэмпература, вільготнасць, ціск).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Кожная з чатырох груп вымярэнняў мае свой уласны пераключальнік і свой інтэрвал, таму можна часта паведамляць пра стан батарэі і рэдка — пра датчыкі. Інтэрвалы ідуць ад 30 хвілін да 72 гадзін.
 
-| Setting                                                                      | Апісанне                                                                                                                                           | Default |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Нічога  |
-| Паведамленні                                                                 | Newline-separated list of messages                                                                                                                 | Empty   |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off     |
-| Send Bell                                                                    | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off     |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off     |
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Метрыкі якасці паветра ўключаны | Паведамляць даныя датчыкаў часціц і CO₂ | Выключана |
+| Інтэрвал метрык якасці паветра | Як часта іх паведамляць | — |
+| Трансляваць метрыкі прылады | Адпраўляць метрыкі прылады ў mesh. Калі выключана, яны ідуць толькі падключаным кліентам. Паказваецца толькі на прашыўцы 2.7.13 і навейшай | Выключана |
+| Інтэрвал метрык прылады | Як часта паведамляць батарэю, час працы і загружанасць канала | — |
+| Паказваць Фарэнгейты | Выкарыстоўваць °F на экране прылады. Гэта толькі экран вузла — праграма ідзе за лакаллю вашага тэлефона, гл. [Адзінкі і лакаль](units-and-locale) | Выключана |
+| Метрыкі асяроддзя ўключаны | Паведамляць падключаныя датчыкі асяроддзя | Выключана |
+| Інтэрвал метрык асяроддзя | Як часта іх паведамляць | — |
+| Вымярэнне харчавання ўключана | Паведамляць паказанні напружання і току па канале | Выключана |
+| Інтэрвал метрык харчавання | Як часта іх паведамляць | — |
+| Экран харчавання | Паказваць паказанні харчавання таксама на экране прылады | Выключана |
+| Паказваць якасць паветра на экране прылады | Паказваць паказанні якасці паветра таксама на экране прылады. Паказваецца для прашыўкі 2.7.18 і навейшых | Выключана |
+| Паказваць асяроддзе на экране прылады | Паказваць паказанні асяроддзя таксама на экране прылады | Выключана |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Гл. [Тэлеметрыя і датчыкі](telemetry-and-sensors) пра падтрымліваемыя датчыкі і рэкамендацыі па наладзе.
 
-### Audio module
+### Модуль Canned Message
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Загадзя наладжаныя паведамленні, якія даступныя з фізічных кнопак вузла (для вузлоў з энкодэрамі, клавіятурамі або падобным уводам). Зададзены спіс хуткіх паведамленняў, якія можна адправіць без падключанага тэлефона — ідэальна для палявых умоў.
 
-| Setting             | Апісанне                                                                                                               | Default |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Bitrate             | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Default |
-| Codec2 Enabled      | Turn the audio module on                                                                                               | Off     |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT Pin             | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Падзея паварота па гадзіннікавай стрэлцы / Падзея паварота супраць гадзіннікавай стрэлкі / Падзея націску энкодэра | Якую падзею клавішы стварае кожнае дзеянне энкодэра: **Няма**, **Уверх**, **Уніз**, **Улева**, **Управа**, **Выбраць**, **Назад** або **Скасаваць** | Няма |
+| Паведамленні | Спіс паведамленняў, падзеленых пераносам радка | Пуста |
+| Пін A / Пін B / Пін націску | Тры піны, да якіх падключаны энкодэр | 0 |
+| Энкодэр | Выкарыстоўваць энкодэр як прыладу ўводу | Выключана |
+| Адпраўляць званок | Адпраўляць знак званка разам з паведамленнем, каб модуль знешняга апавяшчэння прымаючага вузла мог гучаць | Выключана |
+| Уваход уверх/уніз/выбар | Асобная, простая схема ўводу з кнопкамі уверх/уніз/выбар замест энкодэра | Выключана |
 
-### Remote Hardware module
+Некаторыя платы з убудаванымі энкодэрамі або клавішамі пастаўляюцца з запоўненымі наладамі ўводу. Два старыя палі, **Canned message уключана** і **Дазволіць крыніцу ўводу**, з'яўляюцца толькі для вузла з прашыўкай старэйшай за 2.7 або пакуль у іх ёсць значэнне.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### Модуль Audio
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Падтрымка аўдыякодэка Codec2 для голасу з нізкай шырынёй палосы праз mesh. Гэта **эксперыментальная** функцыя: яна кадуе голас у вельмі маленькія пакеты даных з дапамогай кодэка Codec2. Патрэбна пэўнае абсталяванне, мікрафон і дынамік I2S, а якасць голасу нізкая.
 
-| Setting                    | Апісанне                                                        | Default |
-| -------------------------- | --------------------------------------------------------------- | ------- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Off     |
-| Available pins             | Up to 4 GPIO pins this node exposes for remote read/write       | Нічога  |
-| Remote Hardware enabled    | Turn remote GPIO access on                                      | Off     |
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Бітрэйт | Бітрэйт Codec2, ад **450 бітаў/с** да **3200 бітаў/с**. Нізкія хуткасці займаюць менш шырыні палосы і даюць горшы гук | Стандартны |
+| Codec2 уключаны | Уключыць модуль аўдыя | Выключана |
+| Пін тактавага сігналу I2S | GPIO-пін для біт-тактавага сігналу I2S | 0 |
+| Пін даных уваходу I2S | GPIO-пін для даных уваходу I2S | 0 |
+| Пін даных выхаду I2S | GPIO-пін для даных выхаду I2S | 0 |
+| Пін выбару слова I2S | GPIO-пін для выбару слова I2S | 0 |
+| Пін PTT | GPIO-пін для кнопкі «гаварыць». 0 выкарыстоўвае GPIO 39 | 0 |
 
-### Neighbor Info module
+### Модуль Remote Hardware
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Кіраванне GPIO праз сетку mesh. Дазваляе аддаленаму вузлу чытаць або запісваць GPIO-піны на іншым вузле — карысна для ўключэння рэле, счытвання перамыкачоў або кіравання знешнім абсталяваннем на адлегласці.
 
-| Setting               | Апісанне                                                                                                                                             | Default                                 |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Neighbor Info Enabled | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Transmit over LoRa    | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Увага:** Уключэнне **Дазволіць доступ да неазначаных піноў** дае аддаленым вузлам доступ да ўсіх GPIO-пінаў, што можа парушыць працу ўласнага абсталявання вузла. Уключайце гэта толькі на спецыяльных GPIO-вузлах.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Дазволіць доступ да неазначаных піноў | Дазволіць доступ да любога GPIO-піна (рызыка для бяспекі) | Выключана |
+| Даступныя піны | Да 4 GPIO-пінаў, якія гэты вузел адкрывае для аддаленага чытання/запісу | Няма |
+| Remote Hardware уключана | Уключыць аддалены доступ да GPIO | Выключана |
 
-### Ambient Lighting module
+### Модуль Інфармацыя пра суседзяў
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Трансліруе інфармацыю пра вузлы, якія чуюцца напрамую, што дазваляе будаваць карту тапалогіі mesh. Кожны ўключаны вузел перыядычна дзеліцца спісам іншых вузлоў, якія ён чуе, і іх якасцю сігналу.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Інфармацыя пра суседзяў уключана | Уключыць трансляцыю суседзяў | Выключана |
+| Перадаваць праз LoRa | Трансліраваць інфармацыю пра суседзяў таксама праз LoRa, а не толькі праз MQTT і падключаную праграму. Недаступна на канале са стандартным ключом і назвай | Выключана |
+| Інтэрвал абнаўлення | Як часта трансліраваць спіс суседзяў, у секундах. Мінімум 4 гадзіны | 0 (стандарт прашыўкі) |
 
-| Setting            | Апісанне                                  | Default                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| 3                  | LED drive current, 0 to 31                | 10                           |
-| LED State          | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+Гл. [Лакальнае выяўленне mesh](discovery), як выкарыстоўваць даныя суседзяў для даследавання тапалогіі mesh.
 
-### Detection Sensor module
+### Модуль Ambient Lighting
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Кіруе ўбудаванымі NeoPixel або іншымі адрасуемымі RGB-святлодыёдамі на падтрымліваемым абсталяванні. Можа выкарыстоўвацца для візуальных індыкатараў стану, святлодыёдаў апавяшчэння або дэкаратыўных эфектаў.
 
-| Setting                                   | Апісанне                                                                                                                                                          | Default                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detection Sensor Enabled                  | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| GPIO Pin to monitor                       | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Назва                                     | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Send Bell                                 | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Unset                                                                                |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+Выберыце колер праз радок **Загадзя зададзеныя колеры** або паўзункі **Чырвоны**, **Зялёны** і **Сіні**. **Пашыраныя** адкрывае палі з лікамі для тых самых трох значэнняў.
 
-### Paxcounter module
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Ток | Ток кіравання святлодыёдам, ад 0 да 31 | 10 |
+| Стан святлодыёда | Уключыць або выключыць святлодыёд | Выключана |
+| Чырвоны / Зялёны / Сіні | Значэнні асобных каляровых каналаў, ад 0 да 255 | Залежаць ад нумара вузла |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Модуль Detection Sensor
 
-| Setting                                 | Апісанне                                                                                                 | Default                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| PAX Counter Enabled                     | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+Ператварае ваш вузел у сістэму апавяшчэнняў пра рух або адчыненне дзвярэй. Калі GPIO-пін фіксуе змяненне стану (выяўлены рух, адчыненыя дзверы), вузел трансліруе апавяшчэнне па mesh.
 
-### Status Message module
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Датчык выяўлення ўключаны | Уключыць датчык выяўлення. Ён таксама павінен быць уключаны для вузлоў, якія атрымліваюць яго апавяшчэнні або дыяграмуюць журнал | Выключана |
+| GPIO-пін для назірання | GPIO-пін, падключаны да датчыка. 0 выключае модуль | 0 |
+| Мінімальны час паміж трансляцыямі выяўлення | Мінімальны час паміж трансляцыямі апавяшчэнняў | 0, які прашыўка лічыць як 1 гадзіна (12 гадзін для роляў Рэтранслятар) |
+| Назва | Уласная назва гэтага датчыка, якая выкарыстоўваецца ў яго паведамленнях | Пуста |
+| Адпраўляць званок | Уключаць знак званка ў апавяшчэнні | Выключана |
+| Інтэрвал трансляцыі стану | Як часта адпраўляць стан датчыка, незалежна ад таго, ці было нешта выяўлена. **Не задана** адпраўляе толькі пры выяўленні | Не задана |
+| Тып спрацоўкі | Як стан піна адпавядае падзеі выяўлення: **Высокі**, **Нізкі**, **Нарастаючы фронт**, **Спадаючы фронт**, **Любы фронт — высокі** або **Любы фронт — нізкі** | Высокі |
+| Выкарыстоўваць унутраны падцяжны рэзістар | Уключыць унутраны падцяжны рэзістар піна | Выключана |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Модуль Paxcounter
 
-### Mesh Beacon module
+Лічыльнік людзей з выкарыстаннем запытаў зандзіравання Wi-Fi і BLE. Лічыць прылады побач, пасіўна слухаючы запыты зандзіравання, якія тэлефоны і ноўтбукі адпраўляюць пры пошуку сетак. Даступны толькі на прыладах ESP32. Колькасць прыблізная, бо адзін чалавек можа несці некалькі прылад, таму модуль падыходзіць для ацэнкі патоку людзей на пачатках сцежак або на мерапрыемствах.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Парог BLE (дБм) | Той самы парог для рэкламных пакетаў BLE | 0, які прашыўка лічыць як −80 дБм |
+| PAX Counter уключаны | Уключыць падлік людзей. Wi-Fi і Bluetooth павінны быць выключаны на вузле, каб ён працаваў | Выключана |
+| Інтэрвал абнаўлення | Як часта паведамляць колькасць | — |
+| Парог WiFi (дБм) | Ігнараваць запыты Wi-Fi, слабейшыя за гэта, каб далёкія прылады не лічыліся | 0, які прашыўка лічыць як −80 дБм |
 
-### TAK module
+### Модуль Status Message
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Статуснае паведамленне не мае экрана модуля. Яно рэдагуецца разам з рэшткай асобнасці вузла, у [Налады — Прылада і карыстальнік](settings-radio-user#user-profile).
 
-## Administration
+### Модуль Маяк mesh
 
-### Remote Administration
+Трансліруе запрашэнне ў вашу mesh і прымае запрашэнні ад іншых. Пункт з'яўляецца толькі на вузлах з прашыўкай 2.8.0 або навейшай. Поўны агляд гл. у [Лакальнае выяўленне mesh](discovery).
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+### Модуль TAK
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+Інтэграцыя Team Awareness Kit для сумяшчальнасці з ATAK і WinTAK. Пункт называецца **TAK (ATAK)**. Перш чым ён з'явіцца ў спісе модуляў, павінны выконвацца дзве ўмовы: вузел мае прашыўку 2.8.0 або навейшую, а яго **Роля прылады** у **Налады → Канфігурацыя прылады → Прылада** задана як **TAK** або **TAK-трэкер**. Гл. [Інтэграцыя з TAK](tak), там падрабязная налада і выкарыстанне.
 
-#### Contacts and favorites on a remote node
+## Адміністраванне
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+### Аддаленае адміністраванне
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+Аддаленае адміністраванне змяняе налады іншага вузла праз mesh. Вузел-мэта павінен мець публічны ключ вашага вузла сярод сваіх запісаў **Ключ адміністратара**, якія задаюцца на экране **Налады → Бяспека**.
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+1. Націсніце на вузел-мэту ў спісе вузлоў, каб адкрыць яго экран падрабязнасцяў.
+2. У картцы **Адміністраванне** націсніце **Аддаленае адміністраванне**. Праграма спачатку ўстанаўлівае сеанс з вузлом, паказваючы *Устанаўліваецца аддалены сеанс…*, а потым адкрывае яго **Налады**.
+3. Змяніце канфігурацыю.
+4. Націсніце **Захаваць** або **Захаваць і перазапусціць**. Змены адпраўляюцца праз mesh.
 
-### Device Actions
+### Дзеянні з прыладай
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Налады → Адміністраванне** утрымлівае разавыя дзеянні, кожнае з якіх стаіць за акном пацверджання:
 
-| Action               | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time             | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Перазагрузіць        | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Shutdown             | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Factory reset        | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| NodeDB reset         | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+| Дзеянне | Што робіць |
+|---|---|
+| Задаць час | Адпраўляе гадзіннік вашага тэлефона на вузел |
+| Перазапуск | Перазапускае вузел |
+| Перайсці ў рэжым DFU | Перазапускае вузел nRF52 у яго загрузчык, дзе ён застаецца па-за mesh, пакуль не будзе запісана новая прашыўка або не выканаецца скід. На загрузчыку 2.6.0 і навейшым ён запускае ўсталяваную прашыўку праз 6 хвілін без актыўнасці абнаўлення. Паказваецца толькі для вузлоў nRF52 |
+| Выключэнне | Выключае вузел |
+| Скід да заводскіх налад | Вяртае кожную наладу да заводскага стану па змаўчанні |
+| Скід базы вузлоў | Ачышчае базу вузлоў. У гэтым акне ёсць пераключальнік **Захаваць абраныя?** |
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+> ⚠️ **Увага:** Скід да заводскіх налад сцірае ўсе налады, каналы і ключы, і адмяніць яго нельга. Перад скідам скарыстайцеся **Экспарт канфігурацыі**, каб захаваць налады вузла, і **Рэзервовыя ключы** на экране Бяспека, каб захаваць яго ключы, — пасля гэтага можна вярнуць і тое, і другое.
 
-### Backup & Restore
+### Рэзервовае капіраванне і аднаўленне
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+**Налады → Рэзервовае капіраванне і аднаўленне** запісвае ўсю канфігурацыю падключанага вузла ў файл па кнопцы **Экспарт канфігурацыі**, а захаваны файл загружаецца назад па **Імпарт канфігурацыі**. Налады Кіравання трафікам экспартуюцца, але пры імпарце не прымяняюцца. Экспартуйце перад заводскім скідам або каб скапіяваць налады аднаго вузла на іншы. Раздзел паказваецца толькі для вашага ўласнага вузла, а не пры аддаленым адміністраванні.
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+Той самы раздзел рэзервова капіруе даныя самой праграмы для вузла: яго паведамленні і вузлы, як яны захаваны ў праграме, а не налады вузла.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+- **Рэзервовая копія даных праграмы** захоўвае гэтыя даныя ў файл з назвай вузла і датай.
+- **Аднавіць даныя праграмы** замяняе паведамленні і вузлы праграмы для гэтага вузла рэзервовай копіяй, пасля пацверджання. Прымае толькі непашкоджаную копію, створаную праграмай з той самай версіяй базы даных. Аднаўленне дзейнічае пасля таго, як вы перазапусціце праграму і перазлучыцеся з гэтым вузлом.
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Абодва спачатку адключаюць вузел, пасля таго як запытаюць дазвол, і дзейнічаюць з данымі вузла, які быў падключаны. Калі вузел не падключаны, яны дзейнічаюць з апошнім падключаным вузлом. Яны застаюцца недаступнымі з радком *Спачатку падключыцеся да прылады. Даных праграмы для рэзервовага капіявання або аднаўлення пакуль няма.*, пакуль праграма не захавае даныя нейкага вузла.
 
-### Advanced
+### Пашыраныя
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Налады → Пашыраныя** аб'ядноўвае інструменты, якія чытаюць або перапісваюць лакальны стан, і таксама паказваюцца толькі для вашага ўласнага вузла: **Абнаўленне прашыўкі** на абсталяванні з магчымасцю OTA, **Ачыстка базы вузлоў**, **Сервер TAK**, **Лакальнае выяўленне mesh** і **Панэль адладкі**.
 
-#### Clean Node Database
+#### Ачыстка базы вузлоў
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Выдаляе вузлы з вашай базы вузлоў — з копіі праграмы *і* з самога вузла, таму гэта не проста ачыстка адлюстравання. Два фільтры працуюць разам, а не паасобку; экран піша гэта як *Выбары дадаюцца*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Ачысціць вузлы, апошні раз бачаныя больш за N дзён** — заўсёды прымяняецца. Паўзунок ідзе ад 7 да 365 дзён і пачынаецца з 30; калі ўключана **Ачысціць толькі невядомыя вузлы**, мінімум апускаецца да 0.
+- **Ачысціць толькі невядомыя вузлы** — звужае тую ж ачыстку да вузлоў, якія ніколі не дасылалі сваю інфармацыю пра карыстальніка. Абмежаванне па ўзросце ўсё роўна дзейнічае паверх гэтага.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Экран паказвае вузлы, якія ставяцца ў чаргу на выдаленне, пакуль вы змяняеце фільтры. **Ачысціць зараз** выконвае ачыстку пасля яшчэ аднаго пацверджання, і яе нельга адмяніць. Абраныя вузлы, ігнараваныя вузлы і вузлы з публічным ключом, пачутыя за апошнія сем дзён, ніколі не выдаляюцца, што б ні казалі фільтры — таму спіс у чарзе можа быць карацейшым, чым вы чакаеце.
 
 #### Панэль адладкі
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Адкрывае ўкладкі **Пакеты** і **Журналы праграмы** для прагляду, фільтравання і экспарту дыягнастычных даных. Поўнае кіраўніцтва гл. у [Журналы адладкі](debug-logs).
 
-### App Settings
+### Налады праграмы
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+Раздзел **Праграма** на экране **Налады** наладжвае саму праграму, а не вузел, і з'яўляецца толькі тады, калі абраны ваш уласны вузел. Ён змяшчае, у такім парадку:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Дазволіць аналітыку і справаздачы пра збоі.** — пагадзіцца або адмовіцца ад дыягностыкі. Толькі зборка Google Play.
+- **Перадаваць месцазнаходжанне тэлефона ў mesh** — дзяліцца пазіцыяй гэтага тэлефона, калі вузел не мае GPS-фіксацыі. Патрэбна дакладнае месцазнаходжанне: калі дазволена прыблізнае, пры ўключэнні праграма запытвае дакладнае. Калі тэлефон нерухомы, яго GPS адпачывае: пасля трох фіксацый запар у адной зоне, з дакладнасцю, з якой вузел дзеліцца пазіцыяй, праграма перастае запытваць месцазнаходжанне, пакуль тэлефон не рушыць, а вузел працягвае трансляваць апошнюю пазіцыю. GPS застаецца ўключаным, калі ніводны канал не дзеліцца пазіцыяй, з поўнай дакладнасцю, на ролі Знайсці і вярнуць або на тэлефоне без датчыка руху.
+- **Кампактнае кадаванне для кірыліцы** — як апрацоўваюцца знакі, падобныя да іншых, у назвах.
+- **Мова**, **Тэма** і **Адзінкі**. Акрамя светлай, цёмнай і дынамічнай, **Тэма** мае дзве **чорна-белыя** тэмы (светлая: белы фон і цёмны тэкст, цёмная: чорны фон і светлы тэкст). У іх уся ўнутраная частка праграмы выкарыстоўвае адценні шэрага, у тым ліку сігнал, дыяграмы, колеры вузлоў і карта. Дыялогі і меню могуць паказваць некалькі колераў. **Адзінкі** — метрычныя, імперскія або як у сістэме, і гэта пункт, куды вас накіроўвае [Адзінкі і лакаль](units-and-locale).
+- **Паказваць поўныя часы паведамленняў**.
+- **Ліміт кэша базы прылады**, які задае, колькі гісторыі захоўваецца.
+- **Экспартаваць пакеты тэсту дыяпазону**, **Экспартаваць усе пакеты** і **Экспартаваць базу вузлоў**.
+- **Макет вузлоў** — колькі падрабязнасцяў паказвае кожны радок спісу вузлоў.
+- **Налада Wi-Fi для mPWRD-OS** — гл. [Злучэнні](connections).
+- **Фільтр паведамленняў** — хавае прыходзячыя паведамленні, якія змяшчаюць спісаныя вамі словы. Без словаў нічога не робіць.
+- **Сістэмны ШІ** — з'яўляецца толькі там, дзе даступныя функцыі праграмы; гл. [Функцыі праграмы](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Раздзел **Дазволы** стаіць над **Праграма**, каб карыстальнік, які прапусціў дазвол падчас налады, мог да яго вярнуцца. Пад ім ідзе **Інфармацыя** з **Паказаць увод**, **Апавяшчэнні праграмы**, **Сістэмныя налады**, **Пра праграму**, версіяй праграмы і **Chirpy Hop** — гульня-бегунок. Замыкае экран **Даведка і дакументацыя**.
 
-### О нас
+### Пра праграму
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Налады → Пра праграму** змяшчае ідэнтычнасць самой праграмы, а не вузла, у трох раздзелах:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Што такое MT_SW?** — кароткае апісанне праекта.
+- **Праграмы** — пачынаецца з **Патрэбна абсталяванне?**, карусель папулярных прылад, якая спасылаецца на месца, дзе яе можна купіць. Таксама пералічвае рэпазітар GitHub, бягучую версію праграмы і **Падзякі** (гл. наступны раздзел).
+- **Інфармацыя пра праект** — спасылкі на сайт, на гэтую дакументацыю і на ліцэнзію GNU GPL v3, па якой выпушчана праграма.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Ніжняя частка паведамляе аўтарскае права і тое, што праграма з'яўляецца свабоднай праграмай без гарантый, якую можна распаўсюджваць па той самай ліцэнзіі.
 
-### Acknowledgements
+### Падзякі
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Адкрываецца з **Пра праграму** і пералічвае кожную бібліятэку з адкрытым кодам, якую ўключае праграма, з яе ліцэнзіяй, згенераваную падчас зборкі праз AboutLibraries.
 
-### Troubleshooting remote admin
+### Вырашэнне праблем аддаленага адміністравання
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **«Не ўдалося звязацца з вузлом — паспрабуйце яшчэ раз або падыдзіце бліжэй.»** Мэта можа быць па-за дасяжнасцю або афлайн, або яна не мае публічнага ключа вашага вузла ў спісе ключоў адміністратара. Праверце запісы **Ключ адміністратара** на вузле-мэце.
+- **«Падключыцеся да прылады, каб адміністраваць аддаленыя вузлы.»** Ваш уласны вузел не падключаны. Падключыце яго зноў на экране [Злучэнні](connections).
+- **Змены не прымяняюцца** — некаторыя налады патрабуюць перазапуску. Пасля захавання паспрабуйце дзеянне Перазапуск.
 
-## Related Topics
+## Звязаныя тэмы
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Налады — Прылада і карыстальнік](settings-radio-user) — асноўныя налады вузла і профіль карыстальніка
+- [Даведнік модуляў](https://meshtastic.org/docs/configuration/module) — падрабязная дакументацыя модуляў на meshtastic.org
+- [Частыя пытанні](https://meshtastic.org/docs/faq/) — частыя пытанні на meshtastic.org

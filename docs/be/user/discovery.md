@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Лакальнае выяўленне mesh
+parent: Кіраўніцтва карыстальніка
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,209 +14,209 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Лакальнае выяўленне mesh
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Інструменты выяўлення дапамагаюць зразумець, **як** падлучана ваша сетка mesh: якія вузлы чуюць адзін аднаго, па якіх шляхах ідуць паведамленні і дзе ёсць вузкія месцы або слабыя звёны.
 
-The app offers two complementary approaches:
+Праграма прапануе два дапаўняльныя спосабы:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Лакальнае выяўленне mesh (сканер)** — аўтаматычны рэжым, які па чарзе пераключае падключаны вузел на розныя папярэднія налады LoRa, слухае на кожнай і ранжыруе, якая налада працуе лепш за ўсё ў вашым месцы.
+- **Ручное даследаванне** — трасіроўка маршруту, Інфармацыя пра суседзяў і спіс вузлоў, якімі можна карыстацца ў любы час, каб вывучаць канкрэтныя шляхі і тапалогію.
 
-## Local Mesh Discovery (Scanner)
+## Лакальнае выяўленне mesh (сканер)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Лакальнае выяўленне mesh — гэта спецыяльны рэжым сканавання, які дапамагае знайсці лепшую папярэдню наладу мадэма LoRa для вашага месца і ўбачыць, якія вузлы актыўныя на кожнай наладзе. Ён па чарзе пераключае падключаны вузел праз адну або некалькі абраных вамі папярэдніх налад, затрымліваецца на кожнай — слухае зададзены час — каб сабраць пакеты, а потым аналізуе і ранжыруе вынікі.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Падключыце вузел, потым адкрыйце **Налады → Пашыраныя → Лакальнае выяўленне mesh**. На Android раздзел **Пашыраныя** з'яўляецца толькі для лакальна падключанага вузла, ніколі пры аддаленым адміністраванні, і застаецца затушаваным, пакуль праграма не скончыць чытанне канфігурацыі вузла. На кіраванай прыладзе яго пункты неактыўныя, за выключэннем **Панэлі адладкі**, якая чытае лакальныя журналы праграмы і застаецца даступнай. На кампутары лакальнае выяўленне mesh мае свой пункт на экране Налады, без такой перашкоды.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Выяўленне мяняе LoRa-налады вузла, пакуль скануе, а потым вяртае першапачатковую канфігурацыю, калі скончыць.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Кожная папярэдняя налада сканіруецца па публічнай mesh: стандартны слот частаты для гэтай налады, дэкадаваны з публічным каналам па змаўчанні. Калі ваш вузел выкарыстоўвае ўласны слот частаты, сканаванне выкарыстоўвае слот па змаўчанні, а пасля заканчэння вяртае ваш слот. Калі асноўны канал мае ўласную назву або ключ, сканаванне пераключае яго на публічны канал па змаўчанні перад першай зменай папярэдняй налады і вяртае ваш канал пасля заканчэння сканавання — незалежна ад таго, ці скончылася яно, ці вы яго спынілі, ці яно не ўдалося. Змены каналаў не перазапускаюць вузел, таму гэта адбываецца адразу на пачатку і ў канцы сканавання.
 
-### Setting up a scan
+### Наладка сканавання
 
-Before starting, configure these controls:
+Перад запускам наладзьце гэтыя элементы кіравання:
 
-| Control               | Апісанне                                                                                                                                                                                                                                                 |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Элемент | Апісанне |
+|---------|-------------|
+| **Папярэднія налады LoRa** | Абярыце адну або некалькі налад для сканавання. Выяўленне па чарзе затрымліваецца на кожнай абранай наладзе. |
+| **Час затрымкі** | Час прасухання кожнай папярэдняй налады. Выбірайце з 1, 5, 15, 30, 45, 60, 90, 120 або 180 хвілін. Большая затрымка збірае больш пакетаў і дае выразнейшую карціну, але займае больш часу. |
+| **Трымаць экран уключаным** | Трымае дысплей уключаным на час сканавання. Само сканаванне ўтрымлівае блакіроўку працэсара на ўвесь свой час і паказвае апавяшчэнне **Сканаванне папярэдніх налад LoRa…**, таму працягвае збіраць даныя з выключаным экранам або праграмай у фоне. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Кнопка **Пачаць сканаванне** застаецца недаступнай — з тлумачэннем, чаму — пакуль сканаванне не можа пачацца. Найчасцейшыя прычыны недаступнасці:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Вузел **не падключаны**.
+- **Не абрана папярэдніх налад** для сканавання.
+- Абраная папярэдняя налада выкарыстоўвае **2.4 ГГц**, якога ваша абсталяванне не падтрымлівае.
 
-### Live progress
+### Жывы ход працы
 
-While a scan runs, Discovery shows its current stage:
+Пакуль сканаванне працуе, выяўленне паказвае бягучы этап:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Этап | Што адбываецца |
+|-------|------------------|
+| **Падрыхтоўка сканавання** | Захаванне бягучай канфігурацыі LoRa і асноўнага канала і падрыхтоўка да сканавання. |
+| **Пераход на \<папярэдняя налада\>** | Пераключэнне вузла на наступную папярэднюю наладу для праверкі. |
+| **Перазлучэнне на \<папярэдняя налада\>** | Аднаўленне злучэння пасля змены папярэдняй налады. |
+| **Затрымка на \<папярэдняя налада\>** | Слухае бягучую папярэднюю наладу, каб збіраць пакеты, з зваротным адлікам да наступнага кроку. |
+| **Аналіз вынікаў** | Апрацоўка сабраных пакетаў і ранжыраванне папярэдніх налад. |
+| **Вяртанне асноўнай папярэдняй налады** | Вяртанне вашай першапачатковай канфігурацыі LoRa. |
+| **Скасаванне сканавання** | Вы націснулі **Спыніць сканаванне**; частковыя вынікі захоўваюцца, перш чым вяртаецца першапачатковая папярэдняя налада. |
+| **Сканаванне не ўдалося: \<прычына\>** | Сканаванне не можа працягвацца — часцей за ўсё вузел не вярнуўся на працягу хвіліны пасля змены папярэдняй налады. Вынікі, сабраныя да гэтага, захоўваюцца, а першапачатковая папярэдняя налада аднаўляецца аўтаматычна. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Зваротны адлік затрымкі, які паказвае, колькі часу засталося на бягучай папярэдняй наладзе](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Калі сканаванне перарваць — праграма закрыта або вузел знік — праграма аднаўляе вашу першапачатковую папярэдню наладу і асноўны канал пры наступным перазлучэнні з гэтым вузлом і паведамляе пра гэта. Перазлучыцеся з тым самым вузлом, каб гэта адбылося; пакуль вы гэтага не зробіце, вузел застаецца на той папярэдняй наладзе і канале, на якіх сканаванне яго пакінула.
 
-### Reading the results
+### Чытанне вынікаў
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Калі сканаванне скончана, выяўленне паказвае картку вынікаў для кожнай праверанай папярэдняй налады, а таксама агульную зводку.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Картка вынікаў для папярэдняй налады з ранжыраваннем і сабранымі вымярэннямі](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Вымярэнні ўключаюць:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Вымярэнне | Што паказвае |
+|--------|-------------------|
+| Здароўе RF | Агульная якасць радыёасяроддзя на гэтай папярэдняй наладзе. |
+| Загружанасць канала | Наколькі загружаны эфір падчас затрымкі. |
+| Час у эфіры | Назіраны час перадачы. |
+| Прамыя і рэтрансляваныя вузлы | Колькі вузлаў mesh чулі напрамую, а колькі праз рэтранслятар. |
+| Благія / дублікаты пакетаў | Колькасць пашкоджаных і паўторных пакетаў, якія сведчаць пра перагрузку або перашкоды. |
 
-Additional features available from the results:
+Дадатковыя магчымасці з вынікаў:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Гісторыя сканаванняў** — захаваныя сеансы, да якіх можна вярнуцца; праглядайце або выдаляйце мінулыя сканаванні.
+- **Карта выяўлення** — карта вузлоў, знойдзеных падчас сканавання.
+- **Экспарт справаздачы** — экспарт справаздачы ў PDF на Android або ў тэкст на іншых платформах.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+На зборках **Google Play** выяўленне можа стварыць зводку вынікаў штучным інтэлектам на прыладзе (Gemini Nano). Зборкі FOSS заўсёды выкарыстоўваюць алгарытмічную зводку, бо гэты варыянт не ўключае закрыты залежнасць ML Kit, таму кожная зборка дае зразумелую інтэрпрэтацыю сканавання.
 
-## Mesh Beacon
+## Маяк mesh
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Маяк mesh дазваляе вузлам запрашаць іншых далучыцца да іх сеткі. Вузел-маяк перыядычна трансліруе запрашэнне — неабавязкова з рэкламай канала, рэгіёну і папярэдняй налады мадэма — якое могуць пачуць бліжэйшыя вузлы яшчэ да таго, як яны падзеляць канфігурацыю.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Наладзьце яго ў **Налады → Канфігурацыя модуляў → Маяк mesh**. Пункт з'яўляецца толькі на вузлах з прашыўкай 2.8.0 або навейшай. Радок **Рэгіён** толькі для чытання ўверсе экрана паказвае рэгіён, які рэкламуе маяк: гэты рэгіён і папярэдняя налада заўсёды тыя, што выкарыстоўвае сам вузел, таму маяк не можа запрасіць нікога на налады, якія ваш вузел не выкарыстоўвае.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Слухаць маякі** — прымаць запрашэнні, якія трансліруюць іншыя вузлы.
+- **Трансляваць маяк** — перыядычна рэкламаваць гэту сетку mesh бліжэйшым вузлам, з неабавязковым **Паведамленнем** да 60 байтаў, **Інтэрвалам трансляцыі**, абраным з фіксаваных інтэрвалаў ад 1 да 72 гадзін, і **Прапанаваным каналам**, абраным з каналаў вашага вузла. Прапанаваны канал абавязковы і па змаўчанні з'яўляецца асноўным. Пры аддаленым адміністраванні выбар прапаноўвае толькі асноўны канал.
+- **Мэты трансляцыі** — куды маяк сапраўды перадае. Спіс заўсёды ўтрымлівае не менш за адзін радок: першы — гэта ўласная перадача маяка, а не дадатковая. Кожны радок абірае **Канал** і **Папярэдняя налада перадачы**. **Дадаць мэту** дадае радок, а **Выдаліць мэту** выдаляе адзін; выдаленне апошняга радка замяняе яго новым стандартным, а не ачышчае спіс.
 
-Two conditions block beacon setup:
+Дзве ўмовы блакуюць наладу маяка:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **У вузла не задан рэгіён.** Экран паказвае толькі *Задайце рэгіён вашай прылады перад наладай маяка.* Спачатку задайце рэгіён у **Налады → LoRa**.
+- **Вузел выкарыстоўвае ўласныя налады LoRa.** Маяк рэкламуе папярэднюю наладу мадэма, каб іншыя маглі далучыцца, таму вузел з выключаным **Выкарыстоўваць папярэдню наладу** не мае стандартнай папярэдняй налады для прапановы. У гэтым стане **Трансляваць маяк** можна выключыць, але не ўключыць, а налады трансляцыі толькі для чытання. Слуханне маякоў не змяняецца.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Атрыманыя запрашэнні з'яўляюцца картамі **Запрашэнні mesh** на экране выяўлення. Кожная картка паказвае паведамленне адпраўніка, а таксама прапанаваны канал, рэгіён, папярэднюю наладу і якасць сігналу, з гэтымі дзеяннямі:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Далучыцца** — пераключыцца на прапанаваны канал і папярэднюю наладу (пераналада вузла і перазапуск). Калі прапанова супадае з вашым бягучым слотам частаты, дзеянне **Дадаць канал** дадае яго без перазапуску.
+- **Выявіць** — запусціць сканаванне выяўлення з прапанаванай папярэдняй наладай, каб вы маглі агледзець гэтую сетку mesh, перш чым далучыцца (паказваецца, толькі калі маяк прапануе папярэдню наладу).
+- **Адхіліць** — ігнараваць запрашэнне.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Каналы, рэкламаваныя маякамі, таксама з'яўляюцца ў наладзе сканавання як **Каналы маякоў** — абярыце адзін, каб уключыць яго як мэту сканавання.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Запрашэнне ў сетку, у якой ваш вузел ужо знаходзіцца, падаўляецца: няма карткі, няма апавяшчэння і няма запісу ў **Каналах маякоў**. Канал лічыцца вашым існуючым толькі тады, калі і назва, і ключ супадаюць з каналам на вашым вузле — тая ж назва з іншым ключом — гэта іншая сетка mesh, таму такое запрашэнне ўсё роўна да вас дойдзе.
 
-## Manual exploration
+## Ручное даследаванне
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Наступныя інструменты даступны ў любы час з экранаў спісу вузлоў і падрабязнасцяў вузла. Выкарыстоўвайце іх, каб вывучаць канкрэтныя шляхі і будаваць карціну тапалогіі — разам з поўным сканаваннем або замест яго.
 
-### Traceroute
+### Трасіроўка маршруту
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Трасіроўка маршруту паказвае дакладны шлях, па якім паведамленне ідзе ад вашага вузла да любога іншага вузла ў mesh, таму гэта першы інструмент, які варта выкарыстаць пры адладцы праблем са злучэннем.
 
-#### Running a Traceroute
+#### Запуск трасіроўкі маршруту
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Перайдзіце ў **Вузлы** і націсніце на вузел, які хочаце прасачыць.
+2. На экране падрабязнасцяў вузла знайдзіце **Трасіроўка маршруту** ў раздзеле **Тэлеметрыя** і націсніце яе кнопку запыту. Калі прыйдзе вынік, другая кнопка ў тым жа радку адкрывае журнал трасіроўкі, дзе кожны пераход пералічаны з якасцю сігналу.
 
-#### Reading the results
+#### Чытанне вынікаў
 
-A traceroute result looks like this:
+Вынік трасіроўкі выглядае так:
 
 ```text
-Route traced toward destination:
+Маршрут прасачаны да пункту прызначэння:
 
-■ Your Node (YOUR)
-⇊ 8.5 dB
-■ Relay Node (RLAY)
-⇊ -8.75 dB
-■ Target Node (TGT1)
+■ Ваш вузел (YOUR)
+⇊ 8.5 дБ
+■ Вузел-рэтранслятар (RLAY)
+⇊ -8.75 дБ
+■ Вузел прызначэння (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Кожны радок `⇊` паміж двума вузламі — гэта адзін пераход праз рэтранслятар, а SNR на гэтым радку — якасць толькі гэтага ўчастку. Праграма афарбоўвае яго ў адносінах да мяжы дэмадуляцыі ўжыванай папярэдняй налады, а не да фіксаванага ліку: зялёны вышэй за мяжу, жоўты ў межах 5.5 дБ ніжэй за яе, аранжавы ў межах 7.5 дБ, а чырвоны — далей. Мяжа −7.5 дБ на Short Fast і паляпшаецца на 2.5 дБ на кожны крок каэфіцыента пашырэння, таму на Long Fast яна −17.5 дБ — той самы SNR па-рознаму чытаецца на розных папярэдніх наладах. Гл. [Шкала сігналу](signal-meter). Запыт, на які таксама прыходзіць адказ, дадае другі блок пад **Маршрут прасачаны назад да нас:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| На што звярнуць увагу | Што гэта азначае |
+|------------------|---------------|
+| Усе пераходы маюць добры SNR (зялёны) | Здаровы шлях — паведамленні ідуць надзейна |
+| Адзін пераход мае кепскі SNR (аранжавы або чырвоны) | Слабае звяно — гэты ўчастак рэтрансляцыі ненадзейны |
+| Многа пераходаў (4+) | Доўгі шлях — разгледзьце перамяшчэнне вузла, каб скараціць яго |
+| Іншы шлях пры паўторы | Mesh адаптуецца — існуе некалькі маршрутаў, гэта прыкмета надмернасці |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Паўтарайце трасіроўку некалькі разоў на працягу некалькіх хвілін, чакаючы 10-секунднае адкладанне паміж запытамі. Калі шлях мяняецца, у вашай mesh ёсць запасныя маршруты, што сведчыць пра добра звязаную сетку. Рэтранслятар, які не запісаў сябе ў маршруце, паказваецца як **Невядомы пераход**.
 
-#### Troubleshooting with Traceroute
+#### Адладка з дапамогай трасіроўкі маршруту
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Няма адказу** — трасіроўка нічога не вярнула. Вузел прызначэння можа быць па-за сеткай, па-за дасяжнасцю або на іншым канале. Праверце, ці маюць абодва вузлы хаця б адзін агульны канал з адным ключом шыфравання.
+- **Абмежаванне частаты** — ваш вузел адхіліў запыт, бо ён адпраўляе адну трасіроўку кожныя 10 секунд. Кальцо на кнопцы трасіроўкі адлічвае час да наступнай.
+- **Трасіроўка не завяршаецца па часе** — шлях можа быць занадта доўгім (перавышае ліміт пераходаў) або рэтранслятар перагружаны. Паспрабуйце павялічыць ліміт пераходаў у **Налады → LoRa**.
+- **Немагчыма паказаць карту трасіроўкі, бо ў пачатковага або прызначанага вузла няма даных пра пазіцыю** — шлях быў прасачаны, але адзін канец ніколі не дзяліўся пазіцыяй.
+- **Асіметрычныя шляхі** — трасіроўка ад A→B можа ісці іншым шляхам, чым B→A. Гэта нармальна — распаўсюджванне радыёсігналу не заўсёды сіметрычнае.
 
-### Neighbor Info
+### Інфармацыя пра суседзяў
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Модуль Інфармацыі пра суседзяў дазваляе кожнаму вузлу трансляваць спіс вузлоў, якія ён можа **напрамую чуць** (адзін пераход). Калі некалькі вузлоў дзеляцца спісамі суседзяў, вы можаце скласці карту тапалогіі ўсёй сеткі mesh.
 
-#### Enabling Neighbor Info
+#### Уключэнне Інфармацыі пра суседзяў
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Перайдзіце ў **Налады → Канфігурацыя модуляў → Інфармацыя пра суседзяў**.
+2. Уключыце модуль.
+3. Задайце **Інтэрвал абнаўлення**. Праграма прымае тое, што вы ўвядзяце; прашыўка накладвае ўласны мінімум і скідае значэнне ніжэй за яго.
+4. Уключыце **Перадача праз LoRa**. Без гэтага спіс суседзяў ідзе толькі ў MQTT і ў гэтую праграму, ніколі ў эфір.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Пасля ўключэння і перадачы праз LoRa ваш вузел перыядычна трансліруе свой спіс суседзяў. Іншыя вузлы з уключанай Інфармацыяй пра суседзяў робяць тое ж.
 
-#### Viewing neighbor data
+#### Прагляд даных пра суседзяў
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Адкрыйце экран падрабязнасцяў вузла і знайдзіце **Інфармацыя пра суседзяў** у раздзеле **Тэлеметрыя**. Радок з'яўляецца, калі праграма атрымала спіс суседзяў гэтага вузла або пакуль модуль Інфармацыі пра суседзяў уключаны для падключанага вузла. Яго кнопка запыту просіць вузел даць свежы спіс і з'яўляецца толькі тады, калі падключаны вузел мае модуль уключаным, бо прашыўка адкідае інфармацыю пра суседзяў на вузле, дзе модуль выключаны. Яго кнопка журнала адкрывае [журнал Інфармацыі пра суседзяў](node-metrics#neighbor-info) вузла.
+- Кожны запіс суседа паказвае вузел, які быў напрамую пачуты, і яго якасць сігналу.
+- Аб'ядноўвайце даныя суседзяў з некалькіх вузлоў, каб зразумець поўную тапалогію mesh.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Нататка:** Інфармацыя пра суседзяў павялічвае выкарыстанне часу ў эфіры, бо кожны ўключаны вузел перыядычна трансліруе свой спіс суседзяў. Прашыўка не прымае інтэрвал карацейшы за 14400 секунд (4 гадзіны) з гэтай прычыны; у загружаных сетках пакіньце стандартныя 21600 секунд або павялічце іх.
 
-### Node list as a discovery tool
+### Спіс вузлоў як інструмент выяўлення
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Фільтраванне і сартаванне спісу вузлоў робяць яго самастойным інструментам выяўлення.
 
-#### Finding new nodes
+#### Пошук новых вузлоў
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Сартуйце па **Апошні раз чуты**, каб самыя нядаўна актыўныя вузлы былі ўверсе.
+- Уключыце **Уключаць невядомыя**, каб бачыць вузлы, якія з'явіліся ў mesh, але яшчэ не адправілі інфармацыю пра карыстальніка — часта гэта нядаўна ўключаныя вузлы.
 
-#### Assessing connectivity
+#### Ацэнка звязнасці
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Сартуйце па **Пераходаў наперадзе**, каб бачыць, якія вузлы досяжныя напрамую (0 пераходаў), а якія праз рэтранслятар.
+- Сартуйце па **Адлегласць**, каб знайсці бліжэйшыя вузлы і праверыць, ці досяжныя яны.
+- Выкарыстоўвайце **Выключыць MQTT**, каб засяродзіцца на вузлах, досяжных праз LoRa (а не праз інтэрнэт-мост).
 
-#### Infrastructure audit
+#### Аўдыт інфраструктуры
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Выключыце **Выключыць інфраструктуру**, каб бачыць вузлы Рэтранслятар, Позні рэтранслятар і Базавы кліент.
+- Праверце іх якасць сігналу і час апошняга прыёму, каб пераканацца, што вузлы інфраструктуры здаровыя.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Поўныя звесткі пра параметры фільтравання і сартавання гл. у [Вузлах](nodes).
 
-## Tips for Mesh exploration
+## Парады па даследаванні mesh
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Пачніце з трасіроўкі маршруту** — яна дае неадкладную, карысную інфармацыю пра канкрэтны шлях.
+- **Уключыце Інфармацыю пра суседзяў на ключавых вузлах** — асабліва на рэтранслятарах, каб скласці карціну асноўнай сеткі.
+- **Праверце карту** — пазіцыі вузлоў на [Карце](map-and-waypoints) разам з данымі сігналу дапамагаюць зразумець, чаму адны звёны моцныя, а іншыя слабыя.
+- **Параўноўвайце сігнал з цягам часу** — выкарыстоўвайце кіраўніцтва [Шкала сігналу](signal-meter), каб правільна інтэрпрэтаваць значэнні SNR і RSSI.
 
-## Related Topics
+## Звязаныя тэмы
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Вузлы](nodes) — спіс вузлоў, які запаўняюць гэтыя сканаванні
+- [Карта і пазнакі](map-and-waypoints) — знойдзеныя вузлы на карце
+- [Шкала сігналу](signal-meter) — інтэрпрэтацыя SNR і RSSI, якія паведамляе сканаванне
+- [Налады — Модулі і адміністраванне](settings-module-admin) — налада модуляў Маяк mesh і Інфармацыя пра суседзяў
+- [Паведамленні і каналы](messages-and-channels) — далучыцца да знойдзенай сеткі і пачаць размову

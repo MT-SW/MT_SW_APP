@@ -1,6 +1,6 @@
 ---
-title: Settings — Radio & User
-parent: User Guide
+title: Налады — Прылада і карыстальнік
+parent: Кіраўніцтва карыстальніка
 nav_order: 7
 last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
@@ -11,284 +11,259 @@ aliases:
   - lora
 ---
 
-# Settings — Radio & User
-
-Configure your node's user identity, region and LoRa parameters, position and power behavior, network and Bluetooth connectivity, and security settings.
-
-## How these screens work
-
-Everything here is on the **Settings** screen. **User**, **LoRa**, **Channels** and **Security** are
-listed there directly, under **Configuration**. **Device**, **Position**, **Power**, **Network**,
-**Display** and **Bluetooth** are one level down, under **Settings → Device configuration**.
-**Network** appears only on nodes with Wi-Fi or Ethernet, and **Bluetooth** only on nodes with Bluetooth.
+# Налады — Прылада і карыстальнік
 
-The **Search settings** field at the top of the **Settings** screen finds a setting by its name, its
-description, or a related term such as _ttl_ for **Hop Limit**. Choosing a result opens the screen
-that holds the setting, scrolls to it, and highlights it for a moment. While you administer a
-remote node, the results leave out this phone's own app settings.
-
-With no node connected, the screens still open and show the settings last read from your own node,
-under the line _Connect to a radio to change these settings._ The controls stay disabled until a
-node connects.
-
-Settings use standard preference controls — dropdowns, toggles, and sliders:
-
-| Control  | Screenshot                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| Dropdown | ![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png) |
-| Toggle   | ![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)                        |
-| Slider   | ![A slider setting with its current numeric value shown](../../assets/screenshots/settings_slider.png)      |
-
-## User Settings
-
-### User Profile
-
-On **Settings → User**. The screen also shows the read-only **Node ID** and **Hardware model**.
-
-| Setting                                         | Апісанне                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Default             |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Licensed amateur radio (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Off                 |
-| Long Name                                       | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes#display-names)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Set by the firmware |
-| Short Name                                      | Up to four characters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Set by the firmware |
-| Status Message                                  | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                          | Empty               |
-| Unmessageable                                   | Marks the node as unmonitored or infrastructure, one nobody should try to message. This app shows it with an icon in the node list. Firmware 2.6.9 or newer is needed to change it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Off                 |
-
-### Applying changes
-
-The footer appears as soon as you change something. **Discard** throws the change away, and the other button writes it to the node: it reads **Save & restart** on the screens the firmware applies with a reboot — Position, Network, Bluetooth, Security, and most module screens — and **Save** everywhere else.
-
-The status message is saved with the same **Save**, but it never reboots the node — and, like the
-rest of this screen, it can be edited on a remote node you administer. For your own node there is a
-shortcut while it is connected: touch & hold your node in the [node list](nodes.md) and choose
-**Update status**. Older firmware and a disconnected node have no shortcut — the field itself is
-still the way in.
-
-## Device Config
-
-On **Settings → Device configuration → Device**. These settings set the node's role on the mesh and its local hardware behavior.
-
-| Setting                      | Апісанне                                                                                                                                                                                                                                                                                                                                                                                                                                         | Default                              |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Button GPIO / Buzzer GPIO    | Advanced: which pins the user button and the PWM buzzer are wired to                                                                                                                                                                                                                                                                                                                                                             | 0 (board default) |
-| Device Role                  | Node behavior: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker**, or **Lost and Found**. The description of the selected role appears under the field. Choosing **Router** or **Router Late** opens a dialog where you confirm you have read the device-role guidance before **Accept** is enabled | CLIENT                               |
-| Disable LED Heartbeat        | Controls the blinking status LED. Despite the label, the switch is on while the LED blinks                                                                                                                                                                                                                                                                                                                                       | On (LED blinks)   |
-| Double Tap as Button         | Treat a double tap on a supported accelerometer as a button press                                                                                                                                                                                                                                                                                                                                                                                | Off                                  |
-| Node Info Broadcast Interval | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours                                                                                                                                                                                                                                                                                                             | 3 hours                              |
-| Rebroadcast Mode             | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles                                                                                                                                                   | Усе                                  |
-| Time Zone                    | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it                                                                                                                                                                                                                                               | Empty                                |
-| Triple Click Ad Hoc Ping     | Send a position on the primary channel when the user button is triple-clicked                                                                                                                                                                                                                                                                                                                                                                    | On                                   |
-
-## LoRa Config
-
-On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
-
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
-
-| Setting                            | Апісанне                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Default                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bandwidth (kHz) | Manual mode only: the channel bandwidth in kHz, typed in directly. On the 2.4 GHz region the app offers a list of the bandwidths your node supports instead, headed by **Default (812.5 kHz)**. A stored value that isn't on that list shows as _Unsupported_ and blocks saving until you pick a supported one                                                                                                                                                                                            | From preset                                                                                                                                        |
-| Coding Rate                        | Manual mode only: 5 to 8, the denominator of 4/n. More redundancy costs airtime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Coding Rate Override               | Preset mode only, firmware 2.7.18 or newer: raises the preset's coding rate for more error correction while keeping its bandwidth and spread factor. Only rates above the preset's own are offered, and a preset already at 4/8 has none. Nodes on the same preset still hear each other, but every packet takes longer on air and uses more of the duty cycle. Switching to a preset that already meets the override resets it to the preset default                                                        | Preset default                                                                                                                                     |
-| Frequency Override                 | Overrides the computed operating frequency outright, in MHz. It doesn't offset the calculated value. While it is 0 the field shows the computed frequency with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                            | 0 (use calculated)                                                                                                              |
-| Frequency Slot                     | Which slot within the region's band to use. At 0 the region picks the slot, usually from the primary channel name, and the field shows that slot with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                                                     | 0 (automatic)                                                                                                                   |
-| Hop Limit                          | How many times a message may be repeated before it stops being forwarded, 0 to 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 3                                                                                                                                                  |
-| Ignore MQTT                        | Drop packets that arrived from MQTT rather than over the air. The firmware turns this on for you whenever you set a region that has a duty-cycle limit — the EU bands, Thailand, and Ukraine 433                                                                                                                                                                                                                                                                                                                                                                                             | Off, until you set a duty-cycle-limited region                                                                                                     |
-| OK to MQTT                         | Allow your packets to be forwarded to MQTT by gateways                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Off                                                                                                                                                |
-| Override Duty Cycle                | Ignores the region's duty-cycle limit. Illegal in most regions; turn it on only where your license permits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Off                                                                                                                                                |
-| PA Fan Disabled                    | Turn off the power-amplifier fan. Shown only on hardware that has one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Off                                                                                                                                                |
-| Presets                            | Speed and range tradeoff, listed by full name such as **Long Range - Fast**. See [Modem presets](#modem-presets)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Long Fast. When a node on firmware 2.8 or newer is first set to the United States region, the app picks Long Turbo |
-| Рэгіён                             | Regulatory region for frequency bands. You must set this before transmitting. On firmware 2.8 or newer, the first region set also creates the node's identity key and gives it a new node number                                                                                                                                                                                                                                                                                                                                                             | Unset (must configure)                                                                                                          |
-| RX Boosted Gain                    | Extra receive gain on SX126x radios; costs a little current                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | On                                                                                                                                                 |
-| Spread Factor                      | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Transmit Enabled                   | Turning this off makes the node receive-only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-| Transmit Power                     | In dBm. 0 uses the highest power legal for the region, which suits most nodes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 0 (region max)                                                                                                                  |
-| Transparent Mode                   | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections#transparent-mode) | Off                                                                                                                                                |
-| Use Preset                         | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-
-The preset list is also filtered to what your region legally permits, so a preset allowed in one
-region doesn't appear in another. Changing region can therefore leave your current preset
-illegal — the app repairs it for you, switching to the region's own default rather than leaving an
-unusable setting in place. The region list itself is filtered by what your firmware supports, so
-the regions added in 2.8 appear only on 2.8 or later, alongside whichever region the node already has set.
-
-Some regions are amateur radio allocations whose presets only licensed operators may use. On firmware 2.8 or newer the app knows which regions those are and grays the whole **Presets** list out until **Licensed amateur radio (Ham)** is turned on for the node you are configuring; the text under the field says so while it is grayed out.
-
-### Modem presets
-
-The Lite, Narrow, Medium Turbo, and Tiny presets need firmware 2.8 or newer — the app hides them on older nodes.
-
-This table uses the short names. The **Presets** dropdown spells each one out, such as **Long Range - Fast**, **Short Range - Turbo** and **Lite - Slow**.
-
-The **SNR Limit** values are negative on purpose. LoRa can decode signals _below_ the noise floor, so a more-negative limit means the preset tolerates a weaker, noisier signal (more range). See [How the Signal Meter Works](signal-meter) for the full explanation.
-
-| Preset         | Range                   | Хуткасць                  | SNR Limit                | Best For                                                                                                                                                                                                      |
-| -------------- | ----------------------- | ------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short Turbo    | ~1 km   | 21.9 kbps | −7.5 dB  | Dense urban with line-of-sight; data-heavy applications                                                                                                                                                       |
-| Short Fast     | ~3 km   | 10.9 kbps | −7.5 dB  | Urban neighborhoods; buildings within a few blocks                                                                                                                                                            |
-| Short Slow     | ~5 km   | 6.25 kbps | −10 dB                   | Suburban short-range; moderate building density                                                                                                                                                               |
-| Medium Fast    | ~5 km   | 3.52 kbps | −12.5 dB | Suburban areas; moderate building density                                                                                                                                                                     |
-| Medium Slow    | ~8 km   | 1.95 kbps | −15 dB                   | Suburban/rural; moderate range with slower speed                                                                                                                                                              |
-| Long Turbo     | ~10 km  | 1.34 kbps | −17.5 dB | Similar range to Long Fast but with 500 kHz bandwidth; faster throughput                                                                                                                                      |
-| Long Fast      | ~10 km  | 1.1 kbps  | −17.5 dB | **General use (default)** — balanced range and speed                                                                                                                                       |
-| Long Moderate  | ~20 km  | 0.34 kbps | −17.5 dB | Rural with some terrain; occasional use                                                                                                                                                                       |
-| Lite Fast      | ~5 km   | 1.76 kbps | −12.5 dB | EU 866 MHz SRD band (125 kHz BW); comparable to Medium Fast                                                                                                                                |
-| Lite Slow      | ~10 km  | 0.98 kbps | −15 dB                   | EU 866 MHz SRD band (125 kHz BW); comparable to Long Fast                                                                                                                                  |
-| Narrow Fast    | ~5 km   | 2.28 kbps | −7.5 dB  | EU 868 MHz band (62.5 kHz BW); avoids interference with other devices                                                                                                      |
-| Narrow Slow    | ~10 km  | 1.30 kbps | −10 dB                   | EU 868 MHz band (62.5 kHz BW); comparable to Long Fast                                                                                                                     |
-| Medium Turbo   | ~5 km   | 7.0 kbps  | −12.5 dB | Like Medium Fast but with 500 kHz bandwidth; not legal in every region. Needs firmware 2.8 or newer                                                                           |
-| Tiny Fast      | ~10 km  | 0.68 kbps | −7.5 dB  | Amateur bands that cap occupied bandwidth; these presets use 15.6 kHz. Needs firmware 2.8 or newer, an SX126x or SX127x radio, and a TCXO of ±5 ppm or better |
-| Tiny Slow      | ~20 km  | 0.33 kbps | −10 dB                   | Same band restrictions as Tiny Fast, longer range. Same firmware, node, and TCXO requirements                                                                                                 |
-| Long Slow      | ~30 km  | 0.18 kbps | −20 dB                   | Deprecated. Still selectable, but may be removed in a future firmware release                                                                                                                 |
-| Very Long Slow | ~40+ km | 0.09 kbps | −20 dB                   | Deprecated. Firmware 2.6.5 and newer no longer support it                                                                                                     |
-
-#### Choosing a modem preset
-
-The modem preset controls the fundamental tradeoff between **range** and **data rate**:
-
-- **Slower presets** use more spreading, making signals decodable at weaker signal levels (lower SNR limit). This means longer range but fewer bytes per second.
-- **Faster presets** pack more data per transmission but require a stronger signal to decode.
-
-**Practical guidance:**
-
-- **Urban mesh (many nodes, short distances):** Use **Long Fast** (default) or **Short Fast**. Higher speed means less airtime congestion when many nodes share the channel.
-- **Rural/sparse mesh (few nodes, long distances):** Use **Long Moderate**. Range matters more than speed when nodes are far apart.
-- **EU 866/868 MHz regulatory compliance:** Use **Lite Fast**, **Lite Slow**, **Narrow Fast**, or **Narrow Slow** — these are optimized for the EU SRD/868 MHz bands with narrower bandwidths.
-- **Fixed infrastructure links:** Use **Short Turbo** or **Long Turbo** for dedicated point-to-point links with good antennas and line-of-sight.
-- **Mixed environments:** Stick with **Long Fast** — it's the community default and ensures compatibility with others in your area.
-
-All nodes on the same channel must use the same modem preset. Nodes with mismatched presets can't communicate even if they share the same frequency and encryption key.
-
-The range estimates in the [Modem Presets](#modem-presets) table assume flat terrain and modest antennas. Elevation advantage (hilltop, rooftop) dramatically increases effective range. A well-placed Router with Long Fast can often outperform a ground-level node with Long Slow.
-
-## Display Config
-
-On **Settings → Device configuration → Display**. These control the **node's own screen**, not the app's.
-
-| Setting                      | Апісанне                                                                                                                                                                                                                                                                                   | Default                                                   |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 12 Hour Clock                | Show the node's clock as 12-hour rather than 24-hour                                                                                                                                                                                                                                       | Off                                                       |
-| Always point north           | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | Off                                                       |
-| Bold Heading                 | Draw the screen's heading text in bold                                                                                                                                                                                                                                                     | Off                                                       |
-| Carousel Interval            | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes                                                                                                                                                  | Unset                                                     |
-| Compass Orientation          | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant                                                                                                                                                             | 0°                                                        |
-| Display Mode                 | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays**                                                                                                             | Default, or color on nodes with a color screen            |
-| Display Units                | **Metric** or **Imperial** on the node's screen                                                                                                                                                                                                                                            | Metric                                                    |
-| Flip Screen                  | Flip the display for an inverted mounting                                                                                                                                                                                                                                                  | Off                                                       |
-| Long Node Names              | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later                                                                                                                                      | Off                                                       |
-| Message Bubbles              | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later                                                                                                                                                         | On for a color screen 200 pixels or larger, otherwise Off |
-| Тып OLED                     | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated**                                                                                                                               | Detect Automatically                                      |
-| Screen on for                | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On**                                                                                                                                                          | 10 minutes                                                |
-| Wake Screen on tap or motion | Light the screen when the node is tapped or moved. Needs an accelerometer                                                                                                                                                                                                  | Off                                                       |
-
-## Position Config
-
-On **Settings → Device configuration → Position**. These settings decide where the node's position comes from and how often it is shared.
-
-| Setting                                                | Апісанне                                                                                                                                                                                                         | Default                                                                                                                 |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Broadcast Interval                                     | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours                                                                                                  | 1 hour                                                                                                                  |
-| Fixed Position                                         | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | Off                                                                                                                     |
-| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value                                              | 0                                                                                                                       |
-| GPS Mode                                               | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on                                                                                                             | Depends on the hardware                                                                                                 |
-| Minimum Distance                                       | In meters. With **Smart Position** on, how far you must move before a broadcast is considered                                                                                                    | 100 m                                                                                                                   |
-| Minimum Interval                                       | With **Smart Position** on, the shortest gap between broadcasts once the distance is met                                                                                                                         | 5 minutes                                                                                                               |
-| Position Flags                                         | A group of checkboxes choosing which fields ride along with a position, such as altitude, its reference and precision, satellites in view, and timestamp                                                         | **Altitude**, **Altitude is Mean Sea Level**, **Vehicle speed**, **Vehicle heading**, **DOP**, **Number of satellites** |
-| Smart Position                                         | Broadcast based on movement rather than purely on the clock                                                                                                                                                      | On                                                                                                                      |
-| Update Interval                                        | How often the node asks its GPS for a fix. Hidden while **Fixed Position** is on                                                                                                                 | 2 minutes                                                                                                               |
-
-## Power Config
-
-On **Settings → Device configuration → Power**. These settings trade battery life against availability.
-
-| Setting                                          | Апісанне                                                                                                                                                                                   | Default    |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| ADC multiplier override                          | Turn on a manual correction for battery-voltage readings                                                                                                                                   | Off        |
-| ADC Override                                     | The correction factor itself, shown only while the override is on                                                                                                                          | —          |
-| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted                                                                                                                                  | 0          |
-| Minimum Wake Time                                | The shortest time the node stays awake once woken                                                                                                                                          | 10 seconds |
-|                                                  | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | Off        |
-| Shutdown on Power Loss                           | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30                                   | Unset      |
-| Super Deep Sleep Duration                        | How long the deepest sleep state lasts                                                                                                                                                     | —          |
-| Wait for Bluetooth Duration                      | How long to wait for a phone to connect before sleeping                                                                                                                                    | 1 minute   |
-
-## Network Config
-
-On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
-on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
-
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
-
-| Setting                     | Апісанне                                                                                                                                                                                                                                                                                                                                                       | Default                   |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Address Mode                | **DHCP**, or **Static** with the four address fields that follow                                                                                                                                                                                                                                                                                               | DHCP                      |
-| Ethernet Enabled            | Use a wired connection. Shown only on hardware that has Ethernet                                                                                                                                                                                                                                                                               | Off                       |
-| IP / Gateway / Subnet / DNS | The static address, shown only when **Address Mode** is **Static**                                                                                                                                                                                                                                                                                             | —                         |
-| NTP Server                  | Time synchronization server                                                                                                                                                                                                                                                                                                                                    | `meshtastic.pool.ntp.org` |
-| Пароль                      | Network password. Appears only once **WiFi Enabled** is on                                                                                                                                                                                                                                                                                     | —                         |
-| Rsyslog Server              | Remote logging server                                                                                                                                                                                                                                                                                                                                          | —                         |
-| SSID                        | Network name to connect to. Appears only once **WiFi Enabled** is on. **Scan Wi-Fi QR code** fills it and **Password** from a standard Wi-Fi QR code; on Android, holding the phone against a Wi-Fi NFC tag while this screen is open fills them the same way, and the app offers to open system settings if NFC is turned off | —                         |
-| UDP broadcasting            | Share mesh traffic with other nodes over the local network                                                                                                                                                                                                                                                                                                     | Off                       |
-| WiFi Enabled                | Connect the node to Wi-Fi                                                                                                                                                                                                                                                                                                                                      | Off                       |
-
-![Network Config with a static IPv4 address entered](../../assets/screenshots/settings_ipv4_field.png)
-
-## Bluetooth Config
-
-On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
-
-| Setting           | Апісанне                                                                                                                                                                                                                                                                                                                    | Default                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Bluetooth Enabled | Turn the node's Bluetooth on or off                                                                                                                                                                                                                                                                                         | On, except on some nodes with a color screen                              |
-| Fixed Pin         | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456                                                                    |
-| Pairing Mode      | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)**                                                                                                                                                                                                                                                | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
-
-## Security Config
-
-On **Settings → Security**. The screen is grouped into cards: **Packet authenticity**, **Direct Message Key** (your node's key pair), **Admin Keys**, **Logs**, and **Administration**.
-
-| Setting                | Апісанне                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Default                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Admin Key              | Public keys permitted to administer this node remotely, up to three                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Нічога                       |
-| Backup Keys            | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Debug Logs             | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Off                          |
-| Delete Key Backup      | Remove the stored key backup from this phone                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —                            |
-| Managed Device         | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | Off                          |
-| Прыватны ключ          | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it                                                                                                                                                                                                                                                                                                                                                                            | Generated by the node        |
-| Protection level       | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation                                                                                                                                                                                                                                                                                             | Compatible                   |
-| Public Key             | Your node's public key (read-only)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Derived from the private key |
-| Regenerate Private Key | Issues a new keypair for this node, behind a confirmation. Every peer that knew your old key must learn the new one                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| Restore Keys           | Write the backed-up keys back to the node (available once a backup exists)                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Serial Console         | Serial console over the Stream API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | On                           |
-
-### Lockdown Mode
-
-Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
-supporting firmware; the row doesn't appear otherwise.
-
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
-
-Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
-(SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.
-Turning lockdown off later decrypts your storage and reboots the device, but the port stays locked.
-Reopening it takes a full chip erase with a debug probe, which destroys everything on the device.
-
-Alongside the passphrase you set the limits that end a session automatically:
-
-| Field                                    | What it does                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Boots remaining                          | How many device boots the unlocked state survives. Starts at 50           |
-| Hours until expiry                       | Wall-clock lifetime of the unlocked state                                                 |
-| Session cap (minutes) | A per-boot uptime cap on the unlocked state. 0, the default, means no cap |
-
-Once active, the row reads _Active — storage encrypted, this connection authenticated_ when
-unlocked, or _Active — enter your passphrase to unlock this connection_ when not. **Lock Now**
-ends the current session immediately. Repeated wrong passphrases are rate-limited with a
-back-off before you can try again.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — optional feature modules and device administration
-- [Signal Meter](signal-meter) — how modem presets affect signal quality thresholds
-- [LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora) — detailed LoRa settings reference on meshtastic.org
-- [Initial configuration](https://meshtastic.org/docs/getting-started/initial-config) — region setup guide on meshtastic.org
+Наладзьце асабістасць вашага вузла, рэгіён і параметры LoRa, паводзіны пазіцыі і харчавання, падключэнне да сеткі і Bluetooth, а таксама налады бяспекі.
+
+## Як працуюць гэтыя экраны
+
+Усё тут знаходзіцца на экране **Налады**. **Карыстальнік**, **LoRa**, **Каналы** і **Бяспека** пералічаны там непасрэдна, у **Канфігурацыі**. **Прылада**, **Пазіцыя**, **Харчаванне**, **Сетка**, **Экран** і **Bluetooth** знаходзяцца на адзін узровень глыбей, у **Налады → Канфігурацыя прылады**. **Сетка** з'яўляецца толькі на вузлах з Wi-Fi або Ethernet, а **Bluetooth** — толькі на вузлах з Bluetooth.
+
+Поле **Пошук у наладах** уверсе экрана **Налады** знаходзіць наладу па яе назве, апісанні або звязаным слове, напрыклад *ttl* для **Ліміт пераходаў**. Калі абраць вынік, адкрываецца экран, на якім ёсць налада, праграма пракручвае да яе і на імгненне падсвечвае. Пакуль вы адміністраваце аддалены вузел, вынікі не ўключаюць уласныя налады праграмы на гэтым тэлефоне.
+
+Калі вузел не падключаны, экраны ўсё роўна адкрываюцца і паказваюць налады, апошнія прачытаныя з вашага вузла, пад радком *Падключыцеся да прылады, каб змяніць гэтыя налады.* Элементы кіравання неактыўныя, пакуль вузел не падключыцца.
+
+Налады выкарыстоўваюць стандартныя элементы кіравання — выпадальныя спісы, пераключальнікі і паўзункі:
+
+| Элемент | Скрыншот |
+|---------|------------|
+| Выпадальны спіс | ![Налада-выпадальны спіс, разгорнутая, з спісам варыянтаў](../../assets/screenshots/settings_dropdown.png) |
+| Пераключальнік | ![Налада-пераключальнік у становішчы «ўключана»](../../assets/screenshots/settings_switch.png) |
+| Паўзунок | ![Налада-паўзунок з бягучым лікавым значэннем](../../assets/screenshots/settings_slider.png) |
+
+## Налады карыстальніка
+
+### Профіль карыстальніка
+
+У **Налады → Карыстальнік**. Экран таксама паказвае **ID вузла** і **Мадэль абсталявання**, якія нельга змяніць.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Ліцэнзаваны аматар (Ham) | Уключыце, калі ў вас ёсць ліцэнзія аматарскай радыёсувязі. Уключэнне спачатку патрабуе пацверджання ў акне, бо ліцэнзаваны рэжым выдаляе ключы шыфравання канала і адпраўляе ўвесь трафік адкрытым тэкстам. На прашыўцы, якая падпісвае пакеты, у зводцы дадаецца, што падпісаная NodeInfo звязвае ваш пазыўны з ключом вузла, але не даказвае, што вы маеце ліцэнзію, і што подпіс выяўляе змены, але не робіць трафік прыватным і не спыняе паўторы. На вашым вузле **Длинная назва** тады перайменоўваецца ў **Пазыўны** (да 7 знакаў), і з'яўляецца асобнае неабавязковае поле **Доўгая назва**, якое дадаецца да пазыўнога. Пры аддаленым адміністраванні поле застаецца **Доўгая назва** | Выключана |
+| Доўгая назва | Назва, якую трансліруе ваш вузел. Да 24 байтаў на прашыўцы 2.8 або навейшай і 39 на больш старых. Каб перайменаваць іншы вузел толькі на гэтай прыладзе, гл. [Адлюстроўваемыя назвы](nodes#display-names) | Задаецца прашыўкай |
+| Кароткая назва | Да чатырох знакаў | Задаецца прашыўкай |
+| Статуснае паведамленне | Кароткі публічны свабодны тэкст стану, які іншыя вузлы паказваюць побач з вашым вузлом, да 80 байтаў; ачышчаецца знакам **✕** у полі. Вузел трансліруе яго ў mesh, калі вы яго змяняеце, і потым кожныя 12 гадзін. Патрэбна прашыўка 2.7.20 або навейшая, на іншых яго няма | Пуста |
+| Без магчымасці напісаць | Пазначае вузел як нераглядаемы або інфраструктурны, каму не варта пісаць. Праграма паказвае гэта значком у спісе вузлоў. Для змены патрэбна прашыўка 2.6.9 або навейшая | Выключана |
+
+### Прымяненне змяненняў
+
+Панэль унізе з'яўляецца, як толькі вы нешта змянілі. **Скасаваць** адкідае змены, а іншая кнопка запісвае іх у вузел: яна мае надпіс **Захаваць і перазапусціць** на экранах, якія прашыўка прымяняе з перазагрузкай — Пазіцыя, Сетка, Bluetooth, Бяспека і большасць экранаў модуляў, — і **Захаваць** на ўсіх астатніх.
+
+Статуснае паведамленне захоўваецца той самай кнопкай **Захаваць**, але вузел ніколі не перазагружаецца; як і ўвесь гэты экран, яго можна змяніць на аддаленым вузле, які вы адміністраце. Для свайго вузла, пакуль ён падключаны, ёсць хуткі спосаб: націсніце і ўтрымлівайце свой вузел у [спісе вузлоў](nodes.md) і абярыце **Абнавіць статус**. У старой прашыўкі і ў адключаным вузла хуткага спосабу няма — поле само застаецца шляхам.
+
+## Канфігурацыя прылады
+
+У **Налады → Канфігурацыя прылады → Прылада**. Гэтыя налады задаюць роль вузла ў mesh і лакальныя паводзіны абсталявання.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| GPIO кнопкі / GPIO зумара | Дадаткова: да якіх пінаў падключаны кнопка карыстальніка і п'езазумар PWM | 0 (стандарт платы) |
+| Роля прылады | Паводзіны вузла: **Кліент**, **Кліент без гуку**, **Схаваны кліент**, **Базавы кліент**, **Рэтранслятар**, **Позні рэтранслятар**, **Трэкер**, **Датчык**, **TAK**, **TAK-трэкер** або **Знайсці і вярнуць**. Апісанне абранай ролі з'яўляецца пад полем. Пры выбары **Рэтранслятар** або **Позні рэтранслятар** адкрываецца акно, у якім трэба пацвердзіць, што вы прачыталі парады па ролі прылады, перш чым стане даступнай **Прыняць** | Кліент |
+| Адключыць сігнальны святлодыёд | Кіруе мігаючым святлодыёдам стану. Нягледзячы на назву, пераключальнік уключаны, калі святлодыёд міргае | Уключана (святлодыёд міргае) |
+| Двайны націск як кнопка | Лічыць двайны націск па падтрымліваемым акселерометры націскам кнопкі | Выключана |
+| Інтэрвал трансляцыі інфармацыі пра вузел | Як часта вузел паўтарае сваю інфармацыю. Выпадальны спіс фіксаваных інтэрвалаў: **Не задана**, далей ад 3 да 72 гадзін | 3 гадзіны |
+| Рэжым паўторнай трансляцыі | Якія пакеты вузел рэтранслюе: **Усе**, **Усе без дэкадавання**, **Толькі лакальныя**, **Толькі вядомыя**, **Ніводны** або **Толькі асноўныя portnums**. Апісанне абранага рэжыму з'яўляецца пад полем. **Ніводны** недаступны для ролей Рэтранслятар | Усе |
+| Часавы пояс | Радок часавога пояса POSIX для дат на экране вузла і ў яго журнале. **Выкарыстоўваць часавы пояс гэтай прылады** запаўняе поле з тэлефона або кампутара, на якім працуе праграма, а **✕** ачышчае яго | Пуста |
+| Патройны націск — разавы пінг | Адпраўляць пазіцыю ў асноўным канале пры патройным націску кнопкі карыстальніка | Уключана |
+
+## Канфігурацыя LoRa
+
+У **Налады → LoRa**. Гэтыя налады вызначаюць, дзе і як вузел перадае. Рэгіён, папярэдняя налада і ручныя налады мадэма знаходзяцца на картцы **Параметры**. Астатнія — у **Пашыраныя**.
+
+> ⚠️ **Важна:** Работа без правільнага рэгіёну можа парушаць мясцовыя правілы радыёсувязі. Падрабязнасці гл. у [кіраўніцтве па наладзе рэгіёну](https://meshtastic.org/docs/getting-started/initial-config) на meshtastic.org.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Палоса (кГц) | Толькі ручны рэжым: шырыня канала ў кГц, уводзіцца непасрэдна. Для рэгіёну 2.4 ГГц праграма прапануе спіс шырыняў, якія падтрымлівае ваш вузел, на чале з **Стандартная (812.5 кГц)**. Захаванае значэнне, якога няма ў спісе, паказваецца як *Не падтрымліваецца* і блакуе захаванне, пакуль вы не абярэце падтрымліваемае | З папярэдняй налады |
+| Каэфіцыент кадавання | Толькі ручны рэжым: ад 5 да 8, назоўнік дробу 4/n. Большая надыштоўка занімае больш часу ў эфіры | З папярэдняй налады |
+| Перавызначэнне каэфіцыента кадавання | Толькі рэжым папярэдняй налады, прашыўка 2.7.18 або навейшая: павялічвае каэфіцыент кадавання папярэдняй налады для лепшай карэкцыі памылак, захоўваючы яе шырыню і каэфіцыент пашырэння. Прапануюцца толькі каэфіцыенты вышэй за ўласны каэфіцыент папярэдняй налады, а папярэдняя налада з 4/8 не мае ніводнага. Вузлы на той самай папярэдняй наладзе ўсё роўна чуюць адзін аднаго, але кожны пакет доўжыцца ў эфіры даўжэй і займае больш ад цыкла працы. Пераход на папярэдняю наладу, якая ўжо адпавядае перавызначэнню, скідае яго на стандарт папярэдняй налады | Стандарт папярэдняй налады |
+| Перавызначэнне частаты | Цалкам замяняе разлічаную працоўную частату ў МГц. Не змяшчае разлічанае значэнне як зрух. Пакуль яно роўна 0, поле паказвае разлічаную частату, а побач з ёй **Аўта** | 0 (выкарыстоўваць разлічаную) |
+| Слот частаты | Які слот у паласе рэгіёну выкарыстоўваць. Пры 0 рэгіён выбірае слот, звычайна па назве асноўнага канала, а поле паказвае гэты слот, а побач — **Аўта** | 0 (аўтаматычна) |
+| Ліміт пераходаў | Колькі разоў паведамленне можа быць паўторана, перш чым перастане перасылацца: ад 0 да 7 | 3 |
+| Ігнараваць MQTT | Адкідаць пакеты, якія прыйшлі праз MQTT, а не па эфіры. Прашыўка ўключае гэта аўтаматычна, калі вы задаяце рэгіён з абмежаваннем цыкла працы — дыяпазоны ЕС, Таілянд і Украіна 433 | Выключана, пакуль не зададзены рэгіён з абмежаваннем цыкла працы |
+| Дазволіць MQTT | Дазволіць шлюзам перасылаць вашыя пакеты ў MQTT | Выключана |
+| Перавызначыць цыкл працы | Ігнаруе абмежаванне цыкла працы рэгіёну. У большасці рэгіёнаў гэта незаконна; уключайце толькі там, дзе дазваляе ваша ліцэнзія | Выключана |
+| Вентылятар PA адключаны | Выключыць вентылятар узмацняльніка магутнасці. Паказваецца толькі на абсталяванні, дзе ён ёсць | Выключана |
+| Папярэднія налады | Кампраміс паміж хуткасцю і дыяпазонам, пералічаны па поўнай назве, напрыклад **Вялікі радыус - Хуткі**. Гл. [Папярэднія налады мадэма](#modem-presets) | Long Fast. Калі вузел з прашыўкай 2.8 або навейшай упершыню наладжваецца на рэгіён Злучаныя Штаты, праграма выбірае Long Turbo |
+| Рэгіён | Нарматыўны рэгіён для частотных паласаў. Задаць трэба да перадачы. На прашыўцы 2.8 або навейшай першы заданы рэгіён таксама стварае ключ асобы вузла і даў яму новы нумар вузла | Не задана (трэба наладзіць) |
+| Узмацненне прыёму | Дадатковае ўзмацненне прыёму на прыладах SX126x; трохі павялічвае ток | Уключана |
+| Каэфіцыент пашырэння | Толькі ручны рэжым: ад 5 да 12. Вышэйшае пашырае далей, але павольней. На прыладах SX127x (RF95) прашыўка не прымае 5 і 6 і выкарыстоўвае 11 | З папярэдняй налады |
+| Перадача ўключана | Пры выключэнні вузел становіцца толькі прыёмнікам | Уключана |
+| Магутнасць перадачы | У дБм. 0 выкарыстоўвае найвышэйшую магутнасць, дазволеную для рэгіёну, што падыходзіць большасці вузлоў | 0 (максімум рэгіёну) |
+| Празрысты рэжым | Робіць вузел сырым мадэмам LoRa для іншай праграмы, напрыклад meshtasticd. Праграма просіць пацвердзіць уключэнне, бо пакуль ён уключаны, перапіска, пазіцыі, абнаўленні вузлоў і аддаленае адміністраванне спыняюцца з праграмы. Змяніць яго можна толькі на падключаным вузле; аддалены вузел з уключаным рэжымам паказвае наладу толькі для чытання, бо аддалена адміністраваць вузел у празрыстым рэжыме немагчыма. Прашыўка, якая яго не падтрымлівае, ігнаруе наладу, і захаванне пра гэта паведамляе. Гл. [Празрысты рэжым](connections#transparent-mode) | Выключана |
+| Выкарыстоўваць папярэднюю наладу | Выключыце, каб задаць **Каэфіцыент пашырэння**, **Каэфіцыент кадавання** і **Палосу** уручную, а не браць іх з папярэдняй налады мадэма | Уключана |
+
+Спіс папярэдніх налад таксама фільтруецца па тым, што законна дазваляе ваш рэгіён, таму папярэдняя налада, дазволеная ў адным рэгіёне, не з'яўляецца ў іншым. Змена рэгіёну можа таму зрабіць вашу бягучую папярэднюю наладу незаконнай — праграма выпраўляе яе сама, пераходзячы на стандартную папярэднюю наладу рэгіёну, а не пакідаючы непрыдатную наладу. Сам спіс рэгіёнаў фільтруецца па тым, што падтрымлівае прашыўка, таму рэгіёны, дададзеныя ў 2.8, з'яўляюцца толькі на 2.8 або навейшай, разам з тым рэгіёнам, які вузел ужо мае.
+
+Некаторыя рэгіёны — выдзяленні аматарскай радыёсувязі, папярэднія налады якіх могуць выкарыстоўваць толькі ліцэнзаваныя аператары. На прашыўцы 2.8 або навейшай праграма ведае, якія гэта рэгіёны, і затушоўвае ўвесь спіс **Папярэднія налады**, пакуль для наладжанага вузла не ўключаны **Ліцэнзаваны аматар (Ham)**; тэкст пад полем пра гэта кажа, пакуль спіс затушаваны.
+
+### Папярэдні налады мадэма
+
+Папярэднія налады Lite, Narrow, Medium Turbo і Tiny патрабуюць прашыўкі 2.8 або навейшай — на больш старых вузлах праграма іх хавае.
+
+Гэтая табліца выкарыстоўвае кароткія назвы. Спіс **Папярэднія налады** называе кожную цалкам, напрыклад **Вялікі радыус - Хуткі**, **Малы радыус - Турба** і **Lite - Павольны**.
+
+Значэнні **Ліміт SNR** наўмысна адмоўныя. LoRa можа дэкадаваць сігналы *ніжэй* за ўзровень шуму, таму больш адмоўны ліміт азначае, што папярэдняя налада трывала трымае слабейшы, больш шумны сігнал (большы радыус). Поўнае тлумачэнне гл. у [Як працуе шкала сігналу](signal-meter).
+
+| Папярэдняя налада | Радыус | Хуткасць | Ліміт SNR | Найлепш для |
+|--------|-------|-------|-----------|----------|
+| Short Turbo | ~1 км | 21.9 кбіт/с | −7.5 дБ | Шчыльная гарадская забудова з прамой бачнасцю; праграмы з вялікім аб'ёмам даных |
+| Short Fast | ~3 км | 10.9 кбіт/с | −7.5 дБ | Гарадскія кварталы; будынкі на некалькі кварталаў |
+| Short Slow | ~5 км | 6.25 кбіт/с | −10 дБ | Прыгарад, кароткі радыус; умераная шчыльнасць забудовы |
+| Medium Fast | ~5 км | 3.52 кбіт/с | −12.5 дБ | Прыгарадныя раёны; умераная шчыльнасць забудовы |
+| Medium Slow | ~8 км | 1.95 кбіт/с | −15 дБ | Прыгарад/вёска; умераны радыус з меншай хуткасцю |
+| Long Turbo | ~10 km | 1.34 кбіт/с | −17.5 дБ | Радыус, падобны да Long Fast, але з шырынёй 500 кГц; хутчэйшая прапускная здольнасць |
+| Long Fast | ~10 km | 1.1 кбіт/с | −17.5 дБ | **Агульнае выкарыстанне (стандарт)** — збалансаваны радыус і хуткасць |
+| Long Moderate | ~20 km | 0.34 кбіт/с | −17.5 дБ | Вёска з некаторым рэльефам; эпізадычнае выкарыстанне |
+| Lite Fast | ~5 km | 1.76 кбіт/с | −12.5 дБ | Палоса SRD 866 МГц ЕС (шырыня 125 кГц); параўнальна з Medium Fast |
+| Lite Slow | ~10 km | 0.98 кбіт/с | −15 дБ | Палоса SRD 866 МГц ЕС (шырыня 125 кГц); параўнальна з Long Fast |
+| Narrow Fast | ~5 km | 2.28 кбіт/с | −7.5 дБ | Палоса 868 МГц ЕС (шырыня 62.5 кГц); пазбягае перашкод ад іншых прылад |
+| Narrow Slow | ~10 km | 1.30 кбіт/с | −10 дБ | Палоса 868 МГц ЕС (шырыня 62.5 кГц); параўнальна з Long Fast |
+| Medium Turbo | ~5 km | 7.0 кбіт/с | −12.5 дБ | Як Medium Fast, але з шырынёй 500 кГц; не законна ва ўсіх рэгіёнах. Патрабуе прашыўкі 2.8 або навейшай |
+| Tiny Fast | ~10 km | 0.68 кбіт/с | −7.5 дБ | Аматарскія дыяпазоны, якія абмяжоўваюць займаную шырыню; гэтыя папярэднія налады выкарыстоўваюць 15.6 кГц. Патрабуе прашыўкі 2.8 або навейшай, прылады SX126x або SX127x і TCXO з дакладнасцю ±5 ppm або лепш |
+| Tiny Slow | ~20 km | 0.33 кбіт/с | −10 дБ | Тыя самыя абмежаванні дыяпазону, што і ў Tiny Fast, большы радыус. Тыя самыя патрабаванні да прашыўкі, вузла і TCXO |
+| Long Slow | ~30 km | 0.18 кбіт/с | −20 дБ | Састарэла. Яшчэ можна абраць, але ў будучай прашыўцы можа быць выдалена |
+| Very Long Slow | ~40+ km | 0.09 кбіт/с | −20 дБ | Састарэла. Прашыўка 2.6.5 і навейшыя яе больш не падтрымліваюць |
+
+#### Выбар папярэдняй налады мадэма
+
+Папярэдняя налада мадэма вызначае асноўны кампраміс паміж **радыусам** і **хуткасцю даных**:
+
+- **Павольнейшыя налады** выкарыстоўваюць больш пашырэння, таму сігналы можна дэкадаваць пры слабейшым узроўні сігналу (ніжэйшы ліміт SNR). Гэта азначае большы радыус, але менш байтаў у секунду.
+- **Хутчэйшыя налады** змяшчаюць больш даных у адной перадачы, але патрабуюць мацнейшага сігналу для дэкадавання.
+
+**Практычныя парады:**
+
+- **Гарадскі mesh (шмат вузлоў, невялікія адлегласці):** выкарыстоўвайце **Long Fast** (стандарт) або **Short Fast**. Большая хуткасць азначае меншую перагрузку эфіру, калі многа вузлоў дзеляць канал.
+- **Вясковы/разрэджаны mesh (мала вузлоў, вялікія адлегласці):** выкарыстоўвайце **Long Moderate**. Радыус важнейшы за хуткасць, калі вузлы далёка адзін ад аднаго.
+- **Адпаведнасць нормам ЕС 866/868 МГц:** выкарыстоўвайце **Lite Fast**, **Lite Slow**, **Narrow Fast** або **Narrow Slow** — яны аптымізаваны для палос SRD/868 МГц ЕС з вузейшымі шырынямі.
+- **Фіксаваныя інфраструктурныя злучэнні:** выкарыстоўвайце **Short Turbo** або **Long Turbo** для выдзеленых пункт-пункт злучэнняў з добрымі антэнамі і прамой бачнасцю.
+- **Змешаныя асяроддзі:** трымайцеся **Long Fast** — гэта агульны выбар супольнасці, і ён забяспечвае сумяшчальнасць з іншымі ў вашай зоне.
+
+Усе вузлы на адным канале павінны выкарыстоўваць адну і тую ж папярэдню наладу мадэма. Вузлы з рознымі папярэднімі наладамі не могуць гутарыць, нават калі дзеляць адну частату і адзін ключ шыфравання.
+
+Ацэнкі радыусу ў табліцы [Папярэднія налады мадэма](#modem-presets) мяркуюць роўную мясцовасць і сціплыя антэны. Перавага ўзвышша (узгорак, дах) значна павялічвае эфектыўны радыус. Добра размешчаны Рэтранслятар з Long Fast часта можа апярэдзіць вузел на зямлі з Long Slow.
+
+## Канфігурацыя экрана
+
+У **Налады → Канфігурацыя прылады → Экран**. Гэтыя налады кіруюць **уласным экранам вузла**, а не экранам праграмы.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| 12-гадзінны гадзіннік | Паказваць гадзіннік вузла ў 12-гадзінным фармаце, а не ў 24-гадзінным | Выключана |
+| Заўсёды паказваць на поўнач | Паказваецца толькі для вузла з прашыўкай старэйшай за 2.7.1 або пакуль налада яшчэ ўключана. Прашыўка 2.7.1 і навейшыя яе ігнаруюць: стыль компаса выбіраецца на вузле, у яго меню **Компас** | Выключана |
+| Тлусты загаловак | Малюе тэкст загалоўка экрана тлустым шрыфтам | Выключана |
+| Інтэрвал карусэлі | Як часта вузел сам пераходзіць да наступнага экрана: **Не задана** (ніколі) або ад 15 секунд да 15 хвілін | Не задана |
+| Арыентацыя компаса | Зрух паварота ружы компаса: **0°**, **90°**, **180°** або **270°**, кожны з варыянтам **Інвертавана** | 0° |
+| Рэжым экрана | Разметка экрана: **Стандартная разметка экрана 128x64**, **Аптымізавана для 2-каляровых дысплеяў**, **Інвертаваны верхні радок для 2-каляровых дысплеяў** або **TFT-дысплеі з поўным колерам** | Стандартны, або колер на вузлах з каляровым экранам |
+| Адзінкі на экране | **Метрычныя** або **Імперскія** на экране вузла | Метрычныя |
+| Перавярнуць экран | Перавярнуць дысплей для інвертаванага мацавання | Выключана |
+| Доўгія назвы вузлоў | Паказваць на экране вузла поўныя назвы вузлоў, а не кароткія. Паказваецца для прашыўкі 2.7.13 і навейшых | Выключана |
+| Бурбалкі паведамленняў | Малюе паведамленні на экране вузла як бурбалкі. Паказваецца для прашыўкі 2.7.19 і навейшых | Уключана для каляровага экрана 200 пікселяў і больш, інакш выключана |
+| Тып OLED | Замяняе аўтаматычнае выяўленне OLED: **Выяўляць аўтаматычна**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128** або **SH1107 павернуты** | Выяўляць аўтаматычна |
+| Экран уключаны на | Як доўга дысплей застаецца свецячыся пасля націску кнопкі або прыходу паведамлення: ад 15 секунд да 1 гадзіны, або **Заўсёды ўключаны** | 10 хвілін |
+| Будзіць экран пры дотыку або руху | Уключае экран, калі вузел кранулі або перамясцілі. Патрабуе акселерометр | Выключана |
+
+## Канфігурацыя пазіцыі
+
+У **Налады → Канфігурацыя прылады → Пазіцыя**. Гэтыя налады вызначаюць, адкуль бярэцца пазіцыя вузла і як часта яна дзеліцца.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Інтэрвал трансляцыі | Самы доўгі час, пасля якога вузел не трансліруе сваю пазіцыю: **Не задана** або ад 1 хвіліны да 72 гадзін | 1 гадзіна |
+| Фіксаваная пазіцыя | Трансліраваць уручную ўведзеныя **шыраты**, **даўгату** і **вышыню** замест жывой GPS-фіксацыі. **Задаць з месцазнаходжання гэтай прылады** запаўняе іх з тэлефона або браўзера, у якім працуе праграма | Выключана |
+| GPIO уключэння GPS / GPIO прыёму GPS / GPIO перадачы GPS | Дадаткова: пінады, да якіх падключаны дадатковы GPS-модуль. Хаваецца на платах, дзе вытворца ўжо падключыў GPS, калі толькі пін ужо не мае значэння | 0 |
+| Рэжым GPS | **Уключаны**, **Выключаны** або **Адсутнічае**. Хаваецца, пакуль уключана **Фіксаваная пазіцыя** | Залежыць ад абсталявання |
+| Мінімальная адлегласць | У метрах. Пры ўключаным **Разумнай пазіцыі** — як далёка трэба перамясціцца, каб трансляцыя лічылася патрэбнай | 100 м |
+| Мінімальны інтэрвал | Пры ўключаным **Разумнай пазіцыі** — найменшы прамежак паміж трансляцыямі, калі адлегласць ужо дасягнута | 5 хвілін |
+| Сцяжкі пазіцыі | Група галачак, якія вызначаюць, якія палі ідуць разам з пазіцыяй, напрыклад вышыня, яе аснова і дакладнасць, бачныя спадарожнікі і пазнака часу | **Вышыня**, **Вышыня ад узроўню мора**, **Хуткасць транспарту**, **Курс транспарту**, **DOP**, **Колькасць спадарожнікаў** |
+| Разумная пазіцыя | Трансляцыя па руху, а не толькі па гадзінніку | Уключана |
+| Інтэрвал абнаўлення | Як часта вузел пытаецца ў сваго GPS пра фіксацыю. Хаваецца, пакуль уключана **Фіксаваная пазіцыя** | 2 хвіліны |
+
+## Канфігурацыя харчавання
+
+У **Налады → Канфігурацыя прылады → Харчаванне**. Гэтыя налады выбіраюць паміж часам працы ад батарэі і даступнасцю.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Перавызначэнне множніка ADC | Уключыць ручную карэкцыю паказанняў напружання батарэі | Выключана |
+| Перавызначэнне ADC | Сам каэфіцыент карэкцыі, паказваецца толькі пакуль перавызначэнне ўключана | — |
+| Адрас INA_2XX I2C батарэі | Адрас знешняга датчыка харчавання серыі INA, калі ён устаноўлены | 0 |
+| Мінімальны час пробуджэння | Самы кароткі час, які вузел застаецца бадзёрым пасля пробуджэння | 10 секунд |
+| Эканомія харчавання | Спаць як мага больш. Для роляў Трэкер і Датчык гэта ўключае і радыёмодуль LoRa. Не для вузла, які вы выкарыстоўваеце з праграмай, або для вузла без кнопкі карыстальніка | Выключана |
+| Выключэнне пры страце харчавання | Колькі часу пасля адключэння знешняга харчавання вузел выключаецца. **Не задана** адключае гэта, а значэнні меншыя за 30 секунд павышаюцца да 30 | Не задана |
+| Працягласць глыбокага сну | Колькі трывае самы глыбокі стан сну | — |
+| Чаканне Bluetooth | Колькі чакаць, пакуль тэлефон падключыцца, перш чым заснуць | 1 хвіліна |
+
+## Канфігурацыя сеткі
+
+У **Налады → Канфігурацыя прылады → Сетка**, на вузлах з Wi-Fi або Ethernet. Калі вузел падключаны да сеткі, картка **Бягучыя злучэнні:** уверсе паказвае яго **IP Wi-Fi:** або **IP Ethernet:**.
+
+> ⚠️ **Увага:** Уключэнне **WiFi уключаны** або **Ethernet уключаны** спыняе Bluetooth-злучэнне паміж вашым тэлефонам і вузлом. Пасля гэтага падключыцеся па сеткі на экране [Злучэнні](connections) або выключыце Wi-Fi зноў з экрана самога вузла альбо праз USB. Захаванне гэтага экрана таксама заўсёды перазапускае вузел.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Рэжым адраса | **DHCP** або **Статычны** з чатырма полямі адраса, якія ідуць далей | DHCP |
+| Ethernet уключаны | Выкарыстоўваць праводное злучэнне. Паказваецца толькі на абсталяванні з Ethernet | Выключана |
+| IP / Шлюз / Маска / DNS | Статычны адрас, паказваецца толькі калі **Рэжым адраса** — **Статычны** | — |
+| Сервер NTP | Сервер сінхранізацыі часу | `meshtastic.pool.ntp.org` |
+| Пароль | Пароль сеткі. З'яўляецца толькі пасля ўключэння **WiFi уключаны** | — |
+| Сервер Rsyslog | Сервер выддаленага журналавання | — |
+| SSID | Назва сеткі, да якой падключыцца. З'яўляецца толькі пасля ўключэння **WiFi уключаны**. **Выбраць Wi-Fi сетку са спісу** паказвае сеткі 2.4 ГГц вакол тэлефона або кампутара (бягучая сетка ўверсе, замок пазначае сеткі з паролем). Пасля выбару сеткі з паролем асобнае акно запытвае яго, і пасля **Падключыцца** прылада адразу атрымлівае сетку і пароль і далучаецца да яе (як і пры **Адправіць**); сетка без пароля падключаецца адразу. Праграма ніколі не чытае захаваныя паролі тэлефона. **Сканаваць QR-код Wi-Fi** запаўняе яго і **Пароль** са стандартнага QR-кода Wi-Fi; на Android, калі трымаць тэлефон каля NFC-меткі Wi-Fi, пакуль адкрыты гэты экран, яны запаўняюцца так жа, а праграма прапануе адкрыць сістэмныя налады, калі NFC выключаны | — |
+| UDP-трансляцыя | Дзяліць трафік mesh з іншымі вузламі ў лакальнай сетцы | Выключана |
+| WiFi уключаны | Падключыць вузел да Wi-Fi | Выключана |
+
+![Канфігурацыя сеткі са ўведзеным статычным адрасам IPv4](../../assets/screenshots/settings_ipv4_field.png)
+
+## Канфігурацыя Bluetooth
+
+У **Налады → Канфігурацыя прылады → Bluetooth**, на вузлах з Bluetooth.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Bluetooth уключаны | Уключыць або выключыць Bluetooth вузла | Уключана, акрамя некаторых вузлоў з каляровым экранам |
+| Фіксаваны PIN | PIN-код для спалучэння, які выкарыстоўваецца з **Фіксаваны PIN**. Павінен мець шэсць лічбаў ад 100000 да 999999, таму вядучы нуль не дапускаецца. Поле чырванее, а **Захаваць** застаецца недаступным, калі вы змянілі PIN на няслушны або калі **Рэжым спалучэння** — **Фіксаваны PIN** і PIN няслушны | 123456 |
+| Рэжым спалучэння | **Выпадковы PIN**, **Фіксаваны PIN** або **Без PIN (проста працуе)** | **Выпадковы PIN** на вузлах з экранам, **Фіксаваны PIN** на вузлах без яго |
+
+## Канфігурацыя бяспекі
+
+У **Налады → Бяспека**. Экран згрупаваны ў карткі: **Аўтэнтычнасць пакетаў**, **Ключ прамых паведамленняў** (пара ключоў вашага вузла), **Ключы адміністратара**, **Журналы** і **Адміністраванне**.
+
+| Налада | Апісанне | Па змаўчанні |
+|---------|-------------|---------|
+| Ключ адміністратара | Публічныя ключы, якім дазволена аддалена адміністраваць гэты вузел, да трох | Няма |
+| Рэзервовыя ключы | Захаваць зашыфраваную копію ключоў вузла на гэтым тэлефоне. Толькі для вашага ўласнага вузла, і не ў настольнай праграме | — |
+| Журналы адладкі | Выводзіць жывы журнал адладкі праз серыйны порт, а таксама глядзець і экспартаваць журналы вузлоў з выдаленымі пазіцыямі праз Bluetooth | Выключана |
+| Выдаліць рэзервовую копію ключа | Выдаліць захаваную рэзервовую копію ключа з гэтага тэлефона | — |
+| Кіраваная прылада | Блакуе ўвесь спіс Канфігурацыі, а не толькі каналы — кожная налада вузла становіцца толькі для чытання, і змяняць нешта можа толькі адміністратар. Выбіраецца толькі пасля таго, як у **Ключ адміністратара** ёсць 32-байтавы ключ, а захаванне без 32-байтавага ключа адміністратара выключае яе. Праграма правярае толькі даўжыню, таму перад уключэннем пацвердзіце, што прылада адміністратара мае адпаведны прыватны ключ. Калі ўсе ключы адміністратара страчаны, адзінае аднаўленне — сцерці вузел праз [Вэб-прашывальшчык](https://flasher.meshtastic.org) | Выключана |
+| Прыватны ключ | Прыватны ключ вашага вузла (захоўвайце бяспечна). Пры праглядзе іншага вузла праз аддалены адміністратар паказваецца зацёртым — прашыўка яго не дасылае | Генеруецца вузлом |
+| Узровень абароны | Як абыходзяцца з непадпісанымі пакетамі: **Строга — патрабаваць аўтэнтыфікацыю**, **Збалансавана — аддаваць перавагу аўтэнтыфікаваным** або **Сумяшчальна — прымаць непадпісаныя**. Патрабуе прашыўкі, якая падтрымлівае подпіс пакетаў; **Строга** просіць пацвярджэння | Сумяшчальна |
+| Публічны ключ | Публічны ключ вашага вузла (толькі для чытання) | Выводзіцца з прыватнага ключа |
+| Перагенерыраваць прыватны ключ | Выдае новую пару ключоў для гэтага вузла пасля пацверджання. Кожны партнёр, які ведаў стары ключ, павінен даведацца новы | — |
+| Аднавіць ключы | Запісаць рэзервовыя ключы назад у вузел (даступна, калі рэзервовая копія ёсць) | — |
+| Серыйная кансоль | Серыйная кансоль праз Stream API | Уключана |
+
+### Рэжым блакіроўкі
+
+Блакіроўка шыфруе сховішча прылады і патрабуе парольную фразу для кожнага злучэння. Патрэбна прашыўка, якая яе падтрымлівае; без яе радок не з'яўляецца.
+
+> ⚠️ **Увага:** Аднаўлення парольнай фразы няма. Калі яе страціць, каб вярнуць доступ, трэба сцерці прыладу, што знішчыць яе ключы, каналы і налады.
+
+Уключэнне патрабуе задаць і пацвердзіць парольную фразу і пацвердзіць, што **яна блакуе парт адладкі (SWD)** на абсталяванні, дзе блакаванне дзейнічае. Гэта праграма не можа адмяніць. Калі пазней выключыць блакіроўку, сховішча расшыфроўваецца і прылада перазапускаецца, але порт застаецца заблакаваным. Адкрыць яго можна толькі поўным сціраннем чыпа з адладачным зондам, што знішчае ўсё на прыладзе.
+
+Разам з парольнай фразай вы задаяце абмежаванні, пры якіх сеанс завяршаецца аўтаматычна:
+
+| Поле | Што робіць |
+|---|---|
+| Засталося запускаў | Колькі запускаў прылады пераадолее разблакаваны стан. Пачынаецца з 50 |
+| Гадзін да заканчэння | Тэрмін дзеяння разблакаванага стану па гадзінніку |
+| Ліміт сеансу (хвілін) | Ліміт працы разблакаванага стану з кожным запускам. 0, стандартна, азначае без ліміту |
+
+Пасля актывацыі радок чытаецца як *Актыўна — сховішча зашыфравана, гэта злучэнне аўтэнтыфікавана*, калі разблакавана, або як *Актыўна — увядзіце парольную фразу, каб разблакаваць гэта злучэнне*, калі не. **Заблакаваць зараз** адразу завяршае бягучы сеанс. Паўторныя няправільныя парольныя фразы абмяжоўваюцца паўзай, перш чым можна паспрабаваць зноў.
+
+## Звязаныя тэмы
+
+- [Налады — Модулі і адміністраванне](settings-module-admin) — дадатковыя модулі і адміністраванне прылады
+- [Шкала сігналу](signal-meter) — як папярэднія налады мадэма ўплываюць на парогі якасці сігналу
+- [Канфігурацыя LoRa](https://meshtastic.org/docs/configuration/radio/lora) — падрабязны даведнік па наладах LoRa на meshtastic.org
+- [Пачатковая канфігурацыя](https://meshtastic.org/docs/getting-started/initial-config) — кіраўніцтва па наладзе рэгіёну на meshtastic.org

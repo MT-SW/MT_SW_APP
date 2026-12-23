@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Паведамленні і каналы
+parent: Кіраўніцтва карыстальніка
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,271 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Паведамленні і каналы
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW падтрымлівае два рэжымы сувязі: **агульныя трансляцыі па каналах** і **асабістыя паведамленні**.
 
 ## Каналы
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Каналы — гэта агульныя групы сувязі. Усе вузлы, наладжаныя з адным і тым жа ключом канала, могуць чытаць і адпраўляць паведамленні ў гэтым канале.
 
-### Default Channel
+### Канал па змаўчанні
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Кожны вузел mesh мае стандартны канал **LongFast**. Ён шыфруецца вядомым стандартным ключом, таму яго можа прачытаць любы, хто мае той жа пресет.
 
-### Channel Security
+### Бяспека канала
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Кожны канал мае значок замка, які паказвае, наколькі добра ён абаронены. Націсніце значок, каб убачыць тое ж тлумачэнне ўнутры праграмы.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Значок | Што азначае |
+|------|---------------|
+| Зялёны закрыты замок | Канал надзейна зашыфраваны, з ключом AES на 128 або 256 біт. |
+| Жоўты адкрыты замок | Канал не зашыфраваны надзейна — ён не мае ключа ўвогуле або мае вядомы ключ з аднаго байта — і не перадае дакладнае месцазнаходжанне. |
+| Чырвоны адкрыты замок | Не зашыфравана надзейна, і канал перадае дакладныя даныя месцазнаходжання. |
+| Чырвоны адкрыты замок з значком папярэджання | Не зашыфравана надзейна, перадае дакладныя даныя месцазнаходжання і адпраўляе гэтыя даныя ў інтэрнэт праз MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Сама даўжыня ключа не мяняе значок: ключ на 128 біт і ключ на 256 біт паказваюць зялёны замок.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Бяспека:** Заўсёды наладжвайце ўнікальны PSK для прыватных размоў. Канал па змаўчанні свядома адкрыты, каб новыя карыстальнікі маглі знайсці mesh, — але для ўсяго далікатнага стварыце асобны зашыфраваны канал.
 
-### Adding a Channel
+### Даданне канала
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Падключыцеся да свайго вузла. Радок **Каналы** застаецца шэрым, пакуль праграма не падключана — гл. [Падключэнні](connections).
+2. Перайдзіце ў **Налады**, потым націсніце **Каналы** ў раздзеле **Канфігурацыя**.
+3. Націсніце кнопку **+**, каб дадаць канал. Рэдактар адкрываецца на новым запісе.
+4. Задайце назву канала і **PSK**, а таксама абярыце, ці канал выкарыстоўвае MQTT для ўзыходнага і нісходнага кірунку. Пры назве новага канала праграма сама стварае свежы ключ на 256 біт; значок абнаўлення побач з **PSK** стварае іншы.
+5. Націсніце **Захаваць**, каб закрыць рэдактар. Змена пакуль толькі ў вашым тэлефоне.
+6. Націсніце **Адправіць** унізе спісу каналаў, каб запісаць змены ў вузел. **Скасаваць** або выхад з экрана без націскання **Адправіць** адкідаюць іх.
+7. Па жаданні: падзяліцеся каналамі з людзьмі, якім трэба доступ — гл. [Абмен і імпарт каналаў](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Націсканне на наяўны канал адкрывае той жа рэдактар, дзе можна змяніць назву, PSK, MQTT для ўзыходнага і нісходнага кірунку, а таксама дакладнасць пазіцыі. На канале, які не зашыфраваны надзейна, **Дакладнае месцазнаходжанне** недаступна, а паўзунак дакладнасці спыняецца на 15 бітах. На прашыўцы 2.7.13 або навейшай рэдактар мае таксама **Выключыць гук на прыладзе**, для вашага вузла і праз аддалены адміністраванне. Ён выключае на прыладзе сігналы званка, святлодыёда і экрана для канала, а таксама яго апавяшчэнні ва ўсіх праграмах, падключаных да яе, за выключэннем крытычнай трывогі або паведамлення, у якім вас згадваюць. Паведамленне са знакам званка ўсё роўна ўключае сігналы званка прылады, калі яны ўключаны. На ўкладцы **Паведамленні** такі канал паказвае значок выключанага гуку, а яго дыялог **Выключыць апавяшчэнні** кажа, што ён выключаны на прыладзе. Падзяленая код канала ніколі не нясе выключэння гуку, а імпарт захоўвае выключэнні, якія праграма апошні раз счытала з вашага вузла. Кожная змена на гэтым экране — даданне, змена, выдаленне або перацягванне канала на новае месца — чакае **Адправіць** гэтым жа спосабам.
 
-### Sharing and importing channels
+### Абмен і імпарт каналаў
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+На экране **Каналы** націсніце **Падзяліцца каналамі**, каб паказаць QR-код і спасылку для каналаў на вашым вузле. На Android падзяленне спасылкі дадае QR-код і як малюнак. На камп’ютары **Захаваць QR-код** захоўвае код як PNG, як і ў браўзеры, які не можа падзяліцца тэкстам. Перш чым раздаваць код, абярыце, што ён робіць на вузле іншага чалавека:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Замяніць** перазапісвае кожны канал на іх вузле вашымі і прымяняе вашы налады LoRa.
+- **Дадаць** захоўвае іх каналы і налады LoRa і далучае вашыя.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+На тэлефоне Android з Bluetooth **Друк этыкеткі** ў гэтым дыялогу друкуе код як этыкетку канала на прынтары этыкетак Niimbot D110 або B1, гэтак жа, як [кантакт друкуецца як імянная табличка](nodes#printing-a-name-tag). Этыкетка называе першы канал, яго рэгіён і пресет і кажа, ці скананне дадае каналы, ці замяняе іх. Набор каналаў, QR-код якіх занадта шчыльны для скану з этыкеткі, не друкуецца; каб надрукаваць, падзяліцеся меншай колькасцю каналаў.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Каб прыняць чужыя каналы, скарыстайце кнопку імпарту на тым жа экране: **Сканаваць QR-код падзеленых каналаў**, **Увесці URL падзеленых каналаў** або, на тэлефоне з NFC, **Сканаваць NFC падзеленых каналаў**. Дыялог **Імпарт каналаў** пералічвае прыходзячыя каналы. Код, створаны з **Замяніць**, адкрываецца з абраным **Замяніць**, код, створаны з **Дадаць**, прапануе толькі **Дадаць**, а кнопкі **Замяніць** і **Дадаць** толькі выбіраюць рэжым: на вашым вузле нічога не мяняецца, пакуль вы не націснеце **Замяніць каналы** або **Дадаць каналы**. Канал, які перасылае паведамленні да MQTT або з MQTT, ці дзеліцца вашым месцазнаходжаннем, пазначае гэта на сваім радку.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Замяніць** выдаляе каналы на вашым вузле, потым пералічвае кожную наладу LoRa, якая зменіцца. Змены адпраўкі і прыёму, напрыклад выключэнне перадачы, ідуць першымі ў сваёй групе.
+- **Дадаць** захоўвае каналы і налады LoRa вашага вузла, дазваляе абраць прыходзячыя каналы, якія вам патрэбныя, і паказвае, колькі слотаў каналаў выкарыстана. Калі выбар не змяшчаецца, радок кажа, колькі новых каналаў трэба зняць з адзнакі. Толькі калі вузел запоўнены, можна зняць адзнаку з канала, які ўжо на ім ёсць, каб вызваліць месца, і тады чырвоны радок кажа, колькі вашых каналаў будзе выдалена. Прыходзячы канал з такой жа назвай, як у вас, але з іншым ключом, пазначаецца на сваім радку.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Назва і кнопкі **Скасаваць** і пацвярджэння застаюцца відаць, пакуль спіс прагортваецца. Калі імпарт не ўдаўся, напрыклад таму, што вузел адключыўся, паведамленне пра гэта з кнопкай **Паўтарыць**. Пакуль праграма не счытала каналы вашага вузла, дыялог гэта кажа, і ні адну кнопку пацвярджэння націснуць нельга.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Спасылка на канал, падзеленая ў MT_SW з іншай праграмы, сама па сабе адкрывае той жа дыялог **Імпарт каналаў**. Любы іншы падзелены тэкст адкрываецца як паведамленне для адпраўкі.
 
-### Archived Channels
+### Архіўныя каналы
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Размова належыць таму каналу, на якім яна вялася, а не слоту, які гэты канал займаў. Калі канал пакідае ваш вузел — вы сканавалі QR-код іншага канала, замянілі ключ канала або змянілі пресет мадэма, — яго размова **архівуецца**, а не выдаляецца і не зліваецца з тым, што заняло слот.
 
-An archived conversation:
+Архіўная размова:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- застаецца ў спісе **Каналы** пад той назвай, якую меў канал, пад каналамі на вашым вузле, з значком гісторыі;
+- захоўвае ўсю гісторыю паведамленняў, якую можна шукаць як звычайна;
+- толькі для чытання — вы не можаце адправіць, адказаць або паставіць рэакцыю, бо канала больш няма на вузле, каб на ім адпраўляць, і ён не прапануецца як мэта абмену;
+- вяртаецца аўтаматычна, калі вы зноў дадасце менавіта гэты канал, і вяртае яго паведамленні ў жывы слот.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Змена пресета мадэма таксама архівуе канал: пресет — частка ідэнтычнасці канала па змаўчанні, таму **LongFast** і **MediumFast** — розныя каналы, нават калі ні назва, ні ключ не змяніліся. Змена толькі рэгіёну нічога не архівуе.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Каб назаўсёды выдаліць архіўную размову, змахніце яе ўлева ў спісе размоў або націсніце і ўтрымлівайце і выдаліце праз панэль дзеянняў.
 
-## Direct Messages
+## Асабістыя паведамленні
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Асабістыя паведамленні (DM) ідуць да аднаго канкрэтнага вузла. Калі абодва вузлы маюць адзін аднаго публічныя ключы, ваш вузел шыфруе паведамленне публічным ключом другога вузла, таму ніхто іншы ў mesh не можа яго прачытаць — нават вузлы, якія дзеляць з вамі канал. Ліцэнзаваны (аматарскі, Ham) вузел ніколі не шыфруе: яго асабістыя паведамленні ідуць незашыфраванымі, і іх можа прачытаць любы ў зоне дзеяння, а прымаюць іх толькі ліцэнзаваныя вузлы.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Калі ваш вузел не ліцэнзаваны, перш чым адправіць асабістае паведамленне, ён павінен ужо мець публічны ключ другога вузла. Ключы перадаюцца ўнутры інфармацыі пра вузел, якую вузлы перыядычна трансліруюць, таму ключ звычайна прыходзіць сам, як толькі вы пачулі пра гэты вузел. Пакуль ён не прыйшоў, вузел з уласнай парай ключоў — стандартна — адмаўляе ў адпраўцы, а не пераходзіць на шыфраванне каналам, і паведамленне паказвае **Ключ атрымальніка недаступны**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Размова з публічным ключом мае значок шыфравання ў верхняй панэлі. Зялёны закрыты замок азначае, што асабістае паведамленне абаронена публічным шыфраваннем; чырвоны перакрэслены ключ азначае, што публічны ключ вузла змяніўся і больш не супадае з захаваным вашым вузлом. Націсніце значок, каб убачыць падрабязнасці. Гэты значок апісвае шыфраванне размовы, таму ён захоўвае замкі на кожнай версіі прашыўкі, а не паказвае значкі подпісу або праверкі са спісу вузлоў. Адказ, які прыйшоў зашыфраваным ключом канала, а не публічным шыфраваннем, застаецца ў той самай размове і мае жоўты адкрыты замок побач з даннымі сігналу; кожны, хто мае той ключ канала, можа яго прачытаць. Націсніце і ўтрымлівайце паведамленне, каб убачыць падрабязнасці.
 
-### Sending a Direct Message
+### Адпраўка асабістага паведамлення
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Адкрыйце ўкладку **Паведамленні** і абярыце размову або націсніце і ўтрымлівайце вузел у спісе вузлоў і абярыце **Паведамленне**.
+2. Набярыце паведамленне і націсніце **Адправіць**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+На апаратнай клавіятуры Enter адпраўляе паведамленне, а Shift+Enter пачынае новы радок. Клавіша Enter на экраннай клавіятуры заўсёды пачынае новы радок.
 
-### Managing the Conversation List
+### Кіраванне спісам размоў
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Укладка **Паведамленні** пералічвае вашы размовы. Кожны радок паказвае тое, што трэба ўбачыць адразу, і з ім можна працаваць проста тут:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Неадпраўленыя чарнавікі захоўваюцца.** Напішыце ў размове і выйдзеце без адпраўкі — тэкст там будзе, калі вы вернецеся. Радок паказвае яго як `Draft: …` замест апошняга паведамлення — неадпраўлены чарнавік — гэта тое, на што радок чакае *вас*.
+- **Значок непрачытаных.** Лічыльнік стаіць на радку, пакуль вы не адкрыеце размову.
+- **Змахніце ўправа, каб выключыць гук** (змахніце зноў, каб уключыць), і **змахніце ўлева, каб выдаліць**. Змах выключае гук, пакуль вы яго не ўключыце. Выдаленне пытаецца спачатку; выключэнне гуку паказвае паласу з **Адмяніць**. Гэтыя выключэнні гуку належаць самому тэлефону; канал, выключаны на прыладзе, застаецца выключаным, пакуль вы не выключыце **Выключыць гук на прыладзе** ў [рэдактары канала](#adding-a-channel).
+- **Націсніце і ўтрымлівайце, каб абраць** адну або некалькі размоў, потым на панэлі дзеянняў **Замацаваць**, **Пазначыць як непрачытанае**, выключыць гук або выдаліць іх разам. Кнопка выключэння гуку на панэлі дзеянняў адкрывае **Выключыць апавяшчэнні**, дзе вы выбіраеце **8 гадзін**, **1 тыдзень** або **Заўсёды**, або **Уключыць гук**. Калі ўсе абраныя размовы ўжо замацаваныя, **Замацаваць** становіцца **Адмацаваць**. Замацаваныя размовы маюць значок замацавання і паднімаюцца ўверх **свайго раздзела**.
+- **Значок (i) уверсе спісу** адкрывае кароткую даведку: што робяць націсканне, утрыманне і змах, як выключыць гук і што азначаюць пазнакі дастаўкі.
+- **Тэрміны выключэння гуку аднолькавыя ўсюды:** 1 гадзіна, 24 гадзіны, 2 дні, 1 тыдзень, 2 тыдні, 1 месяц або назаўсёды (асабістыя чаты, каналы і прылада на канале). Старыя выключэнні на 8 гадзін працуюць, пакуль не сплываюць. Выключаныя паведамленні ўсё роўна захоўваюцца; выключаныя толькі апавяшчэнні і гук.
+- **Спіс падзелены на Каналы і Асабістыя паведамленні**, кожны з загалоўкам, які можна згортваць, і кожны сартуецца асобна — таму замацаванае асабістае паведамленне паднімаецца ўнутры свайго раздзела, а не вышэй за раздзел Каналы.
 
-### Conversation Bubbles
+### Бурбалкі размоў
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+На Android 11 і навейшых апавяшчэнне пра паведамленне можна адкрыць як плаваючую **бурбалку**, якая застаецца зверху паверх таго, што вы робіце. Націсніце значок бурбалкі на апавяшчэнні, каб вывесці размову; Android запамінае выбар для кожнай размовы, а налады бурбалак у сістэме вызначаюць, ці прапануюцца яны ўвогуле.
 
-### Message States
+### Станы паведамленняў
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Пазнака стану з’яўляецца толькі пад **вашымі** выходнымі паведамленнямі (уваходныя ад іншых не маюць пазнакі стану):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Памылка                                                    | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Стан | Значэнне |
+|-------|---------|
+| Адпраўляецца... | У чарзе або ўжо перададзена вашаму вузлу, але яшчэ не вырашана. Абедзве стадыі маюць гэты тэкст, але значок і колер мяняюцца па ходзе — жоўтая хмарка загрузкі, пакуль у чарзе, сіняя стрэлка, калі вузел яго атрымаў |
+| Дастаўлена атрымальніку | Пацвярджэнне прыйшло для асабістага паведамлення |
+| Дастаўлена атрымальніку · пацверджана | Самае моцнае пацвярджэнне. Пацвярджэнне мела доказ, які мог стварыць толькі атрымальнік. Патрабуе прашыўку 2.8.1 або навейшую |
+| Доказ дастаўкі не пройдзены | Нешта пацвердзіла паведамленне без ключа, які ёсць толькі ў атрымальніка, таму пацвярджэнне не паказвае, што атрымальнік яго прыняў |
+| Дастаўлена ў mesh | Для агульнай трансляцыі па канале паведамленне дайшло да mesh (у трансляцый няма пацвярджэння для кожнага атрымальніка) |
+| Перасланае, не пацверджанае атрымальнікам | Для асабістага паведамлення, паказваецца колерам папярэджання — паведамленне было перасланае, але пацвярджэнне яшчэ не прыйшло |
+| Маршрутызацыя праз ланцужок SF++… | Маршрутызуецца або буферызуецца ланцужком Store & Forward Plus Plus |
+| Пацверджана праз ланцужок SF++ | Дастаўка пацверджана праз ланцужок SF++ |
+| Памылка | Дастаўка не ўдалася — націсніце статус, каб убачыць канкрэтную прычыну (гл. [Памылкі дастаўкі](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Націсніце статус пад любым адпраўленым паведамленнем, каб адкрыць падрабязнасці дастаўкі. Для няўдалага паведамлення або асабістага паведамлення з пазнакай **Перасланае, не пацверджанае атрымальнікам** абярыце **Адправіць паўторна**, каб адправіць яго зноў. Паведамленне захоўвае сваё месца ў размове, а статус пачынаецца спачатку. **Адправіць паўторна** не прапануецца для **Несупадзенне канала/ключа** або **Паведамленне занадта вялікае для адпраўкі**, якія другая спроба не выправіць, а таксама ў архіўнай размове.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Той жа дыялог называе вузел, які перасылаў паведамленне: для паведамлення канала — вузел, які яго пераслаў, а для асабістага паведамлення — вузел, які пераслаў пацвярджэнне назад, напрыклад **Пацвярджэнне перасланае вузлом Ridge (0x5A)**. Пакет нясе толькі апошні байт ID вузла-рэтранслятара, таму назва — лепшае супадзенне праграмы сярод вядомых ёй вузлоў і можа быць няправільнай. Радок не з’яўляецца, калі рэтранслятар не быў зафіксаваны, калі пацвярджэнне прыйшло проста ад атрымальніка або калі ваш вузел атрымаў яго праз MQTT. Пацвярджэнне, якое прайшло праз масток MQTT, а потым дайшло да вашага вузла праз LoRa, называе свой апошні рэтранслятар LoRa, калі ваш вузел працуе з прашыўкай 2.7.5 або навейшай.
 
-### Delivery Errors
+### Памылкі дастаўкі
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Калі паведамленне не дастаўлена, індыкатар памылкі паказвае, што пайшло не так:
 
-| Памылка                          | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Няма маршруту                    | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Памылка | Значэнне | Што рабіць |
+|-------|---------|------------|
+| Няма маршруту | Маршрут да вузла-адрасата не існуе | Атрымальнік можа быць па-за сеткай або па-за зонай mesh. Паспрабуйце пазней або падыдзіце бліжэй. |
+| Няма інтэрфейсу прылады | Няма інтэрфейсу прылады для адпраўкі | Праверце, ці падключаны і даступны ваш вузел. |
+| Не ўдалося дастаўіць у mesh | Паўторы вычарпаны. Той жа ярлык ахоплівае тры прычыны — рэтранслятар адмаўляе (NAK), звычайны таймаўт і вычарпанне паўторнай перадачы. Паведамленне, якое рэтранслятар ужо пацвердзіў, захоўвае **Дастаўлена ў mesh** або **Перасланае, не пацверджанае атрымальнікам**, калі паўторы вычарпаны | Падыдзіце бліжэй, палепшыце сігнал або пачакайце, пакуль умовы палепшацца. Націсніце памылку, каб убачыць канкрэтную прычыну. |
+| Ліміт хуткасці | Mesh абмяжоўвае вас за занадта хуткую адпраўку | Пачакайце, перш чым адправіць зноў. |
+| Не аўтарызавана | Адрасат адхіліў запыт | Праверце, ці маеце вы правільны канал і ключы для гэтага вузла. |
+| Атрымальніку патрэбны ваш ключ | Шыфраванне асабістага паведамлення не магло завяршыцца, бо другі вузел яшчэ не мае вашага публічнага ключа | Абмяняйцеся інфармацыяй пра вузел — ключ перадаецца разам з ёй. Часта бывае пры першым асабістым паведамленні новаму кантакту. |
+| Ключ атрымальніка недаступны | У вас няма публічнага ключа атрымальніка | Пачакайце, пакуль прыйдзе інфармацыя пра яго вузел, або папрасіце яго трансляваць гэтую інфармацыю. |
+| Не ўдалося адправіць зашыфраванае паведамленне | Шыфраванне гэтага асабістага паведамлення не ўдалося | Праверце, ці абодва вузлы абмяняліся ключамі і працуюць з сумяшчальнымі прашыўкамі. |
+| Сесія адміністравання скончылася | Аддаленая сесія адміністравання скончылася па часе | Адкрыйце налады аддаленага вузла, каб пачаць новую сесію. |
+| Ключ адміністратара не аўтарызаваны | Мэтавы вузел не прымае ваш ключ адміністратара | Праверце, ці ключ адміністратара супадае на абодвух вузлах. |
+| Несупадзенне канала/ключа | Канал або ключ адрасата не супадаюць | Праверце, ці абодва вузлы маюць адзін канал і той жа PSK. |
+| Паведамленне занадта вялікае для адпраўкі | Паведамленне перавышае максімальны памер карыснай нагрузкі | Скараціце паведамленне і паспрабуйце зноў. |
+| Няма адказу праграмы | Праграма або модуль не адказалі на запыт | Паўтарыце або праверце стан праграмы або модуля адрасата. |
+| Ліміт цыклу выкарыстання | Дасягнуты рэгіянальны ліміт эфіру | Пачакайце, пакуль скінецца акно цыклу выкарыстання. |
+| Няправільны запыт | Запыт сапсаваны або няправільны | Паўтарыце пасля абнаўлення або перазапуску праграмы, калі праблема застаецца. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Парада:** Большасць памылак дастаўкі вырашаюцца самі. Калі вузел часам досяжны, mesh паўторыць спробу. Пры пастаянных памылках **Няма маршруту** праверце, ці працуюць прамежкавыя вузлы-маршрутызатары.
 
-## Message Features
+## Магчымасці паведамленняў
 
-### Quick Chat
+### Хуткі чат
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Загадзя настроеныя паведамленні для хуткай сувязі, карысныя, калі набіраць тэкст нязручна (рукавіцы, малы экран, тэрміновасць):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Радок хуткага чату схаваны, пакуль вы яго не ўключыце. Адкрыйце размову, націсніце меню з трыма кропкамі ў верхняй панэлі, потым націсніце **Паказаць меню хуткага чату**. **Схаваць меню хуткага чату** зноў хавае радок.
+- На радку ёсць адзін убудаваны пункт — трывожны званок 🔔. Ён дадае паведамленне-трывогу са знакам званка, які кліенты, што гэта падтрымліваюць, пазначаюць як трывогу. Усе іншыя кнопкі на радку вы стварылі самі.
+- Дадавайце, змяняйце, пераставайце і выдаляйце свае пункты з таго ж меню — націсніце **Опцыі хуткага чату**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Опцыя хуткага чату](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Кожны пункт хуткага чату мае **Назву** — подпіс кнопкі, не больш за пяць знакаў, пішацца вялікімі літарамі і запаўняецца сам з тэксту паведамлення — і **Паведамленне**, якое ён нясе. Перамыкач вызначае, што робіць націсканне на кнопку. Новы пункт пачынаецца з **Адправіць адразу**, таму націсканне адразу адпраўляе паведамленне; выключыце перамыкач, і подпіс зменіцца на **Дадаць да паведамлення**, што змяшчае тэкст у поле ўводу, каб вы маглі яго спачатку змяніць.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Новы дыялог хуткага чату з назвай, паведамленнем і перамыкачом адпраўкі адразу](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Пошук паведамленняў
 
-Search covers the full history of any conversation, from the chat screen:
+Пошук ахоплівае ўсю гісторыю любой размовы, з экрана чату:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Адкрыйце размову (канал або асабістае паведамленне).
+2. Націсніце **значок пошуку** ў верхняй панэлі.
+3. Набярыце ў полі **Пошук паведамленняў…**. Пошук ідзе, пакуль вы пішаце, па ўсіх захаваных паведамленнях у гэтай размове.
+4. Выкарыстоўвайце лічыльнік вынікаў **N / M** і **стрэлкі назад / наперад**, каб пераходзіць паміж супадзеннямі, якія выдзяляюцца ў размове.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Панэль пошуку паведамленняў з лічыльнікам вынікаў і стрэлкамі назад і наперад](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Пошук застаецца ў размове, з якой вы яго адкрылі, і не дабіраецца да іншых каналаў або кантактаў. Ён шукае паведамленні, захаваныя на вашым тэлефоне, таму працуе без сеткі.
 
-### Message filter
+### Фільтр паведамленняў
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Меню размовы з трыма кропкамі таксама мае доступ да фільтра паведамленняў, які хавае паведамленні са словамі, якія вы пералічылі. **Фільтр паведамленняў** адкрывае яго налады, **Паказаць N адфільтраваных** паказвае, што ён схаваў у гэтай размове, а **Адключыць фільтр тут** выключае яго толькі для гэтай размовы. Спіс слоў гл. у [Налады — Модулі і адміністраванне](settings-module-admin).
 
-### Message Bubbles
+### Бурбалкі паведамленняў
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Паведамленні з’яўляюцца як бурбалкі чату — адпраўленыя справа, атрыманыя злева. Кожная бурбалка паказвае адпраўніка, час і стан дастаўкі. Паведамленні з адказамі маюць цытаваны папярэдні прагляд арыгінальнага паведамлення над адказам.
 
-### Text Formatting
+### Фарматаванне тэксту
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Паведамленні падтрымліваюць лёгкі ўбудаваны **Markdown**. Атрыманыя паведамленні паказваюць стыль без сімвалаў сінтаксісу:
 
-| Тып           | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Тып | Сінтаксіс | Выглядае як |
+|------|--------|------------|
+| Тлусты | `**bold**` | **тлусты** |
+| Курсіў | `*italic*` | *курсіў* |
+| Закрэслены | `~~strike~~` | ~~закрэслены~~ |
+| Убудаваны код | `` `code` `` | монашырыны `code` |
+| Спасылка | `[label](https://example.com)` | **назва**, на якую можна націснуць |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Пішучы, сфакусуйцеся на полі паведамлення і набярыце не менш за тры знакі, каб пад полем уводу з’явілася **панэль фарматавання**. Вылучыце тэкст і націсніце стыль, каб абгарнуць яго (націсніце зноў, каб прыбраць); без вылучэння стыль уставіць пару з курсорам паміж маркерамі. Кнопка спасылкі адкрывае дыялог для ўводу URL. Пакуль вы пішаце, поле паказвае тэкст са стылем, але паведамленне, якое вы адпраўляеце, усё роўна змяшчае сімвалы Markdown.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Фарматаванне перадаецца на mesh як літаральныя сімвалы — тыя самыя байты, што адпраўляе кліент Apple. Кліенты, якія не падтрымліваюць Markdown (старыя праграмы, простыя кліенты прашыўкі), паказваюць сырыя сімвалы `**`/`~~`. URL, адрасы электроннай пошты і нумары тэлефонаў аўтаматычна робяцца спасылкамі, незалежна ад таго, ці выкарыстоўваеце вы Markdown.
 
-### Mentions
+### Згадванні
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Набярыце `@` пры напісанні, каб згадаць вузел — выбар прапануе адпаведных кантактаў, пакуль вы пішаце. У атрыманым паведамленні згадванне паказваецца як выдзеленая плашка з назвай вузла; націсніце яе, каб адразу перайсці да дэталяў гэтага вузла.
 
-### Reactions
+### Рэакцыі
 
-React to messages with emoji:
+Ставіце эмодзі-рэакцыі на паведамленні:
+- **Націсніце і ўтрымлівайце** паведамленне — або двойчы націсніце па ім — каб вывесці панэль хуткіх рэакцый над бурбалкай. Адкрыццё панэлі ніяк не адпраўляе.
+- Панэль чытаецца злева направа: **Больш дзеянняў з паведамленнем** (тры кропкі), **Больш рэакцый** (дадаць), потым вашыя найчасцей ужываныя эмодзі, найчасцей ужываныя — побач з кнопкай дадання.
+- Націсніце эмодзі на панэлі, каб адправіць яго; націсніце **Больш рэакцый**, каб адкрыць поўны выбар, або дзе заўгодна па-за панэллю, каб закрыць яе без адпраўкі. Рэакцыя — гэта сапраўдны пакет mesh, таму яна ідзе, толькі калі вы абралі эмодзі.
+- Рэакцыі з’яўляюцца пад бурбалкай паведамлення
+- Адзін паведамленне можа адзначыць некалькі карыстальнікаў
+- Ставіце рэакцыі на свае або чужыя паведамленні
+- Націсніце значок рэакцыі, каб убачыць, хто яе паставіў. Атрыманая рэакцыя называе вузел, які яе пераслаў, а падрабязнасці дастаўкі вашай уласнай рэакцыі называюць рэтранслятар гэтак жа, як і адпраўленае паведамленне
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Значкі эмодзі-рэакцый пад паведамленнем](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Рэакцыі займаюць менш паласы mesh, чым поўныя тэкставыя паведамленні.
 
-Reactions use less mesh bandwidth than full text messages.
+### Адказы
 
-### Replying
+**Змахніце паведамленне ўправа**, каб адказаць на яго — пісьмовае поле адкрываецца з цытатай гэтага паведамлення.
+Пераход парога адказу ўзводзіць дзеянне; адпусканне раней вяртаецца назад без адпраўкі.
+Адказ таксама ёсць у лісце дзеянняў, які адкрываецца націсканнем і ўтрыманнем, а потым націсканнем **Больш дзеянняў з паведамленнем**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Падзелы па дням
 
-### Day Separators
+Паведамленні згрупаваны па днях. Падзел над першым паведамленнем кожнага дня чытаецца **Сёння** або **Учора** для двух самых новых дзён, а для старэйшых — сама дата.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Перайсці да апошняга
 
-### Jump to Latest
+Калі вы пракручваеце размову назад, з’яўляецца элемент кіравання «перайсці да апошняга». Калі паведамленні прыходзяць, пакуль вы прагорнуты ўверх, ён называе апошняга адпраўніка і дадае лічыльнік іншых непрачытаных паведамленняў. Лічыльнік — гэта паведамленні, а не людзі: пяць непрачытаных ад аднаго чалавека выглядае як яго імя **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Дзеянні з паведамленнем
 
-### Message Actions
+Націсніце і ўтрымлівайце або двойчы націсніце паведамленне, каб адкрыць панэль хуткіх рэакцый, потым націсніце **Больш дзеянняў з паведамленнем** (значок з трыма кропкамі на той панэлі), каб адкрыць ліст дзеянняў. Радок эмодзі ідзе па верху ліста — там знаходзяцца рэакцыі. Пад ім **Падпісана · правераны** з’яўляецца на паведамленні, подпіс якога ваш вузел правяраў па ключы адпраўніка, а **Дастаўка пацверджана**, **Доказ дастаўкі не пройдзены** або **Доказ дастаўкі не правераны** з’яўляецца, калі пацвярджэнне для вашага паведамлення мела доказ дастаўкі. Далей ідуць час паведамлення і стан дастаўкі, а для атрыманага паведамлення — вузел, які яго перасылаў вам, напрыклад **Пераслана вузлом Ridge (0x5A)**. Без рэтранслятара паказваецца паведамленне, пачутае напрамую ад адпраўніка, або тое, што ваш вузел атрымаў праз MQTT. Паведамленне, якое прайшло праз масток MQTT, а потым дайшло да вашага вузла праз LoRa, паказвае свой апошні рэтранслятар LoRa, калі ваш вузел працуе з прашыўкай 2.7.5 або навейшай. Потым ідуць гэтыя дзеянні:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Адказаць** — працытаваць паведамленне ў вашым адказе
+- **Капіяваць** — скапіяваць тэкст паведамлення ў буфер абмену
+- **Перакласці** — перакласці атрыманае паведамленне на мову вашай прылады і пераключацца паміж арыгіналам і перакладам (толькі зборка Google Play; выкарыстоўвае пераклад на прыладзе). Першы пераклад на мову пытаецца, ці спампаваць аднаразовую моўную мадэль, і называе яе памер, потым перакладае пасля завяршэння спампоўкі. Калі спампоўка не ўдалася або паведамленне ўжо на вашай мове, праграма кажа пра гэта замест перакладу
+- **Выбраць** — пачаць мнагавыбар, каб дзейнічаць з некалькімі паведамленнямі адразу
+- **Выключыць паведамленні ад гэтай прылады на гэтым канале** — (толькі для каналаў, не для вашых уласных паведамленняў) абярыце тэрмін выключэння з спісу. Паведамленні ўсё роўна захоўваюцца і бачныя; выключаныя толькі апавяшчэнні і гук, і толькі на гэтым адным канале. Каля імя выключанай прылады з’яўляецца малы значок дынамікі, а той жа пункт меню становіцца **Уключыць гук гэтай прылады на гэтым канале**. Выключэнне захоўваецца пасля перазапуску праграмы
+- **Выдаліць** — выдаліць паведамленне з гэтага тэлефона. Працуе з любым паведамленнем у размове, вашым або чужым, і не выдаляе яго з вузла або тэлефона нікога іншага
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Прыярытэт паведамленняў
 
-### Message Priority
+Праграма адпраўляе кожнае складзенае вамі паведамленне з аднолькавым стандартным прыярытэтам — няма ўзроўню экстранага або трывожнага паведамлення, які можна абраць, і нішто ў праграме не ставіць асабістае паведамленне вышэй за агульную трансляцыю па канале. Любое расстаноўванне прыярытэтаў паміж імі адбываецца ў прашыўцы, а не тут. (Праграма ўсё ж пазначае некаторы свой унутраны трафік, напрыклад пакеты адміністравання і трасіроўкі, як надзейны або фонавы, але гэта не тое, што вы кантралюеце з рэдактара паведамленняў.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Абмежаванні паведамленняў
 
-### Message Limits
+- **Максімальная даўжыня:** 200 байт (прыблізна 200 знакаў для ASCII-тэксту)
+- Ліміт 200 байт дзейнічае для рэдактара ў праграме — сама карысная нагрузка mesh абмежаваная 233 байтамі, таму паведамленні ад іншых адпраўнікоў (напрыклад, функцыі праграмы) могуць прыходзіць трошку даўжэйшымі
+- **Ліміт хуткасці:** Mesh захоўвае справядлівы доступ да эфіру; вялікі аб’ём паведамленняў можа быць абмежаваны
+- **Дастаўка:** Паведамленні аўтаматычна паўтараюцца, калі пацвярджэнне не прыходзіць
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Добрыя практыкі
 
-## Best Practices
+- Выкарыстоўвайце каналы для групавой каардынацыі
+- Выкарыстоўвайце асабістыя паведамленні для прыватнай размовы адзін на адзін
+- Трымайце паведамленні кароткімі — палоса mesh абмежаваная
+- Наладжвайце шыфраванне для далікатнай сувязі
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Звязаныя тэмы
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Вузлы](nodes) — націсніце вузел, каб пачаць асабістае паведамленне
+- [Налады — Прылада і карыстальнік](settings-radio-user) — наладка шыфравання каналаў і пресетаў
+- [MQTT](mqtt) — мост паведамленняў канала ў інтэрнэт
+- [Канфігурацыя канала](https://meshtastic.org/docs/configuration/radio/channels) — падрабязныя налады канала на meshtastic.org

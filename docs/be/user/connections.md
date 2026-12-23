@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Падключэнні
+parent: Кіраўніцтва карыстальніка
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Падключэнні
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW падтрымлівае некалькі спосабаў перадачы даных паміж вашым тэлефонам або камп’ютарам і вузлом.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy — стандартны і найбольш пашыраны спосаб падключэння на Android.
 
-### Pairing a Radio
+### Спарванне прылады
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Уключыце свой вузел. Большасць вузлоў пачынаюць перадаваць сігнал Bluetooth адразу пасля запуску, таму рэжым спарвання ўключаць не трэба. У вузлоў з каляровым сенсорным экранам Bluetooth выключаны па змаўчанні, таму спачатку ўключыце яго ў экранным меню самога вузла.
+2. Адкрыйце праграму і перайдзіце на ўкладку **Падключэнне**.
+3. Націсніце **Шукаць прылады Bluetooth**. Бліжэйшыя вузлы mesh з’явяцца ў спісе.
+4. Абярыце свой вузел са спісу.
+5. Android просіць спарыць прыладу. Калі ў вузла ёсць экран, на ім будзе шасцізначны PIN-код. Увядзіце яго ў акне Android. Калі экрана няма, PIN-код — `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Пошук прылад Bluetooth, у спісе знойдзены вузел](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Падключэнне праз QR-код або NFC-метку
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Некаторыя вузлы пастаўляюцца з кодам падключэння, надрукаваным на этыкетцы або паказаным на экране вузла. Адсканіруйце яго камерай тэлефона або адкрыйце плаваючую кнопку на ўкладцы **Падключэнне**, націсніце **Сканаваць QR-код падключэння** і наведзіце камеру на код. Тая ж кнопка прымае спасылку, уведзеную як URL. Код можа прыйсці і з NFC-меткі: прыклаіце тэлефон да меткі, якая змяшчае спасылку ў выглядзе `meshtastic://meshtastic/connections`, або спачатку абярыце ў кнопцы **Сканаваць NFC-код падключэння**. Праграма пытаецца, ці падключацца, і паказвае адрас вузла, а таксама яго PIN-код спарвання, калі ён ёсць у кодзе. Націсніце **Падключыць**: праграма скапіруе PIN-код і выканае спарванне. Да Android 16 праграма ўводзіць PIN-код сама, а калі Android гэта не дазваляе, акно спарвання запытае яго; на Android 17 акно спарвання запытае PIN-код, і вы яго ўстаўляеце. Опцыя MT_SW: калі вы ўключылі меню імпарту ў верхняй панэлі (**Налады**, Магчымасці MT_SW), тое ж меню замяняе плаваючую кнопку кнопкай «плюс» уверсе ўкладкі **Падключэнне**. На iPhone/iPad меню сканіруе камерай (iOS просіць дазволу на камеру) або бярэ спасылку як URL; NFC-меткі там недаступныя.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Скануемы код, які не з’яўляецца кодам падключэння mesh, або з адрасам, які праграма не можа выкарыстаць, паказвае «Гэты код не з’яўляецца кодам падключэння mesh.» і ні да чаго не падключае. Адрас сеткі патрабуе імя хоста, а адрас USB — назву порта. PIN-код у кодзе, які не складаецца з шасці лічбаў ад 100000 да 999999 (без вядучага нуля), ігнаруецца, і спарванне запытае яго звычайным спосабам.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Каб стварыць код падключэння для вузла, з якім вы злучаны, націсніце **Друк этыкеткі** на картцы падключэння. Яна друкуе этыкетку падключэння на прынтары этыкетак Niimbot D110 або B1 гэтак жа, як [кантакт друкуецца як імянная табличка](nodes#printing-a-name-tag), з імёнамі вузла побач з кодам пад паласой SCAN TO CONNECT на кожным памеры этыкеткі. Ніжні радок паказвае, як адбываецца падключэнне (Bluetooth, Wi-Fi або Ethernet, са словам «PIN», калі код яго мае), і дадае ID вузла там, дзе гэта ўмяшчаецца; на картцы B1 ID вузла знаходзіцца ў асобным радку. Кнопка з’яўляецца на тэлефоне Android з Bluetooth для вузла, падключанага праз Bluetooth або сетку; USB-падключэнне не мае коду, якім можна падзяліцца.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Бяспека:** Калі вузел падключаны праз Bluetooth і спараўляецца з фіксаваным PIN-кодам ад 100000 да 999999, код змяшчае гэты PIN, і кожны, хто адсканіруе этыкетку, можа спарыцца з вузлом. Адключыце **Дадаваць PIN-код спарвання** у лісце друку, каб надрукаваць толькі адрас. PIN-код ніколі не друкуецца як тэкст, і праграма ніколі не ўсталёўвае і не мяняе яго. Вузел, падключаны праз сетку, або той, што спараўляецца з выпадковым PIN-кодам ці без яго, атрымлівае код без PIN-кода.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Каб змяніць спосаб спарвання або ўключыць Bluetooth для вузла, які пастаўляецца з выключаным Bluetooth, адкрыйце **Налады → Настройка прылады → Bluetooth**. Гл. [Налады — Прылада і карыстальнік](settings-radio-user). Больш інфармацыі — [Настройка Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) на meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Выкарыстоўвайце перамыкач спосабу перадачы — радок кнопак пад картай падключэння — каб пераключацца паміж Bluetooth, Сеткай і USB (актыўны адзін спосаб):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Экран падключэння з перамыкачом спосабу перадачы: Bluetooth, Сетка і USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+На абсталяванні без Bluetooth LE перамыкач не паказвае **Bluetooth**, а на абсталяванні без USB-гаспадара не паказвае **USB**. Калі застаецца толькі **Сетка**, перамыкач схаваны.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Парада:** Калі вузел не з’яўляецца, праверце, ці не падключаны ён ужо да іншага тэлефона і ці не занадта далёка ад вас.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Экран паказвае, што на баку праграмы перашкаджае пошуку, і падае спосаб выпраўлення:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Што бачыце | Што гэта азначае |
+|---|---|
+| Картку з просьбай **Бліжэйшыя прылады** | Дазвол не выдадзены. **Выдаць дазвол** запытвае яго; калі Android перастае пытацца, кнопка становіцца **Адкрыць налады**. |
+| **Bluetooth выключаны** | Адаптар адключаны — картка адкрывае налады Bluetooth. |
+| **Пошук Bluetooth таксама патрабуе службаў вызначэння месцазнаходжання** | Толькі Android 11 і старэйшыя: дазвол ёсць, але сістэмны пераключальнік месцазнаходжання выключаны. |
+| Няма карткі, і пад загалоўкам **Прылады Bluetooth не выяўлены** | На гэтым баку нішто не перашкаджае пошуку. Вузел далёка, выключаны або падключаны дзесьці яшчэ. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Тлумачэнне знаходзіцца на гэтай картцы, а не на кнопцы пошуку: націсканне **Шукаць прылады Bluetooth** пасля таго, як вы адмовіліся раз, запытвае дазвол у Android наноў.
 
-### Connection Status
+### Стан падключэння
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Значок укладкі **Падключэнне** на панэлі навігацыі паказвае стан падключэння колерам:
 
-| Icon | State         | Апісанне                                                                                                                              |
-| ---- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Злучаны       | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Злучаемся     | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Адлучана      | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Прылада спіць | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Значок | Стан | Апісанне |
+|------|-------|-------------|
+| 🟢 | Падключана | Актыўная сувязь з вузлом. Значок паказвае выкарыстоўваны спосаб: Bluetooth, Wi-Fi або USB |
+| 🟠 | Падключэнне | Падключэнне, загрузка канфігурацыі вузла і спісу вузлоў або паўторнае падключэнне пасля разрыву з адлікам да наступнай спробы |
+| 🔴 | Адключана | Няма актыўнага падключэння, або праграма спыніла спробы пасля збою. Націсніце **Падключыць**, каб паспрабаваць зноў |
+| 🟡 | Прылада спіць | Энергазберагальны вузел разарваў сувязь Bluetooth, каб заснуць. Праграма чакае, пакуль ён прачнецца і падключыцца, а не лічыць гэта памылкай |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Праграма разглядае гэтыя чатыры стану. «Прылада спіць» — звычайная з’ява пры энергазберагальных наладах і не патрабуе дзеянняў.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Падчас падключэння індыкатар стану паказвае, у якім стане зараз падключэнне — націсніце **Спыніць падключэнне**, каб перапыніць спробу:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Стан падключэння](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Радок стану называе крок, які выконваецца: падключэнне да прылады, потым загрузка яе канфігурацыі і спісу вузлоў. Крок, які цягнецца менш за паўсекунды, прапускаецца, а не міргае. Пасля разрыву праграма адлічвае час да наступнай спробы. Калі спроба не ўдаецца, пад ёй з’яўляецца радок, які тлумачыць чаму:
 
-| Паведамленне                         | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Паведамленне | Што рабіць |
+|---|---|
+| Прылада не знойдзена | Уключыце вузел і падыдзіце бліжэй. |
+| Не ўдалося падключыцца | Адключыце вузел ад іншай праграмы або прылады. Інакш падыдзіце бліжэй або забудзьце вузел у наладах Bluetooth і спарыце яго наноў. |
+| Прылада патрабуе спарвання | Спарыце, калі сістэма запытае, з PIN-кодам з экрана вузла або яго фіксаваным PIN-кодам, калі ён зададзены. |
+| Прылада адмовіла ў падключэнні | Звычайна няма спарвання: паўтарыце і, калі запытаюць, увядзіце PIN-код. |
+| Спарванне не ўдалося | Праверце PIN-код і спарыце наноў. |
+| Падключэнне разарвана | Падыдзіце бліжэй. Праграма працягвае спробы. |
+| Bluetooth выключаны | Уключыце яго. На Android 11 і старэйшых паведамленне таксама называе службы месцазнаходжання, якія там патрабуюцца для пошуку. |
 
-The platform's own error text goes to the app log, not the card.
+Тэкст памылкі ад платформы пападае ў журнал праграмы, а не на картку.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Пасля падключэння картка падключэння паказвае назву вузла і версію прашыўкі, сілу сігналу праз Bluetooth, а таксама пресет мадэма LoRa і рэгіён, напрыклад «Вялікая дальнасць — хуткі · Злучаныя Штаты». Вузел з уласнымі наладамі мадэма паказвае **Уласны** замест пресета. Націсніце радок пресета, каб адкрыць экран LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Калі вузел яшчэ не абраны, картка падключэння паказвае **Прылада не абрана**. Панэль, у якой няма чаго паказаць, гаворыць пра гэта пад загалоўкам з падказкай:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Сетка     | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Панэль | Што паказвае |
+|---|---|
+| Bluetooth | **Прылады Bluetooth не выяўлены** і «Пераканайцеся, што прылада ў зоне дзеяння.» Пачніце пошук з загалоўка. |
+| Сетка | **Сеткавыя прылады не выяўлены** і «Пераканайцеся, што тэлефон падключаны да той жа сеткі, што і прылада.» Паказваецца, толькі калі нічога не знойдзена і **Апошнія сеткавыя прылады** пустыя. **Дадаць прыладу ўручную…** застаецца пад ім. |
+| USB | **USB-прылады не выяўлены** і «Падключыце прыладу кабелем перадачы даных USB, каб выкарыстоўваць паслядоўны порт.» У браўзеры — **Паслядоўныя прылады не дададзены** з указаннем на **Дадаць паслядоўную прыладу…**. |
 
-### Troubleshooting Bluetooth
+### Вырашэнне праблем з Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Вузел не знойдзены:** Выключыце Bluetooth і ўключыце назад. На Android 11 і старэйшых праверце таксама, ці ўключаны службы месцазнаходжання сістэмы: гэтыя версіі без іх не вяртаюць вынікаў пошуку.
+- **Пошук Bluetooth не запусціўся:** Паспрабуйце яшчэ раз, а калі памылка паўтараецца, выключыце і ўключыце Bluetooth.
+- **Падключэнне разрываецца:** Падыдзіце бліжэй да вузла; праверце, ці няма перашкод.
+- **Спарванне не ўдалося або не завершылася:** Праверце, ці выдадзены дазвол **Бліжэйшыя прылады**, і спарыце наноў.
+- **Спарванне адхілена:** Забудзьце прыладу ў наладах Bluetooth Android і паўтарыце.
+- **Не ўдалося ўсталяваць стабільнае падключэнне пасля некалькіх спроб:** Праграма спыніла спробы пасля трох няўдалых рукапацісканняў. Вузел, які тут заўсёды падае, звычайна аварыйна завяршаецца пры паўторным падключэнні. Выключыце і ўключыце вузел, потым націсніце яго на ўкладцы **Падключэнне**, каб пачаць новую спробу.
 
 ## USB Serial
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Падключэнне праз USB — праводная альтэрнатыва, карысная для камп’ютара або калі Bluetooth недаступны.
 
-### Setup
+### Налада
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Падключыце вузел да тэлефона кабелем перадачы даных USB. Кабелі толькі для зарадкі не маюць ліній даных, і вузел на такім кабелі ў спісе не з’яўляецца.
+2. Праграма запытвае дазвол USB. Націсніце **Дазволіць**.
+3. Падключэнне ўсталёўваецца аўтаматычна.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Заўвага:** Падключэнне USB патрабуе падтрымкі OTG на прыладах Android.
 
-### Troubleshooting USB
+### Вырашэнне праблем з USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Дазвол USB адхілены:** Адключыце вузел і падключыце назад. Android пры паўторным падключэнні запытае дазвол зноў.
+- **Вузла няма ў спісе:** Праверце, ці кабель перадае даныя, а не толькі сілкаванне, і ці тэлефон падтрымлівае OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Сетка)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Некаторыя вузлы mesh падтрымліваюць сувязь праз Wi-Fi/Ethernet, што дазваляе падключацца па TCP праз лакальную сетку. Спачатку падключыце вузел да сеткі. Падключыцеся да яго праз Bluetooth або USB, адкрыйце **Налады → Настройка прылады → Сетка** і ў **Параметрах Wi-Fi** уключыце **Wi-Fi уключаны**, затым увядзіце **SSID** і **Пароль**. Экран Сеткі з’яўляецца толькі для вузлоў, абсталяванне якіх падтрымлівае Wi-Fi або Ethernet. Калі вузел атрымаў адрас, вярніцеся і падключыцеся да яго праз сетку.
 
-### Connecting over the Network
+### Падключэнне праз сетку
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Пераканайцеся, што вузел у той жа лакальнай сетцы, што і ваш тэлефон або камп’ютар.
+2. На ўкладцы **Падключэнне** абярыце **Сетка** ў перамыкачы спосабу перадачы.
+3. Абярыце вузел адным з двух спосабаў:
+   - **Шукаць сеткавыя прылады**: уключыце, каб аўтаматычна знаходзіць вузлы, якія аб сабе паведамляюць у лакальнай сетцы (mDNS / `_meshtastic._tcp`). Знойдзеныя прылады з’яўляюцца ў спісе; націсніце адну, каб падключыцца.
+   - **Дадаць прыладу ўручную…**: увядзіце IP-адрас (або імя хоста) вузла і порт (стандартна: `4403`) або URL `ws://` ці `wss://`, каб звязацца праз WebSocket (гл. ніжэй).
+4. Раней выкарыстаныя сеткавыя адрасы запамінаюцца ў **Апошнія сеткавыя прылады** для паўторнага падключэння (націсніце і ўтрымлівайце, каб выдаліць).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Вузел, прашыўка якога падае API тэлефона WebSocket, адказвае па адрасе `/api/v1/ws`. Выпушчаная прашыўка яго пакуль не падае. Увядзіце адрас як URL, напрыклад `ws://192.168.1.50` або `wss://meshtastic.local:9443`. Шлях па змаўчанні — `/api/v1/ws`, а порт пішацца ў URL, таму поле порта не выкарыстоўваецца. Вузлы выкарыстоўваюць самападпісаны сертыфікат, якому праграма не давярае, таму на Android і камп’ютары падключайцеся з `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Калі на `/api/v1/ws` вузел нічога не мае, праграма паведамляе, што яго прашыўка пакуль не падтрымлівае падключэнні WebSocket, і прапануе абнавіць прашыўку або падключыцца праз TCP. Калі вузел адмаўляе падключэнне з іншай прычыны або адрас мае іншы шлях, праграма просіць праверыць, ці шлях — `/api/v1/ws` і ці ў прашыўцы вузла ёсць API WebSocket. Праграма адхіляе адрас WebSocket на порце `4403` (TCP API вузла) і адрас, чыя схема не падыходзіць да порта: `ws://` на `443` або `9443`, портах, на якіх прашыўка падае TLS. Адрасы, якія адрозніваюцца толькі вялікімі і малымі літарамі ў схеме або хосце, або стандартным портам (`80` для `ws://`, `443` для `wss://`), — гэта адна і тая ж прылада.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Выяўленне ў сетцы выкарыстоўвае mDNS, які працуе толькі тады, калі тэлефон і вузел у адной падсетцы. Калі тэлефон наогул не падключаны да Wi-Fi, праграма папярэджвае, што пошук у сетцы можа нічога не знайсці. На Android 17 і навейшых праграма патрабуе **Дазвол лакальнай сеткі**, каб злучыцца з вузлом у вашым Wi-Fi, а не толькі каб знайсці яго, таму ўвод адраса ўручную не абыходзіць адмоўлены дазвол. Выдайце яго з карткі на панэлі Сеткі або ў раздзеле **Дазволы** **Налад**. Вузел з публічным адрасам або той, да якога падключаюцца праз VPN, дазволу не патрабуе.
 
-### When to Use TCP
+### Калі выкарыстоўваць TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Вузел у той жа лакальнай сетцы
+- Тэставанне з сімуляваным вузлом
+- Асяроддзі, дзе Bluetooth мае перашкоды
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Wi-Fi-провізія для mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Налады → Wi-Fi-провізія для mPWRD-OS** — асобны, больш вузкі інструмент. Ён перадае даныя Wi-Fi праз Bluetooth толькі на прылады **mPWRD-OS**, па іх уласным пратаколе. Ён не наладжвае Wi-Fi на звычайным вузле mesh. Даступны на Android, камп’ютары і ў браўзеры.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Адкрыйце экран і пачакайце, пакуль праграма шукае праз Bluetooth, потым націсніце сваю прыладу ў спісе. Кожны радок паказвае імя прылады і сілу сігналу, а таксама яе адрас Bluetooth, калі платформа яго паведамляе (Android і камп’ютар на Linux). На macOS, iOS і ў браўзеры платформа хавае адрас, таму выбірайце па імені. Націсніце **Шукаць зноў**, калі прылады няма ў спісе. У браўзеры **Абраць прыладу** адкрывае ўласны спіс браўзера.
+2. Спасылка, якая называе прыладу па адрасе, спачатку паказвае гэты адрас і кнопкі **Падключыць** і **Скасаваць**. Параўнайце адрас з адрасам на самой прыладзе, потым націсніце **Падключыць**. Калі платформа не паведамляе адрасоў, спасылку нельга выкарыстаць: экран гэта кажа, і вы выбіраеце прыладу самі.
+3. Націсніце **Шукаць сеткі**, потым абярыце сетку ў **Даступныя сеткі** або ўключыце **Схаваная сетка** і ўпішыце назву ў **Назва сеткі (SSID)**.
+4. Увядзіце **Пароль** і націсніце **Ужыць**.
+Калі прылада далучылася да сеткі, экран паказвае **Прылада падключана** з яе **IP-адрасам** (**IP недаступны**, калі яна не паведаміла адрас), і картку **Завяршыць налады прылады** са стандартным уваходам і кнопкай **Адкрыць SSH-кліент**. Увайдзіце праз SSH, каб змяніць стандартныя імя карыстальніка і пароль.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Калі скан паведамляе **Сеткі не знойдзены** або ўвесь працэс не ўдаўся, падыдзіце з тэлефонам бліжэй да прылады і паўтарыце скан. Калі з’яўляецца **Не ўдалося ўжыць канфігурацыю Wi-Fi**, праверце пароль і паўтарыце.
 
-## After Your First Connection
+## Пасля першага падключэння
 
-Being connected is not the same as being able to transmit.
+Падключэнне яшчэ не азначае, што можна перадаваць.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Вузел з завода не мае рэгіёну LoRa і не перадае, пакуль вы яго не ўсталюеце. Калі вы ўпершыню падключаеце такі вузел, праграма адкрывае кіраваную наладу, а на ўкладцы **Падключэнне** з’яўляецца картка **Задайце свой рэгіён**, якая адкрывае яе паўторна. Налада пачынаецца з уводзін (**Далей** або **Не зараз**, каб выйсці) і вядзе праз чатыры выбары да падсумавання:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Рэгіён.** Знайдзіце ў спісе свой рэгіён. Праграма прапануе той, што адпавядае вашай мове і наладам рэгіёну; пацвердзіце або абярыце іншы. **Далей** недаступна, пакуль не абраны рэгіён.
+2. **Пресет.** Пресет мадэма вызначае дальнасць і хуткасць mesh, і ўсе ў mesh выкарыстоўваюць адзін і той жа. **Захаваць** запісвае рэгіён і пресет разам. На прашыўках старэйшых за 2.8 вузел перазапускаецца пасля захавання, і налада працягваецца, калі ён зноў падключыцца.
+3. **Імя.** Увядзіце імёны, якія іншыя бачаць у сваіх спісах вузлоў і на сваіх картах. На прашыўцы, якая гэта падтрымлівае, старонка мае таксама **Паведамленне статусу**. **Захаваць** запісвае імёны, а **Прапусціць** ідзе далей без захавання. Ліцэнзаваныя аператары прапускаюць гэту старонку.
+4. **Бліжэйшыя mesh.** На вузле з модулем [Mesh Beacon](discovery#mesh-beacon) уключыце **Слухаць маякі**, каб атрымліваць запрашэнні з бліжэйшых mesh, потым націсніце **Далучыцца** або **Дадаць канал** на тым, пра які чулі.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Налада запісвае даныя толькі на вузел, з якім вы злучаны, і толькі пакуль гэта падключэнне трымаецца. Калі вы зачыняеце наладу, праграма сама не адкрые яе для гэтага вузла зноў. Пасля ўсталявання рэгіёну картка больш не паказваецца. Экран **Налады** мае радок для вашага вузла: да ўстаноўкі рэгіёну ён чытаецца **Наладзіць прыладу**, пасля — **Змяніць налады прылады**.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Пасля ўстаноўкі рэгіёну ўкладка таксама папярэджвае, калі вузел толькі прымае: картка **Перадача выключана** з тэкстам «Гэта прылада можа прымаць, але нічога не будзе адпраўляць праз LoRa.» Націсніце яе, каб адкрыць экран LoRa і зноў уключыць **Перадача ўключана**. Незададзены рэгіён ужо спыняе перадачу вузла, таму праграма называе гэта першай і прытрымлівае картку перадачы, пакуль вы не зададзіце рэгіён.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Гэтыя карткі з’яўляюцца толькі для вузла, з якім вы злучаны, калі ён не ў кіраваным рэжыме і яго налады можна запісваць.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Больш інфармацыі — [Налады — Прылада і карыстальнік](settings-radio-user#lora-config).
 
-### Transparent mode
+### Празрысты рэжым
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Вузел у празрыстым рэжыме служыць прыладай для іншай праграмы, напрыклад meshtasticd. Ён перадае сырыя кадры LoRa гэтай праграме і нічога больш не робіць, таму паведамленні, пазіцыі, абнаўленні вузлоў і аддаленае адміністраванне з праграмы не працуюць.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Калі вы падключаецеся да вузла з уключаным празрыстым рэжымам, праграма паказвае паведамленне з двума выбарамі:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Выключыць** ачышчае празрысты рэжым і пакідае ўсе іншыя налады LoRa як былі. Гэта спыняе любы хост, які выкарыстоўвае вузел як сваю прыладу. Праграма паведамляе пра поспех, калі вузел пацвярджае, што налада выключана. Калі вузел усё яшчэ паведамляе, што яна ўключана, або не адказвае, паведамленне гэта кажа і прапануе **Паўтарыць**.
+- **Пакінуць уключаным** закрывае паведамленне. Картка **Празрысты рэжым уключаны** застаецца на ўкладцы **Падключэнне** на ўвесь час падключэння; націсніце яе, каб адкрыць паведамленне зноў. Паведамленне таксама вяртаецца пры наступным падключэнні да вузла.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Пакуль празрысты рэжым уключаны, рэдактар паведамленняў замяняецца радком, які кажа, што адпраўка выключана, а паўторная адпраўка або рэакцыя адхіляюцца з той жа прычынай. Адказ, набраны ў апавяшчэнні пра паведамленне, таксама адхіляецца, і апавяшчэнне гэта тлумачыць.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Гэту наладу можна змяніць і ў **Налады → LoRa**, у картцы **Дадаткова**, для вузла, з якім вы злучаны. Выключэнне тут пацвярджаецца гэтак жа: паведамленне счытвае наладу назад і паведамляе вынік. Уключэнне таксама пацвярджаецца: захаванне завяршаецца, калі вузел паведаміць, што празрысты рэжым уключаны. Прашыўка, якая не падтрымлівае празрысты рэжым, ігнаруе гэту наладу, і захаванне пра гэта паведамляе.
 
-## Live Update
+## Адаптыўныя апавяшчэнні
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+На Android 16 і навейшых **Налады** маюць радок **Адаптыўныя апавяшчэнні** прама над інфармацыйным раздзелам (побач з кіраваннем апавяшчэннямі праграмы). Ён выводзіць у радок стану і ў службовае апавяшчэнне адну рэч, якую вы выбіраеце:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Стан mesh:** усё пра ваш вузел — падключэнне, колькасць вузлоў у сетцы, непрачытаныя паведамленні, батарэя, час працы, загрузка канала і эфір, трафік (адпраўлена, прынята, памылкавыя, дубляваныя, перасланыя), узровень шуму і загрузка абсталявання: працэсар (CPU), аператыўная памяць (RAM), флэш, PSRAM і сіла сігналу Wi-Fi (што вузел паведамляе). Радок стану паказвае вузлы ў сетцы, напрыклад `5/12`.
+- **Сачыць за вузлом:** батарэя выбранага вузла, сігнал, роля, загрузка канала і эфір, трафік, загрузка працэсара і памяці (што вузел паслаў апошнім), калі яго апошні раз чулі, яго хопы і адлегласць ад вашага вузла. Радок стану паказвае яго батарэю або колькі назад яго чулі, калі ён не паведамляе батарэю. Абярыце вузел са спісу: спачатку абраныя, потым тыя, якія чулі апошнімі, або знайдзіце яго па назве.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Націсніце радок, каб запусціць адзін, перайсці на другі або спыніць. Адначасова працуе толькі адзін, і ён выключаны, пакуль вы яго не запусціце. На экране дэталяў вузла **Сачыць у адаптыўных апавяшчэннях** запускае адсочванне гэтага вузла адразу.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Пакуль адзін працуе, радок паказвае, што ён выводзіць, і мае кнопку **Спыніць**, а само службовае апавяшчэнне мае дзеянне **Спыніць адаптыўныя апавяшчэнні**. Любое з іх спыняе яго і пакідае прыладу падключанай; апавяшчэнне вяртаецца да звычайнага стану падключэння і статыстыкі mesh.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Разарванае падключэнне яго не спыняе: стан падключэння паказваецца, пакуль вузел не вернецца. Адключэнне, пераход да іншага вузла, выдаленне або ігнараванне сачанага вузла спыняюць яго. Калі радок кажа, што адаптыўныя апавяшчэнні выключаны для праграмы, Android паказвае іх як звычайнае апавяшчэнне, пакуль вы не дазволіце іх у сістэмных наладах.
 
-## Reconnection Behavior
+## Паводзіны пры паўторным падключэнні
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Праграма паўторна падключаецца да апошняга абранага вузла пры запуску. Спосаб перадачы можна мяняць на ўкладцы **Падключэнне** у любы час.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Вузел падтрымлівае адно падключэнне WebSocket адначасова. Калі яго займае іншая праграма («Іншая праграма заняла падключэнне WebSocket гэтай прылады»), або вузел закрывае яго з-за занадта вялікага паведамлення, праграма сама не падключаецца назад, нават калі сетка вяртаецца. Падключыцеся наноў з укладкі **Падключэнне**, каб вярнуць яго.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Каб адключыцца, націсніце кнопку адключэння на ўкладцы **Падключэнне**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Адключэнне ад вузла](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Плітка хуткіх налад
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+На Android можна дадаць плітку **MT_SW_APP** у хуткія налады: апусціце шторку апавяшчэнняў, націсніце кнопку рэдагавання (алоўак) і перацягніце плітку на месца.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Падключана** — плітка ўключана і паказвае кароткае імя вашага вузла. Націсніце, каб адключыцца, гэтак жа, як кнопка адключэння на ўкладцы **Падключэнне**.
+- **Падключэнне** — плітка ўключана і чытаецца «Падключэнне». Націсніце, каб скасаваць.
+- **Адключана** або **Прылада спіць** — плітка выключана. Націсніце, каб падключыцца да апошняга абранага вузла.
+- **Прылада не абрана** — націсніце плітку, каб адкрыць укладку **Падключэнне** і абраць вузел.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Адключэнне забывае абраны вузел, таму пасля адключэння плітка адкрывае ўкладку **Падключэнне**. Калі Android не дазваляе праграме падключацца ў фоне, плітка адкрывае праграму, і падключэнне пачынаецца адтуль. На заблакіраваным тэлефоне плітка спачатку просіць разблакаваць.
 
-## Desktop Connections
+## Падключэнні на камп’ютары
 
-On Desktop (Linux/macOS/Windows), the app supports:
+На камп’ютары (Linux/macOS/Windows) праграма падтрымлівае:
+- **Bluetooth (BLE)** — праз бібліятэку Kable; працуе на macOS, Linux і Windows
+- **USB Serial** — асноўны праводны спосаб падключэння
+- **TCP/IP** — для вузлоў, падключаных да сеткі, або [WebSocket](#websocket) з URL `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Гл. [Камп’ютарная праграма](desktop) пра асаблівасці платформы і спалучэнні клавіш.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Падключэнні ў браўзеры
 
-## Web Connections
+Вэб-праграма звязваецца з прыладай праз уласныя API Bluetooth і порта браўзера, а таксама праз [WebSocket](#websocket) у сетцы, таму тое, што яна прапануе, залежыць ад браўзера:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Спосаб перадачы | Працуе ў |
+|---|---|
+| Bluetooth | Chrome, Edge і Opera на Windows, macOS, ChromeOS і Android. Chrome на Linux патрабуе `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB serial | Chrome, Edge і Opera на камп’ютары. |
+| Сетка | Кожны браўзер, да вузла, які падае API тэлефона WebSocket. Браўзер не можа адкрыць TCP-падключэнне на порце `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Сетка      | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Перамыкач паказвае толькі спосабы перадачы, якія ёсць у гэтым браўзеры, а картка кажа, чаго не хапае і якія браўзеры гэта маюць. Firefox і Safari не маюць ні Bluetooth, ні паслядоўнага порта, таму прапануюць толькі **Сетку**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Шукаць прылады Bluetooth** адкрывае сродак выбару прылад браўзера. Выбар вузла там і ёсць абраннем, і праграма падключаецца адразу. Вузел, які патрабуе спарвання, прымушае сістэму запытаць яго PIN-код, той, што на экране вузла, або яго фіксаваны PIN-код.
+- **USB serial:** браўзер паказвае толькі тыя порты, да якіх вы дазволілі гэтаму сайту доступ, таму падключаны вузел сам па сабе не з’яўляецца. **Дадаць паслядоўную прыладу…** адкрывае выбар портаў браўзера, адфільтраваны па мікрасхемах і платах USB, якія выкарыстоўваюць вузлы mesh, і падключаецца да абранага порта. **Паказаць усе паслядоўныя порты…** адкрывае яго без фільтра. Вядомая плата паказваецца па назве, напрыклад RAK4631, а іншыя порты — па сваёй мікрасхеме або ID USB.
+- **Сетка:** **Дадаць прыладу ўручную…** прымае URL `ws://` або `wss://` або проста імя хоста. Просты хост на порце `443` або `9443`, портах, на якіх прашыўка падае TLS, падключаецца праз `wss://`, а на порце `80` — праз `ws://`; на іншым порце выкарыстоўваецца `wss://`, калі сама старонка адкрыта праз `https://`, і `ws://` у іншым выпадку. На meshtasticd выкарыстоўвайце порт `9443`: яго звычайны `HTTPPort` слухае толькі сам вузел, калі не ўсталяваны `HTTPBindAll`. Адрас IPv6 пішацца ў квадратных дужках, напрыклад `[fd00::1]`. У браўзеры пошуку ў сетцы няма. Адрас `wss://` патрабуе, каб спачатку быў прыняты сертыфікат вузла: у закладцы браўзера адкрыйце `https://` і адрас вузла з портам, напрыклад `https://192.168.1.50:9443`, і прымайце папярэджанне. Chrome пытаецца дазвол на доступ да лакальнай сеткі, калі старонка, адкрытая праз `https://`, першы раз звяртаецца да вузла; некаторыя браўзеры блакуюць адрас `ws://` з такой старонкі, таму там выкарыстоўвайце `wss://`. Браўзер не паведамляе старонцы, чаму WebSocket не ўдаўся, таму паведамленне праграмы пералічвае, што правяраць для адрасу, які яна спрабавала.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Звязаныя тэмы
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Пачатак працы](onboarding) — першы запуск і дазволы
+- [Налады — Прылада і карыстальнік](settings-radio-user) — Bluetooth, рэгіён і налады сеткі
+- [Паведамленні і каналы](messages-and-channels) — адпраўце першае паведамленне, калі вузел падключаны
+- [Вузлы](nodes) — паглядзіце, хто яшчэ ў вашай mesh
+- [Камп’ютарная праграма](desktop) — падрабязнасці падключэння для камп’ютара
+- [Падтрымліваемыя прылады](https://meshtastic.org/docs/hardware/devices) — поўны спіс сумяшчальных вузлоў на meshtastic.org

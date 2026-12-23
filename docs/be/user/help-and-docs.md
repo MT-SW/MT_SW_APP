@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Даведка і дакументацыя ў праграме
+parent: Кіраўніцтва карыстальніка
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Даведка і дакументацыя ў праграме
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Гэта самая карыстальніцкая дакументацыя ідзе **разам з праграмай**, таму вы можаце чытаць яе без інтэрнэту, не выходзячы з MT_SW. Адкрыйце яе праз **Налады → Даведка і дакументацыя**.
 
-## Browsing
+## Праглядванне
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Браўзер дакументацыі пералічвае кожную старонку кіраўніцтва карыстальніка. Націсніце старонку, каб яе прачытаць; відарысы і перакрыжаваныя спасылкі працуюць так, як тут.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Змест браўзера дакументацыі ў праграме](../../assets/screenshots/docs-browser_toc.png)
 
-### Поиск
+### Пошук
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Націсніце поле пошуку ўверсе браўзера дакументацыі, каб адкрыць пошук на ўвесь экран. Пішыце, каб фільтраваць старонкі па назве і ключавых словах — вынікі абнаўляюцца пры наборы, пад тым жа полем. Стрэлка назад або дзеянне пошуку на клавіятуры закрываюць выгляд. Поле хаваецца, калі вы пракручваеце спіс старонак уніз, і вяртаецца, калі пракручваеце ўверх.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Пошук у дакументацыі ў праграме](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Старонка, адкрытая ў браўзеры:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Старонка дакументацыі, адлюстраваная ў праграме](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Старонкі на вашай мове
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Калі праграма ўсталявана на мове, адрознай ад англійскай, старонка, у якой ёсць пераклад ад суполкі, адкрываецца на гэтай мове і пад назвай мае надпіс **Перакладзена суполкай**. На зборцы Android з Google старонка без перакладу ад суполкі адкрываецца па-англійску, а потым перакладаецца машынай на тэлефоне і мае надпіс **Аўтаматычна перакладзена**. Зборкі FOSS і камп’ютарная паказваюць такую старонку па-англійску.
 
-## Chirpy — the AI Assistant
+## Chirpy — ШІ-асістэнт
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** адказвае на пытанні пра MT_SW звычайнай мовай, выкарыстоўваючы як крыніцу гэтую ўбудаваную дакументацыю. Націсніце кнопку Chirpy ў браўзеры дакументацыі, напішыце пытанне, і асістэнт адкажа і дасць спасылкі на адпаведныя старонкі.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![ШІ-асістэнт Chirpy адказвае на пытанне са спасылкамі на старонкі](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy ёсць толькі ў Android-зборцы з Google. У зборках FOSS і камп’ютарнай кнопкі асістэнта няма зусім — гэтак жа і на тэлефоне, абсталяванне якога не можа запусціць мадэль на прыладзе. Праглядванне і ўласны пошук браўзера дакументацыі працуюць нармальна на кожнай платформе.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Прыватнасць:** На падтрымліваемых тэлефонах са зборкай Android з Google Chirpy працуе **на прыладзе** з дапамогай Gemini Nano — вашыя пытанні ніколі не пакідаюць тэлефон. Невялікая мадэль спампоўваецца пры першым выкарыстанні.
 
-## Related Topics
+## Звязаныя тэмы
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Перакладзіце праграму](translate) — як гэтыя старонкі перакладаюцца на іншыя мовы
+- [Функцыі праграмы](app-functions) — асобная інтэграцыя з сістэмным ШІ (не Chirpy)

@@ -1,6 +1,6 @@
 ---
-title: Начало работы
-parent: User Guide
+title: Пачатак працы
+parent: Кіраўніцтва карыстальніка
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Начало работы
+# Пачатак працы
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Гэтая старонка апісвае працэс першага запуску праграмы MT_SW для Android, для чаго патрэбны кожны дазвол і як да іх вярнуцца потым.
 
-## First Launch
+## Першы запуск
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Калі вы адкрываеце праграму ўпершыню, яна вядзе вас праз уводны працэс, які наладжвае неабходныя дазволы і налады. Выконвайце кожны крок па парадку або прапусціце яго — тут ніводная прапанова не адбываецца толькі адзін раз. Кожны дазвол можна праверыць і выдаць пазней у раздзеле **Дазволы** ў **Налады** праграмы.
 
-### Welcome Screen
+### Экран прывітання
 
-The welcome screen introduces MT_SW with three feature rows:
+Экран прывітання прадстаўляе MT_SW трыма радкамі магчымасцей:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Заставайцеся на сувязі ўсюды** | Размаўляйце па-за сеткай з сябрамі і супольнасцю без мабільнага сігналу. |
+| **Стварайце ўласныя сеткі** | Лёгка наладзьце прыватныя сеткі mesh для бяспечнай і надзейнай сувязі ў аддаленых месцах. |
+| **Адсочвайце і дзяліцеся месцазнаходжаннем** | Дзяліцеся месцазнаходжаннем у рэжыме рэальнага часу і трымайце групу ў парадку з убудаванымі функцыямі GPS. |
 
-Tap **Get started** to proceed through the setup flow.
+Націсніце **Пачаць**, каб перайсці праз працэс наладкі.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Экран прывітання](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Дазволы
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Праграма запытвае некалькі дазволаў падчас налады. Кожны служыць пэўнай мэце, і некаторыя неабходныя для асноўнай працы.
 
-### Bluetooth Permission
+### Дазвол Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth — галоўны спосаб злучэння паміж вашым тэлефонам і вузлом mesh. Экран **Bluetooth** паказвае, што дае гэты дазвол:
+- **Выяўленне** — знаходзіць і распазнае прылады MT_SW побач з вамі.
+- **Канфігурацыя** — бесправадна кіруе наладамі прылады і каналамі.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+На Android 12 і навейшым Android пытаецца адзін раз, пра **Прылады побач**, і гэты адзін дазвол дзейнічае і на пошук, і на злучэнне. Без яго трэба будзе выкарыстоўваць USB або TCP-злучэнні. На абсталяванні без Bluetooth LE налада гэты экран прапускае.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Дазвол на месцазнаходжанне
 
-### Location Permission
+> ℹ️ **Нататка:** Месцазнаходжанне не патрэбна для Bluetooth на Android 12 і навейшым. **Android 11 і старэйшыя** паказваюць адзін крок месцазнаходжання на экране Bluetooth, а не два — гэтыя версіі лічаць пошук Bluetooth магчымасцю месцазнаходжання, таму праграма просіць месцазнаходжанне, а не «Прылады побач». Двойчы запытваць было б шляхам да таго, што Android перастане паказваць дыялог увогуле (другая адмова на Android 11; галачка «Больш не пытаць» на Android 10 і старэйшых). На **Android 12 і навейшым** гэта асобныя дазволы: «Прылады побач» аб'яўлены як `neverForLocation`, і адмова ад месцазнаходжання не перашкаджае знайсці вузел або злучыцца з ім.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW таксама выкарыстоўвае ваша месцазнаходжанне для:
+- Паказу вашай пазіцыі на карце mesh
+- Вылічэння адлегласцяў да іншых вузлоў
+- Перадачы вашых GPS-каардынат іншым удзельнікам mesh (калі ўключана)
 
-MT_SW also uses your location for:
+На Android 12 і навейшым абярыце **Дакладнае**, каб дзяліцца пазіцыяй з mesh: прыблізны дазвол усё роўна паказвае вас на карце, але для абмену пазіцыяй патрэбна дакладнае месцазнаходжанне.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Выдайце **«Пры карыстанні праграмай»**. Праграма не запытвае месцазнаходжанне ў фоне — `ACCESS_BACKGROUND_LOCATION` няма ў яе маніфесце, таму Android не прапануе варыянт «Заўсёды», і абнаўленні пазіцыі адбываюцца, пакуль праграма на пярэднім плане або працуе яе фонавая служба.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Адмова пакідае астатнюю працу праграмы: на Android 12 і навейшым Bluetooth не закранаецца, адключаецца толькі пазіцыя на карце і абмен пазіцыяй. На Android 11 і старэйшым пошук Bluetooth таксама спыняецца, бо гэта дазвол, ад якога Android залежыць; і для таго, каб пошук што-небудзь вярнуў, таксама павінны быць уключаны сістэмныя **Службы месцазнаходжання**.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Дазвол на паведамленні
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Паведамленні паведамляюць вам пра:
+- Уваходныя паведамленні з каналаў і прамыя паведамленні
+- Новыя вузлы, якія далучаюцца да mesh
+- Нізкі зарад батарэі на аддаленым вузле
 
-### Notifications Permission
+Налады паведамленняў можна пазней дакладна наладзіць у сістэмных наладах Android — праграма стварае асобны канал паведамленняў для кожнай катэгорыі (і некалькі ўнутраных, напрыклад для фонавай службы), таму вы можаце ўключыць або выключыць іх па адной.
 
-Notifications alert you to:
+### Дазвол крытычных апавяшчэнняў
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Крытычныя апавяшчэнні — гэта апавяшчэнні высокага прыярытэту, якія прабіваюць рэжым «Не турбаваць», — для экстранных паведамленняў mesh і тэрміновых паведамленняў.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Гэты крок не з'яўляецца запытам дазволу падчас працы. Няма дыялогу выдаць або адмовіць: кнопка адкрывае сістэмную старонку налад Android для канала **Апавяшчэнні пра папярэджанні** праграмы, дзе вы самі ўключаеце прабіўную паводзіну. Націсніце **Наладзіць крытычныя апавяшчэнні**, каб адкрыць гэту старонку, або **Прапусціць**, каб перайсці далей — да той жа старонкі можна дабрацца пазней з налад апавяшчэнняў Android для MT_SW. Гэты крок з'яўляецца толькі, калі вы выдалі дазвол на апавяшчэнні на папярэднім экране; калі прапусцілі або адмовіліся — налада на гэтым заканчваецца.
 
-### Critical Alerts Permission
+### Праверка дазволаў пазней
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Раздзел **Дазволы** ў **Налады** падсумоўвае, дзе знаходзіцца кожны дазвол падчас працы. На Android 12 і навейшым там пяць радкоў: **Дазвол на прылады побач** (Bluetooth), **Дазвол на месцазнаходжанне**, **Апавяшчэнні праграмы**, **Дазвол на камеру** (сканаванне QR-кодаў каналаў, кантактаў і кодаў падключэння) і **Дазвол лакальнай сеткі** (пошук і доступ да вузлоў у вашай сетцы Wi-Fi). На абсталяванні без Bluetooth LE радок **Дазвол на прылады побач** адсутнічае. На Android 11 і старэйшым адзін радок **Дазвол на месцазнаходжанне** ахоплівае і Bluetooth, і месцазнаходжанне, таму радкоў чатыры. Апошнія два ніколі не запытваюцца падчас налады, а толькі тады, калі функцыя ўпершыню іх патрабуе.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Раздзел паказвае *Усе дазволены*, калі кожны дазвол выдадзены, *Нічога не патрабуе ўвагі*, калі некаторыя ніколі не запыталіся, і называе колькасць, калі адзін адмоўлены — тады раздзел сам раскрываецца. Націсніце на радок, каб у любы час раскрыць або згарнуць яго:
 
-### Reviewing permissions later
+| Стан | Што робіць націсканне на радок |
+|---|---|
+| **Дазволена** | Адкрывае сістэмную старонку, каб праверыць або адклікаць дазвол |
+| **Яшчэ не запыталі** | Запытвае дазвол |
+| **Адмоўлена — націсніце, каб дазволіць** | Тлумачыць, для чаго дазвол, потым пытаецца зноў, калі вы згодны |
+| **Заблакавана — націсніце, каб адкрыць сістэмныя налады** | Android больш не паказвае свой дыялог, таму гэта адкрывае старонку, дзе яго можна зноў уключыць |
+| **Не патрабуецца на гэтай версіі Android** | Нічога — гэты дазвол на вашай прыладзе не існуе |
+| **Толькі прыблізнае** | Паказваецца ў радку месцазнаходжання, калі абмен пазіцыяй уключаны, а Android дае толькі прыблізнае месцазнаходжанне. Для абмену патрэбна дакладнае |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Гэта найбольш важна для апавяшчэнняў. Калі вы адмовіліся ад іх падчас налады, гэты радок — шлях назад: Android перастае паказваць дыялог, як толькі вы цвёрда адмовіліся (другая адмова), і тады радок пераходзіць у стан **Заблакавана** і адпраўляе вас у сістэмныя налады. Запыт на апавяшчэнні існуе толькі на Android 13 і навейшым — на старэйшых версіях апавяшчэнні ўключаны па змаўчанні і кіруюцца з сістэмных налад Android.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Пасля налады
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Пасля таго як вы выдалі дазволы, праграма адкрывае галоўны інтэрфейс. Першае, што трэба зрабіць, — падключыцца да вузла mesh; падрабязныя інструкцыі гл. у [Злучэнні](connections). Вузел, у якім яшчэ няма рэгіёну LoRa, пры першым падключэнні адкрывае кіраваную наладу — гл. [Пасля першага злучэння](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Порада:** Калі вы прапусцілі нейкія дазволы падчас налады, адкрыйце раздзел **Дазволы** ў **Налады** праграмы. Там пералічаны ўсе дазволы падчас працы з іх бягучым станам і шляхам назад — у тым ліку апавяшчэнні, пра якія сістэма не запытае другі раз сама.
 
-## After Setup
+Функцыі таксама запытваюць дазволы ў кантэксце. На картцы **Злучэнне** над спісам прылад карта тлумачыць, для чаго дазвол Bluetooth, і прапануе **Выдаць дазвол**; калі Android перастае запытваць, гэтая кнопка становіцца **Адкрыць налады**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## На Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Праграма ўсталёўваецца на Google TV і працуе толькі з пультом. Налада заканчваецца пасля кроку Bluetooth. Фокус паказваецца кольцам, а спісы вузлоў і кантактаў адкрываюцца на сваім першым радку; **Назад** з зместу экрана вяртае на актыўную ўкладку, а другое **Назад** вядзе дадому. На карце **Выбраць** пачынае перасоўванне з D-pad, яшчэ раз **Выбраць** прыбліжае, доўгае ўтрыманне аддаляе, а **Назад** выходзіць. У **Каналах** каля кожнага канала ёсць **Перамясціць уверх**, **Перамясціць уніз** і **Выдаліць**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Упершыню ў mesh-сетках? [Кіраўніцтва па пачатку працы](https://meshtastic.org/docs/getting-started) на meshtastic.org расказвае пра выбар абсталявання, першапачатковую канфігурацыю вузла і першую наладку mesh.
 
-## On Google TV
+## Звязаныя тэмы
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Злучэнні](connections) — спараце першы вузел
+- [Паведамленні і каналы](messages-and-channels) — адпраўце першае паведамленне
+- [Вузлы](nodes) — паглядзіце, хто яшчэ ёсць у вашай mesh
+- [Карта і пазнакі](map-and-waypoints) — паглядзіце пазіцыі вузлоў
+- [Налады — Прылада і карыстальнік](settings-radio-user) — наладзьце свой вузел і профіль карыстальніка

@@ -1,6 +1,6 @@
 ---
 title: Функцыі MT_SW
-parent: User Guide
+parent: Кіраўніцтва карыстальніка
 nav_order: 23
 last_updated: 2026-10-24
 description: An overview of what MT_SW_APP adds to the original app — remote GPIO control, network health, links on the map, Mesh Link Planner, antenna calculator, on-demand diagnostics, Sniffer, extra telemetry, debug panel with device logs, app scale and more.

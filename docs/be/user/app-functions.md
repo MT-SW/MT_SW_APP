@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: Функцыі праграмы
+parent: Кіраўніцтва карыстальніка
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Функцыі праграмы
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Функцыі праграмы адкрываюць магчымасці MT_SW для сістэмы Android і для ШІ-асістэнтаў на прыладзе (такіх як Gemini) праз API функцый праграм Android. Калі яны ўключаны, асістэнт можа знайсці і запусціць для вас працэсы mesh — напрыклад, адправіць паведамленне або праверыць стан вашага mesh — без адкрыцця праграмы. Функцыі праграмы даступны **толькі ў зборках Android з Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Заўвага:** Гэта асобна ад убудаванага асістэнта **Chirpy**. Функцыі праграмы дазваляюць *сістэмнаму* ШІ-асістэнту дзейнічаць у вашым mesh; Chirpy — гэта размоўны асістэнт у самой праграме MT_SW.
 
-## Enabling App Functions
+## Уключэнне функцый праграмы
 
-Control App Functions from **Settings → System AI**. The screen has:
+Кіруйце функцыямі праграмы ў **Налады → Сістэмны ШІ**. На экране ёсць:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **Галоўны перамыкач** з надпісам **«Дазволіць доступ ШІ»** і падрадкоўным тэкстам *«Дазволіць сістэмным ШІ-асістэнтам (напрыклад, Gemini) знаходзіць і выкарыстоўваць функцыі mesh»*. Калі ён выключаны, сістэма не бачыць ніводнай функцыі.
+- **Асобны перамыкач для кожнай функцыі**, каб адкрываць толькі патрэбныя магчымасці.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Важна:** Функцыі праграмы пастаўляюцца ўключанымі. У зборцы з Google галоўны перамыкач і кожная функцыя, у тым ліку **Адправіць паведамленне**, спачатку ўключаюцца — таму асістэнт можа чытаць даныя вашага mesh і адпраўляць паведамленні ў ваш mesh, пакуль вы не выключыце **Дазволіць доступ ШІ**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Функцыі падзелены на раздзел **Функцыі запісу** (функцыі, якія нешта мяняюць або адпраўляюць даныя ў ваш mesh) і раздзел **Функцыі чытання** (функцыі, якія толькі вяртаюць інфармацыю).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Экран функцый праграмы з галоўным і асобнымі перамыкачамі](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+На скрыншоце выключаны **Адправіць паведамленне** і **Атрымаць апошнія паведамленні**, каб паказаць кіраванне кожнай функцыяй асобна; на новай устаноўцы ўсе перамыкачы ўключаны.
 
-### Write Functions
+### Функцыі запісу
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Функцыя | Што робіць |
+|----------|--------------|
+| **Адправіць паведамленне** | Адпраўляе тэкставае паведамленне кантакту (асабістае) або ў канал. Адмаўляецца ад тэксту даўжэй за 228 байтаў і адпраўляе не больш за пяць паведамленняў на хвіліну, таму паведамленні, напісаныя асістэнтам, трымайце кароткімі. |
 
-### Read Functions
+### Функцыі чытання
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Функцыя | Што вяртае |
+|----------|-----------------|
+| **Атрымаць стан mesh** | Ці падключаны вы да вузла і колькі вузлоў у сетцы. |
+| **Атрымаць спіс вузлоў** | Спіс вузлоў вашага mesh. |
+| **Атрымаць інфармацыю пра канал** | Інфармацыя пра вашы каналы. |
+| **Атрымаць стан прылады** | Стан падключанага вузла. |
+| **Атрымаць дэталі вузла** | Падрабязная інфармацыя пра канкрэтны вузел. |
+| **Атрымаць паказчыкі mesh** | Тэлеметрыя і паказчыкі вашага mesh. |
+| **Атрымаць апошнія паведамленні** | Апошнія паведамленні з вашых размоў. |
+| **Атрымаць зводку непрачытаных** | Зводка непрачытаных паведамленняў. |
 
-## Privacy
+## Прыватнасць
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Прыватнасць:** Функцыя **Адправіць паведамленне** дазваляе асістэнту адпраўляць паведамленні ў ваш mesh ад вашага імя, а функцыі чытання адкрываюць для яго даныя вузлоў, паведамленняў і паказчыкаў. Паколькі ўсе яны пачынаюць працаваць уключанымі, выбар, які вы робіце тут, — гэта тое, што трэба выключыць, а не тое, што ўключаць. Кожная функцыя мае свой перамыкач, а **Дазволіць доступ ШІ** выключае іх усе адразу.
 
-## Related Topics
+## Звязаныя тэмы
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Паведамленні і каналы](messages-and-channels) — адпраўка паведамленняў непасрэдна ў праграме
+- [Вузлы](nodes) — спіс вузлоў, з якога бяруць даныя функцыі чытання
+- [Паказчыкі вузла](node-metrics) — тэлеметрыя, на якой грунтуецца «Атрымаць паказчыкі mesh»
