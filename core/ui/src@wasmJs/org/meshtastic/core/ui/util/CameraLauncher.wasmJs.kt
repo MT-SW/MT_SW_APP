@@ -29,6 +29,7 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.await
 import kotlinx.coroutines.launch
+import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.toByteArray
 import kotlin.js.Promise
@@ -43,7 +44,7 @@ actual fun rememberCameraLauncher(onPhotoTaken: (bytes: ByteArray, mimeType: Str
         scope.launch {
             try {
                 val photo = takePhoto().await<JsAny?>() ?: return@launch
-                current.value(Int8Array(photo.unsafeCast()).toByteArray(), "image/jpeg")
+                current.value(Int8Array(photo.unsafeCast<ArrayBuffer>()).toByteArray(), "image/jpeg")
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Throwable) {

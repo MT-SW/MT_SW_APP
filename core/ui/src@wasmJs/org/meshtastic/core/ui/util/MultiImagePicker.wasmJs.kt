@@ -29,6 +29,7 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.await
 import kotlinx.coroutines.launch
+import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.toByteArray
 import kotlin.js.Promise
@@ -44,7 +45,7 @@ actual fun rememberMultiImagePicker(onPicked: (List<PickedImage>) -> Unit): (() 
                     (0 until files.length).mapNotNull { index ->
                         val file = files[index] ?: return@mapNotNull null
                         try {
-                            val bytes = Int8Array(bufferOf(file).await<JsAny>().unsafeCast()).toByteArray()
+                            val bytes = Int8Array(bufferOf(file).await<JsAny>().unsafeCast<ArrayBuffer>()).toByteArray()
                             PickedImage(bytes, if (typeOf(file) == "image/png") "image/png" else "image/jpeg")
                         } catch (e: CancellationException) {
                             throw e
