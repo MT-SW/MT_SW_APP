@@ -18,15 +18,4 @@
 
 package org.meshtastic.feature.map.maplibre
 
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.CompositingStrategy
-import org.maplibre.compose.map.MapState
-
-/** How the transparency of the box with the map is put together, see the iPhone version. */
-internal expect val mapFadeStrategy: CompositingStrategy
-
-/** True where the map can only be faded once the screen has finished coming in. */
-internal expect val mapFadeWaitsForScreen: Boolean
-
-/** Gives a map drawn by a view of the system the same transparency as the rest; [alpha] is read every frame. */
-@Composable internal expect fun NativeMapFade(mapState: MapState, alpha: () -> Float)
+internal actual val mapUnderCover: Boolean = false

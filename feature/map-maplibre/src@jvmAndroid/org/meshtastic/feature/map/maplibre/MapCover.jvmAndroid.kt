@@ -18,13 +18,4 @@
 
 package org.meshtastic.feature.map.maplibre
 
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.CompositingStrategy
-import org.maplibre.compose.map.MapState
-
-internal actual val mapFadeStrategy: CompositingStrategy = CompositingStrategy.Auto
-
-internal actual val mapFadeWaitsForScreen: Boolean = false
-
-/** The map takes the transparency of the screen like anything else here. */
-@Composable internal actual fun NativeMapFade(mapState: MapState, alpha: () -> Float) = Unit
+internal actual val mapUnderCover: Boolean = false

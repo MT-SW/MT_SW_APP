@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import co.touchlab.kermit.Logger
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.map.MapEvent
@@ -59,13 +60,12 @@ private const val TILES_GRACE_MS = 350L
 private const val FADE_MS = 400
 
 /**
- * On the iPhone the waiting circle stays until the map is really drawn: fading to a map without its pictures showed a
- * dark screen. This is the longest it waits, and how long the map has to stay still to count as drawn.
+ * On the iPhone: the longest the cover waits for the map to be drawn, how long the map has to stay still to count as
+ * drawn, a moment more for the picture to reach the screen, and the length of the cover's fading away.
  */
-private const val IOS_DRAWN_TIMEOUT_MS = 2_500L
+private const val IOS_DRAWN_TIMEOUT_MS = 4_000L
 private const val IOS_STILL_MS = 150L
-
-/** Shorter on the iPhone: the map is complete by then, and the person has already waited. */
+private const val IOS_ON_SCREEN_MS = 200L
 private const val IOS_FADE_MS = 250
 
 /** Not zero: a map that is not drawn at all would not start drawing. */
@@ -83,73 +83,89 @@ private const val MAP_BUILT_AT = 0.3f
  */
 @Composable
 internal fun rememberMapMayBeBuilt(): Boolean {
-    if (!mapFadeWaitsForScreen) return true
+    if (!mapUnderCover) return true
     return rememberScreenSettled(MAP_BUILT_AT)
 }
 
 /**
- * The box of a map with everything on it, fading in by [mapReveal]. On the iPhone the map comes late and until then
- * nothing of the box can be seen, so there it lies on a ground in the app's colour with a waiting circle: never
- * an empty dark screen. The map clears both away as it appears.
+ * The box of a map with everything on it. Elsewhere than on the iPhone it fades in by [mapReveal].
+ *
+ * On the iPhone the map is a view of the system behind a hole in the app's drawing. The hole is fully open as soon as
+ * the view exists, whatever transparency is set around it: fading the box showed the empty view, a dark screen. So
+ * nothing is faded there. An opaque cover with a waiting circle is drawn on top and only it fades away, once the map
+ * under it is drawn.
  */
 @Composable
 internal fun MapStage(mapState: MapState, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
-    if (!mapFadeWaitsForScreen) {
+    if (!mapUnderCover) {
         Box(modifier.mapReveal(mapState), content = content)
         return
     }
-    var waiting by remember(mapState) { mutableStateOf(true) }
-    Box(modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
-        if (waiting) ProgressSpinner(Modifier.align(Alignment.Center))
-        Box(Modifier.fillMaxSize().mapReveal(mapState) { waiting = false }, content = content)
+    Box(modifier) {
+        Box(Modifier.fillMaxSize(), content = content)
+        MapCover(mapState)
+    }
+}
+
+@Composable
+private fun MapCover(mapState: MapState) {
+    val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
+    val cover = remember(mapState) { Animatable(1f) }
+    var covered by remember(mapState) { mutableStateOf(true) }
+    val settled by rememberUpdatedState(rememberScreenSettled(MAP_BUILT_AT))
+    LaunchedEffect(mapState) {
+        val start = TimeSource.Monotonic.markNow()
+
+        fun since() = start.elapsedNow().inWholeMilliseconds
+        snapshotFlow { settled }.first { it }
+        Logger.withTag("MapDrawn").i { "map cover: screen ready after ${since()} ms, building the map" }
+        val drawn =
+            withTimeoutOrNull(IOS_DRAWN_TIMEOUT_MS) {
+                mapState.events.first { it is MapEvent.FrameRendered }
+                mapState.awaitStill()
+            } != null
+        Logger.withTag("MapDrawn").i { "map cover: after ${since()} ms, map drawn $drawn" }
+        delay(IOS_ON_SCREEN_MS)
+        cover.animateTo(0f, tween((IOS_FADE_MS * scale).roundToInt(), easing = LinearEasing))
+        covered = false
+        Logger.withTag("MapDrawn").i { "map cover: gone after ${since()} ms" }
+    }
+    if (covered) {
+        Box(
+            modifier =
+            Modifier.fillMaxSize()
+                .graphicsLayer { alpha = cover.value }
+                .background(MaterialTheme.colorScheme.surfaceContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            ProgressSpinner()
+        }
     }
 }
 
 /**
  * MT_SW: the map and whatever is put on the same box (buttons, credit) fade in together, evenly, once the map has been
  * drawn. Nothing is laid over them: it is their own transparency that changes. The pace follows the screen animation
- * speed. The map has to be drawn in a way that takes transparency, see [fadeableSurface].
+ * speed. The map has to be drawn in a way that takes transparency, see [fadeableSurface]. Not for the iPhone, see
+ * [MapStage].
  */
 @Composable
-internal fun Modifier.mapReveal(mapState: MapState, onShown: () -> Unit = {}): Modifier {
+internal fun Modifier.mapReveal(mapState: MapState): Modifier {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val shown = remember(mapState) { Animatable(HIDDEN_ALPHA) }
-    val settled by rememberUpdatedState(rememberScreenSettled(MAP_BUILT_AT))
-    NativeMapFade(mapState) { shown.value }
     LaunchedEffect(mapState) {
-        val start = TimeSource.Monotonic.markNow()
-
-        fun since() = start.elapsedNow().inWholeMilliseconds
-        // Only the iPhone waits here; the time the map may take to draw is counted from when it is being built.
-        if (mapFadeWaitsForScreen) {
-            snapshotFlow { settled }.first { it }
-            Logger.withTag("MapDrawn").i { "map stage: screen ready after ${since()} ms, building the map" }
-        }
         var idle = false
         val drawn =
             withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) {
                 mapState.events.first { it is MapEvent.FrameRendered }
             }
         if (drawn != null) {
-            idle =
-                if (mapFadeWaitsForScreen) {
-                    withTimeoutOrNull(IOS_DRAWN_TIMEOUT_MS) { mapState.awaitStill() } != null
-                } else {
-                    withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
-                }
+            idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
         }
-        Logger.withTag("MapDrawn").i {
-            "map emerging after ${since()} ms: first frame ${drawn != null}, tiles ready $idle"
-        }
-        val fadeMs = if (mapFadeWaitsForScreen) IOS_FADE_MS else FADE_MS
-        shown.animateTo(1f, tween((fadeMs * scale).roundToInt(), easing = LinearEasing))
-        onShown()
-        Logger.withTag("MapDrawn").i { "map stage: fully shown after ${since()} ms" }
+        Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
+        shown.animateTo(1f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
     }
-    return graphicsLayer {
-        alpha = shown.value
-        compositingStrategy = mapFadeStrategy
-    }
+    return graphicsLayer { alpha = shown.value }
 }
 
 /**
