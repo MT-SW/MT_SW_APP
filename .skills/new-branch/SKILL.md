@@ -1,6 +1,6 @@
 ---
 name: new-branch
-description: The canonical recipe for starting a fresh working branch off a freshly fetched `origin/main` in Meshtastic-Android. Use this whenever a unit of work starts - "new branch off main", "peel off a fresh branch", "dust off #NNNN" - so the branch is based correctly and nothing is carried over from the last one.
+description: Upstream recipe for branches and PR rebases. NOT used in MT_SW_APP (work stays on `main`, no pull requests, nothing from `origin`); use only if the owner explicitly asks for a branch, and then branch from local `main`.
 ---
 
 > **MT_SW_APP (nasz fork):** pierwszeństwo mają `CLAUDE.local.md` i `AGENTS.md` → „Fork workflow”. Agent nie buduje, nie testuje, nie uruchamia aplikacji i nie wysyła na GitHub; nie tworzy pull requestów ani gałęzi z `origin`. Kroki z tego pliku, które to nakazują, pomija i mówi właścicielowi, co kliknąć.

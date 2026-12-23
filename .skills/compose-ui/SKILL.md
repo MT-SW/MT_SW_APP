@@ -49,6 +49,7 @@ Choose the right tool for the job:
 
 - **Workflow to Add a String:**
   1. Add to `core/resources/composeResources/values/strings.xml`.
+     MT_SW_APP: add it to EVERY language too (Polish first, then English; new translations go in new `values-xx/strings_mtsw_<topic>.xml` files), see `CLAUDE.local.md`.
   2. Run `python3 scripts/sort-strings.py` — keeps the file sorted and regenerates `strings-index.txt`.
   3. Use the generated `org.meshtastic.core.resources.<key>` symbol.
   4. Validate UI presentation.

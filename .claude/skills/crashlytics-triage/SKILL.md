@@ -1,10 +1,12 @@
 ---
 name: crashlytics-triage
-description: Triage current Meshtastic-Android crashes in Firebase Crashlytics — establish the right version filter (topVersions first, then topIssues filtered to "X.Y.Z (versionCode)"), fan out one crash-investigator subagent per top issue in parallel, and return a distilled verdict table. Use for "what's crashing", "triage Crashlytics", or "is build NNNN healthy" sweeps; for a single known issue id, dispatch crash-investigator directly instead.
+description: Upstream Meshtastic crash triage (their Firebase project) - NOT applicable to MT_SW_APP; do not use unless the owner sets up our own crash reporting.
 disable-model-invocation: true
 ---
 
 # crashlytics-triage
+
+> **Nie dotyczy naszej aplikacji:** poniższy projekt Firebase (`meshutil`), Datadog i podagenci `crash-investigator` należą do oryginału. MT_SW_APP nie ma do nich dostępu — nie uruchamiaj tego; błędów szukaj w logach od właściciela.
 
 Crashlytics sweep for the **meshutil** Firebase project (`484268767777`), prod app id `1:484268767777:android:70d9bffeca6efe05334160`. Datadog RUM is the *other* backend (high-volume logged errors — use `datadog-rum-investigator` there); Crashlytics is the low-volume real-crash signal. If Firebase MCP auth fails, repair the local Firebase MCP authentication (the configured session account has access).
 

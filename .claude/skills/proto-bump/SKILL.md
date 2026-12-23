@@ -1,6 +1,6 @@
 ---
 name: proto-bump
-description: Change the org.meshtastic:protobufs pin for Meshtastic-Android — to a tagged release or to a commit snapshot (X.Y.Z.N-g<sha>-SNAPSHOT) from protobufs master. Verifies with test/allTests (not compile alone) via the gradle-runner subagent, audits the new field surface, and opens a PR. Use to consume new proto changes, or to finish a Renovate protobufs bump that needs call-site work.
+description: Change the org.meshtastic:protobufs pin in MT_SW_APP — to a tagged release or a commit snapshot — adapt call sites and audit the new fields. The owner verifies with testBuild and testFull; no pull request.
 disable-model-invocation: true
 ---
 
@@ -29,11 +29,11 @@ A commit snapshot sorts above its base tag and below the next release, so it out
 2. Set `meshtastic-protobufs = "<version>"`.
 3. **Verify** (below), including `./kotlin test`.
 4. **Audit** the new additive surface (below).
-5. Open the PR. Leave `values/schema_strings.xml` alone: the `Protobufs Bump` workflow comments on the PR with the upstream PRs, the `.proto` delta and the settings strings that change, and the `scheduled-updates` run the merge triggers on `main` regenerates the file. Run `./kotlin run -m schema-strings -- .` only when a call site in this PR needs a new `schema_` key.
+5. Commit locally, in Polish. Leave `values/schema_strings.xml` alone: the `Protobufs Bump` workflow comments on the PR with the upstream PRs, the `.proto` delta and the settings strings that change, and the `scheduled-updates` run the merge triggers on `main` regenerates the file. Run `./kotlin run -m schema-strings -- .` only when a call site in this PR needs a new `schema_` key.
 
 ## Verification (don't skip the tests)
 
-Dispatch the **toolchain-runner** subagent (keep the heavy log out of context):
+The owner clicks **testBuild** and **testFull** in Android Studio; read the errors in `build/logs/`. What those runs must cover:
 
 - `./kotlin build -p jvm -p android -p iosSimulatorArm64`: a compile of every proto-consuming module (`core/*`, `feature/*`). It catches *compile-time* breaking changes (renamed/removed fields, changed oneof shapes).
 - **`./kotlin test -p jvm -p android`**: a dependency that resolves a different `protobufs` on the runtime classpath than the one compiled against fails only here, as `NoSuchFieldError`/`NoSuchMethodError` on the proto classes. the build and `./kotlin check detekt lint` do not catch it.
@@ -44,9 +44,8 @@ Triage each compile/test failure: adapt this repo's call sites, or, if a break i
 
 New proto versions usually add fields/messages the app doesn't consume yet. Diff the new surface against current usage and list what became implementable. Verify each reference directly: automated gap-lists for this repo are often wrong. Treat the list as candidates, not facts; don't implement them in this PR unless asked.
 
-## PR + guardrails
+## Guardrails
 
-- Write the PR per `CONTRIBUTING.md` → Pull Requests: WHY-first; 🧹 Chores for a routine catalog bump, since that is where `CONTRIBUTING.md` puts dependencies — 🛠️ only when the bump carries call-site adaptations of its own, 🌟 if it unlocks a user-facing feature; link the upstream compare or release notes (real URL only); "Testing Performed" = the toolchain-runner run including `./kotlin test`.
 - Never hand-edit or vendor generated proto — this repo consumes the Maven artifact only.
-- Keep the change minimal: a bump PR is a catalog edit + necessary call-site adaptations, not a feature.
-- Branch off `main` unless told otherwise.
+- Keep the change minimal: a catalog edit plus necessary call-site adaptations, not a feature.
+- Work on `main`, one local commit in Polish; no pull request, no upload.
