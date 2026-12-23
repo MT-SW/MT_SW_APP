@@ -25,9 +25,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -39,6 +43,8 @@ import org.meshtastic.core.resources.game_again
 import org.meshtastic.core.resources.game_over
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.util.LocalTvMode
+import org.meshtastic.core.ui.util.requestFocusAfterLayout
 
 private val BoardShape = RoundedCornerShape(24.dp)
 
@@ -74,7 +80,11 @@ internal fun GameOverCard(points: String, onAgain: () -> Unit, modifier: Modifie
         ) {
             Text(stringResource(Res.string.game_over), style = MaterialTheme.typography.headlineSmall)
             Text(points, style = MaterialTheme.typography.bodyMedium)
-            Button(onClick = onAgain) { Text(stringResource(Res.string.game_again)) }
+            // A remote has to find the button: it takes the focus as soon as the game is over.
+            val tv = LocalTvMode.current
+            val again = remember { FocusRequester() }
+            if (tv) LaunchedEffect(Unit) { again.requestFocusAfterLayout() }
+            Button(onClick = onAgain, modifier = Modifier.focusRequester(again)) { Text(stringResource(Res.string.game_again)) }
         }
     }
 }

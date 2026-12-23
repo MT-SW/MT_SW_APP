@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.lerp
@@ -49,6 +50,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
@@ -59,6 +61,9 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
+import kotlin.math.sin
+import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
@@ -67,10 +72,8 @@ import org.meshtastic.core.resources.game_halt
 import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.ic_meshtastic
-import kotlin.math.abs
-import kotlin.math.sin
-import kotlin.random.Random
-import androidx.compose.ui.graphics.lerp as lerpColor
+import org.meshtastic.core.resources.tv_game_hint
+import org.meshtastic.core.ui.util.LocalTvMode
 
 private const val COLUMNS = 13
 private const val ROWS = 17
@@ -153,6 +156,8 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
     // Nothing moves until Start, and Stop holds it: time to read how to play.
     var running by remember(snake) { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
+    val tv = LocalTvMode.current
+    var boardFocused by remember { mutableStateOf(false) }
     val measurer = rememberTextMeasurer()
     val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
     val colors = MaterialTheme.colorScheme
@@ -189,7 +194,16 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
     Column(
         modifier =
         Modifier.focusRequester(focus)
+            .onFocusChanged { boardFocused = it.isFocused }
             .onPreviewKeyEvent { event ->
+                if (tv) {
+                    // A remote: OK starts and stops; while the game stands, the arrows leave the board for its buttons.
+                    if (boardFocused && event.key.isRemoteOk()) {
+                        if (event.type == KeyEventType.KeyDown && !over) running = !running
+                        return@onPreviewKeyEvent true
+                    }
+                    if (!running || over) return@onPreviewKeyEvent false
+                }
                 if (event.key == Key.Spacebar) {
                     if (event.type == KeyEventType.KeyDown) running = !running
                     return@onPreviewKeyEvent true
@@ -224,6 +238,7 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
     ) {
         val record = stringResource(Res.string.game_best, maxOf(best, score))
         GameStat(stringResource(Res.string.game_score, score) + "  ·  " + record)
+        if (tv) Text(stringResource(Res.string.tv_game_hint), style = MaterialTheme.typography.bodySmall)
         Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
             Canvas(
                 Modifier.aspectRatio(COLUMNS.toFloat() / ROWS, matchHeightConstraintsFirst = true)

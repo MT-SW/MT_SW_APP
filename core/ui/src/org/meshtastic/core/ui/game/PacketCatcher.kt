@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -66,6 +67,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.abs
+import kotlin.math.sin
+import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.game_best
@@ -73,9 +77,8 @@ import org.meshtastic.core.resources.game_halt
 import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
-import kotlin.math.abs
-import kotlin.math.sin
-import kotlin.random.Random
+import org.meshtastic.core.resources.tv_game_hint
+import org.meshtastic.core.ui.util.LocalTvMode
 
 internal enum class Falling {
     MESSAGE,
@@ -172,6 +175,8 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
     // Nothing falls until Start, and Stop holds everything where it is.
     var running by remember(field) { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
+    val tv = LocalTvMode.current
+    var boardFocused by remember { mutableStateOf(false) }
     val measurer = rememberTextMeasurer()
     val colors = MaterialTheme.colorScheme
     var keyLeft by remember { mutableStateOf(false) }
@@ -213,8 +218,17 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
     Column(
         modifier =
         Modifier.focusRequester(focus)
+            .onFocusChanged { boardFocused = it.isFocused }
             .onPreviewKeyEvent { event ->
                 val down = event.type == KeyEventType.KeyDown
+                if (tv) {
+                    // A remote: OK starts and stops; while the game stands, the arrows leave the board for its buttons.
+                    if (boardFocused && event.key.isRemoteOk()) {
+                        if (down && lives > 0) running = !running
+                        return@onPreviewKeyEvent true
+                    }
+                    if (!running || lives <= 0) return@onPreviewKeyEvent false
+                }
                 when (event.key) {
                     Key.DirectionLeft,
                     Key.A,
@@ -237,6 +251,7 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
     ) {
         val record = stringResource(Res.string.game_best, maxOf(best, score))
         GameStat(stringResource(Res.string.game_score_lives, score, lives) + "  ·  " + record)
+        if (tv) Text(stringResource(Res.string.tv_game_hint), style = MaterialTheme.typography.bodySmall)
         Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
             Canvas(
                 Modifier.aspectRatio(FIELD_RATIO, matchHeightConstraintsFirst = true)

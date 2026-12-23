@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.firmware.game
 
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -35,11 +36,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
@@ -77,6 +85,8 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.theme.LocalMonospaceFontFamily
+import org.meshtastic.core.ui.util.LocalTvMode
+import org.meshtastic.core.ui.util.requestFocusAfterLayout
 
 private val ChirpyMutedInk = Color(0xFF7A7A7A)
 
@@ -182,7 +192,32 @@ internal fun ChirpyHopPlayfield(
             onCrouch = state::setCrouching,
             onTap = { if (state.tap()) haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap) },
         )
-    Box(modifier = modifier.then(controls)) {
+    // A remote: OK or Up jumps, Down crouches while held.
+    val remote =
+        if (LocalTvMode.current) {
+            val focus = remember { FocusRequester() }
+            LaunchedEffect(Unit) { focus.requestFocusAfterLayout() }
+            Modifier.focusRequester(focus)
+                .onKeyEvent { event ->
+                    val down = event.type == KeyEventType.KeyDown
+                    when (event.key) {
+                        Key.DirectionCenter,
+                        Key.Enter,
+                        Key.NumPadEnter,
+                        Key.DirectionUp,
+                        -> if (down && running && state.tap()) haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+
+                        Key.DirectionDown -> if (running) state.setCrouching(down)
+
+                        else -> return@onKeyEvent false
+                    }
+                    true
+                }
+                .focusable()
+        } else {
+            Modifier
+        }
+    Box(modifier = modifier.then(controls).then(remote)) {
         Spacer(sceneModifier)
         ChirpyHud(phase = state.hudPhase, score = state.score, bestScore = maxOf(bestScore, state.score))
     }

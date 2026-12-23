@@ -24,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -34,8 +35,11 @@ import androidx.compose.ui.input.pointer.positionChanged
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
 
-/**
- * A button under a game board: it acts the moment a finger lands on it, not when the finger is lifted, and the finger
+/** The keys a TV remote confirms with; its play/pause button starts and stops a game too. */
+internal fun Key.isRemoteOk(): Boolean =
+    this == Key.DirectionCenter || this == Key.Enter || this == Key.NumPadEnter || this == Key.MediaPlayPause
+
+/** A button under a game board: it acts the moment a finger lands on it, not when the finger is lifted, and the finger
  * stays with it (the page under it does not scroll away). [onHold] tells when it is pressed and let go.
  */
 @Composable

@@ -60,6 +60,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.sin
+import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
@@ -75,8 +77,7 @@ import org.meshtastic.core.resources.game_link_won
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
-import kotlin.math.sin
-import kotlin.random.Random
+import org.meshtastic.core.ui.util.LocalTvMode
 
 /** Place relays so that the message gets from A to B past the mountains. [solved] levels open the next ones. */
 @Composable
@@ -91,6 +92,7 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     val reached = level.reached(relays)
     val won = level.to in reached
     val focus = remember { FocusRequester() }
+    val tv = LocalTvMode.current
     val measurer = rememberTextMeasurer()
     val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
     val colors = MaterialTheme.colorScheme
@@ -169,6 +171,9 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
 
                             else -> return@onKeyEvent false
                         }
+                    // A remote leaves the board past its edge, to reach the buttons around it.
+                    val outside = cursor.x + dx !in 0 until level.columns || cursor.y + dy !in 0 until level.lines
+                    if (tv && outside) return@onKeyEvent false
                     if (event.type == KeyEventType.KeyDown) {
                         if (dx == 0 && dy == 0) {
                             toggle(cursor)
