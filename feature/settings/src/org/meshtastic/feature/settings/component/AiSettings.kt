@@ -137,6 +137,7 @@ import org.meshtastic.core.resources.translator_summary
 import org.meshtastic.core.resources.translator_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.ProgressLine
@@ -215,7 +216,9 @@ internal fun AiSettings() {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        TextButton(onClick = { reportOpen = true }) { Text(stringResource(Res.string.ai_experimental_report)) }
+        ButtonRow {
+            TextButton(onClick = { reportOpen = true }) { Text(stringResource(Res.string.ai_experimental_report)) }
+        }
     }
 
     SwitchPreference(

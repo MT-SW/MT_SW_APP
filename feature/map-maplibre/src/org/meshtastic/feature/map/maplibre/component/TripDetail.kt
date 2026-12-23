@@ -132,6 +132,7 @@ import org.meshtastic.core.resources.trips_unplaced
 import org.meshtastic.core.resources.trips_unplaced_note
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
@@ -280,28 +281,32 @@ internal fun TripDetailWindow(tripId: String, focusStopId: String? = null, onDis
             }
             val tripShare: TripShare = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripShare }
             val exportJson = rememberFileExporter(content = { tripShare.exportJson(tripId)?.encodeToByteArray() })
-            TextButton(
-                onClick = {
-                    Logger.i { "Wędrówki: zapis wędrówki do pliku na urządzeniu" }
-                    exportJson("wedrowka-" + trip.id.take(COVERAGE_FILE_ID_LENGTH) + ".json", "application/json")
-                },
-            ) {
-                Text(stringResource(Res.string.trips_export_json))
+            ButtonRow {
+                TextButton(
+                    onClick = {
+                        Logger.i { "Wędrówki: zapis wędrówki do pliku na urządzeniu" }
+                        exportJson("wedrowka-" + trip.id.take(COVERAGE_FILE_ID_LENGTH) + ".json", "application/json")
+                    },
+                ) {
+                    Text(stringResource(Res.string.trips_export_json))
+                }
             }
             val exportZip = rememberFileExporter(content = { tripShare.exportArchive(tripId) })
-            TextButton(
-                onClick = {
-                    Logger.i { "Wędrówki: zapis wędrówki ze zdjęciami do archiwum na urządzeniu" }
-                    exportZip("wedrowka-" + trip.id.take(COVERAGE_FILE_ID_LENGTH) + ".zip", "application/zip")
-                },
-            ) {
-                Text(stringResource(Res.string.trips_export_zip))
+            ButtonRow {
+                TextButton(
+                    onClick = {
+                        Logger.i { "Wędrówki: zapis wędrówki ze zdjęciami do archiwum na urządzeniu" }
+                        exportZip("wedrowka-" + trip.id.take(COVERAGE_FILE_ID_LENGTH) + ".zip", "application/zip")
+                    },
+                ) {
+                    Text(stringResource(Res.string.trips_export_zip))
+                }
             }
             if (trip.signals.isNotEmpty()) {
                 val exportCsv = rememberFileExporter(content = { trip.coverageCsv()?.encodeToByteArray() })
                 val exportGeoJson = rememberFileExporter(content = { trip.coverageGeoJson()?.encodeToByteArray() })
                 val fileName = "zasieg-" + trip.id.take(COVERAGE_FILE_ID_LENGTH)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow {
                     TextButton(onClick = { exportCsv("$fileName.csv", "text/csv") }) {
                         Text(stringResource(Res.string.trips_coverage_csv))
                     }
@@ -310,7 +315,7 @@ internal fun TripDetailWindow(tripId: String, focusStopId: String? = null, onDis
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonRow {
                 pickAll?.let { pick ->
                     TextButton(onClick = pick) {
                         Icon(imageVector = MeshtasticIcons.Add, contentDescription = null)
@@ -678,7 +683,7 @@ private fun ShareSection(trip: Trip, onClose: () -> Unit) {
     }
     link?.let { url ->
         Text(text = url, style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonRow {
             TextButton(onClick = { scope.launch { clipboard.setClipEntry(createClipEntry(url, "hike")) } }) {
                 Text(stringResource(Res.string.trips_share_copy))
             }
@@ -737,7 +742,7 @@ private fun HealthSection(trip: Trip, store: TripStore) {
         }
         if (noData) Text(stringResource(Res.string.trips_health_none), style = MaterialTheme.typography.bodySmall)
         if (sent) Text(stringResource(Res.string.trips_health_sent), style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonRow {
             TextButton(
                 enabled = !busy,
                 onClick = {

@@ -68,6 +68,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.StyledSurface
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -263,7 +264,7 @@ private fun SiteList(pins: List<SiteCandidate>, onFocus: (lat: Double, lon: Doub
             }
             OutlinedButton(
                 onClick = onRemove,
-                modifier = Modifier.align(Alignment.End).padding(end = 8.dp, top = 8.dp),
+                modifier = Modifier.align(buttonsAlignment()).padding(end = 8.dp, top = 8.dp),
             ) {
                 Text(stringResource(Res.string.planner_sites_remove))
             }

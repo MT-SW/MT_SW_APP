@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Кнопки слева (для левшей)</string>
+    <string name="buttons_left_hand_info">Переносит кнопки в окнах и на карточках, а также плавающие кнопки на левую сторону экрана, под большой палец левой руки. По умолчанию выключено: кнопки справа.</string>
+    <string name="buttons_left_hand_summary">Выключено: кнопки справа</string>
+</resources>

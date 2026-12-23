@@ -105,11 +105,13 @@ import org.meshtastic.core.resources.waypoint_edit
 import org.meshtastic.core.resources.waypoint_new
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.popupRim
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -376,21 +378,16 @@ fun EditWaypointDialog(
                 }
             },
             confirmButton = {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
-                    horizontalArrangement = Arrangement.End,
-                ) {
+                ButtonRow(modifier = Modifier.padding(bottom = 8.dp)) {
                     if (waypoint.id != 0) {
                         TextButton(
                             onClick = { onDelete(waypointInput) },
-                            modifier = Modifier.padding(end = 8.dp),
                             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                         ) {
                             Text(stringResource(Res.string.delete))
                         }
                     }
-                    Spacer(modifier = Modifier.weight(1f))
-                    TextButton(onClick = onDismissRequest, modifier = Modifier.padding(end = 8.dp)) {
+                    TextButton(onClick = onDismissRequest) {
                         Text(stringResource(Res.string.cancel))
                     }
                     Button(onClick = { onSend(waypointInput) }, enabled = (waypointInput.name).isNotBlank()) {
@@ -645,7 +642,7 @@ private fun PickerWindow(
                 title?.invoke()
                 content()
                 Row(
-                    modifier = Modifier.align(Alignment.End),
+                    modifier = Modifier.align(buttonsAlignment()),
                     horizontalArrangement = Arrangement.spacedBy(PICKER_BUTTON_GAP_DP.dp),
                 ) {
                     TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }

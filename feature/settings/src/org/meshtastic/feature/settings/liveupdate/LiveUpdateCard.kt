@@ -79,6 +79,7 @@ import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.icon
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Favorite
@@ -300,7 +301,7 @@ fun LiveUpdateChooserSheet(
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                horizontalArrangement = buttonsArrangement(),
             ) {
                 if (mode != LiveUpdateMode.Off) {
                     TextButton(onClick = onStop) { Text(stringResource(Res.string.live_update_stop)) }

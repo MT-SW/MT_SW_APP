@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Nupud vasakul (vasakukäelistele)</string>
+    <string name="buttons_left_hand_info">Viib akende ja kaartide nupud ning hõljuvad nupud ekraani vasakule poolele, vasaku käe pöidla alla. Vaikimisi väljas: nupud on paremal.</string>
+    <string name="buttons_left_hand_summary">Väljas: nupud on paremal</string>
+</resources>

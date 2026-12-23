@@ -119,6 +119,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SecurityIcon
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.fabCorner
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.ChatBubbleOutline
@@ -172,7 +173,7 @@ fun BoxScope.ScrollToBottomFab(
     modifier: Modifier = Modifier,
     newestUnreadSender: String? = null,
 ) {
-    val fabModifier = modifier.align(Alignment.BottomEnd).padding(16.dp)
+    val fabModifier = modifier.align(fabCorner()).padding(16.dp)
     val onClick: () -> Unit = { coroutineScope.launch { listState.animateScrollToItem(0) } }
     val icon =
         @Composable {

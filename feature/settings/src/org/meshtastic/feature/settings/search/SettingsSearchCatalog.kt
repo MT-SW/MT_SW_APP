@@ -52,6 +52,7 @@ import org.meshtastic.core.resources.button_glow
 import org.meshtastic.core.resources.button_gradient
 import org.meshtastic.core.resources.button_outline
 import org.meshtastic.core.resources.button_style
+import org.meshtastic.core.resources.buttons_left_hand
 import org.meshtastic.core.resources.chart_motion_scale
 import org.meshtastic.core.resources.chart_motion_style
 import org.meshtastic.core.resources.chart_style
@@ -463,6 +464,7 @@ object SettingsSearchCatalog {
             Res.string.brightness_buttons to SettingsRoute.ElementLook,
             Res.string.button_glow to SettingsRoute.ElementLook,
             Res.string.button_outline to SettingsRoute.ElementLook,
+            Res.string.buttons_left_hand to SettingsRoute.ElementLook,
             Res.string.radio_alert to SettingsRoute.ConnectionCenter,
             Res.string.radio_background to SettingsRoute.ConnectionCenter,
             Res.string.radio_alert_color to SettingsRoute.ConnectionCenter,

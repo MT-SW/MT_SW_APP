@@ -152,6 +152,7 @@ import org.meshtastic.core.resources.unknown_channel
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.BottomBarEntrance
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FloatingBarAbove
 import org.meshtastic.core.ui.component.InlineStyle
 import org.meshtastic.core.ui.component.InputFieldShape
@@ -1643,18 +1644,20 @@ private fun ImageUploadBar(state: ImageUploadState) {
             }
 
         is ImageUploadState.Failed ->
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                 Text(
                     stringResource(Res.string.image_upload_failed, state.reason),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = ChatImageUploader::retry) { Text(stringResource(Res.string.image_upload_retry)) }
-                TextButton(onClick = ChatImageUploader::dismiss) { Text(stringResource(Res.string.image_upload_close)) }
+                ButtonRow {
+                    TextButton(onClick = ChatImageUploader::retry) {
+                        Text(stringResource(Res.string.image_upload_retry))
+                    }
+                    TextButton(onClick = ChatImageUploader::dismiss) {
+                        Text(stringResource(Res.string.image_upload_close))
+                    }
+                }
             }
     }
 }

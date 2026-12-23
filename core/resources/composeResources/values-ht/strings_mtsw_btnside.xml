@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Bouton yo agoch (pou moun ki sèvi ak men goch)</string>
+    <string name="buttons_left_hand_info">Mete bouton nan fenèt ak kat yo, ansanm ak bouton k ap flote yo, sou bò goch ekran an, anba pous men goch la. Etenn pa defo: bouton yo adwat.</string>
+    <string name="buttons_left_hand_summary">Etenn: bouton yo adwat</string>
+</resources>

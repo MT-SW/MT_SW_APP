@@ -30,7 +30,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -93,7 +92,7 @@ fun TracerouteAlertHandler(
                         } else {
                             Spacer(modifier = Modifier.height(16.dp))
                             Button(
-                                modifier = Modifier.align(Alignment.End),
+                                modifier = Modifier.align(buttonsAlignment()),
                                 onClick = {
                                     uiViewModel.dismissAlert()
                                     dismissedTracerouteRequestId = response.requestId

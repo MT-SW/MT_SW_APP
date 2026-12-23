@@ -63,6 +63,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.dragContainer
 import org.meshtastic.core.ui.component.dragDropItemsIndexed
+import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.rememberDragDropState
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Icon
@@ -234,6 +235,7 @@ private fun ChannelConfigScreen(
                 onClickChip = {},
             )
         },
+        floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
             if (maxChannels > settingsListInput.size) {
                 FloatingActionButton(

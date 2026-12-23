@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Pulsanti a sinistra (per mancini)</string>
+    <string name="buttons_left_hand_info">Sposta i pulsanti di finestre e schede e i pulsanti mobili sul lato sinistro dello schermo, sotto il pollice della mano sinistra. Disattivato per impostazione predefinita: i pulsanti sono a destra.</string>
+    <string name="buttons_left_hand_summary">Disattivato: i pulsanti sono a destra</string>
+</resources>

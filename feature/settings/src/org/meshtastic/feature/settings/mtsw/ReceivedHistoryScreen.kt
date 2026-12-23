@@ -64,6 +64,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -161,7 +162,7 @@ private fun EntryCard(entry: ReceivedJournalEntry, node: Node?) {
             Text(entry.text, style = MaterialTheme.typography.bodyLarge)
             OutlinedButton(
                 onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/messages/${entry.contactKey}") },
-                modifier = Modifier.align(Alignment.End),
+                modifier = Modifier.align(buttonsAlignment()),
             ) {
                 Text(stringResource(Res.string.sos_alarm_open))
             }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Knappar till vänster (för vänsterhänta)</string>
+    <string name="buttons_left_hand_info">Flyttar knapparna i fönster och kort och de flytande knapparna till skärmens vänstra sida, under vänster hands tumme. Av som standard: knapparna är till höger.</string>
+    <string name="buttons_left_hand_summary">Av: knapparna är till höger</string>
+</resources>

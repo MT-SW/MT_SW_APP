@@ -94,6 +94,7 @@ import org.meshtastic.core.resources.traceroute_return_route
 import org.meshtastic.core.resources.traceroute_showing_nodes
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.PermissionRecoveryCard
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -297,7 +298,7 @@ internal fun HudCoach(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
             ChirpyWarning(Modifier.align(Alignment.CenterHorizontally))
             listOf(Res.string.mesh_hud_coach_point, Res.string.mesh_hud_coach_tap, Res.string.mesh_hud_coach_find)
                 .forEach { Text(stringResource(it), color = Color.White, style = MaterialTheme.typography.bodyLarge) }
-            Button(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
+            Button(onClick = onDismiss, modifier = Modifier.align(buttonsAlignment())) {
                 Text(stringResource(Res.string.mesh_hud_coach_dismiss))
             }
         }

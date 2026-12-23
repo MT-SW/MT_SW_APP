@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Tasten links (für Linkshänder)</string>
+    <string name="buttons_left_hand_info">Verschiebt die Tasten in Fenstern und Karten sowie die schwebenden Tasten auf die linke Bildschirmseite, unter den Daumen der linken Hand. Standardmäßig aus: Tasten sind rechts.</string>
+    <string name="buttons_left_hand_summary">Aus: Tasten sind rechts</string>
+</resources>

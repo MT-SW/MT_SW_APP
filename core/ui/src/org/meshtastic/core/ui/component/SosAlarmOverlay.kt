@@ -176,7 +176,7 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
                 }
             }
             if (!current.test) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow {
                     TextButton(
                         onClick = {
                             center.acknowledge()

@@ -678,8 +678,12 @@ private fun SetupsSection(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    TextButton(onClick = { onLoad(setup) }) { Text(stringResource(Res.string.antenna_setup_load)) }
-                    TextButton(onClick = { onDelete(setup) }) { Text(stringResource(Res.string.antenna_setup_delete)) }
+                    Column(horizontalAlignment = Alignment.End) {
+                        TextButton(onClick = { onLoad(setup) }) { Text(stringResource(Res.string.antenna_setup_load)) }
+                        TextButton(onClick = { onDelete(setup) }) {
+                            Text(stringResource(Res.string.antenna_setup_delete))
+                        }
+                    }
                 }
             }
             OutlinedTextField(

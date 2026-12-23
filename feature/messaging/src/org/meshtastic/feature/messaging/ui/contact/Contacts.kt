@@ -141,6 +141,7 @@ import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberShadowInset
@@ -329,6 +330,7 @@ fun ContactsScreen(
                 onClickChip = { onClickNodeChip(it.num) },
             )
         },
+        floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
             // The list runs under the floating bar, so the button is lifted above it.
             if (!importInTopBar && connectionState is ConnectionState.Connected) {

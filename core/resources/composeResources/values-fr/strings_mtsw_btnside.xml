@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Boutons à gauche (pour gauchers)</string>
+    <string name="buttons_left_hand_info">Déplace les boutons des fenêtres et des cartes ainsi que les boutons flottants sur le côté gauche de l'écran, sous le pouce de la main gauche. Désactivé par défaut : les boutons sont à droite.</string>
+    <string name="buttons_left_hand_summary">Désactivé : les boutons sont à droite</string>
+</resources>

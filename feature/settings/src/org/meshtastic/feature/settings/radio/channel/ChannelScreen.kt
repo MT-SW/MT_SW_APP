@@ -93,6 +93,7 @@ import org.meshtastic.core.ui.component.QrDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -232,6 +233,7 @@ fun ChannelScreen(
                 onClickChip = {},
             )
         },
+        floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
             if (enabled) {
                 MeshtasticImportFAB(

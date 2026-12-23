@@ -136,6 +136,7 @@ import org.meshtastic.core.ui.component.PermissionRecoveryCard
 import org.meshtastic.core.ui.component.RecoveryCard
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TransparentModeBanner
+import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.isAdaptiveTwoPaneSplit
 import org.meshtastic.core.ui.component.rememberShadowInset
@@ -581,6 +582,7 @@ fun ConnectionsScreen(
                 onClickChip = { onClickNodeChip(it.num) },
             )
         },
+        floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
             if (!importInTopBar) {
                 onConnectCode?.let {

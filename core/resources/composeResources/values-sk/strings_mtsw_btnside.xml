@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Tlačidlá vľavo (pre ľavákov)</string>
+    <string name="buttons_left_hand_info">Presunie tlačidlá v oknách a na kartách aj plávajúce tlačidlá na ľavú stranu obrazovky, pod palec ľavej ruky. Predvolene vypnuté: tlačidlá sú vpravo.</string>
+    <string name="buttons_left_hand_summary">Vypnuté: tlačidlá sú vpravo</string>
+</resources>

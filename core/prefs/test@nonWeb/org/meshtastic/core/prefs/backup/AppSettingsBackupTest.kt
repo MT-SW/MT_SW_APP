@@ -181,6 +181,7 @@ class AppSettingsBackupTest {
         val from = stores("from")
         from.ui.edit {
             it[intPreferencesKey("ui-option-cards.look")] = 2
+            it[intPreferencesKey("ui-option-buttons.side")] = 1
             it[booleanPreferencesKey("show-quick-chat")] = true
         }
         val file = from.export(SettingsBackupScope.Look)
@@ -192,8 +193,9 @@ class AppSettingsBackupTest {
         }
         val restored = to.backup.import(SettingsBackupScope.Look, Buffer().write(file))
 
-        assertEquals(1, restored)
+        assertEquals(2, restored)
         val ui = to.ui.data.first()
+        assertEquals(1, ui[intPreferencesKey("ui-option-buttons.side")])
         assertEquals(2, ui[intPreferencesKey("ui-option-cards.look")])
         assertNull(ui[intPreferencesKey("ui-option-navbar.look")])
         assertEquals(false, ui[booleanPreferencesKey("show-quick-chat")])

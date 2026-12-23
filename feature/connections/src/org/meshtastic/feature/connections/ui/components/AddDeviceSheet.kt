@@ -35,7 +35,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -62,6 +61,7 @@ import org.meshtastic.core.resources.websocket_raw_tcp_port_native
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.feature.connections.TCP_DEVICE_PREFIX
@@ -156,7 +156,7 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
 
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                horizontalArrangement = buttonsArrangement(),
             ) {
                 TextButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
 

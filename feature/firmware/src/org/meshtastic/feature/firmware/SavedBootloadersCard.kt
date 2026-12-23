@@ -56,6 +56,7 @@ import org.meshtastic.core.resources.firmware_saved_firmware_add
 import org.meshtastic.core.resources.firmware_saved_firmware_info
 import org.meshtastic.core.resources.firmware_saved_title
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -170,6 +171,8 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                         )
                     }
                 }
+            }
+            ButtonRow {
                 TextButton(
                     onClick = { place = item.target.takeIf { it != place } },
                     enabled = !state.busy,

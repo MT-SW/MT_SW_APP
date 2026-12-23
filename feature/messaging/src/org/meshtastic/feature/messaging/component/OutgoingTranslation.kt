@@ -222,26 +222,24 @@ internal fun OutgoingTranslateAction(
                 }
             },
             confirmButton = {
-                Row {
-                    TextButton(
-                        enabled = result != null,
-                        onClick = {
-                            textFieldState.setTextAndPlaceCursorAtEnd(result.orEmpty())
-                            open = false
-                        },
-                    ) {
-                        Text(stringResource(Res.string.translator_outgoing_insert))
-                    }
-                    TextButton(
-                        enabled = result != null,
-                        onClick = {
-                            textFieldState.setTextAndPlaceCursorAtEnd(result.orEmpty())
-                            open = false
-                            onSendMessage()
-                        },
-                    ) {
-                        Text(stringResource(Res.string.translator_outgoing_send))
-                    }
+                TextButton(
+                    enabled = result != null,
+                    onClick = {
+                        textFieldState.setTextAndPlaceCursorAtEnd(result.orEmpty())
+                        open = false
+                    },
+                ) {
+                    Text(stringResource(Res.string.translator_outgoing_insert))
+                }
+                TextButton(
+                    enabled = result != null,
+                    onClick = {
+                        textFieldState.setTextAndPlaceCursorAtEnd(result.orEmpty())
+                        open = false
+                        onSendMessage()
+                    },
+                ) {
+                    Text(stringResource(Res.string.translator_outgoing_send))
                 }
             },
             dismissButton = {

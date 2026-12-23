@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">按鈕在左側（適合左撇子）</string>
+    <string name="buttons_left_hand_info">將視窗和卡片中的按鈕以及浮動按鈕移到螢幕左側，方便左手拇指操作。預設關閉：按鈕在右側。</string>
+    <string name="buttons_left_hand_summary">關閉：按鈕在右側</string>
+</resources>

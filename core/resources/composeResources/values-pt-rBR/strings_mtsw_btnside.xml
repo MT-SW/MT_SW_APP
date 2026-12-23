@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Botões à esquerda (para canhotos)</string>
+    <string name="buttons_left_hand_info">Move os botões das janelas e dos cartões e os botões flutuantes para o lado esquerdo da tela, sob o polegar da mão esquerda. Desativado por padrão: os botões ficam à direita.</string>
+    <string name="buttons_left_hand_summary">Desativado: os botões ficam à direita</string>
+</resources>

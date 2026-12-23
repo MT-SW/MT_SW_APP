@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Botóns á esquerda (para zurdos)</string>
+    <string name="buttons_left_hand_info">Move os botóns das xanelas e das tarxetas e os botóns flotantes ao lado esquerdo da pantalla, baixo o polgar da man esquerda. Desactivado de forma predeterminada: os botóns están á dereita.</string>
+    <string name="buttons_left_hand_summary">Desactivado: os botóns están á dereita</string>
+</resources>

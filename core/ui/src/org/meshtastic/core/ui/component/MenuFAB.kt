@@ -99,7 +99,7 @@ fun MenuFAB(
                 }
             }
         },
-        horizontalAlignment = Alignment.End,
+        horizontalAlignment = buttonsAlignment(),
     ) {
         items.forEach { item ->
             val select = {

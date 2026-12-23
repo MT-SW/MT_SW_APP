@@ -132,6 +132,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.popIn
@@ -506,7 +507,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
         )
         // The buttons start from the right edge: "send" is the last one, right under the thumb.
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            horizontalArrangement = buttonsArrangement(),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         ) {

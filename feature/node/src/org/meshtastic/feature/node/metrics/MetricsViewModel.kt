@@ -26,7 +26,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -93,6 +92,7 @@ import org.meshtastic.core.resources.neighbors_show_on_map
 import org.meshtastic.core.resources.traceroute
 import org.meshtastic.core.resources.view_on_map
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.AlertManager
 import org.meshtastic.core.ui.util.TrackCompare
@@ -430,7 +430,7 @@ open class MetricsViewModel(
                     if (onShowOnMap != null) {
                         Spacer(modifier = Modifier.height(16.dp))
                         Button(
-                            modifier = Modifier.align(Alignment.End),
+                            modifier = Modifier.align(buttonsAlignment()),
                             onClick = {
                                 alertManager.dismissAlert()
                                 onShowOnMap()
@@ -481,7 +481,7 @@ open class MetricsViewModel(
                         } else {
                             Spacer(modifier = Modifier.height(16.dp))
                             Button(
-                                modifier = Modifier.align(Alignment.End),
+                                modifier = Modifier.align(buttonsAlignment()),
                                 onClick = {
                                     alertManager.dismissAlert()
                                     onViewOnMap(requestId, responseLogUuid)

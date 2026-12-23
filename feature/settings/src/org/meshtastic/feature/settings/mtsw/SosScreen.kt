@@ -180,6 +180,7 @@ import org.meshtastic.core.resources.sos_widget_taps_note
 import org.meshtastic.core.ui.assistant.AssistantLinks
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
@@ -395,16 +396,20 @@ fun SosScreen(onBack: () -> Unit) {
                             color = MaterialTheme.colorScheme.error,
                             modifier = Modifier.padding(horizontal = 16.dp),
                         )
-                        TextButton(
-                            onClick = { prefs.setConfig(config.copy(nodes = config.nodes - missing.toSet())) },
-                            modifier = Modifier.padding(horizontal = 8.dp),
-                        ) {
-                            Text(stringResource(Res.string.sos_nodes_missing_remove))
+                        ButtonRow {
+                            TextButton(
+                                onClick = { prefs.setConfig(config.copy(nodes = config.nodes - missing.toSet())) },
+                                modifier = Modifier.padding(horizontal = 8.dp),
+                            ) {
+                                Text(stringResource(Res.string.sos_nodes_missing_remove))
+                            }
                         }
                     }
                 }
-                Button(onClick = { pickingNodes = true }, modifier = Modifier.padding(horizontal = 16.dp)) {
-                    Text(stringResource(Res.string.sos_nodes_add))
+                ButtonRow {
+                    Button(onClick = { pickingNodes = true }, modifier = Modifier.padding(horizontal = 16.dp)) {
+                        Text(stringResource(Res.string.sos_nodes_add))
+                    }
                 }
             }
 
@@ -940,7 +945,7 @@ private fun SosHistoryList(entries: List<SosHistoryEntry>, onClear: () -> Unit, 
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row {
+            ButtonRow {
                 TextButton(onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/messages/${entry.contactKey}") }) {
                     Text(stringResource(Res.string.sos_alarm_open))
                 }
@@ -953,7 +958,7 @@ private fun SosHistoryList(entries: List<SosHistoryEntry>, onClear: () -> Unit, 
             }
         }
     }
-    Row(modifier = Modifier.padding(horizontal = 8.dp)) {
+    ButtonRow(modifier = Modifier.padding(horizontal = 8.dp)) {
         TextButton(onClick = onExport) { Text(stringResource(Res.string.sos_history_export)) }
         TextButton(onClick = onClear) { Text(stringResource(Res.string.sos_history_clear)) }
     }

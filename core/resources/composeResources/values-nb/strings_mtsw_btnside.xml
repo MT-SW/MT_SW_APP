@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Knapper til venstre (for venstrehendte)</string>
+    <string name="buttons_left_hand_info">Flytter knappene i vinduer og kort og de flytende knappene til venstre side av skjermen, under tommelen på venstre hånd. Av som standard: knappene er til høyre.</string>
+    <string name="buttons_left_hand_summary">Av: knappene er til høyre</string>
+</resources>

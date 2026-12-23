@@ -25,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -65,7 +64,7 @@ fun NarrowBandWarningDialog(onClose: () -> Unit) {
         Button(
             onClick = onClose,
             enabled = secondsRemaining <= 0,
-            modifier = Modifier.align(Alignment.End),
+            modifier = Modifier.align(buttonsAlignment()),
         ) {
             Text(
                 text =

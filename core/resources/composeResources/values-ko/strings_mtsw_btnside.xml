@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">버튼 왼쪽 배치(왼손잡이용)</string>
+    <string name="buttons_left_hand_info">창과 카드의 버튼, 떠 있는 버튼을 화면 왼쪽으로 옮겨 왼손 엄지가 닿게 합니다. 기본값은 꺼짐이며 버튼은 오른쪽에 있습니다.</string>
+    <string name="buttons_left_hand_summary">꺼짐: 버튼이 오른쪽에 있음</string>
+</resources>

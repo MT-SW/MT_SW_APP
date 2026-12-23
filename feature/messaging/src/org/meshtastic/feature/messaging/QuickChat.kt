@@ -79,6 +79,7 @@ import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.dragContainer
 import org.meshtastic.core.ui.component.dragDropItemsIndexed
+import org.meshtastic.core.ui.component.fabCorner
 import org.meshtastic.core.ui.component.rememberDragDropState
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.DragHandle
@@ -148,7 +149,7 @@ fun QuickChatScreen(modifier: Modifier = Modifier, viewModel: QuickChatViewModel
 
             FloatingActionButton(
                 onClick = { showActionDialog = QuickChatAction(position = actions.size) },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                modifier = Modifier.align(fabCorner()).padding(16.dp),
             ) {
                 Icon(imageVector = MeshtasticIcons.Add, contentDescription = stringResource(Res.string.add))
             }

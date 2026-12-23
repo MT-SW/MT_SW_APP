@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">الأزرار على اليسار (لمستخدمي اليد اليسرى)</string>
+    <string name="buttons_left_hand_info">ينقل أزرار النوافذ والبطاقات والأزرار العائمة إلى الجانب الأيسر من الشاشة لتكون تحت إبهام اليد اليسرى. متوقف افتراضيًا: الأزرار على اليمين.</string>
+    <string name="buttons_left_hand_summary">عند الإيقاف: الأزرار على اليمين</string>
+</resources>

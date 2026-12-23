@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Botones a la izquierda (para zurdos)</string>
+    <string name="buttons_left_hand_info">Mueve los botones de las ventanas y las tarjetas y los botones flotantes al lado izquierdo de la pantalla, bajo el pulgar de la mano izquierda. Desactivado de forma predeterminada: los botones están a la derecha.</string>
+    <string name="buttons_left_hand_summary">Desactivado: los botones están a la derecha</string>
+</resources>

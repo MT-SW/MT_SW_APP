@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Przyciski po lewej (dla leworęcznych)</string>
+    <string name="buttons_left_hand_info">Przenosi przyciski w oknach i na kartach oraz pływające przyciski na lewą stronę ekranu, pod kciuk lewej ręki. Domyślnie wyłączone: przyciski są po prawej.</string>
+    <string name="buttons_left_hand_summary">Wyłączone: przyciski są po prawej</string>
+</resources>

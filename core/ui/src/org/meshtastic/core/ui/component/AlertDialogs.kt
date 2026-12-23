@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -241,7 +242,7 @@ fun MeshtasticDialog(
                                     Column(modifier = Modifier.padding(top = 16.dp)) {
                                         choices.forEach { (choice, action) ->
                                             Button(
-                                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                                modifier = Modifier.fillMaxWidth(),
                                                 onClick = {
                                                     action()
                                                     onDismiss?.invoke()
@@ -257,8 +258,9 @@ fun MeshtasticDialog(
                         if (choices.isEmpty() && (onDismiss != null || onConfirm != null)) {
                             if (tvMode) LaunchedEffect(Unit) { initialFocus.requestFocusAfterLayout() }
                             Row(
-                                modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
-                                horizontalArrangement = Arrangement.End,
+                                modifier =
+                                Modifier.fillMaxWidth().padding(top = 20.dp).offset(x = buttonsEdgeShift()),
+                                horizontalArrangement = buttonsArrangement(0.dp),
                             ) {
                                 // A remote starts on the safe button: the dismiss one, or the only one there is.
                                 val remoteStart = if (tvMode) Modifier.focusRequester(initialFocus) else Modifier
@@ -274,7 +276,7 @@ fun MeshtasticDialog(
                                     Button(
                                         onClick = onConfirm,
                                         modifier =
-                                        Modifier.padding(start = 8.dp)
+                                        Modifier.padding(start = 4.dp)
                                             .testTag(DIALOG_CONFIRM_BUTTON_TAG)
                                             .then(if (onDismiss == null) remoteStart else Modifier),
                                     ) {
@@ -289,6 +291,12 @@ fun MeshtasticDialog(
         }
     }
 }
+
+/** The buttons of a window stand closer to its edge than the text does. */
+@Composable
+private fun buttonsEdgeShift(): Dp = if (buttonsOnLeft()) -BUTTONS_SHIFT_DP.dp else BUTTONS_SHIFT_DP.dp
+
+private const val BUTTONS_SHIFT_DP = 12
 
 /** A simplified [MeshtasticDialog] using only string resources. */
 @Composable
@@ -428,8 +436,8 @@ fun AlertDialog(
                             }
                         }
                     }
-                    Box(modifier = Modifier.align(Alignment.End)) {
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(modifier = Modifier.align(buttonsAlignment()).offset(x = buttonsEdgeShift())) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             dismissButton?.invoke()
                             confirmButton()
                         }

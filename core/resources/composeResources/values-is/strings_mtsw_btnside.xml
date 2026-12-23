@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Hnappar vinstra megin (fyrir örvhenta)</string>
+    <string name="buttons_left_hand_info">Færir hnappa í gluggum og spjöldum og fljótandi hnappa vinstra megin á skjáinn, undir þumal vinstri handar. Sjálfgefið slökkt: hnapparnir eru hægra megin.</string>
+    <string name="buttons_left_hand_summary">Slökkt: hnapparnir eru hægra megin</string>
+</resources>

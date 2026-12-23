@@ -51,6 +51,7 @@ import org.meshtastic.core.resources.ai_memory_summary
 import org.meshtastic.core.resources.ai_memory_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -71,8 +72,10 @@ internal fun AssistantMemorySettings() {
         enabled = true,
         onCheckedChange = { uiPrefs.setAssistantMemoryEnabled(it) },
     )
-    TextButton(onClick = { open = true }, modifier = Modifier.padding(horizontal = 8.dp)) {
-        Text(stringResource(Res.string.ai_memory_open))
+    ButtonRow {
+        TextButton(onClick = { open = true }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            Text(stringResource(Res.string.ai_memory_open))
+        }
     }
     if (open) MemoryDialog(memory) { open = false }
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Бутони отляво (за левичари)</string>
+    <string name="buttons_left_hand_info">Премества бутоните в прозорците и картите, както и плаващите бутони, в лявата част на екрана, под палеца на лявата ръка. По подразбиране е изключено: бутоните са отдясно.</string>
+    <string name="buttons_left_hand_summary">Изключено: бутоните са отдясно</string>
+</resources>

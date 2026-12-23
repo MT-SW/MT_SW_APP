@@ -16,10 +16,9 @@
  */
 package org.meshtastic.feature.messaging
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +34,7 @@ import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.nethistory_gap
 import org.meshtastic.core.resources.nethistory_gap_info
 import org.meshtastic.core.resources.nethistory_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Close
@@ -51,17 +51,20 @@ internal fun InternetGapBar(hours: Int, onFill: () -> Unit, onDismiss: () -> Uni
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = SEE_THROUGH),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(Res.string.nethistory_gap, hours),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.weight(1f),
-            )
-            Spacer(Modifier.width(8.dp))
-            TextButton(onClick = onFill) { Text(stringResource(Res.string.nethistory_title)) }
-            InfoButton(Res.string.nethistory_title, Res.string.nethistory_gap_info)
-            IconButton(onClick = onDismiss) {
-                Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+        Column(Modifier.padding(start = 12.dp, bottom = 4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(Res.string.nethistory_gap, hours),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f),
+                )
+                InfoButton(Res.string.nethistory_title, Res.string.nethistory_gap_info)
+                IconButton(onClick = onDismiss) {
+                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                }
+            }
+            ButtonRow(modifier = Modifier.padding(end = 8.dp)) {
+                TextButton(onClick = onFill) { Text(stringResource(Res.string.nethistory_title)) }
             }
         }
     }

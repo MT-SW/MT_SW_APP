@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Gumbi lijevo (za ljevake)</string>
+    <string name="buttons_left_hand_info">Premješta gumbe u prozorima i na karticama te plutajuće gumbe na lijevu stranu zaslona, pod palac lijeve ruke. Prema zadanome isključeno: gumbi su desno.</string>
+    <string name="buttons_left_hand_summary">Isključeno: gumbi su desno</string>
+</resources>

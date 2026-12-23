@@ -405,7 +405,7 @@ private fun SecurityHelpDialog(securityState: SecurityState, onDismiss: () -> Un
         } else {
             ContextualSecurityState(securityState)
         }
-        TextButton(onClick = { showAll = !showAll }, modifier = Modifier.align(Alignment.End)) {
+        TextButton(onClick = { showAll = !showAll }, modifier = Modifier.align(buttonsAlignment())) {
             Text(
                 if (showAll) {
                     stringResource(Res.string.security_icon_help_show_less)

@@ -18,7 +18,6 @@ package org.meshtastic.feature.settings.mtsw
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -32,7 +31,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,6 +53,7 @@ import org.meshtastic.core.resources.guard_title
 import org.meshtastic.core.resources.guard_until
 import org.meshtastic.core.resources.guard_who
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -144,7 +143,7 @@ fun ReturnGuardScreen(onBack: () -> Unit) {
 
 @Composable
 private fun Steps(onChange: (Long) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    ButtonRow {
         OutlinedButton(onClick = { onChange(-STEP_MS) }) { Text(stringResource(Res.string.guard_sub_minutes)) }
         OutlinedButton(onClick = { onChange(STEP_MS) }) { Text(stringResource(Res.string.guard_add_minutes)) }
         OutlinedButton(onClick = { onChange(HOUR_MS) }) { Text(stringResource(Res.string.guard_add_hour)) }

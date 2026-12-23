@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Knoppen links (voor linkshandigen)</string>
+    <string name="buttons_left_hand_info">Verplaatst de knoppen in vensters en kaarten en de zwevende knoppen naar de linkerkant van het scherm, onder de duim van de linkerhand. Standaard uit: knoppen staan rechts.</string>
+    <string name="buttons_left_hand_summary">Uit: knoppen staan rechts</string>
+</resources>

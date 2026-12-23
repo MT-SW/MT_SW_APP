@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Дугмад лево (за леворуке)</string>
+    <string name="buttons_left_hand_info">Премешта дугмад у прозорима и на картицама, као и плутајућу дугмад, на леву страну екрана, под палац леве руке. Подразумевано искључено: дугмад је десно.</string>
+    <string name="buttons_left_hand_summary">Искључено: дугмад је десно</string>
+</resources>

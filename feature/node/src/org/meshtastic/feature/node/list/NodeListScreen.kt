@@ -100,6 +100,7 @@ import org.meshtastic.core.resources.nodes_unheard_keep
 import org.meshtastic.core.resources.nodes_unheard_remove
 import org.meshtastic.core.resources.set_up_connection
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.EmptyState
@@ -123,7 +124,9 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.collapseThen
+import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
@@ -419,6 +422,7 @@ fun NodeListScreen(
                     onClickChip = { navigateToNodeDetails(it.num) },
                 )
             },
+            floatingActionButtonPosition = fabPosition(),
             floatingActionButton = {
                 val shareCapable = ourNode?.capabilities?.supportsQrCodeSharing ?: false
                 if (!importInTopBar) {
@@ -730,7 +734,7 @@ private fun UnheardNodesBanner(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.align(Alignment.End)) {
+            ButtonRow {
                 TextButton(onClick = onKeep) { Text(stringResource(Res.string.nodes_unheard_keep)) }
                 TextButton(
                     onClick = {
@@ -807,7 +811,7 @@ private fun NeighborReportDialog(
                     color = MaterialTheme.colorScheme.error,
                 )
             }
-            Button(onClick = onShowOnMap, modifier = Modifier.align(Alignment.End)) {
+            Button(onClick = onShowOnMap, modifier = Modifier.align(buttonsAlignment())) {
                 Text(stringResource(Res.string.neighbors_show_on_map))
             }
         }

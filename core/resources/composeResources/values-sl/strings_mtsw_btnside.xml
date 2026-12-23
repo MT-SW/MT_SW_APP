@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Gumbi na levi (za levičarje)</string>
+    <string name="buttons_left_hand_info">Prestavi gumbe v oknih in na karticah ter plavajoče gumbe na levo stran zaslona, pod palec leve roke. Privzeto izklopljeno: gumbi so na desni.</string>
+    <string name="buttons_left_hand_summary">Izklopljeno: gumbi so na desni</string>
+</resources>

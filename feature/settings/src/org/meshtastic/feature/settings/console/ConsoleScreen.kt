@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.console_prev
 import org.meshtastic.core.resources.console_send
 import org.meshtastic.core.resources.console_title
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MainAppBar
@@ -188,7 +189,7 @@ fun ConsoleScreen(
                 )
                 Button(onClick = { viewModel.run(registry) }) { Text(stringResource(Res.string.console_send)) }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonRow {
                 TextButton(onClick = viewModel::previous) { Text(stringResource(Res.string.console_prev)) }
                 TextButton(onClick = viewModel::next) { Text(stringResource(Res.string.console_next)) }
             }

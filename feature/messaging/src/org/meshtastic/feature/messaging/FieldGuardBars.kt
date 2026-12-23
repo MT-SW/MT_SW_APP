@@ -43,6 +43,7 @@ import org.meshtastic.core.resources.guard_wait_info
 import org.meshtastic.core.resources.guard_wait_item
 import org.meshtastic.core.resources.guard_wait_send
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Close
@@ -92,7 +93,7 @@ internal fun WaitingMessages(
             }
         }
         if (canQueue) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            ButtonRow {
                 TextButton(onClick = onQueue) { Text(stringResource(Res.string.guard_wait_send)) }
                 InfoButton(Res.string.guard_wait_send, Res.string.guard_wait_info)
             }

@@ -16,9 +16,7 @@
  */
 package org.meshtastic.feature.map.component
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -122,19 +120,17 @@ fun WaypointInfoDialog(
         dismissButton =
         if (onEdit != null || onDeleteForMe != null) {
             {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (onDeleteForMe != null) {
-                        TextButton(
-                            onClick = onDeleteForMe,
-                            colors =
-                            ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                        ) {
-                            Text(text = stringResource(Res.string.delete_for_me))
-                        }
+                if (onDeleteForMe != null) {
+                    TextButton(
+                        onClick = onDeleteForMe,
+                        colors =
+                        ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    ) {
+                        Text(text = stringResource(Res.string.delete_for_me))
                     }
-                    if (onEdit != null) {
-                        TextButton(onClick = onEdit) { Text(stringResource(Res.string.edit)) }
-                    }
+                }
+                if (onEdit != null) {
+                    TextButton(onClick = onEdit) { Text(stringResource(Res.string.edit)) }
                 }
             }
         } else {

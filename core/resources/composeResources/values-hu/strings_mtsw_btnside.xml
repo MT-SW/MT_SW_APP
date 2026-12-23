@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Gombok balra (balkezeseknek)</string>
+    <string name="buttons_left_hand_info">Az ablakok és kártyák gombjait, valamint a lebegő gombokat a képernyő bal oldalára helyezi, a bal kéz hüvelykujja alá. Alapból kikapcsolva: a gombok jobbra vannak.</string>
+    <string name="buttons_left_hand_summary">Kikapcsolva: a gombok jobbra vannak</string>
+</resources>

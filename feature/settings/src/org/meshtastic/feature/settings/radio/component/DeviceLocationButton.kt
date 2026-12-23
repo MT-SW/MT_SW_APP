@@ -35,6 +35,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.position_config_set_fixed_from_device
 import org.meshtastic.core.resources.position_location_blocked
 import org.meshtastic.core.resources.position_location_unavailable
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
@@ -53,25 +54,27 @@ fun DeviceLocationButton(viewModel: RadioConfigViewModel, enabled: Boolean, onLo
     var noFix by remember { mutableStateOf(false) }
 
     Column {
-        TextButton(
-            enabled = enabled,
-            onClick = {
-                coroutineScope.launch {
-                    val phoneLoc = viewModel.getCurrentLocation()
-                    noFix = phoneLoc == null
-                    if (phoneLoc != null) {
-                        onLocationReceived(
-                            Position(
-                                latitude = phoneLoc.latitude,
-                                longitude = phoneLoc.longitude,
-                                altitude = (phoneLoc.mslAltitudeMeters ?: phoneLoc.altitudeMeters ?: 0.0).toInt(),
-                            ),
-                        )
+        ButtonRow {
+            TextButton(
+                enabled = enabled,
+                onClick = {
+                    coroutineScope.launch {
+                        val phoneLoc = viewModel.getCurrentLocation()
+                        noFix = phoneLoc == null
+                        if (phoneLoc != null) {
+                            onLocationReceived(
+                                Position(
+                                    latitude = phoneLoc.latitude,
+                                    longitude = phoneLoc.longitude,
+                                    altitude = (phoneLoc.mslAltitudeMeters ?: phoneLoc.altitudeMeters ?: 0.0).toInt(),
+                                ),
+                            )
+                        }
                     }
-                }
-            },
-        ) {
-            Text(text = stringResource(Res.string.position_config_set_fixed_from_device))
+                },
+            ) {
+                Text(text = stringResource(Res.string.position_config_set_fixed_from_device))
+            }
         }
         if (hint) {
             val blocked = rememberLocationPermissionState().status == PermissionStatus.PERMANENTLY_DENIED

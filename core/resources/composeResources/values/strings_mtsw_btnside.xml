@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Buttons on the left (left-handed)</string>
+    <string name="buttons_left_hand_info">Moves the buttons of windows, cards and the floating buttons to the left side of the screen, so they are under the thumb of the left hand. Off by default: buttons are on the right.</string>
+    <string name="buttons_left_hand_summary">Off: buttons are on the right</string>
+</resources>

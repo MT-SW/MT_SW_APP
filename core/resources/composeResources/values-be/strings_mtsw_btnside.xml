@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_left_hand">Кнопкі злева (для ляўшэй)</string>
+    <string name="buttons_left_hand_info">Пераносіць кнопкі ў вокнах і на картках, а таксама плаваючыя кнопкі на левы бок экрана, пад вялікі палец левай рукі. Па змаўчанні выключана: кнопкі справа.</string>
+    <string name="buttons_left_hand_summary">Выключана: кнопкі справа</string>
+</resources>

@@ -19,6 +19,7 @@
 package org.meshtastic.feature.settings.component
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
@@ -57,6 +59,9 @@ import org.meshtastic.core.resources.button_style_classic
 import org.meshtastic.core.resources.button_style_glass
 import org.meshtastic.core.resources.button_style_outline_glass
 import org.meshtastic.core.resources.button_style_summary
+import org.meshtastic.core.resources.buttons_left_hand
+import org.meshtastic.core.resources.buttons_left_hand_info
+import org.meshtastic.core.resources.buttons_left_hand_summary
 import org.meshtastic.core.resources.chart_motion_scale
 import org.meshtastic.core.resources.chart_motion_style
 import org.meshtastic.core.resources.chart_motion_style_bottom
@@ -206,6 +211,7 @@ import org.meshtastic.core.resources.route_motion_style_thicken
 import org.meshtastic.core.resources.value_motion_scale
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.LookPreview
 import org.meshtastic.core.ui.component.SliderPreference
@@ -214,6 +220,8 @@ import org.meshtastic.core.ui.icon.DisplaySettings
 import org.meshtastic.core.ui.icon.Download
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Upload
+import org.meshtastic.core.ui.icon.WavingHand
+import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.feature.settings.radio.rememberSettingsBackupActions
 
 private const val STRENGTH_STEP = 5
@@ -332,8 +340,34 @@ fun ElementBasicSettings(options: UiOptions, onChange: (String, Int) -> Unit) {
         onItemSelected = { onChange(UiOptions.BUTTON_STYLE, it) },
         summary = stringResource(Res.string.button_style_summary),
     )
+    ButtonSideSetting(options, onChange)
     ChartStyleSettings(options, onChange)
     NodeChipStyleSettings(options, onChange)
+}
+
+/** The buttons on the right (the default) or on the left, for the left-handed; it works on every screen. */
+@Composable
+private fun ButtonSideSetting(options: UiOptions, onChange: (String, Int) -> Unit) {
+    val left = options[UiOptions.BUTTON_SIDE] == UiOptions.BUTTON_SIDE_LEFT
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        SwitchListItem(
+            text = stringResource(Res.string.buttons_left_hand),
+            supportingText = stringResource(Res.string.buttons_left_hand_summary),
+            leadingIcon = MeshtasticIcons.WavingHand,
+            checked = left,
+            modifier = Modifier.weight(1f),
+            onClick = {
+                val side = if (left) UiOptions.BUTTON_SIDE_RIGHT else UiOptions.BUTTON_SIDE_LEFT
+                Logger.i { "Wygląd: przyciski po ${if (left) "prawej" else "lewej"} stronie" }
+                onChange(UiOptions.BUTTON_SIDE, side)
+            },
+        )
+        InfoButton(
+            Res.string.buttons_left_hand,
+            Res.string.buttons_left_hand_info,
+            tint = MaterialTheme.colorScheme.StatusYellow,
+        )
+    }
 }
 
 /** One look for all the groups of a part of the app. */

@@ -26,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.unit.dp
@@ -87,7 +86,7 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
         // the app (same package), so they follow the button style chosen in the settings, ours by default.
         InfoWindow(title = stringResource(Res.string.translation_notice_title), onDismiss = {}, closeCross = false) {
             Text(text = stringResource(Res.string.translation_notice_body))
-            Row(modifier = Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(modifier = Modifier.align(buttonsAlignment()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = {
                         Logger.withTag("TranslationNotice").i { "Report chosen" }

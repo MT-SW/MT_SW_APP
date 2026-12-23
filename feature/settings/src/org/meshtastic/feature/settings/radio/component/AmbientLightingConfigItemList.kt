@@ -47,6 +47,7 @@ import org.meshtastic.core.resources.schema_ambientlighting_led_state
 import org.meshtastic.core.resources.schema_ambientlighting_led_state_description
 import org.meshtastic.core.resources.schema_ambientlighting_red
 import org.meshtastic.core.resources.schema_ambientlighting_red_description
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.RgbColorPicker
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
@@ -154,8 +155,10 @@ private fun LedColorFields(
                 )
             },
         )
-        TextButton(onClick = { showAdvanced = !showAdvanced }, modifier = Modifier.padding(horizontal = 8.dp)) {
-            Text(stringResource(Res.string.advanced))
+        ButtonRow {
+            TextButton(onClick = { showAdvanced = !showAdvanced }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                Text(stringResource(Res.string.advanced))
+            }
         }
         if (showAdvanced) {
             LedColorNumberFields(config, enabled, focusManager, onConfigChange)
