@@ -835,7 +835,8 @@ private fun MapFrameStats(mapState: MapState) {
                     if (frames >= FRAME_WINDOW) {
                         if (slow > 0) {
                             Logger.i {
-                                "Mapa ($mapRendererUsed): klatek $frames, wolnych $slow, najdłuższa przerwa $longest ms, " +
+                                "Mapa ($mapRendererUsed): klatek $frames, wolnych $slow, najdłuższa " +
+                                "przerwa $longest ms, " +
                                     "pochylenie ${mapState.cameraPosition.pitch.toInt()}°"
                             }
                         }

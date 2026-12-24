@@ -193,7 +193,8 @@ private suspend fun measureMove(mapState: MapState) = coroutineScope {
             val mapFrames = times.count
             val details = times.take()
             Logger.i {
-                "Mapa ($mapRendererUsed): ruch $total ms, klatki ekranu $screenFrames, wolne $slow, najdłuższa $longest ms, " +
+                "Mapa ($mapRendererUsed): ruch $total ms, klatki ekranu $screenFrames, wolne $slow, " +
+                "najdłuższa $longest ms, " +
                     "${mapFrames * MILLIS_PER_SECOND / total} klatek mapy na sekundę; $details"
             }
         }
