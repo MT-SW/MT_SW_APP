@@ -44,6 +44,8 @@ schemes:
         MTSWWidget: all
     run:
       config: Release
+      # Xcode tylko instaluje i uruchamia, bez podłączania debuggera. / Install and launch only, no debugger.
+      debugEnabled: false
     test:
       config: Release
     profile:
