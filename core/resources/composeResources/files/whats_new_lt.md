@@ -20,6 +20,7 @@
 - Įrenginio nustatymų kopija prieš programinės įrangos atnaujinimą (pavadinimai, konfigūracija, moduliai, kanalai, raktai): pagal numatytuosius įjungta, su atkūrimo mygtuku ir parinktimi automatiškai atkurti po valymo (pagal numatytuosius išjungta).
 - **Multiplexer TCP/BT (anksčiau „TCP tiltas“).** Įrenginį dabar galima pasiekti ir per Bluetooth (visos versijos, vienu metu vienas įrenginys). Kiekvieną naują klientą reikia patvirtinti. Dalijimąsi įjungiate patys ir tik prijungus įrenginį; jis išsijungia atsijungus ir uždarius programą.
 - **Google TV (Android).** Programėlę galima valdyti televizoriaus pulteliu: įprasta navigacijos juosta ir siuntimo mygtukas po žinutės lauku. Neišbandyta televizoriuje. Televizoriaus versijos kol kas neleidžiame.
+- **Pokalbis.** Laukas ir mygtukai sklando virš žinučių be juodos juostos.
 - **Atsakymas į žinutę.** Pašnekovo spalvos kortelė su jo ženkleliu ir vardu.
 - **Android: juodas žemėlapis kai kuriuose emuliatoriuose.** Žemėlapis vėl rodomas.
 - **Windows: sklandesnis veikimas.** Programa dabar piešia per OpenGL.

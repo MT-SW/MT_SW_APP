@@ -215,6 +215,9 @@ import org.meshtastic.feature.messaging.component.TranslationModelDownloadDialog
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.sdk.ConnectionState
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.calculateEndPadding
 
 internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
 internal const val TRANSPARENT_MODE_SEND_NOTICE_TAG = "transparent_mode_send_notice"
@@ -834,11 +837,19 @@ fun MessageScreen(
             }
         },
     ) { paddingValues ->
+        // MT_SW: the field, the reply card and the rows above it float over the messages, with no strip of their own, so
+        // the list keeps the bottom padding inside (as room to scroll) instead of ending above them.
+        val layoutDirection = LocalLayoutDirection.current
+        val bottomInset = paddingValues.calculateBottomPadding()
         // On a TV this catch-all focus target would swallow the D-pad before it reaches a message.
         val listFocus = if (LocalTvMode.current) Modifier else Modifier.focusable()
         Box(
             Modifier.fillMaxSize()
-                .padding(paddingValues)
+                .padding(
+                    start = paddingValues.calculateStartPadding(layoutDirection),
+                    top = paddingValues.calculateTopPadding(),
+                    end = paddingValues.calculateEndPadding(layoutDirection),
+                )
                 // Any touch on the messages (tap, also on a message, or drag) hides the keyboard; nothing is consumed.
                 .pointerInput(Unit) {
                     awaitEachGesture {
@@ -863,6 +874,7 @@ fun MessageScreen(
                         contactKey = contactKey,
                         firstUnreadMessageUuid = firstUnreadMessageUuid,
                         hasUnreadMessages = hasUnreadMessages == true,
+                        bottomInset = bottomInset,
                         filteredCount = filteredCount,
                         showFiltered = showFiltered,
                         filteringDisabled = filteringDisabled,
@@ -925,7 +937,7 @@ fun MessageScreen(
             val showPill = reveal != null && pendingCount >= NEW_MESSAGES_NOTICE_FROM && !reveal.following
             FadeMotion(
                 value = pendingCount.takeIf { showPill },
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset + 8.dp),
             ) { count ->
                 PendingMessagesPill(
                     count = count,
@@ -936,7 +948,7 @@ fun MessageScreen(
                 visible = !showPill && showScrollFab,
                 modifier = Modifier.matchParentSize(),
             ) {
-                Box(modifier = Modifier.fillMaxSize()) {
+                Box(modifier = Modifier.fillMaxSize().padding(bottom = bottomInset)) {
                     ScrollToBottomFab(
                         coroutineScope = coroutineScope,
                         listState = listState,
@@ -1484,7 +1496,10 @@ internal fun MessageInput(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                        modifier =
+                        Modifier.weight(1f)
+                            .padding(horizontal = 8.dp)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
                     )
                 } else {
                     Spacer(modifier = Modifier.weight(1f))
@@ -1496,7 +1511,12 @@ internal fun MessageInput(
                     // No movement of its own on the way out: it leaves together with the row.
                     exit = fadeOut(tween(rowMillis)),
                 ) {
-                    FormattingToolbar(state = textFieldState, modifier = Modifier.padding(horizontal = 8.dp))
+                    FormattingToolbar(
+                        state = textFieldState,
+                        modifier =
+                        Modifier.padding(horizontal = 8.dp)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+                    )
                 }
             }
         }

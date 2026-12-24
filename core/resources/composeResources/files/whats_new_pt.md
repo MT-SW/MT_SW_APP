@@ -20,6 +20,7 @@
 - Cópia das definições do dispositivo antes da atualização de firmware (nomes, configuração, módulos, canais, chaves): ativada por predefinição, com botão de restauro e opção de restauro automático depois de limpar (desligada por predefinição).
 - **Multiplexer TCP/BT (antes “Ponte TCP”).** O dispositivo pode agora ser partilhado também por Bluetooth (todas as versões, um dispositivo de cada vez). Cada novo cliente tem de ser aprovado. A partilha ativa-se manualmente e apenas com o dispositivo ligado; desliga-se sozinha ao desligar e ao fechar a aplicação.
 - **Google TV (Android).** A aplicação pode ser controlada com o comando da televisão: barra de navegação normal e botão de envio por baixo do campo da mensagem. Não testado na televisão. Por agora não publicamos a versão para televisão.
+- **Conversa.** O campo e os botões flutuam sobre as mensagens, sem faixa preta.
 - **Responder a uma mensagem.** Um cartão na cor da pessoa, com o distintivo e o nome.
 - **Android: mapa preto em alguns emuladores.** O mapa volta a aparecer.
 - **Windows: funcionamento mais fluido.** O programa passa a desenhar com OpenGL.

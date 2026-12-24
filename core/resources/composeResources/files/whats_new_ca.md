@@ -20,6 +20,7 @@
 - Còpia de la configuració del dispositiu abans d'actualitzar el firmware (noms, configuració, mòduls, canals, claus): activada per defecte, amb botó de restauració i opció de restauració automàtica després d'esborrar (desactivada per defecte).
 - **Multiplexor TCP/BT (abans «Pont TCP»).** El dispositiu es pot compartir ara també per Bluetooth (totes les versions, un dispositiu alhora). Cada client nou s'ha d'aprovar. La compartició s'activa manualment i només amb el dispositiu connectat; es desactiva sola en desconnectar-se i en tancar l'aplicació.
 - **Google TV (Android).** L'aplicació es pot controlar amb el comandament del televisor: barra de navegació normal i botó d'enviament sota el camp del missatge. No comprovat en televisor. De moment no publiquem la versió per a televisor.
+- **Conversa.** El camp i els botons suren sobre els missatges, sense franja negra.
 - **Respondre un missatge.** Una targeta amb el color, la insígnia i el nom de la persona.
 - **Android: mapa negre en alguns emuladors.** El mapa torna a aparèixer.
 - **Windows: funcionament més fluid.** El programa ara dibuixa amb OpenGL.

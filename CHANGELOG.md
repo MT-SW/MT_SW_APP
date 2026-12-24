@@ -25,6 +25,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Nowe funkcje
 
 * **Telewizor obsłużysz pilotem (Android TV / Google TV).** Gry i Chirpy Hop, alarm SOS, przesuwanie mapy (strzałki obok powiększania), ekran radia i widok horyzontu działają z pilotem. Brak okna wyboru plików nie zamyka już aplikacji. O nowej wersji mówi okno po uruchomieniu (telewizor nie pokazuje powiadomień), a Ustawienia → „Na telewizorze” opisują, czego telewizor nie pozwala. Wersja na telewizor została poprawiona, ale nie jest jeszcze przetestowana i na razie jej nie wydajemy.
+* **Rozmowa.** Pole pisania, odpowiadanie i przyciski unoszą się nad wiadomościami, bez czarnego pasa na dole.
 * **Odpowiadanie na wiadomość.** Zamiast paska nad polem pisania jest kafelek w kolorze osoby, której odpowiadasz, z jej plakietką i nazwą.
 * **Android: czarna mapa na części emulatorów.** Mapa znów się na nich pojawia.
 * **Windows: płynniejsze działanie.** Program rysuje teraz przez OpenGL, co usuwa trzaski i przycięcia kursora zgłoszone przez testera.
@@ -1297,6 +1298,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### New features
 
 * **A TV can be used with its remote (Android TV / Google TV).** The games and Chirpy Hop, the SOS alarm, moving the map (arrows next to zoom), the radio screen and the horizon view work with a remote. A missing file window no longer closes the app. A new version is announced in a window at start (a TV shows no notifications), and Settings → "On a TV" lists what a TV does not allow. The TV version has been improved, but it is not tested yet and we are not releasing it for now.
+* **Conversation.** The text field, the reply card and the buttons float over the messages, with no black strip at the bottom.
 * **Replying to a message.** Instead of a bar above the text field there is a card in the colour of the person you answer, with their badge and name.
 * **Android: black map on some emulators.** The map shows up on them again.
 * **Windows: smoother running.** The program now draws with OpenGL, which removes the crackles and pointer hitches a tester reported.

@@ -99,6 +99,7 @@ import org.meshtastic.feature.messaging.component.UnreadMessagesDivider
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.time.TimeSource
+import androidx.compose.ui.unit.Dp
 
 private const val WAITING_LOAD_MS = 1_500L
 
@@ -141,6 +142,8 @@ internal data class MessageListPagedState(
     /** New messages held back to be let in one by one; null shows everything. */
     val reveal: MessageRevealState? = null,
     val hasUnreadMessages: Boolean = false,
+    /** MT_SW: what floats over the lower end of the list (the field and the rows above it); the list runs under it. */
+    val bottomInset: Dp = 0.dp,
     val filteredCount: Int = 0,
     val showFiltered: Boolean = false,
     val filteringDisabled: Boolean = false,
@@ -360,7 +363,7 @@ private fun MessageListPagedContent(
             modifier = Modifier.fillMaxSize(),
             state = listState,
             reverseLayout = true,
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = PaddingValues(bottom = 24.dp + state.bottomInset),
         ) {
             // No message to hang under: the waiting ones are a row of their own.
             if (state.waiting.isNotEmpty() && waitingUnder < 0) {

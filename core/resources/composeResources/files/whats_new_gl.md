@@ -20,6 +20,7 @@
 - Copia dos axustes do dispositivo antes da actualización do firmware (nomes, configuración, módulos, canles, chaves): activada por defecto, con botón de restauración e opción de restauración automática despois dun borrado (desactivada por defecto).
 - **Multiplexor TCP/BT (antes «Pontella TCP»).** O dispositivo pode agora compartirse tamén por Bluetooth (todas as versións, un dispositivo de cada vez). Cada novo cliente hai que aprobalo. Compartir actívao ti a man e só con o dispositivo conectado; desactívase só ao desconectar e ao pechar a aplicación.
 - **Google TV (Android).** A aplicación pode controlarse co mando da televisión: barra normal de navegación e botón de envío baixo o campo da mensaxe. Non probado na televisión. Polo momento non publicamos a versión para televisor.
+- **Conversa.** O campo e os botóns flotan sobre as mensaxes, sen franxa negra.
 - **Responder a unha mensaxe.** Unha tarxeta coa cor, a insignia e o nome da persoa.
 - **Android: mapa negro nalgúns emuladores.** O mapa volve aparecer.
 - **Windows: funcionamento máis fluído.** O programa debuxa agora con OpenGL.

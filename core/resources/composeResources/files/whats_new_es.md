@@ -20,6 +20,7 @@
 - Copia de los ajustes del dispositivo antes de actualizar el firmware (nombres, configuración, módulos, canales, claves): activada por defecto, con botón de restauración y opción de restauración automática tras el borrado (desactivada por defecto).
 - **Multiplexor TCP/BT (antes «Puente TCP»).** El dispositivo ahora también se puede compartir por Bluetooth (todas las versiones, un dispositivo a la vez). Hay que aprobar a cada nuevo cliente. Usted activa el uso compartido manualmente y solo con el dispositivo conectado; se desactiva solo al desconectarse y al cerrar la aplicación.
 - **Google TV (Android).** La aplicación se puede controlar con el mando de la televisión: barra de navegación normal y botón de envío bajo el campo de mensajes. No probado en televisor. Por ahora no publicamos la versión para televisor.
+- **Conversación.** El campo y los botones flotan sobre los mensajes, sin franja negra.
 - **Responder un mensaje.** Una tarjeta con el color, la insignia y el nombre de la persona.
 - **Android: mapa negro en algunos emuladores.** El mapa vuelve a aparecer.
 - **Windows: funcionamiento más fluido.** El programa ahora dibuja con OpenGL.

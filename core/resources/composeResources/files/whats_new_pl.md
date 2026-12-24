@@ -20,6 +20,7 @@
 - Kopia ustawień urządzenia przed aktualizacją firmware (nazwy, konfiguracja, moduły, kanały, klucze): domyślnie włączona, z przyciskiem przywracania i opcją samoczynnego przywrócenia po wyczyszczeniu (domyślnie wyłączona).
 - **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić. Udostępnianie włączasz ręcznie i tylko przy połączonym urządzeniu; wyłącza się samo przy rozłączeniu i zamknięciu aplikacji.
 - **Google TV (Android).** Aplikacją można sterować pilotem na telewizorze: zwykły pasek nawigacji i przycisk wysyłania pod polem wiadomości. Wersja na telewizor została poprawiona, ale nie jest jeszcze przetestowana i na razie jej nie wydajemy.
+- **Rozmowa.** Pole pisania, odpowiadanie i przyciski unoszą się nad wiadomościami, bez czarnego pasa na dole.
 - **Odpowiadanie na wiadomość.** Zamiast paska nad polem pisania jest kafelek w kolorze osoby, której odpowiadasz, z jej plakietką i nazwą.
 - **Android: czarna mapa na części emulatorów.** Mapa znów się na nich pojawia.
 - **Windows: płynniejsze działanie.** Program rysuje teraz przez OpenGL, co usuwa trzaski i przycięcia kursora zgłoszone przez testera.
