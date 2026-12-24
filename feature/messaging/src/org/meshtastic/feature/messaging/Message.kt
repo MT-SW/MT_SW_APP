@@ -37,6 +37,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -95,6 +97,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
@@ -181,6 +184,7 @@ import org.meshtastic.core.ui.component.holdBuzz
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
+import org.meshtastic.core.ui.component.scrollbarRoom
 import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.core.ui.component.steerToIndex
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -215,10 +219,6 @@ import org.meshtastic.feature.messaging.component.TranslationModelDownloadDialog
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.sdk.ConnectionState
 import kotlin.math.roundToInt
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.foundation.layout.calculateEndPadding
-import org.meshtastic.core.ui.component.scrollbarRoom
 
 internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
 internal const val TRANSPARENT_MODE_SEND_NOTICE_TAG = "transparent_mode_send_notice"
@@ -838,7 +838,8 @@ fun MessageScreen(
             }
         },
     ) { paddingValues ->
-        // MT_SW: the field, the reply card and the rows above it float over the messages, with no strip of their own, so
+        // MT_SW: the field, the reply card and the rows above it float over the messages, with no strip of their own,
+        // so
         // the list keeps the bottom padding inside (as room to scroll) instead of ending above them.
         val layoutDirection = LocalLayoutDirection.current
         val bottomInset = paddingValues.calculateBottomPadding()

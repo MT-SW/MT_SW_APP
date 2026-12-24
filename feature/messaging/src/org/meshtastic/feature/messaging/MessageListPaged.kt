@@ -57,6 +57,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigationevent.NavigationEventInfo
@@ -99,7 +100,6 @@ import org.meshtastic.feature.messaging.component.UnreadMessagesDivider
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.time.TimeSource
-import androidx.compose.ui.unit.Dp
 
 private const val WAITING_LOAD_MS = 1_500L
 

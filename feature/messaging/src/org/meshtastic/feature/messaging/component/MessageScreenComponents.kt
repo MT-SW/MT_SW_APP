@@ -19,6 +19,11 @@
 package org.meshtastic.feature.messaging.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -41,6 +46,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -70,6 +76,7 @@ import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.QuickChatAction
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.alert_bell_text
 import org.meshtastic.core.resources.auto_retry_about
@@ -110,7 +117,6 @@ import org.meshtastic.core.resources.overflow_menu
 import org.meshtastic.core.resources.quick_chat
 import org.meshtastic.core.resources.quick_chat_hide
 import org.meshtastic.core.resources.quick_chat_show
-import org.meshtastic.core.resources.reply
 import org.meshtastic.core.resources.replying_to
 import org.meshtastic.core.resources.scroll_to_bottom
 import org.meshtastic.core.resources.search_messages
@@ -128,6 +134,8 @@ import org.meshtastic.core.ui.component.FloatingActionButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticTextDialog
+import org.meshtastic.core.ui.component.NODE_TINT_EMPHASIZED
+import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.NodeKeyStatusIcon
 import org.meshtastic.core.ui.component.OpenInPanelButton
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -135,7 +143,11 @@ import org.meshtastic.core.ui.component.SecurityIcon
 import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.fabCorner
+import org.meshtastic.core.ui.component.nodeBorderStroke
+import org.meshtastic.core.ui.component.nodeTintedContainer
+import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.smartScrollToIndex
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -172,20 +184,7 @@ import org.meshtastic.feature.messaging.canCheckInternet
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.rememberedGateways
 import org.meshtastic.proto.ChannelSet
-import androidx.compose.material3.Surface
-import org.meshtastic.core.ui.component.NodeChip
-import org.meshtastic.core.ui.component.NODE_TINT_EMPHASIZED
-import org.meshtastic.core.ui.component.nodeBorderStroke
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.core.tween
-import org.meshtastic.core.ui.component.rememberMotionScale
 import kotlin.math.roundToInt
-import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.ui.component.elementLook
-import org.meshtastic.core.ui.component.nodeTintedContainer
 
 // region ── ScrollToBottomFab ──
 
