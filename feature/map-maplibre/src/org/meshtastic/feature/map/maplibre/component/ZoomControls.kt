@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.maplibre.compose.camera.CameraAnimation
@@ -73,6 +74,20 @@ private const val TILT_3D_DEGREES = 55.0
 private const val TILTED_ABOVE_DEGREES = 1.0
 
 /**
+ * MT_SW: a map button may still be on screen after the map under it was closed (a black map on an emulator), and moving
+ * a closed map throws, which closed the app.
+ */
+private fun CoroutineScope.onOpenMap(mapState: MapState, action: suspend MapState.() -> Unit) {
+    launch {
+        if (mapState.isClosed) {
+            Logger.w { "Mapa: przycisk pominięty, mapa jest już zamknięta" }
+        } else {
+            mapState.action()
+        }
+    }
+}
+
+/**
  * Zoom controls in the lower trailing corner of a map, where Google Maps draws its own.
  *
  * Every MapLibre surface calls this, so the control sits in the same place on all of them. Written as a [BoxScope]
@@ -100,14 +115,14 @@ internal fun BoxScope.MapZoom(
 
     MapZoomControls(
         compact = centered,
-        onZoomIn = { scope.launch { mapState.zoomBy(ZOOM_STEP, zoomRange) } },
-        onZoomOut = { scope.launch { mapState.zoomBy(-ZOOM_STEP, zoomRange) } },
+        onZoomIn = { scope.onOpenMap(mapState) { zoomBy(ZOOM_STEP, zoomRange) } },
+        onZoomOut = { scope.onOpenMap(mapState) { zoomBy(-ZOOM_STEP, zoomRange) } },
         onToggleTilt =
         if (tiltSwitch) {
             {
                 val target = if (tilted) 0.0 else TILT_3D_DEGREES
                 Logger.i { "Mapa: przycisk widoku 3D, pochylenie ${mapState.cameraPosition.pitch} -> $target" }
-                scope.launch { mapState.animateCamera(CameraUpdate(pitch = target), CameraAnimation.Ease.Standard) }
+                scope.onOpenMap(mapState) { animateCamera(CameraUpdate(pitch = target), CameraAnimation.Ease.Standard) }
             }
         } else {
             null
@@ -145,7 +160,7 @@ private fun BoxScope.MapPanButtons(mapState: MapState) {
                 shown.height * (HALF + down * PAN_PART),
             )
         val target = viewport.positionFromScreenLocation(spot) ?: return
-        scope.launch { mapState.animateCamera(CameraUpdate(center = target), CameraAnimation.Ease.Standard) }
+        scope.onOpenMap(mapState) { animateCamera(CameraUpdate(center = target), CameraAnimation.Ease.Standard) }
     }
 
     Row(
