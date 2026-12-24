@@ -176,7 +176,6 @@ import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScreenSettled
-import org.meshtastic.core.ui.component.smartScrollToIndex
 import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.History
@@ -470,8 +469,6 @@ fun MessageScreen(
             enabled = gradualMessages,
             listState = listState,
             messages = pagedMessages,
-            hasUnread = hasUnreadMessages,
-            firstUnreadUuid = firstUnreadMessageUuid,
             listReady = listReady,
         )
     val pendingCount by remember(reveal) { derivedStateOf { reveal?.held(pagedMessages)?.size ?: 0 } }
@@ -512,13 +509,7 @@ fun MessageScreen(
 
             val index = firstUnreadIndex
             if (index != null) {
-                // Sliding in starts at the last read message; the old way shows some unread ones right away.
-                if (gradualMessages && slidesIn(index)) {
-                    val targetIndex = (index + 1).coerceAtMost(pagedMessages.itemCount - 1)
-                    listState.smartScrollToIndex(coroutineScope = coroutineScope, targetIndex = targetIndex)
-                } else {
-                    coroutineScope.launch { listState.scrollToFirstUnread(index) }
-                }
+                coroutineScope.launch { listState.scrollToFirstUnread(index) }
                 hasPerformedInitialScroll = true
             } else {
                 // The first unread message is deeper than the currently loaded pages.

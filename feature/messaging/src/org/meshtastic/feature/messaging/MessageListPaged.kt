@@ -469,7 +469,8 @@ private fun MessageListPagedContent(
                     val hasLine = opensLine || message.uuid == divider.messageId
                     val drawnWithoutLine = remember { BooleanArray(1) }
                     SideEffect {
-                        if (!hasLine) drawnWithoutLine[0] = true
+                        // Only a list already shown can be seen to move; while it opens, the line is simply there.
+                        if (!hasLine && itemAnimations) drawnWithoutLine[0] = true
                         if (opensLine && isNewMessage) divider.claim(message.uuid)
                     }
 
