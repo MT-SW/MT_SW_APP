@@ -52,5 +52,12 @@ internal val LocalMapLibreRuntimeProbe = staticCompositionLocalOf<() -> Boolean>
 /** Whether the map is built only once its screen has slid in, see [rememberMapMayBeBuilt]. */
 internal expect val mapBuiltAfterScreen: Boolean
 
-/** The map's render settings. Android also names the graphics API, see its actual. */
-internal expect fun mapRenderOptions(maximumFps: Int): RenderOptions
+/**
+ * MT_SW: the map draws at most this often. Unlimited it follows the screen (120 times a second on many phones), which
+ * costs power and heat for a map that could not keep that pace anyway. The rest of the app is not limited.
+ */
+internal const val MAP_MAXIMUM_FPS = 60
+
+/** The map's render settings. Android also names the graphics API and looks at the screen, see its actual. */
+@Composable
+internal expect fun rememberMapRenderOptions(): RenderOptions

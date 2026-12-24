@@ -18,9 +18,13 @@ package org.meshtastic.feature.map.maplibre
 
 import android.os.Build
 import android.os.Process
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalView
 import co.touchlab.kermit.Logger
 import org.maplibre.compose.map.RenderBackend
 import org.maplibre.compose.map.RenderOptions
+import kotlin.math.roundToInt
 import kotlin.time.TimeSource
 
 /**
@@ -55,10 +59,23 @@ internal actual fun isMapLibreRuntimeAvailable(): Boolean = runtimeAvailable
  * MT_SW: OpenGL ES on every Android device. The library would pick Vulkan wherever the system claims to have it, and
  * does not fall back: on an emulator that claims it without a usable GPU the map stayed black ("No Vulkan compatible
  * GPU").
+ *
+ * The frame limit is only set where the screen is faster than it. On a 60 Hz screen there is nothing to limit, and the
+ * engine keeps to a limit by skipping screen refreshes, so one that arrives a little early could cost a frame.
  */
-internal actual fun mapRenderOptions(maximumFps: Int): RenderOptions = RenderOptions {
-    this.maximumFps = maximumFps
-    renderBackend = RenderBackend.OpenGl
+@Composable
+internal actual fun rememberMapRenderOptions(): RenderOptions {
+    val refreshRate = LocalView.current.display?.refreshRate ?: 0f
+    return remember(refreshRate) {
+        val limit = MAP_MAXIMUM_FPS.takeUnless { refreshRate > 0f && refreshRate < MAP_MAXIMUM_FPS + REFRESH_SLACK_HZ }
+        Logger.i { "Mapa: ekran ${refreshRate.roundToInt()} Hz, limit klatek mapy ${limit ?: "brak"}" }
+        RenderOptions {
+            maximumFps = limit
+            renderBackend = RenderBackend.OpenGl
+        }
+    }
 }
+
+private const val REFRESH_SLACK_HZ = 2f
 
 internal actual val mapBuiltAfterScreen: Boolean = true
