@@ -164,7 +164,7 @@
 - **Testet av assistenten och /sprzet på polska (alla versioner).** I den polska appen var testfrågan och hårdvarurapporten på engelska. Nu har de appens språk, och platsen där diktering fungerar beskrivs på polska. Jämförelsen av NPU och grafikkort finns också på polska. På iPhone/iPad visar diktertestet var den fungerar (tidigare "?").
 - **Val av loggmapp kan hoppas över (alla versioner).** Knappen "Spara i appens mapp" vid start och under "Data och loggar". På iPad, där valfönstret inte släppte igenom, kommer du nu in i appen. Loggmappen finns under avsnittet "Mappar", bredvid fotomappen. Loggdelen är ordnad, med egna ikoner.
 - ”Koppla från” och ”Stoppa anslutning” fungerar vid första tryckningen, även när USB-anslutningen misslyckas eller portadressen har ändrats.
-- **Konversationen hoppar inte längre när ”Nya meddelanden här nedan” visas.** De äldre meddelandena flyttas i en enda mjuk rörelse. Det som väntade när du öppnar en konversation finns där direkt.
+- **Konversationen hoppar inte längre när ”Nya meddelanden här nedan” visas.** De äldre meddelandena flyttas i en enda mjuk rörelse.
 ## orig | Ändringar jämfört med originalet
 - Uppdaterat till originalet i version 2.8.6.
 

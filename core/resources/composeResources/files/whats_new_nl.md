@@ -164,7 +164,7 @@
 - **Assistent-test en /sprzet in de taal van de app (alle versies).** In de Poolse app kwamen de testvraag en het hardwarerapport in het Engels. Beide gebruiken nu de taal van de app, en de plek waar dictatie draait staat daar in het Pools. De vergelijking van NPU en grafische kaart volgt ook de taal van de app. Op iPhone/iPad zegt de dictatietest nu waar dictatie draait (er stond „?”).
 - **De keuze van de logmap kan worden overgeslagen (alle versies).** De knop „Opslaan in de appmap” bij de start en in „Gegevens en logs”. Op een iPad waar het mapvenster niet doorliet, kan de app nu worden geopend. De logmap staat in het gedeelte „Mappen”, naast de fotomap. Het logdeel is opgeruimd, met aparte pictogrammen.
 - “Verbinding verbreken” en “Verbinden stoppen” werken bij de eerste tik, ook als verbinden via USB mislukt of het poortadres is gewijzigd.
-- **Het gesprek springt niet meer als „Nieuwe berichten hieronder“ verschijnt.** De oudere berichten schuiven in één vloeiende beweging omhoog. Wat er wachtte toen je een gesprek opende, staat er meteen.
+- **Het gesprek springt niet meer als „Nieuwe berichten hieronder“ verschijnt.** De oudere berichten schuiven in één vloeiende beweging omhoog.
 ## orig | Wijzigingen ten opzichte van het origineel
 - Bijgewerkt naar het origineel, versie 2.8.6.
 

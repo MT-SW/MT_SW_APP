@@ -164,7 +164,7 @@
 - **Asistan testi ve /sprzet Lehçe (tüm sürümler).** Lehçe uygulamada test sorusu ve donanım raporu İngilizceydi. Artık uygulamanın dilinde; sesle yazmanın nerede çalıştığı da Lehçe açıklanır. NPU ile ekran kartının karşılaştırması da Lehçedir. iPhone/iPad'de sesle yazma testi, işlemin nerede çalıştığını gösterir (önceden „?”).
 - **Günlük klasörü seçimi atlanabilir (tüm sürümler).** Açılışta ve „Veriler ve günlükler” bölümünde „Uygulama klasörüne kaydet” düğmesi vardır. Seçim penceresinin ilerlemesine izin vermediği iPad'de artık uygulamaya girilebilir. Günlük klasörü „Klasörler” bölümünde, fotoğraf klasörünün yanındadır. Günlüklerle ilgili bölüm düzenlendi ve ayrı simgeleri var.
 - “Bağlantıyı kes” ve “Bağlanmayı durdur” ilk dokunuşta çalışır; USB ile bağlanma başarısız olduğunda veya bağlantı noktası adresi değiştiğinde de.
-- **“Yeni mesajlar aşağıda” göründüğünde sohbet artık zıplamıyor.** Eski mesajlar tek ve akıcı bir hareketle yer değiştirir. Bir sohbeti açtığınızda bekleyenler hemen oradadır.
+- **“Yeni mesajlar aşağıda” göründüğünde sohbet artık zıplamıyor.** Eski mesajlar tek ve akıcı bir hareketle yer değiştirir.
 ## orig | Orijinale göre değişiklikler
 - Orijinal 2.8.6 sürümüne güncellendi.
 

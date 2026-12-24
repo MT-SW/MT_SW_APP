@@ -164,7 +164,7 @@
 - **Prueba del asistente y /sprzet en polaco (todas las versiones).** En la aplicación en polaco, la pregunta de prueba y el informe del hardware estaban en inglés. Ahora usan el idioma de la aplicación, y el lugar de funcionamiento del dictado se describe en polaco. También la comparación de NPU y tarjeta gráfica está en polaco. En iPhone/iPad, la prueba de dictado muestra dónde funciona (antes «?»).
 - **Se puede omitir la elección de carpeta para registros (todas las versiones).** Botón «Guardar en la carpeta de la aplicación» al arrancar y en «Datos y registros». En iPad, donde la ventana de elección no dejaba seguir, ahora se puede entrar en la aplicación. La carpeta de registros está en la sección «Carpetas», junto a la carpeta de fotos. La parte sobre registros está ordenada, con iconos propios.
 - «Desconectar» y «Detener conexión» funcionan al primer toque, también cuando falla la conexión por USB o cambió la dirección del puerto.
-- **La conversación ya no salta cuando aparece «Nuevos mensajes abajo».** Los mensajes más antiguos se mueven en un solo movimiento suave. Lo que esperaba al abrir una conversación está ahí de inmediato.
+- **La conversación ya no salta cuando aparece «Nuevos mensajes abajo».** Los mensajes más antiguos se mueven en un solo movimiento suave.
 ## orig | Cambios respecto al original
 - Actualizado al original en la versión 2.8.6.
 

@@ -164,7 +164,7 @@
 - **Teste do assistente e /sprzet no idioma do app (todas as versões).** Na versão em português, a pergunta de teste e o relatório de equipamento estavam em inglês. Agora usam o idioma do app, e o local de funcionamento do ditado é descrito em português. Também em português está a comparação de NPU e placa de vídeo. No iPhone/iPad, o teste de ditado mostra onde ele funciona (antes aparecia "?").
 - **Dá para pular a escolha de pasta para logs (todas as versões).** Botão "Salvar na pasta do app" na inicialização e em "Dados e logs". No iPad, onde a janela de escolha não deixava avançar, agora é possível entrar no app. A pasta de logs fica na seção "Pastas", ao lado da pasta de fotos. A parte sobre logs foi organizada, com ícones próprios.
 - “Desconectar” e “Parar conexão” funcionam no primeiro toque, mesmo quando a conexão por USB falha ou o endereço da porta mudou.
-- **A conversa não pula mais quando aparece “Novas mensagens abaixo”.** As mensagens mais antigas se movem em um único movimento suave. O que estava aguardando ao abrir uma conversa já está lá de imediato.
+- **A conversa não pula mais quando aparece “Novas mensagens abaixo”.** As mensagens mais antigas se movem em um único movimento suave.
 ## orig | Mudanças em relação ao original
 - Atualizado para o original na versão 2.8.6.
 

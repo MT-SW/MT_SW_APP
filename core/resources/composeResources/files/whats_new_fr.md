@@ -164,7 +164,7 @@
 - **Test de l'assistant et /sprzet en polonais (toutes les versions).** Dans l'application polonaise, la question de test et le rapport sur le matériel étaient en anglais. Désormais ils suivent la langue de l'application, et l'endroit de fonctionnement de la dictée est décrit en polonais. La comparaison NPU et carte graphique est aussi en polonais. Sur iPhone/iPad, le test de dictée indique où elle fonctionne (auparavant « ? »).
 - **Le choix du dossier des journaux peut être ignoré (toutes les versions).** Le bouton « Enregistrer dans le dossier de l'application » au démarrage et dans « Données et journaux ». Sur iPad, où la fenêtre de choix ne laissait pas passer plus loin, on peut désormais entrer dans l'application. Le dossier des journaux se trouve dans la section « Dossiers », à côté du dossier des photos. La partie sur les journaux est rangée, avec des icônes séparées.
 - « Déconnecter » et « Arrêter la connexion » fonctionnent dès la première pression, même quand la connexion USB échoue ou que l’adresse du port a changé.
-- **La conversation ne saute plus quand « Nouveaux messages au-dessous » apparaît.** Les messages plus anciens se déplacent en un seul mouvement fluide. Ce qui attendait quand on ouvre une conversation est là tout de suite.
+- **La conversation ne saute plus quand « Nouveaux messages au-dessous » apparaît.** Les messages plus anciens se déplacent en un seul mouvement fluide.
 ## orig | Changements par rapport à l'original
 - Mis à jour vers l'original dans la version 2.8.6.
 

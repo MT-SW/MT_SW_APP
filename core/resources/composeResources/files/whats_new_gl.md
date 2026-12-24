@@ -164,7 +164,7 @@
 - **Proba do asistente e /sprzet en galego (todas as versións).** Na aplicación en polaco a pregunta de proba e o informe do equipo estaban en inglés. Agora teñen o idioma da aplicación, e o lugar de funcionamento do ditado está descrito en galego. En galego está tamén a comparación da NPU e da tarxeta gráfica. En iPhone/iPad a proba do ditado amosa onde funciona (antes «?»).
 - **Pódese saltar a escolla do cartafol dos rexistros (todas as versións).** Botón «Gardar no cartafol da aplicación» ao iniciar e en «Datos e rexistros». No iPad, onde a xanela de escolla non deixaba seguir, agora pódese entrar na aplicación. O cartafol dos rexistros está na sección «Cartafoles», xunto ao cartafol das fotos. A parte dos rexistros está ordenada, con iconas propias.
 - «Desconectar» e «Deter conexión» funcionan desde o primeiro clic, tamén cando a conexión por USB non se consegue ou cambiou o enderezo do porto.
-- **A conversa xa non salta cando aparece «Novas mensaxes abaixo».** As mensaxes máis antigas móvense nun só movemento suave. O que estaba agardando ao abrir unha conversa xa está aí de inmediato.
+- **A conversa xa non salta cando aparece «Novas mensaxes abaixo».** As mensaxes máis antigas móvense nun só movemento suave.
 ## orig | Cambios respecto ao orixinal
 - Actualizado ao orixinal na versión 2.8.6.
 

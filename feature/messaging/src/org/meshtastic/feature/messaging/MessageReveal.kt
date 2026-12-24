@@ -71,6 +71,12 @@ private const val MAX_ONE_BY_ONE = 5
 private const val PILL_ALPHA = 0.82f
 
 /**
+ * Whether a conversation whose first unread message stands at [firstUnreadIndex] (0 is the newest) lets the unread ones
+ * slide in. A longer backlog is there at once and the list opens on its first unread message.
+ */
+internal fun slidesIn(firstUnreadIndex: Int): Boolean = firstUnreadIndex < MAX_ONE_BY_ONE
+
+/**
  * MT_SW: new messages of an open conversation do not appear all at once (nor wait behind an arrow): they are held back
  * and let in one after another from the bottom, only while the app is in front of the person and the list is at its
  * end. Somebody reading older messages is left alone; a small pill then says how many are waiting.
@@ -180,6 +186,8 @@ internal fun rememberMessageReveal(
     enabled: Boolean,
     listState: LazyListState,
     messages: LazyPagingItems<Message>,
+    hasUnread: Boolean?,
+    firstUnreadUuid: Long?,
     listReady: Boolean,
 ): MessageRevealState? {
     val state = remember(contactKey) { MessageRevealState() }
@@ -189,11 +197,21 @@ internal fun rememberMessageReveal(
         onPauseOrDispose { resumed = false }
     }
 
-    // Where to start: after everything there is. What was waiting when the conversation was opened is there at once
-    // (the list opens on the first unread one); only what arrives from now on slides in.
-    LaunchedEffect(state, enabled, messages.itemCount) {
-        if (!enabled || state.cutoff != null || messages.itemCount == 0) return@LaunchedEffect
-        val start = messages.itemSnapshotList.items.maxOfOrNull { it.receivedTime }
+    // Where to start: just before the first unread message, or after everything there is when all was read.
+    LaunchedEffect(state, enabled, messages.itemCount, hasUnread, firstUnreadUuid) {
+        if (!enabled || state.cutoff != null || messages.itemCount == 0 || hasUnread == null) return@LaunchedEffect
+        val items = messages.itemSnapshotList.items
+        val start =
+            if (hasUnread) {
+                val index = items.indexOfFirst { it.uuid == firstUnreadUuid }
+                when {
+                    index < 0 -> null
+                    slidesIn(index) -> items[index].receivedTime - 1
+                    else -> items.maxOf { it.receivedTime }
+                }
+            } else {
+                items.maxOfOrNull { it.receivedTime }
+            }
         state.cutoff = start
         state.startedAt = start
     }

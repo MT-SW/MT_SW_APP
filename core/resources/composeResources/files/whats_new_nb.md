@@ -164,7 +164,7 @@
 - **Assistenttest og /sprzet på polsk (alle versjoner).** I den polske appen var testspørsmålet og maskinvarerapporten på engelsk. Nå bruker de appspråket, og stedet der diktering fungerer, er beskrevet på polsk. Sammenligningen av NPU og grafikkort er også på polsk. På iPhone/iPad viser diktatesten hvor den fungerer (før var det «?»).
 - **Det går an å hoppe over valg av loggmappe (alle versjoner).** Knappen «Lagre i appmappen» finnes ved oppstart og i «Data og logger». På iPad, der valgvinduet ikke slapp videre, kommer du nå inn i appen. Loggmappen ligger i seksjonen «Mapper», ved siden av bildemappen. Loggdelen er ryddet opp, med egne ikoner.
 - «Koble fra» og «Stopp tilkobling» virker fra første klikk, også når tilkobling via USB mislykkes eller portadressen er endret.
-- **Samtalen hopper ikke lenger når «Nye meldinger nedenfor» vises.** De eldre meldingene flytter seg i én jevn bevegelse. Det som ventet da du åpnet en samtale, er der med én gang.
+- **Samtalen hopper ikke lenger når «Nye meldinger nedenfor» vises.** De eldre meldingene flytter seg i én jevn bevegelse.
 ## orig | Endringer fra originalen
 - Oppdatert til originalen i versjon 2.8.6.
 

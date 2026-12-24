@@ -164,7 +164,7 @@
 - **Test asistenta a /sprzet v polské verzi.** V polské aplikaci byly testovací dotaz a hlášení o hardwaru v angličtině. Nyní používají jazyk aplikace a místo, kde diktování funguje, je popsáno polsky. Polsky je také porovnání NPU a grafické karty. Na iPhonu/iPadu test diktování ukazuje, kde funguje (dříve „?“).
 - **Výběr složky pro logy lze přeskočit (všechny verze).** Tlačítko „Ukládat do složky aplikace“ při startu a v „Data a logy“. Na iPadu, kde okno výběru nepustilo dál, se nyní lze do aplikace dostat. Složka pro logy je v sekci „Složky“ vedle složky fotek. Část o logách je uspořádaná s vlastními ikonami.
 - „Odpojit“ a „Zastavit připojování“ fungují už na první klepnutí, i když se připojení přes USB nepodaří nebo se změnila adresa portu.
-- **Konverzace už při zobrazení „Nové zprávy“ neskáče.** Starší zprávy se posunou jedním plynulým pohybem. Co čekalo, když otevřete konverzaci, je hned na místě.
+- **Konverzace už při zobrazení „Nové zprávy“ neskáče.** Starší zprávy se posunou jedním plynulým pohybem.
 ## orig | Změny oproti originálu
 - Aktualizováno podle originálu ve verzi 2.8.6.
 
