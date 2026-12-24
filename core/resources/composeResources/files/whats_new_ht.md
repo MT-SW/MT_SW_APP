@@ -20,6 +20,7 @@
 - Kopi paramèt aparèy la anvan mizajou firmware (non, konfigirasyon, modil, kanal, kle): aktive pa defo, ak bouton pou retabli ak opsyon pou retabli otomatikman apre efasman (pa defo dezaktive).
 - **Multiplexer TCP/BT (anvan „Pon TCP”).** Aparèy la ka pataje kounye a tou pa Bluetooth (tout vèsyon, yon sèl aparèy alafwa). Chak nouvo kliyan dwe apwouve. Ou aktive pataj la ak men, sèlman lè aparèy la konekte; li etenn tou pou kont li lè w dekonekte oswa fèmen aplikasyon an.
 - **Google TV (Android).** Ou ka kontwole aplikasyon an ak telekòmand televizyon an: navigasyon nòmal ak bouton voye anba chan mesaj la. Pa teste sou televizyon an. Pou kounye a nou pa pibliye vèsyon televizyon an.
+- **Windows: fonksyone pi dous.** Pwogram nan desine ak OpenGL kounye a.
 - **Dekonekte ak plizyè aparèy.** Kat koneksyon an rete sou plas ou dekonekte a.
 - **Flèch desann nan yon konvèsasyon.** Li desann dousman kounye a, san sekous, menm depi lwen. Li ale sou mesaj li jwenn nan menm jan dousman.
 - **Pasrèl ki resevwa mesaj la.** Repons lan sonje epi li parèt tousuit pwochen fwa a.

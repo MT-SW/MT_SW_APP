@@ -20,6 +20,7 @@
 - Cópia das configurações do dispositivo antes da atualização de firmware (nomes, configuração, módulos, canais, chaves): ativada por padrão, com botão de restauração e opção de restauração automática após a limpeza (desligada por padrão).
 - **Multiplexador TCP/BT (antes "Ponte TCP").** O dispositivo agora também pode ser compartilhado via Bluetooth (todas as versões, um dispositivo por vez). Cada novo cliente precisa ser aprovado. O compartilhamento é ligado manualmente e somente com o dispositivo conectado; desliga sozinho ao desconectar e ao fechar o aplicativo.
 - **Google TV (Android).** O aplicativo pode ser controlado pelo controle remoto da TV: barra de navegação comum e botão de envio abaixo do campo de mensagem. Não testado na TV. Por enquanto não publicamos a versão para TV.
+- **Windows: funcionamento mais fluido.** O programa agora desenha com OpenGL.
 - **Desconectar com vários dispositivos.** O cartão de conexão fica no lugar desconectado.
 - **A seta para baixo em uma conversa.** Agora desce suavemente, sem tranco, mesmo de longe. Vai até a mensagem encontrada com a mesma suavidade.
 - **Gateways que receberam a mensagem.** A resposta fica salva e da próxima vez aparece na hora.

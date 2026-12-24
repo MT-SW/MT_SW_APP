@@ -20,6 +20,7 @@
 - Záloha nastavení zařízení před aktualizací firmwaru (názvy, konfigurace, moduly, kanály, klíče): ve výchozím stavu zapnutá, s tlačítkem obnovení a volbou automatického obnovení po vymazání (ve výchozím stavu vypnuto).
 - **Multiplexer TCP/BT (dříve „Most TCP“).** Zařízení lze nyní sdílet i přes Bluetooth (všechny verze, jedno zařízení najednou). Každého nového klienta je třeba schválit. Sdílení zapínáte ručně a jen při připojeném zařízení; vypne se samo při odpojení a zavření aplikace.
 - **Google TV (Android).** Aplikaci lze ovládat dálkovým ovladačem televize: běžný navigační pruh a tlačítko odeslání pod polem zprávy. Na televizi neověřeno. Verzi pro televizor zatím nevydáváme.
+- **Windows: plynulejší chod.** Program nyní kreslí přes OpenGL.
 - **Odpojení při více zařízeních.** Karta připojení zůstane na odpojeném místě.
 - **Šipka dolů v konverzaci.** Sjíždí plynule, bez cuknutí, i zdaleka. Stejně plynule najede i na nalezenou zprávu.
 - **Brány, které zprávu přijaly.** Odpověď se pamatuje a příště se zobrazí hned.

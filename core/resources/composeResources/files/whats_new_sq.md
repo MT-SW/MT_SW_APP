@@ -20,6 +20,7 @@
 - Kopje e cilësimeve të pajisjes përpara përditësimit të firmware-it (emrat, konfigurimi, modulet, kanalet, çelësat): e aktivizuar si parazgjedhje, me buton rikthimi dhe opsion rikthimi automatik pas pastrimit (i çaktivizuar si parazgjedhje).
 - **Multiplexer TCP/BT (më parë „Ura TCP”).** Pajisja tani mund të ndahet edhe përmes Bluetooth (të gjitha versionet, një pajisje në të njëjtën kohë). Çdo klient i ri duhet të miratohet. Ndarjen e aktivizon vetë dhe vetëm kur pajisja është e lidhur; fiket vetë kur shkëputet dhe kur mbyllet aplikacioni.
 - **Google TV (Android).** Aplikacionin mund ta kontrollosh me telekomandën e televizorit: shiriti i zakonshëm i navigimit dhe butoni i dërgimit nën fushën e mesazhit. Nuk u kontrollua në televizor. Për momentin nuk e publikojmë versionin për televizor.
+- **Windows: punë më e rrjedhshme.** Programi tani vizaton me OpenGL.
 - **Shkëputja me disa pajisje.** Karta e lidhjes mbetet te vendi i shkëputur.
 - **Shigjeta poshtë në një bisedë.** Tani zbret butë, pa dridhje, edhe nga larg. Po aq butë shkon edhe te mesazhi i gjetur.
 - **Portat që e morën mesazhin.** Përgjigjja ruhet dhe herën tjetër shfaqet menjëherë.

@@ -20,6 +20,7 @@
 - Kopi av enhetens innstillinger før firmware-oppdatering (navn, konfigurasjon, moduler, kanaler, nøkler): slått på som standard, med knapp for gjenoppretting og valg om automatisk gjenoppretting etter tømming (av som standard).
 - **Multiplexer TCP/BT (tidligere «Mostek TCP»).** Enheten kan nå også deles via Bluetooth (alle versjoner, én enhet om gangen). Hver ny klient må godkjennes. Deling slår du på manuelt og bare når enheten er tilkoblet; den slås av av seg selv ved frakobling og når appen lukkes.
 - **Google TV (Android).** Appen kan styres med fjernkontrollen på TV-en: vanlig navigasjonslinje og sendeknapp under meldingsfeltet. Ikke testet på TV. Vi gir foreløpig ikke ut TV-versjonen.
+- **Windows: jevnere drift.** Programmet tegner nå med OpenGL.
 - **Frakobling med flere enheter.** Tilkoblingskortet blir stående på plassen du koblet fra.
 - **Pil ned i en samtale.** Den glir nå mykt ned uten rykk, også langt bortefra. Like mykt går den til et søketreff.
 - **Gatewayer som mottok meldingen.** Svaret huskes og vises med en gang neste gang.

@@ -20,6 +20,7 @@
 - Copy of the device settings before a firmware update (names, configuration, modules, channels, keys): on by default, with a restore button and an optional automatic restore after a wipe (off by default).
 - **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed. Sharing is turned on by hand and only while the device is connected; it turns off by itself when the device disconnects or the app closes.
 - **Google TV (Android).** The app can be driven with a TV remote: the ordinary navigation bar and a Send button under the message field. The TV version has been improved, but it is not tested yet and we are not releasing it for now.
+- **Windows: smoother running.** The program now draws with OpenGL, which removes the crackles and pointer hitches a tester reported.
 - **Disconnect with several devices.** The app moves to another connected device, and the connection card stays on the place you disconnected.
 - **The down arrow in a conversation.** It glides down gently, without a jerk, also from far away, e.g. after a search. Moving to a search result is just as gentle.
 - **Gateways that received a message.** “Check online” remembers the answer and shows it at once the next time; the cloud asks the pages again.

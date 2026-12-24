@@ -20,6 +20,7 @@
 - Afrit af stillingum tækisins fyrir uppfærslu fastbúnaðar (heiti, uppsetning, einingar, rásir, lyklar): sjálfgefið kveikt, með hnappi til endurheimtar og valkosti um sjálfvirka endurheimt eftir hreinsun (sjálfgefið slökkt).
 - **Multiplexer TCP/BT (áður „TCP-brú“).** Nú er líka hægt að deila tækinu yfir Bluetooth (allar útgáfur, eitt tæki í einu). Hvern nýjan viðskiptavin þarf að samþykkja. Deiling er kveikt handvirkt og aðeins þegar tækið er tengt; hún slekkur sjálf á sér við aftengingu og lokun forritsins.
 - **Google TV (Android).** Hægt er að stjórna forritinu með fjarstýringu sjónvarpsins: venjulegt leiðsögustika og sendihnappur undir skilaboðareitnum. Ekki prófað á sjónvarpinu. Sjónvarpsútgáfan verður ekki gefin út að sinni.
+- **Windows: mýkri keyrsla.** Forritið teiknar nú með OpenGL.
 - **Aftenging með mörgum tækjum.** Tengispjaldið helst á aftengda staðnum.
 - **Örin niður í samtali.** Hún rennir nú mjúklega niður án rykks, líka úr fjarlægð. Jafn mjúklega færist hún að fundnum skilaboðum.
 - **Gáttir sem tóku við skilaboðunum.** Svarið er munað og sýnt strax næst.

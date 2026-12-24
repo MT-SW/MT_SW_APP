@@ -20,6 +20,7 @@
 - Cúltaca de shocruithe an ghléis sula ndéantar nuashonrú firmware (ainmneacha, cumraíocht, modúil, cainéil, eochracha): cumasaithe de réir réamhshocraithe, le cnaipe athchóirithe agus rogha athchóirithe uathoibríoch tar éis glanta (múchta de réir réamhshocraithe).
 - **Multiplexer TCP/BT (ar a dtugtar „Droichead TCP” roimhe seo).** Is féidir an gléas a roinnt anois freisin trí Bluetooth (gach leagan, gléas amháin ag an am). Caithfear gach cliant nua a fhaomhadh. Cuirtear an roinnt ar siúl de láimh agus ach nuair a bhíonn gléas nasctha; múchann sí í féin nuair a dhícheanglaítear agus nuair a dhúntar an aip.
 - **Google TV (Android).** Is féidir an aip a rialú le cianrialtán na teilifíse: barra nascleanúna caighdeánach agus cnaipe seolta faoi réimse na teachtaireachta. Gan tástáil ar an teilifís. Níl an leagan teilifíse á eisiúint againn faoi láthair.
+- **Windows: rith níos réidhe.** Tarraingíonn an clár le OpenGL anois.
 - **Dícheangal le roinnt gléasanna.** Fanann an cárta nasctha ar an áit a dhícheangail tú.
 - **An tsaighead síos i gcomhrá.** Sleamhnaíonn sí síos go réidh anois, gan preab, ó i bhfad freisin. Is chomh réidh céanna a théann sé chuig toradh an chuardaigh.
 - **Geataí a fuair an teachtaireacht.** Cuimhnítear ar an bhfreagra agus taispeántar láithreach é an chéad uair eile.

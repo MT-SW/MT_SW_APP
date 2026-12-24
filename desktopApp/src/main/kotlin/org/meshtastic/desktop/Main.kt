@@ -208,8 +208,22 @@ internal fun svgPainterResource(path: String, density: Density): Painter = remem
 /** True when the program was started at login with the wish to wait in the tray (see [DesktopAutostart]). */
 private var startedMinimized = false
 
+/**
+ * MT_SW: on Windows the window is drawn with OpenGL. With the default (Direct3D) a tester's program crackled and the
+ * pointer hitched; OpenGL worked properly. A choice made by hand (property or variable) stays; where OpenGL is missing
+ * the drawing library falls back to the processor by itself. Linux already draws with OpenGL, a Mac needs Metal.
+ */
+private fun preferOpenGlOnWindows() {
+    if (!System.getProperty("os.name").startsWith("Windows")) return
+    if (System.getProperty("skiko.renderApi") == null && System.getenv("SKIKO_RENDER_API") == null) {
+        System.setProperty("skiko.renderApi", "OPENGL")
+    }
+}
+
 @OptIn(ExperimentalCoilApi::class)
 fun main(args: Array<String>) {
+    // Before any window, also the one of a data folder move: the renderer is chosen with the first one.
+    preferOpenGlOnWindows()
     startedMinimized = DesktopAutostart.MINIMIZED_ARG in args
     // A second copy asks the first one to show its window and ends here, unless the person allowed several copies.
     if (!SingleInstance.claim()) exitProcess(0)
