@@ -25,6 +25,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Laitteen 3D-malli selaimessa**, taustalla ja pehmeällä ilmestymisellä (myös iPhonella/iPadilla).
 - **Rauhallisemmat solmu- ja keskusteluluettelot.** Paluu ylös on puolet hitaampi ja jarruttaa näkyvästi, eikä pyyhkäisy alas enää päästä luetteloa kiitämään.
 - **Selainversio:** paketit tallentuvat nopeammin hitailla tai kuormitetuilla tietokoneilla.
 - **Uusi karttamoottori.** Kartta käyttää kaikilla laitteilla uudistettua moottoria; ulkoasu ja käyttö pysyvät ennallaan.

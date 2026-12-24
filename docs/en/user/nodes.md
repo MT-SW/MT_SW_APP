@@ -295,6 +295,8 @@ The label always accompanies the mark, so the status is never conveyed by color 
 
 When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
 
+You can also turn the model in the browser and on iPhone and iPad, likewise without the AR view.
+
 The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
 
 ### Device links ("I want one")

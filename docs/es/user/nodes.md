@@ -295,6 +295,8 @@ La etiqueta siempre acompaña a la marca, así que el estado nunca se transmite 
 
 Cuando el flasher web de Meshtastic tiene un modelo 3D del hardware del nodo, la imagen del dispositivo en la pantalla de detalle lleva una insignia 3D. Tócala para abrir el modelo a pantalla completa, donde un arrastre lo gira. En las versiones de Google Play, **Ver en tu espacio** coloca el modelo sobre una superficie real a tamaño real mediante ARCore, y en Android 10 y posteriores el botón del obturador guarda la vista en Imágenes/MT_SW. Las versiones FOSS y de escritorio muestran el modelo sin la vista de RA.
 
+El modelo también se puede girar en el navegador y en iPhone y iPad, igualmente sin vista AR.
+
 El botón del plátano (**Plátano de referencia**) coloca un plátano de tamaño real junto al dispositivo, en el visor del modelo y en la vista de RA. El plátano mide 185 mm (7,3 in) de alto, así que muestra lo grande que es el dispositivo. Se desactiva cada vez que abres el modelo.
 
 ### Enlaces de dispositivo («Lo quiero»)

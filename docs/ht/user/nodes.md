@@ -295,6 +295,8 @@ Etikèt la toujou akonpaye mak la, kidonk eta a pa janm transmèt sèlman pa kou
 
 Lè flashè entènèt Meshtastic la gen yon modèl 3D materyèl node a, imaj aparèy la sou ekran detay la pote yon badj 3D. Tape li pou louvri modèl la plen ekran, kote yon glise fè l vire. Sou vèsyon Google Play, **Gade nan espas ou** mete modèl la sou yon sifas reyèl nan gwosè reyèl ak ARCore, epi sou Android 10 ak pi resan bouton obtirasyon an sove vi a nan Pictures/MT_SW. Vèsyon FOSS ak òdinatè montre modèl la san vi AR la.
 
+Ou ka vire modèl la tou nan navigatè a ak sou iPhone ak iPad, san vi AR tou.
+
 Bouton banann nan (**Banann pou echèl**) mete yon banann gwosè reyèl bò kote aparèy la, nan vizyonè modèl la ak nan vi AR la. Banann lan gen 185 mm (7.3 pous) wotè, kidonk li montre ki gwo aparèy la. Li etenn chak fwa ou louvri modèl la.
 
 ### Lyen aparèy ("Mwen ta vle youn")

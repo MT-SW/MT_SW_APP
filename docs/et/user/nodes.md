@@ -285,6 +285,8 @@ Silt käib alati märgi kaasas, seega staatust ei edastata ainult värviga.
 
 Kui MT_SW veebi-flasheril on sõlme riistvara 3D-mudel, kannab seadme pilt üksikasjade ekraanil 3D-märgist. Puuduta seda, et avada mudel täisekraanil, kus lohistamine seda pöörab. Google Play versioonidel paigutab **Vaata oma ruumis** mudeli ARCore abil tegelikule pinnale tegelikus suuruses, ja Androidi 10 ning uuemal avab päästiknupp vaate kaustas Pildid/MT_SW. FOSS- ja töölauaversioonid näitavad mudelit ilma AR-vaateta.
 
+Mudelit saab pöörata ka brauseris ning iPhone’is ja iPadis, samuti ilma AR-vaateta.
+
 Banaaninupp (**Banaan mõõtkavaks**) paigutab tegelikus suuruses banaani seadme kõrvale, nii mudelivaatajas kui AR-vaates. Banaan on 185 mm (7,3 tolli) kõrge, nii et näitab, kui suur seade on. See on iga kord mudeli avamisel välja lülitatud.
 
 ### Seadme lingid („Tahan ühte")

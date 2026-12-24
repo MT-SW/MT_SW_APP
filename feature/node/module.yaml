@@ -40,6 +40,9 @@ dependencies:
 dependencies@nonWeb:
   - $libs.sceneview.compose
 
+dependencies@wasmJs:
+  - $libs.kotlinx.browser
+
 dependencies@android:
   - $libs.sceneview
   - $libs.markdown.renderer.android

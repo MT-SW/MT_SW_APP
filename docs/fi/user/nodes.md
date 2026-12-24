@@ -285,6 +285,8 @@ Merkin kanssa näkyy aina teksti, joten tila ei välity pelkällä värillä.
 
 Kun Meshtastic-web-flasherilla on 3D-malli solmun laitteistosta, tietonäytön laitekuvassa on 3D-merkki. Napauta sitä avataksesi mallin koko näytön kokoisena; vetämällä malli kääntyy. Google Play -versioissa **Näytä omassa tilassasi** asettaa mallin oikeassa koossa todelliselle pinnalle ARCoren avulla, ja Android 10:stä alkaen suljinpainike tallentaa näkymän kansioon Kuvat/MT_SW. FOSS- ja työpöytäversiot näyttävät mallin ilman AR-näkymää.
 
+Mallia voi pyörittää myös selaimessa sekä iPhonella ja iPadilla, niin ikään ilman AR-näkymää.
+
 Banaanipainike (**Banaani mittakaavaksi**) asettaa oikeankokoisen banaanin laitteen viereen sekä mallikatselimessa että AR-näkymässä. Banaani on 185 mm (7,3 tuumaa) korkea, joten se näyttää laitteen koon. Se on pois päältä aina, kun avaat mallin.
 
 ### Laitelinkit ("Haluan yhden")

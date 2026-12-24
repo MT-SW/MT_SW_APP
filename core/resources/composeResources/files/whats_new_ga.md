@@ -25,6 +25,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- **Samhail 3D den ghléas sa bhrabhsálaí**, le cúlra agus teacht chun solais réidh (ar iPhone/iPad freisin).
 - **Liostaí nód agus comhráite níos ciúine.** Tá an filleadh ar an mbarr dhá uair níos moille agus coscann sé go soiléir, agus ní scinneann an liosta síos níos mó.
 - **Leagan brabhsálaí:** sábháiltear paicéid níos tapúla ar ríomhairí malla nó gnóthacha.
 - **Inneall nua léarscáile.** Úsáideann an léarscáil inneall atógtha ar gach gléas; fanann an chuma agus na rialuithe mar an gcéanna.

@@ -25,6 +25,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- **Seadme 3D-mudel brauseris**, taustaga ja sujuva ilmumisega (ka iPhone’is/iPadis).
 - **Rahulikumad sõlmede ja vestluste loendid.** Tagasi üles liigutakse kaks korda aeglasemalt ja pidurdus on näha ning viibe alla ei kihuta enam liiga kiiresti.
 - **Brauseriversioon:** aeglastes või hõivatud arvutites salvestuvad paketid kiiremini.
 - **Uus kaardimootor.** Kaart kasutab kõigis seadmetes ümber ehitatud mootorit; välimus ja juhtimine jäävad samaks.

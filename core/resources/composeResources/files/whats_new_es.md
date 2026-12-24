@@ -25,6 +25,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **Modelo 3D del dispositivo en el navegador**, con fondo y aparición suave (también en iPhone/iPad).
 - **Listas de nodos y chats más tranquilas.** La vuelta arriba es el doble de lenta y frena visiblemente, y deslizar hacia abajo ya no dispara la lista.
 - **Versión del navegador:** los paquetes se guardan más rápido en ordenadores lentos u ocupados.
 - **Nuevo motor de mapas.** El mapa usa un motor rehecho en todos los dispositivos; su aspecto y manejo no cambian.

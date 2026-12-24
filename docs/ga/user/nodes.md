@@ -285,6 +285,8 @@ Tagann an lipéad i gcónaí leis an marc, mar sin ní chuirtear an stádas in i
 
 Nuair a bhíonn samhail 3D de chrua-earraí an nóid ag an mbrúlasadh gréasáin Meshtastic, iompraíonn pictiúr an ghléis ar an scáileán mionsonraí bindealán 3D. Tapáil é chun an tsamhail a oscailt ar an scáileán iomlán, áit a gcasann tarraingt í. Ar thógálacha Google Play, cuireann **Féach i do spás** an tsamhail ar dhromchla fíor ar mhéid fíor tríd an ARCore, agus ar Android 10 agus níos déanaí sábhálann cnaipe an dúnaire an radharc i Pictiúir/MT_SW. Taispeánann tógálacha FOSS agus deisce an tsamhail gan an radharc AR.
 
+Is féidir an tsamhail a chasadh sa bhrabhsálaí agus ar iPhone agus iPad freisin, gan amharc AR ach an oiread.
+
 Cuireann cnaipe na banana (**Banana le haghaidh scála**) banana ar mhéid fíor in aice leis an ngléas, sa lucht féachana samhlacha agus sa radharc AR. Tá an banana 185 mm (7.3 in) ar airde, mar sin léiríonn sé cé chomh mór is atá an gléas. Tá sé as láthair gach uair a osclaíonn tú an tsamhail.
 
 ### Naisc ghléis ("Ba mhaith liom ceann")

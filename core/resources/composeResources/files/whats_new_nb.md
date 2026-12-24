@@ -25,6 +25,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **3D-modell av enheten i nettleseren**, med bakgrunn og myk visning (også på iPhone/iPad).
 - **Roligere node- og samtalelister.** Veien til toppen er halvert i fart og bremser tydelig, og et sveip nedover sender ikke lenger listen av gårde.
 - **Nettleserversjonen:** pakker lagres raskere på trege eller travle datamaskiner.
 - **Ny kartmotor.** Kartet bruker en ombygd motor på alle enheter; utseende og betjening er som før.

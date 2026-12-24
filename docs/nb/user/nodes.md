@@ -295,6 +295,8 @@ Merkelappen følger alltid merket, så status formidles aldri bare med farge.
 
 Når Meshtastic-nettflasheren har en 3D-modell av nodens maskinvare, har enhetsbildet på detaljskjermen en 3D-merkelapp. Trykk på den for å åpne modellen på full skjerm, der du kan dreie den ved å dra. På Google Play-versjoner plasserer **Vis i rommet ditt** modellen på en ekte overflate i ekte størrelse via ARCore, og på Android 10 og nyere lagrer lukkerknappen visningen i Bilder/MT_SW. FOSS- og datamaskinversjoner viser modellen uten AR-visningen.
 
+Modellen kan også dreies i nettleseren og på iPhone og iPad, også uten AR-visning.
+
 Bananknappen (**Banan for skala**) stiller en banan i ekte størrelse ved siden av enheten, i modellvisningen og i AR-visningen. Bananen er 185 mm (7,3 tommer) høy, så den viser hvor stor enheten er. Den er av hver gang du åpner modellen.
 
 ### Enhetslenker («Jeg vil ha en»)

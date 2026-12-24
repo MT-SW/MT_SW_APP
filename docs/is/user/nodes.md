@@ -295,6 +295,8 @@ Merkimiðinn fylgir alltaf merkinu, þannig að stöðunni er aldrei miðlað me
 
 Þegar vefsmiðjan Meshtastic er með þrívíddarlíkan af vélbúnaði hnútsins fylgir mynd tækisins á upplýsingaskjánum 3D-merki. Ýttu á það til að opna líkanið á öllum skjánum, þar sem hægt er að snúa því með því að draga. Í Google Play útgáfum setur **Skoða í þínu rými** líkanið á raunverulegan flöt í réttri stærð í gegnum ARCore, og á Android 10 og nýrri vistar lokarahnappurinn sýnina í Pictures/MT_SW. FOSS- og skjáborðsútgáfur sýna líkanið án AR-sýnarinnar.
 
+Einnig má snúa líkaninu í vafranum og á iPhone og iPad, líka án AR-sýnar.
+
 Bananahnappurinn (**Banani til samanburðar**) setur banana í réttri stærð við hlið tækisins, bæði í líkanaskoðaranum og í AR-sýninni. Bananinn er 185 mm (7,3 tommur) á hæð, svo hann sýnir hversu stórt tækið er. Hann er óvirkur í hvert skipti sem þú opnar líkanið.
 
 ### Tenglar á tæki („Mig langar í eitt“)

@@ -295,6 +295,8 @@ Etiket her zaman işaretin yanında durur; böylece durum yalnızca renkle aktar
 
 Meshtastic web yükleyicisinde düğümün donanımının 3B modeli olduğunda, ayrıntı ekranındaki cihaz resmi bir 3B rozeti taşır. Modeli tam ekran açmak için dokunun; burada sürükleyerek döndürebilirsiniz. Google Play sürümlerinde **Kendi alanında görüntüle** modeli ARCore ile gerçek bir yüzeye, gerçek boyutta yerleştirir; Android 10 ve üzerinde deklanşör düğmesi görünümü Resimler/MT_SW klasörüne kaydeder. FOSS ve masaüstü sürümleri modeli AR görünümü olmadan gösterir.
 
+Model tarayıcıda ve iPhone ile iPad’de de döndürülebilir; orada da AR görünümü yoktur.
+
 Muz düğmesi (**Ölçek için muz**), cihazın yanına gerçek boyutta bir muz koyar; hem model görüntüleyicide hem AR görünümünde. Muz 185 mm (7,3 inç) yüksekliğindedir, böylece cihazın ne kadar büyük olduğunu gösterir. Modeli her açtığınızda kapalıdır.
 
 ### Cihaz bağlantıları ("Bir tane istiyorum")

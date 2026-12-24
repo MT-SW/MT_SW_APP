@@ -285,6 +285,8 @@ Oznaka uvek prati ikonicu, tako da se stanje nikada ne prenosi samo bojom.
 
 Kada Meshtastic veb flešer ima 3D model hardvera čvora, slika uređaja na ekranu detalja nosi 3D značku. Dodirnite je da biste model otvorili preko celog ekrana, gde prevlačenje okreće model. U Google Play verzijama, **Pogledaj u svom prostoru** postavlja model na stvarnu površinu u stvarnoj veličini preko ARCore-a, a na Android-u 10 i novijem dugme okidača snima prikaz u Pictures/MT_SW. FOSS i verzije za računar prikazuju model bez AR prikaza.
 
+Model se može okretati i u pregledaču i na iPhone i iPad uređajima, takođe bez AR prikaza.
+
 Dugme banane (**Banana za poređenje**) postavlja bananu stvarne veličine pored uređaja, u prikazivaču modela i u AR prikazu. Banana je visoka 185 mm (7,3 in), pa pokazuje koliko je uređaj velik. Isključena je svaki put kada otvorite model.
 
 ### Veze za uređaj („Želim jedan")

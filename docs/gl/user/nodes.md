@@ -295,6 +295,8 @@ A etiqueta acompaña sempre á marca, así que o estado nunca se transmite só p
 
 Cando o flasher web de MT_SW ten un modelo 3D do hardware do nodo, a imaxe do dispositivo na pantalla de detalles leva un distintivo 3D. Tócao para abrir o modelo a pantalla completa, onde arrastrar o fai xirar. Nas compilacións de Google Play, **Ver no teu espazo** coloca o modelo sobre unha superficie real e a tamaño real mediante ARCore, e en Android 10 e posteriores o botón do obturador garda a vista en Imaxes/MT_SW. As compilacións FOSS e de computador mostran o modelo sen a vista AR.
 
+O modelo tamén se pode xirar no navegador e en iPhone e iPad, igualmente sen vista AR.
+
 O botón do plátano (**Plátano para escala**) coloca un plátano a tamaño real xunto ao dispositivo, no visor do modelo e na vista AR. O plátano mide 185 mm (7,3 pulgadas) de alto, así que mostra o tamaño do dispositivo. Desactívase cada vez que abres o modelo.
 
 ### Ligazóns do dispositivo («Quéroo»)

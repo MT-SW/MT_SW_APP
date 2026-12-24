@@ -25,6 +25,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Cihazın 3D modeli tarayıcıda**, arka planlı ve yumuşak görünümlü (iPhone/iPad’de de).
 - **Daha sakin düğüm ve sohbet listeleri.** Yukarı dönüş iki kat yavaş ve belirgin biçimde frenliyor; aşağı fırlatma artık listeyi uçurmuyor.
 - **Tarayıcı sürümü:** yavaş veya meşgul bilgisayarlarda paketler daha hızlı kaydedilir.
 - **Yeni harita motoru.** Harita tüm cihazlarda yeniden yapılmış bir motor kullanır; görünüm ve kullanım aynı kalır.

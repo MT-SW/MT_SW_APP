@@ -25,6 +25,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- **Model 3D del dispositiu al navegador**, amb fons i aparició suau (també a l’iPhone/iPad).
 - **Llistes de nodes i xats més calmades.** La tornada a dalt és el doble de lenta i frena visiblement, i un cop de dit cap avall ja no dispara la llista.
 - **Versió del navegador:** els paquets es desen més de pressa en ordinadors lents o ocupats.
 - **Nou motor de mapes.** El mapa fa servir un motor refet en tots els dispositius; l’aspecte i els controls no canvien.

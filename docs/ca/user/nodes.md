@@ -285,6 +285,8 @@ L'etiqueta sempre acompanya la marca, així que l'estat mai no es transmet nomé
 
 Quan el flasher web de Meshtastic té un model 3D del maquinari del node, la imatge del dispositiu a la pantalla de detalls porta una insígnia 3D. Toqueu-la per obrir el model a pantalla completa, on un arrossegament el gira. A les compilacions de Google Play, **Mira-ho al teu espai** col·loca el model sobre una superfície real a mida real mitjançant ARCore, i a Android 10 i posteriors el botó de l'obturador desa la vista a Imatges/MT_SW. Les compilacions FOSS i d'escriptori mostren el model sense la vista AR.
 
+El model també es pot girar al navegador i a l’iPhone i l’iPad, igualment sense la vista AR.
+
 El botó del plàtan (**Plàtan per a la mida**) col·loca un plàtan a mida real al costat del dispositiu, al visor de models i a la vista AR. El plàtan fa 185 mm (7,3 in) d'alçada, així que mostra com de gran és el dispositiu. Està desactivat cada vegada que obriu el model.
 
 ### Enllaços del dispositiu («En vull un»)

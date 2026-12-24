@@ -295,6 +295,8 @@ Het label staat altijd naast de markering, zodat de status nooit alleen door kle
 
 Wanneer de Meshtastic-webflasher een 3D-model van de hardware van de node heeft, draagt de apparaatafbeelding op het detailscherm een 3D-badge. Tik erop om het model op volledig scherm te openen, waar slepen het draait. Op Google Play-builds plaatst **Bekijken in je ruimte** het model via ARCore op een echt oppervlak op ware grootte, en op Android 10 en nieuwer slaat de sluiterknop de weergave op in Pictures/MT_SW. FOSS- en desktopbuilds tonen het model zonder de AR-weergave.
 
+Ook in de browser en op iPhone en iPad kun je het model draaien, eveneens zonder AR-weergave.
+
 De bananenknop (**Banaan voor schaal**) zet een echte banaan op ware grootte naast het apparaat, in de modelweergave en in de AR-weergave. De banaan is 185 mm (7,3 in) hoog, zodat je ziet hoe groot het apparaat is. Hij staat elke keer uit als je het model opent.
 
 ### Apparaatlinks ("Ik wil er een")

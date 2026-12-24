@@ -25,6 +25,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- **3D-modell av enheten i webbläsaren**, med bakgrund och mjuk visning (även på iPhone/iPad).
 - **Lugnare nod- och chattlistor.** Vägen till toppen går hälften så fort och bromsar tydligt, och ett svep nedåt får inte längre listan att rusa.
 - **Webbläsarversionen:** paket sparas snabbare på långsamma eller upptagna datorer.
 - **Ny kartmotor.** Kartan använder en ombyggd motor på alla enheter; utseende och hantering är oförändrade.

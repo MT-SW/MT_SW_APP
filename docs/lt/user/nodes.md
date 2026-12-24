@@ -285,6 +285,8 @@ Kai mazgo aparatinė įranga atpažįstama, informacijos vaizde nurodomas įreng
 
 Kai Meshtastic žiniatinklio įrašymo įrankis turi mazgo aparatinės įrangos 3D modelį, įrenginio paveikslėlyje informacijos ekrane atsiranda 3D ženklelis. Palieskite jį, kad modelis atsidarytų per visą ekraną, kur jį galite pasukti vilkdami. Google Play versijose **Žiūrėti jūsų erdvėje** padeda modelį ant tikro paviršiaus tikru dydžiu per ARCore, o Android 10 ir naujesnėse versijose užrakto mygtukas išsaugo vaizdą į Pictures/MT_SW. FOSS ir kompiuterio versijose modelis rodomas be AR vaizdo.
 
+Modelį taip pat galima sukti naršyklėje, „iPhone“ ir „iPad“, irgi be AR rodinio.
+
 Bananos mygtukas (**Banana dėl mastelio**) pastato tikro dydžio bananą šalia įrenginio modelio peržiūros lange ir AR vaizde. Banana yra 185 mm (7,3 in) aukščio, todėl parodo, koks didelis įrenginys. Kiekvieną kartą atvėrus modelį, ji išjungta.
 
 ### Įrenginio nuorodos („Noriu vieno“)

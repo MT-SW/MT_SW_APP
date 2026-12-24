@@ -295,6 +295,8 @@ O rótulo sempre acompanha a marca, então a situação nunca é transmitida só
 
 Quando o instalador web da Meshtastic tem um modelo 3D do hardware do nó, a imagem do dispositivo na tela de detalhes tem um selo 3D. Toque nele para abrir o modelo em tela cheia, onde um arrasto o gira. Em versões do Google Play, **Ver no seu espaço** coloca o modelo em uma superfície real, em tamanho real, pelo ARCore, e no Android 10 ou mais recente o botão do obturador salva a visão em Imagens/MT_SW. As versões FOSS e de desktop mostram o modelo sem a visão AR.
 
+O modelo também pode ser girado no navegador e no iPhone e iPad, igualmente sem a visão AR.
+
 O botão de banana (**Banana para escala**) coloca uma banana em tamanho real ao lado do dispositivo, no visualizador de modelos e na visão AR. A banana tem 185 mm (7,3 in) de altura, então mostra o tamanho do dispositivo. Ela fica desligada toda vez que você abre o modelo.
 
 ### Links do dispositivo ("Quero um")

@@ -25,6 +25,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **3D model zařízení v prohlížeči**, s pozadím a plynulým zobrazením (i na iPhonu/iPadu).
 - **Klidnější seznamy uzlů a konverzací.** Návrat nahoru je dvakrát pomalejší a znatelně brzdí a švihnutí dolů už seznam příliš nerozjede.
 - **Verze v prohlížeči:** pakety se na pomalých nebo vytížených počítačích ukládají rychleji.
 - **Nový mapový engine.** Mapa používá na všech zařízeních přepracovaný engine; vzhled i ovládání zůstávají stejné.

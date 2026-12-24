@@ -72,6 +72,7 @@ import org.meshtastic.core.resources.info
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -210,7 +211,7 @@ private fun OrbitContent(
                     DeviceModelState.Failed -> ModelFallback(deviceHardware)
 
                     is DeviceModelState.Ready ->
-                        Box(modifier = Modifier.fillMaxSize()) {
+                        Box(modifier = Modifier.fillMaxSize().popIn()) {
                             DeviceModelScene(
                                 glb = current.glb,
                                 bounds = current.bounds,

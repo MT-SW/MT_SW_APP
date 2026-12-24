@@ -285,6 +285,8 @@ Eticheta însoțește mereu marcajul, deci starea nu este transmisă doar prin c
 
 Când programatorul web Meshtastic are un model 3D al hardware-ului nodului, imaginea dispozitivului de pe ecranul de detalii are o insignă 3D. Atingeți-o ca să deschideți modelul pe tot ecranul, unde o glisare îl rotește. Pe versiunile Google Play, **Vezi în spațiul tău** plasează modelul pe o suprafață reală, la dimensiune reală, prin ARCore, iar pe Android 10 și mai nou butonul de declanșare salvează vederea în Imagini/MT_SW. Versiunile FOSS și pentru calculator arată modelul fără vederea AR.
 
+Modelul poate fi rotit și în browser și pe iPhone și iPad, tot fără vizualizarea AR.
+
 Butonul banană (**Banană pentru comparație**) pune o banană de dimensiune reală lângă dispozitiv, în vizualizatorul de modele și în vederea AR. Banana are 185 mm (7,3 in) înălțime, deci arată cât de mare este dispozitivul. Se dezactivează de fiecare dată când deschideți modelul.
 
 ### Linkuri pentru dispozitive („Vreau unul”)

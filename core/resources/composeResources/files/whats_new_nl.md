@@ -25,6 +25,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **3D-model van het apparaat in de browser**, met achtergrond en vloeiend verschijnen (ook op iPhone/iPad).
 - **Rustigere knooppunten- en chatlijsten.** Terug naar boven gaat twee keer zo langzaam en remt zichtbaar, en een veeg omlaag laat de lijst niet meer voorbijschieten.
 - **Browserversie:** pakketten worden sneller opgeslagen op trage of drukke computers.
 - **Nieuwe kaartmotor.** De kaart gebruikt op alle apparaten een vernieuwde motor; uiterlijk en bediening blijven gelijk.

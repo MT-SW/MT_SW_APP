@@ -285,6 +285,8 @@ Označenie vždy sprevádza značku, takže stav nie je vyjadrený len farbou.
 
 Keď má webová stránka Meshtastic flasher 3D model hardvéru uzla, obrázok zariadenia na obrazovke podrobností nesie odznak 3D. Ťuknutím ho otvoríte na celú obrazovku, kde ho potiahnutím otáčate. Na zostavách z Google Play **Zobraziť vo vašom priestore** umiestni model na skutočný povrch v skutočnej veľkosti cez ARCore a na Androide 10 a novšom tlačidlo spúšte uloží pohľad do Obrázkov/MT_SW. Zostavy FOSS a pre počítač zobrazujú model bez AR pohľadu.
 
+Modelom sa dá otáčať aj v prehliadači a na iPhone a iPade, tiež bez AR zobrazenia.
+
 Tlačidlo banánu (**Banán pre mierku**) postaví banán v skutočnej veľkosti vedľa zariadenia, v prehliadači modelu aj v AR pohľade. Banán má výšku 185 mm (7,3 palca), takže ukazuje, aké veľké je zariadenie. Pri každom otvorení modelu je vypnutý.
 
 ### Odkazy na zariadenie („Chcem jedno“)

@@ -285,6 +285,8 @@ Oznaka vedno spremlja značko, zato stanje ni podano samo z barvo.
 
 Kadar ima spletni flasher Meshtastic 3D model strojne opreme vozlišča, ima slika naprave na zaslonu s podrobnostmi značko 3D. Tapnite jo, da model odprete čez cel zaslon, kjer ga zavrtite z vlečenjem. Pri Google Play različicah **Oglej si v svojem prostoru** postavi model na pravo površino v pravi velikosti prek ARCore, na Androidu 10 in novejšem pa gumb za zajem shrani pogled v Slike/MT_SW. Različice FOSS in za namizje prikažejo model brez pogleda AR.
 
+Model lahko vrtite tudi v brskalniku ter na iPhonu in iPadu, prav tako brez pogleda AR.
+
 Gumb z banano (**Banana za primerjavo**) postavi banano v pravi velikosti ob napravo, v pregledovalniku modelov in v pogledu AR. Banana je visoka 185 mm (7,3 palca), zato pokaže, kako velika je naprava. Ob vsakem odprtju modela je izklopljena.
 
 ### Povezave do naprave („Želim jo“)

@@ -17,6 +17,7 @@
 package org.meshtastic.feature.node.component
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import dev.romainguy.kotlin.math.Float3
 import io.github.sceneview.compose.EnvironmentSource
@@ -40,13 +41,16 @@ internal fun SceneViewerModelScene(
     modifier: Modifier = Modifier,
 ) {
     val center = bounds.center
+    // Keyed on the bounds: with the banana beside it the model is bigger and the camera has to take it in again.
     val camera =
-        rememberCameraState(
-            target = Float3(center[0], center[1], center[2]),
-            distance = bounds.extent * CAMERA_DISTANCE_PER_EXTENT,
-            azimuth = CAMERA_AZIMUTH_DEGREES,
-            elevation = CAMERA_ELEVATION_DEGREES,
-        )
+        key(bounds) {
+            rememberCameraState(
+                target = Float3(center[0], center[1], center[2]),
+                distance = bounds.extent * CAMERA_DISTANCE_PER_EXTENT,
+                azimuth = CAMERA_AZIMUTH_DEGREES,
+                elevation = CAMERA_ELEVATION_DEGREES,
+            )
+        }
     SceneViewer(
         model = ModelSource.Bytes(glb),
         modifier = modifier,

@@ -23,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -50,7 +51,7 @@ private class ViewerPage(val dir: String, val html: String)
  * the model, which the page reads from its own text so no network and no file access from the page is needed.
  */
 @OptIn(ExperimentalEncodingApi::class, ExperimentalForeignApi::class, BetaInteropApi::class)
-private fun prepareViewerPage(glb: ByteArray): ViewerPage? {
+private fun prepareViewerPage(glb: ByteArray, style: ModelViewerStyle): ViewerPage? {
     val library = NSBundle.mainBundle.pathForResource("model-viewer.min", ofType = "js") ?: return null
     val fm = NSFileManager.defaultManager
     val dir = NSTemporaryDirectory().trimEnd('/') + "/device-viewer"
@@ -61,14 +62,16 @@ private fun prepareViewerPage(glb: ByteArray): ViewerPage? {
     val page =
         """
         <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-        <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}
-        model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent}</style>
+        <style>html,body{margin:0;height:100%;background:${style.backgroundCss};overflow:hidden}
+        model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;${style.hiddenCss};transition:${style.transitionCss}}
+        model-viewer.shown{opacity:1;transform:none}</style>
         <script src="model-viewer.min.js"></script></head><body>
         <model-viewer id="v" camera-controls touch-action="none" environment-image="neutral" shadow-intensity="0.6"
           exposure="1.1" camera-orbit="30deg 70deg auto" interaction-prompt="none"></model-viewer>
         <script>
         const b=atob("${Base64.encode(glb)}");const a=new Uint8Array(b.length);
         for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+        document.getElementById('v').addEventListener('load',e=>e.target.classList.add('shown'));
         document.getElementById('v').src=URL.createObjectURL(new Blob([a],{type:'model/gltf-binary'}));
         </script></body></html>
         """
@@ -79,6 +82,9 @@ private fun prepareViewerPage(glb: ByteArray): ViewerPage? {
             .writeToFile(path, atomically = true, encoding = NSUTF8StringEncoding, error = null)
     return if (ok) ViewerPage(dir, path) else null
 }
+
+private fun Color.toUIColor(): UIColor =
+    UIColor(red = red.toDouble(), green = green.toDouble(), blue = blue.toDouble(), alpha = 1.0)
 
 /** The 3D device view: the model is shown in a web view with `model-viewer`, so it can be turned with a finger. */
 @OptIn(ExperimentalForeignApi::class)
@@ -93,7 +99,8 @@ internal actual fun DeviceModelScene(
     screenFrame: DisplayImage?,
 ) {
     if (!visible) return
-    val page = remember(glb) { prepareViewerPage(glb) }
+    val style = rememberModelViewerStyle()
+    val page = remember(glb, style.backgroundCss, style.transitionCss) { prepareViewerPage(glb, style) }
     if (page == null) {
         LaunchedEffect(Unit) { onError() }
         return
@@ -104,8 +111,9 @@ internal actual fun DeviceModelScene(
             factory = {
                 val web = WKWebView(frame = CGRectMake(0.0, 0.0, 0.0, 0.0), configuration = WKWebViewConfiguration())
                 web.opaque = false
-                web.backgroundColor = UIColor.clearColor
-                web.scrollView.backgroundColor = UIColor.clearColor
+                val background = style.background.toUIColor()
+                web.backgroundColor = background
+                web.scrollView.backgroundColor = background
                 web.scrollView.bounces = false
                 val readAccess = NSURL.fileURLWithPath(page.dir)
                 web.loadFileURL(NSURL.fileURLWithPath(page.html), allowingReadAccessToURL = readAccess)

@@ -281,7 +281,7 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 - Te same funkcje w przeglądarce; USB i Bluetooth działają w Chrome, Edge i Operze, tylko przez https albo na localhost.
 - W przeglądarce kopia kluczy urządzenia i zapamiętywanie haseł blokady nie są dostępne ze względów bezpieczeństwa; aplikacja mówi o tym w tych miejscach.
 - Obejrzane kawałki mapy i terenu działają bez internetu (bez pobierania całego obszaru na zapas). Warstwy KML, KMZ i GeoJSON zostają po odświeżeniu strony.
-- Także w przeglądarce: syrena SOS, kilka zdjęć i zdjęcie z kamerki, odsłuch dzwonka, drukowanie etykiet, widok z kamery z nakładką sieci (telefon i tablet), aktualizacja urządzenia przez USB i Bluetooth, synchronizacja statystyk między radiami.
+- Także w przeglądarce: syrena SOS, kilka zdjęć i zdjęcie z kamerki, odsłuch dzwonka, drukowanie etykiet, widok z kamery z nakładką sieci (telefon i tablet), aktualizacja urządzenia przez USB i Bluetooth, synchronizacja statystyk między radiami, obracany model 3D urządzenia.
 - Dziennik: panel debugowania w aplikacji albo adres strony z dopiskiem `?log` (pobiera plik także wtedy, gdy aplikacja się nie uruchamia). Zostaje tylko w przeglądarce.
 - „Zgłoś błąd lub pomysł” (Funkcje MT_SW) pobiera plik z opisem i dziennikiem do dołączenia w grupie.
 - Symulacja łącza i panorama pobierają teren przez serwer strony, więc potrzebny jest `server.py` z tej samej wersji.
@@ -618,7 +618,7 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 - The same features in a browser; USB and Bluetooth work in Chrome, Edge and Opera, only over https or on localhost.
 - In the browser the backup of the device keys and remembering lockdown passphrases are not available for security reasons; the app says so in those places.
 - Map and terrain already looked at work without internet (no downloading of a whole area ahead). KML, KMZ and GeoJSON layers stay after a reload.
-- Also in the browser: SOS siren, several photos and a photo from the camera, ringtone preview, label printing, camera view with the mesh overlay (phone and tablet), device update over USB and Bluetooth, statistics sync between radios.
+- Also in the browser: SOS siren, several photos and a photo from the camera, ringtone preview, label printing, camera view with the mesh overlay (phone and tablet), device update over USB and Bluetooth, statistics sync between radios, the 3D device model you can turn.
 - Log: the debug panel in the app, or the page address with `?log` (saves a file even when the app does not start). It stays in the browser.
 - "Report a bug or idea" (MT_SW features) downloads one file with the note and the log, to attach in the group.
 - The link planner and the panorama fetch terrain through the page's server, so use the `server.py` of the same version.
