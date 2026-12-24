@@ -101,6 +101,8 @@ Funkcije vprašajo tudi kontekstualno. Na zavihku **Poveži** kartica nad seznam
 
 ## Na Google TV
 
+> Različice za televizor za zdaj ne izdajamo.
+
 Aplikacija se namesti na Google TV in deluje samo z daljincem. Nastavitev se konča po koraku Bluetooth. Fokus je prikazan kot obroč, seznama vozlišč in stikov pa se odpreta na prvi vrstici; **Nazaj** iz vsebine zaslona premakne na aktivni zavihek, drugi **Nazaj** pa vas vrne na začetni zaslon. Na zemljevidu **Izberi** začne premikanje s smernim gumbom (D-pad), ponovni **Izberi** približa, držanje pa oddalji, **Nazaj** pa zapusti zemljevid. V **Kanalih** ima vsak kanal ob sebi gumbe **Premakni gor**, **Premakni dol** in **Izbriši**.
 
 Ste novi v mrežah mesh? [Vodnik za začetek](https://meshtastic.org/docs/getting-started) na meshtastic.org zajema izbiro strojne opreme, začetno nastavitev vozlišča in vašo prvo postavitev mreže mesh.

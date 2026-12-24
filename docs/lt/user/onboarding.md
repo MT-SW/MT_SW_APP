@@ -101,6 +101,8 @@ Funkcijos klausia ir kontekste. Skirtuke **Prisijungti** kortelė virš įrengin
 
 ## Google TV
 
+> Televizoriaus versijos kol kas neleidžiame.
+
 Programa įdiegiama Google TV ir veikia tik su nuotolinio valdymo pultu. Paruošimas baigiasi po Bluetooth žingsnio. Fokusas rodomas žiedu, o mazgų ir kontaktų sąrašai atsiveria pirmoje eilutėje; **Atgal** iš ekrano turinio perkelia į aktyvų skirtuką, o antras **Atgal** grąžina į pradžią. Žemėlapyje **Pasirinkti** pradeda slinkti nuotolinio valdymo rodyklėmis, dar kartą **Pasirinkti** priartina, palaikymas nutolina, o **Atgal** išeina. Skiltyje **Kanalai** prie kiekvieno kanalo yra **Perkelti aukštyn**, **Perkelti žemyn** ir **Ištrinti**.
 
 Pirmą kartą su mesh tinklais? Svetainės meshtastic.org [pradžios vadovas](https://meshtastic.org/docs/getting-started) aprašo aparatinės įrangos pasirinkimą, pradinę mazgo konfigūraciją ir pirmą mesh tinklo sąranką.

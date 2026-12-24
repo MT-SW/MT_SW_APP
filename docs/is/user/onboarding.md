@@ -101,6 +101,8 @@ Eiginleikar biðja einnig um heimildir í samhengi. Á flipanum **Connect** úts
 
 ## Á Google TV
 
+> Sjónvarpsútgáfan verður ekki gefin út að sinni.
+
 Appið setur sig upp á Google TV og virkar með aðeins fjarstýringunni. Uppsetningin endar eftir Bluetooth-skrefið. Fókus sýnist sem hringur, og lista yfir hnúta og tengiliði opnast á fyrstu línu þeirra; **Back** úr efni skjás færir þig á virka flipann, og annað **Back** fer heim. Á kortinu byrjar **Select** að færa kortið með stýrikrossinum, **Select** aftur zoomar inn, að halda því inni zoomar út, og **Back** fer út. Í **Channels** er hjá hverri rás hnapparnir **Move up**, **Move down** og **Delete**.
 
 Ný(ur) í mesh-netum? [Leiðbeiningarnar um byrjun](https://meshtastic.org/docs/getting-started) á meshtastic.org fjalla um val á vélbúnaði, upphafsstillingu hnúta og fyrstu mesh-uppsetninguna þína.

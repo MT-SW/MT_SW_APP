@@ -101,6 +101,8 @@ Fonksyon yo mande tou nan kontèks. Sou tab **Konekte**, yon kat anlè lis apar�
 
 ## Sou Google TV
 
+> Pou kounye a nou pa pibliye vèsyon televizyon an.
+
 Aplikasyon an enstale sou Google TV epi li mache ak telekòmann sèlman. Konfigirasyon an fini apre etap Bluetooth lan. Foka a parèt kòm yon sèk, epi lis node yo ak kontak yo louvri sou premye liy yo; **Retounen** depi kontni yon ekran ale nan tab aktif la, epi yon dezyèm **Retounen** ale lakay. Sou kat la, **Chwazi** kòmanse deplase ak D-pad la, **Chwazi** ankò zoom ann avan, kenbe l zoom deyò, epi **Retounen** kite. Nan **Kanal yo**, chak kanal gen **Moute**, **Desann** ak **Efase** kote li.
 
 Ou nouvo nan rezo mesh? [Gid kòmansman an](https://meshtastic.org/docs/getting-started) sou meshtastic.org kouvri chwa materyèl, konfigirasyon inisyal node a, ak premye konfigirasyon mesh ou a.

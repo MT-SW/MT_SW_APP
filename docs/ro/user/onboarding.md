@@ -101,6 +101,8 @@ Funcțiile cer permisiuni și din context. Pe fila **Conectare**, un card de dea
 
 ## Pe Google TV
 
+> Deocamdată nu publicăm versiunea pentru televizor.
+
 Aplicația se instalează pe Google TV și funcționează doar cu telecomanda. Configurarea se termină după pasul Bluetooth. Focalizarea apare ca un inel, iar listele de noduri și de contacte se deschid pe primul rând; **Înapoi** din conținutul unui ecran duce la fila activă, iar un al doilea **Înapoi** duce la pagina principală. Pe hartă, **Selectare** începe deplasarea cu tasta direcțională, o nouă **Selectare** mărește, ținerea apăsată micșorează, iar **Înapoi** iese. În **Canale**, fiecare canal are lângă el butoanele **Mutați în sus**, **Mutați în jos** și **Ștergeți**.
 
 Sunteți nou în rețelele mesh? [Ghidul de început](https://meshtastic.org/docs/getting-started) de pe meshtastic.org acoperă alegerea echipamentului, configurarea inițială a nodului și prima dvs. rețea mesh.

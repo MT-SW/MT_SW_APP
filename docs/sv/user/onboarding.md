@@ -101,6 +101,8 @@ Funktionerna frågar också i sitt sammanhang. På fliken **Anslut** visar ett k
 
 ## På Google TV
 
+> Vi släpper inte TV-versionen tills vidare.
+
 Appen installeras på Google TV och fungerar med bara fjärrkontrollen. Installationen slutar efter Bluetooth-steget. Fokus visas som en ring, och nod- och kontaktlistorna öppnas på sin första rad. **Tillbaka** från ett skärminnehåll flyttar till den aktiva fliken, och ett andra **Tillbaka** går hem. På kartan startar **Välj** panorering med styrkorset, **Välj** igen zoomar in, att hålla den inne zoomar ut, och **Tillbaka** lämnar. Under **Kanaler** har varje kanal **Flytta upp**, **Flytta ner** och **Ta bort** bredvid sig.
 
 Ny i mesh-nätverk? [Komma igång-guiden](https://meshtastic.org/docs/getting-started) på meshtastic.org täcker val av maskinvara, första konfiguration av noden och ditt första mesh.

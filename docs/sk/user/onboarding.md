@@ -101,6 +101,8 @@ Funkcie sa pýtajú aj priamo v súvislosti. Na karte **Pripojiť** karta nad zo
 
 ## Na Google TV
 
+> Verziu pre televízor zatiaľ nevydávame.
+
 Aplikácia sa nainštaluje na Google TV a ovláda sa iba diaľkovým ovládačom. Nastavenie sa skončí po kroku Bluetooth. Zameranie sa zobrazuje ako krúžok a zoznamy uzlov a kontaktov sa otvoria na prvom riadku; **Späť** z obsahu obrazovky presunie na aktívnu záložku a druhé **Späť** vás vráti domov. Na mape **Výber** spustí posúvanie smerovými tlačidlami, ďalší **Výber** priblíži, podržanie ho oddiali a **Späť** opustí mapu. V **Kanáloch** má každý kanál vedľa seba **Posunúť nahor**, **Posunúť nadol** a **Odstrániť**.
 
 Prvýkrát v mesh sieťach? [Príručka pre začiatočníkov](https://meshtastic.org/docs/getting-started) na meshtastic.org popisuje výber hardvéru, prvotné nastavenie uzla a vaše prvé nastavenie mesh siete.

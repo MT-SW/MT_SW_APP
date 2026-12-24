@@ -101,6 +101,8 @@ Značajke također pitaju u kontekstu. Na kartici **Poveži** kartica iznad popi
 
 ## Na Google TV-u
 
+> Verziju za televizor zasad ne objavljujemo.
+
 Aplikacija se instalira na Google TV i radi samo s daljinskim upravljačem. Postavljanje završava nakon koraka za Bluetooth. Fokus se prikazuje kao prsten, a popisi čvorova i kontakata otvaraju se na svom prvom retku; **Natrag** iz sadržaja zaslona vraća na aktivnu karticu, a drugi **Natrag** vodi na početni zaslon. Na karti **Odaberi** započinje pomicanje smjerovnim tipkama, ponovni **Odaberi** povećava, držanje ga smanjuje, a **Natrag** izlazi. U **Kanalima** uz svaki kanal su **Pomakni gore**, **Pomakni dolje** i **Obriši**.
 
 Ako ste novi u mesh mrežama, [vodič za početak rada](https://meshtastic.org/docs/getting-started) na meshtastic.org pokriva odabir hardvera, početnu konfiguraciju čvora i Vaše prvo postavljanje mreže.

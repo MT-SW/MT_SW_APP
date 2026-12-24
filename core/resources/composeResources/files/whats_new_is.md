@@ -19,7 +19,7 @@
 - Þegar staðbundin skrá er valin fyrir nRF52 segir forritið hvaða skrá eigi að velja (Bluetooth: OTA .zip, USB: .uf2), og gula „i“-táknið lýsir báðum gerðum.
 - Afrit af stillingum tækisins fyrir uppfærslu fastbúnaðar (heiti, uppsetning, einingar, rásir, lyklar): sjálfgefið kveikt, með hnappi til endurheimtar og valkosti um sjálfvirka endurheimt eftir hreinsun (sjálfgefið slökkt).
 - **Multiplexer TCP/BT (áður „TCP-brú“).** Nú er líka hægt að deila tækinu yfir Bluetooth (allar útgáfur, eitt tæki í einu). Hvern nýjan viðskiptavin þarf að samþykkja. Deiling er kveikt handvirkt og aðeins þegar tækið er tengt; hún slekkur sjálf á sér við aftengingu og lokun forritsins.
-- **Google TV (Android).** Hægt er að stjórna forritinu með fjarstýringu sjónvarpsins: venjulegt leiðsögustika og sendihnappur undir skilaboðareitnum. Ekki prófað á sjónvarpinu.
+- **Google TV (Android).** Hægt er að stjórna forritinu með fjarstýringu sjónvarpsins: venjulegt leiðsögustika og sendihnappur undir skilaboðareitnum. Ekki prófað á sjónvarpinu. Sjónvarpsútgáfan verður ekki gefin út að sinni.
 - **Lesa fjartengda uppáhalds- og útilokaða hnúta.** Í glugganum „Fjartengiliðir og listar“ sést hver er á listum tækisins með MT_SW_FIRMWARE v3, og valda hnúta má fjarlægja strax.
 - **Límmiðar á Niimbot D110 og B1 prentara (Android, tölva, iPhone/iPad).** Þegar tengiliður og rásir eru deilt og á korti tengda tækisins er „Prenta límmiða“ (QR-kóði). Í upprunalegu aðeins á Android. Á tölvu og iPhone ekki enn prófað með prentara.
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.

@@ -19,7 +19,7 @@
 - Pasirinkus vietinį failą nRF52, programa nurodo, kurį failą rinktis (Bluetooth: OTA .zip, USB: .uf2), o geltonas „i“ aprašo abu tipus.
 - Įrenginio nustatymų kopija prieš programinės įrangos atnaujinimą (pavadinimai, konfigūracija, moduliai, kanalai, raktai): pagal numatytuosius įjungta, su atkūrimo mygtuku ir parinktimi automatiškai atkurti po valymo (pagal numatytuosius išjungta).
 - **Multiplexer TCP/BT (anksčiau „TCP tiltas“).** Įrenginį dabar galima pasiekti ir per Bluetooth (visos versijos, vienu metu vienas įrenginys). Kiekvieną naują klientą reikia patvirtinti. Dalijimąsi įjungiate patys ir tik prijungus įrenginį; jis išsijungia atsijungus ir uždarius programą.
-- **Google TV (Android).** Programėlę galima valdyti televizoriaus pulteliu: įprasta navigacijos juosta ir siuntimo mygtukas po žinutės lauku. Neišbandyta televizoriuje.
+- **Google TV (Android).** Programėlę galima valdyti televizoriaus pulteliu: įprasta navigacijos juosta ir siuntimo mygtukas po žinutės lauku. Neišbandyta televizoriuje. Televizoriaus versijos kol kas neleidžiame.
 - **Nuotolinių mėgstamų ir ignoruojamų sąrašų skaitymas.** Lange „Nuotoliniai kontaktai ir sąrašai“ matyti, kas yra įrenginio sąrašuose su MT_SW_FIRMWARE v3, ir pažymėtus mazgus galima iš karto pašalinti.
 - **Etiketės spausdintuvu Niimbot D110 ir B1 (Android, kompiuteris, iPhone/iPad).** Dalijantis kontaktu ir kanalais bei prijungto įrenginio kortelėje yra „Spausdinti etiketę“ (QR kodas). Originale tik Android. Kompiuteryje ir iPhone su spausdintuvu dar neišbandyta.
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.

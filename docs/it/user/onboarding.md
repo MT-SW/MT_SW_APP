@@ -101,6 +101,8 @@ Anche le funzioni chiedono nel contesto. Nella scheda **Connetti**, una scheda s
 
 ## Su Google TV
 
+> Per ora non pubblichiamo la versione per TV.
+
 L'app si installa su Google TV e funziona con il solo telecomando. La configurazione finisce dopo il passo Bluetooth. Il focus si mostra come un anello, e gli elenchi di nodi e contatti si aprono sulla loro prima riga; **Indietro** dal contenuto di una schermata porta alla scheda attiva, e un secondo **Indietro** torna alla home. Sulla mappa, **Seleziona** inizia a spostarsi con la croce direzionale, **Seleziona** di nuovo ingrandisce, tenerlo premuto rimpicciolisce, e **Indietro** esce. Nei **Canali**, accanto a ogni canale ci sono **Sposta su**, **Sposta giù** ed **Elimina**.
 
 Nuovo nelle reti mesh? La [guida introduttiva](https://meshtastic.org/docs/getting-started) su meshtastic.org spiega la scelta dell'hardware, la configurazione iniziale del nodo e la tua prima rete mesh.

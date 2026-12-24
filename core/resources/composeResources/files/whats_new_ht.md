@@ -19,7 +19,7 @@
 - Lè ou chwazi yon fichye lokal pou nRF52, aplikasyon an montre ki fichye pou chwazi (Bluetooth: OTA .zip, USB: .uf2), epi yon ikòn jòn "i" eksplike tou de kalite yo.
 - Kopi paramèt aparèy la anvan mizajou firmware (non, konfigirasyon, modil, kanal, kle): aktive pa defo, ak bouton pou retabli ak opsyon pou retabli otomatikman apre efasman (pa defo dezaktive).
 - **Multiplexer TCP/BT (anvan „Pon TCP”).** Aparèy la ka pataje kounye a tou pa Bluetooth (tout vèsyon, yon sèl aparèy alafwa). Chak nouvo kliyan dwe apwouve. Ou aktive pataj la ak men, sèlman lè aparèy la konekte; li etenn tou pou kont li lè w dekonekte oswa fèmen aplikasyon an.
-- **Google TV (Android).** Ou ka kontwole aplikasyon an ak telekòmand televizyon an: navigasyon nòmal ak bouton voye anba chan mesaj la. Pa teste sou televizyon an.
+- **Google TV (Android).** Ou ka kontwole aplikasyon an ak telekòmand televizyon an: navigasyon nòmal ak bouton voye anba chan mesaj la. Pa teste sou televizyon an. Pou kounye a nou pa pibliye vèsyon televizyon an.
 - **Lekti favori ak inyore ne a distans.** Nan fenèt "Kontak ak lis a distans" ou wè ki moun ki sou lis aparèy ki gen MT_SW_FIRMWARE v3, e ou ka efase ne ki chwazi yo imedyatman.
 - **Etikèt sou enprimant Niimbot D110 ak B1 (Android, òdinatè, iPhone/iPad).** Lè w ap pataje kontak ak kanal yo, ak sou kat aparèy konekte a: "Enprime etikèt" (kòd QR). Nan orijinal la se sèlman sou Android. Sou òdinatè ak iPhone poko teste ak enprimant lan.
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.

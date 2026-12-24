@@ -101,6 +101,8 @@ Tugann gnéithe cead iarratas i gcomhthéacs freisin. Ar an gcluaisín **Nasc**,
 
 ## Ar Google TV
 
+> Níl an leagan teilifíse á eisiúint againn faoi láthair.
+
 Suiteálann an aip ar Google TV agus oibríonn sé leis an gcianrialtán amháin. Críochnaíonn an tsocrú tar éis chéim Bluetooth. Taispeántar fócas mar fháinne, agus osclaíonn liostaí na nód agus na dteagmhálaithe ar a gcéad sraith; cuireann **Ar ais** ó ábhar scáileáin an cluaisín gníomhach ar aghaidh, agus cuireann an dara **Ar ais** abhaile thú. Ar an léarscáil, tosaíonn **Roghnaigh** panning leis an D-pad, cuireann **Roghnaigh** arís zúmáil isteach, coinneáil air zúmálann sé amach, agus fágann **Ar ais** an léarscáil. In **Cainéil**, tá **Bog suas**, **Bog síos** agus **Scrios** in aice le gach cainéal.
 
 Nua i líonraí mogaill? Clúdaíonn [treoir thosaithe](https://meshtastic.org/docs/getting-started) ar meshtastic.org roghnú crua-earraí, cumraíocht tosaigh nóid, agus do chéad socrú mogaill.

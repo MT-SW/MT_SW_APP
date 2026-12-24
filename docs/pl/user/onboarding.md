@@ -93,6 +93,8 @@ Najbardziej liczy się to przy powiadomieniach. Jeśli odmówisz ich podczas kon
 
 ## Na telewizorze z Google TV
 
+> Wersja na telewizor została poprawiona, ale nie jest jeszcze przetestowana i na razie jej nie wydajemy.
+
 Aplikacja działa na telewizorze i wystarcza sam pilot. Konfiguracja kończy się po kroku z Bluetooth. Zaznaczony element ma obwódkę, a listy węzłów i kontaktów otwierają się na pierwszym wierszu. **Wstecz** z treści ekranu przenosi na aktywną kartę, a drugie **Wstecz** wraca na ekran główny. Na mapie **OK** włącza przesuwanie strzałkami, ponowne **OK** przybliża, przytrzymanie oddala, a **Wstecz** wychodzi. Na ekranie kanałów każdy kanał ma przyciski przesunięcia w górę, w dół i usunięcia.
 
 ## Po konfiguracji

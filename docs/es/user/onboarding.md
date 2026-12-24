@@ -101,6 +101,8 @@ Las funciones también piden permisos en contexto. En la pestaña **Conectar**, 
 
 ## En Google TV
 
+> Por ahora no publicamos la versión para televisor.
+
 La app se instala en Google TV y funciona solo con el mando a distancia. La configuración termina después del paso de Bluetooth. El foco se muestra como un anillo, y las listas de nodos y de contactos se abren en su primera fila; **Atrás** desde el contenido de una pantalla lleva a la pestaña activa, y un segundo **Atrás** vuelve al inicio. En el mapa, **Seleccionar** empieza a desplazarse con el direccional, **Seleccionar** de nuevo amplía, mantenerlo pulsado reduce, y **Atrás** sale. En **Canales**, cada canal tiene junto a él **Subir**, **Bajar** y **Eliminar**.
 
 ¿Nuevo en las redes mesh? La [guía de inicio](https://meshtastic.org/docs/getting-started) en meshtastic.org cubre la elección de hardware, la configuración inicial del nodo y tu primera red mesh.

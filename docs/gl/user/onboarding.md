@@ -101,6 +101,8 @@ As funcións tamén piden no contexto. Na lapela **Conectar**, unha tarxeta enri
 
 ## En Google TV
 
+> Polo momento non publicamos a versión para televisor.
+
 A aplicación instálase en Google TV e funciona só co mando. A configuración remata despois do paso de Bluetooth. O foco móstrase como un anel, e as listas de nodos e contactos abren na súa primeira fila; **Atrás** desde o contido dunha pantalla leva á lapela activa, e un segundo **Atrás** leva ao inicio. No mapa, **Seleccionar** comeza a desprazarse co mando direccional, **Seleccionar** de novo amplía, mantelo preme aleja, e **Atrás** sae. En **Canles**, cada canle ten **Subir**, **Baixar** e **Eliminar** ao seu lado.
 
 Novo nas redes de malla? A [guía de primeiros pasos](https://meshtastic.org/docs/getting-started) en meshtastic.org cobre a elección do hardware, a configuración inicial do nodo e a túa primeira configuración de malla.

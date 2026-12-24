@@ -101,6 +101,8 @@ As funcionalidades também pedem no contexto. No separador **Ligar**, um cartão
 
 ## No Google TV
 
+> Por agora não publicamos a versão para televisão.
+
 A aplicação instala-se no Google TV e funciona apenas com o comando. A configuração termina depois do passo do Bluetooth. O foco aparece como um anel, e as listas de nós e de contactos abrem na primeira linha; **Voltar** a partir do conteúdo de um ecrã move para o separador ativo, e um segundo **Voltar** vai para o início. No mapa, **Selecionar** começa a deslocar com o D-pad, **Selecionar** de novo amplia, mantê-lo carregado reduz, e **Voltar** sai. Em **Canais**, cada canal tem **Subir**, **Descer** e **Apagar** ao lado.
 
 Novo nas redes mesh? O [guia de primeiros passos](https://meshtastic.org/docs/getting-started) em meshtastic.org cobre a escolha de hardware, a configuração inicial do nó e a sua primeira mesh.

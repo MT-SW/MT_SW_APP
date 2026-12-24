@@ -101,6 +101,8 @@ Funktsioonid küsivad luba ka kontekstis. Vahelehel **Ühenda** näitab seadmete
 
 ## Google TV-l
 
+> Teleriversiooni me praegu ei väljasta.
+
 Rakendus paigaldub Google TV-le ja töötab ainult pultiga. Seadistus lõpeb pärast Bluetooth-i sammu. Fookus näitatakse rõngana ning sõlmede ja kontaktide loendid avanevad oma esimesel real; **Tagasi** sisu seest viib aktiivsesse vahelehte ja teine **Tagasi** viib avalehele. Kaardil alustab **Vali** suunapuldiga liigutamist, teine **Vali** suumib sisse, hoides all suumib välja ja **Tagasi** lahkub. Jaotises **Kanalid** on igaühe kõrval **Liiguta üles**, **Liiguta alla** ja **Kustuta**.
 
 Uus kärgvõrkudega? Juhend [alustamiseks](https://meshtastic.org/docs/getting-started) meshtastic.org-il käsitleb riistvara valikut, sõlme esialgset seadistamist ja sinu esimest kärgvõrgu seadistust.

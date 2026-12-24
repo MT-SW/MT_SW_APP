@@ -104,6 +104,8 @@ Android 12 以降では、メッシュと位置を共有するには「**正確*
 
 ## On Google TV
 
+> テレビ版は当面公開しません。
+
 The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
 
 MT_SW は初めてですか？ meshtastic.org の[入門ガイド](https://meshtastic.org/docs/getting-started)では、ハードウェアの選び方、ノードの初期設定、最初のメッシュのセットアップを説明しています。

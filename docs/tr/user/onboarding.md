@@ -101,6 +101,8 @@ Bu en çok bildirimler için önemlidir. Kurulum sırasında reddederseniz bu sa
 
 ## Google TV'de
 
+> TV sürümünü şimdilik yayınlamıyoruz.
+
 Uygulama Google TV'ye kurulur ve yalnızca kumandayla çalışır. Kurulum, Bluetooth adımından sonra biter. Odak bir halka olarak gösterilir; düğüm ve kişi listeleri ilk satırlarında açılır. Bir ekranın içeriğinden **Geri**, etkin sekmeye götürür; ikinci **Geri** ana ekrana döndürür. Haritada **Seç** yön tuşlarıyla kaydırmayı başlatır, **Seç** bir kez daha yakınlaştırır, basılı tutmak uzaklaştırır ve **Geri** çıkar. **Kanallar** bölümünde her kanalın yanında **Yukarı taşı**, **Aşağı taşı** ve **Sil** bulunur.
 
 Mesh ağlarına yeni misiniz? meshtastic.org üzerindeki [başlangıç kılavuzu](https://meshtastic.org/docs/getting-started), donanım seçimini, ilk düğüm yapılandırmasını ve ilk mesh kurulumunuzu anlatır.

@@ -101,6 +101,8 @@ Veçoritë pyesin edhe sipas kontekstit. Te skeda **Lidhu**, një kartelë mbi l
 
 ## Në Google TV
 
+> Për momentin nuk e publikojmë versionin për televizor.
+
 Aplikacioni instalohet në Google TV dhe punon vetëm me telekomandën. Konfigurimi mbaron pas hapit të Bluetooth. Fokusi shfaqet si unazë, dhe listat e nyjave dhe kontakteve hapen te rreshti i parë; **Mbrapa** nga përmbajtja e një ekrani të kthen te skeda aktive, dhe një **Mbrapa** i dytë të çon në fillim. Në hartë, **Zgjidh** fillon lëvizjen me D-pad, **Zgjidh** përsëri zmadhon, mbajtja e tij zvogëlon, dhe **Mbrapa** del. Te **Kanalet**, çdo kanal ka pranë vetes **Lëviz lart**, **Lëviz poshtë** dhe **Fshi**.
 
 Të reja me rrjetet mesh? [Udhëzuesi për fillim](https://meshtastic.org/docs/getting-started) në meshtastic.org mbulon zgjedhjen e harduerit, konfigurimin fillestar të nyjës dhe konfigurimin tuaj të parë mesh.

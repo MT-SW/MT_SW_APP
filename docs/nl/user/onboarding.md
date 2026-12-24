@@ -101,6 +101,8 @@ Functies vragen ook in de context om rechten. Op het tabblad **Verbinden** legt 
 
 ## Op Google TV
 
+> We brengen de tv-versie voorlopig niet uit.
+
 De app installeert op Google TV en werkt met alleen de afstandsbediening. Het instellen eindigt na de Bluetooth-stap. De focus wordt getoond als een ring, en de lijsten met nodes en contacten openen op hun eerste rij. **Terug** vanuit de inhoud van een scherm gaat naar het actieve tabblad, en een tweede **Terug** gaat naar het startscherm. Op de kaart start **Selecteren** met pannen via de D-pad, opnieuw **Selecteren** zoomt in, lang indrukken zoomt uit, en **Terug** sluit af. Bij **Kanalen** heeft elk kanaal naast zich **Omhoog**, **Omlaag** en **Verwijderen**.
 
 Nieuw met mesh-netwerken? De [handleiding aan de slag](https://meshtastic.org/docs/getting-started) op meshtastic.org behandelt de keuze van hardware, de eerste configuratie van een node en je eerste mesh-opzet.

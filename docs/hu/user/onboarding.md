@@ -101,6 +101,8 @@ A funkciók a szükség pillanatában is kérnek engedélyt. A **Csatlakozás** 
 
 ## Google TV-n
 
+> A tévés változatot egyelőre nem adjuk ki.
+
 Az alkalmazás telepíthető Google TV-re, és csak a távirányítóval is működik. A beállítás a Bluetooth-lépés után véget ér. A fókusz gyűrűként látszik, a csomópont- és a kontaktuslista az első sorukon nyílik meg, a képernyő tartalmából a **Vissza** az aktív fülre visz, a második **Vissza** pedig a főképernyőre. A térképen a **Kiválasztás** a D-pad-del való mozgatást indítja, újabb **Kiválasztás** nagyít, nyomva tartva kicsinyít, a **Vissza** pedig kilép. A **Csatornák** képernyőn minden csatornánál ott van a **Mozgatás felfelé**, a **Mozgatás lefelé** és a **Törlés** gomb.
 
 Új vagy a mesh-hálózatokban? A meshtastic.org [kezdő útmutatója](https://meshtastic.org/docs/getting-started) a hardverválasztásról, a csomópont kezdeti beállításáról és az első mesh-hálózatodról szól.

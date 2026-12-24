@@ -289,6 +289,8 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 
 ## Telewizor (Android TV / Google TV)
 
+> Wersja na telewizor została poprawiona, ale nie jest jeszcze przetestowana i na razie jej nie wydajemy.
+
 - Instalujesz zwykłą wersję APK z mapami bez usług Google (fdroid): pobierz plik na telewizor i uruchom. Nowszą wersję instalujesz tak samo, na starej; dane zostają. O nowej wersji aplikacja mówi oknem po uruchomieniu.
 - Obsługa pilotem: także gry i Chirpy Hop (OK to start i stop), alarm SOS, mapa (strzałki obok powiększania), ekran radia i widok horyzontu.
 - Czego telewizor nie pozwala: nie pokazuje powiadomień (wiadomości i SOS widać przy otwartej aplikacji), zwykle nie ma aparatu ani NFC (kodów QR i znaczników nie odczytasz; linki pojawiają się jako kod QR dla telefonu), a wybór plików i folderów działa tylko, gdy telewizor ma do tego okno. To samo opisuje Ustawienia → „Na telewizorze”.
@@ -625,6 +627,8 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 - Running the server: [server/web/README.md](server/web/README.md).
 
 ## TV (Android TV / Google TV)
+
+> The TV version has been improved, but it is not tested yet and we are not releasing it for now.
 
 - Install the ordinary APK with maps without Google services (fdroid): download the file to the TV and open it. A newer version is installed the same way, over the old one; data stays. The app announces a new version in a window at start.
 - Remote control: also the games and Chirpy Hop (OK starts and stops), the SOS alarm, the map (arrows next to zoom), the radio screen and the horizon view.

@@ -101,6 +101,8 @@ Os recursos também pedem permissão no contexto. Na aba **Conectar**, um cartã
 
 ## No Google TV
 
+> Por enquanto não publicamos a versão para TV.
+
 O aplicativo instala-se no Google TV e funciona só com o controle remoto. A configuração termina depois da etapa de Bluetooth. O foco aparece como um anel, e as listas de nós e de contatos abrem na primeira linha; **Voltar** a partir do conteúdo de uma tela leva à aba ativa, e um segundo **Voltar** vai para a tela inicial. No mapa, **Selecionar** começa a mover o mapa com o direcional, **Selecionar** de novo aproxima, segurar afasta, e **Voltar** sai. Em **Canais**, cada canal tem **Mover para cima**, **Mover para baixo** e **Excluir** ao lado dele.
 
 Novo em redes mesh? O [guia de primeiros passos](https://meshtastic.org/docs/getting-started) no meshtastic.org aborda a escolha do hardware, a configuração inicial do nó e a sua primeira mesh.

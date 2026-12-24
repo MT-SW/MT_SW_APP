@@ -101,6 +101,8 @@ Funktionen fragen auch im Kontext nach. Auf dem Reiter **Verbinden** erklärt ei
 
 ## Auf Google TV
 
+> Die TV-Version veröffentlichen wir vorerst nicht.
+
 Die App lässt sich auf Google TV installieren und funktioniert nur mit der Fernbedienung. Die Einrichtung endet nach dem Bluetooth-Schritt. Der Fokus wird als Ring angezeigt, und die Knoten- und Kontaktlisten öffnen sich auf ihrer ersten Zeile. **Zurück** aus dem Inhalt eines Bildschirms führt zum aktiven Reiter, und ein zweites **Zurück** geht zur Startseite. Auf der Karte startet **Auswahl** das Verschieben mit dem Steuerkreuz, ein erneutes **Auswahl** zoomt hinein, langes Halten zoomt heraus, und **Zurück** verlässt sie. Unter **Kanäle** hat jeder Kanal daneben **Nach oben**, **Nach unten** und **Löschen**.
 
 Neu bei Mesh-Netzwerken? Der [Einstieg in die Anleitung](https://meshtastic.org/docs/getting-started) auf meshtastic.org behandelt die Auswahl der Hardware, die erste Konfiguration des Knotens und dein erstes Mesh-Setup.

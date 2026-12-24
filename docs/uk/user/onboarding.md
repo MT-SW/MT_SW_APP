@@ -104,6 +104,8 @@ MT_SW також використовує ваше розташування дл
 
 ## On Google TV
 
+> Версію для телевізора ми поки що не випускаємо.
+
 The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
 
 Новачок у MT_SW? [Посібник для початку роботи](https://meshtastic.org/docs/getting-started) на meshtastic.org охоплює вибір обладнання, початкову конфігурацію вузла та налаштування першої mesh-мережі.

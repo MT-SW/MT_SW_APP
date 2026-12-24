@@ -101,6 +101,8 @@ Les funcions també demanen en context. A la pestanya **Connecta**, una targeta 
 
 ## A Google TV
 
+> De moment no publiquem la versió per a televisor.
+
 L'aplicació s'instal·la a Google TV i funciona només amb el comandament. La configuració acaba després del pas del Bluetooth. El focus es mostra com un anell, i les llistes de nodes i de contactes s'obren a la seva primera fila; **Enrere** des del contingut d'una pantalla porta a la pestanya activa, i un segon **Enrere** porta a l'inici. Al mapa, **Selecciona** comença a desplaçar-se amb la creueta direccional, **Selecciona** de nou amplia, mantenir-lo allunya, i **Enrere** surt. A **Canals**, cada canal té al costat **Puja**, **Baixa** i **Elimina**.
 
 Sou nous a les xarxes mesh? La [guia de primers passos](https://meshtastic.org/docs/getting-started) a meshtastic.org explica la selecció de maquinari, la configuració inicial del node i la vostra primera configuració de xarxa mesh.

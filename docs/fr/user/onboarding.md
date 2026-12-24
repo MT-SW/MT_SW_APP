@@ -101,6 +101,8 @@ Les fonctions demandent aussi les autorisations au moment où elles en ont besoi
 
 ## Sur Google TV
 
+> Pour l’instant, nous ne publions pas la version TV.
+
 L'application s'installe sur Google TV et fonctionne avec la seule télécommande. La configuration se termine après l'étape Bluetooth. Le focus s'affiche sous forme d'anneau, et les listes de nœuds et de contacts s'ouvrent sur leur première ligne ; **Retour** depuis le contenu d'un écran ramène à l'onglet actif, et un second **Retour** ramène à l'accueil. Sur la carte, **Sélectionner** commence le déplacement avec la croix directionnelle, un second **Sélectionner** zoome, un appui prolongé dézoome, et **Retour** quitte. Dans **Canaux**, chaque canal a **Monter**, **Descendre** et **Supprimer** à côté.
 
 Vous débutez avec les réseaux mesh ? Le [guide de démarrage](https://meshtastic.org/docs/getting-started) sur meshtastic.org couvre le choix du matériel, la configuration initiale du nœud et votre premier réseau mesh.
