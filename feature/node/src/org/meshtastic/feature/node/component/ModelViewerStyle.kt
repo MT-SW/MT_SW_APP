@@ -20,22 +20,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.ui.component.rememberMotionMillis
-import org.meshtastic.core.ui.theme.rememberUiOptions
+import org.meshtastic.core.ui.component.rememberWindowFadeMillis
 
-private const val APPEAR_MS = 320
 private const val RGB_MASK = 0xFFFFFF
 private const val HEX = 16
 private const val HEX_DIGITS = 6
+private const val CURVE = "cubic-bezier(0.37,0,0.63,1)"
 
 /**
  * How the `model-viewer` element (iPhone, iPad and browser) looks and arrives: a web view and a page element take no
- * Compose modifier, so the theme's background and our pop-in are given to them as CSS.
+ * Compose modifier, so the theme's background and the fade of our window are given to them.
  */
 internal class ModelViewerStyle(
     val background: Color,
     val backgroundCss: String,
+    /** How long the view takes to fade in, with the window around it; 0 with the animations off. */
+    val fadeMillis: Int,
     /** The element before its model has loaded. */
     val hiddenCss: String,
     /** The transition into the shown state; empty with the animations off. */
@@ -45,19 +45,12 @@ internal class ModelViewerStyle(
 @Composable
 internal fun rememberModelViewerStyle(): ModelViewerStyle {
     val background = MaterialTheme.colorScheme.background
-    val millis = rememberMotionMillis(APPEAR_MS, UiOptions.POP_MOTION_SCALE)
-    val style = rememberUiOptions()[UiOptions.POP_MOTION_STYLE]
-    val transform =
-        when (style) {
-            UiOptions.POP_MOTION_FADE -> "none"
-            UiOptions.POP_MOTION_GROW -> "translateY(14px) scale(0.4)"
-            else -> "translateY(14px)"
-        }
-    val curve = "cubic-bezier(0.37,0,0.63,1)"
+    val millis = rememberWindowFadeMillis()
     return ModelViewerStyle(
         background = background,
         backgroundCss = "#" + (background.toArgb() and RGB_MASK).toString(HEX).padStart(HEX_DIGITS, '0'),
-        hiddenCss = if (millis > 0) "opacity:0;transform:$transform" else "",
-        transitionCss = if (millis > 0) "opacity ${millis}ms $curve,transform ${millis}ms $curve" else "",
+        fadeMillis = millis,
+        hiddenCss = if (millis > 0) "opacity:0" else "",
+        transitionCss = if (millis > 0) "opacity ${millis}ms $CURVE" else "",
     )
 }

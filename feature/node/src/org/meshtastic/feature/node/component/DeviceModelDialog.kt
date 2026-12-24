@@ -72,7 +72,7 @@ import org.meshtastic.core.resources.info
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.ProgressSpinner
-import org.meshtastic.core.ui.component.popIn
+import org.meshtastic.core.ui.component.fadeInWindow
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -125,7 +125,7 @@ fun DeviceModelDialog(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         // The orbit view stays composed under AR with its surface dropped, so coming back does not reload the model.
-        Box(modifier = modifier.fillMaxSize()) {
+        Box(modifier = modifier.fillMaxSize().fadeInWindow()) {
             OrbitContent(
                 deviceHardware = deviceHardware,
                 title = title,
@@ -211,7 +211,7 @@ private fun OrbitContent(
                     DeviceModelState.Failed -> ModelFallback(deviceHardware)
 
                     is DeviceModelState.Ready ->
-                        Box(modifier = Modifier.fillMaxSize().popIn()) {
+                        Box(modifier = Modifier.fillMaxSize()) {
                             DeviceModelScene(
                                 glb = current.glb,
                                 bounds = current.bounds,

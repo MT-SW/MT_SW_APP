@@ -62,7 +62,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Ulepszenia
 
 * **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
-* **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a pojawia się z naszą animacją (suwak „pojawianie się” w Wyglądzie).
+* **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a okno pojawia się spokojnie, tło razem z modelem (suwak „pojawianie się” w Wyglądzie).
 * **Model 3D z bananem (komputer).** Widok sam oddala się tak, żeby oba się zmieściły.
 * **Wersja w przeglądarce:** pakiety zapisują się szybciej na słabszych lub zajętych komputerach.
 * **Nowy silnik mapy.** Mapa korzysta z przebudowanego silnika na wszystkich urządzeniach; wygląd i obsługa zostają takie same.
@@ -1327,7 +1327,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Improvements
 
 * **3D device model in the browser.** It can be opened and turned as in the app.
-* **3D device model: background and smooth appearance.** On iPhone/iPad it now has a background like the other versions and appears with our animation (the appearance slider in Look).
+* **3D device model: background and smooth appearance.** On iPhone/iPad it now has a background like the other versions and the window fades in calmly, background and model together (the appearance slider in Look).
 * **3D model with the banana (desktop).** The view moves back so both fit.
 * **Web version:** packets are saved faster on slow or busy computers.
 * **New map engine.** The map uses a rebuilt engine on all devices; its look and controls stay the same.

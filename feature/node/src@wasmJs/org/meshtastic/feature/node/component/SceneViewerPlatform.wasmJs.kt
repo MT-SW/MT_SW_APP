@@ -58,6 +58,7 @@ internal actual fun DeviceModelScene(
     LaunchedEffect(holder, style.backgroundCss, style.transitionCss) {
         styleModelHolder(holder, style.backgroundCss, style.hiddenCss, style.transitionCss)
     }
+    LaunchedEffect(holder) { fadeInHolder(holder, style.fadeMillis) }
     LaunchedEffect(holder, glb) { showModel(holder, Base64.encode(glb)) }
     DisposableEffect(holder) { onDispose { releaseModel(holder) } }
 }
@@ -75,7 +76,7 @@ private fun createModelHolder(onError: () -> Unit): HTMLElement = js(
     };
     for (const name in settings) viewer.setAttribute(name, settings[name]);
     viewer.style.cssText = 'width:100%;height:100%;display:block;background:transparent;--poster-color:transparent';
-    viewer.addEventListener('load', () => { viewer.style.opacity = '1'; viewer.style.transform = 'none'; });
+    viewer.addEventListener('load', () => { viewer.style.opacity = '1'; });
     viewer.addEventListener('error', () => onError());
     holder.appendChild(viewer);
     if (!customElements.get('model-viewer') && !document.getElementById('mtsw-model-viewer')) {
@@ -99,6 +100,16 @@ private fun styleModelHolder(holder: HTMLElement, background: String, hidden: St
             const [name, value] = rule.split(':');
             if (value) viewer.style.setProperty(name, value);
         });
+    }""",
+    )
+}
+
+// The element and its background fade in with the window: a page element takes no Compose modifier.
+private fun fadeInHolder(holder: HTMLElement, millis: Int) {
+    js(
+        """{
+        if (millis > 0) holder.animate([{ opacity: 0 }, { opacity: 1 }],
+            { duration: millis, easing: 'cubic-bezier(0.37,0,0.63,1)' });
     }""",
     )
 }

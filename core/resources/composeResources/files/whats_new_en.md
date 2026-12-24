@@ -26,7 +26,7 @@
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
 - **3D device model in the browser.** It can be opened and turned as in the app.
-- **3D device model: background and smooth appearance.** On iPhone/iPad it now has a background like the other versions and appears with our animation (the appearance slider in Look).
+- **3D device model: background and smooth appearance.** On iPhone/iPad it now has a background like the other versions and the window fades in calmly, background and model together (the appearance slider in Look).
 - **3D model with the banana (desktop).** The view moves back so both fit.
 - **Calmer node and chat lists.** The way back to the top is twice as slow and brakes visibly, and a downward flick no longer sends the list racing. The “List scrolling speed” slider sets both.
 - **Web version:** packets are saved faster on slow or busy computers.

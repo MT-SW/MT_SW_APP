@@ -39,10 +39,13 @@ import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.create
 import platform.Foundation.writeToFile
 import platform.UIKit.UIColor
+import platform.UIKit.UIView
 import platform.WebKit.WKWebView
 import platform.WebKit.WKWebViewConfiguration
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
+
+private const val MILLIS_PER_SECOND = 1000.0
 
 private class ViewerPage(val dir: String, val html: String)
 
@@ -64,7 +67,7 @@ private fun prepareViewerPage(glb: ByteArray, style: ModelViewerStyle): ViewerPa
         <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
         <style>html,body{margin:0;height:100%;background:${style.backgroundCss};overflow:hidden}
         model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;${style.hiddenCss};transition:${style.transitionCss}}
-        model-viewer.shown{opacity:1;transform:none}</style>
+        model-viewer.shown{opacity:1}</style>
         <script src="model-viewer.min.js"></script></head><body>
         <model-viewer id="v" camera-controls touch-action="none" environment-image="neutral" shadow-intensity="0.6"
           exposure="1.1" camera-orbit="30deg 70deg auto" interaction-prompt="none"></model-viewer>
@@ -117,6 +120,11 @@ internal actual fun DeviceModelScene(
                 web.scrollView.bounces = false
                 val readAccess = NSURL.fileURLWithPath(page.dir)
                 web.loadFileURL(NSURL.fileURLWithPath(page.html), allowingReadAccessToURL = readAccess)
+                // The view and its background fade in with the window: a native view takes no Compose modifier.
+                if (style.fadeMillis > 0) {
+                    web.alpha = 0.0
+                    UIView.animateWithDuration(style.fadeMillis / MILLIS_PER_SECOND) { web.alpha = 1.0 }
+                }
                 web
             },
             modifier = modifier,

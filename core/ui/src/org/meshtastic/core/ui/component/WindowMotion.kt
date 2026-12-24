@@ -19,6 +19,7 @@ package org.meshtastic.core.ui.component
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -141,4 +142,24 @@ fun rememberWindowMotion(kind: WindowKind, baseCloseMs: Int = CLOSE_MS): WindowM
             WindowMotion(scope, openMs, if (smoothClose) closeMs else 0, style, kind)
         }
     return motion
+}
+
+/**
+ * How long a full-screen window that only fades takes to come: the time of our windows, by their slider in Look; 0 with
+ * the animations off. For a native view, which takes no Compose modifier; Compose content uses [fadeInWindow].
+ */
+@Composable
+fun rememberWindowFadeMillis(): Int = rememberMotionMillis(OPEN_MS, UiOptions.POP_MOTION_SCALE)
+
+/** A full-screen window fading in as one, its background with everything on it. */
+@Composable
+fun Modifier.fadeInWindow(): Modifier {
+    val millis = rememberWindowFadeMillis()
+    if (millis <= 0) return this
+    val alpha = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        repeat(PREPARE_FRAMES) { withFrameNanos {} }
+        alpha.animateTo(1f, tween(millis, easing = Decelerate))
+    }
+    return graphicsLayer { this.alpha = alpha.value }
 }
