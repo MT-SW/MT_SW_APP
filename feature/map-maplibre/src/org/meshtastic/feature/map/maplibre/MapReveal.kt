@@ -88,14 +88,14 @@ private const val MAP_BUILT_AT = 0.3f
  * On Android the map is built as soon as the screen, which only fades in (under half the time of a sliding one), stands
  * in its own background: the pause of the start then falls on a still picture, and the map comes out of that background.
  */
-private const val MAP_BUILT_LATE_AT = 0.5f
+private const val MAP_BUILT_LATE_AT = 0.42f
 
 /**
  * On Android the map comes out of the background from its first frame on, slowly, with the tiles arriving during the
  * fade: waiting for them and then fading quickly showed an empty screen and then the map all at once.
  */
 private const val LATE_TILES_GRACE_MS = 0L
-private const val LATE_FADE_MS = 650
+private const val LATE_FADE_MS = 400
 
 /**
  * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
@@ -122,7 +122,7 @@ internal fun MapStage(mapState: MapState, modifier: Modifier = Modifier, content
         // MT_SW: where the map is built late, its place already has the background while the screen comes in, or the
         // screen left behind showed through until the map appeared. It is drawn before the fading, so it does not fade.
         val ground =
-            if (mapBuiltAfterScreen) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier
+            if (mapBuiltAfterScreen) Modifier.background(MaterialTheme.colorScheme.background) else Modifier
         Box(modifier.then(ground).mapReveal(mapState), content = content)
         return
     }
