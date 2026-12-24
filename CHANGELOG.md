@@ -67,6 +67,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Android: mapa sama wybiera szybszy sposób rysowania.** Gdy urządzenie sobie z nim nie radzi, mapa wraca do dotychczasowego. Sprawdza to od nowa po każdej aktualizacji.
 * **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
 * **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 * **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a okno pojawia się i znika spokojnie, tło razem z modelem (suwak „pojawianie się” w Wyglądzie).
@@ -1342,6 +1343,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Android: the map chooses the faster way of drawing by itself.** If a device cannot manage it, the map goes back to the previous way. It checks again after every update.
 * **3D device model in the browser.** It can be opened and turned as in the app.
 * **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 * **3D device model: background and smooth appearance.** On iPhone/iPad it now has a background like the other versions and the window fades in and out calmly, background and model together (the appearance slider in Look).

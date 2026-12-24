@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Znovu ověřit vykreslování mapy</string>
+    <string name="mtsw_map_renderer_reset_summary">Po příštím spuštění aplikace se způsob vykreslování mapy vybere znovu.</string>
+</resources>

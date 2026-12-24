@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Android: Die Karte wählt selbst die schnellere Art der Darstellung.** Kommt ein Gerät damit nicht zurecht, nutzt die Karte wieder die bisherige. Nach jedem Update wird erneut geprüft.
 - **3D-Gerätemodell im Browser**, mit Hintergrund und sanftem Erscheinen (auch auf iPhone/iPad).
 - **Ruhigere Knoten- und Chatlisten.** Der Weg nach oben ist halb so schnell und bremst sichtbar, und ein Wischen nach unten lässt die Liste nicht mehr rasen.
 - **Browserversion:** Pakete werden auf langsamen oder ausgelasteten Computern schneller gespeichert.

@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- **Android: kaart valib ise kiirema joonistamisviisi.** Kui seade sellega hakkama ei saa, läheb kaart tagasi senisele. Seda kontrollitakse uuesti pärast iga uuendust.
 - **Seadme 3D-mudel brauseris**, taustaga ja sujuva ilmumisega (ka iPhone’is/iPadis).
 - **Rahulikumad sõlmede ja vestluste loendid.** Tagasi üles liigutakse kaks korda aeglasemalt ja pidurdus on näha ning viibe alla ei kihuta enam liiga kiiresti.
 - **Brauseriversioon:** aeglastes või hõivatud arvutites salvestuvad paketid kiiremini.

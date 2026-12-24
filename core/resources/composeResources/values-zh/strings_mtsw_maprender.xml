@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">重新检测地图绘制</string>
+    <string name="mtsw_map_renderer_reset_summary">下次启动应用后会重新选择地图的绘制方式。</string>
+</resources>

@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- **Android: o mapa escolhe sozinho a forma de desenho mais rápida.** Se o dispositivo não a aguentar, o mapa volta à anterior. Volta a verificar após cada atualização.
 - **Modelo 3D do dispositivo no navegador**, com fundo e aparecimento suave (também no iPhone/iPad).
 - **Listas de nós e conversas mais calmas.** O regresso ao topo está duas vezes mais lento e trava visivelmente, e deslizar para baixo já não dispara a lista.
 - **Versão no navegador:** os pacotes são guardados mais depressa em computadores lentos ou ocupados.

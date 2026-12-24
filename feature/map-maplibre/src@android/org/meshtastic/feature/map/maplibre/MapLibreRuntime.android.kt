@@ -19,8 +19,6 @@ package org.meshtastic.feature.map.maplibre
 import android.os.Build
 import android.os.Process
 import co.touchlab.kermit.Logger
-import org.maplibre.compose.map.RenderBackend
-import org.maplibre.compose.map.RenderOptions
 import kotlin.time.TimeSource
 
 /**
@@ -50,15 +48,5 @@ private val runtimeAvailable: Boolean by lazy {
 }
 
 internal actual fun isMapLibreRuntimeAvailable(): Boolean = runtimeAvailable
-
-/**
- * MT_SW: OpenGL ES on every Android device. The library would pick Vulkan wherever the system claims to have it, and
- * does not fall back: on an emulator that claims it without a usable GPU the map stayed black ("No Vulkan compatible
- * GPU").
- */
-internal actual fun mapRenderOptions(maximumFps: Int): RenderOptions = RenderOptions {
-    this.maximumFps = maximumFps
-    renderBackend = RenderBackend.OpenGl
-}
 
 internal actual val mapBuiltAfterScreen: Boolean = true

@@ -32,6 +32,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Android: a térkép maga választja ki a gyorsabb rajzolási módot.** Ha a készülék nem boldogul vele, a térkép visszatér az eddigihez. Minden frissítés után újra ellenőrzi.
 - **Az eszköz 3D modellje a böngészőben**, háttérrel és finom megjelenéssel (iPhone-on/iPaden is).
 - **Nyugodtabb csomópont- és beszélgetéslisták.** A visszaút kétszer lassabb és láthatóan fékez, a lefelé pöccintés pedig már nem száguldtatja meg a listát.
 - **Böngészős változat:** a csomagok gyorsabban mentődnek lassú vagy leterhelt számítógépeken.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Verifică din nou desenarea hărții</string>
+    <string name="mtsw_map_renderer_reset_summary">După următoarea pornire se alege din nou modul de desenare a hărții.</string>
+</resources>

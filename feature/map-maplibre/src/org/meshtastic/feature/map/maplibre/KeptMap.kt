@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -110,7 +111,9 @@ internal fun rememberMainMapState(
     content: MapContent,
 ): MapState {
     if (!mapUnderCover) {
-        return rememberMapState(baseStyle = baseStyle, initialCameraPosition = initialCameraPosition, content = content)
+        return key(mapRendererGeneration()) {
+            rememberMapState(baseStyle = baseStyle, initialCameraPosition = initialCameraPosition, content = content)
+        }
     }
     val map = remember { KeptMap.take(baseStyle, initialCameraPosition) }
     SideEffect {

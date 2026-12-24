@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Kartendarstellung neu prüfen</string>
+    <string name="mtsw_map_renderer_reset_summary">Nach dem nächsten App-Start wird die Art der Kartendarstellung neu gewählt.</string>
+</resources>

@@ -32,6 +32,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- **Android: mapa si sama vyberá rýchlejší spôsob vykresľovania.** Ak ho zariadenie nezvláda, mapa sa vráti k doterajšiemu. Overuje to znova po každej aktualizácii.
 - **3D model zariadenia v prehliadači**, s pozadím a plynulým zobrazením (aj na iPhone/iPade).
 - **Pokojnejšie zoznamy uzlov a konverzácií.** Návrat hore je dvakrát pomalší a viditeľne brzdí a švihnutie nadol už zoznam príliš nerozbehne.
 - **Verzia v prehliadači:** pakety sa na pomalých alebo vyťažených počítačoch ukladajú rýchlejšie.

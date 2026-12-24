@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Провери отново чертането на картата</string>
+    <string name="mtsw_map_renderer_reset_summary">След следващото стартиране начинът на чертане на картата се избира отново.</string>
+</resources>

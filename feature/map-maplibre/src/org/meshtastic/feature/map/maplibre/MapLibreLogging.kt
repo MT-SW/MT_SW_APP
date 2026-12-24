@@ -42,6 +42,7 @@ internal class KermitMapLogger(private val logger: Logger) : MapLogger {
     // Takes the record's fields because MapLogRecord's constructor is internal to the library.
     internal fun log(level: MapLogLevel, category: String?, message: String, throwable: Throwable?) {
         if (throwable != null && isMapSurfaceFailure(level, message)) MapRenderFailures.report(throwable)
+        if (level == MapLogLevel.Error && isMapDrawingError(message)) mapDrawingErrors.value = message
         logger.log(level.toSeverity(), logger.tag, throwable, mapLogMessage(category, message))
     }
 }

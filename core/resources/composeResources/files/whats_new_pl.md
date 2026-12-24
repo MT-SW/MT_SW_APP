@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Android: mapa sama wybiera szybszy sposób rysowania.** Gdy urządzenie sobie z nim nie radzi, mapa wraca do dotychczasowego. Sprawdza to od nowa po każdej aktualizacji.
 - **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
 - **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a okno pojawia się i znika spokojnie, tło razem z modelem (suwak „pojawianie się” w Wyglądzie).
 - **Model 3D z bananem (komputer).** Widok sam oddala się tak, żeby oba się zmieściły.

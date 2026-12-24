@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Проверить отрисовку карты заново</string>
+    <string name="mtsw_map_renderer_reset_summary">После следующего запуска приложения способ отрисовки карты будет выбран заново.</string>
+</resources>

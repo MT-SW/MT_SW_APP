@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- **Android: kat la chwazi pou kont li fason ki pi rapid pou desine.** Si aparèy la pa kapab, kat la tounen nan ansyen fason an. Li verifye ankò apre chak mizajou.
 - **Modèl 3D aparèy la nan navigatè a**, ak yon fon epi li parèt dousman (sou iPhone/iPad tou).
 - **Lis ne ak konvèsasyon pi kalm.** Retou anlè a de fwa pi dousman epi li frennen klè, e yon kout dwèt anba pa fè lis la kouri ankò.
 - **Vèsyon navigatè:** pake yo anrejistre pi vit sou òdinatè ki lan oswa ki okipe.

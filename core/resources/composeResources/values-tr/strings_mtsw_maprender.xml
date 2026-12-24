@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Harita çizimini yeniden denetle</string>
+    <string name="mtsw_map_renderer_reset_summary">Uygulamanın bir sonraki açılışında haritanın çizim yöntemi yeniden seçilir.</string>
+</resources>

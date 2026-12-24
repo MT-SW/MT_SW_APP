@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Sprawdź od nowa rysowanie mapy</string>
+    <string name="mtsw_map_renderer_reset_summary">Po następnym uruchomieniu aplikacja znów wybierze sposób rysowania mapy.</string>
+</resources>

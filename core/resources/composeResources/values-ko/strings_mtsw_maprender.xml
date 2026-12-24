@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">지도 그리기 다시 확인</string>
+    <string name="mtsw_map_renderer_reset_summary">다음에 앱을 실행하면 지도를 그리는 방식을 다시 선택합니다.</string>
+</resources>

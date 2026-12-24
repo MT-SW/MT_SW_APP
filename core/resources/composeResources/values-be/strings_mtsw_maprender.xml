@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Праверыць маляванне карты нанова</string>
+    <string name="mtsw_map_renderer_reset_summary">Пасля наступнага запуску праграмы спосаб малявання карты будзе выбраны нанова.</string>
+</resources>

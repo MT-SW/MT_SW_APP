@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- **Android: karta sama bira brži način crtanja.** Ako ga uređaj ne podnosi, karta se vraća na dosadašnji. Provjerava ponovno nakon svakog ažuriranja.
 - **3D model uređaja u pregledniku**, s pozadinom i glatkim pojavljivanjem (i na iPhoneu/iPadu).
 - **Mirniji popisi čvorova i razgovora.** Povratak na vrh dvostruko je sporiji i vidljivo koči, a zamah prema dolje više ne razgoni popis.
 - **Verzija u pregledniku:** paketi se brže spremaju na sporim ili zauzetim računalima.

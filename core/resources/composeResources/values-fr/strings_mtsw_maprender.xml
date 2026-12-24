@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Revérifier le dessin de la carte</string>
+    <string name="mtsw_map_renderer_reset_summary">Au prochain démarrage, la façon de dessiner la carte sera de nouveau choisie.</string>
+</resources>

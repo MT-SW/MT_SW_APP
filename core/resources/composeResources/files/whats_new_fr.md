@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- **Android : la carte choisit seule la façon de dessiner la plus rapide.** Si l’appareil n’y parvient pas, la carte revient à l’ancienne. La vérification est refaite après chaque mise à jour.
 - **Modèle 3D de l’appareil dans le navigateur**, avec un fond et une apparition fluide (aussi sur iPhone/iPad).
 - **Listes des nœuds et des discussions plus calmes.** Le retour en haut est deux fois plus lent et freine visiblement, et un lancer vers le bas ne fait plus filer la liste.
 - **Version navigateur :** les paquets sont enregistrés plus vite sur les ordinateurs lents ou chargés.

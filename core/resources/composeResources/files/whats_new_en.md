@@ -32,6 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Android: the map chooses the faster way of drawing by itself.** If a device cannot manage it, the map goes back to the previous way. It checks again after every update.
 - **3D device model in the browser.** It can be opened and turned as in the app.
 - **3D device model: background and smooth appearance.** On iPhone/iPad it now has a background like the other versions and the window fades in and out calmly, background and model together (the appearance slider in Look).
 - **3D model with the banana (desktop).** The view moves back so both fit.

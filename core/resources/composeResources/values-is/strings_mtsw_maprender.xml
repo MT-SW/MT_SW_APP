@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Athuga kortateikningu aftur</string>
+    <string name="mtsw_map_renderer_reset_summary">Eftir næstu ræsingu er valið upp á nýtt hvernig kortið er teiknað.</string>
+</resources>

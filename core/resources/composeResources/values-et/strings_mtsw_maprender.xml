@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_renderer_reset">Kontrolli kaardi joonistamist uuesti</string>
+    <string name="mtsw_map_renderer_reset_summary">Pärast järgmist käivitust valitakse kaardi joonistamise viis uuesti.</string>
+</resources>

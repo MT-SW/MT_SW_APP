@@ -16,13 +16,19 @@
  */
 package org.meshtastic.feature.map.maplibre
 
+import androidx.compose.runtime.Composable
+import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.RenderOptions
 
 /** Every published desktop, iOS and web artifact carries its own engine, so there is nothing to probe for. */
 internal actual fun isMapLibreRuntimeAvailable(): Boolean = true
 
-internal actual fun mapRenderOptions(maximumFps: Int): RenderOptions = RenderOptions {
-    this.maximumFps = maximumFps
-}
+private val renderOptions = RenderOptions { maximumFps = MAP_MAXIMUM_FPS }
+
+@Composable internal actual fun rememberMapRenderOptions(primary: Boolean): RenderOptions = renderOptions
+
+@Composable internal actual fun MapRendererTrial(mapState: MapState) = Unit
+
+@Composable internal actual fun mapRendererGeneration(): Int = 0
 
 internal actual val mapBuiltAfterScreen: Boolean = false

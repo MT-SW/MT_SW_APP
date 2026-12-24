@@ -18,7 +18,7 @@
 package org.meshtastic.feature.map.maplibre
 
 /**
- * MT_SW: what the map was given to draw since the last summary in the log. Counts and times only, never names or places.
+ * MT_SW: what the map was given to draw since the last summary in the log. Counts and times only, no names or places.
  * Written and read on the main thread, where the map's composition runs.
  */
 internal object MapLoad {

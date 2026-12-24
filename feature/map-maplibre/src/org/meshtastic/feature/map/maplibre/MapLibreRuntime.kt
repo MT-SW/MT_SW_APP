@@ -16,7 +16,9 @@
  */
 package org.meshtastic.feature.map.maplibre
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
+import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.RenderOptions
 
 /**
@@ -52,5 +54,20 @@ internal val LocalMapLibreRuntimeProbe = staticCompositionLocalOf<() -> Boolean>
 /** Whether the map is built only once its screen has slid in, see [rememberMapMayBeBuilt]. */
 internal expect val mapBuiltAfterScreen: Boolean
 
-/** The map's render settings. Android also names the graphics API, see its actual. */
-internal expect fun mapRenderOptions(maximumFps: Int): RenderOptions
+/**
+ * MT_SW: the map draws at most this often. Unlimited it follows the screen (120 times a second on many phones), which
+ * costs power and heat for a map that could not keep that pace anyway. The rest of the app is not limited.
+ */
+internal const val MAP_MAXIMUM_FPS = 60
+
+/**
+ * The map's render settings. Android also picks the graphics API; only the [primary] map tries the one that has not
+ * proved itself yet.
+ */
+@Composable internal expect fun rememberMapRenderOptions(primary: Boolean): RenderOptions
+
+/** Watches the [primary] map draw while the graphics API is on trial (Android). */
+@Composable internal expect fun MapRendererTrial(mapState: MapState)
+
+/** Grows when the graphics API is given up, so that the main map is made again. */
+@Composable internal expect fun mapRendererGeneration(): Int
