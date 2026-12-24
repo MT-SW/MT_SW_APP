@@ -122,6 +122,7 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- **Android: gesto de retroceder com um menu aberto.** A aplicação já não falha quando desliza para retroceder com um menu aberto.
 - **Modelo 3D do dispositivo (iPhone, iPad).** A vista é atualizada de imediato ao adicionar a banana para comparação.
 - **TAK.** As mensagens para programas TAK são enviadas por ordem.
 - **Modelo 3D do dispositivo (Android).** Aparece assim que é carregado.

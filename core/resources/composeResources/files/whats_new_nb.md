@@ -122,6 +122,7 @@
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 - **Færre varsler om nye meldinger i en samtale.** Varselet og tallet nederst vises bare fra 10 nye; færre glir bare inn av seg selv.
 ## fix | Rettede feil
+- **Android: tilbakesveip over åpen meny.** Appen krasjer ikke lenger når du sveiper tilbake mens en meny er åpen.
 - **3D-modell av enheten (iPhone, iPad).** Visningen oppdateres straks bananen for sammenligning legges til.
 - **TAK.** Meldinger til TAK-programmer sendes i rekkefølge.
 - **3D-modell av enheten (Android).** Vises så snart den er lastet.

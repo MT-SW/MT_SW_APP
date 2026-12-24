@@ -122,6 +122,7 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- **Android: bakstrok með opna valmynd.** Forritið hrynur ekki lengur þegar strokið er til baka með opna valmynd.
 - **Þrívíddarlíkan tækisins (iPhone, iPad).** Sýnin uppfærist strax þegar bananinn til samanburðar bætist við.
 - **TAK.** Skilaboð til TAK forrita eru send í réttri röð.
 - **Þrívíddarlíkan tækisins (Android).** Birtist um leið og það hleðst.

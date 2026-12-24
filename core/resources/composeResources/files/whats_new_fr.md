@@ -122,6 +122,7 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
+- **Android : geste retour sur un menu ouvert.** L’application ne plante plus quand vous balayez en arrière avec un menu ouvert.
 - **Modèle 3D de l’appareil (iPhone, iPad).** La vue se met à jour aussitôt quand on ajoute la banane pour comparer.
 - **TAK.** Les messages vers les logiciels TAK sont envoyés dans l’ordre.
 - **Modèle 3D de l’appareil (Android).** Il s’affiche dès qu’il est chargé.

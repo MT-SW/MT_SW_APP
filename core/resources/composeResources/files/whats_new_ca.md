@@ -122,6 +122,7 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
+- **Android: gest enrere amb un menú obert.** L’aplicació ja no es tanca quan llisques enrere amb un menú obert.
 - **Model 3D del dispositiu (iPhone, iPad).** La vista s’actualitza de seguida en afegir el plàtan per comparar.
 - **TAK.** Els missatges als clients TAK s’envien en ordre.
 - **Model 3D del dispositiu (Android).** Es mostra tan bon punt es carrega.

@@ -59,6 +59,7 @@ dependencies:
 dependencies@android:
   - $libs.androidx.activity.compose
   - $libs.androidx.health.connect
+  - $libs.androidx.navigationevent.compose: exported
 
 dependencies@wasmJs:
   - $libs.kotlinx.browser

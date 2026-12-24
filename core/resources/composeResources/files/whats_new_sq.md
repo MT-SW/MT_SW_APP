@@ -122,6 +122,7 @@
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
+- **Android: gjesti mbrapa me menu të hapur.** Aplikacioni nuk rrëzohet më kur rrëshqitni mbrapa me një menu të hapur.
 - **Modeli 3D i pajisjes (iPhone, iPad).** Pamja përditësohet menjëherë kur shtohet bananja për krahasim.
 - **TAK.** Mesazhet te programet TAK dërgohen me radhë.
 - **Modeli 3D i pajisjes (Android).** Shfaqet sapo të ngarkohet.

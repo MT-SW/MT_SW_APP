@@ -122,6 +122,7 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- **Android: vissza mozdulat nyitott menünél.** Az alkalmazás már nem omlik össze, ha nyitott menü mellett visszahúz.
 - **Az eszköz 3D modellje (iPhone, iPad).** A nézet azonnal frissül, amikor az összehasonlító banán bekerül.
 - **TAK.** A TAK programoknak szánt üzenetek sorrendben mennek ki.
 - **Az eszköz 3D modellje (Android).** Betöltés után azonnal megjelenik.

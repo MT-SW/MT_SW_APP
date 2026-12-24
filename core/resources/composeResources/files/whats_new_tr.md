@@ -122,6 +122,7 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
+- **Android: açık menüde geri hareketi.** Menü açıkken geri kaydırınca uygulama artık çökmüyor.
 - **Cihazın 3D modeli (iPhone, iPad).** Karşılaştırma muzu eklendiğinde görünüm hemen yenilenir.
 - **TAK.** TAK programlarına iletiler sırayla gönderilir.
 - **Cihazın 3D modeli (Android).** Yüklenir yüklenmez görünür.

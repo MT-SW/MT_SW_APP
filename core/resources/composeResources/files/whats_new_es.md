@@ -122,6 +122,7 @@
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
+- **Android: gesto atrás con un menú abierto.** La aplicación ya no se cierra al deslizar hacia atrás con un menú abierto.
 - **Modelo 3D del dispositivo (iPhone, iPad).** La vista se actualiza al instante al añadir el plátano para comparar.
 - **TAK.** Los mensajes a los programas TAK se envían en orden.
 - **Modelo 3D del dispositivo (Android).** Se muestra en cuanto se carga.

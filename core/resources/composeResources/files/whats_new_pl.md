@@ -124,6 +124,7 @@
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
+- **Android: gest „wstecz” przy otwartym menu.** Aplikacja nie wyłącza się już, gdy przy otwartym menu przesuniesz palcem od krawędzi.
 - **Model 3D urządzenia (iPhone, iPad).** Po dodaniu banana do porównania widok odświeża się od razu.
 - **TAK.** Wiadomości do programów TAK wychodzą po kolei.
 - **Model 3D urządzenia (Android).** Pokazuje się od razu po wczytaniu.

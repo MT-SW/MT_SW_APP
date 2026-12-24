@@ -122,6 +122,7 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- **Android: takaisin-ele valikon ollessa auki.** Sovellus ei enää kaadu, kun pyyhkäiset taaksepäin valikon ollessa auki.
 - **Laitteen 3D-malli (iPhone, iPad).** Näkymä päivittyy heti, kun vertailubanaani lisätään.
 - **TAK.** Viestit TAK-ohjelmille lähetetään järjestyksessä.
 - **Laitteen 3D-malli (Android).** Näkyy heti latauduttuaan.

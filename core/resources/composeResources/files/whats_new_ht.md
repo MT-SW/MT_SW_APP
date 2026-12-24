@@ -122,6 +122,7 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
+- **Android: jès « tounen » sou yon meni ki louvri.** Aplikasyon an pa plante ankò lè ou glise pou tounen pandan yon meni louvri.
 - **Modèl 3D aparèy la (iPhone, iPad).** Ekran an mete ajou touswit lè ou ajoute fig la pou konparezon.
 - **TAK.** Mesaj yo ale nan pwogram TAK yo nan lòd.
 - **Modèl 3D aparèy la (Android).** Li parèt depi li fin chaje.

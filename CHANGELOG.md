@@ -150,6 +150,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Android: gest „wstecz” przy otwartym menu.** Aplikacja nie wyłącza się już, gdy przy otwartym menu przesuniesz palcem od krawędzi. (z oryginału, #8796)
 * **Rozmowa nie podskakuje przy napisie „Nowe wiadomości poniżej”.** Starsze wiadomości przesuwają się jednym płynnym ruchem.
 * **Model 3D urządzenia (iPhone, iPad).** Po dodaniu banana do porównania widok odświeża się od razu.
 * **TAK.** Wiadomości do programów TAK wychodzą po kolei.
@@ -1423,6 +1424,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Android: back swipe over an open menu.** The app no longer crashes when you swipe back while a menu is open. (from upstream, #8796)
 * **The conversation no longer hops when “New messages below” appears.** The older messages move in one smooth motion.
 * **3D device model (iPhone, iPad).** The view updates at once when the banana for scale is added.
 * **TAK.** Messages to TAK clients are sent in order.

@@ -122,6 +122,7 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- **Android: pokret za natrag uz otvoren izbornik.** Aplikacija se više ne ruši kada povučete natrag dok je izbornik otvoren.
 - **3D model uređaja (iPhone, iPad).** Prikaz se odmah osvježava kad se doda banana za usporedbu.
 - **TAK.** Poruke TAK programima šalju se redom.
 - **3D model uređaja (Android).** Prikazuje se čim se učita.

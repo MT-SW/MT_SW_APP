@@ -124,6 +124,7 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
+- **Android: back swipe over an open menu.** The app no longer crashes when you swipe back while a menu is open.
 - **3D device model (iPhone, iPad).** The view updates at once when the banana for scale is added.
 - **TAK.** Messages to TAK clients are sent in order.
 - **3D device model (Android).** It shows as soon as it is loaded.

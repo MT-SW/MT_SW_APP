@@ -122,6 +122,7 @@
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 - **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
+- **Android: gotha siar agus roghchlár ar oscailt.** Ní thuairteann an aip a thuilleadh nuair a shvaidhpeálann tú siar agus roghchlár ar oscailt.
 - **Samhail 3D den ghléas (iPhone, iPad).** Nuashonraítear an radharc láithreach nuair a chuirtear an banana leis le comparáid.
 - **TAK.** Seoltar teachtaireachtaí chuig cláir TAK in ord.
 - **Samhail 3D den ghléas (Android).** Taispeántar í a luaithe a lódáiltear í.
