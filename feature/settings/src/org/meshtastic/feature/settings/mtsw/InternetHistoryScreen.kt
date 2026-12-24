@@ -34,7 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
@@ -118,7 +118,7 @@ fun InternetHistoryScreen(onBack: () -> Unit) {
     val sources by prefs.sources.collectAsStateWithLifecycle()
     var type by rememberSaveable { mutableStateOf(HistorySourceType.MESHVIEW) }
     var address by rememberSaveable { mutableStateOf("") }
-    val language = Locale.current.language
+    val language = LocalLocale.current.language
     val fillHours by prefs.fillHours.collectAsStateWithLifecycle()
     val kept = sources.firstOrNull { it.type == HistorySourceType.MQTT }
     val pages = sources.filterNot { it.type == HistorySourceType.MQTT }

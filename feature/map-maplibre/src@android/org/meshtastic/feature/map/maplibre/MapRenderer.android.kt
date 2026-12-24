@@ -156,7 +156,7 @@ private fun logLastExit(context: Context) {
                 }
             Logger.w { "Mapa: aplikacja skończyła się w trakcie próby: $kind (kod ${exit.reason})" }
         }
-    }
+    }.onFailure { Logger.w(it) { "Mapa: nie udało się odczytać, jak skończyła się aplikacja" } }
 }
 
 /** Why this device must not try Vulkan, or null when it may. */
