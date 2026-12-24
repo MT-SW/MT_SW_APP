@@ -487,7 +487,10 @@ fun MessageScreen(
 
     // The button to scroll down shows only once the list has stayed away from the bottom a moment, so it does not
     // flash while a new message slides into view by itself.
-    val awayFromBottom = listState.canScrollBackward
+    // MT_SW: while the waiting messages slide in, the ones still held stand below as rows of no height, so the list
+    // could be scrolled "further": that is not being away from the bottom, and no arrow is wanted then.
+    val slidingIn = reveal?.following == true && pendingCount > 0
+    val awayFromBottom = listState.canScrollBackward && !slidingIn
     var showScrollFab by remember { mutableStateOf(false) }
     LaunchedEffect(awayFromBottom) {
         if (awayFromBottom) delay(SCROLL_FAB_DELAY_MS)
@@ -520,16 +523,16 @@ fun MessageScreen(
             if (firstUnreadMessageUuid == null) return@LaunchedEffect // Wait for UUID query
 
             val index = firstUnreadIndex
-            if (index != null) {
-                // Sliding in starts at the last read message; the old way shows some unread ones right away.
-                if (gradualMessages && slidesIn(index)) {
-                    val targetIndex = (index + 1).coerceAtMost(pagedMessages.itemCount - 1)
-                    // At once, not as a glide: the list is about to be shown and must stand still until the first
-                    // waiting message slides in.
-                    listState.scrollToItem(targetIndex)
-                } else {
-                    coroutineScope.launch { listState.scrollToFirstUnread(index) }
-                }
+            val sliding =
+                if (gradualMessages) oldestSlidingIndex(index ?: -1, pagedMessages.itemCount) else null
+            if (sliding != null) {
+                // Sliding in starts just before the oldest waiting message. At once, not as a glide: the list is about
+                // to be shown and must stand still until the first one slides in.
+                listState.scrollToItem((sliding + 1).coerceAtMost(pagedMessages.itemCount - 1))
+                hasPerformedInitialScroll = true
+            } else if (index != null) {
+                // The old way shows some unread ones right away.
+                coroutineScope.launch { listState.scrollToFirstUnread(index) }
                 hasPerformedInitialScroll = true
             } else {
                 // The first unread message is deeper than the currently loaded pages.
