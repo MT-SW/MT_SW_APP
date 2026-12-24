@@ -113,6 +113,7 @@
 - Nye modeller å laste ned: Bielik 11B v3.2, Qwen4 35B A3B. De forrige (Bielik 11B v3, Qwen 3.6) fjerner appen selv; de nye laster du ned selv.
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 ## fix | Rettede feil
+- **3D-modell av enheten (iPhone, iPad).** Visningen oppdateres straks bananen for sammenligning legges til.
 - **TAK.** Meldinger til TAK-programmer sendes i rekkefølge.
 - **3D-modell av enheten (Android).** Vises så snart den er lastet.
 - **Jevn retur til toppen.** Når du trykker på fanen for noder eller meldinger igjen, ruller listen i én jevn bevegelse, uten hopp.

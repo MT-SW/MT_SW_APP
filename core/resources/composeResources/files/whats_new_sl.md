@@ -113,6 +113,7 @@
 - Novi modeli za prenos: Bielik 11B v3.2, Qwen4 35B A3B. Prejšnje (Bielik 11B v3, Qwen 3.6) aplikacija odstrani sama; nove prenesete sami.
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 ## fix | Odpravljene napake
+- **3D-model naprave (iPhone, iPad).** Ob dodajanju banane za primerjavo se prikaz takoj osveži.
 - **TAK.** Sporočila programom TAK se pošiljajo po vrsti.
 - **3D-model naprave (Android).** Prikaže se takoj po nalaganju.
 - **Gladka vrnitev na vrh.** Ob ponovnem pritisku zavihka vozlišč ali sporočil se seznam premakne z enim gladkim gibom, brez preskoka.

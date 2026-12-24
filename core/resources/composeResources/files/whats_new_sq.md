@@ -113,6 +113,7 @@
 - Modele të reja për shkarkim: Bielik 11B v3.2, Qwen4 35B A3B. Të mëparshmet (Bielik 11B v3, Qwen 3.6) aplikacioni i heq vetë; të rejat i shkarkoni vetë.
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 ## fix | Gabimet e korrigjuara
+- **Modeli 3D i pajisjes (iPhone, iPad).** Pamja përditësohet menjëherë kur shtohet bananja për krahasim.
 - **TAK.** Mesazhet te programet TAK dërgohen me radhë.
 - **Modeli 3D i pajisjes (Android).** Shfaqet sapo të ngarkohet.
 - **Kthim i butë në krye.** Kur shtypni sërish skedën e nyjeve ose mesazheve, lista lëviz me një lëvizje të vetme të butë, pa kërcim.

@@ -113,6 +113,7 @@
 - **Newer AI models (all versions).** New models to download: Bielik 11B v3.2, Qwen4 35B A3B. The app removes the previous ones (Bielik 11B v3, Qwen 3.6) by itself; you download the new ones yourself.
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 ## fix | Fixed bugs
+- **3D device model (iPhone, iPad).** The view updates at once when the banana for scale is added.
 - **TAK.** Messages to TAK clients are sent in order.
 - **3D device model (Android).** It shows as soon as it is loaded.
 - **Smooth return to the top.** Pressing the nodes or messages tab again now moves the list in one smooth motion, with no skip on the way.

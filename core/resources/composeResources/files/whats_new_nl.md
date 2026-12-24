@@ -113,6 +113,7 @@
 - Nieuwe modellen om te downloaden: Bielik 11B v3.2, Qwen4 35B A3B. De vorige (Bielik 11B v3, Qwen 3.6) verwijdert de app zelf; de nieuwe download je zelf.
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 ## fix | Opgeloste fouten
+- **3D-model van het apparaat (iPhone, iPad).** De weergave wordt meteen bijgewerkt als de banaan ter vergelijking wordt toegevoegd.
 - **TAK.** Berichten aan TAK-programma’s worden op volgorde verzonden.
 - **3D-model van het apparaat (Android).** Verschijnt zodra het geladen is.
 - **Vloeiend terug naar boven.** Door nogmaals op het tabblad knooppunten of berichten te tikken, beweegt de lijst in één vloeiende beweging, zonder sprong.

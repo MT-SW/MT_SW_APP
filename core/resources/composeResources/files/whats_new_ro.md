@@ -113,6 +113,7 @@
 - Modele noi de descărcat: Bielik 11B v3.2, Qwen4 35B A3B. Aplicația le elimină singură pe cele anterioare (Bielik 11B v3, Qwen 3.6); pe cele noi le descărcați dumneavoastră.
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 ## fix | Erori remediate
+- **Modelul 3D al dispozitivului (iPhone, iPad).** Vizualizarea se actualizează imediat când se adaugă banana pentru comparație.
 - **TAK.** Mesajele către programele TAK se trimit în ordine.
 - **Modelul 3D al dispozitivului (Android).** Apare imediat ce se încarcă.
 - **Revenire lină sus.** La o nouă apăsare a filei cu noduri sau mesaje, lista se mișcă într-o singură mișcare lină, fără salt.

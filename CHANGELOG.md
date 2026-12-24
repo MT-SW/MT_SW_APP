@@ -140,6 +140,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Model 3D urządzenia (iPhone, iPad).** Po dodaniu banana do porównania widok odświeża się od razu.
 * **TAK.** Wiadomości do programów TAK wychodzą po kolei.
 * **Model 3D urządzenia (Android).** Pokazuje się od razu po wczytaniu.
 * **Z oryginału:** poprawka listy źródeł Flatpak.
@@ -1401,6 +1402,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **3D device model (iPhone, iPad).** The view updates at once when the banana for scale is added.
 * **TAK.** Messages to TAK clients are sent in order.
 * **3D device model (Android).** It shows as soon as it is loaded.
 * **From the original:** a Flatpak source list fix.

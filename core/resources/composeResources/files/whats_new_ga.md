@@ -113,6 +113,7 @@
 - Samhlacha nua le híoslódáil: Bielik 11B v3.2, Qwen4 35B A3B. Baineann an aip na cinn roimhe seo (Bielik 11B v3, Qwen 3.6) léi féin; íoslódálann tú féin na cinn nua.
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 ## fix | Earráidí a ceartaíodh
+- **Samhail 3D den ghléas (iPhone, iPad).** Nuashonraítear an radharc láithreach nuair a chuirtear an banana leis le comparáid.
 - **TAK.** Seoltar teachtaireachtaí chuig cláir TAK in ord.
 - **Samhail 3D den ghléas (Android).** Taispeántar í a luaithe a lódáiltear í.
 - **Filleadh réidh go barr.** Nuair a bhrúnn tú cluaisín na nód nó na dteachtaireachtaí arís, gluaiseann an liosta in aon ghluaiseacht réidh, gan léim.

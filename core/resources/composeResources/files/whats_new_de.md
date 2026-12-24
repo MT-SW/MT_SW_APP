@@ -113,6 +113,7 @@
 - Neue Modelle zum Herunterladen: Bielik 11B v3.2, Qwen4 35B A3B. Die bisherigen (Bielik 11B v3, Qwen 3.6) entfernt die App selbst; die neuen lädst du selbst herunter.
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 ## fix | Behobene Fehler
+- **3D-Gerätemodell (iPhone, iPad).** Die Ansicht wird sofort aktualisiert, wenn die Banane zum Größenvergleich hinzukommt.
 - **TAK.** Nachrichten an TAK-Programme werden der Reihe nach gesendet.
 - **3D-Gerätemodell (Android).** Es erscheint sofort nach dem Laden.
 - **Flüssig zurück nach oben.** Erneutes Antippen des Knoten- oder Nachrichten-Tabs bewegt die Liste jetzt in einem flüssigen Zug, ohne Sprung.

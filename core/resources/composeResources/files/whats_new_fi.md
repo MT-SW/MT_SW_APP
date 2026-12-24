@@ -113,6 +113,7 @@
 - Uusia ladattavia malleja: Bielik 11B v3.2, Qwen4 35B A3B. Sovellus poistaa aiemmat (Bielik 11B v3, Qwen 3.6) itse; uudet lataat itse.
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 ## fix | Korjatut virheet
+- **Laitteen 3D-malli (iPhone, iPad).** Näkymä päivittyy heti, kun vertailubanaani lisätään.
 - **TAK.** Viestit TAK-ohjelmille lähetetään järjestyksessä.
 - **Laitteen 3D-malli (Android).** Näkyy heti latauduttuaan.
 - **Sulava paluu ylös.** Kun solmujen tai viestien välilehteä painaa uudelleen, luettelo liikkuu yhdellä sulavalla liikkeellä ilman hyppäystä.

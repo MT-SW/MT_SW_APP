@@ -113,6 +113,7 @@
 - Nouvo modèl pou telechaje: Bielik 11B v3.2, Qwen4 35B A3B. Aplikasyon an retire ansyen yo (Bielik 11B v3, Qwen 3.6) poukont li; se ou ki telechaje nouvo yo.
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 ## fix | Bug ki fikse
+- **Modèl 3D aparèy la (iPhone, iPad).** Ekran an mete ajou touswit lè ou ajoute fig la pou konparezon.
 - **TAK.** Mesaj yo ale nan pwogram TAK yo nan lòd.
 - **Modèl 3D aparèy la (Android).** Li parèt depi li fin chaje.
 - **Retounen anlè san sakad.** Lè w peze onglet ne yo oswa mesaj yo ankò, lis la deplase ak yon sèl mouvman dous, san sote.

@@ -113,6 +113,7 @@
 - Nuevos modelos para descargar: Bielik 11B v3.2, Qwen4 35B A3B. La aplicación elimina sola los anteriores (Bielik 11B v3, Qwen 3.6); los nuevos los descargas tú.
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 ## fix | Errores corregidos
+- **Modelo 3D del dispositivo (iPhone, iPad).** La vista se actualiza al instante al añadir el plátano para comparar.
 - **TAK.** Los mensajes a los programas TAK se envían en orden.
 - **Modelo 3D del dispositivo (Android).** Se muestra en cuanto se carga.
 - **Vuelta suave al principio.** Al pulsar de nuevo la pestaña de nodos o mensajes, la lista se mueve en un solo movimiento suave, sin saltos.

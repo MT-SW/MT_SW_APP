@@ -113,6 +113,7 @@
 - Novos modelos para transferir: Bielik 11B v3.2, Qwen4 35B A3B. A aplicação remove sozinha os anteriores (Bielik 11B v3, Qwen 3.6); os novos é você que os transfere.
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 ## fix | Erros corrigidos
+- **Modelo 3D do dispositivo (iPhone, iPad).** A vista é atualizada de imediato ao adicionar a banana para comparação.
 - **TAK.** As mensagens para programas TAK são enviadas por ordem.
 - **Modelo 3D do dispositivo (Android).** Aparece assim que é carregado.
 - **Regresso suave ao topo.** Ao tocar novamente no separador de nós ou mensagens, a lista move-se num único movimento suave, sem saltos.

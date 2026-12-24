@@ -113,6 +113,7 @@
 - Uued allalaaditavad mudelid: Bielik 11B v3.2, Qwen4 35B A3B. Eelmised (Bielik 11B v3, Qwen 3.6) eemaldab rakendus ise; uued laadid alla ise.
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 ## fix | Parandatud vead
+- **Seadme 3D-mudel (iPhone, iPad).** Vaade uueneb kohe, kui võrdluseks lisatakse banaan.
 - **TAK.** Sõnumid TAK-programmidele saadetakse järjekorras.
 - **Seadme 3D-mudel (Android).** Kuvatakse kohe pärast laadimist.
 - **Sujuv tagasi üles.** Sõlmede või sõnumite kaardi uuesti vajutamisel liigub loend ühe sujuva liigutusega, ilma hüppeta.

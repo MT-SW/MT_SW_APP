@@ -113,6 +113,7 @@
 - Nauji atsisiunčiami modeliai: Bielik 11B v3.2, Qwen4 35B A3B. Ankstesnius (Bielik 11B v3, Qwen 3.6) programa pašalina pati; naujus atsisiunčiate patys.
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 ## fix | Ištaisytos klaidos
+- **3D įrenginio modelis (iPhone, iPad).** Pridėjus bananą palyginimui, vaizdas atsinaujina iš karto.
 - **TAK.** Žinutės TAK programoms siunčiamos iš eilės.
 - **3D įrenginio modelis (Android).** Parodomas vos tik įkeltas.
 - **Sklandus grįžimas į viršų.** Dar kartą paspaudus mazgų ar žinučių kortelę, sąrašas juda vienu sklandžiu judesiu, be šuolio.

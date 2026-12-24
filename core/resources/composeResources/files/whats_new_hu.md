@@ -113,6 +113,7 @@
 - Új letölthető modellek: Bielik 11B v3.2, Qwen4 35B A3B. A korábbiakat (Bielik 11B v3, Qwen 3.6) az alkalmazás magától törli; az újakat te töltöd le.
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 ## fix | Javított hibák
+- **Az eszköz 3D modellje (iPhone, iPad).** A nézet azonnal frissül, amikor az összehasonlító banán bekerül.
 - **TAK.** A TAK programoknak szánt üzenetek sorrendben mennek ki.
 - **Az eszköz 3D modellje (Android).** Betöltés után azonnal megjelenik.
 - **Sima visszagörgetés.** A csomópontok vagy üzenetek fül újbóli megnyomásakor a lista egyetlen sima mozdulattal megy fel, ugrás nélkül.

@@ -113,6 +113,7 @@
 - Ný líkön til niðurhals: Bielik 11B v3.2, Qwen4 35B A3B. Forritið fjarlægir fyrri líkönin (Bielik 11B v3, Qwen 3.6) sjálft; ný sækir þú sjálf(ur).
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 ## fix | Lagfærðar villur
+- **Þrívíddarlíkan tækisins (iPhone, iPad).** Sýnin uppfærist strax þegar bananinn til samanburðar bætist við.
 - **TAK.** Skilaboð til TAK forrita eru send í réttri röð.
 - **Þrívíddarlíkan tækisins (Android).** Birtist um leið og það hleðst.
 - **Mjúk ferð efst.** Þegar ýtt er aftur á flipa hnúta eða skilaboða færist listinn í einni mjúkri hreyfingu, án stökks.

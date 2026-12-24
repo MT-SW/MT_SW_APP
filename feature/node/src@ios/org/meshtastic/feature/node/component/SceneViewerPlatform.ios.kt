@@ -20,6 +20,7 @@ package org.meshtastic.feature.node.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitView
@@ -97,18 +98,22 @@ internal actual fun DeviceModelScene(
         LaunchedEffect(Unit) { onError() }
         return
     }
-    UIKitView(
-        factory = {
-            val web = WKWebView(frame = CGRectMake(0.0, 0.0, 0.0, 0.0), configuration = WKWebViewConfiguration())
-            web.opaque = false
-            web.backgroundColor = UIColor.clearColor
-            web.scrollView.backgroundColor = UIColor.clearColor
-            web.scrollView.bounces = false
-            web.loadFileURL(NSURL.fileURLWithPath(page.html), allowingReadAccessToURL = NSURL.fileURLWithPath(page.dir))
-            web
-        },
-        modifier = modifier,
-    )
+    // The factory runs once per view, so a changed model (the banana beside it) needs a new view to load its page.
+    key(page) {
+        UIKitView(
+            factory = {
+                val web = WKWebView(frame = CGRectMake(0.0, 0.0, 0.0, 0.0), configuration = WKWebViewConfiguration())
+                web.opaque = false
+                web.backgroundColor = UIColor.clearColor
+                web.scrollView.backgroundColor = UIColor.clearColor
+                web.scrollView.bounces = false
+                val readAccess = NSURL.fileURLWithPath(page.dir)
+                web.loadFileURL(NSURL.fileURLWithPath(page.html), allowingReadAccessToURL = readAccess)
+                web
+            },
+            modifier = modifier,
+        )
+    }
 }
 
 internal actual val deviceModelDrawsScreen: Boolean = false

@@ -113,6 +113,7 @@
 - Nuovi modelli da scaricare: Bielik 11B v3.2, Qwen4 35B A3B. L’app rimuove da sola i precedenti (Bielik 11B v3, Qwen 3.6); i nuovi li scarichi tu.
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 ## fix | Errori corretti
+- **Modello 3D del dispositivo (iPhone, iPad).** La vista si aggiorna subito quando si aggiunge la banana per confronto.
 - **TAK.** I messaggi ai programmi TAK vengono inviati in ordine.
 - **Modello 3D del dispositivo (Android).** Compare appena caricato.
 - **Ritorno fluido in cima.** Premendo di nuovo la scheda dei nodi o dei messaggi, l’elenco si muove con un unico movimento fluido, senza salti.
