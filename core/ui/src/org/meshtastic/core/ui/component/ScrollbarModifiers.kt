@@ -47,6 +47,13 @@ import androidx.compose.ui.unit.offset
 import org.meshtastic.core.ui.util.isDesktopPlatform
 
 /**
+ * MT_SW: the room at the right edge that belongs to the scroll bar on the computer (nothing elsewhere). What floats
+ * over a list keeps clear of it by this much.
+ */
+val scrollbarRoom: Dp
+    get() = if (isDesktopPlatform) BAR_ROOM_DP.dp else 0.dp
+
+/**
  * MT_SW: `verticalScroll` with our scroll bar on the computer. The bar is drawn by the modifier itself, so it works in
  * any window without wrapping the content in a `Box`. On phones and tablets it is a plain `verticalScroll`.
  */

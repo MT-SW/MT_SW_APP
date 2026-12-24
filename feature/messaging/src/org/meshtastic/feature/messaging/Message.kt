@@ -218,6 +218,7 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
+import org.meshtastic.core.ui.component.scrollbarRoom
 
 internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
 internal const val TRANSPARENT_MODE_SEND_NOTICE_TAG = "transparent_mode_send_notice"
@@ -794,7 +795,7 @@ fun MessageScreen(
             }
         },
         bottomBar = {
-            Box(Modifier.chatBar(chatEntrance)) {
+            Box(Modifier.chatBar(chatEntrance).padding(end = scrollbarRoom)) {
                 ComposerOrNotice(
                     isRetiredChannel = isRetiredChannel,
                     sendBlockedByTransparentMode = sendBlockedByTransparentMode,
@@ -948,7 +949,7 @@ fun MessageScreen(
                 visible = !showPill && showScrollFab,
                 modifier = Modifier.matchParentSize(),
             ) {
-                Box(modifier = Modifier.fillMaxSize().padding(bottom = bottomInset)) {
+                Box(modifier = Modifier.fillMaxSize().padding(end = scrollbarRoom, bottom = bottomInset)) {
                     ScrollToBottomFab(
                         coroutineScope = coroutineScope,
                         listState = listState,
