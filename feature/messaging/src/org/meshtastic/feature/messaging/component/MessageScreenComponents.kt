@@ -183,6 +183,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.tween
 import org.meshtastic.core.ui.component.rememberMotionScale
 import kotlin.math.roundToInt
+import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.nodeTintedContainer
 
 // region ── ScrollToBottomFab ──
 
