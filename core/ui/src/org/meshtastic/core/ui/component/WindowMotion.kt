@@ -152,8 +152,7 @@ fun rememberWindowMotion(kind: WindowKind, baseCloseMs: Int = CLOSE_MS): WindowM
  * How long a full-screen window that only fades takes to come: the time of our windows, by their slider in Look; 0 with
  * the animations off. For a native view, which takes no Compose modifier; Compose content uses [rememberWindowFade].
  */
-@Composable
-fun rememberWindowFadeMillis(): Int = rememberMotionMillis(OPEN_MS, UiOptions.POP_MOTION_SCALE)
+@Composable fun rememberWindowFadeMillis(): Int = rememberMotionMillis(OPEN_MS, UiOptions.POP_MOTION_SCALE)
 
 /**
  * The fade of a full-screen window as one, its background with everything on it, both ways. [close] takes the window

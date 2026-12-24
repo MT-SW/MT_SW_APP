@@ -72,9 +72,9 @@ import org.meshtastic.core.resources.device_model_view_in_space
 import org.meshtastic.core.resources.info
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.Dialog
+import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.rememberWindowFade
-import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info

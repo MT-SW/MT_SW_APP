@@ -123,7 +123,6 @@ import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.ScreenFacts
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
-import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
@@ -132,6 +131,7 @@ import org.meshtastic.core.ui.component.collapseThen
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.motionItem
+import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.rememberShadowInset
