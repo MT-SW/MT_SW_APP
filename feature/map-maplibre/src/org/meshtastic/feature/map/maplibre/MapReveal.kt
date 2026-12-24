@@ -84,14 +84,15 @@ private const val HIDDEN_ALPHA = 0.01f
  */
 private const val MAP_BUILT_AT = 0.3f
 
-/**
- * On Android the map is built early in the entrance, as on the iPhone: built later it was drawn noticeably late.
- */
-private const val MAP_BUILT_LATE_AT = 0.3f
+/** On Android the map is built just after the entrance has started: built later it was drawn noticeably late. */
+private const val MAP_BUILT_LATE_AT = 0.08f
 
-/** On Android, where the map already comes later: a shorter wait for the tiles and a quicker fade. */
-private const val LATE_TILES_GRACE_MS = 120L
-private const val LATE_FADE_MS = 220
+/**
+ * On Android the map comes out of the background from its first frame on, slowly, with the tiles arriving during the
+ * fade: waiting for them and then fading quickly showed an empty screen and then the map all at once.
+ */
+private const val LATE_TILES_GRACE_MS = 0L
+private const val LATE_FADE_MS = 650
 
 /**
  * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
