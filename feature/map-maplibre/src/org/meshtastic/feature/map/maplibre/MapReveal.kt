@@ -84,8 +84,11 @@ private const val HIDDEN_ALPHA = 0.01f
  */
 private const val MAP_BUILT_AT = 0.3f
 
-/** On Android the map is built just after the entrance has started: built later it was drawn noticeably late. */
-private const val MAP_BUILT_LATE_AT = 0.08f
+/**
+ * On Android the map is built as soon as the screen, which only fades in (under half the time of a sliding one), stands
+ * in its own background: the pause of the start then falls on a still picture, and the map comes out of that background.
+ */
+private const val MAP_BUILT_LATE_AT = 0.5f
 
 /**
  * On Android the map comes out of the background from its first frame on, slowly, with the tiles arriving during the
@@ -97,7 +100,7 @@ private const val LATE_FADE_MS = 650
 /**
  * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
  * the tap on the tab seemed to do nothing, so first the screen comes in with a waiting circle and then the map is built
- * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built early in the entrance.
+ * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built as soon as the screen stands.
  */
 @Composable
 internal fun rememberMapMayBeBuilt(): Boolean {
@@ -116,7 +119,11 @@ internal fun rememberMapMayBeBuilt(): Boolean {
 @Composable
 internal fun MapStage(mapState: MapState, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     if (!mapUnderCover) {
-        Box(modifier.mapReveal(mapState), content = content)
+        // MT_SW: where the map is built late, its place already has the background while the screen comes in, or the
+        // screen left behind showed through until the map appeared. It is drawn before the fading, so it does not fade.
+        val ground =
+            if (mapBuiltAfterScreen) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier
+        Box(modifier.then(ground).mapReveal(mapState), content = content)
         return
     }
     Box(modifier) {
