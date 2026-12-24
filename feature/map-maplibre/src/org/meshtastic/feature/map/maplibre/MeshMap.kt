@@ -248,6 +248,14 @@ fun rememberMeshMapState(
             MapNodePolicy.visibleNodes(nodes, filterState, nowSeconds, myNodeInfo?.myNodeNum, ourNode, activeNodes)
         }
 
+    // How much there is to draw, for the log: numbers only.
+    LaunchedEffect(visibleNodes.size, links.size, waypoints.size, surveyCells.size) {
+        Logger.i {
+            "Mapa: do narysowania węzły ${visibleNodes.size}, łącza ${links.size}, punkty ${waypoints.size}, " +
+                "pola pomiaru ${surveyCells.size}"
+        }
+    }
+
     InstallMapRuntime()
     val mapState =
         rememberMainMapState(baseStyle = basemap.toBaseStyle(), initialCameraPosition = initialCameraPosition) {
@@ -411,6 +419,15 @@ fun MeshMap(
         WithSystemDensity {
             // Measured in the map's own dp, which is the unit its taps and projection use.
             val mapDensity = LocalDensity.current
+            LaunchedEffect(shown, mapDensity.density) {
+                if (shown != DpSize.Zero) {
+                    val pixels = with(mapDensity) { "${shown.width.roundToPx()}x${shown.height.roundToPx()}" }
+                    Logger.i {
+                        "Mapa: widok ${shown.text()} dp = $pixels px, gęstość ${mapDensity.density}, " +
+                            "limit $MAP_MAXIMUM_FPS kl/s, widok tekstury (przenikanie)"
+                    }
+                }
+            }
             if (mapMayBeBuilt) {
                 MaplibreMap(
                     modifier =

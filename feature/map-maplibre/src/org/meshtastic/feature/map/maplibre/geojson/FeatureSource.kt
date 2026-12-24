@@ -25,6 +25,8 @@ import org.maplibre.compose.source.GeoJsonSource
 import org.maplibre.compose.source.rememberGeoJsonSource
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.Geometry
+import org.meshtastic.feature.map.maplibre.MapLoad
+import kotlin.time.TimeSource
 
 /**
  * A GeoJSON source built from a feature collection, which is only rebuilt when [keys] change.
@@ -45,6 +47,12 @@ internal fun <G : Geometry> rememberFeatureSource(
     options: GeoJsonOptions = GeoJsonOptions.Standard,
     features: () -> FeatureCollection<G, JsonObject?>,
 ): GeoJsonSource {
-    val data = remember(*keys, options) { GeoJsonData.Features(features()) }
+    val data =
+        remember(*keys, options) {
+            val started = TimeSource.Monotonic.markNow()
+            val built = features()
+            MapLoad.sourceBuilt(built.features.size, started.elapsedNow().inWholeMilliseconds)
+            GeoJsonData.Features(built)
+        }
     return rememberGeoJsonSource(data = data, from = options)
 }
