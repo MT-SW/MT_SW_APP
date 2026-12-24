@@ -85,14 +85,20 @@ private const val HIDDEN_ALPHA = 0.01f
 private const val MAP_BUILT_AT = 0.3f
 
 /**
+ * On Android the map is built when most of the entrance is over: late enough that the pause falls where the screen
+ * barely moves, early enough that the two fade into each other without a long empty screen.
+ */
+private const val MAP_BUILT_LATE_AT = 0.6f
+
+/**
  * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
  * the tap on the tab seemed to do nothing, so first the screen comes in with a waiting circle and then the map is built
- * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built once the screen stands.
+ * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built near the end of the entrance.
  */
 @Composable
 internal fun rememberMapMayBeBuilt(): Boolean {
     if (mapUnderCover) return rememberScreenSettled(MAP_BUILT_AT)
-    return !mapBuiltAfterScreen || rememberScreenSettled()
+    return !mapBuiltAfterScreen || rememberScreenSettled(MAP_BUILT_LATE_AT)
 }
 
 /**
