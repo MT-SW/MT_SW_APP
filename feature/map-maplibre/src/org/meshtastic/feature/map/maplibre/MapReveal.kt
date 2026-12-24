@@ -92,7 +92,7 @@ private const val MAP_BUILT_AT = 0.3f
 private const val MAP_BUILT_LATE_AT = 0.42f
 
 /** The same where Vulkan has proved itself: the map is built a little before the screen has fully come in. */
-private const val MAP_BUILT_VULKAN_AT = 0.3f
+private const val MAP_BUILT_VULKAN_AT = 0.34f
 
 /**
  * On Android the map comes out of the background from its first frame on, slowly, with the tiles arriving during the
