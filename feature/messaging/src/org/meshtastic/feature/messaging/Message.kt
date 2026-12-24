@@ -209,6 +209,9 @@ import org.meshtastic.feature.messaging.component.TranslationModelDownloadDialog
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.sdk.ConnectionState
 import kotlin.math.roundToInt
+import kotlinx.coroutines.coroutineScope
+import org.meshtastic.core.ui.component.rememberScrollGlideMillis
+import org.meshtastic.core.ui.component.smartScrollToIndex
 
 internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
 internal const val TRANSPARENT_MODE_SEND_NOTICE_TAG = "transparent_mode_send_notice"
@@ -535,11 +538,14 @@ fun MessageScreen(
     }
 
     // Scroll to the current search result when navigating prev/next
+    val searchGlideMs = rememberScrollGlideMillis()
     LaunchedEffect(currentSearchResult) {
         val targetUuid = currentSearchResult?.uuid ?: return@LaunchedEffect
         val index = pagedMessages.itemSnapshotList.indexOfFirst { it?.uuid == targetUuid }
+        // MT_SW: the same calm glide as the arrow down, not the plain one that jumps close first. Its own scope, so the
+        // next result stops the way to the previous one.
         if (index != -1) {
-            listState.animateScrollToItem(index)
+            coroutineScope { listState.smartScrollToIndex(this, index, searchGlideMs) }
         }
     }
 

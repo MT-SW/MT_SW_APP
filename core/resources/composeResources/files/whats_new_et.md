@@ -20,7 +20,7 @@
 - Seadme seadete koopia enne püsivara värskendust (nimed, konfiguratsioon, moodulid, kanalid, võtmed): vaikimisi sisse, taastamise nupuga ja valikuga taastada automaatselt pärast puhastamist (vaikimisi väljas).
 - **Multiplexer TCP/BT (varem „TCP sild”).** Seadet saab nüüd jagada ka Bluetoothi kaudu (kõik versioonid, üks seade korraga). Iga uus klient tuleb kinnitada. Jagamise sisselülitate käsitsi ja ainult ühendatud seadmega; see lülitub ise välja ühenduse katkemisel ja rakenduse sulgemisel.
 - **Google TV (Android).** Rakendust saab juhtida teleri puldiga: tavaline navigeerimisriba ja saatmise nupp sõnumiväljal. Telerile kontrollimata. Teleriversiooni me praegu ei väljasta.
-- **Vestluse allanool.** Kerib nüüd sujuvalt, ilma jõnksuta, ka kaugelt.
+- **Vestluse allanool.** Kerib nüüd sujuvalt, ilma jõnksuta, ka kaugelt. Sama sujuvalt liigub ka leitud sõnumini.
 - **Sõnumi vastu võtnud lüüsid.** Vastus jäetakse meelde ja järgmisel korral näidatakse kohe.
 - **Kaugsõprade ja ignoreeritud loendite lugemine.** Aknas „Kaugkontaktid ja loendid” näed, kes on seadme loendites MT_SW_FIRMWARE v3 puhul, ning märgitud sõlmed saab kohe eemaldada.
 - **Silt Niimbot D110 ja B1 printerile (Android, arvuti, iPhone/iPad).** Kontakti ja kanalite jagamisel ning ühendatud seadme kaardil on „Trüki silt” (QR-kood). Originaalis ainult Androidil. Arvutil ja iPhone'il printeriga veel kontrollimata.

@@ -20,7 +20,7 @@
 - Cúltaca de shocruithe an ghléis sula ndéantar nuashonrú firmware (ainmneacha, cumraíocht, modúil, cainéil, eochracha): cumasaithe de réir réamhshocraithe, le cnaipe athchóirithe agus rogha athchóirithe uathoibríoch tar éis glanta (múchta de réir réamhshocraithe).
 - **Multiplexer TCP/BT (ar a dtugtar „Droichead TCP” roimhe seo).** Is féidir an gléas a roinnt anois freisin trí Bluetooth (gach leagan, gléas amháin ag an am). Caithfear gach cliant nua a fhaomhadh. Cuirtear an roinnt ar siúl de láimh agus ach nuair a bhíonn gléas nasctha; múchann sí í féin nuair a dhícheanglaítear agus nuair a dhúntar an aip.
 - **Google TV (Android).** Is féidir an aip a rialú le cianrialtán na teilifíse: barra nascleanúna caighdeánach agus cnaipe seolta faoi réimse na teachtaireachta. Gan tástáil ar an teilifís. Níl an leagan teilifíse á eisiúint againn faoi láthair.
-- **An tsaighead síos i gcomhrá.** Sleamhnaíonn sí síos go réidh anois, gan preab, ó i bhfad freisin.
+- **An tsaighead síos i gcomhrá.** Sleamhnaíonn sí síos go réidh anois, gan preab, ó i bhfad freisin. Is chomh réidh céanna a théann sé chuig toradh an chuardaigh.
 - **Geataí a fuair an teachtaireacht.** Cuimhnítear ar an bhfreagra agus taispeántar láithreach é an chéad uair eile.
 - **Léamh ar liostaí cianda agus neamhshuim.** I bhfuinneog „Teagmhálacha agus liostaí cianda” feictear cé atá ar liostaí an ghléis le MT_SW_FIRMWARE v3, agus is féidir na nóid roghnaithe a bhaint láithreach.
 - **Lipéid ar phriontóir Niimbot D110 agus B1 (Android, ríomhaire, iPhone/iPad).** Agus teagmháil agus cainéil á roinnt, agus ar chárta an ghléis nasctha, tá „Priontáil lipéad” (cód QR). Sa bhunleagan ní raibh ar Android ach é. Ar ríomhaire agus ar iPhone ní dhearnadh tástáil leis an bpriontóir fós.

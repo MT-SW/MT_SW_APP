@@ -20,7 +20,7 @@
 - Copia de los ajustes del dispositivo antes de actualizar el firmware (nombres, configuración, módulos, canales, claves): activada por defecto, con botón de restauración y opción de restauración automática tras el borrado (desactivada por defecto).
 - **Multiplexor TCP/BT (antes «Puente TCP»).** El dispositivo ahora también se puede compartir por Bluetooth (todas las versiones, un dispositivo a la vez). Hay que aprobar a cada nuevo cliente. Usted activa el uso compartido manualmente y solo con el dispositivo conectado; se desactiva solo al desconectarse y al cerrar la aplicación.
 - **Google TV (Android).** La aplicación se puede controlar con el mando de la televisión: barra de navegación normal y botón de envío bajo el campo de mensajes. No probado en televisor. Por ahora no publicamos la versión para televisor.
-- **La flecha hacia abajo en una conversación.** Ahora baja con suavidad, sin tirones, también desde lejos.
+- **La flecha hacia abajo en una conversación.** Ahora baja con suavidad, sin tirones, también desde lejos. Igual de suave hasta el mensaje encontrado.
 - **Pasarelas que recibieron el mensaje.** La respuesta se recuerda y la próxima vez se muestra al instante.
 - **Lectura de favoritos e ignorados remotos.** En la ventana «Contactos y listas remotos» se ve quién está en las listas del dispositivo con MT_SW_FIRMWARE v3, y se pueden eliminar de inmediato los nodos seleccionados.
 - **Etiquetas en la impresora Niimbot D110 y B1 (Android, ordenador, iPhone/iPad).** Al compartir un contacto y canales, y en la tarjeta del dispositivo conectado, aparece «Imprimir etiqueta» (código QR). En el original solo está en Android. En ordenador e iPhone todavía no se ha probado con la impresora.

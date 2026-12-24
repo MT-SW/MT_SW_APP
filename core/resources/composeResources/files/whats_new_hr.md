@@ -20,7 +20,7 @@
 - Kopija postavki uređaja prije ažuriranja firmwarea (nazivi, konfiguracija, moduli, kanali, ključevi): zadano uključena, s gumbom za vraćanje i opcijom automatskog vraćanja nakon brisanja (zadano isključena).
 - **Multiplexer TCP/BT (ranije „Most TCP”).** Uređaj se sada može podijeliti i putem Bluetootha (sve verzije, jedan uređaj istovremeno). Svakog novog klijenta treba odobriti. Dijeljenje uključujete ručno i samo pri povezanom uređaju; isključuje se samo pri prekidu veze i zatvaranju aplikacije.
 - **Google TV (Android).** Aplikacijom se može upravljati daljinskim na televizoru: uobičajena navigacijska traka i gumb za slanje ispod polja poruke. Nije provjereno na televizoru. Verziju za televizor zasad ne objavljujemo.
-- **Strelica prema dolje u razgovoru.** Sada se spušta glatko, bez trzaja, i izdaleka.
+- **Strelica prema dolje u razgovoru.** Sada se spušta glatko, bez trzaja, i izdaleka. Jednako glatko pomiče se i do pronađene poruke.
 - **Pristupnici koji su primili poruku.** Odgovor se pamti i sljedeći put se prikazuje odmah.
 - **Čitanje udaljenih favorita i ignoriranih.** U prozoru „Udaljeni kontakti i popisi” vidi se tko je na popisima uređaja s MT_SW_FIRMWARE v3 i označeni čvorovi mogu se odmah ukloniti.
 - **Naljepnice na pisaču Niimbot D110 i B1 (Android, računalo, iPhone/iPad).** Pri dijeljenju kontakta i kanala te na kartici povezanog uređaja nalazi se „Ispiši naljepnicu” (QR kod). U originalu samo na Androidu. Na računalu i iPhoneu s pisačem još nije provjereno.
