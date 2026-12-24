@@ -64,12 +64,13 @@ private suspend fun measureMove(mapState: MapState) = coroutineScope {
         if (total >= SHORTEST_MOVE_MS) {
             Logger.i {
                 "Mapa: ruch $total ms, klatki ekranu $screenFrames, wolne $slow, najdłuższa $longest ms, " +
-                    "klatki mapy $mapFrames"
+                    "klatki mapy $mapFrames (${mapFrames * MILLIS_PER_SECOND / total} na sekundę)"
             }
         }
     }
 }
 
 private const val NANOS_PER_MILLI = 1_000_000L
+private const val MILLIS_PER_SECOND = 1_000L
 private const val SLOW_SCREEN_FRAME_MS = 32
 private const val SHORTEST_MOVE_MS = 200
