@@ -94,7 +94,6 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Notes
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.feature.settings.component.AppVersionButton
-import org.meshtastic.feature.settings.component.MapRendererRow
 import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.component.SupportProjectSection
 
@@ -221,7 +220,6 @@ private fun AppsSection(
             appVersionName = appVersionName,
             onUnlockHiddenFeatures = onUnlockHiddenFeatures,
         )
-        if (hiddenFeaturesUnlocked) MapRendererRow()
         ListItem(
             text = stringResource(Res.string.acknowledgements),
             leadingIcon = MeshtasticIcons.Info,

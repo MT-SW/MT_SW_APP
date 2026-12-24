@@ -234,6 +234,7 @@ import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.component.FontSettingsItems
 import org.meshtastic.feature.settings.component.LogFolderSettings
 import org.meshtastic.feature.settings.component.LogRetentionPreference
+import org.meshtastic.feature.settings.component.MapRendererRow
 import org.meshtastic.feature.settings.component.NavBarBehaviourSettings
 import org.meshtastic.feature.settings.component.NotificationTestSection
 import org.meshtastic.feature.settings.component.PhotoFolderSettings
@@ -662,6 +663,9 @@ fun MtSwOtherFeaturesScreen(onBack: () -> Unit, onNavigate: (Route) -> Unit) {
             OtherFeature(Res.string.mt_sw_other_availability_title, Res.string.mt_sw_other_availability_body)
             OtherFeature(Res.string.mt_sw_other_coverage_title, Res.string.mt_sw_other_coverage_body)
             OtherFeature(Res.string.mt_sw_other_compare_title, Res.string.mt_sw_other_compare_body)
+            val hidden = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock }
+            val hiddenOn by hidden.unlocked.collectAsStateWithLifecycle()
+            if (hiddenOn) MapRendererRow()
             ExpressiveSection(title = stringResource(Res.string.mt_sw_other_full_doc)) {
                 ListItem(text = stringResource(Res.string.mt_sw_other_full_doc), leadingIcon = MeshtasticIcons.Info) {
                     onNavigate(SettingsRoute.HelpDocPage("mt-sw-features"))
