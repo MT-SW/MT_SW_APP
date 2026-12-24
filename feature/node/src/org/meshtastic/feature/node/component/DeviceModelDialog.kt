@@ -38,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -72,7 +73,8 @@ import org.meshtastic.core.resources.info
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.ProgressSpinner
-import org.meshtastic.core.ui.component.fadeInWindow
+import org.meshtastic.core.ui.component.rememberWindowFade
+import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -123,37 +125,42 @@ fun DeviceModelDialog(
     var inAr by rememberSaveable { mutableStateOf(false) }
     val arModel = ready?.takeIf { inAr && arViewer != null }
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    val fade = rememberWindowFade()
+    val dismiss = { fade.close(onDismiss) }
+
+    Dialog(onDismissRequest = dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         // The orbit view stays composed under AR with its surface dropped, so coming back does not reload the model.
-        Box(modifier = modifier.fillMaxSize().fadeInWindow()) {
-            OrbitContent(
-                deviceHardware = deviceHardware,
-                title = title,
-                state = shown,
-                screenFrame = screenFrame,
-                onError = viewModel::markFailed,
-                onDismiss = onDismiss,
-                onOpenAr = if (arViewer != null) ({ inAr = true }) else null,
-                onToggleChirpy = { chirpy = !chirpy },
-                bananaShown = bananaShown,
-                onBananaShownChange = { bananaShown = it },
-                visible = arModel == null,
-            )
-            arModel?.let {
-                // The device's own file: AR stands the banana beside it on the surface, clear of the rest poses.
-                arViewer?.Content(
-                    glb = it.glb,
+        CompositionLocalProvider(LocalWindowFade provides fade) {
+            Box(modifier = modifier.fillMaxSize().then(fade.modifier)) {
+                OrbitContent(
+                    deviceHardware = deviceHardware,
                     title = title,
-                    // With the banana merged in, its notice carries both credits.
-                    notice = (shown as? DeviceModelState.Ready)?.copyright ?: it.copyright,
-                    onDismiss = { inAr = false },
-                    screenMin = it.screen?.min,
-                    screenMax = it.screen?.max,
+                    state = shown,
                     screenFrame = screenFrame,
-                    banana = banana,
+                    onError = viewModel::markFailed,
+                    onDismiss = dismiss,
+                    onOpenAr = if (arViewer != null) ({ inAr = true }) else null,
+                    onToggleChirpy = { chirpy = !chirpy },
                     bananaShown = bananaShown,
-                    onBananaShownChange = { shown -> bananaShown = shown },
+                    onBananaShownChange = { bananaShown = it },
+                    visible = arModel == null,
                 )
+                arModel?.let {
+                    // The device's own file: AR stands the banana beside it on the surface, clear of the rest poses.
+                    arViewer?.Content(
+                        glb = it.glb,
+                        title = title,
+                        // With the banana merged in, its notice carries both credits.
+                        notice = (shown as? DeviceModelState.Ready)?.copyright ?: it.copyright,
+                        onDismiss = { inAr = false },
+                        screenMin = it.screen?.min,
+                        screenMax = it.screen?.max,
+                        screenFrame = screenFrame,
+                        banana = banana,
+                        bananaShown = bananaShown,
+                        onBananaShownChange = { shown -> bananaShown = shown },
+                    )
+                }
             }
         }
     }

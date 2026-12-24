@@ -26,7 +26,7 @@
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
 - **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
-- **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a okno pojawia się spokojnie, tło razem z modelem (suwak „pojawianie się” w Wyglądzie).
+- **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a okno pojawia się i znika spokojnie, tło razem z modelem (suwak „pojawianie się” w Wyglądzie).
 - **Model 3D z bananem (komputer).** Widok sam oddala się tak, żeby oba się zmieściły.
 - **Spokojne przewijanie listy węzłów i rozmów.** Powrót na górę jest dwa razy wolniejszy i wyraźnie hamuje, a machnięcie palcem w dół nie rozpędza już listy ponad miarę. Jedno i drugie ustawisz suwakiem „Szybkość przewijania list”.
 - **Wersja w przeglądarce:** pakiety zapisują się szybciej na słabszych lub zajętych komputerach.

@@ -20,8 +20,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -146,20 +150,56 @@ fun rememberWindowMotion(kind: WindowKind, baseCloseMs: Int = CLOSE_MS): WindowM
 
 /**
  * How long a full-screen window that only fades takes to come: the time of our windows, by their slider in Look; 0 with
- * the animations off. For a native view, which takes no Compose modifier; Compose content uses [fadeInWindow].
+ * the animations off. For a native view, which takes no Compose modifier; Compose content uses [rememberWindowFade].
  */
 @Composable
 fun rememberWindowFadeMillis(): Int = rememberMotionMillis(OPEN_MS, UiOptions.POP_MOTION_SCALE)
 
-/** A full-screen window fading in as one, its background with everything on it. */
-@Composable
-fun Modifier.fadeInWindow(): Modifier {
-    val millis = rememberWindowFadeMillis()
-    if (millis <= 0) return this
-    val alpha = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
+/**
+ * The fade of a full-screen window as one, its background with everything on it, both ways. [close] takes the window
+ * away and only then does what removes it. A native view inside reads [closing] and [closeMillis] and fades itself.
+ */
+@Stable
+class WindowFade internal constructor(private val scope: CoroutineScope, val openMillis: Int, val closeMillis: Int) {
+    private val alpha = Animatable(if (openMillis > 0) 0f else 1f)
+
+    var closing by mutableStateOf(false)
+        private set
+
+    val modifier: Modifier = Modifier.graphicsLayer { this.alpha = this@WindowFade.alpha.value }
+
+    internal suspend fun open() {
         repeat(PREPARE_FRAMES) { withFrameNanos {} }
-        alpha.animateTo(1f, tween(millis, easing = Decelerate))
+        alpha.animateTo(1f, tween(openMillis, easing = Decelerate))
     }
-    return graphicsLayer { this.alpha = alpha.value }
+
+    fun close(action: () -> Unit) {
+        if (closeMillis <= 0) {
+            action()
+            return
+        }
+        if (closing) return
+        closing = true
+        scope.launch {
+            alpha.animateTo(0f, tween(closeMillis, easing = Decelerate))
+            action()
+        }
+    }
+}
+
+/** The fade of the full-screen window this content is in; null outside one. */
+@Suppress("CompositionLocalAllowlist")
+val LocalWindowFade = staticCompositionLocalOf<WindowFade?> { null }
+
+/** The fade of one full-screen window, by the card and window slider in Look; it starts coming at once. */
+@Composable
+fun rememberWindowFade(): WindowFade {
+    val openMs = rememberWindowFadeMillis()
+    val smoothMs = rememberMotionMillis(CLOSE_MS, UiOptions.POP_MOTION_SCALE)
+    // As our other windows: without the app shell (previews, component tests) the window closes at once.
+    val closeMs = if (LocalSmoothClose.current) smoothMs else 0
+    val scope = rememberCoroutineScope()
+    val fade = remember(scope) { WindowFade(scope, openMs, closeMs) }
+    LaunchedEffect(fade) { fade.open() }
+    return fade
 }

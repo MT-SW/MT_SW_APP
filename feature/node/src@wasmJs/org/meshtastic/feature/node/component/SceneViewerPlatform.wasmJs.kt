@@ -27,6 +27,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.HtmlElementView
+import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.feature.node.model.GlbBounds
 import org.meshtastic.sdk.DisplayImage
 import org.w3c.dom.HTMLElement
@@ -58,7 +59,10 @@ internal actual fun DeviceModelScene(
     LaunchedEffect(holder, style.backgroundCss, style.transitionCss) {
         styleModelHolder(holder, style.backgroundCss, style.hiddenCss, style.transitionCss)
     }
-    LaunchedEffect(holder) { fadeInHolder(holder, style.fadeMillis) }
+    LaunchedEffect(holder) { fadeHolder(holder, 0.0, 1.0, style.fadeMillis) }
+    val fade = LocalWindowFade.current
+    val closing = fade?.closing == true
+    LaunchedEffect(holder, closing) { if (closing) fadeHolder(holder, 1.0, 0.0, fade?.closeMillis ?: 0) }
     LaunchedEffect(holder, glb) { showModel(holder, Base64.encode(glb)) }
     DisposableEffect(holder) { onDispose { releaseModel(holder) } }
 }
@@ -104,12 +108,12 @@ private fun styleModelHolder(holder: HTMLElement, background: String, hidden: St
     )
 }
 
-// The element and its background fade in with the window: a page element takes no Compose modifier.
-private fun fadeInHolder(holder: HTMLElement, millis: Int) {
+// The element and its background fade with the window: a page element takes no Compose modifier.
+private fun fadeHolder(holder: HTMLElement, from: Double, to: Double, millis: Int) {
     js(
         """{
-        if (millis > 0) holder.animate([{ opacity: 0 }, { opacity: 1 }],
-            { duration: millis, easing: 'cubic-bezier(0.37,0,0.63,1)' });
+        if (millis > 0) holder.animate([{ opacity: from }, { opacity: to }],
+            { duration: millis, easing: 'cubic-bezier(0.37,0,0.63,1)', fill: 'forwards' });
     }""",
     )
 }

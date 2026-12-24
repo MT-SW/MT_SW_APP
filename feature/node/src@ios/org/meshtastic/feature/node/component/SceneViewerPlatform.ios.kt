@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.feature.node.model.GlbBounds
 import org.meshtastic.sdk.DisplayImage
 import platform.CoreGraphics.CGRectMake
@@ -108,6 +109,7 @@ internal actual fun DeviceModelScene(
         LaunchedEffect(Unit) { onError() }
         return
     }
+    val fade = LocalWindowFade.current
     // The factory runs once per view, so a changed model (the banana beside it) needs a new view to load its page.
     key(page) {
         UIKitView(
@@ -128,6 +130,12 @@ internal actual fun DeviceModelScene(
                 web
             },
             modifier = modifier,
+            // The window is closing: the view goes with it.
+            update = { web ->
+                if (fade?.closing == true) {
+                    UIView.animateWithDuration(fade.closeMillis / MILLIS_PER_SECOND) { web.alpha = 0.0 }
+                }
+            },
         )
     }
 }
