@@ -136,7 +136,7 @@ internal fun SecondaryMapSurface(
                     },
                     gestureOptions = gestureOptions,
                     uiOptions = remember { MapUiOptions { fadeableSurface() } },
-                    renderOptions = rememberMapRenderOptions(),
+                    renderOptions = MapRenderOptions,
                     // The library's default, spelled out so the collapsed branch stays a narrowing of it.
                     overlay = {
                         WithFloatingBarInset {

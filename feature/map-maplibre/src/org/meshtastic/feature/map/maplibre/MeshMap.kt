@@ -419,7 +419,7 @@ fun MeshMap(
                     },
                     state = mapState,
                     uiOptions = MeshMapUiOptions,
-                    renderOptions = rememberMapRenderOptions(),
+                    renderOptions = MapRenderOptions,
                     // Honour what the source can actually serve, as the OSMdroid map did.
                     cameraConstraints =
                     CameraConstraints(CameraConstraints.Fixed) {
@@ -836,6 +836,12 @@ private val MeshMapUiOptions = MapUiOptions {
     fadeableSurface()
 }
 
+/**
+ * MT_SW: the map draws at most this often. Unlimited it follows the screen (120 times a second on many phones), which
+ * costs power and heat for a map that could not keep that pace anyway. The rest of the app is not limited.
+ */
+internal val MapRenderOptions = mapRenderOptions(MAP_MAXIMUM_FPS)
+private const val MAP_MAXIMUM_FPS = 60
 private const val FRAME_WINDOW = 60
 private const val SLOW_FRAME_MS = 32
 private const val FRAME_IDLE_GAP_MS = 250
