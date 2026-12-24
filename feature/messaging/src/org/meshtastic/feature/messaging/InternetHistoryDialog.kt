@@ -141,7 +141,11 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
         onConfirm = if (list == null && !busy) ({ load() }) else null,
         text = {
             Column(
-                modifier = Modifier.heightIn(max = 420.dp).verticalScrollWithBar(rememberScrollState()),
+                // The room below is inside the scroll, which cuts what sticks out of it: the shadow of the last card.
+                modifier =
+                Modifier.heightIn(max = 420.dp)
+                    .verticalScrollWithBar(rememberScrollState())
+                    .padding(bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val result = added
