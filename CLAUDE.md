@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-> **MT_SW_APP (fork):** zasady pracy właściciela są w `CLAUDE.local.md` (lokalny, ma pierwszeństwo) i w `NOTATKI_CLAUDE.md`. Claude nie buduje, nie testuje i nie wysyła na GitHub (hook blokuje `git push`); budowanie klika właściciel w menu Android Studio. Tam, gdzie poniżej jest „uruchom ./kotlin…”, obowiązuje ta zasada.
+> **MT_SW_APP (fork):** zasady pracy właściciela są w `CLAUDE.local.md` (lokalny, ma pierwszeństwo) i w `NOTATKI_CLAUDE.md`. Claude nie buduje, nie testuje i nie wysyła na GitHub, chyba że właściciel wyraźnie to każe w czacie (jednorazowo); blokady i hooki nadal obowiązują. Zwykle budowanie klika właściciel w menu Android Studio. Tam, gdzie poniżej jest „uruchom ./kotlin…”, obowiązuje ta zasada.
 
 **[AGENTS.md](AGENTS.md)** is the source of truth for rules, architecture, and workflow; the `.skills/` modules hold the detail. This file does not duplicate them — it adds Claude-specific workflow notes and the few commands a fresh session needs immediately.
 
@@ -29,14 +29,7 @@ The build is the Kotlin Toolchain: `./kotlin` (no Gradle script, no `./gradlew`)
 ```
 No secrets step is needed: both Android apps build with no secrets file. `secrets.properties` overrides the Datadog tokens in `secrets.defaults.properties` for the google app only. The Maps key lives in the committed generated manifest: for real tiles in a local google build, replace `DEFAULT_API_KEY` in `apps/android-google/src/AndroidManifest.xml` and don't commit it. `local.properties` is not read for secrets.
 
-**Baseline verification: run by the maintainer** (Android Studio menu testBuild and testFull), not by Claude:
-```bash
-./kotlin do lintFormat
-./kotlin check detekt
-./kotlin build -p jvm -p android
-./kotlin test -p jvm -p android
-```
-`./kotlin check` with no names also runs the tests, so name the checks you want. The web target is a separate pass: for a change to `webApp` or a module that targets `wasmJs`, also run `./kotlin test -p wasmJs` and `./kotlin build -m webApp` (`webApp/README.md`). After adding string resources, run `python3 scripts/sort-strings.py`. Change-type matrix and CI architecture: `.skills/testing-ci/SKILL.md`.
+**Baseline verification is run by the maintainer** (Android Studio menu testBuild and testFull); Claude runs it only on the maintainer's explicit command. The commands are in `AGENTS.md` (Baseline Verification and Web). `./kotlin check` with no names also runs the tests, so name the checks you want. After adding string resources, run `python3 scripts/sort-strings.py`. Change-type matrix and CI architecture: `.skills/testing-ci/SKILL.md`.
 
 **Single module or app (only when the maintainer asks):**
 ```bash
