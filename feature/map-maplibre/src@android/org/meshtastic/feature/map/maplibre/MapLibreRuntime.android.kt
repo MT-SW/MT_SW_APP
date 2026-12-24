@@ -16,9 +16,12 @@
  */
 package org.meshtastic.feature.map.maplibre
 
+import android.os.Build
+import android.os.Process
 import co.touchlab.kermit.Logger
 import org.maplibre.compose.map.RenderBackend
 import org.maplibre.compose.map.RenderOptions
+import kotlin.time.TimeSource
 
 /**
  * The JNI shim MapLibre Compose loads before its first frame.
@@ -32,8 +35,18 @@ private const val MAPLIBRE_JNI_LIBRARY = "maplibre-native-ffi-jni"
 
 private val runtimeAvailable: Boolean by lazy {
     // System.loadLibrary is process-wide and idempotent, so MapLibre's own load later finds this one already done.
+    val start = TimeSource.Monotonic.markNow()
     probeNativeRuntime { System.loadLibrary(MAPLIBRE_JNI_LIBRARY) }
-        .also { loaded -> if (!loaded) Logger.e { "Mapa: nie wczytała się biblioteka $MAPLIBRE_JNI_LIBRARY" } }
+        .also { loaded ->
+            if (!loaded) Logger.e { "Mapa: nie wczytała się biblioteka $MAPLIBRE_JNI_LIBRARY" }
+            // An x86 device running the ARM engine through translation shows here: the first ABI the device names
+            // differs from the architecture the process runs as.
+            Logger.i {
+                "Mapa: silnik wczytany w ${start.elapsedNow().inWholeMilliseconds} ms, urządzenie " +
+                    "${Build.SUPPORTED_ABIS.joinToString()}, proces ${System.getProperty("os.arch")}, " +
+                    "64-bit ${Process.is64Bit()}"
+            }
+        }
 }
 
 internal actual fun isMapLibreRuntimeAvailable(): Boolean = runtimeAvailable

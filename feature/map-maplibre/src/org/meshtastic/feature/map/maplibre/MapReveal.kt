@@ -198,17 +198,25 @@ internal fun Modifier.mapReveal(mapState: MapState): Modifier {
     val shown = remember(mapState) { Animatable(HIDDEN_ALPHA) }
     val built by rememberUpdatedState(rememberMapMayBeBuilt())
     LaunchedEffect(mapState) {
+        val start = TimeSource.Monotonic.markNow()
+
+        fun since() = start.elapsedNow().inWholeMilliseconds
         // The wait for the first frame starts when there is a map to draw one.
         snapshotFlow { built }.first { it }
+        val builtAt = since()
         var idle = false
         val drawn =
             withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) {
                 mapState.events.first { it is MapEvent.FrameRendered }
             }
+        val drawnAt = since()
         if (drawn != null) {
-            idle = withTimeoutOrNull(if (mapBuiltAfterScreen) LATE_TILES_GRACE_MS else TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
+            val grace = if (mapBuiltAfterScreen) LATE_TILES_GRACE_MS else TILES_GRACE_MS
+            idle = withTimeoutOrNull(grace) { mapState.events.first { it is MapEvent.Idle } } != null
         }
-        Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
+        Logger.withTag("MapDrawn").d {
+            "map emerging: built after $builtAt ms, first frame ${drawn != null} after $drawnAt ms, tiles ready $idle"
+        }
         val fadeMs = if (mapBuiltAfterScreen) LATE_FADE_MS else FADE_MS
         shown.animateTo(1f, tween((fadeMs * scale).roundToInt(), easing = LinearEasing))
     }
