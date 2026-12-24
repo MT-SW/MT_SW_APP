@@ -40,7 +40,8 @@ trap 'rm -rf "$work"' EXIT
 case $in in
   *.apk)
     "$tools/zipalign" -p -f 4 "$in" "$work/aligned.apk"
-    "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$alias_" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+    # v4 only serves incremental installs over adb and leaves an .idsig file beside the APK; v2 and v3 stay.
+    "$tools/apksigner" sign --v4-signing-enabled false --ks "$ks" --ks-key-alias "$alias_" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
       --out "$out" "$work/aligned.apk"
     ;;
   *.aab)
