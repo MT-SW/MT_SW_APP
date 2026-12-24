@@ -20,6 +20,7 @@
 - Seadme seadete koopia enne püsivara värskendust (nimed, konfiguratsioon, moodulid, kanalid, võtmed): vaikimisi sisse, taastamise nupuga ja valikuga taastada automaatselt pärast puhastamist (vaikimisi väljas).
 - **Multiplexer TCP/BT (varem „TCP sild”).** Seadet saab nüüd jagada ka Bluetoothi kaudu (kõik versioonid, üks seade korraga). Iga uus klient tuleb kinnitada. Jagamise sisselülitate käsitsi ja ainult ühendatud seadmega; see lülitub ise välja ühenduse katkemisel ja rakenduse sulgemisel.
 - **Google TV (Android).** Rakendust saab juhtida teleri puldiga: tavaline navigeerimisriba ja saatmise nupp sõnumiväljal. Telerile kontrollimata. Teleriversiooni me praegu ei väljasta.
+- **Android: must kaart mõnes emulaatoris.** Kaart kuvatakse seal jälle.
 - **Windows: sujuvam töö.** Programm joonistab nüüd OpenGL-iga.
 - **Lahutamine mitme seadme korral.** Ühenduse kaart jääb lahutatud kohale.
 - **Vestluse allanool.** Kerib nüüd sujuvalt, ilma jõnksuta, ka kaugelt. Sama sujuvalt liigub ka leitud sõnumini.

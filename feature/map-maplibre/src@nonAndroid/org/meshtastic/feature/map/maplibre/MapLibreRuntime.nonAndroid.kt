@@ -16,5 +16,11 @@
  */
 package org.meshtastic.feature.map.maplibre
 
+import org.maplibre.compose.map.RenderOptions
+
 /** Every published desktop, iOS and web artifact carries its own engine, so there is nothing to probe for. */
 internal actual fun isMapLibreRuntimeAvailable(): Boolean = true
+
+internal actual fun mapRenderOptions(maximumFps: Int): RenderOptions = RenderOptions {
+    this.maximumFps = maximumFps
+}

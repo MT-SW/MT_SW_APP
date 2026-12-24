@@ -20,6 +20,7 @@
 - Copie a setărilor dispozitivului înainte de actualizarea firmware (nume, configurație, module, canale, chei): implicit activată, cu buton de restaurare și opțiune de restaurare automată după ștergere (implicit dezactivată).
 - **Multiplexor TCP/BT (fostă „Punte TCP”).** Dispozitivul poate fi acum partajat și prin Bluetooth (toate versiunile, câte un dispozitiv odată). Fiecare client nou trebuie aprobat. Partajarea se activează manual și doar cu dispozitivul conectat; se oprește singură la deconectare și la închiderea aplicației.
 - **Google TV (Android).** Aplicația poate fi controlată cu telecomanda televizorului: bara obișnuită de navigare și butonul de trimitere sub câmpul mesajului. Netestat încă pe televizor. Deocamdată nu publicăm versiunea pentru televizor.
+- **Android: hartă neagră pe unele emulatoare.** Harta apare din nou.
 - **Windows: funcționare mai fluidă.** Programul desenează acum cu OpenGL.
 - **Deconectare cu mai multe dispozitive.** Cardul de conexiune rămâne pe locul deconectat.
 - **Săgeata în jos dintr-o conversație.** Acum coboară lin, fără smucitură, chiar și de departe. La fel de lin ajunge și la mesajul găsit.

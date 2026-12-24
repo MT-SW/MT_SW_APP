@@ -17,6 +17,7 @@
 package org.meshtastic.feature.map.maplibre
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import org.maplibre.compose.map.RenderOptions
 
 /**
  * Whether MapLibre's native rendering engine can actually load on this device.
@@ -47,3 +48,6 @@ internal fun probeNativeRuntime(load: () -> Unit): Boolean = runCatching(load).i
  */
 @Suppress("CompositionLocalAllowlist")
 internal val LocalMapLibreRuntimeProbe = staticCompositionLocalOf<() -> Boolean> { ::isMapLibreRuntimeAvailable }
+
+/** The map's render settings. Android also names the graphics API, see its actual. */
+internal expect fun mapRenderOptions(maximumFps: Int): RenderOptions

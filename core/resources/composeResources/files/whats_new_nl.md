@@ -20,6 +20,7 @@
 - Kopie van de apparaatinstellingen vóór een firmware-update (namen, configuratie, modules, kanalen, sleutels): standaard aan, met een herstelknop en een optioneel automatisch herstel na een wissing (standaard uit).
 - **Multiplexer TCP/BT (voorheen de „TCP-brug”).** Een apparaat kan nu ook via Bluetooth worden gedeeld (alle versies, één apparaat tegelijk). Elke nieuwe client moet worden toegestaan. Delen wordt handmatig aangezet en alleen terwijl het apparaat verbonden is; het schakelt zichzelf uit wanneer het apparaat de verbinding verliest of de app wordt afgesloten.
 - **Google TV (Android).** De app kan met een tv-afstandsbediening worden bediend: de gewone navigatiebalk en een knop Verzenden onder het berichtveld. Nog niet op een tv getest. We brengen de tv-versie voorlopig niet uit.
+- **Android: zwarte kaart op sommige emulators.** De kaart verschijnt weer.
 - **Windows: soepeler.** Het programma tekent nu met OpenGL.
 - **Verbreken met meerdere apparaten.** De verbindingskaart blijft op de verbroken plek.
 - **De pijl omlaag in een gesprek.** Hij schuift nu soepel omlaag, zonder schok, ook van ver. Even soepel gaat het naar een gevonden bericht.

@@ -20,6 +20,7 @@
 - Copie des réglages de l'appareil avant la mise à jour du firmware (noms, configuration, modules, canaux, clés) : activée par défaut, avec un bouton de restauration et une option de restauration automatique après effacement (désactivée par défaut).
 - **Multiplexeur TCP/BT (anciennement « Pont TCP »).** L'appareil peut désormais aussi être partagé par Bluetooth (toutes les versions, un seul appareil à la fois). Chaque nouveau client doit être approuvé. Le partage s'active à la main et seulement lorsque l'appareil est connecté ; il se désactive tout seul à la déconnexion et à la fermeture de l'application.
 - **Google TV (Android).** L'application peut être commandée avec la télécommande du téléviseur : barre de navigation habituelle et bouton d'envoi sous le champ de message. Non testé sur un téléviseur. Pour l’instant, nous ne publions pas la version TV.
+- **Android : carte noire sur certains émulateurs.** La carte s’y affiche de nouveau.
 - **Windows : fonctionnement plus fluide.** Le programme dessine désormais avec OpenGL.
 - **Déconnexion avec plusieurs appareils.** La carte de connexion reste sur l’emplacement déconnecté.
 - **La flèche vers le bas dans une conversation.** Elle descend désormais en douceur, sans à-coup, même de loin. Le passage au message trouvé est tout aussi doux.

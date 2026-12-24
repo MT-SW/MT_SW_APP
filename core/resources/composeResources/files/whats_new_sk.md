@@ -20,6 +20,7 @@
 - Záloha nastavení zariadenia pred aktualizáciou firmvéru (názvy, konfigurácia, moduly, kanály, kľúče): predvolene zapnutá, s tlačidlom obnovenia a voliteľným samočinným obnovením po vymazaní (predvolene vypnuté).
 - **Multiplexer TCP/BT (predtým „Most TCP“).** Zariadenie možno teraz sprístupniť aj cez Bluetooth (všetky verzie, jedno zariadenie naraz). Každého nového klienta treba schváliť. Sprístupňovanie zapnete ručne a len pri pripojenom zariadení; vypne sa samo pri odpojení a zatvorení aplikácie.
 - **Google TV (Android).** Aplikáciu možno ovládať diaľkovým ovládačom na televízore: bežný navigačný pás a tlačidlo odoslania pod poľom správy. Neoverené na televízore. Verziu pre televízor zatiaľ nevydávame.
+- **Android: čierna mapa na niektorých emulátoroch.** Mapa sa na nich opäť zobrazuje.
 - **Windows: plynulejší chod.** Program teraz kreslí cez OpenGL.
 - **Odpojenie pri viacerých zariadeniach.** Karta pripojenia zostane na odpojenom mieste.
 - **Šípka nadol v konverzácii.** Zíde plynulo, bez trhnutia, aj zďaleka. Rovnako plynulo prejde aj na nájdenú správu.

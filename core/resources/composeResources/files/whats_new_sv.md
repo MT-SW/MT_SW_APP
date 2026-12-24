@@ -20,6 +20,7 @@
 - Säkerhetskopia av enhetens inställningar före firmwareuppdatering (namn, konfiguration, moduler, kanaler, nycklar): påslagen som standard, med en knapp för återställning och ett alternativ för automatisk återställning efter rensning (avstängt som standard).
 - **Multiplexer TCP/BT (tidigare "TCP-brygga").** Enheten kan nu delas även via Bluetooth (alla versioner, en enhet åt gången). Varje ny klient måste godkännas. Du slår på delningen för hand och bara när enheten är ansluten; den stängs av själv vid frånkoppling och när appen stängs.
 - **Google TV (Android).** Appen kan styras med TV:ns fjärrkontroll: en vanlig navigeringsrad och en sändningsknapp under meddelandefältet. Inte testat på TV:n. Vi släpper inte TV-versionen tills vidare.
+- **Android: svart karta på vissa emulatorer.** Kartan visas igen.
 - **Windows: jämnare körning.** Programmet ritar nu med OpenGL.
 - **Koppla från med flera enheter.** Anslutningskortet ligger kvar på den frånkopplade platsen.
 - **Nedåtpilen i en konversation.** Den glider nu mjukt ner utan ryck, även långt ifrån. Lika mjukt går den till en sökträff.
