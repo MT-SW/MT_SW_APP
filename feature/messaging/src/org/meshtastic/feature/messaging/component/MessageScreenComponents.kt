@@ -176,6 +176,13 @@ import androidx.compose.material3.Surface
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.NODE_TINT_EMPHASIZED
 import org.meshtastic.core.ui.component.nodeBorderStroke
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
+import org.meshtastic.core.ui.component.rememberMotionScale
+import kotlin.math.roundToInt
 
 // region ── ScrollToBottomFab ──
 
@@ -256,8 +263,17 @@ fun BoxScope.ScrollToBottomFab(
  */
 @Composable
 fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: Node?) {
-    AnimatedVisibility(visible = originalMessage != null) {
-        originalMessage?.let { message ->
+    // MT_SW: it slides up from behind the field and goes back down the same way. The last message is kept, so that the
+    // card is still there while it leaves.
+    var shown by remember { mutableStateOf(originalMessage) }
+    if (originalMessage != null) shown = originalMessage
+    val millis = (REPLY_SLIDE_MILLIS * rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)).roundToInt()
+    AnimatedVisibility(
+        visible = originalMessage != null,
+        enter = expandVertically(tween(millis), expandFrom = Alignment.Top) + fadeIn(tween(millis)),
+        exit = shrinkVertically(tween(millis), shrinkTowards = Alignment.Top) + fadeOut(tween(millis)),
+    ) {
+        shown?.let { message ->
             val node = if (message.fromLocal) ourNode ?: message.node else message.node
             val nodeColor = Color(node.colors.second)
             val shape = RoundedCornerShape(REPLY_CORNER_DP.dp)
@@ -317,6 +333,7 @@ fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: N
 }
 
 private const val REPLY_CORNER_DP = 18
+private const val REPLY_SLIDE_MILLIS = 260
 
 // endregion
 
