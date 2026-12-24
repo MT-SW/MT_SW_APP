@@ -20,6 +20,10 @@ on:
         description: "whisper.cpp version (must match WHISPER_REF in ModelServerInstaller)"
         default: "v1.9.6"
         required: true
+      only_intel:
+        description: "Only llama for Intel Macs (skip the dictation builds)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,6 +48,7 @@ jobs:
 
   mac:
     needs: release
+    if: ${{ !inputs.only_intel }}
     runs-on: macos-26
     steps:
       - name: Get whisper.cpp
@@ -102,6 +107,7 @@ jobs:
 
   linux:
     needs: release
+    if: ${{ !inputs.only_intel }}
     strategy:
       fail-fast: false
       matrix:
@@ -144,6 +150,7 @@ jobs:
 
   windows:
     needs: release
+    if: ${{ !inputs.only_intel }}
     runs-on: windows-2022
     steps:
       - name: Get whisper.cpp
