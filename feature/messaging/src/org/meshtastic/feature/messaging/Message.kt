@@ -1517,7 +1517,8 @@ internal fun MessageInput(
                         state = textFieldState,
                         modifier =
                         Modifier.padding(horizontal = 8.dp)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
+                            .padding(horizontal = 4.dp),
                     )
                 }
             }

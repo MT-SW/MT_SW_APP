@@ -16,10 +16,16 @@
  */
 package org.meshtastic.feature.messaging.component
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -61,6 +67,10 @@ import org.meshtastic.feature.messaging.unwrapLink
 import org.meshtastic.feature.messaging.wrapSelection
 import org.meshtastic.feature.messaging.wrapSelectionWithLink
 
+private const val FORMAT_BUTTON_WIDTH = 34
+private const val FORMAT_BUTTON_HEIGHT = 30
+private const val FORMAT_ICON_SIZE = 18
+
 /**
  * A row of markdown formatting actions (bold, italic, strikethrough, code, link) that mutate [state] in place. A
  * collapsed cursor inserts an empty delimiter pair; a non-empty selection is wrapped or, if already wrapped, toggled
@@ -96,7 +106,7 @@ internal fun FormattingToolbar(state: TextFieldState, modifier: Modifier = Modif
         }
     }
 
-    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         FormatButton(MeshtasticIcons.Bold, stringResource(Res.string.format_bold)) { onStyle(InlineStyle.Bold) }
         FormatButton(MeshtasticIcons.Italic, stringResource(Res.string.format_italic)) { onStyle(InlineStyle.Italic) }
         FormatButton(MeshtasticIcons.Strikethrough, stringResource(Res.string.format_strikethrough)) {
@@ -124,7 +134,16 @@ internal fun FormattingToolbar(state: TextFieldState, modifier: Modifier = Modif
 
 @Composable
 private fun FormatButton(icon: ImageVector, label: String, onClick: () -> Unit) {
-    IconButton(onClick = onClick) { Icon(imageVector = icon, contentDescription = label) }
+    // MT_SW: smaller than an IconButton (48 dp), so the plate behind the row is as low as the chips beside it.
+    Box(
+        modifier =
+        Modifier.size(width = FORMAT_BUTTON_WIDTH.dp, height = FORMAT_BUTTON_HEIGHT.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(imageVector = icon, contentDescription = label, modifier = Modifier.size(FORMAT_ICON_SIZE.dp))
+    }
 }
 
 @Composable
