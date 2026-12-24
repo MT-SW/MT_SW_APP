@@ -113,6 +113,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import co.touchlab.kermit.Logger
 import kotlinx.collections.immutable.ImmutableMap
@@ -209,6 +210,8 @@ import org.meshtastic.feature.messaging.component.TranslationModelDownloadDialog
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.sdk.ConnectionState
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.ui.component.ScrollMomentum
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.steerToIndex
@@ -543,7 +546,8 @@ fun MessageScreen(
     val searchDensity = LocalDensity.current.density
     LaunchedEffect(currentSearchResult) {
         val targetUuid = currentSearchResult?.uuid ?: return@LaunchedEffect
-        val index = pagedMessages.itemSnapshotList.indexOfFirst { it?.uuid == targetUuid }
+        // MT_SW: the search looks through the whole history, the list holds only its newest part.
+        val index = pagedMessages.loadUpTo(targetUuid)
         // MT_SW: a calm ride without the jump close first; the next result bends the ride instead of stopping it.
         if (index != -1) {
             listState.steerToIndex(index, searchMomentum, searchGlideMs, searchDensity)
@@ -945,6 +949,30 @@ fun MessageScreen(
         }
     }
 }
+
+/**
+ * The position of the message in the list, reading older pages until it is among them; -1 when it is not there at all.
+ * The list does not move while they are read.
+ */
+private suspend fun LazyPagingItems<Message>.loadUpTo(uuid: Long): Int {
+    while (true) {
+        val index = itemSnapshotList.indexOfFirst { it?.uuid == uuid }
+        val count = itemCount
+        if (index != -1 || count == 0 || loadState.append.endOfPaginationReached) return index
+        // Reading the last row is what makes the pager fetch the next page.
+        get(count - 1)
+        val more =
+            withTimeoutOrNull(PAGE_WAIT_MS) {
+                snapshotFlow { itemCount > count || loadState.append.endOfPaginationReached }.first { it }
+            }
+        if (more == null) {
+            Logger.w { "Wyszukiwanie: starsze wiadomości się nie wczytały, wczytanych $count" }
+            return -1
+        }
+    }
+}
+
+private const val PAGE_WAIT_MS = 3000L
 
 /**
  * Handles a quick chat action, either appending its message to the input field or sending it directly.
