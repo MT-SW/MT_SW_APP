@@ -25,8 +25,9 @@ import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -104,9 +105,10 @@ class BaseMapViewModelTest {
     }
 
     @AfterTest
-    fun tearDown() {
-        // Stop the ViewModel's coroutines while the test Main dispatcher is still set, so none of them outlives it.
-        viewModel.viewModelScope.cancel()
+    fun tearDown() = runTest(testDispatcher) {
+        // Stop the ViewModel's coroutines and wait for them while the test Main dispatcher is still set: cancelling
+        // alone returns at once, and one finishing elsewhere then reached for Main after it was gone.
+        viewModel.viewModelScope.coroutineContext.job.cancelAndJoin()
         Dispatchers.resetMain()
     }
 
