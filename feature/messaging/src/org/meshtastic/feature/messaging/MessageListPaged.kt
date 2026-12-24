@@ -66,6 +66,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
@@ -342,6 +343,11 @@ private fun MessageListPagedContent(
         )
     }
 
+    LogMessageJumps(listState) {
+        "wsuwa się $arriving, linia ${divider.describe()}, wiadomości ${state.messages.itemCount}, " +
+            "wstrzymane ${state.reveal?.held(state.messages)?.size ?: 0}"
+    }
+
     Box(
         modifier =
         modifier.fillMaxSize().pointerInput(Unit) {
@@ -419,12 +425,11 @@ private fun MessageListPagedContent(
                     message != null && visuallyNextMessage != null && isSameGroup(message, visuallyNextMessage)
 
                 if (message != null) {
-                    val isFirstUnread = message.uuid == (divider.messageId ?: firstUnread)
                     // A message that arrived after this list was opened rises in; the older ones stay as they are.
                     val isNewMessage =
                         message.receivedTime > (state.reveal?.startedAt ?: listOpenedAt) && message.uuid !in arrived
-                    // While one grows, the others must follow it exactly, not with a movement of their own.
-                    val moves = enableAnimations && itemAnimations && arriving == 0 && !divider.leaving && !isNewMessage
+                    // While one grows, or the line opens or closes, the others follow it exactly.
+                    val moves = enableAnimations && itemAnimations && arriving == 0 && !divider.moving && !isNewMessage
                     val baseModifier = if (moves) motionItem() else Modifier
                     // The message above changes its height when the next one of the same person lands (its time and
                     // marks move down); that happens gradually too, not in one frame. Only the bubble is eased this
@@ -451,19 +456,33 @@ private fun MessageListPagedContent(
                             state.messages.loadState.append.endOfPaginationReached
                         }
 
-                    // Which message is the first unread one can be known a moment after its row is on the screen. The
-                    // line then has to open its room gradually; put there at full height it made the older messages hop.
+                    // Where the "new messages below" line stands. For a message that is just coming in it is decided
+                    // from the message itself: the count of unread ones comes a moment later, and a line put in then
+                    // was a second movement after the message.
+                    val lineShown = divider.messageId != null && divider.shown
+                    val lineAt = if (lineShown) divider.messageId else firstUnread
+                    val olderAllRead =
+                        visuallyPrevMessage == null || visuallyPrevMessage.fromLocal || visuallyPrevMessage.read
+                    val bringsLine =
+                        isNewMessage && lineAt == null && !message.fromLocal && !message.read && olderAllRead
+                    val opensLine = message.uuid == lineAt || bringsLine
+                    val hasLine = opensLine || message.uuid == divider.messageId
                     val drawnWithoutLine = remember { BooleanArray(1) }
-                    SideEffect { if (!isFirstUnread) drawnWithoutLine[0] = true }
+                    SideEffect {
+                        if (!hasLine) drawnWithoutLine[0] = true
+                        if (opensLine && isNewMessage) divider.claim(message.uuid)
+                    }
 
                     Column(modifier = baseModifier) {
                         Column(modifier = itemModifier) {
                             if (startsNewDay) DateSeparator(timestampMillis = message.displayTime)
-                            if (isFirstUnread) {
+                            if (hasLine) {
                                 // Already there with a message that comes in, so they move as one; it leaves slowly,
-                                // and the messages close up only after it has faded.
-                                val line = remember { MutableTransitionState(!drawnWithoutLine[0]) }
-                                line.targetState = divider.visible
+                                // and the messages close up only after it has faded. It stays in its row, closed: taken
+                                // out on a timer it could cut the end of the movement off.
+                                val lineVisible = message.uuid != divider.messageId || divider.shown
+                                val line = remember { MutableTransitionState(lineVisible && !drawnWithoutLine[0]) }
+                                line.targetState = lineVisible
                                 AnimatedVisibility(
                                     visibleState = line,
                                     enter =
@@ -790,11 +809,26 @@ private class NewMessagesDivider {
     /** As long as an arriving message takes, so the line and the message move together. */
     var enterMillis by mutableIntStateOf(0)
 
-    val visible: Boolean
-        get() = messageId == null || shown
+    /** True while the line opens or closes on its own: the rows must then follow it exactly. */
+    var moving by mutableStateOf(false)
 
-    val leaving: Boolean
-        get() = messageId != null && !shown
+    /** Counts the lines brought by arriving messages. */
+    var claims by mutableIntStateOf(0)
+
+    fun claim(uuid: Long) {
+        if (messageId == uuid && shown) return
+        messageId = uuid
+        shown = true
+        claims++
+        Logger.i { "Wiadomości: linia nowych wchodzi razem z wiadomością" }
+    }
+
+    fun describe(): String = when {
+        messageId == null -> "brak"
+        moving -> if (shown) "otwiera się" else "zamyka się"
+        shown -> "widoczna"
+        else -> "zamknięta"
+    }
 }
 
 /**
@@ -810,17 +844,26 @@ private fun rememberNewMessagesDivider(firstUnread: Long?, still: Boolean): NewM
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     divider.stepMillis = (DIVIDER_STEP_MS * scale).roundToInt()
     divider.enterMillis = (MESSAGE_ARRIVE_MS * rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)).roundToInt()
-    LaunchedEffect(firstUnread, still) {
-        if (firstUnread != null) {
-            // While the line is on the screen it stays where it is, above the first of a batch.
-            if (divider.messageId == null || !divider.shown) divider.messageId = firstUnread
-            divider.shown = true
-        } else if (divider.messageId != null && still) {
-            delay(DIVIDER_LINGER_MS)
-            divider.shown = false
-            delay(2L * divider.stepMillis)
-            divider.messageId = null
-            divider.shown = true
+    LaunchedEffect(firstUnread, still, divider.claims) {
+        try {
+            if (firstUnread != null) {
+                // While the line is on the screen it stays where it is, above the first of a batch.
+                if (divider.messageId == null || !divider.shown) {
+                    divider.messageId = firstUnread
+                    divider.shown = true
+                    divider.moving = true
+                    Logger.i { "Wiadomości: linia nowych otwiera się" }
+                    delay(divider.enterMillis + DIVIDER_SETTLE_MS)
+                }
+            } else if (divider.messageId != null && divider.shown && still) {
+                delay(DIVIDER_LINGER_MS)
+                divider.shown = false
+                divider.moving = true
+                Logger.i { "Wiadomości: linia nowych zamyka się" }
+                delay(2L * divider.stepMillis + DIVIDER_SETTLE_MS)
+            }
+        } finally {
+            divider.moving = false
         }
     }
     return divider
@@ -829,3 +872,4 @@ private fun rememberNewMessagesDivider(firstUnread: Long?, still: Boolean): NewM
 /** How long the line stays after it has been read, and how long each step of its leaving takes at normal speed. */
 private const val DIVIDER_LINGER_MS = 2_500L
 private const val DIVIDER_STEP_MS = 450
+private const val DIVIDER_SETTLE_MS = 100L
