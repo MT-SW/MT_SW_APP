@@ -20,6 +20,7 @@
 - Kopija nastavitev naprave pred posodobitvijo firmware (imena, konfiguracija, moduli, kanali, ključi): privzeto vklopljena, z gumbom za obnovitev in možnostjo samodejne obnovitve po čiščenju (privzeto izklopljena).
 - **Multiplekser TCP/BT (prej „Most TCP“).** Napravo zdaj lahko deliš tudi prek Bluetootha (vse različice, ena naprava naenkrat). Vsakega novega odjemalca je treba odobriti. Deljenje vklopiš ročno in samo ob povezani napravi; samodejno se izklopi ob prekinitvi povezave in zaprtju aplikacije.
 - **Google TV (Android).** Aplikacijo lahko krmiliš z daljincem televizorja: navadna navigacijska vrstica in gumb za pošiljanje pod poljem sporočila. Ni preizkušeno na televizorju. Različice za televizor za zdaj ne izdajamo.
+- **Puščica navzdol v pogovoru.** Zdaj drsi gladko, brez sunka, tudi od daleč.
 - **Prehodi, ki so prejeli sporočilo.** Odgovor se zapomni in se naslednjič prikaže takoj.
 - **Branje oddaljenih priljubljenih in ignoriranih.** V oknu „Oddaljeni stiki in seznami“ se vidi, kdo je na seznamih naprave z MT_SW_FIRMWARE v3, in označena vozlišča lahko takoj odstraniš.
 - **Nalepke na tiskalniku Niimbot D110 in B1 (Android, računalnik, iPhone/iPad).** Pri deljenju stika in kanalov ter na kartici povezane naprave je „Natisni nalepko“ (QR koda). V originalu samo na Androidu. Na računalniku in iPhonu s tiskalnikom še ni preizkušeno.

@@ -20,6 +20,7 @@
 - Záloha nastavení zariadenia pred aktualizáciou firmvéru (názvy, konfigurácia, moduly, kanály, kľúče): predvolene zapnutá, s tlačidlom obnovenia a voliteľným samočinným obnovením po vymazaní (predvolene vypnuté).
 - **Multiplexer TCP/BT (predtým „Most TCP“).** Zariadenie možno teraz sprístupniť aj cez Bluetooth (všetky verzie, jedno zariadenie naraz). Každého nového klienta treba schváliť. Sprístupňovanie zapnete ručne a len pri pripojenom zariadení; vypne sa samo pri odpojení a zatvorení aplikácie.
 - **Google TV (Android).** Aplikáciu možno ovládať diaľkovým ovládačom na televízore: bežný navigačný pás a tlačidlo odoslania pod poľom správy. Neoverené na televízore. Verziu pre televízor zatiaľ nevydávame.
+- **Šípka nadol v konverzácii.** Zíde plynulo, bez trhnutia, aj zďaleka.
 - **Brány, ktoré správu prijali.** Odpoveď sa pamätá a nabudúce sa zobrazí hneď.
 - **Čítanie vzdialených obľúbených a ignorovaných.** V okne „Vzdialené kontakty a zoznamy“ je vidieť, kto je na zoznamoch zariadenia s MT_SW_FIRMWARE v3, a označené položky možno hneď odstrániť.
 - **Štítky na tlačiarni Niimbot D110 a B1 (Android, počítač, iPhone/iPad).** Pri sprístupňovaní kontaktu a kanálov a na karte pripojeného zariadenia je tlačidlo „Tlačiť štítok“ (QR kód). V pôvodnej aplikácii len na Androide. Na počítači a iPhone zatiaľ nie je overené s tlačiarňou.

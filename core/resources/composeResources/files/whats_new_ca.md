@@ -20,6 +20,7 @@
 - Còpia de la configuració del dispositiu abans d'actualitzar el firmware (noms, configuració, mòduls, canals, claus): activada per defecte, amb botó de restauració i opció de restauració automàtica després d'esborrar (desactivada per defecte).
 - **Multiplexor TCP/BT (abans «Pont TCP»).** El dispositiu es pot compartir ara també per Bluetooth (totes les versions, un dispositiu alhora). Cada client nou s'ha d'aprovar. La compartició s'activa manualment i només amb el dispositiu connectat; es desactiva sola en desconnectar-se i en tancar l'aplicació.
 - **Google TV (Android).** L'aplicació es pot controlar amb el comandament del televisor: barra de navegació normal i botó d'enviament sota el camp del missatge. No comprovat en televisor. De moment no publiquem la versió per a televisor.
+- **La fletxa cap avall en una conversa.** Ara baixa suaument, sense estrebades, també des de lluny.
 - **Passarel·les que han rebut el missatge.** La resposta es recorda i la pròxima vegada es mostra de seguida.
 - **Lectura de favorits i ignorats remots.** A la finestra «Contactes i llistes remots» es veu qui és a les llistes del dispositiu amb MT_SW_FIRMWARE v3, i els nodes marcats es poden eliminar de seguida.
 - **Etiquetes a la impressora Niimbot D110 i B1 (Android, ordinador, iPhone/iPad).** En compartir un contacte i canals, i a la targeta del dispositiu connectat, hi ha «Imprimeix l'etiqueta» (codi QR). A l'original només a Android. A l'ordinador i a l'iPhone encara no comprovat amb impressora.

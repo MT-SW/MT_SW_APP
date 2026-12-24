@@ -20,6 +20,7 @@
 - Az eszköz beállításainak mentése firmware-frissítés előtt (nevek, konfiguráció, modulok, csatornák, kulcsok): alapértelmezetten bekapcsolva, visszaállító gombbal és opcióval, amely törlés után automatikusan visszaállít (alapértelmezetten ki).
 - **Multiplexer TCP/BT (korábban „TCP híd”).** Az eszköz most Bluetooth-on is megosztható (minden verzió, egyszerre egy eszköz). Minden új klienst jóvá kell hagyni. A megosztást kézzel kell bekapcsolni, és csak csatlakoztatott eszköznél; leválasztáskor és az alkalmazás bezárásakor magától kikapcsol.
 - **Google TV (Android).** Az alkalmazás a TV távirányítójával vezérelhető: normál navigációs sáv és a küldés gomb az üzenetmező alatt. TV-n nem ellenőrizve. A tévés változatot egyelőre nem adjuk ki.
+- **A lefelé nyíl a beszélgetésben.** Most finoman, rántás nélkül gördül le, messziről is.
 - **Az üzenetet vevő átjárók.** A választ megjegyzi, és legközelebb azonnal mutatja.
 - **Távoli kedvencek és figyelmen kívül hagyott listák olvasása.** Az „Távoli kontaktok és listák” ablakban látszik, kik szerepelnek az eszköz listáin MT_SW_FIRMWARE v3-mal, és a kijelölt csomópontok azonnal törölhetők.
 - **Címkék a Niimbot D110 és B1 nyomtatón (Android, számítógép, iPhone/iPad).** Kontakt és csatornák megosztásakor, valamint a csatlakoztatott eszköz kártyáján megjelenik a „Címke nyomtatása” (QR-kód). Az eredetiben csak Androidon volt. Számítógépen és iPhone-on nyomtatóval még nem ellenőrizve.

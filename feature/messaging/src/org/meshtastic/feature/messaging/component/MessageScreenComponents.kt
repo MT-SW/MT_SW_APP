@@ -63,7 +63,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -138,6 +137,8 @@ import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabCorner
+import org.meshtastic.core.ui.component.rememberScrollGlideMillis
+import org.meshtastic.core.ui.component.smartScrollToIndex
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.ChatBubbleOutline
@@ -196,7 +197,10 @@ fun BoxScope.ScrollToBottomFab(
     newestUnreadSender: String? = null,
 ) {
     val fabModifier = modifier.align(fabCorner()).padding(16.dp)
-    val onClick: () -> Unit = { coroutineScope.launch { listState.animateScrollToItem(0) } }
+    // MT_SW: the calm glide of our lists. The plain animated scroll jumps close to the end first when it is far (after a
+    // search), which looked like a hard jerk.
+    val glideMs = rememberScrollGlideMillis()
+    val onClick: () -> Unit = { listState.smartScrollToIndex(coroutineScope, 0, glideMs) }
     val icon =
         @Composable {
             Icon(
