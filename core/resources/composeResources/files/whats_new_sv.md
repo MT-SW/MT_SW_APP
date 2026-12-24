@@ -122,6 +122,7 @@
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 - **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
+- **Enhetsprofil: rullningsbart fönster.** På en liten skärm når du nu de sista reglagen när du exporterar eller importerar en profil.
 - **Android: bakåtsvep över en öppen meny.** Appen kraschar inte längre när du sveper bakåt med en meny öppen.
 - **3D-modell av enheten (iPhone, iPad).** Vyn uppdateras direkt när bananen för jämförelse läggs till.
 - **TAK.** Meddelanden till TAK-program skickas i ordning.

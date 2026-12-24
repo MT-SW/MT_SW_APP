@@ -122,6 +122,7 @@
 - Lista de nós e mensagens: o dispositivo que retransmitiu um pacote aparece como uma pequena placa na sua cor, com o nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens em uma conversa.** O aviso e o número embaixo aparecem só a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- **Perfil do dispositivo: janela com rolagem.** Em telas pequenas agora é possível alcançar os últimos interruptores ao exportar ou importar um perfil.
 - **Android: gesto de voltar com um menu aberto.** O app não trava mais quando você desliza para voltar com um menu aberto.
 - **Modelo 3D do dispositivo (iPhone, iPad).** A visualização é atualizada na hora ao adicionar a banana para comparação.
 - **TAK.** As mensagens para programas TAK são enviadas em ordem.

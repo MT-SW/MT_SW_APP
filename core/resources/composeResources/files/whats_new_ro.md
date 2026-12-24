@@ -122,6 +122,7 @@
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 - **Mai puține notificări despre mesaje noi într-o conversație.** Notificarea și numărul de jos apar doar de la 10 mesaje noi; mai puține se strecoară singure.
 ## fix | Erori remediate
+- **Profilul dispozitivului: fereastră derulabilă.** Pe un ecran mic puteți ajunge acum și la ultimele comutatoare la exportul sau importul unui profil.
 - **Android: gestul înapoi cu un meniu deschis.** Aplicația nu se mai închide când glisați înapoi cu un meniu deschis.
 - **Modelul 3D al dispozitivului (iPhone, iPad).** Vizualizarea se actualizează imediat când se adaugă banana pentru comparație.
 - **TAK.** Mesajele către programele TAK se trimit în ordine.

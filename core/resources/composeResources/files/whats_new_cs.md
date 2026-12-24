@@ -122,6 +122,7 @@
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 - **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
+- **Profil zařízení: okno lze posouvat.** Na malé obrazovce se při exportu a importu profilu nyní dostanete i k posledním přepínačům.
 - **Android: gesto zpět při otevřené nabídce.** Aplikace už nespadne, když při otevřené nabídce přejedete zpět.
 - **3D model zařízení (iPhone, iPad).** Po přidání banánu pro porovnání se zobrazení hned obnoví.
 - **TAK.** Zprávy do programů TAK odcházejí v pořadí.

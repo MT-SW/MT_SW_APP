@@ -19,6 +19,7 @@ package org.meshtastic.feature.settings.radio.component
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateMapOf
@@ -40,6 +41,7 @@ import org.meshtastic.core.resources.short_name
 import org.meshtastic.core.resources.unmessageable
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.proto.DeviceProfile
 
 private const val UNMESSAGABLE_TAG = 9
@@ -119,7 +121,7 @@ fun EditDeviceProfileDialog(
         },
         modifier = modifier,
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState())) {
                 HorizontalDivider()
                 ProfileField.entries.forEach { field ->
                     val isAvailable =

@@ -122,6 +122,7 @@
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 - **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
+- **Profilo del dispositivo: finestra scorrevole.** Su uno schermo piccolo ora puoi raggiungere gli ultimi interruttori quando esporti o importi un profilo.
 - **Android: gesto indietro con un menu aperto.** L’app non si chiude più in modo anomalo se scorri indietro con un menu aperto.
 - **Modello 3D del dispositivo (iPhone, iPad).** La vista si aggiorna subito quando si aggiunge la banana per confronto.
 - **TAK.** I messaggi ai programmi TAK vengono inviati in ordine.

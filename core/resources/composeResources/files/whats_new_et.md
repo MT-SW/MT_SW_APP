@@ -122,6 +122,7 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
+- **Seadme profiil: keritav aken.** Väikesel ekraanil pääseb profiili eksportimisel ja importimisel nüüd ka viimaste lülititeni.
 - **Android: tagasiliigutus avatud menüü korral.** Rakendus ei jookse enam kokku, kui avatud menüü ajal tagasi nipsata.
 - **Seadme 3D-mudel (iPhone, iPad).** Vaade uueneb kohe, kui võrdluseks lisatakse banaan.
 - **TAK.** Sõnumid TAK-programmidele saadetakse järjekorras.

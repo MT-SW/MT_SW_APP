@@ -122,6 +122,7 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
+- **Perfil do dispositivo: xanela desprazable.** Nunha pantalla pequena agora pode chegar aos últimos interruptores ao exportar ou importar un perfil.
 - **Android: xesto atrás cun menú aberto.** A aplicación xa non falla ao esvarar cara atrás cun menú aberto.
 - **Modelo 3D do dispositivo (iPhone, iPad).** A vista actualízase ao momento ao engadir o plátano para comparar.
 - **TAK.** As mensaxes aos programas TAK envíanse en orde.
