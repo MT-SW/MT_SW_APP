@@ -25,6 +25,7 @@ import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
@@ -32,6 +33,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.meshtastic.core.model.UiOptions
 import kotlin.math.abs
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 private const val SCROLL_TO_TOP_INDEX = 0
 
@@ -102,6 +105,60 @@ fun LazyListState.smartScrollToIndex(
         animateScrollToItem(index = clampedTarget)
     }
 }
+
+/** How fast a [steerToIndex] under way is moving, so that a new target takes it over instead of stopping it. */
+class ScrollMomentum {
+    internal var velocity = 0f
+    internal var movedAt: TimeMark? = null
+
+    internal fun carried(): Float =
+        if (movedAt?.let { it.elapsedNow().inWholeMilliseconds <= CARRY_MS } == true) velocity else 0f
+}
+
+/**
+ * Like [smartScrollToIndex], but for a target that changes on the way (the next search result): the speed is kept in
+ * [momentum] and bends towards the new target, so nothing stops or jerks. Cancel it and call again to change the target.
+ */
+suspend fun LazyListState.steerToIndex(targetIndex: Int, momentum: ScrollMomentum, glideMs: Int, density: Float) {
+    if (targetIndex < 0 || targetIndex >= layoutInfo.totalItemsCount) return
+    if (glideMs <= 0) {
+        scrollToItem(targetIndex)
+        return
+    }
+    val pace = SCROLL_GLIDE_MS / glideMs.toFloat()
+    val pull = STEER_PULL * pace
+    val fastest = STEER_MAX_DP_PER_SECOND * density * pace
+    scroll {
+        var velocity = momentum.carried()
+        var last = withFrameNanos { it }
+        while (true) {
+            val now = withFrameNanos { it }
+            val seconds = ((now - last) / NANOS_PER_SECOND).coerceAtMost(LONGEST_FRAME_SECONDS)
+            last = now
+            val shown = layoutInfo.visibleItemsInfo.firstOrNull { it.index == targetIndex }
+            val way = shown?.offset?.toFloat() ?: remainingPx(targetIndex)
+            if (abs(way) < ARRIVED_PX && abs(velocity) < ARRIVED_SPEED) break
+            // A critically damped spring: it gathers speed gently, brakes into the target and does not swing past.
+            velocity += (pull * pull * way - 2 * pull * velocity) * seconds
+            velocity = velocity.coerceIn(-fastest, fastest)
+            val step = velocity * seconds
+            val moved = scrollBy(step)
+            momentum.velocity = velocity
+            momentum.movedAt = TimeSource.Monotonic.markNow()
+            // The end of the list: the target cannot come any higher.
+            if (abs(step) >= 1f && moved == 0f) break
+        }
+        momentum.velocity = 0f
+    }
+}
+
+private const val STEER_PULL = 4.5f
+private const val STEER_MAX_DP_PER_SECOND = 6000f
+private const val CARRY_MS = 100
+private const val ARRIVED_PX = 1f
+private const val ARRIVED_SPEED = 20f
+private const val NANOS_PER_SECOND = 1_000_000_000f
+private const val LONGEST_FRAME_SECONDS = 0.033f
 
 /**
  * The estimated way to the top of the row [target], in pixels (forward is positive), from the rows now on screen.
