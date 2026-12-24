@@ -113,6 +113,8 @@
 - **Nowsze modele AI (wszystkie wersje).** Nowe modele do pobrania: Bielik 11B v3.2, Qwen4 35B A3B. Poprzednie (Bielik 11B v3, Qwen 3.6) aplikacja sama usuwa; nowe pobierasz samodzielnie.
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 ## fix | Naprawione błędy
+- **TAK.** Wiadomości do programów TAK wychodzą po kolei.
+- **Model 3D urządzenia (Android).** Pokazuje się od razu po wczytaniu.
 - **Płynny powrót listy na górę.** Po ponownym naciśnięciu zakładki węzłów lub wiadomości lista jedzie jednym płynnym ruchem, bez przeskoku w połowie drogi.
 - Komputer i szerokie ekrany: po wyjściu z mapy jej obraz nie zostaje już przez chwilę w pustej kolumnie.
 - Wersja w przeglądarce: Safari 27.2 nie pokazuje już pustej strony, symulacja łącza i panorama znów pobierają teren, a chwilowy błąd USB nie zrywa połączenia.

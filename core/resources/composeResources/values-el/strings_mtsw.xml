@@ -6255,4 +6255,5 @@
     <string name="xr_terrain_zoom">Ζουμ</string>
     <string name="zoom_in">Μεγέθυνση</string>
     <string name="zoom_out">Σμίκρυνση</string>
+    <string name="mesh_hud_find_node">Εύρεση με κάμερα</string>
 </resources>

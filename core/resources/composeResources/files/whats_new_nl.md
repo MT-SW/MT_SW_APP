@@ -113,6 +113,8 @@
 - Nieuwe modellen om te downloaden: Bielik 11B v3.2, Qwen4 35B A3B. De vorige (Bielik 11B v3, Qwen 3.6) verwijdert de app zelf; de nieuwe download je zelf.
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 ## fix | Opgeloste fouten
+- **TAK.** Berichten aan TAK-programma’s worden op volgorde verzonden.
+- **3D-model van het apparaat (Android).** Verschijnt zodra het geladen is.
 - **Vloeiend terug naar boven.** Door nogmaals op het tabblad knooppunten of berichten te tikken, beweegt de lijst in één vloeiende beweging, zonder sprong.
 - Computer en brede schermen: na het verlaten van de kaart blijft het beeld niet meer even in de lege kolom staan.
 - Browserversie: Safari 27.2 toont geen lege pagina meer, de linksimulatie en het panorama halen het terrein weer op, en een korte USB-fout verbreekt de verbinding niet meer.

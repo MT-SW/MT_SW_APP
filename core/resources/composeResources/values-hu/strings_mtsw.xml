@@ -5589,4 +5589,5 @@
     <string name="xr_terrain_zoom">Nagyítás</string>
     <string name="zoom_in">Nagyítás</string>
     <string name="zoom_out">Kicsinyítés</string>
+    <string name="mesh_hud_find_node">Keresés kamerával</string>
 </resources>

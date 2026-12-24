@@ -163,7 +163,7 @@ Depuis la liste des nœuds, vous pouvez :
   - **Désactiver les notifications** ou **Réactiver**, affiché seulement une fois que votre propre nœud a signalé le firmware 2.7.18 ou plus récent
   - **Tracer la route**, qui affiche **Tracer la route dans** *N* **s** et reste désactivé pendant 10 secondes après toute demande de traçage de route
   - **Ouvrir la boussole**, pour un nœud avec une position
-  - **Ouvrir la vue mesh**, pour un nœud avec une position sur un téléphone prenant en charge la [vue mesh en RA](map-and-waypoints#vue-réalité-augmentée-du-mesh)
+  - **Trouver avec la caméra**, pour un nœud avec une position sur un téléphone prenant en charge la [vue mesh en RA](map-and-waypoints#vue-réalité-augmentée-du-mesh)
   - **Ignorer** ou **Retirer des ignorés**
   - **Supprimer**
 

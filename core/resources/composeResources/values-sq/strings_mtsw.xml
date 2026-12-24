@@ -6260,4 +6260,5 @@
     <string name="xr_terrain_zoom">Zmadhimi</string>
     <string name="zoom_in">Zmadho</string>
     <string name="zoom_out">Zvogëlo</string>
+    <string name="mesh_hud_find_node">Gjej me kamerë</string>
 </resources>

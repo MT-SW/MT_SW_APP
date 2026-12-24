@@ -163,7 +163,7 @@ Na lista de nós, você pode:
   - **Silenciar notificações** ou **Reativar notificações**, mostrado somente quando o seu próprio nó informou firmware 2.7.18 ou mais recente
   - **Rota de rastreamento**, que mostra **Rota de rastreamento em** *N* **s** e fica desativada por 10 segundos após qualquer pedido de rastreamento
   - **Abrir bússola**, para um nó com posição
-  - **Abrir visão de mesh**, para um nó com posição em um telefone que suporta a [visão AR da mesh](map-and-waypoints#visão-ar-da-malha)
+  - **Localizar com a câmera**, para um nó com posição em um telefone que suporta a [visão AR da mesh](map-and-waypoints#visão-ar-da-malha)
   - **Ignorar** ou **Remover dos ignorados**
   - **Remover**
 

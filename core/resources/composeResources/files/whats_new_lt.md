@@ -113,6 +113,8 @@
 - Nauji atsisiunčiami modeliai: Bielik 11B v3.2, Qwen4 35B A3B. Ankstesnius (Bielik 11B v3, Qwen 3.6) programa pašalina pati; naujus atsisiunčiate patys.
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 ## fix | Ištaisytos klaidos
+- **TAK.** Žinutės TAK programoms siunčiamos iš eilės.
+- **3D įrenginio modelis (Android).** Parodomas vos tik įkeltas.
 - **Sklandus grįžimas į viršų.** Dar kartą paspaudus mazgų ar žinučių kortelę, sąrašas juda vienu sklandžiu judesiu, be šuolio.
 - Kompiuteris ir platūs ekranai: išėjus iš žemėlapio jo vaizdas nebelieka akimirkai tuščiame stulpelyje.
 - Naršyklės versija: „Safari 27.2“ neberodo tuščio puslapio, ryšio imitacija ir panorama vėl parsisiunčia reljefą, o trumpa USB klaida nebenutraukia ryšio.

@@ -77,7 +77,15 @@ map_native = re.compile(r"META-INF/maplibre-native-ffi/natives-([a-z]+-[a-z0-9]+
 gl_native = re.compile(r"(?:META-INF/)?(windows|linux|macos)/(x64|arm64)/org/lwjgl/")
 
 
+# Skiko and Filament natives are named by system too.
+other_native = re.compile(
+    r"(?:^natives/([a-z]+-[a-z0-9]+)/(?:lib)?filament-c|(?:^|/)(?:lib)?skiko-((?:linux|macos|windows)-[a-z0-9]+))\.")
+
+
 def foreign(name):
+    o = other_native.search(name)
+    if o:
+        return (o.group(1) or o.group(2)) != host
     m = map_native.match(name)
     if m:
         return m.group(1) != host

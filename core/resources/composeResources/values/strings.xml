@@ -3032,6 +3032,7 @@
     <string name="mesh_hud_distance_no_altitude">%1$s · no altitude</string>
     <string name="mesh_hud_elevation_approximate">Elevation is approximate</string>
     <string name="mesh_hud_find">Find</string>
+    <string name="mesh_hud_find_node">Find with camera</string>
     <string name="mesh_hud_finding">Finding %1$s · %2$s</string>
     <string name="mesh_hud_heading">Heading %1$s</string>
     <string name="mesh_hud_heading_accuracy">Heading %1$s ± %2$s</string>

@@ -6335,4 +6335,5 @@
     <string name="xr_terrain_zoom">Zúmáil</string>
     <string name="zoom_in">Zúmáil isteach</string>
     <string name="zoom_out">Zúmáil amach</string>
+    <string name="mesh_hud_find_node">Aimsigh leis an gceamara</string>
 </resources>

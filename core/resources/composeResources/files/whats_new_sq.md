@@ -113,6 +113,8 @@
 - Modele të reja për shkarkim: Bielik 11B v3.2, Qwen4 35B A3B. Të mëparshmet (Bielik 11B v3, Qwen 3.6) aplikacioni i heq vetë; të rejat i shkarkoni vetë.
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 ## fix | Gabimet e korrigjuara
+- **TAK.** Mesazhet te programet TAK dërgohen me radhë.
+- **Modeli 3D i pajisjes (Android).** Shfaqet sapo të ngarkohet.
 - **Kthim i butë në krye.** Kur shtypni sërish skedën e nyjeve ose mesazheve, lista lëviz me një lëvizje të vetme të butë, pa kërcim.
 - Kompjuteri dhe ekranet e gjera: pas daljes nga harta, pamja e saj nuk mbetet më për një çast në kolonën bosh.
 - Versioni për shfletuesin: Safari 27.2 nuk shfaq më faqe bosh, simulimi i lidhjes dhe panorama ngarkojnë sërish terrenin, dhe një gabim i shkurtër USB nuk e ndërpret më lidhjen.

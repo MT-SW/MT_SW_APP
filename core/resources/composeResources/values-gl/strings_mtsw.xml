@@ -6309,4 +6309,5 @@
     <string name="zoom_in">Ampliar</string>
     <string name="zoom_out">Reducir</string>
     <string name="schema_mqtt_tls_enabled_description">Conéctate ao servidor MQTT mediante TLS.</string>
+    <string name="mesh_hud_find_node">Buscar coa cámara</string>
 </resources>

@@ -39,7 +39,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.add_favorite
 import org.meshtastic.core.resources.edit_name
 import org.meshtastic.core.resources.ignore
-import org.meshtastic.core.resources.mesh_hud_open
+import org.meshtastic.core.resources.mesh_hud_find_node
 import org.meshtastic.core.resources.message
 import org.meshtastic.core.resources.mute_notifications
 import org.meshtastic.core.resources.open_compass
@@ -123,7 +123,7 @@ fun NodeContextMenu(
                 if (rememberMeshHudSupported()) {
                     MenuItem(
                         MeshtasticIcons.CenterFocusStrong,
-                        stringResource(Res.string.mesh_hud_open),
+                        stringResource(Res.string.mesh_hud_find_node),
                         onOpenMeshView,
                         onDismiss,
                     )

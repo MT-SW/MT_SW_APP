@@ -6345,4 +6345,5 @@
     <string name="xr_terrain_zoom">Aðdráttur</string>
     <string name="zoom_in">Auka aðdrátt</string>
     <string name="zoom_out">Minnka aðdrátt</string>
+    <string name="mesh_hud_find_node">Finna með myndavél</string>
 </resources>

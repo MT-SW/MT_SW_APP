@@ -113,6 +113,8 @@
 - Models nous per baixar: Bielik 11B v3.2, Qwen4 35B A3B. L’aplicació elimina sola els anteriors (Bielik 11B v3, Qwen 3.6); els nous els baixeu vós.
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 ## fix | Errors corregits
+- **TAK.** Els missatges als clients TAK s’envien en ordre.
+- **Model 3D del dispositiu (Android).** Es mostra tan bon punt es carrega.
 - **Tornada suau a dalt.** En tornar a prémer la pestanya de nodes o missatges, la llista es mou en un sol moviment suau, sense salts.
 - Ordinador i pantalles amples: en sortir del mapa, la seva imatge ja no es queda un moment a la columna buida.
 - Versió per al navegador: Safari 27.2 ja no mostra una pàgina en blanc, la simulació d’enllaç i la panoràmica tornen a carregar el relleu, i un error breu de USB ja no talla la connexió.

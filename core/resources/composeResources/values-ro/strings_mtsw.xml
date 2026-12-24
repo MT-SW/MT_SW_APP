@@ -5378,4 +5378,5 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Mărire</string>
     <string name="zoom_out">Micșorare</string>
+    <string name="mesh_hud_find_node">Găsește cu camera</string>
 </resources>

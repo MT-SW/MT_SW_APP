@@ -4566,4 +4566,5 @@
     <string name="xr_terrain_on_desk">Zobrazit na stole</string>
     <string name="xr_terrain_unavailable">Terén se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="xr_terrain_zoom">Přiblížení</string>
+    <string name="mesh_hud_find_node">Najít kamerou</string>
 </resources>

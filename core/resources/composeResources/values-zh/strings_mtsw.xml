@@ -4715,4 +4715,5 @@
     <string name="xr_terrain_on_desk">在桌面上查看</string>
     <string name="xr_terrain_unavailable">无法加载地形。请检查连接后重试。</string>
     <string name="xr_terrain_zoom">缩放</string>
+    <string name="mesh_hud_find_node">用相机查找</string>
 </resources>

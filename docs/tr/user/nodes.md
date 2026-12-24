@@ -163,7 +163,7 @@ Düğüm listesinden şunları yapabilirsiniz:
   - **Bildirimleri sessize al** ya da **Sesi aç**; yalnızca kendi düğümünüz firmware 2.7.18 ya da daha yeni bildirdiğinde görünür
   - **Rota izleme**, bu **N s içinde Rota izleme** olarak okunur ve herhangi bir rota izleme isteğinden sonra 10 saniye boyunca devre dışı kalır
   - **Pusulayı aç**, konumu olan bir düğüm için
-  - **Ağ görünümünü aç**, konumu olan bir düğüm için, [AR ağ görünümünü](map-and-waypoints#ar-mesh-görünümü) destekleyen bir telefonda
+  - **Kamerayla bul**, konumu olan bir düğüm için, [AR ağ görünümünü](map-and-waypoints#ar-mesh-görünümü) destekleyen bir telefonda
   - **Yok say** ya da **Yok sayılanlardan çıkar**
   - **Kaldır**
 

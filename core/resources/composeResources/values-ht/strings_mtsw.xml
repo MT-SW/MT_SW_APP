@@ -6267,4 +6267,5 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Ogmante</string>
     <string name="zoom_out">Diminye</string>
+    <string name="mesh_hud_find_node">Jwenn ak kamera</string>
 </resources>

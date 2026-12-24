@@ -163,7 +163,7 @@ Na lista de nós, pode:
   - **Silenciar notificações** ou **Reativar**, mostrado apenas quando o seu nó já reportou firmware 2.7.18 ou mais recente
   - **Traçar rota**, que mostra **Traçar rota em** *N* **s** e fica desativado durante 10 segundos depois de qualquer pedido de traceroute
   - **Abrir bússola**, para um nó com posição
-  - **Abrir vista AR da mesh**, para um nó com posição num telemóvel que suporte a [vista AR da mesh](map-and-waypoints#vista-de-rede-em-ra)
+  - **Encontrar com a câmara**, para um nó com posição num telemóvel que suporte a [vista AR da mesh](map-and-waypoints#vista-de-rede-em-ra)
   - **Ignorar** ou **Deixar de ignorar**
   - **Remover**
 

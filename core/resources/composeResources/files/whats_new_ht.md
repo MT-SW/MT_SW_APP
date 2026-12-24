@@ -113,6 +113,8 @@
 - Nouvo modèl pou telechaje: Bielik 11B v3.2, Qwen4 35B A3B. Aplikasyon an retire ansyen yo (Bielik 11B v3, Qwen 3.6) poukont li; se ou ki telechaje nouvo yo.
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 ## fix | Bug ki fikse
+- **TAK.** Mesaj yo ale nan pwogram TAK yo nan lòd.
+- **Modèl 3D aparèy la (Android).** Li parèt depi li fin chaje.
 - **Retounen anlè san sakad.** Lè w peze onglet ne yo oswa mesaj yo ankò, lis la deplase ak yon sèl mouvman dous, san sote.
 - Òdinatè ak ekran laj: lè w soti sou kat la, imaj li pa rete ankò yon moman nan kolòn vid la.
 - Vèsyon navigatè a: Safari 27.2 pa montre yon paj vid ankò, similasyon lyen an ak panorama a chaje tèren an ankò, e yon ti erè USB pa koupe koneksyon an ankò.

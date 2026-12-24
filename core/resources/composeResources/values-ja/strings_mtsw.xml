@@ -4813,4 +4813,5 @@
     <string name="xr_terrain_zoom">ズーム</string>
     <string name="zoom_in">拡大</string>
     <string name="zoom_out">縮小</string>
+    <string name="mesh_hud_find_node">カメラで探す</string>
 </resources>

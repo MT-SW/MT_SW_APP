@@ -5911,4 +5911,5 @@
     <string name="xr_terrain_unavailable">지형을 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="xr_terrain_zoom">확대/축소</string>
     <string name="schema_mqtt_tls_enabled_description">TLS를 통해 MQTT 서버에 연결합니다.</string>
+    <string name="mesh_hud_find_node">카메라로 찾기</string>
 </resources>

@@ -163,7 +163,7 @@ Desde a lista de nodos, podes:
   - **Silenciar notificacións** ou **Reactivar**, mostrado só cando o teu propio nodo informou firmware 2.7.18 ou posterior
   - **Traza de ruta**, que di **Traza de ruta en** *N* **s** e queda desactivado durante 10 segundos despois de calquera petición de traza de ruta
   - **Abrir brúxula**, para un nodo con posición
-  - **Abrir vista da malla**, para un nodo con posición nun teléfono que admite a [vista AR da malla](map-and-waypoints#vista-de-malla-ar)
+  - **Buscar coa cámara**, para un nodo con posición nun teléfono que admite a [vista AR da malla](map-and-waypoints#vista-de-malla-ar)
   - **Ignorar** ou **Quitar de ignorados**
   - **Eliminar**
 

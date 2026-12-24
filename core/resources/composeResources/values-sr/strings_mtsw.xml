@@ -5899,4 +5899,5 @@
     <string name="xr_terrain_zoom">Увећање</string>
     <string name="zoom_in">Увећај</string>
     <string name="zoom_out">Умањи</string>
+    <string name="mesh_hud_find_node">Пронађи камером</string>
 </resources>

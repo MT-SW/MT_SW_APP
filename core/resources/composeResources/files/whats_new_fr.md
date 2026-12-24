@@ -113,6 +113,8 @@
 - Nouveaux modèles à télécharger : Bielik 11B v3.2, Qwen4 35B A3B. L’application supprime elle-même les précédents (Bielik 11B v3, Qwen 3.6) ; vous téléchargez vous-même les nouveaux.
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 ## fix | Bogues corrigés
+- **TAK.** Les messages vers les logiciels TAK sont envoyés dans l’ordre.
+- **Modèle 3D de l’appareil (Android).** Il s’affiche dès qu’il est chargé.
 - **Retour fluide en haut.** En appuyant de nouveau sur l’onglet des nœuds ou des messages, la liste remonte d’un seul mouvement fluide, sans saut.
 - Ordinateur et écrans larges : en quittant la carte, son image ne reste plus un instant dans la colonne vide.
 - Version navigateur : Safari 27.2 n’affiche plus de page blanche, la simulation de liaison et le panorama rechargent à nouveau le relief, et une brève erreur USB ne coupe plus la connexion.

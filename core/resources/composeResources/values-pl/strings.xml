@@ -5644,4 +5644,5 @@
     <string name="desktop_tray_status_battery">Bateria %1$d%</string>
     <string name="desktop_tray_status_unread">Nieprzeczytane: %1$d</string>
     <string name="xr_panel_open">Otwórz w panelu</string>
+    <string name="mesh_hud_find_node">Znajdź kamerą</string>
 </resources>

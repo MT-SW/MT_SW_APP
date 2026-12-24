@@ -163,7 +163,7 @@ Nan lis node yo, ou ka:
   - **Bare notifikasyon** oswa **Debare**, montre sèlman lè node ou te rapòte mikwojisyèl 2.7.18 oswa pi resan
   - **Trace Route**, ki li **Trace Route nan** *N* **s** epi rete dezaktive pandan 10 segonn apre nenpòt demann traceroute
   - **Louvri Konpas**, pou yon node ki gen yon pozisyon
-  - **Louvri vi mesh**, pou yon node ki gen yon pozisyon sou yon telefòn ki sipòte [vi mesh AR](map-and-waypoints#gade-mesh-ar)
+  - **Jwenn ak kamera**, pou yon node ki gen yon pozisyon sou yon telefòn ki sipòte [vi mesh AR](map-and-waypoints#gade-mesh-ar)
   - **Ignore** oswa **Retire nan ignore**
   - **Retire**
 

@@ -113,6 +113,8 @@
 - Modele noi de descărcat: Bielik 11B v3.2, Qwen4 35B A3B. Aplicația le elimină singură pe cele anterioare (Bielik 11B v3, Qwen 3.6); pe cele noi le descărcați dumneavoastră.
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 ## fix | Erori remediate
+- **TAK.** Mesajele către programele TAK se trimit în ordine.
+- **Modelul 3D al dispozitivului (Android).** Apare imediat ce se încarcă.
 - **Revenire lină sus.** La o nouă apăsare a filei cu noduri sau mesaje, lista se mișcă într-o singură mișcare lină, fără salt.
 - Computer și ecrane late: la ieșirea de pe hartă, imaginea ei nu mai rămâne o clipă în coloana goală.
 - Versiunea pentru browser: Safari 27.2 nu mai afișează pagină goală, simularea legăturii și panorama încarcă din nou terenul, iar o eroare scurtă USB nu mai întrerupe conexiunea.

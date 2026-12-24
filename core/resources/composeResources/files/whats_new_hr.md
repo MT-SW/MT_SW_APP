@@ -113,6 +113,8 @@
 - Novi modeli za preuzimanje: Bielik 11B v3.2, Qwen4 35B A3B. Prethodne (Bielik 11B v3, Qwen 3.6) aplikacija sama uklanja; nove preuzimate sami.
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 ## fix | Ispravljene greške
+- **TAK.** Poruke TAK programima šalju se redom.
+- **3D model uređaja (Android).** Prikazuje se čim se učita.
 - **Glatki povratak na vrh.** Ponovnim pritiskom na karticu čvorova ili poruka popis se pomiče jednim glatkim pokretom, bez preskakanja.
 - Računalo i široki zasloni: nakon izlaska iz karte njezina slika više ne ostaje na trenutak u praznom stupcu.
 - Verzija za preglednik: Safari 27.2 više ne prikazuje praznu stranicu, simulacija veze i panorama ponovno učitavaju teren, a kratka USB pogreška više ne prekida vezu.

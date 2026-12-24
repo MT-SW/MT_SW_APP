@@ -5776,4 +5776,5 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Aumentar zoom</string>
     <string name="zoom_out">Diminuir zoom</string>
+    <string name="mesh_hud_find_node">Localizar com a câmera</string>
 </resources>

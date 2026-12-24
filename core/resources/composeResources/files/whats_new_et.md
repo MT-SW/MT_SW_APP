@@ -113,6 +113,8 @@
 - Uued allalaaditavad mudelid: Bielik 11B v3.2, Qwen4 35B A3B. Eelmised (Bielik 11B v3, Qwen 3.6) eemaldab rakendus ise; uued laadid alla ise.
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 ## fix | Parandatud vead
+- **TAK.** Sõnumid TAK-programmidele saadetakse järjekorras.
+- **Seadme 3D-mudel (Android).** Kuvatakse kohe pärast laadimist.
 - **Sujuv tagasi üles.** Sõlmede või sõnumite kaardi uuesti vajutamisel liigub loend ühe sujuva liigutusega, ilma hüppeta.
 - Arvuti ja laiad ekraanid: kaardilt lahkudes ei jää selle pilt enam hetkeks tühja veergu.
 - Brauseriversioon: Safari 27.2 ei näita enam tühja lehte, lingi simulatsioon ja panoraam laadivad jälle maastiku ning lühike USB-viga ei katkesta enam ühendust.

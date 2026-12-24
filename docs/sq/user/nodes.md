@@ -161,7 +161,7 @@ Nga lista e nyjave, mund të:
   - **Ndal njoftimet** ose **Lejo njoftimet**, që shfaqen vetëm kur nyja juaj ka raportuar firmware 2.7.18 ose më të ri
   - **Gjurmo rrugën**, që lexon **Gjurmo rrugën pas** *N* **s** dhe mbetet joaktive për 10 sekonda pas çdo kërkese traceroute
   - **Hap busullën**, për një nyjë me pozicion
-  - **Hap pamjen e rrjetit**, për një nyjë me pozicion në një telefon që mbështet [pamjen AR të rrjetit](map-and-waypoints#pamja-ar-e-mesh-it)
+  - **Gjej me kamerë**, për një nyjë me pozicion në një telefon që mbështet [pamjen AR të rrjetit](map-and-waypoints#pamja-ar-e-mesh-it)
   - **Injoro** ose **Hiq nga të injoruarat**
   - **Hiq**
 

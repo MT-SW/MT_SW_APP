@@ -163,7 +163,7 @@ Vanuit de nodelijst kun je:
   - **Meldingen dempen** of **Dempen opheffen**, alleen getoond zodra je eigen node firmware 2.7.18 of nieuwer heeft gemeld
   - **Route traceren**, die **Route traceren over** *N* **s** leest en na elk traceroute-verzoek 10 seconden uitgeschakeld blijft
   - **Kompas openen**, voor een node met een positie
-  - **Mesh-weergave openen**, voor een node met een positie op een telefoon die de [AR-mesh-weergave](map-and-waypoints#ar-meshweergave) ondersteunt
+  - **Zoeken met camera**, voor een node met een positie op een telefoon die de [AR-mesh-weergave](map-and-waypoints#ar-meshweergave) ondersteunt
   - **Negeren** of **Uit genegeerden verwijderen**
   - **Verwijderen**
 

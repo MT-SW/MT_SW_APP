@@ -160,7 +160,7 @@ Sõlmede loendist saad:
   - **Vaigista teavitused** või **Tühista vaigistus**, mida näidatakse ainult siis, kui sinu oma sõlm on teatanud püsivara 2.7.18 või uuemast
   - **Marsruudi jälgimine**, mis kuvab **Marsruudi jälgimine N s pärast** ja jääb pärast iga marsruudipäringut 10 sekundiks keelatuks
   - **Ava kompass**, asukohaga sõlme puhul
-  - **Ava kärgvõrgu vaade**, asukohaga sõlme puhul telefonil, mis toetab [AR-kärgvõrgu vaadet](map-and-waypoints#ar-mesh-vaade)
+  - **Leia kaameraga**, asukohaga sõlme puhul telefonil, mis toetab [AR-kärgvõrgu vaadet](map-and-waypoints#ar-mesh-vaade)
   - **Ignoreeri** või **Eemalda ignoreeritute hulgast**
   - **Eemalda**
 

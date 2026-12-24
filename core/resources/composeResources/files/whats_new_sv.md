@@ -113,6 +113,8 @@
 - Nya modeller att ladda ner: Bielik 11B v3.2, Qwen4 35B A3B. De tidigare (Bielik 11B v3, Qwen 3.6) tar appen bort själv; de nya laddar du ner själv.
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 ## fix | Åtgärdade fel
+- **TAK.** Meddelanden till TAK-program skickas i ordning.
+- **3D-modell av enheten (Android).** Visas så snart den laddats.
 - **Mjuk återgång till toppen.** När du trycker på fliken för noder eller meddelanden igen rör sig listan i en mjuk rörelse, utan hopp.
 - Dator och breda skärmar: när du lämnar kartan dröjer bilden inte längre kvar i den tomma kolumnen.
 - Webbläsarversion: Safari 27.2 visar inte längre en tom sida, länksimuleringen och panoramat hämtar terrängen igen, och ett kort USB-fel bryter inte längre anslutningen.
