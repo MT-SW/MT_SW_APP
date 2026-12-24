@@ -17,15 +17,23 @@
 
 package org.meshtastic.feature.settings.component
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.MAP_RENDERER_FILE
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mtsw_map_renderer_reset
 import org.meshtastic.core.resources.mtsw_map_renderer_reset_summary
-import org.meshtastic.core.ui.component.ListItem
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.RestartAlt
 import java.io.File
@@ -33,13 +41,21 @@ import java.io.File
 @Composable
 internal actual fun MapRendererRow() {
     val context = LocalContext.current
-    ListItem(
-        text = stringResource(Res.string.mtsw_map_renderer_reset),
-        supportingText = stringResource(Res.string.mtsw_map_renderer_reset_summary),
-        leadingIcon = MeshtasticIcons.RestartAlt,
-        trailingIcon = null,
-    ) {
-        File(context.noBackupFilesDir, MAP_RENDERER_FILE).delete()
-        Logger.i { "Mapa: zapomniany wynik próby rysowania" }
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        OutlinedButton(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                File(context.noBackupFilesDir, MAP_RENDERER_FILE).delete()
+                Logger.i { "Mapa: zapomniany wynik próby rysowania" }
+            },
+        ) {
+            Icon(MeshtasticIcons.RestartAlt, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+            Text(stringResource(Res.string.mtsw_map_renderer_reset))
+        }
+        Text(
+            text = stringResource(Res.string.mtsw_map_renderer_reset_summary),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
