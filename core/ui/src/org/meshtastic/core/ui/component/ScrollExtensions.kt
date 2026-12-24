@@ -16,7 +16,7 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.lazy.LazyListState
@@ -32,9 +32,12 @@ private const val SCROLL_TO_TOP_INDEX = 0
 /** The position of the slider the times below are written for; see [rememberScrollGlideMillis]. */
 const val SCROLL_GLIDE_MS = 1400
 
-private const val GLIDE_BASE_MS = 700
-private const val GLIDE_PER_ROW_MS = 12
-private const val GLIDE_MAX_MS = 2200
+private const val GLIDE_BASE_MS = 1200
+private const val GLIDE_PER_ROW_MS = 20
+private const val GLIDE_MAX_MS = 3500
+
+/** Sets off and stops equally gently; a sharper curve rushes through the middle of the way. */
+private val GlideEasing = CubicBezierEasing(0.45f, 0f, 0.55f, 1f)
 
 /** [SCROLL_GLIDE_MS] as the slider of the scrolling in Look has it; 0 with it off. */
 @Composable fun rememberScrollGlideMillis(): Int = rememberMotionMillis(SCROLL_GLIDE_MS, UiOptions.SCROLL_MOTION_SCALE)
@@ -83,7 +86,7 @@ fun LazyListState.smartScrollToIndex(
         Logger.d { "Scroll: smooth slide over $difference items, $durationMs ms" }
         scroll {
             var done = 0f
-            animate(0f, 1f, animationSpec = tween(durationMs, easing = FastOutSlowInEasing)) { progress, _ ->
+            animate(0f, 1f, animationSpec = tween(durationMs, easing = GlideEasing)) { progress, _ ->
                 // Row heights are only known as they appear, so the rest of the way is measured again every frame and
                 // this frame takes its share of it: a better estimate changes the speed a little and never jumps.
                 if (done < 1f) scrollBy(remainingPx(clampedTarget) * ((progress - done) / (1f - done)))
