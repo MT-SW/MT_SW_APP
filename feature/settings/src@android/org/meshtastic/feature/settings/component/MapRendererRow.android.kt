@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.MAP_RENDERER_AGAIN
 import org.meshtastic.core.common.MAP_RENDERER_FILE
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mtsw_map_renderer_reset
@@ -45,8 +46,11 @@ internal actual fun MapRendererRow() {
         OutlinedButton(
             modifier = Modifier.fillMaxWidth(),
             onClick = {
-                File(context.noBackupFilesDir, MAP_RENDERER_FILE).delete()
-                Logger.i { "Mapa: zapomniany wynik próby rysowania" }
+                // The build the file is about stays, so the next start can tell this from an update.
+                val file = File(context.noBackupFilesDir, MAP_RENDERER_FILE)
+                runCatching { file.writeText(file.readText().substringBefore('|') + "|" + MAP_RENDERER_AGAIN) }
+                    .onFailure { file.delete() }
+                Logger.i { "Mapa: sposób rysowania zostanie sprawdzony od nowa po ponownym uruchomieniu" }
             },
         ) {
             Icon(MeshtasticIcons.RestartAlt, contentDescription = null, modifier = Modifier.padding(end = 8.dp))

@@ -46,6 +46,11 @@ class MapRendererDecisionTest {
     }
 
     @Test
+    fun askingForItRunsTheTrialAgain() {
+        assertEquals(MapRendererChoice.Trial, decide("2-5|again"))
+    }
+
+    @Test
     fun aBlockedDeviceNeverTries() {
         assertEquals(MapRendererChoice.OpenGl, decide(null, blocker = "emulator"))
         assertEquals(MapRendererChoice.OpenGl, decide("2-5|vulkan", blocker = "emulator"))

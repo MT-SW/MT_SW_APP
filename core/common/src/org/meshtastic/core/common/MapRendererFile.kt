@@ -22,3 +22,6 @@ package org.meshtastic.core.common
  * system never backs up, and is not one of the settings, so no backup carries it to another device.
  */
 const val MAP_RENDERER_FILE = "map-renderer.txt"
+
+/** The state written over the file's content to have the trial run again, after "build|". */
+const val MAP_RENDERER_AGAIN = "again"

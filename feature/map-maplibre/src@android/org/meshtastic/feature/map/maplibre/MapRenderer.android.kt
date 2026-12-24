@@ -17,10 +17,13 @@
 
 package org.meshtastic.feature.map.maplibre
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -43,6 +46,7 @@ import org.maplibre.compose.map.RenderBackend
 import org.maplibre.compose.map.RenderOptions
 import org.meshtastic.core.common.MAP_RENDERER_FILE
 import java.io.File
+import kotlin.time.TimeSource
 
 /**
  * MT_SW: Vulkan where it has proved itself, OpenGL ES otherwise. The library would take Vulkan wherever the system
@@ -58,6 +62,11 @@ private object MapRenderer {
 
     var drewAFrame = false
 
+    /** When the running trial began, for the times in the log. */
+    private var started = TimeSource.Monotonic.markNow()
+
+    fun sinceStart() = started.elapsedNow().inWholeMilliseconds
+
     private var file: File? = null
     private var build = ""
 
@@ -69,6 +78,11 @@ private object MapRenderer {
         val target = File(context.noBackupFilesDir, MAP_RENDERER_FILE)
         file = target
         val saved = MapRendererRecord.parse(runCatching { target.readText() }.getOrNull())
+        Logger.i {
+            "Mapa: sprawdzenie rysowania: ${deviceFacts(context)}; zapisany wynik ${saved?.state ?: "brak"}, " +
+                "z tej samej instalacji ${saved?.build == build}"
+        }
+        if (saved?.build == build && saved.state == MapRendererRecord.TRYING) logLastExit(context)
         var (decided, why) = decideMapRenderer(saved, build, vulkanBlocker(context))
         // The note must be on disk before Vulkan is touched; without it a crash would repeat for ever.
         if (decided == MapRendererChoice.Trial && !save(MapRendererRecord.TRYING)) {
@@ -76,20 +90,21 @@ private object MapRenderer {
             why = "nie da się zapisać przebiegu próby"
         }
         Logger.i { "Mapa: rysowanie ${if (decided == MapRendererChoice.OpenGl) "OpenGL" else "Vulkan"}: $why" }
+        started = TimeSource.Monotonic.markNow()
         choice = decided
         return decided
     }
 
     fun passed() {
         save(MapRendererRecord.VULKAN)
-        Logger.i { "Mapa: próba Vulkana udana, zostaje" }
+        Logger.i { "Mapa: próba Vulkana udana po ${sinceStart()} ms, zostaje" }
         choice = MapRendererChoice.Vulkan
     }
 
     fun failed(why: String) {
         if (choice == MapRendererChoice.OpenGl) return
         save(MapRendererRecord.OPENGL)
-        Logger.w { "Mapa: rysowanie przełączone na OpenGL: $why" }
+        Logger.w { "Mapa: rysowanie przełączone na OpenGL po ${sinceStart()} ms: $why" }
         choice = MapRendererChoice.OpenGl
         generation++
     }
@@ -109,6 +124,39 @@ private fun installedBuild(context: Context): String {
     val info = context.packageManager.getPackageInfo(context.packageName, 0)
     val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else 0L
     return "$code-${info.lastUpdateTime}"
+}
+
+/** What the choice is made from, and the graphics the system declares; nothing about the person. */
+private fun deviceFacts(context: Context): String {
+    val manager = context.packageManager
+    val vulkan =
+        manager.systemAvailableFeatures
+            .firstOrNull { it.name == PackageManager.FEATURE_VULKAN_HARDWARE_VERSION }
+            ?.version ?: 0
+    return "Android ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER} ${Build.MODEL}, układ ${Build.HARDWARE}, " +
+        "ABI ${Build.SUPPORTED_ABIS.joinToString()}, Vulkan ${vulkan shr MAJOR_SHIFT}." +
+        "${(vulkan shr MINOR_SHIFT) and MINOR_MASK}, urządzenie Vulkan " +
+        "${manager.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL)}"
+}
+
+/** How the process that was trying ended, where the system says (Android 11 and newer). */
+private fun logLastExit(context: Context) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+    runCatching {
+        val manager = context.getSystemService(ActivityManager::class.java)
+        manager.getHistoricalProcessExitReasons(context.packageName, 0, 1).firstOrNull()?.let { exit ->
+            val kind =
+                when (exit.reason) {
+                    ApplicationExitInfo.REASON_ANR -> "nie odpowiadała (ANR)"
+                    ApplicationExitInfo.REASON_CRASH -> "wysypanie"
+                    ApplicationExitInfo.REASON_CRASH_NATIVE -> "wysypanie w części natywnej"
+                    ApplicationExitInfo.REASON_LOW_MEMORY -> "brak pamięci"
+                    ApplicationExitInfo.REASON_USER_REQUESTED -> "zamknięta przez użytkownika"
+                    else -> "inny powód"
+                }
+            Logger.w { "Mapa: aplikacja skończyła się w trakcie próby: $kind (kod ${exit.reason})" }
+        }
+    }
 }
 
 /** Why this device must not try Vulkan, or null when it may. */
@@ -149,11 +197,19 @@ internal actual fun rememberMapRenderOptions(primary: Boolean): RenderOptions {
 internal actual fun MapRendererTrial(mapState: MapState) {
     val choice = MapRenderer.choice
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(mapState) {
+        onDispose {
+            if (MapRenderer.choice == MapRendererChoice.Trial) {
+                Logger.i { "Mapa: mapa zamknięta przed końcem próby Vulkana, próba będzie dokończona" }
+            }
+        }
+    }
     LaunchedEffect(mapState, choice) {
         if (choice == null || choice == MapRendererChoice.OpenGl) return@LaunchedEffect
-        launch { MapRenderer.failed(mapDrawingErrors.filterNotNull().first()) }
+        launch { MapRenderer.failed(mapDrawingErrors.filterNotNull().first().take(ERROR_LENGTH)) }
         if (choice != MapRendererChoice.Trial) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            Logger.i { "Mapa: próba Vulkana trwa, pierwsza klatka już była: ${MapRenderer.drewAFrame}" }
             if (!MapRenderer.drewAFrame) {
                 val frame =
                     withTimeoutOrNull(FIRST_FRAME_MS) { mapState.events.first { it is MapEvent.FrameRendered } }
@@ -162,6 +218,7 @@ internal actual fun MapRendererTrial(mapState: MapState) {
                     return@repeatOnLifecycle
                 }
                 MapRenderer.drewAFrame = true
+                Logger.i { "Mapa: próba Vulkana, pierwsza klatka po ${MapRenderer.sinceStart()} ms" }
             }
             delay(SURVIVE_MS)
             MapRenderer.passed()
@@ -172,6 +229,10 @@ internal actual fun MapRendererTrial(mapState: MapState) {
 @Composable internal actual fun mapRendererGeneration(): Int = MapRenderer.generation
 
 private const val VULKAN_1_1 = 0x401000
+private const val MAJOR_SHIFT = 22
+private const val MINOR_SHIFT = 12
+private const val MINOR_MASK = 0x3ff
+private const val ERROR_LENGTH = 300
 private const val FIRST_FRAME_MS = 10_000L
 private const val SURVIVE_MS = 10_000L
 private const val MILLIS = 1000L

@@ -18,6 +18,7 @@
 package org.meshtastic.feature.map.maplibre
 
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.meshtastic.core.common.MAP_RENDERER_AGAIN
 
 /** How the Android map draws: [Trial] is Vulkan that has not proved itself on this installation yet. */
 internal enum class MapRendererChoice {
@@ -34,6 +35,7 @@ internal data class MapRendererRecord(val build: String, val state: String) {
         const val TRYING = "trying"
         const val VULKAN = "vulkan"
         const val OPENGL = "opengl"
+        const val AGAIN = MAP_RENDERER_AGAIN
         private const val SEPARATOR = '|'
 
         fun parse(text: String?): MapRendererRecord? = text
@@ -54,6 +56,7 @@ internal fun decideMapRenderer(
 ): Pair<MapRendererChoice, String> = when {
     blocker != null -> MapRendererChoice.OpenGl to blocker
     saved == null || saved.build != build -> MapRendererChoice.Trial to "nowa wersja, próba Vulkana"
+    saved.state == MapRendererRecord.AGAIN -> MapRendererChoice.Trial to "ponowna próba na życzenie"
     saved.state == MapRendererRecord.VULKAN -> MapRendererChoice.Vulkan to "Vulkan sprawdzony wcześniej"
     saved.state == MapRendererRecord.TRYING -> MapRendererChoice.OpenGl to "poprzednia próba Vulkana nie dobiegła końca"
     else -> MapRendererChoice.OpenGl to "wcześniejsza próba Vulkana się nie udała"

@@ -103,7 +103,7 @@ private fun MapSummaryStats(mapState: MapState) {
                         .take(TOP_THREADS)
                         .joinToString { (name, millis) -> "$name ${millis * PERCENT / span}%" }
                 val line =
-                    "Mapa: przez $span ms ${frames.take()}; wątek główny spóźniony średnio " +
+                    "Mapa ($mapRendererUsed): przez $span ms ${frames.take()}; wątek główny spóźniony średnio " +
                         "${lateSum / lateCount.coerceAtLeast(1)} ms, najwięcej $latest ms; procesor " +
                         "${(now.cpuMillis - before.cpuMillis) * PERCENT / span}% (100% = 1 rdzeń; $threads); " +
                         "${now.memory}; $load; błędy źródeł $sourceErrors, stylu $styleErrors"
@@ -193,7 +193,7 @@ private suspend fun measureMove(mapState: MapState) = coroutineScope {
             val mapFrames = times.count
             val details = times.take()
             Logger.i {
-                "Mapa: ruch $total ms, klatki ekranu $screenFrames, wolne $slow, najdłuższa $longest ms, " +
+                "Mapa ($mapRendererUsed): ruch $total ms, klatki ekranu $screenFrames, wolne $slow, najdłuższa $longest ms, " +
                     "${mapFrames * MILLIS_PER_SECOND / total} klatek mapy na sekundę; $details"
             }
         }
