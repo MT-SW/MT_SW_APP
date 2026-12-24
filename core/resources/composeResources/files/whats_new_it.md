@@ -20,6 +20,7 @@
 - Copia delle impostazioni del dispositivo prima dell'aggiornamento firmware (nomi, configurazione, moduli, canali, chiavi): attiva per impostazione predefinita, con pulsante di ripristino e opzione di ripristino automatico dopo la cancellazione (disattivata per impostazione predefinita).
 - **Multiplexer TCP/BT (in precedenza “Bridge TCP”).** Il dispositivo ora si può condividere anche tramite Bluetooth (tutte le versioni, un solo dispositivo alla volta). Ogni nuovo client va approvato. La condivisione si attiva a mano e solo con il dispositivo collegato; si disattiva da sola alla disconnessione e alla chiusura dell'app.
 - **Google TV (Android).** L'app si può controllare con il telecomando della TV: barra di navigazione normale e pulsante di invio sotto il campo del messaggio. Non verificato sulla TV. Per ora non pubblichiamo la versione per TV.
+- **Rispondere a un messaggio.** Una scheda del colore della persona, con targhetta e nome.
 - **Android: mappa nera su alcuni emulatori.** La mappa torna a comparire.
 - **Windows: funzionamento più fluido.** Il programma ora disegna con OpenGL.
 - **Disconnessione con più dispositivi.** La scheda di connessione resta sul posto disconnesso.

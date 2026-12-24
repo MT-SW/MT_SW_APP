@@ -20,6 +20,7 @@
 - Sicherung der Geräteeinstellungen vor der Firmware-Aktualisierung (Namen, Konfiguration, Module, Kanäle, Schlüssel): standardmäßig aktiviert, mit Schaltfläche zum Wiederherstellen und der Option zur automatischen Wiederherstellung nach dem Löschen (standardmäßig ausgeschaltet).
 - **Multiplexer TCP/BT (früher „TCP-Brücke”).** Das Gerät lässt sich jetzt auch über Bluetooth freigeben (alle Versionen, ein Gerät gleichzeitig). Jeder neue Client muss bestätigt werden. Die Freigabe schalten Sie manuell ein, und nur bei verbundenem Gerät; sie schaltet sich bei Trennung und beim Schließen der App automatisch ab.
 - **Google TV (Android).** Die App lässt sich mit der Fernbedienung des Fernsehers steuern: normale Navigationsleiste und Sendeschaltfläche unter dem Nachrichtenfeld. Auf dem Fernseher nicht geprüft. Die TV-Version veröffentlichen wir vorerst nicht.
+- **Antworten.** Eine Karte in der Farbe der Person mit ihrem Schild und Namen.
 - **Android: schwarze Karte auf manchen Emulatoren.** Die Karte erscheint dort wieder.
 - **Windows: flüssigerer Betrieb.** Das Programm zeichnet jetzt mit OpenGL.
 - **Trennen bei mehreren Geräten.** Die Verbindungskarte bleibt auf dem getrennten Platz.

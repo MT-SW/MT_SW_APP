@@ -20,6 +20,7 @@
 - Laitteen asetusten varmuuskopio ennen laiteohjelmiston päivitystä (nimet, kokoonpano, moduulit, kanavat, avaimet): oletuksena päällä, painikkeella palautukseen ja valinnaisella automaattisella palautuksella tyhjennyksen jälkeen (oletuksena pois päältä).
 - **Multiplexer TCP/BT (aiemmin ”TCP-silta”).** Laitteen voi nyt jakaa myös Bluetoothin kautta (kaikki versiot, yksi laite kerrallaan). Jokainen uusi asiakas on hyväksyttävä. Jakamisen käynnistät itse ja vain kun laite on yhdistetty; se kytkeytyy pois irrotettaessa ja sovelluksen sulkeutuessa.
 - **Google TV (Android).** Sovellusta voi ohjata television kaukosäätimellä: tavallinen navigointipalkki ja lähetyspainike viestikentän alla. Ei testattu televisiossa. Emme toistaiseksi julkaise televisioversiota.
+- **Viestiin vastaaminen.** Vastaanottajan värinen kortti, jossa hänen merkkinsä ja nimensä.
 - **Android: musta kartta joissakin emulaattoreissa.** Kartta näkyy niissä taas.
 - **Windows: sulavampi toiminta.** Ohjelma piirtää nyt OpenGL:llä.
 - **Yhteyden katkaisu usean laitteen kanssa.** Yhteyskortti pysyy katkaistulla paikalla.

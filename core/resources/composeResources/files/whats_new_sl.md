@@ -20,6 +20,7 @@
 - Kopija nastavitev naprave pred posodobitvijo firmware (imena, konfiguracija, moduli, kanali, ključi): privzeto vklopljena, z gumbom za obnovitev in možnostjo samodejne obnovitve po čiščenju (privzeto izklopljena).
 - **Multiplekser TCP/BT (prej „Most TCP“).** Napravo zdaj lahko deliš tudi prek Bluetootha (vse različice, ena naprava naenkrat). Vsakega novega odjemalca je treba odobriti. Deljenje vklopiš ročno in samo ob povezani napravi; samodejno se izklopi ob prekinitvi povezave in zaprtju aplikacije.
 - **Google TV (Android).** Aplikacijo lahko krmiliš z daljincem televizorja: navadna navigacijska vrstica in gumb za pošiljanje pod poljem sporočila. Ni preizkušeno na televizorju. Različice za televizor za zdaj ne izdajamo.
+- **Odgovor na sporočilo.** Kartica v barvi osebe z njeno značko in imenom.
 - **Android: črn zemljevid na nekaterih posnemovalnikih.** Zemljevid se spet prikaže.
 - **Windows: bolj gladko delovanje.** Program zdaj riše z OpenGL.
 - **Prekinitev z več napravami.** Kartica povezave ostane na odklopljenem mestu.

@@ -19,7 +19,6 @@
 package org.meshtastic.feature.messaging.component
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -55,7 +54,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.isSensitiveData
@@ -174,6 +172,10 @@ import org.meshtastic.feature.messaging.canCheckInternet
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.rememberedGateways
 import org.meshtastic.proto.ChannelSet
+import androidx.compose.material3.Surface
+import org.meshtastic.core.ui.component.NodeChip
+import org.meshtastic.core.ui.component.NODE_TINT_EMPHASIZED
+import org.meshtastic.core.ui.component.nodeBorderStroke
 
 // region ── ScrollToBottomFab ──
 
@@ -245,7 +247,8 @@ fun BoxScope.ScrollToBottomFab(
 // region ── ReplySnippet ──
 
 /**
- * Displays a snippet of the message being replied to.
+ * The message being replied to, drawn like that person's bubble (their tint, outline and name plate), so that it is
+ * seen at once who gets the answer.
  *
  * @param originalMessage The message being replied to, or null if not replying.
  * @param onClearReply Callback to clear the reply state.
@@ -255,42 +258,65 @@ fun BoxScope.ScrollToBottomFab(
 fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: Node?) {
     AnimatedVisibility(visible = originalMessage != null) {
         originalMessage?.let { message ->
-            val isFromLocalUser = message.fromLocal
-            val replyingToNodeUser = if (isFromLocalUser) ourNode?.user else message.node.user
+            val node = if (message.fromLocal) ourNode ?: message.node else message.node
+            val nodeColor = Color(node.colors.second)
+            val shape = RoundedCornerShape(REPLY_CORNER_DP.dp)
             val unknownUserText = stringResource(Res.string.unknown)
 
-            Row(
+            Surface(
                 modifier =
                 Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .elementLook(UiOptions.GROUP_BUBBLES, shape),
+                shape = shape,
+                color = nodeTintedContainer(nodeColor, fraction = NODE_TINT_EMPHASIZED),
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                border = nodeBorderStroke(nodeColor, active = true),
             ) {
-                Icon(
-                    imageVector = MeshtasticIcons.Reply,
-                    contentDescription = stringResource(Res.string.reply),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(Res.string.replying_to, replyingToNodeUser?.short_name ?: unknownUserText),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-                Text(
-                    modifier = Modifier.weight(1f).semantics { isSensitiveData = true },
-                    text = message.text.ellipsize(SNIPPET_CHARACTER_LIMIT),
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                IconButton(onClick = onClearReply) {
-                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.cancel_reply))
+                Row(
+                    modifier = Modifier.padding(start = 10.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Icon(
+                                imageVector = MeshtasticIcons.Reply,
+                                contentDescription =
+                                stringResource(
+                                    Res.string.replying_to,
+                                    node.user.short_name.ifEmpty { unknownUserText },
+                                ),
+                                modifier = Modifier.size(16.dp),
+                            )
+                            NodeChip(node = node, compact = true)
+                            Text(
+                                text = node.user.long_name.ifEmpty { unknownUserText },
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        Text(
+                            modifier = Modifier.semantics { isSensitiveData = true },
+                            text = message.text.ellipsize(SNIPPET_CHARACTER_LIMIT),
+                            style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    IconButton(onClick = onClearReply) {
+                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.cancel_reply))
+                    }
                 }
             }
         }
     }
 }
+
+private const val REPLY_CORNER_DP = 18
 
 // endregion
 

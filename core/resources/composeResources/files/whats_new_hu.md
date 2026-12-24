@@ -20,6 +20,7 @@
 - Az eszköz beállításainak mentése firmware-frissítés előtt (nevek, konfiguráció, modulok, csatornák, kulcsok): alapértelmezetten bekapcsolva, visszaállító gombbal és opcióval, amely törlés után automatikusan visszaállít (alapértelmezetten ki).
 - **Multiplexer TCP/BT (korábban „TCP híd”).** Az eszköz most Bluetooth-on is megosztható (minden verzió, egyszerre egy eszköz). Minden új klienst jóvá kell hagyni. A megosztást kézzel kell bekapcsolni, és csak csatlakoztatott eszköznél; leválasztáskor és az alkalmazás bezárásakor magától kikapcsol.
 - **Google TV (Android).** Az alkalmazás a TV távirányítójával vezérelhető: normál navigációs sáv és a küldés gomb az üzenetmező alatt. TV-n nem ellenőrizve. A tévés változatot egyelőre nem adjuk ki.
+- **Válasz üzenetre.** A címzett színű kártya a jelvényével és nevével.
 - **Android: fekete térkép egyes emulátorokon.** A térkép újra megjelenik.
 - **Windows: simább működés.** A program most OpenGL-lel rajzol.
 - **Leválasztás több eszköznél.** A kapcsolatkártya a leválasztott helyen marad.

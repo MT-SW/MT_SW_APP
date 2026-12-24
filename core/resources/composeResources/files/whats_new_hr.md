@@ -20,6 +20,7 @@
 - Kopija postavki uređaja prije ažuriranja firmwarea (nazivi, konfiguracija, moduli, kanali, ključevi): zadano uključena, s gumbom za vraćanje i opcijom automatskog vraćanja nakon brisanja (zadano isključena).
 - **Multiplexer TCP/BT (ranije „Most TCP”).** Uređaj se sada može podijeliti i putem Bluetootha (sve verzije, jedan uređaj istovremeno). Svakog novog klijenta treba odobriti. Dijeljenje uključujete ručno i samo pri povezanom uređaju; isključuje se samo pri prekidu veze i zatvaranju aplikacije.
 - **Google TV (Android).** Aplikacijom se može upravljati daljinskim na televizoru: uobičajena navigacijska traka i gumb za slanje ispod polja poruke. Nije provjereno na televizoru. Verziju za televizor zasad ne objavljujemo.
+- **Odgovor na poruku.** Kartica u boji osobe s njezinom oznakom i imenom.
 - **Android: crna karta na nekim emulatorima.** Karta se ponovno prikazuje.
 - **Windows: glatkiji rad.** Program sada crta putem OpenGL-a.
 - **Prekid veze s više uređaja.** Kartica veze ostaje na odspojenom mjestu.
