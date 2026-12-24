@@ -20,6 +20,7 @@
 - Copia dos axustes do dispositivo antes da actualización do firmware (nomes, configuración, módulos, canles, chaves): activada por defecto, con botón de restauración e opción de restauración automática despois dun borrado (desactivada por defecto).
 - **Multiplexor TCP/BT (antes «Pontella TCP»).** O dispositivo pode agora compartirse tamén por Bluetooth (todas as versións, un dispositivo de cada vez). Cada novo cliente hai que aprobalo. Compartir actívao ti a man e só con o dispositivo conectado; desactívase só ao desconectar e ao pechar a aplicación.
 - **Google TV (Android).** A aplicación pode controlarse co mando da televisión: barra normal de navegación e botón de envío baixo o campo da mensaxe. Non probado na televisión. Polo momento non publicamos a versión para televisor.
+- **Desconectar con varios dispositivos.** A tarxeta de conexión queda no posto desconectado.
 - **A frecha cara abaixo nunha conversa.** Agora baixa con suavidade, sen tiróns, tamén desde lonxe. Igual de suave ata a mensaxe atopada.
 - **Pasarelas que recibiron a mensaxe.** A resposta lémbrase e a próxima vez móstrase ao momento.
 - **Lectura de favoritos e ignorados remotos.** Na xanela «Contactos e listas remotas» vese quen está nas listas do dispositivo con MT_SW_FIRMWARE v3, e os nodos marcados pódense eliminar de inmediato.

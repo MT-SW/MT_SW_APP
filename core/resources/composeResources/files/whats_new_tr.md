@@ -20,6 +20,7 @@
 - Yazılım güncellemesinden önce cihaz ayarlarının yedeği (adlar, yapılandırma, modüller, kanallar, anahtarlar): varsayılan olarak açık, geri yükleme düğmesi ve temizlemeden sonra otomatik geri yükleme seçeneğiyle (varsayılan olarak kapalı).
 - **TCP/BT çoklayıcı (eskiden „TCP Köprüsü”).** Cihaz artık Bluetooth üzerinden de paylaşılabilir (tüm sürümler, aynı anda bir cihaz). Her yeni istemci onaylanmalıdır. Paylaşımı elle açarsınız ve yalnızca bağlı cihazda; bağlantı kesilince ve uygulama kapatılınca kendiliğinden kapanır.
 - **Google TV (Android).** Uygulama televizyon kumandasıyla kullanılabilir: sıradan gezinme çubuğu ve mesaj alanının altında gönderme düğmesi. Televizyonda test edilmedi. TV sürümünü şimdilik yayınlamıyoruz.
+- **Birden çok cihazda bağlantıyı kesme.** Bağlantı kartı kestiğiniz yerde kalır.
 - **Sohbetteki aşağı oku.** Artık uzaktan bile sarsıntısız, yumuşakça aşağı kayar. Bulunan mesaja da aynı yumuşaklıkla gider.
 - **Mesajı alan ağ geçitleri.** Yanıt hatırlanır ve bir sonraki açışta hemen gösterilir.
 - **Uzak favori ve yok sayılanların okunması.** „Uzak kişiler ve listeler” penceresinde, MT_SW_FIRMWARE v3 olan cihazın listelerinde kimlerin bulunduğu görünür ve işaretlenen düğümler hemen silinebilir.

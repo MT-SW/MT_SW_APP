@@ -319,7 +319,14 @@ fun ConnectionsScreen(
     // The saved radios (the places of the card). The page shown is the place the next picked device is saved in.
     val radios = LocalAppBarExtras.current.radios
     val activeRadioId = radios.state.radios.firstOrNull { it.active }?.id
+    // After "Disconnect" the app moves on to another connected device, but the card stays on the place that was
+    // disconnected, so that another device can be connected there at once. [usedInstead] is the device moved on to: the
+    // card follows again once that changes.
+    var stayOnPage by rememberSaveable { mutableStateOf(false) }
+    var usedInstead by rememberSaveable { mutableStateOf<Int?>(null) }
     val disconnectActive: () -> Unit = {
+        stayOnPage = activeRadioId != null
+        usedInstead = null
         Logger.i {
             "Disconnect button: shown place=${activeRadioId ?: "none"}, " +
                 "path=${if (activeRadioId != null) "place" else "device not saved in a place"}"
@@ -333,7 +340,14 @@ fun ConnectionsScreen(
     var slotPage by rememberSaveable { mutableIntStateOf(activePage) }
     LaunchedEffect(activeRadioId) {
         Logger.d { "Connection card: active place is now ${activeRadioId ?: "none"}, page shown=${slotPage + 1}" }
-        if (activeRadioId != null) slotPage = activePage
+        if (activeRadioId == null) return@LaunchedEffect
+        if (stayOnPage && (usedInstead ?: activeRadioId) == activeRadioId) {
+            // The disconnected place itself may still be the active one for a moment.
+            if (activePage != slotPage) usedInstead = activeRadioId
+        } else {
+            stayOnPage = false
+            slotPage = activePage
+        }
     }
     LaunchedEffect(slotPage) { Logger.d { "Connection card: page shown is now ${slotPage + 1}" } }
 

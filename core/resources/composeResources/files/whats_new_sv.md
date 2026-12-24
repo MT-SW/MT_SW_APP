@@ -20,6 +20,7 @@
 - Säkerhetskopia av enhetens inställningar före firmwareuppdatering (namn, konfiguration, moduler, kanaler, nycklar): påslagen som standard, med en knapp för återställning och ett alternativ för automatisk återställning efter rensning (avstängt som standard).
 - **Multiplexer TCP/BT (tidigare "TCP-brygga").** Enheten kan nu delas även via Bluetooth (alla versioner, en enhet åt gången). Varje ny klient måste godkännas. Du slår på delningen för hand och bara när enheten är ansluten; den stängs av själv vid frånkoppling och när appen stängs.
 - **Google TV (Android).** Appen kan styras med TV:ns fjärrkontroll: en vanlig navigeringsrad och en sändningsknapp under meddelandefältet. Inte testat på TV:n. Vi släpper inte TV-versionen tills vidare.
+- **Koppla från med flera enheter.** Anslutningskortet ligger kvar på den frånkopplade platsen.
 - **Nedåtpilen i en konversation.** Den glider nu mjukt ner utan ryck, även långt ifrån. Lika mjukt går den till en sökträff.
 - **Gatewayer som tagit emot meddelandet.** Svaret sparas och visas direkt nästa gång.
 - **Läsning av fjärrfavoriter och ignorerade.** I fönstret "Fjärrkontakter och listor" ser du vem som står på listorna i enheten med MT_SW_FIRMWARE v3, och du kan ta bort de markerade noderna direkt.

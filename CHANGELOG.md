@@ -25,6 +25,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Nowe funkcje
 
 * **Telewizor obsłużysz pilotem (Android TV / Google TV).** Gry i Chirpy Hop, alarm SOS, przesuwanie mapy (strzałki obok powiększania), ekran radia i widok horyzontu działają z pilotem. Brak okna wyboru plików nie zamyka już aplikacji. O nowej wersji mówi okno po uruchomieniu (telewizor nie pokazuje powiadomień), a Ustawienia → „Na telewizorze” opisują, czego telewizor nie pozwala. Wersja na telewizor została poprawiona, ale nie jest jeszcze przetestowana i na razie jej nie wydajemy.
+* **Rozłącz przy kilku urządzeniach.** Aplikacja przechodzi na inne połączone urządzenie, a karta połączenia zostaje na rozłączonym miejscu.
 * **Strzałka w dół w rozmowie.** Zjeżdża łagodnie, bez szarpnięcia, także z daleka, np. po wyszukiwaniu. Tak samo łagodnie przewija do znalezionej wiadomości.
 * **Przyciski po lewej dla leworęcznych (wszystkie wersje).** Funkcje MT_SW → Wygląd → „Przyciski po lewej”: przyciski w oknach i na kartach oraz pływające przyciski przechodzą na lewą stronę. Domyślnie są po prawej; ustawienie jest w kopii ustawień. Przyciski na mapie zostają na swoim miejscu.
 * **Widżety z oryginału wróciły (Android, iPhone/iPad).** Obok naszych są znowu Statystyki lokalne, Śledzenie węzła i Telemetria, z naszym logo. Na iPhonie/iPadzie są w prostszej postaci, a węzeł wybierasz przez „Edytuj widżet”.
@@ -1293,6 +1294,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### New features
 
 * **A TV can be used with its remote (Android TV / Google TV).** The games and Chirpy Hop, the SOS alarm, moving the map (arrows next to zoom), the radio screen and the horizon view work with a remote. A missing file window no longer closes the app. A new version is announced in a window at start (a TV shows no notifications), and Settings → "On a TV" lists what a TV does not allow. The TV version has been improved, but it is not tested yet and we are not releasing it for now.
+* **Disconnect with several devices.** The app moves to another connected device, and the connection card stays on the place you disconnected.
 * **The down arrow in a conversation.** It glides down gently, without a jerk, also from far away, e.g. after a search. Moving to a search result is just as gentle.
 * **Buttons on the left for the left-handed (all versions).** MT_SW features → Look → "Buttons on the left": the buttons of windows and cards and the floating buttons move to the left. They are on the right by default; the setting is in the settings backup. The buttons on the map stay where they are.
 * **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, node tracker and telemetry are available again next to ours, with our logo. On iPhone/iPad they are simpler, and you choose the node with "Edit Widget".
