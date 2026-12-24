@@ -91,6 +91,9 @@ private const val MAP_BUILT_AT = 0.3f
  */
 private const val MAP_BUILT_LATE_AT = 0.42f
 
+/** The same where Vulkan has proved itself: the map is built a little before the screen has fully come in. */
+private const val MAP_BUILT_VULKAN_AT = 0.3f
+
 /**
  * On Android the map comes out of the background from its first frame on, slowly, with the tiles arriving during the
  * fade: waiting for them and then fading quickly showed an empty screen and then the map all at once.
@@ -107,7 +110,8 @@ private const val LATE_FADE_MS = 280
 @Composable
 internal fun rememberMapMayBeBuilt(): Boolean {
     if (mapUnderCover) return rememberScreenSettled(MAP_BUILT_AT)
-    return !mapBuiltAfterScreen || rememberScreenSettled(MAP_BUILT_LATE_AT)
+    val vulkan = rememberMapUsesProvenVulkan()
+    return !mapBuiltAfterScreen || rememberScreenSettled(if (vulkan) MAP_BUILT_VULKAN_AT else MAP_BUILT_LATE_AT)
 }
 
 /**

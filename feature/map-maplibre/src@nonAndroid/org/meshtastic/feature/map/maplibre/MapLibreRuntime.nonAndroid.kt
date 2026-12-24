@@ -25,6 +25,8 @@ internal actual fun isMapLibreRuntimeAvailable(): Boolean = true
 
 private val renderOptions = RenderOptions { maximumFps = MAP_MAXIMUM_FPS }
 
+@Composable internal actual fun rememberMapUsesProvenVulkan(): Boolean = false
+
 @Composable internal actual fun rememberMapRenderOptions(primary: Boolean): RenderOptions = renderOptions
 
 @Composable internal actual fun MapRendererTrial(mapState: MapState) = Unit

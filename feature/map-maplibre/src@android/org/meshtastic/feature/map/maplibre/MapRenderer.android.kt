@@ -70,6 +70,16 @@ private object MapRenderer {
     private var file: File? = null
     private var build = ""
 
+    /** Reads only: asking must not note a trial as running, no map may follow. */
+    fun provenVulkan(context: Context): Boolean {
+        choice?.let {
+            return it == MapRendererChoice.Vulkan
+        }
+        val target = File(context.noBackupFilesDir, MAP_RENDERER_FILE)
+        val saved = MapRendererRecord.parse(runCatching { target.readText() }.getOrNull())
+        return saved?.state == MapRendererRecord.VULKAN && saved.build == installedBuild(context)
+    }
+
     fun resolve(context: Context): MapRendererChoice {
         choice?.let {
             return it
@@ -172,6 +182,12 @@ private fun vulkanBlocker(context: Context): String? {
         !features.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL) -> "brak urządzenia Vulkan"
         else -> null
     }
+}
+
+@Composable
+internal actual fun rememberMapUsesProvenVulkan(): Boolean {
+    val context = LocalContext.current
+    return remember { MapRenderer.provenVulkan(context) }
 }
 
 @Composable

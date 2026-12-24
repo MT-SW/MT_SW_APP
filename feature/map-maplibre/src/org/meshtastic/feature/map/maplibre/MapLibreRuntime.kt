@@ -64,6 +64,9 @@ internal const val MAP_MAXIMUM_FPS = 60
  * The map's render settings. Android also picks the graphics API; only the [primary] map tries the one that has not
  * proved itself yet.
  */
+/** True when this installation has already proved it draws with Vulkan. Starts no trial. */
+@Composable internal expect fun rememberMapUsesProvenVulkan(): Boolean
+
 @Composable internal expect fun rememberMapRenderOptions(primary: Boolean): RenderOptions
 
 /** Watches the [primary] map draw while the graphics API is on trial (Android). */
