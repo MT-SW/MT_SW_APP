@@ -19,6 +19,8 @@
 package org.meshtastic.feature.messaging
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -37,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -80,6 +83,7 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.hasDisplayName
 import org.meshtastic.core.repository.WaitingMessage
 import org.meshtastic.core.repository.isSenderMuted
+import org.meshtastic.core.ui.component.MESSAGE_ARRIVE_MS
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.arriveIn
@@ -447,16 +451,24 @@ private fun MessageListPagedContent(
                             state.messages.loadState.append.endOfPaginationReached
                         }
 
+                    // Which message is the first unread one can be known a moment after its row is on the screen. The
+                    // line then has to open its room gradually; put there at full height it made the older messages hop.
+                    val drawnWithoutLine = remember { BooleanArray(1) }
+                    SideEffect { if (!isFirstUnread) drawnWithoutLine[0] = true }
+
                     Column(modifier = baseModifier) {
                         Column(modifier = itemModifier) {
                             if (startsNewDay) DateSeparator(timestampMillis = message.displayTime)
                             if (isFirstUnread) {
                                 // Already there with a message that comes in, so they move as one; it leaves slowly,
                                 // and the messages close up only after it has faded.
+                                val line = remember { MutableTransitionState(!drawnWithoutLine[0]) }
+                                line.targetState = divider.visible
                                 AnimatedVisibility(
-                                    visible = divider.visible,
+                                    visibleState = line,
                                     enter =
-                                    fadeIn(tween(divider.stepMillis)) + expandVertically(tween(divider.stepMillis)),
+                                    fadeIn(tween(divider.enterMillis, easing = FastOutSlowInEasing)) +
+                                        expandVertically(tween(divider.enterMillis, easing = FastOutSlowInEasing)),
                                     exit =
                                     fadeOut(tween(divider.stepMillis)) +
                                         shrinkVertically(
@@ -775,6 +787,9 @@ private class NewMessagesDivider {
     var shown by mutableStateOf(true)
     var stepMillis by mutableIntStateOf(0)
 
+    /** As long as an arriving message takes, so the line and the message move together. */
+    var enterMillis by mutableIntStateOf(0)
+
     val visible: Boolean
         get() = messageId == null || shown
 
@@ -794,6 +809,7 @@ private fun rememberNewMessagesDivider(firstUnread: Long?, still: Boolean): NewM
     val divider = remember { NewMessagesDivider() }
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     divider.stepMillis = (DIVIDER_STEP_MS * scale).roundToInt()
+    divider.enterMillis = (MESSAGE_ARRIVE_MS * rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)).roundToInt()
     LaunchedEffect(firstUnread, still) {
         if (firstUnread != null) {
             // While the line is on the screen it stays where it is, above the first of a batch.

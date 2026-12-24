@@ -909,7 +909,8 @@ fun MessageScreen(
                 ReturnDueBar(plan = plan, onConfirm = { fieldGuard.setPlan(null) })
             }
             // Show FAB if we can scroll towards the newest messages (index 0).
-            val showPill = reveal != null && pendingCount > 0 && !reveal.following
+            // MT_SW: a handful of new messages slides in by itself; only a bigger number is worth announcing.
+            val showPill = reveal != null && pendingCount >= NEW_MESSAGES_NOTICE_FROM && !reveal.following
             FadeMotion(
                 value = pendingCount.takeIf { showPill },
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
@@ -920,14 +921,15 @@ fun MessageScreen(
                 )
             }
             FadeMotion(
-                visible = !showPill && showScrollFab && pendingCount == 0,
+                visible = !showPill && showScrollFab,
                 modifier = Modifier.matchParentSize(),
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     ScrollToBottomFab(
                         coroutineScope = coroutineScope,
                         listState = listState,
-                        unreadCount = unreadCount,
+                        // Fewer than that: just the arrow down, without the number and the name.
+                        unreadCount = unreadCount.takeIf { it >= NEW_MESSAGES_NOTICE_FROM } ?: 0,
                         newestUnreadSender = newestUnreadSender,
                     )
                 }
@@ -1795,3 +1797,6 @@ private const val SEND_HOLD_MS = 700L
 /** About the two frames an arriving message waits before it moves. */
 private const val FOLLOW_DELAY_MS = 32
 private const val SCROLL_FAB_DELAY_MS = 450L
+
+/** From this many new messages on, the button at the bottom says that they are there. */
+private const val NEW_MESSAGES_NOTICE_FROM = 10
