@@ -113,6 +113,7 @@
 - **Moteurs IA plus récents (toutes les versions).** L'assistant, le traducteur et la dictée utilisent llama.cpp b13665 et whisper.cpp 1.9.6. L'application téléchargera de nouveau le moteur. Wire (OnDemand et Sniffer) a aussi été mis à jour vers 7.2.2.
 - Nouveaux modèles à télécharger : Bielik 11B v3.2, Qwen4 35B A3B. L’application supprime elle-même les précédents (Bielik 11B v3, Qwen 3.6) ; vous téléchargez vous-même les nouveaux.
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
+- **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
 - **Modèle 3D de l’appareil (iPhone, iPad).** La vue se met à jour aussitôt quand on ajoute la banane pour comparer.
 - **TAK.** Les messages vers les logiciels TAK sont envoyés dans l’ordre.
@@ -163,6 +164,7 @@
 - **Test de l'assistant et /sprzet en polonais (toutes les versions).** Dans l'application polonaise, la question de test et le rapport sur le matériel étaient en anglais. Désormais ils suivent la langue de l'application, et l'endroit de fonctionnement de la dictée est décrit en polonais. La comparaison NPU et carte graphique est aussi en polonais. Sur iPhone/iPad, le test de dictée indique où elle fonctionne (auparavant « ? »).
 - **Le choix du dossier des journaux peut être ignoré (toutes les versions).** Le bouton « Enregistrer dans le dossier de l'application » au démarrage et dans « Données et journaux ». Sur iPad, où la fenêtre de choix ne laissait pas passer plus loin, on peut désormais entrer dans l'application. Le dossier des journaux se trouve dans la section « Dossiers », à côté du dossier des photos. La partie sur les journaux est rangée, avec des icônes séparées.
 - « Déconnecter » et « Arrêter la connexion » fonctionnent dès la première pression, même quand la connexion USB échoue ou que l’adresse du port a changé.
+- **La conversation ne saute plus quand « Nouveaux messages au-dessous » apparaît.** Les messages plus anciens se déplacent en un seul mouvement fluide.
 ## orig | Changements par rapport à l'original
 - Mis à jour vers l'original dans la version 2.8.6.
 

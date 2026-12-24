@@ -113,6 +113,7 @@
 - **Motores de IA más recientes (todas las versiones).** El asistente, el traductor y el dictado usan llama.cpp b13665 y whisper.cpp 1.9.6. La aplicación descargará el motor de nuevo. También se actualizó Wire (OnDemand y Sniffer) a 7.2.2.
 - Nuevos modelos para descargar: Bielik 11B v3.2, Qwen4 35B A3B. La aplicación elimina sola los anteriores (Bielik 11B v3, Qwen 3.6); los nuevos los descargas tú.
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
+- **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
 - **Modelo 3D del dispositivo (iPhone, iPad).** La vista se actualiza al instante al añadir el plátano para comparar.
 - **TAK.** Los mensajes a los programas TAK se envían en orden.
@@ -163,6 +164,7 @@
 - **Prueba del asistente y /sprzet en polaco (todas las versiones).** En la aplicación en polaco, la pregunta de prueba y el informe del hardware estaban en inglés. Ahora usan el idioma de la aplicación, y el lugar de funcionamiento del dictado se describe en polaco. También la comparación de NPU y tarjeta gráfica está en polaco. En iPhone/iPad, la prueba de dictado muestra dónde funciona (antes «?»).
 - **Se puede omitir la elección de carpeta para registros (todas las versiones).** Botón «Guardar en la carpeta de la aplicación» al arrancar y en «Datos y registros». En iPad, donde la ventana de elección no dejaba seguir, ahora se puede entrar en la aplicación. La carpeta de registros está en la sección «Carpetas», junto a la carpeta de fotos. La parte sobre registros está ordenada, con iconos propios.
 - «Desconectar» y «Detener conexión» funcionan al primer toque, también cuando falla la conexión por USB o cambió la dirección del puerto.
+- **La conversación ya no salta cuando aparece «Nuevos mensajes abajo».** Los mensajes más antiguos se mueven en un solo movimiento suave.
 ## orig | Cambios respecto al original
 - Actualizado al original en la versión 2.8.6.
 

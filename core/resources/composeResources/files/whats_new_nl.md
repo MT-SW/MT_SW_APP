@@ -113,6 +113,7 @@
 - **Nieuwere AI-engines (alle versies).** De assistent, vertaler en dictatie gebruiken llama.cpp b13665 en whisper.cpp 1.9.6. De app downloadt de engine opnieuw. Wire (OnDemand en Sniffer) is bijgewerkt naar 7.2.2.
 - Nieuwe modellen om te downloaden: Bielik 11B v3.2, Qwen4 35B A3B. De vorige (Bielik 11B v3, Qwen 3.6) verwijdert de app zelf; de nieuwe download je zelf.
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
+- **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
 - **3D-model van het apparaat (iPhone, iPad).** De weergave wordt meteen bijgewerkt als de banaan ter vergelijking wordt toegevoegd.
 - **TAK.** Berichten aan TAK-programma’s worden op volgorde verzonden.
@@ -163,6 +164,7 @@
 - **Assistent-test en /sprzet in de taal van de app (alle versies).** In de Poolse app kwamen de testvraag en het hardwarerapport in het Engels. Beide gebruiken nu de taal van de app, en de plek waar dictatie draait staat daar in het Pools. De vergelijking van NPU en grafische kaart volgt ook de taal van de app. Op iPhone/iPad zegt de dictatietest nu waar dictatie draait (er stond „?”).
 - **De keuze van de logmap kan worden overgeslagen (alle versies).** De knop „Opslaan in de appmap” bij de start en in „Gegevens en logs”. Op een iPad waar het mapvenster niet doorliet, kan de app nu worden geopend. De logmap staat in het gedeelte „Mappen”, naast de fotomap. Het logdeel is opgeruimd, met aparte pictogrammen.
 - “Verbinding verbreken” en “Verbinden stoppen” werken bij de eerste tik, ook als verbinden via USB mislukt of het poortadres is gewijzigd.
+- **Het gesprek springt niet meer als „Nieuwe berichten hieronder“ verschijnt.** De oudere berichten schuiven in één vloeiende beweging omhoog.
 ## orig | Wijzigingen ten opzichte van het origineel
 - Bijgewerkt naar het origineel, versie 2.8.6.
 

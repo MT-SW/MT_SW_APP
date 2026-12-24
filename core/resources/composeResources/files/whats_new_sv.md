@@ -113,6 +113,7 @@
 - **Nyare AI-motorer (alla versioner).** Assistenten, översättaren och diktering använder llama.cpp b13665 och whisper.cpp 1.9.6. Appen hämtar motorn på nytt. Wire (OnDemand och Sniffer) är också uppdaterat till 7.2.2.
 - Nya modeller att ladda ner: Bielik 11B v3.2, Qwen4 35B A3B. De tidigare (Bielik 11B v3, Qwen 3.6) tar appen bort själv; de nya laddar du ner själv.
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
+- **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
 - **3D-modell av enheten (iPhone, iPad).** Vyn uppdateras direkt när bananen för jämförelse läggs till.
 - **TAK.** Meddelanden till TAK-program skickas i ordning.
@@ -163,6 +164,7 @@
 - **Testet av assistenten och /sprzet på polska (alla versioner).** I den polska appen var testfrågan och hårdvarurapporten på engelska. Nu har de appens språk, och platsen där diktering fungerar beskrivs på polska. Jämförelsen av NPU och grafikkort finns också på polska. På iPhone/iPad visar diktertestet var den fungerar (tidigare "?").
 - **Val av loggmapp kan hoppas över (alla versioner).** Knappen "Spara i appens mapp" vid start och under "Data och loggar". På iPad, där valfönstret inte släppte igenom, kommer du nu in i appen. Loggmappen finns under avsnittet "Mappar", bredvid fotomappen. Loggdelen är ordnad, med egna ikoner.
 - ”Koppla från” och ”Stoppa anslutning” fungerar vid första tryckningen, även när USB-anslutningen misslyckas eller portadressen har ändrats.
+- **Konversationen hoppar inte längre när ”Nya meddelanden här nedan” visas.** De äldre meddelandena flyttas i en enda mjuk rörelse.
 ## orig | Ändringar jämfört med originalet
 - Uppdaterat till originalet i version 2.8.6.
 

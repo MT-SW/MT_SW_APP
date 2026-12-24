@@ -113,6 +113,7 @@
 - **Újabb AI-motorok (minden verzió).** Az asszisztens, a fordító és a diktálás a llama.cpp b13665 és a whisper.cpp 1.9.6 verzióját használja. Az alkalmazás újra letölti a motort. A Wire (OnDemand és Sniffer) is 7.2.2-re frissült.
 - Új letölthető modellek: Bielik 11B v3.2, Qwen4 35B A3B. A korábbiakat (Bielik 11B v3, Qwen 3.6) az alkalmazás magától törli; az újakat te töltöd le.
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
+- **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
 - **Az eszköz 3D modellje (iPhone, iPad).** A nézet azonnal frissül, amikor az összehasonlító banán bekerül.
 - **TAK.** A TAK programoknak szánt üzenetek sorrendben mennek ki.
@@ -163,6 +164,7 @@
 - **Asszisztens-teszt és /sprzet lengyelül (minden verzió).** A lengyel alkalmazásban a tesztkérdés és az eszköz-jelentés angolul volt. Most az alkalmazás nyelvét használják, a diktálás működési helyét pedig lengyelül írjuk le. Lengyelül van az NPU és a grafikus kártya összehasonlítása is. iPhone/iPaden a diktálásteszt megmutatja, hol működik (korábban „?” jelent meg).
 - **Kihagyható a naplómappa választása (minden verzió).** A „Mentés az alkalmazás mappájába” gomb az indításkor és a „Adatok és naplók” alatt. iPaden, ahol a választóablak nem engedte tovább, most be lehet lépni az alkalmazásba. A naplómappa a „Mappák” szakaszban van, a fotómappa mellett. A naplókról szóló rész rendezett, külön ikonokkal.
 - A „Leválasztás” és a „Csatlakozás leállítása” az első koppintásra működik, akkor is, ha az USB-s csatlakozás nem sikerül, vagy megváltozott a port címe.
+- **A beszélgetés már nem ugrik, amikor megjelenik a „Új üzenetek lent”.** A régebbi üzenetek egyetlen sima mozdulattal mozognak.
 ## orig | Változások az eredetihez képest
 - Frissítve az eredeti 2.8.6-os verziójához.
 

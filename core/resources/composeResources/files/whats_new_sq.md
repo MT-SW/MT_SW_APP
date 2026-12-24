@@ -113,6 +113,7 @@
 - **Motorë më të rinj AI (të gjitha versionet).** Asistenti, përkthyesi dhe diktimi përdorin llama.cpp b13665 dhe whisper.cpp 1.9.6. Aplikacioni do ta shkarkojë motorin nga e para. Përditësohet gjithashtu Wire (OnDemand dhe Sniffer) në 7.2.2.
 - Modele të reja për shkarkim: Bielik 11B v3.2, Qwen4 35B A3B. Të mëparshmet (Bielik 11B v3, Qwen 3.6) aplikacioni i heq vetë; të rejat i shkarkoni vetë.
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
+- **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
 - **Modeli 3D i pajisjes (iPhone, iPad).** Pamja përditësohet menjëherë kur shtohet bananja për krahasim.
 - **TAK.** Mesazhet te programet TAK dërgohen me radhë.
@@ -163,6 +164,7 @@
 - **Testi i asistentit dhe /sprzet në polonisht (të gjitha versionet).** Te aplikacioni polonez, pyetja testuese dhe raporti për pajisjen ishin në anglisht. Tani kanë gjuhën e aplikacionit, dhe vendi ku punon diktimi është përshkruar në polonisht. Gjithashtu krahasimi i NPU dhe i kartës grafike është në polonisht. Në iPhone/iPad testi i diktimit tregon ku punon (më parë „?”).
 - **Zgjedhja e dosjes për regjistrat mund të kapërcehet (të gjitha versionet).** Butoni „Ruaj në dosjen e aplikacionit” në nisje dhe te „Të dhënat dhe regjistrat”. Në iPad, ku dritarja e zgjedhjes nuk linte të kalohej më tej, tani mund të hyhet në aplikacion. Dosja për regjistrat është te seksioni „Dosjet”, pranë dosjes së fotove. Pjesa për regjistrat është e rregulluar, me ikona të veçanta.
 - „Shkëput” dhe „Ndalo lidhjen” punojnë që nga klikimi i parë, edhe kur lidhja përmes USB dështon ose ka ndryshuar adresa e portit.
+- **Biseda nuk kërcen më kur shfaqet „Mesazhe të reja më poshtë“.** Mesazhet më të vjetra lëvizin me një lëvizje të vetme e të qetë.
 ## orig | Ndryshime krahasuar me origjinalin
 - U përditësua sipas origjinalit në versionin 2.8.6.
 

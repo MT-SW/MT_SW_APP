@@ -62,6 +62,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Ulepszenia
 
 * **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
+* **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 * **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a okno pojawia się spokojnie, tło razem z modelem (suwak „pojawianie się” w Wyglądzie).
 * **Model 3D z bananem (komputer).** Widok sam oddala się tak, żeby oba się zmieściły.
 * **Wersja w przeglądarce:** pakiety zapisują się szybciej na słabszych lub zajętych komputerach.
@@ -143,6 +144,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Rozmowa nie podskakuje przy napisie „Nowe wiadomości poniżej”.** Starsze wiadomości przesuwają się jednym płynnym ruchem.
 * **Model 3D urządzenia (iPhone, iPad).** Po dodaniu banana do porównania widok odświeża się od razu.
 * **TAK.** Wiadomości do programów TAK wychodzą po kolei.
 * **Model 3D urządzenia (Android).** Pokazuje się od razu po wczytaniu.
@@ -1327,6 +1329,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Improvements
 
 * **3D device model in the browser.** It can be opened and turned as in the app.
+* **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 * **3D device model: background and smooth appearance.** On iPhone/iPad it now has a background like the other versions and the window fades in calmly, background and model together (the appearance slider in Look).
 * **3D model with the banana (desktop).** The view moves back so both fit.
 * **Web version:** packets are saved faster on slow or busy computers.
@@ -1408,6 +1411,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **The conversation no longer hops when “New messages below” appears.** The older messages move in one smooth motion.
 * **3D device model (iPhone, iPad).** The view updates at once when the banana for scale is added.
 * **TAK.** Messages to TAK clients are sent in order.
 * **3D device model (Android).** It shows as soon as it is loaded.

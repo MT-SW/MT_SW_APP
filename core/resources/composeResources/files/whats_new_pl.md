@@ -115,6 +115,7 @@
 - **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b13665 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
 - **Nowsze modele AI (wszystkie wersje).** Nowe modele do pobrania: Bielik 11B v3.2, Qwen4 35B A3B. Poprzednie (Bielik 11B v3, Qwen 3.6) aplikacja sama usuwa; nowe pobierasz samodzielnie.
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
+- **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
 - **Model 3D urządzenia (iPhone, iPad).** Po dodaniu banana do porównania widok odświeża się od razu.
 - **TAK.** Wiadomości do programów TAK wychodzą po kolei.
@@ -165,6 +166,7 @@
 - **Test asystenta i /sprzet po polsku (wszystkie wersje).** W polskiej aplikacji pytanie testowe i raport o sprzęcie były po angielsku. Teraz mają język aplikacji, a miejsce działania dyktowania jest opisane po polsku. Po polsku jest też porównanie NPU i karty graficznej. Na iPhonie/iPadzie test dyktowania pokazuje, gdzie ono działa (wcześniej „?”).
 - **Można pominąć wybór folderu na logi (wszystkie wersje).** Przycisk „Zapisuj w folderze aplikacji” przy starcie i w „Dane i logi”. Na iPadzie, gdzie okno wyboru nie przepuszczało dalej, da się teraz wejść do aplikacji. Folder na logi jest w sekcji „Foldery”, obok folderu zdjęć. Część o logach jest uporządkowana, z osobnymi ikonami.
 - „Rozłącz” i „Zatrzymaj łączenie” działają od pierwszego kliknięcia, także gdy łączenie przez USB się nie udaje lub zmienił się adres portu.
+- **Rozmowa nie podskakuje przy napisie „Nowe wiadomości poniżej”.** Starsze wiadomości przesuwają się jednym płynnym ruchem.
 ## orig | Zmiany względem oryginału
 - Zaktualizowano do oryginału w wersji 2.8.6.
 

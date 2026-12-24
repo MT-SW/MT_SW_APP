@@ -113,6 +113,7 @@
 - **Noviji AI motori (sve verzije).** Asistent, prevoditelj i diktiranje koriste llama.cpp b13665 i whisper.cpp 1.9.6. Aplikacija će motor preuzeti ponovno. Također je ažuriran Wire (OnDemand i Sniffer) na 7.2.2.
 - Novi modeli za preuzimanje: Bielik 11B v3.2, Qwen4 35B A3B. Prethodne (Bielik 11B v3, Qwen 3.6) aplikacija sama uklanja; nove preuzimate sami.
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
+- **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
 - **3D model uređaja (iPhone, iPad).** Prikaz se odmah osvježava kad se doda banana za usporedbu.
 - **TAK.** Poruke TAK programima šalju se redom.
@@ -163,6 +164,7 @@
 - **Test asistenta i /sprzet na poljskom (sve verzije).** U poljskoj aplikaciji testno pitanje i izvješće o hardveru bili su na engleskom. Sada imaju jezik aplikacije, a mjesto rada diktiranja opisano je na poljskom. Na poljskom je i usporedba NPU-a i grafičke kartice. Na iPhoneu/iPadu test diktiranja pokazuje gdje ono radi (ranije „?”).
 - **Može se preskočiti odabir mape za zapise (sve verzije).** Gumb „Spremaj u mapu aplikacije” pri pokretanju i u „Podaci i zapisi”. Na iPadu, gdje prozor za odabir nije puštao dalje, sada se može ući u aplikaciju. Mapa za zapise nalazi se u odjeljku „Mape”, uz mapu fotografija. Dio o zapisima je uređen, s odvojenim ikonama.
 - „Odspoji” i „Zaustavi povezivanje” rade od prvog klika, također kad povezivanje putem USB-a ne uspije ili se promijenila adresa porta.
+- **Razgovor više ne skače kad se pojavi „Nove poruke ispod“.** Starije poruke pomiču se jednim glatkim pokretom.
 ## orig | Promjene u odnosu na original
 - Ažurirano na original u verziji 2.8.6.
 

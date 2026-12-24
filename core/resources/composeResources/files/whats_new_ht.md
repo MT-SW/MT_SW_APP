@@ -113,6 +113,7 @@
 - **Motè IA pi resan (tout vèsyon).** Asistan, tradiktè ak dikte itilize llama.cpp b13665 ak whisper.cpp 1.9.6. Aplikasyon an ap telechaje motè a ankò. Wire (OnDemand ak Sniffer) tou mete ajou nan 7.2.2.
 - Nouvo modèl pou telechaje: Bielik 11B v3.2, Qwen4 35B A3B. Aplikasyon an retire ansyen yo (Bielik 11B v3, Qwen 3.6) poukont li; se ou ki telechaje nouvo yo.
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
+- **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
 - **Modèl 3D aparèy la (iPhone, iPad).** Ekran an mete ajou touswit lè ou ajoute fig la pou konparezon.
 - **TAK.** Mesaj yo ale nan pwogram TAK yo nan lòd.
@@ -163,6 +164,7 @@
 - **Tès asistan ak /sprzet an kreyòl (tout vèsyon).** Nan aplikasyon an an kreyòl, kesyon tès la ak rapò sou materyèl yo te an angle. Kounye a yo gen lang aplikasyon an, e kote dikte a mache dekri an kreyòl. Konparezon NPU ak kat grafik la tou an kreyòl. Sou iPhone/iPad, tès dikte a montre ki kote li mache (avan li te montre "?").
 - **Ka sote chwa dosye log la (tout vèsyon).** Bouton "Anrejistre nan dosye aplikasyon an" nan kòmansman an ak nan "Done ak log". Sou iPad, kote fenèt chwa a pa t lage w pi lwen, ou ka antre nan aplikasyon an kounye a. Dosye log la nan seksyon "Dosye", bò dosye foto yo. Pati sou log yo ranje, ak ikòn separe.
 - "Dekonekte" ak "Sispann koneksyon" mache depi premye klik, menm lè koneksyon USB echwe oswa adrès pò a chanje.
+- **Konvèsasyon an pa sote ankò lè “Nouvo mesaj anba” parèt.** Mesaj ki pi ansyen yo deplase nan yon sèl mouvman dous.
 ## orig | Chanjman konpare ak orijinal la
 - Mete ajou ak orijinal la nan vèsyon 2.8.6.
 

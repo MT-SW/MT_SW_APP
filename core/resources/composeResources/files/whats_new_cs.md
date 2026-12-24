@@ -113,6 +113,7 @@
 - **Novější AI motory (všechny verze).** Asistent, překladač a diktování používají llama.cpp b13665 a whisper.cpp 1.9.6. Aplikace motor stáhne znovu. Aktualizován je i Wire (OnDemand a Sniffer) na 7.2.2.
 - Nové modely ke stažení: Bielik 11B v3.2, Qwen4 35B A3B. Předchozí (Bielik 11B v3, Qwen 3.6) aplikace sama odstraní; nové si stáhnete sami.
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
+- **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
 - **3D model zařízení (iPhone, iPad).** Po přidání banánu pro porovnání se zobrazení hned obnoví.
 - **TAK.** Zprávy do programů TAK odcházejí v pořadí.
@@ -163,6 +164,7 @@
 - **Test asistenta a /sprzet v polské verzi.** V polské aplikaci byly testovací dotaz a hlášení o hardwaru v angličtině. Nyní používají jazyk aplikace a místo, kde diktování funguje, je popsáno polsky. Polsky je také porovnání NPU a grafické karty. Na iPhonu/iPadu test diktování ukazuje, kde funguje (dříve „?“).
 - **Výběr složky pro logy lze přeskočit (všechny verze).** Tlačítko „Ukládat do složky aplikace“ při startu a v „Data a logy“. Na iPadu, kde okno výběru nepustilo dál, se nyní lze do aplikace dostat. Složka pro logy je v sekci „Složky“ vedle složky fotek. Část o logách je uspořádaná s vlastními ikonami.
 - „Odpojit“ a „Zastavit připojování“ fungují už na první klepnutí, i když se připojení přes USB nepodaří nebo se změnila adresa portu.
+- **Konverzace už při zobrazení „Nové zprávy“ neskáče.** Starší zprávy se posunou jedním plynulým pohybem.
 ## orig | Změny oproti originálu
 - Aktualizováno podle originálu ve verzi 2.8.6.
 

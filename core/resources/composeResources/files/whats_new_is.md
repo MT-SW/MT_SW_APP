@@ -113,6 +113,7 @@
 - **Nýrri gervigreindarvélar (allar útgáfur).** Aðstoðarmaðurinn, þýðandinn og raddinnsláttur nota llama.cpp b13665 og whisper.cpp 1.9.6. Forritið sækir vélina aftur. Wire (OnDemand og Sniffer) er einnig uppfært í 7.2.2.
 - Ný líkön til niðurhals: Bielik 11B v3.2, Qwen4 35B A3B. Forritið fjarlægir fyrri líkönin (Bielik 11B v3, Qwen 3.6) sjálft; ný sækir þú sjálf(ur).
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
+- **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
 - **Þrívíddarlíkan tækisins (iPhone, iPad).** Sýnin uppfærist strax þegar bananinn til samanburðar bætist við.
 - **TAK.** Skilaboð til TAK forrita eru send í réttri röð.
@@ -163,6 +164,7 @@
 - **Próf aðstoðarmanns og /sprzet á íslensku (allar útgáfur).** Í íslensku forritinu voru prófunarspurningin og búnaðarskýrslan á ensku. Nú hafa þær tungumál forritsins, og staðurinn þar sem raddritun virkar er lýstur á íslensku. Á íslensku er líka samanburður á NPU og skjákorti. Á iPhone/iPad sýnir raddritunarprófið hvar hún virkar (áður „?“).
 - **Hægt er að sleppa vali á möppu fyrir atburðaskrár (allar útgáfur).** Hnappurinn „Vista í möppu forritsins“ við ræsingu og í „Gögn og atburðaskrár“. Á iPad, þar sem valgluggi hleypti ekki lengra, er nú hægt að komast inn í forritið. Mappan fyrir atburðaskrár er í hlutanum „Möppur“, við hliðina á myndamöppunni. Hlutinn um atburðaskrár er skipulagður, með sérstökum táknum.
 - „Aftengja“ og „Stöðva tengingu“ virka frá fyrsta smelli, líka þegar tengingin um USB mistekst eða heimilisfang tengis hefur breyst.
+- **Samtalið hoppar ekki lengur þegar „Ný skilaboð fyrir neðan“ birtist.** Eldri skilaboðin færast í einni mjúkri hreyfingu.
 ## orig | Breytingar frá upprunalegu
 - Uppfært í samræmi við upprunalega útgáfu 2.8.6.
 

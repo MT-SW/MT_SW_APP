@@ -113,6 +113,7 @@
 - **Uudemmat tekoälymoottorit (kaikki versiot).** Avustaja, kääntäjä ja sanelu käyttävät llama.cpp b13665 ja whisper.cpp 1.9.6. Sovellus lataa moottorin uudelleen. Wire (OnDemand ja Sniffer) on päivitetty myös versioon 7.2.2.
 - Uusia ladattavia malleja: Bielik 11B v3.2, Qwen4 35B A3B. Sovellus poistaa aiemmat (Bielik 11B v3, Qwen 3.6) itse; uudet lataat itse.
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
+- **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
 - **Laitteen 3D-malli (iPhone, iPad).** Näkymä päivittyy heti, kun vertailubanaani lisätään.
 - **TAK.** Viestit TAK-ohjelmille lähetetään järjestyksessä.
@@ -163,6 +164,7 @@
 - **Avustajan testi ja /sprzet suomeksi (kaikki versiot).** Suomenkielisessä sovelluksessa testikysymys ja laiteraportti olivat englanniksi. Nyt ne ovat sovelluksen kielellä, ja sanelun toimipaikka on kuvattu suomeksi. Suomeksi on myös NPU:n ja näytönohjaimen vertailu. iPhonessa/iPadissa sanelutesti näyttää, missä se toimii (aiemmin ”?”).
 - **Lokikansion valinnan voi ohittaa (kaikki versiot).** Painike ”Tallenna sovelluksen kansioon” käynnistyksessä ja kohdassa ”Data ja lokit”. iPadilla, jossa valintaikkuna ei päästänyt eteenpäin, sovellukseen pääsee nyt. Lokikansio on kohdassa ”Kansiot” kuvakansion vieressä. Lokeja koskeva osa on järjestetty ja siinä on omat kuvakkeet.
 - ”Irrota” ja ”Lopeta yhdistäminen” toimivat ensimmäisestä napsautuksesta, myös kun USB-yhteys ei onnistu tai portin osoite on vaihtunut.
+- **Keskustelu ei enää hypi, kun ilmestyy „Uudet viestit alla“.** Vanhemmat viestit siirtyvät yhdellä sujuvalla liikkeellä.
 ## orig | Muutokset alkuperäiseen verrattuna
 - Päivitetty alkuperäisen versioon 2.8.6.
 

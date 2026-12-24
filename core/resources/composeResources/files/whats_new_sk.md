@@ -113,6 +113,7 @@
 - **Novšie AI motory (všetky verzie).** Asistent, prekladateľ a diktovanie používajú llama.cpp b13665 a whisper.cpp 1.9.6. Aplikácia motor stiahne znova. Aktualizovaný je aj Wire (OnDemand a Sniffer) na verziu 7.2.2.
 - Nové modely na stiahnutie: Bielik 11B v3.2, Qwen4 35B A3B. Predchádzajúce (Bielik 11B v3, Qwen 3.6) aplikácia sama odstráni; nové si stiahnete sami.
 - Zoznam uzlov a správy: zariadenie, ktoré paket preposlalo, je zobrazené ako malá plaketa vo svojej farbe s krátkym názvom namiesto obyčajného textu.
+- **Menej upozornení na nové správy v konverzácii.** Upozornenie a počet dole sa zobrazia až od 10 nových; menej sa jednoducho zasunie samo.
 ## fix | Opravené chyby
 - **3D model zariadenia (iPhone, iPad).** Po pridaní banánu na porovnanie sa zobrazenie hneď obnoví.
 - **TAK.** Správy do programov TAK odchádzajú v poradí.
@@ -163,6 +164,7 @@
 - **Test asistenta a /sprzet po poľsky (všetky verzie).** V poľskej aplikácii mali byť otázka na test a správa o hardvéri v angličtine. Teraz má jazyk aplikácie a miesto diktovania je opísané po poľsky. Po poľsky je aj porovnanie NPU a grafickej karty. Na iPhone/iPad test diktovania ukazuje, kde funguje (predtým „?“).
 - **Možnosť preskočiť výber priečinka na logy (všetky verzie).** Tlačidlo „Ukladať do priečinka aplikácie“ pri štarte a v „Dáta a logy“. Na iPad, kde výber nepustil ďalej, sa dá teraz vstúpiť do aplikácie. Priečinok na logy je v sekcii „Priečinky“, vedľa priečinka fotiek. Časť o logoch je upratovaná, s osobitnými ikonami.
 - „Odpojiť“ a „Zastaviť pripájanie“ fungujú už na prvé ťuknutie, aj keď sa pripojenie cez USB nepodarí alebo sa zmenila adresa portu.
+- **Konverzácia už nepreskakuje, keď sa objaví „Nové správy nižšie“.** Staršie správy sa posunú jedným plynulým pohybom.
 ## orig | Zmeny oproti originálu
 - Aktualizované na originál vo verzii 2.8.6.
 

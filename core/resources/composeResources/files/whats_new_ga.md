@@ -113,6 +113,7 @@
 - **Innill AI níos nuaí (gach leagan).** Úsáideann an cúntóir, an t-aistritheoir agus an dictéáil llama.cpp b13665 agus whisper.cpp 1.9.6. Íoslódálfaidh an aip an innill as an nua. Nuashonraíodh Wire (OnDemand agus Sniffer) go 7.2.2 freisin.
 - Samhlacha nua le híoslódáil: Bielik 11B v3.2, Qwen4 35B A3B. Baineann an aip na cinn roimhe seo (Bielik 11B v3, Qwen 3.6) léi féin; íoslódálann tú féin na cinn nua.
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
+- **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
 - **Samhail 3D den ghléas (iPhone, iPad).** Nuashonraítear an radharc láithreach nuair a chuirtear an banana leis le comparáid.
 - **TAK.** Seoltar teachtaireachtaí chuig cláir TAK in ord.
@@ -163,6 +164,7 @@
 - **Tástáil an chúntóra agus /sprzet as Polainnis (gach leagan).** San fheidhmchlár Polainnise bhí an cheist thástála agus an tuairisc ar an ngléasra as Béarla. Anois tá teanga na feidhmchláir acu, agus tá an áit a n-oibríonn an diktáil curtha síos as Polainnis. As Polainnis freisin tá an comparáid idir NPU agus an cárta grafach. Ar iPhone/iPad taispeánann tástáil na diktála cá n-oibríonn sí (roimhe seo “?”).
 - **Is féidir an fillteán logála a roghnú a sheachaint (gach leagan).** Cnaipe “Sábháil i bhfillteán na feidhmchláir” ag an tosach agus i “Sonraí agus logáil”. Ar iPad, áit nach ligfeadh an fhuinneog roghnúcháin dul ar aghaidh, is féidir dul isteach san fheidhmchlár anois. Tá an fillteán logála sa roinn “Fillteáin”, in aice le fillteán na ngrianghraf. Tá an chuid faoi logáil eagraithe, le deilbhíní ar leith.
 - “Dícheangail” agus “Stop an ceangal” oibríonn siad ón gcéad chliceáil, fiú nuair nach n-éireoidh leis an ceangal tríd an USB nó nuair a athraíonn seoladh an phoirt.
+- **Ní léimeann an comhrá a thuilleadh nuair a thagann “Teachtaireachtaí nua thíos” aníos.** Bogann na teachtaireachtaí níos sine i ngluaiseacht amháin réidh.
 ## orig | Athruithe ar an mbunleagan
 - Nuashonraíodh go dtí an bunleagan i leagan 2.8.6.
 

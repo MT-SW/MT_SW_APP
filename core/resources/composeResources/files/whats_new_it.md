@@ -113,6 +113,7 @@
 - **Motori AI più recenti (tutte le versioni).** Assistente, traduttore e dettatura usano llama.cpp b13665 e whisper.cpp 1.9.6. L'app scaricherà di nuovo il motore. Aggiornato anche Wire (OnDemand e Sniffer) alla 7.2.2.
 - Nuovi modelli da scaricare: Bielik 11B v3.2, Qwen4 35B A3B. L’app rimuove da sola i precedenti (Bielik 11B v3, Qwen 3.6); i nuovi li scarichi tu.
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
+- **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
 - **Modello 3D del dispositivo (iPhone, iPad).** La vista si aggiorna subito quando si aggiunge la banana per confronto.
 - **TAK.** I messaggi ai programmi TAK vengono inviati in ordine.
@@ -163,6 +164,7 @@
 - **Test dell'assistente e /sprzet in polacco (tutte le versioni).** Nell'app polacca il test e il rapporto sull'hardware erano in inglese. Ora usano la lingua dell'app, e il luogo di funzionamento della dettatura è descritto in polacco. In polacco c'è anche il confronto tra NPU e scheda grafica. Su iPhone/iPad il test della dettatura mostra dove funziona (prima “?”).
 - **Si può saltare la scelta della cartella dei log (tutte le versioni).** Pulsante “Salva nella cartella dell'app” all'avvio e in “Dati e log”. Su iPad, dove la finestra di scelta non lasciava andare avanti, ora si può entrare nell'app. La cartella dei log è nella sezione “Cartelle”, accanto alla cartella delle foto. La parte sui log è riordinata, con icone separate.
 - «Disconnetti» e «Interrompi connessione» funzionano al primo tocco, anche quando la connessione USB fallisce o l’indirizzo della porta è cambiato.
+- **La conversazione non salta più quando compare «Nuovi messaggi sotto».** I messaggi più vecchi si spostano con un unico movimento fluido.
 ## orig | Modifiche rispetto all'originale
 - Aggiornato all'originale nella versione 2.8.6.
 

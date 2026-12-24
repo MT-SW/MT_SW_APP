@@ -113,6 +113,7 @@
 - **Daha yeni yapay zekâ motorları (tüm sürümler).** Asistan, çevirmen ve sesle yazma llama.cpp b13665 ve whisper.cpp 1.9.6 kullanır. Uygulama motoru baştan indirecek. Wire (OnDemand ve Sniffer) de 7.2.2 sürümüne güncellendi.
 - İndirilebilecek yeni modeller: Bielik 11B v3.2, Qwen4 35B A3B. Uygulama öncekileri (Bielik 11B v3, Qwen 3.6) kendisi siler; yenileri siz indirirsiniz.
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
+- **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
 - **Cihazın 3D modeli (iPhone, iPad).** Karşılaştırma muzu eklendiğinde görünüm hemen yenilenir.
 - **TAK.** TAK programlarına iletiler sırayla gönderilir.
@@ -163,6 +164,7 @@
 - **Asistan testi ve /sprzet Lehçe (tüm sürümler).** Lehçe uygulamada test sorusu ve donanım raporu İngilizceydi. Artık uygulamanın dilinde; sesle yazmanın nerede çalıştığı da Lehçe açıklanır. NPU ile ekran kartının karşılaştırması da Lehçedir. iPhone/iPad'de sesle yazma testi, işlemin nerede çalıştığını gösterir (önceden „?”).
 - **Günlük klasörü seçimi atlanabilir (tüm sürümler).** Açılışta ve „Veriler ve günlükler” bölümünde „Uygulama klasörüne kaydet” düğmesi vardır. Seçim penceresinin ilerlemesine izin vermediği iPad'de artık uygulamaya girilebilir. Günlük klasörü „Klasörler” bölümünde, fotoğraf klasörünün yanındadır. Günlüklerle ilgili bölüm düzenlendi ve ayrı simgeleri var.
 - “Bağlantıyı kes” ve “Bağlanmayı durdur” ilk dokunuşta çalışır; USB ile bağlanma başarısız olduğunda veya bağlantı noktası adresi değiştiğinde de.
+- **“Yeni mesajlar aşağıda” göründüğünde sohbet artık zıplamıyor.** Eski mesajlar tek ve akıcı bir hareketle yer değiştirir.
 ## orig | Orijinale göre değişiklikler
 - Orijinal 2.8.6 sürümüne güncellendi.
 

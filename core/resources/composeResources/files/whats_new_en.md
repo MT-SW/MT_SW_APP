@@ -115,6 +115,7 @@
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b13665 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 - **Newer AI models (all versions).** New models to download: Bielik 11B v3.2, Qwen4 35B A3B. The app removes the previous ones (Bielik 11B v3, Qwen 3.6) by itself; you download the new ones yourself.
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
+- **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
 - **3D device model (iPhone, iPad).** The view updates at once when the banana for scale is added.
 - **TAK.** Messages to TAK clients are sent in order.
@@ -165,6 +166,7 @@
 - **Assistant test and /sprzet in the app's language (all versions).** In the Polish app the test question and the hardware report came out in English. Both now use the app's language, and the place where dictation runs is written in Polish there. The NPU and graphics card comparison follows the app's language too. On iPhone/iPad the dictation test now says where dictation runs (it showed “?”).
 - **The log folder choice can be skipped (all versions).** The “Save in the app folder” button at start and in “Data and logs”. On an iPad where the folder window did not let through, the app can now be entered. The log folder is in the “Folders” section, next to the photo folder. The log section is tidied, with separate icons.
 - “Disconnect” and “Stop connecting” work on the first tap, also when connecting over USB fails or the port address has changed.
+- **The conversation no longer hops when “New messages below” appears.** The older messages move in one smooth motion.
 ## orig | Changes against the original
 - Updated to the original app, version 2.8.6.
 

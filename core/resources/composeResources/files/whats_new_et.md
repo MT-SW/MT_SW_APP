@@ -113,6 +113,7 @@
 - **Uuemad AI mootorid (kõik versioonid).** Assistent, tõlk ja diktaat kasutavad llama.cpp b13665 ja whisper.cpp 1.9.6. Rakendus laadib mootori uuesti alla. Uuendatud on ka Wire (OnDemand ja Sniffer) versioonini 7.2.2.
 - Uued allalaaditavad mudelid: Bielik 11B v3.2, Qwen4 35B A3B. Eelmised (Bielik 11B v3, Qwen 3.6) eemaldab rakendus ise; uued laadid alla ise.
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
+- **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
 - **Seadme 3D-mudel (iPhone, iPad).** Vaade uueneb kohe, kui võrdluseks lisatakse banaan.
 - **TAK.** Sõnumid TAK-programmidele saadetakse järjekorras.
@@ -163,6 +164,7 @@
 - **Assistendi test ja /sprzet eesti keeles (kõik versioonid).** Eesti keeles rakenduses olid testküsimus ja seadmeraport inglise keeles. Nüüd on neil rakenduse keel ja diktaadi töökoha kirjeldus on eesti keeles. Eesti keeles on ka võrdlus NPU ja graafikakaardi vahel. iPhone/iPad-il näitab diktaadi test, kus see töötab (varem „?”).
 - **Logide kausta valiku võib vahele jätta (kõik versioonid).** Nupp „Salvesta rakenduse kaustas” käivitamisel ja jaotises „Andmed ja logid”. iPadis, kus valikuaken ei lubanud edasi, pääseb nüüd rakendusse. Logide kaust on jaotises „Kaustad”, fotokausta kõrval. Logide osa on korrastatud, eraldi ikoonidega.
 - „Katkesta ühendus” ja „Peata ühendamine” töötavad esimesest klõpsust, ka siis, kui USB ühendamine ebaõnnestub või pordi aadress muutus.
+- **Vestlus ei hüppa enam, kui ilmub „Uued sõnumid allpool“.** Vanemad sõnumid liiguvad ühe sujuva liigutusega.
 ## orig | Muudatused originaalist
 - Uuendatud originaali versioonile 2.8.6.
 

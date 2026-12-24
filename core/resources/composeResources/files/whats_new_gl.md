@@ -113,6 +113,7 @@
 - **Motores de IA máis novos (todas as versións).** O asistente, o tradutor e o ditado usan llama.cpp b13665 e whisper.cpp 1.9.6. A aplicación descargará o motor de novo. Tamén se actualizou Wire (OnDemand e Sniffer) á 7.2.2.
 - Novos modelos para descargar: Bielik 11B v3.2, Qwen4 35B A3B. A aplicación elimina soa os anteriores (Bielik 11B v3, Qwen 3.6); os novos descárgalos ti.
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
+- **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
 - **Modelo 3D do dispositivo (iPhone, iPad).** A vista actualízase ao momento ao engadir o plátano para comparar.
 - **TAK.** As mensaxes aos programas TAK envíanse en orde.
@@ -163,6 +164,7 @@
 - **Proba do asistente e /sprzet en galego (todas as versións).** Na aplicación en polaco a pregunta de proba e o informe do equipo estaban en inglés. Agora teñen o idioma da aplicación, e o lugar de funcionamento do ditado está descrito en galego. En galego está tamén a comparación da NPU e da tarxeta gráfica. En iPhone/iPad a proba do ditado amosa onde funciona (antes «?»).
 - **Pódese saltar a escolla do cartafol dos rexistros (todas as versións).** Botón «Gardar no cartafol da aplicación» ao iniciar e en «Datos e rexistros». No iPad, onde a xanela de escolla non deixaba seguir, agora pódese entrar na aplicación. O cartafol dos rexistros está na sección «Cartafoles», xunto ao cartafol das fotos. A parte dos rexistros está ordenada, con iconas propias.
 - «Desconectar» e «Deter conexión» funcionan desde o primeiro clic, tamén cando a conexión por USB non se consegue ou cambiou o enderezo do porto.
+- **A conversa xa non salta cando aparece «Novas mensaxes abaixo».** As mensaxes máis antigas móvense nun só movemento suave.
 ## orig | Cambios respecto ao orixinal
 - Actualizado ao orixinal na versión 2.8.6.
 

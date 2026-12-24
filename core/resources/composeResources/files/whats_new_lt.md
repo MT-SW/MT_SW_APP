@@ -113,6 +113,7 @@
 - **Naujesni DI varikliai (visos versijos).** Asistentas, vertėjas ir diktavimas naudoja llama.cpp b13665 ir whisper.cpp 1.9.6. Programa variklį parsisiųs iš naujo. Taip pat atnaujintas Wire (OnDemand ir Sniffer) iki 7.2.2.
 - Nauji atsisiunčiami modeliai: Bielik 11B v3.2, Qwen4 35B A3B. Ankstesnius (Bielik 11B v3, Qwen 3.6) programa pašalina pati; naujus atsisiunčiate patys.
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
+- **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
 - **3D įrenginio modelis (iPhone, iPad).** Pridėjus bananą palyginimui, vaizdas atsinaujina iš karto.
 - **TAK.** Žinutės TAK programoms siunčiamos iš eilės.
@@ -163,6 +164,7 @@
 - **Asistento testas ir /sprzet lietuviškai (visos versijos).** Lenkų kalbos programoje testo klausimas ir įrangos ataskaita buvo angliškai. Dabar jie naudoja programos kalbą, o diktavimo veikimo vieta aprašyta lietuviškai. Lietuviškai yra ir NPU bei vaizdo plokštės palyginimas. iPhone/iPad diktavimo testas rodo, kur ji veikia (anksčiau „?“).
 - **Žurnalų aplanko pasirinkimą galima praleisti (visos versijos).** Mygtukas „Rašyti į programos aplanką“ paleidžiant ir „Duomenys ir žurnalai“ skiltyje. iPad, kur pasirinkimo langas neleido toliau, dabar galima patekti į programą. Žurnalų aplankas yra skiltyje „Aplankai“ šalia nuotraukų aplanko. Žurnalų dalis sutvarkyta, su atskirais piktogramomis.
 - „Atjungti“ ir „Sustabdyti jungimą“ veikia nuo pirmo paspaudimo, taip pat kai jungimas per USB nepavyksta arba pasikeitė prievado adresas.
+- **Pokalbis nebešokinėja, kai pasirodo „Naujos žinutės žemiau“.** Senesnės žinutės persikelia vienu sklandžiu judesiu.
 ## orig | Pakeitimai, palyginti su originalu
 - Atnaujinta iki originalo 2.8.6 versijos.
 

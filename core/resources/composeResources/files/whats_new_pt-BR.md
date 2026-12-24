@@ -113,6 +113,7 @@
 - **Motores de IA mais recentes (todas as versões).** Assistente, tradutor e ditado usam llama.cpp b13665 e whisper.cpp 1.9.6. O aplicativo baixará o motor novamente. Wire (OnDemand e Sniffer) também foi atualizado para 7.2.2.
 - Novos modelos para baixar: Bielik 11B v3.2, Qwen4 35B A3B. O aplicativo remove sozinho os anteriores (Bielik 11B v3, Qwen 3.6); os novos você mesmo baixa.
 - Lista de nós e mensagens: o dispositivo que retransmitiu um pacote aparece como uma pequena placa na sua cor, com o nome curto, em vez de texto simples.
+- **Menos avisos sobre novas mensagens em uma conversa.** O aviso e o número embaixo aparecem só a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
 - **Modelo 3D do dispositivo (iPhone, iPad).** A visualização é atualizada na hora ao adicionar a banana para comparação.
 - **TAK.** As mensagens para programas TAK são enviadas em ordem.
@@ -163,6 +164,7 @@
 - **Teste do assistente e /sprzet no idioma do app (todas as versões).** Na versão em português, a pergunta de teste e o relatório de equipamento estavam em inglês. Agora usam o idioma do app, e o local de funcionamento do ditado é descrito em português. Também em português está a comparação de NPU e placa de vídeo. No iPhone/iPad, o teste de ditado mostra onde ele funciona (antes aparecia "?").
 - **Dá para pular a escolha de pasta para logs (todas as versões).** Botão "Salvar na pasta do app" na inicialização e em "Dados e logs". No iPad, onde a janela de escolha não deixava avançar, agora é possível entrar no app. A pasta de logs fica na seção "Pastas", ao lado da pasta de fotos. A parte sobre logs foi organizada, com ícones próprios.
 - “Desconectar” e “Parar conexão” funcionam no primeiro toque, mesmo quando a conexão por USB falha ou o endereço da porta mudou.
+- **A conversa não pula mais quando aparece “Novas mensagens abaixo”.** As mensagens mais antigas se movem em um único movimento suave.
 ## orig | Mudanças em relação ao original
 - Atualizado para o original na versão 2.8.6.
 
