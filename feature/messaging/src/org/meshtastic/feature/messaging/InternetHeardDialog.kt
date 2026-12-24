@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -74,7 +75,7 @@ internal fun canCheckInternet(): Boolean {
 /** The same answer in a window of its own, for a received message, which has no status window. */
 @Composable
 internal fun InternetHeardDialog(packetId: Int, onDismiss: () -> Unit) {
-    var asks by remember { mutableStateOf(0) }
+    var asks by remember { mutableIntStateOf(0) }
     InfoWindow(
         title = stringResource(Res.string.netcheck_title),
         onDismiss = onDismiss,
@@ -116,8 +117,8 @@ internal fun InternetHeardSection(packetId: Int, asks: Int) {
 
 /**
  * Which gateways received this channel message. The answer is remembered, so the person's pages are asked only when
- * nothing is remembered yet, or again on a press of the cloud ([asks]). Known nodes show their own plates; an unknown one
- * shows the last characters of its id.
+ * nothing is remembered yet, or again on a press of the cloud ([asks]). Known nodes show their own plates; an unknown
+ * one shows the last characters of its id.
  */
 @Composable
 private fun ColumnScope.Gateways(packetId: Int, asks: Int) {

@@ -117,7 +117,8 @@ class ScrollMomentum {
 
 /**
  * Like [smartScrollToIndex], but for a target that changes on the way (the next search result): the speed is kept in
- * [momentum] and bends towards the new target, so nothing stops or jerks. Cancel it and call again to change the target.
+ * [momentum] and bends towards the new target, so nothing stops or jerks. Cancel it and call again to change the
+ * target.
  */
 suspend fun LazyListState.steerToIndex(targetIndex: Int, momentum: ScrollMomentum, glideMs: Int, density: Float) {
     if (targetIndex < 0 || targetIndex >= layoutInfo.totalItemsCount) return
@@ -131,22 +132,25 @@ suspend fun LazyListState.steerToIndex(targetIndex: Int, momentum: ScrollMomentu
     scroll {
         var velocity = momentum.carried()
         var last = withFrameNanos { it }
-        while (true) {
+        var moving = true
+        while (moving) {
             val now = withFrameNanos { it }
             val seconds = ((now - last) / NANOS_PER_SECOND).coerceAtMost(LONGEST_FRAME_SECONDS)
             last = now
             val shown = layoutInfo.visibleItemsInfo.firstOrNull { it.index == targetIndex }
             val way = shown?.offset?.toFloat() ?: remainingPx(targetIndex)
-            if (abs(way) < ARRIVED_PX && abs(velocity) < ARRIVED_SPEED) break
-            // A critically damped spring: it gathers speed gently, brakes into the target and does not swing past.
-            velocity += (pull * pull * way - 2 * pull * velocity) * seconds
-            velocity = velocity.coerceIn(-fastest, fastest)
-            val step = velocity * seconds
-            val moved = scrollBy(step)
-            momentum.velocity = velocity
-            momentum.movedAt = TimeSource.Monotonic.markNow()
-            // The end of the list: the target cannot come any higher.
-            if (abs(step) >= 1f && moved == 0f) break
+            moving = abs(way) >= ARRIVED_PX || abs(velocity) >= ARRIVED_SPEED
+            if (moving) {
+                // A critically damped spring: it gathers speed gently, brakes into the target and does not swing past.
+                velocity += (pull * pull * way - 2 * pull * velocity) * seconds
+                velocity = velocity.coerceIn(-fastest, fastest)
+                val step = velocity * seconds
+                val moved = scrollBy(step)
+                momentum.velocity = velocity
+                momentum.movedAt = TimeSource.Monotonic.markNow()
+                // The end of the list: the target cannot come any higher.
+                moving = abs(step) < 1f || moved != 0f
+            }
         }
         momentum.velocity = 0f
     }

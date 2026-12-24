@@ -48,6 +48,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -168,10 +169,10 @@ import org.meshtastic.core.ui.icon.VolumeUp
 import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardSection
-import org.meshtastic.feature.messaging.rememberedGateways
 import org.meshtastic.feature.messaging.TranslationDialogState
 import org.meshtastic.feature.messaging.canCheckInternet
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
+import org.meshtastic.feature.messaging.rememberedGateways
 import org.meshtastic.proto.ChannelSet
 
 // region ── ScrollToBottomFab ──
@@ -197,7 +198,8 @@ fun BoxScope.ScrollToBottomFab(
     newestUnreadSender: String? = null,
 ) {
     val fabModifier = modifier.align(fabCorner()).padding(16.dp)
-    // MT_SW: the calm glide of our lists. The plain animated scroll jumps close to the end first when it is far (after a
+    // MT_SW: the calm glide of our lists. The plain animated scroll jumps close to the end first when it is far (after
+    // a
     // search), which looked like a hard jerk.
     val glideMs = rememberScrollGlideMillis()
     val onClick: () -> Unit = { listState.smartScrollToIndex(coroutineScope, 0, glideMs) }
@@ -878,7 +880,7 @@ fun MessageStatusDialog(
 ) {
     val (title, text) = message.getStatusStringRes(isDirectMessage)
     val checkInternet = !isDirectMessage && canCheckInternet()
-    var asks by remember(message.packetId) { mutableStateOf(0) }
+    var asks by remember(message.packetId) { mutableIntStateOf(0) }
     DeliveryInfo(
         title = title,
         resendOption = resendOption,
