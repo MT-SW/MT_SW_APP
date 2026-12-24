@@ -18,6 +18,15 @@ on:
         description: "whisper.cpp version (must match WHISPER_REF in ModelServerInstaller)"
         default: "v1.9.6"
         required: true
+      only:
+        description: "Co zbudować / What to build"
+        type: choice
+        default: "wszystko"
+        options:
+          - "wszystko"
+          - "llama"
+          - "dyktowanie"
+          - "dyktowanie NPU"
 
 permissions:
   contents: write
@@ -38,6 +47,7 @@ jobs:
 
   build:
     needs: release
+    if: ${{ !inputs.only || inputs.only == 'wszystko' || inputs.only == 'llama' }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -116,6 +126,7 @@ jobs:
 
   whisper:
     needs: release
+    if: ${{ !inputs.only || inputs.only == 'wszystko' || inputs.only == 'dyktowanie' }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -204,6 +215,7 @@ jobs:
   # shared libraries: the NPU programs (libggml-htp-v73/v75/v79/v81.so) are loaded by the NPU backend at run time.
   whisper-npu:
     needs: release
+    if: ${{ !inputs.only || inputs.only == 'wszystko' || inputs.only == 'dyktowanie NPU' }}
     runs-on: ubuntu-24.04
     steps:
       - name: Get whisper.cpp

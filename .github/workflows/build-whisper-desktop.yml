@@ -20,10 +20,16 @@ on:
         description: "whisper.cpp version (must match WHISPER_REF in ModelServerInstaller)"
         default: "v1.9.6"
         required: true
-      only_intel:
-        description: "Only llama for Intel Macs (skip the dictation builds)"
-        type: boolean
-        default: false
+      only:
+        description: "Co zbudować / What to build"
+        type: choice
+        default: "wszystko"
+        options:
+          - "wszystko"
+          - "dyktowanie Mac"
+          - "llama Mac Intel"
+          - "dyktowanie Linux"
+          - "dyktowanie Windows"
 
 permissions:
   contents: write
@@ -48,7 +54,7 @@ jobs:
 
   mac:
     needs: release
-    if: ${{ !inputs.only_intel }}
+    if: ${{ !inputs.only || inputs.only == 'wszystko' || inputs.only == 'dyktowanie Mac' }}
     runs-on: macos-26
     steps:
       - name: Get whisper.cpp
@@ -78,6 +84,7 @@ jobs:
   # llama.cpp for Intel Macs (processor only, as the official build used to be); the other systems take the official one.
   llama-mac-intel:
     needs: release
+    if: ${{ !inputs.only || inputs.only == 'wszystko' || inputs.only == 'llama Mac Intel' }}
     runs-on: macos-15-intel
     steps:
       - name: Get llama.cpp
@@ -107,7 +114,7 @@ jobs:
 
   linux:
     needs: release
-    if: ${{ !inputs.only_intel }}
+    if: ${{ !inputs.only || inputs.only == 'wszystko' || inputs.only == 'dyktowanie Linux' }}
     strategy:
       fail-fast: false
       matrix:
@@ -150,7 +157,7 @@ jobs:
 
   windows:
     needs: release
-    if: ${{ !inputs.only_intel }}
+    if: ${{ !inputs.only || inputs.only == 'wszystko' || inputs.only == 'dyktowanie Windows' }}
     runs-on: windows-2022
     steps:
       - name: Get whisper.cpp
