@@ -95,7 +95,7 @@ private const val MAP_BUILT_LATE_AT = 0.42f
  * fade: waiting for them and then fading quickly showed an empty screen and then the map all at once.
  */
 private const val LATE_TILES_GRACE_MS = 0L
-private const val LATE_FADE_MS = 400
+private const val LATE_FADE_MS = 280
 
 /**
  * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
