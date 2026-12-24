@@ -85,15 +85,18 @@ private const val HIDDEN_ALPHA = 0.01f
 private const val MAP_BUILT_AT = 0.3f
 
 /**
- * On Android the map is built when most of the entrance is over: late enough that the pause falls where the screen
- * barely moves, early enough that the two fade into each other without a long empty screen.
+ * On Android the map is built early in the entrance, as on the iPhone: built later it was drawn noticeably late.
  */
-private const val MAP_BUILT_LATE_AT = 0.6f
+private const val MAP_BUILT_LATE_AT = 0.3f
+
+/** On Android, where the map already comes later: a shorter wait for the tiles and a quicker fade. */
+private const val LATE_TILES_GRACE_MS = 120L
+private const val LATE_FADE_MS = 220
 
 /**
  * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
  * the tap on the tab seemed to do nothing, so first the screen comes in with a waiting circle and then the map is built
- * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built near the end of the entrance.
+ * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built early in the entrance.
  */
 @Composable
 internal fun rememberMapMayBeBuilt(): Boolean {
@@ -195,10 +198,11 @@ internal fun Modifier.mapReveal(mapState: MapState): Modifier {
                 mapState.events.first { it is MapEvent.FrameRendered }
             }
         if (drawn != null) {
-            idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
+            idle = withTimeoutOrNull(if (mapBuiltAfterScreen) LATE_TILES_GRACE_MS else TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
         }
         Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
-        shown.animateTo(1f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
+        val fadeMs = if (mapBuiltAfterScreen) LATE_FADE_MS else FADE_MS
+        shown.animateTo(1f, tween((fadeMs * scale).roundToInt(), easing = LinearEasing))
     }
     return graphicsLayer { alpha = shown.value }
 }
