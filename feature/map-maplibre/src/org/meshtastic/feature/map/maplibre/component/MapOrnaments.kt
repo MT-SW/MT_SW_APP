@@ -43,13 +43,18 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.filterIsInstance
 import org.maplibre.compose.map.LocalMapState
 import org.maplibre.compose.map.MapEvent
+import org.maplibre.compose.map.MapState
 import org.maplibre.compose.overlay.AttributionDefaults
 import org.maplibre.compose.overlay.BasicAttributionLinks
 import org.maplibre.compose.overlay.BasicDisappearingScaleBar
 import org.maplibre.compose.overlay.LocalViewportInsets
+import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 import org.maplibre.compose.overlay.MaplibreLogo
 import org.maplibre.compose.overlay.attributions
-import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
+import kotlin.math.floor
+import kotlin.math.log10
+import kotlin.math.pow
+import kotlin.math.roundToInt
 
 /**
  * The map's own ornaments: a scale bar while zooming, and the logo and attribution along the bottom.
@@ -74,6 +79,7 @@ import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 internal fun meshMapOrnaments(extraCredits: List<String>): MaplibreOverlay = MaplibreOverlay {
     val mapState = checkNotNull(LocalMapState.current)
     val viewportInsets = LocalViewportInsets.current
+    val scale = rememberScaleInput(mapState)
 
     // A custom overlay fills the map and the library keeps its own inset helper internal, so the scale bar has to
     // carry the viewport insets, safe-area insets and edge margin that the built-in controls apply for themselves.
@@ -87,8 +93,8 @@ internal fun meshMapOrnaments(extraCredits: List<String>): MaplibreOverlay = Map
     ) {
         // Below the toolbar at the top, so the scale does not run under it.
         BasicDisappearingScaleBar(
-            metersPerDp = { mapState.viewport?.metersPerDpAtCenter() ?: 0.0 },
-            zoom = { mapState.cameraPosition.zoom },
+            metersPerDp = { scale.metersPerDp },
+            zoom = { scale.zoom },
             modifier = Modifier.align(Alignment.TopStart).padding(top = SCALE_BAR_TOP_DP.dp),
         )
         // Ours rather than the library's button (which let the credit run under the logo): the credit takes at most
@@ -103,6 +109,35 @@ internal fun meshMapOrnaments(extraCredits: List<String>): MaplibreOverlay = Map
         )
     }
 }
+
+/** What the scale bar is drawn from. */
+private data class ScaleInput(val metersPerDp: Double, val zoom: Double)
+
+/**
+ * MT_SW: the camera in steps too small to see on the bar. Read directly, it recomposed the bar (and measured its text
+ * again) on every frame of a pan, for a length that had not changed by a pixel.
+ */
+@Composable
+private fun rememberScaleInput(mapState: MapState): ScaleInput {
+    val input by
+        remember(mapState) {
+            derivedStateOf {
+                ScaleInput(
+                    metersPerDp = threeDigits(mapState.viewport?.metersPerDpAtCenter() ?: 0.0),
+                    zoom = (mapState.cameraPosition.zoom * ZOOM_STEPS).roundToInt() / ZOOM_STEPS,
+                )
+            }
+        }
+    return input
+}
+
+private fun threeDigits(value: Double): Double {
+    if (!value.isFinite() || value <= 0.0) return 0.0
+    val step = 10.0.pow(floor(log10(value)) - 2)
+    return (value / step).roundToInt() * step
+}
+
+private const val ZOOM_STEPS = 20.0
 
 /** The scale bar sits this far from the top, under the toolbar of the main map. */
 private const val SCALE_BAR_TOP_DP = 64
@@ -120,6 +155,7 @@ private const val MAIN_CREDIT_WIDTH_FRACTION = 0.7f
 internal val CollapsedAttributionOrnaments: MaplibreOverlay = MaplibreOverlay {
     val mapState = checkNotNull(LocalMapState.current)
     val viewportInsets = LocalViewportInsets.current
+    val scale = rememberScaleInput(mapState)
     Box(
         modifier =
         Modifier.fillMaxSize()
@@ -129,8 +165,8 @@ internal val CollapsedAttributionOrnaments: MaplibreOverlay = MaplibreOverlay {
             .padding(MaplibreOverlay.Spacing),
     ) {
         BasicDisappearingScaleBar(
-            metersPerDp = { mapState.viewport?.metersPerDpAtCenter() ?: 0.0 },
-            zoom = { mapState.cameraPosition.zoom },
+            metersPerDp = { scale.metersPerDp },
+            zoom = { scale.zoom },
             modifier = Modifier.align(Alignment.TopStart),
         )
         MaplibreLogo(Modifier.align(Alignment.BottomStart))
