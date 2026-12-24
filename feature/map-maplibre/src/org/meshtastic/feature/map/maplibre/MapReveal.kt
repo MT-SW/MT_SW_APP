@@ -216,7 +216,8 @@ internal fun Modifier.mapReveal(mapState: MapState): Modifier {
             idle = withTimeoutOrNull(grace) { mapState.events.first { it is MapEvent.Idle } } != null
         }
         Logger.withTag("MapDrawn").d {
-            "map emerging: built after $builtAt ms, first frame ${drawn != null} after $drawnAt ms, tiles ready $idle"
+            "map emerging ($mapRendererUsed): built after $builtAt ms, " +
+                "first frame ${drawn != null} after $drawnAt ms, tiles ready $idle after ${since()} ms"
         }
         val fadeMs = if (mapBuiltAfterScreen) LATE_FADE_MS else FADE_MS
         shown.animateTo(1f, tween((fadeMs * scale).roundToInt(), easing = LinearEasing))

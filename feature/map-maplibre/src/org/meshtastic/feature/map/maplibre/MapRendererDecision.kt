@@ -59,6 +59,9 @@ internal fun decideMapRenderer(
     else -> MapRendererChoice.OpenGl to "wcześniejsza próba Vulkana się nie udała"
 }
 
+/** The graphics API the map was last set up with, where the app chooses it; named in the log's start times. */
+internal var mapRendererUsed = "domyślny"
+
 /** The latest error from the map library that speaks of its drawing, for the trial to act on. */
 internal val mapDrawingErrors = MutableStateFlow<String?>(null)
 

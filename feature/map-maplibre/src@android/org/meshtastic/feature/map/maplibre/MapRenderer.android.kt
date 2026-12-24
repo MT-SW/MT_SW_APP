@@ -132,6 +132,7 @@ internal actual fun rememberMapRenderOptions(primary: Boolean): RenderOptions {
     // Only the primary map resolves, and so starts a trial: the others take Vulkan once it has passed.
     val choice = if (primary) MapRenderer.resolve(context) else MapRenderer.choice
     val vulkan = choice == MapRendererChoice.Vulkan || (primary && choice == MapRendererChoice.Trial)
+    if (primary) mapRendererUsed = if (vulkan) "Vulkan" else "OpenGL"
     return remember(vulkan) {
         RenderOptions {
             maximumFps = MAP_MAXIMUM_FPS
