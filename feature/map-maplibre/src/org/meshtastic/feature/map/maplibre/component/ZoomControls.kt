@@ -122,7 +122,9 @@ internal fun BoxScope.MapZoom(
             {
                 val target = if (tilted) 0.0 else TILT_3D_DEGREES
                 Logger.i { "Mapa: przycisk widoku 3D, pochylenie ${mapState.cameraPosition.pitch} -> $target" }
-                scope.onOpenMap(mapState) { animateCamera(CameraUpdate(pitch = target), CameraAnimation.Ease.Standard) }
+                scope.onOpenMap(mapState) {
+                    animateCamera(CameraUpdate(pitch = target), CameraAnimation.Ease.Standard)
+                }
             }
         } else {
             null

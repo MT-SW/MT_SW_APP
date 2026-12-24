@@ -79,7 +79,8 @@ class HistorySourcePrefsImpl(
         }
     }
 
-    private fun decodeHeard(text: String?): Map<Int, List<Int>> = text.orEmpty()
+    private fun decodeHeard(text: String?): Map<Int, List<Int>> = text
+        .orEmpty()
         .lines()
         .mapNotNull { line ->
             val id = line.substringBefore('|').toIntOrNull()
