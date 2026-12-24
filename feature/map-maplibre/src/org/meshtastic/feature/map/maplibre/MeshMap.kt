@@ -596,7 +596,7 @@ private fun FrameOnce(enabled: Boolean, nodes: List<Node>, mapState: MapState) {
     if (!enabled) return
 
     var hasFramed by remember { mutableStateOf(false) }
-    val hasViewport = mapState.viewport != null
+    val hasViewport by remember(mapState) { derivedStateOf { mapState.viewport != null } }
     // The node list is read through a snapshot rather than keyed on, so an arriving packet cannot cancel this.
     // Keying on it meant the effect restarted mid-fit: `frameBounds` suspends, and whether the latch was set
     // before the call (fit lost, latch kept, mesh never framed) or after it (latch lost to a user pan, so a later
@@ -650,7 +650,7 @@ private fun ResetViewOnTabPress(nodes: List<Node>, mapState: MapState) {
 @Composable
 private fun FlyToTripMoment(mapState: MapState) {
     val moment = TripViewRequest.moment.collectAsStateWithLifecycle().value
-    val hasViewport = mapState.viewport != null
+    val hasViewport by remember(mapState) { derivedStateOf { mapState.viewport != null } }
     LaunchedEffect(moment, hasViewport) {
         if (moment == null || !hasViewport) return@LaunchedEffect
         mapState.animateCamera(
@@ -674,7 +674,7 @@ private fun FlyToTripMoment(mapState: MapState) {
 private fun FlyToFocusedNode(focusNodeNum: Int?, focusedNode: Node?, mapState: MapState) {
     if (focusNodeNum == null) return
 
-    val hasViewport = mapState.viewport != null
+    val hasViewport by remember(mapState) { derivedStateOf { mapState.viewport != null } }
     val currentNode by rememberUpdatedState(focusedNode)
     LaunchedEffect(focusNodeNum, hasViewport) {
         if (!hasViewport) return@LaunchedEffect

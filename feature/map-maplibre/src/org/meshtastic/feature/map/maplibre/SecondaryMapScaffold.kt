@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -37,6 +38,7 @@ import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MapUiOptions
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.rememberMapState
+import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 import org.maplibre.compose.overlay.include
 import org.maplibre.spatialk.geojson.BoundingBox
 import org.meshtastic.core.ui.theme.PauseGrayscaleLayer
@@ -53,7 +55,6 @@ import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.toBaseStyle
 import org.meshtastic.feature.map.maplibre.style.zoomRange
 import kotlin.time.Duration
-import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 
 /**
  * The map state the maps outside the main one all share.
@@ -198,7 +199,7 @@ internal fun FitBoundsOnceVisible(
     // camera, but waiting inside leaves the call cancellable for the whole time the map has yet to render, and it
     // is cancelled by user input as well as by [key]: a fit lost that way is not retried until [key] changes
     // again, which for these maps may be never.
-    val hasViewport = mapState.viewport != null
+    val hasViewport by remember(mapState) { derivedStateOf { mapState.viewport != null } }
     val fitPadding = padding.toDpPadding(LocalLayoutDirection.current)
     LaunchedEffect(key, hasViewport) {
         if (!hasViewport) return@LaunchedEffect
