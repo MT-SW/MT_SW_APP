@@ -167,6 +167,7 @@ import org.meshtastic.core.ui.icon.VolumeUp
 import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardSection
+import org.meshtastic.feature.messaging.rememberedGateways
 import org.meshtastic.feature.messaging.TranslationDialogState
 import org.meshtastic.feature.messaging.canCheckInternet
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
@@ -873,7 +874,7 @@ fun MessageStatusDialog(
 ) {
     val (title, text) = message.getStatusStringRes(isDirectMessage)
     val checkInternet = !isDirectMessage && canCheckInternet()
-    var asked by remember(message.packetId) { mutableStateOf(false) }
+    var asks by remember(message.packetId) { mutableStateOf(0) }
     DeliveryInfo(
         title = title,
         resendOption = resendOption,
@@ -883,8 +884,13 @@ fun MessageStatusDialog(
         relayNodes = relayNodes,
         onConfirm = onResend,
         onDismiss = onDismiss,
-        info = if (checkInternet) ({ InternetHeardButton(onClick = { asked = true }) }) else null,
-        extra = if (checkInternet && asked) ({ InternetHeardSection(message.packetId) }) else null,
+        info = if (checkInternet) ({ InternetHeardButton(onClick = { asks++ }) }) else null,
+        extra =
+        if (checkInternet && (asks > 0 || rememberedGateways(message.packetId) != null)) {
+            ({ InternetHeardSection(message.packetId, asks) })
+        } else {
+            null
+        },
     )
 }
 

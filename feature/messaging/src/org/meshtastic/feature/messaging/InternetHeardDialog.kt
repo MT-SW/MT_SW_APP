@@ -74,14 +74,15 @@ internal fun canCheckInternet(): Boolean {
 /** The same answer in a window of its own, for a received message, which has no status window. */
 @Composable
 internal fun InternetHeardDialog(packetId: Int, onDismiss: () -> Unit) {
+    var asks by remember { mutableStateOf(0) }
     InfoWindow(
         title = stringResource(Res.string.netcheck_title),
         onDismiss = onDismiss,
         compact = true,
-        info = { InfoButton(Res.string.netcheck_title, Res.string.netcheck_info) },
+        info = { InternetHeardButton(onClick = { asks++ }) },
     ) {
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Gateways(packetId)
+            Gateways(packetId, asks)
         }
     }
 }
@@ -95,26 +96,36 @@ internal fun InternetHeardButton(onClick: () -> Unit) {
     InfoButton(Res.string.netcheck_title, Res.string.netcheck_info)
 }
 
-/** Under the relays, once the cloud was pressed. */
+/** The gateways remembered for the message, or null when the pages have not found any yet. */
 @Composable
-internal fun InternetHeardSection(packetId: Int) {
+internal fun rememberedGateways(packetId: Int): List<Int>? {
+    val prefs = remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs }
+    return prefs?.heard?.collectAsStateWithLifecycle()?.value?.get(packetId)
+}
+
+/** Under the relays: at once when remembered, otherwise once the cloud was pressed ([asks] counts the presses). */
+@Composable
+internal fun InternetHeardSection(packetId: Int, asks: Int) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Gateways(packetId)
+        Gateways(packetId, asks)
     }
 }
 
 /**
- * Which gateways received this channel message, asked of the person's pages once, when shown. Known nodes show their
- * own plates; an unknown one shows the last characters of its id.
+ * Which gateways received this channel message. The answer is remembered, so the person's pages are asked only when
+ * nothing is remembered yet, or again on a press of the cloud ([asks]). Known nodes show their own plates; an unknown one
+ * shows the last characters of its id.
  */
 @Composable
-private fun ColumnScope.Gateways(packetId: Int) {
+private fun ColumnScope.Gateways(packetId: Int, asks: Int) {
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
-    var gateways by remember { mutableStateOf<List<Node>?>(null) }
-    LaunchedEffect(packetId) {
+    val remembered = rememberedGateways(packetId)
+    var answered by remember(packetId) { mutableStateOf<List<Int>?>(null) }
+    LaunchedEffect(packetId, asks) {
+        if (asks == 0 && graph.historySourcePrefs.heard.value[packetId] != null) return@LaunchedEffect
         val numbers = coroutineScope {
             graph.historySourcePrefs.sources.value
                 .filter { it.type.tellsGateways }
@@ -124,8 +135,12 @@ private fun ColumnScope.Gateways(packetId: Int) {
                 .distinct()
         }
         Logger.i { "Who received: ${numbers.size} gateways found" }
-        val known = graph.nodeRepository.nodeDBbyNum.value
-        gateways = numbers.map { num ->
+        graph.historySourcePrefs.rememberHeard(packetId, numbers)
+        answered = numbers
+    }
+    val known = graph.nodeRepository.nodeDBbyNum.value
+    val found =
+        (remembered ?: answered)?.map { num ->
             known[num]?.takeIf { it.user.short_name.isNotEmpty() }
                 ?: Node(
                     num = num,
@@ -135,8 +150,6 @@ private fun ColumnScope.Gateways(packetId: Int) {
                         .build(),
                 )
         }
-    }
-    val found = gateways
     when {
         found == null -> CircularProgressIndicator()
 

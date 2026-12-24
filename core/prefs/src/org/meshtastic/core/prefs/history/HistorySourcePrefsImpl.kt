@@ -60,6 +60,34 @@ class HistorySourcePrefsImpl(
             .map { it[FILL]?.toIntOrNull() ?: HistoryHours.FILL_DEFAULT }
             .stateIn(scope, SharingStarted.Eagerly, HistoryHours.FILL_DEFAULT)
 
+    override val heard: StateFlow<Map<Int, List<Int>>> =
+        dataStore.data.map { decodeHeard(it[HEARD]) }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
+
+    override fun rememberHeard(packetId: Int, gateways: List<Int>) {
+        if (gateways.isEmpty()) return
+        scope.launch {
+            dataStore.edit { prefs ->
+                val all = decodeHeard(prefs[HEARD]).toMutableMap()
+                // Taken out and put back, so that the longest untouched ones are the first to be dropped.
+                val known = all.remove(packetId).orEmpty()
+                all[packetId] = (known + gateways).distinct()
+                prefs[HEARD] =
+                    all.entries.toList().takeLast(HEARD_LIMIT).joinToString("\n") { (id, numbers) ->
+                        "$id|${numbers.joinToString(",")}"
+                    }
+            }
+        }
+    }
+
+    private fun decodeHeard(text: String?): Map<Int, List<Int>> = text.orEmpty()
+        .lines()
+        .mapNotNull { line ->
+            val id = line.substringBefore('|').toIntOrNull()
+            val numbers = line.substringAfter('|', "").split(',').mapNotNull { it.toIntOrNull() }
+            if (id == null || numbers.isEmpty()) null else id to numbers
+        }
+        .toMap()
+
     override fun setFillHours(hours: Int) {
         Logger.i { "Internet history: filling in set to $hours h" }
         scope.launch { dataStore.edit { it[FILL] = hours.toString() } }
@@ -124,6 +152,8 @@ class HistorySourcePrefsImpl(
         val LAST = stringPrefsKey("history_last_connected")
         val GAP = stringPrefsKey("history_gap_since")
         val FILL = stringPrefsKey("history_fill_hours")
+        val HEARD = stringPrefsKey("history_heard_by")
+        const val HEARD_LIMIT = 500
         const val GAP_MS = 2 * 60 * 60 * 1000L
     }
 }

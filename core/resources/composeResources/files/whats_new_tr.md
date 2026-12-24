@@ -20,6 +20,7 @@
 - Yazılım güncellemesinden önce cihaz ayarlarının yedeği (adlar, yapılandırma, modüller, kanallar, anahtarlar): varsayılan olarak açık, geri yükleme düğmesi ve temizlemeden sonra otomatik geri yükleme seçeneğiyle (varsayılan olarak kapalı).
 - **TCP/BT çoklayıcı (eskiden „TCP Köprüsü”).** Cihaz artık Bluetooth üzerinden de paylaşılabilir (tüm sürümler, aynı anda bir cihaz). Her yeni istemci onaylanmalıdır. Paylaşımı elle açarsınız ve yalnızca bağlı cihazda; bağlantı kesilince ve uygulama kapatılınca kendiliğinden kapanır.
 - **Google TV (Android).** Uygulama televizyon kumandasıyla kullanılabilir: sıradan gezinme çubuğu ve mesaj alanının altında gönderme düğmesi. Televizyonda test edilmedi. TV sürümünü şimdilik yayınlamıyoruz.
+- **Mesajı alan ağ geçitleri.** Yanıt hatırlanır ve bir sonraki açışta hemen gösterilir.
 - **Uzak favori ve yok sayılanların okunması.** „Uzak kişiler ve listeler” penceresinde, MT_SW_FIRMWARE v3 olan cihazın listelerinde kimlerin bulunduğu görünür ve işaretlenen düğümler hemen silinebilir.
 - **Niimbot D110 ve B1 yazıcısında etiketler (Android, bilgisayar, iPhone/iPad).** Kişi ve kanal paylaşılırken, ayrıca bağlı cihaz kartında „Etiket yazdır” (QR kodu) seçeneği vardır. Orijinalde yalnızca Android'de var. Bilgisayarda ve iPhone'da yazıcıyla henüz test edilmedi.
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.

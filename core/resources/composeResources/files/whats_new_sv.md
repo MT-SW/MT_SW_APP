@@ -20,6 +20,7 @@
 - Säkerhetskopia av enhetens inställningar före firmwareuppdatering (namn, konfiguration, moduler, kanaler, nycklar): påslagen som standard, med en knapp för återställning och ett alternativ för automatisk återställning efter rensning (avstängt som standard).
 - **Multiplexer TCP/BT (tidigare "TCP-brygga").** Enheten kan nu delas även via Bluetooth (alla versioner, en enhet åt gången). Varje ny klient måste godkännas. Du slår på delningen för hand och bara när enheten är ansluten; den stängs av själv vid frånkoppling och när appen stängs.
 - **Google TV (Android).** Appen kan styras med TV:ns fjärrkontroll: en vanlig navigeringsrad och en sändningsknapp under meddelandefältet. Inte testat på TV:n. Vi släpper inte TV-versionen tills vidare.
+- **Gatewayer som tagit emot meddelandet.** Svaret sparas och visas direkt nästa gång.
 - **Läsning av fjärrfavoriter och ignorerade.** I fönstret "Fjärrkontakter och listor" ser du vem som står på listorna i enheten med MT_SW_FIRMWARE v3, och du kan ta bort de markerade noderna direkt.
 - **Etiketter på skrivaren Niimbot D110 och B1 (Android, dator, iPhone/iPad).** Vid delning av kontakt och kanaler samt på kortet för den anslutna enheten finns "Skriv ut etikett" (QR-kod). I originalet bara på Android. På dator och iPhone ännu inte testat med skrivaren.
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.

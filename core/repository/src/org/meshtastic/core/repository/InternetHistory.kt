@@ -60,6 +60,12 @@ val HistorySourceType.tellsGateways: Boolean
 
 /** The pages the person added; the chat shows its download button only when there is at least one. */
 interface HistorySourcePrefs {
+    /** The gateways found so far for a message (packet id), so that the pages are not asked about it again. */
+    val heard: StateFlow<Map<Int, List<Int>>>
+
+    /** Adds what was just found to what is remembered about the message; nothing found is not remembered. */
+    fun rememberHeard(packetId: Int, gateways: List<Int>)
+
     val sources: StateFlow<List<HistorySource>>
 
     fun add(source: HistorySource)

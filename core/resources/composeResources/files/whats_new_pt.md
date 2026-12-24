@@ -20,6 +20,7 @@
 - Cópia das definições do dispositivo antes da atualização de firmware (nomes, configuração, módulos, canais, chaves): ativada por predefinição, com botão de restauro e opção de restauro automático depois de limpar (desligada por predefinição).
 - **Multiplexer TCP/BT (antes “Ponte TCP”).** O dispositivo pode agora ser partilhado também por Bluetooth (todas as versões, um dispositivo de cada vez). Cada novo cliente tem de ser aprovado. A partilha ativa-se manualmente e apenas com o dispositivo ligado; desliga-se sozinha ao desligar e ao fechar a aplicação.
 - **Google TV (Android).** A aplicação pode ser controlada com o comando da televisão: barra de navegação normal e botão de envio por baixo do campo da mensagem. Não testado na televisão. Por agora não publicamos a versão para televisão.
+- **Gateways que receberam a mensagem.** A resposta fica guardada e da próxima vez aparece de imediato.
 - **Leitura dos favoritos e ignorados remotos.** Na janela “Contactos e listas remotos” vê-se quem está nas listas do dispositivo com MT_SW_FIRMWARE v3, e os nós marcados podem ser removidos logo.
 - **Etiquetas na impressora Niimbot D110 e B1 (Android, computador, iPhone/iPad).** Ao partilhar um contacto e canais, e no cartão do dispositivo ligado, existe “Imprimir etiqueta” (código QR). No original só existia no Android. No computador e no iPhone ainda não testado com a impressora.
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.

@@ -144,10 +144,12 @@ class AppSettingsBackupTest {
     fun `the pages for filling in messages are saved`() = scope.runTest {
         val from = stores("from")
         from.ui.edit { it[stringPreferencesKey("history_sources")] = "MESHVIEW|meshview.mt-sw.pl" }
+        from.ui.edit { it[stringPreferencesKey("history_heard_by")] = "1|2,3" }
 
         val json = from.export(SettingsBackupScope.All).decodeToString()
 
         assertEquals(true, "history_sources" in json)
+        assertEquals(true, "history_heard_by" in json)
     }
 
     @Test

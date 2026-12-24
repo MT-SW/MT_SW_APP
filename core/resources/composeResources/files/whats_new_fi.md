@@ -20,6 +20,7 @@
 - Laitteen asetusten varmuuskopio ennen laiteohjelmiston päivitystä (nimet, kokoonpano, moduulit, kanavat, avaimet): oletuksena päällä, painikkeella palautukseen ja valinnaisella automaattisella palautuksella tyhjennyksen jälkeen (oletuksena pois päältä).
 - **Multiplexer TCP/BT (aiemmin ”TCP-silta”).** Laitteen voi nyt jakaa myös Bluetoothin kautta (kaikki versiot, yksi laite kerrallaan). Jokainen uusi asiakas on hyväksyttävä. Jakamisen käynnistät itse ja vain kun laite on yhdistetty; se kytkeytyy pois irrotettaessa ja sovelluksen sulkeutuessa.
 - **Google TV (Android).** Sovellusta voi ohjata television kaukosäätimellä: tavallinen navigointipalkki ja lähetyspainike viestikentän alla. Ei testattu televisiossa. Emme toistaiseksi julkaise televisioversiota.
+- **Viestin vastaanottaneet yhdyskäytävät.** Vastaus muistetaan ja näytetään seuraavalla kerralla heti.
 - **Etäsuosikkien ja ohitettujen luku.** Ikkunassa ”Etäkontaktit ja luettelot” näkyy, kuka on laitteen listoilla MT_SW_FIRMWARE v3:lla, ja valitut solmut voi poistaa heti.
 - **Tarrat Niimbot D110- ja B1-tulostimeen (Android, tietokone, iPhone/iPad).** Kontaktin ja kanavien jakamisen yhteydessä sekä yhdistetyn laitteen kortissa on ”Tulosta tarra” (QR-koodi). Alkuperäisessä vain Androidilla. Tietokoneella ja iPhonella ei vielä testattu tulostimella.
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.

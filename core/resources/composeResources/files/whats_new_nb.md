@@ -20,6 +20,7 @@
 - Kopi av enhetens innstillinger før firmware-oppdatering (navn, konfigurasjon, moduler, kanaler, nøkler): slått på som standard, med knapp for gjenoppretting og valg om automatisk gjenoppretting etter tømming (av som standard).
 - **Multiplexer TCP/BT (tidligere «Mostek TCP»).** Enheten kan nå også deles via Bluetooth (alle versjoner, én enhet om gangen). Hver ny klient må godkjennes. Deling slår du på manuelt og bare når enheten er tilkoblet; den slås av av seg selv ved frakobling og når appen lukkes.
 - **Google TV (Android).** Appen kan styres med fjernkontrollen på TV-en: vanlig navigasjonslinje og sendeknapp under meldingsfeltet. Ikke testet på TV. Vi gir foreløpig ikke ut TV-versjonen.
+- **Gatewayer som mottok meldingen.** Svaret huskes og vises med en gang neste gang.
 - **Lesing av eksterne favoritter og ignorerte.** I vinduet «Eksterne kontakter og lister» ser du hvem som står på listene til enheten med MT_SW_FIRMWARE v3, og du kan fjerne de valgte nodene med én gang.
 - **Etiketter på skriverne Niimbot D110 og B1 (Android, datamaskin, iPhone/iPad).** Ved deling av kontakt og kanaler og på kortet for tilkoblet enhet finnes «Skriv ut etikett» (QR-kode). I originalen bare på Android. På datamaskin og iPhone er det ennå ikke testet med skriver.
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
