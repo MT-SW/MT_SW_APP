@@ -164,7 +164,7 @@
 - **Próf aðstoðarmanns og /sprzet á íslensku (allar útgáfur).** Í íslensku forritinu voru prófunarspurningin og búnaðarskýrslan á ensku. Nú hafa þær tungumál forritsins, og staðurinn þar sem raddritun virkar er lýstur á íslensku. Á íslensku er líka samanburður á NPU og skjákorti. Á iPhone/iPad sýnir raddritunarprófið hvar hún virkar (áður „?“).
 - **Hægt er að sleppa vali á möppu fyrir atburðaskrár (allar útgáfur).** Hnappurinn „Vista í möppu forritsins“ við ræsingu og í „Gögn og atburðaskrár“. Á iPad, þar sem valgluggi hleypti ekki lengra, er nú hægt að komast inn í forritið. Mappan fyrir atburðaskrár er í hlutanum „Möppur“, við hliðina á myndamöppunni. Hlutinn um atburðaskrár er skipulagður, með sérstökum táknum.
 - „Aftengja“ og „Stöðva tengingu“ virka frá fyrsta smelli, líka þegar tengingin um USB mistekst eða heimilisfang tengis hefur breyst.
-- **Samtalið hoppar ekki lengur þegar „Ný skilaboð fyrir neðan“ birtist.** Eldri skilaboðin færast í einni mjúkri hreyfingu.
+- **Samtalið hoppar ekki lengur þegar „Ný skilaboð fyrir neðan“ birtist.** Eldri skilaboðin færast í einni mjúkri hreyfingu. Það sem beið þegar samtal er opnað er þarna strax.
 ## orig | Breytingar frá upprunalegu
 - Uppfært í samræmi við upprunalega útgáfu 2.8.6.
 

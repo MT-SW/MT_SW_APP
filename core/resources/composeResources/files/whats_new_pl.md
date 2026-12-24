@@ -166,7 +166,7 @@
 - **Test asystenta i /sprzet po polsku (wszystkie wersje).** W polskiej aplikacji pytanie testowe i raport o sprzęcie były po angielsku. Teraz mają język aplikacji, a miejsce działania dyktowania jest opisane po polsku. Po polsku jest też porównanie NPU i karty graficznej. Na iPhonie/iPadzie test dyktowania pokazuje, gdzie ono działa (wcześniej „?”).
 - **Można pominąć wybór folderu na logi (wszystkie wersje).** Przycisk „Zapisuj w folderze aplikacji” przy starcie i w „Dane i logi”. Na iPadzie, gdzie okno wyboru nie przepuszczało dalej, da się teraz wejść do aplikacji. Folder na logi jest w sekcji „Foldery”, obok folderu zdjęć. Część o logach jest uporządkowana, z osobnymi ikonami.
 - „Rozłącz” i „Zatrzymaj łączenie” działają od pierwszego kliknięcia, także gdy łączenie przez USB się nie udaje lub zmienił się adres portu.
-- **Rozmowa nie podskakuje przy napisie „Nowe wiadomości poniżej”.** Starsze wiadomości przesuwają się jednym płynnym ruchem.
+- **Rozmowa nie podskakuje przy napisie „Nowe wiadomości poniżej”.** Starsze wiadomości przesuwają się jednym płynnym ruchem. A to, co czekało przy otwarciu rozmowy, jest od razu na miejscu.
 ## orig | Zmiany względem oryginału
 - Zaktualizowano do oryginału w wersji 2.8.6.
 

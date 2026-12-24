@@ -164,7 +164,7 @@
 - **Test dell'assistente e /sprzet in polacco (tutte le versioni).** Nell'app polacca il test e il rapporto sull'hardware erano in inglese. Ora usano la lingua dell'app, e il luogo di funzionamento della dettatura è descritto in polacco. In polacco c'è anche il confronto tra NPU e scheda grafica. Su iPhone/iPad il test della dettatura mostra dove funziona (prima “?”).
 - **Si può saltare la scelta della cartella dei log (tutte le versioni).** Pulsante “Salva nella cartella dell'app” all'avvio e in “Dati e log”. Su iPad, dove la finestra di scelta non lasciava andare avanti, ora si può entrare nell'app. La cartella dei log è nella sezione “Cartelle”, accanto alla cartella delle foto. La parte sui log è riordinata, con icone separate.
 - «Disconnetti» e «Interrompi connessione» funzionano al primo tocco, anche quando la connessione USB fallisce o l’indirizzo della porta è cambiato.
-- **La conversazione non salta più quando compare «Nuovi messaggi sotto».** I messaggi più vecchi si spostano con un unico movimento fluido.
+- **La conversazione non salta più quando compare «Nuovi messaggi sotto».** I messaggi più vecchi si spostano con un unico movimento fluido. Ciò che attendeva quando si apre una conversazione è subito lì.
 ## orig | Modifiche rispetto all'originale
 - Aggiornato all'originale nella versione 2.8.6.
 

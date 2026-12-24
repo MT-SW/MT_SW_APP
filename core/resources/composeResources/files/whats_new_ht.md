@@ -164,7 +164,7 @@
 - **Tès asistan ak /sprzet an kreyòl (tout vèsyon).** Nan aplikasyon an an kreyòl, kesyon tès la ak rapò sou materyèl yo te an angle. Kounye a yo gen lang aplikasyon an, e kote dikte a mache dekri an kreyòl. Konparezon NPU ak kat grafik la tou an kreyòl. Sou iPhone/iPad, tès dikte a montre ki kote li mache (avan li te montre "?").
 - **Ka sote chwa dosye log la (tout vèsyon).** Bouton "Anrejistre nan dosye aplikasyon an" nan kòmansman an ak nan "Done ak log". Sou iPad, kote fenèt chwa a pa t lage w pi lwen, ou ka antre nan aplikasyon an kounye a. Dosye log la nan seksyon "Dosye", bò dosye foto yo. Pati sou log yo ranje, ak ikòn separe.
 - "Dekonekte" ak "Sispann koneksyon" mache depi premye klik, menm lè koneksyon USB echwe oswa adrès pò a chanje.
-- **Konvèsasyon an pa sote ankò lè “Nouvo mesaj anba” parèt.** Mesaj ki pi ansyen yo deplase nan yon sèl mouvman dous.
+- **Konvèsasyon an pa sote ankò lè “Nouvo mesaj anba” parèt.** Mesaj ki pi ansyen yo deplase nan yon sèl mouvman dous. Sa ki t ap tann lè ou louvri yon konvèsasyon, li la imedyatman.
 ## orig | Chanjman konpare ak orijinal la
 - Mete ajou ak orijinal la nan vèsyon 2.8.6.
 

@@ -164,7 +164,7 @@
 - **Assistenten-Test und /sprzet auf Polnisch (alle Versionen).** In der polnischen App waren die Testfrage und der Gerätebericht auf Englisch. Jetzt haben sie die Sprache der App, und der Ort, an dem das Diktieren arbeitet, wird auf Polnisch beschrieben. Auf Polnisch steht auch der Vergleich von NPU und Grafikkarte. Auf iPhone/iPad zeigt der Diktier-Test, wo er arbeitet (vorher „?”).
 - **Die Wahl des Protokollordners kann übersprungen werden (alle Versionen).** Die Schaltfläche „In den App-Ordner speichern” gibt es beim Start und unter „Daten und Protokolle”. Auf dem iPad, wo das Auswahlfenster nicht weiterließ, kommt man jetzt in die App. Der Protokollordner steht im Abschnitt „Ordner” neben dem Fotoordner. Der Protokollteil ist aufgeräumt und hat eigene Symbole.
 - „Trennen“ und „Verbinden stoppen“ funktionieren schon beim ersten Tippen, auch wenn die USB-Verbindung fehlschlägt oder sich die Port-Adresse geändert hat.
-- **Das Gespräch springt nicht mehr, wenn „Neue Nachrichten unten“ erscheint.** Die älteren Nachrichten bewegen sich in einer einzigen, flüssigen Bewegung.
+- **Das Gespräch springt nicht mehr, wenn „Neue Nachrichten unten“ erscheint.** Die älteren Nachrichten bewegen sich in einer einzigen, flüssigen Bewegung. Was beim Öffnen eines Gesprächs gewartet hat, ist sofort da.
 ## orig | Änderungen gegenüber dem Original
 - Auf den Stand des Originals in Version 2.8.6 aktualisiert.
 

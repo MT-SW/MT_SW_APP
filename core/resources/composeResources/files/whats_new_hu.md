@@ -164,7 +164,7 @@
 - **Asszisztens-teszt és /sprzet lengyelül (minden verzió).** A lengyel alkalmazásban a tesztkérdés és az eszköz-jelentés angolul volt. Most az alkalmazás nyelvét használják, a diktálás működési helyét pedig lengyelül írjuk le. Lengyelül van az NPU és a grafikus kártya összehasonlítása is. iPhone/iPaden a diktálásteszt megmutatja, hol működik (korábban „?” jelent meg).
 - **Kihagyható a naplómappa választása (minden verzió).** A „Mentés az alkalmazás mappájába” gomb az indításkor és a „Adatok és naplók” alatt. iPaden, ahol a választóablak nem engedte tovább, most be lehet lépni az alkalmazásba. A naplómappa a „Mappák” szakaszban van, a fotómappa mellett. A naplókról szóló rész rendezett, külön ikonokkal.
 - A „Leválasztás” és a „Csatlakozás leállítása” az első koppintásra működik, akkor is, ha az USB-s csatlakozás nem sikerül, vagy megváltozott a port címe.
-- **A beszélgetés már nem ugrik, amikor megjelenik a „Új üzenetek lent”.** A régebbi üzenetek egyetlen sima mozdulattal mozognak.
+- **A beszélgetés már nem ugrik, amikor megjelenik a „Új üzenetek lent”.** A régebbi üzenetek egyetlen sima mozdulattal mozognak. Ami a megnyitáskor várakozott, azonnal ott van.
 ## orig | Változások az eredetihez képest
 - Frissítve az eredeti 2.8.6-os verziójához.
 

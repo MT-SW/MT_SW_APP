@@ -164,7 +164,7 @@
 - **Asistento testas ir /sprzet lietuviškai (visos versijos).** Lenkų kalbos programoje testo klausimas ir įrangos ataskaita buvo angliškai. Dabar jie naudoja programos kalbą, o diktavimo veikimo vieta aprašyta lietuviškai. Lietuviškai yra ir NPU bei vaizdo plokštės palyginimas. iPhone/iPad diktavimo testas rodo, kur ji veikia (anksčiau „?“).
 - **Žurnalų aplanko pasirinkimą galima praleisti (visos versijos).** Mygtukas „Rašyti į programos aplanką“ paleidžiant ir „Duomenys ir žurnalai“ skiltyje. iPad, kur pasirinkimo langas neleido toliau, dabar galima patekti į programą. Žurnalų aplankas yra skiltyje „Aplankai“ šalia nuotraukų aplanko. Žurnalų dalis sutvarkyta, su atskirais piktogramomis.
 - „Atjungti“ ir „Sustabdyti jungimą“ veikia nuo pirmo paspaudimo, taip pat kai jungimas per USB nepavyksta arba pasikeitė prievado adresas.
-- **Pokalbis nebešokinėja, kai pasirodo „Naujos žinutės žemiau“.** Senesnės žinutės persikelia vienu sklandžiu judesiu.
+- **Pokalbis nebešokinėja, kai pasirodo „Naujos žinutės žemiau“.** Senesnės žinutės persikelia vienu sklandžiu judesiu. Tai, kas laukė atidarius pokalbį, iškart yra vietoje.
 ## orig | Pakeitimai, palyginti su originalu
 - Atnaujinta iki originalo 2.8.6 versijos.
 

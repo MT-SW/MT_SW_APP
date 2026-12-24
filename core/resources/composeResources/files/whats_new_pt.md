@@ -164,7 +164,7 @@
 - **Teste do assistente e /sprzet em polaco (todas as versões).** Na aplicação em polaco, a pergunta de teste e o relatório do equipamento estavam em inglês. Agora usam o idioma da aplicação, e o local de funcionamento do ditado está descrito em polaco. Em polaco está também a comparação entre NPU e placa gráfica. No iPhone/iPad, o teste do ditado mostra onde ele funciona (antes aparecia “?”).
 - **Pode saltar-se a escolha da pasta dos registos (todas as versões).** Botão “Guardar na pasta da aplicação” no arranque e em “Dados e registos”. No iPad, onde a janela de escolha não deixava avançar, agora é possível entrar na aplicação. A pasta dos registos está na secção “Pastas”, ao lado da pasta das fotografias. A parte dos registos está organizada, com ícones próprios.
 - “Desligar” e “Parar ligação” funcionam ao primeiro clique, também quando a ligação por USB falha ou o endereço da porta mudou.
-- **A conversa deixa de saltar quando aparece «Novas mensagens abaixo».** As mensagens mais antigas movem-se num só movimento suave.
+- **A conversa deixa de saltar quando aparece «Novas mensagens abaixo».** As mensagens mais antigas movem-se num só movimento suave. O que estava à espera ao abrir uma conversa já lá está de imediato.
 ## orig | Alterações em relação ao original
 - Atualizado para o original na versão 2.8.6.
 

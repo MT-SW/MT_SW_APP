@@ -164,7 +164,7 @@
 - **Prova de l'assistent i /sprzet en català (totes les versions).** En l'aplicació en català, la pregunta de prova i l'informe sobre el maquinari estaven en anglès. Ara tenen l'idioma de l'aplicació, i el lloc on funciona el dictat queda descrit en català. També hi ha en català la comparació de la NPU i de la targeta gràfica. A l'iPhone/iPad, la prova del dictat mostra on funciona (abans «?»).
 - **Es pot saltar la selecció de carpeta de registres (totes les versions).** Botó «Desa a la carpeta de l'aplicació» a l'inici i a «Dades i registres». A l'iPad, on la finestra de selecció no deixava continuar, ara es pot entrar a l'aplicació. La carpeta de registres és a la secció «Carpetes», al costat de la carpeta de fotos. La part de registres està ordenada, amb icones pròpies.
 - «Desconnecta» i «Atura la connexió» funcionen al primer clic, també quan la connexió per USB no reeixeix o ha canviat l'adreça del port.
-- **La conversa ja no salta quan apareix «Missatges nous a sota».** Els missatges més antics es mouen en un sol moviment suau.
+- **La conversa ja no salta quan apareix «Missatges nous a sota».** Els missatges més antics es mouen en un sol moviment suau. Tot el que esperava en obrir una conversa ja és allà de seguida.
 ## orig | Canvis respecte de l'original
 - Actualitzat fins a l'original en la versió 2.8.6.
 

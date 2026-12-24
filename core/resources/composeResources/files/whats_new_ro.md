@@ -164,7 +164,7 @@
 - **Testul asistentului și /sprzet în limba aplicației (toate versiunile).** În aplicația poloneză, întrebarea de test și raportul despre echipament erau în engleză. Acum folosesc limba aplicației, iar locul de funcționare a dictării este descris în limba aplicației. Comparația NPU și a plăcii grafice respectă și ea limba aplicației. Pe iPhone/iPad, testul dictării arată unde funcționează (înainte afișa „?”).
 - **Alegerea folderului pentru jurnale poate fi omisă (toate versiunile).** Butonul „Salvează în folderul aplicației” apare la pornire și în „Date și jurnale”. Pe iPad, unde fereastra de alegere nu permitea trecerea mai departe, aplicația poate fi acum deschisă. Folderul pentru jurnale este în secțiunea „Foldere”, lângă folderul de fotografii. Partea despre jurnale este ordonată, cu pictograme separate.
 - „Deconectare” și „Oprește conectarea” funcționează de la prima atingere, chiar și când conectarea prin USB eșuează sau adresa portului s-a schimbat.
-- **Conversația nu mai sare când apare „Mesaje noi mai jos”.** Mesajele mai vechi se mută într-o singură mișcare fluidă.
+- **Conversația nu mai sare când apare „Mesaje noi mai jos”.** Mesajele mai vechi se mută într-o singură mișcare fluidă. Ce aștepta când deschideți o conversație este acolo imediat.
 ## orig | Modificări față de original
 - Actualizat la versiunea originală 2.8.6.
 

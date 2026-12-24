@@ -164,7 +164,7 @@
 - **Test pomočnika in /sprzet v slovenščini (vse različice).** V slovenski aplikaciji sta bila testno vprašanje in poročilo o strojni opremi v angleščini. Zdaj imata jezik aplikacije, mesto delovanja diktiranja pa je opisano v slovenščini. V slovenščini je tudi primerjava NPU in grafične kartice. Na iPhonu/iPadu test diktiranja pokaže, kje deluje (prej „?“).
 - **Izbiro mape za dnevnike lahko preskočite (vse različice).** Gumb „Shranjuj v mapo aplikacije“ ob zagonu in v „Podatki in dnevniki“. Na iPadu, kjer okno izbire ni šlo naprej, zdaj lahko vstopite v aplikacijo. Mapa za dnevnike je v razdelku „Mape“, ob mapi fotografij. Del o dnevnikih je urejen, z ločenimi ikonami.
 - „Odklopi“ in „Ustavi povezovanje“ delujeta od prvega klika, tudi ko povezava prek USB ne uspe ali se je spremenil naslov vrat.
-- **Pogovor ne skače več, ko se prikaže „Nova sporočila spodaj“.** Starejša sporočila se premaknejo z enim gladkim gibom.
+- **Pogovor ne skače več, ko se prikaže „Nova sporočila spodaj“.** Starejša sporočila se premaknejo z enim gladkim gibom. Kar je čakalo, ko odprete pogovor, je takoj na mestu.
 ## orig | Spremembe glede na izvirnik
 - Posodobljeno na izvirnik v različici 2.8.6.
 

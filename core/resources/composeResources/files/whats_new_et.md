@@ -164,7 +164,7 @@
 - **Assistendi test ja /sprzet eesti keeles (kõik versioonid).** Eesti keeles rakenduses olid testküsimus ja seadmeraport inglise keeles. Nüüd on neil rakenduse keel ja diktaadi töökoha kirjeldus on eesti keeles. Eesti keeles on ka võrdlus NPU ja graafikakaardi vahel. iPhone/iPad-il näitab diktaadi test, kus see töötab (varem „?”).
 - **Logide kausta valiku võib vahele jätta (kõik versioonid).** Nupp „Salvesta rakenduse kaustas” käivitamisel ja jaotises „Andmed ja logid”. iPadis, kus valikuaken ei lubanud edasi, pääseb nüüd rakendusse. Logide kaust on jaotises „Kaustad”, fotokausta kõrval. Logide osa on korrastatud, eraldi ikoonidega.
 - „Katkesta ühendus” ja „Peata ühendamine” töötavad esimesest klõpsust, ka siis, kui USB ühendamine ebaõnnestub või pordi aadress muutus.
-- **Vestlus ei hüppa enam, kui ilmub „Uued sõnumid allpool“.** Vanemad sõnumid liiguvad ühe sujuva liigutusega.
+- **Vestlus ei hüppa enam, kui ilmub „Uued sõnumid allpool“.** Vanemad sõnumid liiguvad ühe sujuva liigutusega. See, mis ootas vestluse avamisel, on kohe seal.
 ## orig | Muudatused originaalist
 - Uuendatud originaali versioonile 2.8.6.
 

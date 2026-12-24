@@ -164,7 +164,7 @@
 - **Test asistenta i /sprzet na poljskom (sve verzije).** U poljskoj aplikaciji testno pitanje i izvješće o hardveru bili su na engleskom. Sada imaju jezik aplikacije, a mjesto rada diktiranja opisano je na poljskom. Na poljskom je i usporedba NPU-a i grafičke kartice. Na iPhoneu/iPadu test diktiranja pokazuje gdje ono radi (ranije „?”).
 - **Može se preskočiti odabir mape za zapise (sve verzije).** Gumb „Spremaj u mapu aplikacije” pri pokretanju i u „Podaci i zapisi”. Na iPadu, gdje prozor za odabir nije puštao dalje, sada se može ući u aplikaciju. Mapa za zapise nalazi se u odjeljku „Mape”, uz mapu fotografija. Dio o zapisima je uređen, s odvojenim ikonama.
 - „Odspoji” i „Zaustavi povezivanje” rade od prvog klika, također kad povezivanje putem USB-a ne uspije ili se promijenila adresa porta.
-- **Razgovor više ne skače kad se pojavi „Nove poruke ispod“.** Starije poruke pomiču se jednim glatkim pokretom.
+- **Razgovor više ne skače kad se pojavi „Nove poruke ispod“.** Starije poruke pomiču se jednim glatkim pokretom. Ono što je čekalo kad otvorite razgovor, odmah je na mjestu.
 ## orig | Promjene u odnosu na original
 - Ažurirano na original u verziji 2.8.6.
 

@@ -164,7 +164,7 @@
 - **Testi i asistentit dhe /sprzet në polonisht (të gjitha versionet).** Te aplikacioni polonez, pyetja testuese dhe raporti për pajisjen ishin në anglisht. Tani kanë gjuhën e aplikacionit, dhe vendi ku punon diktimi është përshkruar në polonisht. Gjithashtu krahasimi i NPU dhe i kartës grafike është në polonisht. Në iPhone/iPad testi i diktimit tregon ku punon (më parë „?”).
 - **Zgjedhja e dosjes për regjistrat mund të kapërcehet (të gjitha versionet).** Butoni „Ruaj në dosjen e aplikacionit” në nisje dhe te „Të dhënat dhe regjistrat”. Në iPad, ku dritarja e zgjedhjes nuk linte të kalohej më tej, tani mund të hyhet në aplikacion. Dosja për regjistrat është te seksioni „Dosjet”, pranë dosjes së fotove. Pjesa për regjistrat është e rregulluar, me ikona të veçanta.
 - „Shkëput” dhe „Ndalo lidhjen” punojnë që nga klikimi i parë, edhe kur lidhja përmes USB dështon ose ka ndryshuar adresa e portit.
-- **Biseda nuk kërcen më kur shfaqet „Mesazhe të reja më poshtë“.** Mesazhet më të vjetra lëvizin me një lëvizje të vetme e të qetë.
+- **Biseda nuk kërcen më kur shfaqet „Mesazhe të reja më poshtë“.** Mesazhet më të vjetra lëvizin me një lëvizje të vetme e të qetë. Ajo që priste kur hapet një bisedë është atje menjëherë.
 ## orig | Ndryshime krahasuar me origjinalin
 - U përditësua sipas origjinalit në versionin 2.8.6.
 

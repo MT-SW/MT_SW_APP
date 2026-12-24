@@ -164,7 +164,7 @@
 - **Test asistenta a /sprzet po poľsky (všetky verzie).** V poľskej aplikácii mali byť otázka na test a správa o hardvéri v angličtine. Teraz má jazyk aplikácie a miesto diktovania je opísané po poľsky. Po poľsky je aj porovnanie NPU a grafickej karty. Na iPhone/iPad test diktovania ukazuje, kde funguje (predtým „?“).
 - **Možnosť preskočiť výber priečinka na logy (všetky verzie).** Tlačidlo „Ukladať do priečinka aplikácie“ pri štarte a v „Dáta a logy“. Na iPad, kde výber nepustil ďalej, sa dá teraz vstúpiť do aplikácie. Priečinok na logy je v sekcii „Priečinky“, vedľa priečinka fotiek. Časť o logoch je upratovaná, s osobitnými ikonami.
 - „Odpojiť“ a „Zastaviť pripájanie“ fungujú už na prvé ťuknutie, aj keď sa pripojenie cez USB nepodarí alebo sa zmenila adresa portu.
-- **Konverzácia už nepreskakuje, keď sa objaví „Nové správy nižšie“.** Staršie správy sa posunú jedným plynulým pohybom.
+- **Konverzácia už nepreskakuje, keď sa objaví „Nové správy nižšie“.** Staršie správy sa posunú jedným plynulým pohybom. Čo čakalo pri otvorení konverzácie, je hneď na mieste.
 ## orig | Zmeny oproti originálu
 - Aktualizované na originál vo verzii 2.8.6.
 

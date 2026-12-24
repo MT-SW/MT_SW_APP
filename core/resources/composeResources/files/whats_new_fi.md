@@ -164,7 +164,7 @@
 - **Avustajan testi ja /sprzet suomeksi (kaikki versiot).** Suomenkielisessä sovelluksessa testikysymys ja laiteraportti olivat englanniksi. Nyt ne ovat sovelluksen kielellä, ja sanelun toimipaikka on kuvattu suomeksi. Suomeksi on myös NPU:n ja näytönohjaimen vertailu. iPhonessa/iPadissa sanelutesti näyttää, missä se toimii (aiemmin ”?”).
 - **Lokikansion valinnan voi ohittaa (kaikki versiot).** Painike ”Tallenna sovelluksen kansioon” käynnistyksessä ja kohdassa ”Data ja lokit”. iPadilla, jossa valintaikkuna ei päästänyt eteenpäin, sovellukseen pääsee nyt. Lokikansio on kohdassa ”Kansiot” kuvakansion vieressä. Lokeja koskeva osa on järjestetty ja siinä on omat kuvakkeet.
 - ”Irrota” ja ”Lopeta yhdistäminen” toimivat ensimmäisestä napsautuksesta, myös kun USB-yhteys ei onnistu tai portin osoite on vaihtunut.
-- **Keskustelu ei enää hypi, kun ilmestyy „Uudet viestit alla“.** Vanhemmat viestit siirtyvät yhdellä sujuvalla liikkeellä.
+- **Keskustelu ei enää hypi, kun ilmestyy „Uudet viestit alla“.** Vanhemmat viestit siirtyvät yhdellä sujuvalla liikkeellä. Se, mikä odotti keskustelun avaamisen aikana, on heti paikallaan.
 ## orig | Muutokset alkuperäiseen verrattuna
 - Päivitetty alkuperäisen versioon 2.8.6.
 

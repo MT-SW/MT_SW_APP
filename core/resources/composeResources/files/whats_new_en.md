@@ -166,7 +166,7 @@
 - **Assistant test and /sprzet in the app's language (all versions).** In the Polish app the test question and the hardware report came out in English. Both now use the app's language, and the place where dictation runs is written in Polish there. The NPU and graphics card comparison follows the app's language too. On iPhone/iPad the dictation test now says where dictation runs (it showed “?”).
 - **The log folder choice can be skipped (all versions).** The “Save in the app folder” button at start and in “Data and logs”. On an iPad where the folder window did not let through, the app can now be entered. The log folder is in the “Folders” section, next to the photo folder. The log section is tidied, with separate icons.
 - “Disconnect” and “Stop connecting” work on the first tap, also when connecting over USB fails or the port address has changed.
-- **The conversation no longer hops when “New messages below” appears.** The older messages move in one smooth motion.
+- **The conversation no longer hops when “New messages below” appears.** The older messages move in one smooth motion. What was waiting when you open a conversation is there at once.
 ## orig | Changes against the original
 - Updated to the original app, version 2.8.6.
 
