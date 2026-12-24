@@ -163,7 +163,7 @@ Ze seznamu uzlů můžete:
   - **Ztlumit oznámení** nebo **Zrušit ztlumení**, zobrazí se jen tehdy, když váš uzel nahlásil firmware 2.7.18 nebo novější
   - **Trasování trasy**, zobrazí se jako **Trasování trasy za** *N* **s** a po každém požadavku na trasování zůstane 10 sekund neaktivní
   - **Otevřít kompas**, pro uzel s polohou
-  - **Najít kamerou**, pro uzel s polohou v telefonu, který podporuje [AR mesh pohled](map-and-waypoints#zobrazení-ar-mesh)
+  - **Otevřít mesh pohled**, pro uzel s polohou v telefonu, který podporuje [AR mesh pohled](map-and-waypoints#zobrazení-ar-mesh)
   - **Ignorovat** nebo **Odebrat z ignorovaných**
   - **Odebrat**
 

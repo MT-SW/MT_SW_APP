@@ -4879,5 +4879,4 @@
     <string name="xr_terrain_loading">Изграждане на терена…</string>
     <string name="xr_terrain_on_desk">Виж на бюрото</string>
     <string name="xr_terrain_zoom">Приближаване</string>
-    <string name="mesh_hud_find_node">Намиране с камерата</string>
 </resources>

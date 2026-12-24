@@ -4594,5 +4594,4 @@
     <string name="xr_terrain_unavailable">Maastikku ei õnnestunud laadida. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="xr_terrain_zoom">Suum</string>
     <string name="schema_mqtt_tls_enabled_description">Ühendu MQTT-serveriga TLS-i kaudu.</string>
-    <string name="mesh_hud_find_node">Leia kaameraga</string>
 </resources>

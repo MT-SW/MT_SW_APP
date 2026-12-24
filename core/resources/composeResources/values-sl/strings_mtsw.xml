@@ -6295,5 +6295,4 @@
     <string name="zoom_in">Povečaj</string>
     <string name="zoom_out">Pomanjšaj</string>
     <string name="schema_mqtt_tls_enabled_description">Povežite se s strežnikom MQTT prek TLS.</string>
-    <string name="mesh_hud_find_node">Poišči s kamero</string>
 </resources>

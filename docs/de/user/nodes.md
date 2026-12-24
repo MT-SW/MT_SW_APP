@@ -163,7 +163,7 @@ In der Knotenliste kannst du:
   - **Benachrichtigungen stummschalten** oder **Stummschaltung aufheben**, nur angezeigt, wenn dein eigener Knoten Firmware 2.7.18 oder neuer gemeldet hat
   - **Route verfolgen**, das **Route verfolgen in** *N* **s** liest und nach jeder Traceroute-Anfrage 10 Sekunden deaktiviert bleibt
   - **Kompass öffnen**, für einen Knoten mit Position
-  - **Mit Kamera finden**, für einen Knoten mit Position auf einem Telefon, das die [AR-Mesh-Ansicht](map-and-waypoints#ar-mesh-ansicht) unterstützt
+  - **Mesh-Ansicht öffnen**, für einen Knoten mit Position auf einem Telefon, das die [AR-Mesh-Ansicht](map-and-waypoints#ar-mesh-ansicht) unterstützt
   - **Ignorieren** oder **Nicht mehr ignorieren**
   - **Entfernen**
 

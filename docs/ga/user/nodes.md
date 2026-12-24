@@ -160,7 +160,7 @@ Déan comparáid idir an dá eochair leis an úinéir sula gcreideann tú ceann 
   - **Balbhaigh fógraí** nó **Ná balbhaigh**, ní thaispeántar iad ach nuair a thuairisc do nód féin firmware 2.7.18 nó níos nuaí
   - **Conair Trace**, a léann **Trace Route in** *N* **s** agus a fhanann díchumasaithe ar feadh 10 soicind tar éis aon iarratas traceroute
   - **Oscail Compás**, do nód a bhfuil suíomh aige
-  - **Aimsigh leis an gceamara**, do nód a bhfuil suíomh aige ar fhón a thacaíonn le [radharc AR an mhogaill](map-and-waypoints#radharc-mesh-ar)
+  - **Oscail radharc an mhogaill**, do nód a bhfuil suíomh aige ar fhón a thacaíonn le [radharc AR an mhogaill](map-and-waypoints#radharc-mesh-ar)
   - **Déan neamhaird** nó **Bain ón liosta neamhairde**
   - **Bain**
 

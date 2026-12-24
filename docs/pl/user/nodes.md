@@ -168,7 +168,7 @@ Z listy węzłów możesz:
   - **Wiadomość**, aby otworzyć wiadomość bezpośrednią
   - **Śledzenie trasy**, które pokazuje **Trasa za** *N* **s** i jest wyłączone na 10 sekund po każdym żądaniu traceroute
   - **Otwórz kompas** (dla węzła z pozycją)
-  - **Znajdź kamerą** (dla węzła z pozycją, na telefonie, który go obsługuje) — zobacz [widok AR sieci](map-and-waypoints#widok-ar-sieci)
+  - **Otwórz widok sieci** (dla węzła z pozycją, na telefonie, który go obsługuje) — zobacz [widok AR sieci](map-and-waypoints#widok-ar-sieci)
   - **Ignoruj** lub **Usuń z ignorowanych**
   - **Usuń**
 

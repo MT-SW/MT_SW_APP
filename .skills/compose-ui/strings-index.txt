@@ -2972,7 +2972,6 @@ mesh_hud_coach_tap
 mesh_hud_distance_no_altitude
 mesh_hud_elevation_approximate
 mesh_hud_find
-mesh_hud_find_node
 mesh_hud_finding
 mesh_hud_heading
 mesh_hud_heading_accuracy

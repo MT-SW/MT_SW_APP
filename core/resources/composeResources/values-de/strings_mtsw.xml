@@ -4811,5 +4811,4 @@
     <string name="xr_terrain_on_desk">Auf dem Schreibtisch ansehen</string>
     <string name="xr_terrain_unavailable">Das Gelände konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.</string>
     <string name="xr_terrain_zoom">Zoom</string>
-    <string name="mesh_hud_find_node">Mit Kamera finden</string>
 </resources>

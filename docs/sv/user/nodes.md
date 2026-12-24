@@ -163,7 +163,7 @@ Från nodlistan kan du:
   - **Stäng av aviseringar** eller **Slå på aviseringar**, visas bara när din egen nod har rapporterat firmware 2.7.18 eller nyare
   - **Traceroute**, som visar **Traceroute om** *N* **s** och är avstängd i 10 sekunder efter varje traceroute-begäran
   - **Öppna kompass**, för en nod med position
-  - **Hitta med kameran**, för en nod med position på en telefon som stöder [AR-mesh-vyn](map-and-waypoints#ar-meshvy)
+  - **Öppna mesh-vy**, för en nod med position på en telefon som stöder [AR-mesh-vyn](map-and-waypoints#ar-meshvy)
   - **Ignorera** eller **Ta bort från ignorerade**
   - **Ta bort**
 

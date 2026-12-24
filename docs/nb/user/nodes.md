@@ -163,7 +163,7 @@ Fra nodelisten kan du:
   - **Slå av varsler** eller **Slå på**, vises bare når noden din har rapportert fastvare 2.7.18 eller nyere
   - **Ruteporing**, som viser **Ruteporing om** *N* **s** og er deaktivert i 10 sekunder etter enhver forespørsel om ruteporing
   - **Åpne kompass**, for en node med posisjon
-  - **Finn med kameraet**, for en node med posisjon på en telefon som støtter [AR-meshvisningen](map-and-waypoints#mesh-visning-i-ar)
+  - **Åpne mesh-visning**, for en node med posisjon på en telefon som støtter [AR-meshvisningen](map-and-waypoints#mesh-visning-i-ar)
   - **Ignorer** eller **Fjern fra ignorerte**
   - **Fjern**
 

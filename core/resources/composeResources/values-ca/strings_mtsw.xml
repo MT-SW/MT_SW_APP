@@ -6294,5 +6294,4 @@
     <string name="zoom_in">Apropa</string>
     <string name="zoom_out">Allunya</string>
     <string name="schema_mqtt_tls_enabled_description">Connecteu-vos al servidor MQTT mitjançant TLS.</string>
-    <string name="mesh_hud_find_node">Cerca amb la càmera</string>
 </resources>

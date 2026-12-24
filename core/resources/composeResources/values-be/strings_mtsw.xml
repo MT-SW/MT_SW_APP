@@ -6262,5 +6262,4 @@
     <string name="zoom_in">Павялічыць</string>
     <string name="zoom_out">Паменшыць</string>
     <string name="schema_mqtt_tls_enabled_description">Падключацца да сервера MQTT праз TLS.</string>
-    <string name="mesh_hud_find_node">Знайсці камерай</string>
 </resources>

@@ -6296,5 +6296,4 @@
     <string name="zoom_in">Priartinti</string>
     <string name="zoom_out">Atitolinti</string>
     <string name="schema_mqtt_tls_enabled_description">Prisijungti prie MQTT serverio per TLS.</string>
-    <string name="mesh_hud_find_node">Rasti kamera</string>
 </resources>

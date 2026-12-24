@@ -160,7 +160,7 @@ A csomóponttáblából a következőket teheted:
   - **Értesítések némítása** vagy **Némítás feloldása**, csak akkor látszik, ha a saját csomópontod 2.7.18-as vagy újabb firmware-t jelentett
   - **Útvonal követése**, amely így olvasható: **Útvonal követése ennyi után: N s**, és minden útvonalkérés után 10 másodpercig nem használható
   - **Iránytű megnyitása**, pozícióval rendelkező csomópontnál
-  - **Keresés kamerával**, pozícióval rendelkező csomópontnál, olyan telefonon, amely támogatja az [AR mesh-nézetet](map-and-waypoints#ar-mesh-nézet)
+  - **Mesh-nézet megnyitása**, pozícióval rendelkező csomópontnál, olyan telefonon, amely támogatja az [AR mesh-nézetet](map-and-waypoints#ar-mesh-nézet)
   - **Figyelmen kívül hagyás** vagy **Eltávolítás a figyelmen kívül hagyottak közül**
   - **Eltávolítás**
 

@@ -174,7 +174,7 @@ fun CompassSheetContent(
             FilledTonalButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
                 Icon(imageVector = MeshtasticIcons.CenterFocusStrong, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = stringResource(Res.string.mesh_hud_find_node))
+                Text(text = stringResource(Res.string.mesh_hud_open))
             }
         }
 

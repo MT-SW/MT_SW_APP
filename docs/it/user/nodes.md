@@ -163,7 +163,7 @@ Dall'elenco dei nodi puoi:
   - **Disattiva notifiche** oppure **Riattiva**, mostrate solo quando il tuo nodo ha segnalato il firmware 2.7.18 o più recente
   - **Traccia percorso**, che legge **Traccia percorso tra** *N* **s** e resta disattivato per 10 secondi dopo qualsiasi richiesta di traccia percorso
   - **Apri bussola**, per un nodo con una posizione
-  - **Trova con la fotocamera**, per un nodo con una posizione su un telefono che supporta la [vista mesh AR](map-and-waypoints#vista-mesh-ar)
+  - **Apri vista mesh**, per un nodo con una posizione su un telefono che supporta la [vista mesh AR](map-and-waypoints#vista-mesh-ar)
   - **Ignora** oppure **Rimuovi dagli ignorati**
   - **Rimuovi**
 

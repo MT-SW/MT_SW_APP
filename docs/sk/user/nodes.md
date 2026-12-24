@@ -160,7 +160,7 @@ Zo zoznamu uzlov môžete:
   - **Stlmiť upozornenia** alebo **Zrušiť stlmenie**, zobrazené len vtedy, keď váš uzol nahlásil firmvér 2.7.18 alebo novší
   - **Sledovanie trasy**, ktoré číta **Sledovanie trasy o** *N* **s** a po každej žiadosti o sledovanie trasy zostane 10 sekúnd neaktívne
   - **Otvoriť kompas**, pri uzle s polohou
-  - **Nájsť kamerou**, pri uzle s polohou na telefóne, ktorý podporuje [AR pohľad mesh](map-and-waypoints#zobrazenie-ar-siete)
+  - **Otvoriť pohľad mesh**, pri uzle s polohou na telefóne, ktorý podporuje [AR pohľad mesh](map-and-waypoints#zobrazenie-ar-siete)
   - **Ignorovať** alebo **Odstrániť z ignorovaných**
   - **Odstrániť**
 

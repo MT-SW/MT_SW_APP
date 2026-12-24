@@ -160,7 +160,7 @@ Na seznamu vozlišč lahko:
   - **Izklopi obvestila** ali **Vklopi obvestila**, prikazano samo, ko je vaše vozlišče poročalo firmware 2.7.18 ali novejši
   - **Sledi poti**, ki se glasi **Sledi poti čez** *N* **s** in je za 10 sekund onemogočen po vsaki zahtevi za sledenje poti
   - **Odpri kompas**, za vozlišče s položajem
-  - **Poišči s kamero**, za vozlišče s položajem na telefonu, ki podpira [pogled AR mesh](map-and-waypoints#pogled-mreže-v-ar)
+  - **Odpri mesh pogled**, za vozlišče s položajem na telefonu, ki podpira [pogled AR mesh](map-and-waypoints#pogled-mreže-v-ar)
   - **Prezri** ali **Odstrani iz prezrtih**
   - **Odstrani**
 

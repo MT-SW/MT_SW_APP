@@ -4503,5 +4503,4 @@
     <string name="xr_terrain_on_desk">Näytä pöydälläsi</string>
     <string name="xr_terrain_unavailable">Maastoa ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="xr_terrain_zoom">Zoomaus</string>
-    <string name="mesh_hud_find_node">Etsi kameralla</string>
 </resources>

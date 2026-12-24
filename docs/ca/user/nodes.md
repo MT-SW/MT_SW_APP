@@ -160,7 +160,7 @@ Des de la llista de nodes, podeu:
   - **Silencia les notificacions** o **Desactiva el silenci**, que només es mostren quan el vostre propi node ha informat del firmware 2.7.18 o posterior
   - **Traça la ruta**, que diu **Traça la ruta d'aquí a** *N* **s** i queda desactivada durant 10 segons després de qualsevol sol·licitud de traça
   - **Obre la brúixola**, per a un node amb posició
-  - **Cerca amb la càmera**, per a un node amb posició en un telèfon que admet la [vista de malla AR](map-and-waypoints#vista-de-malla-ra)
+  - **Obre la vista de malla**, per a un node amb posició en un telèfon que admet la [vista de malla AR](map-and-waypoints#vista-de-malla-ra)
   - **Ignora** o **Treu dels ignorats**
   - **Elimina**
 

@@ -163,7 +163,7 @@ Desde la lista de nodos, puedes:
   - **Silenciar notificaciones** o **Reactivar**, que solo aparece cuando tu propio nodo ha informado de firmware 2.7.18 o posterior
   - **Trazar ruta**, que muestra **Trazar ruta en** *N* **s** y permanece desactivado durante 10 segundos tras cualquier solicitud de traceroute
   - **Abrir brújula**, para un nodo con posición
-  - **Buscar con la cámara**, para un nodo con posición en un teléfono compatible con la [vista de malla en RA](map-and-waypoints#vista-de-malla-en-ra)
+  - **Abrir vista de malla**, para un nodo con posición en un teléfono compatible con la [vista de malla en RA](map-and-waypoints#vista-de-malla-en-ra)
   - **Ignorar** o **Quitar de ignorados**
   - **Eliminar**
 

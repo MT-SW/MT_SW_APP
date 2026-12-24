@@ -160,7 +160,7 @@ Solmuluettelosta voit:
   - **Mykistä ilmoitukset** tai **Poista mykistys**, näytetään vain, kun oma solmusi on ilmoittanut laiteohjelmasta 2.7.18 tai uudemmasta
   - **Reittijälki**, joka näyttää **Reittijälki N s kuluttua** ja pysyy pois käytöstä 10 sekuntia jokaisen reittijäljityspyynnön jälkeen
   - **Avaa kompassi**, sijainnin omaavalle solmulle
-  - **Etsi kameralla**, sijainnin omaavalle solmulle puhelimella, joka tukee [AR-verkkonäkymää](map-and-waypoints#ar-verkkonäkymä)
+  - **Avaa verkkonäkymä**, sijainnin omaavalle solmulle puhelimella, joka tukee [AR-verkkonäkymää](map-and-waypoints#ar-verkkonäkymä)
   - **Jätä huomiotta** tai **Poista huomiotta jätetyistä**
   - **Poista**
 

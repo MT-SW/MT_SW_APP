@@ -5905,5 +5905,4 @@
     <string name="xr_terrain_zoom">Yakınlaştırma</string>
     <string name="zoom_in">Yakınlaştır</string>
     <string name="zoom_out">Uzaklaştır</string>
-    <string name="mesh_hud_find_node">Kamerayla bul</string>
 </resources>

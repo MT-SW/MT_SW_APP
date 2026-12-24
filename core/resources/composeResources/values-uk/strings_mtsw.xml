@@ -5091,5 +5091,4 @@
     <string name="xr_terrain_on_desk">Переглянути на столі</string>
     <string name="xr_terrain_unavailable">Не вдалося завантажити рельєф. Перевірте з’єднання та спробуйте ще раз.</string>
     <string name="xr_terrain_zoom">Масштаб</string>
-    <string name="mesh_hud_find_node">Знайти камерою</string>
 </resources>

@@ -160,7 +160,7 @@ Mazgų sąraše galite:
   - **Nutildyti pranešimus** arba **Įjungti pranešimus**, rodoma tik tada, kai jūsų mazgas pranešė apie programinę įrangą 2.7.18 ar naujesnę
   - **Maršruto sekimas**, rodo **Maršruto sekimas po** *N* **s** ir 10 sekundžių po bet kurios maršruto užklausos lieka neaktyvus
   - **Atidaryti kompasą**, mazgui su pozicija
-  - **Rasti kamera**, mazgui su pozicija telefone, palaikančiame [AR tinklo vaizdą](map-and-waypoints#ar-tinklo-rodinys)
+  - **Atidaryti tinklo vaizdą**, mazgui su pozicija telefone, palaikančiame [AR tinklo vaizdą](map-and-waypoints#ar-tinklo-rodinys)
   - **Ignoruoti** arba **Pašalinti iš ignoruojamų**
   - **Pašalinti**
 

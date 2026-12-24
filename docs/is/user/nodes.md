@@ -163,7 +163,7 @@ Af hnútalistanum getur þú:
   - **Þagga tilkynningar** eða **Hætta þöggun**, sem birtist aðeins þegar hnútur þinn hefur tilkynnt fastbúnað 2.7.18 eða nýrri
   - **Rekja leið**, sem sýnir **Rekja leið eftir** *N* **s** og er óvirkt í 10 sekúndur eftir hverja beiðni um rakningu leiðar
   - **Opna áttavita**, fyrir hnút með staðsetningu
-  - **Finna með myndavél**, fyrir hnút með staðsetningu í síma sem styður [AR mesh-sýn](map-and-waypoints#sýn-ar-nets)
+  - **Opna mesh-sýn**, fyrir hnút með staðsetningu í síma sem styður [AR mesh-sýn](map-and-waypoints#sýn-ar-nets)
   - **Hunsa** eða **Fjarlægja úr hunsuðum**
   - **Fjarlægja**
 

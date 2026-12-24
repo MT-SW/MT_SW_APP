@@ -160,7 +160,7 @@ S popisa čvorova možete:
   - **Isključi obavijesti** ili **Uključi**, prikazano tek kad Vaš čvor javi firmware 2.7.18 ili noviji
   - **Praćenje rute**, koje glasi **Praćenje rute za** *N* **s** i ostaje onemogućeno 10 sekundi nakon svakog zahtjeva za praćenjem rute
   - **Otvori kompas**, za čvor s položajem
-  - **Pronađi kamerom**, za čvor s položajem na telefonu koji podržava [AR prikaz mreže](map-and-waypoints#pogled-ar-mesh-mreže)
+  - **Otvori prikaz mreže**, za čvor s položajem na telefonu koji podržava [AR prikaz mreže](map-and-waypoints#pogled-ar-mesh-mreže)
   - **Zanemari** ili **Ukloni iz zanemarenih**
   - **Ukloni**
 

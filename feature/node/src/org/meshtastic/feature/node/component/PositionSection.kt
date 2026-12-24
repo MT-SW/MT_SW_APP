@@ -123,7 +123,7 @@ internal fun PositionInlineContent(
             Icon(MeshtasticIcons.CenterFocusStrong, null, Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(6.dp))
             Text(
-                text = stringResource(Res.string.mesh_hud_find_node),
+                text = stringResource(Res.string.mesh_hud_open),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

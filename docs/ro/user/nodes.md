@@ -160,7 +160,7 @@ Din lista nodurilor, puteți:
   - **Dezactivează notificările** sau **Activează notificările**, afișate doar când nodul dvs. a raportat firmware 2.7.18 sau mai nou
   - **Trasare rută**, care scrie **Trasare rută în** *N* **s** și rămâne dezactivată timp de 10 secunde după orice cerere de trasare a rutei
   - **Deschide busola**, pentru un nod cu poziție
-  - **Găsește cu camera**, pentru un nod cu poziție, pe un telefon care acceptă [vederea mesh AR](map-and-waypoints#vizualizarea-mesh-ar)
+  - **Deschide vederea mesh**, pentru un nod cu poziție, pe un telefon care acceptă [vederea mesh AR](map-and-waypoints#vizualizarea-mesh-ar)
   - **Ignoră** sau **Scoate din ignorate**
   - **Șterge**
 
