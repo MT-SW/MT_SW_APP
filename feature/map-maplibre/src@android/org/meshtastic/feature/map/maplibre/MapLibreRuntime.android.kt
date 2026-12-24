@@ -47,3 +47,5 @@ internal actual fun mapRenderOptions(maximumFps: Int): RenderOptions = RenderOpt
     this.maximumFps = maximumFps
     renderBackend = RenderBackend.OpenGl
 }
+
+internal actual val mapBuiltAfterScreen: Boolean = true

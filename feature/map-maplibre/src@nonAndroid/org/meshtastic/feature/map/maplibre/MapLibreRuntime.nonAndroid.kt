@@ -24,3 +24,5 @@ internal actual fun isMapLibreRuntimeAvailable(): Boolean = true
 internal actual fun mapRenderOptions(maximumFps: Int): RenderOptions = RenderOptions {
     this.maximumFps = maximumFps
 }
+
+internal actual val mapBuiltAfterScreen: Boolean = false

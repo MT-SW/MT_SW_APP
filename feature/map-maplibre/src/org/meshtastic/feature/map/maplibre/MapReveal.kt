@@ -85,13 +85,14 @@ private const val HIDDEN_ALPHA = 0.01f
 private const val MAP_BUILT_AT = 0.3f
 
 /**
- * False for a moment on the iPhone. Building the system's map holds the whole app up: done at once, the tap on the tab
- * seemed to do nothing. So first the screen comes in with a waiting circle and then the map is built under it.
+ * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
+ * the tap on the tab seemed to do nothing, so first the screen comes in with a waiting circle and then the map is built
+ * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built once the screen stands.
  */
 @Composable
 internal fun rememberMapMayBeBuilt(): Boolean {
-    if (!mapUnderCover) return true
-    return rememberScreenSettled(MAP_BUILT_AT)
+    if (mapUnderCover) return rememberScreenSettled(MAP_BUILT_AT)
+    return !mapBuiltAfterScreen || rememberScreenSettled()
 }
 
 /**
@@ -178,7 +179,10 @@ private fun MapCover(mapState: MapState) {
 internal fun Modifier.mapReveal(mapState: MapState): Modifier {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val shown = remember(mapState) { Animatable(HIDDEN_ALPHA) }
+    val built by rememberUpdatedState(rememberMapMayBeBuilt())
     LaunchedEffect(mapState) {
+        // The wait for the first frame starts when there is a map to draw one.
+        snapshotFlow { built }.first { it }
         var idle = false
         val drawn =
             withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) {

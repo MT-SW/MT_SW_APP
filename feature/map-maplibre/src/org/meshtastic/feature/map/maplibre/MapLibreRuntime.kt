@@ -49,5 +49,8 @@ internal fun probeNativeRuntime(load: () -> Unit): Boolean = runCatching(load).i
 @Suppress("CompositionLocalAllowlist")
 internal val LocalMapLibreRuntimeProbe = staticCompositionLocalOf<() -> Boolean> { ::isMapLibreRuntimeAvailable }
 
+/** Whether the map is built only once its screen has slid in, see [rememberMapMayBeBuilt]. */
+internal expect val mapBuiltAfterScreen: Boolean
+
 /** The map's render settings. Android also names the graphics API, see its actual. */
 internal expect fun mapRenderOptions(maximumFps: Int): RenderOptions
