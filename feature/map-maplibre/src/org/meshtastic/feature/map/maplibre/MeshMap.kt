@@ -109,6 +109,7 @@ import org.meshtastic.feature.map.maplibre.component.TripsHost
 import org.meshtastic.feature.map.maplibre.component.WithFloatingBarInset
 import org.meshtastic.feature.map.maplibre.component.ZOOM_BOTTOM_INSET
 import org.meshtastic.feature.map.maplibre.component.meshMapOrnaments
+import org.meshtastic.feature.map.maplibre.component.onOpenMap
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.maplibre.layers.COVERAGE_DEFAULT_OPACITY
@@ -571,11 +572,11 @@ private fun MeshMapNodeLayers(
         onNodeClick = navigateToNodeDetails,
         onClusterMembers = onClusterMembers,
         onClusterZoom = { centre, expansionZoom ->
-            scope.launch {
-                val current = mapState.cameraPosition
+            scope.onOpenMap(mapState) {
+                val current = cameraPosition
                 // A cluster that cannot report an expansion zoom answers with a sentinel (0 on
                 // Android and desktop, -1 on iOS), so clamp — never zoom out on a tap.
-                mapState.animateCamera(
+                animateCamera(
                     CameraUpdate(center = centre, zoom = maxOf(expansionZoom, current.zoom)),
                     CameraAnimation.Ease.Standard,
                 )
@@ -632,6 +633,7 @@ private fun ResetViewOnTabPress(nodes: List<Node>, mapState: MapState) {
         // collectLatest runs every press on its own: an animation broken off by a finger, or one left hanging while
         // the app was in the background, would otherwise stop or block the collector until the map is rebuilt.
         MapViewReset.events.collectLatest { _ ->
+            if (mapState.isClosed) return@collectLatest
             val box = nodesBoundingBox(currentNodes)
             Logger.i { "Map: tab pressed again, back to the starting view (framing nodes: ${box != null})" }
             if (box != null) {

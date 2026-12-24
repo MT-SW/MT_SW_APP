@@ -79,6 +79,7 @@ import org.meshtastic.feature.map.maplibre.component.OfflineMapTarget
 import org.meshtastic.feature.map.maplibre.component.WaypointDialogs
 import org.meshtastic.feature.map.maplibre.component.WaypointEditing
 import org.meshtastic.feature.map.maplibre.component.customRasterBasemaps
+import org.meshtastic.feature.map.maplibre.component.onOpenMap
 import org.meshtastic.feature.map.maplibre.component.rememberBasemapSelection
 import org.meshtastic.feature.map.maplibre.component.rememberWaypointEditing
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
@@ -245,8 +246,8 @@ class MapLibreMapViewProvider(
             SitePinsOverlay(
                 nodeNum = null,
                 onFocus = { lat, lon ->
-                    scope.launch {
-                        mapState.animateCamera(
+                    scope.onOpenMap(mapState) {
+                        animateCamera(
                             CameraUpdate(center = Position(longitude = lon, latitude = lat), zoom = SITES_ZOOM),
                             CameraAnimation.Ease.Standard,
                         )
@@ -467,8 +468,8 @@ private fun rememberPlannerBridge(mapState: MapState): PlannerMapBridge {
         PlannerMapBridge(
             mapCenter = { mapState.cameraPosition.center.let { it.latitude to it.longitude } },
             moveTo = { lat, lon ->
-                scope.launch {
-                    mapState.animateCamera(
+                scope.onOpenMap(mapState) {
+                    animateCamera(
                         CameraUpdate(center = Position(longitude = lon, latitude = lat)),
                         CameraAnimation.Ease.Standard,
                     )
@@ -523,7 +524,7 @@ private fun BoxScope.MapToolbar(
             if (location.following) {
                 location.onToggleBearingLock()
             } else {
-                scope.launch { mapState.animateCamera(CameraUpdate(bearing = 0.0), CameraAnimation.Ease.Standard) }
+                scope.onOpenMap(mapState) { animateCamera(CameraUpdate(bearing = 0.0), CameraAnimation.Ease.Standard) }
             }
         },
         filterDropdownContent = {
@@ -546,7 +547,7 @@ private fun BoxScope.MapToolbar(
                     rasterBasemap = basemaps.current as? Basemap.Raster,
                     bounds = { mapState.viewport?.visibleBounds()?.toBoundingBox() },
                     zoom = { mapState.cameraPosition.zoom },
-                    showRegion = { box -> scope.launch { mapState.animateCameraToBounds(box) } },
+                    showRegion = { box -> scope.onOpenMap(mapState) { animateCameraToBounds(box) } },
                 ),
                 offlineMapsSupported = offlineMapsSupported,
                 extra = layersSheetExtra,

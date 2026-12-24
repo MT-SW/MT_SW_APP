@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import kotlinx.coroutines.launch
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraUpdate
 import org.maplibre.compose.map.MapState
@@ -59,7 +58,7 @@ internal fun SecondaryMapControls(
         filterDropdownContent = { filterMenu?.invoke(filterMenuExpanded) { filterMenuExpanded = false } },
         bearing = bearing,
         onCompassClick = {
-            scope.launch { mapState.animateCamera(CameraUpdate(bearing = 0.0), CameraAnimation.Ease.Standard) }
+            scope.onOpenMap(mapState) { animateCamera(CameraUpdate(bearing = 0.0), CameraAnimation.Ease.Standard) }
         },
         mapTypeContent = { BasemapButton(selection = basemaps) },
         hikesContent = sitesContent,

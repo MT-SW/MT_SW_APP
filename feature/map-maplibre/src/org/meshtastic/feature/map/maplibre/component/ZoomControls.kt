@@ -77,7 +77,7 @@ private const val TILTED_ABOVE_DEGREES = 1.0
  * MT_SW: a map button may still be on screen after the map under it was closed (a black map on an emulator), and moving
  * a closed map throws, which closed the app.
  */
-private fun CoroutineScope.onOpenMap(mapState: MapState, action: suspend MapState.() -> Unit) {
+internal fun CoroutineScope.onOpenMap(mapState: MapState, action: suspend MapState.() -> Unit) {
     launch {
         if (mapState.isClosed) {
             Logger.w { "Mapa: przycisk pominięty, mapa jest już zamknięta" }
