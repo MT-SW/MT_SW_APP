@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Shpejtësia e rrëshqitjes së listave</string>
-    <string name="scroll_motion_scale_info">Sa shpejt kthehet në krye lista e nyjeve ose e bisedave kur shtypni sërish skedën e saj. Djathtas më ngadalë dhe më qetë, majtas më shpejt; në skajin e majtë lista kërcen menjëherë. Nga larg, lista fillimisht afrohet dhe pastaj rrëshqet butë pjesën tjetër.</string>
+    <string name="scroll_motion_scale_info">Sa shpejt kthehet në krye lista e nyjeve ose e bisedave kur shtypni sërish skedën e saj dhe sa shpejt mund të zbresë pas një lëvizjeje të vrullshme të gishtit. Djathtas më ngadalë e më qetë, majtas më shpejt; në skajin e majtë lista kërcen menjëherë dhe lëvizja e gishtit nuk kufizohet.</string>
 </resources>

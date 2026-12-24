@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Vitès defilman lis yo</string>
-    <string name="scroll_motion_scale_info">Ki vitès lis nœud yo oswa konvèsasyon yo tounen anwo lè ou peze onglè li ankò. Adwat pi dousman, agòch pi vit; nan bout goch la lis la sote touswit. Depi lwen, lis la sote pi pre anvan, epi li glise rès chemen an.</string>
+    <string name="scroll_motion_scale_info">Ki vitès lis ne yo oswa konvèsasyon yo tounen anlè lè w peze onglet li ankò, ak ki vitès li ka desann lè w bay yon kout dwèt. Adwat pi dousman, agoch pi vit; nan bout goch la lis la sote touswit epi kout dwèt la pa limite.</string>
 </resources>

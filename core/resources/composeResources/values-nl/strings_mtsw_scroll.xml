@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Scrollsnelheid van lijsten</string>
-    <string name="scroll_motion_scale_info">Hoe snel de knooppunten- of chatlijst teruggaat naar boven als je nogmaals op het tabblad drukt. Naar rechts langzamer en rustiger, naar links sneller; helemaal links springt de lijst meteen. Van ver springt de lijst eerst dichterbij en glijdt dan de rest.</string>
+    <string name="scroll_motion_scale_info">Hoe snel de knooppunten- of chatlijst naar boven teruggaat als je opnieuw op het tabblad tikt, en hoe hard een veeg haar omlaag kan sturen. Naar rechts langzamer en rustiger, naar links sneller; helemaal links springt de lijst meteen en wordt een veeg niet begrensd.</string>
 </resources>

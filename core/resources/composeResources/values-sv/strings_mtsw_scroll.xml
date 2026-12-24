@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Rullningshastighet för listor</string>
-    <string name="scroll_motion_scale_info">Hur snabbt nod- eller chattlistan går tillbaka till toppen när du trycker på fliken igen. Åt höger långsammare och lugnare, åt vänster snabbare; längst till vänster hoppar listan direkt. Långt ifrån hoppar den först närmare och glider resten av vägen.</string>
+    <string name="scroll_motion_scale_info">Hur snabbt nod- eller chattlistan går till toppen när du trycker på fliken igen, och hur fort den kan rusa nedåt efter ett svep. Åt höger långsammare och lugnare, åt vänster snabbare; längst till vänster hoppar listan direkt och svepet begränsas inte.</string>
 </resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Velocità di scorrimento degli elenchi</string>
-    <string name="scroll_motion_scale_info">Con che rapidità l’elenco dei nodi o delle chat torna in cima quando premi di nuovo la sua scheda. Verso destra più lento e calmo, verso sinistra più veloce; all’estremo sinistro l’elenco salta subito. Da lontano prima si avvicina e poi scorre dolcemente per il resto.</string>
+    <string name="scroll_motion_scale_info">Con quale rapidità l’elenco dei nodi o delle chat torna in cima quando premi di nuovo la sua scheda, e quanto velocemente può scendere con un colpo di dito. A destra più lento e calmo, a sinistra più veloce; all’estremità sinistra l’elenco salta subito e il colpo di dito non è limitato.</string>
 </resources>

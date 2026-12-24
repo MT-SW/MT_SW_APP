@@ -25,6 +25,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Lista nyjesh dhe bisedash më të qeta.** Kthimi në krye është dy herë më i ngadaltë dhe frenon dukshëm, ndërsa lëvizja poshtë nuk e lëshon më listën me vrull.
 - **Versioni në shfletues:** paketat ruhen më shpejt në kompjuterë të ngadaltë ose të zënë.
 - **Motor i ri i hartës.** Harta përdor një motor të rindërtuar në të gjitha pajisjet; pamja dhe përdorimi mbeten të njëjta.
 - Modelet e IA-së në listë janë renditur nga më i vogli te më i madhi.

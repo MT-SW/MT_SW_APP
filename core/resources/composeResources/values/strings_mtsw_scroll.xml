@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">List scrolling speed</string>
-    <string name="scroll_motion_scale_info">How quickly the node list or the chat list goes back to the top after you press its tab again. Further right is slower and calmer, further left is faster; at the left end the list jumps there at once. From far down the list first steps closer and then glides the rest of the way.</string>
+    <string name="scroll_motion_scale_info">How quickly the node list or the chat list goes back to the top after you press its tab again, and how fast a flick can send it down. Further right is slower and calmer, further left is faster; at the left end the list jumps there at once and flicks are not limited.</string>
 </resources>

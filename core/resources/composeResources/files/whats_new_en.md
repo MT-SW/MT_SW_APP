@@ -25,6 +25,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Calmer node and chat lists.** The way back to the top is twice as slow and brakes visibly, and a downward flick no longer sends the list racing. The “List scrolling speed” slider sets both.
 - **Web version:** packets are saved faster on slow or busy computers.
 - **New map engine.** The map uses a rebuilt engine on all devices; its look and controls stay the same.
 - AI models in the list are ordered from the smallest to the biggest.

@@ -19,8 +19,14 @@ package org.meshtastic.core.ui.component
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.FlingBehavior
+import androidx.compose.foundation.gestures.ScrollScope
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -32,12 +38,12 @@ private const val SCROLL_TO_TOP_INDEX = 0
 /** The position of the slider the times below are written for; see [rememberScrollGlideMillis]. */
 const val SCROLL_GLIDE_MS = 1400
 
-private const val GLIDE_BASE_MS = 1200
-private const val GLIDE_PER_ROW_MS = 20
-private const val GLIDE_MAX_MS = 3500
+private const val GLIDE_BASE_MS = 2400
+private const val GLIDE_PER_ROW_MS = 40
+private const val GLIDE_MAX_MS = 7000
 
-/** Sets off and stops equally gently; a sharper curve rushes through the middle of the way. */
-private val GlideEasing = CubicBezierEasing(0.45f, 0f, 0.55f, 1f)
+/** Sets off gently and brakes for longer than it gathers speed, so the stop at the top is plain to see. */
+private val GlideEasing = CubicBezierEasing(0.35f, 0f, 0.15f, 1f)
 
 /** [SCROLL_GLIDE_MS] as the slider of the scrolling in Look has it; 0 with it off. */
 @Composable fun rememberScrollGlideMillis(): Int = rememberMotionMillis(SCROLL_GLIDE_MS, UiOptions.SCROLL_MOTION_SCALE)
@@ -97,10 +103,46 @@ fun LazyListState.smartScrollToIndex(
     }
 }
 
-/** The estimated way to the top of the row [target], in pixels (forward is positive), from the rows now on screen. */
+/**
+ * The estimated way to the top of the row [target], in pixels (forward is positive), from the rows now on screen.
+ *
+ * A header that stays pinned (the node list has a tall one) is counted by its own height: taken into the average it
+ * overstated the way, so the list hit the top early and the braking there was lost.
+ */
 private fun LazyListState.remainingPx(target: Int): Float {
     val visible = layoutInfo.visibleItemsInfo
-    if (visible.isEmpty()) return 0f
-    val average = visible.sumOf { it.size } / visible.size.toFloat()
-    return (target - firstVisibleItemIndex) * average - firstVisibleItemScrollOffset
+    val rows = visible.filter { it.index != target }.map { it.size }.sorted()
+    if (rows.isEmpty()) return -firstVisibleItemScrollOffset.toFloat()
+    val spacing = layoutInfo.mainAxisItemSpacing
+    val row = (rows[rows.size / 2] + spacing).toFloat()
+    val away = target - firstVisibleItemIndex
+    val pinned = visible.firstOrNull { it.index == target }
+    val way = if (away < 0 && pinned != null) -(pinned.size + spacing + (-away - 1) * row) else away * row
+    return way - firstVisibleItemScrollOffset
+}
+
+/** The fastest a flick moves a list down at the default position of the slider, about the speed of the glide up. */
+private const val FLING_MAX_DP_PER_SECOND = 2500
+
+/**
+ * The fling of the platform, but a flick towards the end of the list never starts faster than the glide back to the top
+ * goes. The slider of the scrolling in Look scales both; with it off nothing is limited. A finger that is still on the
+ * screen moves the list as far as it goes itself.
+ */
+@Composable
+fun rememberCalmFlingBehavior(): FlingBehavior {
+    val platform = ScrollableDefaults.flingBehavior()
+    val glideMs = rememberScrollGlideMillis()
+    val density = LocalDensity.current
+    return remember(platform, glideMs, density) {
+        if (glideMs <= 0) {
+            platform
+        } else {
+            val limit = with(density) { FLING_MAX_DP_PER_SECOND.dp.toPx() } * SCROLL_GLIDE_MS / glideMs
+            object : FlingBehavior {
+                override suspend fun ScrollScope.performFling(initialVelocity: Float): Float =
+                    with(platform) { performFling(initialVelocity.coerceAtMost(limit)) }
+            }
+        }
+    }
 }

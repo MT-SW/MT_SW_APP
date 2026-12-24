@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Brzina pomicanja popisa</string>
-    <string name="scroll_motion_scale_info">Koliko se brzo popis čvorova ili razgovora vraća na vrh nakon ponovnog pritiska na njegovu karticu. Udesno sporije i mirnije, ulijevo brže; na lijevom kraju popis skoči odmah. Iz daljine popis najprije skoči bliže, a ostatak puta glatko dovrši.</string>
+    <string name="scroll_motion_scale_info">Koliko se brzo popis čvorova ili razgovora vraća na vrh nakon ponovnog pritiska na njegovu karticu i koliko brzo može juriti dolje nakon zamaha prstom. Udesno sporije i mirnije, ulijevo brže; na lijevom kraju popis odmah preskoči, a zamah se ne ograničava.</string>
 </resources>

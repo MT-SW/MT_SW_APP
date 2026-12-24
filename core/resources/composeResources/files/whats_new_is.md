@@ -25,6 +25,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- **Rólegri hnúta- og spjalllistar.** Ferðin efst er helmingi hægari og hemlar greinilega, og strok niður þeytir listanum ekki lengur.
 - **Vafraútgáfan:** pakkar vistast hraðar á hægum eða uppteknum tölvum.
 - **Ný kortavél.** Kortið notar endurbyggða vél í öllum tækjum; útlit og stjórnun eru óbreytt.
 - Gervigreindarlíkönin á listanum eru röðuð frá því minnsta til þess stærsta.

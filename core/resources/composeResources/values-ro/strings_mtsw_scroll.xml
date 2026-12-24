@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Viteza de derulare a listelor</string>
-    <string name="scroll_motion_scale_info">Cât de repede revine sus lista de noduri sau de conversații când apăsați din nou pe fila ei. Spre dreapta mai lent și mai calm, spre stânga mai rapid; la capătul din stânga lista sare imediat. De departe, lista sare întâi mai aproape, apoi alunecă lin restul drumului.</string>
+    <string name="scroll_motion_scale_info">Cât de repede revine sus lista de noduri sau de conversații la o nouă apăsare a filei și cât de repede poate coborî după o zvâcnire cu degetul. Spre dreapta mai lent și mai calm, spre stânga mai rapid; în capătul din stânga lista sare imediat, iar zvâcnirea nu este limitată.</string>
 </resources>

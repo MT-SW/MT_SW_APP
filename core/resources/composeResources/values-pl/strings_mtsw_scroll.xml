@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Szybkość przewijania list</string>
-    <string name="scroll_motion_scale_info">Jak szybko lista węzłów lub rozmów wraca na górę po ponownym naciśnięciu jej zakładki. W prawo wolniej i spokojniej, w lewo szybciej; na lewym końcu lista przeskakuje od razu. Z daleka lista najpierw przeskakuje bliżej, a resztę drogi płynnie dojeżdża.</string>
+    <string name="scroll_motion_scale_info">Jak szybko lista węzłów lub rozmów wraca na górę po ponownym naciśnięciu jej zakładki i jak szybko może pędzić w dół po machnięciu palcem. W prawo wolniej i spokojniej, w lewo szybciej; na lewym końcu lista przeskakuje od razu, a machnięcie nie jest ograniczane.</string>
 </resources>

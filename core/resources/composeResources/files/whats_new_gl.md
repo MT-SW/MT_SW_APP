@@ -25,6 +25,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- **Listas de nodos e conversas máis calmas.** A volta arriba é o dobre de lenta e freía visiblemente, e un golpe de dedo cara abaixo xa non dispara a lista.
 - **Versión do navegador:** os paquetes gárdanse máis rápido en ordenadores lentos ou ocupados.
 - **Novo motor de mapas.** O mapa usa un motor refeito en todos os dispositivos; o aspecto e o manexo non cambian.
 - Os modelos de IA da lista están ordenados do máis pequeno ao máis grande.

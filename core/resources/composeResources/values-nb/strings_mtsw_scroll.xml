@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Rullehastighet for lister</string>
-    <string name="scroll_motion_scale_info">Hvor raskt node- eller samtalelisten går til toppen når du trykker på fanen igjen. Mot høyre saktere og roligere, mot venstre raskere; helt til venstre hopper listen dit med en gang. Fra langt nede hopper den først nærmere og glir resten av veien.</string>
+    <string name="scroll_motion_scale_info">Hvor raskt node- eller samtalelisten går til toppen når du trykker på fanen igjen, og hvor fort den kan suse nedover etter et sveip. Mot høyre saktere og roligere, mot venstre raskere; helt til venstre hopper listen med en gang, og sveipet begrenses ikke.</string>
 </resources>

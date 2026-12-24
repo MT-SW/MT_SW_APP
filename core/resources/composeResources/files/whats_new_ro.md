@@ -25,6 +25,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- **Liste de noduri și conversații mai calme.** Revenirea sus este de două ori mai lentă și frânează vizibil, iar o zvâcnire în jos nu mai aruncă lista.
 - **Versiunea din browser:** pachetele se salvează mai repede pe calculatoare lente sau ocupate.
 - **Motor nou pentru hartă.** Harta folosește un motor reconstruit pe toate dispozitivele; aspectul și comenzile rămân aceleași.
 - Modelele IA din listă sunt ordonate de la cel mai mic la cel mai mare.

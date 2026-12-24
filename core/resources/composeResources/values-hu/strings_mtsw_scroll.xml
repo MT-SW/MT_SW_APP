@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Listák görgetési sebessége</string>
-    <string name="scroll_motion_scale_info">Milyen gyorsan tér vissza a csomópontok vagy beszélgetések listája a tetejére, ha újra megnyomod a fülét. Jobbra lassabb és nyugodtabb, balra gyorsabb; a bal szélen a lista azonnal odaugrik. Messziről a lista először közelebb ugrik, majd a maradék utat simán csúszva teszi meg.</string>
+    <string name="scroll_motion_scale_info">Milyen gyorsan tér vissza a csomópontok vagy beszélgetések listája a tetejére a fül újbóli megnyomásakor, és milyen gyorsan száguldhat lefelé egy pöccintés után. Jobbra lassabb és nyugodtabb, balra gyorsabb; a bal végén a lista azonnal ugrik, és a pöccintés nincs korlátozva.</string>
 </resources>

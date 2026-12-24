@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Rychlost posouvání seznamů</string>
-    <string name="scroll_motion_scale_info">Jak rychle se seznam uzlů nebo konverzací vrátí nahoru po dalším stisknutí jeho karty. Doprava pomaleji a klidněji, doleva rychleji; na levém konci seznam skočí hned. Z velké dálky nejprve přeskočí blíž a zbytek cesty plynule dojede.</string>
+    <string name="scroll_motion_scale_info">Jak rychle se seznam uzlů nebo konverzací vrací nahoru po opětovném klepnutí na jeho kartu a jak rychle může letět dolů po švihnutí prstem. Doprava pomaleji a klidněji, doleva rychleji; na levém konci seznam přeskočí hned a švihnutí se neomezuje.</string>
 </resources>

@@ -25,6 +25,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Ramesni mazgų ir pokalbių sąrašai.** Grįžimas į viršų dvigubai lėtesnis ir aiškiai stabdo, o brūkštelėjimas žemyn nebeįsuka sąrašo per greitai.
 - **Naršyklės versija:** lėtuose ar užimtuose kompiuteriuose paketai įrašomi greičiau.
 - **Naujas žemėlapio variklis.** Visuose įrenginiuose žemėlapis naudoja perdarytą variklį; išvaizda ir valdymas nesikeičia.
 - DI modeliai sąraše išdėstyti nuo mažiausio iki didžiausio.

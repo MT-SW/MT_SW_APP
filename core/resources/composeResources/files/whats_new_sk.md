@@ -25,6 +25,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- **Pokojnejšie zoznamy uzlov a konverzácií.** Návrat hore je dvakrát pomalší a viditeľne brzdí a švihnutie nadol už zoznam príliš nerozbehne.
 - **Verzia v prehliadači:** pakety sa na pomalých alebo vyťažených počítačoch ukladajú rýchlejšie.
 - **Nový mapový engine.** Mapa používa na všetkých zariadeniach prepracovaný engine; vzhľad a ovládanie zostávajú rovnaké.
 - Modely AI v zozname sú zoradené od najmenšieho po najväčší.

@@ -25,6 +25,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Mirnejša seznama vozlišč in pogovorov.** Vrnitev na vrh je dvakrat počasnejša in vidno zavira, zamah navzdol pa seznama ne požene več prehitro.
 - **Različica v brskalniku:** paketi se na počasnih ali zasedenih računalnikih shranjujejo hitreje.
 - **Nov pogon zemljevida.** Zemljevid na vseh napravah uporablja prenovljen pogon; videz in upravljanje ostajata enaka.
 - Modeli UI na seznamu so razvrščeni od najmanjšega do največjega.

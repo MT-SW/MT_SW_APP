@@ -25,6 +25,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- **Listas de nós e conversas mais calmas.** A volta ao topo está duas vezes mais lenta e freia visivelmente, e deslizar para baixo não dispara mais a lista.
 - **Versão no navegador:** os pacotes são salvos mais rápido em computadores lentos ou ocupados.
 - **Novo mecanismo de mapa.** O mapa usa um mecanismo refeito em todos os dispositivos; a aparência e os controles continuam iguais.
 - Os modelos de IA na lista estão ordenados do menor para o maior.

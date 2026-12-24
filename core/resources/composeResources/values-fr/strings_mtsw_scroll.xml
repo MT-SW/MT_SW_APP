@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Vitesse de défilement des listes</string>
-    <string name="scroll_motion_scale_info">La rapidité avec laquelle la liste des nœuds ou des discussions revient en haut quand vous appuyez de nouveau sur son onglet. Vers la droite, plus lent et calme ; vers la gauche, plus rapide ; tout à gauche, la liste y saute aussitôt. De loin, elle se rapproche d’abord puis glisse en douceur.</string>
+    <string name="scroll_motion_scale_info">La rapidité avec laquelle la liste des nœuds ou des discussions revient en haut quand vous appuyez de nouveau sur son onglet, et la vitesse maximale d’un lancer du doigt vers le bas. Vers la droite, plus lent et calme ; vers la gauche, plus rapide ; tout à gauche, la liste y saute aussitôt et le lancer n’est pas limité.</string>
 </resources>

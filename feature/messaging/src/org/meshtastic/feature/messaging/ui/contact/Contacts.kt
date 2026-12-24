@@ -141,6 +141,7 @@ import org.meshtastic.core.ui.component.MeshtasticTextDialog
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
@@ -664,6 +665,7 @@ private fun ContactListView(
             // The list runs under the floating bar (shows through its glass) and ends above it.
             FloatingBarUnderlap()
             ScrollbarLazyColumn(
+                flingBehavior = rememberCalmFlingBehavior(),
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =

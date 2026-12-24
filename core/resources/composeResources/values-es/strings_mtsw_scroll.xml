@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Velocidad de desplazamiento de las listas</string>
-    <string name="scroll_motion_scale_info">Lo rápido que la lista de nodos o de chats vuelve arriba al pulsar otra vez su pestaña. Hacia la derecha, más lento y tranquilo; hacia la izquierda, más rápido; en el extremo izquierdo la lista salta al instante. Desde lejos, primero se acerca y luego se desliza suavemente el resto.</string>
+    <string name="scroll_motion_scale_info">La rapidez con la que la lista de nodos o de chats vuelve arriba al pulsar de nuevo su pestaña, y lo rápido que puede bajar al deslizar con el dedo. Hacia la derecha, más lento y tranquilo; hacia la izquierda, más rápido; en el extremo izquierdo la lista salta al instante y el deslizamiento no se limita.</string>
 </resources>

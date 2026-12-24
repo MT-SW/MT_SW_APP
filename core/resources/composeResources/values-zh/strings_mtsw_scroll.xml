@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">列表滚动速度</string>
-    <string name="scroll_motion_scale_info">再次点击标签页时，节点列表或会话列表回到顶部的速度。越往右越慢越平缓，越往左越快；最左端会立即跳到顶部。距离很远时，列表会先跳到附近，再平滑地滚完剩下的部分。</string>
+    <string name="scroll_motion_scale_info">再次点按标签页时节点或会话列表返回顶部的速度，以及手指快速滑动时向下滚动的最高速度。越靠右越慢越平稳，越靠左越快；在最左端列表会直接跳转，滑动不受限制。</string>
 </resources>

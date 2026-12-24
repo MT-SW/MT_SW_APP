@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scroll_motion_scale">Sąrašų slinkimo greitis</string>
-    <string name="scroll_motion_scale_info">Kaip greitai mazgų ar pokalbių sąrašas grįžta į viršų dar kartą paspaudus jo kortelę. Į dešinę lėčiau ir ramiau, į kairę greičiau; kairiajame gale sąrašas peršoka iš karto. Iš toli sąrašas pirmiausia peršoka arčiau, o likusį kelią nuslysta sklandžiai.</string>
+    <string name="scroll_motion_scale_info">Kaip greitai mazgų ar pokalbių sąrašas grįžta į viršų dar kartą paspaudus jo kortelę ir kaip greitai jis gali lėkti žemyn po piršto brūkštelėjimo. Į dešinę lėčiau ir ramiau, į kairę greičiau; kairiajame gale sąrašas peršoka iškart, o brūkštelėjimas neribojamas.</string>
 </resources>

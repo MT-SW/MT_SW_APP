@@ -123,6 +123,7 @@ import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.ScreenFacts
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
@@ -455,6 +456,7 @@ fun NodeListScreen(
                 ScrollbarLazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
+                    flingBehavior = rememberCalmFlingBehavior(),
                     contentPadding =
                     PaddingValues(bottom = LocalFloatingBarInset.current).withShadowInset(rememberShadowInset()),
                 ) {
