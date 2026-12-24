@@ -38,7 +38,6 @@ import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MapUiOptions
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.rememberMapState
-import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 import org.maplibre.compose.overlay.include
 import org.maplibre.spatialk.geojson.BoundingBox
 import org.meshtastic.core.ui.theme.PauseGrayscaleLayer
@@ -55,6 +54,7 @@ import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.toBaseStyle
 import org.meshtastic.feature.map.maplibre.style.zoomRange
 import kotlin.time.Duration
+import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 
 /**
  * The map state the maps outside the main one all share.

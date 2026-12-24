@@ -523,8 +523,7 @@ fun MessageScreen(
             if (firstUnreadMessageUuid == null) return@LaunchedEffect // Wait for UUID query
 
             val index = firstUnreadIndex
-            val sliding =
-                if (gradualMessages) oldestSlidingIndex(index ?: -1, pagedMessages.itemCount) else null
+            val sliding = if (gradualMessages) oldestSlidingIndex(index ?: -1, pagedMessages.itemCount) else null
             if (sliding != null) {
                 // Sliding in starts just before the oldest waiting message. At once, not as a glide: the list is about
                 // to be shown and must stand still until the first one slides in.

@@ -86,7 +86,8 @@ private const val MAP_BUILT_AT = 0.3f
 
 /**
  * On Android the map is built as soon as the screen, which only fades in (under half the time of a sliding one), stands
- * in its own background: the pause of the start then falls on a still picture, and the map comes out of that background.
+ * in its own background: the pause of the start then falls on a still picture, and the map comes out of that
+ * background.
  */
 private const val MAP_BUILT_LATE_AT = 0.42f
 
@@ -98,9 +99,10 @@ private const val LATE_TILES_GRACE_MS = 0L
 private const val LATE_FADE_MS = 280
 
 /**
- * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at once,
- * the tap on the tab seemed to do nothing, so first the screen comes in with a waiting circle and then the map is built
- * under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built as soon as the screen stands.
+ * False for a moment on the iPhone and on Android. Building the map holds the whole app up: on the iPhone, done at
+ * once, the tap on the tab seemed to do nothing, so first the screen comes in with a waiting circle and then the map is
+ * built under it. On Android (OpenGL) it paused and jerked the way onto the map, so there it is built as soon as the
+ * screen stands.
  */
 @Composable
 internal fun rememberMapMayBeBuilt(): Boolean {
@@ -121,8 +123,7 @@ internal fun MapStage(mapState: MapState, modifier: Modifier = Modifier, content
     if (!mapUnderCover) {
         // MT_SW: where the map is built late, its place already has the background while the screen comes in, or the
         // screen left behind showed through until the map appeared. It is drawn before the fading, so it does not fade.
-        val ground =
-            if (mapBuiltAfterScreen) Modifier.background(MaterialTheme.colorScheme.background) else Modifier
+        val ground = if (mapBuiltAfterScreen) Modifier.background(MaterialTheme.colorScheme.background) else Modifier
         Box(modifier.then(ground).mapReveal(mapState), content = content)
         return
     }

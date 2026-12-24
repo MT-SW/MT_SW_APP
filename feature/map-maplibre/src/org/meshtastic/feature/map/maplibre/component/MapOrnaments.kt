@@ -48,13 +48,13 @@ import org.maplibre.compose.overlay.AttributionDefaults
 import org.maplibre.compose.overlay.BasicAttributionLinks
 import org.maplibre.compose.overlay.BasicDisappearingScaleBar
 import org.maplibre.compose.overlay.LocalViewportInsets
-import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 import org.maplibre.compose.overlay.MaplibreLogo
 import org.maplibre.compose.overlay.attributions
 import kotlin.math.floor
 import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 
 /**
  * The map's own ornaments: a scale bar while zooming, and the logo and attribution along the bottom.

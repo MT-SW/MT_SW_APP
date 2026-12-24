@@ -60,5 +60,4 @@ internal expect val mapBuiltAfterScreen: Boolean
 internal const val MAP_MAXIMUM_FPS = 60
 
 /** The map's render settings. Android also names the graphics API and looks at the screen, see its actual. */
-@Composable
-internal expect fun rememberMapRenderOptions(): RenderOptions
+@Composable internal expect fun rememberMapRenderOptions(): RenderOptions
