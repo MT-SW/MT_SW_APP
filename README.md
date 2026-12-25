@@ -263,7 +263,7 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - **Przyciski po lewej** dla leworęcznych.
 - Płynne animacje (styl i szybkość do wyboru, można wyłączyć) i spokojne przewijanie list.
 - Komunikaty o nowych wersjach aplikacji i okno „Nowości w aplikacji”.
-- Polski interfejs i pomoc (z powiększaniem tekstu); wiele innych języków, w dużej części tłumaczonych maszynowo.
+- Polski interfejs i pomoc (z powiększaniem tekstu); 39 wersji językowych, wszystkie przetłumaczone do końca (poza polskim i angielskim w dużej części maszynowo).
 - Przyciski szkło/klasyczne, style plakietek węzłów, skala interfejsu 50–200%, wybór czcionki i jej grubości (osobno tytuły), suwak szybkości przewijania list, „Nowe wiadomości poniżej”.
 - Powiadomienia o nowych wersjach: sprawdzanie dwa razy dziennie, przypomnienie co dwa dni; wersje testowe opcjonalnie. Testowe powiadomienia.
 
@@ -606,7 +606,7 @@ Results are predictions, not guarantees of coverage.
 - **Buttons on the left** for the left-handed.
 - Smooth animations (style and speed selectable, can be off) and calm list scrolling.
 - Notifications about new app versions and a "What's new" window.
-- Polish interface and help (with larger text); many other languages, largely machine translated.
+- Polish interface and help (with larger text); 39 language versions, all fully translated (largely by machine outside Polish and English).
 - Glass or classic buttons, node chip styles, interface scale 50–200%, font and weight choice (titles separately), list scrolling speed slider, "New messages below".
 - New version notifications: checked twice a day, reminder every two days; test versions optional. Test notifications.
 
