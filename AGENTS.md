@@ -23,7 +23,7 @@ This repository is the MT_SW_APP fork. The maintainer works in Polish only and k
 <context_and_memory>
 - **Project Goal:** Decouple business logic from Android for multi-platform (Android, Desktop, iOS).
 - **Agent Memory:** `NOTATKI_CLAUDE.md` (current state) and `NOTATKI_CLAUDE_HISTORIA.md` (what was done); both local, never committed.
-- **Skills Directory (CONSULT THESE FIRST):** the files live here. Claude Code finds them through per-skill symlinks in `.claude/skills/`, and Codex through `.agents/skills`, a link to that one. A skill never overrides the fork workflow above.
+- **Skills Directory (CONSULT THESE FIRST):** the files live here. Claude Code finds them through per-skill symlinks in `.claude/skills/`. A skill never overrides the fork workflow above.
   - `.skills/project-overview/` - Codebase map, namespacing, **Bootstrap Steps**.
   - `.skills/kmp-architecture/` - Expect/actual, source-sets, conventions.
   - `.skills/compose-ui/` - Adaptive UI, **String Resources (consult strings-index.txt first)**.
