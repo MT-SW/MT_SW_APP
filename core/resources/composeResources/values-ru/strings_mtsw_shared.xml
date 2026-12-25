@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Эти загруженные данные общие для всех окон и вкладок. Удаление убирает их и из основного окна, и из остальных. Удалить?</string>
     <string name="mtsw_shared_delete_title">Общие данные</string>
     <string name="mtsw_shared_model_in_use">Другое окно или вкладка использует эту модель. Выберите там другую модель или закройте то окно, а затем удалите её.</string>
+    <string name="mtsw_shared_wipe_title">Открыты отдельные окна</string>
+    <string name="mtsw_shared_wipe_text">Данные отдельных окон и вкладок тоже будут окончательно удалены, а эти окна закрыты. Удалить всё?</string>
+    <string name="mtsw_shared_wipe_confirm">Закрыть и очистить</string>
+    <string name="mtsw_shared_wipe_failed">Не все отдельные окна удалось закрыть, поэтому ничего не удалено. Закройте их сами и попробуйте снова.</string>
+    <string name="mtsw_shared_wiped">Данные приложения очищены. Эту вкладку можно закрыть.</string>
 </resources>

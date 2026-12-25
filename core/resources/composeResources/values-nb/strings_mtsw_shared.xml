@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Disse nedlastede dataene deles av alle vinduer og faner. Sletting fjerner dem fra hovedvinduet og de andre også. Slette?</string>
     <string name="mtsw_shared_delete_title">Felles data</string>
     <string name="mtsw_shared_model_in_use">Et annet vindu eller en annen fane bruker denne modellen. Velg en annen modell der eller lukk det vinduet, og slett den så.</string>
+    <string name="mtsw_shared_wipe_title">Egne vinduer er åpne</string>
+    <string name="mtsw_shared_wipe_text">Dataene i egne vinduer og faner slettes også for godt, og disse vinduene lukkes. Slette alt?</string>
+    <string name="mtsw_shared_wipe_confirm">Lukk og slett</string>
+    <string name="mtsw_shared_wipe_failed">Ikke alle egne vinduer kunne lukkes, så ingenting ble slettet. Lukk dem selv og prøv igjen.</string>
+    <string name="mtsw_shared_wiped">Appdataene er slettet. Du kan lukke denne fanen.</string>
 </resources>

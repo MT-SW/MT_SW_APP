@@ -43,11 +43,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.closeAll
+import org.meshtastic.core.common.profile.openProfiles
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.data_notice_accept
 import org.meshtastic.core.resources.data_notice_body
@@ -63,6 +67,10 @@ import org.meshtastic.core.resources.data_wipe_body
 import org.meshtastic.core.resources.data_wipe_confirm
 import org.meshtastic.core.resources.data_wipe_confirm_wait
 import org.meshtastic.core.resources.data_wipe_title
+import org.meshtastic.core.resources.mtsw_shared_wipe_confirm
+import org.meshtastic.core.resources.mtsw_shared_wipe_failed
+import org.meshtastic.core.resources.mtsw_shared_wipe_text
+import org.meshtastic.core.resources.mtsw_shared_wipe_title
 import org.meshtastic.core.resources.web_data_notice
 import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
@@ -168,6 +176,25 @@ fun DataNoticeScreen(onAccept: () -> Unit, modifier: Modifier = Modifier) {
 fun DataWipeDialog(secondaryLabel: StringResource, onSecondary: () -> Unit) {
     var secondsLeft by remember { mutableIntStateOf(COUNTDOWN_SECONDS) }
     val wipe = LocalWipeApplicationData.current
+    val scope = rememberCoroutineScope()
+    // MT_SW: the other windows and tabs lose their data too, so they are closed first, after one more question.
+    var openWindows by remember { mutableStateOf(emptyList<Int>()) }
+    var closing by remember { mutableStateOf(false) }
+    var closeFailed by remember { mutableStateOf(false) }
+    val windows = AppProfiles.windows?.takeIf { AppProfiles.isMain }
+    fun closeThenWipe(profiles: List<Int>) {
+        val target = windows ?: return
+        closing = true
+        scope.launch {
+            if (target.closeAll(profiles)) {
+                wipe?.invoke()
+            } else {
+                Logger.w { "Data not erased: a separate window did not close" }
+                closeFailed = true
+            }
+            closing = false
+        }
+    }
     LaunchedEffect(Unit) {
         while (secondsLeft > 0) {
             delay(TICK_MS)
@@ -184,7 +211,15 @@ fun DataWipeDialog(secondaryLabel: StringResource, onSecondary: () -> Unit) {
             )
         },
         confirmButton = {
-            Button(onClick = { wipe?.invoke() }, enabled = secondsLeft == 0 && wipe != null) {
+            Button(
+                onClick = {
+                    scope.launch {
+                        val open = windows?.openProfiles().orEmpty()
+                        if (open.isEmpty()) wipe?.invoke() else openWindows = open
+                    }
+                },
+                enabled = secondsLeft == 0 && wipe != null && !closing,
+            ) {
                 Text(
                     if (secondsLeft > 0) {
                         stringResource(Res.string.data_wipe_confirm_wait, secondsLeft)
@@ -196,6 +231,26 @@ fun DataWipeDialog(secondaryLabel: StringResource, onSecondary: () -> Unit) {
         },
         dismissButton = { TextButton(onClick = onSecondary) { Text(stringResource(secondaryLabel)) } },
     )
+    if (openWindows.isNotEmpty()) {
+        MeshtasticDialog(
+            titleRes = Res.string.mtsw_shared_wipe_title,
+            messageRes = Res.string.mtsw_shared_wipe_text,
+            confirmTextRes = Res.string.mtsw_shared_wipe_confirm,
+            onConfirm = {
+                val profiles = openWindows
+                openWindows = emptyList()
+                closeThenWipe(profiles)
+            },
+            onDismiss = { openWindows = emptyList() },
+        )
+    }
+    if (closeFailed) {
+        MeshtasticDialog(
+            titleRes = Res.string.mtsw_shared_wipe_title,
+            messageRes = Res.string.mtsw_shared_wipe_failed,
+            onDismiss = { closeFailed = false },
+        )
+    }
 }
 
 /** The terms of use again, for reading later (About screen). */

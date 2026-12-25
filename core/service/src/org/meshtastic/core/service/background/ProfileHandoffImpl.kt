@@ -20,11 +20,14 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.Buffer
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.profile.RadioClaims
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.database.DatabaseBackupOperations
 import org.meshtastic.core.database.DeviceDatabases
@@ -40,6 +43,9 @@ import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.repository.SettingsBackupScope
 import org.meshtastic.core.repository.UiPrefs
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.getStringSuspend
+import org.meshtastic.core.resources.mtsw_shared_wiped
 
 /**
  * The handoff is a few lines of text (device, name, language, whether it is a copy) followed by the same file as "Kopia
@@ -131,6 +137,22 @@ class ProfileHandoffImpl(
     override suspend fun obey() {
         val claims = RadioClaimControls.current ?: return
         if (AppProfiles.isMain) return
+        coroutineScope {
+            launch { obeyErase() }
+            obeyRadios(claims)
+        }
+    }
+
+    /** The main window is about to erase all data: this one ends first. */
+    private suspend fun obeyErase() {
+        val windows = AppProfiles.windows ?: return
+        windows.closeRequests.collect {
+            Logger.i { "Profile ${AppProfiles.current}: closing, all data is being erased" }
+            windows.closeErased(getStringSuspend(Res.string.mtsw_shared_wiped))
+        }
+    }
+
+    private suspend fun obeyRadios(claims: RadioClaims) {
         claims.requests.collect { request ->
             Logger.i { "Profile ${AppProfiles.current}: asked to close, disconnect=${request.disconnect}" }
             if (request.disconnect) {

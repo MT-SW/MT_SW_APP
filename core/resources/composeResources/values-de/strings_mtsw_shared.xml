@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Diese heruntergeladenen Daten werden von allen Fenstern und Tabs gemeinsam genutzt. Löschen entfernt sie auch aus dem Hauptfenster und den anderen. Löschen?</string>
     <string name="mtsw_shared_delete_title">Gemeinsame Daten</string>
     <string name="mtsw_shared_model_in_use">Ein anderes Fenster oder ein anderer Tab verwendet dieses Modell gerade. Wähle dort ein anderes oder schließe dieses Fenster, dann lösche es.</string>
+    <string name="mtsw_shared_wipe_title">Eigene Fenster sind geöffnet</string>
+    <string name="mtsw_shared_wipe_text">Die Daten der eigenen Fenster und Tabs werden ebenfalls endgültig gelöscht, und diese Fenster werden geschlossen. Alles löschen?</string>
+    <string name="mtsw_shared_wipe_confirm">Schließen und löschen</string>
+    <string name="mtsw_shared_wipe_failed">Nicht alle eigenen Fenster konnten geschlossen werden, daher wurde nichts gelöscht. Schließe sie selbst und versuche es erneut.</string>
+    <string name="mtsw_shared_wiped">Die App-Daten wurden gelöscht. Du kannst diesen Tab schließen.</string>
 </resources>

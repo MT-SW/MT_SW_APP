@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Questi dati scaricati sono condivisi da tutte le finestre e schede. Eliminandoli li si toglie anche dalla principale e dalle altre. Eliminare?</string>
     <string name="mtsw_shared_delete_title">Dati condivisi</string>
     <string name="mtsw_shared_model_in_use">Questo modello è usato da altra finestra o scheda. Scegli lì un altro modello oppure chiudi quella finestra, poi eliminalo.</string>
+    <string name="mtsw_shared_wipe_title">Sono aperte finestre separate</string>
+    <string name="mtsw_shared_wipe_text">Anche i dati delle finestre e schede separate saranno eliminati in modo definitivo, e quelle finestre verranno chiuse. Cancellare tutto?</string>
+    <string name="mtsw_shared_wipe_confirm">Chiudi e cancella</string>
+    <string name="mtsw_shared_wipe_failed">Non è stato possibile chiudere tutte le finestre separate, quindi non è stato eliminato nulla. Chiudile tu e riprova.</string>
+    <string name="mtsw_shared_wiped">Cancellazione dei dati completata. Puoi chiudere questa scheda.</string>
 </resources>

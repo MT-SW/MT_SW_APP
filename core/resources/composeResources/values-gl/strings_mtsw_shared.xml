@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Estes datos descargados son compartidos por todas as xanelas e lapelas. Borralos quítaos tamén da principal e das demais. Borrar?</string>
     <string name="mtsw_shared_delete_title">Datos compartidos</string>
     <string name="mtsw_shared_model_in_use">Outra xanela ou lapela está usando agora este modelo. Escolle alí outro ou pecha esa xanela, e despois borrao.</string>
+    <string name="mtsw_shared_wipe_title">Hai xanelas separadas abertas</string>
+    <string name="mtsw_shared_wipe_text">Os datos das xanelas e lapelas separadas borraranse tamén para sempre, e esas xanelas pecharanse. Borrar todo?</string>
+    <string name="mtsw_shared_wipe_confirm">Pechar e borrar</string>
+    <string name="mtsw_shared_wipe_failed">Non se puideron pechar todas as xanelas separadas, así que non se borrou nada. Pécheas ti e tenta de novo.</string>
+    <string name="mtsw_shared_wiped">Os datos da aplicación borráronse. Podes pechar esta lapela.</string>
 </resources>

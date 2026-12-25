@@ -19,6 +19,9 @@ package org.meshtastic.desktop
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import okio.BufferedSink
 import okio.BufferedSource
@@ -44,6 +47,8 @@ private const val PROFILE_ARG = "--profile="
 private const val HANDOFF = "handoff"
 private const val PENDING = "handoff.pending"
 private const val WAIT_STEP_MS = 200L
+private const val CLOSE_FILE = "close-requested"
+private const val CLOSE_CHECK_MS = 500L
 private const val WAIT_STEPS = 600
 private val PROFILE_NUMBERS = 1..9
 
@@ -63,6 +68,22 @@ internal object DesktopProfileWindows : ProfileWindows {
     var exit: () -> Unit = {}
 
     override fun close() = exit()
+
+    override suspend fun askToClose(profile: Int) {
+        withContext(Dispatchers.IO) {
+            runCatching { File(AppDataRoot.profileDir(profile), CLOSE_FILE).writeText("") }
+                .onFailure { Logger.w(it) { "Profile $profile: could not be asked to close" } }
+        }
+    }
+
+    override val closeRequests: Flow<Unit> = flow {
+        val file = File(AppDataRoot.dir, CLOSE_FILE)
+        // Left for an earlier window of this profile.
+        file.delete()
+        while (!file.delete()) delay(CLOSE_CHECK_MS)
+        emit(Unit)
+    }
+        .flowOn(Dispatchers.IO)
 
     override suspend fun isOpen(profile: Int): Boolean = AppDataRoot.isLocked(AppDataRoot.profileLock(profile))
 

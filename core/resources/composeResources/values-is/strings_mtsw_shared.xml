@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Þessi niðurhalnu gögn eru sameiginleg öllum gluggum og flipum. Eyðing fjarlægir þau líka úr aðalglugganum og hinum. Eyða?</string>
     <string name="mtsw_shared_delete_title">Sameiginleg gögn</string>
     <string name="mtsw_shared_model_in_use">Annar gluggi eða flipi notar þetta líkan núna. Veldu annað þar eða lokaðu þeim glugga, og eyddu því síðan.</string>
+    <string name="mtsw_shared_wipe_title">Sérstakir gluggar eru opnir</string>
+    <string name="mtsw_shared_wipe_text">Gögn sérstakra glugga og flipa verða einnig eydd varanlega og þessir gluggar lokaðir. Eyða öllu?</string>
+    <string name="mtsw_shared_wipe_confirm">Loka og eyða</string>
+    <string name="mtsw_shared_wipe_failed">Ekki tókst að loka öllum sérstökum gluggum, svo engu var eytt. Lokaðu þeim handvirkt og reyndu aftur.</string>
+    <string name="mtsw_shared_wiped">Gögn forritsins hafa verið eydd. Þú getur lokað þessum flipa.</string>
 </resources>

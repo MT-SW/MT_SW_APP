@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">这些已下载的数据由所有窗口和标签页共享。删除后，主窗口和其他窗口中的数据也会一并删除。要删除吗？</string>
     <string name="mtsw_shared_delete_title">共享数据</string>
     <string name="mtsw_shared_model_in_use">另一个窗口或标签页正在使用此模型。请在那里选择其他模型，或关闭该窗口后再删除。</string>
+    <string name="mtsw_shared_wipe_title">已打开独立窗口</string>
+    <string name="mtsw_shared_wipe_text">独立窗口和标签页中的数据也会被永久删除，这些窗口将被关闭。要全部清除吗？</string>
+    <string name="mtsw_shared_wipe_confirm">关闭并清除</string>
+    <string name="mtsw_shared_wipe_failed">无法关闭所有独立窗口，因此没有删除任何内容。请自行关闭它们后重试。</string>
+    <string name="mtsw_shared_wiped">应用数据已清除。您可以关闭此标签页。</string>
 </resources>

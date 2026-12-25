@@ -23,7 +23,10 @@ package org.meshtastic.web.lifecycle
 
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.await
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import okio.Buffer
 import okio.BufferedSink
 import okio.BufferedSource
@@ -55,6 +58,19 @@ private object WebProfileWindows : ProfileWindows {
     override val opensTabs = true
 
     override fun close() = closeTab()
+
+    private val closing = Channel<Unit>(Channel.CONFLATED)
+    override val closeRequests: Flow<Unit> = closing.receiveAsFlow()
+
+    init {
+        listenErase { number ->
+            if (number.toString() == AppProfiles.current.toString()) closing.trySend(Unit)
+        }
+    }
+
+    override suspend fun askToClose(profile: Int) = postErase(profile.toString())
+
+    override fun closeErased(message: String) = closeOrShow(message)
 
     override suspend fun isOpen(profile: Int): Boolean = databaseHeld(profile).await<JsBoolean>().toBoolean()
 
@@ -241,3 +257,34 @@ private fun listenAsks(onAsk: (JsString) -> Unit): Unit =
 
 private fun postAsk(message: String): Unit =
     js("{ const c = new BroadcastChannel('mtsw-radio-ask'); c.postMessage(message); c.close(); }")
+
+private fun listenErase(onAsk: (JsString) -> Unit): Unit =
+    js("{ new BroadcastChannel('mtsw-erase').onmessage = (e) => onAsk(e.data); }")
+
+private fun postErase(profile: String): Unit =
+    js("{ const c = new BroadcastChannel('mtsw-erase'); c.postMessage(profile); c.close(); }")
+
+// Reloading drops the database, the device and the locks; main() then only shows the message.
+private fun closeOrShow(message: String): Unit = js(
+    """{
+        window.close();
+        setTimeout(() => {
+            sessionStorage.setItem('mtsw-erased', message);
+            location.reload();
+        }, 500);
+    }""",
+)
+
+/** True when this load only says that the data was erased; the app is not started then. */
+internal fun showErasedNotice(): Boolean = js(
+    """{
+        const message = sessionStorage.getItem('mtsw-erased');
+        if (message === null) return false;
+        sessionStorage.removeItem('mtsw-erased');
+        const text = document.createElement('p');
+        text.textContent = message;
+        text.style.cssText = 'font-family: sans-serif; text-align: center; margin: 20vh 16px 0';
+        document.body.replaceChildren(text);
+        return true;
+    }""",
+)

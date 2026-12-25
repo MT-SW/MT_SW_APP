@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Ezek a letöltött adatok minden ablak és lap számára közösek. Törlésük a főablakból és a többiből is eltávolítja őket. Töröljük?</string>
     <string name="mtsw_shared_delete_title">Közös adatok</string>
     <string name="mtsw_shared_model_in_use">Egy másik ablak vagy lap most ezt a modellt használja. Ott válassz másikat, vagy zárd be azt az ablakot, aztán töröld.</string>
+    <string name="mtsw_shared_wipe_title">Külön ablakok vannak nyitva</string>
+    <string name="mtsw_shared_wipe_text">A külön ablakok és lapok adatai is véglegesen törlődnek, és ezek az ablakok bezáródnak. Töröljük mindet?</string>
+    <string name="mtsw_shared_wipe_confirm">Bezárás és törlés</string>
+    <string name="mtsw_shared_wipe_failed">Nem sikerült minden külön ablakot bezárni, ezért semmi sem törlődött. Zárd be őket magad, és próbáld újra.</string>
+    <string name="mtsw_shared_wiped">Az alkalmazásadatok törölve lettek. Bezárhatod ezt a lapot.</string>
 </resources>

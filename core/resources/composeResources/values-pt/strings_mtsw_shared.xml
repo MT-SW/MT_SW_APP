@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Estes dados transferidos são partilhados por todas as janelas e separadores. Eliminá-los remove-os também da principal e das outras. Eliminar?</string>
     <string name="mtsw_shared_delete_title">Dados partilhados</string>
     <string name="mtsw_shared_model_in_use">Outra janela ou separador está a usar este modelo. Escolha ali outro modelo ou feche essa janela e depois elimine-o.</string>
+    <string name="mtsw_shared_wipe_title">Há janelas separadas abertas</string>
+    <string name="mtsw_shared_wipe_text">Os dados das janelas e separadores separados também serão eliminados de forma permanente, e essas janelas serão fechadas. Eliminar tudo?</string>
+    <string name="mtsw_shared_wipe_confirm">Fechar e limpar</string>
+    <string name="mtsw_shared_wipe_failed">Nem todas as janelas separadas puderam ser fechadas, por isso nada foi eliminado. Feche-as você mesmo e tente novamente.</string>
+    <string name="mtsw_shared_wiped">Os dados da aplicação foram limpos. Pode fechar este separador.</string>
 </resources>

@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Aquestes dades baixades són compartides per totes les finestres i pestanyes. Esborrar-les les treu de la principal i de les altres també. Esborrar?</string>
     <string name="mtsw_shared_delete_title">Dades compartides</string>
     <string name="mtsw_shared_model_in_use">Una altra finestra o pestanya fa servir ara aquest model. Hi triï un altre o tanca aquella finestra, i després esborra\'l.</string>
+    <string name="mtsw_shared_wipe_title">Hi ha finestres separades obertes</string>
+    <string name="mtsw_shared_wipe_text">Les dades de les finestres i pestanyes separades també s\'esborraran per sempre, i aquestes finestres es tancaran. Esborrar-ho tot?</string>
+    <string name="mtsw_shared_wipe_confirm">Tanca i esborra</string>
+    <string name="mtsw_shared_wipe_failed">No s\'han pogut tancar totes les finestres separades, així que no s\'ha esborrat res. Tanca-les tu i torna-ho a provar.</string>
+    <string name="mtsw_shared_wiped">S\'han esborrat les dades de l\'aplicació. Pots tancar aquesta pestanya.</string>
 </resources>

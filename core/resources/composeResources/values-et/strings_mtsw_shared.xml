@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Need allalaaditud andmed on kõigi akende ja vahelehtede ühised. Kustutamine eemaldab need ka peamisest ja teistest. Kas kustutada?</string>
     <string name="mtsw_shared_delete_title">Ühised andmed</string>
     <string name="mtsw_shared_model_in_use">Teine aken või vaheleht kasutab seda mudelit. Vali seal mõni muu või sulge too aken ja kustuta siis see.</string>
+    <string name="mtsw_shared_wipe_title">Eraldi aknad on avatud</string>
+    <string name="mtsw_shared_wipe_text">Eraldi akende ja vahelehtede andmed kustutatakse samuti jäädavalt ning need aknad suletakse. Kas kustutada kõik?</string>
+    <string name="mtsw_shared_wipe_confirm">Sulge ja kustuta</string>
+    <string name="mtsw_shared_wipe_failed">Kõiki eraldi aknaid ei õnnestunud sulgeda, seega ei kustutatud midagi. Sulge need ise ja proovi uuesti.</string>
+    <string name="mtsw_shared_wiped">Rakenduse andmed on kustutatud. Selle vahelehe võid sulgeda.</string>
 </resources>

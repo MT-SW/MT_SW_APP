@@ -19,6 +19,7 @@ package org.meshtastic.core.common.profile
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -68,6 +69,18 @@ interface ProfileWindows {
 
     /** Closes this window or tab; a browser may refuse for a tab the user opened by hand. */
     fun close()
+
+    /** Asks the window or tab of [profile] to close, because the main one is about to erase all data. */
+    suspend fun askToClose(profile: Int)
+
+    /** Emits when the main window asked this one to close before erasing all data. */
+    val closeRequests: Flow<Unit>
+
+    /**
+     * Ends this window because its data is about to be erased. A tab the browser will not close drops what it has open
+     * and shows [message] instead.
+     */
+    fun closeErased(message: String) = close()
 
     /** Leaves for [profile] what it starts with. */
     suspend fun writeHandoff(profile: Int, write: suspend (BufferedSink) -> Unit)
@@ -181,6 +194,22 @@ abstract class LockedRadioClaims : RadioClaims {
         others.value = lockedByOthers(own)
         incoming(own).forEach { asked.trySend(it) }
     }
+}
+
+private const val CLOSE_POLL_MS = 500L
+private const val CLOSE_POLLS = 40
+
+/** The extra profiles that have a window or tab open. */
+suspend fun ProfileWindows.openProfiles(): List<Int> = (1..AppProfiles.LAST).filter { isOpen(it) }
+
+/** Asks [profiles] to close and waits until they have; false when one is still open after a while. */
+suspend fun ProfileWindows.closeAll(profiles: List<Int>): Boolean {
+    profiles.forEach { askToClose(it) }
+    repeat(CLOSE_POLLS) {
+        delay(CLOSE_POLL_MS)
+        if (profiles.none { isOpen(it) }) return true
+    }
+    return false
 }
 
 object RadioClaimControls {

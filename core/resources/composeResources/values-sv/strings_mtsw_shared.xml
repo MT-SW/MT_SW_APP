@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Dessa nedladdade data delas av alla fönster och flikar. Om de raderas tas de bort även från huvudfönstret och de andra. Radera?</string>
     <string name="mtsw_shared_delete_title">Delade data</string>
     <string name="mtsw_shared_model_in_use">Ett annat fönster eller en annan flik använder den här modellen. Välj en annan modell där eller stäng det fönstret och radera den sedan.</string>
+    <string name="mtsw_shared_wipe_title">Egna fönster är öppna</string>
+    <string name="mtsw_shared_wipe_text">Data i egna fönster och flikar raderas också permanent, och de fönstren stängs. Radera allt?</string>
+    <string name="mtsw_shared_wipe_confirm">Stäng och radera</string>
+    <string name="mtsw_shared_wipe_failed">Inte alla egna fönster kunde stängas, så ingenting raderades. Stäng dem själv och försök igen.</string>
+    <string name="mtsw_shared_wiped">Appdata har raderats. Du kan stänga den här fliken.</string>
 </resources>

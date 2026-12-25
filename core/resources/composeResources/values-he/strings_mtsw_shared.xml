@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">הנתונים שהורדו האלה משותפים לכל החלונות והלשוניות. מחיקה מסירה אותם גם מהראשי ומהאחרים. למחוק?</string>
     <string name="mtsw_shared_delete_title">נתונים משותפים</string>
     <string name="mtsw_shared_model_in_use">חלון או לשונית אחרים משתמשים כעת במודל הזה. בחר שם מודל אחר או סגור את החלון ההוא, ואז מחק אותו.</string>
+    <string name="mtsw_shared_wipe_title">חלונות נפרדים פתוחים</string>
+    <string name="mtsw_shared_wipe_text">גם הנתונים של החלונות והלשוניות הנפרדים יימחקו לצמיתות, והחלונות האלה ייסגרו. למחוק הכול?</string>
+    <string name="mtsw_shared_wipe_confirm">סגור ומחק</string>
+    <string name="mtsw_shared_wipe_failed">לא הצלחנו לסגור את כל החלונות הנפרדים, ולכן דבר לא נמחק. סגור אותם בעצמך ונסה שוב.</string>
+    <string name="mtsw_shared_wiped">נתוני האפליקציה נמחקו. אפשר לסגור את הלשונית הזו.</string>
 </resources>

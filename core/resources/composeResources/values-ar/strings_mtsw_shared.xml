@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">هذه البيانات المحمّلة مشتركة بين كل النوافذ والعلامات. حذفها يزيلها من الرئيسية ومن الأخرى أيضاً. هل تحذف؟</string>
     <string name="mtsw_shared_delete_title">بيانات مشتركة</string>
     <string name="mtsw_shared_model_in_use">نافذة أو علامة أخرى تستخدم هذا النموذج الآن. اختر هناك نموذجاً آخر أو أغلق تلك النافذة، ثم احذفه.</string>
+    <string name="mtsw_shared_wipe_title">هناك نوافذ منفصلة مفتوحة</string>
+    <string name="mtsw_shared_wipe_text">ستُحذف بيانات النوافذ والعلامات المنفصلة نهائياً أيضاً، وستُغلق هذه النوافذ. هل تمسح كل شيء؟</string>
+    <string name="mtsw_shared_wipe_confirm">أغلق وامسح</string>
+    <string name="mtsw_shared_wipe_failed">لم يكن ممكناً إغلاق كل النوافذ المنفصلة، فلم يُحذف شيء. أغلقها بنفسك وحاول مرة أخرى.</string>
+    <string name="mtsw_shared_wiped">تم مسح بيانات التطبيق. يمكنك إغلاق هذه العلامة.</string>
 </resources>

@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Aceste date descărcate sunt comune pentru toate ferestrele și taburile. Ștergerea lor le elimină și din cea principală, și din celelalte. Ștergeți?</string>
     <string name="mtsw_shared_delete_title">Date comune</string>
     <string name="mtsw_shared_model_in_use">O altă fereastră sau alt tab folosește acest model. Alegeți acolo alt model sau închideți fereastra aceea, apoi ștergeți-l.</string>
+    <string name="mtsw_shared_wipe_title">Ferestre separate deschise</string>
+    <string name="mtsw_shared_wipe_text">Datele ferestrelor și tab-urilor separate vor fi și ele șterse definitiv, iar acele ferestre vor fi închise. Ștergeți totul?</string>
+    <string name="mtsw_shared_wipe_confirm">Închide și șterge</string>
+    <string name="mtsw_shared_wipe_failed">Nu s-au putut închide toate ferestrele separate, deci nu s-a șters nimic. Închideți-le singur și încercați din nou.</string>
+    <string name="mtsw_shared_wiped">Datele aplicației au fost șterse. Puteți închide acest tab.</string>
 </resources>

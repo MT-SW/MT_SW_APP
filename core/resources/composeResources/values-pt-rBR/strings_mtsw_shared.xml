@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Estes dados baixados são compartilhados por todas as janelas e abas. Excluí-los remove também da principal e das outras. Excluir?</string>
     <string name="mtsw_shared_delete_title">Dados compartilhados</string>
     <string name="mtsw_shared_model_in_use">Outra janela ou aba está usando este modelo. Escolha outro modelo lá ou feche essa janela e depois exclua-o.</string>
+    <string name="mtsw_shared_wipe_title">Há janelas separadas abertas</string>
+    <string name="mtsw_shared_wipe_text">Os dados das janelas e abas separadas também serão excluídos permanentemente, e essas janelas serão fechadas. Apagar tudo?</string>
+    <string name="mtsw_shared_wipe_confirm">Fechar e apagar</string>
+    <string name="mtsw_shared_wipe_failed">Nem todas as janelas separadas puderam ser fechadas, então nada foi excluído. Feche-as você mesmo e tente novamente.</string>
+    <string name="mtsw_shared_wiped">Os dados do aplicativo foram apagados. Você pode fechar esta aba.</string>
 </resources>

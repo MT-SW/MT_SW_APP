@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Тези изтеглени данни са общи за всички прозорци и раздели. Изтриването им ги премахва и от основния, и от останалите. Да се изтрият ли?</string>
     <string name="mtsw_shared_delete_title">Общи данни</string>
     <string name="mtsw_shared_model_in_use">Друг прозорец или раздел използва този модел. Изберете там друг модел или затворете онзи прозорец, после го изтрийте.</string>
+    <string name="mtsw_shared_wipe_title">Има отворени отделни прозорци</string>
+    <string name="mtsw_shared_wipe_text">Данните на отделните прозорци и раздели също ще бъдат изтрити за постоянно, а тези прозорци ще бъдат затворени. Да се изтрие ли всичко?</string>
+    <string name="mtsw_shared_wipe_confirm">Затвори и изтрий</string>
+    <string name="mtsw_shared_wipe_failed">Не всички отделни прозорци можаха да бъдат затворени, затова нищо не е изтрито. Затворете ги сами и опитайте отново.</string>
+    <string name="mtsw_shared_wiped">Данните на приложението са изтрити. Можете да затворите този раздел.</string>
 </resources>

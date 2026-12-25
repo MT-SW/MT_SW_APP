@@ -67,6 +67,7 @@ import org.meshtastic.feature.map.layers.restoreSavedMapData
 import org.meshtastic.web.di.WebAppGraph
 import org.meshtastic.web.lifecycle.TabHandoff
 import org.meshtastic.web.lifecycle.WebRadioClaims
+import org.meshtastic.web.lifecycle.showErasedNotice
 import org.meshtastic.web.lifecycle.startWebProfile
 import org.meshtastic.web.map.webMapProviders
 import org.meshtastic.web.navigation.isWebDeepLink
@@ -151,6 +152,7 @@ private fun wipeAllSiteData(): Unit = js(
         // Not awaited: the browser deletes it once the reload closes this page's connection.
         indexedDB.deleteDatabase('mtsw-terrain');
         indexedDB.deleteDatabase('mtsw-mapdata');
+        for (let p = 1; p <= 9; p++) indexedDB.deleteDatabase('mtsw-mapdata-p' + p);
         const files = navigator.storage.getDirectory().then(async (root) => {
             for await (const name of root.keys()) await root.removeEntry(name, { recursive: true }).catch(() => {});
         });
@@ -165,6 +167,7 @@ private fun removeStaticLoader(): Unit =
 /** The wasmJs entry point. `webApp` is the `<div>` id in `index.html` and the webpack output name. */
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
+    if (showErasedNotice()) return
     // MT_SW: before anything reads localStorage, which an extra profile keeps apart.
     startWebProfile()
     RadioClaimControls.current = WebRadioClaims

@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Done telechaje sa yo pataje pa tout fenèt ak tout onglè. Efase yo retire yo tou nan prensipal la ak nan lòt yo. Efase?</string>
     <string name="mtsw_shared_delete_title">Done pataje</string>
     <string name="mtsw_shared_model_in_use">Yon lòt fenèt oswa yon lòt onglè ap itilize modèl sa a kounye a. Chwazi yon lòt la ladan l oswa fèmen fenèt sa a, epi efase l apre.</string>
+    <string name="mtsw_shared_wipe_title">Fenèt separe yo louvri</string>
+    <string name="mtsw_shared_wipe_text">Done fenèt separe yo ak onglè yo pral efase pou tout tan tou, e fenèt sa yo pral fèmen. Efase tout bagay?</string>
+    <string name="mtsw_shared_wipe_confirm">Fèmen epi efase</string>
+    <string name="mtsw_shared_wipe_failed">Pa t posib pou fèmen tout fenèt separe yo, kidonk pa t efase anyen. Fèmen yo tou sèl epi eseye ankò.</string>
+    <string name="mtsw_shared_wiped">Done aplikasyon an efase. Ou ka fèmen onglè sa a.</string>
 </resources>

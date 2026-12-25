@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">このダウンロード済みのデータはすべてのウィンドウとタブで共有されます。削除すると、メインのものも他のものからも消えます。削除しますか？</string>
     <string name="mtsw_shared_delete_title">共有データ</string>
     <string name="mtsw_shared_model_in_use">このモデルは別のウィンドウまたはタブで使用中です。そこで別のモデルを選ぶか、そのウィンドウを閉じてから削除してください。</string>
+    <string name="mtsw_shared_wipe_title">別のウィンドウが開いています</string>
+    <string name="mtsw_shared_wipe_text">個別のウィンドウとタブのデータも完全に削除され、それらのウィンドウは閉じられます。すべて消去しますか？</string>
+    <string name="mtsw_shared_wipe_confirm">閉じて消去</string>
+    <string name="mtsw_shared_wipe_failed">個別のウィンドウをすべて閉じられなかったため、何も削除されませんでした。自分で閉じてから、もう一度試してください。</string>
+    <string name="mtsw_shared_wiped">アプリのデータを消去しました。このタブは閉じられます。</string>
 </resources>

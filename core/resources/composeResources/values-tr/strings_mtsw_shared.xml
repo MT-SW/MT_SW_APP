@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Bu indirilen veriler tüm pencereler ve sekmelerce ortaktır. Silinirse ana pencereden ve diğerlerinden de kaldırılır. Silinsin mi?</string>
     <string name="mtsw_shared_delete_title">Ortak veriler</string>
     <string name="mtsw_shared_model_in_use">Başka bir pencere veya sekme bu modeli kullanıyor. Orada başka bir model seçin ya da o pencereyi kapatıp sonra silin.</string>
+    <string name="mtsw_shared_wipe_title">Ayrı pencereler açık</string>
+    <string name="mtsw_shared_wipe_text">Ayrı pencerelerin ve sekmelerin verileri de kalıcı olarak silinecek ve bu pencereler kapatılacak. Her şey silinsin mi?</string>
+    <string name="mtsw_shared_wipe_confirm">Kapat ve sil</string>
+    <string name="mtsw_shared_wipe_failed">Ayrı pencerelerin hepsi kapatılamadı, bu yüzden hiçbir şey silinmedi. Onları kendiniz kapatıp yeniden deneyin.</string>
+    <string name="mtsw_shared_wiped">Uygulama verileri silindi. Bu sekmeyi kapatabilirsiniz.</string>
 </resources>

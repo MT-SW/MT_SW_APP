@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Këto të dhëna të shkarkuara janë të përbashkëta për të gjitha dritaret dhe skedat. Fshirja i heq ato edhe nga ajo kryesore dhe nga të tjerat. Të fshihen?</string>
     <string name="mtsw_shared_delete_title">Të dhëna të përbashkëta</string>
     <string name="mtsw_shared_model_in_use">Një dritare ose skedë tjetër po e përdor këtë model. Zgjidh atje një model tjetër ose mbyll atë dritare, pastaj fshije.</string>
+    <string name="mtsw_shared_wipe_title">Janë hapur dritare të veçanta</string>
+    <string name="mtsw_shared_wipe_text">Të dhënat e dritareve dhe skedave të veçanta do të fshihen gjithashtu përgjithmonë, dhe ato dritare do të mbyllen. Të fshihet gjithçka?</string>
+    <string name="mtsw_shared_wipe_confirm">Mbyll dhe fshi</string>
+    <string name="mtsw_shared_wipe_failed">Nuk u mbyllën dot të gjitha dritaret e veçanta, prandaj asgjë nuk u fshi. Mbylli vetë dhe provo përsëri.</string>
+    <string name="mtsw_shared_wiped">Të dhënat e aplikacionit u fshinë. Këtë skedë mund ta mbyllësh.</string>
 </resources>

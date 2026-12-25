@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Ови преузети подаци су заједнички за све прозоре и језичке. Брисањем се уклањају и из главног и из осталих. Обрисати?</string>
     <string name="mtsw_shared_delete_title">Заједнички подаци</string>
     <string name="mtsw_shared_model_in_use">Други прозор или језичак користи овај модел. Изаберите тамо други модел или затворите тај прозор, па га онда обришите.</string>
+    <string name="mtsw_shared_wipe_title">Отворени су посебни прозори</string>
+    <string name="mtsw_shared_wipe_text">Подаци посебних прозора и језичака такође ће бити трајно обрисани, а ти прозори ће бити затворени. Обрисати све?</string>
+    <string name="mtsw_shared_wipe_confirm">Затвори и обриши</string>
+    <string name="mtsw_shared_wipe_failed">Нису сви посебни прозори могли да се затворе, па ништа није обрисано. Затворите их сами и покушајте поново.</string>
+    <string name="mtsw_shared_wiped">Подаци апликације су обрисани. Овај језичак можете затворити.</string>
 </resources>

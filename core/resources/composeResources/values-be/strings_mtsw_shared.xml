@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Гэтыя запампаваныя даныя агульныя для ўсіх акон і укладак. Выдаленне забярэ іх з галоўнага і з астатніх таксама. Выдаліць?</string>
     <string name="mtsw_shared_delete_title">Агульныя даныя</string>
     <string name="mtsw_shared_model_in_use">Гэтым мадэлем цяпер карыстаецца іншае акно або ўкладка. Выберыце там іншую мадэль або зачыніце тое акно, потым выдаліце яе.</string>
+    <string name="mtsw_shared_wipe_title">Адкрыты асобныя вокны</string>
+    <string name="mtsw_shared_wipe_text">Даныя асобных акон і ўкладак таксама будуць назаўсёды выдалены, і гэтыя вокны будуць зачыненыя. Выдаліць усё?</string>
+    <string name="mtsw_shared_wipe_confirm">Зачыніць і выдаліць</string>
+    <string name="mtsw_shared_wipe_failed">Не ўдалося зачыніць усе асобныя вокны, таму нічога не выдалена. Зачыніце іх самі і паспрабуйце яшчэ раз.</string>
+    <string name="mtsw_shared_wiped">Даныя праграмы выдалены. Гэтую ўкладку можна зачыніць.</string>
 </resources>

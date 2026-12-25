@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Deze gedownloade gegevens worden gedeeld door alle vensters en tabbladen. Verwijderen haalt ze ook uit het hoofdvenster en de andere. Verwijderen?</string>
     <string name="mtsw_shared_delete_title">Gedeelde gegevens</string>
     <string name="mtsw_shared_model_in_use">Een ander venster of tabblad gebruikt dit model. Kies daar een ander model of sluit dat venster en verwijder het daarna.</string>
+    <string name="mtsw_shared_wipe_title">Aparte vensters zijn open</string>
+    <string name="mtsw_shared_wipe_text">De gegevens van de aparte vensters en tabbladen worden ook definitief verwijderd, en die vensters worden gesloten. Alles wissen?</string>
+    <string name="mtsw_shared_wipe_confirm">Sluiten en wissen</string>
+    <string name="mtsw_shared_wipe_failed">Niet alle aparte vensters konden worden gesloten, dus er is niets verwijderd. Sluit ze zelf en probeer het opnieuw.</string>
+    <string name="mtsw_shared_wiped">De app-gegevens zijn gewist. Je kunt dit tabblad sluiten.</string>
 </resources>

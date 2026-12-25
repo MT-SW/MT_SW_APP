@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">다운로드한 이 데이터는 모든 창과 탭이 공유합니다. 삭제하면 기본 창과 다른 창에서도 함께 지워집니다. 삭제할까요?</string>
     <string name="mtsw_shared_delete_title">공유 데이터</string>
     <string name="mtsw_shared_model_in_use">다른 창이나 탭에서 이 모델을 사용 중입니다. 그곳에서 다른 모델을 고르거나 그 창을 닫은 다음 삭제하세요.</string>
+    <string name="mtsw_shared_wipe_title">별도 창이 열려 있습니다</string>
+    <string name="mtsw_shared_wipe_text">별도 창과 탭의 데이터도 영구적으로 삭제되며, 그 창들은 닫힙니다. 모두 지울까요?</string>
+    <string name="mtsw_shared_wipe_confirm">닫고 지우기</string>
+    <string name="mtsw_shared_wipe_failed">별도 창을 모두 닫을 수 없어 아무것도 삭제되지 않았습니다. 직접 닫은 뒤 다시 시도하세요.</string>
+    <string name="mtsw_shared_wiped">앱 데이터를 지웠습니다. 이 탭은 닫으셔도 됩니다.</string>
 </resources>

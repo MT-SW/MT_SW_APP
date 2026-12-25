@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Nämä ladatut tiedot ovat kaikkien ikkunoiden ja välilehtien yhteisiä. Poistaminen poistaa ne myös päänäkymästä ja muista. Poistetaanko?</string>
     <string name="mtsw_shared_delete_title">Yhteiset tiedot</string>
     <string name="mtsw_shared_model_in_use">Toinen ikkuna tai välilehti käyttää tätä mallia nyt. Valitse siellä toinen malli tai sulje tuo ikkuna, ja poista sitten tämä.</string>
+    <string name="mtsw_shared_wipe_title">Erillisiä ikkunoita on auki</string>
+    <string name="mtsw_shared_wipe_text">Erillisten ikkunoiden ja välilehtien tiedot poistetaan myös pysyvästi, ja nämä ikkunat suljetaan. Poistetaanko kaikki?</string>
+    <string name="mtsw_shared_wipe_confirm">Sulje ja tyhjennä</string>
+    <string name="mtsw_shared_wipe_failed">Kaikkia erillisiä ikkunoita ei saatu suljettua, joten mitään ei poistettu. Sulje ne itse ja yritä uudelleen.</string>
+    <string name="mtsw_shared_wiped">Sovelluksen tiedot on tyhjennetty. Voit sulkea tämän välilehden.</string>
 </resources>

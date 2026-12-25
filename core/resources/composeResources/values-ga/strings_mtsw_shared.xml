@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Tá na sonraí íoslódáilte seo roinnte ag gach fuinneog agus cluaisín. Má scriosann tú iad, bainfear ón bpríomhfhuinneog agus ó na cinn eile freisin iad. Scrios?</string>
     <string name="mtsw_shared_delete_title">Sonraí roinnte</string>
     <string name="mtsw_shared_model_in_use">Tá an tsamhail seo in úsáid ag fuinneog nó cluaisín eile faoi láthair. Roghnaigh tsamhail eile ansin nó dún an fhuinneog sin, agus scrios ansin í.</string>
+    <string name="mtsw_shared_wipe_title">Tá fuinneoga ar leith oscailte</string>
+    <string name="mtsw_shared_wipe_text">Scriosfar sonraí na bhfuinneog agus na gcluaisíní ar leith go buan freisin, agus dúnfar na fuinneoga sin. Scrios gach rud?</string>
+    <string name="mtsw_shared_wipe_confirm">Dún agus scrios</string>
+    <string name="mtsw_shared_wipe_failed">Níorbh fhéidir gach fuinneog ar leith a dhúnadh, mar sin níor scriosadh rud ar bith. Dún iad féin agus bain triail eile as.</string>
+    <string name="mtsw_shared_wiped">Scriosadh sonraí na haipe. Is féidir leat an cluaisín seo a dhúnadh.</string>
 </resources>

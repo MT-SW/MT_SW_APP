@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Šie atsisiųsti duomenys bendri visiems langams ir skirtukams. Ištrynus jie pašalinami ir iš pagrindinio, ir iš kitų. Ištrinti?</string>
     <string name="mtsw_shared_delete_title">Bendri duomenys</string>
     <string name="mtsw_shared_model_in_use">Kitas langas ar skirtukas naudoja šį modelį. Pasirinkite ten kitą modelį arba uždarykite tą langą, tada ištrinkite.</string>
+    <string name="mtsw_shared_wipe_title">Atidaryti atskiri langai</string>
+    <string name="mtsw_shared_wipe_text">Atskirų langų ir skirtukų duomenys taip pat bus visam laikui ištrinti, o tie langai bus uždaryti. Išvalyti viską?</string>
+    <string name="mtsw_shared_wipe_confirm">Uždaryti ir išvalyti</string>
+    <string name="mtsw_shared_wipe_failed">Ne visi atskiri langai galėjo būti uždaryti, todėl nieko neištrinta. Uždarykite juos patys ir bandykite dar kartą.</string>
+    <string name="mtsw_shared_wiped">Programėlės duomenys išvalyti. Galite uždaryti šį skirtuką.</string>
 </resources>

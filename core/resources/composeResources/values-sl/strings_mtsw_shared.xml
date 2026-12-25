@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Ti preneseni podatki so skupni vsem oknom in zavihkom. Z brisanjem se odstranijo tudi iz glavnega in drugih. Izbrisati?</string>
     <string name="mtsw_shared_delete_title">Skupni podatki</string>
     <string name="mtsw_shared_model_in_use">Drugo okno ali zavihek uporablja ta model. Tam izberite drug model ali zaprite to okno in ga nato izbrišite.</string>
+    <string name="mtsw_shared_wipe_title">Odprta so ločena okna</string>
+    <string name="mtsw_shared_wipe_text">Podatki ločenih oken in zavihkov se bodo prav tako trajno izbrisali, ta okna pa se bodo zaprla. Izbrisati vse?</string>
+    <string name="mtsw_shared_wipe_confirm">Zapri in izbriši</string>
+    <string name="mtsw_shared_wipe_failed">Ni bilo mogoče zapreti vseh ločenih oken, zato nič ni bilo izbrisano. Zaprite jih sami in poskusite znova.</string>
+    <string name="mtsw_shared_wiped">Podatki aplikacije so izbrisani. Ta zavihek lahko zaprete.</string>
 </resources>

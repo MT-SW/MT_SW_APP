@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Ces données téléchargées sont partagées par toutes les fenêtres et tous les onglets. Les supprimer les retire aussi de la principale et des autres. Supprimer ?</string>
     <string name="mtsw_shared_delete_title">Données partagées</string>
     <string name="mtsw_shared_model_in_use">Une autre fenêtre ou un autre onglet utilise ce modèle. Choisissez-en un autre là-bas ou fermez cette fenêtre, puis supprimez-le.</string>
+    <string name="mtsw_shared_wipe_title">Des fenêtres séparées sont ouvertes</string>
+    <string name="mtsw_shared_wipe_text">Les données des fenêtres et onglets séparés seront aussi supprimées définitivement, et ces fenêtres seront fermées. Tout effacer ?</string>
+    <string name="mtsw_shared_wipe_confirm">Fermer et effacer</string>
+    <string name="mtsw_shared_wipe_failed">Toutes les fenêtres séparées n\'ont pas pu être fermées, donc rien n\'a été supprimé. Fermez-les vous-même et réessayez.</string>
+    <string name="mtsw_shared_wiped">Les données de l\'application ont été effacées. Vous pouvez fermer cet onglet.</string>
 </resources>

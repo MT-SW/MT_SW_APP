@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Ці завантажені дані спільні для всіх вікон і вкладок. Видалення прибирає їх і з головного, і з інших. Видалити?</string>
     <string name="mtsw_shared_delete_title">Спільні дані</string>
     <string name="mtsw_shared_model_in_use">Інше вікно або вкладка використовує цю модель. Виберіть там іншу модель або закрийте те вікно, а потім видаліть її.</string>
+    <string name="mtsw_shared_wipe_title">Відкриті окремі вікна</string>
+    <string name="mtsw_shared_wipe_text">Дані окремих вікон і вкладок також буде остаточно видалено, а ці вікна закриються. Стерти все?</string>
+    <string name="mtsw_shared_wipe_confirm">Закрити і стерти</string>
+    <string name="mtsw_shared_wipe_failed">Не вдалося закрити всі окремі вікна, тому нічого не видалено. Закрийте їх самі і спробуйте ще раз.</string>
+    <string name="mtsw_shared_wiped">Дані застосунку стерто. Цю вкладку можна закрити.</string>
 </resources>

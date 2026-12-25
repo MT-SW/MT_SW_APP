@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Estos datos descargados los comparten todas las ventanas y pestañas. Borrarlos los quita también de la principal y de las demás. ¿Borrar?</string>
     <string name="mtsw_shared_delete_title">Datos compartidos</string>
     <string name="mtsw_shared_model_in_use">Otra ventana o pestaña está usando ahora este modelo. Elige allí otro o cierra esa ventana, y luego bórralo.</string>
+    <string name="mtsw_shared_wipe_title">Hay ventanas aparte abiertas</string>
+    <string name="mtsw_shared_wipe_text">Los datos de las ventanas y pestañas aparte también se borrarán para siempre, y esas ventanas se cerrarán. ¿Borrar todo?</string>
+    <string name="mtsw_shared_wipe_confirm">Cerrar y borrar</string>
+    <string name="mtsw_shared_wipe_failed">No se pudieron cerrar todas las ventanas aparte, así que no se borró nada. Ciérralas tú y vuelve a intentarlo.</string>
+    <string name="mtsw_shared_wiped">Se han borrado los datos de la aplicación. Puedes cerrar esta pestaña.</string>
 </resources>

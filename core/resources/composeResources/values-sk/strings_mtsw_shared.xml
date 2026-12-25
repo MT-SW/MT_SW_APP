@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Tieto stiahnuté dáta sú spoločné pre všetky okná a karty. Ich vymazaním sa odstránia aj z hlavného a z ostatných. Vymazať?</string>
     <string name="mtsw_shared_delete_title">Spoločné dáta</string>
     <string name="mtsw_shared_model_in_use">Iné okno alebo karta používa tento model. Vyberte tam iný model alebo zavrite to okno a potom ho vymažte.</string>
+    <string name="mtsw_shared_wipe_title">Sú otvorené samostatné okná</string>
+    <string name="mtsw_shared_wipe_text">Údaje samostatných okien a kariet sa tiež natrvalo vymažú a tieto okná sa zatvoria. Vymazať všetko?</string>
+    <string name="mtsw_shared_wipe_confirm">Zavrieť a vymazať</string>
+    <string name="mtsw_shared_wipe_failed">Nie všetky samostatné okná sa dali zatvoriť, takže sa nič nevymazalo. Zatvorte ich sami a skúste to znova.</string>
+    <string name="mtsw_shared_wiped">Údaje aplikácie boli vymazané. Túto kartu môžete zavrieť.</string>
 </resources>

@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">Te pobrane dane są wspólne dla wszystkich okien i kart. Usunięcie zabierze je także z głównego i z pozostałych. Usunąć?</string>
     <string name="mtsw_shared_delete_title">Wspólne dane</string>
     <string name="mtsw_shared_model_in_use">Tego modelu używa teraz inne okno lub karta. Wybierz tam inny model albo zamknij to okno, a potem usuń.</string>
+    <string name="mtsw_shared_wipe_title">Otwarte są osobne okna</string>
+    <string name="mtsw_shared_wipe_text">Dane z osobnych okien i kart też zostaną trwale usunięte, a te okna zostaną zamknięte. Wyczyścić wszystko?</string>
+    <string name="mtsw_shared_wipe_confirm">Zamknij i wyczyść</string>
+    <string name="mtsw_shared_wipe_failed">Nie udało się zamknąć wszystkich osobnych okien, więc nic nie usunięto. Zamknij je ręcznie i spróbuj ponownie.</string>
+    <string name="mtsw_shared_wiped">Dane aplikacji zostały wyczyszczone. Tę kartę można zamknąć.</string>
 </resources>

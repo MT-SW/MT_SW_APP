@@ -3,4 +3,9 @@
     <string name="mtsw_shared_delete_text">這些已下載的資料由所有視窗與分頁共用。刪除後，主視窗和其他視窗中的資料也會一併刪除。要刪除嗎？</string>
     <string name="mtsw_shared_delete_title">共用資料</string>
     <string name="mtsw_shared_model_in_use">另一個視窗或分頁正在使用此模型。請在那裡選擇其他模型，或關閉該視窗後再刪除。</string>
+    <string name="mtsw_shared_wipe_title">已開啟獨立視窗</string>
+    <string name="mtsw_shared_wipe_text">獨立視窗與分頁中的資料也會被永久刪除，這些視窗將被關閉。要全部清除嗎？</string>
+    <string name="mtsw_shared_wipe_confirm">關閉並清除</string>
+    <string name="mtsw_shared_wipe_failed">無法關閉所有獨立視窗，因此沒有刪除任何內容。請自行關閉後再試一次。</string>
+    <string name="mtsw_shared_wiped">應用程式資料已清除。您可以關閉此分頁。</string>
 </resources>
