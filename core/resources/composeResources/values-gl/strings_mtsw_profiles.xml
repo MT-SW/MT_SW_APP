@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">Este lugar xa está aberto nunha xanela ou lapela separada.</string>
+    <string name="mtsw_profile_background">Traballando en segundo plano</string>
     <string name="mtsw_profile_close_tab">Pechar a lapela</string>
     <string name="mtsw_profile_close_window">Pechar a xanela</string>
     <string name="mtsw_profile_copy">Copiar desde a principal</string>
-    <string name="mtsw_profile_elsewhere_tab">Aberta nunha lapela separada</string>
-    <string name="mtsw_profile_elsewhere_window">Aberta nunha xanela separada</string>
+    <string name="mtsw_profile_elsewhere_tab">Amosado nunha lapela separada</string>
+    <string name="mtsw_profile_elsewhere_window">Amosado nunha xanela separada</string>
     <string name="mtsw_profile_info">O dispositivo ábrese nunha xanela propia (no ordenador) ou nunha lapela nova do navegador, coa aplicación completa. Esa xanela ten axustes e historial propios e pode comezar cunha copia dos da principal. Un dispositivo úsao unha soa xanela ou lapela de cada vez: mentres está aberto por separado, non se pode escoller nin conectar en ningún outro sitio. Volve só cando se pecha esa xanela ou lapela. Conéctase como antes (despois de «Desconectar» queda desconectado).. Cambiar de dispositivo na xanela principal funciona como antes, e os teus datos principais quedan onde estaban. Os teléfonos e as tabletas non teñen esta opción.</string>
     <string name="mtsw_profile_left_tab">O dispositivo desconectouse. Podes pechar esta lapela.</string>
+    <string name="mtsw_profile_main_tab">Amosado na lapela principal</string>
+    <string name="mtsw_profile_main_window">Amosado na xanela principal</string>
     <string name="mtsw_profile_open_tab">Abrir nunha lapela nova</string>
     <string name="mtsw_profile_open_window">Abrir nunha xanela separada</string>
+    <string name="mtsw_profile_other_tab">Amosado noutra lapela</string>
+    <string name="mtsw_profile_other_window">Amosado noutra xanela</string>
     <string name="mtsw_profile_place_tab">Xestionase na lapela principal</string>
     <string name="mtsw_profile_place_window">Xestionase na xanela principal</string>
     <string name="mtsw_profile_question">A xanela deste dispositivo ten axustes e historial propios. Abrila co que ten, ou copiar primeiro os axustes e o historial deste dispositivo desde a xanela principal? Unha copia substitúe o que esa xanela tiña deste dispositivo.</string>

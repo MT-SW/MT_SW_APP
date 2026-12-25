@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">이 위치는 이미 별도 창이나 탭에서 열려 있습니다.</string>
+    <string name="mtsw_profile_background">백그라운드에서 작동 중</string>
     <string name="mtsw_profile_close_tab">탭 닫기</string>
     <string name="mtsw_profile_close_window">창 닫기</string>
     <string name="mtsw_profile_copy">기본 창에서 복사</string>
-    <string name="mtsw_profile_elsewhere_tab">별도 탭에서 열림</string>
-    <string name="mtsw_profile_elsewhere_window">별도 창에서 열림</string>
+    <string name="mtsw_profile_elsewhere_tab">별도 탭에 표시 중</string>
+    <string name="mtsw_profile_elsewhere_window">별도 창에 표시 중</string>
     <string name="mtsw_profile_info">기기는 (컴퓨터에서는) 자체 창으로, 또는 (브라우저에서는) 새 탭으로 앱 전체와 함께 열립니다. 그 창은 자체 설정과 기록을 가지며, 기본 설정의 복사본으로 시작할 수 있습니다. 기기 하나는 한 번에 한 창이나 탭에서만 사용되므로, 별도로 열려 있는 동안에는 다른 어느 곳에서도 선택하거나 연결할 수 없습니다. 그 창이나 탭을 닫으면 저절로 돌아옵니다. 기본 창에서 기기를 전환하는 것은 전과 같이 작동하며, 기본 데이터는 원래 자리에 그대로 있습니다. 휴대폰과 태블릿에는 이 옵션이 없습니다. 돌아온 뒤에는 이전처럼 연결됩니다(“연결 끊기” 후에는 연결 끊김 상태로 남습니다).</string>
     <string name="mtsw_profile_left_tab">기기 연결이 끊어졌습니다. 이 탭은 닫으셔도 됩니다.</string>
+    <string name="mtsw_profile_main_tab">기본 탭에 표시 중</string>
+    <string name="mtsw_profile_main_window">기본 창에 표시 중</string>
     <string name="mtsw_profile_open_tab">새 탭에서 열기</string>
     <string name="mtsw_profile_open_window">별도 창에서 열기</string>
+    <string name="mtsw_profile_other_tab">다른 탭에 표시 중</string>
+    <string name="mtsw_profile_other_window">다른 창에 표시 중</string>
     <string name="mtsw_profile_place_tab">기본 탭에서 관리</string>
     <string name="mtsw_profile_place_window">기본 창에서 관리</string>
     <string name="mtsw_profile_question">이 기기의 창은 자체 설정과 기록을 가집니다. 가진 그대로 열까요, 아니면 먼저 기본 창에서 이 기기의 설정과 기록을 복사할까요? 복사하면 그 창이 이 기기에 대해 가지고 있던 내용이 대체됩니다.</string>

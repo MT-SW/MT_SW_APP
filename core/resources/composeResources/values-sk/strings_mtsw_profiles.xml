@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">Toto miesto je už otvorené v samostatnom okne alebo karte.</string>
+    <string name="mtsw_profile_background">Beží na pozadí</string>
     <string name="mtsw_profile_close_tab">Zavrieť kartu</string>
     <string name="mtsw_profile_close_window">Zavrieť okno</string>
     <string name="mtsw_profile_copy">Skopírovať z hlavného</string>
-    <string name="mtsw_profile_elsewhere_tab">Otvorené v samostatnej karte</string>
-    <string name="mtsw_profile_elsewhere_window">Otvorené v samostatnom okne</string>
+    <string name="mtsw_profile_elsewhere_tab">Zobrazené v samostatnej karte</string>
+    <string name="mtsw_profile_elsewhere_window">Zobrazené v samostatnom okne</string>
     <string name="mtsw_profile_info">Zariadenie sa otvorí vo vlastnom okne (na počítači) alebo v novej karte prehliadača, s celou aplikáciou. Toto okno má vlastné nastavenia a históriu a môže začať s kópiou hlavných. Jedno zariadenie používa naraz len jedno okno alebo karta, preto, kým je otvorené samostatne, nedá sa vybrať ani pripojiť nikde inde. Keď sa to okno alebo karta zatvorí, vráti sa samo. Prepínanie zariadení v hlavnom okne funguje ako doteraz a hlavné dáta zostanú tam, kde boli. Telefóny a tablety túto možnosť nemajú. Po návrate sa pripája ako predtým (po „Odpojiť“ zostáva odpojené).</string>
     <string name="mtsw_profile_left_tab">Zariadenie bolo odpojené. Túto kartu môžete zavrieť.</string>
+    <string name="mtsw_profile_main_tab">Zobrazené v hlavnej karte</string>
+    <string name="mtsw_profile_main_window">Zobrazené v hlavnom okne</string>
     <string name="mtsw_profile_open_tab">Otvoriť v novej karte</string>
     <string name="mtsw_profile_open_window">Otvoriť v samostatnom okne</string>
+    <string name="mtsw_profile_other_tab">Zobrazené v inej karte</string>
+    <string name="mtsw_profile_other_window">Zobrazené v inom okne</string>
     <string name="mtsw_profile_place_tab">Spravované v hlavnej karte</string>
     <string name="mtsw_profile_place_window">Spravované v hlavnom okne</string>
     <string name="mtsw_profile_question">Okno tohto zariadenia má vlastné nastavenia a históriu. Otvoriť ho s tým, čo má, alebo najprv skopírovať nastavenia a históriu tohto zariadenia z hlavného okna? Kópia nahradí to, čo malo to okno pre toto zariadenie.</string>

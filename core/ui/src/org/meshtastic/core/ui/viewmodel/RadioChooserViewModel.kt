@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.PlaceView
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.profile.RadioLink
 import org.meshtastic.core.common.profile.SharedPlace
@@ -86,6 +87,8 @@ data class RadioChoice(
     val connectionState: ConnectionState? = null,
     /** MT_SW: another window or tab has the device, so it cannot be chosen or connected here. */
     val openElsewhere: Boolean = false,
+    /** MT_SW: which other window shows it; None while none does. */
+    val shownIn: PlaceView = PlaceView.None,
 )
 
 private data class OtherWindows(
@@ -229,6 +232,7 @@ class RadioChooserViewModel(
                     progress = if (active) null else steps[slot.address],
                     connectionState = if (active) null else statuses[slot.address],
                     openElsewhere = taken,
+                    shownIn = if (taken) PlaceView.OtherWindow else PlaceView.None,
                 )
             }
             // MT_SW: a separate window shows the places of the main one, its own device under the same number.
@@ -584,6 +588,7 @@ class RadioChooserViewModel(
                         shortName = place.shortName,
                         nodeNum = place.nodeNum,
                         openElsewhere = true,
+                        shownIn = if (key in elsewhere) place.view else PlaceView.None,
                     )
             }
         // A device only this window has takes a number the main one leaves empty.
@@ -593,7 +598,15 @@ class RadioChooserViewModel(
         return (shown + extra).sortedBy { it.id }
     }
 
-    private fun RadioChoice.toPlace() = SharedPlace(id, address, name, shortName, nodeNum, status.toLink())
+    private fun RadioChoice.toPlace(): SharedPlace {
+        val view =
+            when {
+                openElsewhere -> PlaceView.OtherWindow
+                active -> PlaceView.MainWindow
+                else -> PlaceView.None
+            }
+        return SharedPlace(id, address, name, shortName, nodeNum, status.toLink(), view)
+    }
 
     private fun RadioLink?.toStatus(): RadioStatus = when (this) {
         RadioLink.Connected -> RadioStatus.Connected

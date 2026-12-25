@@ -129,6 +129,13 @@ interface RadioClaims {
     val places: StateFlow<List<SharedPlace>>
 }
 
+/** Which window shows the device of a place. */
+enum class PlaceView {
+    MainWindow,
+    OtherWindow,
+    None,
+}
+
 /** A place of the main window as the other windows show it. */
 data class SharedPlace(
     val id: Int,
@@ -137,12 +144,13 @@ data class SharedPlace(
     val shortName: String?,
     val nodeNum: Int?,
     val link: RadioLink,
+    val view: PlaceView,
 ) {
     companion object {
-        private const val FIELDS = 6
+        private const val FIELDS = 7
 
         fun encode(places: List<SharedPlace>): String = places.joinToString("\n") {
-            listOf(it.id, it.link.name, it.nodeNum ?: "", oneField(it.shortName), oneField(it.address), oneField(it.name))
+            listOf(it.id, it.link.name, it.view.name, it.nodeNum ?: "", oneField(it.shortName), oneField(it.address), oneField(it.name))
                 .joinToString("\t")
         }
 
@@ -150,9 +158,18 @@ data class SharedPlace(
             val parts = line.split('\t')
             val id = parts.first().toIntOrNull()
             val link = RadioLink.entries.firstOrNull { it.name == parts.getOrNull(1) }
-            if (parts.size != FIELDS || id == null || link == null) return@mapNotNull null
-            val (nodeNum, shortName, address, name) = parts.drop(2)
-            SharedPlace(id, address, name.ifEmpty { null }, shortName.ifEmpty { null }, nodeNum.toIntOrNull(), link)
+            val view = PlaceView.entries.firstOrNull { it.name == parts.getOrNull(2) }
+            if (parts.size != FIELDS || id == null || link == null || view == null) return@mapNotNull null
+            val (nodeNum, shortName, address, name) = parts.drop(3)
+            SharedPlace(
+                id = id,
+                address = address,
+                name = name.ifEmpty { null },
+                shortName = shortName.ifEmpty { null },
+                nodeNum = nodeNum.toIntOrNull(),
+                link = link,
+                view = view,
+            )
         }
 
         private fun oneField(text: String?): String = text.orEmpty().replace('\t', ' ').replace('\n', ' ')

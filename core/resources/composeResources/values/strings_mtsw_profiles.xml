@@ -4,10 +4,10 @@
     <string name="mtsw_profile_close_tab">Close tab</string>
     <string name="mtsw_profile_close_window">Close window</string>
     <string name="mtsw_profile_copy">Copy from the main one</string>
-    <string name="mtsw_profile_elsewhere_tab">Opened in a separate tab</string>
+    <string name="mtsw_profile_elsewhere_tab">Shown in a separate tab</string>
     <string name="mtsw_profile_place_tab">Managed in the main tab</string>
     <string name="mtsw_profile_place_window">Managed in the main window</string>
-    <string name="mtsw_profile_elsewhere_window">Opened in a separate window</string>
+    <string name="mtsw_profile_elsewhere_window">Shown in a separate window</string>
     <string name="mtsw_profile_info">The device opens in a window of its own (on a computer) or in a new browser tab, with the whole app. That window has its own settings and history, and can start with a copy of the main ones. One device is used by one window or tab at a time: while it is open separately, it cannot be chosen or connected anywhere else. It comes back by itself when that window or tab is closed and connects as before (after “Disconnect” it stays disconnected). Switching devices in the main window works as before, and your main data stays where it was. Phones and tablets do not have this option.</string>
     <string name="mtsw_profile_left_tab">The device was disconnected. You can close this tab.</string>
     <string name="mtsw_profile_open_tab">Open in a new tab</string>
@@ -15,4 +15,9 @@
     <string name="mtsw_profile_question">The window of this device has its own settings and history. Open it with what it has, or copy the settings and this device\'s history from the main window first? A copy replaces what that window had for this device.</string>
     <string name="mtsw_profile_start">Open</string>
     <string name="mtsw_profile_title">A separate window for a device</string>
+    <string name="mtsw_profile_main_window">Shown in the main window</string>
+    <string name="mtsw_profile_main_tab">Shown in the main tab</string>
+    <string name="mtsw_profile_other_window">Shown in another window</string>
+    <string name="mtsw_profile_other_tab">Shown in another tab</string>
+    <string name="mtsw_profile_background">Working in the background</string>
 </resources>

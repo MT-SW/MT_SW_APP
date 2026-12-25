@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">Dieser Ort ist bereits in einem eigenen Fenster oder Tab geöffnet.</string>
+    <string name="mtsw_profile_background">Im Hintergrund aktiv</string>
     <string name="mtsw_profile_close_tab">Tab schließen</string>
     <string name="mtsw_profile_close_window">Fenster schließen</string>
     <string name="mtsw_profile_copy">Aus dem Hauptfenster kopieren</string>
-    <string name="mtsw_profile_elsewhere_tab">In einem eigenen Tab geöffnet</string>
-    <string name="mtsw_profile_elsewhere_window">In einem eigenen Fenster geöffnet</string>
+    <string name="mtsw_profile_elsewhere_tab">Im eigenen Tab angezeigt</string>
+    <string name="mtsw_profile_elsewhere_window">Im eigenen Fenster angezeigt</string>
     <string name="mtsw_profile_info">Das Gerät öffnet sich in einem eigenen Fenster (auf dem Computer) oder in einem neuen Browser-Tab, mit der ganzen App. Dieses Fenster hat eigene Einstellungen und einen eigenen Verlauf und kann mit einer Kopie der Hauptdaten starten. Ein Gerät wird immer nur von einem Fenster oder Tab gleichzeitig genutzt: Solange es separat geöffnet ist, kann es nirgendwo sonst ausgewählt oder verbunden werden. Es kommt von selbst zurück, wenn dieses Fenster oder dieser Tab geschlossen wird. Verbindet sich wie zuvor (nach „Trennen“ bleibt es getrennt).. Das Wechseln von Geräten im Hauptfenster funktioniert wie bisher, und deine Hauptdaten bleiben, wo sie waren. Telefone und Tablets haben diese Option nicht.</string>
     <string name="mtsw_profile_left_tab">Das Gerät wurde getrennt. Du kannst diesen Tab schließen.</string>
+    <string name="mtsw_profile_main_tab">Im Haupt-Tab angezeigt</string>
+    <string name="mtsw_profile_main_window">Im Hauptfenster angezeigt</string>
     <string name="mtsw_profile_open_tab">In einem neuen Tab öffnen</string>
     <string name="mtsw_profile_open_window">In einem eigenen Fenster öffnen</string>
+    <string name="mtsw_profile_other_tab">In einem anderen Tab angezeigt</string>
+    <string name="mtsw_profile_other_window">In einem anderen Fenster angezeigt</string>
     <string name="mtsw_profile_place_tab">Im Haupt-Tab verwaltet</string>
     <string name="mtsw_profile_place_window">Im Hauptfenster verwaltet</string>
     <string name="mtsw_profile_question">Das Fenster dieses Geräts hat eigene Einstellungen und einen eigenen Verlauf. Mit dem öffnen, was es schon hat, oder zuerst die Einstellungen und den Verlauf dieses Geräts aus dem Hauptfenster kopieren? Eine Kopie ersetzt, was dieses Fenster für das Gerät hatte.</string>

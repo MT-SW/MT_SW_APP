@@ -35,7 +35,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.PlaceView
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.mtsw_profile_background
 import org.meshtastic.core.resources.mtsw_profile_place_tab
 import org.meshtastic.core.resources.mtsw_profile_place_window
 import org.meshtastic.core.resources.radio_chooser_connect
@@ -45,7 +47,6 @@ import org.meshtastic.core.resources.radio_slot_background
 import org.meshtastic.core.resources.radio_slot_empty
 import org.meshtastic.core.resources.radio_slot_position
 import org.meshtastic.core.resources.radio_slot_use
-import org.meshtastic.core.resources.radio_status_connected
 import org.meshtastic.core.resources.radio_status_connecting
 import org.meshtastic.core.resources.radio_status_disconnected
 import org.meshtastic.core.ui.component.Button
@@ -119,8 +120,10 @@ fun RadioSlotCard(
         RadioPlate(radio)
         // Nothing here chooses or connects a device another window has; it can only be closed there.
         if (radio.openElsewhere) {
-            RadioStateText(radio)
-            OpenElsewhereText()
+            val shown = radio.shownIn != PlaceView.None && radio.status != RadioStatus.Disconnected
+            // Connected and shown somewhere says it all in one line; connected and shown nowhere reads as below.
+            if (!shown || radio.status != RadioStatus.Connected) RadioStateText(radio)
+            if (shown) ShownWhereText(radio.shownIn)
             elsewhereButtons?.invoke()
             return@Column
         }
@@ -191,23 +194,22 @@ private fun RadioSlotButtons(
 
 @Composable
 private fun RadioStateText(radio: RadioChoice) {
+    // MT_SW: where there are separate windows, a connected device that none of them shows works in the background.
+    val background = radio.status == RadioStatus.Connected && radio.progress == null && AppProfiles.windows != null
     Text(
         text =
         radio.progress
             ?: when (radio.status) {
                 RadioStatus.Connected ->
                     stringResource(
-                        if (radio.openElsewhere) {
-                            Res.string.radio_status_connected
-                        } else {
-                            Res.string.radio_slot_background
-                        },
+                        if (background) Res.string.mtsw_profile_background else Res.string.radio_slot_background,
                     )
 
                 RadioStatus.Connecting -> stringResource(Res.string.radio_status_connecting)
                 RadioStatus.Disconnected -> stringResource(Res.string.radio_status_disconnected)
             },
         style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color =
+        if (background) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

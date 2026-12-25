@@ -39,6 +39,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.PlaceView
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.connect
@@ -49,8 +50,12 @@ import org.meshtastic.core.resources.mtsw_profile_copy
 import org.meshtastic.core.resources.mtsw_profile_elsewhere_tab
 import org.meshtastic.core.resources.mtsw_profile_elsewhere_window
 import org.meshtastic.core.resources.mtsw_profile_info
+import org.meshtastic.core.resources.mtsw_profile_main_tab
+import org.meshtastic.core.resources.mtsw_profile_main_window
 import org.meshtastic.core.resources.mtsw_profile_open_tab
 import org.meshtastic.core.resources.mtsw_profile_open_window
+import org.meshtastic.core.resources.mtsw_profile_other_tab
+import org.meshtastic.core.resources.mtsw_profile_other_window
 import org.meshtastic.core.resources.mtsw_profile_place_tab
 import org.meshtastic.core.resources.mtsw_profile_place_window
 import org.meshtastic.core.resources.mtsw_profile_question
@@ -68,20 +73,23 @@ import org.meshtastic.feature.connections.ProfileWindowViewModel
 internal val offersProfileWindows: Boolean
     get() = AppProfiles.windows != null && AppProfiles.isMain
 
-/** MT_SW: says that another window (or browser tab) has the device. */
+/** MT_SW: says in which window (or browser tab) the device of this place is shown right now. */
 @Composable
-internal fun OpenElsewhereText(modifier: Modifier = Modifier) {
+internal fun ShownWhereText(view: PlaceView, modifier: Modifier = Modifier) {
+    val tabs = AppProfiles.windows?.opensTabs == true
+    val text =
+        when {
+            // In the main window every other one is a separate one.
+            AppProfiles.isMain ->
+                if (tabs) Res.string.mtsw_profile_elsewhere_tab else Res.string.mtsw_profile_elsewhere_window
+
+            view == PlaceView.MainWindow ->
+                if (tabs) Res.string.mtsw_profile_main_tab else Res.string.mtsw_profile_main_window
+
+            else -> if (tabs) Res.string.mtsw_profile_other_tab else Res.string.mtsw_profile_other_window
+        }
     Text(
-        text =
-        stringResource(
-            when {
-                // In a separate window: this place is only shown here.
-                !AppProfiles.isMain && AppProfiles.windows?.opensTabs != false -> Res.string.mtsw_profile_place_tab
-                !AppProfiles.isMain -> Res.string.mtsw_profile_place_window
-                AppProfiles.windows?.opensTabs == true -> Res.string.mtsw_profile_elsewhere_tab
-                else -> Res.string.mtsw_profile_elsewhere_window
-            },
-        ),
+        text = stringResource(text),
         modifier = modifier,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.primary,

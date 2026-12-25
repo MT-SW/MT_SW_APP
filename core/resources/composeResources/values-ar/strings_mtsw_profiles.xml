@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">هذا المكان مفتوح بالفعل في نافذة أو علامة تبويب منفصلة.</string>
+    <string name="mtsw_profile_background">يعمل في الخلفية</string>
     <string name="mtsw_profile_close_tab">أغلق العلامة</string>
     <string name="mtsw_profile_close_window">أغلق النافذة</string>
     <string name="mtsw_profile_copy">نسخ من الرئيسية</string>
-    <string name="mtsw_profile_elsewhere_tab">مفتوح في علامة تبويب منفصلة</string>
-    <string name="mtsw_profile_elsewhere_window">مفتوح في نافذة منفصلة</string>
+    <string name="mtsw_profile_elsewhere_tab">معروض في علامة تبويب منفصلة</string>
+    <string name="mtsw_profile_elsewhere_window">معروض في نافذة منفصلة</string>
     <string name="mtsw_profile_info">يُفتح الجهاز في نافذة خاصة به (على الكمبيوتر) أو في علامة تبويب جديدة في المتصفح، مع التطبيق كاملاً. لتلك النافذة إعداداتها وسجلها الخاصان، ويمكنها أن تبدأ بنسخة من الإعدادات الرئيسية. يُستخدم جهاز واحد في نافذة أو علامة تبويب واحدة في كل مرة: ما دام مفتوحاً منفصلاً، لا يمكن اختياره أو الاتصال به في أي مكان آخر. يعود تلقائياً عند إغلاق تلك النافذة أو العلامة. يتصل كما كان (بعد «قطع الاتصال» يبقى غير متصل).. تبديل الأجهزة في النافذة الرئيسية يعمل كما كان، وتبقى بياناتك الرئيسية في مكانها. الهواتف والأجهزة اللوحية لا تملك هذا الخيار.</string>
     <string name="mtsw_profile_left_tab">تم فصل الجهاز. يمكنك إغلاق هذه العلامة.</string>
+    <string name="mtsw_profile_main_tab">معروض في العلامة الرئيسية</string>
+    <string name="mtsw_profile_main_window">معروض في النافذة الرئيسية</string>
     <string name="mtsw_profile_open_tab">فتح في علامة تبويب جديدة</string>
     <string name="mtsw_profile_open_window">فتح في نافذة منفصلة</string>
+    <string name="mtsw_profile_other_tab">معروض في علامة تبويب أخرى</string>
+    <string name="mtsw_profile_other_window">معروض في نافذة أخرى</string>
     <string name="mtsw_profile_place_tab">تُدار في العلامة الرئيسية</string>
     <string name="mtsw_profile_place_window">تُدار في النافذة الرئيسية</string>
     <string name="mtsw_profile_question">لنافذة هذا الجهاز إعداداتها وسجلها الخاصان. هل تفتحها بما لديها، أم تنسخ أولاً إعدادات هذا الجهاز وسجله من النافذة الرئيسية؟ النسخ يستبدل ما كانت تلك النافذة تملكه عن هذا الجهاز.</string>

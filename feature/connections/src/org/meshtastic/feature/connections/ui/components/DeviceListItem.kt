@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.rememberResourceEnvironment
+import org.meshtastic.core.common.profile.PlaceView
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
@@ -196,7 +197,7 @@ fun DeviceListItem(
         supportingContent = {
             Column {
                 Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge)
-                if (taken) OpenElsewhereText()
+                if (taken) ShownWhereText(PlaceView.OtherWindow)
             }
         },
         trailingContent = {

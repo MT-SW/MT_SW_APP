@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">Deze plek is al open in een apart venster of tabblad.</string>
+    <string name="mtsw_profile_background">Werkt op de achtergrond</string>
     <string name="mtsw_profile_close_tab">Tabblad sluiten</string>
     <string name="mtsw_profile_close_window">Venster sluiten</string>
     <string name="mtsw_profile_copy">Kopiëren van het hoofdvenster</string>
-    <string name="mtsw_profile_elsewhere_tab">Geopend in een apart tabblad</string>
-    <string name="mtsw_profile_elsewhere_window">Geopend in een apart venster</string>
+    <string name="mtsw_profile_elsewhere_tab">Getoond in een apart tabblad</string>
+    <string name="mtsw_profile_elsewhere_window">Getoond in een apart venster</string>
     <string name="mtsw_profile_info">Het apparaat opent in een eigen venster (op een computer) of in een nieuw browsertabblad, met de hele app. Dat venster heeft eigen instellingen en geschiedenis en kan starten met een kopie van de hoofdinstellingen. Eén apparaat wordt tegelijk door één venster of tabblad gebruikt, dus zolang het apart geopend is, kan het nergens anders gekozen of verbonden worden. Het komt vanzelf terug als dat venster of tabblad gesloten wordt. Apparaten wisselen in het hoofdvenster werkt als voorheen, en je hoofdgegevens blijven waar ze waren. Telefoons en tablets hebben deze optie niet. Daarna maakt het weer verbinding zoals voorheen (na „Verbreken” blijft het verbroken).</string>
     <string name="mtsw_profile_left_tab">Het apparaat is losgekoppeld. Je kunt dit tabblad sluiten.</string>
+    <string name="mtsw_profile_main_tab">Getoond in het hoofdtabblad</string>
+    <string name="mtsw_profile_main_window">Getoond in het hoofdvenster</string>
     <string name="mtsw_profile_open_tab">Openen in nieuw tabblad</string>
     <string name="mtsw_profile_open_window">Openen in apart venster</string>
+    <string name="mtsw_profile_other_tab">Getoond in een ander tabblad</string>
+    <string name="mtsw_profile_other_window">Getoond in een ander venster</string>
     <string name="mtsw_profile_place_tab">Beheerd in het hoofdtabblad</string>
     <string name="mtsw_profile_place_window">Beheerd in het hoofdvenster</string>
     <string name="mtsw_profile_question">Het venster van dit apparaat heeft eigen instellingen en geschiedenis. Openen met wat het heeft, of eerst de instellingen en geschiedenis van dit apparaat kopiëren uit het hoofdvenster? Een kopie vervangt wat dat venster voor dit apparaat had.</string>

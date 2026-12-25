@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">Aquest lloc ja està obert en una finestra o pestanya separada.</string>
+    <string name="mtsw_profile_background">Treballant en segon pla</string>
     <string name="mtsw_profile_close_tab">Tanca la pestanya</string>
     <string name="mtsw_profile_close_window">Tanca la finestra</string>
     <string name="mtsw_profile_copy">Copia des de la principal</string>
-    <string name="mtsw_profile_elsewhere_tab">Oberta en una pestanya separada</string>
-    <string name="mtsw_profile_elsewhere_window">Oberta en una finestra separada</string>
+    <string name="mtsw_profile_elsewhere_tab">Mostrat en una pestanya separada</string>
+    <string name="mtsw_profile_elsewhere_window">Mostrat en una finestra separada</string>
     <string name="mtsw_profile_info">El dispositiu s\'obre en una finestra pròpia (a l\'ordinador) o en una pestanya nova del navegador, amb tota l\'aplicació. Aquesta finestra té la seva pròpia configuració i historial, i pot començar amb una còpia de la principal. Un dispositiu el fa servir una sola finestra o pestanya alhora: mentre està obert per separat, no es pot triar ni connectar enlloc més. Torna sol quan aquella finestra o pestanya es tanca. Es connecta com abans (després de «Desconnecta» es queda desconnectat).. Canviar de dispositiu a la finestra principal funciona com abans, i les dades principals es queden on eren. Els telèfons i les tauletes no tenen aquesta opció.</string>
     <string name="mtsw_profile_left_tab">El dispositiu s\'ha desconnectat. Pots tancar aquesta pestanya.</string>
+    <string name="mtsw_profile_main_tab">Mostrat a la pestanya principal</string>
+    <string name="mtsw_profile_main_window">Mostrat a la finestra principal</string>
     <string name="mtsw_profile_open_tab">Obre en una pestanya nova</string>
     <string name="mtsw_profile_open_window">Obre en una finestra separada</string>
+    <string name="mtsw_profile_other_tab">Mostrat en una altra pestanya</string>
+    <string name="mtsw_profile_other_window">Mostrat en una altra finestra</string>
     <string name="mtsw_profile_place_tab">Es gestiona a la pestanya principal</string>
     <string name="mtsw_profile_place_window">Es gestiona a la finestra principal</string>
     <string name="mtsw_profile_question">La finestra d\'aquest dispositiu té la seva pròpia configuració i historial. Obrir-la amb el que té, o copiar primer la configuració i l\'historial d\'aquest dispositiu de la finestra principal? Una còpia substitueix el que aquella finestra tenia d\'aquest dispositiu.</string>

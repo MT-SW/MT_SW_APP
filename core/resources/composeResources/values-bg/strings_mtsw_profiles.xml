@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">Това място вече е отворено в отделен прозорец или раздел.</string>
+    <string name="mtsw_profile_background">Работи на фона</string>
     <string name="mtsw_profile_close_tab">Затвори раздела</string>
     <string name="mtsw_profile_close_window">Затвори прозореца</string>
     <string name="mtsw_profile_copy">Копиране от основния</string>
-    <string name="mtsw_profile_elsewhere_tab">Отворено в отделен раздел</string>
-    <string name="mtsw_profile_elsewhere_window">Отворено в отделен прозорец</string>
+    <string name="mtsw_profile_elsewhere_tab">Показано в отделен раздел</string>
+    <string name="mtsw_profile_elsewhere_window">Показано в отделен прозорец</string>
     <string name="mtsw_profile_info">Устройството се отваря в собствен прозорец (на компютър) или в нов раздел на браузъра, с цялото приложение. Този прозорец има собствени настройки и история и може да започне с копие от основните. Едно устройство се използва от един прозорец или раздел наведнъж: докато е отворено отделно, не може да бъде избрано или свързано никъде другаде. Връща се сам, когато този прозорец или раздел се затвори. Свързва се както преди (след „Прекъсни връзката“ остава прекъсната).. Превключването на устройства в основния прозорец работи както преди, а основните ви данни остават там, където бяха. Телефоните и таблетите нямат тази опция.</string>
     <string name="mtsw_profile_left_tab">Устройството беше прекъснато. Можете да затворите този раздел.</string>
+    <string name="mtsw_profile_main_tab">Показано в основния раздел</string>
+    <string name="mtsw_profile_main_window">Показано в основния прозорец</string>
     <string name="mtsw_profile_open_tab">Отваряне в нов раздел</string>
     <string name="mtsw_profile_open_window">Отваряне в отделен прозорец</string>
+    <string name="mtsw_profile_other_tab">Показано в друг раздел</string>
+    <string name="mtsw_profile_other_window">Показано в друг прозорец</string>
     <string name="mtsw_profile_place_tab">Управлява се в основния раздел</string>
     <string name="mtsw_profile_place_window">Управлява се в основния прозорец</string>
     <string name="mtsw_profile_question">Прозорецът на това устройство има собствени настройки и история. Да се отвори с това, което има, или първо да се копират настройките и историята на това устройство от основния прозорец? Копието заменя това, което онзи прозорец е имал за това устройство.</string>
