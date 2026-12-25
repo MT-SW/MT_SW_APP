@@ -45,7 +45,6 @@ import org.meshtastic.core.resources.radio_slot_use
 import org.meshtastic.core.resources.radio_status_connecting
 import org.meshtastic.core.resources.radio_status_disconnected
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.RadioPlate
 import org.meshtastic.core.ui.component.TextButton
@@ -149,7 +148,8 @@ private fun ColumnScope.RadioSlotButtons(
             }
         }
     }
-    ButtonRow {
-        TextButton(onClick = onRemove) { Text(stringResource(Res.string.radio_chooser_remove)) }
+    // In the middle of the card, like everything above it.
+    TextButton(onClick = onRemove, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+        Text(stringResource(Res.string.radio_chooser_remove))
     }
 }
