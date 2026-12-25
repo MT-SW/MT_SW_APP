@@ -20,13 +20,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
@@ -168,12 +171,15 @@ private fun BoxScope.MapPanButtons(mapState: MapState) {
         modifier =
         Modifier.align(mapCorner(Alignment.BottomEnd))
             .mapPadding(end = PAN_END_INSET.dp, bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        // Left and right pan the map the same way in every language, so their order and arrows do not mirror.
+        horizontalArrangement = Arrangement.Absolute.spacedBy(4.dp),
     ) {
-        MapButton(MeshtasticIcons.KeyboardArrowLeft, stringResource(Res.string.mirror_key_left), { move(-1f, 0f) })
-        MapButton(MeshtasticIcons.KeyboardArrowUp, stringResource(Res.string.mirror_key_up), { move(0f, -1f) })
-        MapButton(MeshtasticIcons.KeyboardArrowDown, stringResource(Res.string.mirror_key_down), { move(0f, 1f) })
-        MapButton(MeshtasticIcons.KeyboardArrowRight, stringResource(Res.string.mirror_key_right), { move(1f, 0f) })
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            MapButton(MeshtasticIcons.KeyboardArrowLeft, stringResource(Res.string.mirror_key_left), { move(-1f, 0f) })
+            MapButton(MeshtasticIcons.KeyboardArrowUp, stringResource(Res.string.mirror_key_up), { move(0f, -1f) })
+            MapButton(MeshtasticIcons.KeyboardArrowDown, stringResource(Res.string.mirror_key_down), { move(0f, 1f) })
+            MapButton(MeshtasticIcons.KeyboardArrowRight, stringResource(Res.string.mirror_key_right), { move(1f, 0f) })
+        }
     }
 }
 

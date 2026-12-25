@@ -44,6 +44,7 @@ import io.github.sceneview.rememberEngine
 import io.github.sceneview.rememberEnvironmentLoader
 import io.github.sceneview.rememberModelLoader
 import org.meshtastic.core.common.util.safeCatching
+import org.meshtastic.core.model.ScreenColors
 import org.meshtastic.feature.node.model.GlbBounds
 import org.meshtastic.proto.DisplayFrame
 import org.meshtastic.sdk.DisplayImage
@@ -66,6 +67,7 @@ internal actual fun DeviceModelScene(
     visible: Boolean,
     screen: GlbBounds?,
     screenFrame: DisplayImage?,
+    screenColors: ScreenColors?,
 ) {
     val engine = rememberEngine()
     val modelLoader = rememberModelLoader(engine)
@@ -98,7 +100,9 @@ internal actual fun DeviceModelScene(
             onError,
             modifier,
         ) {
-            if (screen != null && screenFrame != null) DeviceScreenNode(screen.min, screen.max, screenFrame)
+            if (screen != null && screenFrame != null) {
+                DeviceScreenNode(screen.min, screen.max, screenFrame, screenColors)
+            }
         }
     }
 }
@@ -148,9 +152,14 @@ private fun OrbitScene(
  * and fed new bitmaps: replacing it would make SceneView re-center the whole scene on every frame.
  */
 @Composable
-fun SceneScope.DeviceScreenNode(screenMin: FloatArray, screenMax: FloatArray, frame: DisplayImage) {
+fun SceneScope.DeviceScreenNode(
+    screenMin: FloatArray,
+    screenMax: FloatArray,
+    frame: DisplayImage,
+    colors: ScreenColors? = null,
+) {
     val screen = GlbBounds(screenMin, screenMax)
-    val bitmap = remember(frame) { frame.toBitmap() } ?: return
+    val bitmap = remember(frame, colors) { frame.toBitmap(colors) } ?: return
     var node by remember { mutableStateOf<ImageNodeImpl?>(null) }
     val first = remember { bitmap }
     ImageNode(
@@ -176,19 +185,25 @@ private const val PIXELS_PER_PAGE = 8
 private const val PIXEL_ON = 0xFFE8F4FF.toInt()
 private const val PIXEL_OFF = 0xFF05070A.toInt()
 
-/** MONO_VLSB only: byte `(y / 8) * width + x`, bit `y % 8`. */
-fun DisplayImage.toBitmap(): Bitmap? {
+/**
+ * MONO_VLSB only: byte `(y / 8) * width + x`, bit `y % 8`; [colors] replace the default ink of a frame that references
+ * no palette.
+ */
+fun DisplayImage.toBitmap(colors: ScreenColors? = null): Bitmap? {
     if (
         format == DisplayFrame.Format.RGB565 || pixels.size < (height + PIXELS_PER_PAGE - 1) / PIXELS_PER_PAGE * width
     ) {
         return null
     }
+    val panel = colors?.takeIf { paletteSignature == 0 }
+    val on = panel?.on ?: PIXEL_ON
+    val off = panel?.off ?: PIXEL_OFF
     val argb =
         IntArray(width * height) { i ->
             val x = i % width
             val y = i / width
             val set = pixels[(y / PIXELS_PER_PAGE) * width + x].toInt() and (1 shl (y % PIXELS_PER_PAGE)) != 0
-            if (set) PIXEL_ON else PIXEL_OFF
+            if (set) on else off
         }
     return Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888)
 }

@@ -18,6 +18,7 @@ package org.meshtastic.feature.node.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import org.meshtastic.core.model.ScreenColors
 import org.meshtastic.feature.node.model.GlbBounds
 import org.meshtastic.sdk.DisplayImage
 
@@ -30,6 +31,8 @@ internal actual fun DeviceModelScene(
     visible: Boolean,
     screen: GlbBounds?,
     screenFrame: DisplayImage?,
+    screenColors: ScreenColors?,
+    screenColors: ScreenColors?,
 ) {
     if (visible) SceneViewerModelScene(glb, bounds, onError, modifier)
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.HtmlElementView
+import org.meshtastic.core.model.ScreenColors
 import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.feature.node.model.GlbBounds
 import org.meshtastic.sdk.DisplayImage
@@ -48,6 +49,8 @@ internal actual fun DeviceModelScene(
     visible: Boolean,
     screen: GlbBounds?,
     screenFrame: DisplayImage?,
+    screenColors: ScreenColors?,
+    screenColors: ScreenColors?,
 ) {
     if (!visible) return
     val currentOnError by rememberUpdatedState(onError)

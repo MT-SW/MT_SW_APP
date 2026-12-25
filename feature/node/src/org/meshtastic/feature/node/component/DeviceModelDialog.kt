@@ -140,6 +140,10 @@ fun DeviceModelDialog(
                     onError = viewModel::markFailed,
                     onDismiss = dismiss,
                     onOpenAr = if (arViewer != null) ({ inAr = true }) else null,
+                    screenColors = it.screenColors,
+                    banana = banana,
+                    bananaShown = bananaShown,
+                    onBananaShownChange = { shown -> bananaShown = shown },
                     onToggleChirpy = { chirpy = !chirpy },
                     bananaShown = bananaShown,
                     onBananaShownChange = { bananaShown = it },
@@ -227,6 +231,7 @@ private fun OrbitContent(
                                 visible = visible,
                                 screen = current.screen,
                                 screenFrame = screenFrame,
+                                screenColors = current.screenColors,
                             )
                             current.copyright?.let {
                                 ModelNotice(it, Modifier.align(Alignment.BottomEnd).padding(16.dp))

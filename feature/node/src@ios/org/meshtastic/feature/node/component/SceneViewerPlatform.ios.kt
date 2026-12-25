@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import org.meshtastic.core.model.ScreenColors
 import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.feature.node.model.GlbBounds
 import org.meshtastic.sdk.DisplayImage
@@ -101,6 +102,7 @@ internal actual fun DeviceModelScene(
     visible: Boolean,
     screen: GlbBounds?,
     screenFrame: DisplayImage?,
+    screenColors: ScreenColors?,
 ) {
     if (!visible) return
     val style = rememberModelViewerStyle()
