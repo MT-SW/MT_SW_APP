@@ -38,7 +38,6 @@ import androidx.compose.material3.FilledTonalButton as MaterialFilledTonalButton
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton as MaterialOutlinedButton
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -717,20 +716,22 @@ fun AssistChip(
     colors: ChipColors = AssistChipDefaults.assistChipColors(),
     shadowOnly: Boolean = false,
 ) {
-    MaterialAssistChip(
-        onClick = onClick,
-        label = label,
-        // The room for the finger comes first: the look was drawn over it too and stuck out above and below the chip.
-        // The room for the finger comes first, so the look and the shadow are as big as the chip itself.
-        modifier =
-        if (shadowOnly) {
-            modifier.minimumInteractiveComponentSize().mainActionShadow(AssistChipDefaults.shape)
-        } else {
-            modifier.minimumInteractiveComponentSize().styledControl(AssistChipDefaults.shape)
-        },
-        enabled = enabled,
-        leadingIcon = leadingIcon,
-        trailingIcon = trailingIcon,
-        colors = colors,
-    )
+    val flat = rememberUiOptions().element(LocalCardGroup.current).look == ElementLook.FLAT
+    // As with the buttons: without the invisible touch box nothing is drawn, and no room is left, above and below the chip.
+    WithoutTouchBox(shadowOnly || !flat) {
+        MaterialAssistChip(
+            onClick = onClick,
+            label = label,
+            modifier =
+            if (shadowOnly) {
+                modifier.withGap(true).mainActionShadow(AssistChipDefaults.shape)
+            } else {
+                modifier.withGap(!flat).styledControl(AssistChipDefaults.shape)
+            },
+            enabled = enabled,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            colors = colors,
+        )
+    }
 }
