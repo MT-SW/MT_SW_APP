@@ -301,7 +301,7 @@ no en la administración remota.
 La misma sección hace una copia de seguridad de los datos propios de la aplicación para un nodo: sus mensajes y nodos tal como están guardados en la aplicación,
 no los ajustes del nodo.
 
-- **Hacer copia de seguridad de los datos de la aplicación** guarda esos datos en un archivo con el nombre del nodo y la fecha. También incluye las excursiones guardadas con sus fotos; al restaurar se añaden y no se borran las demás.
+- **Hacer copia de seguridad de los datos de la aplicación** guarda esos datos en un archivo con el nombre del nodo y la fecha. También incluye las excursiones con sus fotos, los resultados recordados del planificador, el historial de dispositivos, las zonas de propagación guardadas, las capas de mapa importadas y las conversaciones y la memoria del asistente. Restaurar las añade sin borrar las demás (la lista de resultados del planificador y el historial del mismo dispositivo se toman de la copia). Los mapas descargados, el terreno, los edificios y los modelos no se incluyen.
 - **Restaurar los datos de la aplicación** sustituye los mensajes y nodos de la aplicación de ese nodo por una copia de seguridad, tras una confirmación.
   Solo acepta una copia de seguridad íntegra hecha por una aplicación con la misma versión de base de datos.
   La restauración surte efecto cuando reinicias la aplicación y te vuelves a conectar a ese nodo.

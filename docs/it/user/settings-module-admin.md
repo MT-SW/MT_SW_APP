@@ -301,7 +301,7 @@ nodo, non tramite amministrazione remota.
 La stessa sezione esegue il backup dei dati dell'app per un nodo: i suoi messaggi e nodi così come sono memorizzati
 nell'app, non le impostazioni del nodo.
 
-- **Backup dei dati dell'app** salva quei dati in un file con il nome del nodo e la data. Contiene anche le escursioni salvate con le foto; il ripristino le aggiunge e non elimina le altre.
+- **Backup dei dati dell'app** salva quei dati in un file con il nome del nodo e la data. Contiene anche le escursioni con le foto, i risultati salvati del pianificatore, la cronologia dei dispositivi, le aree di propagazione salvate, i livelli di mappa importati e le conversazioni e la memoria dell'assistente. Il ripristino le aggiunge e non elimina le altre (l'elenco dei risultati del pianificatore e la cronologia dello stesso dispositivo vengono presi dal backup). Mappe scaricate, terreno, edifici e modelli restano fuori dal backup.
 - **Ripristina dati dell'app** sostituisce i messaggi e i nodi dell'app per quel nodo con un backup, dopo una conferma.
   Accetta solo un backup integro creato da un'app con la stessa versione del database.
   Il ripristino ha effetto dopo che riavvii l'app e ti riconnetti a quel nodo.

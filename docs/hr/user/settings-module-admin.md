@@ -290,7 +290,7 @@ Daljinska administracija mijenja postavke drugog čvora preko mreže. Ciljni čv
 
 Isti odjeljak čuva i podatke same aplikacije za čvor: njegove poruke i čvorove onako kako su pohranjeni u aplikaciji, a ne postavke čvora.
 
-- **Sigurnosna kopija podataka aplikacije** sprema te podatke u datoteku nazvanu prema čvoru i datumu. Sadrži i spremljene ture s fotografijama; vraćanje ih dodaje i ne briše ostale ture.
+- **Sigurnosna kopija podataka aplikacije** sprema te podatke u datoteku nazvanu prema čvoru i datumu. Sadrži i ture s fotografijama, zapamćene rezultate planera, povijest uređaja, spremljena područja širenja, uvezene slojeve karte te razgovore i memoriju asistenta. Vraćanje ih dodaje i ne briše ostale. (Popis rezultata planera i povijest istog uređaja uzimaju se iz kopije.) Preuzete karte, teren, zgrade i modeli ostaju izvan kopije.
 - **Vrati podatke aplikacije** zamjenjuje poruke i čvorove aplikacije za taj čvor sigurnosnom kopijom, nakon potvrde. Prihvaća samo neoštećenu sigurnosnu kopiju napravljenu aplikacijom iste verzije baze podataka. Vraćanje stupa na snagu nakon što ponovno pokrenete aplikaciju i ponovno se povežete s tim čvorom.
 
 Obje radnje prvo prekidaju vezu s čvorom, nakon pitanja, i djeluju na podatke čvora koji je bio povezan. Bez povezanog čvora djeluju na posljednje povezani čvor. Ostaju onemogućene, uz redak *Najprije se povežite s uređajem. Još nema podataka aplikacije za sigurnosno kopiranje ili vraćanje.*, dok aplikacija ne pohrani podatke za neki čvor.

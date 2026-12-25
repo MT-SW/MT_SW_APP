@@ -32,7 +32,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
-- **O backup dos dados do aplicativo** agora salva também as caminhadas com fotos e as restaura (todas as versões).
+- **O backup dos dados do aplicativo** agora também salva as caminhadas com fotos, os resultados lembrados do planejador, o histórico de dispositivos, as áreas de propagação salvas, as camadas de mapa importadas e as conversas e a memória do assistente, e os restaura (todas as versões).
 - Todas as dicas são douradas como as dos detalhes do nó, e o destaque de uma linha tem cantos arredondados.
 - O ícone de salvar (e enviar) em um campo acende em dourado quando há algo para salvar ou enviar.
 - Todos os outros campos de entrada do aplicativo (configurações, canais, mapa, mensagens) têm cantos arredondados.
@@ -132,6 +132,7 @@
 - Lista de nós e mensagens: o dispositivo que retransmitiu um pacote aparece como uma pequena placa na sua cor, com o nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens em uma conversa.** O aviso e o número embaixo aparecem só a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Navegador: as camadas de mapa grandes não se perdem mais ao recarregar a página.
 - Navegador: os resultados lembrados do planejador e o histórico de dispositivos não se perdem mais ao recarregar a página.
 - Navegador: o terreno salvo agora permanece após recarregar a página e funciona sem internet.
 - Navegador: os prédios, as trilhas e as áreas de propagação salvos não se perdem mais ao recarregar a página.

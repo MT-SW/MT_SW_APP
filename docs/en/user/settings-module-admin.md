@@ -301,7 +301,7 @@ own node only, not over remote admin.
 The same section backs up the app's own data for a node: its messages and nodes as stored in the
 app, not the node's settings.
 
-- **Back up app data** saves that data to a file named after the node and the date. It also holds the saved hikes with their photos; restoring adds them back and does not delete your other hikes.
+- **Back up app data** saves that data to a file named after the node and the date. It also holds the hikes with their photos, the remembered planner results, the device history, the saved propagation areas, the imported map layers and the assistant's conversations and memory. Restoring adds them back and does not delete the others (the planner result list and the history of the same device are taken from the backup). Downloaded maps, terrain, buildings and models stay out of it.
 - **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
   confirmation. It accepts only an undamaged backup made by an app with the same database version.
   The restore takes effect after you restart the app and reconnect to that node.

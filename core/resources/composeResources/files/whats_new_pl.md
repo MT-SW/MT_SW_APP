@@ -32,7 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
-- **Kopia danych aplikacji** zapisuje teraz także wędrówki ze zdjęciami i je przywraca (wszystkie wersje).
+- **Kopia danych aplikacji** zapisuje teraz także wędrówki ze zdjęciami, zapamiętane wyniki planera, historię urządzeń, zapisane obszary propagacji, zaimportowane warstwy mapy oraz rozmowy i pamięć asystenta, i je przywraca (wszystkie wersje).
 - Wszystkie dymki z podpowiedziami są złote jak w szczegółach węzła, a podświetlenie wierszy ma zaokrąglone rogi.
 - Ikona zapisu (i wysyłania) w polu świeci na złoto, gdy jest co zapisać lub wysłać.
 - Wszystkie pozostałe pola do wpisywania w aplikacji (ustawienia, kanały, mapa, wiadomości) mają zaokrąglone rogi.
@@ -134,6 +134,7 @@
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
+- Przeglądarka: duże warstwy mapy nie giną już po odświeżeniu strony.
 - Przeglądarka: zapamiętane wyniki planera i historia urządzeń nie giną już po odświeżeniu strony.
 - Przeglądarka: zapisany teren („Zapisz teren”) zostaje po odświeżeniu strony i działa bez internetu.
 - Przeglądarka: zapisane budynki, wycieczki i obszary propagacji nie giną już po odświeżeniu strony.

@@ -278,7 +278,7 @@ Administrarea de la distanță modifică setările altui nod prin mesh. Nodul-ț
 
 Aceeași secțiune face backup și pentru datele proprii ale aplicației pentru un nod: mesajele și nodurile sale, așa cum sunt stocate în aplicație, nu setările nodului.
 
-- **Salvați datele aplicației** salvează aceste date într-un fișier care poartă numele nodului și data. Include și drumețiile salvate cu fotografiile lor; restaurarea le adaugă și nu șterge celelalte drumeții.
+- **Salvați datele aplicației** salvează aceste date într-un fișier care poartă numele nodului și data. Include și drumețiile cu fotografiile lor, rezultatele reținute ale planificatorului, istoricul dispozitivelor, zonele de propagare salvate, straturile de hartă importate și conversațiile și memoria asistentului. Restaurarea le adaugă înapoi și nu șterge celelalte (lista rezultatelor planificatorului și istoricul aceluiași dispozitiv sunt luate din copie). Hărțile descărcate, terenul, clădirile și modelele rămân în afara copiei.
 - **Restaurați datele aplicației** înlocuiește mesajele și nodurile aplicației pentru acel nod cu un backup, după confirmare. Acceptă doar un backup nealterat, făcut de o aplicație cu aceeași versiune a bazei de date. Restaurarea are efect după ce reporniți aplicația și reconectați nodul.
 
 Ambele opțiuni deconectează mai întâi nodul, după ce întreabă, și acționează asupra datelor nodului care era conectat. Dacă niciun nod nu este conectat, acționează asupra celui conectat cel mai recent. Rămân dezactivate, cu mesajul *Conectați-vă mai întâi la un dispozitiv radio. Nu există încă date ale aplicației de salvat sau restaurat.*, până când aplicația a stocat date pentru un nod.

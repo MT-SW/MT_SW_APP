@@ -301,7 +301,7 @@ para o seu próprio nó, e não na administração remota.
 A mesma seção faz o backup dos dados do próprio aplicativo para um nó: suas mensagens e nós como estão
 armazenados no aplicativo, e não as configurações do nó.
 
-- **Fazer backup dos dados do aplicativo** salva esses dados em um arquivo com o nome do nó e a data. Ele também inclui as caminhadas salvas com as fotos; a restauração as adiciona e não apaga as outras.
+- **Fazer backup dos dados do aplicativo** salva esses dados em um arquivo com o nome do nó e a data. Ele também inclui as caminhadas com as fotos, os resultados lembrados do planejador, o histórico de dispositivos, as áreas de propagação salvas, as camadas de mapa importadas e as conversas e a memória do assistente. A restauração os adiciona de volta e não apaga os outros (a lista de resultados do planejador e o histórico do mesmo dispositivo vêm do backup). Mapas baixados, terreno, prédios e modelos ficam fora dele.
 - **Restaurar dados do aplicativo** substitui as mensagens e nós do aplicativo, para aquele nó, por um backup,
   depois de uma confirmação. Aceita somente um backup íntegro feito por um aplicativo com a mesma versão do banco de dados.
   A restauração tem efeito depois que você reinicia o aplicativo e reconecta a esse nó.

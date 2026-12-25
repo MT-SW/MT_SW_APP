@@ -32,7 +32,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
-- **Varnostna kopija podatkov aplikacije** zdaj shrani tudi pohode s fotografijami in jih obnovi (vse različice).
+- **Varnostna kopija podatkov aplikacije** zdaj shrani tudi pohode s fotografijami, zapomnjene rezultate načrtovalnika, zgodovino naprav, shranjena območja razširjanja, uvožene plasti zemljevida ter pogovore in spomin pomočnika in jih obnovi (vse različice).
 - Vsi namigi so zlati kot v podrobnostih vozlišča, označitev vrstice pa ima zaobljene kote.
 - Ikona shranjevanja (in pošiljanja) v polju zasveti zlato, kadar je kaj za shraniti ali poslati.
 - Vsa druga vnosna polja v aplikaciji (nastavitve, kanali, zemljevid, sporočila) imajo zaobljene kote.
@@ -132,6 +132,7 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
+- Brskalnik: velike plasti zemljevida se po ponovnem nalaganju strani ne izgubijo več.
 - Brskalnik: zapomnjeni rezultati načrtovalnika in zgodovina naprav se po ponovnem nalaganju strani ne izgubijo več.
 - Brskalnik: shranjen teren zdaj ostane po ponovnem nalaganju strani in deluje brez interneta.
 - Brskalnik: shranjene stavbe, pohodi in območja razširjanja se po ponovnem nalaganju strani ne izgubijo več.

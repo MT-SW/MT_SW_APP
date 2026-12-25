@@ -292,7 +292,7 @@ samo za vaš sopstveni čvor, ne preko daljinske administracije.
 Isti odeljak pravi rezervnu kopiju podataka same aplikacije za čvor: njegovih poruka i čvorova onako kako su sačuvani u
 aplikaciji, a ne podešavanja čvora.
 
-- **Napravi rezervnu kopiju podataka aplikacije** čuva te podatke u datoteku nazvanu po čvoru i datumu. Sadrži i sačuvane ture sa fotografijama; vraćanje ih dodaje i ne briše ostale ture.
+- **Napravi rezervnu kopiju podataka aplikacije** čuva te podatke u datoteku nazvanu po čvoru i datumu. Sadrži i ture sa fotografijama, zapamćene rezultate planera, istoriju uređaja, sačuvane zone prostiranja, uvezene slojeve mape, razgovore i memoriju asistenta. Vraćanje ih dodaje i ne briše ostale (lista rezultata planera i istorija istog uređaja uzimaju se iz rezervne kopije). Preuzete mape, teren, zgrade i modeli ostaju van nje.
 - **Vrati podatke aplikacije** zamenjuje poruke i čvorove aplikacije za taj čvor rezervnom kopijom, posle potvrde. Prihvata samo neoštećenu rezervnu kopiju napravljenu aplikacijom sa istom verzijom baze podataka.
   Vraćanje stupa na snagu tek kad ponovo pokrenete aplikaciju i ponovo se povežete sa tim čvorom.
 

@@ -301,7 +301,7 @@ ne přes vzdálenou správu.
 Stejná sekce zálohuje data samotné aplikace pro daný uzel: jeho zprávy a uzly tak, jak jsou uložené v aplikaci,
 ne nastavení uzlu.
 
-- **Zálohovat data aplikace** uloží tato data do souboru pojmenovaného podle uzlu a data. Obsahuje také uložené výlety s fotkami; obnovení je přidá a ostatní výlety nesmaže.
+- **Zálohovat data aplikace** uloží tato data do souboru pojmenovaného podle uzlu a data. Obsahuje také výlety s fotkami, zapamatované výsledky plánovače, historii zařízení, uložené oblasti šíření, importované vrstvy mapy a konverzace a paměť asistenta. Obnovení je přidá zpět a ostatní nesmaže (seznam výsledků plánovače a historie stejného zařízení se berou ze zálohy). Stažené mapy, terén, budovy a modely do ní nepatří.
 - **Obnovit data aplikace** nahradí zprávy a uzly aplikace pro daný uzel zálohou, po potvrzení.
   Přijme jen nepoškozenou zálohu vytvořenou aplikací se stejnou verzí databáze.
   Obnovení se projeví, až aplikaci restartujete a znovu se připojíte k danému uzlu.

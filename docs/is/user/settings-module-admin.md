@@ -286,7 +286,7 @@ Stillingar Traffic Management eru fluttar út en ekki settar í gildi við innfl
 
 Sami kafli tekur öryggisafrit af gögnum appsins sjálfs fyrir hnút: skilaboðum hans og hnútum eins og þau eru geymd í appinu, en ekki stillingum hnútsins.
 
-- **Back up app data** vistar þessi gögn í skrá sem er nefnd eftir hnútnum og dagsetningunni. Það inniheldur einnig vistaðar gönguferðir með myndum; endurheimt bætir þeim við og eyðir ekki öðrum ferðum.
+- **Back up app data** vistar þessi gögn í skrá sem er nefnd eftir hnútnum og dagsetningunni. Það inniheldur einnig gönguferðir með myndum, vistaðar niðurstöður skipuleggjarans, tækjasögu, vistuð útbreiðslusvæði, innflutt kortalög og samtöl og minni aðstoðarmannsins. Endurheimt bætir þeim við og eyðir ekki hinum (listi yfir niðurstöður skipuleggjarans og saga sama tækis eru teknar úr afritinu). Sótt kort, landslag, byggingar og módel eru ekki í afritinu.
 - **Restore app data** skiptir skilaboðum og hnútum appsins fyrir þann hnút út fyrir öryggisafrit, eftir staðfestingu. Það tekur aðeins við óskemmdu öryggisafriti sem gert var af appi með sömu gagnagrunnsútgáfu. Endurheimtin tekur gildi eftir að þú endurræsir appið og tengist þeim hnúti aftur.
 
 Hvort tveggja aftengir fyrst hnútinn, eftir að spurt hefur verið, og vinnur með gögn hnútsins sem var tengdur. Án tengds hnúts vinna þau með þann hnút sem síðast var tengdur. Þau eru óvirk, með línunni *Connect to a radio first. There is no app data to back up or restore yet.*, þar til appið hefur geymt gögn fyrir einhvern hnút.

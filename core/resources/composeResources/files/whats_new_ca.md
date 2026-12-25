@@ -32,7 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
-- **La còpia de les dades de l'aplicació** ara també desa les excursions amb fotos i les restaura (totes les versions).
+- **La còpia de les dades de l'aplicació** ara també desa les excursions amb fotos, els resultats recordats del planificador, l'historial de dispositius, les àrees de propagació desades, les capes del mapa importades i les converses i la memòria de l'assistent, i les restaura (totes les versions).
 - Totes les pistes són daurades com les dels detalls del node, i el ressalt de la fila té cantonades arrodonides.
 - La icona de desar (i enviar) d'un camp s'il·lumina en or quan hi ha alguna cosa per desar o enviar.
 - Tots els altres camps de text (ajustaments, canals, mapa, missatges) tenen cantonades arrodonides.
@@ -132,6 +132,7 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
+- Navegador: les capes grans del mapa ja no es perden en recarregar la pàgina.
 - Navegador: els resultats recordats del planificador i l'historial de dispositius ja no es perden en recarregar la pàgina.
 - Navegador: el terreny desat ara es conserva en recarregar la pàgina i funciona sense internet.
 - Navegador: els edificis, les excursions i les àrees de propagació desats ja no es perden en recarregar la pàgina.

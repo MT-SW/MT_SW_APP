@@ -301,7 +301,7 @@ Avsnittet visas bara för din egen nod, inte över fjärradministration.
 Samma avsnitt säkerhetskopierar appens egna data för en nod: dess meddelanden och noder så som de lagras i
 appen, inte nodens inställningar.
 
-- **Säkerhetskopiera appdata** sparar dessa data till en fil med namn efter noden och datumet. Den innehåller även sparade vandringar med foton; återställning lägger till dem och tar inte bort andra vandringar.
+- **Säkerhetskopiera appdata** sparar dessa data till en fil med namn efter noden och datumet. Den innehåller även vandringar med foton, sparade resultat från planeraren, enhetshistoriken, sparade utbredningsområden, importerade kartlager samt assistentens konversationer och minne. Återställning lägger till dem och tar inte bort de andra (listan med planeringsresultat och historiken för samma enhet hämtas från säkerhetskopian). Nedladdade kartor, terräng, byggnader och modeller ingår inte.
 - **Återställ appdata** ersätter appens meddelanden och noder för den noden med en säkerhetskopia, efter en
   bekräftelse. Den accepterar bara en oskadad säkerhetskopia gjord av en app med samma databasversion.
   Återställningen träder i kraft när du startar om appen och ansluter till noden igen.

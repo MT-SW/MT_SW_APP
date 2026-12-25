@@ -32,7 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
-- **La sauvegarde des données de l'application** enregistre désormais aussi les randonnées avec leurs photos et les restaure (toutes les versions).
+- **La sauvegarde des données de l'application** enregistre désormais aussi les randonnées avec leurs photos, les résultats mémorisés du planificateur, l'historique des appareils, les zones de propagation enregistrées, les couches de carte importées ainsi que les conversations et la mémoire de l'assistant, et les restaure (toutes les versions).
 - Toutes les infobulles sont dorées comme dans les détails du nœud, et la mise en surbrillance des lignes a des coins arrondis.
 - L'icône d'enregistrement (et d'envoi) dans un champ s'allume en or lorsqu'il y a quelque chose à enregistrer ou à envoyer.
 - Tous les autres champs de saisie (réglages, canaux, carte, messages) ont des coins arrondis.
@@ -132,6 +132,7 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
+- Navigateur : les grandes couches de carte ne sont plus perdues après le rechargement de la page.
 - Navigateur : les résultats mémorisés du planificateur et l'historique des appareils ne sont plus perdus après le rechargement de la page.
 - Navigateur : le relief enregistré est désormais conservé après le rechargement de la page et fonctionne sans internet.
 - Navigateur : les bâtiments, randonnées et zones de propagation enregistrés ne sont plus perdus après le rechargement de la page.

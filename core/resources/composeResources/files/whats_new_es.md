@@ -32,7 +32,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
-- **La copia de datos de la aplicación** ahora guarda también las excursiones con fotos y las restaura (todas las versiones).
+- **La copia de datos de la aplicación** ahora guarda también las excursiones con fotos, los resultados recordados del planificador, el historial de dispositivos, las zonas de propagación guardadas, las capas de mapa importadas y las conversaciones y la memoria del asistente, y las restaura (todas las versiones).
 - Todas las pistas son doradas como las de los detalles del nodo, y el resaltado de una fila tiene esquinas redondeadas.
 - El icono de guardar (y enviar) de un campo se ilumina en dorado cuando hay algo que guardar o enviar.
 - Todos los demás campos de texto de la aplicación (ajustes, canales, mapa, mensajes) tienen esquinas redondeadas.
@@ -132,6 +132,7 @@
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
+- Navegador: las capas grandes del mapa ya no se pierden al recargar la página.
 - Navegador: los resultados recordados del planificador y el historial de dispositivos ya no se pierden al recargar la página.
 - Navegador: el terreno guardado ahora se conserva al recargar la página y funciona sin internet.
 - Navegador: los edificios, las excursiones y las zonas de propagación guardados ya no se pierden al recargar la página.

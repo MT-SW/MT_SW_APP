@@ -278,7 +278,7 @@ A **Beállítások → Mentés és visszaállítás** menüpontban a **Konfigur�
 
 Ugyanez a rész az alkalmazás saját adatainak mentését is kezeli az adott csomóponthoz: az alkalmazásban tárolt üzeneteket és csomópontokat, nem a csomópont beállításait.
 
-- Az **Alkalmazásadatok mentése** az adatokat a csomópont nevét és a dátumot tartalmazó fájlba menti. A mentett túrákat is tartalmazza a fényképeikkel; a visszaállítás hozzáadja őket, a többi túrát nem törli.
+- Az **Alkalmazásadatok mentése** az adatokat a csomópont nevét és a dátumot tartalmazó fájlba menti. A mentett túrákat is tartalmazza a fényképeikkel, a megjegyzett tervezőeredményeket, az eszközelőzményeket, a mentett terjedési területeket, az importált térképrétegeket, valamint az asszisztens beszélgetéseit és memóriáját. A visszaállítás hozzáadja őket, és nem törli a többit (a tervezőeredmények listáját és ugyanazon eszköz előzményeit a mentésből veszi). A letöltött térképek, a domborzat, az épületek és a modellek nem részei a mentésnek.
 - Az **Alkalmazásadatok visszaállítása** megerősítés után lecseréli az adott csomópont üzeneteit és csomópontjait a mentés tartalmára. Csak sérülésmentes mentést fogad el, amelyet azonos adatbázis-verziójú alkalmazás készített. A visszaállítás az alkalmazás újraindítása és a csomóponthoz való újracsatlakozás után lép életbe.
 
 Mindkettő a kérdezés után először bontja a csomópont kapcsolatát, és a csatlakoztatott csomópont adatain dolgozik. Ha nincs csatlakoztatott csomópont, a legutoljára csatlakoztatott csomóponton működnek. Amíg az alkalmazás nem tárolt adatot egyetlen csomóponthoz sem, letiltva maradnak, a *Csatlakozz először eszközhöz. Még nincs mentendő vagy visszaállítandó alkalmazásadat.* sorral.

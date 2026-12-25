@@ -32,7 +32,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
-- **Uygulama verisi yedeği** artık fotoğraflı yürüyüşleri de kaydediyor ve geri yüklüyor (tüm sürümler).
+- **Uygulama verisi yedeği** artık fotoğraflı yürüyüşleri, hatırlanan planlayıcı sonuçlarını, cihaz geçmişini, kaydedilen yayılım alanlarını, içe aktarılan harita katmanlarını ile asistanın konuşmalarını ve belleğini de kaydediyor ve geri yüklüyor (tüm sürümler).
 - Tüm ipuçları düğüm ayrıntılarındakiler gibi altın renkte, satır vurgusunun köşeleri ise yuvarlatılmış.
 - Bir alandaki kaydet (ve gönder) simgesi, kaydedilecek veya gönderilecek bir şey olduğunda altın renkte parlar.
 - Uygulamadaki diğer tüm giriş alanları (ayarlar, kanallar, harita, mesajlar) yuvarlatılmış köşelere sahip.
@@ -132,6 +132,7 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
+- Tarayıcı: büyük harita katmanları artık sayfa yenilendikten sonra kaybolmuyor.
 - Tarayıcı: hatırlanan planlayıcı sonuçları ve cihaz geçmişi artık sayfa yenilendiğinde kaybolmuyor.
 - Tarayıcı: kaydedilen arazi artık sayfa yenilendikten sonra da kalıyor ve internetsiz çalışıyor.
 - Tarayıcı: kaydedilen binalar, yürüyüşler ve yayılım alanları artık sayfa yenilendikten sonra kaybolmuyor.

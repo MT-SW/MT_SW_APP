@@ -32,7 +32,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
-- **Záloha dat aplikace** nyní ukládá i výlety s fotkami a obnovuje je (všechny verze).
+- **Záloha dat aplikace** nyní ukládá také výlety s fotkami, zapamatované výsledky plánovače, historii zařízení, uložené oblasti šíření, importované vrstvy mapy a konverzace a paměť asistenta a obnovuje je (všechny verze).
 - Všechny nápovědy jsou zlaté jako ty v detailu uzlu a zvýraznění řádku má zaoblené rohy.
 - Ikona uložení (a odeslání) v poli se rozsvítí zlatě, když je co uložit nebo odeslat.
 - Všechna ostatní vstupní pole v aplikaci (nastavení, kanály, mapa, zprávy) mají zaoblené rohy.
@@ -132,6 +132,7 @@
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 - **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
+- Prohlížeč: velké vrstvy mapy se už po obnovení stránky neztrácejí.
 - Prohlížeč: zapamatované výsledky plánovače a historie zařízení se už po obnovení stránky neztrácejí.
 - Prohlížeč: uložený terén nyní zůstane i po obnovení stránky a funguje bez internetu.
 - Prohlížeč: uložené budovy, výlety a oblasti šíření se po obnovení stránky už neztrácejí.

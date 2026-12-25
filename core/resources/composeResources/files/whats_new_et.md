@@ -32,7 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
-- **Rakenduse andmete varukoopia** salvestab nüüd ka matkad koos fotodega ja taastab need (kõik versioonid).
+- **Rakenduse andmete varukoopia** salvestab nüüd ka matkad koos fotodega, meeles peetud planeerija tulemused, seadmete ajaloo, salvestatud levialad, imporditud kaardikihid ning assistendi vestlused ja mälu ning taastab need (kõik versioonid).
 - Kõik vihjed on kullakarva nagu sõlme üksikasjades ja rea esiletõstmisel on ümardatud nurgad.
 - Välja salvestamise (ja saatmise) ikoon helendab kullaselt, kui on midagi salvestada või saata.
 - Kõik muud rakenduse sisestusväljad (seaded, kanalid, kaart, sõnumid) on ümardatud nurkadega.
@@ -132,6 +132,7 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
+- Brauser: suured kaardikihid ei kao enam pärast lehe uuesti laadimist.
 - Brauser: meeles peetud planeerija tulemused ja seadmete ajalugu ei kao enam pärast lehe uuesti laadimist.
 - Brauser: salvestatud maastik jääb nüüd pärast lehe uuesti laadimist alles ja töötab ilma internetita.
 - Brauser: salvestatud hooned, matkad ja levialad ei kao enam pärast lehe uuesti laadimist.

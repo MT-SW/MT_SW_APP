@@ -278,7 +278,7 @@ Zdalne zarządzanie zmienia ustawienia innego węzła przez sieć mesh. Węzeł 
 
 Ta sama sekcja tworzy też kopię danych samej aplikacji dla węzła: jego wiadomości i węzłów zapisanych w aplikacji, a nie ustawień węzła.
 
-- **Kopia danych aplikacji** zapisuje te dane do pliku nazwanego od węzła i daty. Są w nim też zapisane wędrówki ze zdjęciami; przywrócenie je dodaje i nie usuwa pozostałych.
+- **Kopia danych aplikacji** zapisuje te dane do pliku nazwanego od węzła i daty. Są w nim także wędrówki ze zdjęciami, zapamiętane wyniki planera, historię urządzeń, zapisane obszary propagacji, zaimportowane warstwy mapy oraz rozmowy i pamięć asystenta. Przywrócenie je dodaje i nie usuwa pozostałych (lista wyników planera i historia tego samego urządzenia są brane z kopii). Pobrane mapy, teren, budynki i modele zostają poza kopią.
 - **Przywróć dane aplikacji** po potwierdzeniu zastępuje wiadomości i węzły aplikacji dla tego węzła kopią zapasową. Przyjmuje tylko nieuszkodzoną kopię wykonaną przez aplikację z taką samą wersją bazy danych. Przywrócenie zadziała po ponownym uruchomieniu aplikacji i ponownym połączeniu z tym węzłem.
 
 Obie akcje najpierw (po zapytaniu) rozłączają węzeł i działają na danych węzła, który był połączony. Gdy żaden węzeł nie jest połączony, działają na ostatnio połączonym węźle. Pozostają wyłączone, z napisem *Connect to a radio first. There is no app data to back up or restore yet.*, dopóki aplikacja nie zapisze danych jakiegoś węzła.

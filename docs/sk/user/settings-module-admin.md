@@ -286,7 +286,7 @@ Nastavenia správy dopravy sa exportujú, ale pri importe sa neaplikujú. Export
 
 Tá istá sekcia zálohuje údaje samotnej aplikácie pre uzol: jeho správy a uzly tak, ako sú uložené v aplikácii, nie nastavenia uzla.
 
-- **Zálohovať dáta aplikácie** uloží tieto údaje do súboru pomenovaného podľa uzla a dátumu. Obsahuje aj uložené výlety s fotkami; obnovenie ich pridá a ostatné výlety nezmaže.
+- **Zálohovať dáta aplikácie** uloží tieto údaje do súboru pomenovaného podľa uzla a dátumu. Obsahuje aj výlety s fotkami, zapamätané výsledky plánovača, históriu zariadení, uložené oblasti šírenia, importované vrstvy mapy a konverzácie a pamäť asistenta. Obnovenie ich pridá a ostatné nezmaže (zoznam výsledkov plánovača a história toho istého zariadenia sa berú zo zálohy). Stiahnuté mapy, terén, budovy a modely do zálohy nepatria.
 - **Obnoviť dáta aplikácie** nahradí správy a uzly aplikácie pre daný uzol zálohou, po potvrdení. Prijme iba nepoškodenú zálohu vytvorenú aplikáciou s rovnakou verziou databázy. Obnova sa prejaví až po reštarte aplikácie a opätovnom pripojení k tomuto uzlu.
 
 Obe akcie najprv po potvrdení odpoja uzol a pracujú s údajmi pripojeného uzla. Ak nie je pripojený žiadny uzol, pracujú s údajmi naposledy pripojeného uzla. Zostanú vypnuté s riadkom *Najprv sa pripojte k rádiu. Zatiaľ nie sú žiadne dáta aplikácie na zálohovanie alebo obnovenie.*, dokým aplikácia neuloží dáta pre nejaký uzol.

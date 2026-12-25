@@ -278,7 +278,7 @@ Administrimi nga larg ndryshon cilësimet e një nyjeje tjetër përmes rrjetit 
 
 I njëjti seksion ruan kopjet rezervë të të dhënave të vetë aplikacionit për një nyjë: mesazhet dhe nyjat e tij siç janë ruajtur në aplikacion, jo cilësimet e nyjës.
 
-- **Ruaj të dhënat e aplikacionit** ruan ato të dhëna në një skedar me emrin e nyjës dhe datën. Përmban edhe shëtitjet e ruajtura me fotot e tyre; rikthimi i shton dhe nuk fshin të tjerat.
+- **Ruaj të dhënat e aplikacionit** ruan ato të dhëna në një skedar me emrin e nyjës dhe datën. Përmban edhe shëtitjet me fotot, rezultatet e ruajtura të planifikuesit, historikun e pajisjeve, zonat e ruajtura të përhapjes, shtresat e importuara të hartës, bisedat dhe kujtesën e asistentit. Rikthimi i shton dhe nuk fshin të tjerat (lista e rezultateve të planifikuesit dhe historiku i së njëjtës pajisje merren nga kopja). Hartat e shkarkuara, terreni, ndërtesat dhe modelet nuk përfshihen.
 - **Rikthe të dhënat e aplikacionit** zëvendëson mesazhet dhe nyjat e aplikacionit për atë nyjë me një kopje rezervë, pas konfirmimit. Pranon vetëm një kopje rezervë të paprekur, të bërë nga një aplikacion me të njëjtën version të bazës së të dhënave. Rikthimi hyn në fuqi pasi të rinisni aplikacionin dhe të rilidheni me atë nyjë.
 
 Të dyja e shkëpusin fillimisht nyjën, pasi pyesin, dhe veprojnë mbi të dhënat e nyjës që ishte e lidhur. Pa asnjë nyjë të lidhur veprojnë mbi nyjën e lidhur së fundmi. Mbeten joaktive, me rreshtin *Lidheni fillimisht një pajisje. Ende nuk ka të dhëna të aplikacionit për të ruajtur ose rikthyer.*, derisa aplikacioni të ketë ruajtur të dhëna për ndonjë nyjë.

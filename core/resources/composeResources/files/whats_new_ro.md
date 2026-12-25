@@ -32,7 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
-- **Copia de rezervă a datelor aplicației** salvează acum și drumețiile cu fotografii și le restaurează (toate versiunile).
+- **Copia de rezervă a datelor aplicației** salvează acum și drumețiile cu fotografii, rezultatele reținute ale planificatorului, istoricul dispozitivelor, zonele de propagare salvate, straturile de hartă importate și conversațiile și memoria asistentului, și le restaurează (toate versiunile).
 - Toate sfaturile sunt aurii ca cele din detaliile nodului, iar evidențierea unui rând are colțuri rotunjite.
 - Pictograma de salvare (și trimitere) dintr-un câmp se aprinde auriu când există ceva de salvat sau trimis.
 - Toate celelalte câmpuri de introducere din aplicație (setări, canale, hartă, mesaje) au colțuri rotunjite.
@@ -132,6 +132,7 @@
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 - **Mai puține notificări despre mesaje noi într-o conversație.** Notificarea și numărul de jos apar doar de la 10 mesaje noi; mai puține se strecoară singure.
 ## fix | Erori remediate
+- Browser: straturile de hartă mari nu se mai pierd după reîncărcarea paginii.
 - Browser: rezultatele reținute ale planificatorului și istoricul dispozitivelor nu se mai pierd la reîncărcarea paginii.
 - Browser: terenul salvat rămâne acum după reîncărcarea paginii și funcționează fără internet.
 - Browser: clădirile, drumețiile și zonele de propagare salvate nu se mai pierd după reîncărcarea paginii.

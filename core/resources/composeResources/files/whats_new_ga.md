@@ -32,7 +32,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
-- **Sábhálann cúltaca sonraí na haipe** na siúlóidí le grianghraif anois agus athchóiríonn sé iad (gach leagan).
+- **Sábhálann cúltaca sonraí na haipe** na siúlóidí le grianghraif anois freisin, torthaí sábhálta an phleanálaí, stair na ngléasanna, na limistéir iomadaithe shábháilte, na sraitheanna léarscáile iompórtáilte agus comhráite agus cuimhne an chúntóra, agus athchóiríonn sé iad (gach leagan).
 - Tá na leideanna go léir órga cosúil leo siúd i mionsonraí na nóda, agus tá cúinní cruinne ar aibhsiú an tsraithe.
 - Lasró an deilbhín sábhála (agus seolta) i bpáirc ór nuair a bhíonn rud éigin le sábháil nó le seoladh.
 - Tá cúinní cruinne ag gach réimse ionchuir eile san aip (socruithe, cainéil, léarscáil, teachtaireachtaí).
@@ -132,6 +132,7 @@
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 - **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
+- Brabhsálaí: ní chailltear na sraitheanna móra léarscáile a thuilleadh tar éis an leathanach a athlódáil.
 - Brabhsálaí: ní chailltear torthaí an phleanálaí ná stair na ngléasanna a thuilleadh tar éis an leathanach a athlódáil.
 - Brabhsálaí: fanann an tír-raon sábháilte anois tar éis an leathanach a athlódáil agus oibríonn sé gan idirlíon.
 - Brabhsálaí: ní chailltear foirgnimh, siúlóidí ná limistéir iomadaithe shábháilte a thuilleadh tar éis an leathanach a athlódáil.

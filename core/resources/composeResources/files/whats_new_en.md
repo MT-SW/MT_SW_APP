@@ -32,7 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
-- **App data backup** now also saves the hikes with their photos and restores them (all versions).
+- **App data backup** now also saves the hikes with their photos, the remembered planner results, the device history, the saved propagation areas, the imported map layers and the assistant's conversations and memory, and restores them (all versions).
 - All the hints are golden like those in node details, and the highlight of a row has rounded corners.
 - The save (and send) icon in a field lights up gold when there is something to save or send.
 - All the other input fields of the app (settings, channels, map, messages) have rounded corners.
@@ -134,6 +134,7 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
+- Web: large map layers are no longer lost after reloading the page.
 - Web: remembered planner results and the device history are no longer lost after reloading the page.
 - Web: saved terrain ("Save terrain") now stays after reloading the page and works without internet.
 - Web: saved buildings, hikes and propagation areas are no longer lost after reloading the page.

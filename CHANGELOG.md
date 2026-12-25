@@ -67,7 +67,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
-* **Kopia danych aplikacji obejmuje wędrówki ze zdjęciami** (wszystkie wersje). Przywrócenie dodaje je i nie usuwa pozostałych; kopii z wędrówkami nie wczytają starsze wersje aplikacji.
+* **Kopia danych aplikacji obejmuje teraz wszystko, co trzymasz w aplikacji** (wszystkie wersje): także wędrówki ze zdjęciami, zapamiętane wyniki planera, historię urządzeń, zapisane obszary propagacji, zaimportowane warstwy mapy oraz rozmowy i pamięć asystenta. Przywrócenie dodaje je i nie usuwa pozostałych (lista wyników planera i historia tego samego urządzenia są brane z kopii). Takiej kopii nie wczytają starsze wersje aplikacji. Pobrane mapy, teren, budynki i modele oraz urządzenia zapisane w centrum połączeń zostają poza kopią.
 * **Android: mapa sama wybiera szybszy sposób rysowania.** Gdy urządzenie sobie z nim nie radzi, mapa wraca do dotychczasowego. Sprawdza to od nowa po każdej aktualizacji.
 * **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
 * **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
@@ -154,6 +154,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 * **Przeglądarka: zapisany teren zostaje po odświeżeniu strony.** „Zapisz teren” trzyma teren w trwałej pamięci przeglądarki, więc panorama, planer i liczenie łącza korzystają z niego także bez internetu.
 * **Przeglądarka: budynki, wycieczki i obszary propagacji nie giną po odświeżeniu strony.** Zostają w trwałej pamięci przeglądarki; czyszczenie danych aplikacji je usuwa.
+* **Przeglądarka: duże warstwy mapy nie giną po odświeżeniu strony.** Zaimportowane warstwy zostają w trwałej pamięci przeglądarki, także te, które nie mieściły się w dawnej.
 * **Przeglądarka: zapamiętane wyniki planera i historia urządzeń nie giną po odświeżeniu strony.** Czyszczenie danych aplikacji je usuwa.
 * **Profil urządzenia: przewijane okno.** Na małym ekranie dojdziesz teraz do ostatnich przełączników przy zapisie i wczytywaniu profilu. (z oryginału, #8801)
 * **Android: gest „wstecz” przy otwartym menu.** Aplikacja nie wyłącza się już, gdy przy otwartym menu przesuniesz palcem od krawędzi. (z oryginału, #8796)
@@ -1356,7 +1357,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
-* **The app data backup includes the hikes with their photos** (all versions). Restoring adds them and does not delete the others; older app versions cannot read a backup that has hikes.
+* **The app data backup now includes everything you keep in the app** (all versions): also the hikes with their photos, the remembered planner results, the device history, the saved propagation areas, the imported map layers and the assistant's conversations and memory. Restoring adds them and does not delete the others (the planner result list and the history of the same device are taken from the backup). Older app versions cannot read such a backup. Downloaded maps, terrain, buildings and models, and the devices saved in the connection center, stay out of it.
 * **Android: the map chooses the faster way of drawing by itself.** If a device cannot manage it, the map goes back to the previous way. It checks again after every update.
 * **3D device model in the browser.** It can be opened and turned as in the app.
 * **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
@@ -1443,6 +1444,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 * **Web: saved terrain stays after reloading the page.** "Save terrain" keeps it in the browser's lasting storage, so the panorama, the planner and the link calculation use it without internet too.
 * **Web: buildings, hikes and propagation areas are no longer lost after reloading the page.** They stay in the browser's lasting storage; wiping the app data removes them.
+* **Web: large map layers are no longer lost after reloading the page.** Imported layers stay in the browser's lasting storage, including those too large for the old one.
 * **Web: remembered planner results and the device history are no longer lost after reloading the page.** Wiping the app data removes them.
 * **Device profile: scrollable dialog.** On a small screen you can now reach the last switches when exporting or importing a profile. (from upstream, #8801)
 * **Android: back swipe over an open menu.** The app no longer crashes when you swipe back while a menu is open. (from upstream, #8796)

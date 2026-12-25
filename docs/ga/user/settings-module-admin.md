@@ -278,7 +278,7 @@ Scríobhann **Socruithe → Cúltaca & Athchóiriú** cumraíocht iomlán an nó
 
 Tacaíonn an rannóg chéanna le sonraí féin na haipe do nód: a teachtaireachtaí agus a nóid mar atá stóráilte san aip, ní socruithe an nóid.
 
-- **Cúltaca sonraí aipe** sábhálann sé na sonraí sin chuig comhad ainmnithe tar éis an nóid agus an dáta. Tá na siúlóidí sábháilte agus a ngrianghraif inti freisin; cuireann an t-athchóiriú leis iad agus ní scriosann sé na cinn eile.
+- **Cúltaca sonraí aipe** sábhálann sé na sonraí sin chuig comhad ainmnithe tar éis an nóid agus an dáta. Tá ann freisin na siúlóidí le grianghraif, torthaí sábhálta an phleanálaí, stair na ngléasanna, na limistéir iomadaithe shábháilte, na sraitheanna léarscáile iompórtáilte agus comhráite agus cuimhne an chúntóra. Cuireann an t-athchóiriú leo iad agus ní scriosann sé na cinn eile (liosta torthaí an phleanálaí agus stair an ghléis chéanna tógtar ón gcúltaca). Níl léarscáileanna íosluchtaithe, an tír-raon, foirgnimh ná samhlacha ann.
 - **Athchóirigh sonraí aipe** cuireann sé teachtaireachtaí agus nóid na haipe don nód sin in ionad cúltaca, tar éis deimhnithe. Glacann sé ach le cúltaca gan damáiste a rinneadh le haip a bhfuil an leagan bunachair sonraí céanna aici. Tagann an athchóiriú i bhfeidhm tar éis duit an aip a atosú agus athnascadh leis an nód sin.
 
 Déanann an dá cheann an nód a dhínascadh ar dtús, tar éis iarraidh, agus gníomhaíonn siad ar shonraí an nóid a bhí nasctha. Gan nód nasctha gníomhaíonn siad ar an nód is déanaí a nascadh. Fanann siad díchumasaithe, leis an líne *Ceangail le gléas ar dtús. Níl aon sonraí aipe le cúltaca nó le hathchóiriú fós.*, go dtí go stórálann an aip sonraí do nód éigin.

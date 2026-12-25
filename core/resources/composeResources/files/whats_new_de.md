@@ -32,7 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
-- **Die Sicherung der App-Daten** speichert jetzt auch Wanderungen mit Fotos und stellt sie wieder her (alle Versionen).
+- **Die Sicherung der App-Daten** speichert jetzt auch Wanderungen mit Fotos, die gemerkten Planer-Ergebnisse, den Geräteverlauf, die gespeicherten Ausbreitungsgebiete, die importierten Kartenebenen sowie die Gespräche und das Gedächtnis des Assistenten und stellt sie wieder her (alle Versionen).
 - Alle Hinweise sind golden wie die in den Knotendetails, und die Hervorhebung einer Zeile hat abgerundete Ecken.
 - Das Speichern-Symbol (und Senden) in einem Feld leuchtet golden, wenn es etwas zu speichern oder zu senden gibt.
 - Alle anderen Eingabefelder der App (Einstellungen, Kanäle, Karte, Nachrichten) haben abgerundete Ecken.
@@ -132,6 +132,7 @@
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
+- Browser: Große Kartenebenen gehen beim Neuladen der Seite nicht mehr verloren.
 - Browser: Gemerkte Planer-Ergebnisse und der Geräteverlauf gehen beim Neuladen der Seite nicht mehr verloren.
 - Browser: Gespeichertes Gelände bleibt nach dem Neuladen der Seite erhalten und funktioniert ohne Internet.
 - Browser: Gespeicherte Gebäude, Wanderungen und Ausbreitungsgebiete gehen beim Neuladen der Seite nicht mehr verloren.
