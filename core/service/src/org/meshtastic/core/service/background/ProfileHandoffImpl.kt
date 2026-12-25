@@ -84,7 +84,14 @@ class ProfileHandoffImpl(
         Logger.i { "Profile $profile: handoff left, copy=$copyFromMain" }
     }
 
-    override suspend fun takeBack(address: String, shown: Boolean) {
+    override suspend fun takeBack(address: String, shown: Boolean, read: Boolean) {
+        // The window had a copy of the history, so what was waiting here has been read there.
+        if (read) {
+            safeCatching {
+                databases.withDeviceDb(address, includeActive = true) { it.packetDao().clearAllUnreadCounts() }
+            }
+                .onFailure { Logger.w { "Profile: the messages could not be marked as read" } }
+        }
         val slot = slotsPrefs.slots.value.firstOrNull { it.address == address } ?: return
         slotsPrefs.setOff(slot.id, false)
         if (shown) {
@@ -135,7 +142,8 @@ class ProfileHandoffImpl(
             }
         }
         val known = slotsPrefs.slots.value.firstOrNull { it.address == start.address }
-        val id = known?.id ?: slotsPrefs.put(start.address, start.name)
+        // The same number as in the main window, whose place this window was opened from.
+        val id = known?.id ?: slotsPrefs.put(start.address, start.name, AppProfiles.current - 1)
         if (id != null) {
             slotsPrefs.setOff(id, false)
             slotsPrefs.select(id)

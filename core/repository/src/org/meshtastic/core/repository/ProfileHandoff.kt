@@ -24,8 +24,11 @@ interface ProfileHandoffOperations {
     /** In the main profile: leaves for [profile] the device and, with [copyFromMain], the settings and history. */
     suspend fun prepare(profile: Int, address: String, name: String?, copyFromMain: Boolean)
 
-    /** In the main profile: connects the device again when its window did not start; [shown] also shows it. */
-    suspend fun takeBack(address: String, shown: Boolean)
+    /**
+     * In the main profile: connects the device again when its window ended or did not start; [shown] also shows it,
+     * [read] marks its waiting messages as read, because the window had a copy of them.
+     */
+    suspend fun takeBack(address: String, shown: Boolean, read: Boolean)
 
     /** In the extra profile, before anything is shown: brings in what was left. Null when nothing was. */
     suspend fun apply(): ProfileStart?

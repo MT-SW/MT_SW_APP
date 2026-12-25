@@ -84,7 +84,7 @@ class ProfileWindowViewModel(
             val back = !started || safeCatching { ended(windows, profile, address) }.getOrDefault(false)
             if (back && RadioClaimControls.key(address) !in keptOff) {
                 Logger.i { "Profile $profile: the device is taken back, shown=$takeBack" }
-                handoff.takeBack(address, shown = takeBack)
+                handoff.takeBack(address, shown = takeBack, read = copyFromMain)
             }
             RadioClaimControls.lent.update { it - key }
         }

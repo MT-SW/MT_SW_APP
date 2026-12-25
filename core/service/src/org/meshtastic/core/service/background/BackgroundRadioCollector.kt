@@ -206,6 +206,12 @@ class BackgroundRadioCollector(
                 }
             }
         }
+        // MT_SW: messages of a device open elsewhere are read there, so nothing waits for them here.
+        scope.launch {
+            RadioClaimControls.elsewhere.collect { keys ->
+                unread.update { waiting -> waiting.filterKeys { RadioClaimControls.key(it) !in keys } }
+            }
+        }
         scope.launch {
             val own = combine(slotsPrefs.slots, RadioClaimControls.elsewhere) { slots, elsewhere ->
                 slots.filter { RadioClaimControls.key(it.address) !in elsewhere }
