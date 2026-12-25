@@ -340,7 +340,6 @@ private fun rememberMapScreenMapState(
         customLayers = customLayers,
         onClusterMembers = { screen.clusterMembers = it },
         onWaypointClick = { screen.infoWaypointId = it },
-        boxCorner = waypoints.firstCorner,
         locationState = location.state,
         followLocation = location.following,
         bearingUpdate = location.bearingUpdate,
@@ -403,7 +402,7 @@ private fun rememberMapScreenState(waypointId: Int?, plannerNodeNum: Int?, focus
 @Composable
 private fun BoxScope.BoxAuthoringSlot(editing: WaypointEditing, mapState: MapState) {
     BottomBarMotion(
-        visible = editing.boxDraft != null,
+        visible = editing.areaDraft != null,
         modifier =
         Modifier.align(Alignment.BottomCenter)
             .padding(

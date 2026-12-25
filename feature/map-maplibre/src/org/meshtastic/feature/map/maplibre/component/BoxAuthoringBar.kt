@@ -29,19 +29,15 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
-import org.meshtastic.core.resources.geofence_box_corners_hint
+import org.meshtastic.core.resources.geofence_circle_hint
 import org.meshtastic.core.resources.geofence_box_use_view
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.TextButton
 
 /**
- * The bar shown while a waypoint's geofence box is being drawn on the map.
- *
- * Says what to do — tap two opposite corners — and offers the two ways out the Google flavor offers: cancel, which
- * returns to the editor with the box unchanged, and "use this view", which commits whatever the map is currently
- * showing. That second button matters for more than convenience: it is the only path to a box that needs no precise
- * taps, so the feature stays reachable with a keyboard or a screen reader.
+ * The bar shown while a waypoint's geofence circle is being chosen on the map: tap where it is to reach, cancel (back
+ * to the editor with nothing changed), or take what the map is showing, which needs no precise tap.
  */
 @Composable
 internal fun BoxAuthoringBar(onCancel: () -> Unit, onUseVisibleRegion: () -> Unit, modifier: Modifier = Modifier) {
@@ -51,7 +47,7 @@ internal fun BoxAuthoringBar(onCancel: () -> Unit, onUseVisibleRegion: () -> Uni
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(Res.string.geofence_box_corners_hint),
+                text = stringResource(Res.string.geofence_circle_hint),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
             )

@@ -54,7 +54,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.JsonObject
 import org.maplibre.compose.MaplibreComposable
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraConstraints
@@ -64,7 +63,6 @@ import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.interaction.ClickEvent
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.interaction.MapInteractions
-import org.maplibre.compose.layer.CircleLayer
 import org.maplibre.compose.location.BearingUpdate
 import org.maplibre.compose.location.LocationPuckLayer
 import org.maplibre.compose.location.LocationPuckStyle
@@ -78,9 +76,6 @@ import org.maplibre.compose.map.MapUiOptions
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.overlay.include
 import org.maplibre.spatialk.geojson.BoundingBox
-import org.maplibre.spatialk.geojson.Feature
-import org.maplibre.spatialk.geojson.FeatureCollection
-import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowSeconds
@@ -111,7 +106,6 @@ import org.meshtastic.feature.map.maplibre.component.ZOOM_BOTTOM_INSET
 import org.meshtastic.feature.map.maplibre.component.meshMapOrnaments
 import org.meshtastic.feature.map.maplibre.component.onOpenMap
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
-import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.maplibre.layers.COVERAGE_DEFAULT_OPACITY
 import org.meshtastic.feature.map.maplibre.layers.COVERAGE_LAYER_ID
 import org.meshtastic.feature.map.maplibre.layers.CoverageLayer
@@ -136,7 +130,6 @@ import org.meshtastic.feature.map.maplibre.layers.WaypointLayers
 import org.meshtastic.feature.map.maplibre.layers.nodeTapAt
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.Basemaps
-import org.meshtastic.feature.map.maplibre.style.MapColors
 import org.meshtastic.feature.map.maplibre.style.MapOverlay
 import org.meshtastic.feature.map.maplibre.style.toBaseStyle
 import org.meshtastic.feature.map.maplibre.style.zoomRange
@@ -178,7 +171,6 @@ fun rememberMeshMapState(
     onClusterMembers: (List<ClusterMember>) -> Unit = {},
     onWaypointClick: (Int) -> Unit = {},
     /** The first corner of a box being authored, drawn so the tap reads as registered. */
-    boxCorner: Position? = null,
     /** Location and heading state to draw a puck for and optionally follow. Null disables both. */
     locationState: LocationState? = null,
     /**
@@ -314,7 +306,6 @@ fun rememberMeshMapState(
 
             // Declared last so the user's own position and an in-progress box corner draw above the mesh.
             UserLocationPuck(locationState = locationState, visible = followLocation)
-            BoxCornerMarker(boxCorner)
         }
 
     // Both effects stay out here, in this composition rather than the style block's. The library hosts the style
@@ -766,29 +757,6 @@ private val STALE_LOCATION_AFTER = 30.seconds
 
 private const val ACCURACY_FILL_ALPHA = 0.15f
 private const val HEADING_CONE_ALPHA = 0.3f
-
-/**
- * The first corner tapped while authoring a geofence box.
- *
- * The flow commits on the second tap, so there is never a both-corners-uncommitted state to preview a rectangle from —
- * the Google flavor marks the single corner for the same reason.
- */
-@Composable
-@MaplibreComposable
-private fun BoxCornerMarker(corner: Position?) {
-    if (corner == null) return
-
-    val source =
-        rememberFeatureSource(corner) {
-            FeatureCollection(listOf(Feature<Point, JsonObject?>(geometry = Point(corner), properties = null)))
-        }
-    CircleLayer(id = "box-corner", source = source) {
-        color = const(MapColors.Highlight)
-        radius = const(8.dp)
-        strokeColor = const(Color.White)
-        strokeWidth = const(2.dp)
-    }
-}
 
 /**
  * How far past the screen edge a node still counts as "in view" for chip drawing, as a fraction of the visible span.

@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.maplibre.spatialk.geojson.BoundingBox
 import org.maplibre.spatialk.geojson.Position
+import org.meshtastic.core.common.util.Geodesy
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.model.isModifiableBy
 import org.meshtastic.core.model.util.waypointIconOrDefault
@@ -34,8 +35,7 @@ import org.meshtastic.feature.map.component.DeleteWaypointDialog
 import org.meshtastic.feature.map.component.WaypointInfoDialog
 import org.meshtastic.feature.map.maplibre.WaypointEditRequest
 import org.meshtastic.proto.Waypoint
-import kotlin.math.abs
-import org.meshtastic.proto.BoundingBox as ProtoBoundingBox
+import kotlin.math.roundToInt
 
 /**
  * Every waypoint dialog the map can show: details for the tapped one, the host's editor, and delete confirmation.
@@ -161,11 +161,10 @@ private fun WaypointRemoval(
 }
 
 /**
- * Long-press placement, the waypoint currently being edited, and the geofence box being drawn for one.
+ * Long-press placement, the waypoint currently being edited, and the geofence circle being drawn for one.
  *
- * @property boxDraft Non-null while the user is defining a bounding box by tapping the map. The editor is closed for
- *   the duration and reopens with the box applied.
- * @property firstCorner The first of the two corner taps, once made. Drawn on the map so the tap reads as registered.
+ * @property areaDraft Non-null while the user is choosing how far the circle reaches by tapping the map. The editor is
+ *   closed for the duration and reopens with the radius applied.
  */
 @Stable
 internal class WaypointEditing(
@@ -175,8 +174,7 @@ internal class WaypointEditing(
     val onSend: (Waypoint) -> Unit,
     val onDelete: (Waypoint) -> Unit,
     val onDone: () -> Unit,
-    val boxDraft: Waypoint?,
-    val firstCorner: Position?,
+    val areaDraft: Waypoint?,
     val onBeginBox: (Waypoint) -> Unit,
     val onMapTap: (Position) -> Unit,
     val onCancelBox: () -> Unit,
@@ -193,14 +191,14 @@ internal class WaypointEditing(
 internal fun rememberWaypointEditing(viewModel: SharedMapViewModel = metroViewModel()): WaypointEditing {
     val isConnected by viewModel.isConnected.collectAsStateWithLifecycle()
     var pending by remember { mutableStateOf<Waypoint?>(null) }
-    val box = rememberBoxAuthoring(onApplyBox = { pending = it }, onReopenEditor = { pending = it })
+    val area = rememberAreaAuthoring(onApply = { pending = it }, onReopenEditor = { pending = it })
 
     return WaypointEditing(
         // Not while a box is being drawn: the map is the editor for the duration, and every press on it belongs to
         // that flow. Without this a long press mid-box drops an unrelated waypoint into it, which is the one part of
         // the Google flavor's own guard (`isMainMode && isConnected && boxAuthoringDraft == null`) this had missed.
         onLongPress = { position ->
-            if (isConnected && box.draft == null) {
+            if (isConnected && area.draft == null) {
                 pending =
                     Waypoint.Builder()
                         .also { wb ->
@@ -227,24 +225,22 @@ internal fun rememberWaypointEditing(viewModel: SharedMapViewModel = metroViewMo
             pending = null
         },
         onDone = { pending = null },
-        boxDraft = box.draft,
-        firstCorner = box.firstCorner,
+        areaDraft = area.draft,
         onBeginBox = { draft ->
             // The editor has to close: the map underneath it is what the user is about to tap.
             pending = null
-            box.onBegin(draft)
+            area.onBegin(draft)
         },
-        onMapTap = box.onTap,
-        onCancelBox = box.onCancel,
-        onUseVisibleRegion = box.onUseVisibleRegion,
+        onMapTap = area.onTap,
+        onCancelBox = area.onCancel,
+        onUseVisibleRegion = area.onUseVisibleRegion,
     )
 }
 
-/** The two-tap geofence box flow, held apart from the editor so each stays readable. */
+/** The one-tap geofence circle flow, held apart from the editor so each stays readable. */
 @Stable
-private class BoxAuthoring(
+private class AreaAuthoring(
     val draft: Waypoint?,
-    val firstCorner: Position?,
     val onBegin: (Waypoint) -> Unit,
     val onTap: (Position) -> Unit,
     val onCancel: () -> Unit,
@@ -252,76 +248,59 @@ private class BoxAuthoring(
 )
 
 /**
- * Collects two opposite corner taps into a bounding box.
+ * MT_SW: one tap says how far the circle round the pin reaches. A circle takes the place of a rectangle the waypoint
+ * may still carry.
  *
- * @param onApplyBox the draft, with its box, to hand back to the editor.
+ * @param onApply the draft, with its radius, to hand back to the editor.
  * @param onReopenEditor the draft unchanged, when the user cancels.
  */
 @Composable
-private fun rememberBoxAuthoring(onApplyBox: (Waypoint) -> Unit, onReopenEditor: (Waypoint) -> Unit): BoxAuthoring {
+private fun rememberAreaAuthoring(onApply: (Waypoint) -> Unit, onReopenEditor: (Waypoint) -> Unit): AreaAuthoring {
     var draft by remember { mutableStateOf<Waypoint?>(null) }
-    var firstCorner by remember { mutableStateOf<Position?>(null) }
 
-    fun apply(corners: ProtoBoundingBox) {
-        draft?.let { onApplyBox(it.newBuilder().also { wb -> wb.bounding_box = corners }.build()) }
+    fun apply(radius: Int) {
+        // A tap on the pin itself would make a circle of nothing: the flow keeps waiting for another one.
+        if (radius < MIN_RADIUS_M) return
+        draft?.let { waypoint ->
+            onApply(
+                waypoint
+                    .newBuilder()
+                    .also { wb ->
+                        wb.geofence_radius = radius
+                        wb.bounding_box = null
+                    }
+                    .build(),
+            )
+        }
         draft = null
-        firstCorner = null
     }
 
-    return BoxAuthoring(
+    return AreaAuthoring(
         draft = draft,
-        firstCorner = firstCorner,
-        onBegin = { starting ->
-            draft = starting
-            firstCorner = null
-        },
-        onTap = { tapped ->
-            val first = firstCorner
-            // A second tap almost on top of the first would define a zero-area box, so it is ignored and the flow
-            // keeps waiting rather than committing something unusable.
-            when {
-                draft == null -> Unit
-                first == null -> firstCorner = tapped
-                first.isDistinctFrom(tapped) -> apply(boundingBoxFromCorners(first, tapped))
-                else -> Unit
-            }
-        },
+        onBegin = { starting -> draft = starting },
+        onTap = { tapped -> draft?.let { apply(circleRadiusMeters(it.position(), tapped)) } },
         onCancel = {
             draft?.let(onReopenEditor)
             draft = null
-            firstCorner = null
         },
         onUseVisibleRegion = { visible ->
-            apply(
-                boundingBoxFromCorners(
-                    Position(longitude = visible.west, latitude = visible.south),
-                    Position(longitude = visible.east, latitude = visible.north),
-                ),
-            )
+            // The biggest circle that fits across the shorter side of what is on screen.
+            val south = Position(longitude = visible.west, latitude = visible.south)
+            val width = circleRadiusMeters(south, Position(longitude = visible.east, latitude = visible.south))
+            val height = circleRadiusMeters(south, Position(longitude = visible.west, latitude = visible.north))
+            apply(minOf(width, height) / 2)
         },
     )
 }
 
-/**
- * Whether two taps are far enough apart to describe a box.
- *
- * About 11 m, the same floor the Google flavor applies. Below it the box would be degenerate and the camera could not
- * frame it.
- */
-private fun Position.isDistinctFrom(other: Position): Boolean =
-    abs(latitude - other.latitude) >= MIN_CORNER_DELTA_DEG && abs(longitude - other.longitude) >= MIN_CORNER_DELTA_DEG
+private fun Waypoint.position(): Position =
+    Position(longitude = (longitude_i ?: 0) * DEG_SCALE, latitude = (latitude_i ?: 0) * DEG_SCALE)
 
-/** A proto bounding box (degrees x 1e7) from two opposite corners, in either order. */
-internal fun boundingBoxFromCorners(a: Position, b: Position): ProtoBoundingBox = ProtoBoundingBox.Builder()
-    .also { wb ->
-        wb.longitude_west_i = (minOf(a.longitude, b.longitude) / DEG_SCALE).toInt()
-        wb.latitude_south_i = (minOf(a.latitude, b.latitude) / DEG_SCALE).toInt()
-        wb.longitude_east_i = (maxOf(a.longitude, b.longitude) / DEG_SCALE).toInt()
-        wb.latitude_north_i = (maxOf(a.latitude, b.latitude) / DEG_SCALE).toInt()
-    }
-    .build()
+/** Whole metres from the pin to the point the circle is to reach. */
+internal fun circleRadiusMeters(center: Position, edge: Position): Int =
+    Geodesy.distanceMeters(center.latitude, center.longitude, edge.latitude, edge.longitude).roundToInt()
 
-private const val MIN_CORNER_DELTA_DEG = 1e-4
+private const val MIN_RADIUS_M = 10
 
 /** A new waypoint arrives with id 0 and no icon; it needs both before it goes on air. */
 private fun Waypoint.readyToSend(nextPacketId: () -> Int): Waypoint = this.newBuilder()
