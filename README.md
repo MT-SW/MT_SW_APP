@@ -4,6 +4,10 @@ Fork oficjalnej aplikacji [Meshtastic-Android](https://github.com/meshtastic/Mes
 
 Stan roboczy — repo służy głównie do własnego użytku i testów z niewielką grupą osób, niekoniecznie buduje się na bieżąco.
 
+**Działa na:** Androidzie, telewizorze z Androidem (jeszcze nie wydajemy), komputerze (Windows, macOS, Linux), iPhonie i iPadzie oraz w przeglądarce. Gotowe pliki są na [stronie wydań](https://github.com/MT-SW/MT_SW_APP/releases).
+
+**Spis treści:** [iPhone i iPad](#iphone-i-ipad) · [Więcej funkcji](#więcej-funkcji) · [Węzły i sieć](#zarządzanie-węzłami-i-siecią-mesh) · [Mapa](#mapa) · [Komputer](#ustawienia-desktopowe) · [Zdrowie sieci](#ekran-zdrowie-sieci) · [Diagnostyka](#diagnostyka-na-żądanie-ondemand) · [Sniffer](#sniffer) · [Komunikator](#komunikator) · [Mesh Link Planer](#mesh-link-planer) · [Przeglądarka](#wersja-w-przeglądarce) · [Telewizor](#telewizor-android-tv--google-tv) · [Licencje](#licencja-nazwa-i-cudze-treści)
+
 ## iPhone i iPad
 
 Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS. Ten fork ma własną aplikację na **iPhone'a i iPada**, zbudowaną w tym samym repozytorium z tego samego kodu co wersja na Androida i na komputer (Kotlin + Compose Multiplatform). Dzięki temu wygląd i działanie są takie same na każdym urządzeniu, a nowa funkcja dodana raz pojawia się wszędzie. Projekt Xcode jest w folderze `iosApp`, a wspólna część w module `iosShared`.
@@ -37,6 +41,51 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS. Ten fork ma własn
 - **Budowanie (Mac z Xcode):** `xcodegen` w folderze `iosApp` i otwarcie `module.xcodeproj`; część w Kotlinie buduje się sama (`./kotlin`). Szczegóły w [iosApp/README.md](iosApp/README.md).
 - **Instalacja bez płatnego konta Apple:** `./scripts/build-ios-ipa.sh` tworzy jeden plik `.ipa` bez podpisu na iPhone'a i iPada (`build/MT_SW_APP-iOS_<wersja>.ipa`; można go też zbudować na GitHubie w „Build Binaries (Manual)”), który podpisuje własnym Apple ID program AltStore lub Sideloadly. Na darmowym Apple ID aplikacja działa 7 dni, potem trzeba ją wgrać ponownie. Mac nie jest potrzebny do samej instalacji.
 
+## Więcej funkcji
+
+Większość tych rzeczy znajdziesz w **Ustawienia → Funkcje MT_SW**. Dokładniejsze opisy są w aplikacji: Pomoc i dokumentacja → „Funkcje MT_SW”.
+
+### Kilka urządzeń
+
+- **Centrum połączeń:** do trzech zapisanych urządzeń, z każdym stałe połączenie, także w tle. Lista w górnym pasku przełącza widok i niczego nie rozłącza; każde urządzenie ma własną bazę, a w tle zbiera wiadomości, węzły, pozycje i telemetrię.
+- **Multiplexer TCP/BT:** inne programy łączą się z aplikacją jak z urządzeniem (sieć lub Bluetooth); domyślnie wyłączony, z ograniczeniami (tylko odczyt, blokada administrowania i wiadomości).
+- **Porównanie urządzeń** (karty obok siebie) i **Konsola** z prostymi poleceniami po polsku.
+
+### Wiadomości i bezpieczeństwo w terenie
+
+- **Ekran SOS:** duży przycisk, alarm z Twoją pozycją na wybrane kanały i do wybranych węzłów; przycisk SOS także na górnym pasku.
+- **Archiwum wiadomości:** kopia w wybranym folderze (tekst, CSV, Markdown), opcjonalnie zaszyfrowana hasłem, z możliwością przywrócenia.
+- **Odebrane z 24 godzin:** wiadomości zapisane w chwili przyjścia, do podejrzenia także po awarii.
+- **Zdjęcie z aparatu** w rozmowie (Android, iPhone/iPad).
+
+### Mapa, teren i anteny
+
+- **Wędrówki:** nagrywanie trasy ze zdjęciami, statystyki, zapis zasięgu po drodze, odtwarzanie i udostępnianie linkiem.
+- **Pomiary zasięgu:** trasa kolorowana siłą sygnału, porównanie dwóch tras, eksport do KML, wirtualny spacer po trasie w 3D; osobno nagrywanie trasy z eksportem GPX.
+- **Warstwy:** przybliżone zasięgi węzłów i „Propagacja (prognoza pogody)”.
+- **Panorama terenu** i **kalkulator anten** (wiele typów anten z rysunkiem, wymiarami i stratami toru).
+
+### Pilnowanie sieci
+
+- **Strażnik węzła** (powiadomienie, gdy węzeł zamilknie) i historia dostępności węzła.
+- **Status aktywności** przy węźle: czy ktoś jest z nim połączony.
+- **Raport tygodniowy sieci** (domyślnie wyłączony).
+
+### Asystent, tłumacz i dyktowanie
+
+Działają na urządzeniu; modele pobiera się w aplikacji. Lista modeli i dostępność zależą od wersji (w przeglądarce wybór jest mniejszy).
+
+### Aktualizacja oprogramowania radia
+
+- Wybór „Oryginalne” albo „Nasze MT_SW”; MT_SW_FIRMWARE pobiera się z naszych wydań z kontrolą sumy i można go zapisać na później, do wgrania bez internetu.
+- Kopia ustawień urządzenia przed aktualizacją (z przywracaniem) oraz ustawienia aktualizacji nRF52 przez Bluetooth na słabe łącze.
+
+### Wygląd, dane i języki
+
+- Jeden ekran **Wygląd**: motywy i jaskrawość kolorów, czcionki, ikona, pływający dolny pasek.
+- **Częstość danych** (odczyty co 1–60 minut) i log z ostatnich 24 godzin, zawsze włączony.
+- Aplikacja jest przetłumaczona na wiele języków; poza polskim i angielskim tłumaczenia są w dużej części maszynowe.
+
 ## Zarządzanie węzłami i siecią mesh
 
 - **Info o sąsiadach — interwał z listy godzin** — w ustawieniach modułu „Info o sąsiadach” interwał aktualizacji wybiera się z listy (6, 8, 10, 12, 18 i 24 godziny) zamiast wpisywać sekundy.
@@ -67,21 +116,21 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS. Ten fork ma własn
 
 - **Coding rate 4/5 dla presetów Narrow** — presety Narrow (Fast/Slow) i Tiny Slow, które domyślnie mają 4/6, mają na liście wyboru także 4/5 (wymaga firmware, które przyjmuje niższy coding rate niż preset).
 
-- **Zdalne sterowanie GPIO** — na ekranie szczegółów węzła (moduł Remote Hardware) można wpisać numer pinu, appka sama liczy maskę bitową i wysyła `WRITE_GPIOS`/`READ_GPIOS` do zdalnego węzła. Przyciski aktywne tylko gdy klucze PKC z węzłem zostały wymienione. W nagłówku karty GPIO jest ikona informacji, która otwiera opis krok po kroku, jak to skonfigurować (moduł Remote Hardware i dostępne piny na węźle docelowym, kanał „gpio” na pozycji 1 z tym samym kluczem na obu urządzeniach).
+- **Zdalne sterowanie GPIO** — na ekranie szczegółów węzła (moduł Remote Hardware) można wpisać numer pinu, aplikacja sama liczy maskę bitową i wysyła `WRITE_GPIOS`/`READ_GPIOS` do zdalnego węzła. Przyciski aktywne tylko gdy klucze PKC z węzłem zostały wymienione. W nagłówku karty GPIO jest ikona informacji, która otwiera opis krok po kroku, jak to skonfigurować (moduł Remote Hardware i dostępne piny na węźle docelowym, kanał „gpio” na pozycji 1 z tym samym kluczem na obu urządzeniach).
 - **Zdalne ulubione/ignorowanie węzłów** przez sieć LoRa (nie tylko lokalnie) — z prawdziwym potwierdzeniem doręczenia opartym o routing ACK z mesh, zamiast tylko zmiany po stronie telefonu. Węzły wybierasz z własnej listy (z wyszukiwaniem, wiele naraz); można je też dodać jako kontakt zdalnego urządzenia albo usunąć z jego listy węzłów.
-- **Ręczne dodawanie kontaktu przez ID węzła** — zarówno lokalnie, jak i zdalnie, z ujednoliconym formatem `!a1b2c3d4` (hex) wszędzie w appce.
+- **Ręczne dodawanie kontaktu przez ID węzła** — zarówno lokalnie, jak i zdalnie, z ujednoliconym formatem `!a1b2c3d4` (hex) wszędzie w aplikacji.
 - **Pasywne zbieranie NeighborInfo** — log sąsiadów pokazuje teraz też podsłuchane rozgłoszenia innych węzłów, nie tylko odpowiedzi na własne zapytania; naprawiony też przypadek żądania Neighbor Info dla własnego, lokalnie podłączonego urządzenia (wcześniej nic nie zwracał).
 - **Przyciski szybkich komend** (`/ping`, `/hello`, `/test`) na ekranie węzła — wysyłają wiadomość prywatną nawet do węzłów, których rola normalnie blokuje ręczne wiadomości; przydatne do szybkiego testowania nowych buildów firmware na urządzeniach w terenie.
-- **Lista węzłów pośredniczących (relay) w dostarczeniu wiadomości** — dialog "Status doręczenia" pokazuje pełną listę nazw wszystkich węzłów biorących udział w retransmisji (nie tylko licznik ani jedną nazwę jak w oryginale), łącznie z poprawkami po stronie firmware, żeby te dane w ogóle docierały do appki.
+- **Lista węzłów pośredniczących (relay) w dostarczeniu wiadomości** — dialog "Status doręczenia" pokazuje pełną listę nazw wszystkich węzłów biorących udział w retransmisji (nie tylko licznik ani jedną nazwę jak w oryginale), łącznie z poprawkami po stronie firmware, żeby te dane w ogóle docierały do aplikacji.
 - **Nazwa węzła pośredniczącego (relay) widoczna wprost na liście węzłów i w szczegółach węzła** — nie trzeba już otwierać dialogu "Status doręczenia", żeby zobaczyć przez kogo dany węzeł się łączy.
 - Przywrócony ekran konfiguracji **Traffic Management** (w pewnym momencie usunięty w upstreamie).
-- **Naprawiony nieaktualny czas ostatniej pozycji dla węzłów ze stałą (ręcznie wpisaną) lokalizacją** — firmware nie odświeża czasu przy retransmisji tej samej pozycji, appka pokazuje teraz realny czas ostatniego kontaktu z węzłem zamiast zamrożonej daty sprzed dni.
+- **Naprawiony nieaktualny czas ostatniej pozycji dla węzłów ze stałą (ręcznie wpisaną) lokalizacją** — firmware nie odświeża czasu przy retransmisji tej samej pozycji, aplikacja pokazuje teraz realny czas ostatniego kontaktu z węzłem zamiast zamrożonej daty sprzed dni.
 - **Ukryte nieaktualne role urządzenia** (REPEATER, ROUTER_CLIENT) na liście wyboru roli w konfiguracji urządzenia — firmware ich już nie wspiera, więc nie da się ich przez pomyłkę wybrać.
-- **Spolszczone nazwy ról urządzeń** — appka wcześniej pokazywała surową, angielską nazwę techniczną roli (np. `ROUTER_LATE`) wszędzie: w ustawieniach, na liście węzłów, w szczegółach węzła i w telemetrii; teraz każda rola ma właściwą polską nazwę (np. "Router pomocniczy"), a opisy ról też odwołują się do nich po polsku zamiast po angielsku.
+- **Spolszczone nazwy ról urządzeń** — aplikacja wcześniej pokazywała surową, angielską nazwę techniczną roli (np. `ROUTER_LATE`) wszędzie: w ustawieniach, na liście węzłów, w szczegółach węzła i w telemetrii; teraz każda rola ma właściwą polską nazwę (np. "Router pomocniczy"), a opisy ról też odwołują się do nich po polsku zamiast po angielsku.
 - **Nowa sekcja "Role" w oknie pomocy listy węzłów** — pełny opis wszystkich ról urządzenia (ikona, nazwa, znaczenie) dostępny bezpośrednio z listy węzłów.
 - **Nowe sekcje "Bezpieczeństwo" i "Połączenie" w oknie pomocy listy węzłów** — legenda wszystkich stanów ikony bezpieczeństwa węzła (kolory, ikony, znaczenie) oraz stanów i kolorów sygnalizacji połączenia z urządzeniem (status, miganie przy nadawaniu/odbieraniu), dostępna bezpośrednio z listy węzłów.
 - Poprawiony wygląd czasu działania (uptime) na liście węzłów — dodana ikonka odróżniająca go wizualnie od czasu ostatniego kontaktu.
-- **Automatyczne czyszczenie bazy węzłów** — na ekranie "Wyczyść bazę węzłów" można włączyć automatyczne usuwanie nieaktywnych węzłów: suwak progu nieaktywności (1–90 dni) i suwak częstotliwości sprawdzania (1–30 dni). Działa zarówno na Androidzie (WorkManager), jak i na desktopie (własna pętla sprawdzająca co godzinę, z zapamiętanym czasem ostatniego uruchomienia, żeby przetrwać restart appki); domyślnie wyłączone, węzły ulubione i ignorowane nigdy nie są usuwane automatycznie.
+- **Automatyczne czyszczenie bazy węzłów** — na ekranie "Wyczyść bazę węzłów" można włączyć automatyczne usuwanie nieaktywnych węzłów: suwak progu nieaktywności (1–90 dni) i suwak częstotliwości sprawdzania (1–30 dni). Działa zarówno na Androidzie (WorkManager), jak i na desktopie (własna pętla sprawdzająca co godzinę, z zapamiętanym czasem ostatniego uruchomienia, żeby przetrwać restart aplikacji); domyślnie wyłączone, węzły ulubione i ignorowane nigdy nie są usuwane automatycznie.
 - **Czyszczenie bazy węzłów dopracowane** — usuwanie węzłów z radia przez Bluetooth działa teraz do końca (polecenia idą po kolei i są ponawiane, więc węzły nie wracają po ponownym połączeniu), jest przełącznik „Ignoruj datę” dla wszystkich nieznanych węzłów bez klucza, przełącznik „Tylko węzły z niezgodnym kluczem” (usuwa je z aplikacji i z radia) oraz osobny przycisk czyszczenia samej bazy w aplikacji (także bez połączenia, z opcją zachowania ulubionych albo wyczyszczenia do zera).
 - **Naprawione gubienie/przestawianie znaków w polu wyszukiwania listy węzłów** — gdy lista była przewinięta niżej, wpisywanie tekstu w trakcie przeliczania przewijania mogło przestawiać kolejność wpisywanych znaków; pole ma teraz własny, natychmiastowy stan wpisywania niezależny od odświeżania listy.
 - **Wyszukiwanie węzłów bez nakładki** — pole wyszukiwania na liście węzłów to zwykłe pole nad listą, które od razu filtruje tę samą listę; nie otwiera się już drugie okno z kopią listy (na desktopie nakładało się na listę i bardzo spowalniało przewijanie).
@@ -105,15 +154,15 @@ W szczegółach zdalnego węzła mamy własny panel zdalnych list (w tej postaci
 
 - **Mapy offline działają też dla OpenStreetMap** — w oknie warstw mapy pobieranie widocznego obszaru działa teraz także dla domyślnej mapy OpenStreetMap i pozostałych map rastrowych (wcześniej tylko dla stylów wektorowych). Uwaga: serwer OSM nie lubi masowego pobierania, więc pobieraj małe obszary.
 
-Silnik mapy (Android i desktop) korzysta teraz ze współdzielonej, natywnie renderowanej biblioteki **MapLibre** — przyjętej z upstreamu zamiast wcześniejszego, własnoręcznie napisanego renderera (osmdroid na Androidzie, autorski renderer kafelków OSM na Compose Canvas na desktopie). Powody tej zmiany: wydajniejsze natywne renderowanie (GPU) i brak konieczności utrzymywania osobnego silnika mapy przy każdej synchronizacji z upstreamem.
+Silnik mapy korzysta teraz ze współdzielonej, natywnie renderowanej biblioteki **MapLibre** — przyjętej z upstreamu zamiast wcześniejszego, własnoręcznie napisanego renderera (osmdroid na Androidzie, autorski renderer kafelków OSM na Compose Canvas na desktopie). Powody tej zmiany: wydajniejsze natywne renderowanie (GPU) i brak konieczności utrzymywania osobnego silnika mapy przy każdej synchronizacji z upstreamem.
 
 Od wersji v6 silnik mapy jest przebudowany na nowo (maplibre-compose 0.22) i jest wspólny dla Androida, telewizora, komputera, iPhone’a/iPada i przeglądarki; nasze warstwy, gesty i wygląd mapy zostały do niego przeniesione.
 
 Co to oznacza w praktyce:
 
 - **Desktop ma teraz mapę "za darmo"** — wcześniej zakładka "Mapa" na desktopie była pustym placeholderem, potem dorobiona jako własny renderer od zera; teraz korzysta z tego samego współdzielonego komponentu co Android, więc funkcje typu import warstw GeoJSON/KML, pobieranie kafelków offline czy filtry mapy pochodzą już ze wspólnego modułu, a nie z osobnej implementacji tylko dla desktopu.
-- **Mesh Link Planer** (symulacja zasięgu radiowego) działa teraz natywnie w aplikacji, na Androidzie i desktopie — opis w sekcji „Mesh Link Planer" poniżej.
-- Mini-mapa w szczegółach węzła, mapa trasy pozycji i główny ekran mapy korzystają z tego samego, wspólnego komponentu na obu platformach.
+- **Mesh Link Planer** (symulacja zasięgu radiowego) działa teraz natywnie w aplikacji, we wszystkich wersjach — opis w sekcji „Mesh Link Planer" poniżej.
+- Mini-mapa w szczegółach węzła, mapa trasy pozycji i główny ekran mapy korzystają z tego samego, wspólnego komponentu na każdej platformie.
 - Kliknięcie węzła na mapie desktopowej nadal otwiera najpierw listę węzłów, potem szczegóły — to zachowanie przetrwało przejście na nowy silnik mapy.
 - **Domyślnie włączone nakładki terenu i pogody** — nakładka cieniowania rzeźby terenu (hillshade, przydatna do oceny zasięgu LoRa ograniczonego ukształtowaniem terenu) oraz radar pogodowy NOAA są teraz zaznaczone od razu po otwarciu mapy, zamiast wymagać ręcznego włączenia w warstwach.
 - **Mniejsze plakietki węzłów z ogonkiem wskazującym dokładną pozycję** — plakietka jest teraz kompaktowa, z małym zaokrąglonym ogonkiem pod spodem wskazującym dokładny punkt GPS węzła, zamiast być wyśrodkowana na nim.
@@ -128,8 +177,8 @@ Co to oznacza w praktyce:
 - **Ostrzejsze kafelki map rastrowych (np. OSM)** — naprawiony błąd powodujący rozmycie przez błędny domyślny rozmiar kafelka.
 - **Dostrojone klastrowanie węzłów na mapie** — małe grupki węzłów nie zlewają się już w jeden bąbel z liczbą; grupowanie zaczyna się dopiero przy realnie gęstym skupisku.
 - **Naprawiona migająca liczba w bąblu klastra** — liczba zgrupowanych węzłów potrafiła pojawić się na chwilę i zniknąć, wracając dopiero przy kolejnym przeliczeniu etykiet (sama bąbelkowa otoczka zawsze zostawała widoczna) — to efekt domyślnej kolizyjnej obsługi etykiet w MapLibre; liczba jest teraz zawsze widoczna niezależnie od kolizji z innymi plakietkami.
-- **Domyślna mapa bazowa zmieniona na OpenStreetMap** — zamiast wektorowego stylu MapLibre Liberty, appka startuje teraz z rastrowymi kafelkami OSM.
-- **Trasa traceroute na mapie z siłą sygnału** — przycisk „Pokaż na mapie” przy wyniku traceroute jest dostępny tylko wtedy, gdy wszystkie węzły na trasie mają lokalizację (w przeciwnym razie okno wyjaśnia, dlaczego). Na mapie widoczne są tylko węzły z trasy; każdy skok to osobna linia w kolorze jakości sygnału (te same progi i kolory co wskaźniki sygnału w appce) ze strzałką na końcu (w kierunku przejścia pakietu) i wartością SNR w dB opisaną wzdłuż linii. Linie kończą się tuż przed węzłem, a sam węzeł jest oznaczony punktem pod plakietką jak na głównej mapie. Oba kierunki (tam i z powrotem, także przy trasie bezpośredniej albo powrocie tą samą drogą) są rysowane osobno, tuż obok siebie, symetrycznie względem osi między węzłami; skok bez odczytu SNR jest szary z opisem „?”. Legenda pokazuje cztery kolory jakości. Gdy trasy nie da się pokazać, okno ma jeden przycisk OK i podaje powód.
+- **Domyślna mapa bazowa zmieniona na OpenStreetMap** — zamiast wektorowego stylu MapLibre Liberty, aplikacja startuje teraz z rastrowymi kafelkami OSM.
+- **Trasa traceroute na mapie z siłą sygnału** — przycisk „Pokaż na mapie” przy wyniku traceroute jest dostępny tylko wtedy, gdy wszystkie węzły na trasie mają lokalizację (w przeciwnym razie okno wyjaśnia, dlaczego). Na mapie widoczne są tylko węzły z trasy; każdy skok to osobna linia w kolorze jakości sygnału (te same progi i kolory co wskaźniki sygnału w aplikacji) ze strzałką na końcu (w kierunku przejścia pakietu) i wartością SNR w dB opisaną wzdłuż linii. Linie kończą się tuż przed węzłem, a sam węzeł jest oznaczony punktem pod plakietką jak na głównej mapie. Oba kierunki (tam i z powrotem, także przy trasie bezpośredniej albo powrocie tą samą drogą) są rysowane osobno, tuż obok siebie, symetrycznie względem osi między węzłami; skok bez odczytu SNR jest szary z opisem „?”. Legenda pokazuje cztery kolory jakości. Gdy trasy nie da się pokazać, okno ma jeden przycisk OK i podaje powód.
 - **Mini-mapa w szczegółach węzła mniej przybliżona** (poziom 13 zamiast 15) oraz naprawiony wyjątek przy selektorze zakresu czasu (24h/7d/30d).
 
 ## Ustawienia desktopowe
@@ -137,17 +186,17 @@ Co to oznacza w praktyce:
 - **Naprawiony import/eksport konfiguracji urządzenia** — wcześniej przycisk działał, ale nie tworzył żadnego pliku (błąd w parsowaniu ścieżki na Windowsie, cichy błąd bez informacji dla użytkownika).
 - Przywrócony brakujący przełącznik **automatyczne ładowanie obrazków w czacie** (zgubiony przy jednym z merge'y z upstreamem).
 - **Trzecia kolumna widoku węzła (metryki/traceroute) na desktopie teraz podąża za wybranym węzłem** — wcześniej po kliknięciu innego węzła na liście trzecia kolumna (np. otwarte metryki urządzenia) zostawała przy poprzednio wybranym węźle; teraz przełącza się na ten sam typ ekranu dla nowo wybranego węzła.
-- **Pasek szybkiego przewijania na desktopie** — każda dłuższa lista w appce (węzły, wiadomości, kontakty, ekrany metryk/logów węzła, logi appki, panel debugowania, konfiguracja radia/modułów, główne menu Ustawień, ekran "Zdrowie sieci") ma teraz przeciągany pasek przy prawej krawędzi do szybkiego skoku w dowolne miejsce listy — przydatny na desktopie, gdzie nawigacja jest tylko myszką/kółkiem, bez dotykowego przewijania jak na telefonie. Widoczny wyłącznie na desktopie — na Androidzie/iOS lista działa bez zmian (dotyk/swipe).
-- **Naprawiona brakująca mapa w spakowanej wersji desktopowej (MSI/instalator)** — działała normalnie po odpaleniu przez `gradlew run`, ale w spakowanej wersji renderer mapy (LWJGL/Vulkan) w ogóle się nie odpalał, bo ProGuard usuwał klasy LWJGL wybierane w czasie działania przez refleksję (`Class.forName`), skoro nic nie odwoływało się do nich bezpośrednio w bajtkodzie — appka nie umiała zbudować backendu pamięci LWJGL i mapa nigdy nie narysowała pierwszej ramki. Dodane odpowiednie reguły ProGuard naprawiają to bez wpływu na rozmiar czy działanie appki poza samym renderowaniem mapy.
-- **Dodane natywne biblioteki macOS (ARM64) do desktopowego jara** — build robiony na Windowsie domyślnie pakuje tylko biblioteki graficzne (Skiko) pod system, na którym akurat leci Gradle, więc uruchomienie tego samego jara na Macu kończyło się brakiem `libskiko-macos-arm64.dylib` i appka w ogóle nie rysowała okna; teraz jeden build zbudowany na Windowsie zawiera też komplet bibliotek dla Apple Silicon.
+- **Pasek szybkiego przewijania na desktopie** — każda dłuższa lista w aplikacji (węzły, wiadomości, kontakty, ekrany metryk/logów węzła, logi aplikacji, panel debugowania, konfiguracja radia/modułów, główne menu Ustawień, ekran "Zdrowie sieci") ma teraz przeciągany pasek przy prawej krawędzi do szybkiego skoku w dowolne miejsce listy — przydatny na desktopie, gdzie nawigacja jest tylko myszką/kółkiem, bez dotykowego przewijania jak na telefonie. Widoczny wyłącznie na desktopie — na Androidzie/iOS lista działa bez zmian (dotyk/swipe).
+- **Naprawiona brakująca mapa w spakowanej wersji desktopowej (MSI/instalator)** — działała normalnie po uruchomieniu z kodu, ale w spakowanej wersji renderer mapy (LWJGL/Vulkan) w ogóle się nie odpalał, bo ProGuard usuwał klasy LWJGL wybierane w czasie działania przez refleksję (`Class.forName`), skoro nic nie odwoływało się do nich bezpośrednio w bajtkodzie — aplikacja nie umiała zbudować backendu pamięci LWJGL i mapa nigdy nie narysowała pierwszej ramki. Dodane odpowiednie reguły ProGuard naprawiają to bez wpływu na rozmiar czy działanie aplikacji poza samym renderowaniem mapy.
+- **Dodane natywne biblioteki macOS (ARM64) do desktopowego jara** — build robiony na Windowsie domyślnie pakuje tylko biblioteki graficzne (Skiko) pod system, na którym jest budowany, więc uruchomienie tego samego jara na Macu kończyło się brakiem `libskiko-macos-arm64.dylib` i aplikacja w ogóle nie rysowała okna; teraz jeden build zbudowany na Windowsie zawiera też komplet bibliotek dla Apple Silicon.
 
 ## Ekran "Zdrowie sieci"
 
-Nowa, szósta zakładka w dolnej nawigacji (między Węzłami a Mapą), której nie ma w oryginalnej appce:
+Osobna zakładka w dolnej nawigacji (za Węzłami), której nie ma w oryginalnej aplikacji:
 
 - **7 kategorii metryk** per węzeł: zasilanie (bateria/napięcie/prąd), sygnał (SNR/RSSI/poziom szumu, z fallbackiem na liczbę przeskoków gdy brak bezpośrednich odczytów), sieć (kanał/eter), środowisko (temperatura/wilgotność/ciśnienie), **zasoby** (CPU/pamięć/flash/PSRAM hosta węzła — wymaga customowego firmware z rozszerzoną telemetrią), ruch (TX/RX/duplikaty/przekazane/uszkodzone) i sąsiedzi.
 - **Filtr po ocenie** — kliknięcie w liczbę w karcie „Kondycja sieci” (np. „3 Źle”) pokazuje tylko węzły z tą oceną; każda zakładka pamięta swój filtr osobno, a ponowne kliknięcie go zdejmuje.
-- **Widżet na pulpit Androida "Local Stats"** — pokazuje na żywo CPU/Flash/PSRAM hosta, z zachowaniem wartości między restartami appki.
+- **Widżet na pulpit Androida "Local Stats"** — pokazuje na żywo CPU/Flash/PSRAM hosta, z zachowaniem wartości między restartami aplikacji.
 - Lista węzłów z sortowaniem, przypinaniem ulubionych na górze, ukrywaniem pustych wpisów i wyszukiwarką; szczegóły każdej metryki jako wykres w oknie 1 h / 24 h / 2 dni / 7 dni / 2 tygodnie / 30 dni / wszystko.
 - **Ekran "Podsumowanie"** — karty z rankingami top-3: najcichsze węzły, najlepszy sygnał, najwięcej wysłanych pozycji, fizycznie najbliższe węzły, najwięcej danych telemetrii, najwięcej wiadomości (tydzień/dziś) i inne — wszystkie poprawnie wykluczają lokalnie podłączone urządzenie z rankingów, żeby nie zaburzało wyników.
 - Architektura danych: wszystko dekodowane na żywo z istniejącego logu zdarzeń mesh przy każdym odczycie ekranu — żadne dane nie są duplikowane w osobnej tabeli, więc statystyki są zawsze aktualne i nie zajmują dodatkowego miejsca w bazie.
@@ -156,52 +205,52 @@ Nowa, szósta zakładka w dolnej nawigacji (między Węzłami a Mapą), której 
 
 Osobny ekran dostępny z ekranu szczegółów węzła (Administracja → "Diagnostyka na żądanie"), niezależny od zdalnego sterowania GPIO. Pozwala odpytać dowolny węzeł w zasięgu o bieżące statystyki na żądanie, zamiast czekać na okresowe rozgłoszenia telemetrii. Od MT_SW_FIRMWARE v3 jest też zapytanie „Statystyki sieci LAN” (adres IP węzła w Wi-Fi lub Ethernet, UDP w sieci lokalnej, MQTT i połączenie z brokerem).
 
-- **10 typów zapytań**: statystyki węzła (bateria, czas pracy, CPU/heap/flash/PSRAM, liczniki floodu i nexthop, blokady limitem hopów), ping (RSSI/SNR), lista węzłów online, historia błędów routingu, liczniki użycia portów, aktywność eteru, log ostatnich wymian pakietów, historia średniego czasu odbioru, historia liczby odebranych pakietów oraz wersja firmware MT_SW.
+- **11 typów zapytań**: statystyki węzła (bateria, czas pracy, CPU/heap/flash/PSRAM, liczniki floodu i nexthop, blokady limitem hopów), ping (RSSI/SNR), lista węzłów online, historia błędów routingu, liczniki użycia portów, aktywność eteru, log ostatnich wymian pakietów, historia średniego czasu odbioru, historia liczby odebranych pakietów, wersja MT_SW_FIRMWARE oraz (od v3) statystyki sieci LAN.
 - Odpowiedzi przychodzą na dedykowanym porcie protokołu (354) i są dekodowane na żywo z istniejącego logu zdarzeń mesh — ten sam wzorzec danych co ekran "Zdrowie sieci", nic nie jest dodatkowo zapisywane.
-- **Wymaga customowego firmware z modułem OnDemand** — protokół zdefiniowany we własnym module `ondemand.proto` dołączonym bezpośrednio do appki (wcześniej żył w osobnym forku protobufów, [MT_SW_PROTOBUFS](https://github.com/MT-SW/MT_SW_PROTOBUFS)); na starszym lub oficjalnym firmware przyciski wysyłają zapytanie, ale węzeł na nie nie odpowiada.
+- **Wymaga customowego firmware z modułem OnDemand** — protokół zdefiniowany we własnym module `ondemand.proto` dołączonym bezpośrednio do aplikacji (wcześniej żył w osobnym forku protobufów, [MT_SW_PROTOBUFS](https://github.com/MT-SW/MT_SW_PROTOBUFS)); na starszym lub oficjalnym firmware przyciski wysyłają zapytanie, ale węzeł na nie nie odpowiada.
 - **Pochodzenie funkcji** — zaadaptowana z historycznego forka firmware (`musznik/firmware`, gałąź `trunk-io/update-trunk`).
 
 ## Sniffer
 
-- **Stan snifera po ponownym połączeniu** — po każdym połączeniu z radiem stan jest odczytywany od nowa: appka ignoruje stare odpowiedzi z poprzedniego połączenia i dopytuje radio kilka razy, aż odpowie.
+- **Stan snifera po ponownym połączeniu** — po każdym połączeniu z radiem stan jest odczytywany od nowa: aplikacja ignoruje stare odpowiedzi z poprzedniego połączenia i dopytuje radio kilka razy, aż odpowie.
 - **Sniffer „Radio” pamięta ramki po wyłączeniu radia** (znikają dopiero po kliknięciu kosza) oraz ma opcję „Ukryj ramki własnego węzła” w ustawieniach.
 - **Wybór „Radio” w snifferze tylko po potwierdzeniu przez radio** — zapamiętany wybór jest wierzony dopiero, gdy podłączone radio potwierdzi w tym połączeniu, że sniffer działa; po resecie radia, zmianie urządzenia lub przy firmware bez snifera panel od razu się wyłącza.
 
-Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie pakiety usłyszane przez węzeł, łącznie z ruchem broadcastowym (wiadomości na kanałach, telemetria), są przekazywane surowo do telefonu zamiast po prostu odrzucane. Appka ma dwa źródła snifera — **radiowy** (LoRa) i **MQTT** (ruch na skonfigurowanym brokerze) — pokazywane na jednym, wspólnym ekranie logu.
+Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie pakiety usłyszane przez węzeł, łącznie z ruchem broadcastowym (wiadomości na kanałach, telemetria), są przekazywane surowo do telefonu zamiast po prostu odrzucane. Aplikacja ma dwa źródła snifera — **radiowy** (LoRa) i **MQTT** (ruch na skonfigurowanym brokerze) — pokazywane na jednym, wspólnym ekranie logu.
 
-- **Jeden wspólny ekran "Sniffer" w Ustawienia → Advanced** zamiast dwóch osobnych — z menu ustawień (ikona koła zębatego) wybiera się aktywne źródło: Wyłączony / Radio / MQTT, tylko jedno naraz. Każde włączenie pyta osobno o potwierdzenie: Radio ostrzega, że może opóźniać lub gubić część wiadomości czatu bądź telemetrii (dzielą tę samą kolejkę transmisji do telefonu); MQTT ostrzega, że otwiera własne połączenie z brokerem i przerwie na czas swojego działania "Proxy MQTT na tym telefonie", bo appka obsługuje tylko jedno aktywne połączenie MQTT naraz.
+- **Jeden wspólny ekran "Sniffer" w Ustawienia → Advanced** zamiast dwóch osobnych — z menu ustawień (ikona koła zębatego) wybiera się aktywne źródło: Wyłączony / Radio / MQTT, tylko jedno naraz. Każde włączenie pyta osobno o potwierdzenie: Radio ostrzega, że może opóźniać lub gubić część wiadomości czatu bądź telemetrii (dzielą tę samą kolejkę transmisji do telefonu); MQTT ostrzega, że otwiera własne połączenie z brokerem i przerwie na czas swojego działania "Proxy MQTT na tym telefonie", bo aplikacja obsługuje tylko jedno aktywne połączenie MQTT naraz.
 - **Log zostaje na ekranie po wyłączeniu snifera** — znika dopiero po ręcznym kliknięciu ikony kosza albo przy realnej zmianie aktywnego źródła (Radio↔MQTT), co czyści widok i zaczyna zbierać od nowa.
-- **Naprawiony log snifera pokazujący stare wpisy mimo wyłączenia** — log filtrował się tylko wizualnie (znacznik czasu ostatniego wyczyszczenia), ale samo zapytanie do bazy nie miało żadnego ograniczenia czasowego i czytało całą, współdzieloną tabelę logów appki (do 5000 wpisów, nie tylko ze snifera) — stąd wrażenie, że po włączeniu radia pokazują się logi sprzed dnia mimo wyłączonego snifera. Teraz zapytanie jest związane z tym samym znacznikiem co widok (ustawianym automatycznie przy pierwszym włączeniu źródła, jeśli nikt wcześniej nie kliknął kosza), więc log pokazuje wyłącznie to, co sniffer faktycznie zebrał od ostatniego uruchomienia/wyczyszczenia — nic więcej, i mniej pracy przy dekodowaniu przy każdym odświeżeniu.
+- **Naprawiony log snifera pokazujący stare wpisy mimo wyłączenia** — log filtrował się tylko wizualnie (znacznik czasu ostatniego wyczyszczenia), ale samo zapytanie do bazy nie miało żadnego ograniczenia czasowego i czytało całą, współdzieloną tabelę logów aplikacji (do 5000 wpisów, nie tylko ze snifera) — stąd wrażenie, że po włączeniu radia pokazują się logi sprzed dnia mimo wyłączonego snifera. Teraz zapytanie jest związane z tym samym znacznikiem co widok (ustawianym automatycznie przy pierwszym włączeniu źródła, jeśli nikt wcześniej nie kliknął kosza), więc log pokazuje wyłącznie to, co sniffer faktycznie zebrał od ostatniego uruchomienia/wyczyszczenia — nic więcej, i mniej pracy przy dekodowaniu przy każdym odświeżeniu.
 - **Licznik zapełnienia bufora w pasku górnym** (np. „1530/5000") — pokazuje, ile pakietów jest już w buforze na żywo względem limitu (patrz „Gdy bufor jest pełny" w ustawieniach snifera); widoczny tylko przy aktywnym źródle Radio/MQTT, nie przy przeglądaniu wczytanego pliku.
 - **Grupowanie duplikatów** — ten sam pakiet usłyszany więcej niż raz (przez kilka bramek MQTT albo przekazany przez różne węzły pośredniczące w sieci radiowej) pokazuje się jako jeden wiersz z pełną listą źródeł ("Widziane przez bramki: ..." / "Przekazane przez: ..."), zamiast osobnego wpisu dla każdej kopii. Włącznik w ustawieniach snifera.
 - **Kopiowanie pakietu w Snifferze obejmuje teraz wszystkie odebrane kopie, nie tylko jedną** — po kliknięciu ikony kopiowania na zgrupowanej karcie do schowka trafia treść każdej odebranej kopii danego pakietu (od najstarszej), oddzielonych nagłówkami "--- Copy X/N ---", zamiast tylko tej jednej wybranej do wyświetlenia — przydatne przy diagnozowaniu rozbieżności między kopiami tego samego pakietu.
-- **Poprawiony wybór "reprezentanta" przy grupowaniu duplikatów** — appka wcześniej pokazywała kopię z najdłuższą zdekodowaną treścią, zakładając że dłuższa lista skoków w trasie traceroute oznacza pełniejszy obraz; w praktyce jest odwrotnie — routing zalewowy (flooding) w sieci mesh pozwala kilku węzłom osobno usłyszeć i dalej retransmitować tę samą, wciąż wędrującą odpowiedź, doklejając siebie do trasy, mimo że pakiet dotarł do celu krótszą drogą już wcześniej; taka dłuższa kopia jest więc bardziej zaśmiecona nadmiarowymi skokami, nie bardziej kompletna. Appka wybiera teraz najkrótszą poprawnie zdekodowaną kopię.
-- **Automatyczne przewijanie i próba deszyfrowania jako osobne przełączniki** w ustawieniach snifera — pierwszy decyduje, czy lista ma skakać do najnowszego pakietu; drugi, czy zaszyfrowana zawartość ma być automatycznie odkodowywana znanymi kluczami kanałów appki, czy pokazywana jako surowy hex.
+- **Poprawiony wybór "reprezentanta" przy grupowaniu duplikatów** — aplikacja wcześniej pokazywała kopię z najdłuższą zdekodowaną treścią, zakładając że dłuższa lista skoków w trasie traceroute oznacza pełniejszy obraz; w praktyce jest odwrotnie — routing zalewowy (flooding) w sieci mesh pozwala kilku węzłom osobno usłyszeć i dalej retransmitować tę samą, wciąż wędrującą odpowiedź, doklejając siebie do trasy, mimo że pakiet dotarł do celu krótszą drogą już wcześniej; taka dłuższa kopia jest więc bardziej zaśmiecona nadmiarowymi skokami, nie bardziej kompletna. Aplikacja wybiera teraz najkrótszą poprawnie zdekodowaną kopię.
+- **Automatyczne przewijanie i próba deszyfrowania jako osobne przełączniki** w ustawieniach snifera — pierwszy decyduje, czy lista ma skakać do najnowszego pakietu; drugi, czy zaszyfrowana zawartość ma być automatycznie odkodowywana znanymi kluczami kanałów aplikacji, czy pokazywana jako surowy hex.
 - **Zapis i wczytywanie logu** — ikona zapisu w pasku górnym eksportuje aktualnie wyświetlany log do pliku (txt/JSON/CSV do wyboru w ustawieniach), a z menu ustawień można wczytać wcześniej zapisany log JSON z powrotem do podglądu (np. do analizy offline albo przesłania komuś innemu).
 - **Ekran logu pokazuje na żywo** nadawcę/odbiorcę (z krótką nazwą węzła obok numeru ID, gdy jest znana), kanał, liczbę przeskoków, RSSI/SNR i port pakietu (dla MQTT dodatkowo temat na brokerze). Zawartość pakietu dekoduje się dopiero po kliknięciu w niego — tym samym mechanizmem co Panel Debugowania (trasa traceroute z nazwami węzłów, pozycja, telemetria, NodeInfo itd., a dla nieznanych/zaszyfrowanych danych surowy hex jako fallback). Kliknięty pakiet można skopiować do schowka (z tą samą redakcją danych wrażliwych co Panel Debugowania); znacznik czasu pokazuje sekundy.
 - **Pakiety, których węzeł nie potrafił rozszyfrować (bo telefon nie zna klucza danego kanału), są widoczne w logu** — wcześniej takie pakiety były po cichu pomijane jeszcze przed zapisem do bazy, zamiast trafiać na listę z surowym hexem jak reszta nieznanych danych; poprawka dotyczy też ogólnego Panelu Debugowania, bo korzysta z tego samego logu.
 - **Log radiowy pokazuje kompletny, nieprzefiltrowany ruch** — łącznie z pakietami, które sam wysyłasz, i odpowiedziami adresowanymi do Twojego węzła, nie tylko podsłuchany ruch obcy i broadcastowy. Dzięki temu pełna para żądanie/odpowiedź — np. traceroute z rozwiązaną trasą — jest widoczna w jednym miejscu.
 - **Podsłuchane odpowiedzi traceroute adresowane do innych węzłów nie są już mylnie pokazywane jako wynik własnego zapytania o trasę.**
-- **Naprawione podwójne wpisy przy własnym traceroute** — appka filtruje duplikaty po ID pakietu.
-- **Naprawiona trasa powrotna podsłuchanego traceroute (brak SNR i o jeden skok za długo)** — appka decydowała, czy doliczyć węzły początkowy/końcowy do trasy powrotnej, patrząc na wersję firmware nadawcy (pola `hop_start`/bitfield); te pola bywają ustawione niekonsekwentnie, zwłaszcza w pakietach sniffowanych przez MQTT z innych węzłów, więc appka czasem doliczała końce trasy, mimo że dane SNR wcale nie miały odpowiadającej im liczby wpisów — stąd trasa wygląda o jeden skok dłużej niż w rzeczywistości, a na powrocie brak sygnału mimo że pakiet go zawierał. Appka rozpoznaje to teraz wyłącznie po samej długości listy SNR (musi być dokładnie o jeden dłuższa niż lista węzłów pośrednich), więc trasa i sygnał odpowiadają temu, co faktycznie jest w pakiecie.
+- **Naprawione podwójne wpisy przy własnym traceroute** — aplikacja filtruje duplikaty po ID pakietu.
+- **Naprawiona trasa powrotna podsłuchanego traceroute (brak SNR i o jeden skok za długo)** — aplikacja decydowała, czy doliczyć węzły początkowy/końcowy do trasy powrotnej, patrząc na wersję firmware nadawcy (pola `hop_start`/bitfield); te pola bywają ustawione niekonsekwentnie, zwłaszcza w pakietach sniffowanych przez MQTT z innych węzłów, więc aplikacja czasem doliczała końce trasy, mimo że dane SNR wcale nie miały odpowiadającej im liczby wpisów — stąd trasa wygląda o jeden skok dłużej niż w rzeczywistości, a na powrocie brak sygnału mimo że pakiet go zawierał. Aplikacja rozpoznaje to teraz wyłącznie po samej długości listy SNR (musi być dokładnie o jeden dłuższa niż lista węzłów pośrednich), więc trasa i sygnał odpowiadają temu, co faktycznie jest w pakiecie.
 - **Sniffer radiowy działa wyłącznie lokalnie** — pokazuje tylko to, co fizycznie usłyszy radiem węzeł aktualnie podłączony do telefonu; sniffer MQTT słyszy tyle, ile publikuje broker, niezależnie od tego, który węzeł go zasila.
-- **Naprawione migotanie odszyfrowanej treści z powrotem na "Zaszyfrowany"** — przy grupowaniu duplikatów tego samego pakietu appka zawsze wybierała kopię najnowszą wg czasu odbioru, nawet jeśli akurat ta konkretna kopia nie dała się rozszyfrować; wcześniej pokazana treść potrafiła więc na chwilę zniknąć. Teraz preferowana jest najnowsza kopia, która faktycznie się rozszyfrowała.
-- **Naprawiony wybór kanału przy deszyfrowaniu w Snifferze** — appka próbowała znanych kluczy kanałów w kolejności ich konfiguracji w appce, zamiast najpierw sprawdzić kanał, którego hash faktycznie pasuje do pakietu (to samo pole, które wykorzystuje firmware); przy skonfigurowanym więcej niż jednym kanale mogło się zdarzyć, że inny, niewłaściwy klucz "przypadkiem" rozszyfrowywał bajty na wyglądającą sensownie, ale całkowicie błędną treść (np. zmyśloną trasę traceroute), zanim appka w ogóle doszła do właściwego, posiadanego klucza. Teraz najpierw próbowany jest kanał, którego hash zgadza się z pakietem.
-- **Naprawiona błędna kategoria "Nieznany" dla pakietów odszyfrowanych po stronie appki** — numer portu (decydujący o etykiecie "Trasa"/"Telemetria"/itd.) był odczytywany wyłącznie z pakietu już rozszyfrowanego przez firmware; dla pakietów, które appka musiała sama rozszyfrować znanym kluczem kanału (typowe dla trybu Sniffer), pole to zawsze zostawało puste mimo poprawnie zdekodowanej treści — appka pokazywała więc "Nieznany" zamiast prawdziwej kategorii pakietu.
+- **Naprawione migotanie odszyfrowanej treści z powrotem na "Zaszyfrowany"** — przy grupowaniu duplikatów tego samego pakietu aplikacja zawsze wybierała kopię najnowszą wg czasu odbioru, nawet jeśli akurat ta konkretna kopia nie dała się rozszyfrować; wcześniej pokazana treść potrafiła więc na chwilę zniknąć. Teraz preferowana jest najnowsza kopia, która faktycznie się rozszyfrowała.
+- **Naprawiony wybór kanału przy deszyfrowaniu w Snifferze** — aplikacja próbowała znanych kluczy kanałów w kolejności ich konfiguracji w aplikacji, zamiast najpierw sprawdzić kanał, którego hash faktycznie pasuje do pakietu (to samo pole, które wykorzystuje firmware); przy skonfigurowanym więcej niż jednym kanale mogło się zdarzyć, że inny, niewłaściwy klucz "przypadkiem" rozszyfrowywał bajty na wyglądającą sensownie, ale całkowicie błędną treść (np. zmyśloną trasę traceroute), zanim aplikacja w ogóle doszła do właściwego, posiadanego klucza. Teraz najpierw próbowany jest kanał, którego hash zgadza się z pakietem.
+- **Naprawiona błędna kategoria "Nieznany" dla pakietów odszyfrowanych po stronie aplikacji** — numer portu (decydujący o etykiecie "Trasa"/"Telemetria"/itd.) był odczytywany wyłącznie z pakietu już rozszyfrowanego przez firmware; dla pakietów, które aplikacja musiała sama rozszyfrować znanym kluczem kanału (typowe dla trybu Sniffer), pole to zawsze zostawało puste mimo poprawnie zdekodowanej treści — aplikacja pokazywała więc "Nieznany" zamiast prawdziwej kategorii pakietu.
 - **Telemetria zasilania (Power Metrics) i statystyki węzła (Local Stats) widoczne od razu na widoku ogólnym** — te dwa warianty ramki telemetrii wcześniej nie miały żadnego podsumowania na liście i trzeba było kliknąć w pakiet, żeby cokolwiek zobaczyć; teraz widok ogólny pokazuje od razu napięcie/prąd na każdym kanale zasilania oraz uptime, liczbę węzłów online, pakiety TX/RX i zajętość pamięci.
 - **Sniffer MQTT działa teraz też na desktopie** — wersja desktopowa miała podstawioną atrapę zamiast prawdziwego połączenia MQTT, więc mimo włączonego MQTT na węźle sniffer nigdy nawet nie próbował się połączyć i wisiał na statusie "Nieaktywny"; desktop korzysta teraz z tej samej implementacji co Android i łączy się bezpośrednio z komputera z brokerem skonfigurowanym w Ustawienia radia → MQTT, niezależnie od telefonu.
-- **Naprawione wykrywanie stanu snifera radiowego po (re)połączeniu z tym samym węzłem** — appka pytała węzeł o aktualny stan snifera tylko wtedy, gdy zmienił się numer podłączonego węzła, więc przy zwykłym ponownym połączeniu z tym samym urządzeniem (np. po jego resecie) zapytanie nigdy nie wychodziło od nowa; do tego pierwsze zapytanie bywało wysyłane, zanim transport był w ogóle gotowy przyjąć pakiety, więc było po cichu odrzucane i nigdy nie powtórzone. W efekcie ekran mógł pokazywać stan zapamiętany z poprzedniej sesji appki, a nie faktyczny stan snifera na urządzeniu po resecie. Zapytanie wysyła się teraz przy każdym realnym połączeniu, z kilkoma ponowieniami w razie chwilowego odrzucenia przez kolejkę.
-- **Wymaga customowego firmware z modułem snifera radiowego** — sterowanie snifera radiowego przeniesiono na protokół OnDemand (port 354): appka po połączeniu pyta węzeł o stan snifera i czeka na odpowiedź; firmware, które nie obsługuje tego zapytania, po prostu nigdy nie odpowiada, a appka wyszarza przełącznik po przekroczeniu limitu czasu, zamiast czekać w nieskończoność. Jeśli mimo to spróbujesz aktywnie włączyć Radio (np. zanim appka zdąży wykryć brak wsparcia), a urządzenie nie odpowie na czas, wybór cofa się na "Wyłączony" i pojawia się komunikat o nieudanym włączeniu, zamiast zostawiać przełącznik w mylącym, pozornie aktywnym stanie. Sniffer MQTT nie wymaga customowego firmware, tylko skonfigurowanego brokera.
+- **Naprawione wykrywanie stanu snifera radiowego po (re)połączeniu z tym samym węzłem** — aplikacja pytała węzeł o aktualny stan snifera tylko wtedy, gdy zmienił się numer podłączonego węzła, więc przy zwykłym ponownym połączeniu z tym samym urządzeniem (np. po jego resecie) zapytanie nigdy nie wychodziło od nowa; do tego pierwsze zapytanie bywało wysyłane, zanim transport był w ogóle gotowy przyjąć pakiety, więc było po cichu odrzucane i nigdy nie powtórzone. W efekcie ekran mógł pokazywać stan zapamiętany z poprzedniej sesji aplikacji, a nie faktyczny stan snifera na urządzeniu po resecie. Zapytanie wysyła się teraz przy każdym realnym połączeniu, z kilkoma ponowieniami w razie chwilowego odrzucenia przez kolejkę.
+- **Wymaga customowego firmware z modułem snifera radiowego** — sterowanie snifera radiowego przeniesiono na protokół OnDemand (port 354): aplikacja po połączeniu pyta węzeł o stan snifera i czeka na odpowiedź; firmware, które nie obsługuje tego zapytania, po prostu nigdy nie odpowiada, a aplikacja wyszarza przełącznik po przekroczeniu limitu czasu, zamiast czekać w nieskończoność. Jeśli mimo to spróbujesz aktywnie włączyć Radio (np. zanim aplikacja zdąży wykryć brak wsparcia), a urządzenie nie odpowie na czas, wybór cofa się na "Wyłączony" i pojawia się komunikat o nieudanym włączeniu, zamiast zostawiać przełącznik w mylącym, pozornie aktywnym stanie. Sniffer MQTT nie wymaga customowego firmware, tylko skonfigurowanego brokera.
 - **Pochodzenie funkcji** — sniffer radiowy zaadaptowany z historycznego forka firmware (`musznik/firmware`, gałąź `trunk-io/update-trunk`).
 
 ## Komunikator 
 
-- **Zdjęcia w czacie przez link** — appka nie wysyła surowych bajtów zdjęcia przez LoRa (za mała przepustowość), tylko uploaduje je anonimowo na zewnętrzny serwer i wysyła sam link jako wiadomość tekstową; odbiorca widzi automatyczny podgląd. Przed wysyłką pojawia się dialog ostrzegający, że serwer hostingu jest publiczny.
+- **Zdjęcia w czacie przez link** — aplikacja nie wysyła surowych bajtów zdjęcia przez LoRa (za mała przepustowość), tylko uploaduje je anonimowo na zewnętrzny serwer i wysyła sam link jako wiadomość tekstową; odbiorca widzi automatyczny podgląd. Przed wysyłką pojawia się dialog ostrzegający, że serwer hostingu jest publiczny.
 - **Zapis zdjęcia z podglądu na cały ekran** — po otwarciu zdjęcia z czatu na cały ekran pojawia się ikona zapisu, która pobiera oryginalny plik i zapisuje go na urządzeniu przez systemowe okno zapisu (tak jak przy eksporcie logów).
 - **Podgląd obrazków wklejonych jako link** — sterowany osobnym przełącznikiem w Ustawienia → Prywatność (domyślnie wyłączone), dostępny zarówno na Androidzie, jak i w wersji desktopowej.
 - **Desktop: Enter = nowa linijka, Ctrl+Enter = wyślij** — zamiast wymuszonego wysyłania samym Enterem, zachowanie typowe dla komunikatorów na komputerze; na telefonie wysyłanie zostaje osobnym przyciskiem obok pola tekstowego.
-- **Domyślne szablony w Szybkim Czacie (Quick Chat)** — appka wcześniej startowała z pustą listą szablonów wiadomości; teraz przy pierwszym uruchomieniu automatycznie wypełnia ją zestawem własnych komend sieciowych (np. `scyzoryk pomoc`, `scyzoryk test`, `scyzoryk range`, `scyzoryk pogoda`, `scyzoryk info`, `scyzoryk aktualnosci`).
-- **Długie wiadomości dzielone na części i składane na bieżąco** — tekst, który nie mieści się w jednym pakiecie, jest dzielony po słowach na kilka pakietów, a każdy dostaje na początku widoczny znacznik w rodzaju `[k9 2/4] ` (dwuznakowy identyfikator grupy, numer części i liczba części). Odbiorca z tym forkiem widzi jedną, złożoną wiadomość z informacją, ile części już dotarło; po 3 minutach bez brakujących części appka przestaje czekać i pokazuje to, co przyszło. Inni klienci widzą kolejne części jako osobne wiadomości ze znacznikiem. Podgląd na liście kontaktów i status wysyłania/odbierania uwzględniają kierunek.
+- **Domyślne szablony w Szybkim Czacie (Quick Chat)** — aplikacja wcześniej startowała z pustą listą szablonów wiadomości; teraz przy pierwszym uruchomieniu automatycznie wypełnia ją zestawem własnych komend sieciowych (np. `scyzoryk pomoc`, `scyzoryk test`, `scyzoryk range`, `scyzoryk pogoda`, `scyzoryk info`, `scyzoryk aktualnosci`).
+- **Długie wiadomości dzielone na części i składane na bieżąco** — tekst, który nie mieści się w jednym pakiecie, jest dzielony po słowach na kilka pakietów, a każdy dostaje na początku widoczny znacznik w rodzaju `[k9 2/4] ` (dwuznakowy identyfikator grupy, numer części i liczba części). Odbiorca z tym forkiem widzi jedną, złożoną wiadomość z informacją, ile części już dotarło; po 3 minutach bez brakujących części aplikacja przestaje czekać i pokazuje to, co przyszło. Inni klienci widzą kolejne części jako osobne wiadomości ze znacznikiem. Podgląd na liście kontaktów i status wysyłania/odbierania uwzględniają kierunek.
 - **Wyciszanie urządzenia na kanale** — przytrzymaj wiadomość, otwórz „Więcej działań” i wybierz „Wycisz wiadomości od tego urządzenia na tym kanale”. Wiadomości nadal się zapisują; wyłączone są tylko powiadomienia i dźwięk, tylko na tym jednym kanale, a przy nazwie pojawia się mała ikona głośnika. Wyciszenie przetrwa restart i można je cofnąć tym samym menu.
 - **Jednolite czasy wyciszenia** — wszędzie (rozmowy prywatne, kanały, urządzenie na kanale) te same: 1 godzina, 24 godziny, 2 dni, 1 tydzień, 2 tygodnie, 1 miesiąc, na zawsze.
 - **Ikona (i) na liście rozmów** — opisuje przytrzymanie, wyciszanie i klikalne etykiety dostarczenia (ile urządzeń przekazało wiadomość i które; ten szczegół jest tylko w tej aplikacji).
@@ -227,7 +276,7 @@ Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie paki
 - **Kopia danych aplikacji** — jeden plik z danymi radia, ustawieniami i wszystkim, co trzymasz w aplikacji: wędrówki ze zdjęciami, zapamiętane wyniki planera, historię urządzeń, zapisane obszary propagacji, zaimportowane warstwy mapy oraz rozmowy i pamięć asystenta (Ustawienia → Kopia zapasowa i przywracanie).
 - **Kopia kluczy także na desktopie** — w Ustawieniach → Zabezpieczenia są przyciski „Kopia kluczy”, „Przywróć klucze” i „Usuń kopię kluczy” (tak jak na telefonie); kopia trafia do szyfrowanego magazynu aplikacji.
 
-- **Wybór koloru węzła przy generowaniu klucza** — na ekranie Zabezpieczenia, obok pola klucza prywatnego, dostępny jest wybór koloru z palety; appka miele losowe klucze X25519 lokalnie na telefonie (kilka równoległych wątków, z suwakiem tolerancji dopasowania) aż trafi kolor węzła zbliżony do wybranego. Ponieważ tolerancja dopuszcza pewien rozrzut, appka pokazuje obok siebie wybrany kolor i faktyczny wynik przed wpisaniem klucza — można go zaakceptować albo szukać dalej; klucz trafia do pola dopiero po potwierdzeniu, bez automatycznego zapisu. Wymaga customowego firmware wyprowadzającego numer węzła z klucza publicznego (od wersji 2.8) — na starszym firmware przycisk potwierdzenia jest wyszarzony i pokazuje komunikat o wymaganej aktualizacji zamiast mielić klucz, który i tak nie dałby oczekiwanego koloru po połączeniu z urządzeniem.
+- **Wybór koloru węzła przy generowaniu klucza** — na ekranie Zabezpieczenia, obok pola klucza prywatnego, dostępny jest wybór koloru z palety; aplikacja miele losowe klucze X25519 lokalnie na telefonie (kilka równoległych wątków, z suwakiem tolerancji dopasowania) aż trafi kolor węzła zbliżony do wybranego. Ponieważ tolerancja dopuszcza pewien rozrzut, aplikacja pokazuje obok siebie wybrany kolor i faktyczny wynik przed wpisaniem klucza — można go zaakceptować albo szukać dalej; klucz trafia do pola dopiero po potwierdzeniu, bez automatycznego zapisu. Wymaga customowego firmware wyprowadzającego numer węzła z klucza publicznego (od wersji 2.8) — na starszym firmware przycisk potwierdzenia jest wyszarzony i pokazuje komunikat o wymaganej aktualizacji zamiast mielić klucz, który i tak nie dałby oczekiwanego koloru po połączeniu z urządzeniem.
 
 ## Branding i personalizacja
 
@@ -237,16 +286,16 @@ Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie paki
 - **Spokojny napis „Nowe wiadomości poniżej”** — wjeżdża razem z wiadomością, zostaje chwilę po przeczytaniu i powoli zanika.
 - **Listy wyboru rozwijają się spod przycisku (wszystkie wersje)** — Lista ma szerokość przycisku i wysuwa się spod niego wolniej, tak że widać rozwijanie; przy zamykaniu zwija się z powrotem. Gdy tekst się nie mieści, lista płynnie rozszerza się z szerokości przycisku. Długie listy się przewijają i nie wychodzą poza ekran.
 - **Spokojne przewijanie list (wszystkie wersje):** Ponowne naciśnięcie zakładki węzłów lub wiadomości przewija listę na górę jednym płynnym ruchem, bez przeskoków; im dalej od góry, tym trochę dłużej, z wyraźnym hamowaniem na końcu. Machnięcie palcem w dół ma ograniczoną prędkość. Szybkość ustawisz suwakiem „Szybkość przewijania list” w Funkcje MT_SW → Wygląd.
-- Własny `applicationId`, dzięki czemu appka instaluje się obok oryginalnej aplikacji bez konfliktu (osobne dane, można mieć obie naraz).
-- **Pełny rebranding wizualny** — appka i wersja desktopowa mają teraz własną tożsamość: nazwa MT_SW_APP wszędzie w interfejsie i powiadomieniach, autorska ikona (kontur województwa świętokrzyskiego + wordmark "MT_SW", w miejsce wcześniejszego tymczasowego oznaczenia "MS+"), oraz własna paleta kolorów (złoto/granat zamiast domyślnego zielonego brandingu oryginału) zastosowana w ikonie połączenia, tarczy podpisanego węzła i czasie ostatniego kontaktu w appce.
-- **Ujednolicona kolorystyka wskaźników bezpieczeństwa węzła** — złoty (kolor brandingu appki) dla każdego stanu oznaczającego zaufanie: własne urządzenie, ręcznie zweryfikowany kontakt, podpisany węzeł (firmware 2.8+) i klucz publiczny na starszym firmware; czerwony (ten sam co ikona rozłączonego urządzenia) dla niezgodności klucza; niebieski dla węzła, od którego nie dotarły jeszcze dane (NodeInfo); fioletowy dla świadomego braku klucza publicznego na starszym firmware.
+- Własny `applicationId`, dzięki czemu aplikacja instaluje się obok oryginalnej aplikacji bez konfliktu (osobne dane, można mieć obie naraz).
+- **Pełny rebranding wizualny** — aplikacja i wersja desktopowa mają teraz własną tożsamość: nazwa MT_SW_APP wszędzie w interfejsie i powiadomieniach, autorska ikona (kontur województwa świętokrzyskiego + wordmark "MT_SW", w miejsce wcześniejszego tymczasowego oznaczenia "MS+"), oraz własna paleta kolorów (złoto/granat zamiast domyślnego zielonego brandingu oryginału) zastosowana w ikonie połączenia, tarczy podpisanego węzła i czasie ostatniego kontaktu w aplikacji.
+- **Ujednolicona kolorystyka wskaźników bezpieczeństwa węzła** — złoty (kolor brandingu aplikacji) dla każdego stanu oznaczającego zaufanie: własne urządzenie, ręcznie zweryfikowany kontakt, podpisany węzeł (firmware 2.8+) i klucz publiczny na starszym firmware; czerwony (ten sam co ikona rozłączonego urządzenia) dla niezgodności klucza; niebieski dla węzła, od którego nie dotarły jeszcze dane (NodeInfo); fioletowy dla świadomego braku klucza publicznego na starszym firmware.
 - Osobna ikona w zasobniku systemowym (tray) wersji desktopowej, spójna z resztą brandingu.
 - **Ekran "O aplikacji"** wskazuje na repozytorium tego forka (nie oryginalnego projektu) i pokazuje jawny disclaimer "nieoficjalny fork, niezwiązany z Meshtastic LLC" — zgodnie z licencją GPL-3.0 i polityką znaku towarowego Meshtastic LLC.
-- **Naprawiony zbyt ostry dźwięk powiadomień Alert (SOS)** — kanał alertów miał własny, dedykowany plik dźwiękowy odtwarzany w trybie alarmowym; appka używa teraz domyślnego dźwięku systemowego, tak jak pozostałe kanały powiadomień.
+- **Naprawiony zbyt ostry dźwięk powiadomień Alert (SOS)** — kanał alertów miał własny, dedykowany plik dźwiękowy odtwarzany w trybie alarmowym; aplikacja używa teraz domyślnego dźwięku systemowego, tak jak pozostałe kanały powiadomień.
 - **Kolorowa ikona statusu połączenia z urządzeniem** — złoty gdy połączony, biały podczas łączenia/ponownego łączenia, czerwony gdy rozłączony, fioletowy gdy urządzenie śpi; dodatkowo krótki błysk samej ikony i poświaty na zielono przy nadawaniu danych i na niebiesko przy odbiorze.
-- Wersja desktopowa ma tę samą nazwę co appka mobilna (zamiast nazwy z oryginału), z uzupełnioną sekcją Prywatności w ustawieniach (wcześniej niedostępną na desktopie mimo że logika już istniała).
-- Rozpoznawanie niestandardowej edycji firmware używanej w sieci Świętokrzyskiej — appka pokazuje czytelną nazwę zamiast surowej wartości technicznej.
-- Wygenerowany plik tłumaczeń PL uzupełniający ok. 1000 wcześniej brakujących stringów (appka była przetłumaczona na polski w ok. 43%).
+- Wersja desktopowa ma tę samą nazwę co aplikacja mobilna (zamiast nazwy z oryginału), z uzupełnioną sekcją Prywatności w ustawieniach (wcześniej niedostępną na desktopie mimo że logika już istniała).
+- Rozpoznawanie niestandardowej edycji firmware używanej w sieci Świętokrzyskiej — aplikacja pokazuje czytelną nazwę zamiast surowej wartości technicznej.
+- Wygenerowany plik tłumaczeń PL uzupełniający ok. 1000 wcześniej brakujących stringów (aplikacja była przetłumaczona na polski w ok. 43%).
 
 ## Etykiety, tryb przezroczysty, kłódka klucza kanału (v6)
 
@@ -256,13 +305,13 @@ Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie paki
 
 ## Łączność Bluetooth
 
-- **Naprawiona zawodność ponownego łączenia z już sparowanym urządzeniem** — na części telefonów (potwierdzone na Xiaomi/MIUI) appka potrafiła nie połączyć się ponownie z węzłem po tym, jak ten na chwilę zniknął z zasięgu lub się wyłączył, mimo że urządzenie pozostawało sparowane; jedynym działającym obejściem było ręczne odparowanie i sparowanie od nowa. Naprawione poprzez: odświeżanie cache usług GATT przy każdym połączeniu (a nie tylko reaktywnie, po wykryciu problemu), samodzielną negocjację MTU z automatycznym ponowieniem próby zamiast pojedynczej próby wystrzelonej natychmiast po odkryciu usług, oraz dodatkowe mechanizmy wykrywania i odzyskiwania połączenia działające również wtedy, gdy ręczne przerwanie i ponowienie łączenia zerowałoby licznik nieudanych prób.
-- **Naprawione niewykrywanie węzła po Bluetooth na desktopie (Windows)** — appka skanowała bez końca, nie znajdując żadnego urządzenia, mimo że telefon widział ten sam węzeł bez problemu. Przyczyna: aktualizacja biblioteki Kable (0.44.3 → 0.45.0) przyniosła nowszą wersję Rustowego `btleplug`, która na Windowsie/WinRT bezwarunkowo włącza `SetAllowExtendedAdvertisements`, co u części adapterów BT czyni je całkowicie niewidocznymi dla skanowania (potwierdzony błąd w upstreamie btleplug). Naprawione przez przypięcie Kable z powrotem do 0.44.3. Od 28.11.2026 jest Kable 0.46.0 z nowszym `btleplug`; skanowanie na Windows jest jeszcze do sprawdzenia.
+- **Naprawiona zawodność ponownego łączenia z już sparowanym urządzeniem** — na części telefonów (potwierdzone na Xiaomi/MIUI) aplikacja potrafiła nie połączyć się ponownie z węzłem po tym, jak ten na chwilę zniknął z zasięgu lub się wyłączył, mimo że urządzenie pozostawało sparowane; jedynym działającym obejściem było ręczne odparowanie i sparowanie od nowa. Naprawione poprzez: odświeżanie cache usług GATT przy każdym połączeniu (a nie tylko reaktywnie, po wykryciu problemu), samodzielną negocjację MTU z automatycznym ponowieniem próby zamiast pojedynczej próby wystrzelonej natychmiast po odkryciu usług, oraz dodatkowe mechanizmy wykrywania i odzyskiwania połączenia działające również wtedy, gdy ręczne przerwanie i ponowienie łączenia zerowałoby licznik nieudanych prób.
+- **Naprawione niewykrywanie węzła po Bluetooth na desktopie (Windows)** — aplikacja skanowała bez końca, nie znajdując żadnego urządzenia, mimo że telefon widział ten sam węzeł bez problemu. Przyczyna: aktualizacja biblioteki Kable (0.44.3 → 0.45.0) przyniosła nowszą wersję Rustowego `btleplug`, która na Windowsie/WinRT bezwarunkowo włącza `SetAllowExtendedAdvertisements`, co u części adapterów BT czyni je całkowicie niewidocznymi dla skanowania (potwierdzony błąd w upstreamie btleplug). Naprawione przez przypięcie Kable z powrotem do 0.44.3. Od 28.11.2026 jest Kable 0.46.1 z nowszym `btleplug`; skanowanie na Windows jest jeszcze do sprawdzenia.
 - **Lista ostatnio używanych urządzeń sieciowych (WiFi/TCP) pamięta do 20 wpisów** zamiast 3. Lista Bluetooth nie miała limitu — pokazuje wszystkie urządzenia sparowane w systemie.
 
 ## Mesh Link Planer
 
-Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Androidzie i desktopie) zastępuje dawny zewnętrzny Site Planner — działa w całości w aplikacji, bez przeglądarki i bez serwera.
+Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny we wszystkich wersjach) zastępuje dawny zewnętrzny Site Planner — działa w całości w aplikacji, bez przeglądarki i bez serwera.
 
 - **Dwa niezależne punkty A i B** — każdy można ustawić z listy węzłów, kliknięciem w mapę, wpisanymi współrzędnymi albo z podłączonej stacji.
 - **Teren z modelu DEM Mapterhorn** — wysokość terenu pod punktem jest ustalana automatycznie albo wpisywana ręcznie.
@@ -336,7 +385,7 @@ Zgodność z GPL v3: pełny tekst licencji jest w pliku [LICENSE](LICENSE), a w 
 ## Status i zastrzeżenia
 
 - To osobisty, roboczy fork — część zmian jest zweryfikowana buildem i przetestowana na urządzeniu, część czeka na potwierdzenie w terenie.
-- Brak oficjalnych release'ów/tagów — zmiany trzymane na bieżąco na gałęzi `main`.
+- Wydania i wersje testowe są na [stronie wydań](https://github.com/MT-SW/MT_SW_APP/releases); bieżące zmiany na gałęzi `main`.
 - Pełna lista zmian forka: [CHANGELOG.md](CHANGELOG.md) (sekcja „MT_SW — zmiany forka”).
 - Fork korzysta z tej samej licencji GPL-3.0 co projekt macierzysty.
 
@@ -355,11 +404,9 @@ A fork of the official [Meshtastic-Android](https://github.com/meshtastic/Meshta
 
 Work in progress — this repo is mainly for personal use and testing with a small group of people; it doesn't necessarily build cleanly at all times.
 
-## Labels, transparent mode, channel key lock (v6)
+**Runs on:** Android, Android TV (not released yet), desktop (Windows, macOS, Linux), iPhone and iPad, and the web browser. Ready files are on the [releases page](https://github.com/MT-SW/MT_SW_APP/releases).
 
-- QR code labels on a Niimbot D110 and B1: Android, desktop, iPhone/iPad (Android only in the original).
-- Transparent mode warning, with sending held.
-- Red open lock on a reply encrypted with a channel key.
+**Contents:** [iPhone and iPad](#iphone-and-ipad) · [More features](#more-features) · [Nodes and network](#node-and-mesh-network-management) · [Map](#map) · [Desktop](#desktop-settings) · [Network Health](#network-health-screen) · [Diagnostics](#on-demand-diagnostics-ondemand) · [Sniffer](#sniffer-1) · [Messaging](#messaging) · [Mesh Link Planner](#mesh-link-planner) · [Browser](#browser-version) · [TV](#tv-android-tv--google-tv) · [Licence](#licence-name-and-third-party-content)
 
 ## iPhone and iPad
 
@@ -387,6 +434,51 @@ The original Meshtastic-Android app has no iOS version. This fork has its own ap
 - **What is missing:** Keychain storage of secrets (for now the app's private folder). Bluetooth does not work in the simulator; a real iPhone or iPad is needed for it.
 - **Building (Mac with Xcode):** run `xcodegen` in the `iosApp` folder and open `module.xcodeproj`; the Kotlin part builds itself (`./kotlin`). Details in [iosApp/README.md](iosApp/README.md).
 - **Installing without a paid Apple account:** `./scripts/build-ios-ipa.sh` creates one unsigned `.ipa` for iPhone and iPad (`build/MT_SW_APP-iOS_<version>.ipa`; it can also be built on GitHub in "Build Binaries (Manual)") that AltStore or Sideloadly signs with the installer's own Apple ID. With a free Apple ID the app works for 7 days and must then be installed again. A Mac is not needed for the installation itself.
+
+## More features
+
+Most of these are in **Settings → MT_SW features**. Fuller descriptions are in the app: Help and documentation → "MT_SW features".
+
+### Several devices
+
+- **Connection center:** up to three saved devices, each with a permanent connection, in the background too. The chooser in the top bar switches the view and disconnects nothing; every device has its own database and keeps collecting messages, nodes, positions and telemetry in the background.
+- **Multiplexer TCP/BT:** other programs connect to the app as if it were the device (network or Bluetooth); off by default, with restrictions (read only, blocking administration and messages).
+- **Device comparison** (cards side by side) and a **Console** with simple commands.
+
+### Messages and safety in the field
+
+- **SOS screen:** a big button, an alarm with your position to chosen channels and nodes; the SOS button is also in the top bar.
+- **Message archive:** a copy in a chosen folder (text, CSV, Markdown), optionally encrypted with a password, with restoring.
+- **Received in 24 hours:** messages saved the moment they arrive, readable even after a crash.
+- **Photo from the camera** in a chat (Android, iPhone/iPad).
+
+### Map, terrain and antennas
+
+- **Hikes:** route recording with photos, statistics, coverage logging on the way, playback and sharing by link.
+- **Signal measurements:** a route coloured by signal strength, comparison of two routes, KML export, a virtual 3D walk along the route; separately, route recording with GPX export.
+- **Layers:** approximate node coverage and "Propagation (weather forecast)".
+- **Terrain panorama** and **antenna calculator** (many antenna types with a drawing, dimensions and feed-line losses).
+
+### Keeping an eye on the network
+
+- **Node watch** (a notification when a node goes silent) and the node availability history.
+- **Activity status** next to a node: whether someone is connected to it.
+- **Weekly network report** (off by default).
+
+### Assistant, translator and dictation
+
+They run on the device; models are downloaded in the app. The list of models and availability depend on the version (the browser has fewer).
+
+### Radio firmware update
+
+- Choose "Original" or "Our MT_SW"; MT_SW_FIRMWARE is downloaded from our releases with a checksum check and can be saved for later, to be flashed without internet.
+- A copy of the device settings before an update (with restore) and nRF52 Bluetooth update settings for a weak link.
+
+### Look, data and languages
+
+- One **Look** screen: themes and colour intensity, fonts, icon, the floating bottom bar.
+- **Data interval** (readings every 1–60 minutes) and an always-on log of the last 24 hours.
+- The app is translated into many languages; apart from Polish and English the translations are largely machine-made.
 
 ## Node and mesh network management
 
@@ -456,15 +548,15 @@ The node details of a remote node hold our own panel of remote lists (in this fo
 
 - **Offline maps also work for OpenStreetMap** — in the map layers sheet, downloading the visible area now also works for the default OpenStreetMap and the other raster basemaps (before, only vector styles). Note: the OSM server dislikes bulk downloads, so download small areas.
 
-The map engine (Android and desktop) now uses the shared, natively rendered **MapLibre** library — adopted from upstream in place of the earlier, hand-written renderer (osmdroid on Android, a custom OSM tile renderer on Compose Canvas on desktop). Reasons for the switch: faster native (GPU) rendering, and no longer having to maintain a separate map engine on every sync with upstream.
+The map engine now uses the shared, natively rendered **MapLibre** library — adopted from upstream in place of the earlier, hand-written renderer (osmdroid on Android, a custom OSM tile renderer on Compose Canvas on desktop). Reasons for the switch: faster native (GPU) rendering, and no longer having to maintain a separate map engine on every sync with upstream.
 
 Since v6 the map engine is rebuilt (maplibre-compose 0.22) and shared by Android, TV, desktop, iPhone/iPad and the web; our map layers, gestures and look were moved onto it.
 
 What this means in practice:
 
 - **Desktop gets a map "for free" now** — the desktop "Map" tab used to be an empty placeholder, then a from-scratch custom renderer; it now uses the same shared component as Android, so features like GeoJSON/KML layer import, offline tile downloads, and map filters come from the shared module rather than a desktop-only implementation.
-- **Mesh Link Planner** (radio coverage simulation) now runs natively inside the app on Android and desktop — see the "Mesh Link Planner" section below.
-- The node-detail mini-map, the position-track map, and the main map screen all use the same shared component on both platforms.
+- **Mesh Link Planner** (radio coverage simulation) now runs natively inside the app on every version — see the "Mesh Link Planner" section below.
+- The node-detail mini-map, the position-track map, and the main map screen all use the same shared component on every platform.
 - Clicking a node on the desktop map still opens the node list first, then details — that behavior survived the switch to the new map engine.
 - **Terrain and weather overlays enabled by default** — the hillshade overlay (useful for judging LoRa range limited by terrain) and the NOAA weather radar overlay are now checked as soon as the map opens, instead of requiring a manual toggle in the layers menu.
 - **Smaller node chips with a tail pointing at the exact GPS position** — the chip badge is now more compact, with a small rounded tail underneath pointing at the node's precise coordinate instead of being centered over it.
@@ -489,12 +581,12 @@ What this means in practice:
 - Restored the missing **auto-load chat images** toggle (lost during an upstream merge).
 - **The node detail third column (metrics/traceroute) on desktop now follows the selected node** — previously, clicking a different node in the list left the third column (e.g. an open Device Metrics view) showing the previously selected node; it now switches to the same screen type for the newly selected node.
 - **Fast-scroll sidebar on desktop** — every long list in the app (nodes, messages, contacts, node metrics/log screens, app logs, the debug panel, radio/module config screens, the main Settings menu, the "Network Health" screen) now has a draggable thumb along the right edge to jump straight to any point in the list — useful on desktop, where navigation is mouse/wheel-only, unlike a phone's touch scrolling. Desktop-only — Android/iOS lists behave exactly as before (touch/swipe).
-- **Fixed the map not rendering at all in the packaged desktop build (the MSI installer)** — worked fine via `gradlew run`, but in the packaged build the map renderer's LWJGL/Vulkan backend never came up at all, because ProGuard stripped LWJGL classes that get picked at runtime via reflection (`Class.forName`), since nothing referenced them directly in bytecode — the app couldn't build LWJGL's memory backend and the map never drew a first frame. Added the matching ProGuard keep rules; no effect on size or behavior outside map rendering.
-- **Added macOS (ARM64) native libraries to the desktop jar** — a build made on Windows only bundles the graphics (Skiko) libraries for whatever OS Gradle happens to run on, so running that same jar on a Mac failed with a missing `libskiko-macos-arm64.dylib` and the app never drew a window at all; one build made on Windows now also includes the full Apple Silicon libraries.
+- **Fixed the map not rendering at all in the packaged desktop build (the MSI installer)** — worked fine when run from the source, but in the packaged build the map renderer's LWJGL/Vulkan backend never came up at all, because ProGuard stripped LWJGL classes that get picked at runtime via reflection (`Class.forName`), since nothing referenced them directly in bytecode — the app couldn't build LWJGL's memory backend and the map never drew a first frame. Added the matching ProGuard keep rules; no effect on size or behavior outside map rendering.
+- **Added macOS (ARM64) native libraries to the desktop jar** — a build made on Windows only bundles the graphics (Skiko) libraries for whatever OS it is built on, so running that same jar on a Mac failed with a missing `libskiko-macos-arm64.dylib` and the app never drew a window at all; one build made on Windows now also includes the full Apple Silicon libraries.
 
 ## "Network Health" screen
 
-A new, sixth tab in the bottom navigation (between Nodes and Map) that doesn't exist in the original app:
+A separate tab in the bottom navigation (after Nodes) that doesn't exist in the original app:
 
 - **7 metric categories** per node: power (battery/voltage/current), signal (SNR/RSSI/noise floor, with a hop-count fallback when there are no direct readings), network (channel/air utilization), environment (temperature/humidity/pressure), **resources** (node host CPU/memory/flash/PSRAM — requires custom firmware with extended telemetry), traffic (TX/RX/duplicates/relayed/corrupted), and neighbors.
 - **Filter by rating** — tapping a count in the "Network condition" card (e.g. "3 Bad") lists only the nodes with that rating; every tab keeps its own filter, and a second tap clears it.
@@ -507,7 +599,7 @@ A new, sixth tab in the bottom navigation (between Nodes and Map) that doesn't e
 
 A dedicated screen reachable from the node detail screen (Administration → "On-Demand Diagnostics"), separate from remote GPIO control. Lets you query any node in range for current stats on demand, instead of waiting for periodic telemetry broadcasts.
 
-- **10 query types**: node stats (battery, uptime, CPU/heap/flash/PSRAM, flood and nexthop counters, hop-limit blocks), ping (RSSI/SNR), nodes online, routing error history, port usage counters, air activity, recent packet exchange log, average RX time history, RX packet count history, the MT_SW firmware version and, from MT_SW_FIRMWARE v3, the LAN statistics (the node's IP address on Wi-Fi or Ethernet, UDP on the local network, MQTT and the broker connection).
+- **11 query types**: node stats (battery, uptime, CPU/heap/flash/PSRAM, flood and nexthop counters, hop-limit blocks), ping (RSSI/SNR), nodes online, routing error history, port usage counters, air activity, recent packet exchange log, average RX time history, RX packet count history, the MT_SW_FIRMWARE version and, from MT_SW_FIRMWARE v3, the LAN statistics (the node's IP address on Wi-Fi or Ethernet, UDP on the local network, MQTT and the broker connection).
 - Responses arrive on a dedicated protocol port (354) and are decoded live from the existing mesh event log — the same data pattern as the "Network Health" screen, nothing is persisted separately.
 - **Requires custom firmware with the OnDemand module** — the protocol is defined in a small `ondemand.proto` Wire module bundled directly with the app (it used to live in a separate protobufs fork, [MT_SW_PROTOBUFS](https://github.com/MT-SW/MT_SW_PROTOBUFS)); on older or stock firmware the buttons send the request, but the node never responds.
 - **Feature origin** — adapted from a historical firmware fork (`musznik/firmware`, `trunk-io/update-trunk` branch).
@@ -580,6 +672,7 @@ A mode that surfaces air traffic that would normally just vanish — every packe
 - **Node color picker when generating a key** — on the Security screen, next to the private key field, there's a color picker; the app grinds random X25519 keys locally on the phone (a few parallel threads, with a tolerance slider) until it finds one whose resulting node color is close enough to the chosen one. Since the tolerance allows some spread, the app shows the chosen color next to the actual result before the key is applied — you can accept it or search again; the key only goes into the field once confirmed, with no auto-save. Requires custom firmware that derives the node number from the public key (firmware 2.8+) — on older firmware the confirm button is grayed out and shows a message about the required update instead of grinding a key that wouldn't produce the expected color once connected to the device anyway.
 
 ## Branding and customization
+
 - **Buttons on the left (left-handed)** — MT_SW features → Look. Buttons are on the right by default; when turned on, the buttons of windows and cards, the floating buttons, close crosses, switches and tick boxes (the text is then on the right), buttons and icons in list rows and the “−/+” counters move to the left, on every version. On the map the zoom buttons, the arrows and the map credit move to the left, and what was on the left moves to the right. Centred things (also the bar at the top of the map) stay where they are. The setting is in the settings backup.
 - **Dark map** — in a dark theme the default map is dark until you pick another from the list (“OpenStreetMap – dark” is there too).
 - **A quick return to the map (iPhone and iPad)** — after the first opening the map stays in memory (nothing is drawn in the background) and comes back without waiting; it is released when the phone runs short of memory.
@@ -593,20 +686,25 @@ A mode that surfaces air traffic that would normally just vanish — every packe
 - A dedicated system-tray icon for the desktop build, matching the rest of the branding.
 - The **"About" screen** now points to this fork's own repository (not the upstream project) and shows an explicit "unofficial fork, not affiliated with Meshtastic LLC" disclaimer — in line with the GPL-3.0 license and Meshtastic LLC's trademark policy.
 - **Fixed an overly harsh Alert (SOS) notification sound** — the alert channel had its own dedicated sound file played in alarm mode; the app now uses the default system notification sound, matching every other notification channel.
-- **Color-coded device connection status icon** — gold when connected, white while connecting/reconnecting, red when disconnected, yellow when the device is asleep; plus a brief flash of the icon itself and a matching glow, green when transmitting and blue when receiving data.
 - The desktop build renamed to match the mobile app's name, with a Privacy section added to its settings (previously missing on desktop even though the underlying logic already existed).
 - Detection of the custom firmware edition used on the Świętokrzyskie network — the app shows a readable name instead of the raw technical value.
 - A generated PL translation file filling in roughly 1,000 previously untranslated strings (the app was only about 43% translated into Polish).
 
+## Labels, transparent mode, channel key lock (v6)
+
+- QR code labels on a Niimbot D110 and B1: Android, desktop, iPhone/iPad (Android only in the original).
+- Transparent mode warning, with sending held.
+- Red open lock on a reply encrypted with a channel key.
+
 ## Bluetooth connectivity
 
 - **Fixed unreliable reconnection to an already-paired device** — on some phones (confirmed on Xiaomi/MIUI) the app could fail to reconnect to a node after it briefly went out of range or powered off, even though the device remained paired; the only working workaround was manually unpairing and re-pairing. Fixed by: refreshing the GATT service cache on every connect (not just reactively after a detected problem), negotiating MTU explicitly with an automatic retry instead of a single attempt fired immediately after service discovery, and additional detection/recovery mechanisms that keep working even when a manual stop-and-retry would otherwise reset the failure counter.
-- **Fixed BLE device discovery not working on desktop (Windows)** — the app would scan indefinitely without ever finding a device, even though the phone saw the same node fine. Root cause: a Kable library bump (0.44.3 → 0.45.0) pulled in a newer version of the Rust `btleplug` backend that unconditionally enables `SetAllowExtendedAdvertisements` on Windows/WinRT, which makes some BT adapters completely invisible to scanning (a confirmed upstream btleplug bug). Fixed by pinning Kable back to 0.44.3. Since 28 November 2026 the app uses Kable 0.46.0 with a newer `btleplug`; Windows scanning is still to be checked.
+- **Fixed BLE device discovery not working on desktop (Windows)** — the app would scan indefinitely without ever finding a device, even though the phone saw the same node fine. Root cause: a Kable library bump (0.44.3 → 0.45.0) pulled in a newer version of the Rust `btleplug` backend that unconditionally enables `SetAllowExtendedAdvertisements` on Windows/WinRT, which makes some BT adapters completely invisible to scanning (a confirmed upstream btleplug bug). Fixed by pinning Kable back to 0.44.3. Since 28 November 2026 the app uses Kable 0.46.1 with a newer `btleplug`; Windows scanning is still to be checked.
 - **The list of recently used network (WiFi/TCP) devices remembers up to 20 entries** instead of 3. The Bluetooth list had no limit — it shows every device paired in the system.
 
 ## Mesh Link Planner
 
-The native **Mesh Link Planner** (radio coverage simulation, available on Android and desktop) replaces the former hosted Site Planner — it runs entirely inside the app, with no browser and no server.
+The native **Mesh Link Planner** (radio coverage simulation, available on every version) replaces the former hosted Site Planner — it runs entirely inside the app, with no browser and no server.
 
 - **Two independent points A and B** — each can be set from the node list, by tapping the map, by typed coordinates, or from the connected station.
 - **Terrain from the Mapterhorn DEM** — ground altitude under a point is determined automatically or entered manually.
@@ -680,7 +778,7 @@ GPL v3 compliance: the full license text is in the [LICENSE](LICENSE) file, and 
 ## Status and caveats
 
 - This is a personal, work-in-progress fork — some changes are build-verified and tested on-device, others are still awaiting confirmation in the field.
-- No official releases/tags — changes are kept up to date directly on the `main` branch.
+- Releases and test versions are on the [releases page](https://github.com/MT-SW/MT_SW_APP/releases); current changes are on the `main` branch.
 - Full list of fork changes: [CHANGELOG.md](CHANGELOG.md) (section “MT_SW — fork changes”).
 - The fork uses the same GPL-3.0 license as the upstream project.
 
