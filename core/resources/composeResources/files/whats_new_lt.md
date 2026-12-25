@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- Mazgo išsamios informacijos įvedimo laukai turi suapvalintus kampus kaip ir kiti.
 - Užuominos virš mazgo išsamios informacijos mygtukų yra auksinės juostos, išaugančios iš mygtuko, su aiškesniais pavadinimais.
 - Mazgo išsamiai žymeklio paryškinimas turi suapvalintus kampus ir lieka kortelės ribose.
 - **Ryšio planuotojas: vaizdas iš karto.** Žodinis vertinimas, trukdantis reljefas pažymėtas grafike, maršrutizatoriai skaičiuojami su 25 m stiebu, bazinės stotys – su 10 m, taškus A ir B pasirenkate patys, įrašytas reljefas veikia be interneto visoje savo srityje, o be reljefo duomenų planuotojas apskaičiuoja, ką gali, ir praneša, ko trūksta.

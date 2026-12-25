@@ -32,6 +32,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- Solutietojen syötekentillä on pyöristetyt kulmat kuten muilla.
 - Vihjeet painikkeiden yllä solmun tiedoissa ovat kultaisia palkkeja, jotka kasvavat painikkeesta, selkeämmillä nimillä.
 - Solmun tiedoissa osoittimen korostuksella on pyöristetyt kulmat, ja se pysyy kortin sisällä.
 - **Linkkisuunnittelija: näkyvyys yhdellä silmäyksellä.** Sanallinen arvio, häiritsevä maasto merkitty kaavioon, reitittimet lasketaan 25 m mastolla ja tukiasemat 10 m mastolla, pisteet A ja B valitset itse, tallennettu maasto toimii ilman nettiä koko alueellaan, ja ilman maastotietoja suunnittelija laskee sen, mikä on mahdollista, ja kertoo, mitä puuttuu.

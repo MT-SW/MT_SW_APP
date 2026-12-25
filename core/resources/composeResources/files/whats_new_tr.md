@@ -32,6 +32,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- Düğüm ayrıntılarındaki giriş alanlarının köşeleri, diğerleri gibi yuvarlatılmış.
 - Düğüm ayrıntılarındaki düğmelerin üstündeki ipuçları, düğmeden çıkan altın renkli çubuklardır; daha açık adlarla.
 - Düğüm ayrıntılarında imleç vurgulaması yuvarlatılmış köşelere sahiptir ve kartın içinde kalır.
 - **Bağlantı planlayıcı: görüş bir bakışta.** Sözlü bir karar, yoldaki arazi grafikte işaretli, yönlendiriciler 25 m direkle ve baz istasyonları 10 m ile hesaplanır, A ve B noktalarını siz seçersiniz, kaydedilmiş arazi tüm alanında internetsiz çalışır ve arazi verisi yoksa planlayıcı yapabildiğini hesaplar ve neyin eksik olduğunu söyler.

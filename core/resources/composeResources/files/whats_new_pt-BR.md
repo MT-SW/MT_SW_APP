@@ -32,6 +32,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- Os campos de entrada nos detalhes do nó têm cantos arredondados, como o resto.
 - As dicas sobre os botões nos detalhes do nó são barras douradas que saem do botão, com nomes mais claros.
 - Nos detalhes do nó, o realce ao passar o ponteiro tem cantos arredondados e fica dentro do cartão.
 - **Planejador de enlace: a visada num relance.** Um veredito em palavras, o terreno que atrapalha marcado no gráfico, os roteadores considerados com mastro de 25 m e as estações base com 10 m, você escolhe os pontos A e B, o terreno salvo funciona sem internet em toda a sua área e, sem dados do terreno, o planejador calcula o que pode e diz o que falta.

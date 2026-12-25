@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- Os campos de entrada nos detalles do nodo teñen cantos redondeados como o resto.
 - As pistas sobre os botóns nos detalles do nodo son barras douradas que saen do botón, con nomes máis claros.
 - Nos detalles do nó, o realce ao pasar o punteiro ten cantos redondeados e queda dentro da tarxeta.
 - **Planificador de ligazóns: a vista dun vistazo.** Un veredicto en palabras, o terreo que estorba marcado no gráfico, os routers cun mastro de 25 m e as estacións base con 10 m, ti escolles os puntos A e B, o terreo gardado funciona sen internet en toda a súa zona e, sen datos do terreo, o planificador calcula o que pode e di que falta.

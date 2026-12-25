@@ -32,6 +32,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Pole pro zadávání v detailech uzlu mají zaoblené rohy jako ostatní.
 - Nápovědy nad tlačítky v detailu uzlu jsou zlaté pruhy, které vyrůstají z tlačítka, s jasnějšími názvy.
 - V detailu uzlu má zvýraznění při najetí myší zaoblené rohy a zůstává uvnitř karty.
 - **Plánovač spojů: výhled na první pohled.** Verdikt slovy, překážející terén vyznačený v grafu, routery se počítají se stožárem 25 m a základnové stanice 10 m, body A a B vybíráte sami, uložený terén funguje bez internetu v celé své oblasti a bez dat o terénu plánovač spočítá, co jde, a řekne, co chybí.

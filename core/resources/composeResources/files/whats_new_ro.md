@@ -32,6 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Câmpurile de introducere din detaliile nodului au colțuri rotunjite, ca restul.
 - Sugestiile de deasupra butoanelor din detaliile nodului sunt bare aurii care ies din buton, cu nume mai clare.
 - În detaliile nodului, evidențierea la cursor are colțuri rotunjite și rămâne în interiorul cardului.
 - **Planificatorul de legătură: vederea dintr-o privire.** Un verdict în cuvinte, terenul care stă în cale marcat pe grafic, routerele luate cu un catarg de 25 m și stațiile de bază cu 10 m, alegeți singur punctele A și B, terenul salvat funcționează offline pe toată suprafața lui și, fără date despre teren, planificatorul calculează ce poate și spune ce lipsește.

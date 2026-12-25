@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Pola do wpisywania w szczegółach węzła mają zaokrąglone rogi jak pozostałe.
 - Dymki nad przyciskami w szczegółach węzła to złote belki, które wyrastają z przycisku, z czytelniejszymi nazwami.
 - W szczegółach węzła pod myszką podświetlenie ma zaokrąglone rogi i nie dochodzi do krawędzi karty.
 - **Planer łącza: widoczność na pierwszy rzut oka.** Ocena słowna, przeszkody zaznaczone na wykresie, routery liczone z masztem 25 m, stacje bazowe 10 m, punkty A i B wybierasz sam, zapisany teren działa bez internetu w całym obszarze, a bez danych terenu planer liczy to, co się da, i mówi, czego brakuje.

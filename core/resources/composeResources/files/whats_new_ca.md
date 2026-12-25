@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- Els camps de text als detalls del node tenen cantonades arrodonides, com la resta.
 - Les ajudes sobre els botons als detalls del node són barres daurades que surten del botó, amb noms més clars.
 - Als detalls del node, el ressaltat del punter té cantonades arrodonides i es queda dins de la targeta.
 - **Planificador d’enllaços: la visibilitat d’un cop d’ull.** Un veredicte amb paraules, el terreny que molesta marcat al gràfic, els routers amb un mastil de 25 m i les estacions base amb 10 m, tu tries els punts A i B, el terreny desat funciona sense internet a tota la seva zona i, sense dades del terreny, el planificador calcula el que pot i diu què falta.

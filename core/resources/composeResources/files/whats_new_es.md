@@ -32,6 +32,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- Los campos de entrada en los detalles del nodo tienen esquinas redondeadas como el resto.
 - Las pistas sobre los botones en los detalles del nodo son barras doradas que salen del botón, con nombres más claros.
 - En los detalles del nodo, el resaltado al pasar el puntero tiene esquinas redondeadas y se queda dentro de la tarjeta.
 - **Planificador de enlaces: la visibilidad de un vistazo.** Un veredicto en palabras, el terreno que estorba marcado en el gráfico, los routers con un mástil de 25 m y las estaciones base con 10 m, tú eliges los puntos A y B, el terreno guardado funciona sin internet en toda su zona y, sin datos del terreno, el planificador calcula lo que puede y dice qué falta.

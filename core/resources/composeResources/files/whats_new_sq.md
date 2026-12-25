@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- Fushat e futjes te detajet e nyjës kanë qoshe të rrumbullosura si pjesa tjetër.
 - Ndihmat mbi butonat në detajet e nyjës janë shirita të artë që dalin nga butoni, me emra më të qartë.
 - Në detajet e nyjës, theksimi i kursorit ka qoshe të rrumbullakosura dhe qëndron brenda kartës.
 - **Planifikuesi i lidhjes: pamja me një vështrim.** Një vlerësim me fjalë, terreni që pengon i shënuar në grafik, ruterët merren me shtyllë 25 m dhe stacionet bazë me 10 m, pikat A dhe B i zgjidhni vetë, terreni i ruajtur funksionon pa internet në të gjithë zonën e tij dhe, pa të dhëna për terrenin, planifikuesi llogarit atë që mundet dhe thotë çfarë mungon.
