@@ -30,7 +30,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipDefaults
@@ -226,7 +225,7 @@ fun QrDialog(
                     // label on desktop, where standards section 4 asks for one on an icon-only control.
                     TooltipBox(
                         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                        tooltip = { PlainTooltip { Text(stringResource(Res.string.copy)) } },
+                        tooltip = { HintBubble(stringResource(Res.string.copy)) },
                         state = rememberTooltipState(),
                     ) {
                         IconButton(

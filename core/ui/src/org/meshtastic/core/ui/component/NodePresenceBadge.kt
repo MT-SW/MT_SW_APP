@@ -24,8 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
@@ -114,7 +112,7 @@ fun NodePresenceBadge(presence: NodePresence, state: NodePresenceState, modifier
 
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { PlainTooltip { Text(tooltip) } },
+        tooltip = { HintBubble(tooltip) },
         state = rememberTooltipState(),
     ) {
         Box(modifier = modifier.size(20.dp), contentAlignment = Alignment.Center) {

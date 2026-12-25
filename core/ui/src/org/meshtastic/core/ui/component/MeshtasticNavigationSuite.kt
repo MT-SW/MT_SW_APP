@@ -41,7 +41,6 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -368,15 +367,13 @@ private fun NavigationIconContent(
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = {
-            PlainTooltip {
-                Text(
-                    if (isConnectionsRoute) {
-                        connectionTooltipLabel(restarting, connectionState)
-                    } else {
-                        stringResource(destination.label)
-                    },
-                )
-            }
+            HintBubble(
+                if (isConnectionsRoute) {
+                    connectionTooltipLabel(restarting, connectionState)
+                } else {
+                    stringResource(destination.label)
+                },
+            )
         },
         state = rememberTooltipState(),
     ) {

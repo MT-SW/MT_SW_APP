@@ -21,6 +21,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalContentColor
@@ -32,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.Clipboard
@@ -52,6 +54,8 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.createClipEntry
+
+private const val ROW_CORNER_DP = 12
 
 /**
  * A list item with an optional [leadingIcon], headline [text], optional [supportingText], and optional [trailingIcon].
@@ -156,7 +160,8 @@ fun BasicListItem(
     onLongClickLabel: String? = null,
 ) {
     // The assistant can point at a setting by its title: the row then blinks (see [assistantHighlight]).
-    val marked = modifier.assistantHighlight(text)
+    // MT_SW: the highlight under the pointer has rounded corners, not the sharp ones of a rectangle.
+    val marked = modifier.assistantHighlight(text).clip(RoundedCornerShape(ROW_CORNER_DP.dp))
     val tvMode = LocalTvMode.current
     if (onClick != null && !tvMode) {
         ListItem(

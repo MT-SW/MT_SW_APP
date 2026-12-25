@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.node.component
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -24,6 +25,7 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.GPSFormat
@@ -68,7 +70,8 @@ fun LinkedCoordinatesItem(
     val copyLabel = stringResource(Res.string.copy)
 
     BasicListItem(
-        modifier = modifier.semantics { role = Role.Button },
+        // Inset like the other rows of the card, so its highlight does not reach the edges.
+        modifier = modifier.padding(horizontal = 4.dp).semantics { role = Role.Button },
         text = stringResource(Res.string.last_position_update),
         leadingIcon = MeshtasticIcons.LocationOn,
         supportingText = "$ago • $coordinates$elevationText",
