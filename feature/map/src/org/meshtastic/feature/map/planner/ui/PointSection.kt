@@ -190,6 +190,7 @@ private fun SourceChip(icon: ImageVector, label: String, onClick: () -> Unit) {
         onClick = onClick,
         leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) },
         label = { Text(label) },
+        shadowOnly = true,
     )
 }
 

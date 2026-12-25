@@ -24,7 +24,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AssistChip as MaterialAssistChip
 import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.Button as MaterialButton
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonElevation
@@ -32,8 +34,11 @@ import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.ChipColors
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton as MaterialFilledTonalButton
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton as MaterialOutlinedButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -58,10 +63,6 @@ import androidx.compose.ui.unit.dp
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
-import androidx.compose.material3.AssistChip as MaterialAssistChip
-import androidx.compose.material3.Button as MaterialButton
-import androidx.compose.material3.FilledTonalButton as MaterialFilledTonalButton
-import androidx.compose.material3.OutlinedButton as MaterialOutlinedButton
 
 /** The least share of a button's colour that stays when the look makes it see-through, so its letters stay readable. */
 private const val BUTTON_MIN_ALPHA = 0.8f
@@ -714,14 +715,25 @@ fun AssistChip(
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
     colors: ChipColors = AssistChipDefaults.assistChipColors(),
+    shadowOnly: Boolean = false,
 ) {
     MaterialAssistChip(
         onClick = onClick,
         label = label,
-        modifier = modifier.styledControl(AssistChipDefaults.shape),
+        // The room for the finger comes first: the look was drawn over it too and stuck out above and below the chip.
+        modifier =
+        if (shadowOnly) modifier else modifier.minimumInteractiveComponentSize().styledControl(AssistChipDefaults.shape),
         enabled = enabled,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         colors = colors,
+        elevation =
+        if (shadowOnly) {
+            AssistChipDefaults.assistChipElevation(elevation = CHIP_SHADOW_DP.dp)
+        } else {
+            AssistChipDefaults.assistChipElevation()
+        },
     )
 }
+
+private const val CHIP_SHADOW_DP = 3
