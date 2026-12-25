@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Der Gerätebildschirm erscheint in den Farben seines Displays: in der Bildschirmvorschau und unter Android auch auf dem 3D-Modell (wenn das Modell sie angibt).
 - Verbindungen: Die Karten der drei Geräte gleiten beim Umschalten flüssig, ohne Sprung.
 - Ansichten mit Knotenliste nutzen jetzt eine gemeinsame Liste, so belastet die App Telefon und Computer weniger.
 - Verbindungen: „Verbinden“ und „Aus der Liste entfernen“ stehen nebeneinander über die ganze Breite der Karte.
@@ -149,6 +150,7 @@
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
+- In Sprachen mit Schreibrichtung von rechts nach links zeigen der Sendepfeil und die Seitenpfeile in die richtige Richtung.
 - Verbindungen: Bluetooth-Gerätekarten springen beim Scrollen nicht mehr.
 - Chat: Die erste Nachricht gleitet von unten herein, wie die folgenden.
 - Wanderungen: Optionen, die nicht in eine Zeile passen, rutschen in die nächste Zeile, statt gequetscht zu werden.

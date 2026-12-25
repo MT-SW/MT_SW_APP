@@ -396,9 +396,11 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * Tryb dla leworęcznych jest gotowy: na lewo przechodzą też krzyżyki, przełączniki, wiersze list i liczniki „−/+”.
 * Połączenia: „Połącz” i „Usuń z listy” obok siebie.
 * Ekrany z listą węzłów korzystają z jednej wspólnej listy, więc aplikacja mniej obciąża telefon i komputer.
+* Ekran urządzenia ma kolory jego wyświetlacza: w podglądzie ekranu, a na Androidzie także na modelu 3D (gdy model je podaje).
 * Rozmowa: pierwsza wiadomość wjeżdża od dołu jak następne.
 * Połączenia: płynne przełączanie kart urządzeń, bez skoku.
 * Połączenia: karty urządzeń Bluetooth nie przeskakują przy przewijaniu.
+* W językach pisanych od prawej do lewej strzałka wysyłania i strzałki w bok wskazują właściwą stronę.
 * Mapa dla leworęcznych: przyciski przybliżania i informacja po lewej, reszta po prawej.
 * Wędrówki: opcje, które się nie mieszczą, przechodzą do następnego rzędu.
 * Zdjęcie z rozmowy na pełnym ekranie: „Zapisz” stoi tuż obok „X” (dla leworęcznych oba po lewej).
@@ -1708,9 +1710,11 @@ Every new change goes under the heading of the current version.
 * The left-handed mode is finished: close crosses, switches, list rows and the “−/+” counters move to the left too.
 * Connections: “Connect” and “Remove from the list” side by side.
 * Screens that list nodes now share one list, so the app puts less load on the phone and computer.
+* The device screen is shown in the colours of its display: in the screen preview, and on Android also on the 3D model (when the model provides them).
 * Chat: the first message slides in from the bottom like the next ones.
 * Connections: smooth switching between the device cards, without a jump.
 * Connections: Bluetooth device cards no longer jump while scrolling.
+* In right-to-left languages the send arrow and the side arrows point the right way.
 * Map for the left-handed: zoom buttons and credit on the left, the rest on the right.
 * Hikes: options that do not fit go to the next row.
 * A full-screen chat photo: “Save” stands right beside the “X” (both on the left for the left-handed).

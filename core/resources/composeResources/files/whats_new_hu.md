@@ -32,6 +32,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- Az eszköz képernyője a kijelzőjének színeiben jelenik meg: a képernyő előnézetében, Androidon a 3D modellen is (ha a modell megadja őket).
 - Kapcsolatok: a három eszköz kártyái simán csúsznak át váltáskor, ugrás nélkül.
 - A csomópontlistát mutató képernyők már egy közös listát használnak, így az alkalmazás kevésbé terheli a telefont és a számítógépet.
 - Kapcsolatok: a „Csatlakozás” és a „Törlés a listából” egymás mellett, a kártya teljes szélességében van.
@@ -149,6 +150,7 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- A jobbról balra írt nyelveken a küldés nyíl és az oldalsó nyilak a helyes irányba mutatnak.
 - Kapcsolatok: a Bluetooth-eszközök kártyái görgetéskor már nem ugrálnak.
 - Beszélgetés: az első üzenet alulról csúszik be, ahogy a következők.
 - Túrák: a sorba nem férő lehetőségek a következő sorba kerülnek, ahelyett hogy összenyomódnának.

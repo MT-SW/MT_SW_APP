@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- A pantalla do dispositivo móstrase coas cores do seu visor: na vista previa, e en Android tamén no modelo 3D (cando o modelo as indica).
 - Conexións: as tarxetas dos tres dispositivos deslízanse con suavidade ao cambiar, sen saltos.
 - As pantallas con lista de nodos comparten unha soa lista, así a aplicación carga menos o teléfono e o ordenador.
 - Conexións: «Conectar» e «Eliminar da lista» están un ao lado do outro en toda a largura da tarxeta.
@@ -149,6 +150,7 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
+- Nos idiomas de dereita a esquerda, a frecha de envío e as frechas laterais apuntan cara ao lado correcto.
 - Conexións: as tarxetas dos dispositivos Bluetooth xa non saltan ao desprazarse.
 - Chat: a primeira mensaxe entra desde abaixo, como as seguintes.
 - Excursións: as opcións que non caben nunha fila pasan á seguinte en lugar de quedar apertadas.

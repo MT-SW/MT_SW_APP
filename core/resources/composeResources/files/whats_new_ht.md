@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Ekran aparèy la parèt ak koulè afichaj li: nan apèsi ekran an, epi sou Android tou sou modèl 3D a (lè modèl la bay yo).
 - Koneksyon: kat twa aparèy yo glise dousman lè w chanje, san saut.
 - Ekran ki gen lis nœud yo pataje yon sèl lis kounye a, kidonk aplikasyon an mwens chaje telefòn ak òdinatè a.
 - Koneksyon yo: “Konekte” ak “Retire nan lis la” kanpe kòt a kòt sou tout laj kat la.
@@ -149,6 +150,7 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
+- Nan lang ki ekri sot adwat ale agoch, flèch voye a ak flèch sou kote yo montre bon direksyon an.
 - Koneksyon: kat aparèy Bluetooth yo pa sote ankò lè w ap defile.
 - Chat: premye mesaj la glise soti anba, menm jan ak sa k ap vini apre yo.
 - Randone: opsyon ki pa rantre nan yon sèl liy ale nan liy ki vin apre a olye yo sere.

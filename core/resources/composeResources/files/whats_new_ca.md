@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- La pantalla del dispositiu es mostra amb els colors del seu visor: a la previsualització, i a Android també al model 3D (quan el model els indica).
 - Connexions: les targetes dels tres dispositius llisquen amb fluïdesa en canviar, sense salts.
 - Les pantalles amb llista de nodes comparteixen una sola llista, així l’aplicació carrega menys el telèfon i l’ordinador.
 - Connexions: «Connecta» i «Elimina de la llista» són una al costat de l'altra a tota l'amplada de la targeta.
@@ -149,6 +150,7 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
+- En idiomes de dreta a esquerra, la fletxa d’enviar i les fletxes laterals apunten cap al costat correcte.
 - Connexions: les targetes dels dispositius Bluetooth ja no salten en desplaçar-se.
 - Xat: el primer missatge entra des de baix, igual que els següents.
 - Excursions: les opcions que no caben en una fila passen a la següent en lloc de quedar apretades.

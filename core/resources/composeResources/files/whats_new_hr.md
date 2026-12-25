@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Zaslon uređaja prikazuje se u bojama njegova zaslona: u pregledu zaslona, a na Androidu i na 3D modelu (kad ih model navodi).
 - Veze: kartice triju uređaja glatko klize pri prebacivanju, bez skoka.
 - Zasloni s popisom čvorova sada koriste jedan zajednički popis, pa aplikacija manje opterećuje telefon i računalo.
 - Veze: „Poveži“ i „Ukloni s popisa“ stoje jedno uz drugo na cijeloj širini kartice.
@@ -149,6 +150,7 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- U jezicima koji se pišu zdesna nalijevo strelica slanja i bočne strelice pokazuju u pravom smjeru.
 - Veze: kartice Bluetooth uređaja više ne skaču pri pomicanju.
 - Razgovor: prva poruka klizi odozdo kao i sljedeće.
 - Izleti: opcije koje ne stanu u jedan red prelaze u sljedeći, umjesto da budu sabijene.

@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Ekran urządzenia ma kolory jego wyświetlacza: w podglądzie ekranu, a na Androidzie także na modelu 3D (gdy model je podaje).
 - Połączenia: karty trzech urządzeń przesuwają się płynnie przy przełączaniu, bez skoku.
 - Ekrany z listą węzłów korzystają z jednej wspólnej listy, więc aplikacja mniej obciąża telefon i komputer.
 - Połączenia: „Połącz” i „Usuń z listy” stoją obok siebie na całą szerokość karty.
@@ -151,6 +152,7 @@
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
+- W językach pisanych od prawej do lewej strzałka wysyłania i strzałki w bok wskazują właściwą stronę.
 - Połączenia: karty urządzeń Bluetooth nie przeskakują przy przewijaniu.
 - Rozmowa: pierwsza wiadomość wjeżdża od dołu tak jak następne.
 - Wędrówki: opcje, które się nie mieszczą w rzędzie, przechodzą do następnego, zamiast się ściskać.

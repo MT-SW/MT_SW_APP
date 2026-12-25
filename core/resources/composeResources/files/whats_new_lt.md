@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- Įrenginio ekranas rodomas jo ekrano spalvomis: ekrano peržiūroje, o „Android“ ir ant 3D modelio (kai modelis jas nurodo).
 - Ryšiai: trijų įrenginių kortelės perjungiant sklandžiai slysta, be šuolio.
 - Ekranai su mazgų sąrašu dabar naudoja vieną bendrą sąrašą, todėl programa mažiau apkrauna telefoną ir kompiuterį.
 - Ryšiai: „Prisijungti“ ir „Pašalinti iš sąrašo“ stovi greta visame kortelės plotyje.
@@ -149,6 +150,7 @@
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 - **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
+- Kalbose, rašomose iš dešinės į kairę, siuntimo rodyklė ir šoninės rodyklės rodo teisinga kryptimi.
 - Ryšiai: „Bluetooth“ įrenginių kortelės slenkant nebešokinėja.
 - Pokalbis: pirmoji žinutė įslenka iš apačios, kaip ir kitos.
 - Žygiai: parinktys, kurios netelpa vienoje eilutėje, perkeliamos į kitą eilutę, o ne suspaudžiamos.

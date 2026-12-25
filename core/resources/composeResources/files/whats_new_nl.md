@@ -32,6 +32,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Het apparaatscherm verschijnt in de kleuren van zijn display: in het schermvoorbeeld, en op Android ook op het 3D-model (als het model ze opgeeft).
 - Verbindingen: de kaarten van de drie apparaten schuiven soepel over bij het wisselen, zonder sprong.
 - Schermen met een lijst van knooppunten delen nu één lijst, zodat de app telefoon en computer minder belast.
 - Verbindingen: „Verbinden” en „Verwijderen uit de lijst” staan naast elkaar over de hele breedte van de kaart.
@@ -149,6 +150,7 @@
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 - **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
+- In talen van rechts naar links wijzen de verzendpijl en de zijpijlen de juiste kant op.
 - Verbindingen: kaarten van Bluetooth-apparaten verspringen niet meer tijdens het scrollen.
 - Chat: het eerste bericht schuift van onderen naar boven, net als de volgende.
 - Wandelingen: opties die niet op één regel passen, gaan naar de volgende regel in plaats van samengedrukt te worden.

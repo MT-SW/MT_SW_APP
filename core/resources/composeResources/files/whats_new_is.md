@@ -32,6 +32,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Skjár tækisins birtist í litum skjásins: í skjáforskoðuninni, og í Android líka á þrívíddarlíkaninu (þegar líkanið gefur þá upp).
 - Tengingar: spjöld þriggja tækja renna mjúklega til við skipti, án þess að stökkva.
 - Skjáir með hnútalista deila nú einum lista, svo appið reynir minna á símann og tölvuna.
 - Tengingar: „Tengja“ og „Fjarlægja af listanum“ standa hlið við hlið yfir alla breidd kortsins.
@@ -149,6 +150,7 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- Í tungumálum sem skrifuð eru frá hægri til vinstri vísa senda-örin og hliðarörvarnar í rétta átt.
 - Tengingar: spjöld Bluetooth-tækja hoppa ekki lengur þegar skrunað er.
 - Spjall: fyrstu skilaboðin renna upp neðan frá eins og þau næstu.
 - Gönguferðir: valkostir sem komast ekki í eina röð fara í þá næstu í stað þess að vera þjappaðir saman.

@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Seadme ekraan kuvatakse selle näidiku värvides: ekraani eelvaates ja Androidis ka 3D-mudelil (kui mudel need annab).
 - Ühendused: kolme seadme kaardid libisevad vahetamisel sujuvalt, ilma hüppeta.
 - Sõlmede loendiga vaated kasutavad nüüd ühte ühist loendit, nii koormab rakendus telefoni ja arvutit vähem.
 - Ühendused: „Ühenda“ ja „Eemalda loendist“ on kaardi kogu laiuses üksteise kõrval.
@@ -149,6 +150,7 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
+- Paremalt vasakule kirjutatavates keeltes näitavad saatmise nool ja külgnooled õiges suunas.
 - Ühendused: Bluetooth-seadmete kaardid ei hüppa enam kerimisel.
 - Vestlus: esimene sõnum libiseb alt sisse nagu järgmised.
 - Matkad: valikud, mis ei mahu ühele reale, lähevad järgmisele reale, selle asemel et olla kokku surutud.

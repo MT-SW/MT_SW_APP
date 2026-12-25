@@ -32,6 +32,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- A tela do dispositivo aparece nas cores do seu visor: na pré-visualização, e no Android também no modelo 3D (quando o modelo as informa).
 - Conexões: os cartões dos três dispositivos deslizam suavemente ao trocar, sem pulos.
 - As telas com lista de nós agora compartilham uma única lista, então o app pesa menos no celular e no computador.
 - Conexões: «Conectar» e «Remover da lista» ficam lado a lado em toda a largura do cartão.
@@ -149,6 +150,7 @@
 - Lista de nós e mensagens: o dispositivo que retransmitiu um pacote aparece como uma pequena placa na sua cor, com o nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens em uma conversa.** O aviso e o número embaixo aparecem só a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Em idiomas da direita para a esquerda, a seta de envio e as setas laterais apontam para o lado certo.
 - Conexões: os cartões de dispositivos Bluetooth não pulam mais durante a rolagem.
 - Chat: a primeira mensagem desliza de baixo para cima, como as seguintes.
 - Trilhas: as opções que não cabem em uma linha passam para a próxima, em vez de ficarem espremidas.

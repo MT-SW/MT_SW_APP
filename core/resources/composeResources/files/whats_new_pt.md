@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- O ecrã do dispositivo aparece com as cores do seu visor: na pré-visualização, e no Android também no modelo 3D (quando o modelo as indica).
 - Ligações: os cartões dos três dispositivos deslizam suavemente ao mudar, sem saltos.
 - Os ecrãs com lista de nós partilham agora uma só lista, pelo que a aplicação sobrecarrega menos o telemóvel e o computador.
 - Ligações: «Ligar» e «Remover da lista» ficam lado a lado em toda a largura do cartão.
@@ -149,6 +150,7 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Nos idiomas da direita para a esquerda, a seta de envio e as setas laterais apontam para o lado certo.
 - Ligações: os cartões dos dispositivos Bluetooth já não saltam ao deslocar.
 - Conversa: a primeira mensagem entra de baixo, tal como as seguintes.
 - Caminhadas: as opções que não cabem numa linha passam para a seguinte, em vez de ficarem apertadas.

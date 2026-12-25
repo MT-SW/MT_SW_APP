@@ -32,6 +32,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- Taispeántar scáileán an ghléis i ndathanna a thaispeána: sa réamhamharc, agus ar Android ar an tsamhail 3T freisin (nuair a sholáthraíonn an tsamhail iad).
 - Naisc: sleamhnaíonn cártaí na dtrí ghléas go réidh agus iad á n-athrú, gan léim.
 - Roinneann na scáileáin a bhfuil liosta nód orthu aon liosta amháin anois, agus mar sin cuireann an aip níos lú ualaigh ar an bhfón agus ar an ríomhaire.
 - Naisc: “Nasc” agus “Bain as an liosta” suite lena chéile ar leithead iomlán an chárta.
@@ -149,6 +150,7 @@
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 - **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
+- I dteangacha a scríobhtar ó dheas go clé, díríonn saighead an tseolta agus na saigheada taoibh an treo ceart.
 - Naisc: ní léimeann cártaí gléasanna Bluetooth a thuilleadh agus tú ag scrollú.
 - Comhrá: sleamhnaíonn an chéad teachtaireacht aníos ón mbun, mar a dhéanann na cinn eile.
 - Siúlóidí: téann roghanna nach dtagann isteach i líne amháin chuig an gcéad líne eile in ionad a bheith brúite.

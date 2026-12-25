@@ -32,6 +32,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- Enhetens skjerm vises i fargene til skjermen: i forhåndsvisningen, og på Android også på 3D-modellen (når modellen oppgir dem).
 - Tilkoblinger: kortene for de tre enhetene glir jevnt når du bytter, uten hopp.
 - Skjermer med nodeliste deler nå én liste, så appen belaster telefonen og datamaskinen mindre.
 - Tilkoblinger: «Koble til» og «Fjern fra listen» står ved siden av hverandre over hele kortets bredde.
@@ -149,6 +150,7 @@
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 - **Færre varsler om nye meldinger i en samtale.** Varselet og tallet nederst vises bare fra 10 nye; færre glir bare inn av seg selv.
 ## fix | Rettede feil
+- I språk som skrives fra høyre til venstre peker sendepilen og sidepilene riktig vei.
 - Tilkoblinger: kortene for Bluetooth-enheter hopper ikke lenger når du ruller.
 - Samtale: den første meldingen glir inn nedenfra, som de neste.
 - Turer: alternativer som ikke får plass på én rad, går til neste rad i stedet for å bli klemt sammen.

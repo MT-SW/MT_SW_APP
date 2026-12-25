@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- L’écran de l’appareil s’affiche dans les couleurs de son afficheur : dans l’aperçu, et sur Android aussi sur le modèle 3D (quand le modèle les indique).
 - Connexions : les cartes des trois appareils glissent en douceur lors du changement, sans saut.
 - Les écrans avec une liste de nœuds partagent désormais une seule liste : l’application sollicite moins le téléphone et l’ordinateur.
 - Connexions : « Connecter » et « Retirer de la liste » sont côte à côte sur toute la largeur de la carte.
@@ -149,6 +150,7 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
+- Dans les langues écrites de droite à gauche, la flèche d’envoi et les flèches latérales pointent du bon côté.
 - Connexions : les cartes des appareils Bluetooth ne sautent plus pendant le défilement.
 - Discussion : le premier message arrive par le bas, comme les suivants.
 - Randonnées : les options qui ne tiennent pas sur une ligne passent à la suivante au lieu d’être serrées.

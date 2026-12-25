@@ -32,6 +32,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- Laitteen näyttö näkyy sen näytön väreissä: näytön esikatselussa ja Androidissa myös 3D-mallissa (kun malli ilmoittaa ne).
 - Yhteydet: kolmen laitteen kortit liukuvat sujuvasti vaihdettaessa, ilman hyppäystä.
 - Solmuluetteloa näyttävät näkymät käyttävät nyt yhtä yhteistä luetteloa, joten sovellus kuormittaa puhelinta ja tietokonetta vähemmän.
 - Yhteydet: „Yhdistä“ ja „Poista luettelosta“ ovat vierekkäin koko kortin leveydellä.
@@ -149,6 +150,7 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- Oikealta vasemmalle kirjoitettavissa kielissä lähetysnuoli ja sivunuolet osoittavat oikeaan suuntaan.
 - Yhteydet: Bluetooth-laitekortit eivät enää hypi vieritettäessä.
 - Keskustelu: ensimmäinen viesti liukuu alhaalta sisään kuten seuraavatkin.
 - Vaellukset: vaihtoehdot, jotka eivät mahdu yhdelle riville, siirtyvät seuraavalle riville puristamisen sijaan.
