@@ -46,7 +46,7 @@ import io.github.sceneview.rememberModelLoader
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.ScreenColors
 import org.meshtastic.feature.node.model.GlbBounds
-import org.meshtastic.proto.DisplayFrame
+import org.meshtastic.feature.node.model.ScreenGlb
 import org.meshtastic.sdk.DisplayImage
 import java.nio.ByteBuffer
 import io.github.sceneview.node.ImageNode as ImageNodeImpl
@@ -165,7 +165,7 @@ fun SceneScope.DeviceScreenNode(
     ImageNode(
         bitmap = first,
         size = Size(screen.max[0] - screen.min[0], screen.max[1] - screen.min[1]),
-        center = Position(screen.center[0], screen.center[1], screen.max[2] + SCREEN_LIFT_METERS),
+        center = Position(screen.center[0], screen.center[1], screen.max[2] + ScreenGlb.LIFT_METERS),
         normal = Direction(0f, 0f, 1f),
         apply = { node = this },
     )
@@ -180,33 +180,9 @@ fun SceneScope.DeviceScreenNode(
     }
 }
 
-private const val SCREEN_LIFT_METERS = 0.0001f
-private const val PIXELS_PER_PAGE = 8
-private const val PIXEL_ON = 0xFFE8F4FF.toInt()
-private const val PIXEL_OFF = 0xFF05070A.toInt()
-
-/**
- * MONO_VLSB only: byte `(y / 8) * width + x`, bit `y % 8`; [colors] replace the default ink of a frame that references
- * no palette.
- */
-fun DisplayImage.toBitmap(colors: ScreenColors? = null): Bitmap? {
-    if (
-        format == DisplayFrame.Format.RGB565 || pixels.size < (height + PIXELS_PER_PAGE - 1) / PIXELS_PER_PAGE * width
-    ) {
-        return null
-    }
-    val panel = colors?.takeIf { paletteSignature == 0 }
-    val on = panel?.on ?: PIXEL_ON
-    val off = panel?.off ?: PIXEL_OFF
-    val argb =
-        IntArray(width * height) { i ->
-            val x = i % width
-            val y = i / width
-            val set = pixels[(y / PIXELS_PER_PAGE) * width + x].toInt() and (1 shl (y % PIXELS_PER_PAGE)) != 0
-            if (set) on else off
-        }
-    return Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888)
-}
+/** [screenArgb] as a bitmap; null for a frame no platform draws. */
+fun DisplayImage.toBitmap(colors: ScreenColors? = null): Bitmap? =
+    screenArgb(colors)?.let { Bitmap.createBitmap(it, width, height, Bitmap.Config.ARGB_8888) }
 
 private fun orbitEye(bounds: GlbBounds): Position {
     val eye = orbitEyeOffset(bounds)

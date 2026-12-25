@@ -33,7 +33,13 @@ internal actual fun DeviceModelScene(
     screenFrame: DisplayImage?,
     screenColors: ScreenColors?,
 ) {
-    if (visible) SceneViewerModelScene(glb, bounds, onError, modifier)
+    if (!visible) return
+    // A model keeps its glass for as long as it is shown, so the renderer never changes under the user's view.
+    if (screen == null) {
+        SceneViewerModelScene(glb, bounds, onError, modifier)
+    } else {
+        MirroredModelScene(glb, bounds, screen, screenFrame, screenColors, onError, modifier)
+    }
 }
 
-internal actual val deviceModelDrawsScreen: Boolean = false
+internal actual val deviceModelDrawsScreen: Boolean = true

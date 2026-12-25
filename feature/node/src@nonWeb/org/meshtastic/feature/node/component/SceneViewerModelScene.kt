@@ -27,7 +27,7 @@ import io.github.sceneview.compose.SceneViewer
 import io.github.sceneview.compose.rememberCameraState
 import org.meshtastic.feature.node.model.GlbBounds
 
-private const val SUN_LUX = 40_000f
+internal const val SUN_LUX = 40_000f
 
 /**
  * The multiplatform SceneViewer, which places the model at its authored coordinates on desktop: the orbit target is the

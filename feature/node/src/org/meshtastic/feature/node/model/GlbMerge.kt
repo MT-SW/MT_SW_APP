@@ -37,8 +37,8 @@ import org.meshtastic.core.model.readIntLe
 object GlbMerge {
     /**
      * [base] with [added] moved by [translation], and [copyright] as the file's notice. Null when either is not a GLB 2
-     * with one embedded buffer, or [added] uses something this does not carry over (extensions, skins, morph targets,
-     * sparse data, files).
+     * with one embedded buffer, or [added] uses something this does not carry over (extensions other than unlit, skins,
+     * morph targets, sparse data, files).
      */
     fun append(base: ByteArray, added: ByteArray, translation: FloatArray, copyright: String?): ByteArray? =
         runCatching {
@@ -61,6 +61,7 @@ object GlbMerge {
                             JsonArray(first.json.arrayOf(key) + moved.arrayOf(key))
                         }
                             .filterValues { it.isNotEmpty() } +
+                        extensionsUsed(first, second) +
                         mapOf(
                             NODES to JsonArray(first.json.arrayOf(NODES) + moved.arrayOf(NODES) + wrapper),
                             "buffers" to JsonArray(listOf(JsonObject(mapOf("byteLength" to JsonPrimitive(bin.size))))),
@@ -72,6 +73,15 @@ object GlbMerge {
         }
             .getOrNull()
 
+    /** The one extension an added model may use: it lives whole in the material, with no index to move. */
+    const val UNLIT = "KHR_materials_unlit"
+
+    private fun extensionsUsed(first: GlbFile, second: GlbFile): Map<String, JsonElement> {
+        val used = (first.json.arrayOf(EXTENSIONS) + second.json.arrayOf(EXTENSIONS)).distinct()
+        return if (used.isEmpty()) emptyMap() else mapOf(EXTENSIONS to JsonArray(used))
+    }
+
+    private const val EXTENSIONS = "extensionsUsed"
     private const val NODES = "nodes"
     private val MERGED_ARRAYS =
         listOf("accessors", "bufferViews", "images", "materials", "meshes", "samplers", "textures")
@@ -82,7 +92,8 @@ object GlbMerge {
 
     private fun GlbFile.isPlain(): Boolean {
         val unsupported =
-            listOf("extensionsUsed", "skins", "animations", "cameras").any { json.arrayOf(it).isNotEmpty() }
+            listOf("skins", "animations", "cameras").any { json.arrayOf(it).isNotEmpty() } ||
+                json.arrayOf(EXTENSIONS).any { it.jsonPrimitive.content != UNLIT }
         val morphs =
             json.arrayOf("meshes").any { mesh ->
                 mesh.jsonObject.arrayOf("primitives").any { "targets" in it.jsonObject }
@@ -180,7 +191,7 @@ private const val CHUNK_ALIGN_MASK = 3
 private fun Int.paddedTo4() = (this + CHUNK_ALIGN_MASK) and CHUNK_ALIGN_MASK.inv()
 
 /** A GLB's JSON and its binary chunk, read and written whole. */
-private class GlbFile(val json: JsonObject, val bin: ByteArray) {
+internal class GlbFile(val json: JsonObject, val bin: ByteArray) {
     fun write(): ByteArray {
         val text = padded(Json.encodeToString(JsonObject.serializer(), json).encodeToByteArray(), SPACE)
         val data = padded(bin, 0)

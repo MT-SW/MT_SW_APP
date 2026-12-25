@@ -40,6 +40,9 @@ dependencies:
 dependencies@nonWeb:
   - $libs.sceneview.compose
 
+dependencies@jvm:
+  - $libs.filament.compose
+
 dependencies@wasmJs:
   - $libs.kotlinx.browser
 

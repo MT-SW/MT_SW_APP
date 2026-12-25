@@ -65,11 +65,34 @@ internal actual fun DeviceModelScene(
     val fade = LocalWindowFade.current
     val closing = fade?.closing == true
     LaunchedEffect(holder, closing) { if (closing) fadeHolder(holder, 1.0, 0.0, fade?.closeMillis ?: 0) }
-    LaunchedEffect(holder, glb) { showModel(holder, Base64.encode(glb)) }
+    val model = remember(glb, screen) { glbWithScreen(glb, screen) }
+    LaunchedEffect(holder, model) { showModel(holder, Base64.encode(model)) }
+    LaunchedEffect(holder) { installScreenScript(MODEL_VIEWER_SCREEN_SCRIPT) }
+    LaunchedEffect(holder, screenFrame, screenColors) {
+        val frame = screenFrame ?: return@LaunchedEffect
+        val rgba = frame.screenRgba(screenColors) ?: return@LaunchedEffect
+        installScreenScript(MODEL_VIEWER_SCREEN_SCRIPT)
+        showScreen(holder, frame.width, frame.height, Base64.encode(rgba))
+    }
     DisposableEffect(holder) { onDispose { releaseModel(holder) } }
 }
 
-internal actual val deviceModelDrawsScreen: Boolean = false
+internal actual val deviceModelDrawsScreen: Boolean = true
+
+private fun installScreenScript(source: String) {
+    js(
+        """{
+        if (window.mtswScreen) return;
+        const script = document.createElement('script');
+        script.textContent = source;
+        document.head.appendChild(script);
+    }""",
+    )
+}
+
+private fun showScreen(holder: HTMLElement, width: Int, height: Int, base64: String) {
+    js("""{ window.mtswScreen(holder.firstElementChild, width, height, base64); }""")
+}
 
 private fun createModelHolder(onError: () -> Unit): HTMLElement = js(
     """{

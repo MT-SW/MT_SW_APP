@@ -107,6 +107,8 @@ bouncycastle = "1.87"
 uri-kmp = "0.0.21"
 spotless = "8.12.0"
 sceneview = "4.79.0"
+# The desktop renderer under sceneview-compose, declared for the live screen; keep it at the version sceneview brings.
+filament-kmp = "0.10.1"
 vico = "3.4.0-next.2"
 kable = "0.46.1"
 mqttastic = "0.10.1"
@@ -223,6 +225,7 @@ metro-runtime = { module = "dev.zacsweers.metro:runtime", version.ref = "metro" 
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 sceneview = { module = "io.github.sceneview:sceneview", version.ref = "sceneview" }
 sceneview-compose = { module = "io.github.sceneview:sceneview-compose", version.ref = "sceneview" }
+filament-compose = { module = "io.github.erkko68.filament:filament-compose", version.ref = "filament-kmp" }
 arsceneview = { module = "io.github.sceneview:arsceneview", version.ref = "sceneview" }
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 # The apps ship guava's android flavor. The Toolchain resolves a conflict by version string alone, so this has to sort

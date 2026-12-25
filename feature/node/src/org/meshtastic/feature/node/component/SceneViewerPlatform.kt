@@ -18,8 +18,10 @@ package org.meshtastic.feature.node.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import co.touchlab.kermit.Logger
 import org.meshtastic.core.model.ScreenColors
 import org.meshtastic.feature.node.model.GlbBounds
+import org.meshtastic.feature.node.model.ScreenGlb
 import org.meshtastic.sdk.DisplayImage
 import kotlin.math.PI
 import kotlin.math.cos
@@ -62,3 +64,10 @@ internal expect fun DeviceModelScene(
     screenFrame: DisplayImage? = null,
     screenColors: ScreenColors? = null,
 )
+
+/** [glb] with the live screen's quad in it, for the renderers that draw the screen on the model itself. */
+internal fun glbWithScreen(glb: ByteArray, screen: GlbBounds?): ByteArray {
+    if (screen == null) return glb
+    return ScreenGlb.onModel(glb, screen)
+        ?: glb.also { Logger.w { "3D model: the screen could not be added, so it stays blank" } }
+}

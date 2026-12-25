@@ -18,6 +18,7 @@ package org.meshtastic.feature.node.component
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
@@ -240,6 +241,7 @@ class DeviceModelViewModel(
         if (!wanted || mirroring || managed.value || !supported.value) return
         displayMirrorManager.reset()
         adminController.setDisplayMirror(true)
+        Logger.i { "3D model: live screen on" }
         mirroring = true
     }
 
@@ -247,6 +249,7 @@ class DeviceModelViewModel(
         pendingDisarm = null
         if (!mirroring) return
         adminController.setDisplayMirror(false)
+        Logger.i { "3D model: live screen off" }
         mirroring = false
     }
 

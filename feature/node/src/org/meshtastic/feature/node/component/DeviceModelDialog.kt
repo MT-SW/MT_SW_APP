@@ -40,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.DeviceHardware
@@ -98,6 +100,8 @@ fun DeviceModelDialog(
             viewModel,
             mirrorScreen && deviceModelDrawsScreen && (state as? DeviceModelState.Ready)?.screen != null,
         )
+    val mirrored = screenFrame?.let { "${it.width}x${it.height} ${it.format}" }
+    LaunchedEffect(mirrored) { mirrored?.let { Logger.i { "3D model: screen frames arriving, $it" } } }
     val imageFile = deviceHardware.heroImageFile
     var chirpy by rememberSaveable { mutableStateOf(false) }
     // Once per open: a failed load clears the view model's key, so a later open retries.

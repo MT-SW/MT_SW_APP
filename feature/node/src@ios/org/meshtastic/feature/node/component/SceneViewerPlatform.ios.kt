@@ -19,14 +19,19 @@
 package org.meshtastic.feature.node.component
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
+import co.touchlab.kermit.Logger
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.delay
 import org.meshtastic.core.model.ScreenColors
 import org.meshtastic.core.ui.component.LocalWindowFade
 import org.meshtastic.feature.node.model.GlbBounds
@@ -48,6 +53,8 @@ import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
 private const val MILLIS_PER_SECOND = 1000.0
+private const val SCREEN_ATTEMPTS = 50
+private const val SCREEN_RETRY_MILLIS = 100L
 
 private class ViewerPage(val dir: String, val html: String)
 
@@ -78,6 +85,9 @@ private fun prepareViewerPage(glb: ByteArray, style: ModelViewerStyle): ViewerPa
         for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
         document.getElementById('v').addEventListener('load',e=>e.target.classList.add('shown'));
         document.getElementById('v').src=URL.createObjectURL(new Blob([a],{type:'model/gltf-binary'}));
+        </script>
+        <script>
+        $MODEL_VIEWER_SCREEN_SCRIPT
         </script></body></html>
         """
             .trimIndent()
@@ -106,12 +116,15 @@ internal actual fun DeviceModelScene(
 ) {
     if (!visible) return
     val style = rememberModelViewerStyle()
-    val page = remember(glb, style.backgroundCss, style.transitionCss) { prepareViewerPage(glb, style) }
+    val model = remember(glb, screen) { glbWithScreen(glb, screen) }
+    val page = remember(model, style.backgroundCss, style.transitionCss) { prepareViewerPage(model, style) }
     if (page == null) {
         LaunchedEffect(Unit) { onError() }
         return
     }
     val fade = LocalWindowFade.current
+    var view by remember(page) { mutableStateOf<WKWebView?>(null) }
+    MirrorOnPage(view, screenFrame, screenColors)
     // The factory runs once per view, so a changed model (the banana beside it) needs a new view to load its page.
     key(page) {
         UIKitView(
@@ -129,6 +142,7 @@ internal actual fun DeviceModelScene(
                     web.alpha = 0.0
                     UIView.animateWithDuration(style.fadeMillis / MILLIS_PER_SECOND) { web.alpha = 1.0 }
                 }
+                view = web
                 web
             },
             modifier = modifier,
@@ -142,4 +156,27 @@ internal actual fun DeviceModelScene(
     }
 }
 
-internal actual val deviceModelDrawsScreen: Boolean = false
+internal actual val deviceModelDrawsScreen: Boolean = true
+
+/**
+ * Hands the frame to the page's script, asking again while the page is still loading: a still screen sends no second
+ * frame.
+ */
+@OptIn(ExperimentalEncodingApi::class)
+@Composable
+private fun MirrorOnPage(web: WKWebView?, frame: DisplayImage?, colors: ScreenColors?) {
+    LaunchedEffect(web, frame, colors) {
+        if (web == null || frame == null) return@LaunchedEffect
+        val rgba = frame.screenRgba(colors) ?: return@LaunchedEffect
+        val script =
+            "window.mtswScreen ? (window.mtswScreen(document.getElementById('v'), ${frame.width}, " +
+                "${frame.height}, '${Base64.encode(rgba)}'), 'ok') : 'wait'"
+        var delivered = false
+        var attempts = 0
+        while (!delivered && attempts++ < SCREEN_ATTEMPTS) {
+            web.evaluateJavaScript(script) { result, _ -> if (result == "ok") delivered = true }
+            delay(SCREEN_RETRY_MILLIS)
+        }
+        if (!delivered) Logger.w { "3D model: the page did not take the screen frame" }
+    }
+}
