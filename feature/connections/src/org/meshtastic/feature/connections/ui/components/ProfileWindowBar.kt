@@ -111,8 +111,10 @@ fun ProfileWindowButton(slotId: Int, radio: RadioChoice?, onDisconnect: () -> Un
     val copy = stringResource(Res.string.mtsw_profile_copy)
     fun choose(copyFromMain: Boolean) {
         alreadyOpen = null
+        // A device that was on comes back should the window not start.
+        val takeBack = if (radio.off) null else radio.selected
         onDisconnect()
-        viewModel.open(slotId, radio.address, radio.name, copyFromMain)
+        viewModel.open(slotId, radio.address, radio.name, copyFromMain, takeBack)
     }
     MeshtasticDialog(
         titleRes = Res.string.mtsw_profile_title,

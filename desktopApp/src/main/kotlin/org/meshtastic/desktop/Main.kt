@@ -75,6 +75,7 @@ import coil3.util.DebugLogger
 import coil3.util.Logger as CoilLogger
 import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -318,6 +319,9 @@ private fun ApplicationScope.DesktopShell(
     var profileStart by remember { mutableStateOf<ProfileStart?>(null) }
     var profileReady by remember { mutableStateOf(AppProfiles.isMain) }
     val handoff = remember { graphAccessor<DesktopAppMtswAccessors>().profileHandoff }
+    // An extra profile has no tray and, until it is prepared, no window: without a running effect application() would
+    // take that for "nothing left" and quit before the first frame.
+    LaunchedEffect(Unit) { awaitCancellation() }
     LaunchedEffect(Unit) {
         if (!profileReady) {
             profileStart = safeCatching { handoff.apply() }

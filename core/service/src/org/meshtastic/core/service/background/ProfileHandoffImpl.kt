@@ -84,6 +84,15 @@ class ProfileHandoffImpl(
         Logger.i { "Profile $profile: handoff left, copy=$copyFromMain" }
     }
 
+    override suspend fun takeBack(address: String, shown: Boolean) {
+        val slot = slotsPrefs.slots.value.firstOrNull { it.address == address } ?: return
+        slotsPrefs.setOff(slot.id, false)
+        if (shown) {
+            slotsPrefs.select(slot.id)
+            radioController.setDeviceAddress(address)
+        }
+    }
+
     override suspend fun apply(): ProfileStart? {
         val windows = AppProfiles.windows ?: return null
         var start: ProfileStart? = null
