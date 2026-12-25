@@ -17,7 +17,6 @@
 package org.meshtastic.feature.connections.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -89,7 +88,7 @@ fun ConnectingDeviceInfo(
     onClickConnect: () -> Unit = {},
     progress: String? = null,
     /** MT_SW: the yellow "i" in the top corner of the card. */
-    corner: @Composable () -> Unit = {},
+    corner: (@Composable () -> Unit)? = null,
 ) {
     val waitingToRetry = (connectionState as? ConnectionState.Reconnecting)?.retryAt != null
     val now by
@@ -161,7 +160,7 @@ fun ConnectingDeviceInfo(
                     )
                 }
             }
-            Box(modifier = Modifier.align(Alignment.Top)) { corner() }
+            corner?.let { CardCorner(it, modifier = Modifier.align(Alignment.Top)) }
         }
 
         // MT_SW: the steps of this attempt as a short list, finished ones ticked.

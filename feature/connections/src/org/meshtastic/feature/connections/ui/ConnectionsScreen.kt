@@ -664,7 +664,7 @@ fun ConnectionsScreen(
             // A single Card shell hosts all three states; AnimatedContent animates the size between them and
             // `heightIn(min = CardMinHeight)` keeps a stable floor. No animateContentSize here: under the two-pane
             // scaffold's lookahead it stuck the card at an earlier, narrower width.
-            val activeCard: @Composable (@Composable () -> Unit, @Composable () -> Unit) -> Unit = { below, corner ->
+            val activeCard: @Composable (@Composable () -> Unit, (@Composable () -> Unit)?) -> Unit = { below, corner ->
                 Card(modifier = Modifier.fillMaxWidth()) {
                     AnimatedContent(
                         targetState = uiState,
@@ -750,9 +750,12 @@ fun ConnectionsScreen(
                         windowButton(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                     }
                 }
-                val windowCorner: @Composable () -> Unit = {
-                    if (radio != null && offersProfileWindows) ProfileWindowInfo()
-                }
+                val windowCorner: (@Composable () -> Unit)? =
+                    if (radio != null && offersProfileWindows) {
+                        @Composable { ProfileWindowInfo() }
+                    } else {
+                        null
+                    }
                 Column {
                     val shownHere = radio?.active == true && !radio.openElsewhere
                     if (shownHere || (radio == null && radios.state.radios.isEmpty() && slotId == 1)) {
@@ -1267,7 +1270,7 @@ private fun ConnectedDeviceContent(
     onClickDisconnect: () -> Unit,
     onClickLora: () -> Unit,
     onPrintLabel: (() -> Unit)? = null,
-    corner: @Composable () -> Unit = {},
+    corner: (@Composable () -> Unit)? = null,
 ) {
     ourNode?.let { node ->
         CurrentlyConnectedInfo(
@@ -1298,7 +1301,7 @@ private fun ConnectingDeviceContent(
     onClickDisconnect: () -> Unit,
     onClickConnect: () -> Unit,
     progress: String? = null,
-    corner: @Composable () -> Unit = {},
+    corner: (@Composable () -> Unit)? = null,
 ) {
     val selectedEntry =
         bleDevices.find { it.fullAddress == selectedDevice }

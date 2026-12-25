@@ -116,7 +116,7 @@ fun CurrentlyConnectedInfo(
     onClickLora: () -> Unit = {},
     onPrintLabel: (() -> Unit)? = null,
     /** MT_SW: the yellow "i" in the top corner of the card. */
-    corner: @Composable () -> Unit = {},
+    corner: (@Composable () -> Unit)? = null,
 ) {
     // Null until the first successful read: 0 dBm is the strongest value on this scale, not "unknown".
     var rssi by remember(bleDevice?.device?.address) { mutableStateOf<Int?>(null) }
@@ -160,7 +160,7 @@ fun CurrentlyConnectedInfo(
                 if (bleDevice != null) {
                     Rssi(rssi = rssi, label = text.rssiLabel)
                 }
-                corner()
+                corner?.let { CardCorner(it) }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
