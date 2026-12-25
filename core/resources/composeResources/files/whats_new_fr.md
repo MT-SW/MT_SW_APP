@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Dans les détails du nœud, la mise en évidence au pointeur a des coins arrondis et reste dans la carte.
 - **Planificateur de liaison : la visibilité d’un coup d’œil.** Un verdict en mots, le relief gênant marqué sur le graphique, les routeurs pris avec un mât de 25 m et les stations de base avec 10 m, vous choisissez vous-même les points A et B, le relief enregistré fonctionne hors ligne sur toute sa zone et, sans données de relief, le planificateur calcule ce qu’il peut et indique ce qui manque.
 - Les barres d’information en bas de l’écran glissent en douceur vers l’intérieur et vers l’extérieur. Une barre d’information apparaît au-dessus des onglets et ne les masque pas.
 - **Android : la carte choisit seule la façon de dessiner la plus rapide.** Si l’appareil n’y parvient pas, la carte revient à l’ancienne. La vérification est refaite après chaque mise à jour.

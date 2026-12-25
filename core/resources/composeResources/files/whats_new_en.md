@@ -32,6 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- In node details the pointer now highlight has rounded corners and stays inside the card.
 - **Link planner: see the view at a glance.** A verdict in words, the ground in the way marked on the chart, routers are taken with a 25 m mast and base stations with 10 m, you choose points A and B yourself, saved terrain works offline across its whole area, and without terrain data the planner works out what it can and says what is missing.
 - Information bars at the bottom of the screen slide in and out smoothly. An information bar appears above the tabs and does not cover them.
 - **Android: the map chooses the faster way of drawing by itself.** If a device cannot manage it, the map goes back to the previous way. It checks again after every update.

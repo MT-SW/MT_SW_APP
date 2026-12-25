@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Sõlme üksikasjades on kursori all olev esiletõstmine ümardatud nurkadega ja jääb kaardi sisse.
 - **Lingi planeerija: vaade ühe pilguga.** Sõnaline hinnang, takistav maastik on graafikul märgitud, routerid arvestatakse 25 m masti ja baasjaamad 10 m masti kõrgusega, punktid A ja B valite ise, salvestatud maastik töötab ilma internetita kogu oma ala ulatuses ning ilma maastikuandmeteta arvutab planeerija, mida saab, ja ütleb, mis puudu on.
 - Teaberibad ekraani allosas libisevad sujuvalt sisse ja välja. Teaberiba ilmub sakkide kohale ega kata neid.
 - **Android: kaart valib ise kiirema joonistamisviisi.** Kui seade sellega hakkama ei saa, läheb kaart tagasi senisele. Seda kontrollitakse uuesti pärast iga uuendust.

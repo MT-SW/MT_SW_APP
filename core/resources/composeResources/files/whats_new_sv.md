@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- I nodinformationen har markörmarkeringen rundade hörn och stannar inom kortet.
 - **Länkplaneraren: sikten på en blick.** Ett omdöme i ord, terrängen i vägen markerad i diagrammet, routrar räknas med 25 m mast och basstationer med 10 m, du väljer punkterna A och B själv, sparad terräng fungerar utan nät på hela sitt område, och utan terrängdata räknar planeraren ut det den kan och säger vad som saknas.
 - Informationsfälten längst ned på skärmen glider mjukt in och ut. Ett informationsfält visas ovanför flikarna och täcker inte dem.
 - **Android: kartan väljer själv det snabbare sättet att rita.** Klarar enheten inte det går kartan tillbaka till det tidigare. Det kontrolleras igen efter varje uppdatering.

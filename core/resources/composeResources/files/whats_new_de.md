@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- In den Knotendetails hat die Zeigerhervorhebung abgerundete Ecken und bleibt innerhalb der Karte.
 - **Link-Planer: die Sicht auf einen Blick.** Ein Urteil in Worten, das störende Gelände im Diagramm markiert, Router mit einem 25-m-Mast und Basisstationen mit 10 m gerechnet, Sie wählen Punkt A und B selbst, gespeichertes Gelände funktioniert offline im ganzen Gebiet, und ohne Geländedaten rechnet der Planer, was möglich ist, und sagt, was fehlt.
 - Die Informationsleisten am unteren Bildschirmrand gleiten sanft herein und heraus. Eine Informationsleiste erscheint über den Reitern und verdeckt sie nicht.
 - **Android: Die Karte wählt selbst die schnellere Art der Darstellung.** Kommt ein Gerät damit nicht zurecht, nutzt die Karte wieder die bisherige. Nach jedem Update wird erneut geprüft.
