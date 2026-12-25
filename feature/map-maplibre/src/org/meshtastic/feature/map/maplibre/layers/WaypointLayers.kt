@@ -17,6 +17,7 @@
 package org.meshtastic.feature.map.maplibre.layers
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import co.touchlab.kermit.Logger
 import org.maplibre.compose.expression.dsl.asString
 import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.expression.dsl.eq
@@ -59,6 +61,11 @@ private const val GEOFENCE_FILL_OPACITY = 0.12f
 @Composable
 internal fun WaypointLayers(waypoints: Collection<DataPacket>, onWaypointClick: (Int) -> Unit) {
     val geofenceSource = rememberFeatureSource(waypoints) { geofencesToFeatureCollection(waypoints) }
+
+    LaunchedEffect(waypoints) {
+        val areas = waypoints.count { (it.waypoint?.geofence_radius ?: 0) > 0 || it.waypoint?.bounding_box != null }
+        Logger.i { "Mapa: punkty ${waypoints.size}, z obszarem $areas" }
+    }
 
     FillLayer(id = "geofence-fill", source = geofenceSource) {
         color = const(MapColors.Highlight)

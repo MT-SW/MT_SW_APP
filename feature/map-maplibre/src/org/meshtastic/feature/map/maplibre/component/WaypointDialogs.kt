@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.maplibre.spatialk.geojson.BoundingBox
 import org.maplibre.spatialk.geojson.Position
@@ -211,6 +212,7 @@ internal fun rememberWaypointEditing(viewModel: SharedMapViewModel = metroViewMo
         pending = pending,
         onEdit = { pending = it },
         onSend = { edited ->
+            Logger.i { "Punkt: zapis, promień obszaru ${edited.geofence_radius} m, połączenie: $isConnected" }
             viewModel.sendWaypoint(edited.readyToSend(viewModel::generatePacketId))
             pending = null
         },
@@ -260,6 +262,7 @@ private fun rememberAreaAuthoring(onApply: (Waypoint) -> Unit, onReopenEditor: (
 
     fun apply(radius: Int) {
         // A tap on the pin itself would make a circle of nothing: the flow keeps waiting for another one.
+        Logger.i { "Punkt: obszar, promień $radius m" + if (radius < MIN_RADIUS_M) " (za mały, czekam)" else "" }
         if (radius < MIN_RADIUS_M) return
         draft?.let { waypoint ->
             onApply(
