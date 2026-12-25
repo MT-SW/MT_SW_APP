@@ -76,14 +76,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.pow
-import kotlin.math.roundToLong
-import kotlin.math.sin
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -276,6 +268,7 @@ import org.meshtastic.core.resources.planner_unit_db_per_m
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.core.ui.assistant.AssistantLinks
 import org.meshtastic.core.ui.component.AntennaPatternPlot
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FilterChip
@@ -289,9 +282,21 @@ import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.core.ui.icon.Add
+import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.Remove
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+import kotlin.math.roundToLong
+import kotlin.math.sin
 
 private val FREQ_CHIPS = listOf(AntennaMath.OUR_MHZ, 868.0, 433.0, 915.0, 2440.0)
 
@@ -633,16 +638,17 @@ fun AntennaCalculatorScreen(onBack: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            SaveBar(makeReport)
-            UseInPlannerButton(
-                enabled = feed != null,
-                onUse = { toB ->
-                    currentSetup(loaded?.name ?: plannerName)?.let {
-                        PlannerHandoff.offer(it, toB)
-                        AssistantLinks.open("meshtastic://meshtastic/map")
-                    }
-                },
-            )
+            SaveBar(makeReport) {
+                UseInPlannerButton(
+                    enabled = feed != null,
+                    onUse = { toB ->
+                        currentSetup(loaded?.name ?: plannerName)?.let {
+                            PlannerHandoff.offer(it, toB)
+                            AssistantLinks.open("meshtastic://meshtastic/map")
+                        }
+                    },
+                )
+            }
         }
     }
 }
@@ -757,7 +763,7 @@ private fun UseInPlannerButton(enabled: Boolean, onUse: (toB: Boolean) -> Unit) 
 
 /** "Save result…": the formats of [AntennaSaveFormat], written to a file the user chooses. */
 @Composable
-private fun SaveBar(makeReport: (stamp: String) -> AntennaReport) {
+private fun SaveBar(makeReport: (stamp: String) -> AntennaReport, beside: @Composable () -> Unit) {
     val scope = rememberCoroutineScope()
     val fileService = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().fileService }
     val savedText = stringResource(Res.string.assistant_save_done)
@@ -782,22 +788,26 @@ private fun SaveBar(makeReport: (stamp: String) -> AntennaReport) {
             }
         }
     }
-    Column {
-        Box {
-            TextButton(onClick = { menu = true }) { Text(stringResource(Res.string.antenna_save)) }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                AntennaSaveFormat.entries.forEach { format ->
-                    DropdownMenuItem(
-                        text = { Text(format.label) },
-                        onClick = {
-                            menu = false
-                            pending = makeReport(DateFormatter.formatDateTime(nowMillis)).bytes(format)
-                            result = null
-                            launcher("mt_sw_antenna_" + nowMillis / 1000 + format.extension, format.mime)
-                        },
-                    )
+    Column(modifier = Modifier.fillMaxWidth()) {
+        // Side by side, at the edge chosen for the buttons.
+        ButtonRow {
+            Box {
+                TextButton(onClick = { menu = true }) { Text(stringResource(Res.string.antenna_save)) }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    AntennaSaveFormat.entries.forEach { format ->
+                        DropdownMenuItem(
+                            text = { Text(format.label) },
+                            onClick = {
+                                menu = false
+                                pending = makeReport(DateFormatter.formatDateTime(nowMillis)).bytes(format)
+                                result = null
+                                launcher("mt_sw_antenna_" + nowMillis / 1000 + format.extension, format.mime)
+                            },
+                        )
+                    }
                 }
             }
+            beside()
         }
         result?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     }
@@ -1145,7 +1155,7 @@ private fun FeederEditor(cfg: FeederConfig, mhz: Double, sep: String, onChange: 
                 modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
                 contentPadding = PaddingValues(0.dp),
             ) {
-                Text("−")
+                Icon(MeshtasticIcons.Remove, contentDescription = "−", modifier = Modifier.size(COUNT_ICON.dp))
             }
             Text(
                 count.toString(),
@@ -1158,7 +1168,7 @@ private fun FeederEditor(cfg: FeederConfig, mhz: Double, sep: String, onChange: 
                 modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
                 contentPadding = PaddingValues(0.dp),
             ) {
-                Text("+")
+                Icon(MeshtasticIcons.Add, contentDescription = "+", modifier = Modifier.size(COUNT_ICON.dp))
             }
         }
     }
@@ -1470,8 +1480,9 @@ private fun milli(dbm: Double, sep: String): String {
 }
 
 /** The small "−" and "+" of the number of connectors. */
-private const val COUNT_BUTTON_WIDTH = 40
-private const val COUNT_BUTTON_HEIGHT = 32
+private const val COUNT_BUTTON_WIDTH = 56
+private const val COUNT_BUTTON_HEIGHT = 28
+private const val COUNT_ICON = 18
 
 private fun power(dbm: Double, sep: String) = "${fmt(dbm, 1, sep)} dBm = ${milli(dbm, sep)}"
 
