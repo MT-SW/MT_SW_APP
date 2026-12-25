@@ -38,9 +38,10 @@ import kotlin.time.Instant
 
 /**
  * The folders next to the map layers that hold data the user keeps: buildings, hikes, propagation areas, the planner's
- * remembered results and the history of the device comparison.
+ * remembered results, the history of the device comparison and the imported map layers (also the large ones, which do
+ * not fit in the small storage of [mapLayerFileSystem]).
  */
-private val KEPT_FOLDERS = listOf("buildings", "trips", "propagation", "planner", "device_history")
+private val KEPT_FOLDERS = listOf("buildings", "trips", "propagation", "planner", "device_history", LAYERS_DIR)
 
 private const val SYNC_EVERY_MS = 1_000
 

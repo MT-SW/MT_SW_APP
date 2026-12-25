@@ -34,6 +34,7 @@ import org.meshtastic.core.database.RestoreStageResult
 import org.meshtastic.core.repository.AppDataBundle
 import org.meshtastic.core.repository.AppDataFiles
 import org.meshtastic.core.repository.AppSettingsBackupOperations
+import org.meshtastic.core.repository.CombinedAppDataFiles
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioController
@@ -76,8 +77,10 @@ class DatabaseBackupViewModel(
     private val radioPrefs: RadioPrefs,
     private val alertManager: AlertManager,
     private val settingsBackup: AppSettingsBackupOperations,
-    private val dataFiles: AppDataFiles,
+    dataParts: Set<AppDataFiles>,
 ) : ViewModel() {
+
+    private val dataFiles = CombinedAppDataFiles(dataParts)
 
     /** The database and device a backup or restore acts on, captured before disconnecting switches databases. */
     private class Target(val dbName: String, val deviceId: String?)
@@ -131,7 +134,7 @@ class DatabaseBackupViewModel(
     fun backup(uri: CommonUri) {
         val dbName = target?.dbName ?: return
         safeLaunch(tag = "databaseBackup") {
-            // One file holds everything: all the app settings, the saved hikes, then the radio's database.
+            // One file holds everything: all the app settings, the user's other data, then the radio's database.
             val settings = Buffer().also { settingsBackup.export(SettingsBackupScope.All, it) }.readByteArray()
             val written =
                 fileService.write(uri) { sink ->
@@ -175,11 +178,11 @@ class DatabaseBackupViewModel(
                 settings = AppDataBundle.readHeader(source, dataFiles::stage)
                 result = backupService.stageRestore(dbName, source)
             }
-            // Settings and hikes apply only once the database part has been accepted, so a bad file changes nothing.
+            // Settings and other data apply only once the database part has been accepted, so a bad file changes nothing.
             val saved = settings
             if (result is RestoreStageResult.Staged && saved != null) {
                 settingsBackup.import(SettingsBackupScope.All, Buffer().write(saved))
-                safeCatching { dataFiles.commit() }.onFailure { Logger.w { "Hikes not restored: ${it.message}" } }
+                safeCatching { dataFiles.commit() }.onFailure { Logger.w { "Not all data restored: ${it.message}" } }
             } else {
                 dataFiles.discard()
             }

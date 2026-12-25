@@ -20,25 +20,51 @@ import okio.BufferedSink
 import okio.BufferedSource
 import okio.ByteString.Companion.encodeUtf8
 import okio.IOException
+import org.meshtastic.core.common.util.safeCatching
 
 /**
- * MT_SW: the files the user keeps outside the database (the saved hikes with their pictures), as they travel in "Kopia
- * danych aplikacji". A path is relative, with `/` on every platform: `trips/<hike>/<file>`.
+ * MT_SW: data the user keeps outside the database and the settings, as files of "Kopia danych aplikacji". A path is
+ * relative, with `/` on every platform (`trips/<hike>/<file>`, `assistant/chats/<id>.json`); its first part says which
+ * kind of data it is. Each kind is one implementation, so the file is the same on every platform.
  */
 interface AppDataFiles {
-    /** The paths of all the files to save. */
-    fun paths(): List<String>
+    /** Whether [path] is one of this kind. */
+    fun owns(path: String): Boolean
 
-    fun read(path: String): ByteArray
+    /** The paths of all the files to save. */
+    suspend fun paths(): List<String>
+
+    suspend fun read(path: String): ByteArray
 
     /** Puts a file of a backup aside; nothing the user sees changes until [commit]. */
     fun stage(path: String, bytes: ByteArray)
 
-    /** Brings the staged files in: a hike of the backup replaces the same one here, other hikes stay. */
-    fun commit()
+    /** Brings the staged files in: what the backup has replaces the same thing here, everything else stays. */
+    suspend fun commit()
 
     /** Forgets the staged files. */
     fun discard()
+}
+
+/** All the kinds together. A file of a kind this version does not know (a newer backup) is left out. */
+class CombinedAppDataFiles(private val parts: Set<AppDataFiles>) : AppDataFiles {
+    override fun owns(path: String): Boolean = parts.any { it.owns(path) }
+
+    override suspend fun paths(): List<String> = parts.flatMap { it.paths() }.sorted()
+
+    override suspend fun read(path: String): ByteArray = parts.first { it.owns(path) }.read(path)
+
+    override fun stage(path: String, bytes: ByteArray) {
+        parts.firstOrNull { it.owns(path) }?.stage(path, bytes)
+    }
+
+    /** One kind that fails does not stop the others; the first failure is thrown afterwards. */
+    override suspend fun commit() {
+        val failures = parts.mapNotNull { part -> safeCatching { part.commit() }.exceptionOrNull() }
+        failures.firstOrNull()?.let { throw it }
+    }
+
+    override fun discard() = parts.forEach { it.discard() }
 }
 
 /**
@@ -58,7 +84,7 @@ object AppDataBundle {
     private const val MAX_FILE_BYTES = 64L * 1024 * 1024
 
     /** Writes the settings and the [files]; the database follows straight after. */
-    fun writeHeader(sink: BufferedSink, settingsJson: ByteArray, files: AppDataFiles? = null) {
+    suspend fun writeHeader(sink: BufferedSink, settingsJson: ByteArray, files: AppDataFiles? = null) {
         val paths = files?.paths().orEmpty()
         sink.write(if (paths.isEmpty()) MAGIC else MAGIC_WITH_FILES)
         sink.writeInt(settingsJson.size)

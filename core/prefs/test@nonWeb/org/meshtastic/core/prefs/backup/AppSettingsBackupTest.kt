@@ -110,17 +110,29 @@ class AppSettingsBackupTest {
         Buffer().also { backup.export(backupScope, it) }.readByteArray()
 
     @Test
-    fun `the data bundle carries the hike files before the database`() {
-        val saved = mapOf("trips/a/trip.json" to "{}".encodeToByteArray(), "trips/a/p1.jpg" to byteArrayOf(1, 2, 3))
+    fun `the data bundle carries the files of every kind before the database`() = scope.runTest {
+        val saved =
+            mapOf(
+                "trips/a/trip.json" to "{}".encodeToByteArray(),
+                "trips/a/p1.jpg" to byteArrayOf(1, 2, 3),
+                "planner/snapshots.txt" to "a".encodeToByteArray(),
+                "device_history/x.json" to "[]".encodeToByteArray(),
+                "propagation/region-1.txt" to "b".encodeToByteArray(),
+                "map_layers/my layer.kml" to "c".encodeToByteArray(),
+                "assistant/chats/1.json" to "d".encodeToByteArray(),
+                "assistant/memory/note.md" to "zażółć".encodeToByteArray(),
+            )
         val files =
             object : AppDataFiles {
-                override fun paths() = saved.keys.toList()
+                override fun owns(path: String) = path in saved
 
-                override fun read(path: String) = saved.getValue(path)
+                override suspend fun paths() = saved.keys.toList()
+
+                override suspend fun read(path: String) = saved.getValue(path)
 
                 override fun stage(path: String, bytes: ByteArray) = Unit
 
-                override fun commit() = Unit
+                override suspend fun commit() = Unit
 
                 override fun discard() = Unit
             }

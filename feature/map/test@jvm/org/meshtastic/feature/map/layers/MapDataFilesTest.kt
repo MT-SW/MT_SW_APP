@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.map.trip
+package org.meshtastic.feature.map.layers
 
 import okio.FileSystem
 import kotlin.test.AfterTest
@@ -25,11 +25,11 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.uuid.Uuid
 
-class TripFilesTest {
+class MapDataFilesTest {
     private val fs = FileSystem.SYSTEM
-    private val tmp = FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "tripFilesTest-${Uuid.random()}"
-    private val from = TripFiles(fs, tmp / "a" / "trips")
-    private val to = TripFiles(fs, tmp / "b" / "trips")
+    private val tmp = FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "mapDataFilesTest-${Uuid.random()}"
+    private val from = MapDataFiles(fs, tmp / "a")
+    private val to = MapDataFiles(fs, tmp / "b")
 
     @AfterTest
     fun tearDown() {
@@ -55,13 +55,54 @@ class TripFilesTest {
 
         assertEquals(listOf("trips/one/p1.jpg", "trips/one/trip.json", "trips/two/trip.json"), to.paths())
         assertContentEquals("new".encodeToByteArray(), to.read("trips/one/trip.json"))
-        assertFalse(fs.exists(tmp / "b" / "trips_restore"))
+        assertFalse(fs.exists(tmp / "b" / "data_restore"))
+    }
+
+    private fun write(path: String, text: String) {
+        fs.createDirectories((tmp / path).parent!!)
+        fs.write(tmp / path) { writeUtf8(text) }
     }
 
     @Test
-    fun `a path leaving the hikes folder is refused`() {
-        listOf("trips/../x", "trips/one/..", "other/one/x", "trips/one/a/b", "/trips/one/x").forEach { path ->
-            assertFailsWith<IllegalArgumentException> { to.stage(path, ByteArray(1)) }
-        }
+    fun `planner results, history, areas and layers travel, downloaded data does not`() {
+        write("a/planner/snapshots.txt", "plan")
+        write("a/device_history/x.json", "history")
+        write("a/propagation/region-1.txt", "area")
+        write("a/map_layers/my layer.kml", "layer")
+        write("a/map_layers/scratch.coverage", "scratch")
+        write("a/map_layers/offline-styles/s.json", "style")
+        write("a/terrain/t.bin", "terrain")
+        write("a/buildings/b.json", "buildings")
+        write("b/map_layers/other.kml", "kept")
+
+        val saved = from.paths()
+        assertEquals(
+            listOf(
+                "device_history/x.json",
+                "map_layers/my layer.kml",
+                "planner/snapshots.txt",
+                "propagation/region-1.txt",
+            ),
+            saved,
+        )
+        saved.forEach { to.stage(it, from.read(it)) }
+        to.commit()
+
+        assertEquals((saved + "map_layers/other.kml").sorted(), to.paths())
+        assertContentEquals("layer".encodeToByteArray(), to.read("map_layers/my layer.kml"))
+    }
+
+    @Test
+    fun `a path leaving its folder is refused`() {
+        listOf(
+            "trips/../x",
+            "trips/one/..",
+            "other/one/x",
+            "trips/one/a/b",
+            "/trips/one/x",
+            "planner/..",
+            "map_layers/a/b",
+        )
+            .forEach { path -> assertFailsWith<IllegalArgumentException> { to.stage(path, ByteArray(1)) } }
     }
 }

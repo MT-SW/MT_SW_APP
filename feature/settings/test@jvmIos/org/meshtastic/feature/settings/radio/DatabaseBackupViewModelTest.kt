@@ -91,13 +91,15 @@ class DatabaseBackupViewModelTest {
     }
 
     private class FakeDataFiles : AppDataFiles {
-        override fun paths(): List<String> = emptyList()
+        override fun owns(path: String): Boolean = false
 
-        override fun read(path: String): ByteArray = ByteArray(0)
+        override suspend fun paths(): List<String> = emptyList()
+
+        override suspend fun read(path: String): ByteArray = ByteArray(0)
 
         override fun stage(path: String, bytes: ByteArray) = Unit
 
-        override fun commit() = Unit
+        override suspend fun commit() = Unit
 
         override fun discard() = Unit
     }
@@ -129,7 +131,7 @@ class DatabaseBackupViewModelTest {
                 radioPrefs = radioPrefs,
                 alertManager = alertManager,
                 settingsBackup = FakeSettingsBackup(),
-                dataFiles = FakeDataFiles(),
+                dataParts = setOf(FakeDataFiles()),
             )
     }
 
