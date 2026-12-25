@@ -27,7 +27,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipDefaults
@@ -47,18 +46,19 @@ import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.TelemetryType
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.hint_request_now
+import org.meshtastic.core.resources.hint_saved_history
 import org.meshtastic.core.resources.ic_air
 import org.meshtastic.core.resources.ic_person
 import org.meshtastic.core.resources.ic_thermostat
 import org.meshtastic.core.resources.ic_water_drop
-import org.meshtastic.core.resources.logs
 import org.meshtastic.core.resources.request_air_quality_metrics
-import org.meshtastic.core.resources.request_telemetry
 import org.meshtastic.core.resources.soil_water_metrics
 import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.userinfo
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalIconButton
+import org.meshtastic.core.ui.component.HintBubble
 import org.meshtastic.core.ui.component.TooltipBox
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -251,8 +251,8 @@ private fun rememberTelemetricFeatures(
 private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean, onAction: (NodeDetailAction) -> Unit) {
     val showContent = feature.content != null && feature.hasContent(node)
     val description = stringResource(feature.titleRes)
-    val logsDescription = description + " " + stringResource(Res.string.logs)
-    val requestDescription = description + " " + stringResource(Res.string.request_telemetry)
+    val logsDescription = stringResource(Res.string.hint_saved_history, description)
+    val requestDescription = stringResource(Res.string.hint_request_now, description)
 
     Column {
         ListItem(
@@ -277,7 +277,7 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
                         TooltipBox(
                             positionProvider =
                             TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                            tooltip = { PlainTooltip { Text(logsDescription) } },
+                            tooltip = { HintBubble(logsDescription) },
                             state = rememberTooltipState(),
                         ) {
                             FilledTonalIconButton(
@@ -302,7 +302,7 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
                         TooltipBox(
                             positionProvider =
                             TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                            tooltip = { PlainTooltip { Text(requestDescription) } },
+                            tooltip = { HintBubble(requestDescription) },
                             state = rememberTooltipState(),
                         ) {
                             CooldownOutlinedIconButton(

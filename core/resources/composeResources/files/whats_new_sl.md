@@ -32,6 +32,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- Namigi nad gumbi v podrobnostih vozlišča so zlate letve, ki zrastejo iz gumba, z jasnejšimi imeni.
 - V podrobnostih vozlišča ima osvetlitev ob kazalcu zaobljene kote in ostane znotraj kartice.
 - **Načrtovalnik povezave: razgled na prvi pogled.** Ocena z besedami, ovirajoči teren je označen na grafikonu, usmerjevalniki so upoštevani z 25 m jamborom, bazne postaje z 10 m, točki A in B izberete sami, shranjeni teren deluje brez interneta na vsem svojem območju, brez podatkov o terenu pa načrtovalnik izračuna, kar lahko, in pove, kaj manjka.
 - Informacijske vrstice na dnu zaslona se gladko zdrsnejo noter in ven. Informacijska vrstica se prikaže nad zavihki in jih ne prekriva.

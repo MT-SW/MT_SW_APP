@@ -32,6 +32,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- Hint over knappene i nodedetaljene er gylne stolper som vokser ut av knappen, med tydeligere navn.
 - I nodedetaljer har markørutheving avrundede hjørner og blir værende innenfor kortet.
 - **Lenkeplanlegger: utsikten på et blikk.** En vurdering med ord, terrenget i veien markert i diagrammet, rutere regnes med 25 m mast og basestasjoner med 10 m, du velger punktene A og B selv, lagret terreng fungerer uten nett i hele området, og uten terrengdata regner planleggeren ut det den kan og sier hva som mangler.
 - Informasjonslinjene nederst på skjermen glir jevnt inn og ut. En informasjonslinje vises over fanene og dekker dem ikke.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_request_now">Запросить новые данные: %1$s</string>
+    <string name="hint_saved_history">Сохранённая история: %1$s</string>
+</resources>

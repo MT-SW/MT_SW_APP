@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Savjeti iznad gumba u pojedinostima čvora su zlatne trake koje izlaze iz gumba, s jasnijim nazivima.
 - U pojedinostima čvora isticanje pokazivačem ima zaobljene kutove i ostaje unutar kartice.
 - **Planer veze: vidljivost na prvi pogled.** Ocjena riječima, teren koji smeta označen je na grafikonu, ruteri se računaju sa stupom od 25 m, a bazne stanice s 10 m, točke A i B birate sami, spremljeni teren radi bez interneta na cijelom svom području, a bez podataka o terenu planer izračuna što može i kaže što nedostaje.
 - Informacijske trake pri dnu zaslona glatko kliznu unutra i van. Informacijska traka pojavljuje se iznad kartica i ne prekriva ih.

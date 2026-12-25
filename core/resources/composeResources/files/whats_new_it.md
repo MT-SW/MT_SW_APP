@@ -32,6 +32,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- I suggerimenti sopra i pulsanti nei dettagli del nodo sono barre dorate che spuntano dal pulsante, con nomi più chiari.
 - Nei dettagli del nodo, l'evidenziazione al passaggio del puntatore ha angoli arrotondati e resta dentro la scheda.
 - **Pianificatore di collegamento: la visuale a colpo d’occhio.** Un giudizio a parole, il terreno che ostacola segnato nel grafico, i router calcolati con un palo da 25 m e le stazioni base con 10 m, i punti A e B li scegli tu, il terreno salvato funziona senza internet su tutta la sua area e, senza dati del terreno, il pianificatore calcola quello che può e dice cosa manca.
 - Le barre informative in fondo allo schermo scorrono dolcemente dentro e fuori. Una barra informativa appare sopra le schede e non le copre.
