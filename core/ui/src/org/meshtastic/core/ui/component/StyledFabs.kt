@@ -237,7 +237,13 @@ fun StyledSnackbar(data: SnackbarData, modifier: Modifier = Modifier) {
     Row(
         modifier =
         modifier
-            .padding(SNACKBAR_MARGIN_DP.dp)
+            .padding(
+                start = SNACKBAR_MARGIN_DP.dp,
+                top = SNACKBAR_MARGIN_DP.dp,
+                end = SNACKBAR_MARGIN_DP.dp,
+                // Little under it: the bar stands just above the bottom tabs.
+                bottom = SNACKBAR_BOTTOM_DP.dp,
+            )
             .fillMaxWidth()
             .floatingBacking(shape, decor)
             .decorated(decor, shape)
@@ -273,6 +279,7 @@ private fun MaterialIconButtonDismiss(onClick: () -> Unit, tint: Color) {
 
 private const val SNACKBAR_CORNER_DP = 16
 private const val SNACKBAR_MARGIN_DP = 12
+private const val SNACKBAR_BOTTOM_DP = 2
 private const val SNACKBAR_PADDING_DP = 16
 private const val SNACKBAR_VERTICAL_DP = 8
 private const val SNACKBAR_GAP_DP = 8

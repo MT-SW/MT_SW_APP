@@ -88,24 +88,28 @@ fun FadeMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Compos
     }
 }
 
+/** MT_SW: how long a bar at the foot of the window takes to slide in or out (at the default speed). */
+internal const val BAR_SLIDE_MS = 1100
+
 /** MT_SW: a bar at the foot of a screen: it slides up from below and slides back down, never appearing at once. */
 @Composable
 fun BottomBarMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val ms = rememberMotionMillis((MOTION_APPEAR_MS * SLIDE_SLOWER).toInt(), UiOptions.POP_MOTION_SCALE)
+    val ms = rememberMotionMillis(BAR_SLIDE_MS, UiOptions.POP_MOTION_SCALE)
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,
+        // The default curve starts gently; the decelerating one rushed out of the edge.
         enter =
         if (ms <= 0) {
             EnterTransition.None
         } else {
-            slideInVertically(tween(ms, easing = Decelerate)) { it } + fadeIn(tween(ms, easing = Decelerate))
+            slideInVertically(tween(ms)) { it } + fadeIn(tween(ms))
         },
         exit =
         if (ms <= 0) {
             ExitTransition.None
         } else {
-            slideOutVertically(tween(ms, easing = Decelerate)) { it } + fadeOut(tween(ms, easing = Decelerate))
+            slideOutVertically(tween(ms)) { it } + fadeOut(tween(ms))
         },
     ) {
         content()

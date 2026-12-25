@@ -17,16 +17,14 @@
 package org.meshtastic.desktop.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.meshtastic.appshell.MeshtasticMainScreen
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 
-/** The shared [MeshtasticMainScreen] on a surface, with room under it for the desktop window's bottom edge. */
+/** The shared [MeshtasticMainScreen] on a surface. */
 @Suppress("ViewModelForwarding")
 @Composable
 fun DesktopMainScreen(uiViewModel: UIViewModel, multiBackstack: MultiBackstack, modifier: Modifier = Modifier) {
@@ -34,7 +32,6 @@ fun DesktopMainScreen(uiViewModel: UIViewModel, multiBackstack: MultiBackstack, 
         MeshtasticMainScreen(
             uiViewModel = uiViewModel,
             multiBackstack = multiBackstack,
-            hostModifier = Modifier.padding(bottom = 24.dp),
         )
     }
 }

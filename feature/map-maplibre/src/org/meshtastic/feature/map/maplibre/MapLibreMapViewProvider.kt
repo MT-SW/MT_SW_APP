@@ -398,7 +398,7 @@ private fun rememberMapScreenState(waypointId: Int?, plannerNodeNum: Int?, focus
  * The instruction bar shown while a geofence box is being drawn.
  *
  * While it is up the map itself is the editor, so this sits at the foot of the map rather than alongside the waypoint
- * dialogs — clear of the zoom pair and the attribution row that share that edge.
+ * dialogs, just above the bottom tabs and below the zoom pair.
  */
 @Composable
 private fun BoxScope.BoxAuthoringSlot(editing: WaypointEditing, mapState: MapState) {
@@ -638,7 +638,7 @@ private fun rememberLocationControls(): LocationControls {
 }
 
 /** Clear of the zoom pair and the attribution row, which share the foot of the map. */
-private const val AUTHORING_BAR_BOTTOM = 72
+private const val AUTHORING_BAR_BOTTOM = 4
 private const val AUTHORING_BAR_SIDE = 16
 
 /**

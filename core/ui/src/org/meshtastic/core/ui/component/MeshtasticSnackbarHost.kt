@@ -131,15 +131,14 @@ fun AnimatedSnackbarHost(hostState: SnackbarHostState, modifier: Modifier = Modi
         )
         current.dismiss()
     }
-    val enterMs = rememberMotionMillis(ENTER_BAR_MS, UiOptions.POP_MOTION_SCALE)
-    val exitMs = rememberMotionMillis(EXIT_BAR_MS, UiOptions.POP_MOTION_SCALE)
+    val ms = rememberMotionMillis(BAR_SLIDE_MS, UiOptions.POP_MOTION_SCALE)
     AnimatedContent(
         targetState = current,
         modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.BottomCenter,
         transitionSpec = {
-            (slideInVertically(tween(enterMs)) { it } + fadeIn(tween(enterMs)))
-                .togetherWith(slideOutVertically(tween(exitMs)) { it } + fadeOut(tween(exitMs)))
+            (slideInVertically(tween(ms)) { it } + fadeIn(tween(ms)))
+                .togetherWith(slideOutVertically(tween(ms)) { it } + fadeOut(tween(ms)))
                 .using(SizeTransform(clip = false))
         },
         label = "snackbar",
@@ -154,5 +153,3 @@ fun AnimatedSnackbarHost(hostState: SnackbarHostState, modifier: Modifier = Modi
 
 private const val SHORT_MS = 4_000L
 private const val LONG_MS = 10_000L
-private const val ENTER_BAR_MS = 300
-private const val EXIT_BAR_MS = 260
