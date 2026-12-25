@@ -40,14 +40,18 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.remote_pick_from_list
 import org.meshtastic.core.resources.remote_pick_search
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.inputFieldColors
 
 /**
  * MT_SW: a window with our own node list, from which the nodes to manage on the remote device are ticked (many at once,
@@ -82,10 +86,11 @@ internal fun RemoteNodePickerSheet(
         )
         OutlinedTextField(
             state = queryState,
-            labelPosition = TextFieldLabelPosition.Above(),
             lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.remote_pick_search)) },
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            placeholder = { Text(stringResource(Res.string.remote_pick_search)) },
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
+            modifier = Modifier.fillMaxWidth().padding(16.dp).elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
         )
         val listState = rememberLazyListState()
         Box(modifier = Modifier.weight(1f, fill = false)) {

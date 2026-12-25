@@ -76,8 +76,10 @@ import org.meshtastic.core.resources.power_metrics_log
 import org.meshtastic.core.resources.save
 import org.meshtastic.core.resources.voltage
 import org.meshtastic.core.ui.component.FilterChip
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Save
@@ -282,6 +284,8 @@ private fun PowerChannelLabelEditor(
         value = label,
         onValueChange = { label = it },
         modifier = modifier.fillMaxWidth(),
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
         // Floating label (not a placeholder) so the channel stays identifiable after a custom name is typed.
         label = { Text(channelName) },
         singleLine = true,

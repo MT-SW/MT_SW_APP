@@ -39,12 +39,16 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.MAX_DISPLAY_NAME_BYTES
 import org.meshtastic.core.model.Node
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.limitToBytes
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.display_name
 import org.meshtastic.core.resources.display_name_hint
 import org.meshtastic.core.resources.save
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Save
@@ -73,10 +77,11 @@ fun DisplayNameSection(node: Node, onSaveDisplayName: (Int, String) -> Unit, mod
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.trimStart().limitToBytes(MAX_DISPLAY_NAME_BYTES) },
-                modifier = Modifier.fillMaxWidth(),
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
+                modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
                 singleLine = true,
                 placeholder = { Text(node.user.long_name) },
-                supportingText = { Text(stringResource(Res.string.display_name_hint)) },
                 trailingIcon = {
                     IconButton(
                         onClick = {
@@ -96,6 +101,13 @@ fun DisplayNameSection(node: Node, onSaveDisplayName: (Int, String) -> Unit, mod
                         keyboardController?.hide()
                     },
                 ),
+            )
+            // Under the field, not inside it: the look of the field would be drawn over the hint too.
+            Text(
+                text = stringResource(Res.string.display_name_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
     }

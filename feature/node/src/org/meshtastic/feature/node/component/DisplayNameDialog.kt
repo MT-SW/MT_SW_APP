@@ -37,7 +37,9 @@ import org.meshtastic.core.resources.save
 import org.meshtastic.core.resources.set_display_name
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 
 /** Node-list entry point for the local display name. Saving an empty name clears it. */
 @Composable
@@ -53,6 +55,8 @@ fun DisplayNameDialog(node: Node, onSave: (Int, String) -> Unit, onDismiss: () -
         text = {
             OutlinedTextField(
                 value = name,
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
                 onValueChange = { name = it.trimStart().limitToBytes(MAX_DISPLAY_NAME_BYTES) },
                 singleLine = true,
                 placeholder = { Text(node.user.long_name) },

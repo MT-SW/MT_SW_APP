@@ -325,19 +325,29 @@ internal fun GpioPanel(
         )
         OutlinedTextField(
             state = pinState,
-            labelPosition = TextFieldLabelPosition.Above(),
             lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.gpio_pin)) },
+            placeholder = { Text(stringResource(Res.string.gpio_pin)) },
             isError = pinInvalid,
-            supportingText = {
-                when {
-                    pinInvalid -> Text(stringResource(Res.string.gpio_pin_invalid))
-                    gpioMask != null -> Text(stringResource(Res.string.gpio_mask_display, "0x" + gpioMask.toString(16)))
-                }
-            },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth(),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
+            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
         )
+        // Under the field, not inside it: the look of the field would be drawn over these words too.
+        val pinNote =
+            when {
+                pinInvalid -> stringResource(Res.string.gpio_pin_invalid)
+                gpioMask != null -> stringResource(Res.string.gpio_mask_display, "0x" + gpioMask.toString(16))
+                else -> null
+            }
+        pinNote?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (pinInvalid) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             ActionTile(
                 icon = MeshtasticIcons.PowerSettingsNew,

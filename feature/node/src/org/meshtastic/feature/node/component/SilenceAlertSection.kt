@@ -50,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.QuietHours
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.formatDuration
@@ -69,9 +70,12 @@ import org.meshtastic.core.resources.node_silence_test_hint
 import org.meshtastic.core.resources.save
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -160,10 +164,11 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                 onValueChange = { value ->
                     hours = value.filter { it.isDigit() }.take(MAX_CUSTOM_HOURS.toString().length)
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
                 singleLine = true,
-                label = { Text(stringResource(Res.string.node_silence_alert_custom)) },
-                shape = MaterialTheme.shapes.large,
+                placeholder = { Text(stringResource(Res.string.node_silence_alert_custom)) },
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
                 trailingIcon = {
                     IconButton(
                         onClick = {
