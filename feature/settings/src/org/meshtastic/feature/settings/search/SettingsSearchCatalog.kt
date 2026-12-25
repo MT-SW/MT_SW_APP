@@ -207,6 +207,7 @@ import org.meshtastic.core.resources.ring_style_thin
 import org.meshtastic.core.resources.route_motion_scale
 import org.meshtastic.core.resources.route_motion_style
 import org.meshtastic.core.resources.scroll_motion_scale
+import org.meshtastic.core.resources.mtsw_profile_title
 import org.meshtastic.core.resources.single_instance_title
 import org.meshtastic.core.resources.skip_bad_time_chart_points
 import org.meshtastic.core.resources.smart_features_title
@@ -524,6 +525,7 @@ object SettingsSearchCatalog {
             Res.string.background_refresh_title to SettingsRoute.MtSwFeatures,
             Res.string.autostart_title to SettingsRoute.MtSwFeatures,
             Res.string.single_instance_title to SettingsRoute.MtSwFeatures,
+            Res.string.mtsw_profile_title to SettingsRoute.MtSwFeatures,
             Res.string.app_icon_title to SettingsRoute.ElementLook,
             Res.string.widget_stats_title to SettingsRoute.MtSwFeatures,
             Res.string.widget_others_title to SettingsRoute.MtSwFeatures,

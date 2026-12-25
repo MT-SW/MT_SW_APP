@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.background.SingleInstanceControl
 import java.io.File
@@ -55,20 +56,23 @@ internal object SingleInstance {
 
     /** True when this copy may go on running; false when another copy is running and was asked to show itself. */
     fun claim(): Boolean {
-        if (AppDataRoot.allowsSeveralInstances()) return true
+        // MT_SW: an extra profile has a lock of its own and is always one window only.
+        val profile = AppProfiles.current
+        if (profile == AppProfiles.MAIN && AppDataRoot.allowsSeveralInstances()) return true
+        val suffix = if (profile == AppProfiles.MAIN) "" else ".$profile"
         return runCatching {
             val dir = AppDataRoot.defaultDir.also { it.mkdirs() }
-            val lockPath = File(dir, AppDataRoot.INSTANCE_LOCK).toPath()
+            val lockPath = File(dir, AppDataRoot.INSTANCE_LOCK + suffix).toPath()
             val opened = FileChannel.open(lockPath, StandardOpenOption.CREATE, StandardOpenOption.WRITE)
             val taken = runCatching { opened.tryLock() }.getOrNull()
             if (taken == null) {
                 opened.close()
                 // Nobody answers: the other copy is still starting or is stuck, so this one goes on.
-                !askRunningCopyToShow(File(dir, AppDataRoot.INSTANCE_PORT))
+                !askRunningCopyToShow(File(dir, AppDataRoot.INSTANCE_PORT + suffix))
             } else {
                 channel = opened
                 lock = taken
-                listen(File(dir, AppDataRoot.INSTANCE_PORT))
+                listen(File(dir, AppDataRoot.INSTANCE_PORT + suffix))
                 true
             }
         }

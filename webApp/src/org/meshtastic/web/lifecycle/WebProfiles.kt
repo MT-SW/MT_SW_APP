@@ -1,0 +1,205 @@
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+@file:Suppress(
+    // Every js("...") snippet references its Kotlin parameters inside the JS source, which detekt cannot see.
+    "UnusedParameter",
+)
+
+package org.meshtastic.web.lifecycle
+
+import co.touchlab.kermit.Logger
+import kotlinx.coroutines.await
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import okio.Buffer
+import okio.BufferedSink
+import okio.BufferedSource
+import org.khronos.webgl.ArrayBufferView
+import org.khronos.webgl.Uint8Array
+import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.ProfileWindows
+import org.meshtastic.core.common.profile.RadioClaims
+import org.meshtastic.core.common.util.copyBytes
+import org.meshtastic.core.common.util.toUint8Array
+import kotlin.js.Promise
+
+private const val WAIT_STEP_MS = 300L
+private const val WAIT_STEPS = 400
+
+/**
+ * Reads the profile of this tab from its address (`?profile=2`). Must be the first thing the page does: an extra
+ * profile keeps every `localStorage` key under a prefix of its own, and its database and map data under names of
+ * their own, so nothing of the main profile is read or changed.
+ */
+internal fun startWebProfile() {
+    AppProfiles.current = readProfile()
+    if (!AppProfiles.isMain) isolateStorage(AppProfiles.current)
+    AppProfiles.windows = WebProfileWindows
+}
+
+private object WebProfileWindows : ProfileWindows {
+    override val opensTabs = true
+
+    override suspend fun isOpen(profile: Int): Boolean = databaseHeld(profile).await<JsBoolean>().toBoolean()
+
+    override fun open(profile: Int) {
+        // Set before the tab opens, so it waits for the data this tab is about to write.
+        setWaiting(profile)
+        if (!openTab(profile)) Logger.w { "Profile $profile: the browser did not open the tab" }
+    }
+
+    override suspend fun writeHandoff(profile: Int, write: suspend (BufferedSink) -> Unit) {
+        try {
+            val buffer = Buffer()
+            write(buffer)
+            writeFile(handoffName(profile), buffer.readByteArray().toUint8Array()).await<JsAny?>()
+        } finally {
+            clearWaiting(profile)
+        }
+    }
+
+    override suspend fun readHandoff(read: suspend (BufferedSource) -> Unit): Boolean {
+        val profile = AppProfiles.current
+        var steps = 0
+        while (isWaiting(profile) && steps++ < WAIT_STEPS) delay(WAIT_STEP_MS)
+        val data = takeFile(handoffName(profile)).await<JsAny?>() ?: return false
+        read(Buffer().write(data.unsafeCast<ArrayBufferView>().copyBytes()))
+        return true
+    }
+
+    private fun handoffName(profile: Int) = "mtsw-handoff-$profile"
+}
+
+/** A Web Lock per device: the browser frees it when the tab is closed or reloaded. */
+internal object WebRadioClaims : RadioClaims {
+    private val releases = mutableMapOf<String, JsAny>()
+    private val blocked = MutableStateFlow<Set<String>>(emptySet())
+    override val heldElsewhere: StateFlow<Set<String>> = blocked
+
+    override suspend fun claim(address: String): Boolean {
+        if (address in releases) return true
+        // The lock is held until the returned function is called; null when another tab has it.
+        val release = takeLock("mtsw-radio:" + address.uppercase()).await<JsAny?>()
+        if (release != null) releases[address] = release
+        blocked.update { if (release != null) it - address else it + address }
+        if (release == null) Logger.i { "A device is in use by another tab" }
+        return release != null
+    }
+
+    override fun release(address: String) {
+        releases.remove(address)?.let(::callRelease)
+    }
+}
+
+private fun readProfile(): Int = js(
+    """{
+    const fromUrl = parseInt(new URLSearchParams(window.location.search).get('profile'), 10);
+    let profile = fromUrl >= 1 && fromUrl <= 9 ? fromUrl : 0;
+    try {
+        const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        if (!profile && reload) profile = parseInt(sessionStorage.getItem('mtsw-profile'), 10) || 0;
+        sessionStorage.setItem('mtsw-profile', String(profile));
+        if (profile && !fromUrl) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('profile', String(profile));
+            history.replaceState(history.state, '', url);
+        }
+    } catch (e) {}
+    return profile;
+}""",
+)
+
+private fun isolateStorage(profile: Int): Unit = js(
+    """{
+    const real = window.localStorage;
+    const prefix = 'mtsw-p' + profile + ':';
+    globalThis.__mtswRawStorage = real;
+    const own = () => {
+        const keys = [];
+        for (let i = 0; i < real.length; i++) {
+            const key = real.key(i);
+            if (key.startsWith(prefix)) keys.push(key.slice(prefix.length));
+        }
+        return keys;
+    };
+    const storage = Object.create(Storage.prototype, {
+        getItem: { value: (key) => real.getItem(prefix + key) },
+        setItem: { value: (key, value) => real.setItem(prefix + key, value) },
+        removeItem: { value: (key) => real.removeItem(prefix + key) },
+        key: { value: (index) => own()[index] ?? null },
+        length: { get: () => own().length },
+        clear: { value: () => own().forEach((key) => real.removeItem(prefix + key)) },
+    });
+    Object.defineProperty(window, 'localStorage', { configurable: true, get: () => storage });
+}""",
+)
+
+private fun setWaiting(profile: Int): Unit =
+    js("{ (globalThis.__mtswRawStorage || localStorage).setItem('mtsw-handoff-wait:' + profile, '1'); }")
+
+private fun clearWaiting(profile: Int): Unit =
+    js("{ (globalThis.__mtswRawStorage || localStorage).removeItem('mtsw-handoff-wait:' + profile); }")
+
+private fun isWaiting(profile: Int): Boolean =
+    js("(globalThis.__mtswRawStorage || localStorage).getItem('mtsw-handoff-wait:' + profile) !== null")
+
+private fun openTab(profile: Int): Boolean =
+    js("window.open(window.location.pathname + '?profile=' + profile, 'mtsw-profile-' + profile) !== null")
+
+private fun databaseHeld(profile: Int): Promise<JsBoolean> = js(
+    """(navigator.locks
+        ? navigator.locks.query().then((s) => s.held.some((l) => l.name === 'meshtastic-sqlite-p' + profile))
+        : Promise.resolve(false))""",
+)
+
+private fun writeFile(name: String, bytes: Uint8Array): Promise<JsAny?> = js(
+    """navigator.storage.getDirectory().then(async (root) => {
+        const file = await root.getFileHandle(name, { create: true });
+        const out = await file.createWritable();
+        await out.write(bytes);
+        await out.close();
+        return null;
+    })""",
+)
+
+private fun takeFile(name: String): Promise<JsAny?> = js(
+    """navigator.storage.getDirectory().then(async (root) => {
+        try {
+            const file = await (await root.getFileHandle(name)).getFile();
+            const bytes = new Uint8Array(await file.arrayBuffer());
+            await root.removeEntry(name);
+            return bytes;
+        } catch (e) {
+            return null;
+        }
+    })""",
+)
+
+private fun takeLock(name: String): Promise<JsAny?> = js(
+    """(navigator.locks
+        ? new Promise((resolve) => {
+              navigator.locks.request(name, { ifAvailable: true }, (lock) => {
+                  if (!lock) { resolve(null); return undefined; }
+                  return new Promise((done) => resolve(done));
+              });
+          })
+        : Promise.resolve(() => {}))""",
+)
+
+private fun callRelease(release: JsAny): Unit = js("{ release(); }")

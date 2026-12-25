@@ -184,6 +184,7 @@ import org.meshtastic.feature.connections.ui.components.CurrentlyConnectedText
 import org.meshtastic.feature.connections.ui.components.DeviceList
 import org.meshtastic.feature.connections.ui.components.EventFirmwareCard
 import org.meshtastic.feature.connections.ui.components.LoraSummary
+import org.meshtastic.feature.connections.ui.components.ProfileWindowBar
 import org.meshtastic.feature.connections.ui.components.RadioSlotCard
 import org.meshtastic.feature.connections.ui.components.TerminateApplicationButton
 import org.meshtastic.feature.connections.ui.components.TransportSelector
@@ -728,51 +729,54 @@ fun ConnectionsScreen(
             ) { page ->
                 val slotId = page + 1
                 val radio = radios.state.radios.firstOrNull { it.id == slotId }
-                if (radio?.active == true || (radio == null && radios.state.radios.isEmpty() && slotId == 1)) {
-                    activeCard()
-                } else {
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        if (radio != null && (radio.status == RadioStatus.Connecting || radio.progress != null)) {
-                            // A device that is being connected in the background is drawn by the very same code as the
-                            // main
-                            // connection card; only the device shown in the app stays unchanged.
-                            Box(
-                                modifier = Modifier.fillMaxWidth().heightIn(min = CardMinHeight),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                ConnectingDeviceContent(
-                                    selectedDevice = radio.address,
-                                    persistedDeviceName = radio.name?.takeIf { it.isNotBlank() } ?: radio.shortName,
-                                    bleDevices = bleDevices,
-                                    discoveredTcpDevices = discoveredTcpDevices,
-                                    recentTcpDevices = recentTcpDevices,
-                                    usbDevices = usbDevices,
-                                    virtualDevices = virtualDevices,
-                                    connectionState = radio.connectionState ?: ConnectionState.Connecting(attempt = 1),
-                                    restartExpected = false,
-                                    progress = radio.progress,
-                                    onClickDisconnect = { radios.onDisconnect(slotId) },
-                                    onClickConnect = { radios.onConnect(slotId) },
+                Column {
+                    if (radio?.active == true || (radio == null && radios.state.radios.isEmpty() && slotId == 1)) {
+                        activeCard()
+                    } else {
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            if (radio != null && (radio.status == RadioStatus.Connecting || radio.progress != null)) {
+                                // A device that is being connected in the background is drawn by the very same code as the
+                                // main
+                                // connection card; only the device shown in the app stays unchanged.
+                                Box(
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = CardMinHeight),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    ConnectingDeviceContent(
+                                        selectedDevice = radio.address,
+                                        persistedDeviceName = radio.name?.takeIf { it.isNotBlank() } ?: radio.shortName,
+                                        bleDevices = bleDevices,
+                                        discoveredTcpDevices = discoveredTcpDevices,
+                                        recentTcpDevices = recentTcpDevices,
+                                        usbDevices = usbDevices,
+                                        virtualDevices = virtualDevices,
+                                        connectionState = radio.connectionState ?: ConnectionState.Connecting(attempt = 1),
+                                        restartExpected = false,
+                                        progress = radio.progress,
+                                        onClickDisconnect = { radios.onDisconnect(slotId) },
+                                        onClickConnect = { radios.onConnect(slotId) },
+                                    )
+                                }
+                            } else {
+                                RadioSlotCard(
+                                    slotId = slotId,
+                                    slotCount = SLOT_COUNT,
+                                    radio = radio,
+                                    onUse = {
+                                        if (radio?.status == RadioStatus.Connected) {
+                                            radios.onChoose(slotId)
+                                        } else {
+                                            radios.onConnect(slotId)
+                                        }
+                                    },
+                                    onDisconnect = { radios.onDisconnect(slotId) },
+                                    onRemove = { radios.onRemove(slotId) },
+                                    minHeight = CardMinHeight,
                                 )
                             }
-                        } else {
-                            RadioSlotCard(
-                                slotId = slotId,
-                                slotCount = SLOT_COUNT,
-                                radio = radio,
-                                onUse = {
-                                    if (radio?.status == RadioStatus.Connected) {
-                                        radios.onChoose(slotId)
-                                    } else {
-                                        radios.onConnect(slotId)
-                                    }
-                                },
-                                onDisconnect = { radios.onDisconnect(slotId) },
-                                onRemove = { radios.onRemove(slotId) },
-                                minHeight = CardMinHeight,
-                            )
                         }
                     }
+                    ProfileWindowBar(slotId = slotId, radio = radio, onDisconnect = { radios.onDisconnect(slotId) })
                 }
             }
             SlotDots(

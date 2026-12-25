@@ -9,7 +9,10 @@
 import sqlite3InitModule from "./index.mjs";
 
 // One holder per origin; a second tab waits behind it instead of fighting over the pool's access handles.
-const LOCK_NAME = "meshtastic-sqlite";
+// MT_SW: an extra profile of the app (worker.js?profile=2) has a pool and a lock of its own.
+const PROFILE = new URL(self.location.href).searchParams.get("profile");
+const PROFILE_SUFFIX = PROFILE ? "-p" + PROFILE : "";
+const LOCK_NAME = "meshtastic-sqlite" + PROFILE_SUFFIX;
 // A reload starts this worker before the previous page's worker has let go of the lock and its handles.
 const RELOAD_GRACE_MS = 3000;
 const INSTALL_ATTEMPTS = 10;
@@ -68,7 +71,8 @@ function poolHas(path) {
  * place so nothing is lost for good.
  */
 async function migrateLegacyOpfs(path) {
-  if (poolHas(path)) return;
+  // The database from before the pool belongs to the main profile.
+  if (PROFILE || poolHas(path)) return;
   const segments = path.split("/").filter((s) => s.length > 0);
   const name = segments.pop();
   let dir = await navigator.storage.getDirectory();
@@ -378,6 +382,7 @@ async function installPool() {
       // preserveOnInitFailure: a failed install must never delete the pool another context may still be using.
       return await sqlite3.installOpfsSAHPoolVfs({
         preserveOnInitFailure: true,
+        ...(PROFILE ? { directory: ".opfs-sahpool" + PROFILE_SUFFIX } : {}),
         forceReinitIfPreviouslyFailed: true,
       });
     } catch (error) {

@@ -18,6 +18,7 @@
 
 package org.meshtastic.core.database
 
+import org.meshtastic.core.common.profile.AppProfiles
 import androidx.sqlite.driver.web.WebWorkerSQLiteDriver
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CompletableDeferred
@@ -62,7 +63,7 @@ internal object SqliteWasmWorker {
     private lateinit var controlPort: MessagePort
 
     val worker: Worker by lazy {
-        val created = createWorker()
+        val created = createWorker(if (AppProfiles.isMain) "" else "?profile=${AppProfiles.current}")
         val channel = MessageChannel()
         channel.port1.onmessage = { event -> event.data?.let { onControlMessage(it.unsafeCast<ControlMessage>()) } }
         created.postMessage(controlPortMessage(channel.port2), listOf<JsAny>(channel.port2).toJsArray())
@@ -155,8 +156,8 @@ internal external interface DatabaseInspection : JsAny {
 }
 
 /** Starts webApp's `lib/sqlite-wasm/worker.js` (vendored by scripts/vendor-web-assets.sh) beside the page. */
-private fun createWorker(): Worker =
-    js("""new Worker(new URL("lib/sqlite-wasm/worker.js", document.baseURI), { type: "module" })""")
+private fun createWorker(query: String): Worker =
+    js("""new Worker(new URL("lib/sqlite-wasm/worker.js" + query, document.baseURI), { type: "module" })""")
 
 private fun controlPortMessage(port: MessagePort): JsAny = js("({ controlPort: port })")
 

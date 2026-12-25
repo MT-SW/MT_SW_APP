@@ -33,6 +33,12 @@ import co.touchlab.kermit.Logger
 import co.touchlab.kermit.platformLogWriter
 import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.util.safeCatching
+import org.meshtastic.core.repository.ProfileStart
+import org.meshtastic.web.lifecycle.WebRadioClaims
+import org.meshtastic.web.lifecycle.startWebProfile
 import org.meshtastic.appshell.MeshServiceLifecycle
 import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.log.AppLogControls
@@ -122,7 +128,24 @@ private var firstBrowserLanguage = ""
  * Erases settings, the database files, saved terrain and map data and cached resources of this site, then loads the
  * page afresh.
  */
-private fun wipeSiteData(): Unit = js(
+private fun wipeSiteData() {
+    if (AppProfiles.isMain) wipeAllSiteData() else wipeProfileData(AppProfiles.current)
+}
+
+/** An extra profile removes only its own keys, database and map data. */
+@Suppress("UnusedParameter") // read by name inside the js() body
+private fun wipeProfileData(profile: Int): Unit = js(
+    """{
+        localStorage.clear();
+        indexedDB.deleteDatabase('mtsw-mapdata-p' + profile);
+        navigator.storage.getDirectory()
+            .then((root) => root.removeEntry('.opfs-sahpool-p' + profile, { recursive: true }))
+            .catch(() => {})
+            .finally(() => location.reload());
+    }""",
+)
+
+private fun wipeAllSiteData(): Unit = js(
     """{
         localStorage.clear();
         // Not awaited: the browser deletes it once the reload closes this page's connection.
@@ -142,6 +165,9 @@ private fun removeStaticLoader(): Unit =
 /** The wasmJs entry point. `webApp` is the `<div>` id in `index.html` and the webpack output name. */
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
+    // MT_SW: before anything reads localStorage, which an extra profile keeps apart.
+    startWebProfile()
+    RadioClaimControls.current = WebRadioClaims
     giveDomExceptionsAStack()
     val browserTag = browserLanguage()
     installLanguageOverride()
@@ -176,14 +202,14 @@ fun main() {
                     },
                 )
             } else {
-                DatabaseGate(askedForDatabase = asked)
+                DatabaseGate(appGraph, askedForDatabase = asked)
             }
         }
     }
 }
 
 @Composable
-private fun DatabaseGate(askedForDatabase: Boolean) {
+private fun DatabaseGate(appGraph: WebAppGraph, askedForDatabase: Boolean) {
     val access by webDatabaseAccess.collectAsState()
     when (access) {
         WebDatabaseAccess.Ready -> {
@@ -194,12 +220,24 @@ private fun DatabaseGate(askedForDatabase: Boolean) {
             // Saved hikes, buildings, propagation areas, planner results and device history must be back before any
             // screen
             // or service reads them.
+            var profileStart by remember { mutableStateOf<ProfileStart?>(null) }
             val mapDataRestored by
                 produceState(initialValue = false) {
                     restoreSavedMapData()
+                    // An extra profile takes what the main tab left for it, before any service reads its data.
+                    if (!AppProfiles.isMain) {
+                        profileStart = safeCatching { appGraph.profileHandoff.apply() }
+                            .onFailure { Logger.w(it) { "The profile could not be prepared" } }
+                            .getOrNull()
+                    }
                     value = true
                 }
-            if (mapDataRestored) WebShell() else WebLoading()
+            if (mapDataRestored) {
+                WebShell()
+                LaunchedEffect(Unit) { profileStart?.let { appGraph.profileHandoff.connect(it) } }
+            } else {
+                WebLoading()
+            }
         }
 
         WebDatabaseAccess.Busy -> DatabaseBusy(alreadyAsked = askedForDatabase, onUseHere = TabHandoff::requestRelease)

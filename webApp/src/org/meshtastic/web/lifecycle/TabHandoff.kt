@@ -21,6 +21,8 @@
 
 package org.meshtastic.web.lifecycle
 
+import org.meshtastic.core.common.profile.AppProfiles
+
 /**
  * Moves the database between tabs of this origin. The web database opens in one tab at a time, and a tab waiting for it
  * can only ask: [requestRelease] broadcasts the ask, and a tab holding the database that [honorReleaseRequests] hears
@@ -29,7 +31,10 @@ package org.meshtastic.web.lifecycle
  * never answers, which the asking tab can only find out by waiting.
  */
 internal object TabHandoff {
-    private const val CHANNEL = "meshtastic-tab-handoff"
+    // MT_SW: each profile hands over its own database only.
+    private val CHANNEL: String
+        get() = "meshtastic-tab-handoff" + if (AppProfiles.isMain) "" else "-p${AppProfiles.current}"
+
     private const val RELEASE = "release"
     private const val MOVED_KEY = "meshtastic-moved-to-another-tab"
 

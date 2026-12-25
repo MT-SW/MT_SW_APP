@@ -19,10 +19,13 @@ package org.meshtastic.web.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
+import org.meshtastic.core.repository.ProfileHandoffOperations
 
 /**
  * The Web app's dependency graph, the counterpart of `DesktopAppGraph`. Every contributed declaration on the wasmJs
  * classpath aggregates into it, including the web binding containers in this package.
  */
 @DependencyGraph(AppScope::class)
-interface WebAppGraph : ViewModelGraph
+interface WebAppGraph : ViewModelGraph {
+    val profileHandoff: ProfileHandoffOperations
+}

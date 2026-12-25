@@ -44,6 +44,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.background.AppBackgroundControls
 import org.meshtastic.core.common.background.AutostartControls
 import org.meshtastic.core.common.background.SingleInstanceControls
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.WhatsNewRequest
@@ -157,6 +158,8 @@ import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.resources.presence_device_switch
 import org.meshtastic.core.resources.presence_more_summary
 import org.meshtastic.core.resources.presence_more_title
+import org.meshtastic.core.resources.mtsw_profile_info
+import org.meshtastic.core.resources.mtsw_profile_title
 import org.meshtastic.core.resources.presence_summary
 import org.meshtastic.core.resources.remote_read_view_compact
 import org.meshtastic.core.resources.remote_read_view_off
@@ -207,6 +210,7 @@ import org.meshtastic.core.ui.icon.LinkIcon
 import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.OpenInFull
 import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.RemoteContacts
@@ -482,6 +486,18 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
             // Only on the computer app: one copy of the program by default, a second one only when allowed.
             if (SingleInstanceControls.current != null) {
                 ExpressiveSection(title = stringResource(Res.string.single_instance_title)) { SingleInstanceSettings() }
+            }
+
+            // On a computer and in a browser: a saved device can have a window or tab of its own.
+            if (AppProfiles.windows != null) {
+                ExpressiveSection(title = stringResource(Res.string.mtsw_profile_title)) {
+                    ListItem(
+                        text = stringResource(Res.string.mtsw_profile_title),
+                        supportingText = stringResource(Res.string.mtsw_profile_info),
+                        leadingIcon = MeshtasticIcons.OpenInFull,
+                        trailingIcon = null,
+                    ) {}
+                }
             }
 
             ExpressiveSection(title = stringResource(Res.string.mt_sw_features_links)) {

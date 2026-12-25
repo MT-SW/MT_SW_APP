@@ -100,6 +100,33 @@ object AppDataRoot {
 
     @Volatile private var current: File? = null
 
+    /** MT_SW: the extra profile of this run (its own folder inside the data folder); 0 = the main one. */
+    @Volatile private var profile = 0
+
+    /** The folder of all the data, with the main profile's in it; also the parent of the extra profiles. */
+    val mainDir: File
+        get() {
+            val used = dir
+            return if (profile == 0) used else used.parentFile.parentFile
+        }
+
+    /** Must be called before [dir] is read for the first time. */
+    fun useProfile(number: Int) {
+        check(!prepared) { "The data folder is already in use" }
+        profile = number
+    }
+
+    /** The folder of the extra profile [number] inside [mainDir]. */
+    fun profileDir(number: Int): File = File(mainDir, "$PROFILES_FOLDER/$number")
+
+    /** The lock file that says a profile is open. */
+    fun profileLock(number: Int): File = File(defaultDir, "$INSTANCE_LOCK.$number")
+
+    private const val PROFILES_FOLDER = "profiles"
+
+    /** The folder of the "one window per device" locks, in [defaultDir]. */
+    const val RADIO_LOCKS = "radio-locks"
+
     /** The folder used in this run. Makes sure a requested move is done first (without a progress window). */
     val dir: File
         get() {
@@ -145,7 +172,7 @@ object AppDataRoot {
 
     /** True until the first-start question about the folder has been answered. */
     fun needsFirstQuestion(): Boolean =
-        !overridden && !File(defaultDir, ASKED).exists() && !File(defaultDir, POINTER).exists()
+        profile == 0 && !overridden && !File(defaultDir, ASKED).exists() && !File(defaultDir, POINTER).exists()
 
     fun markAsked() {
         val _ = runCatching {
@@ -156,7 +183,7 @@ object AppDataRoot {
 
     /** False when the folder comes from `MT_SW_DATA_DIR`: then it cannot be changed in the settings. */
     val canChange: Boolean
-        get() = !overridden
+        get() = !overridden && profile == 0
 
     /** Megabytes free on the disk that holds [folder] (or the nearest folder above it that exists). */
     fun freeMb(folder: File = dir): Long {
@@ -218,7 +245,7 @@ object AppDataRoot {
         if (prepared) return
         prepared = true
         if (overridden) {
-            current = defaultDir
+            current = ofProfile(defaultDir)
             return
         }
         val pointed = readPath(File(defaultDir, POINTER))
@@ -226,7 +253,8 @@ object AppDataRoot {
         if (pointed != null && use != pointed) {
             Logger.w(tag = TAG) { "The chosen folder ${pointed.path} cannot be used now, using ${defaultDir.path}" }
         }
-        val target = pendingTarget()
+        // Only the main window moves the data, and not while another one has files of it open.
+        val target = pendingTarget()?.takeIf { profile == 0 && !anyProfileOpen() }
         if (target != null) {
             val error = doMove(use, target, onProgress)
             if (error == null) {
@@ -237,9 +265,32 @@ object AppDataRoot {
             }
             val _ = runCatching { File(defaultDir, PENDING).delete() }
         }
-        current = use
-        use.mkdirs()
+        current = ofProfile(use)
+        current?.mkdirs()
     }
+
+    private fun ofProfile(root: File): File = if (profile == 0) root else File(root, "$PROFILES_FOLDER/$profile")
+
+    /** True when the lock of an extra profile is taken, which means its window is running. */
+    private fun anyProfileOpen(): Boolean = defaultDir
+        .listFiles { file -> file.name.startsWith("$INSTANCE_LOCK.") && file.extension != "port" }
+        .orEmpty()
+        .any { isLocked(it) }
+
+    fun isLocked(file: File): Boolean = runCatching {
+        if (!file.isFile) return@runCatching false
+        java.io.RandomAccessFile(file, "rw").channel.use { channel ->
+            val lock = channel.tryLock() ?: return@runCatching true
+            lock.release()
+            false
+        }
+    }
+        // This process holds it already.
+        .getOrDefault(true)
+
+    /** The lock files of the open windows and devices stay where they are. */
+    private fun isLockFile(root: File, file: File): Boolean = file.parentFile.name == RADIO_LOCKS ||
+        (file.parentFile == root && (file.name.startsWith("$INSTANCE_LOCK.") || file.name.startsWith("$INSTANCE_PORT.")))
 
     private fun pendingFile() = File(defaultDir, PENDING)
 
@@ -272,7 +323,7 @@ object AppDataRoot {
         val files =
             source
                 .walkTopDown()
-                .filter { it.isFile && !(it.parentFile == source && it.name in SETTINGS_FILES) }
+                .filter { it.isFile && !(it.parentFile == source && it.name in SETTINGS_FILES) && !isLockFile(source, it) }
                 .toList()
         val total = files.sumOf { it.length() }
         if (freeMb(dest) * MB < total + total / 20 + SPARE_MB * MB) {

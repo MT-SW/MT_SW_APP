@@ -38,6 +38,7 @@ import org.meshtastic.core.common.log.MinSeverityLogWriter
 import org.meshtastic.core.common.log.MtSwLogging
 import org.meshtastic.core.common.log.ReportFile
 import org.meshtastic.core.common.log.ReportTarget
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.feature.map.maplibre.installMapLibreLogging
 import java.io.File
 
@@ -109,8 +110,10 @@ private class DesktopLogControl(private val dir: File, private val scope: Corout
     // The folder the person chose for the logs: its path in a small file next to the logs.
     private val folderFile = File(dir, "log_folder.txt")
     private val appFolderFile = File(dir, "log_folder_app.txt")
-    private val folderName =
-        kotlinx.coroutines.flow.MutableStateFlow(if (appFolderFile.exists()) APP_FOLDER else chosen()?.name)
+    // MT_SW: an extra profile keeps its logs in its own folder, so two windows never write the same files.
+    private val folderName = kotlinx.coroutines.flow.MutableStateFlow(
+        if (appFolderFile.exists() || !AppProfiles.isMain) APP_FOLDER else chosen()?.name,
+    )
 
     private fun chosen(): File? = runCatching {
         File(folderFile.readText().trim())

@@ -19,6 +19,7 @@ package org.meshtastic.desktop.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import org.meshtastic.core.network.update.AppUpdateService
+import org.meshtastic.core.repository.ProfileHandoffOperations
 import org.meshtastic.core.repository.SosAlarmCenter
 import org.meshtastic.desktop.worker.DesktopNodeCleanupScheduler
 
@@ -26,6 +27,7 @@ import org.meshtastic.desktop.worker.DesktopNodeCleanupScheduler
 @ContributesTo(AppScope::class)
 interface DesktopAppMtswAccessors {
     val appUpdateService: AppUpdateService
+    val profileHandoff: ProfileHandoffOperations
     val desktopNodeCleanupScheduler: DesktopNodeCleanupScheduler
     val sosAlarmCenter: SosAlarmCenter
 }

@@ -27,6 +27,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.database.DatabaseConstants
 import org.meshtastic.core.database.DatabaseStatsSync
@@ -69,17 +70,23 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider, private v
         val key = buildDbName(address)
         // Disconnecting keeps the last radio's data on screen.
         if (key == DatabaseConstants.DEFAULT_DB_NAME) return
-        val name =
-            localStorage.getItem(ADDRESS_KEY + key)
-                ?: run {
-                    val first = localStorage.getItem(FIRST_KEY)
-                    val fresh = if (first == null) DatabaseConstants.DEFAULT_DB_NAME else key
-                    if (first == null) localStorage.setItem(FIRST_KEY, key)
-                    localStorage.setItem(ADDRESS_KEY + key, fresh)
-                    fresh
-                }
-        provider.switchTo(name)
+        provider.switchTo(claimName(key))
     }
+
+    override suspend fun databaseNameFor(address: String): String {
+        val key = buildDbName(address)
+        return if (key == DatabaseConstants.DEFAULT_DB_NAME) key else claimName(key)
+    }
+
+    private fun claimName(key: String): String = localStorage.getItem(ADDRESS_KEY + key)
+        ?: run {
+            // An extra profile has no database from before, and the unnamed one may already be open there.
+            val first = localStorage.getItem(FIRST_KEY) ?: key.takeUnless { AppProfiles.isMain }
+            val fresh = if (first == null) DatabaseConstants.DEFAULT_DB_NAME else key
+            if (first == null) localStorage.setItem(FIRST_KEY, key)
+            localStorage.setItem(ADDRESS_KEY + key, fresh)
+            fresh
+        }
 
     override suspend fun associateDevice(
         address: String,

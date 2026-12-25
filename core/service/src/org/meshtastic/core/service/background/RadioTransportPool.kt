@@ -46,6 +46,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString.Companion.toByteString
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.RadioTransportSource
@@ -167,6 +168,10 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
                     // iPhone and iPad: the pending Bluetooth request must stay with the system, with no time limit,
                     // because only it wakes the suspended app when the device comes back.
                     if (timeoutMs != null) source.awaitBackgroundReady(entry.address)
+                    // MT_SW: a device open in another window or browser tab is left to it.
+                    if (RadioClaimControls.current?.claim(entry.address) == false) {
+                        error("This device is open in another window")
+                    }
                     if (timeoutMs == null) {
                         entry.transport.connect()
                     } else {
@@ -280,6 +285,10 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
                 Logger.w(e) { "Closing a transport failed" }
             }
             entry.scope.cancel()
+            // Only when the same device has not been opened again in the meantime.
+            synchronized(lock) {
+                if (!entries.containsKey(entry.address)) RadioClaimControls.current?.release(entry.address)
+            }
         }
     }
 

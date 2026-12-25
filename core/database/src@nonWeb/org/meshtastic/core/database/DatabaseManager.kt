@@ -906,6 +906,10 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
      * connection. See [associateDevice].
      */
     @Suppress("ReturnCount")
+    override suspend fun databaseNameFor(address: String): String = withManagerOperation {
+        mutex.withLock { resolveDbName(address, canReclaimRecoveredSource = false) }
+    }
+
     private suspend fun resolveDbName(address: String?, canReclaimRecoveredSource: Boolean): String {
         val fallback = buildDbName(address)
         if (fallback == DatabaseConstants.DEFAULT_DB_NAME) return fallback

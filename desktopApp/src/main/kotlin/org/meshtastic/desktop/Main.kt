@@ -85,20 +85,25 @@ import org.maplibre.compose.map.rememberDesktopAwtMapPresentationHost
 import org.meshtastic.appshell.MeshServiceLifecycle
 import org.meshtastic.core.common.background.AutostartControls
 import org.meshtastic.core.common.background.SingleInstanceControls
+import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.log.AppLogControls
+import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.createOwnerOnlyDirectories
 import org.meshtastic.core.common.util.desktopDataDir
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.navigation.TopLevelDestination
 import org.meshtastic.core.navigation.rememberMultiBackstack
 import org.meshtastic.core.prefs.ui.UiPrefsDefaults
+import org.meshtastic.core.repository.ProfileStart
 import org.meshtastic.core.repository.SosAlarmSounds
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.desktop_tray_tooltip
@@ -225,9 +230,16 @@ fun main(args: Array<String>) {
     // Before any window, also the one of a data folder move: the renderer is chosen with the first one.
     preferOpenGlOnWindows()
     startedMinimized = DesktopAutostart.MINIMIZED_ARG in args
+    // MT_SW: before anything reads or writes data.
+    val profile = profileArgument(args)
+    AppProfiles.current = profile
+    if (profile != AppProfiles.MAIN) AppDataRoot.useProfile(profile)
+    RadioClaimControls.current = DesktopRadioClaims
     // A second copy asks the first one to show its window and ends here, unless the person allowed several copies.
     if (!SingleInstance.claim()) exitProcess(0)
-    SingleInstanceControls.current = DesktopSingleInstanceControl
+    // The switches that belong to the program as a whole stay in the main window.
+    if (AppProfiles.isMain) SingleInstanceControls.current = DesktopSingleInstanceControl
+    AppProfiles.windows = DesktopProfileWindows
     // Before anything is opened: a requested move of the data folder is made now (with a progress window).
     prepareDataFolder()
     // Resolving the data directory restricts the default location before any store writes into it.
@@ -235,7 +247,7 @@ fun main(args: Array<String>) {
     installQuitHandler()
     val forcedWindowSize = if (DesktopBuildConfig.IS_DEBUG) windowSizeArg(args) else null
     DesktopWheelTail.install()
-    AutostartControls.current = DesktopAutostart.create()
+    if (AppProfiles.isMain) AutostartControls.current = DesktopAutostart.create()
     SosAlarmSounds.current = DesktopSosAlarmSound()
     // No wallpaper colours on a computer: the saturated theme is the default look.
     UiPrefsDefaults.theme = MODE_VIVID
@@ -302,11 +314,28 @@ private fun ApplicationScope.DesktopShell(
     accessors: DesktopAppAccessors,
     uiViewModel: UIViewModel = metroViewModel(),
 ) {
+    // MT_SW: an extra profile first takes what the main window left for it, before any service reads its data.
+    var profileStart by remember { mutableStateOf<ProfileStart?>(null) }
+    var profileReady by remember { mutableStateOf(AppProfiles.isMain) }
+    val handoff = remember { graphAccessor<DesktopAppMtswAccessors>().profileHandoff }
+    LaunchedEffect(Unit) {
+        if (!profileReady) {
+            profileStart = safeCatching { handoff.apply() }
+                .onFailure { Logger.w(it) { "The profile could not be prepared" } }
+                .getOrNull()
+            profileReady = true
+        }
+    }
+    if (!profileReady) return
     DeepLinkHandler(args, uiViewModel, accessors.launchOptions)
     MeshServiceLifecycle()
+    LaunchedEffect(Unit) { profileStart?.let { handoff.connect(it) } }
     NodeCleanupLifecycle()
-    AppUpdateLifecycle()
-    DesktopMcpLifecycle()
+    // One window checks for updates and serves the local tools, whose ports cannot be shared.
+    if (AppProfiles.isMain) {
+        AppUpdateLifecycle()
+        DesktopMcpLifecycle()
+    }
     ThemeAndLocaleProvider(uiViewModel, forcedWindowSize, accessors)
 }
 
@@ -533,7 +562,8 @@ private fun ApplicationScope.MeshtasticDesktopApp(
         )
     var isSniTrayRegistered by remember { mutableStateOf(false) }
 
-    DesktopTray(
+    // An extra profile has no tray icon of its own: closing its window ends it.
+    if (AppProfiles.isMain) DesktopTray(
         trayState = trayState,
         tooltip = statusLine ?: stringResource(Res.string.desktop_tray_tooltip),
         menuItems = trayMenuItems,
@@ -572,7 +602,10 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             // Minimize to the tray on close — but only where the tray icon can actually be clicked
             // back. Where it cannot, there is nowhere to minimize to, so quit instead; otherwise the
             // process is stranded with no window, no reachable tray menu and no key handler either.
-            if (canHideToTray(awtTraySupported = isTraySupported, sniTrayRegistered = isSniTrayRegistered)) {
+            if (
+                AppProfiles.isMain &&
+                canHideToTray(awtTraySupported = isTraySupported, sniTrayRegistered = isSniTrayRegistered)
+            ) {
                 isAppVisible = false
             } else {
                 exitApplication()
@@ -582,7 +615,8 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             state = sideWindows,
             store = accessors.desktopWindowStore,
             icon = appIcon,
-            appTitle = APP_WINDOW_TITLE,
+            appTitle =
+            if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})",
             visible = isAppVisible,
         ) { content ->
             MeshtasticWindowContent(
@@ -684,10 +718,12 @@ private fun ApplicationScope.MeshtasticWindow(
     onCloseRequest: () -> Unit,
 ) {
     val multiBackstack = rememberMultiBackstack(startDestination(uiViewModel.currentDeviceAddressFlow.value))
+    val windowTitle =
+        if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})"
 
     Window(
         onCloseRequest = onCloseRequest,
-        title = APP_WINDOW_TITLE,
+        title = windowTitle,
         icon = appIcon,
         state = windowState,
         visible = visible,

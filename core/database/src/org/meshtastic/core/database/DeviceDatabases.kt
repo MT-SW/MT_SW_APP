@@ -29,6 +29,9 @@ interface DeviceDatabases {
         block: suspend (MeshtasticDatabase) -> T,
     ): T?
 
+    /** The name of the database that keeps the data of the radio [address]. */
+    suspend fun databaseNameFor(address: String): String = buildDbName(address)
+
     fun requestStatsSync(reason: String)
 
     /** Addresses of the saved radios, whose databases must not be removed. */

@@ -21,14 +21,18 @@
 
 package org.meshtastic.feature.map.layers
 
+import org.meshtastic.core.common.profile.AppProfiles
 import org.khronos.webgl.Uint8Array
 import kotlin.js.Promise
 
 // The IndexedDB side of the saved map data (see restoreSavedMapData).
 
-internal fun openDatabase(): Promise<JsAny> = js(
+internal fun openDatabase(): Promise<JsAny> =
+    openNamed(if (AppProfiles.isMain) "mtsw-mapdata" else "mtsw-mapdata-p${AppProfiles.current}")
+
+private fun openNamed(name: String): Promise<JsAny> = js(
     """new Promise((resolve, reject) => {
-        const request = indexedDB.open('mtsw-mapdata', 1);
+        const request = indexedDB.open(name, 1);
         request.onupgradeneeded = () => request.result.createObjectStore('files');
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);

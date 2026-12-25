@@ -218,7 +218,7 @@ internal class DesktopAutostart private constructor(private val launcher: String
          * The file that starts the installed app: the AppImage itself on Linux (its running copy lives in a temporary
          * folder that is gone after a restart), else the launcher the packager reports, else the running process.
          */
-        private fun launcherPath(): String? {
+        fun launcherPath(): String? {
             val appImage = System.getenv("APPIMAGE")?.takeIf { it.isNotBlank() && File(it).exists() }
             val packaged = System.getProperty("jpackage.app-path")?.takeIf { it.isNotBlank() && File(it).exists() }
             val running = ProcessHandle.current().info().command().orElse(null)
