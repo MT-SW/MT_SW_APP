@@ -395,7 +395,9 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * Ikony „i” mają kolor motywu.
 * Tryb dla leworęcznych jest gotowy: na lewo przechodzą też krzyżyki, przełączniki, wiersze list i liczniki „−/+”.
 * Połączenia: „Połącz” i „Usuń z listy” obok siebie.
+* Ekrany z listą węzłów korzystają z jednej wspólnej listy, więc aplikacja mniej obciąża telefon i komputer.
 * Rozmowa: pierwsza wiadomość wjeżdża od dołu jak następne.
+* Połączenia: karty urządzeń Bluetooth nie przeskakują przy przewijaniu.
 * Mapa dla leworęcznych: przyciski przybliżania i informacja po lewej, reszta po prawej.
 * Wędrówki: opcje, które się nie mieszczą, przechodzą do następnego rzędu.
 * Zdjęcie z rozmowy na pełnym ekranie: „Zapisz” stoi tuż obok „X” (dla leworęcznych oba po lewej).
@@ -1704,7 +1706,9 @@ Every new change goes under the heading of the current version.
 * The “i” icons have the colour of the theme.
 * The left-handed mode is finished: close crosses, switches, list rows and the “−/+” counters move to the left too.
 * Connections: “Connect” and “Remove from the list” side by side.
+* Screens that list nodes now share one list, so the app puts less load on the phone and computer.
 * Chat: the first message slides in from the bottom like the next ones.
+* Connections: Bluetooth device cards no longer jump while scrolling.
 * Map for the left-handed: zoom buttons and credit on the left, the rest on the right.
 * Hikes: options that do not fit go to the next row.
 * A full-screen chat photo: “Save” stands right beside the “X” (both on the left for the left-handed).

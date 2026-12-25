@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- Os ecrãs com lista de nós partilham agora uma só lista, pelo que a aplicação sobrecarrega menos o telemóvel e o computador.
 - Ligações: «Ligar» e «Remover da lista» ficam lado a lado em toda a largura do cartão.
 - Mapa para canhotos: os botões de zoom e a referência do mapa passam para a esquerda, e o que estava à esquerda passa para a direita.
 - Alfinete: “Definir área no mapa” desenha um círculo. Toca no mapa onde ele deve chegar.
@@ -147,6 +148,7 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Ligações: os cartões dos dispositivos Bluetooth já não saltam ao deslocar.
 - Conversa: a primeira mensagem entra de baixo, tal como as seguintes.
 - Caminhadas: as opções que não cabem numa linha passam para a seguinte, em vez de ficarem apertadas.
 - Calculadora de antenas: para canhotos, há um espaço entre «Número de conectores» e os botões.

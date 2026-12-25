@@ -32,6 +32,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- Düğüm listesi gösteren ekranlar artık tek bir ortak listeyi kullanıyor; uygulama telefonu ve bilgisayarı daha az yoruyor.
 - Bağlantılar: “Bağlan” ve “Listeden kaldır” kartın tüm genişliğinde yan yana duruyor.
 - Solaklar için harita: yakınlaştırma düğmeleri ve harita telif bilgisi sola, solda olan şey sağa geçer.
 - Raptiye: “Alanı haritada ayarla” bir daire çizer. Dairenin ulaşmasını istediğiniz yere haritada dokunursunuz.
@@ -147,6 +148,7 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
+- Bağlantılar: Bluetooth cihaz kartları artık kaydırırken zıplamıyor.
 - Sohbet: ilk mesaj da sonrakiler gibi alttan kayarak gelir.
 - Yürüyüşler: tek satıra sığmayan seçenekler sıkışmak yerine bir sonraki satıra geçer.
 - Anten hesaplayıcı: solaklar için „Konnektör sayısı“ yazısı ile düğmeler arasında boşluk vardır.

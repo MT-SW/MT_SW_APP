@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- Ekranet me listën e nyjeve përdorin tani një listë të përbashkët, kështu aplikacioni e ngarkon më pak telefonin dhe kompjuterin.
 - Lidhjet: «Lidhu» dhe «Hiq nga lista» qëndrojnë njëra pranë tjetrës në gjithë gjerësinë e kartës.
 - Harta për të majtët: butonat e zmadhimit dhe kreditimi i hartës kalojnë majtas, ndërsa ajo që ishte majtas kalon djathtas.
 - Pineta: “Cakto zonën në hartë” vizaton një rreth. Prekni hartën në pikën ku duhet të arrijë.
@@ -147,6 +148,7 @@
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
+- Lidhjet: kartat e pajisjeve Bluetooth nuk kërcejnë më gjatë lëvizjes.
 - Biseda: mesazhi i parë hyn nga poshtë, ashtu si të tjerët.
 - Ecjet: opsionet që nuk futen në një rresht kalojnë në rreshtin tjetër, në vend që të ngjeshen.
 - Llogaritësi i antenave: për të majtët ka një hapësirë te „Numri i lidhësve“ nga butonat.

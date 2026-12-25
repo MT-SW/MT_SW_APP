@@ -32,6 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Ecranele cu lista de noduri folosesc acum o singură listă comună, așa că aplicația solicită mai puțin telefonul și calculatorul.
 - Conexiuni: „Conectare” și „Eliminați din listă” stau unul lângă altul pe toată lățimea cardului.
 - Harta pentru stângaci: butoanele de zoom și mențiunea hărții trec la stânga, iar ce era în stânga trece în dreapta.
 - Ac: „Setați zona pe hartă” desenează un cerc. Atingeți harta în locul până unde trebuie să ajungă.
@@ -147,6 +148,7 @@
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 - **Mai puține notificări despre mesaje noi într-o conversație.** Notificarea și numărul de jos apar doar de la 10 mesaje noi; mai puține se strecoară singure.
 ## fix | Erori remediate
+- Conexiuni: cardurile dispozitivelor Bluetooth nu mai sar în timpul derulării.
 - Chat: primul mesaj intră de jos, ca cele următoare.
 - Drumeții: opțiunile care nu încap pe un rând trec pe rândul următor, în loc să fie strânse.
 - Calculator de antene: pentru stângaci, există un spațiu între „Numărul de conectori” și butoane.

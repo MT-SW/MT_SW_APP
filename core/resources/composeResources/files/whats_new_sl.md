@@ -32,6 +32,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- Zasloni s seznamom vozlišč zdaj uporabljajo en skupni seznam, zato aplikacija manj obremenjuje telefon in računalnik.
 - Povezave: »Poveži« in »Odstrani s seznama« sta drug ob drugem na vsej širini kartice.
 - Zemljevid za levičarje: gumbi za povečavo in navedba zemljevida se premaknejo levo, kar je bilo levo, pa desno.
 - Pribadača: „Nastavi območje na zemljevidu“ nariše krog. Tapnete zemljevid na mesto, do koder naj sega.
@@ -147,6 +148,7 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
+- Povezave: kartice naprav Bluetooth med drsenjem ne poskakujejo več.
 - Klepet: prvo sporočilo zdrsne od spodaj kot naslednja.
 - Pohodi: možnosti, ki se ne prilegajo v eno vrstico, preidejo v naslednjo, namesto da bi bile stisnjene.
 - Kalkulator anten: za levičarje je razmik pri napisu »Število priključkov« od gumbov.

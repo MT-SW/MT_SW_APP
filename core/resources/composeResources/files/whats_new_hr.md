@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Zasloni s popisom čvorova sada koriste jedan zajednički popis, pa aplikacija manje opterećuje telefon i računalo.
 - Veze: „Poveži“ i „Ukloni s popisa“ stoje jedno uz drugo na cijeloj širini kartice.
 - Karta za ljevoruke: gumbi za zumiranje i oznaka karte premještaju se ulijevo, a ono što je bilo ulijevo premješta se udesno.
 - Pribadača: „Postavi područje na karti“ crta krug. Dodirnete kartu na mjestu dokle krug treba doseći.
@@ -147,6 +148,7 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- Veze: kartice Bluetooth uređaja više ne skaču pri pomicanju.
 - Razgovor: prva poruka klizi odozdo kao i sljedeće.
 - Izleti: opcije koje ne stanu u jedan red prelaze u sljedeći, umjesto da budu sabijene.
 - Kalkulator antena: za ljevoruke postoji razmak između natpisa „Broj konektora“ i gumba.

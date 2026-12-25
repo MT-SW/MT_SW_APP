@@ -32,6 +32,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Obrazovky se seznamem uzlů používají jeden společný seznam, takže aplikace méně zatěžuje telefon i počítač.
 - Připojení: „Připojit“ a „Odebrat ze seznamu“ jsou vedle sebe na celou šířku karty.
 - Mapa pro leváky: tlačítka přiblížení a údaj o mapě se přesunou doleva a to, co bylo vlevo, doprava.
 - Špendlík: „Nastavit oblast na mapě“ nakreslí kruh. Klepnete na mapu tam, kam má dosáhnout.
@@ -147,6 +148,7 @@
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 - **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
+- Připojení: karty zařízení Bluetooth už při posouvání neposkakují.
 - Chat: první zpráva vyjíždí zdola jako ostatní.
 - Výlety: volby, které se nevejdou do jednoho řádku, přejdou na další řádek, místo aby byly stlačené.
 - Kalkulátor antén: pro leváky je mezi popiskem „Počet konektorů“ a tlačítky odstup.
