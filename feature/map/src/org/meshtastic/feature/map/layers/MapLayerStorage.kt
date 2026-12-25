@@ -61,3 +61,9 @@ class PickedMapFile(
      */
     val read: suspend (maxBytes: Long) -> ByteArray?,
 )
+
+/**
+ * MT_SW: where the data downloaded for the map lives (terrain, buildings): beside the map layers, and on a computer in
+ * the main profile's folder, so every window uses the same copy.
+ */
+expect fun mapDownloadsDirectory(): Path

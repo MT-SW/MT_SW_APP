@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Тези изтеглени данни са общи за всички прозорци и раздели. Изтриването им ги премахва и от основния, и от останалите. Да се изтрият ли?</string>
+    <string name="mtsw_shared_delete_title">Общи данни</string>
+</resources>

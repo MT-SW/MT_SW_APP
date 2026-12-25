@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">このダウンロード済みのデータはすべてのウィンドウとタブで共有されます。削除すると、メインのものも他のものからも消えます。削除しますか？</string>
+    <string name="mtsw_shared_delete_title">共有データ</string>
+</resources>

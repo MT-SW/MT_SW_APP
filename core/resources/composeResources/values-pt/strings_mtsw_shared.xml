@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Estes dados transferidos são partilhados por todas as janelas e separadores. Eliminá-los remove-os também da principal e das outras. Eliminar?</string>
+    <string name="mtsw_shared_delete_title">Dados partilhados</string>
+</resources>

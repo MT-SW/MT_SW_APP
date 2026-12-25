@@ -21,9 +21,10 @@ import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.common.util.writeAtomically
 import org.meshtastic.feature.map.horizon.ALL_BUILDINGS_MAX_KM
+import org.meshtastic.feature.map.layers.mapDownloadsDirectory
 import org.meshtastic.feature.map.layers.mapLayerFileSystem
-import org.meshtastic.feature.map.layers.mapLayersDirectory
 import org.meshtastic.feature.map.planner.GeoPoint
 import org.meshtastic.feature.map.planner.Geodesy
 import kotlin.math.roundToInt
@@ -36,7 +37,7 @@ import kotlin.math.roundToInt
 @Suppress("TooManyFunctions")
 class BuildingStore(
     private val fileSystem: FileSystem = mapLayerFileSystem(),
-    private val directory: Path = (mapLayersDirectory().parent ?: mapLayersDirectory()) / "buildings",
+    private val directory: Path = mapDownloadsDirectory() / "buildings",
     private val ageDays: suspend () -> Int = { DEFAULT_MAX_AGE_DAYS },
 ) : ClutterPieceCache {
     private val piecesDirectory: Path = directory / "pieces"
@@ -117,7 +118,7 @@ class BuildingStore(
         fileSystem.createDirectories(directory)
         val name =
             "${(centre.lat * DEGREE_SCALE).roundToInt()}_${(centre.lon * DEGREE_SCALE).roundToInt()}_$radiusKm$EXTENSION"
-        fileSystem.write(directory / name.toPath()) { write(encode(buildings)) }
+        fileSystem.writeAtomically(directory / name.toPath(), encode(buildings))
         true
     } catch (_: Exception) {
         false
@@ -169,7 +170,7 @@ class BuildingStore(
     override fun writePiece(key: String, polygons: List<ClutterPolygon>) {
         try {
             fileSystem.createDirectories(piecesDirectory)
-            fileSystem.write(piecesDirectory / "$key$PIECE_EXTENSION".toPath()) { write(encode(polygons)) }
+            fileSystem.writeAtomically(piecesDirectory / "$key$PIECE_EXTENSION".toPath(), encode(polygons))
         } catch (_: Exception) {
             // A piece not saved is only downloaded again next time.
         }

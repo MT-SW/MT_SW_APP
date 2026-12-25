@@ -71,6 +71,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageShader
@@ -200,6 +201,7 @@ import org.meshtastic.core.ui.component.nodeChipFillColors
 import org.meshtastic.core.ui.component.nodeChipTextColor
 import org.meshtastic.core.ui.component.rememberNodeChipStyle
 import org.meshtastic.core.ui.component.rememberViewStyle
+import org.meshtastic.core.ui.component.sharedDataDelete
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
@@ -221,7 +223,6 @@ import kotlin.math.roundToInt
 import kotlin.math.tan
 import kotlin.time.Clock
 import kotlin.time.TimeSource
-import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 
 private val Visible = Color(0xFF66BB6A)
 private val Hidden = Color(0xFFEF5350)
@@ -523,7 +524,7 @@ fun TerrainHorizonScreen(
                     onRadius = viewModel::setSaveRadius,
                     onAge = viewModel::setTerrainMaxAge,
                     onSave = viewModel::saveTerrain,
-                    onClear = viewModel::clearSavedTerrain,
+                    onClear = sharedDataDelete(viewModel::clearSavedTerrain),
                 )
                 OfflineBuildings(
                     state = state,
@@ -531,7 +532,7 @@ fun TerrainHorizonScreen(
                     onRadius = viewModel::setBuildingsRadius,
                     onAge = viewModel::setBuildingsMaxAge,
                     onSave = viewModel::saveBuildings,
-                    onClear = viewModel::clearSavedBuildings,
+                    onClear = sharedDataDelete(viewModel::clearSavedBuildings),
                 )
                 ChipRow(stringResource(Res.string.terrain_horizon_only_visible), isSwitch = true) {
                     Switch(checked = onlyVisible, onCheckedChange = { onlyVisible = it })

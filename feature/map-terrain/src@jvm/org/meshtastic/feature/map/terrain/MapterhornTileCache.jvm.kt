@@ -22,4 +22,4 @@ import org.meshtastic.core.common.AppDataRoot
 
 /** Beside the desktop's offline terrain in the app's data folder. */
 actual fun mapterhornTileCache(): TerrainTileStore? =
-    TerrainTileStore(FileSystem.SYSTEM, "${AppDataRoot.dir.path}/terrain/coverage".toPath())
+    TerrainTileStore(FileSystem.SYSTEM, "${AppDataRoot.mainDir.path}/terrain/coverage".toPath())

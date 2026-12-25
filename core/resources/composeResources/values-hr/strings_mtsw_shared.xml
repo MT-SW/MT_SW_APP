@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Ovi preuzeti podaci zajednički su svim prozorima i karticama. Brisanje ih uklanja i iz glavnog i iz ostalih. Izbrisati?</string>
+    <string name="mtsw_shared_delete_title">Zajednički podaci</string>
+</resources>

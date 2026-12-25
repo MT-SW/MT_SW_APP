@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Nämä ladatut tiedot ovat kaikkien ikkunoiden ja välilehtien yhteisiä. Poistaminen poistaa ne myös päänäkymästä ja muista. Poistetaanko?</string>
+    <string name="mtsw_shared_delete_title">Yhteiset tiedot</string>
+</resources>

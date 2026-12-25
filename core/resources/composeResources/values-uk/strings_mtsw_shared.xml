@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Ці завантажені дані спільні для всіх вікон і вкладок. Видалення прибирає їх і з головного, і з інших. Видалити?</string>
+    <string name="mtsw_shared_delete_title">Спільні дані</string>
+</resources>

@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.util.withProcessLock
 import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiFileKind
 import org.meshtastic.core.repository.AiModelFile
@@ -303,11 +304,15 @@ class AiModelStoreImpl(
                 for (file in model.activeFiles) {
                     val size = fileSizeMb(model, file).toFloat()
                     val before = done
-                    downloadFile(file, File(dir, file.fileName)) { fraction ->
-                        setGguf(
-                            id,
-                            TranslatorModelState.Downloading(((before + fraction * size) / total).coerceIn(0f, 0.99f)),
-                        )
+                    val target = File(dir, file.fileName)
+                    // MT_SW: another window may be downloading the same file; then this one waits and finds it there.
+                    withProcessLock(target.path) {
+                        if (!target.isFile || target.length() < expectedBytes(model, file)) {
+                            downloadFile(file, target) { fraction ->
+                                val all = ((before + fraction * size) / total).coerceIn(0f, 0.99f)
+                                setGguf(id, TranslatorModelState.Downloading(all))
+                            }
+                        }
                     }
                     done += size
                 }
@@ -332,7 +337,12 @@ class AiModelStoreImpl(
         val model = AiModels.byId(id) ?: return
         cancelDownload(id)
         beforeModelDelete?.invoke()
-        withContext(Dispatchers.IO) { modelDir(model).deleteRecursively() }
+        withContext(Dispatchers.IO) {
+            val dir = modelDir(model)
+            // A download of this model in another window is let finish first, so no half file is left behind.
+            model.activeFiles.forEach { file -> withProcessLock(File(dir, file.fileName).path) {} }
+            dir.deleteRecursively()
+        }
         setGguf(id, TranslatorModelState.NotDownloaded)
     }
 

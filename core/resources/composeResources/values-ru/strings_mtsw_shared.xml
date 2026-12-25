@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Эти загруженные данные общие для всех окон и вкладок. Удаление убирает их и из основного окна, и из остальных. Удалить?</string>
+    <string name="mtsw_shared_delete_title">Общие данные</string>
+</resources>

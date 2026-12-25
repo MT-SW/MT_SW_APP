@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Diese heruntergeladenen Daten werden von allen Fenstern und Tabs gemeinsam genutzt. Löschen entfernt sie auch aus dem Hauptfenster und den anderen. Löschen?</string>
+    <string name="mtsw_shared_delete_title">Gemeinsame Daten</string>
+</resources>

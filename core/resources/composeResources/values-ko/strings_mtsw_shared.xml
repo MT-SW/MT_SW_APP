@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">다운로드한 이 데이터는 모든 창과 탭이 공유합니다. 삭제하면 기본 창과 다른 창에서도 함께 지워집니다. 삭제할까요?</string>
+    <string name="mtsw_shared_delete_title">공유 데이터</string>
+</resources>

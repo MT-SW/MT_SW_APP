@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Tieto stiahnuté dáta sú spoločné pre všetky okná a karty. Ich vymazaním sa odstránia aj z hlavného a z ostatných. Vymazať?</string>
+    <string name="mtsw_shared_delete_title">Spoločné dáta</string>
+</resources>

@@ -58,6 +58,7 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SidedRow
+import org.meshtastic.core.ui.component.sharedDataDelete
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -111,7 +112,7 @@ internal fun OfflineTerrainSection(target: OfflineMapTarget, onShowRegion: (Boun
             DownloadedTerrainRow(
                 region = downloaded,
                 onShow = { onShowRegion(downloaded.bounds.toBoundingBox()) },
-                onDelete = { scope.launch { repository.delete() } },
+                onDelete = sharedDataDelete { scope.launch { repository.delete() } },
             )
         }
 

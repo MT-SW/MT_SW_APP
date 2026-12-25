@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Tato stažená data sdílejí všechna okna a karty. Smazáním se odeberou i z hlavního a z ostatních. Smazat?</string>
+    <string name="mtsw_shared_delete_title">Sdílená data</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Estes datos descargados son compartidos por todas as xanelas e lapelas. Borralos quítaos tamén da principal e das demais. Borrar?</string>
+    <string name="mtsw_shared_delete_title">Datos compartidos</string>
+</resources>

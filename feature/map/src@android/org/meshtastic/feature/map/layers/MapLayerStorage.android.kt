@@ -29,3 +29,5 @@ actual fun mapLayerFileSystem(): FileSystem = FileSystem.SYSTEM
 
 /** The app cache, which Android may clear under pressure — exactly right for a reconvertible copy. */
 actual fun mapLayersCacheDirectory(): Path = File(ContextServices.app.cacheDir, "kml-geojson").absolutePath.toPath()
+
+actual fun mapDownloadsDirectory(): Path = mapLayersDirectory().parent ?: mapLayersDirectory()

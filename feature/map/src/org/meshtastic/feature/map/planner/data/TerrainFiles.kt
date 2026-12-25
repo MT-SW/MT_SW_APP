@@ -19,8 +19,9 @@ package org.meshtastic.feature.map.planner.data
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
+import org.meshtastic.core.common.util.writeAtomically
+import org.meshtastic.feature.map.layers.mapDownloadsDirectory
 import org.meshtastic.feature.map.layers.mapLayerFileSystem
-import org.meshtastic.feature.map.layers.mapLayersDirectory
 
 /** Where [TerrainStore] keeps its tiles: files on the device, the browser's database on the web. */
 interface TerrainFiles {
@@ -46,7 +47,7 @@ interface TerrainFiles {
 internal expect fun terrainFiles(): TerrainFiles
 
 /** The folder of the saved terrain, next to the map layers. */
-internal fun terrainDirectory(): Path = (mapLayersDirectory().parent ?: mapLayersDirectory()) / "terrain"
+internal fun terrainDirectory(): Path = mapDownloadsDirectory() / "terrain"
 
 /** Terrain as one file per tile in [directory]. */
 class DiskTerrainFiles(
@@ -69,7 +70,7 @@ class DiskTerrainFiles(
 
     override fun write(name: String, bytes: ByteArray): Boolean = try {
         fileSystem.createDirectories(directory)
-        fileSystem.write(pathOf(name)) { write(bytes) }
+        fileSystem.writeAtomically(pathOf(name), bytes)
         true
     } catch (_: Exception) {
         false

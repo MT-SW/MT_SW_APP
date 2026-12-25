@@ -19,7 +19,6 @@
 package org.meshtastic.web.platform
 
 import co.touchlab.kermit.Logger
-import kotlinx.browser.localStorage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -89,8 +88,7 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     private val modelStates =
         MutableStateFlow<Map<String, TranslatorModelState>>(
-            localStorage
-                .getItem(DOWNLOADED_KEY)
+            sharedItem(DOWNLOADED_KEY)
                 .orEmpty()
                 .split(',')
                 .filter { it.isNotEmpty() }
@@ -160,7 +158,7 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
     private fun setState(id: String, state: TranslatorModelState?) {
         modelStates.update { if (state == null) it - id else it + (id to state) }
         val ready = modelStates.value.filterValues { it == TranslatorModelState.Ready }.keys
-        localStorage.setItem(DOWNLOADED_KEY, ready.joinToString(","))
+        setSharedItem(DOWNLOADED_KEY, ready.joinToString(","))
     }
 
     override val activeBackend: String
@@ -382,3 +380,9 @@ private fun removeWhisper(repo: String): Promise<JsAny?> = js(
         return null;
     })()""",
 )
+
+// The models are in the browser once for all tabs, so their list is not kept per profile.
+private fun sharedItem(key: String): String? = js("(globalThis.__mtswRawStorage || localStorage).getItem(key)")
+
+private fun setSharedItem(key: String, value: String): Unit =
+    js("{ (globalThis.__mtswRawStorage || localStorage).setItem(key, value); }")

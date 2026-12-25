@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Deze gedownloade gegevens worden gedeeld door alle vensters en tabbladen. Verwijderen haalt ze ook uit het hoofdvenster en de andere. Verwijderen?</string>
+    <string name="mtsw_shared_delete_title">Gedeelde gegevens</string>
+</resources>

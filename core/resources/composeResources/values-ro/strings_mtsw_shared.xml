@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Aceste date descărcate sunt comune pentru toate ferestrele și taburile. Ștergerea lor le elimină și din cea principală, și din celelalte. Ștergeți?</string>
+    <string name="mtsw_shared_delete_title">Date comune</string>
+</resources>

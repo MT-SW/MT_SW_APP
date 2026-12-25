@@ -28,7 +28,12 @@ import kotlin.js.Promise
 // The IndexedDB side of the saved map data (see restoreSavedMapData).
 
 internal fun openDatabase(): Promise<JsAny> =
-    openNamed(if (AppProfiles.isMain) "mtsw-mapdata" else "mtsw-mapdata-p${AppProfiles.current}")
+    openNamed(if (AppProfiles.isMain) SHARED_NAME else "$SHARED_NAME-p${AppProfiles.current}")
+
+/** The database all tabs use for what is downloaded; the main profile's own. */
+internal fun openSharedDatabase(): Promise<JsAny> = openNamed(SHARED_NAME)
+
+private const val SHARED_NAME = "mtsw-mapdata"
 
 private fun openNamed(name: String): Promise<JsAny> = js(
     """new Promise((resolve, reject) => {

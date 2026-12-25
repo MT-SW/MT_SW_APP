@@ -39,3 +39,5 @@ actual fun mapLayersCacheDirectory(): Path {
     val caches = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, true).first() as String
     return "$caches/kml-geojson".toPath()
 }
+
+actual fun mapDownloadsDirectory(): Path = mapLayersDirectory().parent ?: mapLayersDirectory()

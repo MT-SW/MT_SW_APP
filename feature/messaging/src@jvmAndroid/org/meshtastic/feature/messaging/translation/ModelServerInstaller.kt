@@ -40,6 +40,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.util.withProcessLock
 import org.meshtastic.core.repository.AiEngine
 import java.io.File
 import java.io.FileOutputStream
@@ -574,38 +575,42 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
             return it
         }
         withContext(Dispatchers.IO) {
-            val dir = File(root, asset.folder)
-            dir.deleteRecursively()
-            dir.mkdirs()
-            val archive = File(root, asset.folder + ARCHIVE_PART)
-            try {
-                download(asset.url, archive) { onProgress(it * DOWNLOAD_SHARE) }
-                onProgress(DOWNLOAD_SHARE)
-                unpack(archive, dir)
-                val program =
-                    dir.walkTopDown().firstOrNull { it.isFile && it.name == asset.exeName }
-                        ?: error("${asset.exeName} is missing in ${asset.url.substringAfterLast('/')}")
-                if (android) prune(dir)
-                program.setExecutable(true)
-                dir.walkTopDown()
-                    .filter { it.isFile && (it.name.endsWith(".dylib") || it.name.contains(".so")) }
-                    .forEach { it.setExecutable(true) }
-                if (mac) {
-                    val _ = runCatching {
-                        ProcessBuilder("xattr", "-dr", "com.apple.quarantine", dir.absolutePath)
-                            .start()
-                            .waitFor(UNPACK_SECONDS, TimeUnit.SECONDS)
+            // MT_SW: one window installs at a time; the others find the program there afterwards.
+            withProcessLock(File(root, asset.folder).path) {
+                executable(asset)?.let { return@withProcessLock it }
+                val dir = File(root, asset.folder)
+                dir.deleteRecursively()
+                dir.mkdirs()
+                val archive = File(root, asset.folder + ARCHIVE_PART)
+                try {
+                    download(asset.url, archive) { onProgress(it * DOWNLOAD_SHARE) }
+                    onProgress(DOWNLOAD_SHARE)
+                    unpack(archive, dir)
+                    val program =
+                        dir.walkTopDown().firstOrNull { it.isFile && it.name == asset.exeName }
+                            ?: error("${asset.exeName} is missing in ${asset.url.substringAfterLast('/')}")
+                    if (android) prune(dir)
+                    program.setExecutable(true)
+                    dir.walkTopDown()
+                        .filter { it.isFile && (it.name.endsWith(".dylib") || it.name.contains(".so")) }
+                        .forEach { it.setExecutable(true) }
+                    if (mac) {
+                        val _ = runCatching {
+                            ProcessBuilder("xattr", "-dr", "com.apple.quarantine", dir.absolutePath)
+                                .start()
+                                .waitFor(UNPACK_SECONDS, TimeUnit.SECONDS)
+                        }
                     }
+                    File(dir, READY_MARK).writeText(asset.url)
+                    onProgress(1f)
+                    Logger.i(tag = TAG) { "Installed ${asset.exeName} from ${asset.url}" }
+                    program
+                } catch (e: Throwable) {
+                    val _ = runCatching { dir.deleteRecursively() }
+                    throw e
+                } finally {
+                    archive.delete()
                 }
-                File(dir, READY_MARK).writeText(asset.url)
-                onProgress(1f)
-                Logger.i(tag = TAG) { "Installed ${asset.exeName} from ${asset.url}" }
-                program
-            } catch (e: Throwable) {
-                val _ = runCatching { dir.deleteRecursively() }
-                throw e
-            } finally {
-                archive.delete()
             }
         }
     }

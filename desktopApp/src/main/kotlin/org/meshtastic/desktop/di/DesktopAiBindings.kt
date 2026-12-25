@@ -86,13 +86,14 @@ object DesktopAiBindings {
     @SingleIn(AppScope::class)
     fun aiStorageLocation(): AiStorageLocation = AiStorageLocation(
         settingsDir = AppDataRoot.defaultDir,
-        defaultBase = AppDataRoot.dir,
+        // MT_SW: the models and engines are shared by all windows, in the main profile's folder.
+        defaultBase = AppDataRoot.mainDir,
         withEngines = true,
         askOnFirstRun = AppDataRoot.canChange,
         scheduler =
         object : StorageScheduler {
             override val root: File
-                get() = AppDataRoot.dir
+                get() = AppDataRoot.mainDir
 
             override fun schedule(target: File): String? = AppDataRoot.schedule(target)
 

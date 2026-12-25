@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">這些已下載的資料由所有視窗與分頁共用。刪除後，主視窗和其他視窗中的資料也會一併刪除。要刪除嗎？</string>
+    <string name="mtsw_shared_delete_title">共用資料</string>
+</resources>

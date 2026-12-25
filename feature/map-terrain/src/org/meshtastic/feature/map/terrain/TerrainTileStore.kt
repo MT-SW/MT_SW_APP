@@ -18,6 +18,7 @@ package org.meshtastic.feature.map.terrain
 
 import okio.FileSystem
 import okio.Path
+import org.meshtastic.core.common.util.writeAtomically
 
 /**
  * Raw Terrarium WebP tiles as a plain file hierarchy under [baseDir]: `<baseDir>/<source>/<zoom>/<x>/<y>.webp`.
@@ -31,7 +32,7 @@ class TerrainTileStore(private val fileSystem: FileSystem, private val baseDir: 
     fun writeTile(source: TerrainSource, tile: TileIndex, webpBytes: ByteArray) {
         val path = tilePath(source, tile)
         path.parent?.let { fileSystem.createDirectories(it) }
-        fileSystem.write(path) { write(webpBytes) }
+        fileSystem.writeAtomically(path, webpBytes)
     }
 
     fun readTile(source: TerrainSource, tile: TileIndex): ByteArray? {

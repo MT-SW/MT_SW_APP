@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Need allalaaditud andmed on kõigi akende ja vahelehtede ühised. Kustutamine eemaldab need ka peamisest ja teistest. Kas kustutada?</string>
+    <string name="mtsw_shared_delete_title">Ühised andmed</string>
+</resources>

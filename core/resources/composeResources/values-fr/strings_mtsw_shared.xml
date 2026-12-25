@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Ces données téléchargées sont partagées par toutes les fenêtres et tous les onglets. Les supprimer les retire aussi de la principale et des autres. Supprimer ?</string>
+    <string name="mtsw_shared_delete_title">Données partagées</string>
+</resources>

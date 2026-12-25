@@ -27,3 +27,5 @@ actual fun mapLayersDirectory(): Path = "${AppDataRoot.dir.path}/$LAYERS_DIR".to
 actual fun mapLayerFileSystem(): FileSystem = FileSystem.SYSTEM
 
 actual fun mapLayersCacheDirectory(): Path = "${AppDataRoot.dir.path}/cache/kml-geojson".toPath()
+
+actual fun mapDownloadsDirectory(): Path = AppDataRoot.mainDir.path.toPath()

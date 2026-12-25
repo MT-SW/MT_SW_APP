@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">הנתונים שהורדו האלה משותפים לכל החלונות והלשוניות. מחיקה מסירה אותם גם מהראשי ומהאחרים. למחוק?</string>
+    <string name="mtsw_shared_delete_title">נתונים משותפים</string>
+</resources>

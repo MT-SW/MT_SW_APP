@@ -36,6 +36,7 @@ import okio.IOException
 import okio.Path
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.common.util.nowSeconds
+import org.meshtastic.core.common.util.tryProcessLock
 import org.meshtastic.feature.map.layers.mapLayerFileSystem
 import org.meshtastic.feature.map.terrain.GeoBounds
 import org.meshtastic.feature.map.terrain.TerrainDownloadFailure
@@ -112,26 +113,37 @@ class OfflineTerrainRepository(private val fileSystem: FileSystem, private val b
     fun download(bounds: GeoBounds, maxZoom: Int): Flow<TerrainDownloadState> = flow {
         mutex.withLock {
             loadIfNeeded()
-            store.deleteAll()
-            deleteManifest()
-            _region.value = null
+            // MT_SW: one window at a time changes the region; the others would delete each other's tiles.
+            val release = tryProcessLock(baseDir.toString())
+            if (release == null) {
+                Logger.withTag(LOG_TAG).w { "Offline terrain is being downloaded in another window" }
+                emit(TerrainDownloadState.Failed(TerrainDownloadFailure.IO_ERROR))
+                return@withLock
+            }
+            try {
+                store.deleteAll()
+                deleteManifest()
+                _region.value = null
 
-            TerrainRegionExtractor(store).download(bounds, maxZoom).collect { state ->
-                val outcome =
-                    when (state) {
-                        is TerrainDownloadState.Complete -> persistCompletedDownload(bounds, maxZoom, state)
+                TerrainRegionExtractor(store).download(bounds, maxZoom).collect { state ->
+                    val outcome =
+                        when (state) {
+                            is TerrainDownloadState.Complete -> persistCompletedDownload(bounds, maxZoom, state)
 
-                        is TerrainDownloadState.Failed -> {
-                            // Nothing partial is kept: TerrainRegionExtractor already ran store.deleteAll()
-                            // itself on
-                            // both failure reasons (TILE_LIMIT_EXCEEDED never wrote a tile to begin with).
-                            Logger.withTag(LOG_TAG).w { "Offline terrain download failed: ${state.reason}" }
-                            state
+                            is TerrainDownloadState.Failed -> {
+                                // Nothing partial is kept: TerrainRegionExtractor already ran store.deleteAll()
+                                // itself on
+                                // both failure reasons (TILE_LIMIT_EXCEEDED never wrote a tile to begin with).
+                                Logger.withTag(LOG_TAG).w { "Offline terrain download failed: ${state.reason}" }
+                                state
+                            }
+
+                            is TerrainDownloadState.InProgress -> state
                         }
-
-                        is TerrainDownloadState.InProgress -> state
-                    }
-                emit(outcome)
+                    emit(outcome)
+                }
+            } finally {
+                release()
             }
         }
     }
@@ -163,10 +175,15 @@ class OfflineTerrainRepository(private val fileSystem: FileSystem, private val b
     suspend fun delete() {
         withContext(ioDispatcher) {
             mutex.withLock {
-                store.deleteAll()
-                deleteManifest()
-                _region.value = null
-                loaded = true
+                val release = tryProcessLock(baseDir.toString()) ?: return@withLock
+                try {
+                    store.deleteAll()
+                    deleteManifest()
+                    _region.value = null
+                    loaded = true
+                } finally {
+                    release()
+                }
             }
         }
     }
@@ -204,7 +221,13 @@ class OfflineTerrainRepository(private val fileSystem: FileSystem, private val b
      */
     private fun cleanUpOrphanedTiles() {
         if (fileSystem.exists(manifestPath)) return
-        if (store.sizeBytes() > 0L) store.deleteAll()
+        // Tiles without a manifest may be a download another window is making right now.
+        val release = tryProcessLock(baseDir.toString()) ?: return
+        try {
+            if (store.sizeBytes() > 0L) store.deleteAll()
+        } finally {
+            release()
+        }
     }
 
     /**

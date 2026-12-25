@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Αυτά τα ληφθέντα δεδομένα είναι κοινά για όλα τα παράθυρα και τις καρτέλες. Η διαγραφή τους τα αφαιρεί από το κύριο και από τα υπόλοιπα. Διαγραφή;</string>
+    <string name="mtsw_shared_delete_title">Κοινά δεδομένα</string>
+</resources>

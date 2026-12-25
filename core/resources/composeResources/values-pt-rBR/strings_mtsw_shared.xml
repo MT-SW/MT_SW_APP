@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Estes dados baixados são compartilhados por todas as janelas e abas. Excluí-los remove também da principal e das outras. Excluir?</string>
+    <string name="mtsw_shared_delete_title">Dados compartilhados</string>
+</resources>

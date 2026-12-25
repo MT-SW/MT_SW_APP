@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_shared_delete_text">Ezek a letöltött adatok minden ablak és lap számára közösek. Törlésük a főablakból és a többiből is eltávolítja őket. Töröljük?</string>
+    <string name="mtsw_shared_delete_title">Közös adatok</string>
+</resources>

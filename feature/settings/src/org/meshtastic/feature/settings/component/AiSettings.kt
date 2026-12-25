@@ -145,6 +145,7 @@ import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ReportIssuesDialog
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.sharedDataDelete
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /**
@@ -487,7 +488,7 @@ internal fun AiSettings() {
                         startDownload(model.id)
                     },
                     onCancel = { store.cancelDownload(model.id) },
-                    onDelete = { appScope.launch { store.delete(model.id) } },
+                    onDelete = sharedDataDelete { appScope.launch { store.delete(model.id) } },
                 )
             }
     }

@@ -24,8 +24,10 @@ package org.meshtastic.feature.map.layers
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.util.awaitOrThrowException
 import org.meshtastic.core.common.util.copyBytes
 import org.meshtastic.core.common.util.nowMillis
@@ -54,6 +56,12 @@ internal object WebFileClock : Clock {
 private data class Stamp(val savedAt: Long, val size: Long)
 
 private val database: Promise<JsAny> by lazy { openDatabase() }
+private val sharedDatabase: Promise<JsAny> by lazy { if (AppProfiles.isMain) database else openSharedDatabase() }
+
+/** Downloaded data, one copy for every tab; the rest belongs to the tab's profile. */
+private fun isShared(path: String) = path.startsWith("/buildings/")
+
+private fun databaseOf(path: String) = if (isShared(path)) sharedDatabase else database
 private val restoring = Mutex()
 private var restored = false
 
@@ -74,9 +82,15 @@ suspend fun restoreSavedMapData(): Unit = restoring.withLock {
 
 private suspend fun restoreFiles() {
     val files = mapLayerFileSystem()
-    val rows = readRows(database).awaitOrThrowException()
+    restoreRows(files, readRows(database).awaitOrThrowException()) { AppProfiles.isMain || !isShared(it) }
+    if (!AppProfiles.isMain) restoreRows(files, readRows(sharedDatabase).awaitOrThrowException(), ::isShared)
+    Logger.i { "Map data: ${kept.size} files restored" }
+}
+
+private fun restoreRows(files: FileSystem, rows: JsAny, wanted: (String) -> Boolean) {
     for (i in 0 until rowCount(rows)) {
         val name = rowName(rows, i)
+        if (!wanted(name)) continue
         val path = name.toPath()
         val bytes = rowBytes(rows, i).copyBytes()
         val savedAt = rowSavedAt(rows, i).toLong()
@@ -89,7 +103,6 @@ private suspend fun restoreFiles() {
             WebFileClock.pinned = null
         }
     }
-    Logger.i { "Map data: ${kept.size} files restored" }
 }
 
 /** Writes what changed since the last time and removes what is gone. */
@@ -111,7 +124,7 @@ private fun sync() {
             val bytes = files.read(path) { readByteArray() }
             kept[name] = stamp
             val _ =
-                putRow(database, name, stamp.savedAt.toDouble(), bytes.toUint8Array()).then { done ->
+                putRow(databaseOf(name), name, stamp.savedAt.toDouble(), bytes.toUint8Array()).then { done ->
                     if (!done.toBoolean()) Logger.w { "Map data: the browser refused a file of ${stamp.size} bytes" }
                     done
                 }
@@ -120,7 +133,7 @@ private fun sync() {
         val gone = kept.keys.filterNot { it in present }
         gone.forEach {
             kept.remove(it)
-            deleteRow(database, it)
+            deleteRow(databaseOf(it), it)
         }
     }
         .onFailure { Logger.w { "Map data: not kept: ${it.message}" } }

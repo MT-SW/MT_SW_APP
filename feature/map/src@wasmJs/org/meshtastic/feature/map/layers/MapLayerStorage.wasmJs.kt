@@ -90,3 +90,5 @@ private fun readStored(key: String): String =
 
 private fun writeStored(key: String, value: String): Boolean =
     js("{ try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }")
+
+actual fun mapDownloadsDirectory(): Path = mapLayersDirectory().parent ?: mapLayersDirectory()
