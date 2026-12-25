@@ -1275,6 +1275,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 #### Wrzesień 2026
 
+* Sniffer (poprawki): log nie pokazuje starych wpisów po wyłączeniu, cudze traceroute nie udają własnego, przy kopiach pakietu wybierana jest ta z najkrótszą trasą.
 **Jakość sygnału, LNA, logi (29–30.09, 1.10)**
 * Korekta wzmocnienia LNA dla szumu i RSSI (pole w LoRa pod mocą radia i w oknie „Jakość sygnału”, osobne pole dla obcych węzłów w szczegółach węzła, wykresy, Zdrowie sieci, średni szum w podsumowaniu).
 * Ocena SNR względem presetu (Narrow −3/−7/−12 dB, Lite −5/−10/−15 dB), RSSI może tylko obniżyć ocenę; kolory jak w statusach połączenia (dobry złoty, wystarczający czerwony, słaby fioletowy, brak biały/czarny zależnie od motywu); opis z progami zależnymi od presetu; kolorowanie SNR w szczegółach pakietów sąsiadów i w traceroute.
@@ -1310,6 +1311,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 #### Sierpień 2026
 
+* Poprawki: aktualny czas kontaktu węzłów ze stałą pozycją, łagodniejszy dźwięk alertu, przywrócony przełącznik ładowania obrazków, znaki w wyszukiwarce węzłów nie przestawiają się.
 * **Zdrowie sieci** (1–2.08): nowa zakładka z metrykami zasilania, sygnału, eteru, środowiska, ruchu i sąsiadów; podsumowanie z rankingami; dane dekodowane na żywo z logu mesh. W sierpniu doszła zakładka **Zasoby** (CPU/pamięć/flash/PSRAM) i widżet „Local Stats”.
 * **Nazwa węzła pośredniczącego (relay)** na liście węzłów i w szczegółach oraz pełna lista relayów w statusie doręczenia (do 10.08, 15.08).
 * Rozpoznawanie edycji firmware MT-SW (5.08), własny `applicationId` – aplikacja instaluje się obok oryginału (2.08).
@@ -2572,6 +2574,7 @@ Every new change goes under the heading of the current version.
 
 #### September 2026
 
+* Sniffer (fixes): the log shows no old entries after turning off, other nodes' traceroutes no longer pass as your own, the copy with the shortest route represents a packet.
 **Signal quality, LNA, logs (29–30 Sep, 1 Oct)**
 * LNA gain correction for noise floor and RSSI (field in LoRa under the radio power and in the "Signal quality" dialog, a separate field for foreign nodes in node details, charts, Network Health, average noise in the summary).
 * SNR rating relative to the preset (Narrow −3/−7/−12 dB, Lite −5/−10/−15 dB), RSSI can only lower the rating; colours as in the connection statuses (good gold, sufficient red, weak purple, none white/black depending on the theme); description with preset-dependent thresholds; SNR colouring in neighbor packet details and in traceroute.
@@ -2607,6 +2610,7 @@ Every new change goes under the heading of the current version.
 
 #### August 2026
 
+* Fixes: current last-contact time for nodes with a fixed position, a gentler alert sound, the image loading switch is back, characters in the node search no longer swap places.
 * **Network Health** (1–2 Aug): a new tab with power, signal, airtime, environment, traffic and neighbor metrics; a summary with rankings; data decoded live from the mesh log. A **Resources** tab (CPU/memory/flash/PSRAM) and a "Local Stats" widget followed in August.
 * **Relay node name** in the node list and node details, and the full list of relays in the delivery status (until 10 Aug, 15 Aug).
 * MT-SW firmware edition detection (5 Aug), own `applicationId` so the app installs next to the original (2 Aug).
