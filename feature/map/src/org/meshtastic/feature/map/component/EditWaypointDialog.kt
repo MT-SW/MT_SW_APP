@@ -243,8 +243,7 @@ fun EditWaypointDialog(
                         // Lock to our own node so we (and only we) can later edit or remove it; unlock clears the
                         // owner. locked_to must be a real node number — a placeholder locks the waypoint to a
                         // phantom node and blocks even the creator (see #6343). Disabled until our node number is
-                        // known,
-                        since without it we can't lock a waypoint to ourselves (the toggle would silently
+                        // known, since without it we can't lock a waypoint to ourselves (the toggle would silently
                         // stay unlocked).
                         modifier =
                         Modifier.fillMaxWidth().toggleable(
@@ -551,7 +550,7 @@ private fun GeofenceToggleRow(label: String, checked: Boolean, onCheckedChange: 
         },
         // The whole row is one toggleable target so the label names the switch to a screen reader and the
         // tap target spans the row,
-        not just the thumb.
+        // not just the thumb.
         modifier =
         Modifier.fillMaxWidth()
             .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
