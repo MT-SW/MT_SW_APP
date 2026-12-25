@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Aberto num separador separado</string>
     <string name="mtsw_profile_elsewhere_window">Aberto numa janela separada</string>
     <string name="mtsw_profile_info">O dispositivo abre numa janela própria (no computador) ou num novo separador do navegador, com a aplicação inteira. Essa janela tem definições e histórico próprios e pode começar com uma cópia das principais. Um dispositivo é usado por uma só janela ou separador de cada vez, por isso, enquanto estiver aberto à parte, não pode ser escolhido nem ligado em mais nenhum lado. Volta sozinho quando essa janela ou separador é fechado. Trocar de dispositivo na janela principal funciona como antes, e os dados principais mantêm-se onde estavam. Telemóveis e tablets não têm esta opção. Depois volta a ligar-se como antes (depois de „Desligar” continua desligado).</string>
+    <string name="mtsw_profile_left_tab">O dispositivo foi desligado. Pode fechar este separador.</string>
     <string name="mtsw_profile_open_tab">Abrir num novo separador</string>
     <string name="mtsw_profile_open_window">Abrir numa janela separada</string>
     <string name="mtsw_profile_place_tab">Gerido no separador principal</string>

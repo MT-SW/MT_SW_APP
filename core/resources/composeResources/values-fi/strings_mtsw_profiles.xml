@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Avoinna erillisessä välilehdessä</string>
     <string name="mtsw_profile_elsewhere_window">Avoinna erillisessä ikkunassa</string>
     <string name="mtsw_profile_info">Laite avautuu omaan ikkunaansa (tietokoneella) tai selaimen uuteen välilehteen koko sovelluksen kanssa. Tällä ikkunalla on omat asetukset ja historia, ja se voi alkaa päänäkymän kopiolla. Yhtä laitetta käyttää kerrallaan vain yksi ikkuna tai välilehti: kun se on auki erikseen, sitä ei voi valita eikä yhdistää mihinkään muualle. Se palaa itsestään, kun tuo ikkuna tai välilehti suljetaan. Yhdistyy kuten ennen (kun „Katkaise yhteys“ on painettu, pysyy irrotettuna).. Laitteiden vaihtaminen päänäkymässä toimii kuten ennen, ja päätietosi pysyvät siellä, missä ne olivat. Puhelimissa ja tableteissa tätä vaihtoehtoa ei ole.</string>
+    <string name="mtsw_profile_left_tab">Laite irrotettiin. Voit sulkea tämän välilehden.</string>
     <string name="mtsw_profile_open_tab">Avaa uudessa välilehdessä</string>
     <string name="mtsw_profile_open_window">Avaa erillisessä ikkunassa</string>
     <string name="mtsw_profile_place_tab">Hallitaan päävälilehdellä</string>

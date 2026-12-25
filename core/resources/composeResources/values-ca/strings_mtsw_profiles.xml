@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Oberta en una pestanya separada</string>
     <string name="mtsw_profile_elsewhere_window">Oberta en una finestra separada</string>
     <string name="mtsw_profile_info">El dispositiu s\'obre en una finestra pròpia (a l\'ordinador) o en una pestanya nova del navegador, amb tota l\'aplicació. Aquesta finestra té la seva pròpia configuració i historial, i pot començar amb una còpia de la principal. Un dispositiu el fa servir una sola finestra o pestanya alhora: mentre està obert per separat, no es pot triar ni connectar enlloc més. Torna sol quan aquella finestra o pestanya es tanca. Es connecta com abans (després de «Desconnecta» es queda desconnectat).. Canviar de dispositiu a la finestra principal funciona com abans, i les dades principals es queden on eren. Els telèfons i les tauletes no tenen aquesta opció.</string>
+    <string name="mtsw_profile_left_tab">El dispositiu s\'ha desconnectat. Pots tancar aquesta pestanya.</string>
     <string name="mtsw_profile_open_tab">Obre en una pestanya nova</string>
     <string name="mtsw_profile_open_window">Obre en una finestra separada</string>
     <string name="mtsw_profile_place_tab">Es gestiona a la pestanya principal</string>

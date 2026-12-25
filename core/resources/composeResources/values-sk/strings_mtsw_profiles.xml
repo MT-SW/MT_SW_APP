@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Otvorené v samostatnej karte</string>
     <string name="mtsw_profile_elsewhere_window">Otvorené v samostatnom okne</string>
     <string name="mtsw_profile_info">Zariadenie sa otvorí vo vlastnom okne (na počítači) alebo v novej karte prehliadača, s celou aplikáciou. Toto okno má vlastné nastavenia a históriu a môže začať s kópiou hlavných. Jedno zariadenie používa naraz len jedno okno alebo karta, preto, kým je otvorené samostatne, nedá sa vybrať ani pripojiť nikde inde. Keď sa to okno alebo karta zatvorí, vráti sa samo. Prepínanie zariadení v hlavnom okne funguje ako doteraz a hlavné dáta zostanú tam, kde boli. Telefóny a tablety túto možnosť nemajú. Po návrate sa pripája ako predtým (po „Odpojiť“ zostáva odpojené).</string>
+    <string name="mtsw_profile_left_tab">Zariadenie bolo odpojené. Túto kartu môžete zavrieť.</string>
     <string name="mtsw_profile_open_tab">Otvoriť v novej karte</string>
     <string name="mtsw_profile_open_window">Otvoriť v samostatnom okne</string>
     <string name="mtsw_profile_place_tab">Spravované v hlavnej karte</string>

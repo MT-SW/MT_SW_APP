@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">已在独立标签页中打开</string>
     <string name="mtsw_profile_elsewhere_window">已在独立窗口中打开</string>
     <string name="mtsw_profile_info">设备会在其自己的窗口（电脑上）或新的浏览器标签页中打开，包含完整应用。该窗口有自己的设置和历史记录，可以从主窗口的副本开始。一个设备同一时间只能被一个窗口或标签页使用，因此在单独打开期间，它不能在其他任何地方被选择或连接。关闭该窗口或标签页后，它会自动回来。在主窗口中切换设备的方式与以前相同，主数据保持原位。手机和平板没有此选项。 返回后会像以前一样连接（点击“断开”后保持断开）。</string>
+    <string name="mtsw_profile_left_tab">设备已断开连接。您可以关闭此标签页。</string>
     <string name="mtsw_profile_open_tab">在新标签页中打开</string>
     <string name="mtsw_profile_open_window">在独立窗口中打开</string>
     <string name="mtsw_profile_place_tab">在主标签页中管理</string>

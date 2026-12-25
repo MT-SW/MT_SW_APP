@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Aperto in una scheda separata</string>
     <string name="mtsw_profile_elsewhere_window">Aperto in una finestra separata</string>
     <string name="mtsw_profile_info">Il dispositivo si apre in una finestra propria (sul computer) oppure in una nuova scheda del browser, con tutto il programma. Quella finestra ha impostazioni e cronologia proprie e può partire con una copia di quelle principali. Un dispositivo è usato da una sola finestra o scheda alla volta: finché è aperto separatamente, non si può scegliere né collegare in nessun altro posto. Torna da solo quando si chiude quella finestra o scheda. Cambiare dispositivo nella finestra principale funziona come prima, e i dati principali restano dove erano. Telefoni e tablet non hanno questa opzione. Dopo il ritorno si collega come prima (dopo “Disconnetti” resta disconnesso).</string>
+    <string name="mtsw_profile_left_tab">Il dispositivo è stato disconnesso. Puoi chiudere questa scheda.</string>
     <string name="mtsw_profile_open_tab">Apri in una nuova scheda</string>
     <string name="mtsw_profile_open_window">Apri in una finestra separata</string>
     <string name="mtsw_profile_place_tab">Gestito nella scheda principale</string>

@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Avatud eraldi vahelehel</string>
     <string name="mtsw_profile_elsewhere_window">Avatud eraldi aknas</string>
     <string name="mtsw_profile_info">Seade avaneb oma aknas (arvutis) või brauseri uuel vahelehel, koos kogu rakendusega. Sel aknal on oma seaded ja ajalugu ning see võib alata peamiste koopiaga. Ühte seadet kasutab korraga üks aken või vaheleht: kuni see on eraldi avatud, ei saa seda kusagil mujal valida ega ühendada. See tuleb tagasi ise, kui too aken või vaheleht suletakse. Ühendub nagu varem (pärast „Katkesta ühendus“ jääb lahti ühendatuks).. Seadmete vahetamine peaaknas töötab nagu varem ning su peamised andmed jäävad sinna, kus need olid. Telefonidel ja tahvelarvutitel seda valikut pole.</string>
+    <string name="mtsw_profile_left_tab">Seade ühendati lahti. Selle vahelehe võid sulgeda.</string>
     <string name="mtsw_profile_open_tab">Ava uuel vahelehel</string>
     <string name="mtsw_profile_open_window">Ava eraldi aknas</string>
     <string name="mtsw_profile_place_tab">Hallatakse peavahelehel</string>

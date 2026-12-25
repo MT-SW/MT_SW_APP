@@ -547,15 +547,9 @@ fun ConnectionsScreen(
         produceState<LoraSummary?>(null, lora, resourceEnvironment) {
             value = lora?.let { loraSummaryText(resourceEnvironment, it) }
         }
-    // MT_SW: only the main window adds and connects devices. A browser tab is the exception while its own Bluetooth
-    // device is not connected: the browser may connect it only after it was picked from the list here again.
+    // MT_SW: only the main window adds and connects devices.
     val separate = !AppProfiles.isMain
-    val pickInTab =
-        separate &&
-            AppProfiles.windows?.opensTabs == true &&
-            connectionState !is ConnectionState.Connected &&
-            radios.state.radios.any { !it.openElsewhere && it.address.startsWith(BLE_ADDRESS_START) }
-    val listShown = !separate || pickInTab
+    val listShown = !separate
     val connectCode = onConnectCode.takeUnless { separate }
     // MT_SW option: the connect-code / import menu in the top bar instead of the floating button.
     val importInTopBar by remember {
@@ -778,6 +772,19 @@ fun ConnectionsScreen(
                             @Composable {
                                 OwnWindowButtons(
                                     off = radio.off,
+                                    // A browser may connect a Bluetooth radio only after it was picked in its
+                                    // own window again, which needs a click.
+                                    onPick =
+                                    if (
+                                        AppProfiles.windows?.opensTabs == true &&
+                                        radio.address.startsWith(BLE_ADDRESS_START) &&
+                                        (if (shownHere) connectionState !is ConnectionState.Connected
+                                        else radio.status != RadioStatus.Connected)
+                                    ) {
+                                        { scanModel.startBleScan() }
+                                    } else {
+                                        null
+                                    },
                                     onDisconnect = {
                                         if (shownHere) disconnectActive() else radios.onDisconnect(slotId)
                                     },

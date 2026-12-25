@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Abierto en una pestaña aparte</string>
     <string name="mtsw_profile_elsewhere_window">Abierto en una ventana aparte</string>
     <string name="mtsw_profile_info">El dispositivo se abre en una ventana propia (en el ordenador) o en una pestaña nueva del navegador, con toda la aplicación. Esa ventana tiene sus propios ajustes e historial, y puede empezar con una copia de los principales. Un dispositivo lo usa una sola ventana o pestaña a la vez: mientras está abierto aparte, no se puede elegir ni conectar en ningún otro sitio. Vuelve solo cuando se cierra esa ventana o pestaña. Se conecta como antes (tras «Desconectar» se queda desconectado).. Cambiar de dispositivo en la ventana principal funciona como antes, y tus datos principales se quedan donde estaban. Los teléfonos y las tabletas no tienen esta opción.</string>
+    <string name="mtsw_profile_left_tab">El dispositivo se ha desconectado. Puedes cerrar esta pestaña.</string>
     <string name="mtsw_profile_open_tab">Abrir en una pestaña nueva</string>
     <string name="mtsw_profile_open_window">Abrir en una ventana aparte</string>
     <string name="mtsw_profile_place_tab">Se gestiona en la pestaña principal</string>

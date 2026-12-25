@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Louvri nan yon onglè separe</string>
     <string name="mtsw_profile_elsewhere_window">Louvri nan yon fenèt separe</string>
     <string name="mtsw_profile_info">Aparèy la louvri nan pwòp fenèt li (sou òdinatè) oswa nan yon nouvo onglè navigatè, ak tout aplikasyon an. Fenèt sa a gen pwòp paramèt ak istwa li, e li ka kòmanse ak yon kopi paramèt prensipal yo. Yon aparèy itilize yon sèl fenèt oswa onglè a la fwa: pandan l louvri separeman, yo pa ka chwazi l oswa konekte l nan yon lòt kote. Li retounen poukont li lè fenèt oswa onglè sa a fèmen. Li konekte tankou avan (apre «Dekonekte» li rete dekonekte).. Chanje aparèy nan fenèt prensipal la mache tankou avan, e done prensipal ou yo rete kote yo te ye. Telefòn ak tablèt pa gen opsyon sa a.</string>
+    <string name="mtsw_profile_left_tab">Yo dekonekte aparèy la. Ou ka fèmen onglè sa a.</string>
     <string name="mtsw_profile_open_tab">Louvri nan yon nouvo onglè</string>
     <string name="mtsw_profile_open_window">Louvri nan yon fenèt separe</string>
     <string name="mtsw_profile_place_tab">Jere nan onglè prensipal la</string>

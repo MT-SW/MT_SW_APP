@@ -22,6 +22,9 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.dropWhile
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.Buffer
@@ -45,6 +48,7 @@ import org.meshtastic.core.repository.SettingsBackupScope
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
+import org.meshtastic.core.resources.mtsw_profile_left_tab
 import org.meshtastic.core.resources.mtsw_shared_wiped
 
 /**
@@ -156,6 +160,7 @@ class ProfileHandoffImpl(
         if (AppProfiles.isMain) return
         coroutineScope {
             launch { obeyErase() }
+            launch { closeAfterDisconnect() }
             obeyRadios(claims)
         }
     }
@@ -167,6 +172,24 @@ class ProfileHandoffImpl(
             Logger.i { "Profile ${AppProfiles.current}: closing, all data is being erased" }
             windows.closeErased(getStringSuspend(Res.string.mtsw_shared_wiped))
         }
+    }
+
+    /**
+     * A device disconnected on purpose takes its window with it, however that was done: its place is then switched off.
+     * A lost link (out of range, a restart of the radio) switches nothing off and the window stays.
+     */
+    private suspend fun closeAfterDisconnect() {
+        val switchedOff =
+            combine(slotsPrefs.slots, slotsPrefs.offIds) { slots, off ->
+                slots.isNotEmpty() && slots.all { it.id in off }
+            }
+                // A place left switched off from before is not a disconnect of this run.
+                .dropWhile { it }
+        combine(switchedOff, RadioClaimControls.leaving) { off, leaving -> off || leaving }.first { it }
+        Logger.i { "Profile ${AppProfiles.current}: the device was disconnected, the window closes" }
+        // Long enough for the main window to see it was let go of, so that it does not take the device back.
+        delay(LEFT_WAIT_MS)
+        AppProfiles.windows?.closeErased(getStringSuspend(Res.string.mtsw_profile_left_tab))
     }
 
     private suspend fun obeyRadios(claims: RadioClaims) {
@@ -200,5 +223,6 @@ class ProfileHandoffImpl(
         const val RELEASE_WAIT_MS = 20_000L
         const val RELEASE_STEP_MS = 500L
         const val CLOSE_WAIT_MS = 1_500L
+        const val LEFT_WAIT_MS = 4_000L
     }
 }

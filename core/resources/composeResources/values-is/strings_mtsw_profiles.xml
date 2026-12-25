@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Opið í sérstökum flipa</string>
     <string name="mtsw_profile_elsewhere_window">Opið í sérstökum glugga</string>
     <string name="mtsw_profile_info">Tækið opnast í eigin glugga (í tölvu) eða í nýjum vafraflipa, með öllu forritinu. Sá gluggi hefur sínar eigin stillingar og feril og getur byrjað með afriti af aðalstillingunum. Eitt tæki er notað af einum glugga eða flipa í einu: meðan það er opið sérstaklega er ekki hægt að velja það né tengja annars staðar. Það kemur sjálfkrafa aftur þegar sá gluggi eða flipi er lokaður. Tengist eins og áður (eftir „Aftengja“ er það áfram aftengt).. Að skipta um tæki í aðalglugganum virkar eins og áður og aðalgögnin þín eru áfram þar sem þau voru. Símar og spjaldtölvur hafa ekki þennan valkost.</string>
+    <string name="mtsw_profile_left_tab">Tækinu var aftengt. Þú getur lokað þessum flipa.</string>
     <string name="mtsw_profile_open_tab">Opna í nýjum flipa</string>
     <string name="mtsw_profile_open_window">Opna í sérstökum glugga</string>
     <string name="mtsw_profile_place_tab">Stýrt í aðalflipanum</string>

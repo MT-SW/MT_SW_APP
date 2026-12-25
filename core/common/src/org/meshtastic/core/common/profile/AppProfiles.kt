@@ -318,6 +318,9 @@ object RadioClaimControls {
     /** In a separate window: true for a device that sits in a place of the main window. */
     fun isMainPlace(address: String): Boolean = current?.places?.value.orEmpty().any { key(it.address) == key(address) }
 
+    /** In a separate window: set when the device was disconnected in a way that does not switch its place off. */
+    val leaving = MutableStateFlow(false)
+
     fun key(address: String): String = address.uppercase()
 
     fun isElsewhere(address: String): Boolean = key(address) in elsewhere.value

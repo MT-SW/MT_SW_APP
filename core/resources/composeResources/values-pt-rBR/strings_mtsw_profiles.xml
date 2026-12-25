@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Aberto em aba separada</string>
     <string name="mtsw_profile_elsewhere_window">Aberto em janela separada</string>
     <string name="mtsw_profile_info">O dispositivo abre em uma janela própria (no computador) ou em uma nova aba do navegador, com o aplicativo inteiro. Essa janela tem configurações e histórico próprios e pode começar com uma cópia das principais. Um dispositivo é usado por uma só janela ou aba de cada vez, então, enquanto estiver aberto separadamente, não pode ser escolhido nem conectado em nenhum outro lugar. Ele volta sozinho quando essa janela ou aba é fechada. Trocar de dispositivo na janela principal funciona como antes, e os dados principais continuam onde estavam. Celulares e tablets não têm essa opção. Depois ele volta a se conectar como antes (depois de „Desconectar” continua desconectado).</string>
+    <string name="mtsw_profile_left_tab">O dispositivo foi desconectado. Você pode fechar esta aba.</string>
     <string name="mtsw_profile_open_tab">Abrir em nova aba</string>
     <string name="mtsw_profile_open_window">Abrir em janela separada</string>
     <string name="mtsw_profile_place_tab">Gerenciado na aba principal</string>

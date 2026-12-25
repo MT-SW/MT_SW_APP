@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">In einem eigenen Tab geöffnet</string>
     <string name="mtsw_profile_elsewhere_window">In einem eigenen Fenster geöffnet</string>
     <string name="mtsw_profile_info">Das Gerät öffnet sich in einem eigenen Fenster (auf dem Computer) oder in einem neuen Browser-Tab, mit der ganzen App. Dieses Fenster hat eigene Einstellungen und einen eigenen Verlauf und kann mit einer Kopie der Hauptdaten starten. Ein Gerät wird immer nur von einem Fenster oder Tab gleichzeitig genutzt: Solange es separat geöffnet ist, kann es nirgendwo sonst ausgewählt oder verbunden werden. Es kommt von selbst zurück, wenn dieses Fenster oder dieser Tab geschlossen wird. Verbindet sich wie zuvor (nach „Trennen“ bleibt es getrennt).. Das Wechseln von Geräten im Hauptfenster funktioniert wie bisher, und deine Hauptdaten bleiben, wo sie waren. Telefone und Tablets haben diese Option nicht.</string>
+    <string name="mtsw_profile_left_tab">Das Gerät wurde getrennt. Du kannst diesen Tab schließen.</string>
     <string name="mtsw_profile_open_tab">In einem neuen Tab öffnen</string>
     <string name="mtsw_profile_open_window">In einem eigenen Fenster öffnen</string>
     <string name="mtsw_profile_place_tab">Im Haupt-Tab verwaltet</string>

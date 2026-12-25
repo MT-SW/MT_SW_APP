@@ -569,7 +569,7 @@ open class ScannerViewModel(
      * [startBleScan] directly so users can still discover/switch devices while connected.
      */
     fun startBleAutoScan() {
-        if (!mayLookForDevices()) return
+        if (!AppProfiles.isMain) return
         if (activeTransport.value != DeviceType.BLE) return
         val selectedAddress = currentSelectedAddress()
         if (!scansBluetoothOnEntry && selectedAddress != null && selectedAddress != NO_DEVICE_SELECTED) return
@@ -688,7 +688,7 @@ open class ScannerViewModel(
      * cancels any active BLE scan first.
      */
     fun startNetworkScan() {
-        if (!mayLookForDevices()) return
+        if (!AppProfiles.isMain) return
         if (isNetworkScanning.value || !networkSupported || !networkScanSupported) return
         // Cancel the other scan first so only one flag is ever true. Both stop methods are idempotent.
         stopBleScan()
@@ -697,7 +697,7 @@ open class ScannerViewModel(
 
     /** Starts NSD scanning for screen-entry auto-scan only when the Network pane is active. */
     fun startNetworkAutoScan() {
-        if (!mayLookForDevices()) return
+        if (!AppProfiles.isMain) return
         if (activeTransport.value != DeviceType.TCP) return
         val selectedAddress = currentSelectedAddress()
         if (selectedAddress != null && selectedAddress != NO_DEVICE_SELECTED) return
@@ -781,7 +781,7 @@ open class ScannerViewModel(
         address != NO_DEVICE_SELECTED &&
         slotsPrefs?.slots?.value.orEmpty().none { RadioClaimControls.key(it.address) == RadioClaimControls.key(address) }
 
-    /** MT_SW: looking for devices is for the main window; a browser tab needs it to pick its own device again. */
+    /** MT_SW: looking for devices is for the main window; a browser tab needs it to pick its own radio again. */
     private fun mayLookForDevices() = AppProfiles.isMain || AppProfiles.windows?.opensTabs == true
 
     private fun setSavedDeviceOff(address: String?, off: Boolean) {

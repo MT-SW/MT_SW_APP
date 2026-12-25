@@ -40,6 +40,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.connect
 import org.meshtastic.core.resources.mtsw_profile_already
 import org.meshtastic.core.resources.mtsw_profile_close_tab
 import org.meshtastic.core.resources.mtsw_profile_close_window
@@ -168,12 +169,16 @@ private const val LET_GO_MS = 4_000L
 
 /**
  * MT_SW: the only two buttons of a separate window, on the card of its own device: close the window (the main one
- * takes the device back), or disconnect the device. [off] is true once it was disconnected.
+ * takes the device back), or disconnect the device. [off] is true once it was disconnected. [onPick] is set in a browser
+ * tab that needs the radio picked in the browser's own window before it can connect.
  */
 @Composable
-fun OwnWindowButtons(off: Boolean, onDisconnect: () -> Unit, modifier: Modifier = Modifier) {
+fun OwnWindowButtons(off: Boolean, onDisconnect: () -> Unit, onPick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val windows = AppProfiles.windows ?: return
     val scope = rememberCoroutineScope()
+    if (onPick != null) {
+        Button(onClick = onPick, modifier = modifier.fillMaxWidth()) { Text(stringResource(Res.string.connect)) }
+    }
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),

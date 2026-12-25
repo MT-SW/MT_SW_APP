@@ -24,6 +24,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.model.DeviceVersion
 import org.meshtastic.core.model.FirmwareCheckStatus
 import org.meshtastic.core.model.FirmwareGate
@@ -88,7 +90,11 @@ fun FirmwareVersionCheck(viewModel: UIViewModel, isFirmwareUpdateOpen: Boolean, 
                         viewModel.showAlert(
                             title = title,
                             html = message,
-                            onConfirm = { viewModel.setDeviceAddress("n") },
+                            onConfirm = {
+                                viewModel.setDeviceAddress("n")
+                                // MT_SW: a separate window closes with its device.
+                                RadioClaimControls.leaving.value = !AppProfiles.isMain
+                            },
                         )
                     }
 
@@ -114,7 +120,11 @@ fun FirmwareVersionCheck(viewModel: UIViewModel, isFirmwareUpdateOpen: Boolean, 
             deviceVersion = curVer.asString,
             latestStable = latestStableFirmwareRelease.asString,
             onUpdateFirmware = onUpdateFirmware,
-            onDisconnect = { viewModel.setDeviceAddress("n") },
+            onDisconnect = {
+                viewModel.setDeviceAddress("n")
+                // MT_SW: a separate window closes with its device.
+                RadioClaimControls.leaving.value = !AppProfiles.isMain
+            },
         )
     }
 }

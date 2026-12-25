@@ -7,6 +7,7 @@
     <string name="mtsw_profile_elsewhere_tab">Åpnet i en egen fane</string>
     <string name="mtsw_profile_elsewhere_window">Åpnet i et eget vindu</string>
     <string name="mtsw_profile_info">Enheten åpnes i et eget vindu (på datamaskin) eller i en ny nettleserfane, sammen med hele appen. Det vinduet har egne innstillinger og egen historikk, og kan starte med en kopi av hovedinnstillingene. Én enhet brukes av ett vindu eller én fane om gangen, så mens den er åpnet separat kan den ikke velges eller kobles til noe annet sted. Den kommer tilbake av seg selv når vinduet eller fanen lukkes. Å bytte enhet i hovedvinduet fungerer som før, og hoveddataene blir der de var. Telefoner og nettbrett har ikke dette valget. Når det kommer tilbake, kobles det til som før (etter «Koble fra» er det frakoblet).</string>
+    <string name="mtsw_profile_left_tab">Enheten ble koblet fra. Du kan lukke denne fanen.</string>
     <string name="mtsw_profile_open_tab">Åpne i ny fane</string>
     <string name="mtsw_profile_open_window">Åpne i eget vindu</string>
     <string name="mtsw_profile_place_tab">Administreres i hovedfanen</string>
