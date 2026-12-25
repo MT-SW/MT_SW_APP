@@ -146,10 +146,20 @@ private fun ColumnScope.RadioSlotButtons(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+        } else {
+            TextButton(onClick = onRemove, modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(Res.string.radio_chooser_remove),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
-    // In the middle of the card, like everything above it.
-    TextButton(onClick = onRemove, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-        Text(stringResource(Res.string.radio_chooser_remove))
+    // A third button does not fit in the row, so with a connection it takes the whole width under the other two.
+    if (status != RadioStatus.Disconnected) {
+        TextButton(onClick = onRemove, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(Res.string.radio_chooser_remove))
+        }
     }
 }
