@@ -32,6 +32,8 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- Le icone «i» gialle ora hanno il colore del tema.
+- La modalità per mancini indica che è ancora in sviluppo.
 - I pulsanti in più punti (mappa e pianificatore, escursioni, aggiornamento del firmware, impostazioni, assistente, la finestra «Novità nell'app») stanno a destra, e nella disposizione per mancini a sinistra.
 - La ricerca in una conversazione porta al risultato solo dopo Invio, e le parole trovate sono evidenziate con un segno dorato arrotondato.
 - Calcolatore di antenne: «Salva risultato» e «Usa nel pianificatore» stanno affiancati, e «−» e «+» sono pulsanti centrati e allungati.

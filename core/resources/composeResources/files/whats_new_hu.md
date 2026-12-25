@@ -32,6 +32,8 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- A sárga „i” ikonok mostantól a téma színét kapják.
+- A balkezes mód jelzi, hogy még fejlesztés alatt áll.
 - A gombok további helyeken (térkép és tervező, túrák, firmware-frissítés, beállítások, asszisztens, az „Újdonságok az alkalmazásban” ablak) jobbra vannak, a balkezes elrendezésben pedig balra.
 - A beszélgetésben való keresés csak az Enter után visz az találathoz, a megtalált szavak pedig kerekített arany kiemelést kapnak.
 - Antennakalkulátor: „Eredmény mentése” és „Használat a tervezőben” egymás mellett állnak, a „−” és a „+” pedig középre igazított, megnyújtott gombok.

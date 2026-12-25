@@ -32,6 +32,8 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- Rumene ikone »i« imajo zdaj barvo teme.
+- Način za levičarje pove, da se še razvija.
 - Gumbi na več mestih (zemljevid in načrtovalnik, pohodi, posodobitev vdelane programske opreme, nastavitve, pomočnik, okno »Novosti v aplikaciji«) so desno, v postavitvi za levičarje pa levo.
 - Iskanje po pogovoru pelje do zadetka šele po Enterju, najdene besede pa so označene z zaobljeno zlato podlago.
 - Računalnik anten: »Shrani rezultat« in »Uporabi v načrtovalniku« sta drug ob drugem, »−« in »+« pa sta centrirana, podolgovata gumba.

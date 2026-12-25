@@ -32,6 +32,8 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- De gele „i“-pictogrammen hebben nu de kleur van het thema.
+- De modus voor linkshandigen laat zien dat hij nog in ontwikkeling is.
 - Knoppen op meer plekken (kaart en planner, wandelingen, firmware-update, instellingen, assistent, het venster „Nieuw in de app”) staan rechts, en in de indeling voor linkshandigen links.
 - Zoeken in een gesprek gaat pas naar een resultaat na Enter, en de gevonden woorden staan op een afgeronde gouden markering.
 - Antennecalculator: „Resultaat opslaan” en „Gebruiken in de planner” staan naast elkaar, en „−” en „+” zijn gecentreerde, langwerpige knoppen.

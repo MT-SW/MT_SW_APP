@@ -32,6 +32,8 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- As iconas «i» amarelas teñen agora a cor do tema.
+- O modo para zurdos indica que aínda se está a desenvolver.
 - Os botóns en máis lugares (mapa e planificador, camiñadas, actualización do firmware, axustes, asistente, a xanela «Novidades na aplicación») están á dereita, e no deseño para zurdos, á esquerda.
 - A busca nunha conversa vai ao resultado só despois de Enter, e as palabras atopadas quedan sobre unha marca dourada redondeada.
 - Calculadora de antenas: «Gardar o resultado» e «Usar no planificador» están un ao lado do outro, e «−» e «+» son botóns centrados e alongados.

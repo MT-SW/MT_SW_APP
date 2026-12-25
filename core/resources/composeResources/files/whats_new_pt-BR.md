@@ -32,6 +32,8 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- Os ícones “i” amarelos agora têm a cor do tema.
+- O modo para canhotos informa que ele ainda está sendo desenvolvido.
 - Os botões em mais lugares (mapa e planejador, trilhas, atualização do firmware, configurações, assistente, a janela “Novidades no app”) ficam à direita, e no layout para canhotos, à esquerda.
 - A busca em uma conversa só leva ao resultado depois do Enter, e as palavras encontradas ficam com um destaque dourado arredondado.
 - Calculadora de antenas: “Salvar resultado” e “Usar no planejador” ficam lado a lado, e “−” e “+” são botões centralizados e alongados.

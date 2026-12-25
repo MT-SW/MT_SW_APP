@@ -32,6 +32,8 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Žlté ikony „i“ majú teraz farbu motívu.
+- Režim pre ľaváčov hovorí, že sa stále vyvíja.
 - Tlačidlá na ďalších miestach (mapa a plánovač, výlety, aktualizácia firmvéru, nastavenia, asistent, okno „Novinky v aplikácii“) stoja vpravo a v rozložení pre ľaváka vľavo.
 - Hľadanie v konverzácii prejde na výsledok až po Enter a nájdené slová sú zvýraznené zaobleným zlatým podkladom.
 - Kalkulačka antén: „Uložiť výsledok“ a „Použiť v plánovači“ stoja vedľa seba a „−“ a „+“ sú vycentrované, predĺžené tlačidlá.

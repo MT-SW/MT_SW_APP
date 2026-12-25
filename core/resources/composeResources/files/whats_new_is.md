@@ -32,6 +32,8 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Gulu „i“ táknin hafa nú lit þemans.
+- Stillingin fyrir örvhenta segir að hún sé enn í þróun.
 - Hnappar á fleiri stöðum (kort og skipuleggjari, gönguferðir, uppfærsla fastbúnaðar, stillingar, aðstoðarmaður, glugginn „Nýjungar í forritinu“) eru hægra megin, en í uppsetningu fyrir örvhenta vinstra megin.
 - Leit í samtali fer á niðurstöðu aðeins eftir Enter, og orðin sem finnast standa á ávölu gylltu merki.
 - Loftnetsreiknir: „Vista niðurstöðu“ og „Nota í skipulagningu“ standa hlið við hlið, og „−“ og „+“ eru miðjuð, aflöng hnappar.

@@ -32,6 +32,8 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- De gule «i»-ikonene har nå fargen til temaet.
+- Venstrehendt-modus sier at den fortsatt er under utvikling.
 - Knapper på flere steder (kart og planlegger, turer, oppdatering av fastvare, innstillinger, assistent, vinduet «Nytt i appen») står til høyre, og i oppsettet for venstrehendte til venstre.
 - Søk i en samtale hopper til treffet først etter Enter, og funnede ord får en avrundet gylden markering.
 - Antennekalkulator: «Lagre resultat» og «Bruk i planleggeren» står ved siden av hverandre, og «−» og «+» er midtstilte, avlange knapper.

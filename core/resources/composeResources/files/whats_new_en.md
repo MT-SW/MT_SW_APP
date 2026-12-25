@@ -32,6 +32,8 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- The yellow “i” icons now have the colour of the theme.
+- The left-handed mode says that it is still being developed.
 - Buttons in more places (map and planner, hikes, firmware update, settings, assistant, the "What's new" window) stand on the right, and on the left in the left-handed layout.
 - Searching a conversation goes to a result only after Enter, and the words found sit on a rounded golden mark.
 - Antenna calculator: “Save result” and “Use in the planner” stand side by side, and “−” and “+” are centred, elongated buttons.
