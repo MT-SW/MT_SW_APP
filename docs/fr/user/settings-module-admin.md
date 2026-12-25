@@ -301,7 +301,7 @@ nœud, pas pour l'administration à distance.
 La même section sauvegarde les données de l'application elle-même pour un nœud : ses messages et ses nœuds tels qu'ils sont stockés dans
 l'application, et non les réglages du nœud.
 
-- **Sauvegarder les données de l'application** enregistre ces données dans un fichier nommé d'après le nœud et la date.
+- **Sauvegarder les données de l'application** enregistre ces données dans un fichier nommé d'après le nœud et la date. Elle contient aussi les randonnées enregistrées avec leurs photos ; la restauration les ajoute sans supprimer les autres.
 - **Restaurer les données de l'application** remplace les messages et les nœuds de l'application pour ce nœud par une sauvegarde, après confirmation.
   Elle n'accepte qu'une sauvegarde intacte, créée par une application ayant la même version de base de données.
   La restauration prend effet après que vous avez redémarré l'application et reconnecté ce nœud.

@@ -299,7 +299,7 @@ A secção só aparece para o seu próprio nó, não na administração remota.
 A mesma secção faz a cópia de segurança dos dados da própria aplicação para um nó: as suas mensagens e nós tal como estão
 guardados na aplicação, não as definições do nó.
 
-- **Fazer cópia de segurança dos dados da aplicação** guarda esses dados num ficheiro com o nome do nó e a data.
+- **Fazer cópia de segurança dos dados da aplicação** guarda esses dados num ficheiro com o nome do nó e a data. Inclui também as caminhadas guardadas com as fotos; o restauro adiciona-as e não apaga as outras.
 - **Restaurar dados da aplicação** substitui as mensagens e os nós da aplicação, para esse nó, por uma cópia de segurança,
   depois de uma confirmação. Aceita apenas uma cópia de segurança íntegra, feita por uma aplicação com a mesma versão de base de dados.
   O restauro tem efeito depois de reiniciar a aplicação e voltar a ligar-se a esse nó.

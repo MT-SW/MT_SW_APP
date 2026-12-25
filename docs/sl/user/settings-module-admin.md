@@ -281,7 +281,7 @@ Oddaljeno skrbništvo spremeni nastavitve drugega vozlišča prek mesha. Ciljno 
 
 Isti razdelek varnostno kopira tudi podatke aplikacije za vozlišče: njena sporočila in vozlišča, shranjena v aplikaciji, ne nastavitve vozlišča.
 
-- **Varnostno kopiraj podatke aplikacije** shrani te podatke v datoteko, poimenovano po vozlišču in datumu.
+- **Varnostno kopiraj podatke aplikacije** shrani te podatke v datoteko, poimenovano po vozlišču in datumu. Vsebuje tudi shranjene pohode s fotografijami; obnovitev jih doda in ne izbriše drugih pohodov.
 - **Obnovi podatke aplikacije** po potrditvi nadomesti sporočila in vozlišča aplikacije za to vozlišče z varnostno kopijo. Sprejme samo nepoškodovano varnostno kopijo, ustvarjeno z aplikacijo z enako različico baze podatkov. Obnova začne veljati, ko aplikacijo znova zaženete in se ponovno povežete s tem vozliščem.
 
 Obe dejanji najprej prekineta povezavo z vozliščem, potem ko vprašata za potrditev, in delujeta na podatkih povezanega vozlišča. Če vozlišče ni povezano, delujeta na zadnje povezanem vozlišču. Ostaneta onemogočeni z vrstico *Najprej se povežite z radiem. Podatkov aplikacije za varnostno kopiranje ali obnovo še ni.*, dokler aplikacija ne shrani podatkov za nek vozlišče.

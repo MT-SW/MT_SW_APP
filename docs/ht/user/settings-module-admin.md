@@ -280,7 +280,7 @@ Administrasyon lwen chanje paramèt yon lòt node sou mesh la. Node sib la dwe l
 
 Menm seksyon an sove done aplikasyon an pou yon node: mesaj ak node yo jan yo sere nan aplikasyon an, pa paramèt node a.
 
-- **Sove done aplikasyon** sove done sa a nan yon fichye ki gen non node a ak dat la.
+- **Sove done aplikasyon** sove done sa a nan yon fichye ki gen non node a ak dat la. Li gen ladan tou randone yo sove ak foto yo; lè w restore, li ajoute yo epi li pa efase lòt yo.
 - **Restore done aplikasyon** ranplase mesaj ak node aplikasyon an pou node sa a ak yon sovgad, apre yon konfimasyon.
   Li aksepte sèlman yon sovgad ki pa domaje, ki te fèt pa yon aplikasyon ki gen menm vèsyon baz done a.
   Restore a pran efè apre ou rekòmanse aplikasyon an epi rekonekte ak node sa a.

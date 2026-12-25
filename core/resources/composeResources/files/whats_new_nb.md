@@ -32,6 +32,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Sikkerhetskopien av appdata** lagrer nå også turer med bilder og gjenoppretter dem (alle versjoner).
 - Alle hint er gull som i nodedetaljene, og markeringen av en rad har avrundede hjørner.
 - Lagre-ikonet (og send-ikonet) i et felt lyser gull når det er noe å lagre eller sende.
 - Alle de andre inndatafeltene i appen (innstillinger, kanaler, kart, meldinger) har avrundede hjørner.
@@ -131,6 +132,7 @@
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 - **Færre varsler om nye meldinger i en samtale.** Varselet og tallet nederst vises bare fra 10 nye; færre glir bare inn av seg selv.
 ## fix | Rettede feil
+- Nettleser: lagrede resultater fra planleggeren og enhetshistorikken går ikke lenger tapt når siden lastes på nytt.
 - Nettleser: lagret terreng blir nå værende etter at siden lastes på nytt, og virker uten internett.
 - Nettleser: lagrede bygninger, turer og utbredelsesområder går ikke lenger tapt når siden lastes inn på nytt.
 - Kortet «Jeg vil ha en» i nodedetaljene blir nå uthevet i sin helhet under pekeren, ikke som en smal stripe.

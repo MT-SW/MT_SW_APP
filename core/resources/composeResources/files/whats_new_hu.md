@@ -32,6 +32,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Az alkalmazásadatok mentése** mostantól a túrákat is elmenti a fényképekkel, és visszaállítja őket (minden változat).
 - Minden súgó arany, mint a csomópont részleteiben, a sor kiemelése pedig lekerekített sarkú.
 - A mezőben lévő mentés (és küldés) ikon aranyban világít, ha van mit menteni vagy elküldeni.
 - Az alkalmazás összes többi beviteli mezője (beállítások, csatornák, térkép, üzenetek) lekerekített sarkú.
@@ -131,6 +132,7 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- Böngésző: a megjegyzett tervezőeredmények és az eszközelőzmények már nem vesznek el az oldal újratöltésekor.
 - Böngésző: a mentett domborzat az oldal újratöltése után is megmarad, és internet nélkül is működik.
 - Böngésző: a mentett épületek, túrák és terjedési területek már nem vesznek el az oldal újratöltése után.
 - A „Ilyet akarok” kártya a csomópont részleteiben mostantól egészében kiemelődik a mutató alatt, nem pedig keskeny csíkként.

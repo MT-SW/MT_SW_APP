@@ -278,7 +278,7 @@ Nuotolinis administravimas keičia kito mazgo nustatymus per mesh tinklą. Tiksl
 
 Ta pati skiltis atsarginėmis kopijomis saugo ir programos pačios duomenis apie mazgą: jos žinutes ir mazgus, kaip jie saugomi programoje, o ne mazgo nustatymus.
 
-- **Kurti programos duomenų atsarginę kopiją** išsaugo tuos duomenis faile, pavadintame pagal mazgą ir datą.
+- **Kurti programos duomenų atsarginę kopiją** išsaugo tuos duomenis faile, pavadintame pagal mazgą ir datą. Joje taip pat yra išsaugoti žygiai su nuotraukomis; atkūrimas juos prideda ir neištrina kitų žygių.
 - **Atkurti programos duomenis** pakeičia tam mazgui programos žinutes ir mazgus atsarginės kopijos duomenimis, po patvirtinimo. Priimama tik nepažeista atsarginė kopija, sukurta programa su ta pačia duomenų bazės versija. Atkūrimas įsigalioja po to, kai iš naujo paleidžiate programą ir vėl prisijungiate prie to mazgo.
 
 Abu veiksmai pirmiausia atjungia mazgą, po paklausimo, ir veikia su prijungto mazgo duomenimis. Jei mazgas neprijungtas, jie veikia su paskutiniu prijungtu mazgu. Jie lieka neaktyvūs su eilute *Pirmiausia prisijunkite prie įrenginio. Programos duomenų atsarginei kopijai kurti ar atkurti dar nėra.*, kol programa nėra išsaugojusi kokio nors mazgo duomenų.

@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- **Sigurnosna kopija podataka aplikacije** sada sprema i ture s fotografijama te ih vraća (sve verzije).
 - Svi savjeti su zlatni kao oni u pojedinostima čvora, a isticanje retka ima zaobljene kutove.
 - Ikona spremanja (i slanja) u polju svijetli zlatno kada ima što spremiti ili poslati.
 - Sva ostala polja za unos u aplikaciji (postavke, kanali, karta, poruke) imaju zaobljene kutove.
@@ -131,6 +132,7 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- Preglednik: zapamćeni rezultati planera i povijest uređaja više se ne gube nakon osvježavanja stranice.
 - Preglednik: spremljeni teren sada ostaje nakon ponovnog učitavanja stranice i radi bez interneta.
 - Preglednik: spremljene zgrade, izleti i područja širenja više se ne gube nakon ponovnog učitavanja stranice.
 - Kartica „Želim takav“ u pojedinostima čvora sada se cijela označava ispod pokazivača, a ne kao uska traka.

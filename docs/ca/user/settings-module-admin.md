@@ -298,7 +298,7 @@ vostre propi node, no per a l'administració remota.
 La mateixa secció fa còpia de seguretat de les dades pròpies de l'aplicació per a un node: els seus missatges i nodes tal com
 es guarden a l'aplicació, no la configuració del node.
 
-- **Fes una còpia de seguretat de les dades** desa aquestes dades en un fitxer amb el nom del node i la data.
+- **Fes una còpia de seguretat de les dades** desa aquestes dades en un fitxer amb el nom del node i la data. També inclou les excursions desades amb les fotos; la restauració les afegeix i no esborra les altres.
 - **Restaura les dades** substitueix els missatges i nodes de l'aplicació d'aquell node per una còpia de seguretat, després d'una confirmació. Només accepta una còpia de seguretat íntegra feta per una aplicació amb la mateixa versió de la base de dades. La restauració té efecte quan reinicieu l'aplicació i torneu a connectar-vos a aquell node.
 
 Totes dues desconnecten primer el node, després de preguntar, i actuen sobre les dades del node que estava connectat. Sense cap node connectat, actuen sobre el node connectat més recentment. Queden desactivades, amb la línia *Primer connecteu un dispositiu. Encara no hi ha dades de l'aplicació per fer còpia de seguretat ni per restaurar.*, fins que l'aplicació hagi desat dades d'algun node.

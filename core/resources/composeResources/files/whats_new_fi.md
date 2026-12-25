@@ -32,6 +32,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Sovelluksen tietojen varmuuskopio** tallentaa nyt myös retket kuvineen ja palauttaa ne (kaikki versiot).
 - Kaikki vihjeet ovat kultaisia kuten solmun tiedoissa, ja rivin korostuksella on pyöristetyt kulmat.
 - Kentän tallennus- (ja lähetys-) kuvake syttyy kultaisena, kun on jotain tallennettavaa tai lähetettävää.
 - Kaikki muut sovelluksen syötekentät (asetukset, kanavat, kartta, viestit) ovat pyöristetyillä kulmilla.
@@ -131,6 +132,7 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- Selain: muistetut suunnittelijan tulokset ja laitehistoria eivät enää katoa, kun sivu ladataan uudelleen.
 - Selain: tallennettu maasto säilyy nyt sivun uudelleenlatauksen jälkeen ja toimii ilman internetiä.
 - Selain: tallennetut rakennukset, retket ja etenemisalueet eivät enää katoa sivun uudelleenlatauksessa.
 - Laitetiedoissa oleva ”Haluan yhden” -kortti korostuu nyt kokonaan osoittimen alla eikä enää kapeana raitana.

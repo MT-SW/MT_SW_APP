@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Kopja rezervë e të dhënave të aplikacionit** tani ruan edhe shëtitjet me foto dhe i rikthen (të gjitha versionet).
 - Të gjitha ndihmat janë të arta si ato në detajet e nyjës, dhe theksimi i një rreshti ka qoshe të rrumbullakosura.
 - Ikona e ruajtjes (dhe dërgimit) në një fushë ndriçon me ar kur ka diçka për ruajtur ose dërguar.
 - Të gjitha fushat e tjera të hyrjes në aplikacion (cilësimet, kanalet, harta, mesazhet) kanë qoshe të rrumbullakosura.
@@ -131,6 +132,7 @@
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
+- Shfletuesi: rezultatet e ruajtura të planifikuesit dhe historiku i pajisjeve nuk humbasin më pas rifreskimit të faqes.
 - Shfletuesi: terreni i ruajtur tani mbetet pas ringarkimit të faqes dhe punon pa internet.
 - Shfletuesi: ndërtesat, ecjet dhe zonat e përhapjes të ruajtura nuk humbasin më pas ringarkimit të faqes.
 - Kartela “Dua një të tillë” te detajet e nyjës tani theksohet e tëra nën tregues, jo si një shirit i ngushtë.

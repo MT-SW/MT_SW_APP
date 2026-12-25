@@ -283,7 +283,7 @@ Etähallinta muuttaa toisen solmun asetuksia meshin yli. Kohdesolmun on listatta
 
 Sama osio varmuuskopioi myös sovelluksen omat tiedot tälle solmulle: sen viestit ja solmut sellaisina kuin ne on tallennettu sovellukseen, ei solmun asetuksia.
 
-- **Varmuuskopioi sovelluksen tiedot** tallentaa nämä tiedot tiedostoon, jonka nimessä on solmu ja päivämäärä.
+- **Varmuuskopioi sovelluksen tiedot** tallentaa nämä tiedot tiedostoon, jonka nimessä on solmu ja päivämäärä. Se sisältää myös tallennetut retket kuvineen; palautus lisää ne eikä poista muita retkiä.
 - **Palauta sovelluksen tiedot** korvaa tämän solmun viestit ja solmut sovelluksessa varmuuskopiolla vahvistuksen jälkeen. Se hyväksyy vain vahingoittumattoman varmuuskopion, joka on tehty samalla tietokantaversiolla olevalla sovelluksella. Palautus astuu voimaan, kun käynnistät sovelluksen uudelleen ja yhdistät solmuun uudelleen.
 
 Molemmat katkaisevat ensin solmun yhteyden kysyttyään, ja ne toimivat yhdistetyn solmun tiedoilla. Kun solmua ei ole yhdistetty, ne toimivat viimeksi yhdistetyn solmun tiedoilla. Ne pysyvät pois käytöstä, rivillä *Yhdistä ensin radioon. Sovelluksen tietoja ei ole vielä varmuuskopioitavaksi tai palautettavaksi.*, kunnes sovellus on tallentanut jollekin solmulle tietoja.

@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- **Kopi done aplikasyon an** kounye a sove randone yo ak foto yo tou epi li restore yo (tout vèsyon).
 - Tout konsèy yo se lò tankou nan detay nœud la, epi evidans liy lan gen kwen awondi.
 - Ikòn anrejistre (ak voye) nan yon chan klere an lò lè gen yon bagay pou anrejistre oswa voye.
 - Tout lòt chan antre (paramèt, kanal, kat, mesaj) gen kwen wondi.
@@ -131,6 +132,7 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
+- Navigatè: rezilta planifikatè yo ak istwa aparèy yo pa pèdi ankò apre ou rechaje paj la.
 - Navigatè: tèren ou sove a rete kounye a apre ou rechaje paj la epi li mache san entènèt.
 - Navigatè: batiman, randone ak zòn pwopagasyon ou anrejistre yo pa pèdi ankò lè ou rechaje paj la.
 - Kat “Mwen vle yon sèl” nan detay nœud la kounye a limen nèt anba pwentè a, pa tankou yon bann etwat.

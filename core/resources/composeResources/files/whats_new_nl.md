@@ -32,6 +32,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **De back-up van appgegevens** bewaart nu ook wandelingen met foto's en zet ze terug (alle versies).
 - Alle tips zijn goud, net als in de knoopdetails, en de markering van een rij heeft afgeronde hoeken.
 - Het opslaan-pictogram (en verzend-pictogram) in een veld licht goud op als er iets is om op te slaan of te verzenden.
 - Alle andere invoervelden van de app (instellingen, kanalen, kaart, berichten) hebben afgeronde hoeken.
@@ -131,6 +132,7 @@
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 - **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
+- Browser: onthouden plannerresultaten en de apparaatgeschiedenis gaan niet meer verloren na het herladen van de pagina.
 - Browser: opgeslagen terrein blijft nu behouden na het herladen van de pagina en werkt zonder internet.
 - Browser: opgeslagen gebouwen, wandeltochten en propagatiegebieden gaan niet meer verloren na het herladen van de pagina.
 - De kaart “Ik wil er een” in de knoopdetails wordt nu als geheel gemarkeerd onder de aanwijzer, niet als smalle strook.

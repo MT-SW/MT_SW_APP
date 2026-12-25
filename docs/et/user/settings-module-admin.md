@@ -279,7 +279,7 @@ Kaugadministreerimine muudab teise sõlme seadeid kärgvõrgu kaudu. Sihtsõlm p
 
 Sama jaotis varundab rakenduse enda andmed sõlme jaoks: selle sõnumid ja sõlmed, nagu need on salvestatud rakendusse, mitte sõlme seaded.
 
-- **Varunda rakenduse andmed** salvestab need andmed faili, mille nimi sisaldab sõlme ja kuupäeva.
+- **Varunda rakenduse andmed** salvestab need andmed faili, mille nimi sisaldab sõlme ja kuupäeva. See sisaldab ka salvestatud matku koos fotodega; taastamine lisab need ega kustuta teisi matku.
 - **Taasta rakenduse andmed** asendab selle sõlme sõnumid ja sõlmed rakenduses varukoopiaga pärast kinnitust. Aktsepteeritakse ainult kahjustamata varukoopiat, mis on tehtud sama andmebaasi versiooniga rakendusest. Taastamine jõustub pärast rakenduse taaskäivitamist ja uuesti selle sõlmega ühendumist.
 
 Mõlemad ühendavad sõlme esmalt lahti, pärast küsimist, ja tegutsevad ühendatud sõlme andmetega. Kui ühtegi sõlme pole ühendatud, tegutsevad need viimati ühendatud sõlmega. Need jäävad keelatuks, rea *Ühenda seade enne. Varundada ega taastada pole veel rakenduse andmeid.* all, kuni rakendusel on mõne sõlme andmed salvestatud.

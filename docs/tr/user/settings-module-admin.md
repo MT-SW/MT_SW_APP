@@ -278,7 +278,7 @@ Uzaktan yönetim, başka bir düğümün ayarlarını mesh üzerinden değiştir
 
 Aynı bölüm, uygulamanın bu düğüm için kendi verilerini de yedekler: uygulamada saklanan mesajlar ve düğümler, düğümün ayarları değil.
 
-- **Uygulama verilerini yedekle** bu verileri, düğümün adı ve tarihiyle adlandırılmış bir dosyaya kaydeder.
+- **Uygulama verilerini yedekle** bu verileri, düğümün adı ve tarihiyle adlandırılmış bir dosyaya kaydeder. Fotoğraflarıyla birlikte kayıtlı yürüyüşleri de içerir; geri yükleme onları ekler ve diğer yürüyüşleri silmez.
 - **Uygulama verilerini geri yükle** onayınızdan sonra bu düğüm için uygulamanın mesajlarını ve düğümlerini bir yedekle değiştirir. Yalnızca bozulmamış ve aynı veritabanı sürümüne sahip bir uygulamayla alınmış yedeği kabul eder. Geri yükleme, uygulamayı yeniden başlatıp o düğüme tekrar bağlandığınızda etkili olur.
 
 Her ikisi de sorulduktan sonra önce düğümün bağlantısını keser ve bağlı olan düğümün verisi üzerinde işlem yapar. Hiçbir düğüm bağlı değilse en son bağlanan düğüm üzerinde işlem yaparlar. Uygulama bir düğüm için veri saklayana kadar devre dışı kalırlar; o zamana kadar şu satır görünür: *Önce bir cihaza bağlanın. Yedeklenecek ya da geri yüklenecek uygulama verisi henüz yok.*

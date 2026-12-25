@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- **Säkerhetskopian av appdata** sparar nu även vandringar med foton och återställer dem (alla versioner).
 - Alla tips är gyllene precis som i nodinformationen, och markeringen av en rad har rundade hörn.
 - Ikonen för spara (och skicka) i ett fält lyser guld när det finns något att spara eller skicka.
 - Alla andra inmatningsfält i appen (inställningar, kanaler, karta, meddelanden) har rundade hörn.
@@ -131,6 +132,7 @@
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 - **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
+- Webbläsare: sparade resultat från planeraren och enhetshistoriken försvinner inte längre när sidan läses om.
 - Webbläsare: sparad terräng finns nu kvar efter att sidan laddats om och fungerar utan internet.
 - Webbläsare: sparade byggnader, vandringar och utbredningsområden försvinner inte längre när sidan laddas om.
 - Kortet ”Jag vill ha en” i nodinformationen markeras nu i sin helhet under pekaren, inte som en smal remsa.

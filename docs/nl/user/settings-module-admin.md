@@ -301,7 +301,7 @@ naar het andere te kopiëren. Het gedeelte wordt alleen getoond voor je eigen kn
 Hetzelfde gedeelte maakt ook een back-up van de eigen gegevens van de app voor een knooppunt: de berichten en knooppunten
 zoals ze in de app zijn opgeslagen, niet de instellingen van het knooppunt.
 
-- **App-gegevens back-uppen** slaat die gegevens op in een bestand met de naam van het knooppunt en de datum.
+- **App-gegevens back-uppen** slaat die gegevens op in een bestand met de naam van het knooppunt en de datum. Ook de opgeslagen wandelingen met foto's zitten erin; herstellen voegt ze toe en wist geen andere wandelingen.
 - **App-gegevens herstellen** vervangt de berichten en knooppunten van de app voor dat knooppunt door een back-up, na een bevestiging.
   Het accepteert alleen een onbeschadigde back-up die is gemaakt door een app met dezelfde databaseversie.
   Het herstel werkt pas nadat je de app opnieuw hebt gestart en opnieuw verbinding hebt gemaakt met dat knooppunt.

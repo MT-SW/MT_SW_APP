@@ -301,7 +301,7 @@ nicht bei der Fernadministration.
 Derselbe Bereich sichert auch die eigenen Daten der App für einen Knoten: seine Nachrichten und Knoten, so wie die App sie speichert,
 nicht die Einstellungen des Knotens.
 
-- **App-Daten sichern** speichert diese Daten in einer Datei, die nach dem Knoten und dem Datum benannt ist.
+- **App-Daten sichern** speichert diese Daten in einer Datei, die nach dem Knoten und dem Datum benannt ist. Sie enthält auch die gespeicherten Wanderungen mit Fotos; beim Wiederherstellen kommen sie hinzu, andere Wanderungen werden nicht gelöscht.
 - **App-Daten wiederherstellen** ersetzt die Nachrichten und Knoten der App für diesen Knoten durch eine Sicherung, nach einer Bestätigung.
   Es werden nur eine unbeschädigte Sicherung akzeptiert, die von einer App mit derselben Datenbankversion erstellt wurde.
   Die Wiederherstellung wirkt, nachdem du die App neu gestartet und dich mit diesem Knoten erneut verbunden hast.

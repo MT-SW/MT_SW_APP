@@ -301,7 +301,7 @@ ikke ved fjernadministrasjon.
 Den samme seksjonen sikkerhetskopierer appens egne data for en node: meldingene og nodene slik de er lagret i appen,
 ikke nodens innstillinger.
 
-- **Back up app data** lagrer disse dataene i en fil som er oppkalt etter noden og datoen.
+- **Back up app data** lagrer disse dataene i en fil som er oppkalt etter noden og datoen. Den inneholder også lagrede turer med bilder; gjenoppretting legger dem til og sletter ikke andre turer.
 - **Restore app data** erstatter appens meldinger og noder for den noden med en sikkerhetskopi, etter en bekreftelse. Den godtar bare
   en uskadet sikkerhetskopi laget av en app med samme databaseversjon. Gjenopprettingen trer i kraft
   etter at du har startet appen på nytt og koblet til den noden igjen.

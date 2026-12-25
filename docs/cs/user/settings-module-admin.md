@@ -301,7 +301,7 @@ ne přes vzdálenou správu.
 Stejná sekce zálohuje data samotné aplikace pro daný uzel: jeho zprávy a uzly tak, jak jsou uložené v aplikaci,
 ne nastavení uzlu.
 
-- **Zálohovat data aplikace** uloží tato data do souboru pojmenovaného podle uzlu a data.
+- **Zálohovat data aplikace** uloží tato data do souboru pojmenovaného podle uzlu a data. Obsahuje také uložené výlety s fotkami; obnovení je přidá a ostatní výlety nesmaže.
 - **Obnovit data aplikace** nahradí zprávy a uzly aplikace pro daný uzel zálohou, po potvrzení.
   Přijme jen nepoškozenou zálohu vytvořenou aplikací se stejnou verzí databáze.
   Obnovení se projeví, až aplikaci restartujete a znovu se připojíte k danému uzlu.

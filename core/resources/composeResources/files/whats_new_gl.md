@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- **A copia dos datos da aplicación** agora garda tamén as excursións con fotos e restáuraas (todas as versións).
 - Todas as pistas son douradas como as dos detalles do nodo, e o realce dunha fila ten esquinas redondeadas.
 - A icona de gardar (e enviar) dun campo ilumínase en ouro cando hai algo que gardar ou enviar.
 - Todos os demais campos de entrada da aplicación (axustes, canles, mapa, mensaxes) teñen as esquinas redondeadas.
@@ -131,6 +132,7 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
+- Navegador: os resultados lembrados do planificador e o historial de dispositivos xa non se perden ao recargar a páxina.
 - Navegador: o terreo gardado agora consérvase ao recargar a páxina e funciona sen internet.
 - Navegador: os edificios, as excursións e as zonas de propagación gardados xa non se perden ao recargar a páxina.
 - A tarxeta “Quero un” nos detalles do nodo resáltase agora enteira baixo o punteiro, e non como unha franxa estreita.

@@ -32,6 +32,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- **Afrit af gögnum forritsins** vistar nú líka gönguferðir með myndum og endurheimtir þær (allar útgáfur).
 - Allar vísbendingar eru gullnar eins og í upplýsingum um hnút, og áherslan á línu er með ávölum hornum.
 - Vistunartáknið (og sendingartáknið) í reit lýsir gullið þegar er eitthvað til að vista eða senda.
 - Öll önnur innsláttarsvæði í forritinu (stillingar, rásir, kort, skilaboð) eru með ávalar horn.
@@ -131,6 +132,7 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- Vafri: geymdar niðurstöður skipuleggjarans og tækjasagan glatast ekki lengur þegar síðan er endurhlaðin.
 - Vafri: vistað landslag helst nú eftir að síðan er endurhlaðin og virkar án nettengingar.
 - Vafri: vistaðar byggingar, gönguferðir og útbreiðslusvæði glatast ekki lengur þegar síðan er endurhlaðin.
 - Spjaldið „Ég vil einn svona“ í upplýsingum um hnút er nú auðkennt í heild undir bendlinum, en ekki sem mjó rönd.

@@ -32,6 +32,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- **Záloha údajov aplikácie** teraz ukladá aj výlety s fotkami a obnovuje ich (všetky verzie).
 - Všetky nápovedy sú zlaté ako v detailoch uzla a zvýraznenie riadku má zaoblené rohy.
 - Ikona uloženia (a odoslania) v poli sa rozsvieti zlato, keď je čo uložiť alebo odoslať.
 - Všetky ostatné vstupné polia v aplikácii (nastavenia, kanály, mapa, správy) majú zaoblené rohy.
@@ -131,6 +132,7 @@
 - Zoznam uzlov a správy: zariadenie, ktoré paket preposlalo, je zobrazené ako malá plaketa vo svojej farbe s krátkym názvom namiesto obyčajného textu.
 - **Menej upozornení na nové správy v konverzácii.** Upozornenie a počet dole sa zobrazia až od 10 nových; menej sa jednoducho zasunie samo.
 ## fix | Opravené chyby
+- Prehliadač: zapamätané výsledky plánovača a história zariadení sa po obnovení stránky už nestrácajú.
 - Prehliadač: uložený terén teraz zostane aj po obnovení stránky a funguje bez internetu.
 - Prehliadač: uložené budovy, výlety a oblasti šírenia sa po obnovení stránky už nestrácajú.
 - Karta „Chcem jedno“ v podrobnostiach uzla sa teraz podfarbí celá pod kurzorom, nie ako úzky pásik.

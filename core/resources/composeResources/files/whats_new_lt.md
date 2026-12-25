@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Programos duomenų atsarginė kopija** dabar išsaugo ir žygius su nuotraukomis bei juos atkuria (visos versijos).
 - Visi patarimai auksiniai, kaip mazgo išsamiose, o eilutės paryškinimas turi suapvalintus kampus.
 - Įvesties lauko įrašymo (ir siuntimo) piktograma šviečia auksine spalva, kai yra ką įrašyti ar išsiųsti.
 - Visi kiti programos įvesties laukai (nustatymai, kanalai, žemėlapis, žinutės) turi suapvalintus kampus.
@@ -131,6 +132,7 @@
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 - **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
+- Naršyklė: įsiminti planuotojo rezultatai ir įrenginių istorija nebedingsta iš naujo įkėlus puslapį.
 - Naršyklė: išsaugotas reljefas dabar išlieka įkėlus puslapį iš naujo ir veikia be interneto.
 - Naršyklė: įrašyti pastatai, žygiai ir sklidimo sritys nebedingsta iš naujo įkėlus puslapį.
 - Mazgo išsamioje kortelė „Noriu tokio“ dabar po žymekliu paryškinama visa, o ne kaip siaura juostelė.

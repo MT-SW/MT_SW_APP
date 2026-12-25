@@ -301,7 +301,7 @@ teu propio nodo, non pola administración remota.
 A mesma sección fai a copia de seguridade dos datos propios da aplicación para un nodo:
 as súas mensaxes e nodos tal como os garda a aplicación, non os axustes do nodo.
 
-- **Facer copia de seguridade dos datos da aplicación** garda eses datos nun ficheiro co nome do nodo e a data.
+- **Facer copia de seguridade dos datos da aplicación** garda eses datos nun ficheiro co nome do nodo e a data. Tamén inclúe as excursións gardadas coas súas fotos; ao restaurar engádense e non se borran as demais.
 - **Restaurar os datos da aplicación** substitúe as mensaxes e os nodos da aplicación para ese nodo por unha
   copia de seguridade, despois dunha confirmación. Só acepta unha copia de seguridade intacta feita por unha aplicación coa mesma
   versión da base de datos. A restauración faise efectiva despois de reiniciar a aplicación e reconectar ese nodo.
