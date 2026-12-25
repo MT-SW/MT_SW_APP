@@ -299,18 +299,20 @@ fun Modifier.arriveIn(
 
 /**
  * A list row that slides to its new place when the list changes, and fades in and out; none with the animations off.
+ * With [slides] off the row only fades and is always drawn where it belongs, for rows which must not move on their own.
  */
 @Composable
-fun LazyItemScope.motionItem(): Modifier {
+fun LazyItemScope.motionItem(slides: Boolean = true): Modifier {
     val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)
     if (scale <= 0f) return Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null)
     val style = rememberUiOptions()[UiOptions.LIST_MOTION_STYLE]
     val fadeMs = (ITEM_FADE_MS * scale).roundToInt().coerceAtLeast(1)
     val slideMs = (ITEM_MS * scale).roundToInt().coerceAtLeast(1)
     return Modifier.animateItem(
-        fadeInSpec = if (style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
-        placementSpec = if (style == UiOptions.LIST_MOTION_FADE) null else tween(slideMs, easing = Decelerate),
-        fadeOutSpec = if (style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
+        fadeInSpec = if (slides && style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
+        placementSpec =
+        if (!slides || style == UiOptions.LIST_MOTION_FADE) null else tween(slideMs, easing = Decelerate),
+        fadeOutSpec = if (slides && style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
     )
 }
 
