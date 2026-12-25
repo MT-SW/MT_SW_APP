@@ -22,6 +22,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -105,6 +107,7 @@ import org.meshtastic.feature.map.track.TrackRecorder
  * MT_SW: records the person's own route and saves it as a GPX file. The buttons only start, stop, save and delete; the
  * work is done by [TrackRecorder].
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TrackRecordingSection() {
     val recorder: TrackRecorder = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().trackRecorder }
@@ -140,7 +143,7 @@ internal fun TrackRecordingSection() {
         val options by prefs.uiOptions.collectAsStateWithLifecycle()
         val positionSource = UiOptions(options)[UiOptions.HIKE_POSITION_SOURCE]
         Text(text = stringResource(Res.string.trips_position_title), style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             listOf(
                 UiOptions.HIKE_POSITION_AUTO to Res.string.trips_position_auto,
                 UiOptions.HIKE_POSITION_PHONE to Res.string.trips_position_phone,
@@ -189,7 +192,7 @@ internal fun TrackRecordingSection() {
         }
         val signalEvery = UiOptions(options)[UiOptions.HIKE_SIGNAL_EVERY]
         Text(text = stringResource(Res.string.trips_signal_title), style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             listOf(0 to "—", 5 to "5 s", 15 to "15 s", 30 to "30 s", 60 to "1 min").forEach { (seconds, label) ->
                 FilterChip(
                     selected = signalEvery == seconds,
@@ -232,7 +235,7 @@ internal fun TrackRecordingSection() {
             }
             if (testOn) {
                 val testEvery = UiOptions(options)[UiOptions.HIKE_RANGE_TEST_EVERY]
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     listOf(60 to "1 min", 120 to "2 min", 300 to "5 min", 600 to "10 min").forEach { (seconds, label) ->
                         FilterChip(
                             selected = testEvery == seconds,
