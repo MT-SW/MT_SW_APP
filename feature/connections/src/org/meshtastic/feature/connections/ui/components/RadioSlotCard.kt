@@ -80,19 +80,14 @@ fun RadioSlotCard(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // The state of the radio sits in the corner; the two sides weigh the same, so the title stays in the middle.
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                if (radio != null) RadioStateText(radio)
-            }
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(Res.string.radio_slot_position, slotId, slotCount),
-                modifier = Modifier.padding(horizontal = 8.dp),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
-            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                if (radio != null && offersProfileWindows) ProfileWindowInfo()
+            if (radio != null && offersProfileWindows) {
+                ProfileWindowInfo(modifier = Modifier.align(Alignment.CenterEnd))
             }
         }
         Icon(
@@ -113,10 +108,12 @@ fun RadioSlotCard(
         RadioPlate(radio)
         // Nothing here chooses or connects a device another window has; it can only be closed there.
         if (radio.openElsewhere) {
+            RadioStateText(radio)
             OpenElsewhereText()
             elsewhereButtons?.invoke()
             return@Column
         }
+        RadioStateText(radio)
         RadioSlotButtons(
             radio.status,
             onUse = onUse,
@@ -192,7 +189,7 @@ private fun RadioStateText(radio: RadioChoice) {
                 RadioStatus.Connecting -> stringResource(Res.string.radio_status_connecting)
                 RadioStatus.Disconnected -> stringResource(Res.string.radio_status_disconnected)
             },
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

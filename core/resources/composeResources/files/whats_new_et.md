@@ -33,7 +33,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
-- **Ühendused: seadme olek kaardi nurgas.** „Ühendatud taustal“ ja „Ühendus katkestatud“ on kaardi ülanurgas rakenduse värvis ning „Eemalda loendist“ ilmub ainult lahtiühendatud seadmele.
+- **Ühendused: „Eemalda loendist“ ainult lahtiühendatud seadmele.**
 - Sündmuse akna päises on holograafiline läige, mis liigub telefoni kallutamisel (Android 13 ja uuem) või hiire liigutamisel.
 - Seadme ekraan kuvatakse selle näidiku värvides: ekraani eelvaates ja 3D-mudelil (kui mudel need annab). 3D-mudel näitab seadme elavat ekraani ühtemoodi Androidis, arvutis, iPhone’is/iPadis ja brauseris.
 - Ühendused: kolme seadme kaardid libisevad vahetamisel sujuvalt, ilma hüppeta.

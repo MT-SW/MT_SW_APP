@@ -33,7 +33,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
-- **Ligações: estado do dispositivo no canto do cartão.** „Ligado em segundo plano” e „Desligado” ficam no canto superior do cartão, na cor da aplicação, e „Remover da lista” aparece só para um dispositivo desligado.
+- **Ligações: „Remover da lista” só para um dispositivo desligado.**
 - O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o telemóvel (Android 13 ou mais recente) ou mover o rato.
 - O ecrã do dispositivo aparece com as cores do seu visor: na pré-visualização e no modelo 3D (quando o modelo as indica). O modelo 3D mostra o ecrã do dispositivo em direto da mesma forma no Android, computador, iPhone/iPad e no navegador.
 - Ligações: os cartões dos três dispositivos deslizam suavemente ao mudar, sem saltos.

@@ -68,7 +68,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
-* **Połączenia: stan urządzenia w rogu karty.** Napis „Połączone w tle” i „Rozłączone” jest u góry w rogu karty w kolorze aplikacji, a „Usuń z listy” pokazuje się tylko przy rozłączonym urządzeniu.
+* **Połączenia: „Usuń z listy” tylko przy rozłączonym urządzeniu.**
 * **Dolny pasek z informacjami** stoi tuż nad dolnymi zakładkami oraz wsuwa się i chowa wolniej.
 * Listy rozwijane (np. port szeregowy, kalkulator anten) mają zaokrąglone pola.
 * Złoty dymek nad dolną zakładką pojawia się po najechaniu na całe pole, także na nazwę.
@@ -1386,7 +1386,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
-* **Connections: the device state in the corner of the card.** “Connected in the background” and “Disconnected” sit in the top corner of the card in the app colour, and “Remove from the list” shows only for a disconnected device.
+* **Connections: “Remove from the list” only for a disconnected device.**
 * **The message bar at the bottom** stands just above the bottom tabs and slides in and out more slowly.
 * Drop-down lists (for example serial port, antenna calculator) have rounded fields.
 * The golden hint of a bottom tab appears over the whole button, the name included.

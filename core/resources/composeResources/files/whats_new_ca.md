@@ -33,7 +33,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
-- **Connexions: l'estat del dispositiu a la cantonada de la targeta.** «Connectat en segon pla» i «Desconnectat» es mostren a la cantonada superior de la targeta, en el color de l'aplicació, i «Elimina de la llista» només apareix en un dispositiu desconnectat.
+- **Connexions: «Elimina de la llista» només per a un dispositiu desconnectat.**
 - La capçalera de la finestra de l’esdeveniment té una brillantor hologràfica que es mou en inclinar el telèfon (Android 13 o posterior) o moure el ratolí.
 - La pantalla del dispositiu es mostra amb els colors del seu visor: a la previsualització i al model 3D (quan el model els indica). El model 3D mostra la pantalla del dispositiu en directe de la mateixa manera a Android, ordinador, iPhone/iPad i al navegador.
 - Connexions: les targetes dels tres dispositius llisquen amb fluïdesa en canviar, sense salts.

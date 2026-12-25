@@ -33,7 +33,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
-- **Naisc: stádas an ghléis i gcúinne an chárta.** Tá „Nasctha sa chúlra“ agus „Dínasctha“ i gcúinne uachtarach an chárta, i dath na haipe, agus ní thaispeántar „Bain as an liosta“ ach do ghléas dínasctha.
+- **Naisc: „Bain as an liosta“ do ghléas dínasctha amháin.**
 - Tá snas holagrafach ar cheanntásc fhuinneog na hócáide a ghluaiseann nuair a chlaonann tú an fón (Android 13 agus níos nuaí) nó nuair a bhogann tú an luch.
 - Taispeántar scáileán an ghléis i ndathanna a thaispeána: sa réamhamharc agus ar an tsamhail 3T (nuair a sholáthraíonn an tsamhail iad). Taispeánann an tsamhail 3T scáileán beo an ghléis ar an mbealach céanna ar Android, ar ríomhaire, ar iPhone/iPad agus sa bhrabhsálaí.
 - Naisc: sleamhnaíonn cártaí na dtrí ghléas go réidh agus iad á n-athrú, gan léim.

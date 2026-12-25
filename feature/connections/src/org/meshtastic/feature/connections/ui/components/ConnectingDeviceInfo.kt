@@ -17,6 +17,7 @@
 package org.meshtastic.feature.connections.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -87,6 +88,8 @@ fun ConnectingDeviceInfo(
     isBluetooth: Boolean = false,
     onClickConnect: () -> Unit = {},
     progress: String? = null,
+    /** MT_SW: the yellow "i" in the top corner of the card. */
+    corner: @Composable () -> Unit = {},
 ) {
     val waitingToRetry = (connectionState as? ConnectionState.Reconnecting)?.retryAt != null
     val now by
@@ -119,7 +122,7 @@ fun ConnectingDeviceInfo(
         ) {
             SideMotion(visible = !detail.canConnect) { ProgressSpinner(size = 40.dp) }
 
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(text = deviceName, style = MaterialTheme.typography.headlineSmall)
                 Text(text = deviceAddress, style = MaterialTheme.typography.bodyLarge)
                 val retry = detail.retry
@@ -158,6 +161,7 @@ fun ConnectingDeviceInfo(
                     )
                 }
             }
+            Box(modifier = Modifier.align(Alignment.Top)) { corner() }
         }
 
         // MT_SW: the steps of this attempt as a short list, finished ones ticked.

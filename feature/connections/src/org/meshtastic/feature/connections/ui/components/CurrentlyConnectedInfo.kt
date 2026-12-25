@@ -115,6 +115,8 @@ fun CurrentlyConnectedInfo(
     bleDevice: DeviceListEntry.Ble? = null,
     onClickLora: () -> Unit = {},
     onPrintLabel: (() -> Unit)? = null,
+    /** MT_SW: the yellow "i" in the top corner of the card. */
+    corner: @Composable () -> Unit = {},
 ) {
     // Null until the first successful read: 0 dBm is the strongest value on this scale, not "unknown".
     var rssi by remember(bleDevice?.device?.address) { mutableStateOf<Int?>(null) }
@@ -154,8 +156,11 @@ fun CurrentlyConnectedInfo(
                 voltage = node.voltage,
                 unknownLabel = text.unknownLabel,
             )
-            if (bleDevice != null) {
-                Rssi(rssi = rssi, label = text.rssiLabel)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (bleDevice != null) {
+                    Rssi(rssi = rssi, label = text.rssiLabel)
+                }
+                corner()
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

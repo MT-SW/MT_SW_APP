@@ -33,7 +33,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
-- **Verbindungen: der Gerätestatus in der Ecke der Karte.** „Im Hintergrund verbunden“ und „Getrennt“ stehen in der oberen Ecke der Karte in der App-Farbe, und „Aus der Liste entfernen“ erscheint nur bei einem getrennten Gerät.
+- **Verbindungen: „Aus der Liste entfernen“ nur bei einem getrennten Gerät.**
 - Die Kopfzeile des Veranstaltungsfensters hat einen holografischen Glanz, der sich beim Neigen des Telefons (ab Android 13) oder beim Bewegen der Maus verändert.
 - Der Gerätebildschirm erscheint in den Farben seines Displays: in der Bildschirmvorschau und auf dem 3D-Modell (wenn das Modell sie angibt). Das 3D-Modell zeigt den Live-Bildschirm des Geräts auf Android, Computer, iPhone/iPad und im Browser auf dieselbe Weise.
 - Verbindungen: Die Karten der drei Geräte gleiten beim Umschalten flüssig, ohne Sprung.

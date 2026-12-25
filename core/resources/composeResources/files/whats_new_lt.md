@@ -33,7 +33,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
-- **Prijungimai: įrenginio būsena kortelės kampe.** „Prijungta fone“ ir „Atjungta“ rodomos viršutiniame kortelės kampe programos spalva, o „Pašalinti iš sąrašo“ matoma tik atjungtam įrenginiui.
+- **Prijungimai: „Pašalinti iš sąrašo“ tik atjungtam įrenginiui.**
 - Renginio lango antraštė turi holografinį blizgesį, kuris juda pakreipus telefoną („Android 13“ ir naujesnė) arba judinant pelę.
 - Įrenginio ekranas rodomas jo ekrano spalvomis: ekrano peržiūroje ir ant 3D modelio (kai modelis jas nurodo). 3D modelis rodo gyvą įrenginio ekraną vienodai „Android“, kompiuteryje, „iPhone“ / „iPad“ ir naršyklėje.
 - Ryšiai: trijų įrenginių kortelės perjungiant sklandžiai slysta, be šuolio.

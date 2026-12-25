@@ -33,7 +33,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
-- **Koneksyon yo: eta aparèy la nan kwen kat la.** «Konekte nan background» ak «Dekonekte» nan kwen anwo kat la, nan koulè aplikasyon an, e «Retire nan lis la» parèt sèlman pou yon aparèy dekonekte.
+- **Koneksyon yo: «Retire nan lis la» sèlman pou yon aparèy dekonekte.**
 - Antèt fenèt evènman an gen yon limyè olografik ki deplase lè w panche telefòn nan (Android 13 oswa pi nouvo) oswa lè w deplase sourit la.
 - Ekran aparèy la parèt ak koulè afichaj li: nan apèsi ekran an ak sou modèl 3D a (lè modèl la bay yo). Modèl 3D a montre ekran aparèy la an dirèk menm jan sou Android, òdinatè, iPhone/iPad ak nan navigatè a.
 - Koneksyon: kat twa aparèy yo glise dousman lè w chanje, san saut.

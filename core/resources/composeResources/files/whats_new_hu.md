@@ -33,7 +33,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
-- **Kapcsolatok: az eszköz állapota a kártya sarkában.** A „Csatlakoztatva a háttérben” és a „Leválasztva” a kártya felső sarkában áll az alkalmazás színében, a „Törlés a listából” pedig csak leválasztott eszköznél jelenik meg.
+- **Kapcsolatok: a „Törlés a listából” csak leválasztott eszköznél.**
 - Az eseményablak fejlécén holografikus csillogás van, amely a telefon megdöntésekor (Android 13 és újabb) vagy az egér mozgatásakor elmozdul.
 - Az eszköz képernyője a kijelzőjének színeiben jelenik meg: a képernyő előnézetében és a 3D modellen (ha a modell megadja őket). A 3D modell ugyanúgy mutatja az eszköz élő képernyőjét Androidon, számítógépen, iPhone-on/iPaden és böngészőben.
 - Kapcsolatok: a három eszköz kártyái simán csúsznak át váltáskor, ugrás nélkül.

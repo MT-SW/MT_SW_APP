@@ -83,7 +83,12 @@ internal fun OpenElsewhereText(modifier: Modifier = Modifier) {
 /** The yellow "i" of the separate windows. */
 @Composable
 internal fun ProfileWindowInfo(modifier: Modifier = Modifier) {
-    InfoButton(Res.string.mtsw_profile_title, Res.string.mtsw_profile_info, modifier = modifier)
+    InfoButton(
+        Res.string.mtsw_profile_title,
+        Res.string.mtsw_profile_info,
+        modifier = modifier,
+        tint = MaterialTheme.colorScheme.primary,
+    )
 }
 
 /**

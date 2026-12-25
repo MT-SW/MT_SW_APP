@@ -33,7 +33,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
-- **Connexions : l'état de l'appareil dans le coin de la carte.** « Connecté en arrière-plan » et « Déconnecté » sont dans le coin supérieur de la carte, dans la couleur de l'application, et « Retirer de la liste » n'apparaît que pour un appareil déconnecté.
+- **Connexions : « Retirer de la liste » seulement pour un appareil déconnecté.**
 - L’en-tête de la fenêtre d’événement a un reflet holographique qui bouge quand vous inclinez le téléphone (Android 13 et plus) ou déplacez la souris.
 - L’écran de l’appareil s’affiche dans les couleurs de son afficheur : dans l’aperçu et sur le modèle 3D (quand le modèle les indique). Le modèle 3D montre l’écran de l’appareil en direct de la même façon sur Android, ordinateur, iPhone/iPad et dans le navigateur.
 - Connexions : les cartes des trois appareils glissent en douceur lors du changement, sans saut.

@@ -664,7 +664,7 @@ fun ConnectionsScreen(
             // A single Card shell hosts all three states; AnimatedContent animates the size between them and
             // `heightIn(min = CardMinHeight)` keeps a stable floor. No animateContentSize here: under the two-pane
             // scaffold's lookahead it stuck the card at an earlier, narrower width.
-            val activeCard: @Composable (@Composable () -> Unit) -> Unit = { below ->
+            val activeCard: @Composable (@Composable () -> Unit, @Composable () -> Unit) -> Unit = { below, corner ->
                 Card(modifier = Modifier.fillMaxWidth()) {
                     AnimatedContent(
                         targetState = uiState,
@@ -687,6 +687,7 @@ fun ConnectionsScreen(
                                         onClickDisconnect = disconnectActive,
                                         onClickLora = { onConfigNavigate(SettingsRoute.LoRa) },
                                         onPrintLabel = connectLabel?.let { label -> { printingLabel = label } },
+                                        corner = corner,
                                     )
 
                                 ConnectionUiState.CONNECTING ->
@@ -702,6 +703,7 @@ fun ConnectionsScreen(
                                         restartExpected = restartExpected,
                                         onClickDisconnect = disconnectActive,
                                         onClickConnect = { scanModel.connect() },
+                                        corner = corner,
                                     )
 
                                 else -> NoDeviceContent()
@@ -742,19 +744,19 @@ fun ConnectionsScreen(
                         modifier = modifier,
                     )
                 }
-                // Cards that are not RadioSlotCard get the button and its "i" below their content.
+                // Cards that are not RadioSlotCard get the button below their content and the "i" in their top corner.
                 val windowFooter: @Composable () -> Unit = {
                     if (radio != null && offersProfileWindows) {
-                        Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
-                            windowButton(Modifier)
-                            ProfileWindowInfo(modifier = Modifier.align(Alignment.End))
-                        }
+                        windowButton(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                     }
+                }
+                val windowCorner: @Composable () -> Unit = {
+                    if (radio != null && offersProfileWindows) ProfileWindowInfo()
                 }
                 Column {
                     val shownHere = radio?.active == true && !radio.openElsewhere
                     if (shownHere || (radio == null && radios.state.radios.isEmpty() && slotId == 1)) {
-                        activeCard(windowFooter)
+                        activeCard(windowFooter, windowCorner)
                     } else {
                         Card(modifier = Modifier.fillMaxWidth()) {
                             if (
@@ -782,6 +784,7 @@ fun ConnectionsScreen(
                                         progress = radio.progress,
                                         onClickDisconnect = { radios.onDisconnect(slotId) },
                                         onClickConnect = { radios.onConnect(slotId) },
+                                        corner = windowCorner,
                                     )
                                 }
                                 windowFooter()
@@ -1264,6 +1267,7 @@ private fun ConnectedDeviceContent(
     onClickDisconnect: () -> Unit,
     onClickLora: () -> Unit,
     onPrintLabel: (() -> Unit)? = null,
+    corner: @Composable () -> Unit = {},
 ) {
     ourNode?.let { node ->
         CurrentlyConnectedInfo(
@@ -1274,6 +1278,7 @@ private fun ConnectedDeviceContent(
             bleDevice = bleDevices.find { it.fullAddress == selectedDevice } as DeviceListEntry.Ble?,
             onNavigateToNodeDetails = onNavigateToNodeDetails,
             onClickDisconnect = onClickDisconnect,
+            corner = corner,
         )
     }
 }
@@ -1293,6 +1298,7 @@ private fun ConnectingDeviceContent(
     onClickDisconnect: () -> Unit,
     onClickConnect: () -> Unit,
     progress: String? = null,
+    corner: @Composable () -> Unit = {},
 ) {
     val selectedEntry =
         bleDevices.find { it.fullAddress == selectedDevice }
@@ -1315,6 +1321,7 @@ private fun ConnectingDeviceContent(
         onClickDisconnect = onClickDisconnect,
         onClickConnect = onClickConnect,
         progress = progress,
+        corner = corner,
     )
 }
 

@@ -33,7 +33,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
-- **Tengingar: staða tækisins í horni spjaldsins.** „Tengt í bakgrunni“ og „Aftengt“ eru í efra horni spjaldsins í lit forritsins, og „Fjarlægja af listanum“ birtist aðeins fyrir aftengt tæki.
+- **Tengingar: „Fjarlægja af listanum“ aðeins fyrir aftengt tæki.**
 - Haus viðburðargluggans hefur hólógrafískan gljáa sem hreyfist þegar símanum er hallað (Android 13 og nýrra) eða músin er hreyfð.
 - Skjár tækisins birtist í litum skjásins: í skjáforskoðuninni og á þrívíddarlíkaninu (þegar líkanið gefur þá upp). Þrívíddarlíkanið sýnir lifandi skjá tækisins eins í Android, tölvu, iPhone/iPad og í vafranum.
 - Tengingar: spjöld þriggja tækja renna mjúklega til við skipti, án þess að stökkva.
