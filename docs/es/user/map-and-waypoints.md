@@ -100,7 +100,7 @@ Los waypoints caducados se ocultan automáticamente del mapa para que no saturen
 
 Cualquier waypoint también puede definir una **geovalla**, una zona de alerta, para que tú u otros reciban un aviso cuando un nodo entra en ella o sale de ella:
 
-1. Fija un **radio de geovalla** con los chips predefinidos (o **Desactivado** para apagarla), o toca **Definir área en el mapa** para dibujar un área rectangular personalizada.
+1. Fija un **radio de geovalla** con los chips predefinidos (o **Desactivado** para apagarla), o toca **Definir área en el mapa** y luego el mapa en el punto al que debe llegar el círculo alrededor del pin (radio propio).
 2. Una vez fijada una zona, activa **Avisar al entrar** y/o **Avisar al salir**.
 3. Opcionalmente, activa **Solo favoritos** para limitar las alertas a tus nodos favoritos.
 

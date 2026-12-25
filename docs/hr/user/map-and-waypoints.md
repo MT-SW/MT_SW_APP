@@ -100,7 +100,7 @@ Istekle točke automatski se sakrivaju s karte kako ne bi zatrpavale prikaz. Odb
 
 Svaka točka može definirati i **ogradu** — područje upozorenja — pa vi ili drugi dobivate obavijest kad čvor uđe u nju ili iz nje izađe:
 
-1. Postavite **polumjer ograde** iz ponuđenih čipova (ili **Isključeno** za gašenje), ili dodirnite **Postavi područje na karti** za crtanje prilagođenog pravokutnog područja.
+1. Postavite **polumjer ograde** iz ponuđenih čipova (ili **Isključeno** za gašenje), ili dodirnite **Postavi područje na karti**, a zatim kartu na mjestu do kojeg treba doseći krug oko pribadače (vlastiti polumjer).
 2. Kad je područje postavljeno, uključite **Obavijesti pri ulasku** i/ili **Obavijesti pri izlasku**.
 3. Po želji uključite **Samo omiljeni** da upozorenja ograničite na vaše omiljene čvorove.
 

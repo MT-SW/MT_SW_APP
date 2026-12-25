@@ -100,7 +100,7 @@ Ceiltear pointí bealaigh a bhfuil dul in éag orthu go huathoibríoch ón léar
 
 Is féidir le haon phointe bealaigh **geofence** a shainiú freisin — limistéar rabhaidh — ionas go gcuirtear fógra chugat féin nó chuig daoine eile nuair a dhéanann nód dul isteach ann nó dul amach as:
 
-1. Socraigh **ga geofence** ó na cnaipí réamhshocraithe (nó **As** chun é a dhíchumasú), nó tapáil **Socraigh limistéar ar an léarscáil** chun limistéar dronuilleogach saincheaptha a tharraingt ina ionad.
+1. Socraigh **ga geofence** ó na cnaipí réamhshocraithe (nó **As** chun é a dhíchumasú), nó tapáil **Socraigh limistéar ar an léarscáil** agus ansin an léarscáil ag an áit ar cheart don chiorcal timpeall na bioráine sroicheadh (ga saincheaptha).
 2. Nuair a bheidh réigiún socraithe, cas **Fógair ag dul isteach** agus/nó **Fógair ag dul amach** air.
 3. Roghnach: cumasaigh **Is fearr leat amháin** chun rabhaidh a theorannú do nóid is fearr leat.
 

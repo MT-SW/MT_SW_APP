@@ -100,7 +100,7 @@ Potekle točke poti se samodejno skrijejo z zemljevida, da ne zamašijo prikaza.
 
 Vsaka točka poti lahko določi tudi **geografsko ograjo** — območje opozorila —, tako da vi ali drugi dobite obvestilo, kadar vozlišče vstopi vanjo ali iz nje izstopi:
 
-1. Nastavite **polmer ograje** z vnaprej pripravljenimi čipi (ali **Izklop**, da jo onemogočite), ali tapnite **Določi območje na zemljevidu**, da narišete pravokotno območje po meri.
+1. Nastavite **polmer ograje** z vnaprej pripravljenimi čipi (ali **Izklop**, da jo onemogočite), ali tapnite **Določi območje na zemljevidu** in nato zemljevid na mestu, do katerega naj sega krog okoli zatiča (lasten polmer).
 2. Ko je območje nastavljeno, vklopite **Obvesti ob vstopu** in/ali **Obvesti ob izstopu**.
 3. Po želji vklopite **Samo priljubljeni**, da omejite opozorila na priljubljena vozlišča.
 

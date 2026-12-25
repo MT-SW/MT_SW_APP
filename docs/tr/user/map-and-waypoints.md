@@ -100,7 +100,7 @@ Süresi dolan işaretçiler haritayı karıştırmamak için otomatik olarak giz
 
 Her işaretçi bir **coğrafi çit** (geofence), yani bir uyarı alanı da tanımlayabilir; böylece bir düğüm içine girdiğinde veya çıktığında siz ya da başkaları bildirim alır:
 
-1. Hazır çiplerden bir **coğrafi çit yarıçapı** seçin (kapatmak için **Kapalı**), ya da bunun yerine özel bir dikdörtgen alan çizmek için **Alanı haritada belirle** düğmesine dokunun.
+1. Hazır çiplerden bir **coğrafi çit yarıçapı** seçin (kapatmak için **Kapalı**), ya da **Alanı haritada belirle** düğmesine dokunup ardından iğnenin etrafındaki dairenin ulaşması gereken yere haritada dokunun (kendi yarıçapınız).
 2. Bir bölge belirlendikten sonra **Girişte bildir** ve/veya **Çıkışta bildir** anahtarlarını açın.
 3. İsteğe bağlı olarak uyarıları yalnızca favori düğümleriniz için sınırlamak üzere **Yalnızca favoriler** seçeneğini açın.
 

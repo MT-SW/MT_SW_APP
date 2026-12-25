@@ -100,7 +100,7 @@ A lejárt útpontok automatikusan rejtve maradnak a térképen, hogy ne zsúfolj
 
 Bármelyik útpont definiálhat **geokerítést** is — egy riasztási területet —, így te vagy mások értesítést kaptok, amikor egy csomópont belép vagy kilép belőle:
 
-1. Állíts be egy **geokerítés-sugarat** a előre beállított chipekből (vagy a **Ki** értéket, hogy letiltsd), vagy koppints a **Terület beállítása a térképen** gombra, és rajzolj helyette egy egyéni téglalap alakú területet.
+1. Állíts be egy **geokerítés-sugarat** a előre beállított chipekből (vagy a **Ki** értéket, hogy letiltsd), vagy koppints a **Terület beállítása a térképen** gombra, majd a térképen arra a helyre, ahová a tű körüli körnek el kell érnie (saját sugár).
 2. Ha a terület be van állítva, kapcsold be a **Értesítés belépéskor** és/vagy a **Értesítés kilépéskor** opciót.
 3. Nem kötelező: kapcsold be a **Csak kedvencek** opciót, hogy a riasztások csak a kedvenc csomópontjaidra korlátozódjanak.
 

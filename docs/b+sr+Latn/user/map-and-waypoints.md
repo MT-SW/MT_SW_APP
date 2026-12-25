@@ -100,7 +100,7 @@ Istekle tačke puta se automatski sakrivaju sa mape da ne bi preopterećivale pr
 
 Svaka tačka puta može takođe da odredi **geoogradu** — zonu upozorenja — pa se vama ili drugima javlja kada čvor uđe u nju ili izađe iz nje:
 
-1. Postavite **poluprečnik geoograde** iz čipova sa unapred podešenim vrednostima (ili **Isključeno** da je isključite), ili dodirnite **Postavi oblast na mapi** da umesto toga nacrtate pravougaonu oblast po volji.
+1. Postavite **poluprečnik geoograde** iz čipova sa unapred podešenim vrednostima (ili **Isključeno** da je isključite), ili dodirnite **Postavi oblast na mapi**, a zatim mapu na mestu do kog treba da seže krug oko pribadače (poluprečnik po vašem izboru).
 2. Kada je zona postavljena, uključite **Obavesti pri ulasku** i/ili **Obavesti pri izlasku**.
 3. Po želji uključite **Samo omiljeni** da ograničite upozorenja na svoje omiljene čvorove.
 

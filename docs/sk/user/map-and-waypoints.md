@@ -100,7 +100,7 @@ Expirované waypointy sa automaticky skryjú z mapy, aby nezahlcovali zobrazenie
 
 Ľubovoľný waypoint môže tiež definovať **geofenciu** — oblasť upozornenia —, aby ste vy alebo iní dostali oznámenie, keď uzol do nej vstúpi alebo z nej odíde:
 
-1. Nastavte **polomer geofencie** z predvolieb (alebo **Vypnúť**, aby ste ju zakázali), alebo klepnite na **Nastaviť oblasť na mape**, aby ste namiesto toho nakreslili vlastnú obdĺžnikovú oblasť.
+1. Nastavte **polomer geofencie** z predvolieb (alebo **Vypnúť**, aby ste ju zakázali), alebo klepnite na **Nastaviť oblasť na mape** a potom na mapu v mieste, kam má siahať kruh okolo špendlíka (vlastný polomer).
 2. Keď je oblasť nastavená, zapnite **Oznámiť pri vstupe** a/alebo **Oznámiť pri výstupe**.
 3. Voliteľne zapnite **Iba obľúbené**, aby sa upozornenia týkali len vašich obľúbených uzlov.
 

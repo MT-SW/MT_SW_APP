@@ -100,7 +100,7 @@ Verlopen waypoints worden automatisch van de kaart verborgen, zodat het beeld ov
 
 Elk waypoint kan ook een **geofence** bepalen — een waarschuwingsgebied — zodat jij of anderen een melding krijgen wanneer een node het binnengaat of verlaat:
 
-1. Stel een **straal van de geofence** in met de voorkeurchips (of **Uit** om het uit te zetten), of tik op **Gebied op kaart instellen** om in plaats daarvan een eigen rechthoekig gebied te tekenen.
+1. Stel een **straal van de geofence** in met de voorkeurchips (of **Uit** om het uit te zetten), of tik op **Gebied op kaart instellen** en daarna op de kaart op de plek waar de cirkel rond de pin moet reiken (een straal naar keuze).
 2. Zodra een gebied is ingesteld, zet je **Melden bij binnenkomst** en/of **Melden bij vertrek** aan.
 3. Optioneel kun je **Alleen favorieten** aanzetten om meldingen te beperken tot je favoriete nodes.
 

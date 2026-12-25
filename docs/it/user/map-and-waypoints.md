@@ -100,7 +100,7 @@ I punti di riferimento scaduti vengono nascosti automaticamente dalla mappa, cos
 
 Qualsiasi punto di riferimento può anche definire un **geofence** — un'area di allerta — così tu o altri ricevete una notifica quando un nodo entra o esce da essa:
 
-1. Imposta un **raggio del geofence** dalle etichette predefinite (oppure **Disattivato** per spegnerlo), oppure tocca **Imposta area sulla mappa** per disegnare invece un'area rettangolare personalizzata.
+1. Imposta un **raggio del geofence** dalle etichette predefinite (oppure **Disattivato** per spegnerlo), oppure tocca **Imposta area sulla mappa** e poi la mappa nel punto in cui deve arrivare il cerchio attorno allo spillo (un raggio personalizzato).
 2. Una volta impostata una regione, attiva **Notifica all'entrata** e/o **Notifica all'uscita**.
 3. Facoltativo: attiva **Solo preferiti** per limitare gli avvisi ai nodi preferiti.
 

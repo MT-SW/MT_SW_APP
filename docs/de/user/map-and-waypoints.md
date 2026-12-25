@@ -100,7 +100,7 @@ Abgelaufene Wegpunkte werden automatisch von der Karte ausgeblendet, damit sie d
 
 Jeder Wegpunkt kann außerdem einen **Geofence** festlegen, also einen Warnbereich. So wirst du oder andere benachrichtigt, wenn ein Knoten ihn betritt oder verlässt:
 
-1. Lege einen **Geofence-Radius** über die Voreinstellungs-Chips fest (oder **Aus**, um ihn zu deaktivieren). Alternativ tippe auf **Bereich auf Karte festlegen**, um einen eigenen rechteckigen Bereich zu zeichnen.
+1. Lege einen **Geofence-Radius** über die Voreinstellungs-Chips fest (oder **Aus**, um ihn zu deaktivieren). Alternativ tippe auf **Bereich auf Karte festlegen** und dann auf die Karte an der Stelle, bis zu der der Kreis um die Markierung reichen soll (eigener Radius).
 2. Sobald ein Bereich festgelegt ist, schalte **Bei Betreten benachrichtigen** und/oder **Bei Verlassen benachrichtigen** ein.
 3. Optional kannst du **Nur Favoriten** aktivieren, um Warnungen auf deine favorisierten Knoten zu beschränken.
 

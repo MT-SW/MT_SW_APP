@@ -100,7 +100,7 @@ Els punts de ruta caducats s'amaguen automàticament del mapa perquè no embrutt
 
 Qualsevol punt de ruta també pot definir una **geovalla** — una zona d'alerta — perquè vosaltres o altres rebeu un avís quan un node hi entra o en surt:
 
-1. Fixeu un **radi de la geovalla** des de les etiquetes predefinides (o **Apagat** per desactivar-la), o toqueu **Defineix una zona al mapa** per dibuixar una zona rectangular personalitzada.
+1. Fixeu un **radi de la geovalla** des de les etiquetes predefinides (o **Apagat** per desactivar-la), o toqueu **Defineix una zona al mapa** i després el mapa en el punt on ha d'arribar el cercle al voltant del marcador (un radi propi).
 2. Quan s'hagi definit una regió, activeu **Avisa en entrar** i/o **Avisa en sortir**.
 3. Opcionalment, activeu **Només preferits** per limitar les alertes als nodes preferits.
 

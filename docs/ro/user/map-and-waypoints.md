@@ -100,7 +100,7 @@ Waypoint-urile expirate se ascund automat de pe hartă, ca să nu încurce afiș
 
 Orice waypoint poate defini și un **geofence** — o zonă de alertă — astfel încât dvs. sau alții să fiți anunțați când un nod intră în ea sau iese din ea:
 
-1. Setați o **rază a geofence-ului** din cipurile predefinite (sau **Oprit**, ca să-l dezactivați), ori atingeți **Setează zona pe hartă** ca să desenați o zonă dreptunghiulară personalizată.
+1. Setați o **rază a geofence-ului** din cipurile predefinite (sau **Oprit**, ca să-l dezactivați), ori atingeți **Setează zona pe hartă** și apoi harta în punctul până unde trebuie să ajungă cercul din jurul acului (o rază proprie).
 2. Odată ce o regiune este setată, activați **Anunță la intrare** și/sau **Anunță la ieșire**.
 3. Opțional, activați **Doar favorite** ca să limitați alertele la nodurile dvs. favorite.
 

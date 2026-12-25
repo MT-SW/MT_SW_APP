@@ -100,7 +100,7 @@ Expired waypoints are automatically hidden from the map so they don't clutter th
 
 Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
+1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** and then the map where the circle round the pin is to reach (a radius of your own).
 2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
 3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
 

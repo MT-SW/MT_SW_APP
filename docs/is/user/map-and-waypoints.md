@@ -100,7 +100,7 @@ Leiðarpunktur helst þar til hann er eytt nema þú kveikir á **Rennur út** �
 
 Sérhver leiðarpunktur getur líka skilgreint **girðingu** — viðvörunarsvæði — svo þú eða aðrir fáið tilkynningu þegar hnútur fer inn á það eða út af því:
 
-1. Stilltu **radíus girðingar** úr forstilltu flísunum (eða **Slökkt** til að gera það óvirkt), eða ýttu á **Stilla svæði á korti** til að teikna sérsniðið rétthyrnt svæði í staðinn.
+1. Stilltu **radíus girðingar** úr forstilltu flísunum (eða **Slökkt** til að gera það óvirkt), eða ýttu á **Stilla svæði á korti** og síðan á kortið þangað sem hringurinn utan um nálina á að ná (eigin radíus).
 2. Þegar svæði er stillt skaltu kveikja eða slökkva á **Tilkynna við inngöngu** og/eða **Tilkynna við útgöngu**.
 3. Valfrjálst: kveiktu á **Aðeins uppáhald** til að takmarka viðvaranir við uppáhaldshnúta þína.
 

@@ -100,7 +100,7 @@ Utløpte veipunkter skjules automatisk fra kartet, så de ikke roter til bildet.
 
 Ethvert veipunkt kan også definere et **geografisk gjerde** — et varselområde — slik at du eller andre får beskjed når en node går inn i det eller ut av det:
 
-1. Sett en **radius for det geografiske gjerdet** med forhåndsvalgbrikkene (eller **Av** for å slå det av), eller trykk **Sett område på kartet** for å tegne et eget rektangulært område i stedet.
+1. Sett en **radius for det geografiske gjerdet** med forhåndsvalgbrikkene (eller **Av** for å slå det av), eller trykk **Sett område på kartet** og deretter kartet der sirkelen rundt nålen skal nå (en radius du selv velger).
 2. Når et område er satt, slår du på **Varsle ved inngang** og/eller **Varsle ved utgang**.
 3. Valgfritt: slå på **Bare favoritter** for å begrense varslene til dine favorittnoder.
 

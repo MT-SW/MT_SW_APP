@@ -100,7 +100,7 @@ Wygasłe punkty trasy są automatycznie ukrywane na mapie, aby jej nie zaśmieca
 
 Każdy punkt trasy może też określać **geofence** — obszar alertu — aby Ty lub inni otrzymywali powiadomienie, gdy węzeł wejdzie do niego lub go opuści:
 
-1. Ustaw **promień geofence** za pomocą gotowych chipów (lub **Wyłączony**, aby wyłączyć) albo dotknij **Ustaw obszar na mapie**, aby zamiast tego narysować własny prostokątny obszar.
+1. Ustaw **promień geofence** za pomocą gotowych chipów (lub **Wyłączony**, aby wyłączyć) albo dotknij **Ustaw obszar na mapie**, a potem mapy w miejscu, do którego ma sięgać koło wokół pineski (własny promień).
 2. Po ustawieniu obszaru włącz **Powiadom przy wejściu** i/lub **Powiadom przy wyjściu**.
 3. Opcjonalnie włącz **Tylko ulubione**, aby ograniczyć alerty do węzłów dodanych do ulubionych.
 

@@ -100,7 +100,7 @@ Os waypoints expirados são ocultados automaticamente do mapa para não sobrecar
 
 Qualquer waypoint pode também definir uma **geocerca** — uma área de alerta — para que você ou outros sejam avisados quando um nó entra nela ou sai dela:
 
-1. Defina um **raio da geocerca** a partir dos chips predefinidos (ou **Desligada** para a desativar), ou toque em **Definir área no mapa** para desenhar uma área retangular personalizada.
+1. Defina um **raio da geocerca** a partir dos chips predefinidos (ou **Desligada** para a desativar), ou toque em **Definir área no mapa** e depois no mapa, no ponto onde deve chegar o círculo em volta do pino (raio próprio).
 2. Depois de definida uma região, ative **Avisar ao entrar** e/ou **Avisar ao sair**.
 3. Opcionalmente, ative **Só favoritos** para limitar os alertas aos nós favoritos.
 

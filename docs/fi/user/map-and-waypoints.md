@@ -100,7 +100,7 @@ Vanhentuneet reittipisteet piilotetaan kartalta automaattisesti, jotta näyttö 
 
 Mikä tahansa reittipiste voi määritellä myös **geoaidan** — hälytysalueen — jotta sinulle tai muille ilmoitetaan, kun solmu tulee siihen tai poistuu siitä:
 
-1. Aseta **geoaidan säde** valmiista siruista (tai **Pois**, jos haluat sen pois päältä), tai napauta **Aseta alue kartalla** piirtääksesi oman suorakulmaisen alueen.
+1. Aseta **geoaidan säde** valmiista siruista (tai **Pois**, jos haluat sen pois päältä), tai napauta **Aseta alue kartalla** ja sitten karttaa kohdasta, johon neulan ympärillä olevan ympyrän pitää ulottua (oma säde).
 2. Kun alue on asetettu, kytke päälle **Ilmoita sisäänmenosta** ja/tai **Ilmoita poistumisesta**.
 3. Halutessasi kytke **Vain suosikit** päälle rajataksesi hälytykset suosikkisolmuihisi.
 

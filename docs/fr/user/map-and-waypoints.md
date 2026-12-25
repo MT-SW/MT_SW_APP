@@ -100,7 +100,7 @@ Les waypoints expirés sont masqués automatiquement de la carte pour ne pas l'e
 
 Tout waypoint peut aussi définir une **géoclôture** — une zone d'alerte — pour que vous ou d'autres soyez prévenus lorsqu'un nœud y entre ou en sort :
 
-1. Réglez un **rayon de géoclôture** à partir des puces prédéfinies (ou **Désactivée** pour la couper), ou appuyez sur **Définir la zone sur la carte** pour dessiner une zone rectangulaire personnalisée.
+1. Réglez un **rayon de géoclôture** à partir des puces prédéfinies (ou **Désactivée** pour la couper), ou appuyez sur **Définir la zone sur la carte** puis sur la carte à l'endroit où doit atteindre le cercle autour de l'épingle (rayon personnalisé).
 2. Une fois la zone définie, activez **Alerter à l'entrée** et/ou **Alerter à la sortie**.
 3. Vous pouvez activer **Favoris seulement** pour limiter les alertes à vos nœuds favoris.
 

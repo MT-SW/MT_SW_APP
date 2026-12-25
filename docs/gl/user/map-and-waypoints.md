@@ -100,7 +100,7 @@ Os puntos de referencia caducados ocúltanse automaticamente do mapa para que no
 
 Calquera punto de referencia pode definir tamén unha **xeovalla** — unha zona de alerta — para que ti ou outras persoas recibades un aviso cando un nodo entra nela ou sae:
 
-1. Fixa un **radio da xeovalla** nos chips predefinidos (ou **Desactivada** para apagala), ou toca **Fixar zona no mapa** para debuxar en cambio unha zona rectangular libre.
+1. Fixa un **radio da xeovalla** nos chips predefinidos (ou **Desactivada** para apagala), ou toca **Fixar zona no mapa** e despois o mapa no punto ao que debe chegar o círculo arredor do alfinete (radio propio).
 2. Cando xa hai unha rexión definida, activa **Avisar ao entrar** e/ou **Avisar ao saír**.
 3. Opcionalmente activa **Só favoritos** para limitar os avisos aos nodos favoritos.
 

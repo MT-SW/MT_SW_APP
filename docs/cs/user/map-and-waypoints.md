@@ -100,7 +100,7 @@ Vypršelé body trasy se z mapy automaticky skryjí, aby nezahlcovaly obraz. Odp
 
 Každý bod trasy může také určovat **geofence** — oblast upozornění — takže vy nebo ostatní dostanete oznámení, když uzel do ní vstoupí nebo ji opustí:
 
-1. Nastavte **poloměr geofence** z předvolených čipů (nebo **Vypnuto**, aby se zakázal), případně klepněte na **Nastavit oblast na mapě** a nakreslete vlastní obdélníkovou oblast.
+1. Nastavte **poloměr geofence** z předvolených čipů (nebo **Vypnuto**, aby se zakázal), případně klepněte na **Nastavit oblast na mapě** a potom na mapu v místě, kam má sahat kruh kolem špendlíku (vlastní poloměr).
 2. Jakmile je oblast nastavena, zapněte **Oznámit při vstupu** a/nebo **Oznámit při opuštění**.
 3. Volitelně zapněte **Jen oblíbené**, aby se upozornění omezila na vaše oblíbené uzly.
 

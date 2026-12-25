@@ -100,7 +100,7 @@ Waypoints expirados são ocultados automaticamente do mapa para não poluir a te
 
 Qualquer waypoint pode também definir uma **cerca geográfica** — uma área de alerta — para que você ou outras pessoas sejam avisados quando um nó entra nela ou sai dela:
 
-1. Defina um **raio da cerca** pelos chips predefinidos (ou **Desligado** para desativar), ou toque em **Definir área no mapa** para desenhar uma área retangular personalizada.
+1. Defina um **raio da cerca** pelos chips predefinidos (ou **Desligado** para desativar), ou toque em **Definir área no mapa** e depois no mapa, no ponto onde deve chegar o círculo ao redor do pino (raio próprio).
 2. Quando uma região estiver definida, ative **Avisar ao entrar** e/ou **Avisar ao sair**.
 3. Opcionalmente, ative **Só favoritos** para limitar os alertas aos seus nós favoritos.
 

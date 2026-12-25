@@ -100,7 +100,7 @@ Aegunud teekonnapunktid peidetakse kaardilt automaatselt, et need ekraani ei seg
 
 Iga teekonnapunkt võib määrata ka **geoaia** — hoiatusala —, et sind või teisi teavitataks, kui sõlm sellesse siseneb või sealt lahkub:
 
-1. Määra **geoaia raadius** eelseadistatud kiipidest (või **Väljas**, et keelata), või puuduta **Määra ala kaardil**, et joonistada hoopis kohandatud ristkülikukujuline ala.
+1. Määra **geoaia raadius** eelseadistatud kiipidest (või **Väljas**, et keelata), või puuduta **Määra ala kaardil** ja seejärel kaarti kohas, kuhu peab ulatuma nõela ümber olev ring (oma raadius).
 2. Kui piirkond on määratud, lülita sisse **Teata sisenemisest** ja/või **Teata väljumisest**.
 3. Valikuliselt lülita sisse **Ainult lemmikud**, et piirata hoiatusi lemmiksõlmedega.
 

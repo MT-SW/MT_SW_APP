@@ -100,7 +100,7 @@ Utgångna waypoints döljs automatiskt från kartan så att de inte stökar till
 
 Vilken waypoint som helst kan också definiera en **geofence** – ett larmområde – så att du eller andra får ett meddelande när en nod går in i det eller lämnar det:
 
-1. Ange en **geofence-radie** från förinställda brickor (eller **Av** för att stänga av), eller tryck på **Ange område på karta** för att rita ett eget rektangulärt område i stället.
+1. Ange en **geofence-radie** från förinställda brickor (eller **Av** för att stänga av), eller tryck på **Ange område på karta** och sedan på kartan på den plats dit cirkeln runt nålen ska nå (en egen radie).
 2. När ett område är satt slår du på **Meddela vid inträde** och/eller **Meddela vid utträde**.
 3. Valfritt: aktivera **Endast favoriter** för att begränsa larmen till dina favoritnoder.
 

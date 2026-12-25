@@ -100,7 +100,7 @@ Pwen wout ki ekspire yo kache otomatikman sou kat la pou yo pa anmèdre ekran an
 
 Nenpòt pwen wout ka defini tou yon **jeofans** — yon zòn alèt — pou ou oswa lòt moun jwenn yon notifikasyon lè yon nœud antre oswa soti nan li:
 
-1. Mete yon **radyis jeofans** ak chip preset yo (oswa **Etenn** pou dezaktive), oswa tape **Mete zòn sou kat** pou desine yon zòn rektangilè pèsonalize.
+1. Mete yon **radyis jeofans** ak chip preset yo (oswa **Etenn** pou dezaktive), oswa tape **Mete zòn sou kat** epi tape kat la nan plas kote sèk la ap rive alantou pinèt la (yon radyis pa w).
 2. Yon fwa yon rejyon mete, baskile **Avèti lè antre** ak/oswa **Avèti lè soti**.
 3. Si ou vle, limen **Sèlman favori yo** pou limite alèt yo a nœud ou favori yo.
 

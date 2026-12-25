@@ -100,7 +100,7 @@ Pasibaigusios žymės automatiškai paslepiamos žemėlapyje, kad jos neužgožt
 
 Bet kuri žymė taip pat gali apibrėžti **geofence** – įspėjimo sritį – todėl jūs ar kiti gausite pranešimą, kai mazgas į ją įeina arba iš jos išeina:
 
-1. Nustatykite **geofence spindulį** iš išankstinių nustatymų žetonų (arba **Išjungta**, kad išjungtumėte), arba palieskite **Nustatyti sritį žemėlapyje**, kad nubrėžtumėte pasirinktinę stačiakampę sritį.
+1. Nustatykite **geofence spindulį** iš išankstinių nustatymų žetonų (arba **Išjungta**, kad išjungtumėte), arba palieskite **Nustatyti sritį žemėlapyje**, o tada žemėlapį vietoje, iki kurios turi siekti apskritimas aplink žymeklį (savo spindulys).
 2. Kai sritis nustatyta, įjunkite **Pranešti apie įėjimą** ir (arba) **Pranešti apie išėjimą**.
 3. Pasirinktinai įjunkite **Tik mėgstamiesiems**, kad įspėjimai būtų siunčiami tik jūsų mėgstamiems mazgams.
 

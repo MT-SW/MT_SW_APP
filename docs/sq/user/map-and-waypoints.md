@@ -100,7 +100,7 @@ Pikat e referimit të skaduara fshihen automatikisht nga harta, që të mos e mb
 
 Çdo pikë referimi mund të përcaktojë gjithashtu një **gardh gjeografik** — një zonë alarmi — që ju ose të tjerët të njoftoheni kur një nyje hyn ose del nga ai:
 
-1. Caktoni një **rreze të gardhit gjeografik** nga çipat e gatshëm (ose **Fikur** për ta çaktivizuar), ose prekni **Cakto zonën në hartë** për të vizatuar një zonë drejtkëndëshe me dorë.
+1. Caktoni një **rreze të gardhit gjeografik** nga çipat e gatshëm (ose **Fikur** për ta çaktivizuar), ose prekni **Cakto zonën në hartë** dhe më pas hartën në pikën deri ku duhet të arrijë rrethi rreth shenjuesit (rreze e vetme).
 2. Pasi të jetë caktuar një zonë, ndizni **Njofto në hyrje** dhe/ose **Njofto në dalje**.
 3. Opsionalisht aktivizoni **Vetëm të preferuarat** për ta kufizuar alarmin te nyjet tuaja të preferuara.
 
