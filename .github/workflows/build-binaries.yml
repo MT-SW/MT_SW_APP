@@ -80,6 +80,16 @@ jobs:
           echo "::error::Brak sekretów KEYSTORE, KEYSTORE_FILENAME i KEYSTORE_PROPERTIES (Settings, Secrets and variables, Actions). Bez nich APK nie powstaje."
           exit 1
 
+      # MT_SW: the runner was shut down in the middle of a build (not enough memory); extra swap gives it room.
+      - name: Add swap space
+        run: |
+          sudo fallocate -l 8G /mnt/mtsw-swap
+          sudo chmod 600 /mnt/mtsw-swap
+          sudo mkswap /mnt/mtsw-swap
+          sudo swapon /mnt/mtsw-swap
+          free -h
+          df -h /mnt /
+
       - name: Build and sign foss release APK
         if: ${{ env.KEYSTORE != '' }}
         run: |
