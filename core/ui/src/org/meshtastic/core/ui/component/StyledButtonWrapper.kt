@@ -717,7 +717,7 @@ fun AssistChip(
     shadowOnly: Boolean = false,
 ) {
     val flat = rememberUiOptions().element(LocalCardGroup.current).look == ElementLook.FLAT
-    // As with the buttons: without the invisible touch box nothing is drawn, and no room is left, above and below the chip.
+    // As with the buttons: no invisible touch box, so there is no empty room above and below the chip.
     WithoutTouchBox(shadowOnly || !flat) {
         MaterialAssistChip(
             onClick = onClick,
