@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Välja salvestamise (ja saatmise) ikoon helendab kullaselt, kui on midagi salvestada või saata.
 - Kõik muud rakenduse sisestusväljad (seaded, kanalid, kaart, sõnumid) on ümardatud nurkadega.
 - Sõlme üksikasjade sisestusväljadel on nagu teistelgi ümardatud nurgad.
 - Vihjed nuppude kohal sõlme üksikasjades on kullast ribad, mis kasvavad nupust välja, selgemate nimedega.

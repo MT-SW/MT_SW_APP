@@ -32,6 +32,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Ikona uložení (a odeslání) v poli se rozsvítí zlatě, když je co uložit nebo odeslat.
 - Všechna ostatní vstupní pole v aplikaci (nastavení, kanály, mapa, zprávy) mají zaoblené rohy.
 - Pole pro zadávání v detailech uzlu mají zaoblené rohy jako ostatní.
 - Nápovědy nad tlačítky v detailu uzlu jsou zlaté pruhy, které vyrůstají z tlačítka, s jasnějšími názvy.

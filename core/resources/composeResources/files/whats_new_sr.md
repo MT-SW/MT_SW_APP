@@ -32,6 +32,7 @@
 - **Упозорење о прозирном режиму.** Кад уређај само прослеђује сирове сигнале другом програму, апликација упозорава, зауставља слање и дозвољава да се тај режим искључи.
 - **Црвен отворен катанац у разговору.** Одговор шифрован кључем канала остаје у истом приватном разговору и обележен је.
 ## better | Побољшања
+- Ikona čuvanja (i slanja) u polju svetli zlatno kada ima šta da se sačuva ili pošalje.
 - Sva ostala polja za unos u aplikaciji (podešavanja, kanali, mapa, poruke) imaju zaobljene uglove.
 - Polja za unos u detaljima čvora imaju zaobljene uglove kao i ostala.
 - Savjeti iznad dugmadi u detaljima čvora su zlatne trake koje izrastaju iz dugmeta, sa jasnijim nazivima.

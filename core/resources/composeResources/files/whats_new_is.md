@@ -32,6 +32,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Vistunartáknið (og sendingartáknið) í reit lýsir gullið þegar er eitthvað til að vista eða senda.
 - Öll önnur innsláttarsvæði í forritinu (stillingar, rásir, kort, skilaboð) eru með ávalar horn.
 - Innsláttarreitir í upplýsingum um hnút hafa ávöl horn eins og önnur.
 - Vísbendingar yfir hnöppunum í smáatriðum hnútsins eru gylltar stikur sem vaxa upp úr hnappnum, með skýrari heitum.

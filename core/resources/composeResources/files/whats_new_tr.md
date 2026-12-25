@@ -32,6 +32,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- Bir alandaki kaydet (ve gönder) simgesi, kaydedilecek veya gönderilecek bir şey olduğunda altın renkte parlar.
 - Uygulamadaki diğer tüm giriş alanları (ayarlar, kanallar, harita, mesajlar) yuvarlatılmış köşelere sahip.
 - Düğüm ayrıntılarındaki giriş alanlarının köşeleri, diğerleri gibi yuvarlatılmış.
 - Düğüm ayrıntılarındaki düğmelerin üstündeki ipuçları, düğmeden çıkan altın renkli çubuklardır; daha açık adlarla.

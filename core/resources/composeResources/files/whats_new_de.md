@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Das Speichern-Symbol (und Senden) in einem Feld leuchtet golden, wenn es etwas zu speichern oder zu senden gibt.
 - Alle anderen Eingabefelder der App (Einstellungen, Kanäle, Karte, Nachrichten) haben abgerundete Ecken.
 - Eingabefelder in den Knotendetails haben abgerundete Ecken wie die übrigen.
 - Hinweise über den Schaltflächen in den Knotendetails sind goldene Leisten, die aus der Schaltfläche herauswachsen, mit klareren Namen.

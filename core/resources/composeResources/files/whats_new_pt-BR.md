@@ -32,6 +32,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- O ícone de salvar (e enviar) em um campo acende em dourado quando há algo para salvar ou enviar.
 - Todos os outros campos de entrada do aplicativo (configurações, canais, mapa, mensagens) têm cantos arredondados.
 - Os campos de entrada nos detalhes do nó têm cantos arredondados, como o resto.
 - As dicas sobre os botões nos detalhes do nó são barras douradas que saem do botão, com nomes mais claros.

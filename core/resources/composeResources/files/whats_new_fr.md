@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- L'icône d'enregistrement (et d'envoi) dans un champ s'allume en or lorsqu'il y a quelque chose à enregistrer ou à envoyer.
 - Tous les autres champs de saisie (réglages, canaux, carte, messages) ont des coins arrondis.
 - Les champs de saisie des détails du nœud ont des coins arrondis comme le reste.
 - Les indications au-dessus des boutons dans les détails du nœud sont des barres dorées qui sortent du bouton, avec des noms plus clairs.

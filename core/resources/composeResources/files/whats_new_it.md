@@ -32,6 +32,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- L'icona di salvataggio (e invio) in un campo si illumina d'oro quando c'è qualcosa da salvare o inviare.
 - Tutti gli altri campi di inserimento (impostazioni, canali, mappa, messaggi) hanno angoli arrotondati.
 - I campi di inserimento nei dettagli del nodo hanno angoli arrotondati come il resto.
 - I suggerimenti sopra i pulsanti nei dettagli del nodo sono barre dorate che spuntano dal pulsante, con nomi più chiari.
