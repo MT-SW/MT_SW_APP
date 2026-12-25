@@ -171,7 +171,7 @@ class BackgroundRadioCollector(
                         } catch (e: CancellationException) {
                             throw e
                         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                            Logger.w { "Historia urządzeń: odczyt w tle nie udał się: \${e.message}" }
+                            Logger.w { "Historia urządzeń: odczyt w tle nie udał się: ${e.message}" }
                         }
                     }
                     delay(HISTORY_EVERY_MS)
