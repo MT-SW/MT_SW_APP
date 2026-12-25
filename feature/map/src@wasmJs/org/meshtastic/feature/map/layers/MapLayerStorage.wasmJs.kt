@@ -39,7 +39,7 @@ private const val SAVE_EVERY_MS = 3_000
  * A browser has no synchronous file system: the layers live in memory, and a copy in the browser's storage brings them
  * back after a reload, as far as they fit.
  */
-private val webLayerFileSystem: FileSystem by lazy { FakeFileSystem().also(::restoreAndKeep) }
+private val webLayerFileSystem: FileSystem by lazy { FakeFileSystem(clock = WebFileClock).also(::restoreAndKeep) }
 
 actual fun mapLayersDirectory(): Path = "/$LAYERS_DIR".toPath()
 

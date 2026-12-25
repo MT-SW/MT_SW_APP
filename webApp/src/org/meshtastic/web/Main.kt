@@ -24,6 +24,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -58,6 +59,7 @@ import org.meshtastic.core.ui.util.LocalEventBranding
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.feature.intro.AppIntroGate
+import org.meshtastic.feature.map.layers.restoreSavedMapData
 import org.meshtastic.web.di.WebAppGraph
 import org.meshtastic.web.lifecycle.TabHandoff
 import org.meshtastic.web.map.webMapProviders
@@ -116,12 +118,13 @@ private fun chooseLanguage(tag: String): Unit = js("{ globalThis.__meshtasticLan
 
 private var firstBrowserLanguage = ""
 
-/** Erases settings, the database files, saved terrain and cached resources of this site, then loads the page afresh. */
+/** Erases settings, the database files, saved terrain and map data and cached resources of this site, then loads the page afresh. */
 private fun wipeSiteData(): Unit = js(
     """{
         localStorage.clear();
         // Not awaited: the browser deletes it once the reload closes this page's connection.
         indexedDB.deleteDatabase('mtsw-terrain');
+        indexedDB.deleteDatabase('mtsw-mapdata');
         const files = navigator.storage.getDirectory().then(async (root) => {
             for await (const name of root.keys()) await root.removeEntry(name, { recursive: true }).catch(() => {});
         });
@@ -185,7 +188,13 @@ private fun DatabaseGate(askedForDatabase: Boolean) {
                 val handoff = TabHandoff.honorReleaseRequests()
                 onDispose { handoff.stop() }
             }
-            WebShell()
+            // Saved buildings, hikes and propagation areas must be back before any screen reads them.
+            val mapDataRestored by
+                produceState(initialValue = false) {
+                    restoreSavedMapData()
+                    value = true
+                }
+            if (mapDataRestored) WebShell() else WebLoading()
         }
 
         WebDatabaseAccess.Busy -> DatabaseBusy(alreadyAsked = askedForDatabase, onUseHere = TabHandoff::requestRelease)
