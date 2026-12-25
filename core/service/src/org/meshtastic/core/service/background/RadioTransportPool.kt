@@ -402,7 +402,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     private fun removeIfUnusedLocked(entry: Entry): Entry? {
-        if (entry.foreground != null || entry.background != null || entry.relays.isNotEmpty()) return null
+        if (!entry.isUnused()) return null
         entries.remove(entry.address)
         closedAt[entry.address] = monotonicMillis()
         return entry
@@ -416,19 +416,27 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         return true
     }
 
-    /** The separate window is gone; the link stays for whoever else uses it. */
-    suspend fun detachRelay(address: String, end: RelayEnd) {
-        val toClose =
-            synchronized(lock) {
-                val entry = entries[address] ?: return
-                if (!entry.relays.remove(end)) return
-                removeIfUnusedLocked(entry)
-            }
+    /**
+     * The separate window is gone; the link stays for whoever else uses it. With nobody else it is kept a moment, because
+     * a window that only reopens its channel must not make the radio disconnect.
+     */
+    fun detachRelay(address: String, end: RelayEnd) {
+        synchronized(lock) {
+            val entry = entries[address] ?: return
+            if (entry.relays.remove(end) && entry.isUnused()) scheduleOrphanCheck(entry, RELAY_GRACE_MS)
+        }
+    }
+
+    /** Closes [address] at once when nothing uses it: it was disconnected on purpose. */
+    suspend fun closeIfUnused(address: String) {
+        val toClose = synchronized(lock) { entries[address]?.let(::removeIfUnusedLocked) }
         toClose?.let {
             publish()
             shutDown(it)
         }
     }
+
+    private fun Entry.isUnused() = foreground == null && background == null && relays.isEmpty()
 
     /**
      * A frame of a separate window. Like [Foreground], it answers a request for the configuration from the live copy
@@ -549,9 +557,9 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     /** A transport handed over with nobody listening is closed after a while, so it never stays open for nothing. */
-    private fun scheduleOrphanCheck(entry: Entry) {
+    private fun scheduleOrphanCheck(entry: Entry, waitMs: Long = ORPHAN_GRACE_MS) {
         poolScope.launch {
-            delay(ORPHAN_GRACE_MS)
+            delay(waitMs)
             val toClose =
                 synchronized(lock) { if (entries[entry.address] === entry) removeIfUnusedLocked(entry) else null }
             toClose?.let {
@@ -579,6 +587,7 @@ private fun wantedConfiguration(bytes: ByteArray): Int =
     runCatching { ToRadio.ADAPTER.decode(bytes).want_config_id }.getOrNull() ?: 0
 
 private const val ORPHAN_GRACE_MS = 60_000L
+private const val RELAY_GRACE_MS = 8_000L
 
 /** This many failed sends in a row end a quiet link, so that it is opened again. */
 private const val MAX_SEND_FAILURES = 3

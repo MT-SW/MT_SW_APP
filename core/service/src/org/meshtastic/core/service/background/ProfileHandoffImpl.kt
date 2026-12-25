@@ -146,7 +146,8 @@ class ProfileHandoffImpl(
             slotsPrefs.setOff(id, false)
             slotsPrefs.select(id)
         }
-        radioController.setDeviceAddress(start.address)
+        // The app has already started to connect a device saved before; asking again would break that off and begin anew.
+        if (radioPrefs.devAddr.value != start.address) radioController.setDeviceAddress(start.address)
     }
 
     override suspend fun obey() {
@@ -192,7 +193,12 @@ class ProfileHandoffImpl(
             }
             try {
                 when (safeCatching { first.await() }.getOrNull()) {
-                    RelayMessage.OFF -> letGo(RadioClaimControls.key(client.address))
+                    RelayMessage.OFF -> {
+                        letGo(RadioClaimControls.key(client.address))
+                        // The place lets go a moment later; then the link ends at once.
+                        delay(SAY_MS)
+                        pool.closeIfUnused(client.address)
+                    }
 
                     RelayMessage.OPEN -> passOn(claims, client, end, out)
                 }
@@ -206,7 +212,12 @@ class ProfileHandoffImpl(
     private suspend fun passOn(claims: RadioClaims, client: RelayClient, end: RelayEnd, out: Channel<ByteArray>) {
         val windows = AppProfiles.windows ?: return
         val key = RadioClaimControls.key(client.address)
-        say(claims, key, +1, RadioLink.Connecting)
+        // A device a window uses is one that is on here too, so closing that window never ends its link.
+        slotsPrefs.slots.value
+            .filter { RadioClaimControls.key(it.address) == key }
+            .forEach { slotsPrefs.setOff(it.id, false) }
+        val already = client.address in pool.connectedAddresses.value
+        say(claims, key, +1, if (already) RadioLink.Connected else RadioLink.Connecting)
         try {
             val open =
                 safeCatching { pool.attachRelay(client.address, end) }
@@ -229,6 +240,8 @@ class ProfileHandoffImpl(
         } finally {
             withContext(NonCancellable) {
                 pool.detachRelay(client.address, end)
+                // The window may only be reopening its channel; the card must not change for that.
+                if (windows.isOpen(client.profile)) delay(REOPEN_MS)
                 say(claims, key, -1, RadioLink.Disconnected)
                 Logger.i { "Profile ${client.profile}: no longer uses its device" }
                 if (key in copied) markRead(client.address)
@@ -241,7 +254,16 @@ class ProfileHandoffImpl(
         sessionsLock.withLock {
             val count = (sessions[key] ?: 0) + change
             if (count > 0) sessions[key] = count else sessions -= key
-            RadioClaimControls.relayed.update { if (count > 0) it + (key to link) else it - key }
+            RadioClaimControls.relayed.update {
+                when {
+                    count <= 0 -> it - key
+
+                    // A channel that ends or starts beside a working one changes nothing on the card.
+                    change < 0 || it[key] == RadioLink.Connected -> it
+
+                    else -> it + (key to link)
+                }
+            }
         }
         claims.refresh()
     }
@@ -323,6 +345,7 @@ class ProfileHandoffImpl(
     private companion object {
         const val WINDOW_POLL_MS = 1_000L
         const val SAY_MS = 300L
+        const val REOPEN_MS = 5_000L
         const val CLOSE_WAIT_MS = 1_500L
     }
 }
