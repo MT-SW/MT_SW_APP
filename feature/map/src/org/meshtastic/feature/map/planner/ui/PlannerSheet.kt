@@ -198,6 +198,10 @@ fun PlannerSheet(
             vm.selectSide(PlannerSide.A)
             if (found != null) vm.setPointFromNode(PlannerSide.A, nodeNum)
             val radius = BestSiteRequest.radiusKm.value
+            // Checking the sight to another node: the far end is our own station unless one was already chosen.
+            if (radius == null && found != null && found.none { it.num == nodeNum && it.isOurs }) {
+                vm.useStationAsFarEnd(nodeNum)
+            }
             if (radius != null) {
                 BestSiteRequest.radiusKm.value = null
                 if (found != null) {

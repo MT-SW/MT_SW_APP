@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- **Planificador d'enllaços: la visibilitat d'un cop d'ull.** Veredicte amb paraules (visibilitat lliure, zona parcialment tapada, el terreny tapa), l'obstacle marcat al gràfic, des d'un node el punt B és de seguida l'estació, els routers es calculen amb un mastil de 10 m i el terreny d'un enllaç calculat es queda al dispositiu.
 - **Android: el mapa tria sol la manera de dibuixar més ràpida.** Si el dispositiu no se’n surt, el mapa torna a la manera anterior. Es comprova de nou després de cada actualització.
 - **Model 3D del dispositiu al navegador**, amb fons i aparició suau (també a l’iPhone/iPad).
 - **Llistes de nodes i xats més calmades.** La tornada a dalt és el doble de lenta i frena visiblement, i un cop de dit cap avall ja no dispara la llista.

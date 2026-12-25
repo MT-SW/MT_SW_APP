@@ -242,3 +242,28 @@ object LinkBudget {
         return ProfileSeries(d, ground, los, up, lo)
     }
 }
+
+/** What the terrain does to the sight between two antennas, in the order it gets worse. */
+enum class SightState {
+    CLEAR,
+    PARTIAL,
+    BLOCKED,
+}
+
+/** The share of the first Fresnel zone that should stay free. */
+private const val FREE_FRESNEL_SHARE = 0.6
+
+/** The state at one point: [clearanceM] from the ground to the line of sight, in a zone of radius [fresnelRadiusM]. */
+fun sightState(clearanceM: Double, fresnelRadiusM: Double): SightState = when {
+    clearanceM <= 0.0 -> SightState.BLOCKED
+    clearanceM < FREE_FRESNEL_SHARE * fresnelRadiusM -> SightState.PARTIAL
+    else -> SightState.CLEAR
+}
+
+/** The state of the whole link, from its tightest point. */
+val LinkResult.sight: SightState
+    get() = when {
+        !lineOfSightClear -> SightState.BLOCKED
+        worstFresnelRatio < FREE_FRESNEL_SHARE -> SightState.PARTIAL
+        else -> SightState.CLEAR
+    }

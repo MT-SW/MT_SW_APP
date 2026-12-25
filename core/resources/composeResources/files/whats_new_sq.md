@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Planifikuesi i lidhjes: pamja me një vështrim.** Një vlerësim me fjalë (pamja e lirë, zona pjesërisht e bllokuar, terreni bllokon), terreni që pengon i shënuar në grafik, nga një nyjë pika B është menjëherë stacioni, routerët llogariten me shtyllë 10 m dhe terreni i një lidhjeje të llogaritur mbetet në pajisje.
 - **Android: harta zgjedh vetë mënyrën më të shpejtë të vizatimit.** Nëse pajisja nuk ia del, harta kthehet te mënyra e mëparshme. Kontrollohet sërish pas çdo përditësimi.
 - **Modeli 3D i pajisjes në shfletues**, me sfond dhe shfaqje të butë (edhe në iPhone/iPad).
 - **Lista nyjesh dhe bisedash më të qeta.** Kthimi në krye është dy herë më i ngadaltë dhe frenon dukshëm, ndërsa lëvizja poshtë nuk e lëshon më listën me vrull.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Maasto peittää näkyvyyden</string>
+    <string name="planner_sight_clear">Näkyvyys on vapaa</string>
+    <string name="planner_sight_info">Yllä olevalla arviolla on kolme tilaa: näkyvyys on vapaa (vähintään 60 % ensimmäisestä Fresnel-vyöhykkeestä on vapaana), osittain peitossa (suora viiva kulkee, mutta maasto ulottuu vyöhykkeeseen) ja peitossa (maasto leikkaa viivan). Kaaviossa tiellä oleva maasto on merkitty värillä. Solmu ei ilmoita antennin korkeutta: reitittimelle tai tukiasemalle suunnittelija käyttää 10 m, muille solmuille 2 m; arvoa voi muuttaa, jos todellinen korkeus tiedetään.</string>
+    <string name="planner_sight_partial">Fresnel-vyöhyke osittain peitossa</string>
+</resources>

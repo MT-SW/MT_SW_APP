@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Ryšio planuotojas: vaizdas iš karto.** Žodinis vertinimas (vaizdas laisvas, zona iš dalies užstota, reljefas užstoja), diagramoje pažymėtas trukdantis reljefas, iš mazgo taškas B iš karto yra stotis, maršrutizatoriai skaičiuojami su 10 m stiebu, o apskaičiuoto ryšio reljefas lieka įrenginyje.
 - **Android: žemėlapis pats pasirenka greitesnį piešimo būdą.** Jei įrenginys su juo nesusidoroja, žemėlapis grįžta prie ankstesnio. Tikrinama iš naujo po kiekvieno atnaujinimo.
 - **3D įrenginio modelis naršyklėje**, su fonu ir sklandžiu pasirodymu (taip pat „iPhone“/„iPad“).
 - **Ramesni mazgų ir pokalbių sąrašai.** Grįžimas į viršų dvigubai lėtesnis ir aiškiai stabdo, o brūkštelėjimas žemyn nebeįsuka sąrašo per greitai.

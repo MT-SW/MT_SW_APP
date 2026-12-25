@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">השטח חוסם את הראות</string>
+    <string name="planner_sight_clear">הראות פנויה</string>
+    <string name="planner_sight_info">ההערכה שלמעלה מציגה שלושה מצבים: הראות פנויה (לפחות 60% מאזור פרנל הראשון פנוי), חסומה חלקית (הקו הישר עובר, אבל השטח נכנס לאזור) וחסומה (השטח חוצה את הקו). בתרשים השטח המפריע מסומן בצבע. צומת אינו מדווח על גובה אנטנה: לנתב או לתחנת בסיס המתכנן לוקח 10 מטר, לצמתים אחרים 2 מטר; הערך ניתן לשינוי אם הגובה האמיתי ידוע.</string>
+    <string name="planner_sight_partial">אזור פרנל חסום חלקית</string>
+</resources>

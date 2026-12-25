@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Terrain blocks the view</string>
+    <string name="planner_sight_clear">The view is clear</string>
+    <string name="planner_sight_info">The verdict above has three states: the view is clear (at least 60% of the first Fresnel zone is free), partly blocked (the straight line passes, but the ground reaches into the zone) and blocked (the ground crosses the line). On the chart the ground in the way is marked in color. A node reports no antenna height: for a router or a base station the planner takes 10 m, for other nodes 2 m — change it if you know better.</string>
+    <string name="planner_sight_partial">Fresnel zone partly blocked</string>
+</resources>

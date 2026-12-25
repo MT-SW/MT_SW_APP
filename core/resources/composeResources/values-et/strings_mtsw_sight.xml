@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Maastik varjab vaate</string>
+    <string name="planner_sight_clear">Vaade on vaba</string>
+    <string name="planner_sight_info">Ülal olev hinnang on kolmel tasemel: vaade on vaba (vähemalt 60% esimesest Fresneli tsoonist on vaba), osaliselt varjatud (otsejoon läbib, kuid maastik ulatub tsooni) ja varjatud (maastik ületab joone). Graafikul on takistav maastik värviga märgitud. Sõlm ei teata antenni kõrgust: ruuteri või baasjaama puhul arvestab planeerija 10 m, teiste sõlmede puhul 2 m; kui tegelik kõrgus on teada, tasub see muuta.</string>
+    <string name="planner_sight_partial">Fresneli tsoon on osaliselt varjatud</string>
+</resources>

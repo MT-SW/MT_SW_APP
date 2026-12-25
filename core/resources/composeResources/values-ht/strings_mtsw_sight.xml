@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Teren an bloke vi a</string>
+    <string name="planner_sight_clear">Vi a klè</string>
+    <string name="planner_sight_info">Jijman ki anwo a gen twa eta: vi a klè (omwen 60% nan premye zòn Fresnel la lib), bloke an pati (liy dwat la pase, men teren an antre nan zòn nan) ak bloke (teren an travèse liy lan). Sou graf la, teren ki nan chemen an make ak koulè. Yon nœud pa rapòte wotè antèn nan: pou yon routè oswa yon estasyon baz, planifikatè a pran 10 m, pou lòt nœud yo 2 m; chanjman posib si vrè wotè a konnen.</string>
+    <string name="planner_sight_partial">Zòn Fresnel la bloke an pati</string>
+</resources>

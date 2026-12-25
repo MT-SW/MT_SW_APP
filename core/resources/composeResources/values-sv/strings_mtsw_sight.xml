@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Terrängen skymmer sikten</string>
+    <string name="planner_sight_clear">Sikten är fri</string>
+    <string name="planner_sight_info">Bedömningen ovan har tre lägen: sikten är fri (minst 60 % av den första Fresnelzonen är fri), delvis skymd (den räta linjen går igenom, men terrängen når in i zonen) och skymd (terrängen korsar linjen). I diagrammet är terrängen som är i vägen markerad med färg. En nod anger inte antennhöjd: för en router eller basstation använder planeraren 10 m, för andra noder 2 m; värdet kan ändras om den verkliga höjden är känd.</string>
+    <string name="planner_sight_partial">Fresnelzonen är delvis skymd</string>
+</resources>

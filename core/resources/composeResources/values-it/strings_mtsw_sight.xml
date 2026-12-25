@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Il terreno blocca la visuale</string>
+    <string name="planner_sight_clear">La visuale è libera</string>
+    <string name="planner_sight_info">Il giudizio qui sopra ha tre stati: la visuale è libera (almeno il 60% della prima zona di Fresnel è libero), parzialmente ostruita (la linea retta passa, ma il terreno entra nella zona) e ostruita (il terreno attraversa la linea). Nel grafico il terreno che ostacola è evidenziato con un colore. Un nodo non comunica l'altezza dell'antenna: per un router o una stazione base il pianificatore usa 10 m, per gli altri nodi 2 m; è possibile modificarla se si conosce il valore reale.</string>
+    <string name="planner_sight_partial">Zona di Fresnel parzialmente ostruita</string>
+</resources>

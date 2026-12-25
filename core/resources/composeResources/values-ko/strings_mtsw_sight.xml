@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">지형이 시야를 가립니다</string>
+    <string name="planner_sight_clear">시야가 확보되었습니다</string>
+    <string name="planner_sight_info">위의 판정은 세 가지 상태입니다: 시야 확보(첫 번째 프레넬 존의 최소 60%가 비어 있음), 일부 가림(직선은 통과하지만 지형이 존에 들어옴), 가림(지형이 직선을 가로지름). 그래프에서 방해가 되는 지형은 색으로 표시됩니다. 노드는 안테나 높이를 알려주지 않으므로, 라우터나 기지국은 10 m, 다른 노드는 2 m로 계산합니다. 실제 값을 알고 있다면 변경할 수 있습니다.</string>
+    <string name="planner_sight_partial">프레넬 존이 일부 가려졌습니다</string>
+</resources>

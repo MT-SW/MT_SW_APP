@@ -131,7 +131,7 @@ class PlannerElevation(
             needed.add(TerrainTileMath.tileAt(zoom, lat, lon))
             0.0
         }
-        val tiles = loadTiles(needed, bounds, zoom)
+        val tiles = loadTiles(needed, bounds, zoom, keep = true)
         return PathProfile.fromSampler(a, b) { lat, lon -> sampleBilinear(zoom, lat, lon, tiles) }
     }
 
@@ -216,6 +216,7 @@ class PlannerElevation(
         bounds: GeoBounds,
         zoom: Int,
         persist: Boolean = false,
+        keep: Boolean = false,
     ): Map<TileIndex, ElevationTile?> {
         store?.refreshAge()
         val result = HashMap<TileIndex, ElevationTile?>()
@@ -288,7 +289,7 @@ class PlannerElevation(
                                 dropFetcher(url)
                                 throw PlannerElevationException(PlannerElevationFailure.NETWORK, e)
                             }
-                        if (persist) store?.write(t, bytes)
+                        if (persist || keep) store?.write(t, bytes)
                         val tile =
                             if (bytes == null) {
                                 null

@@ -215,6 +215,9 @@ data class PlannerEnd(
 
     companion object {
         const val DEFAULT_HEIGHT_M = 2.0
+
+        /** The height taken for a router or a base station. */
+        const val MAST_HEIGHT_M = 10.0
         const val DEFAULT_TX_DBM = 20.0
         const val DEFAULT_GAIN_DBI = 2.15
         val DEFAULT_FEEDER: FeederConfig = FeederBuilder.presets.first { it.id == "direct" }.config
@@ -379,6 +382,8 @@ data class PlannerNodeOption(
     val rssiDbm: Int?,
     val hopsAway: Int,
     val isOurs: Boolean,
+    /** A router, repeater or base: it usually stands higher than a carried radio. */
+    val isInfrastructure: Boolean = false,
 ) {
     /** Best display name. */
     val displayName: String

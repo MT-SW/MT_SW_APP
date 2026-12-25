@@ -32,6 +32,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Načrtovalnik povezave: razgled na prvi pogled.** Ocena z besedami (razgled prost, cona delno zakrita, teren zakriva), ovirajoči teren označen na grafikonu, z vozlišča je točka B takoj postaja, usmerjevalniki se računajo z 10 m jamborom, teren izračunane povezave pa ostane v napravi.
 - **Android: zemljevid sam izbere hitrejši način risanja.** Če mu naprava ni kos, se zemljevid vrne na prejšnjega. Znova preveri po vsaki posodobitvi.
 - **3D-model naprave v brskalniku**, z ozadjem in gladkim prikazom (tudi na iPhonu/iPadu).
 - **Mirnejša seznama vozlišč in pogovorov.** Vrnitev na vrh je dvakrat počasnejša in vidno zavira, zamah navzdol pa seznama ne požene več prehitro.

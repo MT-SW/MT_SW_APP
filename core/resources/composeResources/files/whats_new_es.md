@@ -32,6 +32,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **Planificador de enlaces: la visibilidad de un vistazo.** Un veredicto con palabras (visibilidad libre, zona parcialmente tapada, el terreno tapa), el terreno que estorba marcado en el gráfico, desde un nodo el punto B es de inmediato la estación, los routers se calculan con un mástil de 10 m y el terreno de un enlace calculado se queda en el dispositivo.
 - **Android: el mapa elige solo la forma de dibujo más rápida.** Si el dispositivo no puede con ella, el mapa vuelve a la anterior. Lo comprueba de nuevo tras cada actualización.
 - **Modelo 3D del dispositivo en el navegador**, con fondo y aparición suave (también en iPhone/iPad).
 - **Listas de nodos y chats más tranquilas.** La vuelta arriba es el doble de lenta y frena visiblemente, y deslizar hacia abajo ya no dispara la lista.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">El terreny tapa la visibilitat</string>
+    <string name="planner_sight_clear">La visibilitat és lliure</string>
+    <string name="planner_sight_info">El veredicte de dalt té tres estats: la visibilitat és lliure (almenys el 60 % de la primera zona de Fresnel és lliure), parcialment tapada (la línia recta passa, però el terreny entra a la zona) i tapada (el terreny creua la línia). Al gràfic, el terreny que hi ha pel mig es marca amb color. Un node no informa de l'alçada de l'antena: per a un router o una estació base el planificador pren 10 m, per als altres nodes 2 m; convé canviar-ho si se'n coneix el valor real.</string>
+    <string name="planner_sight_partial">Zona de Fresnel parcialment tapada</string>
+</resources>

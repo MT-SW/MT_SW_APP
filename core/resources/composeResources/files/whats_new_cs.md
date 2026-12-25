@@ -32,6 +32,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Plánovač spojů: výhled na první pohled.** Verdikt slovy (výhled volný, zóna částečně zakryta, terén zakrývá), překážející terén označený v grafu, z uzlu je bod B hned stanicí, routery se počítají se stožárem 10 m a terén vypočítaného spoje zůstává v zařízení.
 - **Android: mapa si sama vybírá rychlejší způsob vykreslování.** Když ho zařízení nezvládá, mapa se vrátí k dosavadnímu. Ověřuje to znovu po každé aktualizaci.
 - **3D model zařízení v prohlížeči**, s pozadím a plynulým zobrazením (i na iPhonu/iPadu).
 - **Klidnější seznamy uzlů a konverzací.** Návrat nahoru je dvakrát pomalejší a znatelně brzdí a švihnutí dolů už seznam příliš nerozjede.

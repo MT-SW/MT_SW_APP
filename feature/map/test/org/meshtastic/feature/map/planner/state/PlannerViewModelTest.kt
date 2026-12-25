@@ -193,6 +193,17 @@ class PlannerViewModelTest {
     }
 
     @Test
+    fun stationBecomesTheFarEndOnlyWhenItIsFree() {
+        val v = vm()
+        v.setPointFromNode(PlannerSide.A, 2)
+        v.useStationAsFarEnd(2)
+        assertEquals(PlannerPointSource.Station, v.state.b.pointSource)
+        v.setPointFromMap(PlannerSide.B, 50.0, 20.0)
+        v.useStationAsFarEnd(2)
+        assertEquals(PlannerPointSource.Map, v.state.b.pointSource)
+    }
+
+    @Test
     fun nodeUpdateRefreshesComparisonWithoutRecompute() {
         val v = vm()
         v.useStation(PlannerSide.A)

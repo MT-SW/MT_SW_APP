@@ -134,4 +134,12 @@ class LinkBudgetTest {
             PathProfile.fromSampler(pa, Geodesy.destination(pa, 0.0, 100000.0), maxSamples = 400) { _, _ -> 0.0 }
         assertEquals(399, coarse.intervals)
     }
+
+    @Test
+    fun sightStateFollowsTheFresnelZone() {
+        assertEquals(SightState.CLEAR, sightState(clearanceM = 6.0, fresnelRadiusM = 10.0))
+        assertEquals(SightState.PARTIAL, sightState(clearanceM = 5.9, fresnelRadiusM = 10.0))
+        assertEquals(SightState.BLOCKED, sightState(clearanceM = 0.0, fresnelRadiusM = 10.0))
+        assertEquals(SightState.BLOCKED, sightState(clearanceM = -1.0, fresnelRadiusM = 0.0))
+    }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Le terrain bouche la vue</string>
+    <string name="planner_sight_clear">La vue est dégagée</string>
+    <string name="planner_sight_info">Le verdict ci-dessus a trois états : la vue est dégagée (au moins 60 % de la première zone de Fresnel est libre), partiellement obstruée (la ligne droite passe, mais le terrain entre dans la zone) et obstruée (le terrain coupe la ligne). Sur le graphique, le terrain gênant est marqué en couleur. Un nœud ne transmet pas la hauteur de son antenne : pour un routeur ou une station de base, le planificateur prend 10 m, pour les autres nœuds 2 m ; la valeur peut être corrigée si la hauteur réelle est connue.</string>
+    <string name="planner_sight_partial">Zone de Fresnel partiellement obstruée</string>
+</resources>

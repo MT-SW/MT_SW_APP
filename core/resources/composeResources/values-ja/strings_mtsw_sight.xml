@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">地形が見通しを遮っています</string>
+    <string name="planner_sight_clear">見通しは良好です</string>
+    <string name="planner_sight_info">上の判定は3つの状態です。見通し良好（第1フレネルゾーンの少なくとも60％が空いている）、一部遮断（直線は通るが地形がゾーンに入っている）、遮断（地形が直線を横切っている）。グラフでは妨げになっている地形を色で示します。ノードはアンテナの高さを報告しないため、ルーターや基地局では10 m、その他のノードでは2 mとして計算します。実際の値がわかっている場合は変更できます。</string>
+    <string name="planner_sight_partial">フレネルゾーンの一部が遮られています</string>
+</resources>

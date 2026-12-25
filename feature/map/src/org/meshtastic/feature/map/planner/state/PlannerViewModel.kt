@@ -142,9 +142,17 @@ class PlannerViewModel(
         mutate { st ->
             st.withEnd(
                 side,
-                placed(st.end(side), PlannerPointSource.Node(nodeNum), node.lat, node.lon, node.displayName),
+                placed(st.end(side), PlannerPointSource.Node(nodeNum), node.lat, node.lon, node.displayName)
+                    .withMastFor(st.end(side), node),
             )
         }
+    }
+
+    /** Puts the connected node on B when B is empty or holds [nodeNum], the node that is now A. */
+    fun useStationAsFarEnd(nodeNum: Int) {
+        val b = _uiState.value.b
+        val free = !b.isComplete || b.pointSource == PlannerPointSource.Node(nodeNum)
+        if (free && nodesWithPosition.value.any { it.isOurs }) useStation(PlannerSide.B)
     }
 
     /** Sets a point picked on the map. */
@@ -162,7 +170,11 @@ class PlannerViewModel(
             return
         }
         mutate { st ->
-            st.withEnd(side, placed(st.end(side), PlannerPointSource.Station, ours.lat, ours.lon, ours.displayName))
+            st.withEnd(
+                side,
+                placed(st.end(side), PlannerPointSource.Station, ours.lat, ours.lon, ours.displayName)
+                    .withMastFor(st.end(side), ours),
+            )
         }
     }
 
@@ -866,6 +878,18 @@ class PlannerViewModel(
             groundAltManual = false,
             stationUnavailable = false,
         )
+
+    /**
+     * A node reports no antenna height, so a router or a base is taken to stand on a mast and any other node low. Only
+     * a height nobody changed is replaced, and only when the end moves to another point.
+     */
+    private fun PlannerEnd.withMastFor(before: PlannerEnd, node: PlannerNodeOption): PlannerEnd {
+        val untouched =
+            before.antennaHeightM == PlannerEnd.DEFAULT_HEIGHT_M || before.antennaHeightM == PlannerEnd.MAST_HEIGHT_M
+        if (!untouched || (before.lat == node.lat && before.lon == node.lon)) return this
+        val height = if (node.isInfrastructure) PlannerEnd.MAST_HEIGHT_M else PlannerEnd.DEFAULT_HEIGHT_M
+        return copy(antennaHeightM = height)
+    }
 
     private fun editEnd(side: PlannerSide, value: Double, f: (PlannerEnd, Double) -> PlannerEnd) {
         if (value.isNaN()) return

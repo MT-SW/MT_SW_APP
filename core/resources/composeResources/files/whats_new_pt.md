@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- **Planeador de ligação: a visão num relance.** Um veredito em palavras (visão livre, zona parcialmente bloqueada, terreno bloqueia), o terreno no caminho assinalado no gráfico, a partir de um nó o ponto B é logo a estação, os routers são calculados com um mastro de 10 m, e o terreno de uma ligação calculada fica no dispositivo.
 - **Android: o mapa escolhe sozinho a forma de desenho mais rápida.** Se o dispositivo não a aguentar, o mapa volta à anterior. Volta a verificar após cada atualização.
 - **Modelo 3D do dispositivo no navegador**, com fundo e aparecimento suave (também no iPhone/iPad).
 - **Listas de nós e conversas mais calmas.** O regresso ao topo está duas vezes mais lento e trava visivelmente, e deslizar para baixo já não dispara a lista.

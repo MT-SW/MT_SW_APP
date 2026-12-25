@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- **Länkplaneraren: sikten på en blick.** Ett omdöme i ord (sikten fri, zonen delvis skymd, terrängen skymmer), terrängen i vägen markerad i diagrammet, från en nod är punkt B direkt stationen, routrar räknas med 10 m mast och terrängen för en beräknad länk stannar i enheten.
 - **Android: kartan väljer själv det snabbare sättet att rita.** Klarar enheten inte det går kartan tillbaka till det tidigare. Det kontrolleras igen efter varje uppdatering.
 - **3D-modell av enheten i webbläsaren**, med bakgrund och mjuk visning (även på iPhone/iPad).
 - **Lugnare nod- och chattlistor.** Vägen till toppen går hälften så fort och bromsar tydligt, och ett svep nedåt får inte längre listan att rusa.

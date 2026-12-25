@@ -370,6 +370,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Planer łącza: widoczność na pierwszy rzut oka** — nad wynikiem łącza jest ocena: widoczność czysta, strefa Fresnela częściowo zasłonięta albo teren zasłania; przeszkody są zaznaczone na wykresie. Po wejściu ze szczegółów innego węzła punkt B to od razu Twoja stacja (jeśli był wolny). Router i stacja bazowa dostają maszt 10 m, pozostałe węzły 2 m. Teren policzonego łącza zostaje na urządzeniu i działa potem bez internetu.
 * **Planer: najlepsze miejsce na węzeł.** Planer szuka wokół wybranego punktu, wokół Twojej lokalizacji albo przy węźle (przycisk w jego szczegółach, z wyborem od 100 m do 1 km; wejście także z „Funkcje MT_SW”) miejsca o największym zasięgu i pokazuje trzy najlepsze. Bierze pod uwagę sam teren.
 * **Wędrówki: „Pokaż na mapie” pod wykresami.** Po dotknięciu wykresu przycisk stawia na trasie znacznik w tej chwili; dotknięcie znacznika go usuwa.
 * **Urządzenie przez USB, które nie odpowiada.** Po 10 nieudanych próbach aplikacja przestaje się łączyć i mówi o błędzie, zamiast próbować bez końca.
@@ -1646,6 +1647,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Link planner: the view at a glance** — above the link result there is a verdict: the view is clear, the Fresnel zone is partly blocked, or terrain blocks the view; the ground in the way is marked on the chart. Opened from another node's details, point B is your station straight away (if it was free). A router or base station gets a 10 m mast, other nodes 2 m. The terrain of a computed link stays on the device and works later without the internet.
 * **Planner: the best place for a node.** The planner looks around a chosen point, around your location or near a node (button in its details, 100 m to 1 km; also listed in MT_SW features) for the spot with the widest reach and shows the best three. Terrain only.
 * **Hikes: "Show on map" under the charts.** After touching a chart, the button marks that moment on the route; a tap on the mark removes it.
 * **A silent device on USB.** After 10 failed attempts the app stops connecting and reports the error instead of retrying forever.

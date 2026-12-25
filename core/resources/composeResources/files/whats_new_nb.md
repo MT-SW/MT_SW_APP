@@ -32,6 +32,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Lenkeplanlegger: utsikten på et blikk.** En vurdering med ord (utsikten fri, sone delvis skjult, terrenget skjuler), hindringen merket i diagrammet, fra en node er punkt B straks stasjonen, rutere regnes med 10 m mast, og terrenget i en beregnet lenke blir på enheten.
 - **Android: kartet velger selv den raskeste måten å tegne på.** Klarer ikke enheten det, går kartet tilbake til den forrige. Det sjekkes på nytt etter hver oppdatering.
 - **3D-modell av enheten i nettleseren**, med bakgrunn og myk visning (også på iPhone/iPad).
 - **Roligere node- og samtalelister.** Veien til toppen er halvert i fart og bremser tydelig, og et sveip nedover sender ikke lenger listen av gårde.

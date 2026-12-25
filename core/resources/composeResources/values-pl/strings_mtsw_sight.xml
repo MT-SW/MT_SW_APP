@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Teren zasłania widoczność</string>
+    <string name="planner_sight_clear">Widoczność czysta</string>
+    <string name="planner_sight_info">Ocena nad wynikiem ma trzy stany: widoczność czysta (co najmniej 60% pierwszej strefy Fresnela jest wolne), częściowo zasłonięta (prosta linia przechodzi, ale teren wchodzi w strefę) i zasłonięta (teren przecina linię). Na wykresie przeszkadzający teren jest zaznaczony kolorem. Węzeł nie podaje wysokości anteny: dla routera i stacji bazowej planer przyjmuje 10 m, dla pozostałych węzłów 2 m — popraw, jeśli znasz prawdziwą.</string>
+    <string name="planner_sight_partial">Strefa Fresnela częściowo zasłonięta</string>
+</resources>

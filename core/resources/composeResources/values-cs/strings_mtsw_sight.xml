@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Terén zakrývá výhled</string>
+    <string name="planner_sight_clear">Výhled je volný</string>
+    <string name="planner_sight_info">Verdikt nahoře má tři stavy: výhled je volný (volná je alespoň 60 % první Fresnelovy zóny), částečně zakrytý (přímka prochází, ale terén do zóny zasahuje) a zakrytý (terén přetíná přímku). V grafu je překážející terén označen barvou. Uzel nehlásí výšku antény: pro router nebo základnovou stanici plánovač počítá 10 m, pro ostatní uzly 2 m; hodnotu je vhodné upravit, pokud je známa skutečná.</string>
+    <string name="planner_sight_partial">Fresnelova zóna je částečně zakryta</string>
+</resources>

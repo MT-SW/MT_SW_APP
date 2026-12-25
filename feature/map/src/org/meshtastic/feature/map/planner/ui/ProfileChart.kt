@@ -67,9 +67,15 @@ import org.meshtastic.core.resources.planner_chart_tap_hint
 import org.meshtastic.core.resources.planner_chart_y_axis
 import org.meshtastic.core.resources.planner_profile_empty
 import org.meshtastic.core.resources.planner_section_profile
+import org.meshtastic.core.resources.planner_sight_blocked
+import org.meshtastic.core.resources.planner_sight_partial
+import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
+import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.feature.map.planner.ProfileSeries
+import org.meshtastic.feature.map.planner.SightState
+import org.meshtastic.feature.map.planner.sightState
 import org.meshtastic.feature.map.planner.state.PlannerUiState
 import kotlin.math.max
 import kotlin.math.min
@@ -151,6 +157,19 @@ private fun ProfileChart(series: ProfileSeries) {
     val losColor = MaterialTheme.colorScheme.primary
     val fresnelColor = MaterialTheme.colorScheme.secondary
     val gridColor = onSurface.copy(alpha = 0.12f)
+    val partialColor = MaterialTheme.colorScheme.StatusOrange
+    val blockedColor = MaterialTheme.colorScheme.StatusRed
+    // The ground that reaches into the Fresnel zone or across the line of sight; the antennas' own feet do not count.
+    val sight =
+        remember(series) {
+            List(series.distancesM.size) { i ->
+                if (i == 0 || i == series.distancesM.size - 1) {
+                    SightState.CLEAR
+                } else {
+                    sightState(series.losM[i] - series.groundM[i], series.fresnelUpperM[i] - series.losM[i])
+                }
+            }
+        }
     val labelStyle = TextStyle(fontSize = 10.sp, color = onSurface)
     val padLeft = with(density) { PAD_LEFT.toPx() }
     val padRight = with(density) { PAD_RIGHT.toPx() }
@@ -236,6 +255,17 @@ private fun ProfileChart(series: ProfileSeries) {
                 fresnel.close()
                 drawPath(fresnel, fresnelColor.copy(alpha = 0.18f))
 
+                // Ground in the way, marked over the zone.
+                for (i in 1 until n - 1) {
+                    if (sight[i] == SightState.CLEAR) continue
+                    drawLine(
+                        if (sight[i] == SightState.BLOCKED) blockedColor else partialColor,
+                        Offset(px((d[i - 1] + d[i]) / 2), py((series.groundM[i - 1] + series.groundM[i]) / 2)),
+                        Offset(px((d[i] + d[i + 1]) / 2), py((series.groundM[i] + series.groundM[i + 1]) / 2)),
+                        strokeWidth = 3.dp.toPx(),
+                    )
+                }
+
                 // Line of sight.
                 drawLine(
                     losColor,
@@ -300,6 +330,12 @@ private fun ProfileChart(series: ProfileSeries) {
             LegendDot(TERRAIN_FILL, stringResource(Res.string.planner_chart_legend_terrain))
             LegendDot(losColor, stringResource(Res.string.planner_chart_legend_los))
             LegendDot(fresnelColor.copy(alpha = 0.5f), stringResource(Res.string.planner_chart_legend_fresnel))
+            if (SightState.PARTIAL in sight) {
+                LegendDot(partialColor, stringResource(Res.string.planner_sight_partial))
+            }
+            if (SightState.BLOCKED in sight) {
+                LegendDot(blockedColor, stringResource(Res.string.planner_sight_blocked))
+            }
         }
     }
 }

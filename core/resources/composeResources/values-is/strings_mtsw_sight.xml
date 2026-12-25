@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Landslag hindrar útsýnið</string>
+    <string name="planner_sight_clear">Útsýnið er óhindrað</string>
+    <string name="planner_sight_info">Niðurstaðan hér að ofan hefur þrjú ástönd: útsýnið er óhindrað (að minnsta kosti 60% af fyrsta Fresnel-svæðinu er laust), að hluta hindrað (beina línan fer í gegn, en landslagið nær inn á svæðið) og hindrað (landslagið sker línuna). Á myndinni er landslagið sem er í veginum merkt með lit. Hnútur gefur ekki upp hæð loftnets: fyrir beini eða grunnstöð notar skipuleggjandinn 10 m, fyrir aðra hnúta 2 m; gildið er hægt að breyta ef raunhæðin er þekkt.</string>
+    <string name="planner_sight_partial">Fresnel-svæðið er að hluta hindrað</string>
+</resources>

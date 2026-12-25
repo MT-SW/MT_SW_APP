@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">Tá an tír-raon ag cur bac ar an radharc</string>
+    <string name="planner_sight_clear">Tá an radharc soiléir</string>
+    <string name="planner_sight_info">Tá trí stát ag an mbreithiúnas thuas: tá an radharc soiléir (tá 60% ar a laghad den chéad chrios Fresnel saor), go páirteach faoi bhac (téann an líne dhíreach tríd, ach sroicheann an talamh isteach sa chrios) agus faoi bhac (trasnaíonn an talamh an líne). Sa ghraf, marcáiltear an talamh atá ina bhealach le dath. Ní thuairiscíonn nód airde na haintéine: le haghaidh ródaire nó stáisiúin bhunúis glacann an pleanálaí 10 m, le haghaidh nóid eile 2 m; is féidir an luach a athrú má tá an fíorairde ar eolas.</string>
+    <string name="planner_sight_partial">Tá crios Fresnel go páirteach faoi bhac</string>
+</resources>

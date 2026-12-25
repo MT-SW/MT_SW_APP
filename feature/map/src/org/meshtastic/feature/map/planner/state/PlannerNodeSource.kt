@@ -24,6 +24,7 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.ui.util.LnaCorrection
+import org.meshtastic.proto.Config
 
 /** Source of the mesh nodes the planner can use as link ends. */
 interface PlannerNodeSource {
@@ -60,6 +61,16 @@ class RepositoryPlannerNodeSource(private val nodeRepository: NodeRepository, pr
             rssiDbm = if (isOurs || rawRssi == null) null else lna.rssi(rawRssi),
             hopsAway = hopsAway,
             isOurs = isOurs,
+            isInfrastructure = user.role in INFRASTRUCTURE_ROLES,
         )
     }
 }
+
+private val INFRASTRUCTURE_ROLES =
+    setOf(
+        Config.DeviceConfig.Role.ROUTER,
+        Config.DeviceConfig.Role.ROUTER_LATE,
+        Config.DeviceConfig.Role.REPEATER,
+        Config.DeviceConfig.Role.CLIENT_BASE,
+    )
+

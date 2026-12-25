@@ -76,6 +76,9 @@ import org.meshtastic.core.resources.planner_rx_power
 import org.meshtastic.core.resources.planner_section_measured
 import org.meshtastic.core.resources.planner_section_result
 import org.meshtastic.core.resources.planner_sensitivity
+import org.meshtastic.core.resources.planner_sight_blocked
+import org.meshtastic.core.resources.planner_sight_clear
+import org.meshtastic.core.resources.planner_sight_partial
 import org.meshtastic.core.resources.planner_total_loss
 import org.meshtastic.core.resources.planner_unit_db
 import org.meshtastic.core.resources.planner_unit_dbm
@@ -87,9 +90,12 @@ import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
 import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
+import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.feature.map.planner.DirectionResult
 import org.meshtastic.feature.map.planner.LinkBudget
 import org.meshtastic.feature.map.planner.LinkResult
+import org.meshtastic.feature.map.planner.SightState
+import org.meshtastic.feature.map.planner.sight
 import org.meshtastic.feature.map.planner.state.MeasuredComparison
 import org.meshtastic.feature.map.planner.state.PlannerSide
 import org.meshtastic.feature.map.planner.state.PlannerUiState
@@ -191,6 +197,13 @@ private fun LinkDetails(state: PlannerUiState, link: LinkResult) {
 
     HorizontalDivider()
     PlannerSubheading(text = stringResource(Res.string.planner_los_title), info = PlannerInfoTopic.FRESNEL)
+    val (sightText, sightColor) =
+        when (link.sight) {
+            SightState.CLEAR -> Res.string.planner_sight_clear to MaterialTheme.colorScheme.StatusGreen
+            SightState.PARTIAL -> Res.string.planner_sight_partial to MaterialTheme.colorScheme.StatusOrange
+            SightState.BLOCKED -> Res.string.planner_sight_blocked to MaterialTheme.colorScheme.StatusRed
+        }
+    Text(text = stringResource(sightText), style = MaterialTheme.typography.titleMedium, color = sightColor)
     PlannerValueRow(
         label = stringResource(Res.string.planner_los),
         value = stringResource(if (link.lineOfSightClear) Res.string.planner_yes else Res.string.planner_no),

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sight_blocked">地形遮挡了视线</string>
+    <string name="planner_sight_clear">视线畅通</string>
+    <string name="planner_sight_info">上方的判定有三种状态：视线畅通（第一菲涅尔区至少60%畅通）、部分遮挡（直线可以通过，但地形侵入了该区域）和遮挡（地形穿过直线）。图表中妨碍视线的地形以颜色标出。节点不报告天线高度：对于路由器或基站，规划器取10米，对于其他节点取2米；若知道实际高度，可以修改。</string>
+    <string name="planner_sight_partial">菲涅尔区部分被遮挡</string>
+</resources>

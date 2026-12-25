@@ -32,6 +32,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Bağlantı planlayıcı: görüş bir bakışta.** Sözlü bir karar (görüş açık, bölge kısmen engelli, arazi engelliyor), yoldaki arazi grafikte işaretli, bir düğümden B noktası hemen istasyon olur, yönlendiriciler 10 m direkle hesaplanır ve hesaplanan bağlantının arazisi cihazda kalır.
 - **Android: harita daha hızlı çizim yöntemini kendisi seçer.** Cihaz bunu kaldıramazsa harita önceki yönteme döner. Her güncellemeden sonra yeniden denetler.
 - **Cihazın 3D modeli tarayıcıda**, arka planlı ve yumuşak görünümlü (iPhone/iPad’de de).
 - **Daha sakin düğüm ve sohbet listeleri.** Yukarı dönüş iki kat yavaş ve belirgin biçimde frenliyor; aşağı fırlatma artık listeyi uçurmuyor.

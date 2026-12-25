@@ -32,6 +32,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **Pianificatore di collegamento: la visuale a colpo d'occhio.** Un giudizio a parole (visuale libera, zona parzialmente ostruita, terreno che blocca), il terreno che ostacola segnato sul grafico, da un nodo il punto B è subito la stazione, i router sono calcolati con un palo da 10 m e il terreno di un collegamento calcolato resta sul dispositivo.
 - **Android: la mappa sceglie da sola il modo di disegno più veloce.** Se il dispositivo non ce la fa, la mappa torna a quello precedente. Lo ricontrolla dopo ogni aggiornamento.
 - **Modello 3D del dispositivo nel browser**, con sfondo e comparsa fluida (anche su iPhone/iPad).
 - **Elenchi di nodi e chat più calmi.** Il ritorno in cima è due volte più lento e frena visibilmente, e un colpo di dito verso il basso non fa più schizzare l’elenco.
