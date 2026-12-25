@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -148,7 +149,9 @@ fun DeviceList(
         )
     }
 
+    val listState = rememberLazyListState()
     ScrollbarLazyColumn(
+        state = listState,
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding.withShadowInset(rememberShadowInset()),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -165,6 +168,7 @@ fun DeviceList(
                         isBleScanning = isBleScanning,
                         onSelectDevice = onSelectDevice,
                         onToggleBleScan = onToggleBleScan,
+                        isScrolling = { listState.isScrollInProgress },
                     )
 
                 DeviceType.TCP ->
@@ -230,6 +234,7 @@ private fun LazyListScope.bluetoothSection(
     isBleScanning: Boolean,
     onSelectDevice: (DeviceListEntry) -> Unit,
     onToggleBleScan: () -> Unit,
+    isScrolling: () -> Boolean,
 ) {
     item(key = "header:ble", contentType = "header") {
         DeviceSectionHeader(
@@ -251,8 +256,8 @@ private fun LazyListScope.bluetoothSection(
             connectionState = connectionState,
             selectedDevice = selectedDevice,
             onSelect = onSelectDevice,
-            // Fade only: sliding made the cards jump while the list was scrolled.
-            modifier = motionItem(slides = false),
+            // No sliding while the list is scrolled: a flick at its end sent a card flying over the others.
+            modifier = motionItem(slides = !isScrolling()),
         )
     }
     if (bleDevices.isEmpty()) {
