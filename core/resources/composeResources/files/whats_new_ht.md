@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Bouton yo nan plis plas (kat ak planifikatè, randone, mizajou mikwo-lojisyèl, paramèt, asistan, fenèt „Sa ki nouvo nan aplikasyon an“) sou bò dwat, epi nan dispozisyon pou gòch yo sou bò goch.
 - Rechèch nan yon konvèsasyon ale nan yon rezilta sèlman apre Enter, e mo yo jwenn yo parèt sou yon mak dore awondi.
 - Kalkilatris antèn: “Sove rezilta a” ak “Itilize nan planifikatè a” kanpe youn bò lòt, e “−” ak “+” se bouton santre ak long.
 - **Baryè mesaj ki anba a** kanpe jisteman anlè onglet anba yo epi li glise antre ak sòti pi dousman.

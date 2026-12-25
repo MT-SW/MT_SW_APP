@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Schaltflächen an weiteren Stellen (Karte und Planer, Wanderungen, Firmware-Aktualisierung, Einstellungen, Assistent, das Fenster „Neuigkeiten in der App“) stehen rechts, im Layout für Linkshänder links.
 - Die Suche in einer Unterhaltung springt erst nach Enter zum Treffer, und die gefundenen Wörter stehen auf einer abgerundeten goldenen Markierung.
 - Antennenrechner: „Ergebnis speichern“ und „Im Planer verwenden“ stehen nebeneinander, und „−“ und „+“ sind zentrierte, längliche Tasten.
 - **Die Nachrichtenleiste unten** steht direkt über den unteren Reitern und fährt langsamer ein und aus.

@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Gumbi na još nekim mjestima (karta i planer, izleti pješice, ažuriranje firmvera, postavke, asistent, prozor „Novosti u aplikaciji“) stoje desno, a u rasporedu za ljevake lijevo.
 - Pretraga u razgovoru prelazi na rezultat tek nakon Entera, a pronađene riječi stoje na zaobljenoj zlatnoj oznaci.
 - Kalkulator antena: „Spremi rezultat“ i „Koristi u planeru“ stoje jedno pored drugog, a „−“ i „+“ su centrirani, izduženi gumbi.
 - **Donja traka s porukama** stoji odmah iznad donjih kartica i klizi unutra i van sporije.

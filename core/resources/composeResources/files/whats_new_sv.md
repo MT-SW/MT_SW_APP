@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- Knapparna på fler ställen (karta och planerare, vandringar, uppdatering av fast programvara, inställningar, assistent, fönstret ”Nyheter i appen”) står till höger, och i layouten för vänsterhänta till vänster.
 - Sökning i ett samtal går till ett resultat först efter Enter, och de hittade orden står på en avrundad gyllene markering.
 - Antennkalkylator: ”Spara resultat” och ”Använd i planeraren” står bredvid varandra, och ”−” och ”+” är centrerade, avlånga knappar.
 - **Meddelandefältet längst ner** står precis ovanför de nedre flikarna och glider in och ut långsammare.

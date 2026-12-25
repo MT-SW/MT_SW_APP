@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- Els botons en més llocs (mapa i planificador, excursions, actualització del programari, configuració, assistent, la finestra «Novetats de l'aplicació») són a la dreta, i en la disposició per a esquerrans, a l'esquerra.
 - La cerca en una conversa només porta al resultat després de prémer Enter, i les paraules trobades tenen una marca daurada arrodonida.
 - Calculadora d'antenes: «Desa el resultat» i «Usa-la al planificador» són una al costat de l'altra, i «−» i «+» són botons centrats i allargats.
 - **La barra de missatges de baix** queda just sobre les pestanyes inferiors i llisca més a poc a poc.

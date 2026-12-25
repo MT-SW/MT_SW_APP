@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Les boutons à d'autres endroits (carte et planificateur, randonnées, mise à jour du micrologiciel, réglages, assistant, la fenêtre « Nouveautés de l'application ») se trouvent à droite, et à gauche dans la disposition pour gauchers.
 - La recherche dans une conversation mène au résultat seulement après Entrée, et les mots trouvés apparaissent sur un repère doré arrondi.
 - Calculatrice des antennes : « Enregistrer le résultat » et « Utiliser dans le planificateur » sont côte à côte, et « − » et « + » sont des boutons centrés et allongés.
 - **La barre de messages du bas** se place juste au-dessus des onglets du bas et glisse plus lentement.

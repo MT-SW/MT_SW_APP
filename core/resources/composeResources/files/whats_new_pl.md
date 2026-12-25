@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Przyciski w kolejnych miejscach (mapa i planer, wędrówki, aktualizacja oprogramowania, ustawienia, asystent, okno „Nowości”) stoją po prawej, a w układzie dla leworęcznych po lewej.
 - Szukanie w rozmowie przechodzi do wyniku dopiero po Enterze, a znalezione słowa są zaznaczone zaokrąglonym złotym tłem.
 - Kalkulator anten: „Zapisz wynik” i „Użyj w planerze” stoją obok siebie, a „−” i „+” to wyśrodkowane, podłużne przyciski.
 - **Dolny pasek z informacjami** stoi tuż nad dolnymi zakładkami oraz wsuwa się i chowa wolniej.

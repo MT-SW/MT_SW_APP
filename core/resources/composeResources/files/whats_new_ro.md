@@ -32,6 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Butoanele din mai multe locuri (harta și planificatorul, drumețiile, actualizarea firmware-ului, setările, asistentul, fereastra „Noutăți în aplicație”) stau în dreapta, iar în aspectul pentru stângaci, în stânga.
 - Căutarea într-o conversație duce la rezultat abia după Enter, iar cuvintele găsite stau pe un fundal auriu rotunjit.
 - Calculator de antene: „Salvați rezultatul” și „Folosiți în planificator” stau unul lângă altul, iar „−” și „+” sunt butoane centrate, alungite.
 - **Bara de mesaje de jos** stă chiar deasupra filelor de jos și glisează mai încet înăuntru și afară.

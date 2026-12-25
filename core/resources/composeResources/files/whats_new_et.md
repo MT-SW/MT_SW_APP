@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Nupud on rohkem kohtades (kaart ja planeerija, matkad, püsivara uuendamine, seaded, assistent, aken „Rakenduse uudised“) paremal, vasakukäelise paigutuse korral vasakul.
 - Vestluses otsing viib tulemuseni alles pärast Enter-klahvi ja leitud sõnad on ümarate kullavärvi märgistusega.
 - Antennikalkulaator: „Salvesta tulemus“ ja „Kasuta planeerijas“ on kõrvuti ning „−“ ja „+“ on keskjoondatud piklikud nupud.
 - **Alumine sõnumiriba** on otse alumiste sakkide kohal ja libiseb sisse ja välja aeglasemalt.

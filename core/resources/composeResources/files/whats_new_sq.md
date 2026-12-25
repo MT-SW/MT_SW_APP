@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- Butonat në vende të tjera (harta dhe planifikuesi, shëtitjet, përditësimi i firmuerit, cilësimet, asistenti, dritarja „Novitetet në aplikacion“) qëndrojnë në të djathtë, ndërsa në paraqitjen për të majtët, në të majtë.
 - Kërkimi në një bisedë shkon te rezultati vetëm pas Enter, dhe fjalët e gjetura qëndrojnë mbi një shenjë ari të rrumbullakosur.
 - Llogaritësi i antenave: „Ruaj rezultatin“ dhe „Përdore në planifikues“ qëndrojnë njëra pranë tjetrës, ndërsa „−“ dhe „+“ janë butona të vendosur në mes e të zgjatur.
 - **Shiriti i mesazheve poshtë** qëndron pikërisht mbi skedat e poshtme dhe hyn e del më ngadalë.
