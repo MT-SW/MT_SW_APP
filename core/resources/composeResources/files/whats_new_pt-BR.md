@@ -33,6 +33,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- **Cartões de dispositivos suaves (todas as versões).** Os botões e as linhas dos cartões em „Conectar” desaparecem e reaparecem suavemente, e o cartão muda de altura de forma suave; com as animações desligadas, nada se move.
 - **Conexões: „Remover da lista” só para um dispositivo desconectado.**
 - O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o celular (Android 13 ou mais recente) ou mover o mouse.
 - A tela do dispositivo aparece nas cores do seu visor: na pré-visualização e no modelo 3D (quando o modelo as informa). O modelo 3D mostra a tela do dispositivo ao vivo da mesma forma no Android, computador, iPhone/iPad e no navegador.

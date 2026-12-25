@@ -17,9 +17,6 @@
 package org.meshtastic.feature.connections.ui
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -137,10 +134,13 @@ import org.meshtastic.core.ui.component.PermissionRationaleDialog
 import org.meshtastic.core.ui.component.PermissionRecoveryCard
 import org.meshtastic.core.ui.component.RecoveryCard
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TransparentModeBanner
+import org.meshtastic.core.ui.component.cardContentTransition
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.isAdaptiveTwoPaneSplit
+import org.meshtastic.core.ui.component.rememberAnimatedColor
 import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.sidePagesTransition
 import org.meshtastic.core.ui.component.styledIndicator
@@ -173,6 +173,7 @@ import org.meshtastic.core.ui.util.rememberOpenLocationSettings
 import org.meshtastic.core.ui.util.rememberOpenWifiSettings
 import org.meshtastic.core.ui.util.shouldShowWifiUnavailableBanner
 import org.meshtastic.core.ui.viewmodel.ConnectionsViewModel
+import org.meshtastic.core.ui.viewmodel.RadioChoice
 import org.meshtastic.core.ui.viewmodel.RadioStatus
 import org.meshtastic.core.ui.viewmodel.TransparentModeViewModel
 import org.meshtastic.feature.connections.NO_DEVICE_SELECTED
@@ -675,7 +676,7 @@ fun ConnectionsScreen(
                     AnimatedContent(
                         targetState = uiState,
                         label = "connection_state",
-                        transitionSpec = { fadeIn() togetherWith fadeOut() },
+                        transitionSpec = cardContentTransition(),
                         modifier = Modifier.fillMaxWidth(),
                     ) { state ->
                         Box(
@@ -774,64 +775,80 @@ fun ConnectionsScreen(
                             null
                         }
                     val nothingSaved = radio == null && radios.state.radios.isEmpty() && slotId == 1
-                    if (shownHere || (nothingSaved && AppProfiles.isMain)) {
-                        activeCard(ActiveCardExtras(windowCorner, ownButtons))
-                    } else {
-                        Card(modifier = Modifier.fillMaxWidth()) {
-                            if (
-                                radio != null &&
+                    val kind =
+                        when {
+                            shownHere || (nothingSaved && AppProfiles.isMain) -> PageCard.Shown
+                            radio != null &&
                                 !radio.openElsewhere &&
-                                (radio.status == RadioStatus.Connecting || radio.progress != null)
-                            ) {
-                                // A device that is being connected in the background is drawn by the very same code as the
-                                // main
-                                // connection card; only the device shown in the app stays unchanged.
-                                Box(
-                                    modifier = Modifier.fillMaxWidth().heightIn(min = CardMinHeight),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    ConnectingDeviceContent(
-                                        selectedDevice = radio.address,
-                                        persistedDeviceName = radio.name?.takeIf { it.isNotBlank() } ?: radio.shortName,
-                                        bleDevices = bleDevices,
-                                        discoveredTcpDevices = discoveredTcpDevices,
-                                        recentTcpDevices = recentTcpDevices,
-                                        usbDevices = usbDevices,
-                                        virtualDevices = virtualDevices,
-                                        connectionState = radio.connectionState ?: ConnectionState.Connecting(attempt = 1),
-                                        restartExpected = false,
-                                        progress = radio.progress,
-                                        onClickDisconnect = { radios.onDisconnect(slotId) },
-                                        onClickConnect = { radios.onConnect(slotId) },
-                                        corner = windowCorner,
+                                !radio.opening &&
+                                (radio.status == RadioStatus.Connecting || radio.progress != null) ->
+                                PageCard.Connecting
+
+                            else -> PageCard.Saved
+                        }
+                    AnimatedContent(
+                        targetState = PageBody(kind, radio, ownButtons),
+                        modifier = Modifier.fillMaxWidth(),
+                        transitionSpec = cardContentTransition(),
+                        contentKey = { it.kind },
+                        label = "connection_page_card",
+                    ) { (kind, radio, ownButtons) ->
+                        if (kind == PageCard.Shown) {
+                            activeCard(ActiveCardExtras(windowCorner, ownButtons))
+                        } else {
+                            Card(modifier = Modifier.fillMaxWidth()) {
+                                if (kind == PageCard.Connecting && radio != null) {
+                                    // A device that is being connected in the background is drawn by the very same code as the
+                                    // main connection card; only the device shown in the app stays unchanged.
+                                    Box(
+                                        modifier = Modifier.fillMaxWidth().heightIn(min = CardMinHeight),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        ConnectingDeviceContent(
+                                            selectedDevice = radio.address,
+                                            persistedDeviceName =
+                                            radio.name?.takeIf { it.isNotBlank() } ?: radio.shortName,
+                                            bleDevices = bleDevices,
+                                            discoveredTcpDevices = discoveredTcpDevices,
+                                            recentTcpDevices = recentTcpDevices,
+                                            usbDevices = usbDevices,
+                                            virtualDevices = virtualDevices,
+                                            connectionState =
+                                            radio.connectionState ?: ConnectionState.Connecting(attempt = 1),
+                                            restartExpected = false,
+                                            progress = radio.progress,
+                                            onClickDisconnect = { radios.onDisconnect(slotId) },
+                                            onClickConnect = { radios.onConnect(slotId) },
+                                            corner = windowCorner,
+                                            ownButtons = ownButtons,
+                                            belowDisconnect = { windowButton(Modifier) },
+                                        )
+                                    }
+                                } else {
+                                    RadioSlotCard(
+                                        slotId = slotId,
+                                        slotCount = SLOT_COUNT,
+                                        radio = radio,
+                                        onUse = {
+                                            if (radio?.status == RadioStatus.Connected) {
+                                                radios.onChoose(slotId)
+                                            } else {
+                                                radios.onConnect(slotId)
+                                            }
+                                        },
+                                        onDisconnect = { radios.onDisconnect(slotId) },
+                                        onRemove = { radios.onRemove(slotId) },
+                                        minHeight = CardMinHeight,
+                                        windowButton = { windowButton(Modifier) },
                                         ownButtons = ownButtons,
-                                        belowDisconnect = { windowButton(Modifier) },
+                                        elsewhereButtons =
+                                        if (radio != null && radio.openElsewhere && offersProfileWindows) {
+                                            @Composable { ElsewhereWindowButtons(address = radio.address) }
+                                        } else {
+                                            null
+                                        },
                                     )
                                 }
-                            } else {
-                                RadioSlotCard(
-                                    slotId = slotId,
-                                    slotCount = SLOT_COUNT,
-                                    radio = radio,
-                                    onUse = {
-                                        if (radio?.status == RadioStatus.Connected) {
-                                            radios.onChoose(slotId)
-                                        } else {
-                                            radios.onConnect(slotId)
-                                        }
-                                    },
-                                    onDisconnect = { radios.onDisconnect(slotId) },
-                                    onRemove = { radios.onRemove(slotId) },
-                                    minHeight = CardMinHeight,
-                                    windowButton = { windowButton(Modifier) },
-                                    ownButtons = ownButtons,
-                                    elsewhereButtons =
-                                    if (radio != null && radio.openElsewhere && offersProfileWindows) {
-                                        @Composable { ElsewhereWindowButtons(address = radio.address) }
-                                    } else {
-                                        null
-                                    },
-                                )
                             }
                         }
                     }
@@ -1415,26 +1432,34 @@ private fun SlotDots(count: Int, current: Int, onPrevious: () -> Unit, onNext: (
         Icon(
             imageVector = MeshtasticIcons.KeyboardArrowLeft,
             contentDescription = null,
-            tint = if (hasPrevious) active else inactive,
+            tint = rememberAnimatedColor(if (hasPrevious) active else inactive),
             modifier = Modifier.size(SLOT_ARROW_SIZE).clickable(enabled = hasPrevious, onClick = onPrevious),
         )
         repeat(count) { index ->
-            Box(
-                modifier =
-                Modifier.padding(horizontal = 5.dp).size(10.dp).styledIndicator(CircleShape, index == current),
-            )
+            SwapMotion(index == current, modifier = Modifier.padding(horizontal = 5.dp)) { chosen ->
+                Box(modifier = Modifier.size(10.dp).styledIndicator(CircleShape, chosen))
+            }
         }
         val hasNext = current < count - 1
         Icon(
             imageVector = MeshtasticIcons.KeyboardArrowRight,
             contentDescription = null,
-            tint = if (hasNext) active else inactive,
+            tint = rememberAnimatedColor(if (hasNext) active else inactive),
             modifier = Modifier.size(SLOT_ARROW_SIZE).clickable(enabled = hasNext, onClick = onNext),
         )
     }
 }
 
 private val SLOT_ARROW_SIZE = 28.dp
+
+/** MT_SW: the kind of card a page of saved radios has, and what it is drawn from, kept while it fades away. */
+private enum class PageCard {
+    Shown,
+    Connecting,
+    Saved,
+}
+
+private data class PageBody(val kind: PageCard, val radio: RadioChoice?, val ownButtons: (@Composable () -> Unit)?)
 
 /** Visual state for the connection screen's [AnimatedContent] transition between the three card body variants. */
 private enum class ConnectionUiState {

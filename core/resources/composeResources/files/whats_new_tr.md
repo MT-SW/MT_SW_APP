@@ -33,6 +33,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Yumuşak cihaz kartları (tüm sürümler).** „Bağlan” ekranındaki kartlarda düğmeler ve çizgiler yumuşakça solup geri gelir ve kart yüksekliği akıcı biçimde değişir; animasyonlar kapalıyken hiçbir şey hareket etmez.
 - **Bağlantılar: „Listeden kaldır“ yalnızca bağlantısı kesilmiş cihazda görünür.**
 - Etkinlik penceresinin başlığında, telefonu eğdiğinizde (Android 13 ve sonrası) veya fareyi hareket ettirdiğinizde oynayan holografik bir parıltı var.
 - Cihaz ekranı kendi göstergesinin renkleriyle gösterilir: ekran önizlemesinde ve 3D modelin üzerinde (model bu renkleri veriyorsa). 3D model, cihazın canlı ekranını Android, bilgisayar, iPhone/iPad ve tarayıcıda aynı şekilde gösterir.

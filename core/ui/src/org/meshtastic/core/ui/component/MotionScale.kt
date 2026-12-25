@@ -18,6 +18,7 @@
 
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
@@ -387,6 +388,46 @@ fun sidePagesTransition(): AnimatedContentTransitionScope<Int>.() -> ContentTran
                 scaleOut(tween(ms, easing = Decelerate), targetScale = SIDE_PAGE_SHRINK)
             (enter togetherWith exit) using SizeTransform(clip = false) { _, _ -> tween(ms, easing = Decelerate) }
         }
+    }
+}
+
+/**
+ * MT_SW: what is on a card (its buttons and the lines that change with them) fades from one set to the next while the
+ * card grows or shrinks to fit, at the pace of turning between cards. Nothing moves with animations off.
+ */
+@Composable
+fun <S> cardContentTransition(): AnimatedContentTransitionScope<S>.() -> ContentTransform {
+    val scale = rememberMotionScale()
+    return {
+        if (scale <= 0f) {
+            (EnterTransition.None togetherWith ExitTransition.None) using SizeTransform(clip = false) { _, _ -> snap() }
+        } else {
+            val ms = (SIDE_PAGE_MS * scale).roundToInt().coerceAtLeast(1)
+            (fadeIn(tween(ms)) togetherWith fadeOut(tween(ms / 2))) using
+                SizeTransform(clip = false) { _, _ -> tween(ms, easing = Decelerate) }
+        }
+    }
+}
+
+/**
+ * MT_SW: shows [state] and, when it changes, fades to the new one with [cardContentTransition]. A change that leaves
+ * [contentKey] the same (a counter going up) is drawn at once.
+ */
+@Composable
+fun <S> SwapMotion(
+    state: S,
+    modifier: Modifier = Modifier,
+    contentKey: (S) -> Any? = { it },
+    content: @Composable (S) -> Unit,
+) {
+    AnimatedContent(
+        targetState = state,
+        modifier = modifier,
+        transitionSpec = cardContentTransition(),
+        contentKey = contentKey,
+        label = "swap",
+    ) {
+        content(it)
     }
 }
 

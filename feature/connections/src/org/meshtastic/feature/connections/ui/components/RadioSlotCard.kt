@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.connections.ui.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,8 +53,10 @@ import org.meshtastic.core.resources.radio_slot_use
 import org.meshtastic.core.resources.radio_status_connecting
 import org.meshtastic.core.resources.radio_status_disconnected
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.RadioPlate
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.cardContentTransition
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -93,8 +96,11 @@ fun RadioSlotCard(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
-            if (radio != null && offersProfileWindows) {
-                ProfileWindowInfo(modifier = Modifier.align(Alignment.CenterEnd))
+            ExpandMotion(
+                visible = radio != null && offersProfileWindows,
+                modifier = Modifier.align(Alignment.CenterEnd),
+            ) {
+                ProfileWindowInfo()
             }
         }
         Icon(
@@ -103,62 +109,100 @@ fun RadioSlotCard(
             modifier = Modifier.size(40.dp),
             tint = MaterialTheme.colorScheme.outlineVariant,
         )
-        if (radio == null) {
-            Text(
-                text =
-                stringResource(
-                    when {
-                        AppProfiles.isMain -> Res.string.radio_slot_empty
-                        AppProfiles.windows?.opensTabs == true -> Res.string.mtsw_profile_place_tab
-                        else -> Res.string.mtsw_profile_place_window
-                    },
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.outline,
-            )
-            return@Column
+        AnimatedContent(
+            targetState = SlotBody(radio, elsewhereButtons, ownButtons),
+            modifier = Modifier.fillMaxWidth(),
+            transitionSpec = cardContentTransition(),
+            // A line of progress that only counts up is not a new set of things.
+            contentKey = { it.key },
+            label = "radio_slot_body",
+        ) { (radio, elsewhereButtons, ownButtons) ->
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                if (radio == null) {
+                    Text(
+                        text =
+                        stringResource(
+                            when {
+                                AppProfiles.isMain -> Res.string.radio_slot_empty
+                                AppProfiles.windows?.opensTabs == true -> Res.string.mtsw_profile_place_tab
+                                else -> Res.string.mtsw_profile_place_window
+                            },
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
+                    return@Column
+                }
+                RadioPlate(radio)
+                // Nothing here chooses or connects a device another window has; it can only be closed there.
+                if (radio.openElsewhere) {
+                    val shown = radio.shownIn != PlaceView.None && radio.status != RadioStatus.Disconnected
+                    // Connected and shown somewhere says it all in one line; connected and shown nowhere reads as below.
+                    if (!shown || radio.status != RadioStatus.Connected) RadioStateText(radio)
+                    if (shown) ShownWhereText(radio.shownIn)
+                    elsewhereButtons?.invoke()
+                    return@Column
+                }
+                // MT_SW: the device stays connected here while its window gets ready; nothing to press meanwhile.
+                if (radio.opening) {
+                    Text(
+                        text =
+                        stringResource(
+                            if (AppProfiles.windows?.opensTabs == true) {
+                                Res.string.mtsw_profile_opening_tab
+                            } else {
+                                Res.string.mtsw_profile_opening_window
+                            },
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center,
+                    )
+                    return@Column
+                }
+                RadioStateText(radio)
+                if (ownButtons != null) {
+                    ownButtons()
+                    return@Column
+                }
+                RadioSlotButtons(
+                    radio.status,
+                    onUse = onUse,
+                    onDisconnect = onDisconnect,
+                    onRemove = onRemove,
+                    windowButton = windowButton,
+                )
+            }
         }
-        RadioPlate(radio)
-        // Nothing here chooses or connects a device another window has; it can only be closed there.
-        if (radio.openElsewhere) {
-            val shown = radio.shownIn != PlaceView.None && radio.status != RadioStatus.Disconnected
-            // Connected and shown somewhere says it all in one line; connected and shown nowhere reads as below.
-            if (!shown || radio.status != RadioStatus.Connected) RadioStateText(radio)
-            if (shown) ShownWhereText(radio.shownIn)
-            elsewhereButtons?.invoke()
-            return@Column
-        }
-        // MT_SW: the device stays connected here while its window gets ready; nothing to press meanwhile.
-        if (radio.opening) {
-            Text(
-                text =
-                stringResource(
-                    if (AppProfiles.windows?.opensTabs == true) {
-                        Res.string.mtsw_profile_opening_tab
-                    } else {
-                        Res.string.mtsw_profile_opening_window
-                    },
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                textAlign = TextAlign.Center,
-            )
-            return@Column
-        }
-        RadioStateText(radio)
-        if (ownButtons != null) {
-            ownButtons()
-            return@Column
-        }
-        RadioSlotButtons(
-            radio.status,
-            onUse = onUse,
-            onDisconnect = onDisconnect,
-            onRemove = onRemove,
-            windowButton = windowButton,
-        )
     }
+}
+
+/** MT_SW: what a card shows under its picture; the buttons go with it so that they fade out as they were. */
+private data class SlotBody(
+    val radio: RadioChoice?,
+    val elsewhereButtons: (@Composable () -> Unit)?,
+    val ownButtons: (@Composable () -> Unit)?,
+) {
+    val key: List<Any?>
+        get() =
+            listOf(
+                radio?.address,
+                radio?.name,
+                radio?.shortName,
+                radio?.nodeNum,
+                radio?.progress != null,
+                radio?.status,
+                radio?.openElsewhere,
+                radio?.shownIn,
+                radio?.opening,
+                elsewhereButtons != null,
+                ownButtons != null,
+            )
 }
 
 @Composable

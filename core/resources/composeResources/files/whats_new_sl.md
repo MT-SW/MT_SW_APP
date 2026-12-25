@@ -33,6 +33,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Gladke kartice naprav (vse različice).** Gumbi in črte na karticah v »Poveži« se nežno pojavljajo in izginjajo, kartica pa gladko spreminja višino; ob izklopljenih animacijah se nič ne premika.
 - **Povezave: »Odstrani s seznama« samo pri prekinjeni napravi.**
 - Glava okna o dogodku ima holografski lesk, ki se premika ob nagibanju telefona (Android 13 in novejši) ali premikanju miške.
 - Zaslon naprave je prikazan v barvah njenega zaslona: v predogledu zaslona in na 3D-modelu (ko jih model navaja). 3D-model prikazuje živi zaslon naprave enako v sistemu Android, na računalniku, iPhonu/iPadu in v brskalniku.

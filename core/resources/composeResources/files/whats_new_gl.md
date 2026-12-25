@@ -33,6 +33,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- **Tarxetas de dispositivo suaves (todas as versións).** Os botóns e as liñas das tarxetas en «Conectar» esvanécense e aparecen suavemente, e a tarxeta cambia de altura con suavidade; coas animacións desactivadas non se move nada.
 - **Conexións: «Eliminar da lista» só para un dispositivo desconectado.**
 - A cabeceira da xanela do evento ten un brillo holográfico que se move ao inclinar o teléfono (Android 13 ou posterior) ou mover o rato.
 - A pantalla do dispositivo móstrase coas cores do seu visor: na vista previa e no modelo 3D (cando o modelo as indica). O modelo 3D amosa a pantalla do dispositivo en directo do mesmo xeito en Android, computador, iPhone/iPad e no navegador.

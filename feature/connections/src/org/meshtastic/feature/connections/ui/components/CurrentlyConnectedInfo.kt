@@ -54,9 +54,11 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.disconnect
 import org.meshtastic.core.resources.rssi
 import org.meshtastic.core.resources.unknown
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.MaterialBatteryInfo
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.Rssi
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -159,19 +161,19 @@ fun CurrentlyConnectedInfo(
                 unknownLabel = text.unknownLabel,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (bleDevice != null) {
-                    Rssi(rssi = rssi, label = text.rssiLabel)
-                }
-                corner?.let { CardCorner(it) }
+                ExpandMotion(value = rssi.takeIf { bleDevice != null }) { Rssi(rssi = it, label = text.rssiLabel) }
+                ExpandMotion(value = corner) { CardCorner(it) }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NodeChip(node = node, onClick = { onNavigateToNodeDetails(it.num) })
 
             Column(modifier = Modifier.weight(1f, fill = true)) {
-                Text(text = node.effectiveLongName, style = MaterialTheme.typography.titleMediumEmphasized)
+                SwapMotion(node.effectiveLongName) {
+                    Text(text = it, style = MaterialTheme.typography.titleMediumEmphasized)
+                }
 
-                text.firmwareVersion?.let { firmwareVersion ->
+                ExpandMotion(value = text.firmwareVersion) { firmwareVersion ->
                     Text(
                         text = firmwareVersion,
                         style = MaterialTheme.typography.bodySmall,
@@ -182,11 +184,15 @@ fun CurrentlyConnectedInfo(
             }
         }
 
-        text.loraSummary?.let { LoraRow(summary = it, onClick = onClickLora) }
+        ExpandMotion(value = text.loraSummary) { summary ->
+            SwapMotion(summary) { LoraRow(summary = it, onClick = onClickLora) }
+        }
 
-        onPrintLabel?.let { ConnectLabelButton(onClick = it) }
+        ExpandMotion(value = onPrintLabel) { ConnectLabelButton(onClick = it) }
 
-        ownButtons?.invoke() ?: DisconnectButton(onClick = onClickDisconnect, label = text.disconnectLabel)
+        SwapMotion(ownButtons, contentKey = { it != null }) { own ->
+            own?.invoke() ?: DisconnectButton(onClick = onClickDisconnect, label = text.disconnectLabel)
+        }
     }
 }
 

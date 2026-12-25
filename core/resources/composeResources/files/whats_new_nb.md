@@ -33,6 +33,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Jevne enhetskort (alle versjoner).** Knapper og linjer på kortene i «Koble til» toner rolig ut og inn, og kortet endrer høyde jevnt; når animasjoner er av, beveger ingenting seg.
 - **Tilkoblinger: «Fjern fra listen» bare for en frakoblet enhet.**
 - Overskriften i arrangementsvinduet har en holografisk glans som beveger seg når du vipper telefonen (Android 13 og nyere) eller flytter musen.
 - Enhetens skjerm vises i fargene til skjermen: i forhåndsvisningen og på 3D-modellen (når modellen oppgir dem). 3D-modellen viser enhetens skjerm direkte på samme måte på Android, datamaskin, iPhone/iPad og i nettleseren.

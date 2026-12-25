@@ -59,8 +59,10 @@ import org.meshtastic.core.resources.disconnect
 import org.meshtastic.core.resources.reconnecting
 import org.meshtastic.core.resources.stop_connecting
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SideMotion
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.bleScanRequiresLocationServices
@@ -126,7 +128,7 @@ fun ConnectingDeviceInfo(
             SideMotion(visible = !detail.canConnect) { ProgressSpinner(size = 40.dp) }
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = deviceName, style = MaterialTheme.typography.headlineSmall)
+                SwapMotion(deviceName) { Text(text = it, style = MaterialTheme.typography.headlineSmall) }
                 Text(text = deviceAddress, style = MaterialTheme.typography.bodyLarge)
                 val retry = detail.retry
                 val statusLabel = rememberSettledPhase(detail.status)?.let { stringResource(it) }.orEmpty()
@@ -144,44 +146,49 @@ fun ConnectingDeviceInfo(
 
                         else -> stringResource(Res.string.connection_retry_now, retry.attempt)
                     }
-                Text(
-                    text = primaryLabel,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                localized?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
-                detail.failure?.let { failure ->
+                // The countdown ticks in place; a new step fades in.
+                SwapMotion(primaryLabel, contentKey = { if (retry == null) it else retry.attempt }) {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                ExpandMotion(value = localized) { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
+                ExpandMotion(value = detail.failure) { failure ->
                     Text(
                         text = stringResource(failure),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
-                if (detail.canConnect) {
+                ExpandMotion(visible = detail.canConnect) {
                     Text(
                         text = stringResource(Res.string.connection_stopped_retrying_select),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
             }
-            corner?.let { CardCorner(it, modifier = Modifier.align(Alignment.Top)) }
+            ExpandMotion(value = corner, modifier = Modifier.align(Alignment.Top)) { CardCorner(it) }
         }
 
         // MT_SW: the steps of this attempt as a short list, finished ones ticked.
-        ConnectionSteps(connectionState)
+        SwapMotion(connectionState, contentKey = { it::class }) { ConnectionSteps(it) }
 
-        if (ownButtons != null) {
-            ownButtons()
-            return@Column
-        }
-        if (detail.canConnect) {
-            Button(onClick = onClickConnect, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.connect))
+        SwapMotion(ownButtons, contentKey = { it != null }) { own ->
+            if (own != null) {
+                own()
+            } else {
+                Column {
+                    ExpandMotion(visible = detail.canConnect, modifier = Modifier.fillMaxWidth()) {
+                        Button(onClick = onClickConnect, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(Res.string.connect))
+                        }
+                    }
+                    SwapMotion(disconnectLabel) { DisconnectButton(onClick = onClickDisconnect, label = it) }
+                    belowDisconnect()
+                }
             }
-        }
-        Column {
-            DisconnectButton(onClick = onClickDisconnect, label = disconnectLabel)
-            belowDisconnect()
         }
     }
 }

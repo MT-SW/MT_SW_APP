@@ -33,6 +33,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Kartela të lëmuara të pajisjeve (të gjitha versionet).** Butonat dhe vijat në kartelat te „Lidh” zbehen butësisht dhe kthehen, ndërsa kartela ndryshon lartësinë me lëmi; me animacionet të fikura, asgjë nuk lëviz.
 - **Lidhjet: „Hiq nga lista“ vetëm për një pajisje të shkëputur.**
 - Kreu i dritares së ngjarjes ka një shkëlqim holografik që lëviz kur anoni telefonin (Android 13 e lart) ose lëvizni miun.
 - Ekrani i pajisjes shfaqet me ngjyrat e ekranit të saj: në parapamje dhe mbi modelin 3D (kur modeli i jep ato). Modeli 3D e tregon ekranin e drejtpërdrejtë të pajisjes njësoj në Android, kompjuter, iPhone/iPad dhe në shfletues.

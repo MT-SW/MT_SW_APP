@@ -33,6 +33,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **Tarjetas de dispositivo suaves (todas las versiones).** Los botones y las líneas de las tarjetas en «Conectar» se desvanecen y reaparecen suavemente, y la tarjeta cambia de altura con suavidad; con las animaciones apagadas no se mueve nada.
 - **Conexiones: «Quitar de la lista» solo para un dispositivo desconectado.**
 - La cabecera de la ventana del evento tiene un brillo holográfico que se mueve al inclinar el teléfono (Android 13 o posterior) o mover el ratón.
 - La pantalla del dispositivo se muestra con los colores de su visor: en la vista previa y en el modelo 3D (cuando el modelo los indica). El modelo 3D muestra la pantalla del dispositivo en directo de la misma forma en Android, ordenador, iPhone/iPad y en el navegador.
