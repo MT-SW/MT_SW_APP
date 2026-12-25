@@ -16,10 +16,19 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -28,13 +37,19 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import kotlinx.coroutines.delay
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.util.LocalSnackbarManager
 import org.meshtastic.core.ui.util.SnackbarManager
 
 /**
  * Shared composable that observes [SnackbarManager.events] and provides a global [SnackbarHostState].
  *
- * It renders a [SnackbarHost] using the provided [hostModifier] over the provided [content], and provides
+ * It renders an [AnimatedSnackbarHost] using the provided [hostModifier] over the provided [content], and provides
  * [LocalSnackbarManager] to it.
  */
 @Composable
@@ -63,10 +78,62 @@ fun MeshtasticSnackbarProvider(
 
     Box(modifier = modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalSnackbarManager provides snackbarManager, content = content)
-        SnackbarHost(
+        AnimatedSnackbarHost(
             hostState = snackbarHostState,
-            snackbar = { StyledSnackbar(it) },
             modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding().then(hostModifier),
         )
     }
 }
+
+/**
+ * MT_SW: our message bar slides up from the bottom and slides back down. The host of the Material library only fades it
+ * for a moment, which looked like the bar appearing and vanishing at once. The times it stays are the library's.
+ */
+@Composable
+fun AnimatedSnackbarHost(hostState: SnackbarHostState, modifier: Modifier = Modifier) {
+    val current = hostState.currentSnackbarData
+    val accessibility = LocalAccessibilityManager.current
+    LaunchedEffect(current) {
+        if (current == null) return@LaunchedEffect
+        val hasAction = current.visuals.actionLabel != null
+        val millis =
+            when (current.visuals.duration) {
+                SnackbarDuration.Short -> SHORT_MS
+                SnackbarDuration.Long -> LONG_MS
+                SnackbarDuration.Indefinite -> Long.MAX_VALUE
+            }
+        delay(
+            accessibility?.calculateRecommendedTimeoutMillis(
+                originalTimeoutMillis = millis,
+                containsIcons = true,
+                containsText = true,
+                containsControls = hasAction,
+            ) ?: millis,
+        )
+        current.dismiss()
+    }
+    val enterMs = rememberMotionMillis(ENTER_BAR_MS, UiOptions.POP_MOTION_SCALE)
+    val exitMs = rememberMotionMillis(EXIT_BAR_MS, UiOptions.POP_MOTION_SCALE)
+    AnimatedContent(
+        targetState = current,
+        modifier = modifier.fillMaxWidth(),
+        contentAlignment = Alignment.BottomCenter,
+        transitionSpec = {
+            (slideInVertically(tween(enterMs)) { it } + fadeIn(tween(enterMs)))
+                .togetherWith(slideOutVertically(tween(exitMs)) { it } + fadeOut(tween(exitMs)))
+                .using(SizeTransform(clip = false))
+        },
+        label = "snackbar",
+    ) { data ->
+        if (data == null) {
+            Box(Modifier.fillMaxWidth())
+        } else {
+            StyledSnackbar(data, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        }
+    }
+}
+
+private const val SHORT_MS = 4_000L
+private const val LONG_MS = 10_000L
+private const val ENTER_BAR_MS = 300
+private const val EXIT_BAR_MS = 260

@@ -50,6 +50,7 @@ import org.maplibre.compose.map.MapState
 import org.maplibre.spatialk.geojson.Position
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.antenna.PlannerHandoff
+import org.meshtastic.core.ui.component.BottomBarMotion
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.util.MapViewProvider
@@ -403,11 +404,8 @@ private fun rememberMapScreenState(waypointId: Int?, plannerNodeNum: Int?, focus
  */
 @Composable
 private fun BoxScope.BoxAuthoringSlot(editing: WaypointEditing, mapState: MapState) {
-    if (editing.boxDraft == null) return
-
-    BoxAuthoringBar(
-        onCancel = editing.onCancelBox,
-        onUseVisibleRegion = { mapState.viewport?.visibleBounds()?.toBoundingBox()?.let(editing.onUseVisibleRegion) },
+    BottomBarMotion(
+        visible = editing.boxDraft != null,
         modifier =
         Modifier.align(Alignment.BottomCenter)
             .padding(
@@ -415,7 +413,14 @@ private fun BoxScope.BoxAuthoringSlot(editing: WaypointEditing, mapState: MapSta
                 end = AUTHORING_BAR_SIDE.dp,
                 bottom = AUTHORING_BAR_BOTTOM.dp + LocalFloatingBarInset.current,
             ),
-    )
+    ) {
+        BoxAuthoringBar(
+            onCancel = editing.onCancelBox,
+            onUseVisibleRegion = {
+                mapState.viewport?.visibleBounds()?.toBoundingBox()?.let(editing.onUseVisibleRegion)
+            },
+        )
+    }
 }
 
 /**

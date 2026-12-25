@@ -31,6 +31,8 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -81,6 +83,30 @@ fun FadeMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Compos
         modifier = modifier,
         enter = if (ms <= 0) EnterTransition.None else fadeIn(tween(ms, easing = Decelerate)),
         exit = if (ms <= 0) ExitTransition.None else fadeOut(tween(ms, easing = Decelerate)),
+    ) {
+        content()
+    }
+}
+
+/** MT_SW: a bar at the foot of a screen: it slides up from below and slides back down, never appearing at once. */
+@Composable
+fun BottomBarMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val ms = rememberMotionMillis((MOTION_APPEAR_MS * SLIDE_SLOWER).toInt(), UiOptions.POP_MOTION_SCALE)
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter =
+        if (ms <= 0) {
+            EnterTransition.None
+        } else {
+            slideInVertically(tween(ms, easing = Decelerate)) { it } + fadeIn(tween(ms, easing = Decelerate))
+        },
+        exit =
+        if (ms <= 0) {
+            ExitTransition.None
+        } else {
+            slideOutVertically(tween(ms, easing = Decelerate)) { it } + fadeOut(tween(ms, easing = Decelerate))
+        },
     ) {
         content()
     }

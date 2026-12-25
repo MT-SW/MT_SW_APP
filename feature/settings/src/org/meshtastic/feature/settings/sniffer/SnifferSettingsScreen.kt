@@ -33,7 +33,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -73,13 +72,13 @@ import org.meshtastic.core.resources.sniffer_warning_compatibility
 import org.meshtastic.core.resources.sniffer_warning_message
 import org.meshtastic.core.resources.sniffer_warning_title
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.AnimatedSnackbarHost
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
-import org.meshtastic.core.ui.component.StyledSnackbar
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.settings.export.rememberLogExportSaver
 import org.meshtastic.feature.settings.export.rememberLogImportPicker
@@ -277,7 +276,7 @@ fun SnifferSettingsScreen(
                 onClickChip = {},
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) { StyledSnackbar(it) } },
+        snackbarHost = { AnimatedSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             loadedLog?.let { log ->

@@ -58,7 +58,6 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -156,6 +155,7 @@ import org.meshtastic.core.resources.wifi_provision_success_ssh_unavailable
 import org.meshtastic.core.resources.wifi_provision_success_username
 import org.meshtastic.core.resources.wifi_provision_success_username_value
 import org.meshtastic.core.resources.wifi_provisioning
+import org.meshtastic.core.ui.component.AnimatedSnackbarHost
 import org.meshtastic.core.ui.component.AutoLinkText
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
@@ -170,7 +170,6 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SecretTextField
 import org.meshtastic.core.ui.component.SosBarAction
-import org.meshtastic.core.ui.component.StyledSnackbar
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -311,7 +310,7 @@ internal fun WifiProvisionScreenContent(
                 actions = { SosBarAction() },
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) { StyledSnackbar(it) } },
+        snackbarHost = { AnimatedSnackbarHost(snackbarHostState) },
     ) { padding ->
         Box(modifier = Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             Column(modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxSize().animateContentSize()) {
