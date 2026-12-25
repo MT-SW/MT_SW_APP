@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -90,7 +91,12 @@ fun DisplayNameSection(node: Node, onSaveDisplayName: (Int, String) -> Unit, mod
                         },
                         enabled = edited,
                     ) {
-                        Icon(imageVector = MeshtasticIcons.Save, contentDescription = stringResource(Res.string.save))
+                        Icon(
+                            imageVector = MeshtasticIcons.Save,
+                            contentDescription = stringResource(Res.string.save),
+                            // Gold while there is something to save, grey otherwise.
+                            tint = if (edited) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                        )
                     }
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

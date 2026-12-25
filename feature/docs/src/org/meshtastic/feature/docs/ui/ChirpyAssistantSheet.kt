@@ -45,6 +45,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetValue
@@ -67,6 +68,7 @@ import com.mikepenz.markdown.m3.Markdown
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.resources.Res as CoreRes
 import org.meshtastic.core.resources.chirpy
 import org.meshtastic.core.resources.chirpy_assistant_title
 import org.meshtastic.core.resources.chirpy_checking
@@ -91,7 +93,6 @@ import org.meshtastic.feature.docs.model.AIDocAssistantSessionState
 import org.meshtastic.feature.docs.model.ChirpyMessage
 import org.meshtastic.feature.docs.model.ChirpyRole
 import org.meshtastic.feature.docs.model.ModelReadiness
-import org.meshtastic.core.resources.Res as CoreRes
 
 /** Chirpy AI Assistant bottom sheet with chat UI. Hidden entirely when the assistant reports unsupported. */
 @Composable
@@ -190,6 +191,8 @@ private fun ChirpyChatSheet(
                         Icon(
                             imageVector = MeshtasticIcons.Send,
                             contentDescription = stringResource(CoreRes.string.send),
+                            // Gold while there is something to send, grey otherwise.
+                            tint = if (canSend) MaterialTheme.colorScheme.primary else LocalContentColor.current,
                         )
                     }
                 },

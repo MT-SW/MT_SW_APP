@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -176,7 +177,12 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                         },
                         enabled = hoursValue != null,
                     ) {
-                        Icon(imageVector = MeshtasticIcons.Save, contentDescription = stringResource(Res.string.save))
+                        Icon(
+                            imageVector = MeshtasticIcons.Save,
+                            contentDescription = stringResource(Res.string.save),
+                            // Gold while there is something to save, grey otherwise.
+                            tint = if (hoursValue != null) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                        )
                     }
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
