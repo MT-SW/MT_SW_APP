@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -40,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.contentDescription
@@ -457,6 +459,8 @@ private fun PublicKeyItem(publicKeyBytes: ByteArray, labelRes: StringResource, i
         modifier =
         Modifier.fillMaxWidth()
             .defaultMinSize(minHeight = 48.dp)
+            .padding(horizontal = PILL_OUTER_H.dp, vertical = PILL_OUTER_V.dp)
+            .clip(RoundedCornerShape(PILL_CORNER.dp))
             .combinedClickable(
                 onLongClick = {
                     if (!isPlaceholder) {
@@ -466,7 +470,7 @@ private fun PublicKeyItem(publicKeyBytes: ByteArray, labelRes: StringResource, i
                 onLongClickLabel = copyLabel,
                 onClick = {},
             )
-            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .padding(horizontal = PILL_INNER_H.dp, vertical = PILL_INNER_V.dp)
             .semantics(mergeDescendants = true) {
                 contentDescription = contentDescriptionText
                 isSensitiveData = true

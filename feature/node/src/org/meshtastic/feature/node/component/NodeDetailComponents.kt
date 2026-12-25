@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.Clipboard
@@ -54,6 +56,14 @@ import org.meshtastic.core.resources.copy
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.util.createClipEntry
+
+// MT_SW: the highlight of a row is a rounded pill inside the card, not a rectangle from edge to edge. The outer and the
+// inner padding add up to the former 20 and 8 dp, so the text stays where it was.
+internal const val PILL_CORNER = 18
+internal const val PILL_OUTER_H = 8
+internal const val PILL_OUTER_V = 2
+internal const val PILL_INNER_H = 12
+internal const val PILL_INNER_V = 6
 
 @Composable
 internal fun SectionCard(
@@ -131,13 +141,15 @@ internal fun InfoItem(
         modifier
             .fillMaxWidth()
             .defaultMinSize(minHeight = 48.dp) // Minimum touch target height
+            .padding(horizontal = PILL_OUTER_H.dp, vertical = PILL_OUTER_V.dp)
+            .clip(RoundedCornerShape(PILL_CORNER.dp))
             .combinedClickable(
                 onLongClick = { coroutineScope.launch { clipboard.setClipEntry(createClipEntry(value, label)) } },
                 onLongClickLabel = copyLabel, // Clear intent for accessibility
                 onClick = onClick ?: {},
                 role = if (onClick != null) Role.Button else null,
             )
-            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .padding(horizontal = PILL_INNER_H.dp, vertical = PILL_INNER_V.dp)
             .semantics(mergeDescendants = true) {
                 // Screen readers read as a unified data unit
                 contentDescription = contentDescriptionText
