@@ -357,8 +357,8 @@ internal fun QuickEmojiRow(
     quickEmojis: List<String>,
     onReact: (String) -> Unit,
     onMoreReactions: () -> Unit,
-    onMoreActions: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    onMoreActions: (() -> Unit)? = null,
 ) {
     Row(
         // Scrollable so seven 44dp touch targets never clip on narrow (320dp) sheets.

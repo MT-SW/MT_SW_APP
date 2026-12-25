@@ -59,7 +59,6 @@ import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraConstraints
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
-import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.interaction.ClickEvent
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.interaction.MapInteractions
@@ -172,7 +171,6 @@ fun rememberMeshMapState(
     /** Called with the nodes of a tapped cluster that cannot be zoomed apart any further. */
     onClusterMembers: (List<ClusterMember>) -> Unit = {},
     onWaypointClick: (Int) -> Unit = {},
-    /** The first corner of a box being authored, drawn so the tap reads as registered. */
     /** Location and heading state to draw a puck for and optionally follow. Null disables both. */
     locationState: LocationState? = null,
     /**
@@ -806,7 +804,7 @@ private fun MapFrameStats(mapState: MapState) {
                         if (slow > 0) {
                             Logger.i {
                                 "Mapa ($mapRendererUsed): klatek $frames, wolnych $slow, najdłuższa " +
-                                "przerwa $longest ms, " +
+                                    "przerwa $longest ms, " +
                                     "pochylenie ${mapState.cameraPosition.pitch.toInt()}°"
                             }
                         }

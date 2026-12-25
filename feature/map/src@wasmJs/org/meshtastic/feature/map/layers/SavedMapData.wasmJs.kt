@@ -26,7 +26,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okio.Path
 import okio.Path.Companion.toPath
-import org.khronos.webgl.Uint8Array
 import org.meshtastic.core.common.util.awaitOrThrowException
 import org.meshtastic.core.common.util.copyBytes
 import org.meshtastic.core.common.util.nowMillis
@@ -100,9 +99,9 @@ private fun sync() {
     runCatching {
         val present = HashSet<String>()
         fun visit(path: Path) {
-            val metadata = files.metadataOrNull(path) ?: return
-            if (metadata.isDirectory) {
-                files.list(path).forEach(::visit)
+            val metadata = files.metadataOrNull(path)
+            if (metadata == null || metadata.isDirectory) {
+                if (metadata != null) files.list(path).forEach(::visit)
                 return
             }
             val name = path.toString()
@@ -111,10 +110,11 @@ private fun sync() {
             if (kept[name] == stamp) return
             val bytes = files.read(path) { readByteArray() }
             kept[name] = stamp
-            val _ = putRow(database, name, stamp.savedAt.toDouble(), bytes.toUint8Array()).then { done ->
-                if (!done.toBoolean()) Logger.w { "Map data: the browser refused a file of ${stamp.size} bytes" }
-                done
-            }
+            val _ =
+                putRow(database, name, stamp.savedAt.toDouble(), bytes.toUint8Array()).then { done ->
+                    if (!done.toBoolean()) Logger.w { "Map data: the browser refused a file of ${stamp.size} bytes" }
+                    done
+                }
         }
         KEPT_FOLDERS.forEach { visit(root / it) }
         val gone = kept.keys.filterNot { it in present }
@@ -132,47 +132,4 @@ private fun syncEvery(millis: Int, tick: () -> Unit): Unit = js(
         setInterval(() => tick(), millis);
         addEventListener('pagehide', () => tick());
     }""",
-)
-
-private fun openDatabase(): Promise<JsAny> = js(
-    """new Promise((resolve, reject) => {
-        const request = indexedDB.open('mtsw-mapdata', 1);
-        request.onupgradeneeded = () => request.result.createObjectStore('files');
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-    })""",
-)
-
-/** All saved files as `[path, savedAt, bytes]`; none when the browser gives no database (some private windows). */
-private fun readRows(database: Promise<JsAny>): Promise<JsAny> = js(
-    """database.then((db) => new Promise((resolve, reject) => {
-        const tx = db.transaction('files', 'readonly');
-        const store = tx.objectStore('files');
-        const names = store.getAllKeys();
-        const values = store.getAll();
-        tx.oncomplete = () => resolve(names.result.map((n, i) => [n, values.result[i].t, values.result[i].b]));
-        tx.onerror = () => reject(tx.error);
-    })).catch(() => [])""",
-)
-
-private fun rowCount(rows: JsAny): Int = js("rows.length")
-
-private fun rowName(rows: JsAny, index: Int): String = js("rows[index][0]")
-
-private fun rowSavedAt(rows: JsAny, index: Int): Double = js("rows[index][1]")
-
-private fun rowBytes(rows: JsAny, index: Int): Uint8Array = js("rows[index][2]")
-
-/** Resolves to false when the file could not be kept (no space, no database). */
-private fun putRow(database: Promise<JsAny>, name: String, savedAt: Double, bytes: Uint8Array): Promise<JsBoolean> = js(
-    """database.then((db) => new Promise((resolve) => {
-        const tx = db.transaction('files', 'readwrite');
-        tx.objectStore('files').put({ t: savedAt, b: bytes }, name);
-        tx.oncomplete = () => resolve(true);
-        tx.onabort = () => resolve(false);
-    })).catch(() => false)""",
-)
-
-private fun deleteRow(database: Promise<JsAny>, name: String): Unit = js(
-    """{ database.then((db) => db.transaction('files', 'readwrite').objectStore('files').delete(name)).catch(() => {}); }""",
 )

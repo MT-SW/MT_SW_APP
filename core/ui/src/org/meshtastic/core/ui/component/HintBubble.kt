@@ -39,8 +39,8 @@ import androidx.compose.ui.unit.dp
 import org.meshtastic.core.model.UiOptions
 
 /**
- * MT_SW: the hint over a button, shown inside a `TooltipBox`: a golden bar like the message bar instead of the white label
- * of the Material library. It grows out of the button under it.
+ * MT_SW: the hint over a button, shown inside a `TooltipBox`: a golden bar like the message bar instead of the white
+ * label of the Material library. It grows out of the button under it.
  */
 @Composable
 fun HintBubble(text: String, modifier: Modifier = Modifier) {
@@ -60,7 +60,7 @@ fun HintBubble(text: String, modifier: Modifier = Modifier) {
                 alpha = p
                 translationY = (1f - p) * RISE_DP.dp.toPx()
                 // From the middle of the lower edge, where the button is.
-                transformOrigin = TransformOrigin(0.5f, 1f)
+                transformOrigin = TransformOrigin(MIDDLE, 1f)
             }
             .padding(ROOM_DP.dp)
             // The same surface as the message bar at the foot of the screen, so both are as see-through as each other.
@@ -82,6 +82,7 @@ fun HintBubble(text: String, modifier: Modifier = Modifier) {
     }
 }
 
+private const val MIDDLE = 0.5f
 private const val CORNER_DP = 16
 private const val GROW_MS = 450
 private const val START_SCALE = 0.35f

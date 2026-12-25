@@ -45,7 +45,7 @@ fun ImportedLayersSlot(modifier: Modifier = Modifier, viewModel: MapLayersViewMo
     // Bounded here so a long list of imported layers never pushes the parts below it off the sheet.
     Box(modifier = modifier.fillMaxWidth().heightIn(max = 420.dp)) {
         CustomMapLayersSheet(
-            firstLine = Modifier.crossRoom(44.dp),
+            firstLineModifier = Modifier.crossRoom(44.dp),
             mapLayers = layers,
             onToggleVisibility = viewModel::toggleLayerVisibility,
             onRemoveLayer = viewModel::removeMapLayer,

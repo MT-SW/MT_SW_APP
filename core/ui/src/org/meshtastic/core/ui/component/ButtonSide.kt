@@ -61,6 +61,8 @@ fun ButtonRow(modifier: Modifier = Modifier, content: @Composable RowScope.() ->
  * A row of a description and its control (a switch, a button, an action icon, a close cross): the control stands after
  * the description, and before it for the left-handed. [gap] is the space between the two.
  */
+// The two orders never exist at once, so the slots keep their state.
+@Suppress("ContentSlotReused")
 @Composable
 fun SidedRow(
     control: @Composable RowScope.() -> Unit,
@@ -102,23 +104,22 @@ class RowSlots(val leading: (@Composable () -> Unit)?, val trailing: (@Composabl
 
 /** A row's [control] stands at its end; for the left-handed it stands at the start, before the row's [icon]. */
 @Composable
-fun rowSlots(control: @Composable () -> Unit, icon: (@Composable () -> Unit)? = null): RowSlots =
-    if (buttonsOnLeft()) {
-        RowSlots(
-            leading = {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(SIDED_GAP_DP.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    control()
-                    icon?.invoke()
-                }
-            },
-            trailing = null,
-        )
-    } else {
-        RowSlots(leading = icon, trailing = control)
-    }
+fun rowSlots(control: @Composable () -> Unit, icon: (@Composable () -> Unit)? = null): RowSlots = if (buttonsOnLeft()) {
+    RowSlots(
+        leading = {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(SIDED_GAP_DP.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                control()
+                icon?.invoke()
+            }
+        },
+        trailing = null,
+    )
+} else {
+    RowSlots(leading = icon, trailing = control)
+}
 
 /**
  * Room kept free for what stands over a corner of a row (the close cross of a window): [inset] at its end, or at its

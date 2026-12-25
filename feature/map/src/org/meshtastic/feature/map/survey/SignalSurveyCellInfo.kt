@@ -159,29 +159,34 @@ internal fun SignalSurveyCellCard(
                 }
                 ExpandMotion(visible = showReadings) { ReadingsList(reading.readings, names) }
             }
-            if (links.links.isNotEmpty()) {
-                Text(
-                    stringResource(Res.string.signal_survey_heard_directly),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-                // A square heard by many nodes would otherwise push names past the map's edge.
-                val scroll = rememberScrollState()
-                val bounded = Modifier.heightIn(max = LINKS_MAX_HEIGHT_DP.dp).verticalScrollWithBar(scroll)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = bounded) {
-                    links.links.forEach { link ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(10.dp).background(link.quality.color(), CircleShape))
-                            Text(link.name, modifier = Modifier.padding(start = 4.dp))
-                        }
-                    }
-                }
-            }
+            if (links.links.isNotEmpty()) HeardDirectly(links)
             if (links.unplaced > 0) {
                 Text(
                     pluralStringResource(Res.plurals.signal_survey_unplaced, links.unplaced, links.unplaced),
                     style = MaterialTheme.typography.bodySmall,
                 )
+            }
+        }
+    }
+}
+
+/** The nodes heard directly from the square. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HeardDirectly(links: SurveyLinks) {
+    Text(
+        stringResource(Res.string.signal_survey_heard_directly),
+        style = MaterialTheme.typography.labelLarge,
+        modifier = Modifier.padding(top = 8.dp),
+    )
+    // A square heard by many nodes would otherwise push names past the map's edge.
+    val scroll = rememberScrollState()
+    val bounded = Modifier.heightIn(max = LINKS_MAX_HEIGHT_DP.dp).verticalScrollWithBar(scroll)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = bounded) {
+        links.links.forEach { link ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(10.dp).background(link.quality.color(), CircleShape))
+                Text(link.name, modifier = Modifier.padding(start = 4.dp))
             }
         }
     }

@@ -47,6 +47,7 @@ dependencies@wasmJs:
 
 test-dependencies:
   - $libs.androidx.paging.common
+  - $libs.okio.fakefilesystem
 
 test-dependencies@jvm:
   - $libs.compose.multiplatform.ui.test

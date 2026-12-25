@@ -267,7 +267,6 @@ private fun CoordinateFields(side: PlannerSide, end: PlannerEnd, vm: PlannerView
 
     val latInvalid = latText.isNotBlank() && PlannerInput.parseCoordinate(latText, true) == null
     val lonInvalid = lonText.isNotBlank() && PlannerInput.parseCoordinate(lonText, false) == null
-    val lonError = if (lonInvalid) stringResource(Res.string.planner_error_longitude) else null
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         PlannerSubheading(text = stringResource(Res.string.planner_coordinates_title))
         OutlinedTextField(
@@ -300,22 +299,28 @@ private fun CoordinateFields(side: PlannerSide, end: PlannerEnd, vm: PlannerView
             shape = InputFieldShape,
             colors = inputFieldColors(),
         )
-        OutlinedTextField(
-            value = lonText,
-            onValueChange = { t ->
-                lonText = t
-                commit(latText, t)
-            },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(Res.string.planner_longitude)) },
-            singleLine = true,
-            isError = lonInvalid,
-            supportingText = lonError?.let { e -> { Text(e) } },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
-            shape = InputFieldShape,
-            colors = inputFieldColors(),
-        )
+        LongitudeField(lonText, lonInvalid) { t ->
+            lonText = t
+            commit(latText, t)
+        }
     }
+}
+
+@Composable
+private fun LongitudeField(value: String, invalid: Boolean, onValueChange: (String) -> Unit) {
+    val error = if (invalid) stringResource(Res.string.planner_error_longitude) else null
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(stringResource(Res.string.planner_longitude)) },
+        singleLine = true,
+        isError = invalid,
+        supportingText = error?.let { e -> { Text(e) } },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
+    )
 }
 
 @Composable

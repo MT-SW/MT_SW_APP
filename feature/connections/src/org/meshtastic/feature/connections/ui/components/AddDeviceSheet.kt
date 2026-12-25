@@ -93,7 +93,7 @@ internal fun AddDeviceDialog(
             AddDeviceForm(
                 onCancel = onHideDialog,
                 onClickAdd = onClickAdd,
-                firstField = Modifier.crossRoom(CROSS_ROOM_DP.dp),
+                modifier = Modifier.crossRoom(CROSS_ROOM_DP.dp),
             )
         }
     }
@@ -112,7 +112,7 @@ internal fun AddDeviceForm(
     onCancel: () -> Unit,
     onClickAdd: (address: String, fullAddress: String) -> Unit,
     /** MT_SW: keeps the address field clear of the window's cross. */
-    firstField: Modifier = Modifier,
+    modifier: Modifier = Modifier,
 ) {
     val addressState = rememberTextFieldState("")
     // Where a bare host is a WebSocket, an empty port is the scheme's own.
@@ -152,7 +152,7 @@ internal fun AddDeviceForm(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
                 supportingText = portProblemText.takeIf { webSocket },
                 isError = webSocket && portProblem != null,
-                modifier = firstField.fillMaxWidth(),
+                modifier = modifier.fillMaxWidth(),
                 shape = InputFieldShape,
                 colors = inputFieldColors(),
             )
@@ -172,23 +172,21 @@ internal fun AddDeviceForm(
                 colors = inputFieldColors(),
             )
 
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = buttonsArrangement(),
-            ) {
-                TextButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
-
-                Button(
-                    onClick = {
-                        manualAddress(addressState.text.toString(), portState.text.toString())?.let { fullAddress ->
-                            onClickAdd(fullAddress.drop(1), fullAddress)
-                        }
-                    },
-                ) {
-                    Text(stringResource(Res.string.add_network_device))
+            AddDeviceActions(onCancel) {
+                manualAddress(addressState.text.toString(), portState.text.toString())?.let { fullAddress ->
+                    onClickAdd(fullAddress.drop(1), fullAddress)
                 }
             }
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AddDeviceActions(onCancel: () -> Unit, onAdd: () -> Unit) {
+    FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = buttonsArrangement()) {
+        TextButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
+        Button(onClick = onAdd) { Text(stringResource(Res.string.add_network_device)) }
     }
 }
 

@@ -260,7 +260,7 @@ class AppSettingsBackupTest {
     }
 
     @Test
-    fun `the data bundle keeps the settings and leaves the database behind them`() {
+    fun `the data bundle keeps the settings and leaves the database behind them`() = scope.runTest {
         val database = byteArrayOf(83, 81, 76, 105, 116, 101)
         val settings = """{"format":"mt-sw-settings"}""".encodeToByteArray()
         val file = Buffer()

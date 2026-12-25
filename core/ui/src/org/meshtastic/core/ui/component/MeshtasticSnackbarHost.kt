@@ -53,6 +53,7 @@ import org.meshtastic.core.ui.util.LocalSnackbarManager
 import org.meshtastic.core.ui.util.SnackbarManager
 
 /** MT_SW: how much of the foot of the window the bottom tabs take, told by the bar to the message bar above it. */
+@Suppress("CompositionLocalAllowlist")
 internal val LocalBottomBarSpace = staticCompositionLocalOf<MutableState<Dp>?> { null }
 
 /**
