@@ -50,7 +50,6 @@ internal actual fun DeviceModelScene(
     screen: GlbBounds?,
     screenFrame: DisplayImage?,
     screenColors: ScreenColors?,
-    screenColors: ScreenColors?,
 ) {
     if (!visible) return
     val currentOnError by rememberUpdatedState(onError)
