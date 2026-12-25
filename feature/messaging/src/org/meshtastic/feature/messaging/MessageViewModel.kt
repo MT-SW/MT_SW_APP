@@ -318,14 +318,25 @@ class MessageViewModel(
             }
             .stateInWhileSubscribed(emptyList())
 
+    /** Typing only marks the words; the list goes to a result once the search was confirmed (Enter or an arrow). */
+    private val _searchSubmitted = MutableStateFlow(false)
+    val searchSubmitted: StateFlow<Boolean> = _searchSubmitted.asStateFlow()
+
     /** The currently focused search result message (for scroll-to-match). */
     val currentSearchResult: StateFlow<Message?> =
-        combine(searchResults, _searchResultIndex) { results, index -> results.getOrNull(index) }
+        combine(searchResults, _searchResultIndex, _searchSubmitted) { results, index, submitted ->
+            if (submitted) results.getOrNull(index) else null
+        }
             .stateInWhileSubscribed(null)
 
     fun setSearchQuery(query: String) {
         _searchQuery.value = query
         _searchResultIndex.value = 0
+        _searchSubmitted.value = false
+    }
+
+    fun submitSearch() {
+        _searchSubmitted.value = true
     }
 
     fun navigateToNextResult() {
@@ -345,6 +356,7 @@ class MessageViewModel(
         if (!_isSearchActive.value) {
             _searchQuery.value = ""
             _searchResultIndex.value = 0
+            _searchSubmitted.value = false
         }
     }
 
@@ -352,6 +364,7 @@ class MessageViewModel(
         _isSearchActive.value = false
         _searchQuery.value = ""
         _searchResultIndex.value = 0
+        _searchSubmitted.value = false
     }
 
     // endregion

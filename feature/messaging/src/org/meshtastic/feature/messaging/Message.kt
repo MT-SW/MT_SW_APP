@@ -338,6 +338,7 @@ fun MessageScreen(
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val searchResults by viewModel.searchResults.collectAsStateWithLifecycle()
     val searchResultIndex by viewModel.searchResultIndex.collectAsStateWithLifecycle()
+    val searchSubmitted by viewModel.searchSubmitted.collectAsStateWithLifecycle()
     val currentSearchResult by viewModel.currentSearchResult.collectAsStateWithLifecycle()
     val translationAvailable by viewModel.translationAvailable.collectAsStateWithLifecycle()
     val translationDialogState by viewModel.translationDialogState.collectAsStateWithLifecycle()
@@ -744,7 +745,9 @@ fun MessageScreen(
                         query = searchQuery,
                         onQueryChange = viewModel::setSearchQuery,
                         onClose = viewModel::closeSearch,
-                        resultCount = searchResults.size,
+                        // The counter and the arrows come once the search is confirmed with Enter.
+                        resultCount = if (searchSubmitted) searchResults.size else 0,
+                        onSearch = viewModel::submitSearch,
                         currentIndex = searchResultIndex,
                         onPrevious = viewModel::navigateToPreviousResult,
                         onNext = viewModel::navigateToNextResult,
