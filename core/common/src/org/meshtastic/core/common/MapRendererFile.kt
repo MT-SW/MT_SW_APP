@@ -25,3 +25,6 @@ const val MAP_RENDERER_FILE = "map-renderer.txt"
 
 /** The state written over the file's content to have the trial run again, after "build|". */
 const val MAP_RENDERER_AGAIN = "again"
+
+/** What the map draws with in this run ("Vulkan" or "OpenGL"), null before a map was opened. Shown in the settings. */
+var mapRendererInUse: String? = null

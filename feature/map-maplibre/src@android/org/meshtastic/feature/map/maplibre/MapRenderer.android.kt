@@ -45,6 +45,7 @@ import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.RenderBackend
 import org.maplibre.compose.map.RenderOptions
 import org.meshtastic.core.common.MAP_RENDERER_FILE
+import org.meshtastic.core.common.mapRendererInUse
 import java.io.File
 import kotlin.time.TimeSource
 
@@ -197,6 +198,8 @@ internal actual fun rememberMapRenderOptions(primary: Boolean): RenderOptions {
     val choice = if (primary) MapRenderer.resolve(context) else MapRenderer.choice
     val vulkan = choice == MapRendererChoice.Vulkan || (primary && choice == MapRendererChoice.Trial)
     if (primary) mapRendererUsed = if (vulkan) "Vulkan" else "OpenGL"
+    // A small map alone must not say what the main one draws with, unless no main map has been open.
+    if (primary || mapRendererInUse == null) mapRendererInUse = if (vulkan) "Vulkan" else "OpenGL"
     return remember(vulkan) {
         RenderOptions {
             maximumFps = MAP_MAXIMUM_FPS

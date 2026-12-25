@@ -31,7 +31,10 @@ import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.MAP_RENDERER_AGAIN
 import org.meshtastic.core.common.MAP_RENDERER_FILE
+import org.meshtastic.core.common.mapRendererInUse
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.mtsw_map_engine_now
+import org.meshtastic.core.resources.mtsw_map_engine_unknown
 import org.meshtastic.core.resources.mtsw_map_renderer_reset
 import org.meshtastic.core.resources.mtsw_map_renderer_reset_summary
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -60,6 +63,17 @@ internal actual fun MapRendererRow() {
             text = stringResource(Res.string.mtsw_map_renderer_reset_summary),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        val engine = mapRendererInUse
+        Text(
+            text =
+            if (engine == null) {
+                stringResource(Res.string.mtsw_map_engine_unknown)
+            } else {
+                stringResource(Res.string.mtsw_map_engine_now, engine)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(top = 4.dp),
         )
     }
 }
