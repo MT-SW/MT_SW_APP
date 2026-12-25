@@ -188,7 +188,8 @@ private fun DatabaseGate(askedForDatabase: Boolean) {
                 val handoff = TabHandoff.honorReleaseRequests()
                 onDispose { handoff.stop() }
             }
-            // Saved buildings, hikes and propagation areas must be back before any screen reads them.
+            // Saved hikes, buildings, propagation areas, planner results and device history must be back before any screen
+            // or service reads them.
             val mapDataRestored by
                 produceState(initialValue = false) {
                     restoreSavedMapData()

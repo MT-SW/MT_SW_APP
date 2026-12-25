@@ -36,8 +36,11 @@ import kotlin.js.Promise
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-/** The folders next to the map layers that hold data the user keeps: buildings, hikes and propagation areas. */
-private val KEPT_FOLDERS = listOf("buildings", "trips", "propagation")
+/**
+ * The folders next to the map layers that hold data the user keeps: buildings, hikes, propagation areas, the planner's
+ * remembered results and the history of the device comparison.
+ */
+private val KEPT_FOLDERS = listOf("buildings", "trips", "propagation", "planner", "device_history")
 
 private const val SYNC_EVERY_MS = 1_000
 
@@ -58,8 +61,8 @@ private var restored = false
 private val kept = HashMap<String, Stamp>()
 
 /**
- * Brings the saved buildings, hikes and propagation areas back from IndexedDB into the in-memory files, then writes
- * every later change through. To be awaited before anything reads them: the stores read their files synchronously.
+ * Brings the saved files of [KEPT_FOLDERS] back from IndexedDB into the in-memory files, then writes every later change
+ * through. To be awaited before anything reads them: the stores read their files synchronously.
  */
 suspend fun restoreSavedMapData(): Unit = restoring.withLock {
     if (restored) return@withLock
