@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Aardkromming halverwege</string>
+    <string name="planner_basic_fresnel">Straal van de Fresnelzone halverwege</string>
+    <string name="planner_basic_margin_ab">Marge A → B zonder obstakels</string>
+    <string name="planner_basic_margin_ba">Marge B → A zonder obstakels</string>
+    <string name="planner_basic_notice">Er zijn geen terreingegevens, dus alleen wat ze niet nodig heeft wordt berekend. De marges gaan uit van een open pad zonder obstakels: de echte kunnen veel slechter zijn. Verbind voor het volledige resultaat met internet, of sla het terrein rond beide punten van tevoren op (Terreinpanorama → Terrein opslaan).</string>
+</resources>

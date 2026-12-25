@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Zakřivení Země v polovině trasy</string>
+    <string name="planner_basic_fresnel">Poloměr Fresnelovy zóny v polovině trasy</string>
+    <string name="planner_basic_margin_ab">Rezerva A → B bez překážek</string>
+    <string name="planner_basic_margin_ba">Rezerva B → A bez překážek</string>
+    <string name="planner_basic_notice">Nejsou data o terénu, takže se počítá jen to, co je nepotřebuje. Rezervy počítají s volnou cestou bez překážek, skutečné mohou být mnohem horší. Pro úplný výsledek se připojte k internetu nebo dříve uložte terén kolem obou bodů (Panorama terénu → Uložit terén).</string>
+</resources>

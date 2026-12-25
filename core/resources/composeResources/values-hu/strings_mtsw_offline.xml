@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Földgömb-görbület félúton</string>
+    <string name="planner_basic_fresnel">Fresnel-zóna sugara félúton</string>
+    <string name="planner_basic_margin_ab">Tartalék A → B akadályok nélkül</string>
+    <string name="planner_basic_margin_ba">Tartalék B → A akadályok nélkül</string>
+    <string name="planner_basic_notice">Nincs terepadat, ezért csak az számítódik ki, amihez nem kell. A tartalékok akadálymentes, nyílt utat feltételeznek; a valódiak ennél sokkal rosszabbak is lehetnek. A teljes eredményhez csatlakozzon az internetre, vagy előzetesen mentse el a terepet mindkét pont körül (Tereppanoráma → Terep mentése).</string>
+</resources>

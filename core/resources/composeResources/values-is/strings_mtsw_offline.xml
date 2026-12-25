@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Ferill jarðar á miðri leið</string>
+    <string name="planner_basic_fresnel">Radíus Fresnel-svæðisins á miðri leið</string>
+    <string name="planner_basic_margin_ab">Framlegð A → B án hindrana</string>
+    <string name="planner_basic_margin_ba">Framlegð B → A án hindrana</string>
+    <string name="planner_basic_notice">Engin landsgögn eru til, svo aðeins er reiknað það sem þarf þau ekki. Framlegðirnar gera ráð fyrir opinni leið án hindrana: raunverulegar framlegðir geta verið mun verri. Fyrir heildarniðurstöðuna tengstu við netið eða vistaðu landið umhverfis báða punktana fyrirfram (Landslagspanórama → Vista landslag).</string>
+</resources>

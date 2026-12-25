@@ -266,18 +266,16 @@ class MapLibreMapViewProvider(
                 },
             )
 
-            if (plannerBridge.pickingSide != null) {
-                PlannerMapPickBanner(
-                    bridge = plannerBridge,
-                    modifier =
-                    Modifier.align(Alignment.BottomCenter)
-                        .padding(
-                            start = AUTHORING_BAR_SIDE.dp,
-                            end = AUTHORING_BAR_SIDE.dp,
-                            bottom = AUTHORING_BAR_BOTTOM.dp + LocalFloatingBarInset.current,
-                        ),
-                )
-            }
+            PlannerMapPickBanner(
+                bridge = plannerBridge,
+                modifier =
+                Modifier.align(Alignment.BottomCenter)
+                    .padding(
+                        start = AUTHORING_BAR_SIDE.dp,
+                        end = AUTHORING_BAR_SIDE.dp,
+                        bottom = AUTHORING_BAR_BOTTOM.dp + LocalFloatingBarInset.current,
+                    ),
+            )
 
             BoxAuthoringSlot(editing = waypoints, mapState = mapState)
 

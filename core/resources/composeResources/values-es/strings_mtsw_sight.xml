@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">El terreno tapa la visibilidad</string>
     <string name="planner_sight_clear">La visibilidad está despejada</string>
-    <string name="planner_sight_info">El veredicto de arriba tiene tres estados: la visibilidad está despejada (al menos el 60 % de la primera zona de Fresnel está libre), parcialmente tapada (la línea recta pasa, pero el terreno entra en la zona) y tapada (el terreno cruza la línea). En el gráfico, el terreno que estorba se marca en color. Un nodo no informa de la altura de la antena: para un router o una estación base el planificador usa 10 m, para los demás nodos 2 m; conviene corregirlo si se conoce el valor real.</string>
+    <string name="planner_sight_info">El veredicto de arriba tiene tres estados: la visibilidad es clara (al menos el 60 % de la primera zona de Fresnel está libre), parcialmente bloqueada (la línea recta pasa, pero el terreno entra en la zona) y bloqueada (el terreno cruza la línea). En el gráfico, el terreno que estorba se marca con color. Un nodo no informa de la altura de la antena: el planificador usa 25 m para un router o repetidor, 10 m para una estación base y 2 m para los demás nodos; cámbiala si sabes un valor mejor.</string>
     <string name="planner_sight_partial">Zona de Fresnel parcialmente tapada</string>
 </resources>

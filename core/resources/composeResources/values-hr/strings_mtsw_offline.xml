@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Zakrivljenost Zemlje na pola puta</string>
+    <string name="planner_basic_fresnel">Polumjer Fresnelove zone na pola puta</string>
+    <string name="planner_basic_margin_ab">Rezerva A → B bez prepreka</string>
+    <string name="planner_basic_margin_ba">Rezerva B → A bez prepreka</string>
+    <string name="planner_basic_notice">Nema podataka o terenu, pa se izračunava samo ono što ih ne treba. Rezerve pretpostavljaju otvoreni put bez prepreka: stvarne mogu biti znatno lošije. Za potpuni rezultat spojite se na internet ili prethodno spremite teren oko obje točke (Panorama terena → Spremi teren).</string>
+</resources>

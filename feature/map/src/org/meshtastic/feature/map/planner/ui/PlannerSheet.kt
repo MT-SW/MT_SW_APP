@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.planner_disclaimer
 import org.meshtastic.core.resources.planner_pick_banner
 import org.meshtastic.core.resources.planner_title
 import org.meshtastic.core.resources.planner_title_by
+import org.meshtastic.core.ui.component.BottomBarMotion
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -119,9 +120,18 @@ class PlannerMapBridge(
  */
 @Composable
 fun PlannerMapPickBanner(bridge: PlannerMapBridge, modifier: Modifier = Modifier) {
-    val side = bridge.pickingSide ?: return
+    val picking = bridge.pickingSide
+    // While the bar slides away it still shows the point it asked for.
+    var last by remember { mutableStateOf(picking) }
+    if (picking != null) last = picking
+    BottomBarMotion(visible = picking != null, modifier = modifier) {
+        last?.let { PickBar(bridge, it) }
+    }
+}
+
+@Composable
+private fun PickBar(bridge: PlannerMapBridge, side: PlannerSide) {
     Surface(
-        modifier = modifier,
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.inverseSurface,
         contentColor = MaterialTheme.colorScheme.inverseOnSurface,
@@ -151,8 +161,7 @@ fun PlannerMapPickBanner(bridge: PlannerMapBridge, modifier: Modifier = Modifier
  * The MT_SW Planner as a full-height bottom sheet. While [PlannerMapBridge.pickingSide] is set the sheet is hidden (its
  * state lives in the [PlannerViewModel]) so the user can tap the map; the tap sets the point and the sheet returns.
  *
- * [nodeNum]: when given, side A is preset from that node every time the sheet opens; otherwise side A is preset from
- * the connected station on first use (when it has a position).
+ * [nodeNum] names the node "find the best place" was asked around. The planner fills in no point by itself otherwise.
  */
 @Composable
 fun PlannerSheet(
@@ -192,27 +201,19 @@ fun PlannerSheet(
             bridge.cancelPick()
             return@LaunchedEffect
         }
-        if (nodeNum != null) {
+        // The planner fills in no point by itself. Only "find the best place" around a node, which names it, does.
+        val radius = BestSiteRequest.radiusKm.value
+        if (nodeNum != null && radius != null) {
+            BestSiteRequest.radiusKm.value = null
             val found =
                 withTimeoutOrNull(NODE_WAIT_MS) { vm.nodesWithPosition.first { l -> l.any { it.num == nodeNum } } }
             vm.selectSide(PlannerSide.A)
-            if (found != null) vm.setPointFromNode(PlannerSide.A, nodeNum)
-            val radius = BestSiteRequest.radiusKm.value
-            // Checking the sight to another node: the far end is our own station unless one was already chosen.
-            if (radius == null && found != null && found.none { it.num == nodeNum && it.isOurs }) {
-                vm.useStationAsFarEnd(nodeNum)
+            if (found != null) {
+                vm.setPointFromNode(PlannerSide.A, nodeNum)
+                vm.setCoverageSide(PlannerSide.A)
+                vm.setSiteRadiusKm(radius)
+                vm.findBestSites()
             }
-            if (radius != null) {
-                BestSiteRequest.radiusKm.value = null
-                if (found != null) {
-                    vm.setCoverageSide(PlannerSide.A)
-                    vm.setSiteRadiusKm(radius)
-                    vm.findBestSites()
-                }
-            }
-        } else if (!vm.uiState.value.a.isComplete) {
-            val found = withTimeoutOrNull(NODE_WAIT_MS) { vm.nodesWithPosition.first { l -> l.any { it.isOurs } } }
-            if (found != null) vm.useStation(PlannerSide.A)
         }
     }
 

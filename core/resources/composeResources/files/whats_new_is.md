@@ -32,7 +32,8 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
-- **Tengingaskipuleggjari: útsýnið í fljótu bragði.** Dómur í orðum (útsýni óhindrað, svæði að hluta hindrað, landslag hindrar), landslagið í veginum merkt á myndinni, frá hnút er punktur B strax stöðin, beinar eru reiknaðir með 10 m mastri og landslag reiknaðrar tengingar er áfram í tækinu.
+- **Tengingaskipuleggjari: útsýnið í fljótu bragði.** Dómur í orðum, landið sem truflar er merkt á myndritinu, beinar eru reiknaðir með 25 m mastri og grunnstöðvar með 10 m, þú velur punktana A og B sjálf(ur), vistað landslag virkar án nets á öllu sínu svæði, og án landsgagna reiknar skipuleggjarinn það sem hægt er og segir hvað vantar.
+- Upplýsingastikurnar neðst á skjánum renna mjúklega inn og út. Upplýsingastika birtist fyrir ofan flipana og hylur þá ekki.
 - **Android: kortið velur sjálft hraðari teikniaðferðina.** Ráði tækið ekki við hana fer kortið aftur í þá fyrri. Það er athugað aftur eftir hverja uppfærslu.
 - **Þrívíddarlíkan tækisins í vafranum**, með bakgrunni og mjúkri birtingu (líka á iPhone/iPad).
 - **Rólegri hnúta- og spjalllistar.** Ferðin efst er helmingi hægari og hemlar greinilega, og strok niður þeytir listanum ekki lengur.

@@ -32,7 +32,8 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
-- **Planifikatè lyen an: vi a dyanm.** Yon jijman an mo (vi a klè, zòn nan bloke an pati, teren an bloke), teren ki nan chemen an make sou graf la, depi yon nœud, pwen B se dirèkteman estasyon an, routè yo kalkile ak yon ma 10 m, epi teren yon lyen kalkile a rete sou aparèy la.
+- **Planifikatè lyen an: vi a dyanm.** Yon jijman an mo, tè ki bloke a make sou graf la, routeur yo pran ak yon ma 25 m ak estasyon baz yo ak 10 m, ou chwazi pwen A ak B ou menm, tè ki sove a mache san entènèt sou tout zòn li an, epi san done sou tè a planifikatè a kalkile sa li kapab epi di sa ki manke.
+- Bann enfòmasyon ki anba ekran an glisse nan dousman ak soti nan dousman. Yon bann enfòmasyon parèt sou onglè yo epi li pa kouvri yo.
 - **Android: kat la chwazi pou kont li fason ki pi rapid pou desine.** Si aparèy la pa kapab, kat la tounen nan ansyen fason an. Li verifye ankò apre chak mizajou.
 - **Modèl 3D aparèy la nan navigatè a**, ak yon fon epi li parèt dousman (sou iPhone/iPad tou).
 - **Lis ne ak konvèsasyon pi kalm.** Retou anlè a de fwa pi dousman epi li frennen klè, e yon kout dwèt anba pa fè lis la kouri ankò.

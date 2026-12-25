@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.feature.map.planner.Atmosphere
+import org.meshtastic.feature.map.planner.BasicLink
 import org.meshtastic.feature.map.planner.BestSite
 import org.meshtastic.feature.map.planner.Coverage
 import org.meshtastic.feature.map.planner.CoverageInput
@@ -79,6 +80,7 @@ data class PlannerResults(
     val comparison: MeasuredComparison?,
     val error: PlannerError?,
     val clutter: PlannerClutterStatus = PlannerClutterStatus.Idle,
+    val basic: BasicLink? = null,
 )
 
 private const val MAX_NEIGHBOURS = 12
@@ -143,7 +145,7 @@ class PlannerComputer(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: PlannerElevationException) {
-                return empty(mapElevation(e), status, k, n0)
+                return empty(mapElevation(e), status, k, n0).copy(basic = basicLink(state, pa, pb, k, n0, conditions))
             } catch (e: Exception) {
                 return empty(PlannerError.COMPUTE_FAILED, status, k, n0)
             }
@@ -429,6 +431,31 @@ class PlannerComputer(
         k: Double = PlannerUiState.DEFAULT_K,
         n0: Double = PlannerUiState.DEFAULT_N0,
     ): PlannerResults = PlannerResults(null, null, null, null, status, k, n0, 0.0, null, error)
+
+    private fun basicLink(
+        state: PlannerUiState,
+        pa: GeoPoint,
+        pb: GeoPoint,
+        k: Double,
+        n0: Double,
+        conditions: PropagationConditions?,
+    ): BasicLink {
+        val atmo = atmosphericLossDb(state.frequencyMHz, conditions, Geodesy.distanceM(pa, pb) / 1000.0)
+        return LinkBudget.withoutTerrain(
+            LinkInput(
+                a = linkEnd(state.a, pa, 0.0, pb, elevationDeg(state.a, 0.0, state.b, 0.0, pa, pb)),
+                b = linkEnd(state.b, pb, 0.0, pa, elevationDeg(state.b, 0.0, state.a, 0.0, pb, pa)),
+                frequencyMHz = state.frequencyMHz,
+                bandwidthKhz = state.bandwidthKhz,
+                spreadingFactor = state.spreadingFactor,
+                noiseFigureDb = state.noiseFigureDb,
+                kFactor = k,
+                surfaceRefractivity = n0,
+                extraLossDb = state.effectiveExtraLossDb + atmo,
+                groundReflection = false,
+            ),
+        )
+    }
 
     private fun mapElevation(e: PlannerElevationException): PlannerError = when (e.failure) {
         PlannerElevationFailure.NETWORK -> PlannerError.ELEVATION_OFFLINE

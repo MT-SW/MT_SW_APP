@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Curbura Pământului la jumătatea drumului</string>
+    <string name="planner_basic_fresnel">Raza zonei Fresnel la jumătatea drumului</string>
+    <string name="planner_basic_margin_ab">Marjă A → B fără obstacole</string>
+    <string name="planner_basic_margin_ba">Marjă B → A fără obstacole</string>
+    <string name="planner_basic_notice">Nu există date despre teren, deci se calculează doar ceea ce nu are nevoie de ele. Marjele presupun un traseu deschis, fără obstacole: cele reale pot fi mult mai slabe. Pentru rezultatul complet, conectați-vă la internet sau salvați din timp terenul din jurul celor două puncte (Panorama terenului → Salvați terenul).</string>
+</resources>

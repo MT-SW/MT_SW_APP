@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Καμπυλότητα της Γης στη μέση</string>
+    <string name="planner_basic_fresnel">Ακτίνα της ζώνης Fresnel στη μέση</string>
+    <string name="planner_basic_margin_ab">Περιθώριο A → B χωρίς εμπόδια</string>
+    <string name="planner_basic_margin_ba">Περιθώριο B → A χωρίς εμπόδια</string>
+    <string name="planner_basic_notice">Δεν υπάρχουν δεδομένα εδάφους, γι’ αυτό υπολογίζεται μόνο ό,τι δεν τα χρειάζεται. Τα περιθώρια προϋποθέτουν ανοιχτή διαδρομή χωρίς εμπόδια· τα πραγματικά μπορεί να είναι πολύ χειρότερα. Για το πλήρες αποτέλεσμα συνδεθείτε στο διαδίκτυο ή αποθηκεύστε νωρίτερα το έδαφος γύρω και από τα δύο σημεία (Πανοραμική προβολή εδάφους → Αποθήκευση εδάφους).</string>
+</resources>

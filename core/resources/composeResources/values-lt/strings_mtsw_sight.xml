@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Reljefas užstoja vaizdą</string>
     <string name="planner_sight_clear">Vaizdas laisvas</string>
-    <string name="planner_sight_info">Aukščiau pateiktas vertinimas turi tris būsenas: vaizdas laisvas (laisva mažiausiai 60 % pirmosios Fresnelio zonos), iš dalies užstota (tiesi linija praeina, bet reljefas patenka į zoną) ir užstota (reljefas kerta liniją). Diagramoje trukdantis reljefas pažymėtas spalva. Mazgas neteikia antenos aukščio: maršrutizatoriui ar bazinei stotiai planuotojas naudoja 10 m, kitiems mazgams – 2 m; jei tikroji reikšmė žinoma, ją galima pakeisti.</string>
+    <string name="planner_sight_info">Aukščiau pateiktas vertinimas turi tris būsenas: vaizdas laisvas (bent 60% pirmosios Frenelio zonos laisva), iš dalies uždengtas (tiesi linija praeina, bet reljefas įsiterpia į zoną) ir uždengtas (reljefas kerta liniją). Grafike trukdantis reljefas pažymėtas spalva. Mazgas neteikia antenos aukščio: planuotojas naudoja 25 m maršrutizatoriui ar kartotuvui, 10 m bazinei stotiai ir 2 m kitiems mazgams. Pakeiskite, jei žinote geresnę reikšmę.</string>
     <string name="planner_sight_partial">Fresnelio zona iš dalies užstota</string>
 </resources>

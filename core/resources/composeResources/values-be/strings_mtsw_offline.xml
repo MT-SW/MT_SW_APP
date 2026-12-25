@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Выпукласць Зямлі на сярэдзіне</string>
+    <string name="planner_basic_fresnel">Радыус зоны Фрэнеля на сярэдзіне</string>
+    <string name="planner_basic_margin_ab">Запас A → B без перашкод</string>
+    <string name="planner_basic_margin_ba">Запас B → A без перашкод</string>
+    <string name="planner_basic_notice">Няма даных пра рэльеф, таму лічыцца толькі тое, што іх не патрабуе. Запасы разлічаны на адкрыты шлях без перашкод, сапраўдныя могуць быць значна горшыя. Для поўнага выніку падключыцеся да інтэрнэту або раней захавайце рэльеф вакол абедзвюх кропак (Панарама рэльефу → Захаваць рэльеф).</string>
+</resources>

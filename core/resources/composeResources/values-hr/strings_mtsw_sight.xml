@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Teren zaklanja vidljivost</string>
     <string name="planner_sight_clear">Vidljivost je slobodna</string>
-    <string name="planner_sight_info">Ocjena iznad ima tri stanja: vidljivost je slobodna (najmanje 60 % prve Fresnelove zone je slobodno), djelomično zaklonjena (ravna crta prolazi, ali teren ulazi u zonu) i zaklonjena (teren siječe liniju). Na grafikonu je teren koji smeta označen bojom. Čvor ne prijavljuje visinu antene: za usmjerivač ili baznu stanicu planer uzima 10 m, za ostale čvorove 2 m; vrijednost je moguće promijeniti ako je poznata stvarna.</string>
+    <string name="planner_sight_info">Ocjena iznad ima tri stanja: vidljivost je čista (najmanje 60 % prve Fresnelove zone je slobodno), djelomično zaklonjena (ravna linija prolazi, ali teren ulazi u zonu) i zaklonjena (teren siječe liniju). Na grafikonu je teren koji smeta označen bojom. Čvor ne javlja visinu antene: planer uzima 25 m za ruter ili ponavljač, 10 m za baznu stanicu i 2 m za ostale čvorove; promijenite ako znate bolju vrijednost.</string>
     <string name="planner_sight_partial">Fresnelova zona djelomično zaklonjena</string>
 </resources>

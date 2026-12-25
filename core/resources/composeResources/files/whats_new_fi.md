@@ -32,7 +32,8 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
-- **Linkkisuunnittelija: näkyvyys yhdellä silmäyksellä.** Sanallinen arvio (näkyvyys vapaa, vyöhyke osittain peitossa, maasto peittää), tiellä oleva maasto merkitty kaavioon, solmusta piste B on heti asema, reitittimet lasketaan 10 m mastolla ja lasketun linkin maasto pysyy laitteella.
+- **Linkkisuunnittelija: näkyvyys yhdellä silmäyksellä.** Sanallinen arvio, häiritsevä maasto merkitty kaavioon, reitittimet lasketaan 25 m mastolla ja tukiasemat 10 m mastolla, pisteet A ja B valitset itse, tallennettu maasto toimii ilman nettiä koko alueellaan, ja ilman maastotietoja suunnittelija laskee sen, mikä on mahdollista, ja kertoo, mitä puuttuu.
+- Ruudun alareunan tietopalkit liukuvat sujuvasti sisään ja ulos. Tietopalkki ilmestyy välilehtien yläpuolelle eikä peitä niitä.
 - **Android: kartta valitsee itse nopeamman piirtotavan.** Jos laite ei selviä siitä, kartta palaa aiempaan. Tarkistus tehdään uudelleen jokaisen päivityksen jälkeen.
 - **Laitteen 3D-malli selaimessa**, taustalla ja pehmeällä ilmestymisellä (myös iPhonella/iPadilla).
 - **Rauhallisemmat solmu- ja keskusteluluettelot.** Paluu ylös on puolet hitaampi ja jarruttaa näkyvästi, eikä pyyhkäisy alas enää päästä luetteloa kiitämään.

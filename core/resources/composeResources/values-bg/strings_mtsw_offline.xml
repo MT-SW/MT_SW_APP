@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Изпъкналост на Земята по средата</string>
+    <string name="planner_basic_fresnel">Радиус на зоната на Френел по средата</string>
+    <string name="planner_basic_margin_ab">Запас A → B без препятствия</string>
+    <string name="planner_basic_margin_ba">Запас B → A без препятствия</string>
+    <string name="planner_basic_notice">Няма данни за терена, затова се изчислява само онова, което не ги изисква. Запасите приемат открит път без препятствия: реалните може да са много по-лоши. За пълния резултат свържете се с интернет или предварително запазете терена около двете точки (Панорама на терена → Запази терена).</string>
+</resources>

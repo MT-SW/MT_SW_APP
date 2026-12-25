@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Curvatura della Terra a metà percorso</string>
+    <string name="planner_basic_fresnel">Raggio della zona di Fresnel a metà percorso</string>
+    <string name="planner_basic_margin_ab">Margine A → B senza ostacoli</string>
+    <string name="planner_basic_margin_ba">Margine B → A senza ostacoli</string>
+    <string name="planner_basic_notice">Mancano i dati del terreno, quindi si calcola solo ciò che non ne ha bisogno. I margini presuppongono un percorso libero senza ostacoli: quelli reali possono essere molto peggiori. Per il risultato completo connettiti a internet oppure salva in anticipo il terreno intorno ai due punti (Panoramica del terreno → Salva terreno).</string>
+</resources>

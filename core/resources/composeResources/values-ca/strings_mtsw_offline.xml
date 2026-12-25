@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Curvatura de la Terra a mig camí</string>
+    <string name="planner_basic_fresnel">Radi de la zona de Fresnel a mig camí</string>
+    <string name="planner_basic_margin_ab">Marge A → B sense obstacles</string>
+    <string name="planner_basic_margin_ba">Marge B → A sense obstacles</string>
+    <string name="planner_basic_notice">No hi ha dades del terreny, així que només es calcula el que no en necessita. Els marges suposen un camí obert sense obstacles: els reals poden ser molt pitjors. Per al resultat complet, connecta’t a internet o, abans, desa el terreny al voltant dels dos punts (Panorama del terreny → Desa el terreny).</string>
+</resources>

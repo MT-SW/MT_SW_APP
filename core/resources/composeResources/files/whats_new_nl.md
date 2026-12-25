@@ -32,7 +32,8 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
-- **Linkplanner: het zicht in één oogopslag.** Een oordeel in woorden (zicht vrij, zone deels geblokkeerd, terrein blokkeert), het terrein in de weg op de grafiek gemarkeerd, vanaf een knoop is punt B meteen het station, routers worden met een mast van 10 m gerekend, en het terrein van een berekende link blijft op het apparaat.
+- **Linkplanner: het zicht in één oogopslag.** Een oordeel in woorden, het terrein dat in de weg zit gemarkeerd in de grafiek, routers met een mast van 25 m en basisstations met 10 m, je kiest de punten A en B zelf, opgeslagen terrein werkt offline in het hele gebied, en zonder terreingegevens rekent de planner uit wat kan en zegt wat ontbreekt.
+- De informatiebalken onderaan het scherm schuiven soepel in en uit. Een informatiebalk verschijnt boven de tabbladen en bedekt ze niet.
 - **Android: de kaart kiest zelf de snellere manier van tekenen.** Lukt dat op een apparaat niet, dan gaat de kaart terug naar de vorige manier. Na elke update wordt opnieuw gecontroleerd.
 - **3D-model van het apparaat in de browser**, met achtergrond en vloeiend verschijnen (ook op iPhone/iPad).
 - **Rustigere knooppunten- en chatlijsten.** Terug naar boven gaat twee keer zo langzaam en remt zichtbaar, en een veeg omlaag laat de lijst niet meer voorbijschieten.

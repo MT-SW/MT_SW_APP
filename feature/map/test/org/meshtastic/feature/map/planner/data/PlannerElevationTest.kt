@@ -18,6 +18,8 @@ package org.meshtastic.feature.map.planner.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
+import okio.Path.Companion.toPath
+import okio.fakefilesystem.FakeFileSystem
 import org.meshtastic.feature.map.planner.GeoPoint
 import org.meshtastic.feature.map.terrain.ElevationTile
 import org.meshtastic.feature.map.terrain.MapterhornEndpoints
@@ -29,6 +31,7 @@ import kotlin.math.sinh
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -55,6 +58,23 @@ class PlannerElevationTest {
         tileDecoder = { tile ?: throw IllegalStateException("bad") },
         ioContext = Dispatchers.Unconfined,
     )
+
+    @Test
+    fun savedWideAreaServesAnotherPlaceWithoutInternet() = runTest {
+        val f = FakeFetcher()
+        val e =
+            PlannerElevation(
+                fetcherFactory = { f },
+                tileDecoder = { ramp() },
+                ioContext = Dispatchers.Unconfined,
+                store = TerrainStore(FakeFileSystem(), "/terrain".toPath()),
+            )
+        assertTrue(e.saveArea(GeoPoint(50.0, 20.0), 100.0) { _, _ -> })
+        f.fail = true
+        assertNotNull(e.altitudeAt(50.3, 20.3))
+        e.prepareArea(GeoPoint(50.1, 20.1), 15.0)
+        e.profile(GeoPoint(50.0, 20.0), GeoPoint(50.3, 20.3))
+    }
 
     @Test
     fun altitudeIsBilinearAndCached() = runTest {

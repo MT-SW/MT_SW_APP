@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Jordkrumning halvveis</string>
+    <string name="planner_basic_fresnel">Radius i Fresnel-sonen halvveis</string>
+    <string name="planner_basic_margin_ab">Margin A → B uten hindringer</string>
+    <string name="planner_basic_margin_ba">Margin B → A uten hindringer</string>
+    <string name="planner_basic_notice">Ingen terrengdata, så bare det som ikke trenger dem beregnes. Marginene forutsetter en åpen vei uten hindringer: de reelle kan være mye dårligere. For fullstendig resultat, koble til internett, eller lagre terrenget rundt begge punktene på forhånd (Terrengpanorama → Lagre terreng).</string>
+</resources>

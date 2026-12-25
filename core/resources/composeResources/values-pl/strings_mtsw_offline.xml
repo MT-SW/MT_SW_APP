@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Wypukłość Ziemi w połowie drogi</string>
+    <string name="planner_basic_fresnel">Promień strefy Fresnela w połowie drogi</string>
+    <string name="planner_basic_margin_ab">Zapas A → B bez przeszkód</string>
+    <string name="planner_basic_margin_ba">Zapas B → A bez przeszkód</string>
+    <string name="planner_basic_notice">Brak danych terenu, więc liczę tylko to, co ich nie wymaga. Zapasy zakładają otwartą trasę bez przeszkód: prawdziwe mogą być dużo gorsze. Pełny wynik dostaniesz z internetem albo gdy wcześniej zapiszesz teren wokół obu punktów (Panorama terenu → Zapisz teren).</string>
+</resources>

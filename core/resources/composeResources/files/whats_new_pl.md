@@ -32,7 +32,8 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
-- **Planer łącza: widoczność na pierwszy rzut oka.** Ocena słowna (widoczność czysta, strefa częściowo zasłonięta, teren zasłania), przeszkody zaznaczone na wykresie, z węzła punkt B to od razu Twoja stacja, routery liczone z masztem 10 m, a teren policzonego łącza zostaje na urządzeniu.
+- **Planer łącza: widoczność na pierwszy rzut oka.** Ocena słowna, przeszkody zaznaczone na wykresie, routery liczone z masztem 25 m, stacje bazowe 10 m, punkty A i B wybierasz sam, zapisany teren działa bez internetu w całym obszarze, a bez danych terenu planer liczy to, co się da, i mówi, czego brakuje.
+- Informacyjne paski na dole ekranu płynnie się wsuwają i wysuwają. Pasek z informacją pojawia się nad zakładkami i ich nie zasłania.
 - **Android: mapa sama wybiera szybszy sposób rysowania.** Gdy urządzenie sobie z nim nie radzi, mapa wraca do dotychczasowego. Sprawdza to od nowa po każdej aktualizacji.
 - **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
 - **Model 3D urządzenia: tło i płynne pojawianie się.** Na iPhonie/iPadzie ma tło jak w innych wersjach, a okno pojawia się i znika spokojnie, tło razem z modelem (suwak „pojawianie się” w Wyglądzie).

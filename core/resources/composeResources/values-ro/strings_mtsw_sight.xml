@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Terenul blochează vederea</string>
     <string name="planner_sight_clear">Vederea este liberă</string>
-    <string name="planner_sight_info">Verdictul de mai sus are trei stări: vederea este liberă (cel puțin 60% din prima zonă Fresnel este liberă), parțial blocată (linia dreaptă trece, dar terenul intră în zonă) și blocată (terenul taie linia). Pe grafic, terenul care stă în cale este marcat cu culoare. Un nod nu raportează înălțimea antenei: pentru un router sau o stație de bază, planificatorul consideră 10 m, pentru celelalte noduri 2 m; valoarea poate fi modificată dacă se cunoaște cea reală.</string>
+    <string name="planner_sight_info">Verdictul de mai sus are trei stări: vederea este liberă (cel puțin 60% din prima zonă Fresnel este liberă), parțial blocată (linia dreaptă trece, dar terenul intră în zonă) și blocată (terenul taie linia). Pe grafic, terenul care stă în cale este marcat cu culoare. Un nod nu raportează înălțimea antenei: planificatorul folosește 25 m pentru un router sau repetor, 10 m pentru o stație de bază și 2 m pentru celelalte noduri; schimbați-o dacă știți o valoare mai bună.</string>
     <string name="planner_sight_partial">Zona Fresnel este parțial blocată</string>
 </resources>

@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Terreni e bllokon pamjen</string>
     <string name="planner_sight_clear">Pamja është e lirë</string>
-    <string name="planner_sight_info">Vendimi më sipër ka tri gjendje: pamja është e lirë (të paktën 60% e zonës së parë të Fresnel-it është e lirë), pjesërisht e bllokuar (vija e drejtë kalon, por terreni hyn në zonë) dhe e bllokuar (terreni pret vijën). Në grafik, terreni që pengon shënohet me ngjyrë. Një nyjë nuk raporton lartësinë e antenës: për një router ose stacion bazë planifikuesi merr 10 m, për nyjet e tjera 2 m; vlera mund të ndryshohet nëse dihet lartësia reale.</string>
+    <string name="planner_sight_info">Vlerësimi më sipër ka tre gjendje: pamja është e lirë (të paktën 60% e zonës së parë Fresnel është e lirë), pjesërisht e bllokuar (vija e drejtë kalon, por terreni hyn në zonë) dhe e bllokuar (terreni pret vijën). Në grafik, terreni që pengon shënohet me ngjyrë. Një nyje nuk raporton lartësinë e antenës: planifikuesi merr 25 m për një ruter ose përforcues, 10 m për një stacion bazë dhe 2 m për nyjet e tjera; ndryshojeni nëse njihni një vlerë më të mirë.</string>
     <string name="planner_sight_partial">Zona e Fresnel-it është pjesërisht e bllokuar</string>
 </resources>

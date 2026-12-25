@@ -32,7 +32,8 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
-- **Planificador de ligazóns: a vista dun vistazo.** Un veredicto en palabras (vista despexada, zona parcialmente tapada, o terreo tapa), o terreo que estorba marcado no gráfico, desde un nodo o punto B é de seguida a estación, os routers cóntanse cun mastro de 10 m e o terreo dunha ligazón calculada queda no dispositivo.
+- **Planificador de ligazóns: a vista dun vistazo.** Un veredicto en palabras, o terreo que estorba marcado no gráfico, os routers cun mastro de 25 m e as estacións base con 10 m, ti escolles os puntos A e B, o terreo gardado funciona sen internet en toda a súa zona e, sen datos do terreo, o planificador calcula o que pode e di que falta.
+- As barras de información da parte inferior da pantalla deslízanse suavemente cara a dentro e cara a fóra. Unha barra de información aparece enriba das lapelas e non as tapa.
 - **Android: o mapa escolle só a forma de debuxo máis rápida.** Se o dispositivo non pode con ela, o mapa volve á anterior. Compróbao de novo tras cada actualización.
 - **Modelo 3D do dispositivo no navegador**, con fondo e aparición suave (tamén en iPhone/iPad).
 - **Listas de nodos e conversas máis calmas.** A volta arriba é o dobre de lenta e freía visiblemente, e un golpe de dedo cara abaixo xa non dispara a lista.

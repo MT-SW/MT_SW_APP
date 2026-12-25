@@ -32,7 +32,8 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
-- **Plánovač spojenia: výhľad na prvý pohľad.** Verdikt slovami (výhľad voľný, zóna čiastočne zakrytá, terén zakrýva), prekážajúci terén označený v grafe, z uzla je bod B hneď stanica, routery sa počítajú so stožiarom 10 m a terén vypočítaného spojenia zostáva v zariadení.
+- **Plánovač spojov: výhľad na prvý pohľad.** Verdikt slovami, prekážajúci terén vyznačený v grafe, routery sa počítajú so stožiarom 25 m a základňové stanice 10 m, body A a B vyberáte sami, uložený terén funguje bez internetu v celej svojej oblasti a bez údajov o teréne plánovač vypočíta, čo sa dá, a povie, čo chýba.
+- Informačné lišty v spodnej časti obrazovky sa plynulo zasúvajú a vysúvajú. Informačná lišta sa zobrazí nad kartami a nezakrýva ich.
 - **Android: mapa si sama vyberá rýchlejší spôsob vykresľovania.** Ak ho zariadenie nezvláda, mapa sa vráti k doterajšiemu. Overuje to znova po každej aktualizácii.
 - **3D model zariadenia v prehliadači**, s pozadím a plynulým zobrazením (aj na iPhone/iPade).
 - **Pokojnejšie zoznamy uzlov a konverzácií.** Návrat hore je dvakrát pomalší a viditeľne brzdí a švihnutie nadol už zoznam príliš nerozbehne.

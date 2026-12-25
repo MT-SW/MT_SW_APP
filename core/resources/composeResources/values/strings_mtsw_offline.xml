@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Earth bulge half way</string>
+    <string name="planner_basic_fresnel">Fresnel zone radius half way</string>
+    <string name="planner_basic_margin_ab">Margin A → B without obstacles</string>
+    <string name="planner_basic_margin_ba">Margin B → A without obstacles</string>
+    <string name="planner_basic_notice">No terrain data, so only what needs none is calculated. The margins assume an open path without obstacles: the real ones can be much worse. For the full result connect to the internet, or earlier save the terrain around both points (Terrain panorama → Save terrain).</string>
+</resources>

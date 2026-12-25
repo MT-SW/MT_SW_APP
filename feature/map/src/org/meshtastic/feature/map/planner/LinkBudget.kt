@@ -112,6 +112,22 @@ class ProfileSeries(
     val fresnelLowerM: DoubleArray,
 )
 
+/**
+ * What can be told about a link with no terrain data. Losses are those of an open path, so the margins are the best
+ * the link could have.
+ */
+data class BasicLink(
+    val distanceM: Double,
+    val bearingAToBDeg: Double,
+    val bearingBToADeg: Double,
+    val freeSpaceLossDb: Double,
+    val aToB: DirectionResult,
+    val bToA: DirectionResult,
+    /** Radius of the first Fresnel zone and height of the earth bulge half way. */
+    val fresnelMidRadiusM: Double,
+    val bulgeMidM: Double,
+)
+
 object LinkBudget {
     /** Loss reported when ITM fails (error return code). */
     const val ITM_ERROR_LOSS_DB = 999.0
@@ -216,6 +232,34 @@ object LinkBudget {
             groundReflectionDb = reflection,
             patternLossADb = a.patternLossDb,
             patternLossBDb = b.patternLossDb,
+        )
+    }
+
+    /** The link with no terrain: geometry and the link budget over an open path. */
+    fun withoutTerrain(input: LinkInput): BasicLink {
+        val a = input.a
+        val b = input.b
+        val dist = Geodesy.distanceM(a.point, b.point)
+        val fsl = freeSpaceLossDb(dist, input.frequencyMHz)
+        val sens = Sensitivity.dbm(input.bandwidthKhz, input.spreadingFactor, input.noiseFigureDb)
+
+        fun dir(tx: LinkEnd, rx: LinkEnd): DirectionResult {
+            val rxP =
+                tx.txPowerDbm + tx.antennaGainDbi - tx.patternLossDb - tx.feederLossDb - fsl - input.extraLossDb +
+                    rx.antennaGainDbi - rx.patternLossDb - rx.feederLossDb
+            val margin = rxP - sens - input.fadeMarginDb
+            return DirectionResult(rxP, margin, LinkVerdict.fromMargin(margin))
+        }
+        val half = dist / 2.0
+        return BasicLink(
+            distanceM = dist,
+            bearingAToBDeg = Geodesy.bearingDeg(a.point, b.point),
+            bearingBToADeg = Geodesy.bearingDeg(b.point, a.point),
+            freeSpaceLossDb = fsl,
+            aToB = dir(a, b),
+            bToA = dir(b, a),
+            fresnelMidRadiusM = fresnelRadiusM(1, half, half, input.frequencyMHz),
+            bulgeMidM = half * half / (2.0 * input.kFactor * Geodesy.EARTH_RADIUS_M),
         )
     }
 

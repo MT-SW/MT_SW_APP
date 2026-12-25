@@ -32,7 +32,8 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
-- **Planificatorul de legătură: vederea dintr-o privire.** Un verdict în cuvinte (vedere liberă, zonă parțial blocată, terenul blochează), terenul din cale marcat pe grafic, dintr-un nod punctul B este imediat stația, routerele se calculează cu un catarg de 10 m, iar terenul unei legături calculate rămâne pe dispozitiv.
+- **Planificatorul de legătură: vederea dintr-o privire.** Un verdict în cuvinte, terenul care stă în cale marcat pe grafic, routerele luate cu un catarg de 25 m și stațiile de bază cu 10 m, alegeți singur punctele A și B, terenul salvat funcționează offline pe toată suprafața lui și, fără date despre teren, planificatorul calculează ce poate și spune ce lipsește.
+- Barele de informații din partea de jos a ecranului glisează lin înăuntru și afară. O bară de informații apare deasupra filelor și nu le acoperă.
 - **Android: harta alege singură modul de desenare mai rapid.** Dacă dispozitivul nu face față, harta revine la cel anterior. Verifică din nou după fiecare actualizare.
 - **Modelul 3D al dispozitivului în browser**, cu fundal și apariție lină (și pe iPhone/iPad).
 - **Liste de noduri și conversații mai calme.** Revenirea sus este de două ori mai lentă și frânează vizibil, iar o zvâcnire în jos nu mai aruncă lista.

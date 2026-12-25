@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Terrenget skjuler utsikten</string>
     <string name="planner_sight_clear">Utsikten er fri</string>
-    <string name="planner_sight_info">Vurderingen over har tre tilstander: utsikten er fri (minst 60 % av den første Fresnel-sonen er ledig), delvis skjult (den rette linjen går gjennom, men terrenget går inn i sonen) og skjult (terrenget krysser linjen). I diagrammet er terrenget som er i veien merket med farge. En node oppgir ikke antennehøyde: for en ruter eller basestasjon bruker planleggeren 10 m, for andre noder 2 m; verdien kan endres når den faktiske høyden er kjent.</string>
+    <string name="planner_sight_info">Dommen over har tre tilstander: utsikten er fri (minst 60 % av den første Fresnel-sonen er ledig), delvis blokkert (den rette linjen går gjennom, men terrenget går inn i sonen) og blokkert (terrenget krysser linjen). I diagrammet er terrenget som er i veien merket med farge. En node oppgir ikke antennehøyden: planleggeren bruker 25 m for en ruter eller repeater, 10 m for en basestasjon og 2 m for andre noder. Endre den hvis du vet en bedre verdi.</string>
     <string name="planner_sight_partial">Fresnel-sonen er delvis skjult</string>
 </resources>

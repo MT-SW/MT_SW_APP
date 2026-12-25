@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Jordens krökning halvvägs</string>
+    <string name="planner_basic_fresnel">Fresnelzonens radie halvvägs</string>
+    <string name="planner_basic_margin_ab">Marginal A → B utan hinder</string>
+    <string name="planner_basic_margin_ba">Marginal B → A utan hinder</string>
+    <string name="planner_basic_notice">Inga terrängdata finns, så bara det som inte behöver dem beräknas. Marginalerna förutsätter en öppen väg utan hinder; de verkliga kan vara mycket sämre. För hela resultatet, anslut till internet, eller spara terrängen runt båda punkterna i förväg (Terrängpanorama → Spara terräng).</string>
+</resources>

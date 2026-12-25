@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">O terreno bloqueia a visão</string>
     <string name="planner_sight_clear">A visão está livre</string>
-    <string name="planner_sight_info">O veredito acima tem três estados: a visão está livre (pelo menos 60% da primeira zona de Fresnel está livre), parcialmente bloqueada (a linha reta passa, mas o terreno entra na zona) e bloqueada (o terreno cruza a linha). No gráfico, o terreno que está no caminho é assinalado a cor. Um nó não informa a altura da antena: para um router ou uma estação base, o planeador usa 10 m, para os outros nós 2 m; pode ser alterada se a altura real for conhecida.</string>
+    <string name="planner_sight_info">O veredito acima tem três estados: a visada está livre (pelo menos 60% da primeira zona de Fresnel está livre), parcialmente bloqueada (a linha reta passa, mas o terreno entra na zona) e bloqueada (o terreno cruza a linha). No gráfico, o terreno que atrapalha fica marcado a cor. Um nó não informa a altura da antena: o planeador usa 25 m para um router ou repetidor, 10 m para uma estação base e 2 m para os restantes nós; altere-a se souber um valor melhor.</string>
     <string name="planner_sight_partial">Zona de Fresnel parcialmente bloqueada</string>
 </resources>

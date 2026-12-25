@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Žemės išlinkimas viduryje kelio</string>
+    <string name="planner_basic_fresnel">Frenelio zonos spindulys viduryje kelio</string>
+    <string name="planner_basic_margin_ab">Atsarga A → B be kliūčių</string>
+    <string name="planner_basic_margin_ba">Atsarga B → A be kliūčių</string>
+    <string name="planner_basic_notice">Reljefo duomenų nėra, todėl apskaičiuojama tik tai, kam jų nereikia. Atsargos laikomos, kad kelias atviras ir be kliūčių; tikrosios gali būti gerokai blogesnės. Norėdami pilno rezultato, prisijunkite prie interneto arba iš anksto įrašykite reljefą aplink abu taškus (Reljefo panorama → Įrašyti reljefą).</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Ukrivljenost Zemlje na pol poti</string>
+    <string name="planner_basic_fresnel">Polmer Fresnelove cone na pol poti</string>
+    <string name="planner_basic_margin_ab">Rezerva A → B brez ovir</string>
+    <string name="planner_basic_margin_ba">Rezerva B → A brez ovir</string>
+    <string name="planner_basic_notice">Podatkov o terenu ni, zato se izračuna le tisto, kar jih ne potrebuje. Rezerve predpostavljajo odprto pot brez ovir: prave so lahko veliko slabše. Za popoln rezultat se povežite z internetom ali pa prej shranite teren okoli obeh točk (Panorama terena → Shrani teren).</string>
+</resources>

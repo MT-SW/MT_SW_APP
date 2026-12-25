@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">中間点での地球の膨らみ</string>
+    <string name="planner_basic_fresnel">中間点でのフレネルゾーンの半径</string>
+    <string name="planner_basic_margin_ab">A → B の余裕（障害物なし）</string>
+    <string name="planner_basic_margin_ba">B → A の余裕（障害物なし）</string>
+    <string name="planner_basic_notice">地形データがないため、地形を必要としない計算だけを行います。余裕は障害物のない開けた経路を前提としているため、実際はずっと悪くなることがあります。完全な結果を得るには、インターネットに接続するか、事前に両地点の周辺の地形を保存してください（地形パノラマ → 地形を保存）。</string>
+</resources>

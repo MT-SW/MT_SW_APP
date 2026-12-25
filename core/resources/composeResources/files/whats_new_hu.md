@@ -32,7 +32,8 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
-- **Kapcsolattervező: a rálátás egy pillantásra.** Szöveges ítélet (rálátás szabad, zóna részben takart, terep takar), az útban lévő terep a diagramon jelölve, csomópontról nézve a B pont azonnal az állomás, az útválasztók 10 m-es árboccal számolódnak, a számított kapcsolat terepe pedig az eszközön marad.
+- **Kapcsolattervező: a rálátás egy pillantásra.** Szöveges ítélet, az akadályt képező terep a diagramon jelölve, a routerek 25 m-es árbocmagassággal, a bázisállomások 10 m-rel számolnak, az A és B pontot Ön választja ki, a mentett terep az egész területén internet nélkül is működik, terepadat nélkül pedig a tervező kiszámolja, ami lehetséges, és megmondja, mi hiányzik.
+- A képernyő alján lévő információs sávok simán becsúsznak és kicsúsznak. Az információs sáv a fülek fölött jelenik meg, és nem takarja el őket.
 - **Android: a térkép maga választja ki a gyorsabb rajzolási módot.** Ha a készülék nem boldogul vele, a térkép visszatér az eddigihez. Minden frissítés után újra ellenőrzi.
 - **Az eszköz 3D modellje a böngészőben**, háttérrel és finom megjelenéssel (iPhone-on/iPaden is).
 - **Nyugodtabb csomópont- és beszélgetéslisták.** A visszaút kétszer lassabb és láthatóan fékez, a lefelé pöccintés pedig már nem száguldtatja meg a listát.

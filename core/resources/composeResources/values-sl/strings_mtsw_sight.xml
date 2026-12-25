@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Teren zakriva razgled</string>
     <string name="planner_sight_clear">Razgled je prost</string>
-    <string name="planner_sight_info">Ocena zgoraj ima tri stanja: razgled je prost (prosta je vsaj 60 % prve Fresnelove cone), delno zakrit (ravna črta poteka, vendar teren sega v cono) in zakrit (teren seka črto). Na grafikonu je ovirajoči teren označen z barvo. Vozlišče ne sporoči višine antene: za usmerjevalnik ali bazno postajo načrtovalnik upošteva 10 m, za druga vozlišča 2 m; vrednost je mogoče spremeniti, če je znana dejanska.</string>
+    <string name="planner_sight_info">Sodba zgoraj ima tri stanja: razgled je prost (vsaj 60 % prve Fresnelove cone je prostega), delno zaprt (ravna črta gre skozi, vendar teren sega v cono) in zaprt (teren seka črto). Na grafikonu je teren, ki ovira, označen z barvo. Vozlišče ne sporoča višine antene: načrtovalnik uporabi 25 m za usmerjevalnik ali ponavljalnik, 10 m za bazno postajo in 2 m za druga vozlišča; spremenite jo, če poznate boljšo vrednost.</string>
     <string name="planner_sight_partial">Fresnelova cona je delno zakrita</string>
 </resources>

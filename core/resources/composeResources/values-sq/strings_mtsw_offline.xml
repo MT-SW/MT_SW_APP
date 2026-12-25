@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Lakimi i Tokës në mes të rrugës</string>
+    <string name="planner_basic_fresnel">Rrezja e zonës Fresnel në mes të rrugës</string>
+    <string name="planner_basic_margin_ab">Marzhi A → B pa pengesa</string>
+    <string name="planner_basic_margin_ba">Marzhi B → A pa pengesa</string>
+    <string name="planner_basic_notice">Nuk ka të dhëna për terrenin, prandaj llogaritet vetëm ajo që nuk i nevojiten. Marzhet supozojnë një rrugë të hapur pa pengesa: ato reale mund të jenë shumë më të këqija. Për rezultatin e plotë, lidhuni me internetin ose ruani më parë terrenin rreth dy pikave (Panorama e terrenit → Ruaj terrenin).</string>
+</resources>

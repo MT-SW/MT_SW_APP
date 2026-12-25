@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Cuar an Domhain i lár an bhealaigh</string>
+    <string name="planner_basic_fresnel">Ga limistéar Fresnel i lár an bhealaigh</string>
+    <string name="planner_basic_margin_ab">Corrlach A → B gan bacainní</string>
+    <string name="planner_basic_margin_ba">Corrlach B → A gan bacainní</string>
+    <string name="planner_basic_notice">Níl sonraí tír-raoin ann, mar sin ní ríomhtar ach an rud nach dteastaíonn siad lena haghaidh. Glacann na corrlaigh le conair oscailte gan bacainní: d’fhéadfadh na fíorchorrlaigh a bheith i bhfad níos measa. Chun an toradh iomlán a fháil, ceangail leis an idirlíon nó sábháil an tír-raon timpeall ar an dá phointe roimhe sin (Panarama tír-raoin → Sábháil tír-raon).</string>
+</resources>

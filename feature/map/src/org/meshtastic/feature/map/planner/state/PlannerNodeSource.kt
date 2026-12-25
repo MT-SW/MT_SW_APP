@@ -61,16 +61,18 @@ class RepositoryPlannerNodeSource(private val nodeRepository: NodeRepository, pr
             rssiDbm = if (isOurs || rawRssi == null) null else lna.rssi(rawRssi),
             hopsAway = hopsAway,
             isOurs = isOurs,
-            isInfrastructure = user.role in INFRASTRUCTURE_ROLES,
+            mastM = mastFor(user.role),
         )
     }
 }
 
-private val INFRASTRUCTURE_ROLES =
-    setOf(
-        Config.DeviceConfig.Role.ROUTER,
-        Config.DeviceConfig.Role.ROUTER_LATE,
-        Config.DeviceConfig.Role.REPEATER,
-        Config.DeviceConfig.Role.CLIENT_BASE,
-    )
+private fun mastFor(role: Config.DeviceConfig.Role): Double = when (role) {
+    Config.DeviceConfig.Role.ROUTER,
+    Config.DeviceConfig.Role.ROUTER_LATE,
+    Config.DeviceConfig.Role.REPEATER,
+    -> PlannerEnd.ROUTER_HEIGHT_M
 
+    Config.DeviceConfig.Role.CLIENT_BASE -> PlannerEnd.BASE_HEIGHT_M
+
+    else -> PlannerEnd.DEFAULT_HEIGHT_M
+}

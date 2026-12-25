@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Gelände verdeckt die Sicht</string>
     <string name="planner_sight_clear">Die Sicht ist frei</string>
-    <string name="planner_sight_info">Das Urteil oben hat drei Zustände: Die Sicht ist frei (mindestens 60 % der ersten Fresnel-Zone sind frei), teilweise verdeckt (die gerade Linie kommt durch, aber das Gelände ragt in die Zone) und verdeckt (das Gelände kreuzt die Linie). Im Diagramm ist das störende Gelände farbig markiert. Ein Knoten meldet keine Antennenhöhe: Für einen Router oder eine Basisstation nimmt der Planer 10 m an, für andere Knoten 2 m. Der Wert lässt sich ändern, wenn die echte Höhe bekannt ist.</string>
+    <string name="planner_sight_info">Das Urteil oben hat drei Zustände: Die Sicht ist frei (mindestens 60 % der ersten Fresnel-Zone sind frei), teilweise verdeckt (die gerade Linie geht durch, aber das Gelände ragt in die Zone) und verdeckt (das Gelände schneidet die Linie). Im Diagramm ist das störende Gelände farbig markiert. Ein Knoten meldet keine Antennenhöhe: Der Planer nimmt 25 m für einen Router oder Repeater, 10 m für eine Basisstation und 2 m für andere Knoten an. Ändern Sie den Wert, wenn Sie es besser wissen.</string>
     <string name="planner_sight_partial">Fresnel-Zone teilweise verdeckt</string>
 </resources>

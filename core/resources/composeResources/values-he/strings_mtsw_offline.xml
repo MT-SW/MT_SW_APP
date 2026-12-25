@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">עקמומיות כדור הארץ באמצע הדרך</string>
+    <string name="planner_basic_fresnel">רדיוס אזור פרנל באמצע הדרך</string>
+    <string name="planner_basic_margin_ab">מרווח A → B ללא מכשולים</string>
+    <string name="planner_basic_margin_ba">מרווח B → A ללא מכשולים</string>
+    <string name="planner_basic_notice">אין נתוני שטח, לכן מחושב רק מה שאינו זקוק להם. המרווחים מניחים מסלול פתוח ללא מכשולים, והמרווחים האמיתיים עשויים להיות גרועים בהרבה. לתוצאה המלאה התחברו לאינטרנט, או שמרו מראש את השטח סביב שתי הנקודות (פנורמת שטח → שמור שטח).</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Закривљеност Земље на пола пута</string>
+    <string name="planner_basic_fresnel">Полупречник Френелове зоне на пола пута</string>
+    <string name="planner_basic_margin_ab">Резерва A → B без препрека</string>
+    <string name="planner_basic_margin_ba">Резерва B → A без препрека</string>
+    <string name="planner_basic_notice">Нема података о терену, па се израчунава само оно што их не треба. Резерве претпостављају отворен пут без препрека, а стварне могу бити знатно лошије. За потпун резултат повежите се на интернет или унапред сачувајте терен око обе тачке (Панорама терена → Сачувај терен).</string>
+</resources>

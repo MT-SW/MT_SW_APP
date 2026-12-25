@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Arazi görüşü engelliyor</string>
     <string name="planner_sight_clear">Görüş açık</string>
-    <string name="planner_sight_info">Yukarıdaki karar üç durumdan birini gösterir: görüş açık (ilk Fresnel bölgesinin en az yüzde altmışı boş), kısmen engelli (düz çizgi geçer ama arazi bölgeye girer) ve engelli (arazi çizgiyi keser). Grafikte yoldaki arazi renkle işaretlenir. Bir düğüm anten yüksekliğini bildirmez: yönlendirici veya baz istasyonu için planlayıcı 10 m, diğer düğümler için 2 m alır; gerçek yükseklik biliniyorsa değiştirilebilir.</string>
+    <string name="planner_sight_info">Yukarıdaki karar üç durumdan birindedir: görüş açık (ilk Fresnel bölgesinin en az %60'ı boş), kısmen engelli (düz çizgi geçiyor ama arazi bölgeye giriyor) ve engelli (arazi çizgiyi kesiyor). Grafikte engel olan arazi renkle işaretlenir. Bir düğüm anten yüksekliğini bildirmez: planlayıcı yönlendirici veya tekrarlayıcı için 25 m, baz istasyonu için 10 m, diğer düğümler için 2 m alır; daha doğru bir değer biliyorsanız değiştirin.</string>
     <string name="planner_sight_partial">Fresnel bölgesi kısmen engelli</string>
 </resources>

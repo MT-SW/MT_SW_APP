@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">中点处的地球曲率</string>
+    <string name="planner_basic_fresnel">中点处菲涅耳区半径</string>
+    <string name="planner_basic_margin_ab">A → B 无遮挡余量</string>
+    <string name="planner_basic_margin_ba">B → A 无遮挡余量</string>
+    <string name="planner_basic_notice">没有地形数据，因此只计算不需要地形的内容。余量假设路径开阔、无遮挡，实际情况可能差很多。要获得完整结果，请连接互联网，或提前保存两点周围的地形（地形全景 → 保存地形）。</string>
+</resources>

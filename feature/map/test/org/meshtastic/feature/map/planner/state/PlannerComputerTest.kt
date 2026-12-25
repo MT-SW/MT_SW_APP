@@ -104,6 +104,8 @@ class PlannerComputerTest {
         val r = computer.compute(readyState())
         assertNull(r.link)
         assertEquals(PlannerError.ELEVATION_OFFLINE, r.error)
+        val basic = assertNotNull(r.basic)
+        assertTrue(basic.distanceM > 0.0 && basic.fresnelMidRadiusM > 0.0)
     }
 
     @Test

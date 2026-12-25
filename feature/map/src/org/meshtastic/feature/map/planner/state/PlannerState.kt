@@ -23,6 +23,7 @@ import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
 import org.meshtastic.core.model.antenna.FeederResult
 import org.meshtastic.core.model.antenna.PatternKind
+import org.meshtastic.feature.map.planner.BasicLink
 import org.meshtastic.feature.map.planner.CoverageResult
 import org.meshtastic.feature.map.planner.GeoPoint
 import org.meshtastic.feature.map.planner.Geodesy
@@ -148,6 +149,8 @@ data class PlannerEnd(
     val groundAltM: Double? = null,
     val groundAltManual: Boolean = false,
     val antennaHeightM: Double = DEFAULT_HEIGHT_M,
+    /** True once the user typed the height: picking a node then leaves it alone. */
+    val antennaHeightManual: Boolean = false,
     val txPowerDbm: Double = DEFAULT_TX_DBM,
     val antennaGainDbi: Double = DEFAULT_GAIN_DBI,
     /** How the antenna radiates around the horizon: the same everywhere, or one of the directional kinds. */
@@ -216,8 +219,11 @@ data class PlannerEnd(
     companion object {
         const val DEFAULT_HEIGHT_M = 2.0
 
-        /** The height taken for a router or a base station. */
-        const val MAST_HEIGHT_M = 10.0
+        /** Routers and repeaters are usually put on a roof or a tree. */
+        const val ROUTER_HEIGHT_M = 25.0
+
+        /** The height taken for a base station. */
+        const val BASE_HEIGHT_M = 10.0
         const val DEFAULT_TX_DBM = 20.0
         const val DEFAULT_GAIN_DBI = 2.15
         val DEFAULT_FEEDER: FeederConfig = FeederBuilder.presets.first { it.id == "direct" }.config
@@ -294,6 +300,8 @@ data class PlannerUiState(
     // ---- results ----
     val computing: Boolean = false,
     val link: LinkResult? = null,
+    /** What can be told about the link with no terrain data, set instead of [link]. */
+    val basic: BasicLink? = null,
     val series: ProfileSeries? = null,
     val comparison: MeasuredComparison? = null,
     /** Results the user chose to keep for comparison (kept on the device). */
@@ -382,8 +390,8 @@ data class PlannerNodeOption(
     val rssiDbm: Int?,
     val hopsAway: Int,
     val isOurs: Boolean,
-    /** A router, repeater or base: it usually stands higher than a carried radio. */
-    val isInfrastructure: Boolean = false,
+    /** The antenna height taken for this node's role. */
+    val mastM: Double = PlannerEnd.DEFAULT_HEIGHT_M,
 ) {
     /** Best display name. */
     val displayName: String

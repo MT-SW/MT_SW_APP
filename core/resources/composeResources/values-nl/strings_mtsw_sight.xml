@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Terrein blokkeert het zicht</string>
     <string name="planner_sight_clear">Het zicht is vrij</string>
-    <string name="planner_sight_info">Het oordeel hierboven heeft drie toestanden: het zicht is vrij (minstens 60% van de eerste Fresnelzone is vrij), deels geblokkeerd (de rechte lijn gaat erdoor, maar het terrein komt in de zone) en geblokkeerd (het terrein snijdt de lijn). In de grafiek is het terrein dat in de weg zit in kleur aangegeven. Een knoop meldt geen antennehoogte: voor een router of basisstation neemt de planner 10 m, voor andere knopen 2 m; de waarde is aan te passen als de echte hoogte bekend is.</string>
+    <string name="planner_sight_info">Het oordeel hierboven heeft drie toestanden: het zicht is vrij (minstens 60% van de eerste Fresnelzone is vrij), gedeeltelijk geblokkeerd (de rechte lijn gaat erdoorheen, maar het terrein komt in de zone) en geblokkeerd (het terrein snijdt de lijn). In de grafiek is het terrein dat in de weg zit met kleur aangegeven. Een knoop meldt de antennehoogte niet: de planner rekent met 25 m voor een router of repeater, 10 m voor een basisstation en 2 m voor andere knopen. Pas het aan als je een betere waarde weet.</string>
     <string name="planner_sight_partial">Fresnelzone deels geblokkeerd</string>
 </resources>

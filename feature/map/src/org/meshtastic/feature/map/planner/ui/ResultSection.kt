@@ -35,6 +35,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.planner_basic_bulge
+import org.meshtastic.core.resources.planner_basic_fresnel
+import org.meshtastic.core.resources.planner_basic_margin_ab
+import org.meshtastic.core.resources.planner_basic_margin_ba
+import org.meshtastic.core.resources.planner_basic_notice
 import org.meshtastic.core.resources.planner_bearing_ab
 import org.meshtastic.core.resources.planner_bearing_ba
 import org.meshtastic.core.resources.planner_bearing_note
@@ -91,6 +96,7 @@ import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
 import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
 import org.meshtastic.core.ui.theme.StatusColors.StatusRed
+import org.meshtastic.feature.map.planner.BasicLink
 import org.meshtastic.feature.map.planner.DirectionResult
 import org.meshtastic.feature.map.planner.LinkBudget
 import org.meshtastic.feature.map.planner.LinkResult
@@ -116,8 +122,32 @@ internal fun ResultSection(state: PlannerUiState) {
         }
         val link = state.link
         if (link != null && state.isLinkReady) LinkDetails(state = state, link = link)
+        val basic = state.basic
+        if (link == null && basic != null && state.isLinkReady) BasicDetails(basic)
     }
     state.comparison?.let { MeasuredCard(it) }
+}
+
+/** What is left when the terrain cannot be read: said so first, then the numbers that need none. */
+@Composable
+private fun BasicDetails(basic: BasicLink) {
+    val unitM = stringResource(Res.string.planner_unit_m)
+    val unitKm = stringResource(Res.string.planner_unit_km)
+    val unitDb = stringResource(Res.string.planner_unit_db)
+    val degree = "°"
+    PlannerNotice(text = stringResource(Res.string.planner_basic_notice))
+    PlannerValueRow(
+        label = stringResource(Res.string.planner_distance),
+        value = fmtDistance(basic.distanceM, unitM, unitKm),
+        bold = true,
+    )
+    PlannerValueRow(stringResource(Res.string.planner_bearing_ab), fmt(basic.bearingAToBDeg, 1) + degree)
+    PlannerValueRow(stringResource(Res.string.planner_bearing_ba), fmt(basic.bearingBToADeg, 1) + degree)
+    PlannerValueRow(stringResource(Res.string.planner_fspl), fmt(basic.freeSpaceLossDb, 1) + " " + unitDb)
+    PlannerValueRow(stringResource(Res.string.planner_basic_margin_ab), fmt(basic.aToB.marginDb, 1) + " " + unitDb)
+    PlannerValueRow(stringResource(Res.string.planner_basic_margin_ba), fmt(basic.bToA.marginDb, 1) + " " + unitDb)
+    PlannerValueRow(stringResource(Res.string.planner_basic_fresnel), fmt(basic.fresnelMidRadiusM, 1) + " " + unitM)
+    PlannerValueRow(stringResource(Res.string.planner_basic_bulge), fmt(basic.bulgeMidM, 1) + " " + unitM)
 }
 
 @Composable

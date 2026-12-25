@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Zakrivenie Zeme v polovici trasy</string>
+    <string name="planner_basic_fresnel">Polomer Fresnelovej zóny v polovici trasy</string>
+    <string name="planner_basic_margin_ab">Rezerva A → B bez prekážok</string>
+    <string name="planner_basic_margin_ba">Rezerva B → A bez prekážok</string>
+    <string name="planner_basic_notice">Nie sú údaje o teréne, takže sa počíta len to, čo ich nepotrebuje. Rezervy počítajú s voľnou cestou bez prekážok, skutočné môžu byť oveľa horšie. Pre úplný výsledok sa pripojte na internet alebo skôr uložte terén okolo oboch bodov (Panoráma terénu → Uložiť terén).</string>
+</resources>

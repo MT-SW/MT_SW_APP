@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Curvatura da Terra a meio caminho</string>
+    <string name="planner_basic_fresnel">Raio da zona de Fresnel a meio caminho</string>
+    <string name="planner_basic_margin_ab">Margem A → B sem obstáculos</string>
+    <string name="planner_basic_margin_ba">Margem B → A sem obstáculos</string>
+    <string name="planner_basic_notice">Não há dados do terreno, por isso só se calcula o que não precisa deles. As margens assumem um caminho aberto sem obstáculos: as reais podem ser muito piores. Para o resultado completo, ligue-se à internet ou guarde antes o terreno à volta dos dois pontos (Panorâmica do terreno → Guardar terreno).</string>
+</resources>

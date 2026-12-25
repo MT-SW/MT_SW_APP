@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Curvatura da Terra a medio camiño</string>
+    <string name="planner_basic_fresnel">Raio da zona de Fresnel a medio camiño</string>
+    <string name="planner_basic_margin_ab">Marxe A → B sen obstáculos</string>
+    <string name="planner_basic_margin_ba">Marxe B → A sen obstáculos</string>
+    <string name="planner_basic_notice">Non hai datos do terreo, así que só se calcula o que non os necesita. As marxes supoñen un camiño aberto sen obstáculos: os reais poden ser moito peores. Para o resultado completo, conéctate a internet ou garda antes o terreo arredor dos dous puntos (Panorámica do terreo → Gardar o terreo).</string>
+</resources>

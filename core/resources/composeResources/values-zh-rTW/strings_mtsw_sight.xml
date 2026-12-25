@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">地形阻擋了視線</string>
     <string name="planner_sight_clear">視線暢通</string>
-    <string name="planner_sight_info">上方的判定有三種狀態：視線暢通（第一菲涅耳區至少60%暢通）、部分遮擋（直線可以通過，但地形侵入了該區域）和遮擋（地形穿過直線）。圖表中妨礙視線的地形以顏色標示。節點不回報天線高度：對於路由器或基地台，規劃器取10公尺，對於其他節點取2公尺；若知道實際高度，可以修改。</string>
+    <string name="planner_sight_info">上方的判定有三種狀態：視線暢通（第一菲涅耳區至少60%是空的）、區域部分遮擋（直線能通過，但地形伸入了區域）和遮擋（地形穿過直線）。圖表上會用顏色標出擋路的地形。節點不回報天線高度，規劃器對路由器或中繼取25 m，對基地台取10 m，對其他節點取2 m。如果你知道更準確的數值，可以修改。</string>
     <string name="planner_sight_partial">菲涅耳區部分被遮擋</string>
 </resources>

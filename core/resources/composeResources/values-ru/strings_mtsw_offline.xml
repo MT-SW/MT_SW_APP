@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Выпуклость Земли на половине пути</string>
+    <string name="planner_basic_fresnel">Радиус зоны Френеля на половине пути</string>
+    <string name="planner_basic_margin_ab">Запас A → B без препятствий</string>
+    <string name="planner_basic_margin_ba">Запас B → A без препятствий</string>
+    <string name="planner_basic_notice">Данных о рельефе нет, поэтому рассчитывается только то, что их не требует. Запасы предполагают открытый путь без препятствий: реальные могут быть намного хуже. Для полного результата подключитесь к интернету или заранее сохраните рельеф вокруг обеих точек (Панорама местности → Сохранить рельеф).</string>
+</resources>

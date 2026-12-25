@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Koub Latè a nan mitan chemen an</string>
+    <string name="planner_basic_fresnel">Ray zòn Fresnel la nan mitan chemen an</string>
+    <string name="planner_basic_margin_ab">Majinasyon A → B san obstak</string>
+    <string name="planner_basic_margin_ba">Majinasyon B → A san obstak</string>
+    <string name="planner_basic_notice">Pa gen done sou tè, kidonk se sèlman sa ki pa bezwen yo ki kalkile. Majinasyon yo sipoze yon chemen ouvè san obstak; vrè yo ka pi mal anpil. Pou rezilta konplè a, konekte ak entènèt oswa sove tè a bò de pwen yo davan (Panoram teren → Sove teren an).</string>
+</resources>

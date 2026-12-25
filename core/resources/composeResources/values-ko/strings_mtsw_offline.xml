@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">중간 지점의 지구 곡률</string>
+    <string name="planner_basic_fresnel">중간 지점의 프레넬 영역 반지름</string>
+    <string name="planner_basic_margin_ab">장애물 없는 A → B 여유</string>
+    <string name="planner_basic_margin_ba">장애물 없는 B → A 여유</string>
+    <string name="planner_basic_notice">지형 데이터가 없어서 지형이 필요 없는 계산만 수행합니다. 여유 값은 장애물이 없는 열린 경로를 가정하므로 실제는 훨씬 나쁠 수 있습니다. 전체 결과를 보려면 인터넷에 연결하거나, 미리 두 지점 주변의 지형을 저장하세요(지형 파노라마 → 지형 저장).</string>
+</resources>

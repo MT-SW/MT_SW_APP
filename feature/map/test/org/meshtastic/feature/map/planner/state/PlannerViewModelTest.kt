@@ -193,14 +193,11 @@ class PlannerViewModelTest {
     }
 
     @Test
-    fun stationBecomesTheFarEndOnlyWhenItIsFree() {
+    fun typedAntennaHeightSurvivesPickingANode() {
         val v = vm()
+        v.setAntennaHeight(PlannerSide.A, 4.0)
         v.setPointFromNode(PlannerSide.A, 2)
-        v.useStationAsFarEnd(2)
-        assertEquals(PlannerPointSource.Station, v.state.b.pointSource)
-        v.setPointFromMap(PlannerSide.B, 50.0, 20.0)
-        v.useStationAsFarEnd(2)
-        assertEquals(PlannerPointSource.Map, v.state.b.pointSource)
+        assertEquals(4.0, v.state.a.antennaHeightM)
     }
 
     @Test

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Courbure de la Terre à mi-parcours</string>
+    <string name="planner_basic_fresnel">Rayon de la zone de Fresnel à mi-parcours</string>
+    <string name="planner_basic_margin_ab">Marge A → B sans obstacles</string>
+    <string name="planner_basic_margin_ba">Marge B → A sans obstacles</string>
+    <string name="planner_basic_notice">Pas de données de relief, seul ce qui n’en a pas besoin est calculé. Les marges supposent un trajet dégagé sans obstacles : les vraies peuvent être bien pires. Pour le résultat complet, connectez-vous à internet ou enregistrez au préalable le relief autour des deux points (Panorama du relief → Enregistrer le relief).</string>
+</resources>

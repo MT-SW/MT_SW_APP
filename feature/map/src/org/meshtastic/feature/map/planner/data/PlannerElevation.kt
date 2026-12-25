@@ -125,13 +125,36 @@ class PlannerElevation(
     override suspend fun profile(a: GeoPoint, b: GeoPoint): PathProfile {
         val bounds = boundsOf(listOf(a, b), 0.01)
         val zoom = zoomForBounds(bounds, MAX_TILES_HIGH_ZOOM)
-        // First pass records which tiles the sampler touches, then they are loaded, then the real pass samples.
+        return atSavedZoom(zoom, { tilesOnPath(it, a, b) }) { profileAt(it, a, b, bounds) }
+    }
+
+    /**
+     * Runs [load] at [finest]. With no internet it runs again at the finest coarser zoom whose [tilesAt] are all saved:
+     * terrain saved for a wide range is coarser, but it still shows the hills.
+     */
+    private suspend fun <T> atSavedZoom(finest: Int, tilesAt: (Int) -> Set<TileIndex>, load: suspend (Int) -> T): T =
+        try {
+            load(finest)
+        } catch (e: PlannerElevationException) {
+            if (e.failure != PlannerElevationFailure.NETWORK) throw e
+            val saved = store ?: throw e
+            val coarser =
+                (finest - 1 downTo MIN_AREA_ZOOM).firstOrNull { z -> tilesAt(z).all(saved::has) } ?: throw e
+            load(coarser)
+        }
+
+    /** The tiles the sampler touches between [a] and [b] at [zoom]. */
+    private fun tilesOnPath(zoom: Int, a: GeoPoint, b: GeoPoint): Set<TileIndex> {
         val needed = LinkedHashSet<TileIndex>()
         PathProfile.fromSampler(a, b) { lat, lon ->
             needed.add(TerrainTileMath.tileAt(zoom, lat, lon))
             0.0
         }
-        val tiles = loadTiles(needed, bounds, zoom, keep = true)
+        return needed
+    }
+
+    private suspend fun profileAt(zoom: Int, a: GeoPoint, b: GeoPoint, bounds: GeoBounds): PathProfile {
+        val tiles = loadTiles(tilesOnPath(zoom, a, b), bounds, zoom, keep = true)
         return PathProfile.fromSampler(a, b) { lat, lon -> sampleBilinear(zoom, lat, lon, tiles) }
     }
 
@@ -173,19 +196,21 @@ class PlannerElevation(
 
     override suspend fun prepareArea(center: GeoPoint, radiusKm: Double): (Double, Double) -> Double {
         val bounds = areaBounds(center, radiusKm)
-        val zoom = areaZoom(bounds)
-        val needed = LinkedHashSet<TileIndex>(TerrainTileMath.tilesAt(zoom, bounds))
-        val tiles = loadTiles(needed, bounds, zoom)
-        val z = zoom
-        return { lat, lon -> sampleBilinear(z, lat, lon, tiles) }
+        val tilesAt = { z: Int -> LinkedHashSet<TileIndex>(TerrainTileMath.tilesAt(z, bounds)) }
+        return atSavedZoom(areaZoom(bounds), tilesAt) { z ->
+            val tiles = loadTiles(tilesAt(z), bounds, z)
+            val sampler: (Double, Double) -> Double = { lat, lon -> sampleBilinear(z, lat, lon, tiles) }
+            sampler
+        }
     }
 
     override suspend fun altitudeAt(lat: Double, lon: Double): Double? {
-        val zoom = MapterhornEndpoints.GLOBAL_MAX_ZOOM
-        val idx = TerrainTileMath.tileAt(zoom, lat, lon)
-        val tiles = loadTiles(setOf(idx), GeoBounds(lat, lon, lat, lon), zoom)
-        if (tiles[idx] == null) return null
-        return sampleBilinear(zoom, lat, lon, tiles)
+        val tileAt = { z: Int -> TerrainTileMath.tileAt(z, lat, lon) }
+        return atSavedZoom(MapterhornEndpoints.GLOBAL_MAX_ZOOM, { setOf(tileAt(it)) }) { zoom ->
+            val idx = tileAt(zoom)
+            val tiles = loadTiles(setOf(idx), GeoBounds(lat, lon, lat, lon), zoom)
+            if (tiles[idx] == null) null else sampleBilinear(zoom, lat, lon, tiles)
+        }
     }
 
     override fun close() {

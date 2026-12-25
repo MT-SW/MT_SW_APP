@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Maapallon kaarevuus puolivälissä</string>
+    <string name="planner_basic_fresnel">Fresnelin vyöhykkeen säde puolivälissä</string>
+    <string name="planner_basic_margin_ab">Varaa A → B ilman esteitä</string>
+    <string name="planner_basic_margin_ba">Varaa B → A ilman esteitä</string>
+    <string name="planner_basic_notice">Maastotietoja ei ole, joten lasketaan vain se, mikä ei niitä tarvitse. Varat olettavat avoimen reitin ilman esteitä, ja todelliset voivat olla paljon huonompia. Täyden tuloksen saat yhdistämällä internetiin tai tallentamalla aiemmin maaston molempien pisteiden ympäriltä (Maastopanoraama → Tallenna maasto).</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Yarı yoldaki Dünya eğriliği</string>
+    <string name="planner_basic_fresnel">Yarı yolda Fresnel bölgesinin yarıçapı</string>
+    <string name="planner_basic_margin_ab">A → B engelsiz pay</string>
+    <string name="planner_basic_margin_ba">B → A engelsiz pay</string>
+    <string name="planner_basic_notice">Arazi verisi yok, bu yüzden yalnızca buna ihtiyaç duymayan hesaplar yapılır. Paylar engelsiz açık bir yol varsayar; gerçek değerler çok daha kötü olabilir. Tam sonuç için internete bağlanın ya da önceden iki noktanın çevresindeki araziyi kaydedin (Arazi panoraması → Araziyi kaydet).</string>
+</resources>

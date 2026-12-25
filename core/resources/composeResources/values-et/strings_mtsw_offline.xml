@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">Maakera kumerus poolel teel</string>
+    <string name="planner_basic_fresnel">Fresneli tsooni raadius poolel teel</string>
+    <string name="planner_basic_margin_ab">Varu A → B ilma takistusteta</string>
+    <string name="planner_basic_margin_ba">Varu B → A ilma takistusteta</string>
+    <string name="planner_basic_notice">Maastikuandmeid pole, seetõttu arvutatakse ainult see, mis neid ei vaja. Varud eeldavad avatud teed ilma takistusteta; tegelikud võivad olla oluliselt halvemad. Täieliku tulemuse saamiseks ühendage internetiga või salvestage varem maastik mõlema punkti ümber (Maastikupanoraam → Salvesta maastik).</string>
+</resources>

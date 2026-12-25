@@ -32,7 +32,8 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
-- **Pleanálaí nasc: an radharc ar an bpointe.** Breithiúnas i bhfocail (radharc soiléir, crios go páirteach faoi bhac, talamh ag cur bac), an talamh atá ina bhealach marcáilte ar an ngraf, ó nód tá pointe B díreach mar stáisiún, ródairí glactar le crann 10 m, agus fanann tír-raon nasc ríomhtha ar an bhfeiste.
+- **Pleanálaí nasc: an radharc ar an bpointe.** Breithiúnas i bhfocail, an talamh a chuireann bac air marcáilte ar an gcairt, ródairí le crann 25 m agus stáisiúin bhunaithe le 10 m, roghnaíonn tú na pointí A agus B thú féin, oibríonn an tír-raon sábháilte gan idirlíon ar fud a limistéir, agus gan sonraí tír-raoin ríomhann an pleanálaí an rud is féidir leis agus deir sé cad atá ar iarraidh.
+- Sleamhnaíonn barraí faisnéise ag bun an scáileáin isteach agus amach go réidh. Nochtann barra faisnéise os cionn na gcluaisíní agus ní chlúdaíonn sé iad.
 - **Android: roghnaíonn an léarscáil an modh líníochta is tapúla í féin.** Mura n-éiríonn leis an ngléas, filleann an léarscáil ar an seanmhodh. Seiceáiltear arís é tar éis gach nuashonraithe.
 - **Samhail 3D den ghléas sa bhrabhsálaí**, le cúlra agus teacht chun solais réidh (ar iPhone/iPad freisin).
 - **Liostaí nód agus comhráite níos ciúine.** Tá an filleadh ar an mbarr dhá uair níos moille agus coscann sé go soiléir, agus ní scinneann an liosta síos níos mó.

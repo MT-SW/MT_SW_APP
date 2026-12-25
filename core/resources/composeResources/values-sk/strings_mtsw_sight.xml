@@ -2,6 +2,6 @@
 <resources>
     <string name="planner_sight_blocked">Terén zakrýva výhľad</string>
     <string name="planner_sight_clear">Výhľad je voľný</string>
-    <string name="planner_sight_info">Verdikt hore má tri stavy: výhľad je voľný (voľných je aspoň 60 % prvej Fresnelovej zóny), čiastočne zakrytý (priamka prechádza, ale terén zasahuje do zóny) a zakrytý (terén pretína priamku). V grafe je prekážajúci terén označený farbou. Uzol neuvádza výšku antény: pre router alebo základňovú stanicu plánovač počíta 10 m, pre ostatné uzly 2 m; hodnotu možno upraviť, ak je známa skutočná.</string>
+    <string name="planner_sight_info">Verdikt hore má tri stavy: výhľad je voľný (aspoň 60 % prvej Fresnelovej zóny je voľných), čiastočne zakrytý (priamka prechádza, ale terén zasahuje do zóny) a zakrytý (terén pretína priamku). Na grafe je prekážajúci terén označený farbou. Uzol nehlási výšku antény: plánovač počíta 25 m pre router alebo opakovač, 10 m pre základňovú stanicu a 2 m pre ostatné uzly; zmeňte ju, ak poznáte lepšiu hodnotu.</string>
     <string name="planner_sight_partial">Fresnelova zóna je čiastočne zakrytá</string>
 </resources>

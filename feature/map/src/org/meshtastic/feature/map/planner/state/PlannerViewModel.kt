@@ -143,16 +143,9 @@ class PlannerViewModel(
             st.withEnd(
                 side,
                 placed(st.end(side), PlannerPointSource.Node(nodeNum), node.lat, node.lon, node.displayName)
-                    .withMastFor(st.end(side), node),
+                    .withMastFor(node),
             )
         }
-    }
-
-    /** Puts the connected node on B when B is empty or holds [nodeNum], the node that is now A. */
-    fun useStationAsFarEnd(nodeNum: Int) {
-        val b = _uiState.value.b
-        val free = !b.isComplete || b.pointSource == PlannerPointSource.Node(nodeNum)
-        if (free && nodesWithPosition.value.any { it.isOurs }) useStation(PlannerSide.B)
     }
 
     /** Sets a point picked on the map. */
@@ -173,7 +166,7 @@ class PlannerViewModel(
             st.withEnd(
                 side,
                 placed(st.end(side), PlannerPointSource.Station, ours.lat, ours.lon, ours.displayName)
-                    .withMastFor(st.end(side), ours),
+                    .withMastFor(ours),
             )
         }
     }
@@ -214,7 +207,9 @@ class PlannerViewModel(
     // ------------------------------------------------------------------ end parameters
 
     fun setAntennaHeight(side: PlannerSide, meters: Double) =
-        editEnd(side, meters) { e, v -> e.copy(antennaHeightM = v.coerceIn(0.0, 2000.0)) }
+        editEnd(side, meters) { e, v ->
+            e.copy(antennaHeightM = v.coerceIn(0.0, 2000.0), antennaHeightManual = true)
+        }
 
     fun setTxPowerDbm(side: PlannerSide, dbm: Double) =
         editEnd(side, dbm) { e, v -> e.copy(txPowerDbm = v.coerceIn(-10.0, 50.0)) }
@@ -879,17 +874,9 @@ class PlannerViewModel(
             stationUnavailable = false,
         )
 
-    /**
-     * A node reports no antenna height, so a router or a base is taken to stand on a mast and any other node low. Only
-     * a height nobody changed is replaced, and only when the end moves to another point.
-     */
-    private fun PlannerEnd.withMastFor(before: PlannerEnd, node: PlannerNodeOption): PlannerEnd {
-        val untouched =
-            before.antennaHeightM == PlannerEnd.DEFAULT_HEIGHT_M || before.antennaHeightM == PlannerEnd.MAST_HEIGHT_M
-        if (!untouched || (before.lat == node.lat && before.lon == node.lon)) return this
-        val height = if (node.isInfrastructure) PlannerEnd.MAST_HEIGHT_M else PlannerEnd.DEFAULT_HEIGHT_M
-        return copy(antennaHeightM = height)
-    }
+    /** A node reports no antenna height, so its role decides the mast; a height typed by the user stays. */
+    private fun PlannerEnd.withMastFor(node: PlannerNodeOption): PlannerEnd =
+        if (antennaHeightManual) this else copy(antennaHeightM = node.mastM)
 
     private fun editEnd(side: PlannerSide, value: Double, f: (PlannerEnd, Double) -> PlannerEnd) {
         if (value.isNaN()) return
@@ -936,6 +923,7 @@ class PlannerViewModel(
                     a = applyGround(cur.a, snapshot.a, res.groundAltA),
                     b = applyGround(cur.b, snapshot.b, res.groundAltB),
                     link = res.link,
+                    basic = res.basic,
                     series = res.series,
                     comparison = res.comparison,
                     error = res.error,

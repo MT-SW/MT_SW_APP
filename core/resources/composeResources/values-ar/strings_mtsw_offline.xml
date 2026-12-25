@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_basic_bulge">انحناء الأرض في المنتصف</string>
+    <string name="planner_basic_fresnel">نصف قطر منطقة فرينل في المنتصف</string>
+    <string name="planner_basic_margin_ab">الهامش من A إلى B بدون عوائق</string>
+    <string name="planner_basic_margin_ba">الهامش من B إلى A بدون عوائق</string>
+    <string name="planner_basic_notice">لا توجد بيانات عن التضاريس، لذلك يُحسب فقط ما لا يحتاجها. تفترض الهوامش مسارًا مفتوحًا بلا عوائق، والهوامش الحقيقية قد تكون أسوأ بكثير. للحصول على النتيجة الكاملة اتصل بالإنترنت، أو احفظ مسبقًا التضاريس حول النقطتين (بانوراما التضاريس → حفظ التضاريس).</string>
+</resources>
