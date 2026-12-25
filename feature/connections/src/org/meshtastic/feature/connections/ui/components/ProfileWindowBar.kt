@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
@@ -147,28 +150,72 @@ fun ElsewhereWindowButtons(address: String, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Button(
+        CloseWindowButton(
+            opensTabs = windows.opensTabs,
             onClick = { viewModel.ask(claims, address, disconnect = false) },
             modifier = Modifier.weight(1f),
-            colors =
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError,
-            ),
-        ) {
-            Text(
-                text =
-                stringResource(
-                    if (windows.opensTabs) Res.string.mtsw_profile_close_tab else Res.string.mtsw_profile_close_window,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        )
         DisconnectButton(
             onClick = { viewModel.ask(claims, address, disconnect = true) },
             modifier = Modifier.weight(1f),
             label = stringResource(Res.string.radio_chooser_disconnect),
+        )
+    }
+}
+
+/** How long a device let go of here has to be seen as let go of by the main window before this one ends. */
+private const val LET_GO_MS = 4_000L
+
+/**
+ * MT_SW: the only two buttons of a separate window, on the card of its own device: close the window (the main one
+ * takes the device back), or disconnect the device. [off] is true once it was disconnected.
+ */
+@Composable
+fun OwnWindowButtons(off: Boolean, onDisconnect: () -> Unit, modifier: Modifier = Modifier) {
+    val windows = AppProfiles.windows ?: return
+    val scope = rememberCoroutineScope()
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CloseWindowButton(
+            opensTabs = windows.opensTabs,
+            onClick = {
+                scope.launch {
+                    // Closing right after "Disconnect" must not read as closing a connected device.
+                    if (off) delay(LET_GO_MS)
+                    windows.close()
+                }
+            },
+            modifier = Modifier.weight(1f),
+        )
+        DisconnectButton(
+            onClick = onDisconnect,
+            modifier = Modifier.weight(1f),
+            label = stringResource(Res.string.radio_chooser_disconnect),
+        )
+    }
+}
+
+@Composable
+private fun CloseWindowButton(opensTabs: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(
+        onClick = onClick,
+        modifier = modifier,
+        colors =
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.error,
+            contentColor = MaterialTheme.colorScheme.onError,
+        ),
+    ) {
+        Text(
+            text =
+            stringResource(
+                if (opensTabs) Res.string.mtsw_profile_close_tab else Res.string.mtsw_profile_close_window,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

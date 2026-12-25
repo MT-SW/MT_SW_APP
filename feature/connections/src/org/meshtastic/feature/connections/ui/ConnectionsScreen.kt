@@ -71,6 +71,7 @@ import org.jetbrains.compose.resources.ResourceEnvironment
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.FirmwareUpdateDestination
 import org.meshtastic.core.model.FirmwareUpdateNotice
@@ -185,6 +186,7 @@ import org.meshtastic.feature.connections.ui.components.DeviceList
 import org.meshtastic.feature.connections.ui.components.ElsewhereWindowButtons
 import org.meshtastic.feature.connections.ui.components.EventFirmwareCard
 import org.meshtastic.feature.connections.ui.components.LoraSummary
+import org.meshtastic.feature.connections.ui.components.OwnWindowButtons
 import org.meshtastic.feature.connections.ui.components.ProfileWindowButton
 import org.meshtastic.feature.connections.ui.components.ProfileWindowInfo
 import org.meshtastic.feature.connections.ui.components.RadioSlotCard
@@ -545,6 +547,16 @@ fun ConnectionsScreen(
         produceState<LoraSummary?>(null, lora, resourceEnvironment) {
             value = lora?.let { loraSummaryText(resourceEnvironment, it) }
         }
+    // MT_SW: only the main window adds and connects devices. A browser tab is the exception while its own Bluetooth
+    // device is not connected: the browser may connect it only after it was picked from the list here again.
+    val separate = !AppProfiles.isMain
+    val pickInTab =
+        separate &&
+            AppProfiles.windows?.opensTabs == true &&
+            connectionState !is ConnectionState.Connected &&
+            radios.state.radios.any { !it.openElsewhere && it.address.startsWith(BLE_ADDRESS_START) }
+    val listShown = !separate || pickInTab
+    val connectCode = onConnectCode.takeUnless { separate }
     // MT_SW option: the connect-code / import menu in the top bar instead of the floating button.
     val importInTopBar by remember {
         graphAccessor<FeatureConnectionsCommonMainMtswAccessors>().uiPrefs
@@ -588,7 +600,7 @@ fun ConnectionsScreen(
                 onNavigateUp = {},
                 actions = {
                     if (importInTopBar) {
-                        onConnectCode?.let {
+                        connectCode?.let {
                             MeshtasticImportFAB(
                                 asTopBarMenu = true,
                                 showOnTv = true,
@@ -605,7 +617,7 @@ fun ConnectionsScreen(
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
             if (!importInTopBar) {
-                onConnectCode?.let {
+                connectCode?.let {
                     // The list runs under the floating bar, so the button is lifted above it.
                     Box(modifier = Modifier.floatingBarEndPadding()) {
                         MeshtasticImportFAB(
@@ -664,7 +676,7 @@ fun ConnectionsScreen(
             // A single Card shell hosts all three states; AnimatedContent animates the size between them and
             // `heightIn(min = CardMinHeight)` keeps a stable floor. No animateContentSize here: under the two-pane
             // scaffold's lookahead it stuck the card at an earlier, narrower width.
-            val activeCard: @Composable (@Composable () -> Unit, (@Composable () -> Unit)?) -> Unit = { below, corner ->
+            val activeCard: @Composable (ActiveCardExtras) -> Unit = { extras ->
                 Card(modifier = Modifier.fillMaxWidth()) {
                     AnimatedContent(
                         targetState = uiState,
@@ -687,7 +699,8 @@ fun ConnectionsScreen(
                                         onClickDisconnect = disconnectActive,
                                         onClickLora = { onConfigNavigate(SettingsRoute.LoRa) },
                                         onPrintLabel = connectLabel?.let { label -> { printingLabel = label } },
-                                        corner = corner,
+                                        corner = extras.corner,
+                                        ownButtons = extras.ownButtons,
                                     )
 
                                 ConnectionUiState.CONNECTING ->
@@ -703,14 +716,15 @@ fun ConnectionsScreen(
                                         restartExpected = restartExpected,
                                         onClickDisconnect = disconnectActive,
                                         onClickConnect = { scanModel.connect() },
-                                        corner = corner,
+                                        corner = extras.corner,
+                                        ownButtons = extras.ownButtons,
                                     )
 
                                 else -> NoDeviceContent()
                             }
                         }
                     }
-                    below()
+                    extras.below()
                 }
             }
             AnimatedContent(
@@ -758,8 +772,23 @@ fun ConnectionsScreen(
                     }
                 Column {
                     val shownHere = radio?.active == true && !radio.openElsewhere
-                    if (shownHere || (radio == null && radios.state.radios.isEmpty() && slotId == 1)) {
-                        activeCard(windowFooter, windowCorner)
+                    // MT_SW: a separate window only closes or disconnects, and only its own device.
+                    val ownButtons: (@Composable () -> Unit)? =
+                        if (!AppProfiles.isMain && radio != null && !radio.openElsewhere) {
+                            @Composable {
+                                OwnWindowButtons(
+                                    off = radio.off,
+                                    onDisconnect = {
+                                        if (shownHere) disconnectActive() else radios.onDisconnect(slotId)
+                                    },
+                                )
+                            }
+                        } else {
+                            null
+                        }
+                    val nothingSaved = radio == null && radios.state.radios.isEmpty() && slotId == 1
+                    if (shownHere || (nothingSaved && AppProfiles.isMain)) {
+                        activeCard(ActiveCardExtras(windowFooter, windowCorner, ownButtons))
                     } else {
                         Card(modifier = Modifier.fillMaxWidth()) {
                             if (
@@ -788,6 +817,7 @@ fun ConnectionsScreen(
                                         onClickDisconnect = { radios.onDisconnect(slotId) },
                                         onClickConnect = { radios.onConnect(slotId) },
                                         corner = windowCorner,
+                                        ownButtons = ownButtons,
                                     )
                                 }
                                 windowFooter()
@@ -807,6 +837,7 @@ fun ConnectionsScreen(
                                     onRemove = { radios.onRemove(slotId) },
                                     minHeight = CardMinHeight,
                                     windowButton = { windowButton(Modifier) },
+                                    ownButtons = ownButtons,
                                     elsewhereButtons =
                                     if (radio != null && radio.openElsewhere && offersProfileWindows) {
                                         @Composable { ElsewhereWindowButtons(address = radio.address) }
@@ -907,7 +938,7 @@ fun ConnectionsScreen(
             // Transport selector sits between the connection card and device list; it controls only the
             // visible discovery pane, not the globally selected/connected device shown above.
             // With one pane left, a one-segment control would select nothing.
-            if (scanModel.availableTransports.size > 1) {
+            if (listShown && scanModel.availableTransports.size > 1) {
                 TransportSelector(
                     activeTransport = activeTransport,
                     onSelectTransport = scanModel::selectTransport,
@@ -928,7 +959,7 @@ fun ConnectionsScreen(
             // fix will produce a scan result while it is absent, and an empty list with a "check you're in
             // range" hint blames the radio for the app's own missing grant. The card's action follows the
             // status — request while the system will still prompt, app settings once it won't.
-            if (activeTransport == DeviceType.BLE && !bluetoothPermission.isGranted) {
+            if (listShown && activeTransport == DeviceType.BLE && !bluetoothPermission.isGranted) {
                 PermissionRecoveryCard(
                     state = bluetoothPermission,
                     rationale =
@@ -942,7 +973,9 @@ fun ConnectionsScreen(
             // The platform refused a bond or scan while the app holds the grant — a partial grant, or an
             // OEM quirk. Only shown when the two disagree: the card above already covers a plain missing
             // permission, and with a better action than "go look in settings".
-            if (activeTransport == DeviceType.BLE && blePermissionRefusal && bluetoothPermission.isGranted) {
+            if (
+                listShown && activeTransport == DeviceType.BLE && blePermissionRefusal && bluetoothPermission.isGranted
+            ) {
                 RecoveryCard(
                     message = stringResource(Res.string.bonding_failed_permissions),
                     actionLabel = stringResource(Res.string.open_settings),
@@ -955,7 +988,7 @@ fun ConnectionsScreen(
                     dismissContentDescription = stringResource(Res.string.close),
                 )
             }
-            if (activeTransport == DeviceType.BLE && bluetoothPermission.isGranted && bluetoothDisabled) {
+            if (listShown && activeTransport == DeviceType.BLE && bluetoothPermission.isGranted && bluetoothDisabled) {
                 RecoveryCard(
                     message = stringResource(Res.string.bluetooth_disabled),
                     actionLabel = stringResource(Res.string.open_bluetooth_settings),
@@ -966,6 +999,7 @@ fun ConnectionsScreen(
             // Android 11 and lower only. Shown after the adapter check so a device with both problems is
             // told about the radio first — turning location on would not help while Bluetooth is off.
             if (
+                listShown &&
                 activeTransport == DeviceType.BLE &&
                 bluetoothPermission.isGranted &&
                 !bluetoothDisabled &&
@@ -982,7 +1016,7 @@ fun ConnectionsScreen(
             // the network, when the app was never allowed to look. The gate is on the socket, not just
             // discovery, so manual entry is no workaround for a radio on this Wi-Fi — only one reached
             // over a public address or a VPN is unaffected, which is what the copy now says.
-            if (activeTransport == DeviceType.TCP && !localNetworkPermission.isGranted) {
+            if (listShown && activeTransport == DeviceType.TCP && !localNetworkPermission.isGranted) {
                 PermissionRecoveryCard(
                     state = localNetworkPermission,
                     rationale =
@@ -996,6 +1030,7 @@ fun ConnectionsScreen(
                 )
             }
             if (
+                listShown &&
                 activeTransport == DeviceType.TCP &&
                 shouldShowWifiUnavailableBanner(
                     isNetworkScanning = isNetworkScanning,
@@ -1144,8 +1179,20 @@ fun ConnectionsScreen(
         FloatingBarUnderlap()
         val barInset = LocalFloatingBarInset.current
         // The connect-code button floats over the list (above the bar) unless the MT_SW top-bar menu option is on.
-        val fabClearance = if (onConnectCode != null && !importInTopBar) FabClearance else 0.dp
-        if (isAdaptiveTwoPaneSplit()) {
+        val fabClearance = if (connectCode != null && !importInTopBar) FabClearance else 0.dp
+        if (!listShown) {
+            Column(
+                modifier =
+                Modifier.fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(horizontal = 16.dp)
+                    .verticalScrollWithBar(rememberScrollState())
+                    .padding(top = 20.dp, bottom = barInset),
+                verticalArrangement = Arrangement.spacedBy(HeaderItemSpacing),
+            ) {
+                header(this)
+            }
+        } else if (isAdaptiveTwoPaneSplit()) {
             // The room the shadows and the glow of the elements need at the sides of each pane; it is taken from the
             // empty margins, so the elements keep their width and place.
             val room = rememberShadowInset()
@@ -1200,8 +1247,18 @@ fun ConnectionsScreen(
     }
 }
 
+/** MT_SW: what goes with the card of the shown device besides its state. */
+private class ActiveCardExtras(
+    val below: @Composable () -> Unit,
+    val corner: (@Composable () -> Unit)?,
+    val ownButtons: (@Composable () -> Unit)?,
+)
+
 /** The one gap between the header's cards and controls; the device list spaces its own items. */
 private val HeaderItemSpacing = 12.dp
+
+/** How a saved Bluetooth address begins. */
+private const val BLE_ADDRESS_START = "x"
 
 /** Room under the last list row so the connect-code FAB never covers it. */
 private val FabClearance = 112.dp
@@ -1271,6 +1328,7 @@ private fun ConnectedDeviceContent(
     onClickLora: () -> Unit,
     onPrintLabel: (() -> Unit)? = null,
     corner: (@Composable () -> Unit)? = null,
+    ownButtons: (@Composable () -> Unit)? = null,
 ) {
     ourNode?.let { node ->
         CurrentlyConnectedInfo(
@@ -1282,6 +1340,7 @@ private fun ConnectedDeviceContent(
             onNavigateToNodeDetails = onNavigateToNodeDetails,
             onClickDisconnect = onClickDisconnect,
             corner = corner,
+            ownButtons = ownButtons,
         )
     }
 }
@@ -1302,6 +1361,7 @@ private fun ConnectingDeviceContent(
     onClickConnect: () -> Unit,
     progress: String? = null,
     corner: (@Composable () -> Unit)? = null,
+    ownButtons: (@Composable () -> Unit)? = null,
 ) {
     val selectedEntry =
         bleDevices.find { it.fullAddress == selectedDevice }
@@ -1325,6 +1385,7 @@ private fun ConnectingDeviceContent(
         onClickConnect = onClickConnect,
         progress = progress,
         corner = corner,
+        ownButtons = ownButtons,
     )
 }
 

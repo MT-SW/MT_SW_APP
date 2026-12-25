@@ -35,7 +35,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.mtsw_profile_place_tab
+import org.meshtastic.core.resources.mtsw_profile_place_window
 import org.meshtastic.core.resources.radio_chooser_connect
 import org.meshtastic.core.resources.radio_chooser_disconnect
 import org.meshtastic.core.resources.radio_chooser_remove
@@ -74,6 +77,8 @@ fun RadioSlotCard(
     windowButton: @Composable () -> Unit = {},
     /** MT_SW: the buttons of a radio that another window has; null where this window cannot ask it anything. */
     elsewhereButtons: (@Composable () -> Unit)? = null,
+    /** MT_SW: the buttons of a separate window for its own device; no others are shown with them. */
+    ownButtons: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = modifier.fillMaxWidth().heightIn(min = minHeight).padding(16.dp),
@@ -98,7 +103,14 @@ fun RadioSlotCard(
         )
         if (radio == null) {
             Text(
-                text = stringResource(Res.string.radio_slot_empty),
+                text =
+                stringResource(
+                    when {
+                        AppProfiles.isMain -> Res.string.radio_slot_empty
+                        AppProfiles.windows?.opensTabs == true -> Res.string.mtsw_profile_place_tab
+                        else -> Res.string.mtsw_profile_place_window
+                    },
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.outline,
@@ -114,6 +126,10 @@ fun RadioSlotCard(
             return@Column
         }
         RadioStateText(radio)
+        if (ownButtons != null) {
+            ownButtons()
+            return@Column
+        }
         RadioSlotButtons(
             radio.status,
             onUse = onUse,

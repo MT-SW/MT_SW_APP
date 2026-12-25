@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.model.HamName
 import org.meshtastic.core.model.Message
@@ -240,7 +241,8 @@ class ConsoleViewModel(
         val shown = radioPrefs.devAddr.value
         val id =
             slotsPrefs.slots.value.firstOrNull { normalizeAddress(it.address) == normalizeAddress(full) }?.id
-                ?: slotsPrefs.put(full, null)
+                // MT_SW: a separate window adds no devices.
+                ?: (if (AppProfiles.isMain) slotsPrefs.put(full, null) else null)
                 ?: return false
         slotsPrefs.setOff(id, false)
         if (shown.isNullOrBlank() || shown == NO_DEVICE) {

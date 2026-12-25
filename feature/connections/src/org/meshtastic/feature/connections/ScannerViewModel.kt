@@ -491,6 +491,7 @@ open class ScannerViewModel(
      * scan cannot reset the flag on this new scan's state.
      */
     fun startBleScan() {
+        if (!mayLookForDevices()) return
         if (isBleScanning.value || bleScanner == null || !bluetoothSupported || scanStartFailureCooldownActive.value) {
             Logger.i {
                 "BLE scan not started: running=${isBleScanning.value} scanner=${bleScanner != null} " +
@@ -568,6 +569,7 @@ open class ScannerViewModel(
      * [startBleScan] directly so users can still discover/switch devices while connected.
      */
     fun startBleAutoScan() {
+        if (!mayLookForDevices()) return
         if (activeTransport.value != DeviceType.BLE) return
         val selectedAddress = currentSelectedAddress()
         if (!scansBluetoothOnEntry && selectedAddress != null && selectedAddress != NO_DEVICE_SELECTED) return
@@ -686,6 +688,7 @@ open class ScannerViewModel(
      * cancels any active BLE scan first.
      */
     fun startNetworkScan() {
+        if (!mayLookForDevices()) return
         if (isNetworkScanning.value || !networkSupported || !networkScanSupported) return
         // Cancel the other scan first so only one flag is ever true. Both stop methods are idempotent.
         stopBleScan()
@@ -694,6 +697,7 @@ open class ScannerViewModel(
 
     /** Starts NSD scanning for screen-entry auto-scan only when the Network pane is active. */
     fun startNetworkAutoScan() {
+        if (!mayLookForDevices()) return
         if (activeTransport.value != DeviceType.TCP) return
         val selectedAddress = currentSelectedAddress()
         if (selectedAddress != null && selectedAddress != NO_DEVICE_SELECTED) return
@@ -764,7 +768,7 @@ open class ScannerViewModel(
     fun changeDeviceAddress(address: String) {
         Logger.i { "Attempting to change device address to ${address.anonymize()}" }
         // MT_SW: a device open in another window or tab is not taken from it.
-        if (RadioClaimControls.isElsewhere(address) || isMainsDevice(address)) return
+        if (RadioClaimControls.isElsewhere(address) || isNotThisWindows(address)) return
         // Picking a device switches it on again after an earlier disconnect.
         if (address != NO_DEVICE_SELECTED) setSavedDeviceOff(address, off = false)
         safeLaunch(tag = "changeDeviceAddress") {
@@ -772,10 +776,13 @@ open class ScannerViewModel(
         }
     }
 
-    /** MT_SW: a separate window does not take a device of the main window's places that is not its own. */
-    private fun isMainsDevice(address: String): Boolean = !AppProfiles.isMain &&
-        RadioClaimControls.isMainPlace(address) &&
+    /** MT_SW: a separate window connects nothing but the device it was opened with. */
+    private fun isNotThisWindows(address: String): Boolean = !AppProfiles.isMain &&
+        address != NO_DEVICE_SELECTED &&
         slotsPrefs?.slots?.value.orEmpty().none { RadioClaimControls.key(it.address) == RadioClaimControls.key(address) }
+
+    /** MT_SW: looking for devices is for the main window; a browser tab needs it to pick its own device again. */
+    private fun mayLookForDevices() = AppProfiles.isMain || AppProfiles.windows?.opensTabs == true
 
     private fun setSavedDeviceOff(address: String?, off: Boolean) {
         val prefs = slotsPrefs ?: return
@@ -883,7 +890,7 @@ open class ScannerViewModel(
      */
     fun onSelected(entry: DeviceListEntry): Boolean {
         if (entry is DeviceListEntry.Tcp && !networkSupported) return false
-        if (RadioClaimControls.isElsewhere(entry.fullAddress) || isMainsDevice(entry.fullAddress)) return false
+        if (RadioClaimControls.isElsewhere(entry.fullAddress) || isNotThisWindows(entry.fullAddress)) return false
         // Stop discovery the moment the user picks a device, before any connection setup runs. The connect
         // attempt (BLE GATT or TCP) contends with an active BLE scan for the same radio resources during the
         // handshake; cancelling here keeps the lifecycle ordered: scan → stop → connect.

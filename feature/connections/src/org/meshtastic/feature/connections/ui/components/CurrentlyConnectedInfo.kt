@@ -117,6 +117,8 @@ fun CurrentlyConnectedInfo(
     onPrintLabel: (() -> Unit)? = null,
     /** MT_SW: the yellow "i" in the top corner of the card. */
     corner: (@Composable () -> Unit)? = null,
+    /** MT_SW: the buttons of a separate window, in place of "Disconnect". */
+    ownButtons: (@Composable () -> Unit)? = null,
 ) {
     // Null until the first successful read: 0 dBm is the strongest value on this scale, not "unknown".
     var rssi by remember(bleDevice?.device?.address) { mutableStateOf<Int?>(null) }
@@ -184,7 +186,7 @@ fun CurrentlyConnectedInfo(
 
         onPrintLabel?.let { ConnectLabelButton(onClick = it) }
 
-        DisconnectButton(onClick = onClickDisconnect, label = text.disconnectLabel)
+        ownButtons?.invoke() ?: DisconnectButton(onClick = onClickDisconnect, label = text.disconnectLabel)
     }
 }
 

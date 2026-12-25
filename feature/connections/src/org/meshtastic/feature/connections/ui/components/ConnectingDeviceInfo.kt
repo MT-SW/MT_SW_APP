@@ -89,6 +89,8 @@ fun ConnectingDeviceInfo(
     progress: String? = null,
     /** MT_SW: the yellow "i" in the top corner of the card. */
     corner: (@Composable () -> Unit)? = null,
+    /** MT_SW: the buttons of a separate window, in place of "Connect" and "Disconnect". */
+    ownButtons: (@Composable () -> Unit)? = null,
 ) {
     val waitingToRetry = (connectionState as? ConnectionState.Reconnecting)?.retryAt != null
     val now by
@@ -166,6 +168,10 @@ fun ConnectingDeviceInfo(
         // MT_SW: the steps of this attempt as a short list, finished ones ticked.
         ConnectionSteps(connectionState)
 
+        if (ownButtons != null) {
+            ownButtons()
+            return@Column
+        }
         if (detail.canConnect) {
             Button(onClick = onClickConnect, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.connect))
