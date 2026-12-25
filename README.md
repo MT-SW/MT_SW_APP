@@ -41,6 +41,32 @@ Potem otwórz `http://localhost:8765`. Serwer dostępny z sieci i przez https op
 
 Budowanie ze źródeł: `./kotlin` (JDK pobiera się sam); Linux ARM64 można zbudować samodzielnie skryptem `scripts/desktop-release.sh`.
 
+### Instalacja na iPhonie i iPadzie krok po kroku
+
+Potrzebne: iPhone lub iPad z iOS 17.5 albo nowszym, komputer (Windows lub Mac), kabel, własne Apple ID (wystarczy darmowe) i plik `.ipa` ze [strony wydań](https://github.com/MT-SW/MT_SW_APP/releases). Aplikacji nie ma w App Store.
+
+**Sposób 1: AltStore Classic** (potrafi sam odnawiać podpis)
+
+1. Windows: zainstaluj iTunes ze sklepu Microsoft. Pobierz [AltServer](https://altstore.io) i go uruchom. Mac: przenieś AltServer do folderu Programy i uruchom.
+2. Podłącz telefon kablem, odblokuj go i potwierdź „Ufaj temu komputerowi”. Włącz w iTunes (Mac: w Finderze) synchronizację przez Wi-Fi.
+3. Kliknij ikonę AltServer przy zegarze (Mac: na górnym pasku), wybierz **Install AltStore**, potem swój telefon, i podaj Apple ID z hasłem.
+4. Na telefonie: **Ustawienia → Ogólne → VPN i zarządzanie urządzeniem** → swoje Apple ID → **Zaufaj**.
+5. Na telefonie: **Ustawienia → Prywatność i ochrona → Tryb programisty** → włącz i uruchom telefon ponownie.
+6. Zapisz plik `.ipa` w aplikacji Pliki na telefonie. Otwórz AltStore → **My Apps** → **+** i wskaż ten plik. Jeśli zapyta o rozszerzenia aplikacji, zostaw je, bo to widżety.
+
+**Sposób 2: Sideloadly**
+
+1. Zainstaluj [Sideloadly](https://sideloadly.io) na komputerze (w Windows potrzebny jest też iTunes).
+2. Podłącz telefon kablem i potwierdź „Ufaj temu komputerowi”.
+3. Przeciągnij plik `.ipa` do okna programu, wpisz Apple ID, naciśnij **Start** i podaj hasło.
+4. Zrób na telefonie kroki 4 i 5 ze sposobu 1.
+
+**Co warto wiedzieć**
+
+- Z darmowym Apple ID aplikacja działa **7 dni**, potem trzeba odnowić podpis. AltStore robi to sam (albo przyciskiem przy aplikacji), gdy telefon i komputer z włączonym AltServer są w tej samej sieci Wi-Fi. W Sideloadly instaluje się ponownie.
+- Darmowe Apple ID pozwala mieć naraz najwyżej 3 takie aplikacje (AltStore też się liczy).
+- Aktualizacja: zainstaluj nowy `.ipa` tak samo, z tym samym Apple ID i **bez usuwania** starej aplikacji, to dane zostaną. Przed aktualizacją warto zrobić kopię danych w aplikacji.
+
 ## Platformy
 
 Wszystkie wersje powstają z jednego kodu (Kotlin i Compose Multiplatform), więc wyglądają i działają tak samo. Różnice wynikają z możliwości urządzenia.
@@ -51,7 +77,7 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 
 - **Działaj w tle** (Funkcje MT_SW → Praca w tle, domyślnie wyłączone): utrzymuje połączenie przez Wi-Fi, także gdy aplikacji nie ma na ekranie. Wymaga zgody na lokalizację „Zawsze”; pozycja nie jest nigdzie wysyłana. Bluetooth wraca sam także po zamknięciu aplikacji.
 - **Odświeżanie w tle** (domyślnie włączone, bez lokalizacji): system co jakiś czas na chwilę budzi aplikację.
-- **Instalacja bez płatnego konta Apple:** plik `.ipa` podpisuje program AltStore lub Sideloadly własnym Apple ID. Przy darmowym Apple ID trzeba instalować ponownie co 7 dni. Budowanie ze źródeł opisuje [iosApp/README.md](iosApp/README.md).
+- **Instalacja bez płatnego konta Apple:** plik `.ipa` podpisuje program AltStore lub Sideloadly własnym Apple ID. Przy darmowym Apple ID trzeba instalować ponownie co 7 dni. Instrukcja krok po kroku jest w części „Instalacja i wymagania”. Budowanie ze źródeł opisuje [iosApp/README.md](iosApp/README.md).
 - **Czego nie ma:** hasła są w prywatnym folderze aplikacji (nie w Keychain).
 - Na iPhonie i iPadzie domyślny jest motyw „Nasycony”, a zamiast stałego powiadomienia ze statystykami jest widżet.
 - Kody QR (skaner), udostępnianie tekstu, zdjęcia i pliki, mapy offline (także MBTiles), szybki powrót na mapę bez ponownego wczytywania.
@@ -358,6 +384,32 @@ Then open `http://localhost:8765`. Serving over the network with https is descri
 
 Building from source: `./kotlin` (the JDK is downloaded automatically); Linux ARM64 can be built yourself with `scripts/desktop-release.sh`.
 
+### Installing on iPhone and iPad, step by step
+
+You need: an iPhone or iPad with iOS 17.5 or newer, a computer (Windows or Mac), a cable, your own Apple ID (a free one is enough) and the `.ipa` file from the [releases page](https://github.com/MT-SW/MT_SW_APP/releases). The app is not in the App Store.
+
+**Way 1: AltStore Classic** (can renew the signature by itself)
+
+1. Windows: install iTunes from the Microsoft Store. Download [AltServer](https://altstore.io) and start it. Mac: move AltServer to Applications and start it.
+2. Connect the phone with a cable, unlock it and confirm "Trust This Computer". Turn on syncing over Wi-Fi in iTunes (Mac: in Finder).
+3. Click the AltServer icon next to the clock (Mac: in the menu bar), choose **Install AltStore**, then your phone, and enter your Apple ID and password.
+4. On the phone: **Settings → General → VPN & Device Management** → your Apple ID → **Trust**.
+5. On the phone: **Settings → Privacy & Security → Developer Mode** → turn it on and restart the phone.
+6. Save the `.ipa` file in the Files app on the phone. Open AltStore → **My Apps** → **+** and pick the file. If it asks about app extensions, keep them: they are the widgets.
+
+**Way 2: Sideloadly**
+
+1. Install [Sideloadly](https://sideloadly.io) on the computer (Windows also needs iTunes).
+2. Connect the phone with a cable and confirm "Trust This Computer".
+3. Drag the `.ipa` file into the program window, enter your Apple ID, press **Start** and give the password.
+4. Do steps 4 and 5 of way 1 on the phone.
+
+**Good to know**
+
+- With a free Apple ID the app works for **7 days**, then the signature has to be renewed. AltStore does it by itself (or with the button next to the app) while the phone and the computer running AltServer are on the same Wi-Fi. With Sideloadly you install it again.
+- A free Apple ID allows at most 3 such apps at a time (AltStore counts too).
+- Updating: install the new `.ipa` the same way, with the same Apple ID and **without deleting** the old app, so the data stays. Make a data backup in the app first.
+
 ## Platforms
 
 All versions are built from one code base (Kotlin and Compose Multiplatform), so they look and behave the same. Differences come from what the device can do.
@@ -368,7 +420,7 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 
 - **Keep running in the background** (MT_SW features → Work in the background, off by default): keeps the Wi-Fi link while the app is not on screen. Needs the "Always" location permission; the position is not sent anywhere. Bluetooth comes back on its own even after the app was closed.
 - **Background refresh** (on by default, no location): the system wakes the app now and then for a short while.
-- **Installing without a paid Apple account:** AltStore or Sideloadly signs the `.ipa` file with your own Apple ID. With a free Apple ID it has to be installed again every 7 days. Building from source is described in [iosApp/README.md](iosApp/README.md).
+- **Installing without a paid Apple account:** AltStore or Sideloadly signs the `.ipa` file with your own Apple ID. With a free Apple ID it has to be installed again every 7 days. Step-by-step instructions are under "Installation and requirements". Building from source is described in [iosApp/README.md](iosApp/README.md).
 - **Missing:** secrets are kept in the app's private folder (not in Keychain).
 - On iPhone and iPad the "Saturated" theme is the default, and a widget replaces the permanent statistics notification.
 - QR code scanner, sharing text, photos and files, offline maps (also MBTiles), a quick return to the map without reloading.
