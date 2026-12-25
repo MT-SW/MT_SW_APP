@@ -68,6 +68,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Połączenia: stan urządzenia w rogu karty.** Napis „Połączone w tle” i „Rozłączone” jest u góry w rogu karty w kolorze aplikacji, a „Usuń z listy” pokazuje się tylko przy rozłączonym urządzeniu.
 * **Dolny pasek z informacjami** stoi tuż nad dolnymi zakładkami oraz wsuwa się i chowa wolniej.
 * Listy rozwijane (np. port szeregowy, kalkulator anten) mają zaokrąglone pola.
 * Złoty dymek nad dolną zakładką pojawia się po najechaniu na całe pole, także na nazwę.
@@ -159,6 +160,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Połączenia: urządzenie wybrane na karcie od razu trafia na tę kartę, a nie na pierwszą wolną.
 * Wyszukiwanie w rozmowie przewija teraz także do ostatniego wyniku.
 * Połączenia: przycisk „Usuń z listy” jest na środku karty urządzenia.
 * **Przeglądarka: zapisany teren zostaje po odświeżeniu strony.** „Zapisz teren” trzyma teren w trwałej pamięci przeglądarki, więc panorama, planer i liczenie łącza korzystają z niego także bez internetu.
@@ -1384,6 +1386,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Connections: the device state in the corner of the card.** “Connected in the background” and “Disconnected” sit in the top corner of the card in the app colour, and “Remove from the list” shows only for a disconnected device.
 * **The message bar at the bottom** stands just above the bottom tabs and slides in and out more slowly.
 * Drop-down lists (for example serial port, antenna calculator) have rounded fields.
 * The golden hint of a bottom tab appears over the whole button, the name included.
@@ -1475,6 +1478,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* Connections: a device picked on a card goes to that card at once, not to the first free one.
 * Search in a conversation now also scrolls to the last result.
 * Connections: the “Remove from the list” button is in the middle of the device card.
 * **Web: saved terrain stays after reloading the page.** "Save terrain" keeps it in the browser's lasting storage, so the panorama, the planner and the link calculation use it without internet too.

@@ -33,6 +33,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Yhteydet: laitteen tila kortin kulmassa.** „Yhdistetty taustalla“ ja „Yhteys katkaistu“ ovat kortin yläkulmassa sovelluksen värillä, ja „Poista luettelosta“ näkyy vain irrotetulle laitteelle.
 - Tapahtumaikkunan otsikossa on holografinen kiilto, joka liikkuu puhelinta kallistaessa (Android 13 tai uudempi) tai hiirtä liikuttaessa.
 - Laitteen näyttö näkyy sen näytön väreissä: näytön esikatselussa ja 3D-mallissa (kun malli ilmoittaa ne). 3D-malli näyttää laitteen näytön reaaliajassa samalla tavalla Androidissa, tietokoneella, iPhonessa/iPadissa ja selaimessa.
 - Yhteydet: kolmen laitteen kortit liukuvat sujuvasti vaihdettaessa, ilman hyppäystä.
@@ -152,6 +153,7 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- Yhteydet: kortilta valittu laite menee heti sille kortille, ei ensimmäiseen vapaaseen.
 - Oikealta vasemmalle kirjoitettavissa kielissä lähetysnuoli ja sivunuolet osoittavat oikeaan suuntaan.
 - Yhteydet: Bluetooth-laitekortit eivät enää hypi vieritettäessä.
 - Keskustelu: ensimmäinen viesti liukuu alhaalta sisään kuten seuraavatkin.

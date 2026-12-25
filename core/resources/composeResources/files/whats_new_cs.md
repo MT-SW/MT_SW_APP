@@ -33,6 +33,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Připojení: stav zařízení v rohu karty.** „Připojeno na pozadí“ a „Odpojeno“ jsou v horním rohu karty v barvě aplikace a „Odebrat ze seznamu“ se ukáže jen u odpojeného zařízení.
 - Záhlaví okna o události má holografický lesk, který se pohybuje při naklánění telefonu (Android 13 a novější) nebo pohybu myši.
 - Obrazovka zařízení má barvy jeho displeje: v náhledu obrazovky a na 3D modelu (když je model uvádí). 3D model ukazuje živou obrazovku zařízení stejně na Androidu, počítači, iPhonu/iPadu i v prohlížeči.
 - Připojení: karty tří zařízení se při přepínání plynule posouvají, bez skoku.
@@ -152,6 +153,7 @@
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 - **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
+- Připojení: zařízení vybrané na kartě se hned přesune na tu kartu, ne na první volnou.
 - V jazycích psaných zprava doleva míří šipka odeslání a boční šipky správným směrem.
 - Připojení: karty zařízení Bluetooth už při posouvání neposkakují.
 - Chat: první zpráva vyjíždí zdola jako ostatní.

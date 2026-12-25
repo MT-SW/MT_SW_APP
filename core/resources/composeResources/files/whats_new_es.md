@@ -33,6 +33,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **Conexiones: el estado del dispositivo en la esquina de la tarjeta.** «Conectado en segundo plano» y «Desconectado» están en la esquina superior de la tarjeta, en el color de la aplicación, y «Quitar de la lista» aparece solo en un dispositivo desconectado.
 - La cabecera de la ventana del evento tiene un brillo holográfico que se mueve al inclinar el teléfono (Android 13 o posterior) o mover el ratón.
 - La pantalla del dispositivo se muestra con los colores de su visor: en la vista previa y en el modelo 3D (cuando el modelo los indica). El modelo 3D muestra la pantalla del dispositivo en directo de la misma forma en Android, ordenador, iPhone/iPad y en el navegador.
 - Conexiones: las tarjetas de los tres dispositivos se deslizan con suavidad al cambiar, sin saltos.
@@ -152,6 +153,7 @@
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
+- Conexiones: un dispositivo elegido en una tarjeta va enseguida a esa tarjeta, no a la primera libre.
 - En idiomas de derecha a izquierda, la flecha de envío y las flechas laterales apuntan al lado correcto.
 - Conexiones: las tarjetas de dispositivos Bluetooth ya no saltan al desplazarse.
 - Chat: el primer mensaje entra desde abajo, igual que los siguientes.

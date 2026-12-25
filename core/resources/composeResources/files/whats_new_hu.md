@@ -33,6 +33,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Kapcsolatok: az eszköz állapota a kártya sarkában.** A „Csatlakoztatva a háttérben” és a „Leválasztva” a kártya felső sarkában áll az alkalmazás színében, a „Törlés a listából” pedig csak leválasztott eszköznél jelenik meg.
 - Az eseményablak fejlécén holografikus csillogás van, amely a telefon megdöntésekor (Android 13 és újabb) vagy az egér mozgatásakor elmozdul.
 - Az eszköz képernyője a kijelzőjének színeiben jelenik meg: a képernyő előnézetében és a 3D modellen (ha a modell megadja őket). A 3D modell ugyanúgy mutatja az eszköz élő képernyőjét Androidon, számítógépen, iPhone-on/iPaden és böngészőben.
 - Kapcsolatok: a három eszköz kártyái simán csúsznak át váltáskor, ugrás nélkül.
@@ -152,6 +153,7 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- Kapcsolatok: a kártyán kiválasztott eszköz azonnal arra a kártyára kerül, nem az első szabad helyre.
 - A jobbról balra írt nyelveken a küldés nyíl és az oldalsó nyilak a helyes irányba mutatnak.
 - Kapcsolatok: a Bluetooth-eszközök kártyái görgetéskor már nem ugrálnak.
 - Beszélgetés: az első üzenet alulról csúszik be, ahogy a következők.

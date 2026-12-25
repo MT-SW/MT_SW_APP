@@ -33,6 +33,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- **Anslutningar: enhetens status i hörnet på kortet.** „Ansluten i bakgrunden“ och „Frånkopplad“ visas i kortets övre hörn i appens färg, och „Ta bort från listan“ syns bara för en frånkopplad enhet.
 - Rubriken i evenemangsfönstret har en holografisk glans som rör sig när du lutar telefonen (Android 13 och senare) eller flyttar musen.
 - Enhetens skärm visas i skärmens färger: i förhandsvisningen och på 3D-modellen (när modellen anger dem). 3D-modellen visar enhetens skärm i realtid på samma sätt på Android, dator, iPhone/iPad och i webbläsaren.
 - Anslutningar: korten för de tre enheterna glider jämnt vid byte, utan hopp.
@@ -152,6 +153,7 @@
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 - **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
+- Anslutningar: en enhet som väljs på ett kort går direkt till det kortet, inte till det första lediga.
 - I språk som skrivs från höger till vänster pekar skickapilen och sidopilarna åt rätt håll.
 - Anslutningar: korten för Bluetooth-enheter hoppar inte längre när du rullar.
 - Chatt: det första meddelandet glider in underifrån, precis som de följande.

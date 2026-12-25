@@ -33,6 +33,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- **Tengingar: staða tækisins í horni spjaldsins.** „Tengt í bakgrunni“ og „Aftengt“ eru í efra horni spjaldsins í lit forritsins, og „Fjarlægja af listanum“ birtist aðeins fyrir aftengt tæki.
 - Haus viðburðargluggans hefur hólógrafískan gljáa sem hreyfist þegar símanum er hallað (Android 13 og nýrra) eða músin er hreyfð.
 - Skjár tækisins birtist í litum skjásins: í skjáforskoðuninni og á þrívíddarlíkaninu (þegar líkanið gefur þá upp). Þrívíddarlíkanið sýnir lifandi skjá tækisins eins í Android, tölvu, iPhone/iPad og í vafranum.
 - Tengingar: spjöld þriggja tækja renna mjúklega til við skipti, án þess að stökkva.
@@ -152,6 +153,7 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- Tengingar: tæki sem er valið á spjaldi fer strax á það spjald, ekki á það fyrsta laust.
 - Í tungumálum sem skrifuð eru frá hægri til vinstri vísa senda-örin og hliðarörvarnar í rétta átt.
 - Tengingar: spjöld Bluetooth-tækja hoppa ekki lengur þegar skrunað er.
 - Spjall: fyrstu skilaboðin renna upp neðan frá eins og þau næstu.

@@ -33,6 +33,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **Connessioni: stato del dispositivo in alto sulla scheda.** “Connesso in background” e “Disconnesso” stanno in alto sulla scheda nel colore del tema, e “Rimuovi dall'elenco” compare solo per un dispositivo disconnesso.
 - L’intestazione della finestra dell’evento ha un riflesso olografico che si muove inclinando il telefono (Android 13 o successivo) o muovendo il mouse.
 - Lo schermo del dispositivo appare nei colori del suo display: nell’anteprima e sul modello 3D (quando il modello li indica). Il modello 3D mostra lo schermo del dispositivo in diretta allo stesso modo su Android, computer, iPhone/iPad e nel browser.
 - Connessioni: le schede dei tre dispositivi scorrono in modo fluido al cambio, senza salti.
@@ -152,6 +153,7 @@
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 - **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
+- Connessioni: il dispositivo scelto su una scheda va subito su quella scheda, non sulla prima libera.
 - Nelle lingue da destra a sinistra la freccia di invio e le frecce laterali puntano nella direzione giusta.
 - Connessioni: le schede dei dispositivi Bluetooth non saltano più durante lo scorrimento.
 - Chat: il primo messaggio scorre dal basso, come i successivi.

@@ -33,6 +33,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Bağlantılar: kartın köşesinde cihaz durumu.** „Arka planda bağlandı“ ve „Bağlantı kesildi“ kartın üst köşesinde uygulama renginde görünür; „Listeden kaldır“ yalnızca bağlantısı kesilmiş cihazda çıkar.
 - Etkinlik penceresinin başlığında, telefonu eğdiğinizde (Android 13 ve sonrası) veya fareyi hareket ettirdiğinizde oynayan holografik bir parıltı var.
 - Cihaz ekranı kendi göstergesinin renkleriyle gösterilir: ekran önizlemesinde ve 3D modelin üzerinde (model bu renkleri veriyorsa). 3D model, cihazın canlı ekranını Android, bilgisayar, iPhone/iPad ve tarayıcıda aynı şekilde gösterir.
 - Bağlantılar: üç cihazın kartları geçişte akıcı biçimde kayar, sıçrama olmadan.
@@ -152,6 +153,7 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
+- Bağlantılar: bir kartta seçilen cihaz, ilk boş karta değil, doğrudan o karta gider.
 - Sağdan sola yazılan dillerde gönder oku ve yan oklar doğru yönü gösterir.
 - Bağlantılar: Bluetooth cihaz kartları artık kaydırırken zıplamıyor.
 - Sohbet: ilk mesaj da sonrakiler gibi alttan kayarak gelir.

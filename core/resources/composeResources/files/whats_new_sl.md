@@ -33,6 +33,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Povezave: stanje naprave v kotičku kartice.** »Povezano v ozadju« in »Prekinjeno« sta v zgornjem kotičku kartice v barvi aplikacije, »Odstrani s seznama« pa se prikaže le pri prekinjeni napravi.
 - Glava okna o dogodku ima holografski lesk, ki se premika ob nagibanju telefona (Android 13 in novejši) ali premikanju miške.
 - Zaslon naprave je prikazan v barvah njenega zaslona: v predogledu zaslona in na 3D-modelu (ko jih model navaja). 3D-model prikazuje živi zaslon naprave enako v sistemu Android, na računalniku, iPhonu/iPadu in v brskalniku.
 - Povezave: kartice treh naprav se ob preklapljanju gladko premikajo, brez skoka.
@@ -152,6 +153,7 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
+- Povezave: naprava, izbrana na kartici, gre takoj na to kartico, ne na prvo prosto.
 - V jezikih, pisanih od desne proti levi, puščica za pošiljanje in stranski puščici kažejo v pravo smer.
 - Povezave: kartice naprav Bluetooth med drsenjem ne poskakujejo več.
 - Klepet: prvo sporočilo zdrsne od spodaj kot naslednja.

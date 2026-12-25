@@ -33,6 +33,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Lidhjet: gjendja e pajisjes në cep të kartës.** „Lidhur në sfond“ dhe „Shkëputur“ qëndrojnë në cepin e sipërm të kartës, në ngjyrën e aplikacionit, dhe „Hiq nga lista“ shfaqet vetëm për një pajisje të shkëputur.
 - Kreu i dritares së ngjarjes ka një shkëlqim holografik që lëviz kur anoni telefonin (Android 13 e lart) ose lëvizni miun.
 - Ekrani i pajisjes shfaqet me ngjyrat e ekranit të saj: në parapamje dhe mbi modelin 3D (kur modeli i jep ato). Modeli 3D e tregon ekranin e drejtpërdrejtë të pajisjes njësoj në Android, kompjuter, iPhone/iPad dhe në shfletues.
 - Lidhjet: kartelat e tre pajisjeve rrëshqasin me qetësi kur ndërrohen, pa kërcim.
@@ -152,6 +153,7 @@
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
+- Lidhjet: një pajisje e zgjedhur në një kartë shkon menjëherë në atë kartë, jo në të parën të lirë.
 - Në gjuhët që shkruhen nga e djathta në të majtë, shigjeta e dërgimit dhe shigjetat anësore tregojnë drejtimin e duhur.
 - Lidhjet: kartat e pajisjeve Bluetooth nuk kërcejnë më gjatë lëvizjes.
 - Biseda: mesazhi i parë hyn nga poshtë, ashtu si të tjerët.

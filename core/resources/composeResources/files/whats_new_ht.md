@@ -33,6 +33,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- **Koneksyon yo: eta aparèy la nan kwen kat la.** «Konekte nan background» ak «Dekonekte» nan kwen anwo kat la, nan koulè aplikasyon an, e «Retire nan lis la» parèt sèlman pou yon aparèy dekonekte.
 - Antèt fenèt evènman an gen yon limyè olografik ki deplase lè w panche telefòn nan (Android 13 oswa pi nouvo) oswa lè w deplase sourit la.
 - Ekran aparèy la parèt ak koulè afichaj li: nan apèsi ekran an ak sou modèl 3D a (lè modèl la bay yo). Modèl 3D a montre ekran aparèy la an dirèk menm jan sou Android, òdinatè, iPhone/iPad ak nan navigatè a.
 - Koneksyon: kat twa aparèy yo glise dousman lè w chanje, san saut.
@@ -152,6 +153,7 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
+- Koneksyon yo: yon aparèy yo chwazi sou yon kat ale dirèkteman sou kat sa a, pa sou premye kat ki lib la.
 - Nan lang ki ekri sot adwat ale agoch, flèch voye a ak flèch sou kote yo montre bon direksyon an.
 - Koneksyon: kat aparèy Bluetooth yo pa sote ankò lè w ap defile.
 - Chat: premye mesaj la glise soti anba, menm jan ak sa k ap vini apre yo.

@@ -33,6 +33,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Connections: the device state in the corner of the card.** “Connected in the background” and “Disconnected” sit in the top corner of the card in the app colour, and “Remove from the list” shows only for a disconnected device.
 - The header of the event window has a holographic shine that moves as you tilt the phone (Android 13 and newer) or move the mouse.
 - The device screen is shown in the colours of its display: in the screen preview and on the 3D model (when the model provides them). The 3D model shows the live device screen the same way on Android, computer, iPhone/iPad and in the browser.
 - Connections: the cards of the three devices slide smoothly when you switch, without a jump.
@@ -154,6 +155,7 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
+- Connections: a device picked on a card goes to that card at once, not to the first free one.
 - In right-to-left languages the send arrow and the side arrows point the right way.
 - Connections: Bluetooth device cards no longer jump while scrolling.
 - Chat: the first message slides in from the bottom like the next ones.

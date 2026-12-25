@@ -33,6 +33,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- **Ligações: estado do dispositivo no canto do cartão.** „Ligado em segundo plano” e „Desligado” ficam no canto superior do cartão, na cor da aplicação, e „Remover da lista” aparece só para um dispositivo desligado.
 - O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o telemóvel (Android 13 ou mais recente) ou mover o rato.
 - O ecrã do dispositivo aparece com as cores do seu visor: na pré-visualização e no modelo 3D (quando o modelo as indica). O modelo 3D mostra o ecrã do dispositivo em direto da mesma forma no Android, computador, iPhone/iPad e no navegador.
 - Ligações: os cartões dos três dispositivos deslizam suavemente ao mudar, sem saltos.
@@ -152,6 +153,7 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Ligações: um dispositivo escolhido num cartão vai logo para esse cartão, e não para o primeiro livre.
 - Nos idiomas da direita para a esquerda, a seta de envio e as setas laterais apontam para o lado certo.
 - Ligações: os cartões dos dispositivos Bluetooth já não saltam ao deslocar.
 - Conversa: a primeira mensagem entra de baixo, tal como as seguintes.
