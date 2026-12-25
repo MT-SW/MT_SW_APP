@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Copiază din fereastra principală</string>
     <string name="mtsw_profile_elsewhere_tab">Afișat într-un tab separat</string>
     <string name="mtsw_profile_elsewhere_window">Afișat într-o fereastră separată</string>
-    <string name="mtsw_profile_info">Dispozitivul se deschide într-o fereastră proprie (pe calculator) sau într-un tab nou al browserului, cu toată aplicația. Acea fereastră are setări și istoric proprii și poate porni cu o copie a celor principale. Un dispozitiv este folosit de o singură fereastră sau un singur tab o dată, deci, cât timp este deschis separat, nu poate fi ales sau conectat în niciun alt loc. Revine singur când fereastra sau tabul se închide. Schimbarea dispozitivelor în fereastra principală funcționează ca până acum, iar datele principale rămân unde erau. Telefoanele și tabletele nu au această opțiune. Apoi se conectează ca înainte (după „Deconectare” rămâne deconectat).</string>
+    <string name="mtsw_profile_info">Dispozitivul se deschide într-o fereastră proprie (pe calculator) sau într-un tab nou al browserului, cu toată aplicația. Acea fereastră are setări și istoric proprii și poate porni cu o copie a celor principale. Un dispozitiv este folosit de o singură fereastră sau un singur tab o dată, deci, cât timp este deschis separat, nu poate fi ales sau conectat în niciun alt loc. Revine singur când fereastra sau tabul se închide. Schimbarea dispozitivelor în fereastra principală funcționează ca până acum, iar datele principale rămân unde erau. Telefoanele și tabletele nu au această opțiune. După ce se închide acea fereastră sau tab, dispozitivul poate fi ales din nou în fereastra principală (după „Deconectare” rămâne deconectat).</string>
     <string name="mtsw_profile_left_tab">Dispozitivul a fost deconectat. Puteți închide acest tab.</string>
     <string name="mtsw_profile_main_tab">Afișat în tabul principal</string>
     <string name="mtsw_profile_main_window">Afișat în fereastra principală</string>
     <string name="mtsw_profile_open_tab">Deschide într-un tab nou</string>
     <string name="mtsw_profile_open_window">Deschide într-o fereastră separată</string>
+    <string name="mtsw_profile_opening_tab">Se deschide tabul…</string>
+    <string name="mtsw_profile_opening_window">Se deschide fereastra…</string>
     <string name="mtsw_profile_other_tab">Afișat în alt tab</string>
     <string name="mtsw_profile_other_window">Afișat în altă fereastră</string>
     <string name="mtsw_profile_place_tab">Gestionat în tabul principal</string>

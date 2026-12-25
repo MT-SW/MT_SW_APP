@@ -53,6 +53,7 @@ class BackgroundPacketProcessor(
     private val onMessage: () -> Unit,
     private val senderMutes: () -> Map<String, Long> = { emptyMap() },
     private val isFiltered: (String, Boolean) -> Boolean = { _, _ -> false },
+    private val quiet: () -> Boolean = { false },
 ) {
     private val mapper =
         MeshDataMapper(
@@ -140,7 +141,7 @@ class BackgroundPacketProcessor(
         }
         if (!stored || filtered) return
         onMessage()
-        if (muted) return
+        if (muted || quiet()) return
         if (isAlert) {
             // A critical alert breaks through like on the device in use: its own notification, with the sender's name.
             notifier.showAlertNotification(

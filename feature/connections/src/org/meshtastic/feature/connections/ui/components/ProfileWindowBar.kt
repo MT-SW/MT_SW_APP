@@ -42,7 +42,6 @@ import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.PlaceView
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.connect
 import org.meshtastic.core.resources.mtsw_profile_already
 import org.meshtastic.core.resources.mtsw_profile_close_tab
 import org.meshtastic.core.resources.mtsw_profile_close_window
@@ -109,11 +108,11 @@ internal fun ProfileWindowInfo(modifier: Modifier = Modifier) {
 }
 
 /**
- * MT_SW: the long button on the card of a saved radio that opens it in a window or tab of its own. [onDisconnect] makes
- * this window let go of the radio. Draws nothing where there are no such windows.
+ * MT_SW: the long button on the card of a saved radio that opens it in a window or tab of its own. The radio stays
+ * connected here while it opens. Draws nothing where there are no such windows.
  */
 @Composable
-fun ProfileWindowButton(slotId: Int, radio: RadioChoice?, onDisconnect: () -> Unit, modifier: Modifier = Modifier) {
+fun ProfileWindowButton(slotId: Int, radio: RadioChoice?, modifier: Modifier = Modifier) {
     val windows = AppProfiles.windows ?: return
     if (radio == null || !offersProfileWindows) return
     val viewModel = metroViewModel<ProfileWindowViewModel>()
@@ -133,10 +132,7 @@ fun ProfileWindowButton(slotId: Int, radio: RadioChoice?, onDisconnect: () -> Un
     val copy = stringResource(Res.string.mtsw_profile_copy)
     fun choose(copyFromMain: Boolean) {
         alreadyOpen = null
-        // A device that was on comes back should the window not start.
-        val takeBack = if (radio.off) null else radio.selected
-        onDisconnect()
-        viewModel.open(slotId, radio.address, radio.name, copyFromMain, takeBack)
+        viewModel.open(slotId, radio.address, radio.name, copyFromMain)
     }
     MeshtasticDialog(
         titleRes = Res.string.mtsw_profile_title,
@@ -177,19 +173,15 @@ fun ElsewhereWindowButtons(address: String, modifier: Modifier = Modifier) {
 private const val LET_GO_MS = 4_000L
 
 /**
- * MT_SW: the only two buttons of a separate window, on the card of its own device: close the window (the main one
- * takes the device back), or disconnect the device. [off] is true once it was disconnected. [onPick] is set in a browser
- * tab that needs the radio picked in the browser's own window before it can connect.
+ * MT_SW: the only two buttons of a separate window, on the card of its own device: close the window (the device stays
+ * connected), or disconnect the device. [off] is true once it was disconnected.
  */
 @Composable
-fun OwnWindowButtons(off: Boolean, onDisconnect: () -> Unit, onPick: (() -> Unit)?, modifier: Modifier = Modifier) {
+fun OwnWindowButtons(off: Boolean, onDisconnect: () -> Unit, modifier: Modifier = Modifier) {
     val windows = AppProfiles.windows ?: return
     val scope = rememberCoroutineScope()
     // Without spacing of its own, so a card with its own spacing does not part the buttons.
     Column(modifier = modifier.fillMaxWidth()) {
-        if (onPick != null) {
-            Button(onClick = onPick, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.connect)) }
-        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

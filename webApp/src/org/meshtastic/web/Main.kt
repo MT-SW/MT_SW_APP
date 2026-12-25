@@ -39,6 +39,7 @@ import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.log.InMemoryLogBuffer
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.profile.RadioRelayControls
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.database.WebDatabaseAccess
@@ -67,6 +68,7 @@ import org.meshtastic.feature.map.layers.restoreSavedMapData
 import org.meshtastic.web.di.WebAppGraph
 import org.meshtastic.web.lifecycle.TabHandoff
 import org.meshtastic.web.lifecycle.WebRadioClaims
+import org.meshtastic.web.lifecycle.WebRadioRelay
 import org.meshtastic.web.lifecycle.showErasedNotice
 import org.meshtastic.web.lifecycle.startWebProfile
 import org.meshtastic.web.map.webMapProviders
@@ -171,6 +173,7 @@ fun main() {
     // MT_SW: before anything reads localStorage, which an extra profile keeps apart.
     startWebProfile()
     RadioClaimControls.current = WebRadioClaims
+    RadioRelayControls.current = WebRadioRelay
     giveDomExceptionsAStack()
     val browserTag = browserLanguage()
     installLanguageOverride()

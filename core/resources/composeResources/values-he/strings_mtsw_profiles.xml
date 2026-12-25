@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">העתק מהראשי</string>
     <string name="mtsw_profile_elsewhere_tab">מוצג בלשונית נפרדת</string>
     <string name="mtsw_profile_elsewhere_window">מוצג בחלון נפרד</string>
-    <string name="mtsw_profile_info">המכשיר נפתח בחלון משלו (במחשב) או בלשונית חדשה של הדפדפן, עם האפליקציה כולה. לחלון הזה יש הגדרות והיסטוריה משלו, והוא יכול להתחיל עם עותק של ההגדרות הראשיות. מכשיר אחד משמש חלון או לשונית אחת בכל פעם: כל עוד הוא פתוח בנפרד, אי אפשר לבחור או להתחבר אליו בשום מקום אחר. הוא חוזר מעצמו כשהחלון או הלשונית ההם נסגרים. מתחבר כמו קודם (אחרי »התנתק« הוא נשאר מנותק).. החלפת מכשירים בחלון הראשי פועלת כמו קודם, והנתונים הראשיים שלך נשארים במקומם. לטלפונים ולטאבלטים אין אפשרות זו.</string>
+    <string name="mtsw_profile_info">המכשיר נפתח בחלון משלו (במחשב) או בלשונית חדשה של הדפדפן, עם האפליקציה כולה. לחלון הזה יש הגדרות והיסטוריה משלו, והוא יכול להתחיל עם עותק של ההגדרות הראשיות. מכשיר אחד משמש חלון או לשונית אחת בכל פעם: כל עוד הוא פתוח בנפרד, אי אפשר לבחור או להתחבר אליו בשום מקום אחר. אחרי סגירת אותו חלון או לשונית אפשר לבחור את המכשיר שוב בחלון הראשי (אחרי »התנתק« הוא נשאר מנותק).. החלפת מכשירים בחלון הראשי פועלת כמו קודם, והנתונים הראשיים שלך נשארים במקומם. לטלפונים ולטאבלטים אין אפשרות זו.</string>
     <string name="mtsw_profile_left_tab">המכשיר נותק. אפשר לסגור את הלשונית הזו.</string>
     <string name="mtsw_profile_main_tab">מוצג בלשונית הראשית</string>
     <string name="mtsw_profile_main_window">מוצג בחלון הראשי</string>
     <string name="mtsw_profile_open_tab">פתח בלשונית חדשה</string>
     <string name="mtsw_profile_open_window">פתח בחלון נפרד</string>
+    <string name="mtsw_profile_opening_tab">הלשונית נפתחת…</string>
+    <string name="mtsw_profile_opening_window">החלון נפתח…</string>
     <string name="mtsw_profile_other_tab">מוצג בלשונית אחרת</string>
     <string name="mtsw_profile_other_window">מוצג בחלון אחר</string>
     <string name="mtsw_profile_place_tab">מנוהל בלשונית הראשית</string>

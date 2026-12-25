@@ -46,7 +46,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString.Companion.toByteString
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.profile.RadioRelayControls
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.RadioTransportSource
@@ -68,6 +70,9 @@ interface PooledRadioListener {
 
     fun handleFromRadio(bytes: ByteArray)
 }
+
+/** A separate window using a device through this one: it gets the radio's frames and hears when the link ends. */
+class RelayEnd(val onFrame: (ByteArray) -> Unit, val onLost: () -> Unit)
 
 /**
  * The pool of connections (MT_SW): exactly one transport per device address. The app view (the foreground, one device
@@ -110,6 +115,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         val mirror = RadioStateMirror()
         var foreground: Foreground? = null
         var background: PooledRadioListener? = null
+        val relays = mutableListOf<RelayEnd>()
         var connected = false
         var opening: CompletableDeferred<Unit>? = null
         var sendFailures = 0
@@ -146,7 +152,13 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     /** The entry of [address], made when there is none. Created under the lock so a device never has two. */
     private fun entryFor(address: String): Entry? = synchronized(lock) {
         entries[address]
-            ?: source.transportFor(address)?.let { Entry(address, it).also { e -> entries[address] = e } }
+            ?: transportFor(address)?.let { Entry(address, it).also { e -> entries[address] = e } }
+    }
+
+    /** A separate window reaches its device through the main one, never by a link of its own. */
+    private fun transportFor(address: String): RadioTransport? {
+        val relay = RadioRelayControls.current?.takeUnless { AppProfiles.isMain }
+        return if (relay != null) RelayRadioTransport(relay, address) else source.transportFor(address)
     }
 
     /** Connects the transport of [entry] once; later callers wait for the same attempt. */
@@ -239,6 +251,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
             }
         if (first) Logger.i { "Pooled connection: first frame from the radio" }
         entry.mirror.onFromRadio(payload)
+        synchronized(lock) { entry.relays.toList() }.forEach { it.onFrame(payload) }
         val (front, back) = synchronized(lock) { entry.foreground to entry.background }
         if (front == null) {
             back?.handleFromRadio(payload)
@@ -256,6 +269,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     private fun drop(entry: Entry, cause: Throwable?) {
         var front: Foreground? = null
         var back: PooledRadioListener? = null
+        var relays = emptyList<RelayEnd>()
         synchronized(lock) {
             if (entries[entry.address] !== entry) return
             entries.remove(entry.address)
@@ -265,12 +279,15 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
             back = entry.background
             entry.foreground = null
             entry.background = null
+            relays = entry.relays.toList()
+            entry.relays.clear()
         }
         Logger.i { "Pooled connection ended (error=${cause != null}, frames heard=${entry.framesHeard})" }
         entry.mirror.reset()
         publish()
         front?.lost(cause)
         back?.onDisconnect(cause?.message)
+        relays.forEach { it.onLost() }
         poolScope.launch { shutDown(entry) }
     }
 
@@ -385,10 +402,52 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     private fun removeIfUnusedLocked(entry: Entry): Entry? {
-        if (entry.foreground != null || entry.background != null) return null
+        if (entry.foreground != null || entry.background != null || entry.relays.isNotEmpty()) return null
         entries.remove(entry.address)
         closedAt[entry.address] = monotonicMillis()
         return entry
+    }
+
+    /** A separate window starts using [address]; opens it when nothing else has. Throws when it cannot be opened. */
+    suspend fun attachRelay(address: String, end: RelayEnd): Boolean {
+        val entry = entryFor(address) ?: return false
+        synchronized(lock) { entry.relays += end }
+        open(entry, BACKGROUND_CONNECT_TIMEOUT_MS)
+        return true
+    }
+
+    /** The separate window is gone; the link stays for whoever else uses it. */
+    suspend fun detachRelay(address: String, end: RelayEnd) {
+        val toClose =
+            synchronized(lock) {
+                val entry = entries[address] ?: return
+                if (!entry.relays.remove(end)) return
+                removeIfUnusedLocked(entry)
+            }
+        toClose?.let {
+            publish()
+            shutDown(it)
+        }
+    }
+
+    /**
+     * A frame of a separate window. Like [Foreground], it answers a request for the configuration from the live copy
+     * through [reply] and never passes on a goodbye.
+     */
+    fun sendFromRelay(address: String, bytes: ByteArray, reply: (ByteArray) -> Unit) {
+        val entry = synchronized(lock) { entries[address] } ?: return
+        val message = runCatching { ToRadio.ADAPTER.decode(bytes) }.getOrNull()
+        if (message?.disconnect == true) return
+        val nonce = message?.want_config_id ?: 0
+        val copy = if (nonce != 0) entry.mirror.replay(nonce) else null
+        if (copy == null) {
+            send(address, bytes)
+        } else {
+            entry.scope.launch {
+                delay(REPLAY_DELAY_MS)
+                copy.forEach(reply)
+            }
+        }
     }
 
     /** What the app view hands to the SDK client instead of the raw transport of [address]. */
@@ -504,7 +563,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
 }
 
 /** [payload] with the stream header the SDK transports expect. */
-private fun frameOf(payload: ByteArray): Frame {
+internal fun frameOf(payload: ByteArray): Frame {
     val header =
         byteArrayOf(
             WireFraming.MAGIC_0,

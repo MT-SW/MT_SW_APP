@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Kopiera från huvudfönstret</string>
     <string name="mtsw_profile_elsewhere_tab">Visas i en egen flik</string>
     <string name="mtsw_profile_elsewhere_window">Visas i ett eget fönster</string>
-    <string name="mtsw_profile_info">Enheten öppnas i ett eget fönster (på datorn) eller i en ny webbläsarflik, med hela appen. Det fönstret har egna inställningar och egen historik och kan börja med en kopia av huvudinställningarna. En enhet används av ett fönster eller en flik i taget, så medan den är öppen separat kan den inte väljas eller anslutas någon annanstans. Den kommer tillbaka av sig själv när fönstret eller fliken stängs. Att byta enhet i huvudfönstret fungerar som förut, och huvuddata finns kvar där de var. Telefoner och surfplattor har inte detta val. När den kommer tillbaka ansluts den som förut (efter „Koppla från“ förblir den frånkopplad).</string>
+    <string name="mtsw_profile_info">Enheten öppnas i ett eget fönster (på datorn) eller i en ny webbläsarflik, med hela appen. Det fönstret har egna inställningar och egen historik och kan börja med en kopia av huvudinställningarna. En enhet används av ett fönster eller en flik i taget, så medan den är öppen separat kan den inte väljas eller anslutas någon annanstans. Den kommer tillbaka av sig själv när fönstret eller fliken stängs. Att byta enhet i huvudfönstret fungerar som förut, och huvuddata finns kvar där de var. Telefoner och surfplattor har inte detta val. När det fönstret eller fliken har stängts kan enheten väljas igen i huvudfönstret (efter „Koppla från“ förblir den frånkopplad).</string>
     <string name="mtsw_profile_left_tab">Enheten kopplades från. Du kan stänga den här fliken.</string>
     <string name="mtsw_profile_main_tab">Visas i huvudfliken</string>
     <string name="mtsw_profile_main_window">Visas i huvudfönstret</string>
     <string name="mtsw_profile_open_tab">Öppna i ny flik</string>
     <string name="mtsw_profile_open_window">Öppna i eget fönster</string>
+    <string name="mtsw_profile_opening_tab">Öppnar fliken…</string>
+    <string name="mtsw_profile_opening_window">Öppnar fönstret…</string>
     <string name="mtsw_profile_other_tab">Visas i en annan flik</string>
     <string name="mtsw_profile_other_window">Visas i ett annat fönster</string>
     <string name="mtsw_profile_place_tab">Hanteras i huvudfliken</string>

@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Copiar desde la principal</string>
     <string name="mtsw_profile_elsewhere_tab">Mostrado en una pestaña aparte</string>
     <string name="mtsw_profile_elsewhere_window">Mostrado en una ventana aparte</string>
-    <string name="mtsw_profile_info">El dispositivo se abre en una ventana propia (en el ordenador) o en una pestaña nueva del navegador, con toda la aplicación. Esa ventana tiene sus propios ajustes e historial, y puede empezar con una copia de los principales. Un dispositivo lo usa una sola ventana o pestaña a la vez: mientras está abierto aparte, no se puede elegir ni conectar en ningún otro sitio. Vuelve solo cuando se cierra esa ventana o pestaña. Se conecta como antes (tras «Desconectar» se queda desconectado).. Cambiar de dispositivo en la ventana principal funciona como antes, y tus datos principales se quedan donde estaban. Los teléfonos y las tabletas no tienen esta opción.</string>
+    <string name="mtsw_profile_info">El dispositivo se abre en una ventana propia (en el ordenador) o en una pestaña nueva del navegador, con toda la aplicación. Esa ventana tiene sus propios ajustes e historial, y puede empezar con una copia de los principales. Un dispositivo lo usa una sola ventana o pestaña a la vez: mientras está abierto aparte, no se puede elegir ni conectar en ningún otro sitio. Tras cerrar esa ventana o pestaña se puede volver a elegir en la ventana principal (tras «Desconectar» se queda desconectado).. Cambiar de dispositivo en la ventana principal funciona como antes, y tus datos principales se quedan donde estaban. Los teléfonos y las tabletas no tienen esta opción.</string>
     <string name="mtsw_profile_left_tab">El dispositivo se ha desconectado. Puedes cerrar esta pestaña.</string>
     <string name="mtsw_profile_main_tab">Mostrado en la pestaña principal</string>
     <string name="mtsw_profile_main_window">Mostrado en la ventana principal</string>
     <string name="mtsw_profile_open_tab">Abrir en una pestaña nueva</string>
     <string name="mtsw_profile_open_window">Abrir en una ventana aparte</string>
+    <string name="mtsw_profile_opening_tab">Abriendo la pestaña…</string>
+    <string name="mtsw_profile_opening_window">Abriendo la ventana…</string>
     <string name="mtsw_profile_other_tab">Mostrado en otra pestaña</string>
     <string name="mtsw_profile_other_window">Mostrado en otra ventana</string>
     <string name="mtsw_profile_place_tab">Se gestiona en la pestaña principal</string>

@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Kopiraj iz glavnega</string>
     <string name="mtsw_profile_elsewhere_tab">Prikazano v ločenem zavihku</string>
     <string name="mtsw_profile_elsewhere_window">Prikazano v ločenem oknu</string>
-    <string name="mtsw_profile_info">Naprava se odpre v svojem oknu (na računalniku) ali v novem zavihku brskalnika, s celotno aplikacijo. To okno ima lastne nastavitve in zgodovino ter se lahko začne s kopijo glavnih. Eno napravo naenkrat uporablja samo eno okno ali zavihek, zato je ni mogoče izbrati ali povezati nikjer drugje, dokler je odprta ločeno. Ko se to okno ali zavihek zapre, se vrne sama. Preklapljanje naprav v glavnem oknu deluje kot prej, glavni podatki pa ostanejo, kjer so bili. Telefoni in tablice te možnosti nimajo. Ko se vrne, se poveže kot prej (po »Prekini povezavo« ostane prekinjeno).</string>
+    <string name="mtsw_profile_info">Naprava se odpre v svojem oknu (na računalniku) ali v novem zavihku brskalnika, s celotno aplikacijo. To okno ima lastne nastavitve in zgodovino ter se lahko začne s kopijo glavnih. Eno napravo naenkrat uporablja samo eno okno ali zavihek, zato je ni mogoče izbrati ali povezati nikjer drugje, dokler je odprta ločeno. Ko se to okno ali zavihek zapre, se vrne sama. Preklapljanje naprav v glavnem oknu deluje kot prej, glavni podatki pa ostanejo, kjer so bili. Telefoni in tablice te možnosti nimajo. Ko se to okno ali zavihek zapre, ga je v glavnem oknu spet mogoče izbrati (po »Prekini povezavo« ostane prekinjeno).</string>
     <string name="mtsw_profile_left_tab">Naprava je bila odklopljena. Ta zavihek lahko zaprete.</string>
     <string name="mtsw_profile_main_tab">Prikazano v glavnem zavihku</string>
     <string name="mtsw_profile_main_window">Prikazano v glavnem oknu</string>
     <string name="mtsw_profile_open_tab">Odpri v novem zavihku</string>
     <string name="mtsw_profile_open_window">Odpri v ločenem oknu</string>
+    <string name="mtsw_profile_opening_tab">Odpiranje zavihka…</string>
+    <string name="mtsw_profile_opening_window">Odpiranje okna…</string>
     <string name="mtsw_profile_other_tab">Prikazano v drugem zavihku</string>
     <string name="mtsw_profile_other_window">Prikazano v drugem oknu</string>
     <string name="mtsw_profile_place_tab">Upravlja se v glavnem zavihku</string>

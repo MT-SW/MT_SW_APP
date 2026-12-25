@@ -747,7 +747,6 @@ fun ConnectionsScreen(
                     ProfileWindowButton(
                         slotId = slotId,
                         radio = radio,
-                        onDisconnect = { radios.onDisconnect(slotId) },
                         modifier = modifier,
                     )
                 }
@@ -766,19 +765,6 @@ fun ConnectionsScreen(
                             @Composable {
                                 OwnWindowButtons(
                                     off = radio.off,
-                                    // A browser may connect a Bluetooth radio only after it was picked in its
-                                    // own window again, which needs a click.
-                                    onPick =
-                                    if (
-                                        AppProfiles.windows?.opensTabs == true &&
-                                        radio.address.startsWith(BLE_ADDRESS_START) &&
-                                        (if (shownHere) connectionState !is ConnectionState.Connected
-                                        else radio.status != RadioStatus.Connected)
-                                    ) {
-                                        { scanModel.startBleScan() }
-                                    } else {
-                                        null
-                                    },
                                     onDisconnect = {
                                         if (shownHere) disconnectActive() else radios.onDisconnect(slotId)
                                     },
@@ -1256,9 +1242,6 @@ private class ActiveCardExtras(
 
 /** The one gap between the header's cards and controls; the device list spaces its own items. */
 private val HeaderItemSpacing = 12.dp
-
-/** How a saved Bluetooth address begins. */
-private const val BLE_ADDRESS_START = "x"
 
 /** Room under the last list row so the connect-code FAB never covers it. */
 private val FabClearance = 112.dp

@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Copiar da principal</string>
     <string name="mtsw_profile_elsewhere_tab">Mostrado num separador separado</string>
     <string name="mtsw_profile_elsewhere_window">Mostrado numa janela separada</string>
-    <string name="mtsw_profile_info">O dispositivo abre numa janela própria (no computador) ou num novo separador do navegador, com a aplicação inteira. Essa janela tem definições e histórico próprios e pode começar com uma cópia das principais. Um dispositivo é usado por uma só janela ou separador de cada vez, por isso, enquanto estiver aberto à parte, não pode ser escolhido nem ligado em mais nenhum lado. Volta sozinho quando essa janela ou separador é fechado. Trocar de dispositivo na janela principal funciona como antes, e os dados principais mantêm-se onde estavam. Telemóveis e tablets não têm esta opção. Depois volta a ligar-se como antes (depois de „Desligar” continua desligado).</string>
+    <string name="mtsw_profile_info">O dispositivo abre numa janela própria (no computador) ou num novo separador do navegador, com a aplicação inteira. Essa janela tem definições e histórico próprios e pode começar com uma cópia das principais. Um dispositivo é usado por uma só janela ou separador de cada vez, por isso, enquanto estiver aberto à parte, não pode ser escolhido nem ligado em mais nenhum lado. Volta sozinho quando essa janela ou separador é fechado. Trocar de dispositivo na janela principal funciona como antes, e os dados principais mantêm-se onde estavam. Telemóveis e tablets não têm esta opção. Depois de fechar essa janela ou separador, o dispositivo pode voltar a ser escolhido na janela principal (depois de „Desligar” continua desligado).</string>
     <string name="mtsw_profile_left_tab">O dispositivo foi desligado. Pode fechar este separador.</string>
     <string name="mtsw_profile_main_tab">Mostrado no separador principal</string>
     <string name="mtsw_profile_main_window">Mostrado na janela principal</string>
     <string name="mtsw_profile_open_tab">Abrir num novo separador</string>
     <string name="mtsw_profile_open_window">Abrir numa janela separada</string>
+    <string name="mtsw_profile_opening_tab">A abrir o separador…</string>
+    <string name="mtsw_profile_opening_window">A abrir a janela…</string>
     <string name="mtsw_profile_other_tab">Mostrado noutro separador</string>
     <string name="mtsw_profile_other_window">Mostrado noutra janela</string>
     <string name="mtsw_profile_place_tab">Gerido no separador principal</string>

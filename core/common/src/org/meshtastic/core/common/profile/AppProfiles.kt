@@ -70,6 +70,9 @@ interface ProfileWindows {
     /** Closes this window or tab; a browser may refuse for a tab the user opened by hand. */
     fun close()
 
+    /** True while the program of [profile] runs but may not have opened its data yet; false where it cannot tell. */
+    fun isStarting(profile: Int): Boolean = false
+
     /** Asks the window or tab of [profile] to close, because the main one is about to erase all data. */
     suspend fun askToClose(profile: Int)
 
@@ -242,7 +245,8 @@ abstract class LockedRadioClaims : RadioClaims {
 
     private suspend fun take(key: String): Boolean {
         if (synchronized(guard) { key in held }) return true
-        val taken = lock(key)
+        // A separate window locks nothing: the main one has the link, and this only remembers what was asked for.
+        val taken = !AppProfiles.isMain || lock(key)
         if (taken) synchronized(guard) { held += key }
         return taken
     }
@@ -259,7 +263,7 @@ abstract class LockedRadioClaims : RadioClaims {
         synchronized(guard) { connected += key }
         val taken = take(key)
         if (taken) {
-            others.update { it - key }
+            if (key !in RadioClaimControls.relayed.value) others.update { it - key }
         } else {
             synchronized(guard) { connected -= key }
             others.update { it + key }
@@ -284,9 +288,10 @@ abstract class LockedRadioClaims : RadioClaims {
         // What was busy before may be free now.
         synchronized(guard) { wanted.toList() }.forEach { take(it) }
         val own = synchronized(guard) { held.toSet() }
-        val taken = lockedByOthers(own)
+        val relayed = RadioClaimControls.relayed.value
+        val taken = if (AppProfiles.isMain) lockedByOthers(own) + relayed.keys else emptySet()
         writeLinks(mine.value.filterKeys { it in own })
-        theirs.value = readLinks(taken)
+        theirs.value = readLinks(taken) + relayed
         others.value = taken
         if (AppProfiles.isMain) {
             minePlaces.value?.let { writePlaces(SharedPlace.encode(it)) }
@@ -323,10 +328,10 @@ object RadioClaimControls {
         get() = current?.elsewhere ?: none
 
     /**
-     * In the main window: the devices handed to a separate window that are to come back when it ends. They read as open
-     * elsewhere until this window has them again, so the change over never shows them as disconnected.
+     * In the main window: the devices separate windows are using through this one, with what each link is doing. They
+     * read as open elsewhere.
      */
-    val lent = MutableStateFlow<Set<String>>(emptySet())
+    val relayed = MutableStateFlow<Map<String, RadioLink>>(emptyMap())
 
     val noLinks: StateFlow<Map<String, RadioLink>> = MutableStateFlow(emptyMap())
 
@@ -334,6 +339,9 @@ object RadioClaimControls {
 
     /** In a separate window: true for a device that sits in a place of the main window. */
     fun isMainPlace(address: String): Boolean = current?.places?.value.orEmpty().any { key(it.address) == key(address) }
+
+    /** In the main window: the devices a window is being opened for; the card says so until that one has the device. */
+    val opening = MutableStateFlow<Set<String>>(emptySet())
 
     /** In a separate window: set when the device was disconnected in a way that does not switch its place off. */
     val leaving = MutableStateFlow(false)

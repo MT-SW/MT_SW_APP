@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Kopeeri peamisest</string>
     <string name="mtsw_profile_elsewhere_tab">Kuvatud eraldi vahelehel</string>
     <string name="mtsw_profile_elsewhere_window">Kuvatud eraldi aknas</string>
-    <string name="mtsw_profile_info">Seade avaneb oma aknas (arvutis) või brauseri uuel vahelehel, koos kogu rakendusega. Sel aknal on oma seaded ja ajalugu ning see võib alata peamiste koopiaga. Ühte seadet kasutab korraga üks aken või vaheleht: kuni see on eraldi avatud, ei saa seda kusagil mujal valida ega ühendada. See tuleb tagasi ise, kui too aken või vaheleht suletakse. Ühendub nagu varem (pärast „Katkesta ühendus“ jääb lahti ühendatuks).. Seadmete vahetamine peaaknas töötab nagu varem ning su peamised andmed jäävad sinna, kus need olid. Telefonidel ja tahvelarvutitel seda valikut pole.</string>
+    <string name="mtsw_profile_info">Seade avaneb oma aknas (arvutis) või brauseri uuel vahelehel, koos kogu rakendusega. Sel aknal on oma seaded ja ajalugu ning see võib alata peamiste koopiaga. Ühte seadet kasutab korraga üks aken või vaheleht: kuni see on eraldi avatud, ei saa seda kusagil mujal valida ega ühendada. Pärast selle akna või vahelehe sulgemist saab seadme peaaknas uuesti valida (pärast „Katkesta ühendus“ jääb lahti ühendatuks).. Seadmete vahetamine peaaknas töötab nagu varem ning su peamised andmed jäävad sinna, kus need olid. Telefonidel ja tahvelarvutitel seda valikut pole.</string>
     <string name="mtsw_profile_left_tab">Seade ühendati lahti. Selle vahelehe võid sulgeda.</string>
     <string name="mtsw_profile_main_tab">Kuvatud peavahelehel</string>
     <string name="mtsw_profile_main_window">Kuvatud peaaknas</string>
     <string name="mtsw_profile_open_tab">Ava uuel vahelehel</string>
     <string name="mtsw_profile_open_window">Ava eraldi aknas</string>
+    <string name="mtsw_profile_opening_tab">Vahelehte avatakse…</string>
+    <string name="mtsw_profile_opening_window">Akent avatakse…</string>
     <string name="mtsw_profile_other_tab">Kuvatud teisel vahelehel</string>
     <string name="mtsw_profile_other_window">Kuvatud teises aknas</string>
     <string name="mtsw_profile_place_tab">Hallatakse peavahelehel</string>

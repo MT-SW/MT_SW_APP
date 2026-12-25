@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Kopioi päänäkymästä</string>
     <string name="mtsw_profile_elsewhere_tab">Näytetään erillisessä välilehdessä</string>
     <string name="mtsw_profile_elsewhere_window">Näytetään erillisessä ikkunassa</string>
-    <string name="mtsw_profile_info">Laite avautuu omaan ikkunaansa (tietokoneella) tai selaimen uuteen välilehteen koko sovelluksen kanssa. Tällä ikkunalla on omat asetukset ja historia, ja se voi alkaa päänäkymän kopiolla. Yhtä laitetta käyttää kerrallaan vain yksi ikkuna tai välilehti: kun se on auki erikseen, sitä ei voi valita eikä yhdistää mihinkään muualle. Se palaa itsestään, kun tuo ikkuna tai välilehti suljetaan. Yhdistyy kuten ennen (kun „Katkaise yhteys“ on painettu, pysyy irrotettuna).. Laitteiden vaihtaminen päänäkymässä toimii kuten ennen, ja päätietosi pysyvät siellä, missä ne olivat. Puhelimissa ja tableteissa tätä vaihtoehtoa ei ole.</string>
+    <string name="mtsw_profile_info">Laite avautuu omaan ikkunaansa (tietokoneella) tai selaimen uuteen välilehteen koko sovelluksen kanssa. Tällä ikkunalla on omat asetukset ja historia, ja se voi alkaa päänäkymän kopiolla. Yhtä laitetta käyttää kerrallaan vain yksi ikkuna tai välilehti: kun se on auki erikseen, sitä ei voi valita eikä yhdistää mihinkään muualle. Kun tuo ikkuna tai välilehti on suljettu, laitteen voi valita päänäkymässä uudelleen (kun „Katkaise yhteys“ on painettu, pysyy irrotettuna).. Laitteiden vaihtaminen päänäkymässä toimii kuten ennen, ja päätietosi pysyvät siellä, missä ne olivat. Puhelimissa ja tableteissa tätä vaihtoehtoa ei ole.</string>
     <string name="mtsw_profile_left_tab">Laite irrotettiin. Voit sulkea tämän välilehden.</string>
     <string name="mtsw_profile_main_tab">Näytetään päävälilehdellä</string>
     <string name="mtsw_profile_main_window">Näytetään päänäkymässä</string>
     <string name="mtsw_profile_open_tab">Avaa uudessa välilehdessä</string>
     <string name="mtsw_profile_open_window">Avaa erillisessä ikkunassa</string>
+    <string name="mtsw_profile_opening_tab">Välilehteä avataan…</string>
+    <string name="mtsw_profile_opening_window">Ikkunaa avataan…</string>
     <string name="mtsw_profile_other_tab">Näytetään toisessa välilehdessä</string>
     <string name="mtsw_profile_other_window">Näytetään toisessa ikkunassa</string>
     <string name="mtsw_profile_place_tab">Hallitaan päävälilehdellä</string>

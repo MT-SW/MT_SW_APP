@@ -30,19 +30,25 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import okio.Buffer
 import okio.BufferedSink
 import okio.BufferedSource
+import okio.ByteString.Companion.decodeBase64
+import okio.ByteString.Companion.toByteString
 import org.khronos.webgl.ArrayBufferView
 import org.khronos.webgl.Uint8Array
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.LockedRadioClaims
 import org.meshtastic.core.common.profile.ProfileWindows
 import org.meshtastic.core.common.profile.RadioLink
+import org.meshtastic.core.common.profile.RadioRelay
 import org.meshtastic.core.common.profile.RadioRequest
+import org.meshtastic.core.common.profile.RelayClient
+import org.meshtastic.core.common.profile.RelayConnection
 import org.meshtastic.core.common.util.copyBytes
 import org.meshtastic.core.common.util.toUint8Array
 import kotlin.js.Promise
+import kotlin.random.Random
 
 private const val WAIT_STEP_MS = 300L
-private const val WAIT_STEPS = 400
+private const val WAIT_STEPS = 2400
 
 /**
  * Reads the profile of this tab from its address (`?profile=2`). Must be the first thing the page does: an extra
@@ -319,3 +325,80 @@ private fun listenPlaces(onPlaces: (JsString) -> Unit): Unit =
 
 private fun postPlaces(text: String): Unit =
     js("{ const c = new BroadcastChannel('mtsw-radio-places'); c.postMessage(text); c.close(); }")
+
+/**
+ * The channels between the main tab and the others, over one BroadcastChannel of this browser. A message says who it is
+ * for, which channel it belongs to, what it is (open, data, close) and carries its bytes as Base64.
+ */
+internal object WebRadioRelay : RadioRelay {
+    private val channels = mutableMapOf<String, TabRelay>()
+    private val asking = Channel<RelayClient>(Channel.BUFFERED)
+    private var listening = false
+    private var number = 0
+
+    override val clients: Flow<RelayClient>
+        get() {
+            listen()
+            return asking.receiveAsFlow()
+        }
+
+    override suspend fun connect(address: String): RelayConnection {
+        listen()
+        number++
+        val id = "${AppProfiles.current}.${Random.nextInt()}.$number"
+        val channel = TabRelay(id, to = TO_MAIN).also { channels[id] = it }
+        postRelay("$TO_MAIN|$id|$OPEN|${AppProfiles.current}\n$address")
+        return channel
+    }
+
+    private fun listen() {
+        if (listening) return
+        listening = true
+        listenRelay { take(it.toString()) }
+    }
+
+    private fun take(message: String) {
+        val parts = message.split('|', limit = PARTS)
+        if (parts.size != PARTS) return
+        val (to, id, kind, body) = parts
+        if (to != if (AppProfiles.isMain) TO_MAIN else TO_WINDOW) return
+        when (kind) {
+            OPEN -> {
+                val profile = body.substringBefore('\n').toIntOrNull() ?: return
+                val channel = TabRelay(id, to = TO_WINDOW).also { channels[id] = it }
+                asking.trySend(RelayClient(profile, body.substringAfter('\n'), channel))
+            }
+
+            DATA -> body.decodeBase64()?.let { channels[id]?.received?.trySend(it.toByteArray()) }
+
+            CLOSE -> channels.remove(id)?.received?.close()
+        }
+    }
+
+    private class TabRelay(private val id: String, private val to: String) : RelayConnection {
+        val received = Channel<ByteArray>(Channel.UNLIMITED)
+
+        override val incoming: Flow<ByteArray> = received.receiveAsFlow()
+
+        override suspend fun send(message: ByteArray) = postRelay("$to|$id|$DATA|${message.toByteString().base64()}")
+
+        override fun close() {
+            if (channels.remove(id) == null) return
+            postRelay("$to|$id|$CLOSE|")
+            received.close()
+        }
+    }
+
+    private const val TO_MAIN = "m"
+    private const val TO_WINDOW = "w"
+    private const val OPEN = "o"
+    private const val DATA = "d"
+    private const val CLOSE = "c"
+    private const val PARTS = 4
+}
+
+private fun listenRelay(onMessage: (JsString) -> Unit): Unit =
+    js("{ new BroadcastChannel('mtsw-relay').onmessage = (e) => onMessage(e.data); }")
+
+private fun postRelay(message: String): Unit =
+    js("{ const c = new BroadcastChannel('mtsw-relay'); c.postMessage(message); c.close(); }")

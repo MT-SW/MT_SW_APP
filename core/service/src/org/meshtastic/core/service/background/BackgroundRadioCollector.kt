@@ -214,7 +214,9 @@ class BackgroundRadioCollector(
         }
         scope.launch {
             val own = combine(slotsPrefs.slots, RadioClaimControls.elsewhere) { slots, elsewhere ->
-                slots.filter { RadioClaimControls.key(it.address) !in elsewhere }
+                // One a window uses through this one stays connected here too.
+                val relayed = RadioClaimControls.relayed.value
+                slots.filter { RadioClaimControls.key(it.address).let { key -> key !in elsewhere || key in relayed } }
             }
             combine(own, slotsPrefs.offIds, uiPrefs.uiOptions, held) { slots, off, options, paused ->
                 if (UiOptions(options)[UiOptions.RADIO_BACKGROUND] != 1) {
@@ -409,6 +411,8 @@ class BackgroundRadioCollector(
         }
     }
 
+    private fun shownElsewhere(address: String) = RadioClaimControls.key(address) in RadioClaimControls.elsewhere.value
+
     /** Hands the packets of a background device to the processor: messages, notifications, node data. */
     private suspend fun processPackets(address: String, link: BackgroundRadioLink) {
         val processor =
@@ -418,7 +422,11 @@ class BackgroundRadioCollector(
                 notifier = notifier,
                 // Only the short name of the device's own node, nothing else.
                 deviceName = { badgeMap.value.badgeFor(address)?.shortName.orEmpty() },
-                onMessage = { unread.update { it + (address to ((it[address] ?: 0) + 1)) } },
+                onMessage = {
+                    if (!shownElsewhere(address)) unread.update { it + (address to ((it[address] ?: 0) + 1)) }
+                },
+                // MT_SW: its window notifies; here the message is only kept.
+                quiet = { shownElsewhere(address) },
                 senderMutes = { senderMutePrefs.mutes.value },
                 isFiltered = messageFilter::shouldFilter,
             )

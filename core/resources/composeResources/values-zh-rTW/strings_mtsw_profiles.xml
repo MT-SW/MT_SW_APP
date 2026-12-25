@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">從主視窗複製</string>
     <string name="mtsw_profile_elsewhere_tab">在獨立分頁中顯示</string>
     <string name="mtsw_profile_elsewhere_window">在獨立視窗中顯示</string>
-    <string name="mtsw_profile_info">裝置會在它自己的視窗（電腦上）或新的瀏覽器分頁中開啟，包含完整應用程式。該視窗有自己的設定與歷史紀錄，可以從主視窗的副本開始。一個裝置同一時間只能由一個視窗或分頁使用，因此在單獨開啟期間，它不能在其他任何地方被選取或連線。關閉該視窗或分頁後，它會自動回來。在主視窗中切換裝置的方式與以前相同，主要資料保持原位。手機與平板沒有此選項。 返回後會像以前一樣連線（按下「中斷連線」後保持斷線）。</string>
+    <string name="mtsw_profile_info">裝置會在它自己的視窗（電腦上）或新的瀏覽器分頁中開啟，包含完整應用程式。該視窗有自己的設定與歷史紀錄，可以從主視窗的副本開始。一個裝置同一時間只能由一個視窗或分頁使用，因此在單獨開啟期間，它不能在其他任何地方被選取或連線。關閉該視窗或分頁後，它會自動回來。在主視窗中切換裝置的方式與以前相同，主要資料保持原位。手機與平板沒有此選項。 關閉該視窗或分頁後，可以在主視窗中再次選擇此裝置（按下「中斷連線」後保持斷線）。</string>
     <string name="mtsw_profile_left_tab">裝置已中斷連線。您可以關閉此分頁。</string>
     <string name="mtsw_profile_main_tab">在主分頁中顯示</string>
     <string name="mtsw_profile_main_window">在主視窗中顯示</string>
     <string name="mtsw_profile_open_tab">在新分頁中開啟</string>
     <string name="mtsw_profile_open_window">在獨立視窗中開啟</string>
+    <string name="mtsw_profile_opening_tab">正在開啟分頁…</string>
+    <string name="mtsw_profile_opening_window">正在開啟視窗…</string>
     <string name="mtsw_profile_other_tab">在其他分頁中顯示</string>
     <string name="mtsw_profile_other_window">在其他視窗中顯示</string>
     <string name="mtsw_profile_place_tab">在主分頁中管理</string>

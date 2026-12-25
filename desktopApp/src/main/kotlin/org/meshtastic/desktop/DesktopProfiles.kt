@@ -18,10 +18,15 @@ package org.meshtastic.desktop
 
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okio.BufferedSink
 import okio.BufferedSource
@@ -33,15 +38,24 @@ import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.LockedRadioClaims
 import org.meshtastic.core.common.profile.ProfileWindows
 import org.meshtastic.core.common.profile.RadioLink
+import org.meshtastic.core.common.profile.RadioRelay
 import org.meshtastic.core.common.profile.RadioRequest
+import org.meshtastic.core.common.profile.RelayClient
+import org.meshtastic.core.common.profile.RelayConnection
+import java.io.DataInputStream
+import java.io.DataOutputStream
 import java.io.File
 import java.io.RandomAccessFile
 import java.lang.management.ManagementFactory
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
 import java.nio.channels.FileChannel
 import java.nio.channels.FileLock
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
+import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 private const val PROFILE_ARG = "--profile="
@@ -70,6 +84,10 @@ internal object DesktopProfileWindows : ProfileWindows {
 
     override fun close() = exit()
 
+    private val started = ConcurrentHashMap<Int, Process>()
+
+    override fun isStarting(profile: Int): Boolean = started[profile]?.isAlive == true
+
     override suspend fun askToClose(profile: Int) {
         withContext(Dispatchers.IO) {
             runCatching { File(AppDataRoot.profileDir(profile), CLOSE_FILE).writeText("") }
@@ -95,7 +113,9 @@ internal object DesktopProfileWindows : ProfileWindows {
             val process = ProcessBuilder(startCommand() + "$PROFILE_ARG$profile")
                 .redirectOutput(ProcessBuilder.Redirect.DISCARD)
                 .redirectError(ProcessBuilder.Redirect.DISCARD)
-            process.start()
+            val window = process.start()
+            started[profile] = window
+            window.onExit().thenAccept { Logger.i { "Profile $profile: its program ended, code=${it.exitValue()}" } }
             Logger.i { "Profile $profile: a new window was started" }
         }
             .onFailure { Logger.w(it) { "Profile $profile: the window could not be started" } }
@@ -130,7 +150,14 @@ internal object DesktopProfileWindows : ProfileWindows {
     override suspend fun readHandoff(read: suspend (BufferedSource) -> Unit): Boolean = withContext(Dispatchers.IO) {
         val dir = AppDataRoot.dir
         var steps = 0
-        while (File(dir, PENDING).exists() && steps++ < WAIT_STEPS) delay(WAIT_STEP_MS)
+        var written = -1L
+        // The limit counts from the last progress: a long history takes as long as it takes.
+        while (File(dir, PENDING).exists() && steps++ < WAIT_STEPS) {
+            delay(WAIT_STEP_MS)
+            val size = File(dir, "$HANDOFF.part").length()
+            if (size != written) steps = 0
+            written = size
+        }
         val file = File(dir, HANDOFF)
         if (!file.isFile) return@withContext false
         try {
@@ -252,4 +279,95 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
     private const val CLOSE = "close"
     private const val DISCONNECT = "disconnect"
     private const val RETRY_MS = 100L
+}
+
+/**
+ * The channels between the main window and the others: a socket that listens only on this computer. Its port and a
+ * one-off password are in a file only this user can read.
+ */
+internal object DesktopRadioRelay : RadioRelay {
+    private val file: File
+        get() = File(File(AppDataRoot.defaultDir, AppDataRoot.RADIO_LOCKS), "relay")
+
+    override val clients: Flow<RelayClient> = channelFlow {
+        val server = ServerSocket(0, BACKLOG, InetAddress.getLoopbackAddress())
+        val password = UUID.randomUUID().toString()
+        file.parentFile.mkdirs()
+        file.writeText("")
+        file.setReadable(false, false)
+        file.setReadable(true, true)
+        file.writeText("${server.localPort}\n$password")
+        launch {
+            while (!server.isClosed) {
+                val socket = runCatching { server.accept() }.getOrNull() ?: continue
+                launch {
+                    runCatching {
+                        val connection = SocketRelay(socket)
+                        if (connection.input.readUTF() != password) error("Wrong password")
+                        val profile = connection.input.readInt()
+                        RelayClient(profile, connection.input.readUTF(), connection)
+                    }
+                        .onSuccess { send(it) }
+                        .onFailure {
+                            Logger.w(it) { "A window could not be taken on" }
+                            socket.close()
+                        }
+                }
+            }
+        }
+        awaitClose { server.close() }
+    }
+        .flowOn(Dispatchers.IO)
+
+    override suspend fun connect(address: String): RelayConnection? = withContext(Dispatchers.IO) {
+        runCatching {
+            val (port, password) = file.readLines()
+            val connection = SocketRelay(Socket(InetAddress.getLoopbackAddress(), port.toInt()))
+            connection.output.writeUTF(password)
+            connection.output.writeInt(AppProfiles.current)
+            connection.output.writeUTF(address)
+            connection.output.flush()
+            connection
+        }
+            .onFailure { Logger.w(it) { "The main window cannot be reached" } }
+            .getOrNull()
+    }
+
+    private const val BACKLOG = 16
+}
+
+/** A message is its length and then its bytes. */
+private class SocketRelay(private val socket: Socket) : RelayConnection {
+    val input = DataInputStream(socket.getInputStream().buffered())
+    val output = DataOutputStream(socket.getOutputStream().buffered())
+    private val writing = Mutex()
+
+    override val incoming: Flow<ByteArray> = flow {
+        while (true) {
+            val message = runCatching {
+                val length = input.readInt()
+                check(length in 1..MAX_MESSAGE)
+                ByteArray(length).also { input.readFully(it) }
+            }
+                .getOrNull() ?: break
+            emit(message)
+        }
+    }
+        .flowOn(Dispatchers.IO)
+
+    override suspend fun send(message: ByteArray) = writing.withLock {
+        withContext(Dispatchers.IO) {
+            output.writeInt(message.size)
+            output.write(message)
+            output.flush()
+        }
+    }
+
+    override fun close() {
+        val _ = runCatching { socket.close() }
+    }
+
+    private companion object {
+        const val MAX_MESSAGE = 65_536
+    }
 }

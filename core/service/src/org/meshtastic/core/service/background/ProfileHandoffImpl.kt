@@ -20,17 +20,27 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import okio.Buffer
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.profile.RadioClaims
+import org.meshtastic.core.common.profile.RadioLink
+import org.meshtastic.core.common.profile.RadioRelayControls
+import org.meshtastic.core.common.profile.RelayClient
+import org.meshtastic.core.common.profile.RelayMessage
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.database.DatabaseBackupOperations
 import org.meshtastic.core.database.DeviceDatabases
@@ -65,12 +75,22 @@ class ProfileHandoffImpl(
     private val uiPrefs: UiPrefs,
     private val radioController: RadioController,
     private val radioPrefs: RadioPrefs,
+    private val pool: RadioTransportPool,
     dataParts: Set<AppDataFiles>,
 ) : ProfileHandoffOperations {
     private val dataFiles = CombinedAppDataFiles(dataParts)
 
+    /** The devices whose window started with a copy of the history, so what arrived is read there. */
+    private val copied = mutableSetOf<String>()
+
+    /** How many channels of separate windows each device has. */
+    private val sessions = mutableMapOf<String, Int>()
+    private val sessionsLock = Mutex()
+
     override suspend fun prepare(profile: Int, address: String, name: String?, copyFromMain: Boolean) {
         val windows = AppProfiles.windows ?: return
+        val key = RadioClaimControls.key(address)
+        if (copyFromMain) copied += key else copied -= key
         val scope = if (copyFromMain) SettingsBackupScope.All else SettingsBackupScope.Look
         val json = Buffer().also { settings.export(scope, it) }.readByteArray()
         windows.writeHandoff(profile) { sink ->
@@ -86,22 +106,6 @@ class ProfileHandoffImpl(
             }
         }
         Logger.i { "Profile $profile: handoff left, copy=$copyFromMain" }
-    }
-
-    override suspend fun takeBack(address: String, shown: Boolean, read: Boolean) {
-        // The window had a copy of the history, so what was waiting here has been read there.
-        if (read) {
-            safeCatching {
-                databases.withDeviceDb(address, includeActive = true) { it.packetDao().clearAllUnreadCounts() }
-            }
-                .onFailure { Logger.w { "Profile: the messages could not be marked as read" } }
-        }
-        val slot = slotsPrefs.slots.value.firstOrNull { it.address == address } ?: return
-        slotsPrefs.setOff(slot.id, false)
-        if (shown) {
-            slotsPrefs.select(slot.id)
-            radioController.setDeviceAddress(address)
-        }
     }
 
     override suspend fun apply(): ProfileStart? {
@@ -135,16 +139,6 @@ class ProfileHandoffImpl(
     }
 
     override suspend fun connect(start: ProfileStart) {
-        // The main window lets go of the device a moment after it asked for this window.
-        RadioClaimControls.current?.let { claims ->
-            withTimeoutOrNull(RELEASE_WAIT_MS) {
-                do {
-                    claims.refresh()
-                    val busy = RadioClaimControls.isElsewhere(start.address)
-                    if (busy) delay(RELEASE_STEP_MS)
-                } while (busy)
-            }
-        }
         val known = slotsPrefs.slots.value.firstOrNull { it.address == start.address }
         // The same number as in the main window, whose place this window was opened from.
         val id = known?.id ?: slotsPrefs.put(start.address, start.name, AppProfiles.current - 1)
@@ -157,11 +151,120 @@ class ProfileHandoffImpl(
 
     override suspend fun obey() {
         val claims = RadioClaimControls.current ?: return
-        if (AppProfiles.isMain) return
+        if (AppProfiles.isMain) {
+            serveWindows(claims)
+            return
+        }
         coroutineScope {
             launch { obeyErase() }
             launch { closeAfterDisconnect() }
             obeyRadios(claims)
+        }
+    }
+
+    /** The main window keeps every link and passes it on to the windows that ask. */
+    private suspend fun serveWindows(claims: RadioClaims) {
+        val relay = RadioRelayControls.current ?: return
+        coroutineScope { relay.clients.collect { client -> launch { serve(claims, client) } } }
+    }
+
+    private suspend fun serve(claims: RadioClaims, client: RelayClient) {
+        val out = Channel<ByteArray>(Channel.UNLIMITED)
+        val first = CompletableDeferred<Byte>()
+        val end =
+            RelayEnd(
+                onFrame = { out.trySend(byteArrayOf(RelayMessage.FRAME) + it) },
+                onLost = { out.close() },
+            )
+        coroutineScope {
+            val reading = launch {
+                safeCatching {
+                    client.connection.incoming.collect { message ->
+                        val kind = message.firstOrNull() ?: return@collect
+                        first.complete(kind)
+                        if (kind == RelayMessage.FRAME) {
+                            pool.sendFromRelay(client.address, message.copyOfRange(1, message.size), end.onFrame)
+                        }
+                    }
+                }
+                first.completeExceptionally(IllegalStateException("Closed before anything was said"))
+                out.close()
+            }
+            try {
+                when (safeCatching { first.await() }.getOrNull()) {
+                    RelayMessage.OFF -> letGo(RadioClaimControls.key(client.address))
+
+                    RelayMessage.OPEN -> passOn(claims, client, end, out)
+                }
+            } finally {
+                client.connection.close()
+                reading.cancel()
+            }
+        }
+    }
+
+    private suspend fun passOn(claims: RadioClaims, client: RelayClient, end: RelayEnd, out: Channel<ByteArray>) {
+        val windows = AppProfiles.windows ?: return
+        val key = RadioClaimControls.key(client.address)
+        say(claims, key, +1, RadioLink.Connecting)
+        try {
+            val open =
+                safeCatching { pool.attachRelay(client.address, end) }
+                    .onFailure { Logger.w(it) { "Profile ${client.profile}: its device could not be opened" } }
+                    .getOrDefault(false)
+            if (!open) return
+            say(claims, key, 0, RadioLink.Connected)
+            Logger.i { "Profile ${client.profile}: uses its device through this window" }
+            coroutineScope {
+                val watching = launch {
+                    while (windows.isOpen(client.profile)) delay(WINDOW_POLL_MS)
+                    out.close()
+                }
+                safeCatching {
+                    client.connection.send(byteArrayOf(RelayMessage.READY))
+                    for (message in out) client.connection.send(message)
+                }
+                watching.cancel()
+            }
+        } finally {
+            withContext(NonCancellable) {
+                pool.detachRelay(client.address, end)
+                say(claims, key, -1, RadioLink.Disconnected)
+                Logger.i { "Profile ${client.profile}: no longer uses its device" }
+                if (key in copied) markRead(client.address)
+            }
+        }
+    }
+
+    /** Keeps [RadioClaimControls.relayed] in step with the channels there are. */
+    private suspend fun say(claims: RadioClaims, key: String, change: Int, link: RadioLink) {
+        sessionsLock.withLock {
+            val count = (sessions[key] ?: 0) + change
+            if (count > 0) sessions[key] = count else sessions -= key
+            RadioClaimControls.relayed.update { if (count > 0) it + (key to link) else it - key }
+        }
+        claims.refresh()
+    }
+
+    private suspend fun markRead(address: String) {
+        safeCatching {
+            databases.withDeviceDb(address, includeActive = true) { it.packetDao().clearAllUnreadCounts() }
+        }
+            .onFailure { Logger.w { "Profile: the messages could not be marked as read" } }
+    }
+
+    /** Tells the main window that the device was disconnected on purpose here. */
+    private suspend fun sayOff() {
+        val relay = RadioRelayControls.current ?: return
+        slotsPrefs.slots.value.forEach { slot ->
+            safeCatching {
+                relay.connect(slot.address)?.let { channel ->
+                    channel.send(byteArrayOf(RelayMessage.OFF))
+                    delay(SAY_MS)
+                    channel.close()
+                }
+            }
+                .onFailure { Logger.w(it) { "The main window could not be told of the disconnect" } }
         }
     }
 
@@ -187,8 +290,7 @@ class ProfileHandoffImpl(
                 .dropWhile { it }
         combine(switchedOff, RadioClaimControls.leaving) { off, leaving -> off || leaving }.first { it }
         Logger.i { "Profile ${AppProfiles.current}: the device was disconnected, the window closes" }
-        // Long enough for the main window to see it was let go of, so that it does not take the device back.
-        delay(LEFT_WAIT_MS)
+        sayOff()
         AppProfiles.windows?.closeErased(getStringSuspend(Res.string.mtsw_profile_left_tab))
     }
 
@@ -197,13 +299,12 @@ class ProfileHandoffImpl(
             Logger.i { "Profile ${AppProfiles.current}: asked to close, disconnect=${request.disconnect}" }
             if (request.disconnect) {
                 letGo(request.key)
-                // The choice is written down before the window is gone.
+                // The choice is written down, and the main window told, before this one is gone.
                 delay(CLOSE_WAIT_MS)
             }
-            AppProfiles.windows?.close()
-            // Still here: a tab opened by hand cannot be closed, so at least the device is freed.
-            delay(CLOSE_WAIT_MS)
-            if (!request.disconnect) letGo(request.key)
+            // The link is the main window's, so ending here never breaks it. A tab the browser will not close shows
+            // a note instead.
+            AppProfiles.windows?.closeErased(getStringSuspend(Res.string.mtsw_profile_left_tab))
         }
     }
 
@@ -220,9 +321,8 @@ class ProfileHandoffImpl(
     private fun oneLine(text: String) = text.replace('\n', ' ').replace('\r', ' ')
 
     private companion object {
-        const val RELEASE_WAIT_MS = 20_000L
-        const val RELEASE_STEP_MS = 500L
+        const val WINDOW_POLL_MS = 1_000L
+        const val SAY_MS = 300L
         const val CLOSE_WAIT_MS = 1_500L
-        const val LEFT_WAIT_MS = 4_000L
     }
 }

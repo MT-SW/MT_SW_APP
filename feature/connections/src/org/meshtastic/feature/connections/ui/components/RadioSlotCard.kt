@@ -38,6 +38,8 @@ import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.PlaceView
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mtsw_profile_background
+import org.meshtastic.core.resources.mtsw_profile_opening_tab
+import org.meshtastic.core.resources.mtsw_profile_opening_window
 import org.meshtastic.core.resources.mtsw_profile_place_tab
 import org.meshtastic.core.resources.mtsw_profile_place_window
 import org.meshtastic.core.resources.radio_chooser_connect
@@ -125,6 +127,23 @@ fun RadioSlotCard(
             if (!shown || radio.status != RadioStatus.Connected) RadioStateText(radio)
             if (shown) ShownWhereText(radio.shownIn)
             elsewhereButtons?.invoke()
+            return@Column
+        }
+        // MT_SW: the device stays connected here while its window gets ready; nothing to press meanwhile.
+        if (radio.opening) {
+            Text(
+                text =
+                stringResource(
+                    if (AppProfiles.windows?.opensTabs == true) {
+                        Res.string.mtsw_profile_opening_tab
+                    } else {
+                        Res.string.mtsw_profile_opening_window
+                    },
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+            )
             return@Column
         }
         RadioStateText(radio)

@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Kopiraj iz glavnog</string>
     <string name="mtsw_profile_elsewhere_tab">Prikazano u zasebnoj kartici</string>
     <string name="mtsw_profile_elsewhere_window">Prikazano u zasebnom prozoru</string>
-    <string name="mtsw_profile_info">Uređaj se otvara u vlastitom prozoru (na računalu) ili u novoj kartici preglednika, sa cijelom aplikacijom. Taj prozor ima vlastite postavke i povijest i može započeti s kopijom glavnih. Jedan uređaj koristi jedan prozor ili kartica u isto vrijeme: dok je otvoren zasebno, ne može se odabrati ni povezati nigdje drugdje. Vraća se sam kad se taj prozor ili kartica zatvore. Povezuje se kao i prije (nakon „Odspoji“ ostaje odspojeno).. Prebacivanje uređaja u glavnom prozoru radi kao prije, a vaši glavni podaci ostaju tamo gdje su bili. Telefoni i tableti nemaju ovu opciju.</string>
+    <string name="mtsw_profile_info">Uređaj se otvara u vlastitom prozoru (na računalu) ili u novoj kartici preglednika, sa cijelom aplikacijom. Taj prozor ima vlastite postavke i povijest i može započeti s kopijom glavnih. Jedan uređaj koristi jedan prozor ili kartica u isto vrijeme: dok je otvoren zasebno, ne može se odabrati ni povezati nigdje drugdje. Nakon zatvaranja tog prozora ili kartice uređaj se može ponovno odabrati u glavnom prozoru (nakon „Odspoji“ ostaje odspojeno).. Prebacivanje uređaja u glavnom prozoru radi kao prije, a vaši glavni podaci ostaju tamo gdje su bili. Telefoni i tableti nemaju ovu opciju.</string>
     <string name="mtsw_profile_left_tab">Uređaj je odspojen. Ovu karticu možete zatvoriti.</string>
     <string name="mtsw_profile_main_tab">Prikazano u glavnoj kartici</string>
     <string name="mtsw_profile_main_window">Prikazano u glavnom prozoru</string>
     <string name="mtsw_profile_open_tab">Otvori u novoj kartici</string>
     <string name="mtsw_profile_open_window">Otvori u zasebnom prozoru</string>
+    <string name="mtsw_profile_opening_tab">Otvara se kartica…</string>
+    <string name="mtsw_profile_opening_window">Otvara se prozor…</string>
     <string name="mtsw_profile_other_tab">Prikazano u drugoj kartici</string>
     <string name="mtsw_profile_other_window">Prikazano u drugom prozoru</string>
     <string name="mtsw_profile_place_tab">Upravlja se u glavnoj kartici</string>

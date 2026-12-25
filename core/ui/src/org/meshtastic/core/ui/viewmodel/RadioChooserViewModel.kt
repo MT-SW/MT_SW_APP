@@ -89,13 +89,15 @@ data class RadioChoice(
     val openElsewhere: Boolean = false,
     /** MT_SW: which other window shows it; None while none does. */
     val shownIn: PlaceView = PlaceView.None,
+    /** MT_SW: a window is being opened for it; this one keeps it until that one is ready. */
+    val opening: Boolean = false,
 )
 
 private data class OtherWindows(
     val elsewhere: Set<String>,
     val links: Map<String, RadioLink>,
-    val lent: Set<String>,
     val places: List<SharedPlace>,
+    val opening: Set<String>,
 )
 
 /**
@@ -162,10 +164,10 @@ class RadioChooserViewModel(
         combine(
             RadioClaimControls.elsewhere,
             RadioClaimControls.current?.links ?: RadioClaimControls.noLinks,
-            RadioClaimControls.lent,
             RadioClaimControls.current?.places ?: RadioClaimControls.noPlaces,
-        ) { elsewhere, links, lent, places ->
-            OtherWindows(elsewhere, links, lent, places)
+            RadioClaimControls.opening,
+        ) { elsewhere, links, places, opening ->
+            OtherWindows(elsewhere, links, places, opening)
         }
 
     val state: StateFlow<RadioChooserState> =
@@ -191,7 +193,7 @@ class RadioChooserViewModel(
                 (droppedByItself, plate, optionsAndWindows),
             ->
             val (options, otherWindows) = optionsAndWindows
-            val (elsewhere, links, lent, places) = otherWindows
+            val (elsewhere, links, places, opening) = otherWindows
             val backgroundOn = UiOptions(options)[UiOptions.RADIO_BACKGROUND] == 1
             val badges = plate.badges
             val unread = plate.unread
@@ -203,7 +205,7 @@ class RadioChooserViewModel(
                 val active = slot.id == activeId && isValidDeviceAddress(address)
                 val plate = plateOf(slot.address, active, ours, badges, knownPlates, recorded, nodeDb)
                 val key = RadioClaimControls.key(slot.address)
-                val taken = key in elsewhere || key in lent
+                val taken = key in elsewhere
                 RadioChoice(
                     id = slot.id,
                     name = slot.name,
@@ -232,11 +234,12 @@ class RadioChooserViewModel(
                     progress = if (active) null else steps[slot.address],
                     connectionState = if (active) null else statuses[slot.address],
                     openElsewhere = taken,
+                    opening = key in opening,
                     shownIn = if (taken) PlaceView.OtherWindow else PlaceView.None,
                 )
             }
             // MT_SW: a separate window shows the places of the main one, its own device under the same number.
-            val choices = if (places.isEmpty()) saved else asMainPlaces(saved, places, elsewhere, links)
+            val choices = if (places.isEmpty()) saved else asMainPlaces(saved, places)
             val overview =
                 choices.joinToString(", ") {
                     "${it.id}:${it.status.name}${if (it.active) "*" else ""}${if (it.off) "(off)" else ""}"
@@ -567,8 +570,6 @@ class RadioChooserViewModel(
     private fun asMainPlaces(
         saved: List<RadioChoice>,
         places: List<SharedPlace>,
-        elsewhere: Set<String>,
-        links: Map<String, RadioLink>,
     ): List<RadioChoice> {
         val own = saved.filterNot { it.openElsewhere }.associateBy { RadioClaimControls.key(it.address) }
         val shown =
@@ -580,15 +581,14 @@ class RadioChooserViewModel(
                         name = place.name,
                         address = place.address,
                         selected = false,
-                        // Nobody holds it, so nothing is connected to it, whatever was said last.
-                        status =
-                        if (key in elsewhere) (links[key] ?: place.link).toStatus() else RadioStatus.Disconnected,
+                        // The main window has every link, so what it says is how things are.
+                        status = place.link.toStatus(),
                         active = false,
                         off = true,
                         shortName = place.shortName,
                         nodeNum = place.nodeNum,
                         openElsewhere = true,
-                        shownIn = if (key in elsewhere) place.view else PlaceView.None,
+                        shownIn = place.view,
                     )
             }
         // A device only this window has takes a number the main one leaves empty.

@@ -94,6 +94,7 @@ import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.profile.RadioRelayControls
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.createOwnerOnlyDirectories
@@ -236,6 +237,7 @@ fun main(args: Array<String>) {
     AppProfiles.current = profile
     if (profile != AppProfiles.MAIN) AppDataRoot.useProfile(profile)
     RadioClaimControls.current = DesktopRadioClaims
+    RadioRelayControls.current = DesktopRadioRelay
     // A second copy asks the first one to show its window and ends here, unless the person allowed several copies.
     if (!SingleInstance.claim()) exitProcess(0)
     // The switches that belong to the program as a whole stay in the main window.

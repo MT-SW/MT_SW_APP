@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">Ana pencereden kopyala</string>
     <string name="mtsw_profile_elsewhere_tab">Ayrı sekmede gösteriliyor</string>
     <string name="mtsw_profile_elsewhere_window">Ayrı pencerede gösteriliyor</string>
-    <string name="mtsw_profile_info">Cihaz (bilgisayarda) kendi penceresinde ya da (tarayıcıda) yeni bir sekmede, tüm uygulamayla birlikte açılır. Bu pencerenin kendi ayarları ve geçmişi vardır ve ana ayarların bir kopyasıyla başlayabilir. Bir cihazı aynı anda yalnızca bir pencere veya sekme kullanır; bu yüzden ayrı olarak açıkken başka hiçbir yerden seçilemez ya da bağlanamaz. Pencere veya sekme kapatıldığında kendiliğinden geri gelir. Ana pencerede cihaz değiştirmek eskisi gibi çalışır ve ana verileriniz olduğu yerde kalır. Telefonlar ve tabletlerde bu seçenek yoktur. Geri döndüğünde eskisi gibi bağlanır („Bağlantıyı kes“ sonrasında bağlantısı kesik kalır).</string>
+    <string name="mtsw_profile_info">Cihaz (bilgisayarda) kendi penceresinde ya da (tarayıcıda) yeni bir sekmede, tüm uygulamayla birlikte açılır. Bu pencerenin kendi ayarları ve geçmişi vardır ve ana ayarların bir kopyasıyla başlayabilir. Bir cihazı aynı anda yalnızca bir pencere veya sekme kullanır; bu yüzden ayrı olarak açıkken başka hiçbir yerden seçilemez ya da bağlanamaz. Pencere veya sekme kapatıldığında kendiliğinden geri gelir. Ana pencerede cihaz değiştirmek eskisi gibi çalışır ve ana verileriniz olduğu yerde kalır. Telefonlar ve tabletlerde bu seçenek yoktur. Bu pencere veya sekme kapatıldıktan sonra cihaz ana pencerede yeniden seçilebilir („Bağlantıyı kes“ sonrasında bağlantısı kesik kalır).</string>
     <string name="mtsw_profile_left_tab">Cihazın bağlantısı kesildi. Bu sekmeyi kapatabilirsiniz.</string>
     <string name="mtsw_profile_main_tab">Ana sekmede gösteriliyor</string>
     <string name="mtsw_profile_main_window">Ana pencerede gösteriliyor</string>
     <string name="mtsw_profile_open_tab">Yeni sekmede aç</string>
     <string name="mtsw_profile_open_window">Ayrı pencerede aç</string>
+    <string name="mtsw_profile_opening_tab">Sekme açılıyor…</string>
+    <string name="mtsw_profile_opening_window">Pencere açılıyor…</string>
     <string name="mtsw_profile_other_tab">Başka bir sekmede gösteriliyor</string>
     <string name="mtsw_profile_other_window">Başka bir pencerede gösteriliyor</string>
     <string name="mtsw_profile_place_tab">Ana sekmede yönetilir</string>

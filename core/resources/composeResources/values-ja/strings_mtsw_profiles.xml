@@ -7,12 +7,14 @@
     <string name="mtsw_profile_copy">メインからコピー</string>
     <string name="mtsw_profile_elsewhere_tab">個別のタブに表示中</string>
     <string name="mtsw_profile_elsewhere_window">個別のウィンドウに表示中</string>
-    <string name="mtsw_profile_info">機器は（コンピュータでは）専用のウィンドウで、または（ブラウザでは）新しいタブで、アプリ全体とともに開きます。そのウィンドウは独自の設定と履歴を持ち、メインの設定と履歴のコピーから始めることもできます。一つの機器は同時に一つのウィンドウまたはタブでしか使えません。個別に開いている間は、ほかのどこからも選ぶことも接続することもできません。そのウィンドウまたはタブを閉じると、自動的に戻ります。メインのウィンドウでの機器の切り替えは従来どおり動作し、メインのデータはそのまま残ります。スマートフォンとタブレットにこの機能はありません。 戻った後は以前どおり接続します（「切断」の後は切断されたままです）。</string>
+    <string name="mtsw_profile_info">機器は（コンピュータでは）専用のウィンドウで、または（ブラウザでは）新しいタブで、アプリ全体とともに開きます。そのウィンドウは独自の設定と履歴を持ち、メインの設定と履歴のコピーから始めることもできます。一つの機器は同時に一つのウィンドウまたはタブでしか使えません。個別に開いている間は、ほかのどこからも選ぶことも接続することもできません。そのウィンドウまたはタブを閉じると、自動的に戻ります。メインのウィンドウでの機器の切り替えは従来どおり動作し、メインのデータはそのまま残ります。スマートフォンとタブレットにこの機能はありません。 そのウィンドウまたはタブを閉じた後は、メインのウィンドウで再び選択できます（「切断」の後は切断されたままです）。</string>
     <string name="mtsw_profile_left_tab">機器は切断されました。このタブは閉じられます。</string>
     <string name="mtsw_profile_main_tab">メインのタブに表示中</string>
     <string name="mtsw_profile_main_window">メインのウィンドウに表示中</string>
     <string name="mtsw_profile_open_tab">新しいタブで開く</string>
     <string name="mtsw_profile_open_window">個別のウィンドウで開く</string>
+    <string name="mtsw_profile_opening_tab">タブを開いています…</string>
+    <string name="mtsw_profile_opening_window">ウィンドウを開いています…</string>
     <string name="mtsw_profile_other_tab">別のタブに表示中</string>
     <string name="mtsw_profile_other_window">別のウィンドウに表示中</string>
     <string name="mtsw_profile_place_tab">メインのタブで管理</string>
