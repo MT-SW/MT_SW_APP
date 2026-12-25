@@ -33,7 +33,7 @@
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
 - Haus viðburðargluggans hefur hólógrafískan gljáa sem hreyfist þegar símanum er hallað (Android 13 og nýrra) eða músin er hreyfð.
-- Skjár tækisins birtist í litum skjásins: í skjáforskoðuninni, og í Android líka á þrívíddarlíkaninu (þegar líkanið gefur þá upp).
+- Skjár tækisins birtist í litum skjásins: í skjáforskoðuninni og á þrívíddarlíkaninu (þegar líkanið gefur þá upp). Þrívíddarlíkanið sýnir lifandi skjá tækisins eins í Android, tölvu, iPhone/iPad og í vafranum.
 - Tengingar: spjöld þriggja tækja renna mjúklega til við skipti, án þess að stökkva.
 - Skjáir með hnútalista deila nú einum lista, svo appið reynir minna á símann og tölvuna.
 - Tengingar: „Tengja“ og „Fjarlægja af listanum“ standa hlið við hlið yfir alla breidd kortsins.

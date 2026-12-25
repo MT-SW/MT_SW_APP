@@ -33,7 +33,7 @@
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
 - Overskriften i arrangementsvinduet har en holografisk glans som beveger seg når du vipper telefonen (Android 13 og nyere) eller flytter musen.
-- Enhetens skjerm vises i fargene til skjermen: i forhåndsvisningen, og på Android også på 3D-modellen (når modellen oppgir dem).
+- Enhetens skjerm vises i fargene til skjermen: i forhåndsvisningen og på 3D-modellen (når modellen oppgir dem). 3D-modellen viser enhetens skjerm direkte på samme måte på Android, datamaskin, iPhone/iPad og i nettleseren.
 - Tilkoblinger: kortene for de tre enhetene glir jevnt når du bytter, uten hopp.
 - Skjermer med nodeliste deler nå én liste, så appen belaster telefonen og datamaskinen mindre.
 - Tilkoblinger: «Koble til» og «Fjern fra listen» står ved siden av hverandre over hele kortets bredde.

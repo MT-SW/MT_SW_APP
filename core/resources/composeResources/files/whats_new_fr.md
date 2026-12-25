@@ -33,7 +33,7 @@
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
 - L’en-tête de la fenêtre d’événement a un reflet holographique qui bouge quand vous inclinez le téléphone (Android 13 et plus) ou déplacez la souris.
-- L’écran de l’appareil s’affiche dans les couleurs de son afficheur : dans l’aperçu, et sur Android aussi sur le modèle 3D (quand le modèle les indique).
+- L’écran de l’appareil s’affiche dans les couleurs de son afficheur : dans l’aperçu et sur le modèle 3D (quand le modèle les indique). Le modèle 3D montre l’écran de l’appareil en direct de la même façon sur Android, ordinateur, iPhone/iPad et dans le navigateur.
 - Connexions : les cartes des trois appareils glissent en douceur lors du changement, sans saut.
 - Les écrans avec une liste de nœuds partagent désormais une seule liste : l’application sollicite moins le téléphone et l’ordinateur.
 - Connexions : « Connecter » et « Retirer de la liste » sont côte à côte sur toute la largeur de la carte.

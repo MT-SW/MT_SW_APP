@@ -33,7 +33,7 @@
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
 - L’intestazione della finestra dell’evento ha un riflesso olografico che si muove inclinando il telefono (Android 13 o successivo) o muovendo il mouse.
-- Lo schermo del dispositivo appare nei colori del suo display: nell’anteprima, e su Android anche sul modello 3D (quando il modello li indica).
+- Lo schermo del dispositivo appare nei colori del suo display: nell’anteprima e sul modello 3D (quando il modello li indica). Il modello 3D mostra lo schermo del dispositivo in diretta allo stesso modo su Android, computer, iPhone/iPad e nel browser.
 - Connessioni: le schede dei tre dispositivi scorrono in modo fluido al cambio, senza salti.
 - Le schermate con l’elenco dei nodi usano ora un unico elenco condiviso, così l’app pesa meno su telefono e computer.
 - Connessioni: «Connetti» e «Rimuovi dall'elenco» sono affiancati su tutta la larghezza della scheda.

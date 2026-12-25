@@ -33,7 +33,7 @@
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
 - A cabeceira da xanela do evento ten un brillo holográfico que se move ao inclinar o teléfono (Android 13 ou posterior) ou mover o rato.
-- A pantalla do dispositivo móstrase coas cores do seu visor: na vista previa, e en Android tamén no modelo 3D (cando o modelo as indica).
+- A pantalla do dispositivo móstrase coas cores do seu visor: na vista previa e no modelo 3D (cando o modelo as indica). O modelo 3D amosa a pantalla do dispositivo en directo do mesmo xeito en Android, computador, iPhone/iPad e no navegador.
 - Conexións: as tarxetas dos tres dispositivos deslízanse con suavidade ao cambiar, sen saltos.
 - As pantallas con lista de nodos comparten unha soa lista, así a aplicación carga menos o teléfono e o ordenador.
 - Conexións: «Conectar» e «Eliminar da lista» están un ao lado do outro en toda a largura da tarxeta.

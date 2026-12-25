@@ -33,7 +33,7 @@
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
 - Etkinlik penceresinin başlığında, telefonu eğdiğinizde (Android 13 ve sonrası) veya fareyi hareket ettirdiğinizde oynayan holografik bir parıltı var.
-- Cihaz ekranı kendi göstergesinin renkleriyle gösterilir: ekran önizlemesinde ve Android’de 3D modelin üzerinde de (model bu renkleri veriyorsa).
+- Cihaz ekranı kendi göstergesinin renkleriyle gösterilir: ekran önizlemesinde ve 3D modelin üzerinde (model bu renkleri veriyorsa). 3D model, cihazın canlı ekranını Android, bilgisayar, iPhone/iPad ve tarayıcıda aynı şekilde gösterir.
 - Bağlantılar: üç cihazın kartları geçişte akıcı biçimde kayar, sıçrama olmadan.
 - Düğüm listesi gösteren ekranlar artık tek bir ortak listeyi kullanıyor; uygulama telefonu ve bilgisayarı daha az yoruyor.
 - Bağlantılar: “Bağlan” ve “Listeden kaldır” kartın tüm genişliğinde yan yana duruyor.

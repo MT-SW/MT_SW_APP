@@ -33,7 +33,7 @@
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
 - Kreu i dritares së ngjarjes ka një shkëlqim holografik që lëviz kur anoni telefonin (Android 13 e lart) ose lëvizni miun.
-- Ekrani i pajisjes shfaqet me ngjyrat e ekranit të saj: në parapamje, dhe në Android edhe mbi modelin 3D (kur modeli i jep ato).
+- Ekrani i pajisjes shfaqet me ngjyrat e ekranit të saj: në parapamje dhe mbi modelin 3D (kur modeli i jep ato). Modeli 3D e tregon ekranin e drejtpërdrejtë të pajisjes njësoj në Android, kompjuter, iPhone/iPad dhe në shfletues.
 - Lidhjet: kartelat e tre pajisjeve rrëshqasin me qetësi kur ndërrohen, pa kërcim.
 - Ekranet me listën e nyjeve përdorin tani një listë të përbashkët, kështu aplikacioni e ngarkon më pak telefonin dhe kompjuterin.
 - Lidhjet: «Lidhu» dhe «Hiq nga lista» qëndrojnë njëra pranë tjetrës në gjithë gjerësinë e kartës.

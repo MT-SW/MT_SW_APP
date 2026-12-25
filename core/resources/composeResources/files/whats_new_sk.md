@@ -33,7 +33,7 @@
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
 - Záhlavie okna o udalosti má holografický lesk, ktorý sa pohybuje pri nakláňaní telefónu (Android 13 a novší) alebo pohybe myši.
-- Obrazovka zariadenia má farby jeho displeja: v náhľade obrazovky a na Androide aj na 3D modeli (keď ich model uvádza).
+- Obrazovka zariadenia má farby jeho displeja: v náhľade obrazovky a na 3D modeli (keď ich model uvádza). 3D model ukazuje živú obrazovku zariadenia rovnako na Androide, počítači, iPhone/iPade aj v prehliadači.
 - Pripojenia: karty troch zariadení sa pri prepínaní plynule posúvajú, bez skoku.
 - Obrazovky so zoznamom uzlov používajú jeden spoločný zoznam, takže aplikácia menej zaťažuje telefón aj počítač.
 - Pripojenia: „Pripojiť“ a „Odstrániť zo zoznamu“ sú vedľa seba na celú šírku karty.

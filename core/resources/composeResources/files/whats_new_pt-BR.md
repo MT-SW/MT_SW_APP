@@ -33,7 +33,7 @@
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
 - O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o celular (Android 13 ou mais recente) ou mover o mouse.
-- A tela do dispositivo aparece nas cores do seu visor: na pré-visualização, e no Android também no modelo 3D (quando o modelo as informa).
+- A tela do dispositivo aparece nas cores do seu visor: na pré-visualização e no modelo 3D (quando o modelo as informa). O modelo 3D mostra a tela do dispositivo ao vivo da mesma forma no Android, computador, iPhone/iPad e no navegador.
 - Conexões: os cartões dos três dispositivos deslizam suavemente ao trocar, sem pulos.
 - As telas com lista de nós agora compartilham uma única lista, então o app pesa menos no celular e no computador.
 - Conexões: «Conectar» e «Remover da lista» ficam lado a lado em toda a largura do cartão.

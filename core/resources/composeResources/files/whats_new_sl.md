@@ -33,7 +33,7 @@
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
 - Glava okna o dogodku ima holografski lesk, ki se premika ob nagibanju telefona (Android 13 in novejši) ali premikanju miške.
-- Zaslon naprave je prikazan v barvah njenega zaslona: v predogledu zaslona, v sistemu Android pa tudi na 3D-modelu (ko jih model navaja).
+- Zaslon naprave je prikazan v barvah njenega zaslona: v predogledu zaslona in na 3D-modelu (ko jih model navaja). 3D-model prikazuje živi zaslon naprave enako v sistemu Android, na računalniku, iPhonu/iPadu in v brskalniku.
 - Povezave: kartice treh naprav se ob preklapljanju gladko premikajo, brez skoka.
 - Zasloni s seznamom vozlišč zdaj uporabljajo en skupni seznam, zato aplikacija manj obremenjuje telefon in računalnik.
 - Povezave: »Poveži« in »Odstrani s seznama« sta drug ob drugem na vsej širini kartice.

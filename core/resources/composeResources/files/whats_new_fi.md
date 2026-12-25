@@ -33,7 +33,7 @@
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
 - Tapahtumaikkunan otsikossa on holografinen kiilto, joka liikkuu puhelinta kallistaessa (Android 13 tai uudempi) tai hiirtä liikuttaessa.
-- Laitteen näyttö näkyy sen näytön väreissä: näytön esikatselussa ja Androidissa myös 3D-mallissa (kun malli ilmoittaa ne).
+- Laitteen näyttö näkyy sen näytön väreissä: näytön esikatselussa ja 3D-mallissa (kun malli ilmoittaa ne). 3D-malli näyttää laitteen näytön reaaliajassa samalla tavalla Androidissa, tietokoneella, iPhonessa/iPadissa ja selaimessa.
 - Yhteydet: kolmen laitteen kortit liukuvat sujuvasti vaihdettaessa, ilman hyppäystä.
 - Solmuluetteloa näyttävät näkymät käyttävät nyt yhtä yhteistä luetteloa, joten sovellus kuormittaa puhelinta ja tietokonetta vähemmän.
 - Yhteydet: „Yhdistä“ ja „Poista luettelosta“ ovat vierekkäin koko kortin leveydellä.

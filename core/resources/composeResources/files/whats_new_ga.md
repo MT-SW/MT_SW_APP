@@ -33,7 +33,7 @@
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
 - Tá snas holagrafach ar cheanntásc fhuinneog na hócáide a ghluaiseann nuair a chlaonann tú an fón (Android 13 agus níos nuaí) nó nuair a bhogann tú an luch.
-- Taispeántar scáileán an ghléis i ndathanna a thaispeána: sa réamhamharc, agus ar Android ar an tsamhail 3T freisin (nuair a sholáthraíonn an tsamhail iad).
+- Taispeántar scáileán an ghléis i ndathanna a thaispeána: sa réamhamharc agus ar an tsamhail 3T (nuair a sholáthraíonn an tsamhail iad). Taispeánann an tsamhail 3T scáileán beo an ghléis ar an mbealach céanna ar Android, ar ríomhaire, ar iPhone/iPad agus sa bhrabhsálaí.
 - Naisc: sleamhnaíonn cártaí na dtrí ghléas go réidh agus iad á n-athrú, gan léim.
 - Roinneann na scáileáin a bhfuil liosta nód orthu aon liosta amháin anois, agus mar sin cuireann an aip níos lú ualaigh ar an bhfón agus ar an ríomhaire.
 - Naisc: “Nasc” agus “Bain as an liosta” suite lena chéile ar leithead iomlán an chárta.

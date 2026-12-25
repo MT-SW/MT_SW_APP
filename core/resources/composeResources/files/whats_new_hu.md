@@ -33,7 +33,7 @@
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
 - Az eseményablak fejlécén holografikus csillogás van, amely a telefon megdöntésekor (Android 13 és újabb) vagy az egér mozgatásakor elmozdul.
-- Az eszköz képernyője a kijelzőjének színeiben jelenik meg: a képernyő előnézetében, Androidon a 3D modellen is (ha a modell megadja őket).
+- Az eszköz képernyője a kijelzőjének színeiben jelenik meg: a képernyő előnézetében és a 3D modellen (ha a modell megadja őket). A 3D modell ugyanúgy mutatja az eszköz élő képernyőjét Androidon, számítógépen, iPhone-on/iPaden és böngészőben.
 - Kapcsolatok: a három eszköz kártyái simán csúsznak át váltáskor, ugrás nélkül.
 - A csomópontlistát mutató képernyők már egy közös listát használnak, így az alkalmazás kevésbé terheli a telefont és a számítógépet.
 - Kapcsolatok: a „Csatlakozás” és a „Törlés a listából” egymás mellett, a kártya teljes szélességében van.

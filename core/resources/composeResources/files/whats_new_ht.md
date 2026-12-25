@@ -33,7 +33,7 @@
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
 - Antèt fenèt evènman an gen yon limyè olografik ki deplase lè w panche telefòn nan (Android 13 oswa pi nouvo) oswa lè w deplase sourit la.
-- Ekran aparèy la parèt ak koulè afichaj li: nan apèsi ekran an, epi sou Android tou sou modèl 3D a (lè modèl la bay yo).
+- Ekran aparèy la parèt ak koulè afichaj li: nan apèsi ekran an ak sou modèl 3D a (lè modèl la bay yo). Modèl 3D a montre ekran aparèy la an dirèk menm jan sou Android, òdinatè, iPhone/iPad ak nan navigatè a.
 - Koneksyon: kat twa aparèy yo glise dousman lè w chanje, san saut.
 - Ekran ki gen lis nœud yo pataje yon sèl lis kounye a, kidonk aplikasyon an mwens chaje telefòn ak òdinatè a.
 - Koneksyon yo: “Konekte” ak “Retire nan lis la” kanpe kòt a kòt sou tout laj kat la.

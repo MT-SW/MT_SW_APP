@@ -33,7 +33,7 @@
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
 - Antetul ferestrei evenimentului are un luciu holografic care se mișcă atunci când înclinați telefonul (Android 13 sau mai nou) sau mișcați mouse-ul.
-- Ecranul dispozitivului apare în culorile afișajului său: în previzualizare, iar pe Android și pe modelul 3D (când modelul le indică).
+- Ecranul dispozitivului apare în culorile afișajului său: în previzualizare și pe modelul 3D (când modelul le indică). Modelul 3D arată ecranul dispozitivului în direct la fel pe Android, computer, iPhone/iPad și în browser.
 - Conexiuni: cardurile celor trei dispozitive glisează fluid la schimbare, fără salt.
 - Ecranele cu lista de noduri folosesc acum o singură listă comună, așa că aplicația solicită mai puțin telefonul și calculatorul.
 - Conexiuni: „Conectare” și „Eliminați din listă” stau unul lângă altul pe toată lățimea cardului.

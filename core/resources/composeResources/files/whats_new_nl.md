@@ -33,7 +33,7 @@
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
 - De kop van het evenementvenster heeft een holografische glans die beweegt als u de telefoon kantelt (Android 13 en nieuwer) of de muis beweegt.
-- Het apparaatscherm verschijnt in de kleuren van zijn display: in het schermvoorbeeld, en op Android ook op het 3D-model (als het model ze opgeeft).
+- Het apparaatscherm verschijnt in de kleuren van zijn display: in het schermvoorbeeld en op het 3D-model (als het model ze opgeeft). Het 3D-model toont het live scherm van het apparaat op dezelfde manier op Android, computer, iPhone/iPad en in de browser.
 - Verbindingen: de kaarten van de drie apparaten schuiven soepel over bij het wisselen, zonder sprong.
 - Schermen met een lijst van knooppunten delen nu één lijst, zodat de app telefoon en computer minder belast.
 - Verbindingen: „Verbinden” en „Verwijderen uit de lijst” staan naast elkaar over de hele breedte van de kaart.

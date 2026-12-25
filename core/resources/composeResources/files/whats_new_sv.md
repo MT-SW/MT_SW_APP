@@ -33,7 +33,7 @@
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
 - Rubriken i evenemangsfönstret har en holografisk glans som rör sig när du lutar telefonen (Android 13 och senare) eller flyttar musen.
-- Enhetens skärm visas i skärmens färger: i förhandsvisningen, och på Android även på 3D-modellen (när modellen anger dem).
+- Enhetens skärm visas i skärmens färger: i förhandsvisningen och på 3D-modellen (när modellen anger dem). 3D-modellen visar enhetens skärm i realtid på samma sätt på Android, dator, iPhone/iPad och i webbläsaren.
 - Anslutningar: korten för de tre enheterna glider jämnt vid byte, utan hopp.
 - Vyer med nodlista delar nu en enda lista, så appen belastar telefonen och datorn mindre.
 - Anslutningar: ”Anslut” och ”Ta bort från listan” står bredvid varandra över hela kortets bredd.

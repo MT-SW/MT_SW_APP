@@ -33,7 +33,7 @@
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
 - Renginio lango antraštė turi holografinį blizgesį, kuris juda pakreipus telefoną („Android 13“ ir naujesnė) arba judinant pelę.
-- Įrenginio ekranas rodomas jo ekrano spalvomis: ekrano peržiūroje, o „Android“ ir ant 3D modelio (kai modelis jas nurodo).
+- Įrenginio ekranas rodomas jo ekrano spalvomis: ekrano peržiūroje ir ant 3D modelio (kai modelis jas nurodo). 3D modelis rodo gyvą įrenginio ekraną vienodai „Android“, kompiuteryje, „iPhone“ / „iPad“ ir naršyklėje.
 - Ryšiai: trijų įrenginių kortelės perjungiant sklandžiai slysta, be šuolio.
 - Ekranai su mazgų sąrašu dabar naudoja vieną bendrą sąrašą, todėl programa mažiau apkrauna telefoną ir kompiuterį.
 - Ryšiai: „Prisijungti“ ir „Pašalinti iš sąrašo“ stovi greta visame kortelės plotyje.

@@ -33,7 +33,7 @@
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
 - La capçalera de la finestra de l’esdeveniment té una brillantor hologràfica que es mou en inclinar el telèfon (Android 13 o posterior) o moure el ratolí.
-- La pantalla del dispositiu es mostra amb els colors del seu visor: a la previsualització, i a Android també al model 3D (quan el model els indica).
+- La pantalla del dispositiu es mostra amb els colors del seu visor: a la previsualització i al model 3D (quan el model els indica). El model 3D mostra la pantalla del dispositiu en directe de la mateixa manera a Android, ordinador, iPhone/iPad i al navegador.
 - Connexions: les targetes dels tres dispositius llisquen amb fluïdesa en canviar, sense salts.
 - Les pantalles amb llista de nodes comparteixen una sola llista, així l’aplicació carrega menys el telèfon i l’ordinador.
 - Connexions: «Connecta» i «Elimina de la llista» són una al costat de l'altra a tota l'amplada de la targeta.

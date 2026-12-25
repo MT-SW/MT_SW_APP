@@ -33,7 +33,7 @@
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
 - The header of the event window has a holographic shine that moves as you tilt the phone (Android 13 and newer) or move the mouse.
-- The device screen is shown in the colours of its display: in the screen preview, and on Android also on the 3D model (when the model provides them).
+- The device screen is shown in the colours of its display: in the screen preview and on the 3D model (when the model provides them). The 3D model shows the live device screen the same way on Android, computer, iPhone/iPad and in the browser.
 - Connections: the cards of the three devices slide smoothly when you switch, without a jump.
 - Screens that list nodes now share one list, so the app puts less load on the phone and computer.
 - Connections: “Connect” and “Remove from the list” stand side by side across the whole card.

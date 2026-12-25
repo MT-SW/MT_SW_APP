@@ -33,7 +33,7 @@
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
 - Die Kopfzeile des Veranstaltungsfensters hat einen holografischen Glanz, der sich beim Neigen des Telefons (ab Android 13) oder beim Bewegen der Maus verändert.
-- Der Gerätebildschirm erscheint in den Farben seines Displays: in der Bildschirmvorschau und unter Android auch auf dem 3D-Modell (wenn das Modell sie angibt).
+- Der Gerätebildschirm erscheint in den Farben seines Displays: in der Bildschirmvorschau und auf dem 3D-Modell (wenn das Modell sie angibt). Das 3D-Modell zeigt den Live-Bildschirm des Geräts auf Android, Computer, iPhone/iPad und im Browser auf dieselbe Weise.
 - Verbindungen: Die Karten der drei Geräte gleiten beim Umschalten flüssig, ohne Sprung.
 - Ansichten mit Knotenliste nutzen jetzt eine gemeinsame Liste, so belastet die App Telefon und Computer weniger.
 - Verbindungen: „Verbinden“ und „Aus der Liste entfernen“ stehen nebeneinander über die ganze Breite der Karte.
