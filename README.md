@@ -19,7 +19,7 @@ Pliki są na [stronie wydań](https://github.com/MT-SW/MT_SW_APP/releases) (w da
 | macOS | `.dmg` | macOS 12 lub nowszy, tylko procesory Apple (M1 i nowsze) |
 | Linux | `.flatpak` | x86_64; działa na większości dystrybucji |
 | Linux | `.deb`, `.rpm` | x86_64; Debian/Ubuntu oraz Fedora i podobne |
-| Linux | `.AppImage` | x86_64; jeden plik bez instalowania (`.zsync` służy do aktualizacji) |
+| Linux | `.AppImage` | x86_64; jeden plik bez instalowania |
 | iPhone, iPad | `.ipa` bez podpisu | iOS 17.5 lub nowszy; instaluje AltStore lub Sideloadly |
 | Przeglądarka | paczka `.zip` z serwerem | Python 3.10 lub nowszy |
 
@@ -362,7 +362,7 @@ Files are on the [releases page](https://github.com/MT-SW/MT_SW_APP/releases) (a
 | macOS | `.dmg` | macOS 12 or newer, Apple processors only (M1 and later) |
 | Linux | `.flatpak` | x86_64; works on most distributions |
 | Linux | `.deb`, `.rpm` | x86_64; Debian/Ubuntu and Fedora-like |
-| Linux | `.AppImage` | x86_64; one file, no installation (`.zsync` is for updates) |
+| Linux | `.AppImage` | x86_64; one file, no installation |
 | iPhone, iPad | unsigned `.ipa` | iOS 17.5 or newer; installed with AltStore or Sideloadly |
 | Browser | `.zip` package with a server | Python 3.10 or newer |
 

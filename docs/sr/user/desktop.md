@@ -22,7 +22,6 @@ aliases:
 
 - Преузмите `.deb`, `.rpm` или `.AppImage` пакет са [странице издања](https://github.com/meshtastic/Meshtastic-Android/releases). Сваки долази као x86_64 и arm64 (aarch64) верзија.
 - `.deb` препоручује пакет `fonts-noto-color-emoji`. Емотикони се цртају фонтовима система, па на минималној радној површини без фонта за емотиконе у боји, као што је Raspberry Pi OS, инсталирајте га или ће се емотикони приказивати као квадратићи. `.rpm` и `.AppImage` немају такву препоруку.
-- AppImage носи сопствене податке за ажурирање, па га AppImageUpdate и други ажуриачи засновани на zsync-у могу ажурирати на најновије стабилно издање.
 - Или инсталирајте преко Flathub-а: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Или направите из изворног кода помоћу `./kotlin run -m desktopApp`
 

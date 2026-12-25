@@ -22,7 +22,6 @@ Esta páxina explica como instalar a aplicación de escritorio de MT_SW, como co
 
 - Descarga o paquete `.deb`, `.rpm` ou `.AppImage` desde a [páxina de versións](https://github.com/meshtastic/Meshtastic-Android/releases). Cada un vén en versión x86_64 e en versión arm64 (aarch64).
 - O `.deb` recomenda o paquete `fonts-noto-color-emoji`. Os emoji dibúxanse coas fontes do sistema, así que nun escritorio mínimo sen unha fonte de emoji en cor, como Raspberry Pi OS, instálao ou os emoji aparecerán como caixas. O `.rpm` e o `.AppImage` non levan esa recomendación.
-- O AppImage leva a súa propia información de actualización, así que AppImageUpdate e outros actualizadores baseados en zsync poden actualizalo no seu sitio á última versión de produción.
 - Ou instala desde Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ou compílao desde o código fonte con `./kotlin run -m desktopApp`
 

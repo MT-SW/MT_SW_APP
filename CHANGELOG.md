@@ -68,6 +68,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* Linux: przy AppImage nie powstaje już dodatkowy plik `.zsync`.
 * **Płynne karty urządzeń (wszystkie wersje).** Wszystko na kartach w „Połącz” (przyciski, napisy, ikony, siła sygnału, karty) zmienia się łagodnie, a karta płynnie zmienia wysokość; przy wyłączonych animacjach bez ruchu.
 * **Połączenia: „Usuń z listy” tylko przy rozłączonym urządzeniu.**
 * **Dolny pasek z informacjami** stoi tuż nad dolnymi zakładkami oraz wsuwa się i chowa wolniej.
@@ -1390,6 +1391,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* Linux: the extra `.zsync` file is no longer made with the AppImage.
 * **Smooth device cards (all versions).** Everything on the cards in “Connect” (buttons, lines, icons, signal strength, the cards themselves) changes gently and the card changes height smoothly; with animations off nothing moves.
 * **Connections: “Remove from the list” only for a disconnected device.**
 * **The message bar at the bottom** stands just above the bottom tabs and slides in and out more slowly.

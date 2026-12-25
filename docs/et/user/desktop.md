@@ -22,7 +22,6 @@ See leht käsitleb MT_SW töölaua rakenduse paigaldamist, sõlme ühendamist ja
 
 - Laadi alla `.deb`-, `.rpm`- või `.AppImage`-pakett [väljalasete lehelt](https://github.com/meshtastic/Meshtastic-Android/releases). Igaüks on saadaval x86_64 ja arm64 (aarch64) versioonis.
 - `.deb` soovitab paketti `fonts-noto-color-emoji`. Emoji joonistatakse süsteemi fontidega, seega minimaalses töölauas ilma värviemoji fondita, näiteks Raspberry Pi OS-is, paigalda see või emoji kuvatakse ruutudena. `.rpm`-il ja `.AppImage`-il sellist soovitust pole.
-- AppImage kannab enda uuendusteavet, seega AppImageUpdate ja muud zsync-põhised uuendajad saavad selle kohapeal uusimale tootmisväljalasele uuendada.
 - Või paigalda Flathubist: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Või ehita lähtekoodist käsuga `./kotlin run -m desktopApp`
 

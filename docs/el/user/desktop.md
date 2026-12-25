@@ -22,7 +22,6 @@ aliases:
 
 - Κατεβάστε το πακέτο `.deb`, `.rpm` ή `.AppImage` από τη [σελίδα κυκλοφοριών](https://github.com/meshtastic/Meshtastic-Android/releases). Το καθένα έρχεται σε έκδοση x86_64 και arm64 (aarch64).
 - Το `.deb` προτείνει το πακέτο `fonts-noto-color-emoji`. Τα emoji σχεδιάζονται από τις γραμματοσειρές του συστήματος, οπότε σε ελάχιστη επιφάνεια εργασίας χωρίς γραμματοσειρά έγχρωμων emoji, όπως το Raspberry Pi OS, εγκαταστήστε το αλλιώς τα emoji εμφανίζονται ως τετράγωνα. Τα `.rpm` και `.AppImage` δεν έχουν τέτοια πρόταση.
-- Το AppImage έχει δικές του πληροφορίες ενημέρωσης, οπότε το AppImageUpdate και άλλα ενημερωτικά προγράμματα βασισμένα σε zsync μπορούν να το ενημερώσουν στη θέση του στη νεότερη κυκλοφορία παραγωγής.
 - Ή εγκαταστήστε από το Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ή κάντε μεταγλώττιση από τον πηγαίο κώδικα με `./kotlin run -m desktopApp`
 

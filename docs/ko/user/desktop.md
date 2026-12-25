@@ -22,7 +22,6 @@ aliases:
 
 - [릴리스 페이지](https://github.com/meshtastic/Meshtastic-Android/releases)에서 `.deb`, `.rpm`, 또는 `.AppImage` 패키지를 내려받으세요. 각각 x86_64와 arm64(aarch64) 빌드가 있습니다.
 - `.deb`는 `fonts-noto-color-emoji` 패키지를 권장합니다. 이모지는 시스템 글꼴로 그려지므로, 컬러 이모지 글꼴이 없는 최소 데스크톱(예: Raspberry Pi OS)에서는 이 패키지를 설치하세요. 그렇지 않으면 이모지가 네모로 보입니다. `.rpm`과 `.AppImage`에는 이런 권장 사항이 없습니다.
-- AppImage에는 자체 업데이트 정보가 들어 있으므로, AppImageUpdate와 다른 zsync 기반 업데이터로 최신 정식 릴리스로 바로 업데이트할 수 있습니다.
 - 또는 Flathub에서 설치하세요: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - 또는 `./kotlin run -m desktopApp`을 사용해 소스에서 빌드하세요
 

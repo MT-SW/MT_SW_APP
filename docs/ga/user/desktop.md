@@ -22,7 +22,6 @@ Clúdaíonn an leathanach seo suiteáil aip deisce MT_SW, nód a nascadh, agus c
 
 - Íoslódáil an pacáiste `.deb`, `.rpm` nó `.AppImage` ón [leathanach scaoileadh](https://github.com/meshtastic/Meshtastic-Android/releases). Tagann gach ceann i dtógáil x86_64 agus arm64 (aarch64).
 - Molann an `.deb` an pacáiste `fonts-noto-color-emoji`. Tarraingítear emoji ó chlónna an chórais, mar sin ar dheasc íosta gan clónna emoji datha, mar Raspberry Pi OS, suiteáil é nó taispeánfar emoji mar bhoscaí. Níl an moladh sin ag an `.rpm` ná ag an `.AppImage`.
-- Tá faisnéis nuashonraithe ag an AppImage féin, mar sin is féidir le AppImageUpdate agus nuashonraitheoirí eile bunaithe ar zsync é a nuashonrú go díreach chuig an scaoileadh táirgthe is déanaí.
 - Nó suiteáil ó Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Nó tóg ón mbunchód le `./kotlin run -m desktopApp`
 

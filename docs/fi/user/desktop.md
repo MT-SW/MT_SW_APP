@@ -22,7 +22,6 @@ Tämä sivu kertoo, miten MT_SW-työpöytäsovellus asennetaan, miten solmu yhdi
 
 - Lataa `.deb`-, `.rpm`- tai `.AppImage`-paketti [julkaisusivulta](https://github.com/meshtastic/Meshtastic-Android/releases). Kukin on saatavilla x86_64- ja arm64 (aarch64) -versiona.
 - `.deb` suosittelee pakettia `fonts-noto-color-emoji`. Emojit piirretään järjestelmän fonteilla, joten minimaalisessa työpöytäympäristössä ilman värillistä emojifonttia, kuten Raspberry Pi OS:ssä, asenna se tai emojit näkyvät ruutuina. `.rpm` ja `.AppImage` eivät sisällä tällaista suositusta.
-- AppImage kantaa mukanaan päivitystietonsa, joten AppImageUpdate ja muut zsync-pohjaiset päivittäjät voivat päivittää sen paikallaan uusimpaan tuotantojulkaisuun.
 - Tai asenna Flathubista: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Tai käännä lähdekoodista komennolla `./kotlin run -m desktopApp`
 

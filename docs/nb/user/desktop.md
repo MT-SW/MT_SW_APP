@@ -22,7 +22,6 @@ Denne siden dekker installasjon av MT_SW-skrivebordsappen, tilkobling av en node
 
 - Last ned `.deb`-, `.rpm`- eller `.AppImage`-pakken fra [utgivelsessiden](https://github.com/meshtastic/Meshtastic-Android/releases). Hver kommer i en x86_64- og en arm64 (aarch64)-versjon.
 - `.deb`-pakken anbefaler pakken `fonts-noto-color-emoji`. Emoji tegnes med systemets skrifter, så på et minimalt skrivebord uten en farge-emoji-skrift, for eksempel Raspberry Pi OS, installer den ellers vises emoji som bokser. `.rpm`- og `.AppImage`-pakkene har ingen slik anbefaling.
-- AppImage-pakken har sin egen oppdateringsinformasjon, så AppImageUpdate og andre zsync-baserte oppdateringsprogrammer kan oppdatere den på plass til siste produksjonsutgivelse.
 - Eller installer fra Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Eller bygg fra kildekode med `./kotlin run -m desktopApp`
 

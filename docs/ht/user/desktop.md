@@ -22,7 +22,6 @@ Paj sa a kouvri enstalasyon aplikasyon òdinatè MT_SW la, konekte yon nœud, ak
 
 - Telechaje pakè `.deb`, `.rpm` oswa `.AppImage` la soti nan [paj lage yo](https://github.com/meshtastic/Meshtastic-Android/releases). Chak vini nan yon vèsyon x86_64 ak yon vèsyon arm64 (aarch64).
 - `.deb` la rekòmande pakè `fonts-noto-color-emoji`. Emoji yo desine ak polis sistèm nan, kidonk sou yon òdinatè minimal ki pa gen polis emoji koulè, tankou Raspberry Pi OS, enstale l oswa emoji yo parèt kòm bwat. `.rpm` ak `.AppImage` pa gen rekòmandasyon sa a.
-- AppImage a gen pwòp enfòmasyon mizajou li, kidonk AppImageUpdate ak lòt zouti mizajou ki baze sou zsync ka mete l ajou sou plas nan dènye vèsyon pwodiksyon an.
 - Oswa enstale soti nan Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Oswa konstwi soti nan sous kòd la ak `./kotlin run -m desktopApp`
 

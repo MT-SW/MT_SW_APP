@@ -22,7 +22,6 @@ Ta stran opisuje namestitev namizne aplikacije MT_SW, povezavo vozlišča in raz
 
 - Prenesite paket `.deb`, `.rpm` ali `.AppImage` s [strani izdaj](https://github.com/meshtastic/Meshtastic-Android/releases). Vsak je na voljo v gradnji za x86_64 in za arm64 (aarch64).
 - Paket `.deb` priporoča paket `fonts-noto-color-emoji`. Emotikone riše pisava sistema, zato na minimalnem namizju brez barvne pisave za emotikone, na primer Raspberry Pi OS, paket namestite, sicer so emotikoni prikazani kot kvadratki. Paketa `.rpm` in `.AppImage` takšnega priporočila nimata.
-- AppImage ima lastne podatke za posodobitev, zato ga lahko AppImageUpdate in drugi posodabljalniki na osnovi zsync posodobijo kar na mestu na najnovejšo produkcijsko izdajo.
 - Ali namestite iz Flathuba: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ali zgradite iz izvorne kode z ukazom `./kotlin run -m desktopApp`
 

@@ -22,7 +22,6 @@ Esta página explica como instalar o aplicativo MT_SW para computador, conectar 
 
 - Baixe o pacote `.deb`, `.rpm` ou `.AppImage` na [página de versões](https://github.com/meshtastic/Meshtastic-Android/releases). Cada um vem em uma versão x86_64 e em uma versão arm64 (aarch64).
 - O `.deb` recomenda o pacote `fonts-noto-color-emoji`. Os emojis são desenhados com as fontes do sistema; então, em um computador básico sem fonte de emoji colorido, como o Raspberry Pi OS, instale esse pacote ou os emojis aparecerão como quadrados. O `.rpm` e o `.AppImage` não trazem essa recomendação.
-- O AppImage traz as suas próprias informações de atualização, então o AppImageUpdate e outros atualizadores baseados em zsync podem atualizá-lo no lugar para a versão de produção mais recente.
 - Ou instale pelo Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ou compile a partir do código-fonte usando `./kotlin run -m desktopApp`
 

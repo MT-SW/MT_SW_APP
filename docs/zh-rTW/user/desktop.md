@@ -22,7 +22,6 @@ aliases:
 
 - 從[發佈頁面](https://github.com/meshtastic/Meshtastic-Android/releases)下載 `.deb`、`.rpm` 或 `.AppImage` 套件。每種都有 x86_64 與 arm64（aarch64）版本。
 - `.deb` 會建議安裝 `fonts-noto-color-emoji` 套件。表情符號是由系統字型繪製的，因此在沒有彩色表情符號字型的精簡桌面上（例如 Raspberry Pi OS），請安裝它，否則表情符號會顯示為方框。`.rpm` 與 `.AppImage` 沒有此建議。
-- AppImage 內含自己的更新資訊，因此 AppImageUpdate 及其他基於 zsync 的更新工具可以直接將它更新到最新的正式版本。
 - 或從 Flathub 安裝：`flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - 或使用 `./kotlin run -m desktopApp` 從原始碼建置
 

@@ -5,7 +5,7 @@
 #
 # <platform-id> is linux-x64, linux-arm64, macos-arm64 or windows-x64. Output in <out-dir>, <r> being the release name
 # from scripts/release-name.sh:
-#   linux:   MT_SW_APP-linux_<r>.deb and .rpm, MT_SW_APP-linux_<r>-<uname -m>.AppImage and its .zsync
+#   linux:   MT_SW_APP-linux_<r>.deb and .rpm, MT_SW_APP-linux_<r>-<uname -m>.AppImage
 #   macos:   MT_SW_APP-macos_<r>.dmg
 #   windows: MT_SW_APP-windows_<r>.msi and .exe
 # With KEEP_JAR=true the jar, stripped of dependency signatures, is also written as MT_SW_APP-<system>_<r>.jar.
@@ -254,16 +254,13 @@ Comment=MT_SW_APP Desktop
 Categories=Network;
 Terminal=false
 EOF
-  # `latest` skips prereleases, so internal builds also update to the newest production release. appimagetool writes the
-  # .zsync into its working directory, so it packs from inside the output directory.
-  local repo=${GITHUB_REPOSITORY:-MT-SW/MT_SW_APP} output="MT_SW_APP-linux_$release-$uname_arch.AppImage"
+  # MT_SW: no update information, so no .zsync file is made next to the AppImage.
+  local output="MT_SW_APP-linux_$release-$uname_arch.AppImage"
   mkdir -p "$work/appimage-out"
   (cd "$work/appimage-out" && ARCH=$uname_arch APPIMAGE_EXTRACT_AND_RUN=1 "$tools/appimagetool" --no-appstream \
     --runtime-file "$tools/runtime" \
-    -u "gh-releases-zsync|${repo%%/*}|${repo#*/}|latest|MT_SW_APP-*-$uname_arch.AppImage.zsync" \
     "$appdir" "$output" >&2)
-  [ -f "$work/appimage-out/$output.zsync" ] || { echo "appimagetool wrote no .zsync" >&2; return 1; }
-  cp "$work/appimage-out/$output" "$work/appimage-out/$output.zsync" "$out/"
+  cp "$work/appimage-out/$output" "$out/"
   echo "packaged $out/$output"
 }
 

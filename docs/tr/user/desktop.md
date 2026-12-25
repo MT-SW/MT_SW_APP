@@ -22,7 +22,6 @@ Bu sayfa MT_SW masaüstü uygulamasının kurulumunu, bir düğüme bağlanmayı
 
 - `.deb`, `.rpm` veya `.AppImage` paketini [sürüm sayfasından](https://github.com/meshtastic/Meshtastic-Android/releases) indirin. Her biri x86_64 ve arm64 (aarch64) sürümleriyle gelir.
 - `.deb` paketi `fonts-noto-color-emoji` paketini önerir. Emoji'ler sistemin yazı tiplerinden çizilir; bu yüzden renkli emoji yazı tipi olmayan sade bir masaüstünde (ör. Raspberry Pi OS) onu kurun, yoksa emoji'ler kutu olarak görünür. `.rpm` ve `.AppImage` böyle bir öneri taşımaz.
-- AppImage kendi güncelleme bilgisini taşır; böylece AppImageUpdate ve zsync tabanlı diğer güncelleyiciler onu en son üretim sürümüne yerinde güncelleyebilir.
 - Veya Flathub'dan kurun: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Veya kaynak kodundan derleyin: `./kotlin run -m desktopApp`
 
