@@ -80,14 +80,19 @@ fun RadioSlotCard(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        // The state of the radio sits in the corner; the two sides weigh the same, so the title stays in the middle.
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                if (radio != null && !radio.openElsewhere) RadioStateText(radio)
+            }
             Text(
                 text = stringResource(Res.string.radio_slot_position, slotId, slotCount),
+                modifier = Modifier.padding(horizontal = 8.dp),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
-            if (radio != null && offersProfileWindows) {
-                ProfileWindowInfo(modifier = Modifier.align(Alignment.CenterEnd))
+            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                if (radio != null && offersProfileWindows) ProfileWindowInfo()
             }
         }
         Icon(
@@ -112,17 +117,6 @@ fun RadioSlotCard(
             elsewhereButtons?.invoke()
             return@Column
         }
-        Text(
-            text =
-            radio.progress
-                ?: when (radio.status) {
-                    RadioStatus.Connected -> stringResource(Res.string.radio_slot_background)
-                    RadioStatus.Connecting -> stringResource(Res.string.radio_status_connecting)
-                    RadioStatus.Disconnected -> stringResource(Res.string.radio_status_disconnected)
-                },
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
         RadioSlotButtons(
             radio.status,
             onUse = onUse,
@@ -180,10 +174,19 @@ private fun ColumnScope.RadioSlotButtons(
         }
     }
     windowButton()
-    // A third button does not fit in the row, so with a connection it takes the whole width under the other two.
-    if (status != RadioStatus.Disconnected) {
-        TextButton(onClick = onRemove, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(Res.string.radio_chooser_remove))
-        }
-    }
+}
+
+@Composable
+private fun RadioStateText(radio: RadioChoice) {
+    Text(
+        text =
+        radio.progress
+            ?: when (radio.status) {
+                RadioStatus.Connected -> stringResource(Res.string.radio_slot_background)
+                RadioStatus.Connecting -> stringResource(Res.string.radio_status_connecting)
+                RadioStatus.Disconnected -> stringResource(Res.string.radio_status_disconnected)
+            },
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.primary,
+    )
 }
