@@ -79,6 +79,8 @@ import org.meshtastic.feature.map.maplibre.component.OfflineMapTarget
 import org.meshtastic.feature.map.maplibre.component.WaypointDialogs
 import org.meshtastic.feature.map.maplibre.component.WaypointEditing
 import org.meshtastic.feature.map.maplibre.component.customRasterBasemaps
+import org.meshtastic.feature.map.maplibre.component.mapCorner
+import org.meshtastic.feature.map.maplibre.component.mapPadding
 import org.meshtastic.feature.map.maplibre.component.onOpenMap
 import org.meshtastic.feature.map.maplibre.component.rememberBasemapSelection
 import org.meshtastic.feature.map.maplibre.component.rememberWaypointEditing
@@ -287,7 +289,7 @@ class MapLibreMapViewProvider(
                 editor = waypointEditor,
             )
 
-            SignalSurveyCellInfo(modifier = Modifier.align(Alignment.BottomStart))
+            SignalSurveyCellInfo(modifier = Modifier.align(mapCorner(Alignment.BottomStart)))
         }
     }
 }
@@ -356,7 +358,7 @@ private fun BoxScope.OfflineIndicator(viewModel: SharedMapViewModel) {
     val networkAvailable by viewModel.mapNetworkAvailable.collectAsStateWithLifecycle()
     OfflineStatusBanner(
         visible = !networkAvailable,
-        modifier = Modifier.align(Alignment.TopStart).padding(top = 8.dp, start = 8.dp),
+        modifier = Modifier.align(mapCorner(Alignment.TopStart)).mapPadding(top = 8.dp, start = 8.dp),
     )
 }
 

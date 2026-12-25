@@ -74,6 +74,8 @@ import org.meshtastic.feature.map.includes
 import org.meshtastic.feature.map.maplibre.component.TrackLegend
 import org.meshtastic.feature.map.maplibre.component.TrackPointCard
 import org.meshtastic.feature.map.maplibre.component.customRasterBasemaps
+import org.meshtastic.feature.map.maplibre.component.mapCorner
+import org.meshtastic.feature.map.maplibre.component.mapPadding
 import org.meshtastic.feature.map.maplibre.component.rememberBasemapSelection
 import org.meshtastic.feature.map.maplibre.geojson.NodeFeatureKeys
 import org.meshtastic.feature.map.maplibre.geojson.featureValue
@@ -241,7 +243,7 @@ fun MapLibreNodeTrackMap(
             },
             modifier =
             Modifier.align(Alignment.BottomCenter)
-                .padding(start = CARD_INSET.dp, end = PLACES_END.dp, bottom = ORNAMENT_CLEARANCE.dp),
+                .mapPadding(start = CARD_INSET.dp, end = PLACES_END.dp, bottom = ORNAMENT_CLEARANCE.dp),
         )
 
         if (chooseRadius) {
@@ -276,7 +278,7 @@ fun MapLibreNodeTrackMap(
                 mainColor = trackColor,
                 compareName = compare?.label,
                 compareColor = compareColor,
-                modifier = Modifier.align(Alignment.TopStart).padding(CARD_INSET.dp),
+                modifier = Modifier.align(mapCorner(Alignment.TopStart)).mapPadding(CARD_INSET.dp),
             )
         }
 
@@ -296,8 +298,8 @@ fun MapLibreNodeTrackMap(
             // Clear of the wordmark and attribution button along the bottom edge, which every map shows.
             // See meshMapOrnaments.
             modifier =
-            Modifier.align(Alignment.BottomStart)
-                .padding(start = CARD_INSET.dp, end = CARD_INSET.dp, bottom = ORNAMENT_CLEARANCE.dp),
+            Modifier.align(mapCorner(Alignment.BottomStart))
+                .mapPadding(start = CARD_INSET.dp, end = CARD_INSET.dp, bottom = ORNAMENT_CLEARANCE.dp),
         )
     }
 }

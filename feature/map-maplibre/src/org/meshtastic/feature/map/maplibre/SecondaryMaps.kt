@@ -60,6 +60,8 @@ import org.meshtastic.core.ui.util.DiscoveryMapNode
 import org.meshtastic.core.ui.util.DiscoveryNeighborType
 import org.meshtastic.feature.map.maplibre.component.MapZoom
 import org.meshtastic.feature.map.maplibre.component.customRasterBasemaps
+import org.meshtastic.feature.map.maplibre.component.mapCorner
+import org.meshtastic.feature.map.maplibre.component.mapPadding
 import org.meshtastic.feature.map.maplibre.component.rememberBasemapSelection
 import org.meshtastic.feature.map.maplibre.geojson.MapChipGlyph
 import org.meshtastic.feature.map.maplibre.geojson.MapChipKey
@@ -296,8 +298,8 @@ fun MapLibreDiscoveryMap(
             node = selectedNode,
             // Clear of the wordmark and attribution button along the bottom edge, which every map shows.
             modifier =
-            Modifier.align(Alignment.BottomStart)
-                .padding(start = CARD_INSET.dp, end = CARD_INSET.dp, bottom = ORNAMENT_CLEARANCE.dp),
+            Modifier.align(mapCorner(Alignment.BottomStart))
+                .mapPadding(start = CARD_INSET.dp, end = CARD_INSET.dp, bottom = ORNAMENT_CLEARANCE.dp),
         )
     }
 }

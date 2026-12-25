@@ -135,10 +135,10 @@ internal fun BoxScope.MapZoom(
             // A map too short for the lifted corner (the thumbnail in the node details): a smaller pair in the
             // middle of the
             // trailing edge: small enough to clear the scale (top corner) and the credit button (bottom corner).
-            Modifier.align(Alignment.CenterEnd).padding(end = ZOOM_INSET.dp)
+            Modifier.align(mapCorner(Alignment.CenterEnd)).mapPadding(end = ZOOM_INSET.dp)
         } else {
-            Modifier.align(Alignment.BottomEnd)
-                .padding(end = ZOOM_INSET.dp, bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current)
+            Modifier.align(mapCorner(Alignment.BottomEnd))
+                .mapPadding(end = ZOOM_INSET.dp, bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current)
         },
     )
 }
@@ -167,8 +167,8 @@ private fun BoxScope.MapPanButtons(mapState: MapState) {
 
     Row(
         modifier =
-        Modifier.align(Alignment.BottomEnd)
-            .padding(end = PAN_END_INSET.dp, bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current),
+        Modifier.align(mapCorner(Alignment.BottomEnd))
+            .mapPadding(end = PAN_END_INSET.dp, bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         MapButton(MeshtasticIcons.KeyboardArrowLeft, stringResource(Res.string.mirror_key_left), { move(-1f, 0f) })

@@ -103,6 +103,7 @@ import org.meshtastic.feature.map.maplibre.component.TripViewHost
 import org.meshtastic.feature.map.maplibre.component.TripsHost
 import org.meshtastic.feature.map.maplibre.component.WithFloatingBarInset
 import org.meshtastic.feature.map.maplibre.component.ZOOM_BOTTOM_INSET
+import org.meshtastic.feature.map.maplibre.component.mapCorner
 import org.meshtastic.feature.map.maplibre.component.meshMapOrnaments
 import org.meshtastic.feature.map.maplibre.component.onOpenMap
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
@@ -471,7 +472,7 @@ fun MeshMap(
         FlyToTripMoment(mapState)
         HikeHealthAuto()
         RoutePlaybackControls(
-            Modifier.align(Alignment.BottomStart)
+            Modifier.align(mapCorner(Alignment.BottomStart))
                 .fillMaxWidth()
                 .padding(
                     start = 8.dp,
@@ -481,7 +482,7 @@ fun MeshMap(
         )
         // As wide as the room left of the zoom buttons, with a small gap to them, and low so it covers little map.
         PropagationOverlay(
-            Modifier.align(Alignment.BottomStart)
+            Modifier.align(mapCorner(Alignment.BottomStart))
                 .fillMaxWidth()
                 .padding(
                     start = 8.dp,

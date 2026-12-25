@@ -50,6 +50,7 @@ import org.maplibre.compose.overlay.BasicDisappearingScaleBar
 import org.maplibre.compose.overlay.LocalViewportInsets
 import org.maplibre.compose.overlay.MaplibreLogo
 import org.maplibre.compose.overlay.attributions
+import org.meshtastic.core.ui.component.buttonsOnLeft
 import kotlin.math.floor
 import kotlin.math.log10
 import kotlin.math.pow
@@ -95,14 +96,14 @@ internal fun meshMapOrnaments(extraCredits: List<String>): MaplibreOverlay = Map
         BasicDisappearingScaleBar(
             metersPerDp = { scale.metersPerDp },
             zoom = { scale.zoom },
-            modifier = Modifier.align(Alignment.TopStart).padding(top = SCALE_BAR_TOP_DP.dp),
+            modifier = Modifier.align(mapCorner(Alignment.TopStart)).mapPadding(top = SCALE_BAR_TOP_DP.dp),
         )
         // Ours rather than the library's button (which let the credit run under the logo): the credit takes at most
         // MAIN_CREDIT_WIDTH_FRACTION of the width, so the logo on the left always stays clear. It also draws the
         // credit of a custom raster basemap whose style credits nobody.
-        MaplibreLogo(Modifier.align(Alignment.BottomStart))
+        MaplibreLogo(Modifier.align(mapCorner(Alignment.BottomStart)))
         CreditButton(
-            Modifier.align(Alignment.BottomEnd),
+            Modifier.align(mapCorner(Alignment.BottomEnd)),
             extraCredits = extraCredits,
             startExpanded = true,
             widthFraction = MAIN_CREDIT_WIDTH_FRACTION,
@@ -167,10 +168,10 @@ internal val CollapsedAttributionOrnaments: MaplibreOverlay = MaplibreOverlay {
         BasicDisappearingScaleBar(
             metersPerDp = { scale.metersPerDp },
             zoom = { scale.zoom },
-            modifier = Modifier.align(Alignment.TopStart),
+            modifier = Modifier.align(mapCorner(Alignment.TopStart)),
         )
-        MaplibreLogo(Modifier.align(Alignment.BottomStart))
-        CreditButton(Modifier.align(Alignment.BottomEnd))
+        MaplibreLogo(Modifier.align(mapCorner(Alignment.BottomStart)))
+        CreditButton(Modifier.align(mapCorner(Alignment.BottomEnd)))
     }
 }
 
@@ -218,6 +219,8 @@ private fun CreditButton(
             // The toggle is last: the container is trailing-aligned, so a leading toggle would sit inboard of the
             // credit
             // and drift inwards as it opens. A Row mirrors itself, so last is the trailing edge in RTL too.
+            val atStart = buttonsOnLeft()
+            if (atStart) AttributionDefaults.button { expanded = !expanded }
             AnimatedVisibility(visible = expanded) {
                 Box(
                     Modifier
@@ -229,7 +232,7 @@ private fun CreditButton(
                     BasicAttributionLinks(attributions = attributions, textStyle = AttributionDefaults.ContentTextStyle)
                 }
             }
-            AttributionDefaults.button { expanded = !expanded }
+            if (!atStart) AttributionDefaults.button { expanded = !expanded }
         }
     }
 }
