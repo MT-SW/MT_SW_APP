@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.profile.RadioLink
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
@@ -144,6 +145,16 @@ class RadioChooserViewModel(
             Plates(badges, unread, ours, known.first, known.second)
         }
 
+    // MT_SW: what the other windows and tabs have and what they do with it.
+    private val windows =
+        combine(
+            RadioClaimControls.elsewhere,
+            RadioClaimControls.current?.links ?: RadioClaimControls.noLinks,
+            RadioClaimControls.lent,
+        ) { elsewhere, links, lent ->
+            Triple(elsewhere, links, lent)
+        }
+
     val state: StateFlow<RadioChooserState> =
         combine(
             combine(slotsPrefs.slots, slotsPrefs.selectedId, slotsPrefs.offIds) { slots, selectedId, off ->
@@ -158,17 +169,16 @@ class RadioChooserViewModel(
                 ->
                 Triple(q, g, t)
             },
-            combine(dropped, plates, uiPrefs.uiOptions, RadioClaimControls.elsewhere) { d, p, o, e ->
-                Triple(d, p, o to e)
-            },
+            combine(dropped, plates, uiPrefs.uiOptions, windows) { d, p, o, w -> Triple(d, p, o to w) },
         ) {
                 (slots, selectedId, off),
                 address,
                 connection,
                 (quiet, steps, statuses),
-                (droppedByItself, plate, optionsAndElsewhere),
+                (droppedByItself, plate, optionsAndWindows),
             ->
-            val (options, elsewhere) = optionsAndElsewhere
+            val (options, otherWindows) = optionsAndWindows
+            val (elsewhere, links, lent) = otherWindows
             val backgroundOn = UiOptions(options)[UiOptions.RADIO_BACKGROUND] == 1
             val badges = plate.badges
             val unread = plate.unread
@@ -179,7 +189,8 @@ class RadioChooserViewModel(
             val choices = slots.map { slot ->
                 val active = slot.id == activeId && isValidDeviceAddress(address)
                 val plate = plateOf(slot.address, active, ours, badges, knownPlates, recorded, nodeDb)
-                val taken = RadioClaimControls.key(slot.address) in elsewhere
+                val key = RadioClaimControls.key(slot.address)
+                val taken = key in elsewhere || key in lent
                 RadioChoice(
                     id = slot.id,
                     name = slot.name,
@@ -187,7 +198,8 @@ class RadioChooserViewModel(
                     selected = slot.id == selectedId,
                     status =
                     when {
-                        taken -> RadioStatus.Disconnected
+                        // What the window that has it says; on the way there or back it is connecting.
+                        taken -> links[key]?.takeIf { key in elsewhere }.toStatus()
 
                         active -> connection.toStatus()
 
@@ -226,7 +238,7 @@ class RadioChooserViewModel(
             }
             RadioChooserState(
                 radios = choices,
-                connectedCount = choices.count { it.status == RadioStatus.Connected },
+                connectedCount = choices.count { it.status == RadioStatus.Connected && !it.openElsewhere },
                 dropped = droppedByItself && isValidDeviceAddress(address),
                 canAdd = slots.size < RadioSlotsPrefs.MAX_SLOTS,
                 unreadTotal = choices.sumOf { it.unread },
@@ -271,6 +283,15 @@ class RadioChooserViewModel(
 
     init {
         watchSwitching()
+        // MT_SW: the other windows show what this one's devices are doing.
+        RadioClaimControls.current?.let { claims ->
+            viewModelScope.launch {
+                state.collect { chooser ->
+                    val own = chooser.radios.filterNot { it.openElsewhere }
+                    claims.publish(own.associate { RadioClaimControls.key(it.address) to it.status.toLink() })
+                }
+            }
+        }
         // The plate of the device in use is read from its own database as soon as it is shown and again when it is
         // connected (its own node is stored then), not only on the slow round of the background collector.
         viewModelScope.launch {
@@ -495,6 +516,18 @@ class RadioChooserViewModel(
     private fun expectChange() {
         expectedChange = true
         dropped.value = false
+    }
+
+    private fun RadioLink?.toStatus(): RadioStatus = when (this) {
+        RadioLink.Connected -> RadioStatus.Connected
+        RadioLink.Disconnected -> RadioStatus.Disconnected
+        RadioLink.Connecting, null -> RadioStatus.Connecting
+    }
+
+    private fun RadioStatus.toLink(): RadioLink = when (this) {
+        RadioStatus.Connected -> RadioLink.Connected
+        RadioStatus.Connecting -> RadioLink.Connecting
+        RadioStatus.Disconnected -> RadioLink.Disconnected
     }
 
     private fun ConnectionState.toStatus(): RadioStatus = when (this) {

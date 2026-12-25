@@ -757,7 +757,11 @@ fun ConnectionsScreen(
                         activeCard(windowFooter)
                     } else {
                         Card(modifier = Modifier.fillMaxWidth()) {
-                            if (radio != null && (radio.status == RadioStatus.Connecting || radio.progress != null)) {
+                            if (
+                                radio != null &&
+                                !radio.openElsewhere &&
+                                (radio.status == RadioStatus.Connecting || radio.progress != null)
+                            ) {
                                 // A device that is being connected in the background is drawn by the very same code as the
                                 // main
                                 // connection card; only the device shown in the app stays unchanged.

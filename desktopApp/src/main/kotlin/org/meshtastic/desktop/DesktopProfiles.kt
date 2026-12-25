@@ -32,6 +32,7 @@ import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.LockedRadioClaims
 import org.meshtastic.core.common.profile.ProfileWindows
+import org.meshtastic.core.common.profile.RadioLink
 import org.meshtastic.core.common.profile.RadioRequest
 import java.io.File
 import java.io.RandomAccessFile
@@ -169,6 +170,7 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
                 locks[key] = channel to lock
                 // A request left for an earlier holder is not meant for this one.
                 File(folder, name + ASK).delete()
+                File(folder, name + LINK).delete()
                 File(folder, name + ADDRESS).writeText(key)
                 true
             }
@@ -214,12 +216,29 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
         }
     }
 
+    override suspend fun writeLinks(links: Map<String, RadioLink>) {
+        withContext(Dispatchers.IO) {
+            links.forEach { (key, link) ->
+                val _ = runCatching { File(folder, hash(key) + LINK).writeText(link.name) }
+            }
+        }
+    }
+
+    override suspend fun readLinks(keys: Set<String>): Map<String, RadioLink> = withContext(Dispatchers.IO) {
+        keys.mapNotNull { key ->
+            val text = runCatching { File(folder, hash(key) + LINK).readText() }.getOrNull()
+            RadioLink.entries.firstOrNull { it.name == text }?.let { key to it }
+        }
+            .toMap()
+    }
+
     private fun hash(key: String): String = MessageDigest.getInstance("SHA-256")
         .digest(key.toByteArray())
         .joinToString("") { "%02x".format(it) }
 
     private const val ADDRESS = ".device"
     private const val ASK = ".ask"
+    private const val LINK = ".link"
     private const val CLOSE = "close"
     private const val DISCONNECT = "disconnect"
     private const val RETRY_MS = 100L

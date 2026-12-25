@@ -35,6 +35,7 @@ import org.khronos.webgl.Uint8Array
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.LockedRadioClaims
 import org.meshtastic.core.common.profile.ProfileWindows
+import org.meshtastic.core.common.profile.RadioLink
 import org.meshtastic.core.common.profile.RadioRequest
 import org.meshtastic.core.common.util.copyBytes
 import org.meshtastic.core.common.util.toUint8Array
@@ -106,13 +107,25 @@ private object WebProfileWindows : ProfileWindows {
 internal object WebRadioClaims : LockedRadioClaims() {
     private val releases = mutableMapOf<String, JsAny>()
     private val asks = mutableListOf<RadioRequest>()
+    private val said = mutableMapOf<String, RadioLink>()
 
     init {
+        listenLinks { message ->
+            val text = message.toString()
+            val link = RadioLink.entries.getOrNull(text.first().digitToInt())
+            if (link != null) said[text.substring(1)] = link
+        }
         listenAsks { message ->
             val text = message.toString()
             asks += RadioRequest(key = text.substring(1), disconnect = text.startsWith(DISCONNECT))
         }
     }
+
+    override suspend fun writeLinks(links: Map<String, RadioLink>) {
+        links.forEach { (key, link) -> postLink("${link.ordinal}$key") }
+    }
+
+    override suspend fun readLinks(keys: Set<String>): Map<String, RadioLink> = said.filterKeys { it in keys }
 
     override suspend fun post(key: String, disconnect: Boolean) {
         postAsk((if (disconnect) DISCONNECT else CLOSE) + key)
@@ -288,3 +301,9 @@ internal fun showErasedNotice(): Boolean = js(
         return true;
     }""",
 )
+
+private fun listenLinks(onLink: (JsString) -> Unit): Unit =
+    js("{ new BroadcastChannel('mtsw-radio-link').onmessage = (e) => onLink(e.data); }")
+
+private fun postLink(message: String): Unit =
+    js("{ const c = new BroadcastChannel('mtsw-radio-link'); c.postMessage(message); c.close(); }")

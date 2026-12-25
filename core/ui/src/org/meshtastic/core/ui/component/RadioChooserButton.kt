@@ -185,7 +185,7 @@ private fun RadioChooserList(state: RadioChooserState, onChoose: (RadioChoice) -
         verticalAlignment = Alignment.CenterVertically,
     ) {
         state.radios
-            .filter { it.status == RadioStatus.Connected }
+            .filter { it.status == RadioStatus.Connected && !it.openElsewhere }
             .forEach { radio -> RadioItem(radio = radio, onChoose = { onChoose(radio) }) }
     }
 }

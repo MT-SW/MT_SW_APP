@@ -43,6 +43,7 @@ import org.meshtastic.core.resources.radio_slot_background
 import org.meshtastic.core.resources.radio_slot_empty
 import org.meshtastic.core.resources.radio_slot_position
 import org.meshtastic.core.resources.radio_slot_use
+import org.meshtastic.core.resources.radio_status_connected
 import org.meshtastic.core.resources.radio_status_connecting
 import org.meshtastic.core.resources.radio_status_disconnected
 import org.meshtastic.core.ui.component.Button
@@ -82,7 +83,7 @@ fun RadioSlotCard(
         // The state of the radio sits in the corner; the two sides weigh the same, so the title stays in the middle.
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                if (radio != null && !radio.openElsewhere) RadioStateText(radio)
+                if (radio != null) RadioStateText(radio)
             }
             Text(
                 text = stringResource(Res.string.radio_slot_position, slotId, slotCount),
@@ -179,7 +180,15 @@ private fun RadioStateText(radio: RadioChoice) {
         text =
         radio.progress
             ?: when (radio.status) {
-                RadioStatus.Connected -> stringResource(Res.string.radio_slot_background)
+                RadioStatus.Connected ->
+                    stringResource(
+                        if (radio.openElsewhere) {
+                            Res.string.radio_status_connected
+                        } else {
+                            Res.string.radio_slot_background
+                        },
+                    )
+
                 RadioStatus.Connecting -> stringResource(Res.string.radio_status_connecting)
                 RadioStatus.Disconnected -> stringResource(Res.string.radio_status_disconnected)
             },

@@ -115,6 +115,18 @@ interface RadioClaims {
 
     /** What other windows ask of this one. */
     val requests: Flow<RadioRequest>
+
+    /** Says what the devices of this window are doing, by [RadioClaimControls.key], for the other windows to show. */
+    fun publish(links: Map<String, RadioLink>)
+
+    /** What the devices other windows have are doing, as far as those have said. */
+    val links: StateFlow<Map<String, RadioLink>>
+}
+
+enum class RadioLink {
+    Connected,
+    Connecting,
+    Disconnected,
 }
 
 data class RadioRequest(val key: String, val disconnect: Boolean)
@@ -135,6 +147,20 @@ abstract class LockedRadioClaims : RadioClaims {
     protected abstract suspend fun lock(key: String): Boolean
 
     protected abstract fun unlock(key: String)
+
+    private val mine = MutableStateFlow<Map<String, RadioLink>>(emptyMap())
+    private val theirs = MutableStateFlow<Map<String, RadioLink>>(emptyMap())
+    override val links: StateFlow<Map<String, RadioLink>> = theirs
+
+    override fun publish(links: Map<String, RadioLink>) {
+        mine.value = links
+    }
+
+    /** Leaves what the held devices are doing where the other windows look for it. */
+    protected abstract suspend fun writeLinks(links: Map<String, RadioLink>)
+
+    /** What the windows holding [keys] have said. */
+    protected abstract suspend fun readLinks(keys: Set<String>): Map<String, RadioLink>
 
     /** The locked keys that are not among [own]. */
     protected abstract suspend fun lockedByOthers(own: Set<String>): Set<String>
@@ -191,7 +217,10 @@ abstract class LockedRadioClaims : RadioClaims {
         // What was busy before may be free now.
         synchronized(guard) { wanted.toList() }.forEach { take(it) }
         val own = synchronized(guard) { held.toSet() }
-        others.value = lockedByOthers(own)
+        val taken = lockedByOthers(own)
+        writeLinks(mine.value.filterKeys { it in own })
+        theirs.value = readLinks(taken)
+        others.value = taken
         incoming(own).forEach { asked.trySend(it) }
     }
 }
@@ -220,6 +249,14 @@ object RadioClaimControls {
     /** The devices other windows have; empty on a phone. */
     val elsewhere: StateFlow<Set<String>>
         get() = current?.elsewhere ?: none
+
+    /**
+     * In the main window: the devices handed to a separate window that are to come back when it ends. They read as open
+     * elsewhere until this window has them again, so the change over never shows them as disconnected.
+     */
+    val lent = MutableStateFlow<Set<String>>(emptySet())
+
+    val noLinks: StateFlow<Map<String, RadioLink>> = MutableStateFlow(emptyMap())
 
     fun key(address: String): String = address.uppercase()
 
