@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.common.database.DatabaseManager
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
@@ -80,6 +81,8 @@ data class RadioChoice(
     val progress: String? = null,
     /** The steps and retry countdown while it connects in the background (the same the main card shows). */
     val connectionState: ConnectionState? = null,
+    /** MT_SW: another window or tab has the device, so it cannot be chosen or connected here. */
+    val openElsewhere: Boolean = false,
 )
 
 /**
@@ -159,14 +162,17 @@ class RadioChooserViewModel(
                 ->
                 Triple(q, g, t)
             },
-            combine(dropped, plates, uiPrefs.uiOptions) { d, p, o -> Triple(d, p, o) },
+            combine(dropped, plates, uiPrefs.uiOptions, RadioClaimControls.elsewhere) { d, p, o, e ->
+                Triple(d, p, o to e)
+            },
         ) {
                 (slots, selectedId, off),
                 address,
                 connection,
                 (quiet, steps, statuses),
-                (droppedByItself, plate, options),
+                (droppedByItself, plate, optionsAndElsewhere),
             ->
+            val (options, elsewhere) = optionsAndElsewhere
             val backgroundOn = UiOptions(options)[UiOptions.RADIO_BACKGROUND] == 1
             val badges = plate.badges
             val unread = plate.unread
@@ -177,6 +183,7 @@ class RadioChooserViewModel(
             val choices = slots.map { slot ->
                 val active = slot.id == activeId && isValidDeviceAddress(address)
                 val plate = plateOf(slot.address, active, ours, badges, knownPlates, recorded, nodeDb)
+                val taken = RadioClaimControls.key(slot.address) in elsewhere
                 RadioChoice(
                     id = slot.id,
                     name = slot.name,
@@ -184,6 +191,8 @@ class RadioChooserViewModel(
                     selected = slot.id == selectedId,
                     status =
                     when {
+                        taken -> RadioStatus.Disconnected
+
                         active -> connection.toStatus()
 
                         slot.address in quiet -> RadioStatus.Connected
@@ -200,6 +209,7 @@ class RadioChooserViewModel(
                     unread = if (active) 0 else unread[slot.address] ?: 0,
                     progress = if (active) null else steps[slot.address],
                     connectionState = if (active) null else statuses[slot.address],
+                    openElsewhere = taken,
                 )
             }
             val overview =
@@ -400,6 +410,7 @@ class RadioChooserViewModel(
     /** Makes the saved radio [id] the one in use. The radio that was in use stays connected in the background. */
     fun choose(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
+        if (RadioClaimControls.isElsewhere(slot.address)) return
         Logger.i { "Connect or use tapped: place ${slot.id}, shown=${slot.address == radioPrefs.devAddr.value}" }
         viewModelScope.launch {
             slotsPrefs.setOff(slot.id, false)
@@ -420,6 +431,7 @@ class RadioChooserViewModel(
      */
     fun connect(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
+        if (RadioClaimControls.isElsewhere(slot.address)) return
         val backgroundOn = UiOptions(uiPrefs.uiOptions.value)[UiOptions.RADIO_BACKGROUND] == 1
         if (!backgroundOn || !isValidDeviceAddress(radioPrefs.devAddr.value)) {
             choose(id)

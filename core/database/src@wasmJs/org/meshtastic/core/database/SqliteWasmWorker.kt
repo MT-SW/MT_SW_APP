@@ -18,7 +18,6 @@
 
 package org.meshtastic.core.database
 
-import org.meshtastic.core.common.profile.AppProfiles
 import androidx.sqlite.driver.web.WebWorkerSQLiteDriver
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CompletableDeferred
@@ -27,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.ArrayBufferView
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.util.copyBytes
 import org.meshtastic.core.common.util.toUint8Array
 import org.w3c.dom.MessageChannel

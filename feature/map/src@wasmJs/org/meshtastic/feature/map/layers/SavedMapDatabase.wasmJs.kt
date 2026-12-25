@@ -21,8 +21,8 @@
 
 package org.meshtastic.feature.map.layers
 
-import org.meshtastic.core.common.profile.AppProfiles
 import org.khronos.webgl.Uint8Array
+import org.meshtastic.core.common.profile.AppProfiles
 import kotlin.js.Promise
 
 // The IndexedDB side of the saved map data (see restoreSavedMapData).

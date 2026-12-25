@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Це місце вже відкрите в окремому вікні або вкладці.</string>
+    <string name="mtsw_profile_close_tab">Закрити вкладку</string>
+    <string name="mtsw_profile_close_window">Закрити вікно</string>
+    <string name="mtsw_profile_copy">Копіювати з головного</string>
+    <string name="mtsw_profile_elsewhere_tab">Відкрито в окремій вкладці</string>
+    <string name="mtsw_profile_elsewhere_window">Відкрито в окремому вікні</string>
+    <string name="mtsw_profile_info">Пристрій відкривається у власному вікні (на ПК) або в новій вкладці браузера, з усім застосунком. Це вікно має власні налаштування та історію і може почати з копії основних. Один пристрій одночасно використовує лише одне вікно або вкладка, тому, поки він відкритий окремо, його не можна вибрати чи підключити ніде інде. Коли те вікно або вкладка закривається, він повертається сам. Перемикання пристроїв у головному вікні працює як раніше, а основні дані лишаються там, де були. На телефонах і планшетах цієї можливості немає.</string>
+    <string name="mtsw_profile_open_tab">Відкрити в новій вкладці</string>
+    <string name="mtsw_profile_open_window">Відкрити в окремому вікні</string>
+    <string name="mtsw_profile_question">Вікно цього пристрою має власні налаштування та історію. Відкрити з тим, що є, або спочатку скопіювати налаштування та історію цього пристрою з головного вікна? Копія замінить те, що те вікно мало про цей пристрій.</string>
+    <string name="mtsw_profile_start">Відкрити</string>
+    <string name="mtsw_profile_title">Окреме вікно для пристрою</string>
+</resources>

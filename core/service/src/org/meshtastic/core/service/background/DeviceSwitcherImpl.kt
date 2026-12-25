@@ -22,6 +22,7 @@ import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.DeviceSwitcher
 import org.meshtastic.core.repository.RadioController
@@ -41,7 +42,7 @@ class DeviceSwitcherImpl(
     override fun switchTo(address: String): Boolean {
         val slot = slotsPrefs.slots.value.firstOrNull { it.address == address }
         // A device that is already in use stays as it is.
-        if (slot != null && address != radioPrefs.devAddr.value) {
+        if (slot != null && address != radioPrefs.devAddr.value && !RadioClaimControls.isElsewhere(address)) {
             scope.launch {
                 slotsPrefs.setOff(slot.id, false)
                 slotsPrefs.select(slot.id)

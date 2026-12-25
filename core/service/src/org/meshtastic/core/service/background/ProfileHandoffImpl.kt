@@ -20,8 +20,11 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import okio.Buffer
 import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.database.DatabaseBackupOperations
 import org.meshtastic.core.database.DeviceDatabases
@@ -33,6 +36,7 @@ import org.meshtastic.core.repository.CombinedAppDataFiles
 import org.meshtastic.core.repository.ProfileHandoffOperations
 import org.meshtastic.core.repository.ProfileStart
 import org.meshtastic.core.repository.RadioController
+import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.repository.SettingsBackupScope
 import org.meshtastic.core.repository.UiPrefs
@@ -50,6 +54,7 @@ class ProfileHandoffImpl(
     private val slotsPrefs: RadioSlotsPrefs,
     private val uiPrefs: UiPrefs,
     private val radioController: RadioController,
+    private val radioPrefs: RadioPrefs,
     dataParts: Set<AppDataFiles>,
 ) : ProfileHandoffOperations {
     private val dataFiles = CombinedAppDataFiles(dataParts)
@@ -104,6 +109,16 @@ class ProfileHandoffImpl(
     }
 
     override suspend fun connect(start: ProfileStart) {
+        // The main window lets go of the device a moment after it asked for this window.
+        RadioClaimControls.current?.let { claims ->
+            withTimeoutOrNull(RELEASE_WAIT_MS) {
+                do {
+                    claims.refresh()
+                    val busy = RadioClaimControls.isElsewhere(start.address)
+                    if (busy) delay(RELEASE_STEP_MS)
+                } while (busy)
+            }
+        }
         val known = slotsPrefs.slots.value.firstOrNull { it.address == start.address }
         val id = known?.id ?: slotsPrefs.put(start.address, start.name)
         if (id != null) {
@@ -113,5 +128,38 @@ class ProfileHandoffImpl(
         radioController.setDeviceAddress(start.address)
     }
 
+    override suspend fun obey() {
+        val claims = RadioClaimControls.current ?: return
+        if (AppProfiles.isMain) return
+        claims.requests.collect { request ->
+            Logger.i { "Profile ${AppProfiles.current}: asked to close, disconnect=${request.disconnect}" }
+            if (request.disconnect) {
+                letGo(request.key)
+                // The choice is written down before the window is gone.
+                delay(CLOSE_WAIT_MS)
+            }
+            AppProfiles.windows?.close()
+            // Still here: a tab opened by hand cannot be closed, so at least the device is freed.
+            delay(CLOSE_WAIT_MS)
+            if (!request.disconnect) letGo(request.key)
+        }
+    }
+
+    private suspend fun letGo(key: String) {
+        slotsPrefs.slots.value
+            .filter { RadioClaimControls.key(it.address) == key }
+            .forEach { slotsPrefs.setOff(it.id, true) }
+        if (radioPrefs.devAddr.value?.let(RadioClaimControls::key) == key) {
+            radioPrefs.setDevName(null)
+            radioController.setDeviceAddress("n")
+        }
+    }
+
     private fun oneLine(text: String) = text.replace('\n', ' ').replace('\r', ' ')
+
+    private companion object {
+        const val RELEASE_WAIT_MS = 20_000L
+        const val RELEASE_STEP_MS = 500L
+        const val CLOSE_WAIT_MS = 1_500L
+    }
 }

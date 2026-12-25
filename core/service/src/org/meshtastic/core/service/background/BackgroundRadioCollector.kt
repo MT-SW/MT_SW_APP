@@ -42,6 +42,7 @@ import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString.Companion.toByteString
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
@@ -178,8 +179,38 @@ class BackgroundRadioCollector(
                 }
             }
         }
+        // MT_SW: on a computer and in a browser this window keeps its devices for itself and watches the others'.
+        RadioClaimControls.current?.let { claims ->
+            scope.launch {
+                combine(radioPrefs.devAddr, slotsPrefs.slots, slotsPrefs.offIds, uiPrefs.uiOptions) {
+                        shown,
+                        slots,
+                        off,
+                        options,
+                    ->
+                    val background =
+                        if (UiOptions(options)[UiOptions.RADIO_BACKGROUND] == 1) {
+                            slots.filter { it.id !in off }.map { it.address }
+                        } else {
+                            emptyList()
+                        }
+                    (background + listOfNotNull(shown)).filter(::isValidDeviceAddress).toSet()
+                }
+                    .distinctUntilChanged()
+                    .collect { claims.hold(it) }
+            }
+            scope.launch {
+                while (true) {
+                    claims.refresh()
+                    delay(CLAIMS_MS)
+                }
+            }
+        }
         scope.launch {
-            combine(slotsPrefs.slots, slotsPrefs.offIds, uiPrefs.uiOptions, held) { slots, off, options, paused ->
+            val own = combine(slotsPrefs.slots, RadioClaimControls.elsewhere) { slots, elsewhere ->
+                slots.filter { RadioClaimControls.key(it.address) !in elsewhere }
+            }
+            combine(own, slotsPrefs.offIds, uiPrefs.uiOptions, held) { slots, off, options, paused ->
                 if (UiOptions(options)[UiOptions.RADIO_BACKGROUND] != 1) {
                     return@combine emptySet<String>()
                 }
@@ -432,6 +463,7 @@ class BackgroundRadioCollector(
         const val MAX_BACKOFF_STEPS = 6
         const val MAX_RETRY_MS = 5 * 60_000L
         const val HOLD_MS = 10 * 60_000L
+        const val CLAIMS_MS = 2_000L
         const val HEARTBEAT_MS = 30 * 1_000L
         const val BATCH_SIZE = 100
         const val FLUSH_MS = 5_000L

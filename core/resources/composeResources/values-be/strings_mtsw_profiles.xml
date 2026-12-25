@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Гэта месца ўжо адкрыта ў асобным акне або ўкладцы.</string>
+    <string name="mtsw_profile_close_tab">Зачыніць укладку</string>
+    <string name="mtsw_profile_close_window">Зачыніць акно</string>
+    <string name="mtsw_profile_copy">Скапіраваць з галоўнага</string>
+    <string name="mtsw_profile_elsewhere_tab">Адкрыта ў асобнай укладцы</string>
+    <string name="mtsw_profile_elsewhere_window">Адкрыта ў асобным акне</string>
+    <string name="mtsw_profile_info">Прылада адкрываецца ў уласным акне (на камп\'ютары) або ў новай укладцы браўзера, з усёй праграмай. У гэтага акна ёсць свае налады і гісторыя, і яно можа пачынацца з копіі галоўных. Адной прыладай у адзін момант карыстаецца адно акно або ўкладка: пакуль яна адкрыта асобна, яе нельга выбраць або падключыць нідзе іншы. Яна вяртаецца сама, калі тое акно або ўкладка зачыняецца. Пераключэнне прылад у галоўным акне працуе як раней, а вашы галоўныя даныя застаюцца там, дзе былі. На тэлефоне і планшэце гэтай опцыі няма.</string>
+    <string name="mtsw_profile_open_tab">Адкрыць у новай укладцы</string>
+    <string name="mtsw_profile_open_window">Адкрыць у асобным акне</string>
+    <string name="mtsw_profile_question">Акно гэтай прылады мае свае налады і гісторыю. Адкрыць яго з тым, што ёсць, ці спачатку скапіяваць налады і гісторыю гэтай прылады з галоўнага акна? Копія замяняе тое, што ў тым акне было пра гэтую прыладу.</string>
+    <string name="mtsw_profile_start">Адкрыць</string>
+    <string name="mtsw_profile_title">Асобнае акно для прылады</string>
+</resources>

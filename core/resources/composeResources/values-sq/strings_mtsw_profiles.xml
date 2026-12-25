@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Ky vend është tashmë i hapur në një dritare ose skedë të veçantë.</string>
+    <string name="mtsw_profile_close_tab">Mbyll skedën</string>
+    <string name="mtsw_profile_close_window">Mbyll dritaren</string>
+    <string name="mtsw_profile_copy">Kopjo nga ajo kryesore</string>
+    <string name="mtsw_profile_elsewhere_tab">Hapur në skedë të veçantë</string>
+    <string name="mtsw_profile_elsewhere_window">Hapur në dritare të veçantë</string>
+    <string name="mtsw_profile_info">Pajisja hapet në një dritare të vetën (në kompjuter) ose në një skedë të re të shfletuesit, me të gjithë aplikacionin. Ajo dritare ka cilësimet dhe historikun e vet dhe mund të fillojë me një kopje të atyre kryesore. Një pajisje përdoret nga një dritare ose skedë në të njëjtën kohë, prandaj, ndërsa është e hapur veçmas, nuk mund të zgjidhet ose të lidhet në asnjë vend tjetër. Kthehet vetvetiu kur ajo dritare ose skedë mbyllet. Ndërrimi i pajisjeve në dritaren kryesore funksionon si më parë, dhe të dhënat kryesore mbeten aty ku ishin. Telefonët dhe tabletët nuk e kanë këtë opsion.</string>
+    <string name="mtsw_profile_open_tab">Hap në skedë të re</string>
+    <string name="mtsw_profile_open_window">Hap në dritare të veçantë</string>
+    <string name="mtsw_profile_question">Dritarja e kësaj pajisjeje ka cilësimet dhe historikun e vet. Ta hapim me atë që ka, apo të kopjojmë së pari cilësimet dhe historikun e kësaj pajisjeje nga dritarja kryesore? Një kopje zëvendëson atë që kishte ajo dritare për këtë pajisje.</string>
+    <string name="mtsw_profile_start">Hap</string>
+    <string name="mtsw_profile_title">Dritare e veçantë për një pajisje</string>
+</resources>

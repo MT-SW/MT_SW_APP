@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mtsw_profile_already">This place is already open in a separate window or tab.</string>
+    <string name="mtsw_profile_close_tab">Close tab</string>
+    <string name="mtsw_profile_close_window">Close window</string>
     <string name="mtsw_profile_copy">Copy from the main one</string>
-    <string name="mtsw_profile_held">The device is being used in another window or tab.</string>
-    <string name="mtsw_profile_info">The device opens in a window of its own (on a computer) or in a new browser tab, with the whole app. That window has its own settings and history, and can start with a copy of the main ones. One device is used by one window or tab at a time, so it is disconnected here first. To take it back, close that window or tab and press Connect here. Your main data stays where it was. Phones and tablets do not have this option.</string>
+    <string name="mtsw_profile_elsewhere_tab">Opened in a separate tab</string>
+    <string name="mtsw_profile_elsewhere_window">Opened in a separate window</string>
+    <string name="mtsw_profile_info">The device opens in a window of its own (on a computer) or in a new browser tab, with the whole app. That window has its own settings and history, and can start with a copy of the main ones. One device is used by one window or tab at a time: while it is open separately, it cannot be chosen or connected anywhere else. It comes back by itself when that window or tab is closed. Switching devices in the main window works as before, and your main data stays where it was. Phones and tablets do not have this option.</string>
     <string name="mtsw_profile_open_tab">Open in a new tab</string>
     <string name="mtsw_profile_open_window">Open in a separate window</string>
     <string name="mtsw_profile_question">The window of this device has its own settings and history. Open it with what it has, or copy the settings and this device\'s history from the main window first? A copy replaces what that window had for this device.</string>

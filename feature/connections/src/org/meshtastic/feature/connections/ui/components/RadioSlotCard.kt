@@ -17,6 +17,7 @@
 package org.meshtastic.feature.connections.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -69,17 +70,26 @@ fun RadioSlotCard(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
     minHeight: Dp = 100.dp,
+    /** MT_SW: the button that opens the radio in its own window, under the other two; draws nothing on a phone. */
+    windowButton: @Composable () -> Unit = {},
+    /** MT_SW: the buttons of a radio that another window has; null where this window cannot ask it anything. */
+    elsewhereButtons: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = modifier.fillMaxWidth().heightIn(min = minHeight).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = stringResource(Res.string.radio_slot_position, slotId, slotCount),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.outline,
-        )
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Text(
+                text = stringResource(Res.string.radio_slot_position, slotId, slotCount),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.outline,
+            )
+            if (radio != null && offersProfileWindows) {
+                ProfileWindowInfo(modifier = Modifier.align(Alignment.CenterEnd))
+            }
+        }
         Icon(
             imageVector = MeshtasticIcons.MeshRadio,
             contentDescription = null,
@@ -96,6 +106,12 @@ fun RadioSlotCard(
             return@Column
         }
         RadioPlate(radio)
+        // Nothing here chooses or connects a device another window has; it can only be closed there.
+        if (radio.openElsewhere) {
+            OpenElsewhereText()
+            elsewhereButtons?.invoke()
+            return@Column
+        }
         Text(
             text =
             radio.progress
@@ -107,7 +123,13 @@ fun RadioSlotCard(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        RadioSlotButtons(radio.status, onUse = onUse, onDisconnect = onDisconnect, onRemove = onRemove)
+        RadioSlotButtons(
+            radio.status,
+            onUse = onUse,
+            onDisconnect = onDisconnect,
+            onRemove = onRemove,
+            windowButton = windowButton,
+        )
     }
 }
 
@@ -117,6 +139,7 @@ private fun ColumnScope.RadioSlotButtons(
     onUse: () -> Unit,
     onDisconnect: () -> Unit,
     onRemove: () -> Unit,
+    windowButton: @Composable () -> Unit,
 ) {
     // The buttons share the width of the card (never wider than it), whatever the size of the window.
     Row(
@@ -156,6 +179,7 @@ private fun ColumnScope.RadioSlotButtons(
             }
         }
     }
+    windowButton()
     // A third button does not fit in the row, so with a connection it takes the whole width under the other two.
     if (status != RadioStatus.Disconnected) {
         TextButton(onClick = onRemove, modifier = Modifier.fillMaxWidth()) {

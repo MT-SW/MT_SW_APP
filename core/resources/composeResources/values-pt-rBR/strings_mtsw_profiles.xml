@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Este local já está aberto em uma janela ou aba separada.</string>
+    <string name="mtsw_profile_close_tab">Fechar aba</string>
+    <string name="mtsw_profile_close_window">Fechar janela</string>
+    <string name="mtsw_profile_copy">Copiar da principal</string>
+    <string name="mtsw_profile_elsewhere_tab">Aberto em aba separada</string>
+    <string name="mtsw_profile_elsewhere_window">Aberto em janela separada</string>
+    <string name="mtsw_profile_info">O dispositivo abre em uma janela própria (no computador) ou em uma nova aba do navegador, com o aplicativo inteiro. Essa janela tem configurações e histórico próprios e pode começar com uma cópia das principais. Um dispositivo é usado por uma só janela ou aba de cada vez, então, enquanto estiver aberto separadamente, não pode ser escolhido nem conectado em nenhum outro lugar. Ele volta sozinho quando essa janela ou aba é fechada. Trocar de dispositivo na janela principal funciona como antes, e os dados principais continuam onde estavam. Celulares e tablets não têm essa opção.</string>
+    <string name="mtsw_profile_open_tab">Abrir em nova aba</string>
+    <string name="mtsw_profile_open_window">Abrir em janela separada</string>
+    <string name="mtsw_profile_question">A janela deste dispositivo tem configurações e histórico próprios. Abrir com o que ela tem, ou copiar antes as configurações e o histórico deste dispositivo da janela principal? A cópia substitui o que aquela janela tinha sobre este dispositivo.</string>
+    <string name="mtsw_profile_start">Abrir</string>
+    <string name="mtsw_profile_title">Janela separada para um dispositivo</string>
+</resources>

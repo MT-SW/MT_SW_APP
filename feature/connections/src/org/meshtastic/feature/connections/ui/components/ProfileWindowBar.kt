@@ -16,9 +16,10 @@
  */
 package org.meshtastic.feature.connections.ui.components
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,68 +30,80 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mtsw_profile_already
+import org.meshtastic.core.resources.mtsw_profile_close_tab
+import org.meshtastic.core.resources.mtsw_profile_close_window
 import org.meshtastic.core.resources.mtsw_profile_copy
-import org.meshtastic.core.resources.mtsw_profile_held
+import org.meshtastic.core.resources.mtsw_profile_elsewhere_tab
+import org.meshtastic.core.resources.mtsw_profile_elsewhere_window
 import org.meshtastic.core.resources.mtsw_profile_info
 import org.meshtastic.core.resources.mtsw_profile_open_tab
 import org.meshtastic.core.resources.mtsw_profile_open_window
 import org.meshtastic.core.resources.mtsw_profile_question
 import org.meshtastic.core.resources.mtsw_profile_start
 import org.meshtastic.core.resources.mtsw_profile_title
-import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.resources.radio_chooser_disconnect
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.viewmodel.RadioChoice
 import org.meshtastic.feature.connections.ProfileWindowViewModel
 
+/** True where a saved radio can have a window or tab of its own: the main window on a computer and in a browser. */
+internal val offersProfileWindows: Boolean
+    get() = AppProfiles.windows != null && AppProfiles.isMain
+
+/** MT_SW: says that another window (or browser tab) has the device. */
+@Composable
+internal fun OpenElsewhereText(modifier: Modifier = Modifier) {
+    Text(
+        text =
+        stringResource(
+            if (AppProfiles.windows?.opensTabs == true) {
+                Res.string.mtsw_profile_elsewhere_tab
+            } else {
+                Res.string.mtsw_profile_elsewhere_window
+            },
+        ),
+        modifier = modifier,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.primary,
+        textAlign = TextAlign.Center,
+    )
+}
+
+/** The yellow "i" of the separate windows. */
+@Composable
+internal fun ProfileWindowInfo(modifier: Modifier = Modifier) {
+    InfoButton(Res.string.mtsw_profile_title, Res.string.mtsw_profile_info, modifier = modifier)
+}
+
 /**
- * MT_SW: under the card of a saved radio, opens it in a window or tab of its own (main window on a computer and in a
- * browser only), and says when another window is using it. [onDisconnect] makes this window let go of the radio.
+ * MT_SW: the long button on the card of a saved radio that opens it in a window or tab of its own. [onDisconnect] makes
+ * this window let go of the radio. Draws nothing where there are no such windows.
  */
 @Composable
-fun ProfileWindowBar(slotId: Int, radio: RadioChoice?, onDisconnect: () -> Unit, modifier: Modifier = Modifier) {
-    // A phone has no profiles and no other window.
-    if (radio == null || (AppProfiles.windows == null && AppProfiles.isMain)) return
+fun ProfileWindowButton(slotId: Int, radio: RadioChoice?, onDisconnect: () -> Unit, modifier: Modifier = Modifier) {
+    val windows = AppProfiles.windows ?: return
+    if (radio == null || !offersProfileWindows) return
     val viewModel = metroViewModel<ProfileWindowViewModel>()
-    val held by viewModel.heldElsewhere.collectAsStateWithLifecycle()
     // Null while no window is shown, else whether the profile is open already.
     var alreadyOpen by remember(slotId) { mutableStateOf<Boolean?>(null) }
 
-    Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (!radio.off && radio.address in held) {
-            Text(
-                text = stringResource(Res.string.mtsw_profile_held),
-                modifier = Modifier.padding(8.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                textAlign = TextAlign.Center,
-            )
-        }
-        val windows = AppProfiles.windows
-        if (windows != null && AppProfiles.isMain) {
-            ButtonRow {
-                OutlinedButton(onClick = { viewModel.check(slotId) { alreadyOpen = it } }) {
-                    Text(
-                        stringResource(
-                            if (windows.opensTabs) {
-                                Res.string.mtsw_profile_open_tab
-                            } else {
-                                Res.string.mtsw_profile_open_window
-                            },
-                        ),
-                    )
-                }
-                InfoButton(Res.string.mtsw_profile_title, Res.string.mtsw_profile_info)
-            }
-        }
+    OutlinedButton(onClick = { viewModel.check(slotId) { alreadyOpen = it } }, modifier = modifier.fillMaxWidth()) {
+        Text(
+            stringResource(
+                if (windows.opensTabs) Res.string.mtsw_profile_open_tab else Res.string.mtsw_profile_open_window,
+            ),
+        )
     }
 
     val open = alreadyOpen ?: return
@@ -107,4 +120,49 @@ fun ProfileWindowBar(slotId: Int, radio: RadioChoice?, onDisconnect: () -> Unit,
         choices = if (open) emptyMap() else mapOf(start to { choose(false) }, copy to { choose(true) }),
         onDismiss = { alreadyOpen = null },
     )
+}
+
+/**
+ * MT_SW: the two buttons on the card of a radio that another window or tab has: close that window, or disconnect the
+ * radio there and close it.
+ */
+@Composable
+fun ElsewhereWindowButtons(address: String, modifier: Modifier = Modifier) {
+    val windows = AppProfiles.windows ?: return
+    val claims = RadioClaimControls.current ?: return
+    val viewModel = metroViewModel<ProfileWindowViewModel>()
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Button(
+            onClick = { viewModel.ask(claims, address, disconnect = false) },
+            modifier = Modifier.weight(1f),
+            colors =
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError,
+            ),
+        ) {
+            Text(
+                text =
+                stringResource(
+                    if (windows.opensTabs) Res.string.mtsw_profile_close_tab else Res.string.mtsw_profile_close_window,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = { viewModel.ask(claims, address, disconnect = true) },
+            modifier = Modifier.weight(1f),
+        ) {
+            Text(
+                text = stringResource(Res.string.radio_chooser_disconnect),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
 }

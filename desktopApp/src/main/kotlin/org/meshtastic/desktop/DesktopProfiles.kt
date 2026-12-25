@@ -19,9 +19,6 @@ package org.meshtastic.desktop
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import okio.BufferedSink
 import okio.BufferedSource
@@ -30,8 +27,9 @@ import okio.sink
 import okio.source
 import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.LockedRadioClaims
 import org.meshtastic.core.common.profile.ProfileWindows
-import org.meshtastic.core.common.profile.RadioClaims
+import org.meshtastic.core.common.profile.RadioRequest
 import java.io.File
 import java.io.RandomAccessFile
 import java.lang.management.ManagementFactory
@@ -40,6 +38,7 @@ import java.nio.channels.FileLock
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 
 private const val PROFILE_ARG = "--profile="
 private const val HANDOFF = "handoff"
@@ -59,6 +58,11 @@ internal fun profileArgument(args: Array<String>): Int = args
 /** A profile is one more copy of the program, started with its number; its data is a folder of its own. */
 internal object DesktopProfileWindows : ProfileWindows {
     override val opensTabs = false
+
+    /** Ends this copy of the program; published by the running application. */
+    var exit: () -> Unit = {}
+
+    override fun close() = exit()
 
     override suspend fun isOpen(profile: Int): Boolean = AppDataRoot.isLocked(AppDataRoot.profileLock(profile))
 
@@ -117,26 +121,34 @@ internal object DesktopProfileWindows : ProfileWindows {
 }
 
 /**
- * One lock file per device, in a folder all the windows share. The system drops the lock when a window ends, also after
- * a crash. The file is named by a hash, so no address is written to disk.
+ * One lock file per device, in a folder all the windows share, with the address beside it so that the others can name
+ * what is taken. The system drops the lock when a window ends, also after a crash. A file this process has locked is
+ * never opened a second time: on some systems closing that would drop the lock.
  */
-internal object DesktopRadioClaims : RadioClaims {
-    private val held = mutableMapOf<String, Pair<FileChannel, FileLock>>()
-    private val blocked = MutableStateFlow<Set<String>>(emptySet())
-    override val heldElsewhere: StateFlow<Set<String>> = blocked
+internal object DesktopRadioClaims : LockedRadioClaims() {
+    private val locks = ConcurrentHashMap<String, Pair<FileChannel, FileLock>>()
 
-    @Synchronized
-    private fun take(address: String): Boolean {
-        if (address in held) return true
-        return runCatching {
-            val folder = File(AppDataRoot.defaultDir, AppDataRoot.RADIO_LOCKS).also { it.mkdirs() }
-            val channel = RandomAccessFile(File(folder, hash(address)), "rw").channel
-            val lock = channel.tryLock()
+    private val folder: File
+        get() = File(AppDataRoot.defaultDir, AppDataRoot.RADIO_LOCKS)
+
+    override suspend fun lock(key: String): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            folder.mkdirs()
+            val name = hash(key)
+            val channel = RandomAccessFile(File(folder, name), "rw").channel
+            // Another window looking at the file holds it for a moment, so one refusal is not an answer.
+            val lock = channel.tryLock() ?: run {
+                delay(RETRY_MS)
+                channel.tryLock()
+            }
             if (lock == null) {
                 channel.close()
                 false
             } else {
-                held[address] = channel to lock
+                locks[key] = channel to lock
+                // A request left for an earlier holder is not meant for this one.
+                File(folder, name + ASK).delete()
+                File(folder, name + ADDRESS).writeText(key)
                 true
             }
         }
@@ -144,24 +156,50 @@ internal object DesktopRadioClaims : RadioClaims {
             .getOrDefault(true)
     }
 
-    override suspend fun claim(address: String): Boolean {
-        val taken = take(address)
-        blocked.update { if (taken) it - address else it + address }
-        if (!taken) Logger.i { "A device is in use by another window" }
-        return taken
-    }
-
-    @Synchronized
-    override fun release(address: String) {
-        held.remove(address)?.let { (channel, lock) ->
+    override fun unlock(key: String) {
+        locks.remove(key)?.let { (channel, lock) ->
             val _ = runCatching {
+                File(folder, hash(key) + ADDRESS).delete()
                 lock.release()
                 channel.close()
             }
         }
     }
 
-    private fun hash(address: String): String = MessageDigest.getInstance("SHA-256")
-        .digest(address.uppercase().toByteArray())
+    override suspend fun lockedByOthers(own: Set<String>): Set<String> = withContext(Dispatchers.IO) {
+        val mine = own.map { hash(it) }.toSet()
+        folder
+            .listFiles { file -> file.name.endsWith(ADDRESS) && file.name.removeSuffix(ADDRESS) !in mine }
+            .orEmpty()
+            .filter { AppDataRoot.isLocked(File(folder, it.name.removeSuffix(ADDRESS))) }
+            .mapNotNull { runCatching { it.readText() }.getOrNull() }
+            .toSet()
+    }
+
+    override suspend fun post(key: String, disconnect: Boolean) {
+        withContext(Dispatchers.IO) {
+            runCatching { File(folder, hash(key) + ASK).writeText(if (disconnect) DISCONNECT else CLOSE) }
+                .onFailure { Logger.w(it) { "The other window could not be asked to close" } }
+        }
+    }
+
+    override suspend fun incoming(own: Set<String>): List<RadioRequest> = withContext(Dispatchers.IO) {
+        own.mapNotNull { key ->
+            val file = File(folder, hash(key) + ASK)
+            if (!file.isFile) return@mapNotNull null
+            val text = runCatching { file.readText() }.getOrNull()
+            file.delete()
+            text?.let { RadioRequest(key, disconnect = it == DISCONNECT) }
+        }
+    }
+
+    private fun hash(key: String): String = MessageDigest.getInstance("SHA-256")
+        .digest(key.toByteArray())
         .joinToString("") { "%02x".format(it) }
+
+    private const val ADDRESS = ".device"
+    private const val ASK = ".ask"
+    private const val CLOSE = "close"
+    private const val DISCONNECT = "disconnect"
+    private const val RETRY_MS = 100L
 }

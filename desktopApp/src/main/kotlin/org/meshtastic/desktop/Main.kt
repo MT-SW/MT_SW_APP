@@ -72,6 +72,7 @@ import coil3.request.crossfade
 import coil3.serviceLoaderEnabled
 import coil3.svg.SvgDecoder
 import coil3.util.DebugLogger
+import coil3.util.Logger as CoilLogger
 import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.delay
@@ -83,15 +84,15 @@ import org.jetbrains.compose.resources.stringResource
 import org.maplibre.compose.map.ProvideDesktopMapPresentationHost
 import org.maplibre.compose.map.rememberDesktopAwtMapPresentationHost
 import org.meshtastic.appshell.MeshServiceLifecycle
+import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.background.AutostartControls
 import org.meshtastic.core.common.background.SingleInstanceControls
-import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.log.AppLogControls
+import org.meshtastic.core.common.log.RoomPoolTimeoutLog
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
-import org.meshtastic.core.common.log.RoomPoolTimeoutLog
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.createOwnerOnlyDirectories
@@ -173,7 +174,6 @@ import java.util.Locale
 import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
-import coil3.util.Logger as CoilLogger
 
 /** MT_SW_APP — the first non-Android target for the shared KMP module graph. */
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB
@@ -330,6 +330,11 @@ private fun ApplicationScope.DesktopShell(
     DeepLinkHandler(args, uiViewModel, accessors.launchOptions)
     MeshServiceLifecycle()
     LaunchedEffect(Unit) { profileStart?.let { handoff.connect(it) } }
+    // The main window can ask this one to close.
+    LaunchedEffect(Unit) {
+        DesktopProfileWindows.exit = ::exitApplication
+        handoff.obey()
+    }
     NodeCleanupLifecycle()
     // One window checks for updates and serves the local tools, whose ports cannot be shared.
     if (AppProfiles.isMain) {

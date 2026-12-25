@@ -24,6 +24,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Nowe funkcje
 
+* **Osobne okno dla urządzenia (komputer i przeglądarka).** Pod kartą urządzenia w „Połącz” jest „Otwórz w osobnym oknie” (w przeglądarce „w nowej karcie”): cała aplikacja z tym urządzeniem, z własnymi ustawieniami i historią, które można na start skopiować z głównego okna. Jedno urządzenie działa naraz tylko w jednym oknie. Dopóki jest tak otwarte, nie da się go wybrać ani połączyć nigdzie indziej (w tym miejscu widać „Otwarte w osobnym oknie”); po zamknięciu okna wraca samo. Na karcie takiego urządzenia są dwa przyciski: czerwony „Zamknij okno” oraz „Rozłącz”, który rozłącza i zamyka tamto okno. Niesprawdzone na urządzeniu.
 * **Telewizor obsłużysz pilotem (Android TV / Google TV).** Gry i Chirpy Hop, alarm SOS, przesuwanie mapy (strzałki obok powiększania), ekran radia i widok horyzontu działają z pilotem. Brak okna wyboru plików nie zamyka już aplikacji. O nowej wersji mówi okno po uruchomieniu (telewizor nie pokazuje powiadomień), a Ustawienia → „Na telewizorze” opisują, czego telewizor nie pozwala. Wersja na telewizor została poprawiona, ale nie jest jeszcze przetestowana i na razie jej nie wydajemy.
 * **Rozmowa.** Pole pisania, odpowiadanie i przyciski unoszą się nad wiadomościami, bez czarnego pasa na dole.
 * **Odpowiadanie na wiadomość.** Zamiast paska nad polem pisania jest kafelek w kolorze osoby, której odpowiadasz, z jej plakietką i nazwą.
@@ -1339,6 +1340,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### New features
 
+* **A separate window for a device (computer and browser).** Under a device's card in “Connect” there is “Open in a separate window” (in the browser “in a new tab”): the whole app with that device, with its own settings and history, which can start as a copy of the main window's. One device works in one window at a time. While it is open like that, it cannot be chosen or connected anywhere else (its place says “Opened in a separate window”); it comes back by itself when the window is closed. The card of such a device has two buttons: a red “Close window”, and “Disconnect”, which disconnects and closes that window. Not tested on a device.
 * **A TV can be used with its remote (Android TV / Google TV).** The games and Chirpy Hop, the SOS alarm, moving the map (arrows next to zoom), the radio screen and the horizon view work with a remote. A missing file window no longer closes the app. A new version is announced in a window at start (a TV shows no notifications), and Settings → "On a TV" lists what a TV does not allow. The TV version has been improved, but it is not tested yet and we are not releasing it for now.
 * **Conversation.** The text field, the reply card and the buttons float over the messages, with no black strip at the bottom.
 * **Replying to a message.** Instead of a bar above the text field there is a card in the colour of the person you answer, with their badge and name.

@@ -44,8 +44,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.background.AppBackgroundControls
 import org.meshtastic.core.common.background.AutostartControls
 import org.meshtastic.core.common.background.SingleInstanceControls
-import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.WhatsNewRequest
 import org.meshtastic.core.navigation.ContactsRoute
@@ -145,6 +145,8 @@ import org.meshtastic.core.resources.mt_sw_other_summary
 import org.meshtastic.core.resources.mt_sw_other_title
 import org.meshtastic.core.resources.mt_sw_planner_open_summary
 import org.meshtastic.core.resources.mt_sw_terrain_open_summary
+import org.meshtastic.core.resources.mtsw_profile_info
+import org.meshtastic.core.resources.mtsw_profile_title
 import org.meshtastic.core.resources.nethistory_summary
 import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.network_report_setting
@@ -158,8 +160,6 @@ import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.resources.presence_device_switch
 import org.meshtastic.core.resources.presence_more_summary
 import org.meshtastic.core.resources.presence_more_title
-import org.meshtastic.core.resources.mtsw_profile_info
-import org.meshtastic.core.resources.mtsw_profile_title
 import org.meshtastic.core.resources.presence_summary
 import org.meshtastic.core.resources.remote_read_view_compact
 import org.meshtastic.core.resources.remote_read_view_off

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">此位置已在独立窗口或标签页中打开。</string>
+    <string name="mtsw_profile_close_tab">关闭标签页</string>
+    <string name="mtsw_profile_close_window">关闭窗口</string>
+    <string name="mtsw_profile_copy">从主窗口复制</string>
+    <string name="mtsw_profile_elsewhere_tab">已在独立标签页中打开</string>
+    <string name="mtsw_profile_elsewhere_window">已在独立窗口中打开</string>
+    <string name="mtsw_profile_info">设备会在其自己的窗口（电脑上）或新的浏览器标签页中打开，包含完整应用。该窗口有自己的设置和历史记录，可以从主窗口的副本开始。一个设备同一时间只能被一个窗口或标签页使用，因此在单独打开期间，它不能在其他任何地方被选择或连接。关闭该窗口或标签页后，它会自动回来。在主窗口中切换设备的方式与以前相同，主数据保持原位。手机和平板没有此选项。</string>
+    <string name="mtsw_profile_open_tab">在新标签页中打开</string>
+    <string name="mtsw_profile_open_window">在独立窗口中打开</string>
+    <string name="mtsw_profile_question">此设备的窗口有自己的设置和历史记录。是直接用它现有的内容打开，还是先从主窗口复制此设备的设置和历史记录？复制会替换该窗口中此设备原有的内容。</string>
+    <string name="mtsw_profile_start">打开</string>
+    <string name="mtsw_profile_title">设备的独立窗口</string>
+</resources>

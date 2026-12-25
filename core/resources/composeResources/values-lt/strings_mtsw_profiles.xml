@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Ši vieta jau atidaryta atskirame lange arba skirtuke.</string>
+    <string name="mtsw_profile_close_tab">Uždaryti skirtuką</string>
+    <string name="mtsw_profile_close_window">Uždaryti langą</string>
+    <string name="mtsw_profile_copy">Kopijuoti iš pagrindinio</string>
+    <string name="mtsw_profile_elsewhere_tab">Atidarytas atskirame skirtuke</string>
+    <string name="mtsw_profile_elsewhere_window">Atidarytas atskirame lange</string>
+    <string name="mtsw_profile_info">Įrenginys atsidaro savame lange (kompiuteryje) arba naujame naršyklės skirtuke, kartu su visa programėle. Tas langas turi savo nustatymus ir istoriją, o pradžioje gali būti pagrindinių nustatymų kopija. Vienu metu vieną įrenginį naudoja tik vienas langas ar skirtukas, todėl, kol jis atidarytas atskirai, jo negalima pasirinkti ar prijungti niekur kitur. Uždarius tą langą ar skirtuką, jis grįžta savaime. Įrenginių perjungimas pagrindiniame lange veikia kaip anksčiau, o pagrindiniai duomenys lieka ten, kur buvo. Telefonuose ir planšetėse šios galimybės nėra.</string>
+    <string name="mtsw_profile_open_tab">Atidaryti naujame skirtuke</string>
+    <string name="mtsw_profile_open_window">Atidaryti atskirame lange</string>
+    <string name="mtsw_profile_question">Šio įrenginio lange yra savi nustatymai ir istorija. Atidaryti su tuo, ką jis turi, ar pirma nukopijuoti šio įrenginio nustatymus ir istoriją iš pagrindinio lango? Kopija pakeičia tai, ką tas langas turėjo apie šį įrenginį.</string>
+    <string name="mtsw_profile_start">Atidaryti</string>
+    <string name="mtsw_profile_title">Atskiras langas įrenginiui</string>
+</resources>

@@ -33,21 +33,19 @@ import co.touchlab.kermit.Logger
 import co.touchlab.kermit.platformLogWriter
 import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import org.meshtastic.core.common.profile.AppProfiles
-import org.meshtastic.core.common.profile.RadioClaimControls
-import org.meshtastic.core.common.util.safeCatching
-import org.meshtastic.core.repository.ProfileStart
-import org.meshtastic.web.lifecycle.WebRadioClaims
-import org.meshtastic.web.lifecycle.startWebProfile
 import org.meshtastic.appshell.MeshServiceLifecycle
 import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.log.InMemoryLogBuffer
+import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.database.WebDatabaseAccess
 import org.meshtastic.core.database.webDatabaseAccess
 import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.navigation.rememberMultiBackstack
+import org.meshtastic.core.repository.ProfileStart
 import org.meshtastic.core.repository.SosAlarmSounds
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.web_database_unavailable
@@ -68,6 +66,8 @@ import org.meshtastic.feature.intro.AppIntroGate
 import org.meshtastic.feature.map.layers.restoreSavedMapData
 import org.meshtastic.web.di.WebAppGraph
 import org.meshtastic.web.lifecycle.TabHandoff
+import org.meshtastic.web.lifecycle.WebRadioClaims
+import org.meshtastic.web.lifecycle.startWebProfile
 import org.meshtastic.web.map.webMapProviders
 import org.meshtastic.web.navigation.isWebDeepLink
 import org.meshtastic.web.platform.NotificationClicks
@@ -235,6 +235,8 @@ private fun DatabaseGate(appGraph: WebAppGraph, askedForDatabase: Boolean) {
             if (mapDataRestored) {
                 WebShell()
                 LaunchedEffect(Unit) { profileStart?.let { appGraph.profileHandoff.connect(it) } }
+                // The main tab can ask this one to close.
+                LaunchedEffect(Unit) { appGraph.profileHandoff.obey() }
             } else {
                 WebLoading()
             }

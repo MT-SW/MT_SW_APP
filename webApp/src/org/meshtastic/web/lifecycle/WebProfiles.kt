@@ -24,17 +24,15 @@ package org.meshtastic.web.lifecycle
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.await
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.update
 import okio.Buffer
 import okio.BufferedSink
 import okio.BufferedSource
 import org.khronos.webgl.ArrayBufferView
 import org.khronos.webgl.Uint8Array
 import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.profile.LockedRadioClaims
 import org.meshtastic.core.common.profile.ProfileWindows
-import org.meshtastic.core.common.profile.RadioClaims
+import org.meshtastic.core.common.profile.RadioRequest
 import org.meshtastic.core.common.util.copyBytes
 import org.meshtastic.core.common.util.toUint8Array
 import kotlin.js.Promise
@@ -55,6 +53,8 @@ internal fun startWebProfile() {
 
 private object WebProfileWindows : ProfileWindows {
     override val opensTabs = true
+
+    override fun close() = closeTab()
 
     override suspend fun isOpen(profile: Int): Boolean = databaseHeld(profile).await<JsBoolean>().toBoolean()
 
@@ -86,25 +86,46 @@ private object WebProfileWindows : ProfileWindows {
     private fun handoffName(profile: Int) = "mtsw-handoff-$profile"
 }
 
-/** A Web Lock per device: the browser frees it when the tab is closed or reloaded. */
-internal object WebRadioClaims : RadioClaims {
+/** A Web Lock per device: the browser frees it when the tab is closed, reloaded or crashes. */
+internal object WebRadioClaims : LockedRadioClaims() {
     private val releases = mutableMapOf<String, JsAny>()
-    private val blocked = MutableStateFlow<Set<String>>(emptySet())
-    override val heldElsewhere: StateFlow<Set<String>> = blocked
+    private val asks = mutableListOf<RadioRequest>()
 
-    override suspend fun claim(address: String): Boolean {
-        if (address in releases) return true
+    init {
+        listenAsks { message ->
+            val text = message.toString()
+            asks += RadioRequest(key = text.substring(1), disconnect = text.startsWith(DISCONNECT))
+        }
+    }
+
+    override suspend fun post(key: String, disconnect: Boolean) {
+        postAsk((if (disconnect) DISCONNECT else CLOSE) + key)
+    }
+
+    override suspend fun incoming(own: Set<String>): List<RadioRequest> {
+        val mine = asks.filter { it.key in own }
+        // A request for a device this tab does not have is not kept for later.
+        asks.clear()
+        return mine
+    }
+
+    override suspend fun lock(key: String): Boolean {
         // The lock is held until the returned function is called; null when another tab has it.
-        val release = takeLock("mtsw-radio:" + address.uppercase()).await<JsAny?>()
-        if (release != null) releases[address] = release
-        blocked.update { if (release != null) it - address else it + address }
-        if (release == null) Logger.i { "A device is in use by another tab" }
-        return release != null
+        val release = takeLock(LOCK_PREFIX + key).await<JsAny?>() ?: return false
+        releases[key] = release
+        return true
     }
 
-    override fun release(address: String) {
-        releases.remove(address)?.let(::callRelease)
+    override fun unlock(key: String) {
+        releases.remove(key)?.let(::callRelease)
     }
+
+    override suspend fun lockedByOthers(own: Set<String>): Set<String> =
+        heldLockNames(LOCK_PREFIX).await<JsString>().toString().split('\n').filter { it.isNotEmpty() }.toSet() - own
+
+    private const val LOCK_PREFIX = "mtsw-radio:"
+    private const val CLOSE = "c"
+    private const val DISCONNECT = "d"
 }
 
 private fun readProfile(): Int = js(
@@ -203,3 +224,20 @@ private fun takeLock(name: String): Promise<JsAny?> = js(
 )
 
 private fun callRelease(release: JsAny): Unit = js("{ release(); }")
+
+private fun heldLockNames(prefix: String): Promise<JsString> = js(
+    """(navigator.locks
+        ? navigator.locks.query().then((s) => s.held
+              .filter((l) => l.name.startsWith(prefix))
+              .map((l) => l.name.slice(prefix.length))
+              .join('\n'))
+        : Promise.resolve(''))""",
+)
+
+private fun closeTab(): Unit = js("{ window.close(); }")
+
+private fun listenAsks(onAsk: (JsString) -> Unit): Unit =
+    js("{ new BroadcastChannel('mtsw-radio-ask').onmessage = (e) => onAsk(e.data); }")
+
+private fun postAsk(message: String): Unit =
+    js("{ const c = new BroadcastChannel('mtsw-radio-ask'); c.postMessage(message); c.close(); }")

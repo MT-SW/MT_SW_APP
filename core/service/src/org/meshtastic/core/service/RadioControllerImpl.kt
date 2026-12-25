@@ -35,6 +35,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.ServiceScope
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.common.util.ignoreExceptionSuspend
 import org.meshtastic.core.common.util.nowMillis
@@ -314,6 +315,11 @@ class RadioControllerImpl(
         if (address == NO_DEVICE_ADDRESS || address.isBlank()) {
             Logger.i { "Disconnect asked: the link is closed before the switch lock is taken" }
             ignoreExceptionSuspend { radioInterfaceService.disconnect() }
+        }
+        // MT_SW: a device open in another window or tab cannot be chosen here.
+        if (RadioClaimControls.isElsewhere(address)) {
+            Logger.i { "Device address request refused: it is open in another window" }
+            return
         }
         val askedAt = nowMillis
         deviceSwitchMutex.withLock {

@@ -29,4 +29,7 @@ interface ProfileHandoffOperations {
 
     /** In the extra profile, after the app is up: saves and connects the device. */
     suspend fun connect(start: ProfileStart)
+
+    /** In an extra profile, does what the main window asks: close, or disconnect and close. Never returns there. */
+    suspend fun obey()
 }

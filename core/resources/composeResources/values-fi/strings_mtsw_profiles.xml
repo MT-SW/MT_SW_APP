@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Tämä paikka on jo auki erillisessä ikkunassa tai välilehdessä.</string>
+    <string name="mtsw_profile_close_tab">Sulje välilehti</string>
+    <string name="mtsw_profile_close_window">Sulje ikkuna</string>
+    <string name="mtsw_profile_copy">Kopioi päänäkymästä</string>
+    <string name="mtsw_profile_elsewhere_tab">Avoinna erillisessä välilehdessä</string>
+    <string name="mtsw_profile_elsewhere_window">Avoinna erillisessä ikkunassa</string>
+    <string name="mtsw_profile_info">Laite avautuu omaan ikkunaansa (tietokoneella) tai selaimen uuteen välilehteen koko sovelluksen kanssa. Tällä ikkunalla on omat asetukset ja historia, ja se voi alkaa päänäkymän kopiolla. Yhtä laitetta käyttää kerrallaan vain yksi ikkuna tai välilehti: kun se on auki erikseen, sitä ei voi valita eikä yhdistää mihinkään muualle. Se palaa itsestään, kun tuo ikkuna tai välilehti suljetaan. Laitteiden vaihtaminen päänäkymässä toimii kuten ennen, ja päätietosi pysyvät siellä, missä ne olivat. Puhelimissa ja tableteissa tätä vaihtoehtoa ei ole.</string>
+    <string name="mtsw_profile_open_tab">Avaa uudessa välilehdessä</string>
+    <string name="mtsw_profile_open_window">Avaa erillisessä ikkunassa</string>
+    <string name="mtsw_profile_question">Tämän laitteen ikkunalla on omat asetukset ja historia. Avataanko se sillä, mitä sillä on, vai kopioidaanko ensin tämän laitteen asetukset ja historia päänäkymästä? Kopio korvaa sen, mitä tuolla ikkunalla oli tästä laitteesta.</string>
+    <string name="mtsw_profile_start">Avaa</string>
+    <string name="mtsw_profile_title">Erillinen ikkuna laitteelle</string>
+</resources>

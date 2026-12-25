@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Den här platsen är redan öppen i ett eget fönster eller en egen flik.</string>
+    <string name="mtsw_profile_close_tab">Stäng flik</string>
+    <string name="mtsw_profile_close_window">Stäng fönster</string>
+    <string name="mtsw_profile_copy">Kopiera från huvudfönstret</string>
+    <string name="mtsw_profile_elsewhere_tab">Öppnad i en egen flik</string>
+    <string name="mtsw_profile_elsewhere_window">Öppnad i ett eget fönster</string>
+    <string name="mtsw_profile_info">Enheten öppnas i ett eget fönster (på datorn) eller i en ny webbläsarflik, med hela appen. Det fönstret har egna inställningar och egen historik och kan börja med en kopia av huvudinställningarna. En enhet används av ett fönster eller en flik i taget, så medan den är öppen separat kan den inte väljas eller anslutas någon annanstans. Den kommer tillbaka av sig själv när fönstret eller fliken stängs. Att byta enhet i huvudfönstret fungerar som förut, och huvuddata finns kvar där de var. Telefoner och surfplattor har inte detta val.</string>
+    <string name="mtsw_profile_open_tab">Öppna i ny flik</string>
+    <string name="mtsw_profile_open_window">Öppna i eget fönster</string>
+    <string name="mtsw_profile_question">Fönstret för den här enheten har egna inställningar och egen historik. Öppna det med det som finns, eller kopiera först inställningarna och historiken för den här enheten från huvudfönstret? En kopia ersätter det fönstret hade för den här enheten.</string>
+    <string name="mtsw_profile_start">Öppna</string>
+    <string name="mtsw_profile_title">Eget fönster för en enhet</string>
+</resources>

@@ -23,11 +23,10 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.common.profile.AppProfiles
-import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.profile.RadioClaims
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.repository.ProfileHandoffOperations
 
@@ -38,9 +37,6 @@ class ProfileWindowViewModel(
     private val handoff: ProfileHandoffOperations,
     private val appScope: ApplicationCoroutineScope,
 ) : ViewModel() {
-
-    /** Devices this window could not get because another one is using them. */
-    val heldElsewhere: StateFlow<Set<String>> = RadioClaimControls.current?.heldElsewhere ?: RadioClaimControls.none
 
     /** Tells [onResult] whether the window of [slotId] is open already. */
     fun check(slotId: Int, onResult: (Boolean) -> Unit) {
@@ -59,6 +55,14 @@ class ProfileWindowViewModel(
         appScope.launch {
             safeCatching { handoff.prepare(profile, address, name, copyFromMain) }
                 .onFailure { Logger.w(it) { "Profile $profile: nothing could be left for it" } }
+        }
+    }
+
+    /** Asks the window that has [address] to close. */
+    fun ask(claims: RadioClaims, address: String, disconnect: Boolean) {
+        appScope.launch {
+            safeCatching { claims.ask(address, disconnect) }
+                .onFailure { Logger.w(it) { "The other window could not be asked to close" } }
         }
     }
 }

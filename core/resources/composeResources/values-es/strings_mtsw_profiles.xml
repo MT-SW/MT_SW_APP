@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Este lugar ya está abierto en una ventana o pestaña aparte.</string>
+    <string name="mtsw_profile_close_tab">Cerrar pestaña</string>
+    <string name="mtsw_profile_close_window">Cerrar ventana</string>
+    <string name="mtsw_profile_copy">Copiar desde la principal</string>
+    <string name="mtsw_profile_elsewhere_tab">Abierto en una pestaña aparte</string>
+    <string name="mtsw_profile_elsewhere_window">Abierto en una ventana aparte</string>
+    <string name="mtsw_profile_info">El dispositivo se abre en una ventana propia (en el ordenador) o en una pestaña nueva del navegador, con toda la aplicación. Esa ventana tiene sus propios ajustes e historial, y puede empezar con una copia de los principales. Un dispositivo lo usa una sola ventana o pestaña a la vez: mientras está abierto aparte, no se puede elegir ni conectar en ningún otro sitio. Vuelve solo cuando se cierra esa ventana o pestaña. Cambiar de dispositivo en la ventana principal funciona como antes, y tus datos principales se quedan donde estaban. Los teléfonos y las tabletas no tienen esta opción.</string>
+    <string name="mtsw_profile_open_tab">Abrir en una pestaña nueva</string>
+    <string name="mtsw_profile_open_window">Abrir en una ventana aparte</string>
+    <string name="mtsw_profile_question">La ventana de este dispositivo tiene sus propios ajustes e historial. ¿Abrirla con lo que tiene, o copiar primero los ajustes y el historial de este dispositivo desde la ventana principal? Una copia reemplaza lo que esa ventana tenía de este dispositivo.</string>
+    <string name="mtsw_profile_start">Abrir</string>
+    <string name="mtsw_profile_title">Ventana aparte para un dispositivo</string>
+</resources>

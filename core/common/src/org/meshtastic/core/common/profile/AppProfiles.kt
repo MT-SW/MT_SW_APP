@@ -16,8 +16,16 @@
  */
 package org.meshtastic.core.common.profile
 
+import kotlinx.atomicfu.locks.SynchronizedObject
+import kotlinx.atomicfu.locks.synchronized
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import okio.BufferedSink
 import okio.BufferedSource
 
@@ -55,6 +63,9 @@ interface ProfileWindows {
      */
     fun open(profile: Int)
 
+    /** Closes this window or tab; a browser may refuse for a tab the user opened by hand. */
+    fun close()
+
     /** Leaves for [profile] what it starts with. */
     suspend fun writeHandoff(profile: Int, write: suspend (BufferedSink) -> Unit)
 
@@ -63,21 +74,122 @@ interface ProfileWindows {
 }
 
 /**
- * MT_SW: one device is used by one window or tab at a time. Phones have no [RadioClaimControls.current] and every claim
- * succeeds.
+ * MT_SW: one device is used by one window or tab at a time. A window holds the devices it is connected to or wants to
+ * keep connected; the others see them as open elsewhere and offer no way to choose them. The system frees what a window
+ * held when it ends, also after a crash. Phones have no [RadioClaimControls.current].
  */
 interface RadioClaims {
-    /** Takes the device for this window; true also when this window already has it. */
+    /** Takes the device for a connection of this window; true also when this window already has it. */
     suspend fun claim(address: String): Boolean
 
+    /** The connection is closed. */
     fun release(address: String)
 
-    /** The devices this window asked for and could not get, because another one has them. */
-    val heldElsewhere: StateFlow<Set<String>>
+    /** The devices this window keeps for itself, also while they are out of range. */
+    suspend fun hold(addresses: Set<String>)
+
+    /** Looks again at what the other windows have. */
+    suspend fun refresh()
+
+    /** The devices other windows have, in the form of [RadioClaimControls.key]. */
+    val elsewhere: StateFlow<Set<String>>
+
+    /** Asks the window that has [address] to close; with [disconnect] it also lets go of the device first. */
+    suspend fun ask(address: String, disconnect: Boolean)
+
+    /** What other windows ask of this one. */
+    val requests: Flow<RadioRequest>
+}
+
+data class RadioRequest(val key: String, val disconnect: Boolean)
+
+/** The bookkeeping of [RadioClaims]; a system only says how one lock is taken, freed and listed. */
+abstract class LockedRadioClaims : RadioClaims {
+    private val order = Mutex()
+    private val guard = SynchronizedObject()
+    private val held = mutableSetOf<String>()
+    private val connected = mutableSetOf<String>()
+    private var wanted = emptySet<String>()
+    private val others = MutableStateFlow<Set<String>>(emptySet())
+    override val elsewhere: StateFlow<Set<String>> = others
+    private val asked = Channel<RadioRequest>(Channel.BUFFERED)
+    override val requests: Flow<RadioRequest> = asked.receiveAsFlow()
+
+    /** Takes the lock of [key]; false when another window has it. */
+    protected abstract suspend fun lock(key: String): Boolean
+
+    protected abstract fun unlock(key: String)
+
+    /** The locked keys that are not among [own]. */
+    protected abstract suspend fun lockedByOthers(own: Set<String>): Set<String>
+
+    /** Leaves a request where the window holding [key] looks for it. */
+    protected abstract suspend fun post(key: String, disconnect: Boolean)
+
+    /** The requests left for the devices among [own], each given once. */
+    protected abstract suspend fun incoming(own: Set<String>): List<RadioRequest>
+
+    override suspend fun ask(address: String, disconnect: Boolean) = post(RadioClaimControls.key(address), disconnect)
+
+    private suspend fun take(key: String): Boolean {
+        if (synchronized(guard) { key in held }) return true
+        val taken = lock(key)
+        if (taken) synchronized(guard) { held += key }
+        return taken
+    }
+
+    private fun dropIfUnused(key: String) {
+        synchronized(guard) {
+            if (key !in connected && key !in wanted && held.remove(key)) unlock(key)
+        }
+    }
+
+    override suspend fun claim(address: String): Boolean = order.withLock {
+        val key = RadioClaimControls.key(address)
+        // Marked first, so a release running at the same time does not drop the lock being taken.
+        synchronized(guard) { connected += key }
+        val taken = take(key)
+        if (taken) {
+            others.update { it - key }
+        } else {
+            synchronized(guard) { connected -= key }
+            others.update { it + key }
+        }
+        taken
+    }
+
+    override fun release(address: String) {
+        val key = RadioClaimControls.key(address)
+        synchronized(guard) { connected -= key }
+        dropIfUnused(key)
+    }
+
+    override suspend fun hold(addresses: Set<String>) = order.withLock {
+        val keys = addresses.map { RadioClaimControls.key(it) }.toSet()
+        synchronized(guard) { wanted = keys }
+        synchronized(guard) { held.toList() }.forEach { dropIfUnused(it) }
+        keys.forEach { take(it) }
+    }
+
+    override suspend fun refresh() = order.withLock {
+        // What was busy before may be free now.
+        synchronized(guard) { wanted.toList() }.forEach { take(it) }
+        val own = synchronized(guard) { held.toSet() }
+        others.value = lockedByOthers(own)
+        incoming(own).forEach { asked.trySend(it) }
+    }
 }
 
 object RadioClaimControls {
     var current: RadioClaims? = null
 
     val none: StateFlow<Set<String>> = MutableStateFlow(emptySet())
+
+    /** The devices other windows have; empty on a phone. */
+    val elsewhere: StateFlow<Set<String>>
+        get() = current?.elsewhere ?: none
+
+    fun key(address: String): String = address.uppercase()
+
+    fun isElsewhere(address: String): Boolean = key(address) in elsewhere.value
 }

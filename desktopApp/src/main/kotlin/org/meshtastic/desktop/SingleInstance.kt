@@ -21,9 +21,9 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.background.SingleInstanceControl
+import org.meshtastic.core.common.profile.AppProfiles
 import java.io.File
 import java.net.InetAddress
 import java.net.ServerSocket

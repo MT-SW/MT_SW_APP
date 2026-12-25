@@ -46,6 +46,7 @@ import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.ble.MeshtasticBleConstants
 import org.meshtastic.core.ble.NordicDfu
 import org.meshtastic.core.ble.addressOnlyBleDevice
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.safeCatchingAll
@@ -761,6 +762,8 @@ open class ScannerViewModel(
      */
     fun changeDeviceAddress(address: String) {
         Logger.i { "Attempting to change device address to ${address.anonymize()}" }
+        // MT_SW: a device open in another window or tab is not taken from it.
+        if (RadioClaimControls.isElsewhere(address)) return
         // Picking a device switches it on again after an earlier disconnect.
         if (address != NO_DEVICE_SELECTED) setSavedDeviceOff(address, off = false)
         safeLaunch(tag = "changeDeviceAddress") {
@@ -862,6 +865,7 @@ open class ScannerViewModel(
      */
     fun onSelected(entry: DeviceListEntry): Boolean {
         if (entry is DeviceListEntry.Tcp && !networkSupported) return false
+        if (RadioClaimControls.isElsewhere(entry.fullAddress)) return false
         // Stop discovery the moment the user picks a device, before any connection setup runs. The connect
         // attempt (BLE GATT or TCP) contends with an active BLE scan for the same radio resources during the
         // handshake; cancelling here keeps the lifecycle ordered: scan → stop → connect.

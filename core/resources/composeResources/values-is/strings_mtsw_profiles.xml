@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Þessi staður er nú þegar opinn í sérstökum glugga eða flipa.</string>
+    <string name="mtsw_profile_close_tab">Loka flipanum</string>
+    <string name="mtsw_profile_close_window">Loka glugganum</string>
+    <string name="mtsw_profile_copy">Afrita úr aðalglugganum</string>
+    <string name="mtsw_profile_elsewhere_tab">Opið í sérstökum flipa</string>
+    <string name="mtsw_profile_elsewhere_window">Opið í sérstökum glugga</string>
+    <string name="mtsw_profile_info">Tækið opnast í eigin glugga (í tölvu) eða í nýjum vafraflipa, með öllu forritinu. Sá gluggi hefur sínar eigin stillingar og feril og getur byrjað með afriti af aðalstillingunum. Eitt tæki er notað af einum glugga eða flipa í einu: meðan það er opið sérstaklega er ekki hægt að velja það né tengja annars staðar. Það kemur sjálfkrafa aftur þegar sá gluggi eða flipi er lokaður. Að skipta um tæki í aðalglugganum virkar eins og áður og aðalgögnin þín eru áfram þar sem þau voru. Símar og spjaldtölvur hafa ekki þennan valkost.</string>
+    <string name="mtsw_profile_open_tab">Opna í nýjum flipa</string>
+    <string name="mtsw_profile_open_window">Opna í sérstökum glugga</string>
+    <string name="mtsw_profile_question">Glugginn fyrir þetta tæki hefur sínar eigin stillingar og feril. Opna hann með því sem hann hefur, eða afrita fyrst stillingar og feril þessa tækis úr aðalglugganum? Afrit kemur í staðinn fyrir það sem sá gluggi hafði fyrir þetta tæki.</string>
+    <string name="mtsw_profile_start">Opna</string>
+    <string name="mtsw_profile_title">Sérstakur gluggi fyrir tæki</string>
+</resources>

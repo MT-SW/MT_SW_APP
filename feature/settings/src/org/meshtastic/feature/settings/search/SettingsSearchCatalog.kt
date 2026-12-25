@@ -149,6 +149,7 @@ import org.meshtastic.core.resources.message_pulse_scale
 import org.meshtastic.core.resources.message_reveal
 import org.meshtastic.core.resources.mt_sw_features_title
 import org.meshtastic.core.resources.mt_sw_other_title
+import org.meshtastic.core.resources.mtsw_profile_title
 import org.meshtastic.core.resources.nav_bar_haptics
 import org.meshtastic.core.resources.nav_bar_hide
 import org.meshtastic.core.resources.nav_bar_new_icons
@@ -207,7 +208,6 @@ import org.meshtastic.core.resources.ring_style_thin
 import org.meshtastic.core.resources.route_motion_scale
 import org.meshtastic.core.resources.route_motion_style
 import org.meshtastic.core.resources.scroll_motion_scale
-import org.meshtastic.core.resources.mtsw_profile_title
 import org.meshtastic.core.resources.single_instance_title
 import org.meshtastic.core.resources.skip_bad_time_chart_points
 import org.meshtastic.core.resources.smart_features_title

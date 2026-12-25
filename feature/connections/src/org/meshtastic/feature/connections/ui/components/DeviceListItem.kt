@@ -17,6 +17,7 @@
 package org.meshtastic.feature.connections.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -41,8 +42,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.rememberResourceEnvironment
+import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.repository.badgeFor
@@ -148,6 +151,9 @@ fun DeviceListItem(
             value = getStringSuspend(resourceEnvironment, Res.string.remove)
         }
     val isSelected = connectionState is ConnectionState.Connected
+    // MT_SW: a device open in another window or tab is named as such and cannot be chosen.
+    val elsewhere by RadioClaimControls.elsewhere.collectAsStateWithLifecycle()
+    val taken = RadioClaimControls.key(device.fullAddress) in elsewhere
 
     val iconTint =
         if (connectionState is ConnectionState.Connected) {
@@ -161,7 +167,7 @@ fun DeviceListItem(
             if (inProgress) {
                 ProgressSpinner(size = 32.dp)
             } else {
-                RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
+                if (!taken) RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
             }
         }
     }
@@ -179,7 +185,7 @@ fun DeviceListItem(
 
     ListItem(
         selected = isSelected,
-        onClick = onSelect,
+        onClick = { if (!taken) onSelect() },
         onLongClick = onDelete,
         onLongClickLabel = if (onDelete != null) removeLabel else null,
         modifier =
@@ -187,7 +193,12 @@ fun DeviceListItem(
             onClick(label = selectLabel, action = null)
         },
         leadingContent = if (left) slots.leading else deviceIcon,
-        supportingContent = { Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge) },
+        supportingContent = {
+            Column {
+                Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge)
+                if (taken) OpenElsewhereText()
+            }
+        },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (rssi != null) {

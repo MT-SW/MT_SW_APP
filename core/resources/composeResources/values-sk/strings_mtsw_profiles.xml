@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_profile_already">Toto miesto je už otvorené v samostatnom okne alebo karte.</string>
+    <string name="mtsw_profile_close_tab">Zavrieť kartu</string>
+    <string name="mtsw_profile_close_window">Zavrieť okno</string>
+    <string name="mtsw_profile_copy">Skopírovať z hlavného</string>
+    <string name="mtsw_profile_elsewhere_tab">Otvorené v samostatnej karte</string>
+    <string name="mtsw_profile_elsewhere_window">Otvorené v samostatnom okne</string>
+    <string name="mtsw_profile_info">Zariadenie sa otvorí vo vlastnom okne (na počítači) alebo v novej karte prehliadača, s celou aplikáciou. Toto okno má vlastné nastavenia a históriu a môže začať s kópiou hlavných. Jedno zariadenie používa naraz len jedno okno alebo karta, preto, kým je otvorené samostatne, nedá sa vybrať ani pripojiť nikde inde. Keď sa to okno alebo karta zatvorí, vráti sa samo. Prepínanie zariadení v hlavnom okne funguje ako doteraz a hlavné dáta zostanú tam, kde boli. Telefóny a tablety túto možnosť nemajú.</string>
+    <string name="mtsw_profile_open_tab">Otvoriť v novej karte</string>
+    <string name="mtsw_profile_open_window">Otvoriť v samostatnom okne</string>
+    <string name="mtsw_profile_question">Okno tohto zariadenia má vlastné nastavenia a históriu. Otvoriť ho s tým, čo má, alebo najprv skopírovať nastavenia a históriu tohto zariadenia z hlavného okna? Kópia nahradí to, čo malo to okno pre toto zariadenie.</string>
+    <string name="mtsw_profile_start">Otvoriť</string>
+    <string name="mtsw_profile_title">Samostatné okno pre zariadenie</string>
+</resources>

@@ -182,14 +182,17 @@ import org.meshtastic.feature.connections.ui.components.ConnectingDeviceInfo
 import org.meshtastic.feature.connections.ui.components.CurrentlyConnectedInfo
 import org.meshtastic.feature.connections.ui.components.CurrentlyConnectedText
 import org.meshtastic.feature.connections.ui.components.DeviceList
+import org.meshtastic.feature.connections.ui.components.ElsewhereWindowButtons
 import org.meshtastic.feature.connections.ui.components.EventFirmwareCard
 import org.meshtastic.feature.connections.ui.components.LoraSummary
-import org.meshtastic.feature.connections.ui.components.ProfileWindowBar
+import org.meshtastic.feature.connections.ui.components.ProfileWindowButton
+import org.meshtastic.feature.connections.ui.components.ProfileWindowInfo
 import org.meshtastic.feature.connections.ui.components.RadioSlotCard
 import org.meshtastic.feature.connections.ui.components.TerminateApplicationButton
 import org.meshtastic.feature.connections.ui.components.TransportSelector
 import org.meshtastic.feature.connections.ui.components.TransportUnsupportedCard
 import org.meshtastic.feature.connections.ui.components.loraSummary
+import org.meshtastic.feature.connections.ui.components.offersProfileWindows
 import org.meshtastic.feature.connections.ui.components.rememberConnectLabel
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.ConnectionState
@@ -661,7 +664,7 @@ fun ConnectionsScreen(
             // A single Card shell hosts all three states; AnimatedContent animates the size between them and
             // `heightIn(min = CardMinHeight)` keeps a stable floor. No animateContentSize here: under the two-pane
             // scaffold's lookahead it stuck the card at an earlier, narrower width.
-            val activeCard: @Composable () -> Unit = {
+            val activeCard: @Composable (@Composable () -> Unit) -> Unit = { below ->
                 Card(modifier = Modifier.fillMaxWidth()) {
                     AnimatedContent(
                         targetState = uiState,
@@ -705,6 +708,7 @@ fun ConnectionsScreen(
                             }
                         }
                     }
+                    below()
                 }
             }
             AnimatedContent(
@@ -729,9 +733,28 @@ fun ConnectionsScreen(
             ) { page ->
                 val slotId = page + 1
                 val radio = radios.state.radios.firstOrNull { it.id == slotId }
+                // MT_SW: the long button that gives a saved radio a window of its own, on every page that has one.
+                val windowButton: @Composable (Modifier) -> Unit = { modifier ->
+                    ProfileWindowButton(
+                        slotId = slotId,
+                        radio = radio,
+                        onDisconnect = { radios.onDisconnect(slotId) },
+                        modifier = modifier,
+                    )
+                }
+                // Cards that are not RadioSlotCard get the button and its "i" below their content.
+                val windowFooter: @Composable () -> Unit = {
+                    if (radio != null && offersProfileWindows) {
+                        Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+                            windowButton(Modifier)
+                            ProfileWindowInfo(modifier = Modifier.align(Alignment.End))
+                        }
+                    }
+                }
                 Column {
-                    if (radio?.active == true || (radio == null && radios.state.radios.isEmpty() && slotId == 1)) {
-                        activeCard()
+                    val shownHere = radio?.active == true && !radio.openElsewhere
+                    if (shownHere || (radio == null && radios.state.radios.isEmpty() && slotId == 1)) {
+                        activeCard(windowFooter)
                     } else {
                         Card(modifier = Modifier.fillMaxWidth()) {
                             if (radio != null && (radio.status == RadioStatus.Connecting || radio.progress != null)) {
@@ -757,6 +780,7 @@ fun ConnectionsScreen(
                                         onClickConnect = { radios.onConnect(slotId) },
                                     )
                                 }
+                                windowFooter()
                             } else {
                                 RadioSlotCard(
                                     slotId = slotId,
@@ -772,11 +796,17 @@ fun ConnectionsScreen(
                                     onDisconnect = { radios.onDisconnect(slotId) },
                                     onRemove = { radios.onRemove(slotId) },
                                     minHeight = CardMinHeight,
+                                    windowButton = { windowButton(Modifier) },
+                                    elsewhereButtons =
+                                    if (radio != null && radio.openElsewhere && offersProfileWindows) {
+                                        @Composable { ElsewhereWindowButtons(address = radio.address) }
+                                    } else {
+                                        null
+                                    },
                                 )
                             }
                         }
                     }
-                    ProfileWindowBar(slotId = slotId, radio = radio, onDisconnect = { radios.onDisconnect(slotId) })
                 }
             }
             SlotDots(
