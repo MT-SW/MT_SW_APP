@@ -66,16 +66,16 @@ internal class WebGattTransport(private val device: String, override val identit
         linkState.value = TransportState.Connecting
         stopped = false
         var attempt = 0
-        while (true) {
+        var linked = false
+        while (!linked && !stopped) {
             attempt++
             Logger.i { "Web Bluetooth: connecting, attempt $attempt of $CONNECT_ATTEMPTS" }
             try {
                 // Generous: the system may be asking for the pairing code.
                 withTimeout(CONNECT_TIMEOUT) {
-                    gattConnect(device) { step -> Logger.i { "Web Bluetooth: $step" } }
-                        .awaitOrThrowException()
+                    gattConnect(device) { step -> Logger.i { "Web Bluetooth: $step" } }.awaitOrThrowException()
                 }
-                break
+                linked = true
             } catch (e: Exception) {
                 Logger.w(e) { "Web Bluetooth: attempt $attempt failed" }
                 gattDisconnect(device)
@@ -88,8 +88,7 @@ internal class WebGattTransport(private val device: String, override val identit
             } finally {
                 if (!currentCoroutineContext().isActive) gattDisconnect(device)
             }
-            delay(RETRY_DELAY * attempt)
-            if (stopped) break
+            if (!linked) delay(RETRY_DELAY * attempt)
         }
         if (stopped) {
             gattDisconnect(device)
@@ -108,8 +107,8 @@ internal class WebGattTransport(private val device: String, override val identit
     }
 
     /**
-     * One GATT read or write, tried again while the radio stays connected: a weak adapter, or a pairing still under way,
-     * refuses a call that succeeds a moment later.
+     * One GATT read or write, tried again while the radio stays connected: a weak adapter, or a pairing still under
+     * way, refuses a call that succeeds a moment later.
      */
     @Suppress("TooGenericExceptionCaught")
     private suspend fun <T : JsAny?> operation(name: String, call: (attempt: Int) -> Promise<T>): T {

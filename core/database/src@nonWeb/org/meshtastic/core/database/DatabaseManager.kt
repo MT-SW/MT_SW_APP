@@ -76,7 +76,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import okio.IOException
 import okio.Path
 import okio.Path.Companion.toPath
-import org.meshtastic.core.common.database.DatabaseManager as SharedDatabaseManager
 import org.meshtastic.core.common.util.Exceptions
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
@@ -86,6 +85,7 @@ import org.meshtastic.core.di.CoroutineDispatchers
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration
 import kotlin.time.TimeSource
+import org.meshtastic.core.common.database.DatabaseManager as SharedDatabaseManager
 
 internal const val MAX_CONSECUTIVE_FLOW_POOL_RECOVERIES = 3
 
