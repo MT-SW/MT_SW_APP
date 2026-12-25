@@ -394,6 +394,8 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * Kalkulator anten: przyciski zapisu i planera obok siebie, wyśrodkowane „−” i „+”.
 * Ikony „i” mają kolor motywu.
 * Tryb dla leworęcznych jest gotowy: na lewo przechodzą też krzyżyki, przełączniki, wiersze list i liczniki „−/+”.
+* Połączenia: „Połącz” i „Usuń z listy” obok siebie.
+* Rozmowa: pierwsza wiadomość wjeżdża od dołu jak następne.
 * Mapa dla leworęcznych: przyciski przybliżania i informacja po lewej, reszta po prawej.
 * Wędrówki: opcje, które się nie mieszczą, przechodzą do następnego rzędu.
 * Zdjęcie z rozmowy na pełnym ekranie: „Zapisz” stoi tuż obok „X” (dla leworęcznych oba po lewej).
@@ -1701,6 +1703,8 @@ Every new change goes under the heading of the current version.
 * Antenna calculator: the save and planner buttons side by side, centred “−” and “+”.
 * The “i” icons have the colour of the theme.
 * The left-handed mode is finished: close crosses, switches, list rows and the “−/+” counters move to the left too.
+* Connections: “Connect” and “Remove from the list” side by side.
+* Chat: the first message slides in from the bottom like the next ones.
 * Map for the left-handed: zoom buttons and credit on the left, the rest on the right.
 * Hikes: options that do not fit go to the next row.
 * A full-screen chat photo: “Save” stands right beside the “X” (both on the left for the left-handed).

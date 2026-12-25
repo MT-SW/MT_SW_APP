@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Połączenia: „Połącz” i „Usuń z listy” stoją obok siebie na całą szerokość karty.
 - Mapa dla leworęcznych: przyciski przybliżania i informacja o mapie przechodzą na lewo, a to, co było po lewej, na prawo.
 - Pineska: „Ustaw obszar” rysuje koło. Dotykasz mapy tam, dokąd ma sięgać.
 - Żółte ikony „i” mają teraz kolor motywu.
@@ -148,6 +149,7 @@
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
+- Rozmowa: pierwsza wiadomość wjeżdża od dołu tak jak następne.
 - Wędrówki: opcje, które się nie mieszczą w rzędzie, przechodzą do następnego, zamiast się ściskać.
 - Kalkulator anten: dla leworęcznych „Liczba złączy” ma odstęp od przycisków.
 - Wyszukiwanie w rozmowie przewija teraz także do ostatniego wyniku.

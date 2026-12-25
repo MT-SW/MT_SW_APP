@@ -32,6 +32,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- Tilkoblinger: «Koble til» og «Fjern fra listen» står ved siden av hverandre over hele kortets bredde.
 - Kart for venstrehendte: zoomknappene og kartkreditten flyttes til venstre, og det som var til venstre, flyttes til høyre.
 - Nål: «Angi området på kartet» tegner en sirkel. Du trykker på kartet der sirkelen skal nå frem.
 - De gule «i»-ikonene har nå fargen til temaet.
@@ -146,6 +147,7 @@
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 - **Færre varsler om nye meldinger i en samtale.** Varselet og tallet nederst vises bare fra 10 nye; færre glir bare inn av seg selv.
 ## fix | Rettede feil
+- Samtale: den første meldingen glir inn nedenfra, som de neste.
 - Turer: alternativer som ikke får plass på én rad, går til neste rad i stedet for å bli klemt sammen.
 - Antennekalkulator: for venstrehendte er det avstand mellom «Antall kontakter» og knappene.
 - Søk i en samtale ruller nå også til siste resultat.

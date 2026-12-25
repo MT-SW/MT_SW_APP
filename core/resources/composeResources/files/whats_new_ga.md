@@ -32,6 +32,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- Naisc: “Nasc” agus “Bain as an liosta” suite lena chéile ar leithead iomlán an chárta.
 - Léarscáil do lámh-chlé: téann cnaipí zúmála agus creidiúint na léarscáile ar clé, agus téann an rud a bhí ar clé ar dheis.
 - Biorán: “Socraigh an limistéar ar an léarscáil” tarraingíonn ciorcal. Tapáil an léarscáil go dtí an áit a theastaíonn uait.
 - Tá dath an téama anois ag na deilbhíní buí “i”.
@@ -146,6 +147,7 @@
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 - **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
+- Comhrá: sleamhnaíonn an chéad teachtaireacht aníos ón mbun, mar a dhéanann na cinn eile.
 - Siúlóidí: téann roghanna nach dtagann isteach i líne amháin chuig an gcéad líne eile in ionad a bheith brúite.
 - Áireamhán antenna: do lámh-chlé, tá spás ag „Líon na nascóirí“ ó na cnaipí.
 - Scrollaíonn an cuardach i gcomhrá anois go dtí an toradh is deireanaí freisin.

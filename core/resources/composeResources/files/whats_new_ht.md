@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Koneksyon yo: “Konekte” ak “Retire nan lis la” kanpe kòt a kòt sou tout laj kat la.
 - Kat pou moun gòch: bouton zoom yo ak kredi kat la ale sou bò gòch, epi sa ki te sou bò gòch la ale sou bò dwat.
 - Pinèt: “Mete zòn nan sou kat la” desine yon sèk. Ou tape sou kat la kote sèk la dwe rive.
 - Ikòn “i” jòn yo gen koulè tèm nan kounye a.
@@ -146,6 +147,7 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
+- Chat: premye mesaj la glise soti anba, menm jan ak sa k ap vini apre yo.
 - Randone: opsyon ki pa rantre nan yon sèl liy ale nan liy ki vin apre a olye yo sere.
 - Kalkilatris antèn: pou moun gòch, gen yon espas ant „Kantite konektè“ ak bouton yo.
 - Rechèch nan yon konvèsasyon ale kounye a jiska dènye rezilta a tou.
