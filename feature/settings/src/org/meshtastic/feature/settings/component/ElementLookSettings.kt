@@ -61,6 +61,7 @@ import org.meshtastic.core.resources.button_style_glass
 import org.meshtastic.core.resources.button_style_outline_glass
 import org.meshtastic.core.resources.button_style_summary
 import org.meshtastic.core.resources.buttons_left_hand
+import org.meshtastic.core.resources.buttons_left_hand_growing
 import org.meshtastic.core.resources.buttons_left_hand_info
 import org.meshtastic.core.resources.buttons_left_hand_summary
 import org.meshtastic.core.resources.chart_motion_scale
@@ -225,7 +226,6 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.ScrollSpeed
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.core.ui.icon.WavingHand
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.feature.settings.radio.rememberSettingsBackupActions
 
 private const val STRENGTH_STEP = 5
@@ -356,7 +356,9 @@ private fun ButtonSideSetting(options: UiOptions, onChange: (String, Int) -> Uni
     Row(verticalAlignment = Alignment.CenterVertically) {
         SwitchListItem(
             text = stringResource(Res.string.buttons_left_hand),
-            supportingText = stringResource(Res.string.buttons_left_hand_summary),
+            supportingText =
+            stringResource(Res.string.buttons_left_hand_summary) + "\n" +
+                stringResource(Res.string.buttons_left_hand_growing),
             leadingIcon = MeshtasticIcons.WavingHand,
             checked = left,
             modifier = Modifier.weight(1f),
@@ -369,7 +371,7 @@ private fun ButtonSideSetting(options: UiOptions, onChange: (String, Int) -> Uni
         InfoButton(
             Res.string.buttons_left_hand,
             Res.string.buttons_left_hand_info,
-            tint = MaterialTheme.colorScheme.StatusYellow,
+            tint = MaterialTheme.colorScheme.primary,
         )
     }
 }
@@ -702,7 +704,7 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
             InfoButton(
                 Res.string.scroll_motion_scale,
                 Res.string.scroll_motion_scale_info,
-                tint = MaterialTheme.colorScheme.StatusYellow,
+                tint = MaterialTheme.colorScheme.primary,
             )
         },
     )

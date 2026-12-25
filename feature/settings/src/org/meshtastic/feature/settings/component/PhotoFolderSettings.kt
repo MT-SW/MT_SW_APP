@@ -50,7 +50,6 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PhotoSave
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.core.ui.util.HIKE_ALBUM_NAME
 import org.meshtastic.core.ui.util.changeAppPhotoFolder
 import org.meshtastic.core.ui.util.currentPhotoFolder
@@ -81,7 +80,7 @@ fun PhotoFolderSettings() {
                 Res.string.photo_folder_info_title,
                 Res.string.photo_folder_info_1,
                 Res.string.photo_folder_info_2,
-                tint = MaterialTheme.colorScheme.StatusYellow,
+                tint = MaterialTheme.colorScheme.primary,
             )
         }
         if (isDesktopPlatform) {

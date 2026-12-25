@@ -90,7 +90,6 @@ import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Storage
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /** On a computer, a model download that would leave less than this much free space (50 GB) asks first. */
@@ -178,7 +177,7 @@ internal fun AiStorageRow() {
                 Res.string.app_data_info_title,
                 Res.string.app_data_info_1,
                 Res.string.app_data_info_2,
-                tint = MaterialTheme.colorScheme.StatusYellow,
+                tint = MaterialTheme.colorScheme.primary,
             )
         }
         val small = MaterialTheme.typography.bodySmall
@@ -404,7 +403,7 @@ private fun FixedAppDataRow() {
             InfoButton(
                 Res.string.app_data_info_title,
                 Res.string.app_data_fixed_here,
-                tint = MaterialTheme.colorScheme.StatusYellow,
+                tint = MaterialTheme.colorScheme.primary,
             )
         }
         Text(

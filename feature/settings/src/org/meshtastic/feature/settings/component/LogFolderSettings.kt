@@ -47,7 +47,6 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.LogSave
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 
 /** MT_SW: where the log packages are saved, next to the other folders of the app. */
@@ -73,7 +72,7 @@ fun LogFolderSettings() {
             InfoButton(
                 Res.string.log_folder_title,
                 Res.string.log_folder_app_info,
-                tint = MaterialTheme.colorScheme.StatusYellow,
+                tint = MaterialTheme.colorScheme.primary,
             )
         }
         Text(

@@ -45,7 +45,6 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.icon.LineAxis
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Save
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 
 /** MT_SW: how often readings are shown on charts and how often those of our own device are written down. */
 @Composable
@@ -71,7 +70,7 @@ fun DataIntervalSettings(options: UiOptions, onChange: (String, Int) -> Unit, mo
                 Res.string.own_interval_info_title,
                 Res.string.own_interval_info_1,
                 Res.string.own_interval_info_2,
-                tint = MaterialTheme.colorScheme.StatusYellow,
+                tint = MaterialTheme.colorScheme.primary,
             )
         }
         IntervalRow(

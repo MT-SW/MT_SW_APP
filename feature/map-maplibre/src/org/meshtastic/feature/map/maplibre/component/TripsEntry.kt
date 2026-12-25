@@ -75,7 +75,6 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.icon.Visibility
 import org.meshtastic.core.ui.icon.VisibilityOff
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.core.ui.util.TripsWindowRequest
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
@@ -161,7 +160,7 @@ private fun TripsWindow(onDismiss: () -> Unit) {
                     Res.string.trips_info_2,
                     Res.string.trips_info_3,
                     Res.string.trips_info_4,
-                    tint = MaterialTheme.colorScheme.StatusYellow,
+                    tint = MaterialTheme.colorScheme.primary,
                 )
             }
             TrackRecordingSection()
