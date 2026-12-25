@@ -32,6 +32,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- Tilkoblinger: kortene for de tre enhetene glir jevnt når du bytter, uten hopp.
 - Skjermer med nodeliste deler nå én liste, så appen belaster telefonen og datamaskinen mindre.
 - Tilkoblinger: «Koble til» og «Fjern fra listen» står ved siden av hverandre over hele kortets bredde.
 - Kart for venstrehendte: zoomknappene og kartkreditten flyttes til venstre, og det som var til venstre, flyttes til høyre.

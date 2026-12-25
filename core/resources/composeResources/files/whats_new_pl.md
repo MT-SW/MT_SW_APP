@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Połączenia: karty trzech urządzeń przesuwają się płynnie przy przełączaniu, bez skoku.
 - Ekrany z listą węzłów korzystają z jednej wspólnej listy, więc aplikacja mniej obciąża telefon i komputer.
 - Połączenia: „Połącz” i „Usuń z listy” stoją obok siebie na całą szerokość karty.
 - Mapa dla leworęcznych: przyciski przybliżania i informacja o mapie przechodzą na lewo, a to, co było po lewej, na prawo.

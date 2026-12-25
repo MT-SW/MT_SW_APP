@@ -18,9 +18,12 @@
 
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
@@ -28,11 +31,17 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
@@ -356,3 +365,30 @@ fun Modifier.smoothHeight(anchorBottom: Boolean = true, withArrival: Boolean = f
 private class HeightHolder {
     var animation: Animatable<Int, AnimationVector1D>? = null
 }
+
+/**
+ * Change between pages lying side by side (the saved radios): the new one comes from the side it lies on and the height
+ * changes on the way, so what is below does not jump when the pages differ in size.
+ */
+@Composable
+fun sidePagesTransition(): AnimatedContentTransitionScope<Int>.() -> ContentTransform {
+    val scale = rememberMotionScale()
+    return {
+        if (scale <= 0f) {
+            (EnterTransition.None togetherWith ExitTransition.None) using SizeTransform(clip = false) { _, _ -> snap() }
+        } else {
+            val ms = (ITEM_MS * scale).roundToInt().coerceAtLeast(1)
+            val side = if (targetState > initialState) 1 else -1
+            val enter = slideInHorizontally(tween(ms, easing = Decelerate)) { side * it / SIDE_PAGE_PART } +
+                fadeIn(tween(ms)) +
+                scaleIn(tween(ms, easing = Decelerate), initialScale = SIDE_PAGE_SHRINK)
+            val exit = slideOutHorizontally(tween(ms, easing = Decelerate)) { -side * it / SIDE_PAGE_PART } +
+                fadeOut(tween(ms / 2)) +
+                scaleOut(tween(ms, easing = Decelerate), targetScale = SIDE_PAGE_SHRINK)
+            (enter togetherWith exit) using SizeTransform(clip = false) { _, _ -> tween(ms, easing = Decelerate) }
+        }
+    }
+}
+
+private const val SIDE_PAGE_PART = 4
+private const val SIDE_PAGE_SHRINK = 0.94f

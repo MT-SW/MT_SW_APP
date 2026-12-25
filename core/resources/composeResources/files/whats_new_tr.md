@@ -32,6 +32,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- Bağlantılar: üç cihazın kartları geçişte akıcı biçimde kayar, sıçrama olmadan.
 - Düğüm listesi gösteren ekranlar artık tek bir ortak listeyi kullanıyor; uygulama telefonu ve bilgisayarı daha az yoruyor.
 - Bağlantılar: “Bağlan” ve “Listeden kaldır” kartın tüm genişliğinde yan yana duruyor.
 - Solaklar için harita: yakınlaştırma düğmeleri ve harita telif bilgisi sola, solda olan şey sağa geçer.

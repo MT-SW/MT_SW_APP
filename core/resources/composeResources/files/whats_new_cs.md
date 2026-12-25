@@ -32,6 +32,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Připojení: karty tří zařízení se při přepínání plynule posouvají, bez skoku.
 - Obrazovky se seznamem uzlů používají jeden společný seznam, takže aplikace méně zatěžuje telefon i počítač.
 - Připojení: „Připojit“ a „Odebrat ze seznamu“ jsou vedle sebe na celou šířku karty.
 - Mapa pro leváky: tlačítka přiblížení a údaj o mapě se přesunou doleva a to, co bylo vlevo, doprava.

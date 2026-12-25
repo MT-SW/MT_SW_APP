@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Verbindungen: Die Karten der drei Geräte gleiten beim Umschalten flüssig, ohne Sprung.
 - Ansichten mit Knotenliste nutzen jetzt eine gemeinsame Liste, so belastet die App Telefon und Computer weniger.
 - Verbindungen: „Verbinden“ und „Aus der Liste entfernen“ stehen nebeneinander über die ganze Breite der Karte.
 - Karte für Linkshänder: die Zoomtasten und der Kartennachweis wandern nach links, und was links war, wandert nach rechts.

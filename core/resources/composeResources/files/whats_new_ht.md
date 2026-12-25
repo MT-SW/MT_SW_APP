@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Koneksyon: kat twa aparèy yo glise dousman lè w chanje, san saut.
 - Ekran ki gen lis nœud yo pataje yon sèl lis kounye a, kidonk aplikasyon an mwens chaje telefòn ak òdinatè a.
 - Koneksyon yo: “Konekte” ak “Retire nan lis la” kanpe kòt a kòt sou tout laj kat la.
 - Kat pou moun gòch: bouton zoom yo ak kredi kat la ale sou bò gòch, epi sa ki te sou bò gòch la ale sou bò dwat.

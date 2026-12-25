@@ -17,7 +17,6 @@
 package org.meshtastic.feature.connections.ui
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -142,6 +141,7 @@ import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.isAdaptiveTwoPaneSplit
 import org.meshtastic.core.ui.component.rememberShadowInset
+import org.meshtastic.core.ui.component.sidePagesTransition
 import org.meshtastic.core.ui.component.styledIndicator
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.AppSettingsAlt
@@ -706,8 +706,9 @@ fun ConnectionsScreen(
                     }
                 }
             }
-            Crossfade(
+            AnimatedContent(
                 targetState = slotPage,
+                transitionSpec = sidePagesTransition(),
                 modifier =
                 Modifier.fillMaxWidth().pointerInput(Unit) {
                     var drag = 0f

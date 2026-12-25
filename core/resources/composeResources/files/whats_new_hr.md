@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Veze: kartice triju uređaja glatko klize pri prebacivanju, bez skoka.
 - Zasloni s popisom čvorova sada koriste jedan zajednički popis, pa aplikacija manje opterećuje telefon i računalo.
 - Veze: „Poveži“ i „Ukloni s popisa“ stoje jedno uz drugo na cijeloj širini kartice.
 - Karta za ljevoruke: gumbi za zumiranje i oznaka karte premještaju se ulijevo, a ono što je bilo ulijevo premješta se udesno.

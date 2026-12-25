@@ -32,6 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- Connections: the cards of the three devices slide smoothly when you switch, without a jump.
 - Screens that list nodes now share one list, so the app puts less load on the phone and computer.
 - Connections: “Connect” and “Remove from the list” stand side by side across the whole card.
 - Map for the left-handed: the zoom buttons and the map credit move to the left, and what was on the left moves to the right.

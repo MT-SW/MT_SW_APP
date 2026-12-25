@@ -32,6 +32,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- Connessioni: le schede dei tre dispositivi scorrono in modo fluido al cambio, senza salti.
 - Le schermate con l’elenco dei nodi usano ora un unico elenco condiviso, così l’app pesa meno su telefono e computer.
 - Connessioni: «Connetti» e «Rimuovi dall'elenco» sono affiancati su tutta la larghezza della scheda.
 - Mappa per mancini: i pulsanti di zoom e la dicitura della mappa passano a sinistra, e ciò che era a sinistra passa a destra.

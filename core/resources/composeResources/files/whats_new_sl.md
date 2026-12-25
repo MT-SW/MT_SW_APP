@@ -32,6 +32,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- Povezave: kartice treh naprav se ob preklapljanju gladko premikajo, brez skoka.
 - Zasloni s seznamom vozlišč zdaj uporabljajo en skupni seznam, zato aplikacija manj obremenjuje telefon in računalnik.
 - Povezave: »Poveži« in »Odstrani s seznama« sta drug ob drugem na vsej širini kartice.
 - Zemljevid za levičarje: gumbi za povečavo in navedba zemljevida se premaknejo levo, kar je bilo levo, pa desno.

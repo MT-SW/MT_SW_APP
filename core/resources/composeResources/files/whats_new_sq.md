@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- Lidhjet: kartelat e tre pajisjeve rrëshqasin me qetësi kur ndërrohen, pa kërcim.
 - Ekranet me listën e nyjeve përdorin tani një listë të përbashkët, kështu aplikacioni e ngarkon më pak telefonin dhe kompjuterin.
 - Lidhjet: «Lidhu» dhe «Hiq nga lista» qëndrojnë njëra pranë tjetrës në gjithë gjerësinë e kartës.
 - Harta për të majtët: butonat e zmadhimit dhe kreditimi i hartës kalojnë majtas, ndërsa ajo që ishte majtas kalon djathtas.

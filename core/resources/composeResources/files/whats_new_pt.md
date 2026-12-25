@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- Ligações: os cartões dos três dispositivos deslizam suavemente ao mudar, sem saltos.
 - Os ecrãs com lista de nós partilham agora uma só lista, pelo que a aplicação sobrecarrega menos o telemóvel e o computador.
 - Ligações: «Ligar» e «Remover da lista» ficam lado a lado em toda a largura do cartão.
 - Mapa para canhotos: os botões de zoom e a referência do mapa passam para a esquerda, e o que estava à esquerda passa para a direita.

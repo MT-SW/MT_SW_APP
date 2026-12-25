@@ -397,6 +397,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * Połączenia: „Połącz” i „Usuń z listy” obok siebie.
 * Ekrany z listą węzłów korzystają z jednej wspólnej listy, więc aplikacja mniej obciąża telefon i komputer.
 * Rozmowa: pierwsza wiadomość wjeżdża od dołu jak następne.
+* Połączenia: płynne przełączanie kart urządzeń, bez skoku.
 * Połączenia: karty urządzeń Bluetooth nie przeskakują przy przewijaniu.
 * Mapa dla leworęcznych: przyciski przybliżania i informacja po lewej, reszta po prawej.
 * Wędrówki: opcje, które się nie mieszczą, przechodzą do następnego rzędu.
@@ -1708,6 +1709,7 @@ Every new change goes under the heading of the current version.
 * Connections: “Connect” and “Remove from the list” side by side.
 * Screens that list nodes now share one list, so the app puts less load on the phone and computer.
 * Chat: the first message slides in from the bottom like the next ones.
+* Connections: smooth switching between the device cards, without a jump.
 * Connections: Bluetooth device cards no longer jump while scrolling.
 * Map for the left-handed: zoom buttons and credit on the left, the rest on the right.
 * Hikes: options that do not fit go to the next row.

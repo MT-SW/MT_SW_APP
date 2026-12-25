@@ -32,6 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Conexiuni: cardurile celor trei dispozitive glisează fluid la schimbare, fără salt.
 - Ecranele cu lista de noduri folosesc acum o singură listă comună, așa că aplicația solicită mai puțin telefonul și calculatorul.
 - Conexiuni: „Conectare” și „Eliminați din listă” stau unul lângă altul pe toată lățimea cardului.
 - Harta pentru stângaci: butoanele de zoom și mențiunea hărții trec la stânga, iar ce era în stânga trece în dreapta.

@@ -32,6 +32,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Tengingar: spjöld þriggja tækja renna mjúklega til við skipti, án þess að stökkva.
 - Skjáir með hnútalista deila nú einum lista, svo appið reynir minna á símann og tölvuna.
 - Tengingar: „Tengja“ og „Fjarlægja af listanum“ standa hlið við hlið yfir alla breidd kortsins.
 - Kort fyrir örvhenta: zoom-hnapparnir og kortaskýringin færast til vinstri, og það sem var vinstra megin færist til hægri.

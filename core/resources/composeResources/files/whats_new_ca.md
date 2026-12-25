@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- Connexions: les targetes dels tres dispositius llisquen amb fluïdesa en canviar, sense salts.
 - Les pantalles amb llista de nodes comparteixen una sola llista, així l’aplicació carrega menys el telèfon i l’ordinador.
 - Connexions: «Connecta» i «Elimina de la llista» són una al costat de l'altra a tota l'amplada de la targeta.
 - Mapa per a esquerrans: els botons de zoom i la informació del mapa passen a l’esquerra, i el que era a l’esquerra passa a la dreta.

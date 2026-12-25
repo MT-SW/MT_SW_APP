@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- Conexións: as tarxetas dos tres dispositivos deslízanse con suavidade ao cambiar, sen saltos.
 - As pantallas con lista de nodos comparten unha soa lista, así a aplicación carga menos o teléfono e o ordenador.
 - Conexións: «Conectar» e «Eliminar da lista» están un ao lado do outro en toda a largura da tarxeta.
 - Mapa para zurdos: os botóns de zoom e a mención do mapa pasan á esquerda, e o que estaba á esquerda pasa á dereita.

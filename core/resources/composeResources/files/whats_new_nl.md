@@ -32,6 +32,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Verbindingen: de kaarten van de drie apparaten schuiven soepel over bij het wisselen, zonder sprong.
 - Schermen met een lijst van knooppunten delen nu één lijst, zodat de app telefoon en computer minder belast.
 - Verbindingen: „Verbinden” en „Verwijderen uit de lijst” staan naast elkaar over de hele breedte van de kaart.
 - Kaart voor linkshandigen: de zoomknoppen en de kaartvermelding verschuiven naar links, en wat links stond, verschuift naar rechts.

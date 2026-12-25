@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Ühendused: kolme seadme kaardid libisevad vahetamisel sujuvalt, ilma hüppeta.
 - Sõlmede loendiga vaated kasutavad nüüd ühte ühist loendit, nii koormab rakendus telefoni ja arvutit vähem.
 - Ühendused: „Ühenda“ ja „Eemalda loendist“ on kaardi kogu laiuses üksteise kõrval.
 - Kaart vasakukäelistele: suumimisnupud ja kaardi viide liiguvad vasakule ning see, mis oli vasakul, liigub paremale.

@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Connexions : les cartes des trois appareils glissent en douceur lors du changement, sans saut.
 - Les écrans avec une liste de nœuds partagent désormais une seule liste : l’application sollicite moins le téléphone et l’ordinateur.
 - Connexions : « Connecter » et « Retirer de la liste » sont côte à côte sur toute la largeur de la carte.
 - Carte pour les gauchers : les boutons de zoom et la mention de la carte passent à gauche, et ce qui était à gauche passe à droite.

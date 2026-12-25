@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- Ryšiai: trijų įrenginių kortelės perjungiant sklandžiai slysta, be šuolio.
 - Ekranai su mazgų sąrašu dabar naudoja vieną bendrą sąrašą, todėl programa mažiau apkrauna telefoną ir kompiuterį.
 - Ryšiai: „Prisijungti“ ir „Pašalinti iš sąrašo“ stovi greta visame kortelės plotyje.
 - Žemėlapis kairiarankiams: mastelio mygtukai ir žemėlapio nuoroda perkeliami į kairę, o tai, kas buvo kairėje, – į dešinę.

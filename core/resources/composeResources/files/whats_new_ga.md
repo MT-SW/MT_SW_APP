@@ -32,6 +32,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- Naisc: sleamhnaíonn cártaí na dtrí ghléas go réidh agus iad á n-athrú, gan léim.
 - Roinneann na scáileáin a bhfuil liosta nód orthu aon liosta amháin anois, agus mar sin cuireann an aip níos lú ualaigh ar an bhfón agus ar an ríomhaire.
 - Naisc: “Nasc” agus “Bain as an liosta” suite lena chéile ar leithead iomlán an chárta.
 - Léarscáil do lámh-chlé: téann cnaipí zúmála agus creidiúint na léarscáile ar clé, agus téann an rud a bhí ar clé ar dheis.

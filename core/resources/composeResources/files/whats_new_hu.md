@@ -32,6 +32,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- Kapcsolatok: a három eszköz kártyái simán csúsznak át váltáskor, ugrás nélkül.
 - A csomópontlistát mutató képernyők már egy közös listát használnak, így az alkalmazás kevésbé terheli a telefont és a számítógépet.
 - Kapcsolatok: a „Csatlakozás” és a „Törlés a listából” egymás mellett, a kártya teljes szélességében van.
 - Térkép balkezeseknek: a nagyítógombok és a térképforrás balra kerül, a bal oldalon lévő pedig jobbra.

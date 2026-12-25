@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- Anslutningar: korten för de tre enheterna glider jämnt vid byte, utan hopp.
 - Vyer med nodlista delar nu en enda lista, så appen belastar telefonen och datorn mindre.
 - Anslutningar: ”Anslut” och ”Ta bort från listan” står bredvid varandra över hela kortets bredd.
 - Karta för vänsterhänta: zoomknapparna och kartans källhänvisning flyttas till vänster, och det som var till vänster flyttas till höger.
