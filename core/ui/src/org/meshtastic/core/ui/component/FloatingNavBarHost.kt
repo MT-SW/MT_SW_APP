@@ -62,6 +62,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -345,6 +346,11 @@ internal fun FloatingNavBarHost(
             label = "BarWidth",
         )
     val inset by animateDpAsState(if (visible) with(density) { barHeightPx.toDp() } else 0.dp, label = "BarInset")
+    // The message bar already keeps clear of the system's own bar, which the measured height includes.
+    val barSpace = LocalBottomBarSpace.current
+    val systemBar = with(density) { WindowInsets.navigationBars.getBottom(this).toDp() }
+    SideEffect { barSpace?.value = (inset - systemBar).coerceAtLeast(0.dp) }
+    DisposableEffect(barSpace) { onDispose { barSpace?.value = 0.dp } }
     Surface(
         modifier = modifier.hideKeyboardOnTapOrScroll(),
         color = NavigationSuiteScaffoldDefaults.containerColor,

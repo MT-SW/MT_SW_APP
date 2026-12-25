@@ -27,6 +27,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -34,17 +35,25 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.util.LocalSnackbarManager
 import org.meshtastic.core.ui.util.SnackbarManager
+
+/** MT_SW: how much of the foot of the window the bottom tabs take, told by the bar to the message bar above it. */
+internal val LocalBottomBarSpace = staticCompositionLocalOf<MutableState<Dp>?> { null }
 
 /**
  * Shared composable that observes [SnackbarManager.events] and provides a global [SnackbarHostState].
@@ -76,11 +85,21 @@ fun MeshtasticSnackbarProvider(
         }
     }
 
+    val barSpace = remember { mutableStateOf(0.dp) }
     Box(modifier = modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalSnackbarManager provides snackbarManager, content = content)
+        CompositionLocalProvider(
+            LocalSnackbarManager provides snackbarManager,
+            LocalBottomBarSpace provides barSpace,
+            content = content,
+        )
         AnimatedSnackbarHost(
             hostState = snackbarHostState,
-            modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding().then(hostModifier),
+            // Above the bottom tabs, so they stay usable while a message shows.
+            modifier =
+            Modifier.align(Alignment.BottomCenter)
+                .safeDrawingPadding()
+                .padding(bottom = barSpace.value)
+                .then(hostModifier),
         )
     }
 }
