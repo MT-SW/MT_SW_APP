@@ -32,6 +32,8 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- Sohbette arama, sonuca yalnızca Enter tuşuna basıldıktan sonra gider ve bulunan kelimeler yuvarlatılmış altın rengi bir işaretle gösterilir.
+- Anten hesaplayıcı: “Sonucu kaydet” ve “Planlayıcıda kullan” yan yana durur, “−” ve “+” ise ortalanmış, uzun düğmelerdir.
 - **Alttaki mesaj çubuğu** alt sekmelerin hemen üstünde durur ve daha yavaş kayarak girip çıkar.
 - Açılır listelerin (ör. seri port, anten hesaplayıcı) alanları yuvarlaktır.
 - Alt sekmenin altın rengi ipucu, adı da dahil olmak üzere tüm düğmenin üstünde görünür.

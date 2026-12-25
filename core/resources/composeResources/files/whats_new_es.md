@@ -32,6 +32,8 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- La búsqueda en una conversación lleva al resultado solo después de pulsar Enter, y las palabras encontradas tienen una marca dorada redondeada.
+- Calculadora de antenas: «Guardar resultado» y «Usar en el planificador» están uno al lado del otro, y «−» y «+» son botones centrados y alargados.
 - **La barra de mensajes de abajo** queda justo encima de las pestañas inferiores y aparece y desaparece más despacio.
 - Las listas desplegables (por ejemplo, puerto serie, calculadora de antenas) tienen campos redondeados.
 - La pista dorada de una pestaña inferior aparece sobre todo el botón, incluido el nombre.

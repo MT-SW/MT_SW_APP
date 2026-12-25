@@ -32,6 +32,8 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- A busca em uma conversa só leva ao resultado depois do Enter, e as palavras encontradas ficam com um destaque dourado arredondado.
+- Calculadora de antenas: “Salvar resultado” e “Usar no planejador” ficam lado a lado, e “−” e “+” são botões centralizados e alongados.
 - **A barra de mensagens de baixo** fica logo acima das abas inferiores e entra e sai mais devagar.
 - As listas suspensas (por exemplo, porta serial, calculadora de antenas) têm campos arredondados.
 - A dica dourada de uma aba inferior aparece sobre o botão inteiro, incluindo o nome.

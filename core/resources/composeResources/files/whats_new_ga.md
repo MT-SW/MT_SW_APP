@@ -32,6 +32,8 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- Cuardach i gcomhrá téann go toradh ach tar éis Enter, agus tá na focail aimsithe ar mharc órga cruinn.
+- Áireamhán antenna: “Sábháil an toradh” agus “Úsáid sa phleanálaí” suite taobh le taobh, agus “−” agus “+” lárnaithe mar chnaipí fada.
 - **Barra teachtaireachtaí thíos** ina seasamh díreach os cionn na gcluaisíní thíos agus sleamhnaíonn sí isteach agus amach níos moille.
 - Tá réimsí cruinne ag liostaí anuas (m.sh. calafort sraithe, áireamhán antenna).
 - Cuireann leid órga cluaisín thíos taispeáint os cionn na cnaipe ar fad, an t-ainm san áireamh.

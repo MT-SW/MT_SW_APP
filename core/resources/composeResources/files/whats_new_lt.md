@@ -32,6 +32,8 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- Pokalbio paieška nukreipia į rezultatą tik paspaudus Enter, o rasti žodžiai paryškinti suapvalintu auksiniu fonu.
+- Antenų skaičiuotuvas: „Išsaugoti rezultatą“ ir „Naudoti planavimo įrankyje“ stovi greta, o „−“ ir „+“ – centruoti, pailgi mygtukai.
 - **Apatinė pranešimų juosta** stovi tiesiai virš apatinių skirtukų ir lėčiau įslysta bei išslysta.
 - Išskleidžiamieji sąrašai (pvz., nuoseklusis prievadas, antenų skaičiuoklė) turi suapvalintus laukus.
 - Auksinė apatinio skirtuko užuomina rodoma virš viso mygtuko, įskaitant pavadinimą.

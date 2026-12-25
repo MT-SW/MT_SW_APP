@@ -32,6 +32,8 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- Searching a conversation goes to a result only after Enter, and the words found sit on a rounded golden mark.
+- Antenna calculator: “Save result” and “Use in the planner” stand side by side, and “−” and “+” are centred, elongated buttons.
 - **The message bar at the bottom** stands just above the bottom tabs and slides in and out more slowly.
 - Drop-down lists (for example serial port, antenna calculator) have rounded fields.
 - The golden hint of a bottom tab appears over the whole button, the name included.

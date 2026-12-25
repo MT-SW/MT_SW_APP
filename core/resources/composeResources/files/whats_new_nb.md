@@ -32,6 +32,8 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- Søk i en samtale hopper til treffet først etter Enter, og funnede ord får en avrundet gylden markering.
+- Antennekalkulator: «Lagre resultat» og «Bruk i planleggeren» står ved siden av hverandre, og «−» og «+» er midtstilte, avlange knapper.
 - **Meldingslinjen nederst** står rett over de nederste fanene og glir inn og ut saktere.
 - Rullegardinlister (f.eks. seriell port, antennekalkulator) har avrundede felt.
 - Det gylne hintet til en nederst fane vises over hele knappen, også navnet.

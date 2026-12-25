@@ -32,6 +32,8 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Căutarea într-o conversație duce la rezultat abia după Enter, iar cuvintele găsite stau pe un fundal auriu rotunjit.
+- Calculator de antene: „Salvați rezultatul” și „Folosiți în planificator” stau unul lângă altul, iar „−” și „+” sunt butoane centrate, alungite.
 - **Bara de mesaje de jos** stă chiar deasupra filelor de jos și glisează mai încet înăuntru și afară.
 - Listele derulante (de exemplu portul serial, calculatorul de antene) au câmpuri rotunjite.
 - Sugestia aurie a unui file de jos apare peste întregul buton, inclusiv numele.

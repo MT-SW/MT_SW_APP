@@ -32,6 +32,8 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- Keskustelun haku siirtyy tulokseen vasta Enter-painalluksen jälkeen, ja löydetyt sanat ovat pyöristetyllä kultaisella korostuksella.
+- Antennilaskuri: ”Tallenna tulos” ja ”Käytä suunnittelijassa” ovat vierekkäin, ja ”−” ja ”+” ovat keskitettyjä, pitkänomaisia painikkeita.
 - **Alareunan viestipalkki** on aivan alalehtien yläpuolella ja liukuu sisään ja ulos hitaammin.
 - Pudotusvalikoilla (esim. sarjaportti, antennilaskuri) on pyöristetyt kentät.
 - Alalehden kultainen vihje näkyy koko painikkeen päällä, myös nimen.

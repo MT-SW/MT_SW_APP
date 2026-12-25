@@ -32,6 +32,8 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Leit í samtali fer á niðurstöðu aðeins eftir Enter, og orðin sem finnast standa á ávölu gylltu merki.
+- Loftnetsreiknir: „Vista niðurstöðu“ og „Nota í skipulagningu“ standa hlið við hlið, og „−“ og „+“ eru miðjuð, aflöng hnappar.
 - **Skilaboðastikan neðst** stendur rétt fyrir ofan neðri flipana og rennur inn og út hægar.
 - Fellilistar (t.d. raðtengi, loftnetsreiknir) eru með ávöl svæði.
 - Gullna ábendingin á neðri flipa birtist yfir öllum hnappinum, þar með talið heitinu.

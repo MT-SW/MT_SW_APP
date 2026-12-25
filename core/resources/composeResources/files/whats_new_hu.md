@@ -32,6 +32,8 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- A beszélgetésben való keresés csak az Enter után visz az találathoz, a megtalált szavak pedig kerekített arany kiemelést kapnak.
+- Antennakalkulátor: „Eredmény mentése” és „Használat a tervezőben” egymás mellett állnak, a „−” és a „+” pedig középre igazított, megnyújtott gombok.
 - **Az alsó üzenetsáv** közvetlenül az alsó fülek fölött áll, és lassabban csúszik be és ki.
 - A legördülő listák (pl. soros port, antennakalkulátor) lekerekített mezőkkel rendelkeznek.
 - Az alsó fül aranyszínű súgója a teljes gomb fölött jelenik meg, a névvel együtt.

@@ -32,6 +32,8 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Hledání v konverzaci přejde na výsledek až po stisku Enter a nalezená slova jsou označena zaobleným zlatým podkladem.
+- Kalkulačka antén: „Uložit výsledek“ a „Použít v plánovači“ stojí vedle sebe a „−“ a „+“ jsou vycentrovaná, podlouhlá tlačítka.
 - **Dolní lišta se zprávami** stojí těsně nad dolními záložkami a zasouvá se a schovává pomaleji.
 - Rozbalovací seznamy (např. sériový port, kalkulátor antén) mají zaoblená pole.
 - Zlatá nápověda dolní záložky se zobrazuje nad celým tlačítkem, včetně názvu.
