@@ -78,7 +78,7 @@ fun BitwisePreference(
             onValueChange = {},
             label = { Text(title) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            colors = ExposedDropdownMenuDefaults.textFieldColors(),
+            colors = inputFieldColors(),
             enabled = enabled,
             supportingText = { if (summary != null) Text(text = summary) },
             shape = InputFieldShape,
