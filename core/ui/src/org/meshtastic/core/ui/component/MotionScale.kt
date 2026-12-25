@@ -21,7 +21,9 @@ package org.meshtastic.core.ui.component
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
@@ -30,7 +32,9 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -44,6 +48,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.runtime.Composable
@@ -53,9 +58,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -372,7 +379,7 @@ private class HeightHolder {
  * changes on the way, so what is below does not jump when the pages differ in size.
  */
 @Composable
-fun sidePagesTransition(): AnimatedContentTransitionScope<Int>.() -> ContentTransform {
+fun sidePagesTransition(fade: Boolean = true): AnimatedContentTransitionScope<Int>.() -> ContentTransform {
     val scale = rememberMotionScale()
     return {
         if (scale <= 0f) {
@@ -380,56 +387,112 @@ fun sidePagesTransition(): AnimatedContentTransitionScope<Int>.() -> ContentTran
         } else {
             val ms = (SIDE_PAGE_MS * scale).roundToInt().coerceAtLeast(1)
             val side = if (targetState > initialState) 1 else -1
-            val enter = slideInHorizontally(tween(ms, easing = Decelerate)) { side * it / SIDE_PAGE_PART } +
-                fadeIn(tween(ms)) +
+            var enter = slideInHorizontally(tween(ms, easing = Decelerate)) { side * it / SIDE_PAGE_PART } +
                 scaleIn(tween(ms, easing = Decelerate), initialScale = SIDE_PAGE_SHRINK)
-            val exit = slideOutHorizontally(tween(ms, easing = Decelerate)) { -side * it / SIDE_PAGE_PART } +
-                fadeOut(tween(ms / 2)) +
+            var exit = slideOutHorizontally(tween(ms, easing = Decelerate)) { -side * it / SIDE_PAGE_PART } +
                 scaleOut(tween(ms, easing = Decelerate), targetScale = SIDE_PAGE_SHRINK)
+            if (fade) {
+                enter += fadeIn(tween(ms))
+                exit += fadeOut(tween(ms / 2))
+            }
             (enter togetherWith exit) using SizeTransform(clip = false) { _, _ -> tween(ms, easing = Decelerate) }
         }
     }
 }
 
 /**
- * MT_SW: what is on a card (its buttons and the lines that change with them) fades from one set to the next while the
- * card grows or shrinks to fit, at the pace of turning between cards. Nothing moves with animations off.
+ * MT_SW: a fade that never cuts off what is drawn outside the element. An ordinary see-through layer is as big as the
+ * element, so while it faded, our shadows and the white glow of the dark theme were left only in the rounded corners.
  */
 @Composable
-fun <S> cardContentTransition(): AnimatedContentTransitionScope<S>.() -> ContentTransform {
-    val scale = rememberMotionScale()
-    return {
-        if (scale <= 0f) {
-            (EnterTransition.None togetherWith ExitTransition.None) using SizeTransform(clip = false) { _, _ -> snap() }
-        } else {
-            val ms = (SIDE_PAGE_MS * scale).roundToInt().coerceAtLeast(1)
-            (fadeIn(tween(ms)) togetherWith fadeOut(tween(ms / 2))) using
-                SizeTransform(clip = false) { _, _ -> tween(ms, easing = Decelerate) }
+fun AnimatedVisibilityScope.SoftFade(inMs: Int, outMs: Int = inMs, content: @Composable () -> Unit) {
+    val shown by
+        transition.animateFloat(
+            transitionSpec = { tween(if (targetState == EnterExitState.Visible) inMs else outMs) },
+            label = "softFade",
+        ) {
+            if (it == EnterExitState.Visible) 1f else 0f
         }
+    Box(
+        modifier =
+        Modifier.graphicsLayer {
+            alpha = shown
+            compositingStrategy = CompositingStrategy.ModulateAlpha
+        },
+        propagateMinConstraints = true,
+    ) {
+        content()
     }
 }
 
 /**
- * MT_SW: shows [state] and, when it changes, fades to the new one with [cardContentTransition]. A change that leaves
- * [contentKey] the same (a counter going up) is drawn at once.
+ * MT_SW: shows [state] and, when it changes, fades to the new one while the room for it grows or shrinks, at the pace of
+ * turning between cards. A change that leaves [contentKey] the same (a counter going up) is drawn at once, and so is
+ * everything with the animations off.
  */
 @Composable
 fun <S> SwapMotion(
     state: S,
     modifier: Modifier = Modifier,
+    contentAlignment: Alignment = Alignment.TopStart,
     contentKey: (S) -> Any? = { it },
     content: @Composable (S) -> Unit,
 ) {
+    val scale = rememberMotionScale()
+    val ms = (SIDE_PAGE_MS * scale).roundToInt().coerceAtLeast(0)
     AnimatedContent(
         targetState = state,
         modifier = modifier,
-        transitionSpec = cardContentTransition(),
+        transitionSpec = {
+            (EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished) using
+                SizeTransform(clip = false) { _, _ -> if (ms == 0) snap() else tween(ms, easing = Decelerate) }
+        },
+        contentAlignment = contentAlignment,
         contentKey = contentKey,
         label = "swap",
     ) {
-        content(it)
+        SoftFade(inMs = ms, outMs = ms / 2) { content(it) }
     }
 }
+
+/** MT_SW: [ExpandMotion] for the cards: nothing outside the element is cut off while it opens or closes. */
+@Composable
+fun AppearMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val state = remember { MutableTransitionState(visible) }.apply { targetState = visible }
+    AppearMotion(state = state, modifier = modifier, content = content)
+}
+
+/** [AppearMotion] driven by a state, so that a part can also open the first time it is drawn. */
+@Composable
+fun AppearMotion(
+    state: MutableTransitionState<Boolean>,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE).coerceAtLeast(0)
+    AnimatedVisibility(
+        visibleState = state,
+        modifier = modifier,
+        enter =
+        if (ms == 0) EnterTransition.None else expandVertically(tween(ms, easing = Decelerate), clip = false),
+        exit =
+        if (ms == 0) ExitTransition.None else shrinkVertically(tween(ms, easing = Decelerate), clip = false),
+    ) {
+        SoftFade(ms) { content() }
+    }
+}
+
+/** [AppearMotion] for a part that shows a [value]: while it closes, it still shows the last one. */
+@Composable
+fun <T : Any> AppearMotion(value: T?, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
+    val last = remember { LastValue<T>() }
+    if (value != null) last.value = value
+    AppearMotion(visible = value != null, modifier = modifier) { last.value?.let { content(it) } }
+}
+
+/** How long turning to the next card takes, by the animation scale; 0 with the animations off. */
+@Composable
+fun rememberSidePageMillis(): Int = (SIDE_PAGE_MS * rememberMotionScale()).roundToInt().coerceAtLeast(0)
 
 private const val SIDE_PAGE_MS = ITEM_MS * 2
 private const val SIDE_PAGE_PART = 4

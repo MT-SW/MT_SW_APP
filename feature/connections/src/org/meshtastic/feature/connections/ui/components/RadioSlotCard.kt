@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.connections.ui.components
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,11 +51,11 @@ import org.meshtastic.core.resources.radio_slot_position
 import org.meshtastic.core.resources.radio_slot_use
 import org.meshtastic.core.resources.radio_status_connecting
 import org.meshtastic.core.resources.radio_status_disconnected
+import org.meshtastic.core.ui.component.AppearMotion
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.RadioPlate
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TextButton
-import org.meshtastic.core.ui.component.cardContentTransition
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -96,7 +95,7 @@ fun RadioSlotCard(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
-            ExpandMotion(
+            AppearMotion(
                 visible = radio != null && offersProfileWindows,
                 modifier = Modifier.align(Alignment.CenterEnd),
             ) {
@@ -109,13 +108,11 @@ fun RadioSlotCard(
             modifier = Modifier.size(40.dp),
             tint = MaterialTheme.colorScheme.outlineVariant,
         )
-        AnimatedContent(
-            targetState = SlotBody(radio, elsewhereButtons, ownButtons),
+        SwapMotion(
+            SlotBody(radio, elsewhereButtons, ownButtons),
             modifier = Modifier.fillMaxWidth(),
-            transitionSpec = cardContentTransition(),
             // A line of progress that only counts up is not a new set of things.
             contentKey = { it.key },
-            label = "radio_slot_body",
         ) { (radio, elsewhereButtons, ownButtons) ->
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -259,8 +256,7 @@ private fun RadioSlotButtons(
 private fun RadioStateText(radio: RadioChoice) {
     // MT_SW: where there are separate windows, a connected device that none of them shows works in the background.
     val background = radio.status == RadioStatus.Connected && radio.progress == null && AppProfiles.windows != null
-    Text(
-        text =
+    val line =
         radio.progress
             ?: when (radio.status) {
                 RadioStatus.Connected ->
@@ -270,9 +266,20 @@ private fun RadioStateText(radio: RadioChoice) {
 
                 RadioStatus.Connecting -> stringResource(Res.string.radio_status_connecting)
                 RadioStatus.Disconnected -> stringResource(Res.string.radio_status_disconnected)
-            },
-        style = MaterialTheme.typography.bodyMedium,
-        color =
-        if (background) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+            }
+    // A step that only counts up is drawn at once; a new one fades in.
+    SwapMotion(
+        line,
+        modifier = Modifier.fillMaxWidth(),
+        contentAlignment = Alignment.TopCenter,
+        contentKey = { it.filterNot(Char::isDigit) },
+    ) {
+        Text(
+            text = it,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium,
+            color =
+            if (background) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }

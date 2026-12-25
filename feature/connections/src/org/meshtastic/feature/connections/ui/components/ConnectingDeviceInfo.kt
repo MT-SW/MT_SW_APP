@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.connections.ui.components
 
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -58,8 +60,8 @@ import org.meshtastic.core.resources.connection_stopped_retrying_select
 import org.meshtastic.core.resources.disconnect
 import org.meshtastic.core.resources.reconnecting
 import org.meshtastic.core.resources.stop_connecting
+import org.meshtastic.core.ui.component.AppearMotion
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SwapMotion
@@ -154,33 +156,37 @@ fun ConnectingDeviceInfo(
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
-                ExpandMotion(value = localized) { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
-                ExpandMotion(value = detail.failure) { failure ->
+                AppearMotion(value = localized) { line ->
+                    SwapMotion(line, contentKey = { it.filterNot(Char::isDigit) }) {
+                        Text(text = it, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                AppearMotion(value = detail.failure) { failure ->
                     Text(
                         text = stringResource(failure),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
-                ExpandMotion(visible = detail.canConnect) {
+                AppearMotion(visible = detail.canConnect) {
                     Text(
                         text = stringResource(Res.string.connection_stopped_retrying_select),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
             }
-            ExpandMotion(value = corner, modifier = Modifier.align(Alignment.Top)) { CardCorner(it) }
+            AppearMotion(value = corner, modifier = Modifier.align(Alignment.Top)) { CardCorner(it) }
         }
 
         // MT_SW: the steps of this attempt as a short list, finished ones ticked.
-        SwapMotion(connectionState, contentKey = { it::class }) { ConnectionSteps(it) }
+        ConnectionSteps(connectionState)
 
         SwapMotion(ownButtons, contentKey = { it != null }) { own ->
             if (own != null) {
                 own()
             } else {
                 Column {
-                    ExpandMotion(visible = detail.canConnect, modifier = Modifier.fillMaxWidth()) {
+                    AppearMotion(visible = detail.canConnect, modifier = Modifier.fillMaxWidth()) {
                         Button(onClick = onClickConnect, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(Res.string.connect))
                         }
@@ -267,18 +273,29 @@ private fun ConnectionSteps(state: ConnectionState) {
     val inProgress = steps.last().takeIf { state !is ConnectionState.Connected }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         steps.forEach { step ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (step == inProgress) {
-                    ProgressSpinner(size = 16.dp)
-                } else {
-                    Icon(
-                        imageVector = MeshtasticIcons.Check,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
+            key(step) {
+                // Each step opens as it is reached.
+                val opened = remember { MutableTransitionState(false) }.apply { targetState = true }
+                AppearMotion(state = opened) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        SwapMotion(step == inProgress) { running ->
+                            if (running) {
+                                ProgressSpinner(size = 16.dp)
+                            } else {
+                                Icon(
+                                    imageVector = MeshtasticIcons.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
+                        Text(text = stringResource(step), style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
-                Text(text = stringResource(step), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

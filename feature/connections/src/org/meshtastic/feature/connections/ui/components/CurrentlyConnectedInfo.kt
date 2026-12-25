@@ -54,7 +54,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.disconnect
 import org.meshtastic.core.resources.rssi
 import org.meshtastic.core.resources.unknown
-import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.AppearMotion
 import org.meshtastic.core.ui.component.MaterialBatteryInfo
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.Rssi
@@ -161,8 +161,8 @@ fun CurrentlyConnectedInfo(
                 unknownLabel = text.unknownLabel,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                ExpandMotion(value = rssi.takeIf { bleDevice != null }) { Rssi(rssi = it, label = text.rssiLabel) }
-                ExpandMotion(value = corner) { CardCorner(it) }
+                AppearMotion(value = rssi.takeIf { bleDevice != null }) { Rssi(rssi = it, label = text.rssiLabel) }
+                AppearMotion(value = corner) { CardCorner(it) }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -173,7 +173,7 @@ fun CurrentlyConnectedInfo(
                     Text(text = it, style = MaterialTheme.typography.titleMediumEmphasized)
                 }
 
-                ExpandMotion(value = text.firmwareVersion) { firmwareVersion ->
+                AppearMotion(value = text.firmwareVersion) { firmwareVersion ->
                     Text(
                         text = firmwareVersion,
                         style = MaterialTheme.typography.bodySmall,
@@ -184,11 +184,11 @@ fun CurrentlyConnectedInfo(
             }
         }
 
-        ExpandMotion(value = text.loraSummary) { summary ->
+        AppearMotion(value = text.loraSummary) { summary ->
             SwapMotion(summary) { LoraRow(summary = it, onClick = onClickLora) }
         }
 
-        ExpandMotion(value = onPrintLabel) { ConnectLabelButton(onClick = it) }
+        AppearMotion(value = onPrintLabel) { ConnectLabelButton(onClick = it) }
 
         SwapMotion(ownButtons, contentKey = { it != null }) { own ->
             own?.invoke() ?: DisconnectButton(onClick = onClickDisconnect, label = text.disconnectLabel)
