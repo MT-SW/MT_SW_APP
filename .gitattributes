@@ -11,3 +11,6 @@
 *.mp3 binary
 *.wav binary
 *.ogg binary
+
+# Windows scripts keep their CRLF line endings
+*.bat -text

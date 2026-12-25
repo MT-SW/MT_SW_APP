@@ -41,6 +41,10 @@ Gdy strona ma być pod ścieżką (np. `example.pl/aplikacja/`), pośrednik ma o
 
 Przeglądarka nie łączy się sama z portem 4403. Serwer uruchomiony na własnym komputerze z `--radio-relay` pośredniczy: w aplikacji wystarczy wpisać adres IP radia i zostawić port pusty. Niczego nie zapisuje, łączy tylko z adresami sieci domowej i nie jest dla strony wystawionej publicznie (nie dodawaj tej opcji na serwerze). Tak uruchamia go `webRun`.
 
+## Testy na Windowsie
+
+Po rozpakowaniu paczki z `webZip` kliknij dwa razy `server\web\start-windows.bat`. Uruchomi serwer na tym komputerze (z pośrednictwem do radia) i otworzy `http://localhost:8765`. Potrzebny Python 3.10 lub nowszy. Zatrzymanie: zamknij okno. Logi trafiają do `build\web-logs`.
+
 ## Testy w sieci domowej po adresie IP (Linux bez ekranu)
 
 Bez domeny i bez dodatkowych programów (potrzebne `python3` i `openssl`). Po rozpakowaniu paczki, w jej folderze:
