@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mirror_key_left
-import org.meshtastic.core.ui.input.INPUT_LEFT
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

@@ -144,7 +144,7 @@ class NodeListViewModelTest {
     @Test
     fun `the filtered list is not queried while no screen shows it`() = runTest {
         val nodesFlow = MutableStateFlow<List<Node>>(emptyList())
-        getFilteredNodesUseCase.nodes = nodesFlow
+        every { getFilteredNodesUseCase(any(), any()) } returns nodesFlow
 
         createViewModel()
 

@@ -18,10 +18,7 @@ package org.meshtastic.core.service.background
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,11 +40,14 @@ import org.meshtastic.sdk.WireFraming
 private const val READY_MS = 50_000L
 
 /** MT_SW: the link of a separate window: it goes through the main window, which has the real one. */
-internal class RelayRadioTransport(private val relay: RadioRelay, private val address: String) : RadioTransport {
+internal class RelayRadioTransport(
+    private val relay: RadioRelay,
+    private val address: String,
+    private val scope: CoroutineScope,
+) : RadioTransport {
     override val identity = TransportIdentity("mtsw-relay")
     private val status = MutableStateFlow<TransportState>(TransportState.Disconnected)
     override val state: StateFlow<TransportState> = status
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val frames = Channel<Frame>(Channel.UNLIMITED)
     private var connection: RelayConnection? = null
     private var reading: Job? = null
@@ -62,7 +62,6 @@ internal class RelayRadioTransport(private val relay: RadioRelay, private val ad
                 channel.incoming.collect { message ->
                     when (message.firstOrNull()) {
                         RelayMessage.READY -> ready.complete(Unit)
-
                         RelayMessage.FRAME -> frames.trySend(frameOf(message.copyOfRange(1, message.size)))
                     }
                 }
@@ -89,7 +88,6 @@ internal class RelayRadioTransport(private val relay: RadioRelay, private val ad
         connection?.close()
         connection = null
         reading?.cancel()
-        scope.cancel()
         frames.close()
         status.value = TransportState.Disconnected
     }

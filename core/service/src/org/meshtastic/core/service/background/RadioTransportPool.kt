@@ -151,14 +151,13 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
 
     /** The entry of [address], made when there is none. Created under the lock so a device never has two. */
     private fun entryFor(address: String): Entry? = synchronized(lock) {
-        entries[address]
-            ?: transportFor(address)?.let { Entry(address, it).also { e -> entries[address] = e } }
+        entries[address] ?: transportFor(address)?.let { Entry(address, it).also { e -> entries[address] = e } }
     }
 
     /** A separate window reaches its device through the main one, never by a link of its own. */
     private fun transportFor(address: String): RadioTransport? {
         val relay = RadioRelayControls.current?.takeUnless { AppProfiles.isMain }
-        return if (relay != null) RelayRadioTransport(relay, address) else source.transportFor(address)
+        return if (relay != null) RelayRadioTransport(relay, address, poolScope) else source.transportFor(address)
     }
 
     /** Connects the transport of [entry] once; later callers wait for the same attempt. */
@@ -417,8 +416,8 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     /**
-     * The separate window is gone; the link stays for whoever else uses it. With nobody else it is kept a moment, because
-     * a window that only reopens its channel must not make the radio disconnect.
+     * The separate window is gone; the link stays for whoever else uses it. With nobody else it is kept a moment,
+     * because a window that only reopens its channel must not make the radio disconnect.
      */
     fun detachRelay(address: String, end: RelayEnd) {
         synchronized(lock) {
