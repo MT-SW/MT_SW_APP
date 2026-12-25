@@ -32,6 +32,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- Alle de andre inndatafeltene i appen (innstillinger, kanaler, kart, meldinger) har avrundede hjørner.
 - Inntastingsfeltene i nodedetaljene har avrundede hjørner, som resten.
 - Hint over knappene i nodedetaljene er gylne stolper som vokser ut av knappen, med tydeligere navn.
 - I nodedetaljer har markørutheving avrundede hjørner og blir værende innenfor kortet.

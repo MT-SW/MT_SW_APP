@@ -32,6 +32,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- Az alkalmazás összes többi beviteli mezője (beállítások, csatornák, térkép, üzenetek) lekerekített sarkú.
 - A csomóponti részletek beviteli mezői lekerekített sarkúak, mint a többi.
 - A csomópont részleteinek gombjai feletti súgók aranysávok, amelyek a gombból nőnek ki, világosabb nevekkel.
 - A csomóponti részletekben a mutatóra kattintás kiemelése kerekített sarkú, és a kártyán belül marad.

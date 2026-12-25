@@ -32,6 +32,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Všetky ostatné vstupné polia v aplikácii (nastavenia, kanály, mapa, správy) majú zaoblené rohy.
 - Vstupné polia v detailoch uzla majú zaoblené rohy ako ostatné.
 - Nápovedy nad tlačidlami v podrobnostiach uzla sú zlaté pásy, ktoré vyrastajú z tlačidla, s jasnejšími názvami.
 - V detailoch uzla má zvýraznenie pri prejdení myšou zaoblené rohy a zostáva vnútri karty.

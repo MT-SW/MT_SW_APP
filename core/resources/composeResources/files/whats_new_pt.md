@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- Todos os outros campos de entrada da aplicação (definições, canais, mapa, mensagens) têm cantos arredondados.
 - Os campos de introdução nos detalhes do nó têm cantos arredondados, como o resto.
 - As sugestões sobre os botões nos detalhes do nó são barras douradas que saem do botão, com nomes mais claros.
 - Nos detalhes do nó, o realce ao passar o ponteiro tem cantos arredondados e fica dentro do cartão.

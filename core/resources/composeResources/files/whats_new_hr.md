@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Sva ostala polja za unos u aplikaciji (postavke, kanali, karta, poruke) imaju zaobljene kutove.
 - Polja za unos u pojedinostima čvora imaju zaobljene kutove kao i ostala.
 - Savjeti iznad gumba u pojedinostima čvora su zlatne trake koje izlaze iz gumba, s jasnijim nazivima.
 - U pojedinostima čvora isticanje pokazivačem ima zaobljene kutove i ostaje unutar kartice.

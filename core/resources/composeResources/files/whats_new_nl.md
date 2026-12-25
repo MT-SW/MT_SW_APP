@@ -32,6 +32,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Alle andere invoervelden van de app (instellingen, kanalen, kaart, berichten) hebben afgeronde hoeken.
 - De invoervelden in de knoopdetails hebben afgeronde hoeken, net als de rest.
 - Hints boven de knoppen in de knooppdetails zijn gouden balken die uit de knop groeien, met duidelijkere namen.
 - In de knoopdetails hebben de markeringen bij de aanwijzer afgeronde hoeken en blijven ze binnen de kaart.

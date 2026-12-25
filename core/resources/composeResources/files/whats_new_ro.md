@@ -32,6 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Toate celelalte câmpuri de introducere din aplicație (setări, canale, hartă, mesaje) au colțuri rotunjite.
 - Câmpurile de introducere din detaliile nodului au colțuri rotunjite, ca restul.
 - Sugestiile de deasupra butoanelor din detaliile nodului sunt bare aurii care ies din buton, cu nume mai clare.
 - În detaliile nodului, evidențierea la cursor are colțuri rotunjite și rămâne în interiorul cardului.

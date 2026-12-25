@@ -32,6 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- All the other input fields of the app (settings, channels, map, messages) have rounded corners.
 - The input fields in node details have rounded corners like the rest.
 - Hints over the buttons in node details are golden bars that grow out of the button, with clearer names.
 - In node details the pointer now highlight has rounded corners and stays inside the card.
