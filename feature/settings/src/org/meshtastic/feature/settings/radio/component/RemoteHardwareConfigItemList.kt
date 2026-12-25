@@ -17,7 +17,6 @@
 package org.meshtastic.feature.settings.radio.component
 
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,7 +66,6 @@ fun RemoteHardwareConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Un
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -78,7 +76,6 @@ fun RemoteHardwareConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Un
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.allow_undefined_pin_access = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 EditListPreference(

@@ -18,7 +18,6 @@ package org.meshtastic.feature.settings.radio.component
 
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -113,7 +112,6 @@ fun CannedMessageConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Uni
                         onCheckedChange = {
                             formState.value = formState.value.newBuilder().also { wb -> wb.enabled = it }.build()
                         },
-                        containerColor = CardDefaults.cardColors().containerColor,
                     )
                     HorizontalDivider()
                 }
@@ -126,7 +124,6 @@ fun CannedMessageConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Uni
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.rotary1_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 EditTextPreference(
@@ -208,7 +205,6 @@ fun CannedMessageConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Uni
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.updown1_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 if (
@@ -236,7 +232,6 @@ fun CannedMessageConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Uni
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.send_bell = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 EditTextPreference(

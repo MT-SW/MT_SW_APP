@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.settings.radio.component
 
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -79,7 +78,6 @@ fun RangeTestConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 IntervalPreference(
@@ -104,7 +102,6 @@ fun RangeTestConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.save = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }

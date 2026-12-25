@@ -19,7 +19,6 @@ package org.meshtastic.feature.settings.radio.component
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -218,7 +217,6 @@ fun ExternalNotificationConfigScreenCommon(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }
@@ -234,7 +232,6 @@ fun ExternalNotificationConfigScreenCommon(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.alert_message = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -247,7 +244,6 @@ fun ExternalNotificationConfigScreenCommon(
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.alert_message_buzzer = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -260,7 +256,6 @@ fun ExternalNotificationConfigScreenCommon(
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.alert_message_vibra = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }
@@ -276,7 +271,6 @@ fun ExternalNotificationConfigScreenCommon(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.alert_bell = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -288,7 +282,6 @@ fun ExternalNotificationConfigScreenCommon(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.alert_bell_buzzer = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -300,7 +293,6 @@ fun ExternalNotificationConfigScreenCommon(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.alert_bell_vibra = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }
@@ -330,7 +322,6 @@ fun ExternalNotificationConfigScreenCommon(
                         onCheckedChange = {
                             formState.value = formState.value.newBuilder().also { wb -> wb.active = it }.build()
                         },
-                        containerColor = CardDefaults.cardColors().containerColor,
                     )
                 }
                 HorizontalDivider()
@@ -357,7 +348,6 @@ fun ExternalNotificationConfigScreenCommon(
                         onCheckedChange = {
                             formState.value = formState.value.newBuilder().also { wb -> wb.use_pwm = it }.build()
                         },
-                        containerColor = CardDefaults.cardColors().containerColor,
                     )
                 }
                 HorizontalDivider()
@@ -451,7 +441,6 @@ fun ExternalNotificationConfigScreenCommon(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.use_i2s_as_buzzer = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }

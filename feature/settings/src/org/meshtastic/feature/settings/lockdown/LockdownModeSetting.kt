@@ -35,7 +35,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
@@ -87,7 +86,6 @@ fun ColumnScope.LockdownModeSetting(
     lockdownState: LockdownState,
     tokenInfo: LockdownTokenInfo?,
     connected: Boolean,
-    containerColor: Color,
     onEnable: (passphrase: String, boots: Int, hours: Int, sessionMinutes: Int) -> Unit,
     onDisable: (passphrase: String) -> Unit,
     onLockNow: () -> Unit,
@@ -121,7 +119,6 @@ fun ColumnScope.LockdownModeSetting(
         checked = lockdownOn,
         enabled = toggleEnabled,
         onCheckedChange = { turnOn -> if (turnOn) showEnableDialog = true else showDisableDialog = true },
-        containerColor = containerColor,
     )
 
     if (unlocked) {

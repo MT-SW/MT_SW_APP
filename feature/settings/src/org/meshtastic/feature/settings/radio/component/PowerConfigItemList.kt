@@ -17,7 +17,6 @@
 package org.meshtastic.feature.settings.radio.component
 
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -85,7 +84,6 @@ fun PowerConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.is_power_saving = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 IntervalPreference(
@@ -113,7 +111,6 @@ fun PowerConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                                 .also { wb -> wb.adc_multiplier_override = if (it) 1.0f else 0.0f }
                                 .build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 if (formState.value.adc_multiplier_override > 0f) {
                     HorizontalDivider()

@@ -21,7 +21,6 @@ package org.meshtastic.feature.settings.radio.component
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -96,7 +95,6 @@ internal fun LocalStatsCard(
                     checked = form.local_stats_enabled,
                     enabled = rowsEnabled,
                     onCheckedChange = { onFormChange(form.copy(local_stats_enabled = it)) },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 val basicItems =
@@ -119,7 +117,6 @@ internal fun LocalStatsCard(
                     checked = form.local_stats_extended_enabled,
                     enabled = rowsEnabled,
                     onCheckedChange = { onFormChange(form.copy(local_stats_extended_enabled = it)) },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 val extItems =

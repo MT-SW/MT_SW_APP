@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.settings.radio.component
 
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -133,7 +132,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                             formState.value =
                                 formState.value.newBuilder().also { wb -> wb.device_telemetry_enabled = it }.build()
                         },
-                        containerColor = CardDefaults.cardColors().containerColor,
                     )
                     HorizontalDivider()
                 }
@@ -166,7 +164,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.environment_measurement_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 val envItems =
@@ -201,7 +198,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.environment_screen_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -214,7 +210,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.environment_display_fahrenheit = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -227,7 +222,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.air_quality_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 val airItems =
@@ -260,7 +254,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                             formState.value =
                                 formState.value.newBuilder().also { wb -> wb.air_quality_screen_enabled = it }.build()
                         },
-                        containerColor = CardDefaults.cardColors().containerColor,
                     )
                     HorizontalDivider()
                 }
@@ -274,7 +267,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.power_measurement_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 val powerItems =
@@ -306,7 +298,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.power_screen_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }

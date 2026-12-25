@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.settings.radio.component
 
-import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -99,6 +98,5 @@ internal fun LicensedModeSetting(
                 onCheckedChange(licensed)
             }
         },
-        containerColor = CardDefaults.cardColors().containerColor,
     )
 }

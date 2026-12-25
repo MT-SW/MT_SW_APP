@@ -20,7 +20,6 @@ package org.meshtastic.feature.settings.radio.component
 
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -317,7 +316,6 @@ fun LoRaConfigScreen(
                                 .build()
                                 .withSlotAfter(before = formState.value, radio = loraConfig)
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 if (formState.value.use_preset) {
@@ -401,7 +399,6 @@ fun LoRaConfigScreen(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.ignore_mqtt = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -413,7 +410,6 @@ fun LoRaConfigScreen(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.config_ok_to_mqtt = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -425,7 +421,6 @@ fun LoRaConfigScreen(
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.tx_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -438,7 +433,6 @@ fun LoRaConfigScreen(
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.override_duty_cycle = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 // The schema declares this bound; a pin that drops it must fail here rather than unbound the picker.
@@ -498,7 +492,6 @@ fun LoRaConfigScreen(
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.sx126x_rx_boosted_gain = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 FrequencyOverridePreference(
@@ -572,7 +565,6 @@ fun LoRaConfigScreen(
                             formState.value =
                                 formState.value.newBuilder().also { wb -> wb.pa_fan_disabled = it }.build()
                         },
-                        containerColor = CardDefaults.cardColors().containerColor,
                     )
                 }
                 TransparentModeRow(isLocal = state.isLocal, connected = state.connected, formState = formState)

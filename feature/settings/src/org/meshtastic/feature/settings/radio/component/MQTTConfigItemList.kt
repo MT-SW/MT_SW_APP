@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -200,7 +199,6 @@ fun MQTTConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     // switch live while the proxy is running so it can always be turned off.
                     enabled = state.connected && (mqttProxyActive || canProxy),
                     onCheckedChange = viewModel::setMqttProxyActive,
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }
@@ -220,7 +218,6 @@ fun MQTTConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 MqttAddressAndProbe(
@@ -266,7 +263,6 @@ fun MQTTConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     onCheckedChange = {
                         formState.value = formState.value.newBuilder().also { wb -> wb.encryption_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 if (capabilities.offers(ModuleConfig.MQTTConfig.json_enabled, isSet = formState.value.json_enabled)) {
@@ -279,7 +275,6 @@ fun MQTTConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         onCheckedChange = {
                             formState.value = formState.value.newBuilder().also { wb -> wb.json_enabled = it }.build()
                         },
-                        containerColor = CardDefaults.cardColors().containerColor,
                     )
                     HorizontalDivider()
                 }
@@ -329,7 +324,6 @@ fun MQTTConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.proxy_to_client_enabled = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
             }
         }
@@ -421,7 +415,6 @@ internal fun MqttTlsPreference(
         enabled = enabled,
         modifier = Modifier.settingsField(Res.string.schema_mqtt_tls_enabled).testTag(MQTT_TLS_SWITCH_TEST_TAG),
         onCheckedChange = onCheckedChange,
-        containerColor = CardDefaults.cardColors().containerColor,
     )
 }
 

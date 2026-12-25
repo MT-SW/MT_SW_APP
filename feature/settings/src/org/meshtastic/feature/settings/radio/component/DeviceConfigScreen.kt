@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -214,7 +213,6 @@ fun DeviceConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Unit
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.double_tap_as_button_press = it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
 
                 InsetDivider()
@@ -229,7 +227,6 @@ fun DeviceConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Unit
                         formState.value =
                             formState.value.newBuilder().also { wb -> wb.disable_triple_click = !it }.build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
 
                 InsetDivider()
@@ -376,7 +373,6 @@ internal fun LedHeartbeatPreference(enabled: Boolean, heartbeatDisabled: Boolean
         checked = heartbeatDisabled,
         enabled = enabled,
         onCheckedChange = onCheckedChange,
-        containerColor = CardDefaults.cardColors().containerColor,
     )
 }
 

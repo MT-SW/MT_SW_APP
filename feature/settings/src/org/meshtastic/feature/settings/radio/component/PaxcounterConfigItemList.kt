@@ -17,7 +17,6 @@
 package org.meshtastic.feature.settings.radio.component
 
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -87,7 +86,6 @@ private fun PaxcounterSettings(formState: ConfigState<ModuleConfig.PaxcounterCon
             checked = formState.value.enabled,
             enabled = enabled,
             onCheckedChange = { formState.value = formState.value.newBuilder().also { wb -> wb.enabled = it }.build() },
-            containerColor = CardDefaults.cardColors().containerColor,
         )
         HorizontalDivider()
         IntervalPreference(

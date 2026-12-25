@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -222,7 +221,6 @@ fun MeshBeaconConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, 
                                 .also { wb -> wb.flags = formState.value.flags.withFlag(listenFlag, it) }
                                 .build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
                 SwitchPreference(
@@ -237,7 +235,6 @@ fun MeshBeaconConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, 
                                 .also { wb -> wb.flags = formState.value.flags.withFlag(broadcastFlag, it) }
                                 .build()
                     },
-                    containerColor = CardDefaults.cardColors().containerColor,
                 )
                 if (!radioLora.use_preset) {
                     HorizontalDivider()
@@ -344,7 +341,6 @@ internal fun LegacySplitPreference(flags: Int, broadcastGate: BeaconBroadcastGat
         checked = flags.hasFlag(legacySplitFlag),
         enabled = broadcastGate.sectionsEnabled,
         onCheckedChange = { checked -> onFlagsChange(flags.withFlag(legacySplitFlag, checked)) },
-        containerColor = CardDefaults.cardColors().containerColor,
     )
 }
 

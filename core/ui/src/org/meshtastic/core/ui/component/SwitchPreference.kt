@@ -53,19 +53,20 @@ fun SwitchPreference(
     enabled: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     padding: PaddingValues? = null,
-    containerColor: Color? = null,
     loading: Boolean = false,
     icon: ImageVector? = null,
 ) {
     // MT_SW: a switched-on row no longer gets Material's flat blue-grey fill. It gets a soft glass tint in the colour
     // of
     // the theme (lighter at the top) and a thin outline on the left, which fits the dark and the light look.
+    // No fill of its own: a row with one showed as a square patch of another shade on the rounded card under it.
     val currentColors =
         ListItemDefaults.colors(
-            containerColor = containerColor ?: Color.Unspecified,
+            containerColor = Color.Transparent,
             selectedContainerColor = Color.Transparent,
+            disabledContainerColor = Color.Transparent,
         )
-    val tinted = Modifier.switchOnGlass(checked && enabled && containerColor == null)
+    val tinted = Modifier.switchOnGlass(checked && enabled)
 
     ListItem(
         checked = checked,
