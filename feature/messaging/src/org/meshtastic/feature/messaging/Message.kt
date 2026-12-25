@@ -556,6 +556,13 @@ fun MessageScreen(
         val index = pagedMessages.loadUpTo(targetUuid)
         // MT_SW: a calm ride without the jump close first; the next result bends the ride instead of stopping it.
         if (index != -1) {
+            // A page just read is in the data before the list has laid it out, and the list does not scroll to a row
+            // it does not know yet: the oldest result, at the end of a new page, stayed out of view.
+            val laidOut =
+                withTimeoutOrNull(PAGE_WAIT_MS) {
+                    snapshotFlow { listState.layoutInfo.totalItemsCount > index }.first { it }
+                }
+            if (laidOut == null) Logger.w { "Wyszukiwanie: lista nie doszła do pozycji $index" }
             listState.steerToIndex(index, searchMomentum, searchGlideMs, searchDensity)
         }
     }
