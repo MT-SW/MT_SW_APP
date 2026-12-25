@@ -1176,6 +1176,7 @@ private fun FeederEditor(cfg: FeederConfig, mhz: Double, sep: String, onChange: 
             },
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
+            leftGap = 16.dp,
         ) {
             Text(
                 stringResource(Res.string.planner_feeder_connector_count),
