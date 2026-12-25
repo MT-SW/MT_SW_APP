@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- Visi patarimai auksiniai, kaip mazgo išsamiose, o eilutės paryškinimas turi suapvalintus kampus.
 - Įvesties lauko įrašymo (ir siuntimo) piktograma šviečia auksine spalva, kai yra ką įrašyti ar išsiųsti.
 - Visi kiti programos įvesties laukai (nustatymai, kanalai, žemėlapis, žinutės) turi suapvalintus kampus.
 - Mazgo išsamios informacijos įvedimo laukai turi suapvalintus kampus kaip ir kiti.

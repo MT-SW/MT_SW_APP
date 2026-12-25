@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Tout konsèy yo se lò tankou nan detay nœud la, epi evidans liy lan gen kwen awondi.
 - Ikòn anrejistre (ak voye) nan yon chan klere an lò lè gen yon bagay pou anrejistre oswa voye.
 - Tout lòt chan antre (paramèt, kanal, kat, mesaj) gen kwen wondi.
 - Chan antre nan detay nœud yo gen kwen awondi tankou rès yo.

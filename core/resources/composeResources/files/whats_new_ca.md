@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- Totes les pistes són daurades com les dels detalls del node, i el ressalt de la fila té cantonades arrodonides.
 - La icona de desar (i enviar) d'un camp s'il·lumina en or quan hi ha alguna cosa per desar o enviar.
 - Tots els altres camps de text (ajustaments, canals, mapa, missatges) tenen cantonades arrodonides.
 - Els camps de text als detalls del node tenen cantonades arrodonides, com la resta.

@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Wszystkie dymki z podpowiedziami są złote jak w szczegółach węzła, a podświetlenie wierszy ma zaokrąglone rogi.
 - Ikona zapisu (i wysyłania) w polu świeci na złoto, gdy jest co zapisać lub wysłać.
 - Wszystkie pozostałe pola do wpisywania w aplikacji (ustawienia, kanały, mapa, wiadomości) mają zaokrąglone rogi.
 - Pola do wpisywania w szczegółach węzła mają zaokrąglone rogi jak pozostałe.

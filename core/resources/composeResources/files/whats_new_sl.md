@@ -32,6 +32,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- Vsi namigi so zlati kot v podrobnostih vozlišča, označitev vrstice pa ima zaobljene kote.
 - Ikona shranjevanja (in pošiljanja) v polju zasveti zlato, kadar je kaj za shraniti ali poslati.
 - Vsa druga vnosna polja v aplikaciji (nastavitve, kanali, zemljevid, sporočila) imajo zaobljene kote.
 - Vnosna polja v podrobnostih vozlišča imajo zaobljene kote kot ostala.

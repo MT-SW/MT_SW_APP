@@ -32,6 +32,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Všetky nápovedy sú zlaté ako v detailoch uzla a zvýraznenie riadku má zaoblené rohy.
 - Ikona uloženia (a odoslania) v poli sa rozsvieti zlato, keď je čo uložiť alebo odoslať.
 - Všetky ostatné vstupné polia v aplikácii (nastavenia, kanály, mapa, správy) majú zaoblené rohy.
 - Vstupné polia v detailoch uzla majú zaoblené rohy ako ostatné.

@@ -32,6 +32,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- Kaikki vihjeet ovat kultaisia kuten solmun tiedoissa, ja rivin korostuksella on pyöristetyt kulmat.
 - Kentän tallennus- (ja lähetys-) kuvake syttyy kultaisena, kun on jotain tallennettavaa tai lähetettävää.
 - Kaikki muut sovelluksen syötekentät (asetukset, kanavat, kartta, viestit) ovat pyöristetyillä kulmilla.
 - Solutietojen syötekentillä on pyöristetyt kulmat kuten muilla.

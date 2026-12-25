@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- Todas as pistas son douradas como as dos detalles do nodo, e o realce dunha fila ten esquinas redondeadas.
 - A icona de gardar (e enviar) dun campo ilumínase en ouro cando hai algo que gardar ou enviar.
 - Todos os demais campos de entrada da aplicación (axustes, canles, mapa, mensaxes) teñen as esquinas redondeadas.
 - Os campos de entrada nos detalles do nodo teñen cantos redondeados como o resto.

@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- Alla tips är gyllene precis som i nodinformationen, och markeringen av en rad har rundade hörn.
 - Ikonen för spara (och skicka) i ett fält lyser guld när det finns något att spara eller skicka.
 - Alla andra inmatningsfält i appen (inställningar, kanaler, karta, meddelanden) har rundade hörn.
 - Inmatningsfälten i nodens detaljer har rundade hörn, precis som övriga.

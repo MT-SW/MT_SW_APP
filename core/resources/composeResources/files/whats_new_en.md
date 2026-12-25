@@ -32,6 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- All the hints are golden like those in node details, and the highlight of a row has rounded corners.
 - The save (and send) icon in a field lights up gold when there is something to save or send.
 - All the other input fields of the app (settings, channels, map, messages) have rounded corners.
 - The input fields in node details have rounded corners like the rest.

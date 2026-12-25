@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- Të gjitha ndihmat janë të arta si ato në detajet e nyjës, dhe theksimi i një rreshti ka qoshe të rrumbullakosura.
 - Ikona e ruajtjes (dhe dërgimit) në një fushë ndriçon me ar kur ka diçka për ruajtur ose dërguar.
 - Të gjitha fushat e tjera të hyrjes në aplikacion (cilësimet, kanalet, harta, mesazhet) kanë qoshe të rrumbullakosura.
 - Fushat e futjes te detajet e nyjës kanë qoshe të rrumbullosura si pjesa tjetër.

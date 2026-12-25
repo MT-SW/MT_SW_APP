@@ -32,6 +32,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- Todas las pistas son doradas como las de los detalles del nodo, y el resaltado de una fila tiene esquinas redondeadas.
 - El icono de guardar (y enviar) de un campo se ilumina en dorado cuando hay algo que guardar o enviar.
 - Todos los demás campos de texto de la aplicación (ajustes, canales, mapa, mensajes) tienen esquinas redondeadas.
 - Los campos de entrada en los detalles del nodo tienen esquinas redondeadas como el resto.
