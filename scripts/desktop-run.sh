@@ -9,6 +9,15 @@ export MESHTASTIC_BUILD_CODE=$(( $(git rev-list --count HEAD) + $(sed -n 's/^VER
 # The same Java in every build (the Toolchain's own, as in Xcode): a changed Java rebuilds much of the app.
 unset JAVA_HOME
 # Pamięć tylko dla budowania; uruchomiona aplikacja jej nie dziedziczy. / Build only; the app does not inherit it.
-bash scripts/build-multiplexer.sh &&
-  _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}" ./kotlin build -m desktopApp &&
-  ./kotlin run -m desktopApp
+# Budowanie zapisuje się też do pliku; gdy się nie uda, na dole są same błędy, jak w testBuild.
+# The build also goes to a file; when it fails, the errors alone are listed at the end, as in testBuild.
+mkdir -p build/logs
+log=build/logs/desktopRun.log
+{ bash scripts/build-multiplexer.sh &&
+  _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}" ./kotlin build -m desktopApp; } 2>&1 | tee "$log"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+  python3 scripts/lista-bledow.py "$log"
+  echo; echo "BŁĄD: aplikacja się nie zbudowała (cały wynik: $log)"
+  exit 1
+fi
+./kotlin run -m desktopApp
