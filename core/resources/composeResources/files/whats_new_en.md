@@ -134,6 +134,7 @@
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
 - Web: saved terrain ("Save terrain") now stays after reloading the page and works without internet.
+- Web: saved buildings, hikes and propagation areas are no longer lost after reloading the page.
 - The “I want one” card in node details now highlights as a whole under the pointer, not as a narrow strip.
 - Small buttons no longer have empty space above and below, and the point buttons of the planner have a shadow like the rest.
 - **Device profile: scrollable dialog.** On a small screen you can now reach the last switches when exporting or importing a profile.

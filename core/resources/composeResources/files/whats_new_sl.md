@@ -132,6 +132,7 @@
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
 - Brskalnik: shranjen teren zdaj ostane po ponovnem nalaganju strani in deluje brez interneta.
+- Brskalnik: shranjene stavbe, pohodi in območja razširjanja se po ponovnem nalaganju strani ne izgubijo več.
 - Kartica »Hočem takšno« v podrobnostih vozlišča se zdaj pod kazalcem označi v celoti, ne kot ozek pas.
 - Majhni gumbi nimajo več praznih polj nad in pod njimi, gumbi za izbiro točke v načrtovalniku pa imajo senco kot ostali.
 - **Profil naprave: drsno okno.** Na majhnem zaslonu lahko zdaj pri izvozu in uvozu profila dosežete tudi zadnja stikala.

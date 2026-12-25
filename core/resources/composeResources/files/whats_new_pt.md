@@ -132,6 +132,7 @@
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
 - Navegador: o terreno guardado agora mantém-se após recarregar a página e funciona sem internet.
+- Navegador: os edifícios, as caminhadas e as áreas de propagação guardados já não se perdem ao recarregar a página.
 - O cartão “Quero um” nos detalhes do nó fica agora realçado por inteiro sob o cursor, e não como uma faixa estreita.
 - Os botões pequenos já não têm espaços vazios acima e abaixo, e os botões de escolha de ponto do planeador têm sombra como os restantes.
 - **Perfil do dispositivo: janela deslocável.** Num ecrã pequeno já consegue chegar aos últimos interruptores ao exportar ou importar um perfil.

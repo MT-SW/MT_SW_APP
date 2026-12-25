@@ -132,6 +132,7 @@
 - **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
 - Browser: il terreno salvato ora rimane dopo il ricaricamento della pagina e funziona senza internet.
+- Browser: edifici, escursioni e aree di propagazione salvati non si perdono più ricaricando la pagina.
 - La scheda “Ne voglio uno” nei dettagli del nodo ora si evidenzia per intero sotto il puntatore, non come una striscia stretta.
 - I pulsanti piccoli non hanno più spazi vuoti sopra e sotto, e i pulsanti di selezione del punto del pianificatore hanno un'ombra come il resto.
 - **Profilo del dispositivo: finestra scorrevole.** Su uno schermo piccolo ora puoi raggiungere gli ultimi interruttori quando esporti o importi un profilo.

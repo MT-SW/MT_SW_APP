@@ -132,6 +132,7 @@
 - **Menej upozornení na nové správy v konverzácii.** Upozornenie a počet dole sa zobrazia až od 10 nových; menej sa jednoducho zasunie samo.
 ## fix | Opravené chyby
 - Prehliadač: uložený terén teraz zostane aj po obnovení stránky a funguje bez internetu.
+- Prehliadač: uložené budovy, výlety a oblasti šírenia sa po obnovení stránky už nestrácajú.
 - Karta „Chcem jedno“ v podrobnostiach uzla sa teraz podfarbí celá pod kurzorom, nie ako úzky pásik.
 - Malé tlačidlá už nemajú prázdne miesta nad a pod sebou a tlačidlá výberu bodu v plánovači majú tieň ako ostatné.
 - **Profil zariadenia: okno sa dá posúvať.** Na malej obrazovke sa pri exporte a importe profilu teraz dostanete aj k posledným prepínačom.

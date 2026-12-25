@@ -132,6 +132,7 @@
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
 - Navegador: el terreny desat ara es conserva en recarregar la pàgina i funciona sense internet.
+- Navegador: els edificis, les excursions i les àrees de propagació desats ja no es perden en recarregar la pàgina.
 - La targeta “En vull un” als detalls del node ara es ressalta sencera sota el punter, i no com una franja estreta.
 - Els botons petits ja no tenen espais buits a sobre i a sota, i els botons de selecció de punt del planificador tenen ombra com la resta.
 - **Perfil del dispositiu: finestra desplaçable.** En una pantalla petita ara podeu arribar als últims interruptors en exportar o importar un perfil.

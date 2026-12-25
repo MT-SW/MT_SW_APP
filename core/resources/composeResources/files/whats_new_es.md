@@ -132,6 +132,7 @@
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
 - Navegador: el terreno guardado ahora se conserva al recargar la página y funciona sin internet.
+- Navegador: los edificios, las excursiones y las zonas de propagación guardados ya no se pierden al recargar la página.
 - La tarjeta “Quiero uno” en los detalles del nodo ahora se resalta entera bajo el puntero, y no como una franja estrecha.
 - Los botones pequeños ya no tienen espacio vacío encima ni debajo, y los botones de selección de punto del planificador tienen sombra como el resto.
 - **Perfil del dispositivo: ventana desplazable.** En pantallas pequeñas ahora puede llegar a los últimos interruptores al exportar o importar un perfil.

@@ -132,6 +132,7 @@
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
 - Navigatè: tèren ou sove a rete kounye a apre ou rechaje paj la epi li mache san entènèt.
+- Navigatè: batiman, randone ak zòn pwopagasyon ou anrejistre yo pa pèdi ankò lè ou rechaje paj la.
 - Kat “Mwen vle yon sèl” nan detay nœud la kounye a limen nèt anba pwentè a, pa tankou yon bann etwat.
 - Ti bouton yo pa gen plis espas vid anlè ni anba, epi bouton chwa pwen nan planifikatè a gen yon onbraj tankou rès yo.
 - **Pwofil aparèy: fenèt ou ka defile.** Sou yon ti ekran ou ka rive kounye a sou dènye bouton yo lè w ap ekspòte oswa enpòte yon pwofil.

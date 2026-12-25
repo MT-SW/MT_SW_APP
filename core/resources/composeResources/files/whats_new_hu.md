@@ -132,6 +132,7 @@
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
 - Böngésző: a mentett domborzat az oldal újratöltése után is megmarad, és internet nélkül is működik.
+- Böngésző: a mentett épületek, túrák és terjedési területek már nem vesznek el az oldal újratöltése után.
 - A „Ilyet akarok” kártya a csomópont részleteiben mostantól egészében kiemelődik a mutató alatt, nem pedig keskeny csíkként.
 - A kis gombok többé nincs üres hely fölöttük és alattuk, a tervező pontválasztó gombjainak pedig van árnyékuk, mint a többinek.
 - **Eszközprofil: görgethető ablak.** Kis képernyőn mostantól az utolsó kapcsolók is elérhetők profil exportálásakor és importálásakor.

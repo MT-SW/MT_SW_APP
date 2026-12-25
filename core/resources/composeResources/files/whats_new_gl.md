@@ -132,6 +132,7 @@
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
 - Navegador: o terreo gardado agora consérvase ao recargar a páxina e funciona sen internet.
+- Navegador: os edificios, as excursións e as zonas de propagación gardados xa non se perden ao recargar a páxina.
 - A tarxeta “Quero un” nos detalles do nodo resáltase agora enteira baixo o punteiro, e non como unha franxa estreita.
 - Os botóns pequenos xa non teñen baleiros enriba nin debaixo, e os botóns de selección de punto do planificador teñen sombra como o resto.
 - **Perfil do dispositivo: xanela desprazable.** Nunha pantalla pequena agora pode chegar aos últimos interruptores ao exportar ou importar un perfil.

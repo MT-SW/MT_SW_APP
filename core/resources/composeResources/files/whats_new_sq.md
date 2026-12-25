@@ -132,6 +132,7 @@
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
 - Shfletuesi: terreni i ruajtur tani mbetet pas ringarkimit të faqes dhe punon pa internet.
+- Shfletuesi: ndërtesat, ecjet dhe zonat e përhapjes të ruajtura nuk humbasin më pas ringarkimit të faqes.
 - Kartela “Dua një të tillë” te detajet e nyjës tani theksohet e tëra nën tregues, jo si një shirit i ngushtë.
 - Butonat e vegjël nuk kanë më hapësira boshe lart e poshtë, dhe butonat e zgjedhjes së pikës te planifikuesi kanë hije si pjesa tjetër.
 - **Profili i pajisjes: dritare me lëvizje.** Në një ekran të vogël tani mund të arrini te çelësat e fundit kur eksportoni ose importoni një profil.

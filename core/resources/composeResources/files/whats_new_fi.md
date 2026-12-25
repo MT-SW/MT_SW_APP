@@ -132,6 +132,7 @@
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
 - Selain: tallennettu maasto säilyy nyt sivun uudelleenlatauksen jälkeen ja toimii ilman internetiä.
+- Selain: tallennetut rakennukset, retket ja etenemisalueet eivät enää katoa sivun uudelleenlatauksessa.
 - Laitetiedoissa oleva ”Haluan yhden” -kortti korostuu nyt kokonaan osoittimen alla eikä enää kapeana raitana.
 - Pienissä painikkeissa ei enää ole tyhjää tilaa ylä- ja alapuolella, ja suunnittelijan pistepainikkeissa on varjo kuten muissa.
 - **Laiteprofiili: vieritettävä ikkuna.** Pienellä näytöllä pääset nyt myös viimeisiin kytkimiin, kun viet tai tuot profiilin.

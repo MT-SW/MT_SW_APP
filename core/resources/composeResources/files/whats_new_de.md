@@ -132,6 +132,7 @@
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
 - Browser: Gespeichertes Gelände bleibt nach dem Neuladen der Seite erhalten und funktioniert ohne Internet.
+- Browser: Gespeicherte Gebäude, Wanderungen und Ausbreitungsgebiete gehen beim Neuladen der Seite nicht mehr verloren.
 - Die Karte „Ich will eins“ in den Knotendetails wird unter dem Mauszeiger jetzt als Ganzes hervorgehoben, nicht als schmaler Streifen.
 - Kleine Schaltflächen haben oben und unten keinen leeren Bereich mehr, und die Punkt-Schaltflächen des Planers haben wie der Rest einen Schatten.
 - **Geräteprofil: scrollbares Fenster.** Auf kleinen Bildschirmen sind beim Exportieren und Importieren eines Profils jetzt auch die letzten Schalter erreichbar.

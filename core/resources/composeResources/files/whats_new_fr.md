@@ -132,6 +132,7 @@
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
 - Navigateur : le relief enregistré est désormais conservé après le rechargement de la page et fonctionne sans internet.
+- Navigateur : les bâtiments, randonnées et zones de propagation enregistrés ne sont plus perdus après le rechargement de la page.
 - La carte « J’en veux un » dans les détails du nœud est désormais mise en évidence en entier sous le pointeur, et non plus sous forme de bande étroite.
 - Les petits boutons n’ont plus d’espace vide au-dessus et en dessous, et les boutons de point du planificateur ont une ombre comme le reste.
 - **Profil de l’appareil : fenêtre défilante.** Sur un petit écran, vous pouvez désormais atteindre les derniers interrupteurs lors de l’export ou de l’import d’un profil.

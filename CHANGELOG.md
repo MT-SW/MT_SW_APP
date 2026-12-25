@@ -152,6 +152,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Poprawione błędy
 
 * **Przeglądarka: zapisany teren zostaje po odświeżeniu strony.** „Zapisz teren” trzyma teren w trwałej pamięci przeglądarki, więc panorama, planer i liczenie łącza korzystają z niego także bez internetu.
+* **Przeglądarka: budynki, wycieczki i obszary propagacji nie giną po odświeżeniu strony.** Zostają w trwałej pamięci przeglądarki; czyszczenie danych aplikacji je usuwa.
 * **Profil urządzenia: przewijane okno.** Na małym ekranie dojdziesz teraz do ostatnich przełączników przy zapisie i wczytywaniu profilu. (z oryginału, #8801)
 * **Android: gest „wstecz” przy otwartym menu.** Aplikacja nie wyłącza się już, gdy przy otwartym menu przesuniesz palcem od krawędzi. (z oryginału, #8796)
 * **Rozmowa nie podskakuje przy napisie „Nowe wiadomości poniżej”.** Starsze wiadomości przesuwają się jednym płynnym ruchem.
@@ -1438,6 +1439,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Fixed bugs
 
 * **Web: saved terrain stays after reloading the page.** "Save terrain" keeps it in the browser's lasting storage, so the panorama, the planner and the link calculation use it without internet too.
+* **Web: buildings, hikes and propagation areas are no longer lost after reloading the page.** They stay in the browser's lasting storage; wiping the app data removes them.
 * **Device profile: scrollable dialog.** On a small screen you can now reach the last switches when exporting or importing a profile. (from upstream, #8801)
 * **Android: back swipe over an open menu.** The app no longer crashes when you swipe back while a menu is open. (from upstream, #8796)
 * **The conversation no longer hops when “New messages below” appears.** The older messages move in one smooth motion.

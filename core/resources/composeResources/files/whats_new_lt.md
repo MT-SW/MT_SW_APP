@@ -132,6 +132,7 @@
 - **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
 - Naršyklė: išsaugotas reljefas dabar išlieka įkėlus puslapį iš naujo ir veikia be interneto.
+- Naršyklė: įrašyti pastatai, žygiai ir sklidimo sritys nebedingsta iš naujo įkėlus puslapį.
 - Mazgo išsamioje kortelė „Noriu tokio“ dabar po žymekliu paryškinama visa, o ne kaip siaura juostelė.
 - Mažiems mygtukams nebeliko tuščių vietų viršuje ir apačioje, o planuotojo taško pasirinkimo mygtukai turi šešėlį kaip ir kiti.
 - **Įrenginio profilis: slenkamas langas.** Mažame ekrane eksportuojant ar importuojant profilį dabar galima pasiekti ir paskutinius jungiklius.

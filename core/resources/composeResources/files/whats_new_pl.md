@@ -134,6 +134,7 @@
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
 - Przeglądarka: zapisany teren („Zapisz teren”) zostaje po odświeżeniu strony i działa bez internetu.
+- Przeglądarka: zapisane budynki, wycieczki i obszary propagacji nie giną już po odświeżeniu strony.
 - Karta „Chcę taki” w szczegółach węzła podświetla się pod myszką w całości, a nie jako wąski pasek.
 - Małe przyciski nie mają już pustych pól nad i pod, a przyciski wyboru punktu w planerze mają cień jak reszta.
 - **Profil urządzenia: przewijane okno.** Na małym ekranie dojdziesz teraz do ostatnich przełączników przy zapisie i wczytywaniu profilu.

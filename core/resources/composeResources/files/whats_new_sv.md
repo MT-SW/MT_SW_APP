@@ -132,6 +132,7 @@
 - **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
 - Webbläsare: sparad terräng finns nu kvar efter att sidan laddats om och fungerar utan internet.
+- Webbläsare: sparade byggnader, vandringar och utbredningsområden försvinner inte längre när sidan laddas om.
 - Kortet ”Jag vill ha en” i nodinformationen markeras nu i sin helhet under pekaren, inte som en smal remsa.
 - Små knappar har inte längre tomma ytor ovanför och under, och punktknapparna i planeraren har skugga som resten.
 - **Enhetsprofil: rullningsbart fönster.** På en liten skärm når du nu de sista reglagen när du exporterar eller importerar en profil.

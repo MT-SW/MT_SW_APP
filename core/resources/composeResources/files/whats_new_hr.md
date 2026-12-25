@@ -132,6 +132,7 @@
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
 - Preglednik: spremljeni teren sada ostaje nakon ponovnog učitavanja stranice i radi bez interneta.
+- Preglednik: spremljene zgrade, izleti i područja širenja više se ne gube nakon ponovnog učitavanja stranice.
 - Kartica „Želim takav“ u pojedinostima čvora sada se cijela označava ispod pokazivača, a ne kao uska traka.
 - Mali gumbi više nemaju prazna mjesta iznad i ispod, a gumbi za odabir točke u planeru imaju sjenu kao ostali.
 - **Profil uređaja: prozor s pomicanjem.** Na malom zaslonu sada možete doći do zadnjih prekidača pri izvozu i uvozu profila.
