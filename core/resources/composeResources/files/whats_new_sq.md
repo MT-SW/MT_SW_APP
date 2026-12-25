@@ -32,6 +32,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- Pineta: “Cakto zonën në hartë” vizaton një rreth. Prekni hartën në pikën ku duhet të arrijë.
 - Ikonat e verdha “i” tani kanë ngjyrën e temës.
 - Modaliteti për të majtët tregon se është ende në zhvillim.
 - Butonat në vende të tjera (harta dhe planifikuesi, shëtitjet, përditësimi i firmuerit, cilësimet, asistenti, dritarja „Novitetet në aplikacion“) qëndrojnë në të djathtë, ndërsa në paraqitjen për të majtët, në të majtë.

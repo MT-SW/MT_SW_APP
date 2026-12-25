@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- Stift: „Sätt område på karta“ ritar en cirkel. Du trycker på kartan där cirkeln ska nå fram.
 - De gula „i“-ikonerna har nu temats färg.
 - Läget för vänsterhänta visar att det fortfarande utvecklas.
 - Knapparna på fler ställen (karta och planerare, vandringar, uppdatering av fast programvara, inställningar, assistent, fönstret ”Nyheter i appen”) står till höger, och i layouten för vänsterhänta till vänster.

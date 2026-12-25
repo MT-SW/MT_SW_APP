@@ -32,6 +32,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- Neula: ”Aseta alue kartalla” piirtää ympyrän. Napautat karttaa kohtaan, johon sen pitää ulottua.
 - Keltaiset „i“-kuvakkeet ovat nyt teeman värissä.
 - Vasakkaisten tila kertoo, että sitä kehitetään yhä.
 - Painikkeet useammassa paikassa (kartta ja suunnittelija, vaellukset, laiteohjelmiston päivitys, asetukset, avustaja, ikkuna „Uutta sovelluksessa“) ovat oikealla, ja vasenkätisessä asettelussa vasemmalla.

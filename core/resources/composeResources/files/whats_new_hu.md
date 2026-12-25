@@ -32,6 +32,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- Jelölő: „Terület beállítása a térképen“ kört rajzol. Megkoppint a térképen azt a helyet, ameddig a kör érjen.
 - A sárga „i” ikonok mostantól a téma színét kapják.
 - A balkezes mód jelzi, hogy még fejlesztés alatt áll.
 - A gombok további helyeken (térkép és tervező, túrák, firmware-frissítés, beállítások, asszisztens, az „Újdonságok az alkalmazásban” ablak) jobbra vannak, a balkezes elrendezésben pedig balra.

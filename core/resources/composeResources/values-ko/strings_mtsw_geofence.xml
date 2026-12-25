@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">지도를 탭하세요: 원은 핀에서 그 지점까지 닿습니다</string>
+</resources>

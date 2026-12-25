@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Nööpnõel: „Määra piirkond kaardil“ joonistab ringi. Puudutad kaarti kohas, kuhu ring peab ulatuma.
 - Kollased „i“-ikoonid on nüüd teema värvi.
 - Vasakukäelise režiim ütleb, et seda alles arendatakse.
 - Nupud on rohkem kohtades (kaart ja planeerija, matkad, püsivara uuendamine, seaded, assistent, aken „Rakenduse uudised“) paremal, vasakukäelise paigutuse korral vasakul.

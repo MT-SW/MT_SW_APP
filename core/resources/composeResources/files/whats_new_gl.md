@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- Alfinete: “Definir a área no mapa” debuxa un círculo. Tocas o mapa no punto ata onde debe chegar.
 - As iconas «i» amarelas teñen agora a cor do tema.
 - O modo para zurdos indica que aínda se está a desenvolver.
 - Os botóns en máis lugares (mapa e planificador, camiñadas, actualización do firmware, axustes, asistente, a xanela «Novidades na aplicación») están á dereita, e no deseño para zurdos, á esquerda.

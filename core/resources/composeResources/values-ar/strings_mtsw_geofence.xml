@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">المس الخريطة: تصل الدائرة من الدبوس إلى ذلك المكان</string>
+</resources>

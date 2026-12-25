@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">Tryck på kartan: cirkeln når från stiftet till den platsen</string>
+</resources>

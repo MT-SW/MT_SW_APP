@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">Додирните мапу: круг досеже од пина до тог места</string>
+</resources>

@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Pineska: „Ustaw obszar” rysuje koło. Dotykasz mapy tam, dokąd ma sięgać.
 - Żółte ikony „i” mają teraz kolor motywu.
 - Przy trybie dla leworęcznych jest informacja, że dopiero go rozwijamy.
 - Przyciski w kolejnych miejscach (mapa i planer, wędrówki, aktualizacja oprogramowania, ustawienia, asystent, okno „Nowości”) stoją po prawej, a w układzie dla leworęcznych po lewej.

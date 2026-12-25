@@ -32,6 +32,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Títuprjónn: „Setja svæði á kortið“ teiknar hring. Pikkar á kortið á þann stað sem hringurinn á að ná til.
 - Gulu „i“ táknin hafa nú lit þemans.
 - Stillingin fyrir örvhenta segir að hún sé enn í þróun.
 - Hnappar á fleiri stöðum (kort og skipuleggjari, gönguferðir, uppfærsla fastbúnaðar, stillingar, aðstoðarmaður, glugginn „Nýjungar í forritinu“) eru hægra megin, en í uppsetningu fyrir örvhenta vinstra megin.

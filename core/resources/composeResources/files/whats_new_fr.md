@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Punaise : « Définir la zone sur la carte » dessine un cercle. Vous touchez la carte au point voulu.
 - Les icônes « i » jaunes ont désormais la couleur du thème.
 - Le mode gaucher indique son développement en cours.
 - Les boutons à d'autres endroits (carte et planificateur, randonnées, mise à jour du micrologiciel, réglages, assistant, la fenêtre « Nouveautés de l'application ») se trouvent à droite, et à gauche dans la disposition pour gauchers.

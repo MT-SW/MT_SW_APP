@@ -32,6 +32,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- Alfinete: “Definir área no mapa” desenha um círculo. Você toca no mapa onde ele deve chegar.
 - Os ícones “i” amarelos agora têm a cor do tema.
 - O modo para canhotos informa que ele ainda está sendo desenvolvido.
 - Os botões em mais lugares (mapa e planejador, trilhas, atualização do firmware, configurações, assistente, a janela “Novidades no app”) ficam à direita, e no layout para canhotos, à esquerda.

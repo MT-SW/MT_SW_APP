@@ -32,6 +32,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- Chincheta: “Definir área en el mapa” dibuja un círculo. Tocas el mapa donde debe llegar.
 - Los iconos «i» amarillos ahora tienen el color del tema.
 - El modo para zurdos indica que todavía se está desarrollando.
 - Los botones en más lugares (mapa y planificador, excursiones, actualización del firmware, ajustes, asistente, la ventana «Novedades de la aplicación») están a la derecha, y en el diseño para zurdos, a la izquierda.

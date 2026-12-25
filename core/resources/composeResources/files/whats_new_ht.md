@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Pinèt: “Mete zòn nan sou kat la” desine yon sèk. Ou tape sou kat la kote sèk la dwe rive.
 - Ikòn “i” jòn yo gen koulè tèm nan kounye a.
 - Mòd pou moun gòch la montre ke li toujou ap devlope.
 - Bouton yo nan plis plas (kat ak planifikatè, randone, mizajou mikwo-lojisyèl, paramèt, asistan, fenèt „Sa ki nouvo nan aplikasyon an“) sou bò dwat, epi nan dispozisyon pou gòch yo sou bò goch.

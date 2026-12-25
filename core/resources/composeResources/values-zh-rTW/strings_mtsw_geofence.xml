@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">點擊地圖：圓圈從圖釘延伸到該位置</string>
+</resources>

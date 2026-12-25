@@ -32,6 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Ac: „Setați zona pe hartă” desenează un cerc. Atingeți harta în locul până unde trebuie să ajungă.
 - Pictogramele „i” galbene au acum culoarea temei.
 - Modul pentru stângaci arată că încă este în dezvoltare.
 - Butoanele din mai multe locuri (harta și planificatorul, drumețiile, actualizarea firmware-ului, setările, asistentul, fereastra „Noutăți în aplicație”) stau în dreapta, iar în aspectul pentru stângaci, în stânga.

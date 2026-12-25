@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- Xinxeta: “Defineix l'àrea al mapa” dibuixa un cercle. Toqueu el mapa fins al lloc on arriba.
 - Les icones «i» grogues ara tenen el color del tema.
 - El mode per a esquerrans indica que encara es desenvolupa.
 - Els botons en més llocs (mapa i planificador, excursions, actualització del programari, configuració, assistent, la finestra «Novetats de l'aplicació») són a la dreta, i en la disposició per a esquerrans, a l'esquerra.

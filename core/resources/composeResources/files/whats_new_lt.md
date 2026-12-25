@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- Smeigtukas: „Nustatyti sritį žemėlapyje“ nubrėžia apskritimą. Palieskite žemėlapį ten, kur jis turi pasiekti.
 - Geltonos „i“ piktogramos dabar turi temos spalvą.
 - Kairiarankių režimas nurodo, kad jis dar kuriamas.
 - Mygtukai daugiau vietų (žemėlapis ir planuotojas, žygiai, programinės įrangos atnaujinimas, nustatymai, asistentas, langas „Naujienos programoje“) yra dešinėje, o kairiarankių išdėstyme – kairėje.

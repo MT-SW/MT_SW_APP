@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">Toca no mapa: o círculo chega desde o alfinete ata ese punto</string>
+</resources>

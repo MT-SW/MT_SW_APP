@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">Atingeți harta: cercul ajunge de la ac până la acel loc</string>
+</resources>

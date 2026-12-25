@@ -32,6 +32,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Špendlík: „Nastavit oblast na mapě“ nakreslí kruh. Klepnete na mapu tam, kam má dosáhnout.
 - Žluté ikony „i“ nyní mají barvu motivu.
 - Režim pro leváky říká, že se stále vyvíjí.
 - Tlačítka na dalších místech (mapa a plánovač, výlety, aktualizace firmwaru, nastavení, asistent, okno „Novinky v aplikaci“) stojí vpravo a v rozvržení pro leváky vlevo.

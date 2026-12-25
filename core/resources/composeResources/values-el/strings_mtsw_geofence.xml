@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="geofence_circle_hint">Αγγίξτε τον χάρτη: ο κύκλος φτάνει από την καρφίτσα έως εκείνο το σημείο</string>
+</resources>
