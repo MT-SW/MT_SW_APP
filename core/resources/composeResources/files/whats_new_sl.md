@@ -125,6 +125,8 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
+- Kartica »Hočem takšno« v podrobnostih vozlišča se zdaj pod kazalcem označi v celoti, ne kot ozek pas.
+- Majhni gumbi nimajo več praznih polj nad in pod njimi, gumbi za izbiro točke v načrtovalniku pa imajo senco kot ostali.
 - **Profil naprave: drsno okno.** Na majhnem zaslonu lahko zdaj pri izvozu in uvozu profila dosežete tudi zadnja stikala.
 - **Android: poteza nazaj ob odprtem meniju.** Aplikacija se ne sesuje več, ko ob odprtem meniju povlečete nazaj.
 - **3D-model naprave (iPhone, iPad).** Ob dodajanju banane za primerjavo se prikaz takoj osveži.

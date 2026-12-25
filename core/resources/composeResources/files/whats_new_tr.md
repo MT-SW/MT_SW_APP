@@ -125,6 +125,8 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
+- Düğüm ayrıntılarındaki “Bir tane istiyorum” kartı artık imleç altında bütünüyle vurgulanıyor, dar bir şerit gibi değil.
+- Küçük düğmelerin üstünde ve altında artık boş alan yok; planlayıcıdaki nokta seçme düğmelerinde de diğerleri gibi gölge var.
 - **Cihaz profili: kaydırılabilir pencere.** Küçük ekranda profil dışa veya içe aktarılırken artık son anahtarlara da ulaşılabiliyor.
 - **Android: açık menüde geri hareketi.** Menü açıkken geri kaydırınca uygulama artık çökmüyor.
 - **Cihazın 3D modeli (iPhone, iPad).** Karşılaştırma muzu eklendiğinde görünüm hemen yenilenir.

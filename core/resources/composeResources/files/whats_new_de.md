@@ -125,6 +125,8 @@
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
+- Die Karte „Ich will eins“ in den Knotendetails wird unter dem Mauszeiger jetzt als Ganzes hervorgehoben, nicht als schmaler Streifen.
+- Kleine Schaltflächen haben oben und unten keinen leeren Bereich mehr, und die Punkt-Schaltflächen des Planers haben wie der Rest einen Schatten.
 - **Geräteprofil: scrollbares Fenster.** Auf kleinen Bildschirmen sind beim Exportieren und Importieren eines Profils jetzt auch die letzten Schalter erreichbar.
 - **Android: Zurück-Geste bei geöffnetem Menü.** Die App stürzt nicht mehr ab, wenn man bei geöffnetem Menü zurückwischt.
 - **3D-Gerätemodell (iPhone, iPad).** Die Ansicht wird sofort aktualisiert, wenn die Banane zum Größenvergleich hinzukommt.

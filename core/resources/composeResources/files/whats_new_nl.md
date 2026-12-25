@@ -125,6 +125,8 @@
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 - **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
+- De kaart “Ik wil er een” in de knoopdetails wordt nu als geheel gemarkeerd onder de aanwijzer, niet als smalle strook.
+- Kleine knoppen hebben niet langer lege ruimte erboven en eronder, en de puntknoppen van de planner hebben een schaduw zoals de rest.
 - **Apparaatprofiel: schuifbaar venster.** Op een klein scherm kun je nu ook de laatste schakelaars bereiken bij het exporteren of importeren van een profiel.
 - **Android: terugveeg bij een open menu.** De app crasht niet meer als je terugveegt terwijl een menu open is.
 - **3D-model van het apparaat (iPhone, iPad).** De weergave wordt meteen bijgewerkt als de banaan ter vergelijking wordt toegevoegd.

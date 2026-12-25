@@ -125,6 +125,8 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- A „Ilyet akarok” kártya a csomópont részleteiben mostantól egészében kiemelődik a mutató alatt, nem pedig keskeny csíkként.
+- A kis gombok többé nincs üres hely fölöttük és alattuk, a tervező pontválasztó gombjainak pedig van árnyékuk, mint a többinek.
 - **Eszközprofil: görgethető ablak.** Kis képernyőn mostantól az utolsó kapcsolók is elérhetők profil exportálásakor és importálásakor.
 - **Android: vissza mozdulat nyitott menünél.** Az alkalmazás már nem omlik össze, ha nyitott menü mellett visszahúz.
 - **Az eszköz 3D modellje (iPhone, iPad).** A nézet azonnal frissül, amikor az összehasonlító banán bekerül.

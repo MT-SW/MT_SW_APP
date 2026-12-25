@@ -125,6 +125,8 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- Laitetiedoissa oleva ”Haluan yhden” -kortti korostuu nyt kokonaan osoittimen alla eikä enää kapeana raitana.
+- Pienissä painikkeissa ei enää ole tyhjää tilaa ylä- ja alapuolella, ja suunnittelijan pistepainikkeissa on varjo kuten muissa.
 - **Laiteprofiili: vieritettävä ikkuna.** Pienellä näytöllä pääset nyt myös viimeisiin kytkimiin, kun viet tai tuot profiilin.
 - **Android: takaisin-ele valikon ollessa auki.** Sovellus ei enää kaadu, kun pyyhkäiset taaksepäin valikon ollessa auki.
 - **Laitteen 3D-malli (iPhone, iPad).** Näkymä päivittyy heti, kun vertailubanaani lisätään.

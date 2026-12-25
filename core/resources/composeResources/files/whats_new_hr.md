@@ -125,6 +125,8 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- Kartica „Želim takav“ u pojedinostima čvora sada se cijela označava ispod pokazivača, a ne kao uska traka.
+- Mali gumbi više nemaju prazna mjesta iznad i ispod, a gumbi za odabir točke u planeru imaju sjenu kao ostali.
 - **Profil uređaja: prozor s pomicanjem.** Na malom zaslonu sada možete doći do zadnjih prekidača pri izvozu i uvozu profila.
 - **Android: pokret za natrag uz otvoren izbornik.** Aplikacija se više ne ruši kada povučete natrag dok je izbornik otvoren.
 - **3D model uređaja (iPhone, iPad).** Prikaz se odmah osvježava kad se doda banana za usporedbu.

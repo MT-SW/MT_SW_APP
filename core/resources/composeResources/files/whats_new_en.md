@@ -127,6 +127,8 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
+- The “I want one” card in node details now highlights as a whole under the pointer, not as a narrow strip.
+- Small buttons no longer have empty space above and below, and the point buttons of the planner have a shadow like the rest.
 - **Device profile: scrollable dialog.** On a small screen you can now reach the last switches when exporting or importing a profile.
 - **Android: back swipe over an open menu.** The app no longer crashes when you swipe back while a menu is open.
 - **3D device model (iPhone, iPad).** The view updates at once when the banana for scale is added.

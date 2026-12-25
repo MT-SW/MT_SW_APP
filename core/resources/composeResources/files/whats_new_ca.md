@@ -125,6 +125,8 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
+- La targeta “En vull un” als detalls del node ara es ressalta sencera sota el punter, i no com una franja estreta.
+- Els botons petits ja no tenen espais buits a sobre i a sota, i els botons de selecció de punt del planificador tenen ombra com la resta.
 - **Perfil del dispositiu: finestra desplaçable.** En una pantalla petita ara podeu arribar als últims interruptors en exportar o importar un perfil.
 - **Android: gest enrere amb un menú obert.** L’aplicació ja no es tanca quan llisques enrere amb un menú obert.
 - **Model 3D del dispositiu (iPhone, iPad).** La vista s’actualitza de seguida en afegir el plàtan per comparar.

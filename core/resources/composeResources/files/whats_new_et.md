@@ -125,6 +125,8 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
+- Kaart „Soovin ühte“ sõlme üksikasjades tõstetakse nüüd kursori all esile tervikuna, mitte kitsa ribana.
+- Väikestel nuppudel ei ole enam tühje alasid üleval ega all ning planeerija punktinuppudel on varjud nagu kõigil teistel.
 - **Seadme profiil: keritav aken.** Väikesel ekraanil pääseb profiili eksportimisel ja importimisel nüüd ka viimaste lülititeni.
 - **Android: tagasiliigutus avatud menüü korral.** Rakendus ei jookse enam kokku, kui avatud menüü ajal tagasi nipsata.
 - **Seadme 3D-mudel (iPhone, iPad).** Vaade uueneb kohe, kui võrdluseks lisatakse banaan.

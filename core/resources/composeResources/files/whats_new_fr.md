@@ -125,6 +125,8 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
+- La carte « J’en veux un » dans les détails du nœud est désormais mise en évidence en entier sous le pointeur, et non plus sous forme de bande étroite.
+- Les petits boutons n’ont plus d’espace vide au-dessus et en dessous, et les boutons de point du planificateur ont une ombre comme le reste.
 - **Profil de l’appareil : fenêtre défilante.** Sur un petit écran, vous pouvez désormais atteindre les derniers interrupteurs lors de l’export ou de l’import d’un profil.
 - **Android : geste retour sur un menu ouvert.** L’application ne plante plus quand vous balayez en arrière avec un menu ouvert.
 - **Modèle 3D de l’appareil (iPhone, iPad).** La vue se met à jour aussitôt quand on ajoute la banane pour comparer.
