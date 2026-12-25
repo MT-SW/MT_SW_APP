@@ -104,6 +104,7 @@ import org.meshtastic.feature.map.maplibre.component.TripsHost
 import org.meshtastic.feature.map.maplibre.component.WithFloatingBarInset
 import org.meshtastic.feature.map.maplibre.component.ZOOM_BOTTOM_INSET
 import org.meshtastic.feature.map.maplibre.component.mapCorner
+import org.meshtastic.feature.map.maplibre.component.mapPadding
 import org.meshtastic.feature.map.maplibre.component.meshMapOrnaments
 import org.meshtastic.feature.map.maplibre.component.onOpenMap
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
@@ -474,7 +475,7 @@ fun MeshMap(
         RoutePlaybackControls(
             Modifier.align(mapCorner(Alignment.BottomStart))
                 .fillMaxWidth()
-                .padding(
+                .mapPadding(
                     start = 8.dp,
                     end = PROPAGATION_END_CLEARANCE_DP.dp,
                     bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current + ROUTE_PLAYBACK_LIFT_DP.dp,
@@ -484,7 +485,7 @@ fun MeshMap(
         PropagationOverlay(
             Modifier.align(mapCorner(Alignment.BottomStart))
                 .fillMaxWidth()
-                .padding(
+                .mapPadding(
                     start = 8.dp,
                     end = PROPAGATION_END_CLEARANCE_DP.dp,
                     bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current,
