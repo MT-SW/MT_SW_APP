@@ -479,9 +479,10 @@ class NodeListViewModel(
     val deviceImageUrls: StateFlow<Map<Int, String>> = _deviceImageUrls.asStateFlow()
 
     init {
-        // Resolve device image URLs as nodes arrive
+        // Resolve device image URLs as nodes arrive. Reads the shared node table: collecting nodeList here would keep
+        // its sorted query running while another screen is showing.
         viewModelScope.launch {
-            nodeList.collect { nodes ->
+            nodeRepository.getNodes().collect { nodes ->
                 // Each model is asked for once, whether or not it has an image: models without one (unset, unknown)
                 // were asked for again on every node update, which kept the database busy for nothing.
                 val newModels = nodes.map { it.user.hw_model.value }.distinct().filter { resolvedModels.add(it) }

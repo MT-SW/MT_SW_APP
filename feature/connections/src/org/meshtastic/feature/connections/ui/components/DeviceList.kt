@@ -73,7 +73,6 @@ import org.meshtastic.core.resources.usb_blocked_title
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.TextButton
-import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.withShadowInset
 import org.meshtastic.core.ui.icon.Add
@@ -251,7 +250,6 @@ private fun LazyListScope.bluetoothSection(
             connectionState = connectionState,
             selectedDevice = selectedDevice,
             onSelect = onSelectDevice,
-            modifier = motionItem(),
         )
     }
     if (bleDevices.isEmpty()) {
