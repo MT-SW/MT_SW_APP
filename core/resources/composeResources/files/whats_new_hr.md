@@ -154,6 +154,7 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- Preglednik, Bluetooth: ako veza ne uspije (npr. sa slabijim Bluetooth adapterom), aplikacija pokušava još dva puta i ponavlja neuspjelo čitanje ili pisanje.
 - Veze: uređaj odabran na kartici odmah ide na tu karticu, a ne na prvu slobodnu.
 - U jezicima koji se pišu zdesna nalijevo strelica slanja i bočne strelice pokazuju u pravom smjeru.
 - Veze: kartice Bluetooth uređaja više ne skaču pri pomicanju.

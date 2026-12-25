@@ -154,6 +154,7 @@
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 - **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
+- Brabhsálaí, Bluetooth: má theipeann ar an gceangal (mar shampla le hoiriúnaitheoir Bluetooth níos laige), déanann an aip dhá iarracht eile agus déanann sí léamh nó scríobh ar theip air arís.
 - Naisc: téann gléas a roghnaítear ar chárta díreach chuig an gcárta sin, ní chuig an gcéad cheann saor.
 - I dteangacha a scríobhtar ó dheas go clé, díríonn saighead an tseolta agus na saigheada taoibh an treo ceart.
 - Naisc: ní léimeann cártaí gléasanna Bluetooth a thuilleadh agus tú ag scrollú.

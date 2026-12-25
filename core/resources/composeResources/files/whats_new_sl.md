@@ -154,6 +154,7 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
+- Brskalnik, Bluetooth: če povezava ne uspe (na primer s šibkejšim vmesnikom Bluetooth), aplikacija poskusi še dvakrat in ponovi neuspelo branje ali pisanje.
 - Povezave: naprava, izbrana na kartici, gre takoj na to kartico, ne na prvo prosto.
 - V jezikih, pisanih od desne proti levi, puščica za pošiljanje in stranski puščici kažejo v pravo smer.
 - Povezave: kartice naprav Bluetooth med drsenjem ne poskakujejo več.

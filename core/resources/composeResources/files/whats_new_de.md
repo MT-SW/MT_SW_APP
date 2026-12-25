@@ -154,6 +154,7 @@
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
+- Browser, Bluetooth: Schlägt die Verbindung fehl (z. B. mit einem schwächeren Bluetooth-Adapter), versucht die App es noch zweimal und wiederholt fehlgeschlagenes Lesen oder Schreiben.
 - Verbindungen: Ein auf einer Karte gewähltes Gerät kommt sofort auf diese Karte, nicht auf die erste freie.
 - In Sprachen mit Schreibrichtung von rechts nach links zeigen der Sendepfeil und die Seitenpfeile in die richtige Richtung.
 - Verbindungen: Bluetooth-Gerätekarten springen beim Scrollen nicht mehr.

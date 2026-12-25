@@ -283,6 +283,7 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 ## Wersja w przeglądarce
 
 - Te same funkcje w przeglądarce; USB i Bluetooth działają w Chrome, Edge i Operze, tylko przez https albo na localhost.
+- Bluetooth w przeglądarce: nieudane łączenie, odczyt i zapis są ponawiane (pomaga przy słabszych kartach Bluetooth). Parowanie i wielkość paczek ustala sam system.
 - W przeglądarce kopia kluczy urządzenia i zapamiętywanie haseł blokady nie są dostępne ze względów bezpieczeństwa; aplikacja mówi o tym w tych miejscach.
 - Obejrzane kawałki mapy i terenu działają bez internetu (bez pobierania całego obszaru na zapas). Warstwy KML, KMZ i GeoJSON zostają po odświeżeniu strony.
 - Także w przeglądarce: syrena SOS, kilka zdjęć i zdjęcie z kamerki, odsłuch dzwonka, drukowanie etykiet, widok z kamery z nakładką sieci (telefon i tablet), aktualizacja urządzenia przez USB i Bluetooth, synchronizacja statystyk między radiami, obracany model 3D urządzenia z żywym ekranem radia (tak samo jak na Androidzie, komputerze i iPhonie/iPadzie).
@@ -626,6 +627,7 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 ## Browser version
 
 - The same features in a browser; USB and Bluetooth work in Chrome, Edge and Opera, only over https or on localhost.
+- Bluetooth in a browser: a failed connect, read or write is tried again (helps with weaker Bluetooth adapters). Pairing and the packet size are up to the system.
 - In the browser the backup of the device keys and remembering lockdown passphrases are not available for security reasons; the app says so in those places.
 - Map and terrain already looked at work without internet (no downloading of a whole area ahead). KML, KMZ and GeoJSON layers stay after a reload.
 - Also in the browser: SOS siren, several photos and a photo from the camera, ringtone preview, label printing, camera view with the mesh overlay (phone and tablet), device update over USB and Bluetooth, statistics sync between radios, the 3D device model you can turn, with the live radio screen (the same as on Android, computer and iPhone/iPad).

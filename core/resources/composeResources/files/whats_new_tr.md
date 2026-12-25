@@ -154,6 +154,7 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
+- Tarayıcı, Bluetooth: bağlantı başarısız olursa (örneğin zayıf bir Bluetooth bağdaştırıcısında) uygulama iki kez daha dener ve başarısız okuma veya yazmayı yineler.
 - Bağlantılar: bir kartta seçilen cihaz, ilk boş karta değil, doğrudan o karta gider.
 - Sağdan sola yazılan dillerde gönder oku ve yan oklar doğru yönü gösterir.
 - Bağlantılar: Bluetooth cihaz kartları artık kaydırırken zıplamıyor.

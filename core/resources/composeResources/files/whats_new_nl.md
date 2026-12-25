@@ -154,6 +154,7 @@
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 - **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
+- Browser, Bluetooth: mislukt de verbinding (bijvoorbeeld met een zwakkere Bluetooth-adapter), dan probeert de app het nog twee keer en herhaalt een mislukte lees- of schrijfactie.
 - Verbindingen: een apparaat dat op een kaart is gekozen, gaat meteen naar die kaart, niet naar de eerste vrije.
 - In talen van rechts naar links wijzen de verzendpijl en de zijpijlen de juiste kant op.
 - Verbindingen: kaarten van Bluetooth-apparaten verspringen niet meer tijdens het scrollen.

@@ -154,6 +154,7 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
+- Navigateur, Bluetooth : si la connexion échoue (par exemple avec un adaptateur Bluetooth faible), l'application réessaie deux fois et répète les lectures ou écritures échouées.
 - Connexions : un appareil choisi sur une carte va tout de suite sur cette carte, et non sur la première libre.
 - Dans les langues écrites de droite à gauche, la flèche d’envoi et les flèches latérales pointent du bon côté.
 - Connexions : les cartes des appareils Bluetooth ne sautent plus pendant le défilement.

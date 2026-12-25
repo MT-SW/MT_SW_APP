@@ -154,6 +154,7 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- Vafri, Bluetooth: ef tenging mistekst (til dæmis með veikari Bluetooth-millistykki) reynir forritið tvisvar í viðbót og endurtekur misheppnaðan lestur eða ritun.
 - Tengingar: tæki sem er valið á spjaldi fer strax á það spjald, ekki á það fyrsta laust.
 - Í tungumálum sem skrifuð eru frá hægri til vinstri vísa senda-örin og hliðarörvarnar í rétta átt.
 - Tengingar: spjöld Bluetooth-tækja hoppa ekki lengur þegar skrunað er.

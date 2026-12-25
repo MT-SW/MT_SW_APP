@@ -154,6 +154,7 @@
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 - **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
+- Prohlížeč, Bluetooth: když se spojení nepodaří (například se slabším adaptérem Bluetooth), aplikace to zkusí ještě dvakrát a neúspěšné čtení nebo zápis zopakuje.
 - Připojení: zařízení vybrané na kartě se hned přesune na tu kartu, ne na první volnou.
 - V jazycích psaných zprava doleva míří šipka odeslání a boční šipky správným směrem.
 - Připojení: karty zařízení Bluetooth už při posouvání neposkakují.

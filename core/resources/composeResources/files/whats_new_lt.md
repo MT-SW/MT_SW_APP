@@ -154,6 +154,7 @@
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 - **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
+- Naršyklė, „Bluetooth“: nepavykus prisijungti (pvz., su silpnesniu „Bluetooth“ adapteriu), programa bando dar du kartus ir pakartoja nepavykusį skaitymą ar rašymą.
 - Prijungimai: kortelėje pasirinktas įrenginys iš karto patenka į tą kortelę, o ne į pirmą laisvą.
 - Kalbose, rašomose iš dešinės į kairę, siuntimo rodyklė ir šoninės rodyklės rodo teisinga kryptimi.
 - Ryšiai: „Bluetooth“ įrenginių kortelės slenkant nebešokinėja.

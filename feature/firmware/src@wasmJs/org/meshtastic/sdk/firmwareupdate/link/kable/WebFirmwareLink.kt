@@ -23,6 +23,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +43,8 @@ import org.meshtastic.sdk.firmwareupdate.link.LinkWriteType
 import kotlin.io.encoding.Base64
 import kotlin.js.Promise
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
 /**
@@ -82,23 +85,39 @@ private class WebLinkConnection : LinkConnection {
         Logger.i { "Web Bluetooth firmware link: connecting" }
         val opened =
             try {
-                withTimeoutOrNull(timeout) {
-                    fwConnect(address) {
-                        Logger.i { "Web Bluetooth firmware link: the device dropped the link" }
-                        state.value = LinkState.Disconnected("Connection lost")
-                    }
-                        .awaitOrThrowException()
-                }
+                withTimeoutOrNull(timeout) { openWithRetries(address) }
             } catch (e: CancellationException) {
+                fwAbort(address)
                 throw e
-            } catch (e: Exception) {
-                Logger.w(e) { "Web Bluetooth firmware link failed" }
-                null
             }
+        // Out of time or out of attempts: a connect still pending would keep the adapter busy.
+        if (opened == null) fwAbort(address)
         link = opened
         Logger.i { "Web Bluetooth firmware link: ${if (opened != null) "connected" else "not connected"}" }
         state.value = if (opened != null) LinkState.Connected else LinkState.Disconnected("Connection failed")
         return state.value
+    }
+
+    /** The plain connect first; when the browser refuses it, twice more after a pause. */
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun openWithRetries(address: String): JsAny? {
+        for (attempt in 1..CONNECT_ATTEMPTS) {
+            try {
+                Logger.i { "Web Bluetooth firmware link: attempt $attempt of $CONNECT_ATTEMPTS" }
+                return fwConnect(address) {
+                    Logger.i { "Web Bluetooth firmware link: the device dropped the link" }
+                    state.value = LinkState.Disconnected("Connection lost")
+                }
+                    .awaitOrThrowException()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Logger.w(e) { "Web Bluetooth firmware link: attempt $attempt failed" }
+                fwAbort(address)
+                if (attempt < CONNECT_ATTEMPTS) delay(RETRY_DELAY * attempt)
+            }
+        }
+        return null
     }
 
     override suspend fun disconnect() {
@@ -145,7 +164,7 @@ private class WebLinkService(private val service: JsAny, private val uuids: List
 
     // Like Kable's, this flow does not end when the link drops; the caller watches the connection state for that.
     override fun observe(characteristic: Uuid, onSubscription: suspend () -> Unit): Flow<ByteArray> = flow {
-        val inbox = gatt.withLock { fwSubscribe(service, characteristic.toString()).awaitOrThrowException() }
+        val inbox = retrying("notifications") { fwSubscribe(service, characteristic.toString()) }
         try {
             onSubscription()
             while (true) {
@@ -159,19 +178,59 @@ private class WebLinkService(private val service: JsAny, private val uuids: List
     }
 
     override suspend fun read(characteristic: Uuid): ByteArray =
-        Base64.decode(gatt.withLock { fwRead(service, characteristic.toString()).awaitOrThrowException() }.toString())
+        Base64.decode(retrying("read") { fwRead(service, characteristic.toString()) }.toString())
 
     override suspend fun write(characteristic: Uuid, data: ByteArray, writeType: LinkWriteType) {
-        gatt.withLock {
-            fwWrite(service, characteristic.toString(), Base64.encode(data), writeType == LinkWriteType.WITH_RESPONSE)
-                .awaitOrThrowException()
+        val encoded = Base64.encode(data)
+        // Only a call the browser never started is sent again: a repeated update packet would spoil the image.
+        retrying("write", { "already in progress" in it }) {
+            fwWrite(service, characteristic.toString(), encoded, writeType == LinkWriteType.WITH_RESPONSE)
+        }
+    }
+
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun <T : JsAny?> retrying(
+        name: String,
+        retryOn: (String) -> Boolean = { true },
+        call: () -> Promise<T>,
+    ): T {
+        var attempt = 0
+        while (true) {
+            attempt++
+            try {
+                return gatt.withLock { call().awaitOrThrowException<T>() }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (attempt >= OPERATION_ATTEMPTS || !retryOn(e.message.orEmpty())) throw e
+                Logger.w(e) { "Web Bluetooth firmware link: $name failed on attempt $attempt, trying again" }
+                delay(OPERATION_DELAY * attempt)
+            }
         }
     }
 
     private companion object {
         const val WAIT_MS = 250
+        const val OPERATION_ATTEMPTS = 3
+        val OPERATION_DELAY = 500.milliseconds
     }
 }
+
+private const val CONNECT_ATTEMPTS = 3
+private val RETRY_DELAY = 1.seconds
+
+// Ends a connect still under way on the device.
+private fun fwAbort(id: String): Unit = js(
+    """{
+        const wanted = id.toLowerCase();
+        for (const store of [window.mtswFw, window.mtswBle]) {
+            if (!store) continue;
+            for (const d of store.devices.values()) {
+                if (d.id.toLowerCase() === wanted && d.gatt) d.gatt.disconnect();
+            }
+        }
+    }""",
+)
 
 private fun fwConnect(id: String, onLost: () -> Unit): Promise<JsAny> = js(
     """(async () => {

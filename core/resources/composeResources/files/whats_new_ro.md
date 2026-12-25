@@ -154,6 +154,7 @@
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 - **Mai puține notificări despre mesaje noi într-o conversație.** Notificarea și numărul de jos apar doar de la 10 mesaje noi; mai puține se strecoară singure.
 ## fix | Erori remediate
+- Browser, Bluetooth: dacă conectarea eșuează (de exemplu cu un adaptor Bluetooth mai slab), aplicația mai încearcă de două ori și repetă citirea sau scrierea eșuată.
 - Conexiuni: un dispozitiv ales pe un card merge imediat pe acel card, nu pe primul liber.
 - În limbile scrise de la dreapta la stânga, săgeata de trimitere și săgețile laterale indică direcția corectă.
 - Conexiuni: cardurile dispozitivelor Bluetooth nu mai sar în timpul derulării.

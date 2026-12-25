@@ -154,6 +154,7 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
+- Brauser, Bluetooth: kui ühendus ebaõnnestub (näiteks nõrgema Bluetooth-adapteriga), proovib rakendus veel kaks korda ja kordab ebaõnnestunud lugemist või kirjutamist.
 - Ühendused: kaardil valitud seade läheb kohe sellele kaardile, mitte esimesele vabale.
 - Paremalt vasakule kirjutatavates keeltes näitavad saatmise nool ja külgnooled õiges suunas.
 - Ühendused: Bluetooth-seadmete kaardid ei hüppa enam kerimisel.

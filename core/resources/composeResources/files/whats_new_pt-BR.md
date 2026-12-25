@@ -154,6 +154,7 @@
 - Lista de nós e mensagens: o dispositivo que retransmitiu um pacote aparece como uma pequena placa na sua cor, com o nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens em uma conversa.** O aviso e o número embaixo aparecem só a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Navegador, Bluetooth: se a conexão falhar (por exemplo, com um adaptador Bluetooth fraco), o app tenta mais duas vezes e repete leituras ou gravações que falharam.
 - Conexões: um dispositivo escolhido em um cartão vai logo para esse cartão, e não para o primeiro livre.
 - Em idiomas da direita para a esquerda, a seta de envio e as setas laterais apontam para o lado certo.
 - Conexões: os cartões de dispositivos Bluetooth não pulam mais durante a rolagem.

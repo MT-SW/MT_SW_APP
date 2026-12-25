@@ -154,6 +154,7 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- Selain, Bluetooth: jos yhteys epäonnistuu (esimerkiksi heikommalla Bluetooth-sovittimella), sovellus yrittää vielä kaksi kertaa ja toistaa epäonnistuneen luvun tai kirjoituksen.
 - Yhteydet: kortilta valittu laite menee heti sille kortille, ei ensimmäiseen vapaaseen.
 - Oikealta vasemmalle kirjoitettavissa kielissä lähetysnuoli ja sivunuolet osoittavat oikeaan suuntaan.
 - Yhteydet: Bluetooth-laitekortit eivät enää hypi vieritettäessä.

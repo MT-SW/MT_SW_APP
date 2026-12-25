@@ -154,6 +154,7 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
+- Navigatè, Bluetooth: si koneksyon an echwe (pa egzanp ak yon adaptè Bluetooth ki pi fèb), aplikasyon an eseye de fwa ankò epi repete lekti oswa ekriti ki echwe.
 - Koneksyon yo: yon aparèy yo chwazi sou yon kat ale dirèkteman sou kat sa a, pa sou premye kat ki lib la.
 - Nan lang ki ekri sot adwat ale agoch, flèch voye a ak flèch sou kote yo montre bon direksyon an.
 - Koneksyon: kat aparèy Bluetooth yo pa sote ankò lè w ap defile.

@@ -154,6 +154,7 @@
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
+- Navegador, Bluetooth: si falla la conexión (por ejemplo, con un adaptador Bluetooth débil), la aplicación lo intenta dos veces más y repite las lecturas o escrituras fallidas.
 - Conexiones: un dispositivo elegido en una tarjeta va enseguida a esa tarjeta, no a la primera libre.
 - En idiomas de derecha a izquierda, la flecha de envío y las flechas laterales apuntan al lado correcto.
 - Conexiones: las tarjetas de dispositivos Bluetooth ya no saltan al desplazarse.

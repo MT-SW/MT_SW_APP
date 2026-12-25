@@ -154,6 +154,7 @@
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 - **Færre varsler om nye meldinger i en samtale.** Varselet og tallet nederst vises bare fra 10 nye; færre glir bare inn av seg selv.
 ## fix | Rettede feil
+- Nettleser, Bluetooth: hvis tilkoblingen mislykkes (for eksempel med en svakere Bluetooth-adapter), prøver appen to ganger til og gjentar mislykket lesing eller skriving.
 - Tilkoblinger: en enhet valgt på et kort går straks til det kortet, ikke til det første ledige.
 - I språk som skrives fra høyre til venstre peker sendepilen og sidepilene riktig vei.
 - Tilkoblinger: kortene for Bluetooth-enheter hopper ikke lenger når du ruller.

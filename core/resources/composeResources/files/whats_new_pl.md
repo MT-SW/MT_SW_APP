@@ -156,6 +156,7 @@
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
+- Przeglądarka, Bluetooth: gdy połączenie się nie uda (np. na słabszej karcie Bluetooth w komputerze), aplikacja próbuje jeszcze dwa razy, a nieudany odczyt lub zapis powtarza.
 - Połączenia: urządzenie wybrane na karcie od razu trafia na tę kartę, a nie na pierwszą wolną.
 - W językach pisanych od prawej do lewej strzałka wysyłania i strzałki w bok wskazują właściwą stronę.
 - Połączenia: karty urządzeń Bluetooth nie przeskakują przy przewijaniu.

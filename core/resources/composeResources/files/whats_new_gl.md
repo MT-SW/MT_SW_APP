@@ -154,6 +154,7 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
+- Navegador, Bluetooth: se falla a conexión (por exemplo, cun adaptador Bluetooth débil), a aplicación inténtao dúas veces máis e repite as lecturas ou escrituras fallidas.
 - Conexións: un dispositivo escollido nunha tarxeta vai de inmediato a esa tarxeta, non á primeira libre.
 - Nos idiomas de dereita a esquerda, a frecha de envío e as frechas laterais apuntan cara ao lado correcto.
 - Conexións: as tarxetas dos dispositivos Bluetooth xa non saltan ao desprazarse.

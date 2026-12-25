@@ -154,6 +154,7 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- Böngésző, Bluetooth: ha a kapcsolat nem sikerül (például gyengébb Bluetooth-adapterrel), az alkalmazás még kétszer próbálkozik, és megismétli a sikertelen olvasást vagy írást.
 - Kapcsolatok: a kártyán kiválasztott eszköz azonnal arra a kártyára kerül, nem az első szabad helyre.
 - A jobbról balra írt nyelveken a küldés nyíl és az oldalsó nyilak a helyes irányba mutatnak.
 - Kapcsolatok: a Bluetooth-eszközök kártyái görgetéskor már nem ugrálnak.

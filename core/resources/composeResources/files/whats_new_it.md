@@ -154,6 +154,7 @@
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 - **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
+- Browser, Bluetooth: se la connessione non riesce (per esempio con un adattatore Bluetooth debole), l'app riprova altre due volte e ripete letture o scritture non riuscite.
 - Connessioni: il dispositivo scelto su una scheda va subito su quella scheda, non sulla prima libera.
 - Nelle lingue da destra a sinistra la freccia di invio e le frecce laterali puntano nella direzione giusta.
 - Connessioni: le schede dei dispositivi Bluetooth non saltano più durante lo scorrimento.

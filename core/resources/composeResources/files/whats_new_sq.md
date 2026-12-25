@@ -154,6 +154,7 @@
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
+- Shfletuesi, Bluetooth: nëse lidhja dështon (p.sh. me një përshtatës Bluetooth më të dobët), aplikacioni provon edhe dy herë dhe përsërit leximin ose shkrimin e dështuar.
 - Lidhjet: një pajisje e zgjedhur në një kartë shkon menjëherë në atë kartë, jo në të parën të lirë.
 - Në gjuhët që shkruhen nga e djathta në të majtë, shigjeta e dërgimit dhe shigjetat anësore tregojnë drejtimin e duhur.
 - Lidhjet: kartat e pajisjeve Bluetooth nuk kërcejnë më gjatë lëvizjes.

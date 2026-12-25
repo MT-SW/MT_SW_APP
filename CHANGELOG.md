@@ -161,6 +161,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Przeglądarka: Bluetooth na słabszych kartach.** Nieudane łączenie jest powtarzane jeszcze dwa razy (w przeglądarkach, które to potrafią, po usłyszeniu urządzenia), a nieudany odczyt, zapis i włączenie powiadomień są ponawiane, także przy aktualizacji urządzenia. Niedokończona próba nie blokuje już karty, a dziennik pokazuje każdy krok. Niesprawdzone na urządzeniu.
 * Połączenia: urządzenie wybrane na karcie od razu trafia na tę kartę, a nie na pierwszą wolną.
 * Wyszukiwanie w rozmowie przewija teraz także do ostatniego wyniku.
 * Połączenia: przycisk „Usuń z listy” jest na środku karty urządzenia.
@@ -1480,6 +1481,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Browser: Bluetooth on weaker adapters.** A failed connect is tried twice more (in browsers that can, after hearing the device), and a failed read, write or notification start is repeated, also during a device update. An unfinished attempt no longer keeps the adapter busy, and the log shows every step. Not tested on a device.
 * Connections: a device picked on a card goes to that card at once, not to the first free one.
 * Search in a conversation now also scrolls to the last result.
 * Connections: the “Remove from the list” button is in the middle of the device card.
