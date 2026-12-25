@@ -32,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextAlign
@@ -40,13 +39,14 @@ import androidx.compose.ui.unit.dp
 import org.meshtastic.core.model.UiOptions
 
 /**
- * MT_SW: the hint over a button, shown inside a `TooltipBox`: a golden bar like our buttons instead of the white label
+ * MT_SW: the hint over a button, shown inside a `TooltipBox`: a golden bar like the message bar instead of the white label
  * of the Material library. It grows out of the button under it.
  */
 @Composable
 fun HintBubble(text: String, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(CORNER_DP.dp)
+    val decor = rememberDecorFor(scheme.primary, scheme.primary, enabled = true)
     val ms = rememberMotionMillis(GROW_MS, UiOptions.POP_MOTION_SCALE)
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) { if (ms <= 0) progress.snapTo(1f) else progress.animateTo(1f, tween(ms)) }
@@ -63,20 +63,19 @@ fun HintBubble(text: String, modifier: Modifier = Modifier) {
                 transformOrigin = TransformOrigin(0.5f, 1f)
             }
             .padding(ROOM_DP.dp)
-            .mainActionShadow(shape)
-            .background(scheme.surface, shape)
-            .background(
-                Brush.verticalGradient(
-                    listOf(scheme.primary.copy(alpha = FILL_TOP), scheme.primary.copy(alpha = FILL_BOTTOM)),
-                ),
-                shape,
-            )
-            .border(EDGE_DP.dp, scheme.primary, shape),
+            // The same surface as the message bar at the foot of the screen, so both are as see-through as each other.
+            .then(
+                if (decor.custom) {
+                    Modifier.floatingBacking(shape, decor).decorated(decor, shape)
+                } else {
+                    Modifier.background(scheme.surface, shape).border(EDGE_DP.dp, scheme.primary, shape)
+                },
+            ),
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelLarge,
-            color = scheme.primary,
+            color = decor.outline?.text ?: scheme.primary,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = MAX_WIDTH_DP.dp).padding(horizontal = 14.dp, vertical = 8.dp),
         )
@@ -84,11 +83,9 @@ fun HintBubble(text: String, modifier: Modifier = Modifier) {
 }
 
 private const val CORNER_DP = 16
-private const val GROW_MS = 220
+private const val GROW_MS = 450
 private const val START_SCALE = 0.35f
 private const val RISE_DP = 14
 private const val ROOM_DP = 4
 private const val EDGE_DP = 1.5f
-private const val FILL_TOP = 0.22f
-private const val FILL_BOTTOM = 0.08f
 private const val MAX_WIDTH_DP = 260
