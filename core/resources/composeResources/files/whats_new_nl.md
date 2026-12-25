@@ -35,6 +35,7 @@
 - Speld: “Gebied op de kaart instellen” tekent een cirkel. Je tikt op de kaart waar hij moet komen.
 - De gele „i“-pictogrammen hebben nu de kleur van het thema.
 - De modus voor linkshandigen is af: ook de sluitkruisjes van vensters, de schakelaars en de selectievakjes (de tekst staat dan rechts), de knoppen en pictogrammen in lijstrijen en de tellers „−/+” gaan naar links.
+- Chatfoto op volledig scherm: ‘Opslaan’ staat direct naast de ‘X’ (voor linkshandigen beide links).
 - Knoppen op meer plekken (kaart en planner, wandelingen, firmware-update, instellingen, assistent, het venster „Nieuw in de app”) staan rechts, en in de indeling voor linkshandigen links.
 - Zoeken in een gesprek gaat pas naar een resultaat na Enter, en de gevonden woorden staan op een afgeronde gouden markering.
 - Antennecalculator: „Resultaat opslaan” en „Gebruiken in de planner” staan naast elkaar, en „−” en „+” zijn gecentreerde, langwerpige knoppen.

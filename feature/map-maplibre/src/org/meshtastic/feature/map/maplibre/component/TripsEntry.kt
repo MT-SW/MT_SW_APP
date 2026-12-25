@@ -92,8 +92,8 @@ import org.meshtastic.feature.map.trip.stats
  * route, pictures taken on the way, and the list of saved hikes (show on the map, delete).
  */
 @Composable
-internal fun TripsEntry() {
-    StyledListItem(text = stringResource(Res.string.trips_title), leadingIcon = MeshtasticIcons.Hiking) {
+internal fun TripsEntry(modifier: Modifier = Modifier) {
+    StyledListItem(modifier = modifier, text = stringResource(Res.string.trips_title), leadingIcon = MeshtasticIcons.Hiking) {
         Logger.i { "Wędrówki: okno otwarte z menu warstw" }
         TripsWindowRequest.requested.value = true
     }

@@ -35,6 +35,7 @@
 - Biorán: “Socraigh an limistéar ar an léarscáil” tarraingíonn ciorcal. Tapáil an léarscáil go dtí an áit a theastaíonn uait.
 - Tá dath an téama anois ag na deilbhíní buí “i”.
 - Tá mód do chláimhseoirí críochnaithe: bogann na crosanna dúnta, na lasc-aisc agus na boscaí seiceála (ansin bíonn an téacs ar dheis), cnaipí agus deilbhíní i línte liostaí agus na comhairí “−/+” chun na láimhe clé freisin.
+- Grianghraf comhrá ar lánscáileán: tá “Sábháil” díreach in aice leis an “X” (an dá cheann ar chlé do chiotóga).
 - Cnaipí in áiteanna eile (léarscáil agus pleanálaí, siúlóidí, nuashonrú firmware, socruithe, cúntóir, an fhuinneog „Cad atá nua san aip“) ar thaobh na láimhe deise, agus sa leagan do chlaonlaimhseoirí ar thaobh na láimhe clé.
 - Cuardach i gcomhrá téann go toradh ach tar éis Enter, agus tá na focail aimsithe ar mharc órga cruinn.
 - Áireamhán antenna: “Sábháil an toradh” agus “Úsáid sa phleanálaí” suite taobh le taobh, agus “−” agus “+” lárnaithe mar chnaipí fada.

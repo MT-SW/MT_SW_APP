@@ -321,7 +321,7 @@ fun MessageItem(
     val showsTranslation = message.showTranslated && message.translatedText != null && searchQuery.isEmpty()
     val bodyText = message.displayedText(searching = searchQuery.isNotEmpty())
     if (activeSheet != null && activeSheet != ActiveSheet.MuteSender) {
-        ModalBottomSheet(topRowTaken = true, onDismissRequest = { activeSheet = null }, sheetState = sheetState) {
+        ModalBottomSheet(onDismissRequest = { activeSheet = null }, sheetState = sheetState) {
             when (activeSheet) {
                 ActiveSheet.Actions -> {
                     val actionsScroll = rememberScrollState()
@@ -1130,18 +1130,21 @@ private fun FullScreenImageViewer(imageUrl: String, onDismiss: () -> Unit) {
                         )
                     },
             )
-            // MT_SW: for the left-handed the cross and the save button change places.
+            // MT_SW: save stands right beside the cross; for the left-handed both are at the left and change places.
+            val close: @Composable () -> Unit = {
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        imageVector = MeshtasticIcons.Close,
+                        contentDescription = stringResource(Res.string.close),
+                        tint = Color.White,
+                    )
+                }
+            }
             val left = buttonsOnLeft()
-            SaveImageButton(
-                imageUrl = imageUrl,
-                modifier = Modifier.align(if (left) Alignment.TopEnd else Alignment.TopStart).padding(16.dp),
-            )
-            IconButton(onClick = onDismiss, modifier = Modifier.align(crossCorner()).padding(16.dp)) {
-                Icon(
-                    imageVector = MeshtasticIcons.Close,
-                    contentDescription = stringResource(Res.string.close),
-                    tint = Color.White,
-                )
+            Row(modifier = Modifier.align(crossCorner()).padding(16.dp)) {
+                if (left) close()
+                SaveImageButton(imageUrl = imageUrl)
+                if (!left) close()
             }
         }
     }

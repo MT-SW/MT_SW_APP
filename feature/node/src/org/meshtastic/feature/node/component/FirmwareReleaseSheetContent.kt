@@ -38,6 +38,7 @@ import org.meshtastic.core.resources.download
 import org.meshtastic.core.resources.firmware_version
 import org.meshtastic.core.resources.view_release
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Download
 import org.meshtastic.core.ui.icon.Icon
@@ -55,7 +56,11 @@ fun FirmwareReleaseSheetContent(firmwareRelease: FirmwareRelease, modifier: Modi
             modifier = Modifier.verticalScrollWithBar(barScroll, sideMargin = 16.dp).padding(16.dp).fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(text = firmwareRelease.title, style = MaterialTheme.typography.titleLarge)
+            Text(
+                text = firmwareRelease.title,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.crossRoom(44.dp),
+            )
             Text(
                 text = stringResource(Res.string.firmware_version, firmwareRelease.id),
                 style = MaterialTheme.typography.bodyMedium,

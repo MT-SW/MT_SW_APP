@@ -74,6 +74,7 @@ import org.meshtastic.core.resources.show_translation
 import org.meshtastic.core.resources.timestamp
 import org.meshtastic.core.resources.translate
 import org.meshtastic.core.resources.unmute_sender_action
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.icon.AddReaction
 import org.meshtastic.core.ui.icon.Copy
 import org.meshtastic.core.ui.icon.Dangerous
@@ -130,13 +131,21 @@ fun MessageActionsContent(
         // An archived conversation shows no reaction affordances: the send path refuses them, so offering the row
         // would be a control that silently does nothing.
         if (quickEmojis.isNotEmpty()) {
-            QuickEmojiRow(quickEmojis = quickEmojis, onReact = onReact, onMoreReactions = onMoreReactions)
+            QuickEmojiRow(
+                quickEmojis = quickEmojis,
+                onReact = onReact,
+                onMoreReactions = onMoreReactions,
+                modifier = Modifier.crossRoom(),
+            )
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
         }
 
+        // MT_SW: with no emoji row the first line stands beside the window's cross.
+        val cross = if (quickEmojis.isEmpty()) Modifier.crossRoom() else Modifier
         if (xeddsaSigned) {
             ListItem(
+                modifier = cross,
                 content = { Text(stringResource(Res.string.security_signed_verified)) },
                 supportingContent = { Text(stringResource(Res.string.security_signed_message_info)) },
                 leadingContent = {
@@ -151,6 +160,7 @@ fun MessageActionsContent(
 
         if (channelKeyEncrypted) {
             ListItem(
+                modifier = if (xeddsaSigned) Modifier else cross,
                 content = { Text(stringResource(Res.string.security_channel_key_message)) },
                 supportingContent = { Text(stringResource(Res.string.security_channel_key_message_info)) },
                 leadingContent = {
@@ -163,11 +173,13 @@ fun MessageActionsContent(
             )
         }
 
-        AckProofListItem(ackProofStatus)
+        val topTaken = xeddsaSigned || channelKeyEncrypted
+        AckProofListItem(ackProofStatus, if (topTaken) Modifier else cross)
 
         // The caller supplies the same compact or full timestamp shown in the conversation header.
         if (timestamp != null) {
             ListItem(
+                modifier = if (topTaken || getAckProofStatusRes(ackProofStatus) != null) Modifier else cross,
                 content = {
                     Text(
                         stringResource(
@@ -310,7 +322,7 @@ fun MessageActionsContent(
  * from firmware predating [MeshPacket.AckProofStatus] and every ack that simply did not carry one.
  */
 @Composable
-private fun AckProofListItem(ackProofStatus: Int) {
+private fun AckProofListItem(ackProofStatus: Int, modifier: Modifier = Modifier) {
     val (headline, supporting) = getAckProofStatusRes(ackProofStatus) ?: return
     val proofStatus = MeshPacket.AckProofStatus.fromValue(ackProofStatus)
     val icon =
@@ -326,6 +338,7 @@ private fun AckProofListItem(ackProofStatus: Int) {
             else -> MaterialTheme.colorScheme.primary
         }
     ListItem(
+        modifier = modifier,
         content = { Text(stringResource(headline)) },
         supportingContent = { Text(stringResource(supporting)) },
         leadingContent = { Icon(icon, contentDescription = null, tint = tint) },
@@ -345,11 +358,13 @@ internal fun QuickEmojiRow(
     onReact: (String) -> Unit,
     onMoreReactions: () -> Unit,
     onMoreActions: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
     Row(
         // Scrollable so seven 44dp touch targets never clip on narrow (320dp) sheets.
         modifier =
-        Modifier.fillMaxWidth()
+        modifier
+            .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),

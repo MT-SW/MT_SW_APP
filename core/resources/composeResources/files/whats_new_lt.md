@@ -35,6 +35,7 @@
 - Smeigtukas: „Nustatyti sritį žemėlapyje“ nubrėžia apskritimą. Palieskite žemėlapį ten, kur jis turi pasiekti.
 - Geltonos „i“ piktogramos dabar turi temos spalvą.
 - Kairiarankių režimas baigtas: į kairę taip pat persikelia langų uždarymo kryžiukai, jungikliai ir žymimieji langeliai (tada tekstas yra dešinėje), sąrašų eilučių mygtukai ir piktogramos bei „−/+“ skaitikliai.
+- Pokalbio nuotrauka per visą ekraną: „Įrašyti“ yra šalia „X“ (kairiarankiams abu kairėje).
 - Mygtukai daugiau vietų (žemėlapis ir planuotojas, žygiai, programinės įrangos atnaujinimas, nustatymai, asistentas, langas „Naujienos programoje“) yra dešinėje, o kairiarankių išdėstyme – kairėje.
 - Pokalbio paieška nukreipia į rezultatą tik paspaudus Enter, o rasti žodžiai paryškinti suapvalintu auksiniu fonu.
 - Antenų skaičiuotuvas: „Išsaugoti rezultatą“ ir „Naudoti planavimo įrankyje“ stovi greta, o „−“ ir „+“ – centruoti, pailgi mygtukai.

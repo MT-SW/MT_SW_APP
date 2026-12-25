@@ -63,6 +63,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsArrangement
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.LocalTvMode
@@ -88,11 +89,17 @@ internal fun AddDeviceDialog(
             }
         }
     } else {
-        ModalBottomSheet(topRowTaken = true, onDismissRequest = onHideDialog, sheetState = sheetState) {
-            AddDeviceForm(onCancel = onHideDialog, onClickAdd = onClickAdd)
+        ModalBottomSheet(onDismissRequest = onHideDialog, sheetState = sheetState) {
+            AddDeviceForm(
+                onCancel = onHideDialog,
+                onClickAdd = onClickAdd,
+                firstField = Modifier.crossRoom(CROSS_ROOM_DP.dp),
+            )
         }
     }
 }
+
+private const val CROSS_ROOM_DP = 44
 
 private val TV_DIALOG_MAX_WIDTH = 560.dp
 
@@ -101,7 +108,12 @@ private val TV_DIALOG_MAX_WIDTH = 560.dp
  * add action, end-aligned and free to wrap.
  */
 @Composable
-internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, fullAddress: String) -> Unit) {
+internal fun AddDeviceForm(
+    onCancel: () -> Unit,
+    onClickAdd: (address: String, fullAddress: String) -> Unit,
+    /** MT_SW: keeps the address field clear of the window's cross. */
+    firstField: Modifier = Modifier,
+) {
     val addressState = rememberTextFieldState("")
     // Where a bare host is a WebSocket, an empty port is the scheme's own.
     val webSocketScheme = bareHostWebSocketScheme()
@@ -140,7 +152,7 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
                 supportingText = portProblemText.takeIf { webSocket },
                 isError = webSocket && portProblem != null,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = firstField.fillMaxWidth(),
                 shape = InputFieldShape,
                 colors = inputFieldColors(),
             )

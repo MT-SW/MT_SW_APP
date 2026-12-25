@@ -35,6 +35,7 @@
 - Pin: “Set area” draws a circle. You tap the map where it is to reach.
 - The yellow “i” icons now have the colour of the theme.
 - The left-handed mode is finished: close crosses, switches and tick boxes (the text is then on the right), buttons and icons in list rows and the “−/+” counters move to the left too.
+- A full-screen chat photo: “Save” stands right beside the “X” (both on the left for the left-handed).
 - Buttons in more places (map and planner, hikes, firmware update, settings, assistant, the "What's new" window) stand on the right, and on the left in the left-handed layout.
 - Searching a conversation goes to a result only after Enter, and the words found sit on a rounded golden mark.
 - Antenna calculator: “Save result” and “Use in the planner” stand side by side, and “−” and “+” are centred, elongated buttons.

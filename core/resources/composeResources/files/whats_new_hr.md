@@ -35,6 +35,7 @@
 - Pribadača: „Postavi područje na karti“ crta krug. Dodirnete kartu na mjestu dokle krug treba doseći.
 - Žute ikone „i“ sada imaju boju teme.
 - Način za ljevake je dovršen: ulijevo prelaze i križići za zatvaranje prozora, sklopke i kvadratići za označavanje (tekst je tada desno), gumbi i ikone u recima popisa te brojači „−/+“.
+- Fotografija iz razgovora preko cijelog zaslona: „Spremi” stoji odmah uz „X” (za ljevake oboje lijevo).
 - Gumbi na još nekim mjestima (karta i planer, izleti pješice, ažuriranje firmvera, postavke, asistent, prozor „Novosti u aplikaciji“) stoje desno, a u rasporedu za ljevake lijevo.
 - Pretraga u razgovoru prelazi na rezultat tek nakon Entera, a pronađene riječi stoje na zaobljenoj zlatnoj oznaci.
 - Kalkulator antena: „Spremi rezultat“ i „Koristi u planeru“ stoje jedno pored drugog, a „−“ i „+“ su centrirani, izduženi gumbi.

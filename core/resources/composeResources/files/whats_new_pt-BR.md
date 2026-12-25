@@ -35,6 +35,7 @@
 - Alfinete: “Definir área no mapa” desenha um círculo. Você toca no mapa onde ele deve chegar.
 - Os ícones “i” amarelos agora têm a cor do tema.
 - O modo para canhotos está concluído: para a esquerda também vão os X de fechar, os interruptores e as caixas de seleção (o texto fica então à direita), os botões e ícones nas linhas das listas e os contadores “−/+”.
+- Foto da conversa em tela cheia: “Salvar” fica bem ao lado do “X” (para canhotos, os dois à esquerda).
 - Os botões em mais lugares (mapa e planejador, trilhas, atualização do firmware, configurações, assistente, a janela “Novidades no app”) ficam à direita, e no layout para canhotos, à esquerda.
 - A busca em uma conversa só leva ao resultado depois do Enter, e as palavras encontradas ficam com um destaque dourado arredondado.
 - Calculadora de antenas: “Salvar resultado” e “Usar no planejador” ficam lado a lado, e “−” e “+” são botões centralizados e alongados.

@@ -394,6 +394,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * Kalkulator anten: przyciski zapisu i planera obok siebie, wyśrodkowane „−” i „+”.
 * Ikony „i” mają kolor motywu.
 * Tryb dla leworęcznych jest gotowy: na lewo przechodzą też krzyżyki, przełączniki, wiersze list i liczniki „−/+”.
+* Zdjęcie z rozmowy na pełnym ekranie: „Zapisz” stoi tuż obok „X” (dla leworęcznych oba po lewej).
 * Pineska: „Ustaw obszar” rysuje koło zamiast prostokąta.
 * Przyciski w kolejnych miejscach (mapa i planer, wędrówki, aktualizacja oprogramowania, ustawienia, asystent, „Nowości”) stoją po prawej, a w układzie dla leworęcznych po lewej.
 * Karta „Chcę taki” podświetla się w całości, a małe przyciski nie mają pustych pól nad i pod; przyciski punktu w planerze mają cień.
@@ -1698,6 +1699,7 @@ Every new change goes under the heading of the current version.
 * Antenna calculator: the save and planner buttons side by side, centred “−” and “+”.
 * The “i” icons have the colour of the theme.
 * The left-handed mode is finished: close crosses, switches, list rows and the “−/+” counters move to the left too.
+* A full-screen chat photo: “Save” stands right beside the “X” (both on the left for the left-handed).
 * Pin: “Set area” draws a circle instead of a rectangle.
 * Buttons in more places (map and planner, hikes, firmware update, settings, assistant, “What’s new”) stand on the right, and on the left in the left-handed layout.
 * The “I want one” card highlights as a whole, small buttons have no empty space above and below, and the planner point buttons have a shadow.

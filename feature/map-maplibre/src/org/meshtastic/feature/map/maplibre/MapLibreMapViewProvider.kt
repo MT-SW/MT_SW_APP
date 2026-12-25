@@ -140,7 +140,7 @@ class MapLibreMapViewProvider(
      * Extra content for the foot of the layers sheet. Both hosts mount the shared imported-layer manager there — the
      * picker behind its Add button is the platform-specific part, which is why the slot is the host's to fill.
      */
-    private val layersSheetExtra: @Composable () -> Unit = {},
+    private val layersSheetExtra: (@Composable () -> Unit)? = null,
 ) : MapViewProvider {
 
     @Composable
@@ -498,7 +498,7 @@ private fun BoxScope.MapToolbar(
     overlays: List<MapOverlay>,
     onOverlaysChange: (List<MapOverlay>) -> Unit,
     basemapMenuExtra: @Composable () -> Unit,
-    layersSheetExtra: @Composable () -> Unit,
+    layersSheetExtra: (@Composable () -> Unit)?,
     offlineMapsSupported: Boolean,
     onPlannerClick: (() -> Unit)?,
     filterViewModel: SharedMapViewModel = metroViewModel(),

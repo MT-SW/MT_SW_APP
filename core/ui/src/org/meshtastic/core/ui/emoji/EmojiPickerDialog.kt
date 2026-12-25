@@ -101,6 +101,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.Popup
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.desktopScrollbar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
@@ -172,7 +173,6 @@ fun EmojiPickerDialog(
         remember(viewModel.customEmojiFrequency) { derivedStateOf { parseRecents(viewModel.customEmojiFrequency) } }
 
     ModalBottomSheet(
-        topRowTaken = true,
         onDismissRequest = onDismiss,
         sheetState =
         rememberBottomSheetState(
@@ -262,7 +262,7 @@ private fun EmojiPickerContent(
     onEmojiSelected: (String) -> Unit,
 ) {
     Column {
-        SearchBar(query = searchQuery, onQueryChange = onSearchQueryChange)
+        SearchBar(query = searchQuery, onQueryChange = onSearchQueryChange, modifier = Modifier.crossRoom())
 
         AnimatedVisibility(visible = searchQuery.isBlank(), enter = fadeIn(), exit = fadeOut()) {
             CategoryTabStrip(
@@ -291,11 +291,11 @@ private fun EmojiPickerContent(
 // ── Search Bar ─────────────────────────────────────────────────────────────────
 
 @Composable
-private fun SearchBar(query: String, onQueryChange: (String) -> Unit) {
+private fun SearchBar(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
     TextField(
         value = query,
         onValueChange = onQueryChange,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         // MT_SW: rounded like every input field of the app.
         shape = InputFieldShape,
         placeholder = {

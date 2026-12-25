@@ -35,6 +35,7 @@
 - Nål: «Angi området på kartet» tegner en sirkel. Du trykker på kartet der sirkelen skal nå frem.
 - De gule «i»-ikonene har nå fargen til temaet.
 - Modusen for venstrehendte er ferdig: til venstre flytter også lukkekrysene, bryterne og avkrysningsboksene (teksten står da til høyre), knappene og ikonene i listeradene og «−/+»-tellerne.
+- Chattebilde i fullskjerm: «Lagre» står rett ved «X» (for venstrehendte er begge til venstre).
 - Knapper på flere steder (kart og planlegger, turer, oppdatering av fastvare, innstillinger, assistent, vinduet «Nytt i appen») står til høyre, og i oppsettet for venstrehendte til venstre.
 - Søk i en samtale hopper til treffet først etter Enter, og funnede ord får en avrundet gylden markering.
 - Antennekalkulator: «Lagre resultat» og «Bruk i planleggeren» står ved siden av hverandre, og «−» og «+» er midtstilte, avlange knapper.

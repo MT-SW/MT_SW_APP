@@ -98,13 +98,14 @@ fun CustomMapLayersSheet(
     opacity: Map<String, Float>,
     onOpacityChange: (String, Float) -> Unit,
     modifier: Modifier = Modifier,
+    firstLine: Modifier = Modifier,
 ) {
     var showAddNetworkLayerDialog by remember { mutableStateOf(false) }
     // Not lazy: this sits inside the layers sheet's single scroll container, under sections whose height grows with
     // the saved offline regions, and a lazy list there gets squeezed to nothing.
     Column(modifier = modifier.padding(bottom = 16.dp)) {
         Text(
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 0.dp),
+            modifier = firstLine.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 0.dp),
             text = stringResource(Res.string.map_layer_formats),
             style = MaterialTheme.typography.bodySmall,
         )

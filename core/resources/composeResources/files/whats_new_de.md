@@ -35,6 +35,7 @@
 - Stecknadel: „Bereich auf der Karte festlegen“ zeichnet einen Kreis. Man tippt auf die Karte an die Stelle, bis wohin er reichen soll.
 - Die gelben „i“-Symbole haben jetzt die Farbe des Designs.
 - Der Linkshänder-Modus ist fertig: Auch die Schließkreuze, Schalter und Kontrollkästchen (der Text steht dann rechts), die Tasten und Symbole in Listenzeilen sowie die Zähler „−/+“ wandern nach links.
+- Chatfoto im Vollbild: „Speichern“ steht direkt neben dem „X“ (für Linkshänder beide links).
 - Schaltflächen an weiteren Stellen (Karte und Planer, Wanderungen, Firmware-Aktualisierung, Einstellungen, Assistent, das Fenster „Neuigkeiten in der App“) stehen rechts, im Layout für Linkshänder links.
 - Die Suche in einer Unterhaltung springt erst nach Enter zum Treffer, und die gefundenen Wörter stehen auf einer abgerundeten goldenen Markierung.
 - Antennenrechner: „Ergebnis speichern“ und „Im Planer verwenden“ stehen nebeneinander, und „−“ und „+“ sind zentrierte, längliche Tasten.

@@ -35,6 +35,7 @@
 - Nööpnõel: „Määra piirkond kaardil“ joonistab ringi. Puudutad kaarti kohas, kuhu ring peab ulatuma.
 - Kollased „i“-ikoonid on nüüd teema värvi.
 - Vasakukäelise režiim on valmis: vasakule liiguvad ka akende sulgemisristid, lülitid ja märkeruudud (siis on tekst paremal), loendiridade nupud ja ikoonid ning «−/+» loendurid.
+- Vestluse foto täisekraanil: „Salvesta“ on kohe „X“ kõrval (vasakukäelistele mõlemad vasakul).
 - Nupud on rohkem kohtades (kaart ja planeerija, matkad, püsivara uuendamine, seaded, assistent, aken „Rakenduse uudised“) paremal, vasakukäelise paigutuse korral vasakul.
 - Vestluses otsing viib tulemuseni alles pärast Enter-klahvi ja leitud sõnad on ümarate kullavärvi märgistusega.
 - Antennikalkulaator: „Salvesta tulemus“ ja „Kasuta planeerijas“ on kõrvuti ning „−“ ja „+“ on keskjoondatud piklikud nupud.

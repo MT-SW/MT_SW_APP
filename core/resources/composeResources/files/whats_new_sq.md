@@ -35,6 +35,7 @@
 - Pineta: “Cakto zonën në hartë” vizaton një rreth. Prekni hartën në pikën ku duhet të arrijë.
 - Ikonat e verdha “i” tani kanë ngjyrën e temës.
 - Modaliteti për të majtët është përfunduar: në të majtë kalojnë edhe kryqet e mbylljes së dritareve, çelësat dhe kutitë e zgjedhjes (teksti është atëherë në të djathtë), butonat dhe ikonat në rreshtat e listave dhe numëruesit „−/+“.
+- Fotoja e bisedës në ekran të plotë: “Ruaj” qëndron ngjitur me “X” (për mëngjarashët të dyja majtas).
 - Butonat në vende të tjera (harta dhe planifikuesi, shëtitjet, përditësimi i firmuerit, cilësimet, asistenti, dritarja „Novitetet në aplikacion“) qëndrojnë në të djathtë, ndërsa në paraqitjen për të majtët, në të majtë.
 - Kërkimi në një bisedë shkon te rezultati vetëm pas Enter, dhe fjalët e gjetura qëndrojnë mbi një shenjë ari të rrumbullakosur.
 - Llogaritësi i antenave: „Ruaj rezultatin“ dhe „Përdore në planifikues“ qëndrojnë njëra pranë tjetrës, ndërsa „−“ dhe „+“ janë butona të vendosur në mes e të zgjatur.

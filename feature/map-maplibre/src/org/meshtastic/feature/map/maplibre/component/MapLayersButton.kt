@@ -44,6 +44,7 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.manage_map_layers
 import org.meshtastic.core.ui.component.ModalBottomSheet
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Layers
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -76,7 +77,7 @@ internal fun MapLayersButton(
     offlineTarget: OfflineMapTarget,
     offlineMapsSupported: Boolean,
     viewModel: MapLayersViewModel = metroViewModel(),
-    extra: @Composable () -> Unit,
+    extra: (@Composable () -> Unit)?,
 ) {
     // Saveable: the sheet hosts the file picker, whose result must find it again after the activity is recreated.
     var sheetVisible by rememberSaveable { mutableStateOf(false) }
@@ -105,7 +106,6 @@ internal fun MapLayersButton(
 
     if (sheetVisible) {
         ModalBottomSheet(
-            topRowTaken = true,
             onDismissRequest = { sheetVisible = false },
             sheetState =
             rememberBottomSheetState(
@@ -136,7 +136,7 @@ private fun MapLayersSheet(
     offlineTarget: OfflineMapTarget,
     offlineMapsSupported: Boolean,
     onDismiss: () -> Unit,
-    extra: @Composable () -> Unit,
+    extra: (@Composable () -> Unit)?,
 ) {
     // The whole sheet scrolls, and the imported layers (with their add buttons) come first with their own bounded
     // height, so they are never pushed off the bottom of a full-screen sheet.
@@ -146,11 +146,12 @@ private fun MapLayersSheet(
             // A column, not a box: the slot can bring several parts (imported layers, signal survey) and a box would
             // draw
             // them on top of each other.
-            Column(modifier = Modifier.fillMaxWidth()) { extra() }
+            Column(modifier = Modifier.fillMaxWidth()) { extra?.invoke() }
 
             HorizontalDivider()
 
-            TripsEntry()
+            // MT_SW: with nothing above it (the browser) this row is the one beside the cross.
+            TripsEntry(if (extra == null) Modifier.crossRoom() else Modifier)
 
             HorizontalDivider()
 

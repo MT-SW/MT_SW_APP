@@ -114,9 +114,6 @@ const val SHEET_CROSS_INSET_DP = 60
 /** How far the close cross stays from the right edge of the window. */
 private const val CROSS_END_DP = 12
 
-/** The height the close cross takes, with its margin. */
-private const val CROSS_ROW_DP = 48
-
 /**
  * MT_SW: the same as the Material bottom sheet `ModalBottomSheet` (the parameters the app uses), but in the look of our
  * app: the shadow (a light glow on a dark theme) and the thin rim along the rounded top edge, like the other elements.
@@ -132,11 +129,6 @@ fun ModalBottomSheet(
     closeCross: Boolean = true,
     /** A narrow, see-through glass window (the same width for all of them) instead of nearly the whole screen. */
     standardWidth: Boolean = false,
-    /**
-     * The window's first row starts at its left edge with something to tap. When the cross stands at the left (for the
-     * left-handed) a line of its own is left free above it.
-     */
-    topRowTaken: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val containerSize = LocalWindowInfo.current.containerSize
@@ -197,8 +189,7 @@ fun ModalBottomSheet(
                 ) {
                     MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surface = Color.Transparent)) {
                         Box {
-                            val crossRow = topRowTaken && closeCross && buttonsOnLeft()
-                            Column(Modifier.padding(top = if (crossRow) CROSS_ROW_DP.dp else 0.dp)) { content() }
+                            Column { content() }
                             // A close cross in the top right corner, laid over the window (it takes no row of its own,
                             // so
                             // there is no empty strip above the title). Headers with buttons of their own leave

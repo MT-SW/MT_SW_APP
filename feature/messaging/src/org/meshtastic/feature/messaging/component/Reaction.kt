@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -73,6 +74,8 @@ import org.meshtastic.core.ui.component.Rssi
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.Snr
 import org.meshtastic.core.ui.component.TransportIcon
+import org.meshtastic.core.ui.component.buttonsOnLeft
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.emoji.EmojiPickerDialog
 import org.meshtastic.core.ui.icon.AddReaction
 import org.meshtastic.core.ui.icon.HopCount
@@ -220,7 +223,6 @@ internal fun ReactionDialog(
     canReact: Boolean = true,
     onResend: (Reaction) -> Unit = {},
 ) = ModalBottomSheet(
-    topRowTaken = true,
     onDismissRequest = onDismiss,
     sheetState =
     rememberBottomSheetState(
@@ -268,7 +270,13 @@ internal fun ReactionDialog(
         ) {
             // The emoji filter row scrolls with the list, so the window keeps one smooth background.
             item {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    // MT_SW: beside the window's cross, and as high as it, for the left-handed.
+                    modifier =
+                    Modifier.crossRoom().fillMaxWidth().heightIn(min = if (buttonsOnLeft()) 52.dp else 0.dp),
+                ) {
                     items(groupedEmojis.entries.toList(), key = { it.key }) { entry ->
                         val emoji = entry.key
                         val reactions = entry.value

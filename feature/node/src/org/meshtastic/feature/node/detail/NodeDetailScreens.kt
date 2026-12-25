@@ -312,5 +312,5 @@ private fun NodeDetailBottomSheet(onDismiss: () -> Unit, content: @Composable ()
             initialValue = SheetValue.Hidden,
             enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
         )
-    ModalBottomSheet(topRowTaken = true, onDismissRequest = onDismiss, sheetState = sheetState) { content() }
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) { content() }
 }

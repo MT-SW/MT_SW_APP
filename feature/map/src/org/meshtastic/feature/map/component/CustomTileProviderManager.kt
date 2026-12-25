@@ -63,6 +63,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Delete
@@ -109,7 +110,7 @@ fun CustomTileProviderManager(
                 Text(
                     text = stringResource(Res.string.manage_custom_tile_sources),
                     style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.crossRoom(44.dp).padding(16.dp),
                 )
                 HorizontalDivider()
             }

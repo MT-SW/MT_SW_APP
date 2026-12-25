@@ -35,6 +35,7 @@
 - Neula: ”Aseta alue kartalla” piirtää ympyrän. Napautat karttaa kohtaan, johon sen pitää ulottua.
 - Keltaiset „i“-kuvakkeet ovat nyt teeman värissä.
 - Vasenkätisten tila on valmis: vasemmalle siirtyvät myös ikkunoiden sulkemisristit, kytkimet ja valintaruudut (teksti on silloin oikealla), luettelorivien painikkeet ja kuvakkeet sekä «−/+» -laskurit.
+- Keskustelun kuva koko näytöllä: ”Tallenna” on aivan ”X”:n vieressä (vasenkätisille molemmat vasemmalla).
 - Painikkeet useammassa paikassa (kartta ja suunnittelija, vaellukset, laiteohjelmiston päivitys, asetukset, avustaja, ikkuna „Uutta sovelluksessa“) ovat oikealla, ja vasenkätisessä asettelussa vasemmalla.
 - Keskustelun haku siirtyy tulokseen vasta Enter-painalluksen jälkeen, ja löydetyt sanat ovat pyöristetyllä kultaisella korostuksella.
 - Antennilaskuri: ”Tallenna tulos” ja ”Käytä suunnittelijassa” ovat vierekkäin, ja ”−” ja ”+” ovat keskitettyjä, pitkänomaisia painikkeita.

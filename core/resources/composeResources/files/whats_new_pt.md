@@ -35,6 +35,7 @@
 - Alfinete: “Definir área no mapa” desenha um círculo. Toca no mapa onde ele deve chegar.
 - Os ícones «i» amarelos têm agora a cor do tema.
 - O modo para canhotos está concluído: para a esquerda passam também as cruzes de fecho das janelas, os interruptores e as caixas de verificação (o texto fica então à direita), os botões e ícones das linhas das listas e os contadores «−/+».
+- Foto da conversa em ecrã inteiro: «Guardar» fica mesmo ao lado do «X» (para canhotos, ambos à esquerda).
 - Os botões em mais locais (mapa e planeador, caminhadas, atualização do firmware, definições, assistente, a janela “Novidades na aplicação”) ficam à direita, e no esquema para canhotos, à esquerda.
 - A pesquisa numa conversa só leva ao resultado depois de Enter, e as palavras encontradas ficam com uma marca dourada arredondada.
 - Calculadora de antenas: “Guardar resultado” e “Usar no planeador” ficam lado a lado, e “−” e “+” são botões centrados e alongados.

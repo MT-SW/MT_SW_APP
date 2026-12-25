@@ -35,6 +35,7 @@
 - Raptiye: “Alanı haritada ayarla” bir daire çizer. Dairenin ulaşmasını istediğiniz yere haritada dokunursunuz.
 - Sarı “i” simgeleri artık temanın rengine sahip.
 - Solak modu tamamlandı: sola kapatma çarpıları, anahtarlar ve onay kutuları (bu durumda metin sağda olur), liste satırlarındaki düğmeler ve simgeler ile „−/+“ sayaçları da geçer.
+- Sohbet fotoğrafı tam ekranda: “Kaydet”, “X”in hemen yanında (solaklar için ikisi de solda).
 - Düğmeler daha fazla yerde (harita ve planlayıcı, yürüyüşler, donanım yazılımı güncellemesi, ayarlar, asistan, „Uygulamadaki yenilikler” penceresi) sağda duruyor; sol elini kullananlar için düzende solda.
 - Sohbette arama, sonuca yalnızca Enter tuşuna basıldıktan sonra gider ve bulunan kelimeler yuvarlatılmış altın rengi bir işaretle gösterilir.
 - Anten hesaplayıcı: “Sonucu kaydet” ve “Planlayıcıda kullan” yan yana durur, “−” ve “+” ise ortalanmış, uzun düğmelerdir.
