@@ -32,6 +32,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- Térkép balkezeseknek: a nagyítógombok és a térképforrás balra kerül, a bal oldalon lévő pedig jobbra.
 - Jelölő: „Terület beállítása a térképen“ kört rajzol. Megkoppint a térképen azt a helyet, ameddig a kör érjen.
 - A sárga „i” ikonok mostantól a téma színét kapják.
 - A balkezes mód elkészült: balra kerülnek a bezáró keresztek, a kapcsolók és a jelölőnégyzetek (ilyenkor a szöveg jobbra van), a listasorok gombjai és ikonjai, valamint a „−/+” számlálók is.
@@ -145,6 +146,8 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- Túrák: a sorba nem férő lehetőségek a következő sorba kerülnek, ahelyett hogy összenyomódnának.
+- Antennakalkulátor: balkezeseknél van köz a „Csatlakozók száma” felirat és a gombok között.
 - A beszélgetésen belüli keresés mostantól az utolsó találatig is görget.
 - Kapcsolatok: az „Eltávolítás a listából” gomb az eszközkártya közepén van.
 - Böngésző: a nagy térképrétegek már nem vesznek el az oldal újratöltése után.

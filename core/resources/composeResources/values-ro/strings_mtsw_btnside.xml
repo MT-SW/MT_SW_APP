@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Butoane în stânga (pentru stângaci)</string>
-    <string name="buttons_left_hand_info">Mută în stânga, sub degetul mare al mâinii stângi: butoanele din ferestre, carduri și ecrane, butoanele flotante, crucile de închidere, comutatoarele și casetele de bifare (textul este atunci în dreapta), butoanele și pictogramele din rândurile listelor și contoarele „−/+”. Elementele centrate, săgețile, redarea traseului și butoanele de pe hartă rămân pe loc. Dezactivat implicit: butoanele sunt în dreapta.</string>
+    <string name="buttons_left_hand_info">Mută în stânga, sub degetul mare al mâinii stângi: butoanele din ferestre, carduri și ecrane, butoanele flotante, crucile de închidere, comutatoarele și casetele de bifare (textul este atunci în dreapta), butoanele și pictogramele din rândurile listelor și contoarele „−/+”. Pe hartă, butoanele de zoom, săgețile și mențiunea hărții trec la stânga, iar ce era în stânga trece în dreapta. Elementele centrate (și bara de sus a hărții) rămân pe loc. Dezactivat implicit: butoanele sunt în dreapta.</string>
     <string name="buttons_left_hand_summary">Dezactivat: butoanele sunt în dreapta</string>
 </resources>

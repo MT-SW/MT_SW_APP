@@ -32,6 +32,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- Žemėlapis kairiarankiams: mastelio mygtukai ir žemėlapio nuoroda perkeliami į kairę, o tai, kas buvo kairėje, – į dešinę.
 - Smeigtukas: „Nustatyti sritį žemėlapyje“ nubrėžia apskritimą. Palieskite žemėlapį ten, kur jis turi pasiekti.
 - Geltonos „i“ piktogramos dabar turi temos spalvą.
 - Kairiarankių režimas baigtas: į kairę taip pat persikelia langų uždarymo kryžiukai, jungikliai ir žymimieji langeliai (tada tekstas yra dešinėje), sąrašų eilučių mygtukai ir piktogramos bei „−/+“ skaitikliai.
@@ -145,6 +146,8 @@
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 - **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
+- Žygiai: parinktys, kurios netelpa vienoje eilutėje, perkeliamos į kitą eilutę, o ne suspaudžiamos.
+- Antenų skaičiuoklė: kairiarankiams yra tarpas tarp užrašo „Jungčių skaičius“ ir mygtukų.
 - Paieška pokalbyje dabar slenka ir iki paskutinio rezultato.
 - Ryšiai: mygtukas „Pašalinti iš sąrašo“ yra įrenginio kortelės viduryje.
 - Naršyklė: dideli žemėlapio sluoksniai nebedingsta iš naujo įkėlus puslapį.

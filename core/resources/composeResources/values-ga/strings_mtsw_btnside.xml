@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Cnaipí ar clé (do chiotóga)</string>
-    <string name="buttons_left_hand_info">Bogann sé go taobh clé, faoi ordóg na láimhe clé: cnaipí i bhfuinneoga, i gcártaí agus i scáileáin, cnaipí ar snámh, crosanna dúnta, lasc-aisc agus boscaí seiceála (ansin bíonn an téacs ar dheis), cnaipí agus deilbhíní i línte liostaí agus na comhairí “−/+”. Rudaí lárnaithe, saighdí, athsheinm an bhealaigh agus cnaipí ar an léarscáil fanann san áit a bhfuil siad. Múchta de réir réamhshocraithe: tá na cnaipí ar dheis.</string>
+    <string name="buttons_left_hand_info">Bogann sé go taobh clé, faoi ordóg na láimhe clé: cnaipí i bhfuinneoga, i gcártaí agus i scáileáin, cnaipí ar snámh, crosanna dúnta, lasc-aisc agus boscaí seiceála (ansin bíonn an téacs ar dheis), cnaipí agus deilbhíní i línte liostaí agus na comhairí “−/+”. Ar an léarscáil téann cnaipí zúmála, saighdí agus creidiúint na léarscáile ar clé, agus téann an rud a bhí ar clé ar dheis. Fanann rudaí lárnaithe (an barra ag barr na léarscáile freisin) san áit a bhfuil siad. Múchta de réir réamhshocraithe: tá na cnaipí ar dheis.</string>
     <string name="buttons_left_hand_summary">Múchta: tá na cnaipí ar dheis</string>
 </resources>

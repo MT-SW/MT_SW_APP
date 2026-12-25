@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- Mapa para zurdos: os botóns de zoom e a mención do mapa pasan á esquerda, e o que estaba á esquerda pasa á dereita.
 - Alfinete: “Definir a área no mapa” debuxa un círculo. Tocas o mapa no punto ata onde debe chegar.
 - As iconas «i» amarelas teñen agora a cor do tema.
 - O modo para zurdos está rematado: á esquerda pasan tamén as cruces de pechar, os interruptores e as caixas de verificación (o texto queda entón á dereita), os botóns e iconas das filas das listas e os contadores «−/+».
@@ -145,6 +146,8 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
+- Excursións: as opcións que non caben nunha fila pasan á seguinte en lugar de quedar apertadas.
+- Calculadora de antenas: para zurdos hai un espazo entre «Número de conectores» e os botóns.
 - A busca nunha conversa agora tamén despraza ata o último resultado.
 - Conexións: o botón «Quitar da lista» está no centro da tarxeta do dispositivo.
 - Navegador: as capas de mapa grandes xa non se perden ao recargar a páxina.

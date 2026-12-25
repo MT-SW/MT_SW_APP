@@ -32,6 +32,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Mapa pre ľavákov: tlačidlá priblíženia a údaj o mape sa presunú doľava a to, čo bolo doľava, doprava.
 - Špendlík: „Nastaviť oblasť na mape“ nakreslí kruh. Klepnete na mapu na miesto, kam má kruh siahať.
 - Žlté ikony „i“ majú teraz farbu motívu.
 - Režim pre ľaváka je hotový: doľava prechádzajú aj krížiky na zatvorenie okien, prepínače a začiarkavacie políčka (text je potom vpravo), tlačidlá a ikony v riadkoch zoznamov a počítadlá „−/+“.
@@ -145,6 +146,8 @@
 - Zoznam uzlov a správy: zariadenie, ktoré paket preposlalo, je zobrazené ako malá plaketa vo svojej farbe s krátkym názvom namiesto obyčajného textu.
 - **Menej upozornení na nové správy v konverzácii.** Upozornenie a počet dole sa zobrazia až od 10 nových; menej sa jednoducho zasunie samo.
 ## fix | Opravené chyby
+- Výlety: voľby, ktoré sa nezmestia do jedného riadka, prejdú na ďalší riadok, namiesto aby boli stlačené.
+- Kalkulátor antén: pre ľavákov je medzera pri popise „Počet konektorov“ oddelená od tlačidiel.
 - Hľadanie v konverzácii teraz posúva aj k poslednému výsledku.
 - Pripojenia: tlačidlo „Odstrániť zo zoznamu“ je v strede karty zariadenia.
 - Prehliadač: veľké vrstvy mapy sa po obnovení stránky už nestrácajú.

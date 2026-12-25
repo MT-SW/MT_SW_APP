@@ -32,6 +32,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- Mapa para zurdos: los botones de zoom y la información del mapa pasan a la izquierda, y lo que estaba a la izquierda pasa a la derecha.
 - Chincheta: “Definir área en el mapa” dibuja un círculo. Tocas el mapa donde debe llegar.
 - Los iconos «i» amarillos ahora tienen el color del tema.
 - El modo para zurdos está terminado: a la izquierda también pasan las cruces de cierre, los interruptores y las casillas de verificación (el texto queda entonces a la derecha), los botones e iconos de las filas de las listas y los contadores «−/+».
@@ -145,6 +146,8 @@
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
+- Excursiones: las opciones que no caben en una fila pasan a la siguiente en lugar de quedar apretadas.
+- Calculadora de antenas: para zurdos, hay un espacio entre «Número de conectores» y los botones.
 - La búsqueda en una conversación ahora también desplaza hasta el último resultado.
 - Conexiones: el botón «Quitar de la lista» está en el centro de la tarjeta del dispositivo.
 - Navegador: las capas grandes del mapa ya no se pierden al recargar la página.

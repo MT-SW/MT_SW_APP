@@ -32,6 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- Map for the left-handed: the zoom buttons and the map credit move to the left, and what was on the left moves to the right.
 - Pin: “Set area” draws a circle. You tap the map where it is to reach.
 - The yellow “i” icons now have the colour of the theme.
 - The left-handed mode is finished: close crosses, switches and tick boxes (the text is then on the right), buttons and icons in list rows and the “−/+” counters move to the left too.
@@ -147,6 +148,8 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
+- Hikes: options that do not fit in a row go to the next one instead of being squeezed.
+- Antenna calculator: for the left-handed, “Number of connectors” has a gap from the buttons.
 - Search in a conversation now also scrolls to the last result.
 - Connections: the “Remove from the list” button is in the middle of the device card.
 - Web: large map layers are no longer lost after reloading the page.

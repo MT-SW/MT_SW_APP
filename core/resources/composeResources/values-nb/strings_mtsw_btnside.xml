@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Knapper til venstre (for venstrehendte)</string>
-    <string name="buttons_left_hand_info">Flytter til venstre, under tommelen på venstre hånd: knappene i vinduer, kort og skjermer, de flytende knappene, lukkekrysene, bryterne og avkrysningsboksene (teksten står da til høyre), knappene og ikonene i listeradene og «−/+»-tellerne. Sentrerte ting, piler, avspilling av rute og knappene på kartet blir værende der de er. Av som standard: knappene er til høyre.</string>
+    <string name="buttons_left_hand_info">Flytter til venstre, under tommelen på venstre hånd: knappene i vinduer, kort og skjermer, de flytende knappene, lukkekrysene, bryterne og avkrysningsboksene (teksten står da til høyre), knappene og ikonene i listeradene og «−/+»-tellerne. På kartet flyttes zoomknappene, pilene og kartkreditten til venstre, og det som var til venstre, flyttes til høyre. Sentrerte ting (også linjen øverst på kartet) blir værende der de er. Av som standard: knappene er til høyre.</string>
     <string name="buttons_left_hand_summary">Av: knappene er til høyre</string>
 </resources>

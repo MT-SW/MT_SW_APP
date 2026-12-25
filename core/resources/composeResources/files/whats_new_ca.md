@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- Mapa per a esquerrans: els botons de zoom i la informació del mapa passen a l’esquerra, i el que era a l’esquerra passa a la dreta.
 - Xinxeta: “Defineix l'àrea al mapa” dibuixa un cercle. Toqueu el mapa fins al lloc on arriba.
 - Les icones «i» grogues ara tenen el color del tema.
 - El mode per a esquerrans està acabat: també passen a la banda esquerra les creus de tancar, els interruptors i les caselles de selecció (el text queda a la dreta), els botons i les icones de les files de les llistes i els comptadors «−/+».
@@ -145,6 +146,8 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
+- Excursions: les opcions que no caben en una fila passen a la següent en lloc de quedar apretades.
+- Calculadora d’antenes: per als esquerrans, hi ha un espai entre «Nombre de connectors» i els botons.
 - La cerca en una conversa ara també desplaça fins al darrer resultat.
 - Connexions: el botó «Suprimeix de la llista» és al mig de la targeta del dispositiu.
 - Navegador: les capes grans del mapa ja no es perden en recarregar la pàgina.

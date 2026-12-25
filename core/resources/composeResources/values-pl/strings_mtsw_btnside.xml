@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Przyciski po lewej (dla leworęcznych)</string>
-    <string name="buttons_left_hand_info">Przenosi na lewą stronę, pod kciuk lewej ręki: przyciski w oknach, na kartach i ekranach, pływające przyciski, krzyżyki zamykania, przełączniki i pola zaznaczania (tekst jest wtedy po prawej), przyciski i ikony w wierszach list oraz liczniki „−/+”. Rzeczy wyśrodkowane, strzałki, odtwarzanie trasy i przyciski na mapie zostają na miejscu. Domyślnie wyłączone: przyciski są po prawej.</string>
+    <string name="buttons_left_hand_info">Przenosi na lewą stronę, pod kciuk lewej ręki: przyciski w oknach, na kartach i ekranach, pływające przyciski, krzyżyki zamykania, przełączniki i pola zaznaczania (tekst jest wtedy po prawej), przyciski i ikony w wierszach list oraz liczniki „−/+”. Na mapie przyciski przybliżania, strzałki i informacja o mapie przechodzą na lewo, a to, co było po lewej, na prawo. Rzeczy wyśrodkowane (także pasek u góry mapy) zostają na miejscu. Domyślnie wyłączone: przyciski są po prawej.</string>
     <string name="buttons_left_hand_summary">Wyłączone: przyciski są po prawej</string>
 </resources>

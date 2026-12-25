@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Carte pour les gauchers : les boutons de zoom et la mention de la carte passent à gauche, et ce qui était à gauche passe à droite.
 - Punaise : « Définir la zone sur la carte » dessine un cercle. Vous touchez la carte au point voulu.
 - Les icônes « i » jaunes ont désormais la couleur du thème.
 - Le mode gaucher est terminé : les croix de fermeture des fenêtres, les interrupteurs et les cases à cocher (le texte est alors à droite), les boutons et icônes des lignes de liste et les compteurs « −/+ » passent eux aussi à gauche.
@@ -145,6 +146,8 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
+- Randonnées : les options qui ne tiennent pas sur une ligne passent à la suivante au lieu d’être serrées.
+- Calculateur d’antennes : pour les gauchers, il y a un écart entre « Nombre de connecteurs » et les boutons.
 - La recherche dans une conversation fait maintenant défiler aussi vers le dernier résultat.
 - Connexions : le bouton « Retirer de la liste » est au milieu de la carte du périphérique.
 - Navigateur : les grandes couches de carte ne sont plus perdues après le rechargement de la page.

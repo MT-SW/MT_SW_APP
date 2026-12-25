@@ -32,6 +32,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Kaart vasakukäelistele: suumimisnupud ja kaardi viide liiguvad vasakule ning see, mis oli vasakul, liigub paremale.
 - Nööpnõel: „Määra piirkond kaardil“ joonistab ringi. Puudutad kaarti kohas, kuhu ring peab ulatuma.
 - Kollased „i“-ikoonid on nüüd teema värvi.
 - Vasakukäelise režiim on valmis: vasakule liiguvad ka akende sulgemisristid, lülitid ja märkeruudud (siis on tekst paremal), loendiridade nupud ja ikoonid ning «−/+» loendurid.
@@ -145,6 +146,8 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
+- Matkad: valikud, mis ei mahu ühele reale, lähevad järgmisele reale, selle asemel et olla kokku surutud.
+- Antennikalkulaator: vasakukäelistele on silt „Pistikute arv“ nuppudest eraldatud vahega.
 - Vestluse otsing kerib nüüd ka viimase tulemuseni.
 - Ühendused: nupp „Eemalda loendist“ on seadme kaardi keskel.
 - Brauser: suured kaardikihid ei kao enam pärast lehe uuesti laadimist.

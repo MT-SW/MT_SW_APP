@@ -32,6 +32,7 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- Zemljevid za levičarje: gumbi za povečavo in navedba zemljevida se premaknejo levo, kar je bilo levo, pa desno.
 - Pribadača: „Nastavi območje na zemljevidu“ nariše krog. Tapnete zemljevid na mesto, do koder naj sega.
 - Rumene ikone »i« imajo zdaj barvo teme.
 - Način za levičarje je dokončan: na levo prehajajo tudi križci za zapiranje oken, stikala in potrditvena polja (besedilo je takrat desno), gumbi in ikone v vrsticah seznamov ter števci »−/+«.
@@ -145,6 +146,8 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
+- Pohodi: možnosti, ki se ne prilegajo v eno vrstico, preidejo v naslednjo, namesto da bi bile stisnjene.
+- Kalkulator anten: za levičarje je razmik pri napisu »Število priključkov« od gumbov.
 - Iskanje v pogovoru zdaj pomakne tudi do zadnjega zadetka.
 - Povezave: gumb »Odstrani s seznama« je na sredini kartice naprave.
 - Brskalnik: velike plasti zemljevida se po ponovnem nalaganju strani ne izgubijo več.

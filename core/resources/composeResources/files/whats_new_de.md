@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Karte für Linkshänder: die Zoomtasten und der Kartennachweis wandern nach links, und was links war, wandert nach rechts.
 - Stecknadel: „Bereich auf der Karte festlegen“ zeichnet einen Kreis. Man tippt auf die Karte an die Stelle, bis wohin er reichen soll.
 - Die gelben „i“-Symbole haben jetzt die Farbe des Designs.
 - Der Linkshänder-Modus ist fertig: Auch die Schließkreuze, Schalter und Kontrollkästchen (der Text steht dann rechts), die Tasten und Symbole in Listenzeilen sowie die Zähler „−/+“ wandern nach links.
@@ -145,6 +146,8 @@
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
+- Wanderungen: Optionen, die nicht in eine Zeile passen, rutschen in die nächste Zeile, statt gequetscht zu werden.
+- Antennenrechner: für Linkshänder hat „Anzahl der Steckverbinder“ einen Abstand zu den Tasten.
 - Die Suche in einer Unterhaltung scrollt jetzt auch zum letzten Treffer.
 - Verbindungen: Die Schaltfläche „Aus der Liste entfernen“ steht in der Mitte der Gerätekarte.
 - Browser: Große Kartenebenen gehen beim Neuladen der Seite nicht mehr verloren.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">버튼 왼쪽 배치(왼손잡이용)</string>
-    <string name="buttons_left_hand_info">창, 카드, 화면의 버튼, 떠 있는 버튼, 닫기 ×, 스위치와 체크박스(이때 텍스트는 오른쪽), 목록 행의 버튼과 아이콘, „−/+“ 카운터를 왼쪽으로 옮겨 왼손 엄지가 닿게 합니다. 가운데 맞춘 요소, 화살표, 경로 재생, 지도의 버튼은 그대로 있습니다. 기본값은 꺼짐이며 버튼은 오른쪽에 있습니다.</string>
+    <string name="buttons_left_hand_info">창, 카드, 화면의 버튼, 떠 있는 버튼, 닫기 ×, 스위치와 체크박스(이때 텍스트는 오른쪽), 목록 행의 버튼과 아이콘, „−/+“ 카운터를 왼쪽으로 옮겨 왼손 엄지가 닿게 합니다. 지도에서 확대/축소 버튼, 화살표, 지도 출처 표시가 왼쪽으로 옮겨지고, 왼쪽에 있던 것은 오른쪽으로 옮겨집니다. 가운데 맞춘 요소(지도 맨 위의 막대 포함)는 그대로 있습니다. 기본값은 꺼짐이며 버튼은 오른쪽에 있습니다.</string>
     <string name="buttons_left_hand_summary">꺼짐: 버튼이 오른쪽에 있음</string>
 </resources>

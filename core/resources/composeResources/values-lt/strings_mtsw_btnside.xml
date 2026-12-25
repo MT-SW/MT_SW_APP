@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Mygtukai kairėje (kairiarankiams)</string>
-    <string name="buttons_left_hand_info">Perkelia į kairę, po kairės rankos nykščiu: langų, kortelių ir ekranų mygtukus, slankiuosius mygtukus, uždarymo kryžiukus, jungiklius ir žymimuosius langelius (tada tekstas yra dešinėje), sąrašų eilučių mygtukus ir piktogramas bei „−/+“ skaitiklius. Centruoti elementai, rodyklės, maršruto atkūrimas ir mygtukai žemėlapyje lieka savo vietoje. Pagal numatytuosius nustatymus išjungta: mygtukai yra dešinėje.</string>
+    <string name="buttons_left_hand_info">Perkelia į kairę, po kairės rankos nykščiu: langų, kortelių ir ekranų mygtukus, slankiuosius mygtukus, uždarymo kryžiukus, jungiklius ir žymimuosius langelius (tada tekstas yra dešinėje), sąrašų eilučių mygtukus ir piktogramas bei „−/+“ skaitiklius. Žemėlapyje mastelio mygtukai, rodyklės ir žemėlapio nuoroda perkeliami į kairę, o tai, kas buvo kairėje, – į dešinę. Centruoti elementai (taip pat juosta žemėlapio viršuje) lieka savo vietoje. Pagal numatytuosius nustatymus išjungta: mygtukai yra dešinėje.</string>
     <string name="buttons_left_hand_summary">Išjungta: mygtukai dešinėje</string>
 </resources>

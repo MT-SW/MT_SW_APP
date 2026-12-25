@@ -32,6 +32,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Kaart voor linkshandigen: de zoomknoppen en de kaartvermelding verschuiven naar links, en wat links stond, verschuift naar rechts.
 - Speld: “Gebied op de kaart instellen” tekent een cirkel. Je tikt op de kaart waar hij moet komen.
 - De gele „i“-pictogrammen hebben nu de kleur van het thema.
 - De modus voor linkshandigen is af: ook de sluitkruisjes van vensters, de schakelaars en de selectievakjes (de tekst staat dan rechts), de knoppen en pictogrammen in lijstrijen en de tellers „−/+” gaan naar links.
@@ -145,6 +146,8 @@
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 - **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
+- Wandelingen: opties die niet op één regel passen, gaan naar de volgende regel in plaats van samengedrukt te worden.
+- Antennecalculator: voor linkshandigen is er een ruimte bij „Aantal connectoren“ ten opzichte van de knoppen.
 - Zoeken in een gesprek scrolt nu ook naar het laatste resultaat.
 - Verbindingen: de knop „Verwijderen uit de lijst“ staat in het midden van de apparaatkaart.
 - Browser: grote kaartlagen gaan niet meer verloren na het herladen van de pagina.

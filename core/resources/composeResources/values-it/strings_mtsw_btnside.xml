@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Pulsanti a sinistra (per mancini)</string>
-    <string name="buttons_left_hand_info">Sposta a sinistra, sotto il pollice della mano sinistra: i pulsanti di finestre, schede e schermate, i pulsanti mobili, le croci di chiusura, gli interruttori e le caselle di controllo (il testo è allora a destra), i pulsanti e le icone nelle righe degli elenchi e i contatori «−/+». Gli elementi centrati, le frecce, la riproduzione del percorso e i pulsanti sulla mappa restano dove sono. Disattivato per impostazione predefinita: i pulsanti sono a destra.</string>
+    <string name="buttons_left_hand_info">Sposta a sinistra, sotto il pollice della mano sinistra: i pulsanti di finestre, schede e schermate, i pulsanti mobili, le croci di chiusura, gli interruttori e le caselle di controllo (il testo è allora a destra), i pulsanti e le icone nelle righe degli elenchi e i contatori «−/+». Sulla mappa, i pulsanti di zoom, le frecce e la dicitura della mappa passano a sinistra, e ciò che era a sinistra passa a destra. Gli elementi centrati (anche la barra in alto sulla mappa) restano dove sono. Disattivato per impostazione predefinita: i pulsanti sono a destra.</string>
     <string name="buttons_left_hand_summary">Disattivato: i pulsanti sono a destra</string>
 </resources>

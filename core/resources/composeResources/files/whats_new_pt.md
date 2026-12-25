@@ -32,6 +32,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- Mapa para canhotos: os botões de zoom e a referência do mapa passam para a esquerda, e o que estava à esquerda passa para a direita.
 - Alfinete: “Definir área no mapa” desenha um círculo. Toca no mapa onde ele deve chegar.
 - Os ícones «i» amarelos têm agora a cor do tema.
 - O modo para canhotos está concluído: para a esquerda passam também as cruzes de fecho das janelas, os interruptores e as caixas de verificação (o texto fica então à direita), os botões e ícones das linhas das listas e os contadores «−/+».
@@ -145,6 +146,8 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Caminhadas: as opções que não cabem numa linha passam para a seguinte, em vez de ficarem apertadas.
+- Calculadora de antenas: para canhotos, há um espaço entre «Número de conectores» e os botões.
 - A pesquisa numa conversa agora também desloca até ao último resultado.
 - Ligações: o botão «Remover da lista» está no meio do cartão do dispositivo.
 - Navegador: as camadas de mapa grandes já não se perdem ao recarregar a página.

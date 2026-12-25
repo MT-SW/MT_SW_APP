@@ -32,6 +32,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- Mappa per mancini: i pulsanti di zoom e la dicitura della mappa passano a sinistra, e ciò che era a sinistra passa a destra.
 - Puntina: “Imposta l'area sulla mappa” disegna un cerchio. Tocchi la mappa nel punto in cui deve arrivare.
 - Le icone «i» gialle ora hanno il colore del tema.
 - La modalità per mancini è completa: a sinistra passano anche le croci di chiusura delle finestre, gli interruttori e le caselle di controllo (il testo è allora a destra), i pulsanti e le icone nelle righe degli elenchi e i contatori «−/+».
@@ -145,6 +146,8 @@
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 - **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
+- Escursioni: le opzioni che non entrano in una riga passano a quella successiva invece di essere compresse.
+- Calcolatore di antenne: per i mancini c’è uno spazio tra «Numero di connettori» e i pulsanti.
 - La ricerca in una conversazione ora scorre anche fino al risultato più recente.
 - Connessioni: il pulsante «Rimuovi dalla lista» è al centro della scheda del dispositivo.
 - Browser: i livelli di mappa grandi non si perdono più ricaricando la pagina.

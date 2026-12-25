@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Bouton yo agoch (pou moun ki sèvi ak men goch)</string>
-    <string name="buttons_left_hand_info">Mete l sou bò goch, anba pous men goch la: bouton nan fenèt, kat ak ekran yo, bouton k ap flote yo, kwa pou fèmen yo, switch yo ak kare pou chwazi yo (tèks la sou bò dwat lè sa a), bouton ak ikòn nan liy lis yo ak kontè “−/+” yo. Bagay ki nan mitan, flèch yo, lekti wout la ak bouton ki sou kat la rete kote yo ye. Etenn pa defo: bouton yo adwat.</string>
+    <string name="buttons_left_hand_info">Mete l sou bò goch, anba pous men goch la: bouton nan fenèt, kat ak ekran yo, bouton k ap flote yo, kwa pou fèmen yo, switch yo ak kare pou chwazi yo (tèks la sou bò dwat lè sa a), bouton ak ikòn nan liy lis yo ak kontè “−/+” yo. Sou kat la, bouton zoom yo, flèch yo ak kredi kat la ale sou bò gòch, epi sa ki te sou bò gòch la ale sou bò dwat. Bagay ki nan mitan (ansanm ak baraj ki anlè kat la) rete kote yo ye. Etenn pa defo: bouton yo adwat.</string>
     <string name="buttons_left_hand_summary">Etenn: bouton yo adwat</string>
 </resources>

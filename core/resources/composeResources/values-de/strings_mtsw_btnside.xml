@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Tasten links (für Linkshänder)</string>
-    <string name="buttons_left_hand_info">Verschiebt nach links, unter den Daumen der linken Hand: die Tasten in Fenstern, auf Karten und Bildschirmen, die schwebenden Tasten, die Schließkreuze, Schalter und Kontrollkästchen (der Text steht dann rechts), Tasten und Symbole in Listenzeilen sowie die Zähler „−/+“. Zentrierte Elemente, Pfeile, die Routenwiedergabe und die Tasten auf der Karte bleiben, wo sie sind. Standardmäßig aus: Tasten sind rechts.</string>
+    <string name="buttons_left_hand_info">Verschiebt nach links, unter den Daumen der linken Hand: die Tasten in Fenstern, auf Karten und Bildschirmen, die schwebenden Tasten, die Schließkreuze, Schalter und Kontrollkästchen (der Text steht dann rechts), Tasten und Symbole in Listenzeilen sowie die Zähler „−/+“. Auf der Karte wandern die Zoomtasten, die Pfeile und der Kartennachweis nach links, und was links war, wandert nach rechts. Zentrierte Elemente (auch die Leiste oben auf der Karte) bleiben, wo sie sind. Standardmäßig aus: Tasten sind rechts.</string>
     <string name="buttons_left_hand_summary">Aus: Tasten sind rechts</string>
 </resources>

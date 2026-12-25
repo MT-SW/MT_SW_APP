@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">按鈕在左側（適合左撇子）</string>
-    <string name="buttons_left_hand_info">移到螢幕左側，方便左手拇指操作：視窗、卡片和螢幕中的按鈕，浮動按鈕，關閉叉號，開關和核取方塊（此時文字在右側），列表行中的按鈕和圖示，以及「−/+」計數器。置中的內容、箭頭、路線播放和地圖上的按鈕保持不變。預設關閉：按鈕在右側。</string>
+    <string name="buttons_left_hand_info">移到螢幕左側，方便左手拇指操作：視窗、卡片和螢幕中的按鈕，浮動按鈕，關閉叉號，開關和核取方塊（此時文字在右側），列表行中的按鈕和圖示，以及「−/+」計數器。在地圖上，縮放按鈕、箭頭和地圖版權資訊移到左側，原本在左側的內容移到右側。置中的內容（包括地圖頂部的欄）保持不變。預設關閉：按鈕在右側。</string>
     <string name="buttons_left_hand_summary">關閉：按鈕在右側</string>
 </resources>

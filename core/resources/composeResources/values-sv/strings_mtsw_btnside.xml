@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Knappar till vänster (för vänsterhänta)</string>
-    <string name="buttons_left_hand_info">Flyttar åt vänster, under tummen på vänster hand: knapparna i fönster, kort och skärmar, de flytande knapparna, stängningskryssen, brytarna och kryssrutorna (texten står då till höger), knapparna och ikonerna i listraderna och räknarna „−/+“. Centrerade saker, pilar, ruttuppspelning och knapparna på kartan står kvar där de är. Av som standard: knapparna är till höger.</string>
+    <string name="buttons_left_hand_info">Flyttar åt vänster, under tummen på vänster hand: knapparna i fönster, kort och skärmar, de flytande knapparna, stängningskryssen, brytarna och kryssrutorna (texten står då till höger), knapparna och ikonerna i listraderna och räknarna „−/+“. På kartan flyttas zoomknapparna, pilarna och kartans källhänvisning till vänster, och det som var till vänster flyttas till höger. Centrerade saker (även fältet överst på kartan) står kvar där de är. Av som standard: knapparna är till höger.</string>
     <string name="buttons_left_hand_summary">Av: knapparna är till höger</string>
 </resources>

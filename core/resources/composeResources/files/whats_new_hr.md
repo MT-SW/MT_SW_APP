@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Karta za ljevoruke: gumbi za zumiranje i oznaka karte premještaju se ulijevo, a ono što je bilo ulijevo premješta se udesno.
 - Pribadača: „Postavi područje na karti“ crta krug. Dodirnete kartu na mjestu dokle krug treba doseći.
 - Žute ikone „i“ sada imaju boju teme.
 - Način za ljevake je dovršen: ulijevo prelaze i križići za zatvaranje prozora, sklopke i kvadratići za označavanje (tekst je tada desno), gumbi i ikone u recima popisa te brojači „−/+“.
@@ -145,6 +146,8 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- Izleti: opcije koje ne stanu u jedan red prelaze u sljedeći, umjesto da budu sabijene.
+- Kalkulator antena: za ljevoruke postoji razmak između natpisa „Broj konektora“ i gumba.
 - Pretraga u razgovoru sada se pomiče i do zadnjeg rezultata.
 - Veze: gumb „Ukloni s popisa“ nalazi se na sredini kartice uređaja.
 - Preglednik: veliki slojevi karte više se ne gube nakon ponovnog učitavanja stranice.

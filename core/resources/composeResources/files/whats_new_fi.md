@@ -32,6 +32,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- Kartta vasenkätisille: zoomauspainikkeet ja kartan lähdemerkintä siirtyvät vasemmalle, ja se, mikä oli vasemmalla, siirtyy oikealle.
 - Neula: ”Aseta alue kartalla” piirtää ympyrän. Napautat karttaa kohtaan, johon sen pitää ulottua.
 - Keltaiset „i“-kuvakkeet ovat nyt teeman värissä.
 - Vasenkätisten tila on valmis: vasemmalle siirtyvät myös ikkunoiden sulkemisristit, kytkimet ja valintaruudut (teksti on silloin oikealla), luettelorivien painikkeet ja kuvakkeet sekä «−/+» -laskurit.
@@ -145,6 +146,8 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- Vaellukset: vaihtoehdot, jotka eivät mahdu yhdelle riville, siirtyvät seuraavalle riville puristamisen sijaan.
+- Antennilaskuri: vasenkätisille on väli tekstin „Liittimien määrä“ ja painikkeiden välissä.
 - Keskustelun haku vierittää nyt myös viimeiseen tulokseen.
 - Yhteydet: painike „Poista luettelosta“ on laitekortin keskellä.
 - Selain: suuret karttatasot eivät enää katoa, kun sivu ladataan uudelleen.

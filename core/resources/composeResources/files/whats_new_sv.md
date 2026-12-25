@@ -32,6 +32,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- Karta för vänsterhänta: zoomknapparna och kartans källhänvisning flyttas till vänster, och det som var till vänster flyttas till höger.
 - Stift: „Sätt område på karta“ ritar en cirkel. Du trycker på kartan där cirkeln ska nå fram.
 - De gula „i“-ikonerna har nu temats färg.
 - Läget för vänsterhänta är klart: till vänster flyttar också stängningskryssen, brytarna och kryssrutorna (texten står då till höger), knapparna och ikonerna i listraderna och räknarna „−/+“.
@@ -145,6 +146,8 @@
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 - **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
+- Vandringar: alternativ som inte får plats på en rad går till nästa rad i stället för att pressas ihop.
+- Antennkalkylator: för vänsterhänta finns ett mellanrum vid „Antal kontakter“ från knapparna.
 - Sökning i ett samtal rullar nu även till sista träffen.
 - Anslutningar: knappen „Ta bort från listan“ sitter mitt på enhetskortet.
 - Webbläsare: stora kartlager försvinner inte längre när sidan laddas om.

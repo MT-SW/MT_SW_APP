@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Botóns á esquerda (para zurdos)</string>
-    <string name="buttons_left_hand_info">Move ao lado esquerdo, baixo o polgar da man esquerda: os botóns de xanelas, tarxetas e pantallas, os botóns flotantes, as cruces de pechar, os interruptores e as caixas de verificación (o texto queda entón á dereita), os botóns e iconas das filas das listas e os contadores «−/+». Os elementos centrados, as frechas, a reprodución da ruta e os botóns do mapa quedan no seu sitio. Desactivado por defecto: os botóns están á dereita.</string>
+    <string name="buttons_left_hand_info">Move ao lado esquerdo, baixo o polgar da man esquerda: os botóns de xanelas, tarxetas e pantallas, os botóns flotantes, as cruces de pechar, os interruptores e as caixas de verificación (o texto queda entón á dereita), os botóns e iconas das filas das listas e os contadores «−/+». No mapa, os botóns de zoom, as frechas e a mención do mapa pasan á esquerda, e o que estaba á esquerda pasa á dereita. Os elementos centrados (tamén a barra enriba do mapa) quedan no seu sitio. Desactivado por defecto: os botóns están á dereita.</string>
     <string name="buttons_left_hand_summary">Desactivado: os botóns están á dereita</string>
 </resources>

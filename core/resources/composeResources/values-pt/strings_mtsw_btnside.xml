@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Botões à esquerda (para canhotos)</string>
-    <string name="buttons_left_hand_info">Passa para o lado esquerdo, debaixo do polegar da mão esquerda: os botões das janelas, dos cartões e dos ecrãs, os botões flutuantes, as cruzes de fecho, os interruptores e as caixas de verificação (o texto fica então à direita), os botões e ícones das linhas das listas e os contadores «−/+». Os elementos centrados, as setas, a reprodução da rota e os botões do mapa ficam onde estão. Desligado por predefinição: os botões ficam à direita.</string>
+    <string name="buttons_left_hand_info">Passa para o lado esquerdo, debaixo do polegar da mão esquerda: os botões das janelas, dos cartões e dos ecrãs, os botões flutuantes, as cruzes de fecho, os interruptores e as caixas de verificação (o texto fica então à direita), os botões e ícones das linhas das listas e os contadores «−/+». No mapa, os botões de zoom, as setas e a referência do mapa passam para a esquerda, e o que estava à esquerda passa para a direita. Os elementos centrados (também a barra no topo do mapa) ficam onde estão. Desligado por predefinição: os botões ficam à direita.</string>
     <string name="buttons_left_hand_summary">Desligado: os botões estão à direita</string>
 </resources>

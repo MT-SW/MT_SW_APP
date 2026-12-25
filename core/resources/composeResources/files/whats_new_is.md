@@ -32,6 +32,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Kort fyrir örvhenta: zoom-hnapparnir og kortaskýringin færast til vinstri, og það sem var vinstra megin færist til hægri.
 - Títuprjónn: „Setja svæði á kortið“ teiknar hring. Pikkar á kortið á þann stað sem hringurinn á að ná til.
 - Gulu „i“ táknin hafa nú lit þemans.
 - Stillingin fyrir örvhenta er tilbúin: til vinstri færast líka lokakrossar glugga, rofar og gátreitir (textinn er þá hægra megin), hnappar og tákn í listaröðum og „−/+“ teljarar.
@@ -145,6 +146,8 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- Gönguferðir: valkostir sem komast ekki í eina röð fara í þá næstu í stað þess að vera þjappaðir saman.
+- Loftnetsreiknir: fyrir örvhenta er bil við „Fjöldi tengja“ frá hnöppunum.
 - Leit í samtali flettir nú einnig að síðustu niðurstöðunni.
 - Tengingar: hnappurinn „Fjarlægja af lista“ er í miðju tækjaspjaldsins.
 - Vafri: stór kortalög glatast ekki lengur þegar síðan er endurhlaðin.

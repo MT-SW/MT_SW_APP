@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Gombok balra (balkezeseknek)</string>
-    <string name="buttons_left_hand_info">Bal oldalra viszi, a bal kéz hüvelykujja alá: az ablakok, kártyák és képernyők gombjait, a lebegő gombokat, a bezáró kereszteket, a kapcsolókat és a jelölőnégyzeteket (ilyenkor a szöveg jobbra van), a listasorok gombjait és ikonjait, valamint a „−/+” számlálókat. A középre igazított elemek, a nyilak, az útvonal lejátszása és a térkép gombjai a helyükön maradnak. Alapból kikapcsolva: a gombok jobbra vannak.</string>
+    <string name="buttons_left_hand_info">Bal oldalra viszi, a bal kéz hüvelykujja alá: az ablakok, kártyák és képernyők gombjait, a lebegő gombokat, a bezáró kereszteket, a kapcsolókat és a jelölőnégyzeteket (ilyenkor a szöveg jobbra van), a listasorok gombjait és ikonjait, valamint a „−/+” számlálókat. A térképen a nagyítógombok, a nyilak és a térképforrás balra kerülnek, a bal oldalon lévő pedig jobbra. A középre igazított elemek (a térkép tetején lévő sáv is) a helyükön maradnak. Alapból kikapcsolva: a gombok jobbra vannak.</string>
     <string name="buttons_left_hand_summary">Kikapcsolva: a gombok jobbra vannak</string>
 </resources>

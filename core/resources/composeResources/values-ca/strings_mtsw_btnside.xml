@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Botons a l'esquerra (per a esquerrans)</string>
-    <string name="buttons_left_hand_info">Passa al costat esquerre, sota el polze de la mà esquerra: els botons de les finestres, de les targetes i de les pantalles, els botons flotants, les creus de tancar, els interruptors i les caselles de selecció (el text queda a la dreta), els botons i les icones de les files de les llistes i els comptadors «−/+». Les coses centrades, les fletxes, la reproducció de la ruta i els botons del mapa es queden on són. Desactivat per defecte: els botons són a la dreta.</string>
+    <string name="buttons_left_hand_info">Passa al costat esquerre, sota el polze de la mà esquerra: els botons de les finestres, de les targetes i de les pantalles, els botons flotants, les creus de tancar, els interruptors i les caselles de selecció (el text queda a la dreta), els botons i les icones de les files de les llistes i els comptadors «−/+». Al mapa, els botons de zoom, les fletxes i la informació del mapa passen a l’esquerra, i el que era a l’esquerra passa a la dreta. Les coses centrades (també la barra de dalt del mapa) es queden on són. Desactivat per defecte: els botons són a la dreta.</string>
     <string name="buttons_left_hand_summary">Desactivat: els botons són a la dreta</string>
 </resources>

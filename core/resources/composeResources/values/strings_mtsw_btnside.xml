@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Buttons on the left (left-handed)</string>
-    <string name="buttons_left_hand_info">Moves to the left side, under the thumb of the left hand: the buttons of windows, cards and screens, the floating buttons, the close crosses, switches and tick boxes (the text is then on the right), buttons and icons in list rows and the “−/+” counters. Centred things, arrows, route playback and the buttons on the map stay where they are. Off by default: buttons are on the right.</string>
+    <string name="buttons_left_hand_info">Moves to the left side, under the thumb of the left hand: the buttons of windows, cards and screens, the floating buttons, the close crosses, switches and tick boxes (the text is then on the right), buttons and icons in list rows and the “−/+” counters. On the map the zoom buttons, the arrows and the map credit move to the left, and what was on the left moves to the right. Centred things (also the bar at the top of the map) stay where they are. Off by default: buttons are on the right.</string>
     <string name="buttons_left_hand_summary">Off: buttons are on the right</string>
 </resources>
