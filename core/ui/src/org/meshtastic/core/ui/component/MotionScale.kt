@@ -377,7 +377,7 @@ fun sidePagesTransition(): AnimatedContentTransitionScope<Int>.() -> ContentTran
         if (scale <= 0f) {
             (EnterTransition.None togetherWith ExitTransition.None) using SizeTransform(clip = false) { _, _ -> snap() }
         } else {
-            val ms = (ITEM_MS * scale).roundToInt().coerceAtLeast(1)
+            val ms = (SIDE_PAGE_MS * scale).roundToInt().coerceAtLeast(1)
             val side = if (targetState > initialState) 1 else -1
             val enter = slideInHorizontally(tween(ms, easing = Decelerate)) { side * it / SIDE_PAGE_PART } +
                 fadeIn(tween(ms)) +
@@ -390,5 +390,6 @@ fun sidePagesTransition(): AnimatedContentTransitionScope<Int>.() -> ContentTran
     }
 }
 
+private const val SIDE_PAGE_MS = ITEM_MS * 2
 private const val SIDE_PAGE_PART = 4
 private const val SIDE_PAGE_SHRINK = 0.94f
