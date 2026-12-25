@@ -164,7 +164,15 @@ fun MeshtasticNavigationSuite(
                     else -> destination.label
                 },
             )
+        val restarting = nodeRestartExpected && connectionState != ConnectionState.Connected
+        val hint =
+            if (destination == TopLevelDestination.Connect) {
+                connectionTooltipLabel(restarting, connectionState)
+            } else {
+                stringResource(destination.label)
+            }
         NavEntry(
+            hint = hint,
             selected = isSelected,
             onClick = {
                 handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel)
@@ -183,7 +191,7 @@ fun MeshtasticNavigationSuite(
                     )
                 }
             },
-            label = { Text(labelText) },
+            label = { NavHint(hint) { Text(labelText) } },
             labelText = labelText,
         )
     }
@@ -205,7 +213,7 @@ fun MeshtasticNavigationSuite(
                 selected = entry.selected,
                 modifier = if (tvMode && entry.selected) Modifier.focusRequester(activeTabFocus) else Modifier,
                 onClick = entry.onClick,
-                icon = entry.icon,
+                icon = { NavHint(entry.hint) { entry.icon() } },
                 label = if (showLabels) entry.label else null,
             )
         }
@@ -267,7 +275,7 @@ fun MeshtasticNavigationSuite(
                                 modifier =
                                 if (tvMode && entry.selected) Modifier.focusRequester(activeTabFocus) else Modifier,
                                 onClick = entry.onClick,
-                                icon = entry.icon,
+                                icon = { NavHint(entry.hint) { entry.icon() } },
                                 label = entry.label,
                                 alwaysShowLabel = true,
                             )
@@ -298,7 +306,22 @@ internal class NavEntry(
     val label: (@Composable () -> Unit)?,
     /** The name of the button as plain text (the floating bar shrinks it to fit). */
     val labelText: String,
+    /** What the golden hint over the button says. */
+    val hint: String,
 )
+
+/** The golden hint of a tab, shown while the pointer is over [content] (or it is held). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun NavHint(text: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+        tooltip = { HintBubble(text) },
+        state = rememberTooltipState(),
+        modifier = modifier,
+        content = content,
+    )
+}
 
 /**
  * A bottom bar on compact widths and in tabletop posture, a rail everywhere else. Unlike
@@ -364,68 +387,54 @@ private fun NavigationIconContent(
     val presentedState =
         if (restarting && !connectionState.isInProgress) ConnectionState.Connecting(attempt = 1) else connectionState
 
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = {
-            HintBubble(
-                if (isConnectionsRoute) {
-                    connectionTooltipLabel(restarting, connectionState)
-                } else {
-                    stringResource(destination.label)
-                },
-            )
-        },
-        state = rememberTooltipState(),
-    ) {
-        if (isConnectionsRoute) {
-            AnimatedConnectionsNavIcon(
-                connectionState = presentedState,
-                deviceType = DeviceType.fromAddress(selectedDevice ?: "NoDevice"),
-                meshActivityFlow = meshActivityFlow,
-            )
-        } else {
-            BadgedBox(
-                badge = {
-                    if (destination == TopLevelDestination.Messages) {
-                        var lastNonZeroCount by remember { mutableIntStateOf(unreadMessageCount) }
-                        if (unreadMessageCount > 0) {
-                            lastNonZeroCount = unreadMessageCount
-                        }
-                        val badgeMotion = rememberMotionMillis() > 0
-                        AnimatedVisibility(
-                            visible = unreadMessageCount > 0,
-                            enter =
-                            if (badgeMotion) scaleIn(motionSpec()) + fadeIn(motionSpec()) else EnterTransition.None,
-                            exit =
-                            if (badgeMotion) {
-                                scaleOut(motionSpec()) + fadeOut(motionSpec())
-                            } else {
-                                ExitTransition.None
-                            },
-                        ) {
-                            UnreadBadge(count = lastNonZeroCount)
-                        }
+    if (isConnectionsRoute) {
+        AnimatedConnectionsNavIcon(
+            connectionState = presentedState,
+            deviceType = DeviceType.fromAddress(selectedDevice ?: "NoDevice"),
+            meshActivityFlow = meshActivityFlow,
+        )
+    } else {
+        BadgedBox(
+            badge = {
+                if (destination == TopLevelDestination.Messages) {
+                    var lastNonZeroCount by remember { mutableIntStateOf(unreadMessageCount) }
+                    if (unreadMessageCount > 0) {
+                        lastNonZeroCount = unreadMessageCount
                     }
-                },
-            ) {
-                val newIcons = rememberUiOptions().flag(UiOptions.NAV_ICONS)
-                Crossfade(isSelected, animationSpec = motionSpec(), label = "BottomBarIcon") { isSelectedState ->
-                    Icon(
-                        imageVector =
-                        vectorResource(
-                            when {
-                                destination == TopLevelDestination.Translator && useAiIcon ->
-                                    Res.drawable.ic_auto_awesome
-
-                                newIcons -> destination.newIcon(isSelectedState) ?: destination.icon
-
-                                else -> destination.icon
-                            },
-                        ),
-                        contentDescription = stringResource(destination.label),
-                        tint = if (isSelectedState) colorScheme.primary else LocalContentColor.current,
-                    )
+                    val badgeMotion = rememberMotionMillis() > 0
+                    AnimatedVisibility(
+                        visible = unreadMessageCount > 0,
+                        enter =
+                        if (badgeMotion) scaleIn(motionSpec()) + fadeIn(motionSpec()) else EnterTransition.None,
+                        exit =
+                        if (badgeMotion) {
+                            scaleOut(motionSpec()) + fadeOut(motionSpec())
+                        } else {
+                            ExitTransition.None
+                        },
+                    ) {
+                        UnreadBadge(count = lastNonZeroCount)
+                    }
                 }
+            },
+        ) {
+            val newIcons = rememberUiOptions().flag(UiOptions.NAV_ICONS)
+            Crossfade(isSelected, animationSpec = motionSpec(), label = "BottomBarIcon") { isSelectedState ->
+                Icon(
+                    imageVector =
+                    vectorResource(
+                        when {
+                            destination == TopLevelDestination.Translator && useAiIcon ->
+                                Res.drawable.ic_auto_awesome
+
+                            newIcons -> destination.newIcon(isSelectedState) ?: destination.icon
+
+                            else -> destination.icon
+                        },
+                    ),
+                    contentDescription = stringResource(destination.label),
+                    tint = if (isSelectedState) colorScheme.primary else LocalContentColor.current,
+                )
             }
         }
     }

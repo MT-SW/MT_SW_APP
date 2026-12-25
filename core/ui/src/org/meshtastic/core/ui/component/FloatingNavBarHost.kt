@@ -479,40 +479,43 @@ private fun FloatingNavItem(entry: NavEntry, selectStyle: Int, onSelect: () -> U
     val color = if (entry.selected) colorScheme.primary else colorScheme.onSurface
     val bubble = selectStyle != UiOptions.NAV_SELECT_LINE
     val line = selectStyle != UiOptions.NAV_SELECT_BUBBLE
-    Column(
-        modifier =
-        modifier
-            .clip(RoundedCornerShape(ITEM_CORNER_DP.dp))
-            .background(
-                if (entry.selected && bubble) {
-                    colorScheme.onSurface.copy(alpha = SELECTED_ALPHA)
-                } else {
-                    Color.Transparent
-                },
-            )
-            .selectable(selected = entry.selected, onClick = onSelect, role = Role.Tab)
-            .padding(horizontal = ITEM_SIDE_PADDING_DP.dp, vertical = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        CompositionLocalProvider(LocalContentColor provides color) {
-            entry.icon()
-            val areaHeight = with(LocalDensity.current) { LABEL_LINE_HEIGHT_SP.sp.toDp() }
-            Box(
-                modifier = Modifier.padding(top = 2.dp).fillMaxWidth().height(areaHeight),
-                contentAlignment = Alignment.Center,
-            ) {
-                FitLabel(entry.labelText)
+    // The hint answers on the whole button: the icon and the name under it.
+    NavHint(entry.hint, modifier) {
+        Column(
+            modifier =
+            Modifier.fillMaxWidth()
+                .clip(RoundedCornerShape(ITEM_CORNER_DP.dp))
+                .background(
+                    if (entry.selected && bubble) {
+                        colorScheme.onSurface.copy(alpha = SELECTED_ALPHA)
+                    } else {
+                        Color.Transparent
+                    },
+                )
+                .selectable(selected = entry.selected, onClick = onSelect, role = Role.Tab)
+                .padding(horizontal = ITEM_SIDE_PADDING_DP.dp, vertical = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            CompositionLocalProvider(LocalContentColor provides color) {
+                entry.icon()
+                val areaHeight = with(LocalDensity.current) { LABEL_LINE_HEIGHT_SP.sp.toDp() }
+                Box(
+                    modifier = Modifier.padding(top = 2.dp).fillMaxWidth().height(areaHeight),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    FitLabel(entry.labelText)
+                }
             }
-        }
-        if (line) {
-            // The line keeps its place when it is not drawn, so the buttons do not jump when another one is opened.
-            Box(
-                modifier =
-                Modifier.padding(top = 3.dp)
-                    .width(SELECT_LINE_WIDTH_DP.dp)
-                    .height(SELECT_LINE_HEIGHT_DP.dp)
-                    .background(if (entry.selected) colorScheme.primary else Color.Transparent, CircleShape),
-            )
+            if (line) {
+                // The line keeps its place when it is not drawn, so the buttons do not jump when another one is opened.
+                Box(
+                    modifier =
+                    Modifier.padding(top = 3.dp)
+                        .width(SELECT_LINE_WIDTH_DP.dp)
+                        .height(SELECT_LINE_HEIGHT_DP.dp)
+                        .background(if (entry.selected) colorScheme.primary else Color.Transparent, CircleShape),
+                )
+            }
         }
     }
 }
