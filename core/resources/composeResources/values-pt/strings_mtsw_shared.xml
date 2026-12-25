@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Estes dados transferidos são partilhados por todas as janelas e separadores. Eliminá-los remove-os também da principal e das outras. Eliminar?</string>
     <string name="mtsw_shared_delete_title">Dados partilhados</string>
+    <string name="mtsw_shared_model_in_use">Outra janela ou separador está a usar este modelo. Escolha ali outro modelo ou feche essa janela e depois elimine-o.</string>
 </resources>

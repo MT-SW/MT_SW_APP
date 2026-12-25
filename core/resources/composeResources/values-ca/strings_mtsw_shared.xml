@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Aquestes dades baixades són compartides per totes les finestres i pestanyes. Esborrar-les les treu de la principal i de les altres també. Esborrar?</string>
     <string name="mtsw_shared_delete_title">Dades compartides</string>
+    <string name="mtsw_shared_model_in_use">Una altra finestra o pestanya fa servir ara aquest model. Hi triï un altre o tanca aquella finestra, i després esborra\'l.</string>
 </resources>

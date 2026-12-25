@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Ti preneseni podatki so skupni vsem oknom in zavihkom. Z brisanjem se odstranijo tudi iz glavnega in drugih. Izbrisati?</string>
     <string name="mtsw_shared_delete_title">Skupni podatki</string>
+    <string name="mtsw_shared_model_in_use">Drugo okno ali zavihek uporablja ta model. Tam izberite drug model ali zaprite to okno in ga nato izbrišite.</string>
 </resources>

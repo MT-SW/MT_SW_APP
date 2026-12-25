@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Ці завантажені дані спільні для всіх вікон і вкладок. Видалення прибирає їх і з головного, і з інших. Видалити?</string>
     <string name="mtsw_shared_delete_title">Спільні дані</string>
+    <string name="mtsw_shared_model_in_use">Інше вікно або вкладка використовує цю модель. Виберіть там іншу модель або закрийте те вікно, а потім видаліть її.</string>
 </resources>

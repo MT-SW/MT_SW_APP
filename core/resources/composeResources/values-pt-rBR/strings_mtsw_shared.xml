@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Estes dados baixados são compartilhados por todas as janelas e abas. Excluí-los remove também da principal e das outras. Excluir?</string>
     <string name="mtsw_shared_delete_title">Dados compartilhados</string>
+    <string name="mtsw_shared_model_in_use">Outra janela ou aba está usando este modelo. Escolha outro modelo lá ou feche essa janela e depois exclua-o.</string>
 </resources>

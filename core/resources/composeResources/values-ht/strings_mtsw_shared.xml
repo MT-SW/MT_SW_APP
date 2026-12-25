@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Done telechaje sa yo pataje pa tout fenèt ak tout onglè. Efase yo retire yo tou nan prensipal la ak nan lòt yo. Efase?</string>
     <string name="mtsw_shared_delete_title">Done pataje</string>
+    <string name="mtsw_shared_model_in_use">Yon lòt fenèt oswa yon lòt onglè ap itilize modèl sa a kounye a. Chwazi yon lòt la ladan l oswa fèmen fenèt sa a, epi efase l apre.</string>
 </resources>

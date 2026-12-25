@@ -130,6 +130,8 @@ import org.meshtastic.core.resources.dictation_enabled_title
 import org.meshtastic.core.resources.dictation_external_mic_summary
 import org.meshtastic.core.resources.dictation_external_mic_title
 import org.meshtastic.core.resources.info
+import org.meshtastic.core.resources.mtsw_shared_delete_title
+import org.meshtastic.core.resources.mtsw_shared_model_in_use
 import org.meshtastic.core.resources.translator_cancel
 import org.meshtastic.core.resources.translator_downloading
 import org.meshtastic.core.resources.translator_ready
@@ -140,6 +142,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ReportIssuesDialog
@@ -172,6 +175,14 @@ internal fun AiSettings() {
     val freedMb by store.legacyFreedMb.collectAsStateWithLifecycle()
     val internetOn by uiPrefs.assistantInternetEnabled.collectAsStateWithLifecycle()
     var askInternet by remember { mutableStateOf(false) }
+    var modelBusy by remember { mutableStateOf(false) }
+    if (modelBusy) {
+        MeshtasticDialog(
+            titleRes = Res.string.mtsw_shared_delete_title,
+            messageRes = Res.string.mtsw_shared_model_in_use,
+            onDismiss = { modelBusy = false },
+        )
+    }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var freedNoticeShown by remember { mutableStateOf(true) }
 
@@ -488,7 +499,12 @@ internal fun AiSettings() {
                         startDownload(model.id)
                     },
                     onCancel = { store.cancelDownload(model.id) },
-                    onDelete = sharedDataDelete { appScope.launch { store.delete(model.id) } },
+                    onDelete =
+                    sharedDataDelete {
+                        appScope.launch {
+                            if (store.usedElsewhere(model.id)) modelBusy = true else store.delete(model.id)
+                        }
+                    },
                 )
             }
     }

@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Гэтыя запампаваныя даныя агульныя для ўсіх акон і укладак. Выдаленне забярэ іх з галоўнага і з астатніх таксама. Выдаліць?</string>
     <string name="mtsw_shared_delete_title">Агульныя даныя</string>
+    <string name="mtsw_shared_model_in_use">Гэтым мадэлем цяпер карыстаецца іншае акно або ўкладка. Выберыце там іншую мадэль або зачыніце тое акно, потым выдаліце яе.</string>
 </resources>

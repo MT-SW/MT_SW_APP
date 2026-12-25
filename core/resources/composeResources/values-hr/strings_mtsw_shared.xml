@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Ovi preuzeti podaci zajednički su svim prozorima i karticama. Brisanje ih uklanja i iz glavnog i iz ostalih. Izbrisati?</string>
     <string name="mtsw_shared_delete_title">Zajednički podaci</string>
+    <string name="mtsw_shared_model_in_use">Drugi prozor ili kartica sada koristi ovaj model. Tamo odaberite drugi ili zatvorite taj prozor, pa ga zatim izbrišite.</string>
 </resources>

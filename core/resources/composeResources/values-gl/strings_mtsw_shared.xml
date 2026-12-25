@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Estes datos descargados son compartidos por todas as xanelas e lapelas. Borralos quítaos tamén da principal e das demais. Borrar?</string>
     <string name="mtsw_shared_delete_title">Datos compartidos</string>
+    <string name="mtsw_shared_model_in_use">Outra xanela ou lapela está usando agora este modelo. Escolle alí outro ou pecha esa xanela, e despois borrao.</string>
 </resources>

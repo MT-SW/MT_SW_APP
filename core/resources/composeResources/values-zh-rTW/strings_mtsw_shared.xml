@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">這些已下載的資料由所有視窗與分頁共用。刪除後，主視窗和其他視窗中的資料也會一併刪除。要刪除嗎？</string>
     <string name="mtsw_shared_delete_title">共用資料</string>
+    <string name="mtsw_shared_model_in_use">另一個視窗或分頁正在使用此模型。請在那裡選擇其他模型，或關閉該視窗後再刪除。</string>
 </resources>

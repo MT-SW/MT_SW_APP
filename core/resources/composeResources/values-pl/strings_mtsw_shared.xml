@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Te pobrane dane są wspólne dla wszystkich okien i kart. Usunięcie zabierze je także z głównego i z pozostałych. Usunąć?</string>
     <string name="mtsw_shared_delete_title">Wspólne dane</string>
+    <string name="mtsw_shared_model_in_use">Tego modelu używa teraz inne okno lub karta. Wybierz tam inny model albo zamknij to okno, a potem usuń.</string>
 </resources>

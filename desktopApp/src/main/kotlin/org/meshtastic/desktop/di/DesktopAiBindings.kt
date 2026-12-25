@@ -24,6 +24,7 @@ import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.flow.combine
 import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiModelStore
@@ -132,13 +133,21 @@ object DesktopAiBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun aiModelStoreImpl(location: AiStorageLocation, installer: ModelServerInstaller): AiModelStoreImpl {
+    fun aiModelStoreImpl(
+        location: AiStorageLocation,
+        installer: ModelServerInstaller,
+        uiPrefs: UiPrefs,
+    ): AiModelStoreImpl {
         AiModels.platform = AiPlatform.DESKTOP
         AiModels.unavailableEngines = buildSet {
             if (!installer.whisperSupported) add(AiEngine.WHISPER_CPP)
             if (!installer.llamaSupported) add(AiEngine.LLAMA_CPP)
         }
-        return AiModelStoreImpl(location.modelsDir, installer, location)
+        val chosen =
+            combine(uiPrefs.assistantModelId, uiPrefs.translatorModelId, uiPrefs.dictationModelId) { a, t, d ->
+                setOf(a, t, d) - ""
+            }
+        return AiModelStoreImpl(location.modelsDir, installer, location, chosen)
     }
 
     @Provides

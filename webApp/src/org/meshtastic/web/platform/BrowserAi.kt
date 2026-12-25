@@ -24,6 +24,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.await
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +35,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.util.awaitOrThrowException
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
@@ -50,6 +52,7 @@ private const val DOWNLOADED_KEY = "mtsw-ai-models"
 private const val CONTEXT_TOKENS = 4096
 private const val WAV_HEADER = 44
 private const val SAMPLE_SCALE = 32_768f
+private const val SHARED_CHECK_MS = 3_000L
 
 /** The same Whisper models as elsewhere, in the ONNX form the browser library reads. */
 private val WHISPER_REPOS =
@@ -98,8 +101,47 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
         )
     override val states: StateFlow<Map<String, TranslatorModelState>> = modelStates
 
+    // MT_SW: with several tabs each one says which models it uses, and sees what the others downloaded or removed.
+    private val marks = mutableMapOf<String, JsAny>()
+
     private val loaded = MutableStateFlow<Set<String>>(emptySet())
     override val loadedModels: StateFlow<Set<String>> = loaded
+
+    init {
+        scope.launch { watchOtherTabs() }
+    }
+
+    private suspend fun watchOtherTabs() {
+        while (true) {
+            val chosen = setOf(
+                uiPrefs.assistantModelId.value,
+                uiPrefs.translatorModelId.value,
+                uiPrefs.dictationModelId.value,
+            )
+            val used = loaded.value + chosen - ""
+            (marks.keys - used).forEach { id -> marks.remove(id)?.let(::releaseMark) }
+            (used - marks.keys).forEach { id ->
+                holdMark(markName(id, AppProfiles.current)).await<JsAny?>()?.let { marks[id] = it }
+            }
+            val stored = storedModels()
+            modelStates.update { old ->
+                old.filterNot { (id, state) -> state == TranslatorModelState.Ready && id !in stored } +
+                    stored.filter { old[it] !is TranslatorModelState.Downloading }
+                        .associateWith { TranslatorModelState.Ready }
+            }
+            delay(SHARED_CHECK_MS)
+        }
+    }
+
+    private fun markName(id: String, profile: Int) = "mtsw-ai-use:$id:$profile"
+
+    private fun storedModels(): Set<String> =
+        sharedItem(DOWNLOADED_KEY).orEmpty().split(',').filter { it.isNotEmpty() }.toSet()
+
+    override suspend fun usedElsewhere(id: String): Boolean {
+        val held = heldMarks("mtsw-ai-use:$id:").await<JsString>().toString().split(' ')
+        return held.any { it.isNotEmpty() && it != AppProfiles.current.toString() }
+    }
 
     private fun url(id: String): String? = AiModels.byId(id)?.takeIf { it.offered }?.activeFiles?.firstOrNull()?.url
 
@@ -143,6 +185,7 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
     override suspend fun delete(id: String) {
         val whisper = WHISPER_REPOS[id]
         val url = whisper ?: url(id) ?: return
+        if (usedElsewhere(id)) return
         if (id in loaded.value) unloadModels()
         try {
             val removal = if (whisper != null) removeWhisper(whisper) else removeModel(url)
@@ -157,7 +200,8 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     private fun setState(id: String, state: TranslatorModelState?) {
         modelStates.update { if (state == null) it - id else it + (id to state) }
-        val ready = modelStates.value.filterValues { it == TranslatorModelState.Ready }.keys
+        // Only this model's entry is changed; what other tabs wrote stays.
+        val ready = if (state == TranslatorModelState.Ready) storedModels() + id else storedModels() - id
         setSharedItem(DOWNLOADED_KEY, ready.joinToString(","))
     }
 
@@ -386,3 +430,24 @@ private fun sharedItem(key: String): String? = js("(globalThis.__mtswRawStorage 
 
 private fun setSharedItem(key: String, value: String): Unit =
     js("{ (globalThis.__mtswRawStorage || localStorage).setItem(key, value); }")
+
+// A shared Web Lock says "this tab uses the model"; the browser frees it when the tab is gone.
+private fun holdMark(name: String): Promise<JsAny?> = js(
+    """(navigator.locks
+        ? new Promise((resolve) => {
+              navigator.locks.request(name, { mode: 'shared' }, () => new Promise((done) => resolve(done)));
+          })
+        : Promise.resolve(null))""",
+)
+
+private fun releaseMark(release: JsAny): Unit = js("{ release(); }")
+
+private fun heldMarks(prefix: String): Promise<JsString> = js(
+    """(navigator.locks
+        ? navigator.locks.query().then((s) => s.held
+              .filter((l) => l.name.startsWith(prefix))
+              .map((l) => l.name.slice(prefix.length))
+              .join(' '))
+        : Promise.resolve(''))""",
+)
+

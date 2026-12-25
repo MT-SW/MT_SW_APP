@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Aceste date descărcate sunt comune pentru toate ferestrele și taburile. Ștergerea lor le elimină și din cea principală, și din celelalte. Ștergeți?</string>
     <string name="mtsw_shared_delete_title">Date comune</string>
+    <string name="mtsw_shared_model_in_use">O altă fereastră sau alt tab folosește acest model. Alegeți acolo alt model sau închideți fereastra aceea, apoi ștergeți-l.</string>
 </resources>

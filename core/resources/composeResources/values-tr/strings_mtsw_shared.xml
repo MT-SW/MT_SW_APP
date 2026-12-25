@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Bu indirilen veriler tüm pencereler ve sekmelerce ortaktır. Silinirse ana pencereden ve diğerlerinden de kaldırılır. Silinsin mi?</string>
     <string name="mtsw_shared_delete_title">Ortak veriler</string>
+    <string name="mtsw_shared_model_in_use">Başka bir pencere veya sekme bu modeli kullanıyor. Orada başka bir model seçin ya da o pencereyi kapatıp sonra silin.</string>
 </resources>

@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Tá na sonraí íoslódáilte seo roinnte ag gach fuinneog agus cluaisín. Má scriosann tú iad, bainfear ón bpríomhfhuinneog agus ó na cinn eile freisin iad. Scrios?</string>
     <string name="mtsw_shared_delete_title">Sonraí roinnte</string>
+    <string name="mtsw_shared_model_in_use">Tá an tsamhail seo in úsáid ag fuinneog nó cluaisín eile faoi láthair. Roghnaigh tsamhail eile ansin nó dún an fhuinneog sin, agus scrios ansin í.</string>
 </resources>

@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Šie atsisiųsti duomenys bendri visiems langams ir skirtukams. Ištrynus jie pašalinami ir iš pagrindinio, ir iš kitų. Ištrinti?</string>
     <string name="mtsw_shared_delete_title">Bendri duomenys</string>
+    <string name="mtsw_shared_model_in_use">Kitas langas ar skirtukas naudoja šį modelį. Pasirinkite ten kitą modelį arba uždarykite tą langą, tada ištrinkite.</string>
 </resources>

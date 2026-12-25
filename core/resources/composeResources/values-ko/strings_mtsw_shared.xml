@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">다운로드한 이 데이터는 모든 창과 탭이 공유합니다. 삭제하면 기본 창과 다른 창에서도 함께 지워집니다. 삭제할까요?</string>
     <string name="mtsw_shared_delete_title">공유 데이터</string>
+    <string name="mtsw_shared_model_in_use">다른 창이나 탭에서 이 모델을 사용 중입니다. 그곳에서 다른 모델을 고르거나 그 창을 닫은 다음 삭제하세요.</string>
 </resources>

@@ -36,6 +36,9 @@ import okio.BufferedSource
 object AppProfiles {
     const val MAIN = 0
 
+    /** The highest profile number there can be. */
+    const val LAST = 9
+
     /** Set once, before anything reads or writes data. */
     var current: Int = MAIN
 

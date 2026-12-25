@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Эти загруженные данные общие для всех окон и вкладок. Удаление убирает их и из основного окна, и из остальных. Удалить?</string>
     <string name="mtsw_shared_delete_title">Общие данные</string>
+    <string name="mtsw_shared_model_in_use">Другое окно или вкладка использует эту модель. Выберите там другую модель или закройте то окно, а затем удалите её.</string>
 </resources>

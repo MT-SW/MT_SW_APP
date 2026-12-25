@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Nämä ladatut tiedot ovat kaikkien ikkunoiden ja välilehtien yhteisiä. Poistaminen poistaa ne myös päänäkymästä ja muista. Poistetaanko?</string>
     <string name="mtsw_shared_delete_title">Yhteiset tiedot</string>
+    <string name="mtsw_shared_model_in_use">Toinen ikkuna tai välilehti käyttää tätä mallia nyt. Valitse siellä toinen malli tai sulje tuo ikkuna, ja poista sitten tämä.</string>
 </resources>

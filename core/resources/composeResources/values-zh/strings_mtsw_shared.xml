@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">这些已下载的数据由所有窗口和标签页共享。删除后，主窗口和其他窗口中的数据也会一并删除。要删除吗？</string>
     <string name="mtsw_shared_delete_title">共享数据</string>
+    <string name="mtsw_shared_model_in_use">另一个窗口或标签页正在使用此模型。请在那里选择其他模型，或关闭该窗口后再删除。</string>
 </resources>

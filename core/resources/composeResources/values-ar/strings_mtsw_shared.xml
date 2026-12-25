@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">هذه البيانات المحمّلة مشتركة بين كل النوافذ والعلامات. حذفها يزيلها من الرئيسية ومن الأخرى أيضاً. هل تحذف؟</string>
     <string name="mtsw_shared_delete_title">بيانات مشتركة</string>
+    <string name="mtsw_shared_model_in_use">نافذة أو علامة أخرى تستخدم هذا النموذج الآن. اختر هناك نموذجاً آخر أو أغلق تلك النافذة، ثم احذفه.</string>
 </resources>

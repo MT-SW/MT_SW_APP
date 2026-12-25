@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Diese heruntergeladenen Daten werden von allen Fenstern und Tabs gemeinsam genutzt. Löschen entfernt sie auch aus dem Hauptfenster und den anderen. Löschen?</string>
     <string name="mtsw_shared_delete_title">Gemeinsame Daten</string>
+    <string name="mtsw_shared_model_in_use">Ein anderes Fenster oder ein anderer Tab verwendet dieses Modell gerade. Wähle dort ein anderes oder schließe dieses Fenster, dann lösche es.</string>
 </resources>

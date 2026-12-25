@@ -35,14 +35,20 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.profile.AppProfiles
+import org.meshtastic.core.common.util.tryProcessLock
 import org.meshtastic.core.common.util.withProcessLock
 import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiFileKind
@@ -86,6 +92,8 @@ class AiModelStoreImpl(
     val ggufDir: File,
     private val installer: AiEngineInstaller? = null,
     private val location: AiStorageLocation? = null,
+    /** MT_SW: the models chosen in this window, for the other windows to leave alone. */
+    private val chosen: Flow<Set<String>> = flowOf(emptySet()),
 ) : AiModelStore {
 
     private val storageState = MutableStateFlow(storageInfoNow())
@@ -267,6 +275,56 @@ class AiModelStoreImpl(
 
     override val states: StateFlow<Map<String, TranslatorModelState>> = gguf
 
+    // MT_SW: with several windows each one says which models it uses, and sees what the others downloaded or removed.
+    private val marks = mutableMapOf<String, () -> Unit>()
+
+    init {
+        if (AppProfiles.windows != null) {
+            scope.launch {
+                combine(loadedBy, chosen) { loaded, picked -> loaded.values.toSet() + picked }
+                    .collectLatest { used ->
+                        while (true) {
+                            mark(used)
+                            lookAgain()
+                            delay(SHARED_CHECK_MS)
+                        }
+                    }
+            }
+        }
+    }
+
+    private fun markPath(id: String, profile: Int) = File(ggufDir, "$id.inuse$profile").path
+
+    private fun mark(used: Set<String>) = synchronized(marks) {
+        (marks.keys - used).forEach { marks.remove(it)?.invoke() }
+        (used - marks.keys).forEach { id -> tryProcessLock(markPath(id, AppProfiles.current))?.let { marks[id] = it } }
+    }
+
+    private fun lookAgain() = gguf.update { old ->
+        old.mapValues { (id, state) ->
+            val model = AiModels.byId(id)
+            when {
+                model == null || state is TranslatorModelState.Downloading -> state
+                isComplete(model) -> TranslatorModelState.Ready
+                state == TranslatorModelState.Ready -> TranslatorModelState.NotDownloaded
+                else -> state
+            }
+        }
+    }
+
+    override suspend fun usedElsewhere(id: String): Boolean = withContext(Dispatchers.IO) {
+        AppProfiles.windows != null &&
+            (AppProfiles.MAIN..AppProfiles.LAST).any { profile ->
+                if (profile == AppProfiles.current) {
+                    false
+                } else {
+                    val free = tryProcessLock(markPath(id, profile))
+                    free?.invoke()
+                    free == null
+                }
+            }
+    }
+
     override suspend fun download(id: String) {
         val model = AiModels.byId(id) ?: return
         // After a move was saved, the files of this run are deleted at the next start: a download now would be lost.
@@ -335,6 +393,10 @@ class AiModelStoreImpl(
 
     override suspend fun delete(id: String) {
         val model = AiModels.byId(id) ?: return
+        if (usedElsewhere(id)) {
+            Logger.i(tag = TAG) { "Model ${model.id} is used in another window, not deleted" }
+            return
+        }
         cancelDownload(id)
         beforeModelDelete?.invoke()
         withContext(Dispatchers.IO) {
@@ -441,6 +503,7 @@ class AiModelStoreImpl(
     private companion object {
         const val TAG = "AiModelStore"
         const val LEGACY_MARKER = ".ai-engine-v2"
+        const val SHARED_CHECK_MS = 3_000L
         const val MB = 1_000_000L
         const val MIN_COMPLETE_FRACTION = 90L
         const val SPACE_MARGIN = 1.1

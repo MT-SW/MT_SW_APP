@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Dessa nedladdade data delas av alla fönster och flikar. Om de raderas tas de bort även från huvudfönstret och de andra. Radera?</string>
     <string name="mtsw_shared_delete_title">Delade data</string>
+    <string name="mtsw_shared_model_in_use">Ett annat fönster eller en annan flik använder den här modellen. Välj en annan modell där eller stäng det fönstret och radera den sedan.</string>
 </resources>

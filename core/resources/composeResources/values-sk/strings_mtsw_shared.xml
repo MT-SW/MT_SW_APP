@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Tieto stiahnuté dáta sú spoločné pre všetky okná a karty. Ich vymazaním sa odstránia aj z hlavného a z ostatných. Vymazať?</string>
     <string name="mtsw_shared_delete_title">Spoločné dáta</string>
+    <string name="mtsw_shared_model_in_use">Iné okno alebo karta používa tento model. Vyberte tam iný model alebo zavrite to okno a potom ho vymažte.</string>
 </resources>

@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">This downloaded data is shared by all windows and tabs. Deleting it removes it from the main one and the others too. Delete?</string>
     <string name="mtsw_shared_delete_title">Shared data</string>
+    <string name="mtsw_shared_model_in_use">Another window or tab is using this model. Choose a different one there or close that window, then delete it.</string>
 </resources>

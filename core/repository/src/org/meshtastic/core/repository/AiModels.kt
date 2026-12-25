@@ -981,6 +981,9 @@ interface AiModelStore {
 
     suspend fun download(id: String)
 
+    /** MT_SW: true when another window or tab has this model chosen or loaded, so it must not be deleted. */
+    suspend fun usedElsewhere(id: String): Boolean = false
+
     fun cancelDownload(id: String)
 
     suspend fun delete(id: String)

@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Questi dati scaricati sono condivisi da tutte le finestre e schede. Eliminandoli li si toglie anche dalla principale e dalle altre. Eliminare?</string>
     <string name="mtsw_shared_delete_title">Dati condivisi</string>
+    <string name="mtsw_shared_model_in_use">Questo modello è usato da altra finestra o scheda. Scegli lì un altro modello oppure chiudi quella finestra, poi eliminalo.</string>
 </resources>

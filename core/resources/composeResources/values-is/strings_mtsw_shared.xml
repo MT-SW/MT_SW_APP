@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Þessi niðurhalnu gögn eru sameiginleg öllum gluggum og flipum. Eyðing fjarlægir þau líka úr aðalglugganum og hinum. Eyða?</string>
     <string name="mtsw_shared_delete_title">Sameiginleg gögn</string>
+    <string name="mtsw_shared_model_in_use">Annar gluggi eða flipi notar þetta líkan núna. Veldu annað þar eða lokaðu þeim glugga, og eyddu því síðan.</string>
 </resources>

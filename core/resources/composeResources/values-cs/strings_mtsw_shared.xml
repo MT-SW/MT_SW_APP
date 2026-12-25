@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Tato stažená data sdílejí všechna okna a karty. Smazáním se odeberou i z hlavního a z ostatních. Smazat?</string>
     <string name="mtsw_shared_delete_title">Sdílená data</string>
+    <string name="mtsw_shared_model_in_use">Jiné okno nebo karta teď tento model používá. Vyberte tam jiný model nebo zavřete to okno a pak jej smažte.</string>
 </resources>

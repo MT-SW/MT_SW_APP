@@ -89,6 +89,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SidedRow
+import org.meshtastic.core.ui.component.sharedDataDelete
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -242,7 +243,7 @@ internal actual fun OfflineMapsSection(target: OfflineMapTarget, onShowRegion: (
                         // taking its lock just long enough to enqueue — this dispatch merely keeps that acquisition
                         // off the frame path.
                         onToggle = { scope.launch(ioDispatcher) { manager.resume(pack) } },
-                        onDelete = { scope.launch { manager.delete(pack) } },
+                        onDelete = sharedDataDelete { scope.launch { manager.delete(pack) } },
                     )
                 }
         }

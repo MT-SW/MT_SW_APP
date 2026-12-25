@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Ови преузети подаци су заједнички за све прозоре и језичке. Брисањем се уклањају и из главног и из осталих. Обрисати?</string>
     <string name="mtsw_shared_delete_title">Заједнички подаци</string>
+    <string name="mtsw_shared_model_in_use">Други прозор или језичак користи овај модел. Изаберите тамо други модел или затворите тај прозор, па га онда обришите.</string>
 </resources>

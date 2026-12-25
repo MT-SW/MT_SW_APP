@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Estos datos descargados los comparten todas las ventanas y pestañas. Borrarlos los quita también de la principal y de las demás. ¿Borrar?</string>
     <string name="mtsw_shared_delete_title">Datos compartidos</string>
+    <string name="mtsw_shared_model_in_use">Otra ventana o pestaña está usando ahora este modelo. Elige allí otro o cierra esa ventana, y luego bórralo.</string>
 </resources>

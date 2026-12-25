@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Тези изтеглени данни са общи за всички прозорци и раздели. Изтриването им ги премахва и от основния, и от останалите. Да се изтрият ли?</string>
     <string name="mtsw_shared_delete_title">Общи данни</string>
+    <string name="mtsw_shared_model_in_use">Друг прозорец или раздел използва този модел. Изберете там друг модел или затворете онзи прозорец, после го изтрийте.</string>
 </resources>

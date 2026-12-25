@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">הנתונים שהורדו האלה משותפים לכל החלונות והלשוניות. מחיקה מסירה אותם גם מהראשי ומהאחרים. למחוק?</string>
     <string name="mtsw_shared_delete_title">נתונים משותפים</string>
+    <string name="mtsw_shared_model_in_use">חלון או לשונית אחרים משתמשים כעת במודל הזה. בחר שם מודל אחר או סגור את החלון ההוא, ואז מחק אותו.</string>
 </resources>

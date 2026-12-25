@@ -2,4 +2,5 @@
 <resources>
     <string name="mtsw_shared_delete_text">Disse nedlastede dataene deles av alle vinduer og faner. Sletting fjerner dem fra hovedvinduet og de andre også. Slette?</string>
     <string name="mtsw_shared_delete_title">Felles data</string>
+    <string name="mtsw_shared_model_in_use">Et annet vindu eller en annen fane bruker denne modellen. Velg en annen modell der eller lukk det vinduet, og slett den så.</string>
 </resources>
