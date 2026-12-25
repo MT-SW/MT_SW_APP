@@ -58,9 +58,13 @@ internal class WebGattTransport(private val device: String, override val identit
     private val gatt = Mutex()
     private var open = false
 
+    // Set by disconnect(): no further attempt starts after it, even when nobody cancelled the connect.
+    private var stopped = false
+
     @Suppress("TooGenericExceptionCaught")
     override suspend fun connect() {
         linkState.value = TransportState.Connecting
+        stopped = false
         var attempt = 0
         while (true) {
             attempt++
@@ -68,7 +72,7 @@ internal class WebGattTransport(private val device: String, override val identit
             try {
                 // Generous: the system may be asking for the pairing code.
                 withTimeout(CONNECT_TIMEOUT) {
-                    gattConnect(device, attempt) { step -> Logger.i { "Web Bluetooth: $step" } }
+                    gattConnect(device) { step -> Logger.i { "Web Bluetooth: $step" } }
                         .awaitOrThrowException()
                 }
                 break
@@ -77,7 +81,7 @@ internal class WebGattTransport(private val device: String, override val identit
                 gattDisconnect(device)
                 // A timeout is a cancellation too: only the caller's own cancellation ends the attempts.
                 currentCoroutineContext().ensureActive()
-                if (attempt >= CONNECT_ATTEMPTS || !worthRetrying(e)) {
+                if (stopped || attempt >= CONNECT_ATTEMPTS || !worthRetrying(e)) {
                     linkState.value = TransportState.Disconnected
                     throw MeshtasticException.Transport("Could not open the Bluetooth link", e)
                 }
@@ -85,6 +89,12 @@ internal class WebGattTransport(private val device: String, override val identit
                 if (!currentCoroutineContext().isActive) gattDisconnect(device)
             }
             delay(RETRY_DELAY * attempt)
+            if (stopped) break
+        }
+        if (stopped) {
+            gattDisconnect(device)
+            linkState.value = TransportState.Disconnected
+            throw MeshtasticException.Transport("Connecting was stopped")
         }
         open = true
         linkState.value = TransportState.Connected
@@ -164,6 +174,7 @@ internal class WebGattTransport(private val device: String, override val identit
     }
 
     override suspend fun disconnect() {
+        stopped = true
         open = false
         gattDisconnect(device)
         linkState.value = TransportState.Disconnected
@@ -215,9 +226,9 @@ internal fun rememberChosenBluetoothDevices(): Unit = js(
     }""",
 )
 
-// The first attempt is the plain connect that works for most. A later one first waits to hear the radio's advertisement
-// (where the browser can), as a weak adapter often connects only to a radio it has just seen.
-private fun gattConnect(id: String, attempt: Int, log: (String) -> Unit): Promise<JsAny?> = js(
+// Always a direct connect: waiting to hear the radio first was tried on the computer and taken back. Every step has its
+// own time limit and is logged.
+private fun gattConnect(id: String, log: (String) -> Unit): Promise<JsAny?> = js(
     """(async () => {
         const store = window.mtswBle;
         if (!store) throw new Error('This browser has no Web Bluetooth');
@@ -243,23 +254,6 @@ private fun gattConnect(id: String, attempt: Int, log: (String) -> Unit): Promis
         }
         if (!device) throw new Error('Pick the radio again: the browser no longer grants it');
         store.pending.set(id, device);
-        if (attempt > 1 && device.watchAdvertisements) {
-            const stop = new AbortController();
-            try {
-                const heard = new Promise((resolve) => {
-                    device.addEventListener('advertisementreceived', () => resolve(true), { once: true });
-                    setTimeout(() => resolve(false), 8000);
-                });
-                await within(device.watchAdvertisements({ signal: stop.signal }), 3000, 'scan start');
-                log((await heard) ? 'the radio was heard advertising' : 'no advertisement heard');
-            } catch (e) {
-                log('waiting for an advertisement failed: ' + why(e));
-            } finally {
-                stop.abort();
-            }
-        } else if (attempt > 1) {
-            log('this browser cannot wait for an advertisement');
-        }
         current();
         const server = await within(device.gatt.connect(), 30000, 'connect');
         current();

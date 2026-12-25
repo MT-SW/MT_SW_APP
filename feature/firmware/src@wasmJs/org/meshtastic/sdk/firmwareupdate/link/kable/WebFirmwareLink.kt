@@ -67,6 +67,9 @@ private class WebLinkConnection : LinkConnection {
     private val state = MutableStateFlow<LinkState>(LinkState.Disconnected())
     private var link: JsAny? = null
 
+    // Counts disconnect() calls, so one of them ends the attempts of a connect under way.
+    private var closes = 0
+
     // The browser refuses a second GATT operation while one is running.
     private val gatt = Mutex()
 
@@ -101,7 +104,9 @@ private class WebLinkConnection : LinkConnection {
     /** The plain connect first; when the browser refuses it, twice more after a pause. */
     @Suppress("TooGenericExceptionCaught")
     private suspend fun openWithRetries(address: String): JsAny? {
+        val started = closes
         for (attempt in 1..CONNECT_ATTEMPTS) {
+            if (closes != started) break
             try {
                 Logger.i { "Web Bluetooth firmware link: attempt $attempt of $CONNECT_ATTEMPTS" }
                 return fwConnect(address) {
@@ -121,6 +126,7 @@ private class WebLinkConnection : LinkConnection {
     }
 
     override suspend fun disconnect() {
+        closes++
         link?.let {
             Logger.i { "Web Bluetooth firmware link: closed by the app" }
             fwDisconnect(it)
