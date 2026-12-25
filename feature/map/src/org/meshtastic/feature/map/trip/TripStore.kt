@@ -49,6 +49,13 @@ import kotlin.uuid.Uuid
 class TripStore {
     private val fs: FileSystem = mapLayerFileSystem()
     private val root: Path = (mapLayersDirectory().parent ?: mapLayersDirectory()) / "trips"
+
+    /** Where the hikes are, for [TripBackup]. */
+    internal val fileSystem: FileSystem
+        get() = fs
+
+    internal val directory: Path
+        get() = root
     private val json = Json { ignoreUnknownKeys = true }
 
     private val mutableTrips = MutableStateFlow<List<Trip>>(emptyList())

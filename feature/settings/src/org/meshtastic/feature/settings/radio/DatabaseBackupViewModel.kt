@@ -17,6 +17,7 @@
 package org.meshtastic.feature.settings.radio
 
 import androidx.lifecycle.ViewModel
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
@@ -31,6 +32,7 @@ import org.meshtastic.core.database.DatabaseBackup
 import org.meshtastic.core.database.DatabaseBackupOperations
 import org.meshtastic.core.database.RestoreStageResult
 import org.meshtastic.core.repository.AppDataBundle
+import org.meshtastic.core.repository.AppDataFiles
 import org.meshtastic.core.repository.AppSettingsBackupOperations
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.NodeRepository
@@ -74,6 +76,7 @@ class DatabaseBackupViewModel(
     private val radioPrefs: RadioPrefs,
     private val alertManager: AlertManager,
     private val settingsBackup: AppSettingsBackupOperations,
+    private val dataFiles: AppDataFiles,
 ) : ViewModel() {
 
     /** The database and device a backup or restore acts on, captured before disconnecting switches databases. */
@@ -128,11 +131,11 @@ class DatabaseBackupViewModel(
     fun backup(uri: CommonUri) {
         val dbName = target?.dbName ?: return
         safeLaunch(tag = "databaseBackup") {
-            // One file holds everything: first all the app settings, then the radio's database.
+            // One file holds everything: all the app settings, the saved hikes, then the radio's database.
             val settings = Buffer().also { settingsBackup.export(SettingsBackupScope.All, it) }.readByteArray()
             val written =
                 fileService.write(uri) { sink ->
-                    AppDataBundle.writeHeader(sink, settings)
+                    AppDataBundle.writeHeader(sink, settings, dataFiles)
                     backupService.export(dbName, sink)
                 }
             val message =
@@ -167,14 +170,18 @@ class DatabaseBackupViewModel(
         safeLaunch(tag = "databaseRestore") {
             var result: RestoreStageResult = RestoreStageResult.Failed(IllegalStateException("file not readable"))
             var settings: ByteArray? = null
+            dataFiles.discard()
             fileService.read(uri) { source ->
-                settings = AppDataBundle.readHeader(source)
+                settings = AppDataBundle.readHeader(source, dataFiles::stage)
                 result = backupService.stageRestore(dbName, source)
             }
-            // The settings apply only once the database part has been accepted, so a bad file changes nothing.
+            // Settings and hikes apply only once the database part has been accepted, so a bad file changes nothing.
             val saved = settings
             if (result is RestoreStageResult.Staged && saved != null) {
                 settingsBackup.import(SettingsBackupScope.All, Buffer().write(saved))
+                safeCatching { dataFiles.commit() }.onFailure { Logger.w { "Hikes not restored: ${it.message}" } }
+            } else {
+                dataFiles.discard()
             }
             val reloadApp = settingsPlatform.reloadApp
             if (result == RestoreStageResult.Staged && reloadApp != null) {

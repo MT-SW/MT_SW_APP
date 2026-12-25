@@ -32,6 +32,7 @@ import okio.BufferedSource
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.database.DatabaseBackupOperations
 import org.meshtastic.core.database.RestoreStageResult
+import org.meshtastic.core.repository.AppDataFiles
 import org.meshtastic.core.repository.AppSettingsBackupOperations
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.SettingsBackupScope
@@ -89,6 +90,18 @@ class DatabaseBackupViewModelTest {
         override suspend fun import(scope: SettingsBackupScope, source: BufferedSource): Int? = 0
     }
 
+    private class FakeDataFiles : AppDataFiles {
+        override fun paths(): List<String> = emptyList()
+
+        override fun read(path: String): ByteArray = ByteArray(0)
+
+        override fun stage(path: String, bytes: ByteArray) = Unit
+
+        override fun commit() = Unit
+
+        override fun discard() = Unit
+    }
+
     private class FakeFileService : FileService {
         override suspend fun write(uri: CommonUri, block: suspend (BufferedSink) -> Unit): Boolean {
             block(Buffer())
@@ -116,6 +129,7 @@ class DatabaseBackupViewModelTest {
                 radioPrefs = radioPrefs,
                 alertManager = alertManager,
                 settingsBackup = FakeSettingsBackup(),
+                dataFiles = FakeDataFiles(),
             )
     }
 

@@ -45,6 +45,7 @@ import org.meshtastic.core.prefs.di.asMeshLogDataStore
 import org.meshtastic.core.prefs.di.asUiDataStore
 import org.meshtastic.core.prefs.store.asPrefsStore
 import org.meshtastic.core.repository.AppDataBundle
+import org.meshtastic.core.repository.AppDataFiles
 import org.meshtastic.core.repository.SettingsBackupScope
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -107,6 +108,34 @@ class AppSettingsBackupTest {
 
     private suspend fun Stores.export(backupScope: SettingsBackupScope): ByteArray =
         Buffer().also { backup.export(backupScope, it) }.readByteArray()
+
+    @Test
+    fun `the data bundle carries the hike files before the database`() {
+        val saved = mapOf("trips/a/trip.json" to "{}".encodeToByteArray(), "trips/a/p1.jpg" to byteArrayOf(1, 2, 3))
+        val files =
+            object : AppDataFiles {
+                override fun paths() = saved.keys.toList()
+
+                override fun read(path: String) = saved.getValue(path)
+
+                override fun stage(path: String, bytes: ByteArray) = Unit
+
+                override fun commit() = Unit
+
+                override fun discard() = Unit
+            }
+        val bundle = Buffer()
+        AppDataBundle.writeHeader(bundle, "{}".encodeToByteArray(), files)
+        bundle.writeUtf8("database")
+
+        val restored = mutableMapOf<String, ByteArray>()
+        val settings = AppDataBundle.readHeader(bundle) { path, bytes -> restored[path] = bytes }
+
+        assertContentEquals("{}".encodeToByteArray(), assertNotNull(settings))
+        assertEquals(saved.keys, restored.keys)
+        saved.forEach { (path, bytes) -> assertContentEquals(bytes, restored.getValue(path)) }
+        assertEquals("database", bundle.readUtf8())
+    }
 
     @Test
     fun `every kind of value survives a round trip`() = scope.runTest {
