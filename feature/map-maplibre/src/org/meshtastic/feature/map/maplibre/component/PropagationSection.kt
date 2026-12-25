@@ -77,10 +77,12 @@ import org.meshtastic.core.resources.propagation_update_all
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -245,6 +247,8 @@ internal fun PropagationSection(
             singleLine = true,
             label = { Text(stringResource(Res.string.propagation_region_name_hint)) },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
 
         Row(

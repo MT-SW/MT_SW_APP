@@ -93,7 +93,9 @@ import org.meshtastic.core.resources.planner_unit_m_asl
 import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Map
@@ -290,6 +292,8 @@ private fun CoordinateFields(side: PlannerSide, end: PlannerEnd, vm: PlannerView
                 )
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
         OutlinedTextField(
             value = lonText,
@@ -303,6 +307,8 @@ private fun CoordinateFields(side: PlannerSide, end: PlannerEnd, vm: PlannerView
             isError = lonInvalid,
             supportingText = lonError?.let { e -> { Text(e) } },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
     }
 }
@@ -373,6 +379,8 @@ private fun NodePickerDialog(
                 singleLine = true,
                 label = { Text(stringResource(Res.string.planner_node_search)) },
                 leadingIcon = { Icon(MeshtasticIcons.Search, contentDescription = null) },
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
             if (filtered.isEmpty()) {
                 Text(

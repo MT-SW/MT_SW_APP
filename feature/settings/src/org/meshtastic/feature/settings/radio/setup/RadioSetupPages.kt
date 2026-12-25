@@ -95,11 +95,13 @@ import org.meshtastic.core.resources.status_message
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.OnboardingNotice
 import org.meshtastic.core.ui.component.OnboardingPageHeader
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -307,6 +309,8 @@ internal fun RegionList(
             leadingIcon = { Icon(MeshtasticIcons.Search, contentDescription = null) },
             placeholder = { Text(stringResource(Res.string.radio_setup_region_search)) },
             modifier = Modifier.fillMaxWidth(),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
         Card(modifier = Modifier.fillMaxWidth()) {
             if (shown.isEmpty()) {

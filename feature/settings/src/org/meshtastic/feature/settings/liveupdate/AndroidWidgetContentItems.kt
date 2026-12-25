@@ -64,9 +64,11 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.BasicListItem
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.icon
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Notifications
@@ -213,6 +215,8 @@ private fun WidgetOthersPicker(picked: Set<Int>, onDone: () -> Unit) {
                     singleLine = true,
                     label = { Text(stringResource(Res.string.widget_others_search)) },
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 LazyColumn {
                     items(list, key = { it.num }) { node ->

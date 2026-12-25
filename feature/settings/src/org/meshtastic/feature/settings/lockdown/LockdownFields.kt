@@ -41,7 +41,9 @@ import org.meshtastic.core.resources.lockdown_passphrases_do_not_match
 import org.meshtastic.core.resources.lockdown_session_minutes
 import org.meshtastic.core.resources.lockdown_session_minutes_help
 import org.meshtastic.core.resources.lockdown_show_passphrase
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.SecretTextField
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.utf8ByteLimit
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -139,6 +141,8 @@ internal fun LockdownLimitsFields(
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f),
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
             Spacer(modifier = Modifier.width(SPACING_DP.dp))
             OutlinedTextField(
@@ -148,6 +152,8 @@ internal fun LockdownLimitsFields(
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f),
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
         }
         Spacer(modifier = Modifier.height(SPACING_DP.dp))
@@ -159,6 +165,8 @@ internal fun LockdownLimitsFields(
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth(),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
     }
 }

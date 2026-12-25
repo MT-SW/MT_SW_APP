@@ -58,7 +58,9 @@ import org.meshtastic.core.resources.planner_error_number
 import org.meshtastic.core.resources.planner_error_range
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ProvideAppDensity
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -233,6 +235,8 @@ internal fun PlannerNumberField(
         suffix = suffix?.let { s -> { Text(s) } },
         supportingText = supportText?.let { st -> { Text(st) } },
         keyboardOptions = KeyboardOptions(keyboardType = if (min < 0.0) KeyboardType.Text else KeyboardType.Decimal),
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
     )
 }
 
@@ -250,6 +254,8 @@ internal fun PlannerTextField(label: String, value: String, onValue: (String) ->
         modifier = modifier.fillMaxWidth(),
         label = { Text(label) },
         singleLine = true,
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
     )
 }
 
@@ -278,6 +284,8 @@ internal fun <T> PlannerDropdown(
             label = { Text(label) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
         val appDensity = LocalDensity.current
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {

@@ -195,6 +195,8 @@ fun ReportIssuesDialog(
                     label = { Text(stringResource(Res.string.report_note_hint)) },
                     minLines = 2,
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 if (control?.canMakeReport == true) {
                     Text(

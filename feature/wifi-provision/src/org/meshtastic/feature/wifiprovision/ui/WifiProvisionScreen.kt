@@ -164,6 +164,7 @@ import org.meshtastic.core.ui.component.EmptyState
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MaterialBluetoothSignalInfo
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -171,6 +172,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SecretTextField
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Bluetooth
@@ -887,6 +889,8 @@ internal fun ConnectedContent(
             placeholder = { Text(stringResource(Res.string.wifi_provision_ssid_placeholder)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
 
         // Password input

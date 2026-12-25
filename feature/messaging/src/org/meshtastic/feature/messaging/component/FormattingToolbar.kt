@@ -51,7 +51,9 @@ import org.meshtastic.core.resources.insert_link_url_hint
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InlineStyle
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Bold
 import org.meshtastic.core.ui.icon.Code
 import org.meshtastic.core.ui.icon.Icon
@@ -158,6 +160,8 @@ private fun LinkDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
                 singleLine = true,
                 label = { Text(stringResource(Res.string.insert_link_message)) },
                 placeholder = { Text(stringResource(Res.string.insert_link_url_hint)) },
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
         },
         confirmButton = {

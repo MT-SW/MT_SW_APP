@@ -59,9 +59,11 @@ import org.meshtastic.core.resources.websocket_port_in_url
 import org.meshtastic.core.resources.websocket_raw_tcp_port_browser
 import org.meshtastic.core.resources.websocket_raw_tcp_port_native
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsArrangement
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.feature.connections.TCP_DEVICE_PREFIX
@@ -139,6 +141,8 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
                 supportingText = portProblemText.takeIf { webSocket },
                 isError = webSocket && portProblem != null,
                 modifier = Modifier.fillMaxWidth(),
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
 
             OutlinedTextField(
@@ -152,6 +156,8 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
                 supportingText = portHint,
                 isError = portOutOfRange || (!webSocket && portProblem != null),
                 modifier = Modifier.fillMaxWidth(),
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
 
             FlowRow(

@@ -52,8 +52,10 @@ import org.meshtastic.core.resources.ai_memory_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
@@ -101,6 +103,8 @@ private fun MemoryDialog(memory: AssistantMemory, onClose: () -> Unit) {
                     placeholder = { Text(stringResource(Res.string.ai_memory_instructions_hint)) },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 Text(
                     text = stringResource(Res.string.ai_memory_learned_title),
@@ -117,6 +121,8 @@ private fun MemoryDialog(memory: AssistantMemory, onClose: () -> Unit) {
                         onValueChange = { edits[note.name] = it.take(NOTE_MAX) },
                         label = { Text(note.name) },
                         modifier = Modifier.fillMaxWidth(),
+                        shape = InputFieldShape,
+                        colors = inputFieldColors(),
                     )
                     TextButton(onClick = { memory.delete(note.name) }) {
                         Text(stringResource(Res.string.ai_memory_delete))

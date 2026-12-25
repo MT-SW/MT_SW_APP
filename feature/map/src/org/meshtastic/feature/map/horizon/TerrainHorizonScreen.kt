@@ -71,6 +71,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageShader
@@ -185,12 +186,14 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.nodeChipFillColors
 import org.meshtastic.core.ui.component.nodeChipTextColor
 import org.meshtastic.core.ui.component.rememberNodeChipStyle
@@ -216,7 +219,6 @@ import kotlin.math.roundToInt
 import kotlin.math.tan
 import kotlin.time.Clock
 import kotlin.time.TimeSource
-import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 
 private val Visible = Color(0xFF66BB6A)
 private val Hidden = Color(0xFFEF5350)
@@ -709,6 +711,8 @@ private fun ObserverDialog(nodes: List<HorizonNodeChoice>, onPick: (HorizonObser
                             label = { Text(stringResource(Res.string.latitude)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                            shape = InputFieldShape,
+                            colors = inputFieldColors(),
                         )
                         OutlinedTextField(
                             value = lon,
@@ -717,6 +721,8 @@ private fun ObserverDialog(nodes: List<HorizonNodeChoice>, onPick: (HorizonObser
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             modifier = Modifier.padding(top = 8.dp),
+                            shape = InputFieldShape,
+                            colors = inputFieldColors(),
                         )
                     }
 

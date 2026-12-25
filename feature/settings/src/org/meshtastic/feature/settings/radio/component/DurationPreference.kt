@@ -57,7 +57,9 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropDownItem
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Edit
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.settings.util.DurationBounds
@@ -262,6 +264,8 @@ private fun CustomDurationDialog(
                             }
                         },
                     ),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
             }
         },

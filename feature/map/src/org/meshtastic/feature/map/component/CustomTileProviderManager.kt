@@ -60,8 +60,10 @@ import org.meshtastic.core.resources.url_must_contain_placeholders
 import org.meshtastic.core.resources.url_template
 import org.meshtastic.core.resources.url_template_hint
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Edit
 import org.meshtastic.core.ui.icon.Icon
@@ -232,6 +234,8 @@ private fun AddEditCustomTileProviderDialog(
                     isError = nameError != null,
                     supportingText = { nameError?.let { Text(it) } },
                     singleLine = true,
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 OutlinedTextField(
                     value = url,
@@ -244,6 +248,8 @@ private fun AddEditCustomTileProviderDialog(
                     supportingText = { Text(urlError ?: stringResource(Res.string.url_template_hint)) },
                     singleLine = false,
                     maxLines = 2,
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
             }
         },

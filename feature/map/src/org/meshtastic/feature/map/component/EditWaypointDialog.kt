@@ -108,11 +108,13 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.FilterChip
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.popupRim
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.emoji.EmojiPickerDialog
@@ -206,6 +208,8 @@ fun EditWaypointDialog(
                                 )
                             }
                         },
+                        shape = InputFieldShape,
+                        colors = inputFieldColors(),
                     )
                     Spacer(modifier = Modifier.size(8.dp))
                     OutlinedTextField(
@@ -221,6 +225,8 @@ fun EditWaypointDialog(
                         modifier = Modifier.fillMaxWidth(),
                         minLines = 2,
                         maxLines = 3,
+                        shape = InputFieldShape,
+                        colors = inputFieldColors(),
                     )
                     Spacer(modifier = Modifier.size(8.dp))
                     Row(

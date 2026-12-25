@@ -86,9 +86,11 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PhotoCamera
 import org.meshtastic.core.ui.util.rememberCameraLauncher
@@ -334,6 +336,8 @@ private fun QuietNodePicker(nodes: List<Node>, selected: Set<Int>, onToggle: (In
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(Res.string.sos_nodes_search)) },
                 singleLine = true,
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
             if (shown.isEmpty()) {
                 Text(

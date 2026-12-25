@@ -109,6 +109,8 @@ fun SecretTextField(
         textObfuscationMode = if (revealed) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
     )
 }
 

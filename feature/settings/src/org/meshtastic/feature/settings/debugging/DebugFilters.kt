@@ -56,7 +56,9 @@ import org.meshtastic.core.resources.match_any
 import org.meshtastic.core.resources.remove_filter
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FilterChip
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.Close
@@ -91,6 +93,8 @@ fun DebugCustomFilterInput(
                     }
                 },
             ),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
         Spacer(modifier = Modifier.padding(horizontal = 8.dp))
         IconButton(

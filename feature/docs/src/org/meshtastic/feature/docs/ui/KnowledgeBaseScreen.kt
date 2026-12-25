@@ -57,9 +57,11 @@ import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.feature.docs.data.KbEntry
 import org.meshtastic.feature.docs.data.KbTier
 import org.meshtastic.feature.docs.data.KnowledgeBaseLoader
@@ -116,6 +118,8 @@ fun KnowledgeBaseScreen(onBack: () -> Unit) {
                         label = { Text(stringResource(Res.string.kb_search)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
+                        shape = InputFieldShape,
+                        colors = inputFieldColors(),
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(

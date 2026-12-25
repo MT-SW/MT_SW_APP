@@ -270,6 +270,8 @@ fun EditTextPreference(
                 keyboardOptions = keyboardOptions,
                 keyboardActions = keyboardActions,
                 trailingIcon = fieldTrailingIcon,
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
         }
         if (summary != null) {

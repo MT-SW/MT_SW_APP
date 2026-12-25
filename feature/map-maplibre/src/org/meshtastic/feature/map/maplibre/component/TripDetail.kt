@@ -133,11 +133,13 @@ import org.meshtastic.core.resources.trips_unplaced_note
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -371,6 +373,8 @@ private fun NameField(trip: Trip, store: TripStore) {
         Modifier.fillMaxWidth().onFocusChanged {
             if (!it.isFocused && name != trip.name && name.isNotBlank()) store.rename(trip.id, name)
         },
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
     )
 }
 
@@ -416,6 +420,8 @@ private fun StopCard(trip: Trip, stop: TripStop, number: Int, focused: Boolean, 
                 Modifier.fillMaxWidth().onFocusChanged {
                     if (!it.isFocused && title != stop.title) store.setStopTitle(trip.id, stop.id, title)
                 },
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -514,6 +520,8 @@ private fun PhotoDialog(trip: Trip, stopId: String, file: String, onDismiss: () 
                     onValueChange = { caption = it },
                     label = { Text(stringResource(Res.string.trips_caption)) },
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 val index = stop.photos.indexOfFirst { it.file == file }
                 if (index == stop.shareIndex) {

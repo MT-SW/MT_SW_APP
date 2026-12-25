@@ -55,8 +55,10 @@ import org.meshtastic.core.resources.guard_who
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
@@ -104,6 +106,8 @@ fun ReturnGuardScreen(onBack: () -> Unit) {
                     onValueChange = { note = it },
                     label = { Text(stringResource(Res.string.guard_note)) },
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 Text(stringResource(Res.string.guard_who), style = MaterialTheme.typography.bodySmall)
                 Button(

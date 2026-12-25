@@ -111,10 +111,12 @@ import org.meshtastic.core.resources.remote_shell_subtitle_round_trip
 import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.rememberSyncedTextFieldState
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Icon
@@ -430,6 +432,8 @@ private fun ComposerField(composer: String, masked: Boolean, actions: ComposerAc
                 imeAction = ImeAction.Send,
             ),
             onKeyboardAction = onKeyboardAction,
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
     } else {
         OutlinedTextField(
@@ -440,6 +444,8 @@ private fun ComposerField(composer: String, masked: Boolean, actions: ComposerAc
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Send),
             onKeyboardAction = onKeyboardAction,
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
     }
 }

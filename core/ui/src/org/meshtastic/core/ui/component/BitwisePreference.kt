@@ -81,6 +81,7 @@ fun BitwisePreference(
             colors = ExposedDropdownMenuDefaults.textFieldColors(),
             enabled = enabled,
             supportingText = { if (summary != null) Text(text = summary) },
+            shape = InputFieldShape,
         )
         val appDensity = LocalDensity.current
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {

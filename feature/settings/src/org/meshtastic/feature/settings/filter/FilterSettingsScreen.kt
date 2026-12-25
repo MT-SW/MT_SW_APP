@@ -57,11 +57,13 @@ import org.meshtastic.core.resources.filter_words
 import org.meshtastic.core.resources.filter_words_summary
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
@@ -167,6 +169,8 @@ private fun FilterWordsInputCard(newWord: String, onNewWordChange: (String) -> U
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { onAddWord() }),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 IconButton(onClick = onAddWord) {
                     Icon(MeshtasticIcons.Add, contentDescription = stringResource(Res.string.add))

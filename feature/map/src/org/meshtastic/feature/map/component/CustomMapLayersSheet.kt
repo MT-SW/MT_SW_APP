@@ -66,8 +66,10 @@ import org.meshtastic.core.resources.url_cannot_be_empty
 import org.meshtastic.core.resources.url_http_localhost_only
 import org.meshtastic.core.resources.url_must_be_http
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.CellTower
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
@@ -301,6 +303,8 @@ fun AddNetworkLayerDialog(onDismiss: () -> Unit, onConfirm: (String, String) -> 
                     supportingText = { nameError?.let { Text(it) } },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 OutlinedTextField(
                     value = url,
@@ -314,6 +318,8 @@ fun AddNetworkLayerDialog(onDismiss: () -> Unit, onConfirm: (String, String) -> 
                     supportingText = { urlError?.let { Text(it) } },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
             }
         },

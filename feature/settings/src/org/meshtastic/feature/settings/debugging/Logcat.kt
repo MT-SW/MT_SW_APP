@@ -56,8 +56,10 @@ import org.meshtastic.core.resources.debug_logcat_refresh
 import org.meshtastic.core.resources.debug_logs_export
 import org.meshtastic.core.resources.debug_logs_export_warning
 import org.meshtastic.core.ui.component.FilterChip
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.FileDownload
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -165,6 +167,8 @@ fun LogcatContent(modifier: Modifier = Modifier) {
                 }
             },
             modifier = Modifier.fillMaxWidth(),
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),

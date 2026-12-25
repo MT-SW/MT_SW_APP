@@ -75,12 +75,14 @@ import org.meshtastic.core.resources.widget_adaptive_tracking_shown
 import org.meshtastic.core.ui.component.BasicListItem
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.icon
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Favorite
 import org.meshtastic.core.ui.icon.Icon
@@ -272,6 +274,8 @@ fun LiveUpdateChooserSheet(
                     singleLine = true,
                     leadingIcon = { Icon(MeshtasticIcons.Search, contentDescription = null) },
                     placeholder = { Text(stringResource(Res.string.live_update_search_nodes)) },
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 val shown = filterLiveUpdateCandidates(candidates, query)
                 if (shown.isEmpty()) {

@@ -47,6 +47,8 @@ import org.meshtastic.core.resources.debug_logs_export
 import org.meshtastic.core.resources.debug_search_clear
 import org.meshtastic.core.resources.debug_search_next
 import org.meshtastic.core.resources.debug_search_prev
+import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.FileDownload
 import org.meshtastic.core.ui.icon.Icon
@@ -136,6 +138,8 @@ fun DebugSearchBar(
                 }
             }
         },
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
     )
 }
 

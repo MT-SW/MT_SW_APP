@@ -95,6 +95,7 @@ import org.meshtastic.core.model.antenna.Dim
 import org.meshtastic.core.model.antenna.DimKind
 import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
+import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 import org.meshtastic.core.model.antenna.Insulation
 import org.meshtastic.core.model.antenna.Note
 import org.meshtastic.core.model.antenna.PatternKind
@@ -269,11 +270,13 @@ import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.settings.component.ExpressiveSection
@@ -286,7 +289,6 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToLong
 import kotlin.math.sin
-import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 
 private val FREQ_CHIPS = listOf(AntennaMath.OUR_MHZ, 868.0, 433.0, 915.0, 2440.0)
 
@@ -695,6 +697,8 @@ private fun SetupsSection(
                 label = { Text(stringResource(Res.string.antenna_setup_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(
@@ -1412,6 +1416,8 @@ private fun NumberField(
             },
         ),
         modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp),
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
     )
 }
 

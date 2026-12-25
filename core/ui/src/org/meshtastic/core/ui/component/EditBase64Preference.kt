@@ -136,6 +136,8 @@ fun EditBase64Preference(
                     trailingIcon()
                 }
             },
+            shape = InputFieldShape,
+            colors = inputFieldColors(),
         )
         if (summary != null) {
             Text(

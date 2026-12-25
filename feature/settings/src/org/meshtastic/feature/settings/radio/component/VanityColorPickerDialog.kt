@@ -98,10 +98,12 @@ import org.meshtastic.core.resources.vanity_update_message
 import org.meshtastic.core.resources.vanity_update_title
 import org.meshtastic.core.resources.wifi_pick_again
 import org.meshtastic.core.ui.component.FilterChip
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.nodeChipLook
 import org.meshtastic.core.ui.component.nodeChipTextColor
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -388,6 +390,8 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                         singleLine = true,
                         enabled = editable,
                         modifier = Modifier.weight(1f),
+                        shape = InputFieldShape,
+                        colors = inputFieldColors(),
                     )
                 }
                 Text(text = stringResource(Res.string.vanity_hue))

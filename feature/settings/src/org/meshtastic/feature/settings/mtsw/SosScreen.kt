@@ -186,6 +186,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
@@ -193,6 +194,7 @@ import org.meshtastic.core.ui.component.SosChip
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberFileExporter
 import org.meshtastic.feature.settings.component.ExpressiveSection
@@ -1014,6 +1016,8 @@ private fun SosNodePicker(nodes: List<Node>, selected: List<Int>, onToggle: (Int
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(Res.string.sos_nodes_search)) },
                 singleLine = true,
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
             if (shown.isEmpty()) {
                 Text(

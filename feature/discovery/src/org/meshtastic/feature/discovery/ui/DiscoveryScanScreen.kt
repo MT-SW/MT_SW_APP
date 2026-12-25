@@ -90,12 +90,14 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.ElevatedCard
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProvideAppDensity
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.History
@@ -372,6 +374,8 @@ private fun DwellTimePicker(
                     enabled = enabled,
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                     modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 val appDensity = LocalDensity.current
                 DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {

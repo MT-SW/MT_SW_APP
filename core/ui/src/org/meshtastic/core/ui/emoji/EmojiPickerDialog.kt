@@ -97,6 +97,7 @@ import org.meshtastic.core.resources.emoji_load_error
 import org.meshtastic.core.resources.emoji_no_results
 import org.meshtastic.core.resources.emoji_recently_used
 import org.meshtastic.core.resources.search_emoji
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.Popup
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -294,6 +295,13 @@ private fun SearchBar(query: String, onQueryChange: (String) -> Unit) {
         value = query,
         onValueChange = onQueryChange,
         modifier = Modifier.fillMaxWidth(),
+        // MT_SW: rounded like every input field of the app, with no line under it.
+        shape = InputFieldShape,
+        colors =
+        TextFieldDefaults.colors(
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
         placeholder = {
             Text(
                 text = stringResource(Res.string.search_emoji),

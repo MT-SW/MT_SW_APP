@@ -70,6 +70,7 @@ import org.meshtastic.core.resources.save
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.FloatingActionButton
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticDialog
@@ -80,6 +81,7 @@ import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.dragContainer
 import org.meshtastic.core.ui.component.dragDropItemsIndexed
 import org.meshtastic.core.ui.component.fabCorner
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.rememberDragDropState
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.DragHandle
@@ -303,6 +305,8 @@ private fun OutlinedTextFieldWithCounter(
         modifier = Modifier.onFocusEvent { isFocused = it.isFocused },
         label = { Text(text = label) },
         singleLine = singleLine,
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
     )
     if (isFocused) {
         Text(

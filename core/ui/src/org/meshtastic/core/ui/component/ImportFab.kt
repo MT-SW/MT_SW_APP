@@ -321,6 +321,8 @@ private fun InputUrlDialog(title: String, onDismiss: () -> Unit, onConfirm: (Str
                 label = { Text(stringResource(Res.string.url)) },
                 modifier = Modifier.fillMaxWidth(),
                 maxLines = 4,
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
             )
         },
         onConfirm = { onConfirm(urlText) },
@@ -354,18 +356,24 @@ private fun AddManualContactDialog(
                     label = { Text(stringResource(Res.string.node_id)) },
                     placeholder = { Text("!a1b2c3d4") },
                     modifier = Modifier.fillMaxWidth(),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 OutlinedTextField(
                     value = longNameText,
                     onValueChange = { longNameText = it },
                     label = { Text(stringResource(Res.string.long_name)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 OutlinedTextField(
                     value = shortNameText,
                     onValueChange = { shortNameText = it },
                     label = { Text(stringResource(Res.string.short_name)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
             }
         },
