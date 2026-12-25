@@ -174,19 +174,21 @@ internal fun SignalSurveyCellCard(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HeardDirectly(links: SurveyLinks) {
-    Text(
-        stringResource(Res.string.signal_survey_heard_directly),
-        style = MaterialTheme.typography.labelLarge,
-        modifier = Modifier.padding(top = 8.dp),
-    )
-    // A square heard by many nodes would otherwise push names past the map's edge.
-    val scroll = rememberScrollState()
-    val bounded = Modifier.heightIn(max = LINKS_MAX_HEIGHT_DP.dp).verticalScrollWithBar(scroll)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = bounded) {
-        links.links.forEach { link ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(10.dp).background(link.quality.color(), CircleShape))
-                Text(link.name, modifier = Modifier.padding(start = 4.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            stringResource(Res.string.signal_survey_heard_directly),
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        // A square heard by many nodes would otherwise push names past the map's edge.
+        val scroll = rememberScrollState()
+        val bounded = Modifier.heightIn(max = LINKS_MAX_HEIGHT_DP.dp).verticalScrollWithBar(scroll)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = bounded) {
+            links.links.forEach { link ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(10.dp).background(link.quality.color(), CircleShape))
+                    Text(link.name, modifier = Modifier.padding(start = 4.dp))
+                }
             }
         }
     }

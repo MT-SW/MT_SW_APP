@@ -56,14 +56,15 @@ internal fun rowSavedAt(rows: JsAny, index: Int): Double = js("rows[index][1]")
 internal fun rowBytes(rows: JsAny, index: Int): Uint8Array = js("rows[index][2]")
 
 /** Resolves to false when the file could not be kept (no space, no database). */
-internal fun putRow(database: Promise<JsAny>, name: String, savedAt: Double, bytes: Uint8Array): Promise<JsBoolean> = js(
-    """database.then((db) => new Promise((resolve) => {
+internal fun putRow(database: Promise<JsAny>, name: String, savedAt: Double, bytes: Uint8Array): Promise<JsBoolean> =
+    js(
+        """database.then((db) => new Promise((resolve) => {
         const tx = db.transaction('files', 'readwrite');
         tx.objectStore('files').put({ t: savedAt, b: bytes }, name);
         tx.oncomplete = () => resolve(true);
         tx.onabort = () => resolve(false);
     })).catch(() => false)""",
-)
+    )
 
 internal fun deleteRow(database: Promise<JsAny>, name: String): Unit = js(
     """{

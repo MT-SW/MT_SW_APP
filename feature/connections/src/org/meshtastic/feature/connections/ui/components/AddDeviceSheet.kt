@@ -107,6 +107,7 @@ private val TV_DIALOG_MAX_WIDTH = 560.dp
  * The manual-address form: address and port fields stacked full width, then a low-emphasis cancel and the one filled
  * add action, end-aligned and free to wrap.
  */
+@Suppress("ModifierNotUsedAtRoot") // it keeps only the first field clear of the window's cross
 @Composable
 internal fun AddDeviceForm(
     onCancel: () -> Unit,
@@ -181,7 +182,6 @@ internal fun AddDeviceForm(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddDeviceActions(onCancel: () -> Unit, onAdd: () -> Unit) {
     FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = buttonsArrangement()) {
