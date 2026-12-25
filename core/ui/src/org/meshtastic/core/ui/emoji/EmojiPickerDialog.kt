@@ -295,13 +295,8 @@ private fun SearchBar(query: String, onQueryChange: (String) -> Unit) {
         value = query,
         onValueChange = onQueryChange,
         modifier = Modifier.fillMaxWidth(),
-        // MT_SW: rounded like every input field of the app, with no line under it.
+        // MT_SW: rounded like every input field of the app.
         shape = InputFieldShape,
-        colors =
-        TextFieldDefaults.colors(
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-        ),
         placeholder = {
             Text(
                 text = stringResource(Res.string.search_emoji),
