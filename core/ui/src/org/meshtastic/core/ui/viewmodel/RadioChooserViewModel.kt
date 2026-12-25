@@ -35,8 +35,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.common.database.DatabaseManager
+import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.profile.RadioLink
+import org.meshtastic.core.common.profile.SharedPlace
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
@@ -84,6 +86,13 @@ data class RadioChoice(
     val connectionState: ConnectionState? = null,
     /** MT_SW: another window or tab has the device, so it cannot be chosen or connected here. */
     val openElsewhere: Boolean = false,
+)
+
+private data class OtherWindows(
+    val elsewhere: Set<String>,
+    val links: Map<String, RadioLink>,
+    val lent: Set<String>,
+    val places: List<SharedPlace>,
 )
 
 /**
@@ -151,8 +160,9 @@ class RadioChooserViewModel(
             RadioClaimControls.elsewhere,
             RadioClaimControls.current?.links ?: RadioClaimControls.noLinks,
             RadioClaimControls.lent,
-        ) { elsewhere, links, lent ->
-            Triple(elsewhere, links, lent)
+            RadioClaimControls.current?.places ?: RadioClaimControls.noPlaces,
+        ) { elsewhere, links, lent, places ->
+            OtherWindows(elsewhere, links, lent, places)
         }
 
     val state: StateFlow<RadioChooserState> =
@@ -178,7 +188,7 @@ class RadioChooserViewModel(
                 (droppedByItself, plate, optionsAndWindows),
             ->
             val (options, otherWindows) = optionsAndWindows
-            val (elsewhere, links, lent) = otherWindows
+            val (elsewhere, links, lent, places) = otherWindows
             val backgroundOn = UiOptions(options)[UiOptions.RADIO_BACKGROUND] == 1
             val badges = plate.badges
             val unread = plate.unread
@@ -186,7 +196,7 @@ class RadioChooserViewModel(
             val recorded = plate.recorded
             val nodeDb = plate.nodes
             val activeId = slots.firstOrNull { it.address == address }?.id ?: selectedId
-            val choices = slots.map { slot ->
+            val saved = slots.map { slot ->
                 val active = slot.id == activeId && isValidDeviceAddress(address)
                 val plate = plateOf(slot.address, active, ours, badges, knownPlates, recorded, nodeDb)
                 val key = RadioClaimControls.key(slot.address)
@@ -214,12 +224,15 @@ class RadioChooserViewModel(
                     off = slot.id in off,
                     shortName = plate?.shortName,
                     nodeNum = plate?.nodeNum,
-                    unread = if (active) 0 else unread[slot.address] ?: 0,
+                    // Messages of a device open elsewhere are read there.
+                    unread = if (active || taken) 0 else unread[slot.address] ?: 0,
                     progress = if (active) null else steps[slot.address],
                     connectionState = if (active) null else statuses[slot.address],
                     openElsewhere = taken,
                 )
             }
+            // MT_SW: a separate window shows the places of the main one, its own device under the same number.
+            val choices = if (places.isEmpty()) saved else asMainPlaces(saved, places, elsewhere, links)
             val overview =
                 choices.joinToString(", ") {
                     "${it.id}:${it.status.name}${if (it.active) "*" else ""}${if (it.off) "(off)" else ""}"
@@ -240,7 +253,7 @@ class RadioChooserViewModel(
                 radios = choices,
                 connectedCount = choices.count { it.status == RadioStatus.Connected && !it.openElsewhere },
                 dropped = droppedByItself && isValidDeviceAddress(address),
-                canAdd = slots.size < RadioSlotsPrefs.MAX_SLOTS,
+                canAdd = places.isEmpty() && slots.size < RadioSlotsPrefs.MAX_SLOTS,
                 unreadTotal = choices.sumOf { it.unread },
                 badges = badges,
             )
@@ -283,12 +296,14 @@ class RadioChooserViewModel(
 
     init {
         watchSwitching()
+        followMainPlaces()
         // MT_SW: the other windows show what this one's devices are doing.
         RadioClaimControls.current?.let { claims ->
             viewModelScope.launch {
                 state.collect { chooser ->
                     val own = chooser.radios.filterNot { it.openElsewhere }
                     claims.publish(own.associate { RadioClaimControls.key(it.address) to it.status.toLink() })
+                    if (AppProfiles.isMain) claims.publishPlaces(chooser.radios.map { it.toPlace() })
                 }
             }
         }
@@ -517,6 +532,68 @@ class RadioChooserViewModel(
         expectedChange = true
         dropped.value = false
     }
+
+    /** MT_SW: in a separate window the own device keeps the number the main window has for it. */
+    private fun followMainPlaces() {
+        val places = RadioClaimControls.current?.places ?: return
+        if (AppProfiles.isMain) return
+        viewModelScope.launch {
+            combine(places, slotsPrefs.slots) { theirs, own -> theirs to own }
+                .collect { (theirs, own) ->
+                    val keys = theirs.map { RadioClaimControls.key(it.address) }.toSet()
+                    val numbers = theirs.map { it.id }.toSet()
+                    own.forEach { slot ->
+                        val key = RadioClaimControls.key(slot.address)
+                        val place = theirs.firstOrNull { RadioClaimControls.key(it.address) == key }
+                        // A device only this window has leaves the numbers the main one uses.
+                        val target =
+                            place?.id
+                                ?: slot.id.takeIf { it !in numbers }
+                                ?: ((1..RadioSlotsPrefs.MAX_SLOTS) - numbers - own.map { it.id }.toSet()).firstOrNull()
+                        val there = own.firstOrNull { it.id == target }
+                        val free = there == null || RadioClaimControls.key(there.address) in keys
+                        if (target != null && target != slot.id && free) {
+                            val _ = slotsPrefs.put(slot.address, slot.name, target)
+                        }
+                    }
+                }
+        }
+    }
+
+    private fun asMainPlaces(
+        saved: List<RadioChoice>,
+        places: List<SharedPlace>,
+        elsewhere: Set<String>,
+        links: Map<String, RadioLink>,
+    ): List<RadioChoice> {
+        val own = saved.filterNot { it.openElsewhere }.associateBy { RadioClaimControls.key(it.address) }
+        val shown =
+            places.map { place ->
+                val key = RadioClaimControls.key(place.address)
+                own[key]?.copy(id = place.id)
+                    ?: RadioChoice(
+                        id = place.id,
+                        name = place.name,
+                        address = place.address,
+                        selected = false,
+                        // Nobody holds it, so nothing is connected to it, whatever was said last.
+                        status =
+                        if (key in elsewhere) (links[key] ?: place.link).toStatus() else RadioStatus.Disconnected,
+                        active = false,
+                        off = true,
+                        shortName = place.shortName,
+                        nodeNum = place.nodeNum,
+                        openElsewhere = true,
+                    )
+            }
+        // A device only this window has takes a number the main one leaves empty.
+        val keys = places.map { RadioClaimControls.key(it.address) }.toSet()
+        val numbers = places.map { it.id }.toSet()
+        val extra = own.filterKeys { it !in keys }.values.filterNot { it.id in numbers }
+        return (shown + extra).sortedBy { it.id }
+    }
+
+    private fun RadioChoice.toPlace() = SharedPlace(id, address, name, shortName, nodeNum, status.toLink())
 
     private fun RadioLink?.toStatus(): RadioStatus = when (this) {
         RadioLink.Connected -> RadioStatus.Connected

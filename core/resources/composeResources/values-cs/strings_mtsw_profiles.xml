@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">Zařízení se otevře ve vlastním okně (na počítači) nebo v nové kartě prohlížeče, se vší aplikací. Toto okno má vlastní nastavení a historii a může začít s kopií těch hlavních. Jedno zařízení používá vždy jen jedno okno nebo karta: dokud je otevřeno samostatně, nelze je vybrat ani připojit nikde jinde. Po zavření toho okna nebo karty se vrátí samo. Připojí se jako dřív (po „Odpojit“ zůstane odpojeno).. Přepínání zařízení v hlavním okně funguje jako dřív a vaše hlavní data zůstávají tam, kde byla. Telefony a tablety tuto možnost nemají.</string>
     <string name="mtsw_profile_open_tab">Otevřít v nové kartě</string>
     <string name="mtsw_profile_open_window">Otevřít v samostatném okně</string>
+    <string name="mtsw_profile_place_tab">Spravováno v hlavní kartě</string>
+    <string name="mtsw_profile_place_window">Spravováno v hlavním okně</string>
     <string name="mtsw_profile_question">Okno tohoto zařízení má vlastní nastavení a historii. Otevřít ho s tím, co má, nebo nejdřív zkopírovat nastavení a historii tohoto zařízení z hlavního okna? Kopie nahradí to, co to okno mělo o tomto zařízení.</string>
     <string name="mtsw_profile_start">Otevřít</string>
     <string name="mtsw_profile_title">Samostatné okno pro zařízení</string>

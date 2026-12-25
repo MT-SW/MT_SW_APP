@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">Pajisja hapet në një dritare të vetën (në kompjuter) ose në një skedë të re të shfletuesit, me të gjithë aplikacionin. Ajo dritare ka cilësimet dhe historikun e vet dhe mund të fillojë me një kopje të atyre kryesore. Një pajisje përdoret nga një dritare ose skedë në të njëjtën kohë, prandaj, ndërsa është e hapur veçmas, nuk mund të zgjidhet ose të lidhet në asnjë vend tjetër. Kthehet vetvetiu kur ajo dritare ose skedë mbyllet. Ndërrimi i pajisjeve në dritaren kryesore funksionon si më parë, dhe të dhënat kryesore mbeten aty ku ishin. Telefonët dhe tabletët nuk e kanë këtë opsion. Pasi kthehet, lidhet si më parë (pas „Shkëput” mbetet i shkëputur).</string>
     <string name="mtsw_profile_open_tab">Hap në skedë të re</string>
     <string name="mtsw_profile_open_window">Hap në dritare të veçantë</string>
+    <string name="mtsw_profile_place_tab">Menaxhohet në skedën kryesore</string>
+    <string name="mtsw_profile_place_window">Menaxhohet në dritaren kryesore</string>
     <string name="mtsw_profile_question">Dritarja e kësaj pajisjeje ka cilësimet dhe historikun e vet. Ta hapim me atë që ka, apo të kopjojmë së pari cilësimet dhe historikun e kësaj pajisjeje nga dritarja kryesore? Një kopje zëvendëson atë që kishte ajo dritare për këtë pajisje.</string>
     <string name="mtsw_profile_start">Hap</string>
     <string name="mtsw_profile_title">Dritare e veçantë për një pajisje</string>

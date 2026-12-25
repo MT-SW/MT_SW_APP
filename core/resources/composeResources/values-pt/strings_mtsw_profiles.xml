@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">O dispositivo abre numa janela própria (no computador) ou num novo separador do navegador, com a aplicação inteira. Essa janela tem definições e histórico próprios e pode começar com uma cópia das principais. Um dispositivo é usado por uma só janela ou separador de cada vez, por isso, enquanto estiver aberto à parte, não pode ser escolhido nem ligado em mais nenhum lado. Volta sozinho quando essa janela ou separador é fechado. Trocar de dispositivo na janela principal funciona como antes, e os dados principais mantêm-se onde estavam. Telemóveis e tablets não têm esta opção. Depois volta a ligar-se como antes (depois de „Desligar” continua desligado).</string>
     <string name="mtsw_profile_open_tab">Abrir num novo separador</string>
     <string name="mtsw_profile_open_window">Abrir numa janela separada</string>
+    <string name="mtsw_profile_place_tab">Gerido no separador principal</string>
+    <string name="mtsw_profile_place_window">Gerido na janela principal</string>
     <string name="mtsw_profile_question">A janela deste dispositivo tem definições e histórico próprios. Abrir com o que tem, ou copiar primeiro as definições e o histórico deste dispositivo da janela principal? Uma cópia substitui o que essa janela tinha sobre este dispositivo.</string>
     <string name="mtsw_profile_start">Abrir</string>
     <string name="mtsw_profile_title">Janela separada para um dispositivo</string>

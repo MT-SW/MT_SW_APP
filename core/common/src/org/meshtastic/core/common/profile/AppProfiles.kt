@@ -121,6 +121,42 @@ interface RadioClaims {
 
     /** What the devices other windows have are doing, as far as those have said. */
     val links: StateFlow<Map<String, RadioLink>>
+
+    /** In the main window: says which devices sit in which places, for the other windows to show. */
+    fun publishPlaces(places: List<SharedPlace>)
+
+    /** In the other windows: the places of the main one; empty in the main window and until it has said. */
+    val places: StateFlow<List<SharedPlace>>
+}
+
+/** A place of the main window as the other windows show it. */
+data class SharedPlace(
+    val id: Int,
+    val address: String,
+    val name: String?,
+    val shortName: String?,
+    val nodeNum: Int?,
+    val link: RadioLink,
+) {
+    companion object {
+        private const val FIELDS = 6
+
+        fun encode(places: List<SharedPlace>): String = places.joinToString("\n") {
+            listOf(it.id, it.link.name, it.nodeNum ?: "", oneField(it.shortName), oneField(it.address), oneField(it.name))
+                .joinToString("\t")
+        }
+
+        fun decode(text: String): List<SharedPlace> = text.split('\n').mapNotNull { line ->
+            val parts = line.split('\t')
+            val id = parts.first().toIntOrNull()
+            val link = RadioLink.entries.firstOrNull { it.name == parts.getOrNull(1) }
+            if (parts.size != FIELDS || id == null || link == null) return@mapNotNull null
+            val (nodeNum, shortName, address, name) = parts.drop(2)
+            SharedPlace(id, address, name.ifEmpty { null }, shortName.ifEmpty { null }, nodeNum.toIntOrNull(), link)
+        }
+
+        private fun oneField(text: String?): String = text.orEmpty().replace('\t', ' ').replace('\n', ' ')
+    }
 }
 
 enum class RadioLink {
@@ -155,6 +191,20 @@ abstract class LockedRadioClaims : RadioClaims {
     override fun publish(links: Map<String, RadioLink>) {
         mine.value = links
     }
+
+    private val minePlaces = MutableStateFlow<List<SharedPlace>?>(null)
+    private val theirPlaces = MutableStateFlow<List<SharedPlace>>(emptyList())
+    override val places: StateFlow<List<SharedPlace>> = theirPlaces
+
+    override fun publishPlaces(places: List<SharedPlace>) {
+        minePlaces.value = places
+    }
+
+    /** Leaves the places of the main window where the other windows look for them. */
+    protected abstract suspend fun writePlaces(text: String)
+
+    /** What the main window left, or null. */
+    protected abstract suspend fun readPlaces(): String?
 
     /** Leaves what the held devices are doing where the other windows look for it. */
     protected abstract suspend fun writeLinks(links: Map<String, RadioLink>)
@@ -221,6 +271,11 @@ abstract class LockedRadioClaims : RadioClaims {
         writeLinks(mine.value.filterKeys { it in own })
         theirs.value = readLinks(taken)
         others.value = taken
+        if (AppProfiles.isMain) {
+            minePlaces.value?.let { writePlaces(SharedPlace.encode(it)) }
+        } else {
+            readPlaces()?.let { theirPlaces.value = SharedPlace.decode(it) }
+        }
         incoming(own).forEach { asked.trySend(it) }
     }
 }
@@ -257,6 +312,11 @@ object RadioClaimControls {
     val lent = MutableStateFlow<Set<String>>(emptySet())
 
     val noLinks: StateFlow<Map<String, RadioLink>> = MutableStateFlow(emptyMap())
+
+    val noPlaces: StateFlow<List<SharedPlace>> = MutableStateFlow(emptyList())
+
+    /** In a separate window: true for a device that sits in a place of the main window. */
+    fun isMainPlace(address: String): Boolean = current?.places?.value.orEmpty().any { key(it.address) == key(address) }
 
     fun key(address: String): String = address.uppercase()
 

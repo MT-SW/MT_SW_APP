@@ -232,6 +232,15 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
             .toMap()
     }
 
+    override suspend fun writePlaces(text: String) {
+        withContext(Dispatchers.IO) {
+            val _ = runCatching { File(folder, PLACES).writeText(text) }
+        }
+    }
+
+    override suspend fun readPlaces(): String? =
+        withContext(Dispatchers.IO) { runCatching { File(folder, PLACES).readText() }.getOrNull() }
+
     private fun hash(key: String): String = MessageDigest.getInstance("SHA-256")
         .digest(key.toByteArray())
         .joinToString("") { "%02x".format(it) }
@@ -239,6 +248,7 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
     private const val ADDRESS = ".device"
     private const val ASK = ".ask"
     private const val LINK = ".link"
+    private const val PLACES = "places"
     private const val CLOSE = "close"
     private const val DISCONNECT = "disconnect"
     private const val RETRY_MS = 100L

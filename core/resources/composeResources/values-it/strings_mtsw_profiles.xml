@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">Il dispositivo si apre in una finestra propria (sul computer) oppure in una nuova scheda del browser, con tutto il programma. Quella finestra ha impostazioni e cronologia proprie e può partire con una copia di quelle principali. Un dispositivo è usato da una sola finestra o scheda alla volta: finché è aperto separatamente, non si può scegliere né collegare in nessun altro posto. Torna da solo quando si chiude quella finestra o scheda. Cambiare dispositivo nella finestra principale funziona come prima, e i dati principali restano dove erano. Telefoni e tablet non hanno questa opzione. Dopo il ritorno si collega come prima (dopo “Disconnetti” resta disconnesso).</string>
     <string name="mtsw_profile_open_tab">Apri in una nuova scheda</string>
     <string name="mtsw_profile_open_window">Apri in una finestra separata</string>
+    <string name="mtsw_profile_place_tab">Gestito nella scheda principale</string>
+    <string name="mtsw_profile_place_window">Gestito nella finestra principale</string>
     <string name="mtsw_profile_question">La finestra di questo dispositivo ha impostazioni e cronologia proprie. Aprirla con quello che ha, oppure prima copiare le impostazioni e la cronologia di questo dispositivo dalla finestra principale? La copia sostituisce quello che quella finestra aveva per questo dispositivo.</string>
     <string name="mtsw_profile_start">Apri</string>
     <string name="mtsw_profile_title">Finestra separata per un dispositivo</string>

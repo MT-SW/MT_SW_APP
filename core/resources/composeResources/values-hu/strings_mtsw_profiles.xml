@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">Az eszköz a saját ablakában nyílik meg (számítógépen) vagy a böngésző új lapján, a teljes alkalmazással. Ennek az ablaknak saját beállításai és előzményei vannak, és indulhat a főablak adatainak másolatával. Egy eszközt egyszerre csak egy ablak vagy lap használhat: amíg külön van megnyitva, sehol máshol nem választható ki és nem csatlakoztatható. Az adott ablak vagy lap bezárásakor magától visszatér. Úgy csatlakozik, mint korábban (a „Leválasztás” után leválasztva marad).. A főablakban az eszközök váltása a régi módon működik, a főadatok pedig ott maradnak, ahol voltak. Telefonokon és táblagépeken nincs ez a lehetőség.</string>
     <string name="mtsw_profile_open_tab">Megnyitás új lapon</string>
     <string name="mtsw_profile_open_window">Megnyitás külön ablakban</string>
+    <string name="mtsw_profile_place_tab">A főlapon kezelve</string>
+    <string name="mtsw_profile_place_window">A főablakban kezelve</string>
     <string name="mtsw_profile_question">Ennek az eszköznek az ablaka saját beállításokkal és előzményekkel rendelkezik. Megnyissuk azzal, ami benne van, vagy előbb átmásoljuk az eszköz beállításait és előzményeit a főablakból? A másolat felülírja, amit az az ablak erről az eszközről tárolt.</string>
     <string name="mtsw_profile_start">Megnyitás</string>
     <string name="mtsw_profile_title">Külön ablak egy eszközhöz</string>

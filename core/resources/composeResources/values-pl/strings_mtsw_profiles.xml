@@ -5,6 +5,8 @@
     <string name="mtsw_profile_close_window">Zamknij okno</string>
     <string name="mtsw_profile_copy">Skopiuj z głównego</string>
     <string name="mtsw_profile_elsewhere_tab">Otwarte w osobnej karcie</string>
+    <string name="mtsw_profile_place_tab">Zarządzane w głównej karcie</string>
+    <string name="mtsw_profile_place_window">Zarządzane w głównym oknie</string>
     <string name="mtsw_profile_elsewhere_window">Otwarte w osobnym oknie</string>
     <string name="mtsw_profile_info">Urządzenie otwiera się we własnym oknie (na komputerze) albo w nowej karcie przeglądarki, z całą aplikacją. To okno ma własne ustawienia i historię, a na start można skopiować je z głównego. Jednego urządzenia używa naraz tylko jedno okno lub karta: dopóki jest otwarte osobno, nie da się go wybrać ani połączyć nigdzie indziej. Po zamknięciu tamtego okna lub karty wraca samo i łączy się jak przedtem (po „Rozłącz” zostaje rozłączone). Zwykłe przełączanie urządzeń w głównym oknie działa jak dotąd, a Twoje główne dane zostają tam, gdzie były. Na telefonie i tablecie tej opcji nie ma.</string>
     <string name="mtsw_profile_open_tab">Otwórz w nowej karcie</string>

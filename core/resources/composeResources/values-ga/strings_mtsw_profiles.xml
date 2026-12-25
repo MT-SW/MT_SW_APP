@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">Oscailtear an gléas ina fhuinneog féin (ar ríomhaire) nó i gcluaisín nua sa bhrabhsálaí, leis an iarratas iomlán. Tá socruithe agus stair ag an bhfuinneog sin féin, agus is féidir léi tosú le cóip den bhunfhuinneog. Úsáideann fuinneog nó cluaisín amháin gléas amháin ag an am: fad atá sé oscailte ar leith, ní féidir é a roghnú ná a nascadh áit ar bith eile. Filleann sé leis féin nuair a dhúntar an fhuinneog nó an cluaisín sin. Nascann sé mar a bhí (tar éis „Dínasc“ fanann sé dínasctha).. Oibríonn athrú gléis sa phríomhfhuinneog mar a bhí roimhe seo, agus fanann do phríomhshonraí san áit a raibh siad. Níl an rogha seo ar fáil ar fhóin ná ar tháibléid.</string>
     <string name="mtsw_profile_open_tab">Oscail i gcluaisín nua</string>
     <string name="mtsw_profile_open_window">Oscail i bhfuinneog ar leith</string>
+    <string name="mtsw_profile_place_tab">Bainistithe sa chluaisín phríomha</string>
+    <string name="mtsw_profile_place_window">Bainistithe sa phríomhfhuinneog</string>
     <string name="mtsw_profile_question">Tá socruithe agus stair ag fuinneog an ghléis seo. An oscailfear í leis an méid atá aici, nó an gcóipeofar socruithe agus stair an ghléis seo ón bpríomhfhuinneog ar dtús? Cuireann cóip in ionad an méid a bhí ag an bhfuinneog sin don ghléas.</string>
     <string name="mtsw_profile_start">Oscail</string>
     <string name="mtsw_profile_title">Fuinneog ar leith do ghléas</string>

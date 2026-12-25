@@ -46,6 +46,8 @@ import org.meshtastic.core.resources.mtsw_profile_elsewhere_window
 import org.meshtastic.core.resources.mtsw_profile_info
 import org.meshtastic.core.resources.mtsw_profile_open_tab
 import org.meshtastic.core.resources.mtsw_profile_open_window
+import org.meshtastic.core.resources.mtsw_profile_place_tab
+import org.meshtastic.core.resources.mtsw_profile_place_window
 import org.meshtastic.core.resources.mtsw_profile_question
 import org.meshtastic.core.resources.mtsw_profile_start
 import org.meshtastic.core.resources.mtsw_profile_title
@@ -67,10 +69,12 @@ internal fun OpenElsewhereText(modifier: Modifier = Modifier) {
     Text(
         text =
         stringResource(
-            if (AppProfiles.windows?.opensTabs == true) {
-                Res.string.mtsw_profile_elsewhere_tab
-            } else {
-                Res.string.mtsw_profile_elsewhere_window
+            when {
+                // In a separate window: this place is only shown here.
+                !AppProfiles.isMain && AppProfiles.windows?.opensTabs != false -> Res.string.mtsw_profile_place_tab
+                !AppProfiles.isMain -> Res.string.mtsw_profile_place_window
+                AppProfiles.windows?.opensTabs == true -> Res.string.mtsw_profile_elsewhere_tab
+                else -> Res.string.mtsw_profile_elsewhere_window
             },
         ),
         modifier = modifier,

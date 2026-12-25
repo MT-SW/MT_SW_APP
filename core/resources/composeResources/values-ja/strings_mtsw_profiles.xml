@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">機器は（コンピュータでは）専用のウィンドウで、または（ブラウザでは）新しいタブで、アプリ全体とともに開きます。そのウィンドウは独自の設定と履歴を持ち、メインの設定と履歴のコピーから始めることもできます。一つの機器は同時に一つのウィンドウまたはタブでしか使えません。個別に開いている間は、ほかのどこからも選ぶことも接続することもできません。そのウィンドウまたはタブを閉じると、自動的に戻ります。メインのウィンドウでの機器の切り替えは従来どおり動作し、メインのデータはそのまま残ります。スマートフォンとタブレットにこの機能はありません。 戻った後は以前どおり接続します（「切断」の後は切断されたままです）。</string>
     <string name="mtsw_profile_open_tab">新しいタブで開く</string>
     <string name="mtsw_profile_open_window">個別のウィンドウで開く</string>
+    <string name="mtsw_profile_place_tab">メインのタブで管理</string>
+    <string name="mtsw_profile_place_window">メインのウィンドウで管理</string>
     <string name="mtsw_profile_question">この機器のウィンドウは独自の設定と履歴を持っています。そのままの状態で開きますか、それとも先にメインのウィンドウからこの機器の設定と履歴をコピーしますか？コピーすると、そのウィンドウがこの機器について持っていたものは置き換えられます。</string>
     <string name="mtsw_profile_start">開く</string>
     <string name="mtsw_profile_title">機器ごとの個別ウィンドウ</string>

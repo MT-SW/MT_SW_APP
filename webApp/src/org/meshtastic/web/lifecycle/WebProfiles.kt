@@ -108,8 +108,10 @@ internal object WebRadioClaims : LockedRadioClaims() {
     private val releases = mutableMapOf<String, JsAny>()
     private val asks = mutableListOf<RadioRequest>()
     private val said = mutableMapOf<String, RadioLink>()
+    private var saidPlaces: String? = null
 
     init {
+        listenPlaces { saidPlaces = it.toString() }
         listenLinks { message ->
             val text = message.toString()
             val link = RadioLink.entries.getOrNull(text.first().digitToInt())
@@ -126,6 +128,10 @@ internal object WebRadioClaims : LockedRadioClaims() {
     }
 
     override suspend fun readLinks(keys: Set<String>): Map<String, RadioLink> = said.filterKeys { it in keys }
+
+    override suspend fun writePlaces(text: String) = postPlaces(text)
+
+    override suspend fun readPlaces(): String? = saidPlaces
 
     override suspend fun post(key: String, disconnect: Boolean) {
         postAsk((if (disconnect) DISCONNECT else CLOSE) + key)
@@ -307,3 +313,9 @@ private fun listenLinks(onLink: (JsString) -> Unit): Unit =
 
 private fun postLink(message: String): Unit =
     js("{ const c = new BroadcastChannel('mtsw-radio-link'); c.postMessage(message); c.close(); }")
+
+private fun listenPlaces(onPlaces: (JsString) -> Unit): Unit =
+    js("{ new BroadcastChannel('mtsw-radio-places').onmessage = (e) => onPlaces(e.data); }")
+
+private fun postPlaces(text: String): Unit =
+    js("{ const c = new BroadcastChannel('mtsw-radio-places'); c.postMessage(text); c.close(); }")

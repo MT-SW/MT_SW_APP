@@ -9,6 +9,8 @@
     <string name="mtsw_profile_info">Uređaj se otvara u vlastitom prozoru (na računalu) ili u novoj kartici preglednika, sa cijelom aplikacijom. Taj prozor ima vlastite postavke i povijest i može započeti s kopijom glavnih. Jedan uređaj koristi jedan prozor ili kartica u isto vrijeme: dok je otvoren zasebno, ne može se odabrati ni povezati nigdje drugdje. Vraća se sam kad se taj prozor ili kartica zatvore. Povezuje se kao i prije (nakon „Odspoji“ ostaje odspojeno).. Prebacivanje uređaja u glavnom prozoru radi kao prije, a vaši glavni podaci ostaju tamo gdje su bili. Telefoni i tableti nemaju ovu opciju.</string>
     <string name="mtsw_profile_open_tab">Otvori u novoj kartici</string>
     <string name="mtsw_profile_open_window">Otvori u zasebnom prozoru</string>
+    <string name="mtsw_profile_place_tab">Upravlja se u glavnoj kartici</string>
+    <string name="mtsw_profile_place_window">Upravlja se u glavnom prozoru</string>
     <string name="mtsw_profile_question">Prozor ovog uređaja ima vlastite postavke i povijest. Otvoriti ga s onim što ima ili prvo kopirati postavke i povijest ovog uređaja iz glavnog prozora? Kopija zamjenjuje ono što je taj prozor imao za ovaj uređaj.</string>
     <string name="mtsw_profile_start">Otvori</string>
     <string name="mtsw_profile_title">Zasebni prozor za uređaj</string>
