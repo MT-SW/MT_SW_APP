@@ -21,7 +21,6 @@ package org.meshtastic.feature.settings.debugging
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -59,6 +58,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.FileDownload
 import org.meshtastic.core.ui.icon.Icon
@@ -170,7 +170,12 @@ fun LogcatContent(modifier: Modifier = Modifier) {
             shape = InputFieldShape,
             colors = inputFieldColors(),
         )
-        Row(
+        SidedRow(
+            control = {
+                IconButton(onClick = { showExportWarning = true }) {
+                    Icon(MeshtasticIcons.FileDownload, contentDescription = stringResource(Res.string.debug_logs_export))
+                }
+            },
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -183,9 +188,6 @@ fun LogcatContent(modifier: Modifier = Modifier) {
                 )
             }
             Box(modifier = Modifier.weight(1f))
-            IconButton(onClick = { showExportWarning = true }) {
-                Icon(MeshtasticIcons.FileDownload, contentDescription = stringResource(Res.string.debug_logs_export))
-            }
         }
         if (lines.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

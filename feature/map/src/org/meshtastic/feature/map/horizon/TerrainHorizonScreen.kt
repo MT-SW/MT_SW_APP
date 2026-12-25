@@ -71,7 +71,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
-import org.meshtastic.core.ui.component.ButtonRow
 import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -184,6 +183,7 @@ import org.meshtastic.core.resources.terrain_horizon_title
 import org.meshtastic.core.resources.terrain_horizon_update
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoWindow
@@ -192,8 +192,10 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsOnLeft
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.nodeChipFillColors
 import org.meshtastic.core.ui.component.nodeChipTextColor
@@ -531,16 +533,16 @@ fun TerrainHorizonScreen(
                     onSave = viewModel::saveBuildings,
                     onClear = viewModel::clearSavedBuildings,
                 )
-                ChipRow(stringResource(Res.string.terrain_horizon_only_visible)) {
+                ChipRow(stringResource(Res.string.terrain_horizon_only_visible), isSwitch = true) {
                     Switch(checked = onlyVisible, onCheckedChange = { onlyVisible = it })
                 }
-                ChipRow(stringResource(Res.string.terrain_horizon_favorites)) {
+                ChipRow(stringResource(Res.string.terrain_horizon_favorites), isSwitch = true) {
                     Switch(checked = state.onlyFavorites, onCheckedChange = viewModel::setOnlyFavorites)
                 }
-                ChipRow(stringResource(Res.string.terrain_horizon_precision)) {
+                ChipRow(stringResource(Res.string.terrain_horizon_precision), isSwitch = true) {
                     Switch(checked = state.precisionCircles, onCheckedChange = viewModel::setPrecisionCircles)
                 }
-                ChipRow(stringResource(Res.string.terrain_horizon_labels)) {
+                ChipRow(stringResource(Res.string.terrain_horizon_labels), isSwitch = true) {
                     Switch(checked = names, onCheckedChange = { names = it })
                 }
             }
@@ -655,14 +657,21 @@ private fun observerLabel(state: TerrainHorizonState): String {
 }
 
 @Composable
-private fun ChipRow(label: String, content: @Composable () -> Unit) {
+private fun ChipRow(
+    label: String,
+    /** True when [content] is a switch: it stands before the label for the left-handed. */
+    isSwitch: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val switchFirst = isSwitch && buttonsOnLeft()
     Row(
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (switchFirst) content()
         Text(label, color = MaterialTheme.colorScheme.onBackground, fontSize = 13.sp)
-        content()
+        if (!switchFirst) content()
     }
 }
 
@@ -1639,7 +1648,10 @@ private fun MoveMap(state: TerrainHorizonState, onMoved: (Double, Double) -> Uni
                     }
             }
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-            Row(
+            SidedRow(
+                control = {
+                    TextButton(onClick = onReset) { Text(stringResource(Res.string.terrain_horizon_move_back)) }
+                },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth(),
@@ -1650,7 +1662,6 @@ private fun MoveMap(state: TerrainHorizonState, onMoved: (Double, Double) -> Uni
                     fontSize = 11.sp,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onReset) { Text(stringResource(Res.string.terrain_horizon_move_back)) }
             }
             pickMap(
                 lat0,
@@ -1670,7 +1681,10 @@ private fun MoveMap(state: TerrainHorizonState, onMoved: (Double, Double) -> Uni
     val accent = MaterialTheme.colorScheme.primary
     val halfSpanM = state.radiusKm * MAP_METRES_PER_KM
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-        Row(
+        SidedRow(
+            control = {
+                TextButton(onClick = onReset) { Text(stringResource(Res.string.terrain_horizon_move_back)) }
+            },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth(),
@@ -1681,7 +1695,6 @@ private fun MoveMap(state: TerrainHorizonState, onMoved: (Double, Double) -> Uni
                 fontSize = 11.sp,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(onClick = onReset) { Text(stringResource(Res.string.terrain_horizon_move_back)) }
         }
         Canvas(
             modifier =
@@ -1924,7 +1937,7 @@ private fun OfflineBuildings(
     onClear: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
-        ChipRow(stringResource(Res.string.terrain_horizon_buildings)) {
+        ChipRow(stringResource(Res.string.terrain_horizon_buildings), isSwitch = true) {
             Switch(checked = state.buildings, onCheckedChange = onToggle)
         }
         Text(

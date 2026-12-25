@@ -80,6 +80,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.FolderOpen
@@ -227,12 +228,12 @@ private fun SnifferSourceSelector(
         text = stringResource(Res.string.sniffer_source_title),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
+        modifier = Modifier.crossRoom(44.dp).padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
     )
     BasicListItem(
         text = stringResource(Res.string.sniffer_source_off),
         onClick = { onSelectSource(SnifferSource.OFF) },
-        trailingContent = { RadioButton(selected = activeSource == SnifferSource.OFF, onClick = null) },
+        control = { RadioButton(selected = activeSource == SnifferSource.OFF, onClick = null) },
     )
     BasicListItem(
         text = stringResource(Res.string.sniffer_radio_section_title),
@@ -244,7 +245,7 @@ private fun SnifferSourceSelector(
             null
         },
         onClick = { onSelectSource(SnifferSource.RADIO) },
-        trailingContent = {
+        control = {
             if (radioLoading) {
                 ProgressSpinner(size = 24.dp)
             } else {
@@ -258,7 +259,7 @@ private fun SnifferSourceSelector(
         supportingText =
         if (!mqttConfigured) stringResource(Res.string.sniffer_source_mqtt_unavailable_summary) else null,
         onClick = { onSelectSource(SnifferSource.MQTT) },
-        trailingContent = {
+        control = {
             RadioButton(selected = activeSource == SnifferSource.MQTT, onClick = null, enabled = mqttConfigured)
         },
     )

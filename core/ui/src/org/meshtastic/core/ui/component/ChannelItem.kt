@@ -60,6 +60,8 @@ fun ChannelItem(
     onClick: () -> Unit = {},
     selection: ChannelItemSelection? = null,
     supportingContent: (@Composable () -> Unit)? = null,
+    /** A control shown before the channel number (for the left-handed). */
+    leading: (@Composable () -> Unit)? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     val fontColor = if (index == 0) MaterialTheme.colorScheme.primary else Color.Unspecified
@@ -68,6 +70,7 @@ fun ChannelItem(
     val body: @Composable () -> Unit = {
         Column(modifier = Modifier.padding(vertical = 4.dp, horizontal = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                leading?.invoke()
                 ChannelIndexBadge(index = index, color = fontColor)
                 Text(
                     text = title,

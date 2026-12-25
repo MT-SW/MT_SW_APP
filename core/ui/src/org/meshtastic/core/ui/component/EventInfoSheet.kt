@@ -155,7 +155,11 @@ private fun EventDetails(edition: EventFirmwareEdition, palette: List<Color>, on
 @Composable
 private fun EventThemeToggleRow() {
     val themeToggle = LocalEventThemeToggle.current
-    Row(
+    SidedRow(
+        control = {
+            // Row owns the toggle; null keeps the Switch visual-only (no double-fire).
+            Switch(checked = themeToggle.enabled, onCheckedChange = null)
+        },
         modifier =
         Modifier.fillMaxWidth()
             .toggleable(value = themeToggle.enabled, onValueChange = themeToggle.onChange, role = Role.Switch)
@@ -168,8 +172,6 @@ private fun EventThemeToggleRow() {
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f),
         )
-        // Row owns the toggle; null keeps the Switch visual-only (no double-fire).
-        Switch(checked = themeToggle.enabled, onCheckedChange = null)
     }
 }
 
@@ -184,7 +186,7 @@ private fun EventHeader(edition: EventFirmwareEdition, accent: Color?, palette: 
     val foreground = accent?.contentColorFor() ?: MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().background(background).padding(24.dp),
+            modifier = Modifier.fillMaxWidth().background(background).crossRoom(36.dp).padding(24.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

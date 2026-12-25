@@ -66,6 +66,7 @@ import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.proto.ModuleConfig
 
 private const val MAX_ACTIVE_ROWS = 30
@@ -133,7 +134,7 @@ internal fun MqttTopicFinderContent(
                 Text(
                     text = stringResource(Res.string.mqtt_topic_finder),
                     style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.crossRoom(44.dp).padding(horizontal = 16.dp, vertical = 8.dp),
                 )
             }
             item { StatusBlock(state = state, host = host, onRestart = onRestart) }

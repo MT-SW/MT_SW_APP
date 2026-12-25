@@ -90,6 +90,7 @@ import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -157,19 +158,22 @@ internal fun TrackRecordingSection() {
         Text(text = stringResource(Res.string.trips_position_hint), style = MaterialTheme.typography.bodySmall)
         val healthAuto = UiOptions(options)[UiOptions.HIKE_HEALTH_AUTO] == 1
         if (rememberHealthSync() != null) {
-            Row(
+            SidedRow(
+                control = {
+                    Switch(
+                        checked = healthAuto,
+                        onCheckedChange = { prefs.setUiOption(UiOptions.HIKE_HEALTH_AUTO, if (it) 1 else 0) },
+                    )
+                },
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth(),
+                leftGap = 12.dp,
             ) {
                 Text(
                     text = stringResource(Res.string.trips_health_auto),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
-                )
-                Switch(
-                    checked = healthAuto,
-                    onCheckedChange = { prefs.setUiOption(UiOptions.HIKE_HEALTH_AUTO, if (it) 1 else 0) },
                 )
             }
             Text(text = stringResource(Res.string.trips_health_auto_hint), style = MaterialTheme.typography.bodySmall)
@@ -208,19 +212,22 @@ internal fun TrackRecordingSection() {
             .collectAsStateWithLifecycle()
         if (hiddenOpen) {
             val testOn = UiOptions(options)[UiOptions.HIKE_RANGE_TEST] == 1
-            Row(
+            SidedRow(
+                control = {
+                    Switch(
+                        checked = testOn,
+                        onCheckedChange = { prefs.setUiOption(UiOptions.HIKE_RANGE_TEST, if (it) 1 else 0) },
+                    )
+                },
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth(),
+                leftGap = 12.dp,
             ) {
                 Text(
                     text = stringResource(Res.string.trips_rangetest),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
-                )
-                Switch(
-                    checked = testOn,
-                    onCheckedChange = { prefs.setUiOption(UiOptions.HIKE_RANGE_TEST, if (it) 1 else 0) },
                 )
             }
             if (testOn) {
@@ -255,33 +262,39 @@ internal fun TrackRecordingSection() {
                 onDismiss = { pickingQuietNodes = false },
             )
         }
-        Row(
+        SidedRow(
+            control = {
+                Switch(
+                    checked = quiet == QuietModeState.Silent,
+                    onCheckedChange = { recorder.setQuiet(if (it) QuietModeState.Silent else QuietModeState.Off) },
+                )
+            },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
+            leftGap = 12.dp,
         ) {
             Text(
                 text = stringResource(Res.string.trips_quiet_title),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f),
             )
-            Switch(
-                checked = quiet == QuietModeState.Silent,
-                onCheckedChange = { recorder.setQuiet(if (it) QuietModeState.Silent else QuietModeState.Off) },
-            )
         }
         Text(text = stringResource(Res.string.trips_quiet_exceptions), style = MaterialTheme.typography.bodyMedium)
-        Row(
+        SidedRow(
+            control = {
+                Switch(checked = exceptFavorites, onCheckedChange = { QuietMode.setExceptFavorites(it) })
+            },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
+            leftGap = 12.dp,
         ) {
             Text(
                 text = stringResource(Res.string.trips_quiet_priority),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
-            Switch(checked = exceptFavorites, onCheckedChange = { QuietMode.setExceptFavorites(it) })
         }
         ButtonRow {
             OutlinedButton(onClick = { pickingQuietNodes = true }) {

@@ -67,6 +67,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.feature.map.component.LayerOpacitySlider
 import org.meshtastic.feature.map.coverage.COVERAGE_LEVELS_DB
@@ -93,10 +94,14 @@ internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (Stri
     val scope = rememberCoroutineScope()
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
+        SidedRow(
+            control = {
+                Switch(checked = state.enabled, onCheckedChange = controller::setEnabled)
+            },
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
+            leftGap = 12.dp,
         ) {
             Text(
                 text = stringResource(Res.string.coverage_title),
@@ -104,7 +109,6 @@ internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (Stri
                 modifier = Modifier.weight(1f),
             )
             InfoButton(Res.string.coverage_title, Res.string.coverage_info_body)
-            Switch(checked = state.enabled, onCheckedChange = controller::setEnabled)
         }
         if (!state.enabled) return@Column
 

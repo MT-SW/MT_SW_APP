@@ -110,6 +110,7 @@ import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
@@ -230,11 +231,20 @@ fun EditWaypointDialog(
                         colors = inputFieldColors(),
                     )
                     Spacer(modifier = Modifier.size(8.dp))
-                    Row(
+                    SidedRow(
+                        control = {
+                            Switch(
+                                checked = waypointInput.isLocked,
+                                enabled = myNodeNum != null,
+                                onCheckedChange = null,
+                                modifier = Modifier.minimumInteractiveComponentSize(),
+                            )
+                        },
                         // Lock to our own node so we (and only we) can later edit or remove it; unlock clears the
                         // owner. locked_to must be a real node number — a placeholder locks the waypoint to a
                         // phantom node and blocks even the creator (see #6343). Disabled until our node number is
-                        // known, since without it we can't lock a waypoint to ourselves (the toggle would silently
+                        // known,
+                        since without it we can't lock a waypoint to ourselves (the toggle would silently
                         // stay unlocked).
                         modifier =
                         Modifier.fillMaxWidth().toggleable(
@@ -250,21 +260,23 @@ fun EditWaypointDialog(
                         },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
+                        leftGap = 12.dp,
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Image(imageVector = MeshtasticIcons.Lock, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(stringResource(Res.string.locked))
                         }
-                        Switch(
-                            checked = waypointInput.isLocked,
-                            enabled = myNodeNum != null,
-                            onCheckedChange = null,
-                            modifier = Modifier.minimumInteractiveComponentSize(),
-                        )
                     }
                     Spacer(modifier = Modifier.size(8.dp))
-                    Row(
+                    SidedRow(
+                        control = {
+                            Switch(
+                                checked = isExpiryEnabled,
+                                onCheckedChange = null,
+                                modifier = Modifier.minimumInteractiveComponentSize(),
+                            )
+                        },
                         modifier =
                         Modifier.fillMaxWidth().toggleable(value = isExpiryEnabled, role = Role.Switch) { checked ->
                             isExpiryEnabled = checked
@@ -284,17 +296,13 @@ fun EditWaypointDialog(
                         },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
+                        leftGap = 12.dp,
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Image(imageVector = MeshtasticIcons.CalendarMonth, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(stringResource(Res.string.expires))
                         }
-                        Switch(
-                            checked = isExpiryEnabled,
-                            onCheckedChange = null,
-                            modifier = Modifier.minimumInteractiveComponentSize(),
-                        )
                     }
 
                     if (isExpiryEnabled) {
@@ -537,18 +545,22 @@ private fun GeofenceNotificationControls(waypoint: Waypoint, onWaypointChange: (
 
 @Composable
 private fun GeofenceToggleRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    Row(
+    SidedRow(
+        control = {
+            Switch(checked = checked, onCheckedChange = null)
+        },
         // The whole row is one toggleable target so the label names the switch to a screen reader and the
-        // tap target spans the row, not just the thumb.
+        // tap target spans the row,
+        not just the thumb.
         modifier =
         Modifier.fillMaxWidth()
             .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
             .minimumInteractiveComponentSize(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
+        leftGap = 12.dp,
     ) {
         Text(label)
-        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

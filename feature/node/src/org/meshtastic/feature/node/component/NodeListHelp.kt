@@ -81,6 +81,7 @@ import org.meshtastic.core.ui.component.RSSI_BAD_THRESHOLD
 import org.meshtastic.core.ui.component.RSSI_FAIR_THRESHOLD
 import org.meshtastic.core.ui.component.RSSI_GOOD_THRESHOLD
 import org.meshtastic.core.ui.component.SecurityLegendItems
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.formatThreshold
 import org.meshtastic.core.ui.component.snrBands
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -114,7 +115,7 @@ fun NodeListHelp(onDismiss: () -> Unit) {
                 Text(
                     text = stringResource(Res.string.node_list_help_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.semantics { heading() },
+                    modifier = Modifier.crossRoom(36.dp).semantics { heading() },
                 )
 
                 HorizontalDivider()

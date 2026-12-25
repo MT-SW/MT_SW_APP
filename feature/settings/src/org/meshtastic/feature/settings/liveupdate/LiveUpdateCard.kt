@@ -79,8 +79,10 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsArrangement
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.icon
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.ChevronRight
@@ -178,16 +180,20 @@ fun LiveUpdateCard(
             text = stringResource(if (widget) Res.string.widget_adaptive_title else Res.string.live_update),
             supportingText = summary,
             leadingIcon = MeshtasticIcons.Notifications,
-            trailingContent =
+            trailingContent = if (mode == LiveUpdateMode.Off) MeshtasticIcons.ChevronRight.icon() else null,
+            control =
             if (mode == LiveUpdateMode.Off) {
-                MeshtasticIcons.ChevronRight.icon()
+                null
             } else {
                 { TextButton(onClick = onStop) { Text(stringResource(Res.string.live_update_stop)) } }
             },
             onClick = onClick,
         )
         if (turnedOffInSettings && mode != LiveUpdateMode.Off) {
-            Row(
+            SidedRow(
+                control = {
+                    TextButton(onClick = onOpenSettings) { Text(stringResource(Res.string.open_settings)) }
+                },
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -197,7 +203,6 @@ fun LiveUpdateCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onOpenSettings) { Text(stringResource(Res.string.open_settings)) }
             }
         }
     }
@@ -251,6 +256,7 @@ fun LiveUpdateChooserSheet(
             Text(
                 text = stringResource(if (widget) Res.string.widget_adaptive_title else Res.string.live_update),
                 style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.crossRoom(44.dp),
             )
             Column(modifier = Modifier.selectableGroup()) {
                 ChoiceRow(

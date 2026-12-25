@@ -118,6 +118,7 @@ import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.rememberSyncedTextFieldState
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -480,6 +481,7 @@ internal fun ShellMenu(
             Icon(MeshtasticIcons.More, contentDescription = stringResource(Res.string.remote_shell_more_options))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            val slots = rowSlots(control = { Checkbox(checked = inputMode == InputMode.LINE, onCheckedChange = null) })
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.remote_shell_menu_line_mode)) },
                 modifier =
@@ -487,7 +489,8 @@ internal fun ShellMenu(
                     role = Role.Checkbox
                     toggleableState = ToggleableState(inputMode == InputMode.LINE)
                 },
-                trailingIcon = { Checkbox(checked = inputMode == InputMode.LINE, onCheckedChange = null) },
+                leadingIcon = slots.leading,
+                trailingIcon = slots.trailing,
                 onClick = {
                     onToggleLineMode()
                     expanded = false

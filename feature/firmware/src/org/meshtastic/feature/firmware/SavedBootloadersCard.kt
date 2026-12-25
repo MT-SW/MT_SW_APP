@@ -62,6 +62,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.icon.Memory
@@ -238,13 +239,17 @@ private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
     }
     if (state.busy) ProgressSpinner()
     state.saved.forEach { item ->
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        SidedRow(
+            control = {
+                TextButton(onClick = { actions.onRemoveSavedFirmware(item) }, enabled = !state.busy) {
+                    Text(stringResource(Res.string.delete))
+                }
+            },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(item.name, style = MaterialTheme.typography.titleSmall)
                 Text(item.version.removePrefix("v"), style = MaterialTheme.typography.bodySmall)
-            }
-            TextButton(onClick = { actions.onRemoveSavedFirmware(item) }, enabled = !state.busy) {
-                Text(stringResource(Res.string.delete))
             }
         }
     }

@@ -61,6 +61,8 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.Rssi
 import org.meshtastic.core.ui.component.SwitchMotion
+import org.meshtastic.core.ui.component.buttonsOnLeft
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.BluetoothConnected
@@ -154,6 +156,27 @@ fun DeviceListItem(
             MaterialTheme.colorScheme.onSurfaceVariant
         }
 
+    val chosen: @Composable () -> Unit = {
+        SwitchMotion(targetState = connectionState.isInProgress) { inProgress ->
+            if (inProgress) {
+                ProgressSpinner(size = 32.dp)
+            } else {
+                RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
+            }
+        }
+    }
+    val deviceIcon: @Composable () -> Unit = {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = Modifier.size(32.dp),
+            tint = iconTint,
+        )
+    }
+    // MT_SW: for the left-handed the dot stands first; the signal strength stays at the end.
+    val left = buttonsOnLeft()
+    val slots = rowSlots(chosen, deviceIcon)
+
     ListItem(
         selected = isSelected,
         onClick = onSelect,
@@ -163,14 +186,7 @@ fun DeviceListItem(
         modifier.fillMaxWidth().padding(vertical = 4.dp).semantics {
             onClick(label = selectLabel, action = null)
         },
-        leadingContent = {
-            Icon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                modifier = Modifier.size(32.dp),
-                tint = iconTint,
-            )
-        },
+        leadingContent = if (left) slots.leading else deviceIcon,
         supportingContent = { Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge) },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -178,13 +194,7 @@ fun DeviceListItem(
                     Rssi(rssi = displayedRssi, label = rssiLabel.orEmpty())
                 }
 
-                SwitchMotion(targetState = connectionState.isInProgress) { inProgress ->
-                    if (inProgress) {
-                        ProgressSpinner(size = 32.dp)
-                    } else {
-                        RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
-                    }
-                }
+                if (!left) chosen()
             }
         },
         colors =

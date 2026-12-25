@@ -70,6 +70,7 @@ import org.meshtastic.core.resources.signal_survey_unplaced
 import org.meshtastic.core.resources.snr
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.ExpandLess
@@ -123,16 +124,20 @@ internal fun SignalSurveyCellCard(
             .testTag(SIGNAL_SURVEY_CELL_INFO_TAG),
     ) {
         Column(Modifier.padding(start = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    IconButton(onClick = onDismiss) {
+                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                    }
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Box(Modifier.size(16.dp).background(cell.quality.color(), RoundedCornerShape(3.dp)))
                 Text(
                     stringResource(cell.quality.nameRes),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(start = 8.dp).weight(1f),
                 )
-                IconButton(onClick = onDismiss) {
-                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
-                }
             }
             reading.bestSnr?.let { snr ->
                 val value = stringResource(Res.string.mesh_hud_snr, NumberFormatter.format(snr, 1))

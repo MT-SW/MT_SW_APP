@@ -68,7 +68,7 @@ fun InfoWindow(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp, end = (SHEET_CROSS_INSET_DP - SIDE_DP).dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp).sideInset((SHEET_CROSS_INSET_DP - SIDE_DP).dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(text = title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))

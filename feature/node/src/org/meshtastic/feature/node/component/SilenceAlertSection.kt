@@ -74,6 +74,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.elementLook
@@ -208,7 +209,17 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
             )
 
             Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            SidedRow(
+                control = {
+                    Switch(
+                        checked = nodeNum in relayed,
+                        onCheckedChange = { prefs.setNodeSilenceCountRelayed(nodeNum, it) },
+                    )
+                },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                leftGap = 12.dp,
+            ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(Res.string.node_silence_count_relayed),
@@ -220,15 +231,25 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(
-                    checked = nodeNum in relayed,
-                    onCheckedChange = { prefs.setNodeSilenceCountRelayed(nodeNum, it) },
-                )
             }
 
             // Quiet hours are one setting for every node's watchdog, kept here beside them.
             Spacer(Modifier.height(16.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            SidedRow(
+                control = {
+                    Switch(
+                        checked = quiet != null,
+                        onCheckedChange = {
+                            prefs.setNodeSilenceQuietHours(
+                                if (it) QuietHours(DEFAULT_QUIET_FROM, DEFAULT_QUIET_TO) else null,
+                            )
+                        },
+                    )
+                },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                leftGap = 12.dp,
+            ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(Res.string.node_silence_quiet_title),
@@ -240,14 +261,6 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(
-                    checked = quiet != null,
-                    onCheckedChange = {
-                        prefs.setNodeSilenceQuietHours(
-                            if (it) QuietHours(DEFAULT_QUIET_FROM, DEFAULT_QUIET_TO) else null,
-                        )
-                    },
-                )
             }
             quiet?.let { hours ->
                 HourStepper(
@@ -272,18 +285,20 @@ private const val HOURS_PER_DAY = 24
 /** One whole hour of the day with a button each side to move it, wrapping round midnight. */
 @Composable
 private fun HourStepper(label: String, hour: Int, onChange: (Int) -> Unit) {
-    Row(
+    SidedRow(
+        control = {
+            IconButton(onClick = { onChange((hour + HOURS_PER_DAY - 1) % HOURS_PER_DAY) }) {
+                Icon(imageVector = MeshtasticIcons.Remove, contentDescription = null)
+            }
+            Text(text = hour.toString().padStart(2, '0') + ":00", style = MaterialTheme.typography.bodyLarge)
+            IconButton(onClick = { onChange((hour + 1) % HOURS_PER_DAY) }) {
+                Icon(imageVector = MeshtasticIcons.Add, contentDescription = null)
+            }
+        },
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text = label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        IconButton(onClick = { onChange((hour + HOURS_PER_DAY - 1) % HOURS_PER_DAY) }) {
-            Icon(imageVector = MeshtasticIcons.Remove, contentDescription = null)
-        }
-        Text(text = hour.toString().padStart(2, '0') + ":00", style = MaterialTheme.typography.bodyLarge)
-        IconButton(onClick = { onChange((hour + 1) % HOURS_PER_DAY) }) {
-            Icon(imageVector = MeshtasticIcons.Add, contentDescription = null)
-        }
     }
 }

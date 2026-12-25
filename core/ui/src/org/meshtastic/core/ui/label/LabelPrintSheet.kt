@@ -114,7 +114,9 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.sideInset
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Print
@@ -171,7 +173,7 @@ fun LabelPrintSheet(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(end = SHEET_CROSS_INSET_DP.dp),
+                    modifier = Modifier.fillMaxWidth().sideInset(SHEET_CROSS_INSET_DP.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -218,15 +220,18 @@ private val LabelSpec.titleRes: StringResource
 @Composable
 private fun PinOption(included: Boolean, onChange: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(
+        SidedRow(
+            control = {
+                Switch(checked = included, onCheckedChange = null)
+            },
             modifier =
             Modifier.fillMaxWidth()
                 .toggleable(value = included, role = Role.Switch, onValueChange = onChange)
                 .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
+            leftGap = 12.dp,
         ) {
             Text(text = stringResource(Res.string.label_print_include_pin), modifier = Modifier.weight(1f))
-            Switch(checked = included, onCheckedChange = null)
         }
         if (included) {
             Text(

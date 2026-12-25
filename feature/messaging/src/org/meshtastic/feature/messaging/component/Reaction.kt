@@ -220,6 +220,7 @@ internal fun ReactionDialog(
     canReact: Boolean = true,
     onResend: (Reaction) -> Unit = {},
 ) = ModalBottomSheet(
+    topRowTaken = true,
     onDismissRequest = onDismiss,
     sheetState =
     rememberBottomSheetState(

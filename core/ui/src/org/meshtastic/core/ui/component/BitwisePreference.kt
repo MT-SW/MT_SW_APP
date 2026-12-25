@@ -86,16 +86,21 @@ fun BitwisePreference(
         val appDensity = LocalDensity.current
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             ProvideAppDensity(appDensity) {
+                val left = buttonsOnLeft()
                 items.forEach { item ->
+                    val box: @Composable () -> Unit = {
+                        Checkbox(
+                            modifier = if (left) Modifier else Modifier.fillMaxWidth().wrapContentWidth(Alignment.End),
+                            checked = value and item.first != 0,
+                            onCheckedChange = { onItemSelected(value xor item.first) },
+                            enabled = enabled,
+                        )
+                    }
                     DropdownMenuItem(
+                        leadingIcon = box.takeIf { left },
                         text = {
                             Text(text = item.second, overflow = TextOverflow.Ellipsis)
-                            Checkbox(
-                                modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.End),
-                                checked = value and item.first != 0,
-                                onCheckedChange = { onItemSelected(value xor item.first) },
-                                enabled = enabled,
-                            )
+                            if (!left) box()
                         },
                         onClick = { onItemSelected(value xor item.first) },
                     )

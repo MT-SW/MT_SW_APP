@@ -66,6 +66,8 @@ import org.meshtastic.core.resources.planner_title_by
 import org.meshtastic.core.ui.component.BottomBarMotion
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ModalBottomSheet
+import org.meshtastic.core.ui.component.SidedButtons
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
@@ -270,7 +272,19 @@ private fun PlannerSheetContent(
 
 @Composable
 private fun PlannerHeader(onClose: () -> Unit) {
-    Row(
+    SidedRow(
+        control = {
+            SidedButtons(
+                {
+                    PlannerInfoButton(PlannerInfoTopic.GENERAL)
+                },
+                {
+                    IconButton(onClick = onClose) {
+                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_close))
+                    }
+                },
+            )
+        },
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -290,10 +304,6 @@ private fun PlannerHeader(onClose: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 3.dp),
             )
-        }
-        PlannerInfoButton(PlannerInfoTopic.GENERAL)
-        IconButton(onClick = onClose) {
-            Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_close))
         }
     }
 }

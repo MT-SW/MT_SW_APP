@@ -86,6 +86,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.FileDownload
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -203,20 +204,24 @@ internal fun SignalSurveyContent(
             style = MaterialTheme.typography.bodySmall,
         )
         SignalLegend(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
+        val slots = rowSlots(control = { Switch(checked = state.recording, onCheckedChange = null) })
         ListItem(
             modifier =
             Modifier.testTag(SIGNAL_SURVEY_SWITCH_TAG)
                 .toggleable(value = state.recording, role = Role.Switch, onValueChange = actions.onRecordingChange),
             content = { Text(stringResource(Res.string.signal_survey_record)) },
             supportingContent = { Text(statusText(blocker, state.readingCount)) },
-            trailingContent = { Switch(checked = state.recording, onCheckedChange = null) },
+            leadingContent = slots.leading,
+            trailingContent = slots.trailing,
         )
+        val heatmapSlots = rowSlots(control = { Switch(checked = state.heatmap, onCheckedChange = null) })
         ListItem(
             modifier =
             Modifier.testTag(SIGNAL_SURVEY_HEATMAP_TAG)
                 .toggleable(value = state.heatmap, role = Role.Switch, onValueChange = actions.onHeatmapChange),
             content = { Text(stringResource(Res.string.signal_survey_heatmap)) },
-            trailingContent = { Switch(checked = state.heatmap, onCheckedChange = null) },
+            leadingContent = heatmapSlots.leading,
+            trailingContent = heatmapSlots.trailing,
         )
         ListItem(
             modifier = Modifier.clickable(onClick = actions.onImport),
@@ -264,10 +269,7 @@ private fun SessionRow(
     onDelete: () -> Unit,
 ) {
     val count = item.session.readingCount
-    ListItem(
-        content = { Text(DateFormatter.formatDateTimeShort(item.session.startedAtMillis)) },
-        supportingContent = { Text(pluralStringResource(Res.plurals.signal_survey_readings, count, count)) },
-        trailingContent = {
+    val slots = rowSlots(control = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconToggleButton(checked = item.visible, onCheckedChange = onVisibleChange) {
                     Icon(
@@ -293,7 +295,12 @@ private fun SessionRow(
                     Icon(imageVector = MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
                 }
             }
-        },
+        })
+    ListItem(
+        content = { Text(DateFormatter.formatDateTimeShort(item.session.startedAtMillis)) },
+        supportingContent = { Text(pluralStringResource(Res.plurals.signal_survey_readings, count, count)) },
+        leadingContent = slots.leading,
+        trailingContent = slots.trailing,
     )
 }
 

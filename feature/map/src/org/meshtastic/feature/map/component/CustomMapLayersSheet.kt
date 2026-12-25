@@ -70,6 +70,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.CellTower
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
@@ -183,6 +184,24 @@ private fun MapLayerRow(
             },
         )
     Column(modifier = modifier) {
+        val slots = rowSlots(control = {
+                MapLayerActions(
+                    layer = layer,
+                    onToggleVisibility = onToggleVisibility,
+                    onRemoveLayer = onRemoveLayer,
+                    onRefreshLayer = onRefreshLayer,
+                )
+            }, icon = {
+                Icon(
+                    imageVector =
+                    if (layer.layerType == LayerType.COVERAGE) {
+                        MeshtasticIcons.CellTower
+                    } else {
+                        MeshtasticIcons.Layers
+                    },
+                    contentDescription = typeLabel,
+                )
+            })
         ListItem(
             content = { Text(layer.name) },
             supportingContent = {
@@ -194,25 +213,8 @@ private fun MapLayerRow(
                     style = MaterialTheme.typography.bodySmall,
                 )
             },
-            leadingContent = {
-                Icon(
-                    imageVector =
-                    if (layer.layerType == LayerType.COVERAGE) {
-                        MeshtasticIcons.CellTower
-                    } else {
-                        MeshtasticIcons.Layers
-                    },
-                    contentDescription = typeLabel,
-                )
-            },
-            trailingContent = {
-                MapLayerActions(
-                    layer = layer,
-                    onToggleVisibility = onToggleVisibility,
-                    onRemoveLayer = onRemoveLayer,
-                    onRefreshLayer = onRefreshLayer,
-                )
-            },
+            leadingContent = slots.leading,
+            trailingContent = slots.trailing,
         )
         // Keyed by URI, not id: a file-backed layer is handed a fresh random id on every load, so an id key would
         // lose the setting at the next start. hiddenLayerUrls keys visibility the same way.

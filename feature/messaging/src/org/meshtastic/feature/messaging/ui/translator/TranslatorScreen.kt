@@ -94,6 +94,7 @@ import org.meshtastic.core.ui.component.CopyIconButton
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.PickField
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
@@ -228,7 +229,20 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
             // The translation test (the /tłumacz command): every sentence with its translation, check and time.
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
+                    SidedRow(
+                        control = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (state.testing) {
+                                    TextButton(onClick = viewModel::cancelTest) { Text(stringResource(Res.string.cancel)) }
+                                }
+                                CopyIconButton(
+                                    valueToCopy =
+                                    state.testLines.joinToString("\n\n") {
+                                        "${it.source}\n${it.result}\n(${it.tookMs / 1000.0} s)"
+                                    },
+                                )
+                            }
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
@@ -238,17 +252,6 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (state.testing) {
-                                TextButton(onClick = viewModel::cancelTest) { Text(stringResource(Res.string.cancel)) }
-                            }
-                            CopyIconButton(
-                                valueToCopy =
-                                state.testLines.joinToString("\n\n") {
-                                    "${it.source}\n${it.result}\n(${it.tookMs / 1000.0} s)"
-                                },
-                            )
-                        }
                     }
                     state.testLines.forEach { line ->
                         Column {
@@ -276,7 +279,20 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
         ) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
+                    SidedRow(
+                        control = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                TextButton(
+                                    onClick = {
+                                        if (reading) speaker.stop() else speaker.speak(state.output)
+                                        reading = !reading
+                                    },
+                                ) {
+                                    Text(stringResource(if (reading) Res.string.stop_reading else Res.string.read_aloud))
+                                }
+                                CopyIconButton(valueToCopy = state.output)
+                            }
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
@@ -285,17 +301,6 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            TextButton(
-                                onClick = {
-                                    if (reading) speaker.stop() else speaker.speak(state.output)
-                                    reading = !reading
-                                },
-                            ) {
-                                Text(stringResource(if (reading) Res.string.stop_reading else Res.string.read_aloud))
-                            }
-                            CopyIconButton(valueToCopy = state.output)
-                        }
                     }
                     Text(text = state.output, style = MaterialTheme.typography.bodyLarge)
                     if (viewModel.isTooLongForOnePacket(state.output)) {

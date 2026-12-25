@@ -80,6 +80,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.buttonsArrangement
@@ -115,24 +116,27 @@ internal fun PropagationSection(
     var name by remember { mutableStateOf("") }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
+        SidedRow(
+            control = {
+                Switch(
+                    checked = state.enabled,
+                    onCheckedChange = { on ->
+                        controller.setEnabled(on)
+                        if (on && state.regions.isEmpty()) {
+                            target.bounds()?.let { controller.addRegion(it.toGeo(), PropagationDetail.NORMAL) }
+                        }
+                    },
+                )
+            },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
+            leftGap = 12.dp,
         ) {
             Text(
                 text = stringResource(Res.string.propagation_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f),
-            )
-            Switch(
-                checked = state.enabled,
-                onCheckedChange = { on ->
-                    controller.setEnabled(on)
-                    if (on && state.regions.isEmpty()) {
-                        target.bounds()?.let { controller.addRegion(it.toGeo(), PropagationDetail.NORMAL) }
-                    }
-                },
             )
         }
         if (!state.enabled) return@Column
@@ -195,7 +199,15 @@ internal fun PropagationSection(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
         state.regions.forEachIndexed { index, region ->
-            Row(
+            SidedRow(
+                control = {
+                    IconButton(onClick = { controller.removeRegion(region.id) }) {
+                        Icon(
+                            imageVector = MeshtasticIcons.Delete,
+                            contentDescription = stringResource(Res.string.propagation_region_remove),
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -213,12 +225,6 @@ internal fun PropagationSection(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = { controller.removeRegion(region.id) }) {
-                    Icon(
-                        imageVector = MeshtasticIcons.Delete,
-                        contentDescription = stringResource(Res.string.propagation_region_remove),
-                    )
-                }
             }
         }
         if (state.regions.isEmpty()) {

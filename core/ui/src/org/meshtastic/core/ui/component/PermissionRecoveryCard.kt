@@ -18,7 +18,6 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -98,18 +97,20 @@ fun RecoveryCard(
             contentColor = contentColor,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Row(
+            SidedRow(
+                control = {
+                    if (onDismiss != null) {
+                        IconButton(onClick = onDismiss) {
+                            Icon(imageVector = MeshtasticIcons.Close, contentDescription = dismissContentDescription)
+                        }
+                    }
+                },
                 modifier = Modifier.padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Icon(imageVector = leadingIcon, contentDescription = null)
                 Text(text = message, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                if (onDismiss != null) {
-                    IconButton(onClick = onDismiss) {
-                        Icon(imageVector = MeshtasticIcons.Close, contentDescription = dismissContentDescription)
-                    }
-                }
             }
         }
 

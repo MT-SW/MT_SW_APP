@@ -105,6 +105,7 @@ internal fun MapLayersButton(
 
     if (sheetVisible) {
         ModalBottomSheet(
+            topRowTaken = true,
             onDismissRequest = { sheetVisible = false },
             sheetState =
             rememberBottomSheetState(

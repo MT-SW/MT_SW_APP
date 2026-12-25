@@ -43,6 +43,7 @@ import org.meshtastic.core.resources.later_available
 import org.meshtastic.core.resources.later_in_range
 import org.meshtastic.core.resources.later_status
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.nodeBorderStroke
 import org.meshtastic.core.ui.component.nodeTintedContainer
 import org.meshtastic.core.ui.icon.Close
@@ -59,13 +60,18 @@ internal fun ReturnDueBar(plan: ReturnPlan, onConfirm: () -> Unit, modifier: Mod
         color = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,
     ) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        SidedRow(
+            control = {
+                Button(onClick = onConfirm) { Text(stringResource(Res.string.guard_ok)) }
+            },
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 stringResource(Res.string.guard_armed, DateFormatter.formatDateTime(plan.deadline)),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
-            Button(onClick = onConfirm) { Text(stringResource(Res.string.guard_ok)) }
         }
     }
 }

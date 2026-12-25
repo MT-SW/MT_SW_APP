@@ -22,7 +22,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -67,6 +66,8 @@ import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.SidedButtons
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -202,7 +203,15 @@ fun SitePinsOverlay(
 private fun SiteSearchBar(progress: Float, onCancel: () -> Unit) {
     // The same pane as the map's buttons, so it reads as a part of the map.
     MapPane(modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        SidedRow(
+            control = {
+                IconButton(onClick = onCancel) {
+                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_cancel))
+                }
+            },
+            modifier = Modifier.padding(start = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(Res.string.planner_sites_searching), style = MaterialTheme.typography.bodyMedium)
                 // The terrain is fetched first and says nothing about how far it is: the bar slides until the
@@ -212,9 +221,6 @@ private fun SiteSearchBar(progress: Float, onCancel: () -> Unit) {
                 } else {
                     IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
                 }
-            }
-            IconButton(onClick = onCancel) {
-                Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_cancel))
             }
         }
     }
@@ -236,16 +242,26 @@ private fun MapPane(modifier: Modifier = Modifier, content: @Composable () -> Un
 private fun SiteList(pins: List<SiteCandidate>, onFocus: (lat: Double, lon: Double) -> Unit, onRemove: () -> Unit) {
     MapPane(modifier = Modifier.widthIn(max = LIST_WIDTH.dp)) {
         Column(modifier = Modifier.padding(start = 12.dp, end = 4.dp, bottom = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    SidedButtons(
+                        {
+                            InfoButton(Res.string.planner_sites_title, Res.string.planner_sites_about)
+                        },
+                        {
+                            IconButton(onClick = { SitePins.listOpen.value = false }) {
+                                Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                            }
+                        },
+                    )
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(Res.string.planner_sites_title),
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.titleSmall,
                 )
-                InfoButton(Res.string.planner_sites_title, Res.string.planner_sites_about)
-                IconButton(onClick = { SitePins.listOpen.value = false }) {
-                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
-                }
             }
             Column(
                 modifier =

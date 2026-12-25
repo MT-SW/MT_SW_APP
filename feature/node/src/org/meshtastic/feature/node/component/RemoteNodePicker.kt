@@ -49,6 +49,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
 
@@ -81,7 +82,7 @@ internal fun RemoteNodePickerSheet(
         Text(
             text = stringResource(Res.string.remote_pick_from_list),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.crossRoom().padding(horizontal = 16.dp),
         )
         OutlinedTextField(
             state = queryState,

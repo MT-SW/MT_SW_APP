@@ -142,10 +142,12 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.pressSpring
+import org.meshtastic.core.ui.component.sideInset
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.DoDisturb
 import org.meshtastic.core.ui.icon.ErrorOutline
@@ -624,7 +626,7 @@ internal fun RemoteNodeManagementPanel(
         // The window's title, the yellow info button and (overlaid by the window) the close cross share one line.
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(end = (SHEET_CROSS_INSET_DP - 16).dp),
+            modifier = Modifier.fillMaxWidth().sideInset((SHEET_CROSS_INSET_DP - 16).dp),
         ) {
             Text(
                 text = stringResource(Res.string.remote_lists_open),
@@ -688,7 +690,12 @@ internal fun RemoteNodeManagementPanel(
             Text(stringResource(Res.string.remote_pick_from_list))
         }
         ExpandMotion(visible = selected.isNotEmpty()) {
-            Row(
+            SidedRow(
+                control = {
+                    OutlinedButton(onClick = { selected.clear() }) {
+                        Text(stringResource(Res.string.remote_clear_selection))
+                    }
+                },
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth(),
@@ -704,9 +711,6 @@ internal fun RemoteNodeManagementPanel(
                     selected.toList().forEach { num ->
                         nodeDb[num]?.let { node -> NodeChip(node = node, onClick = { selected.remove(num) }) }
                     }
-                }
-                OutlinedButton(onClick = { selected.clear() }) {
-                    Text(stringResource(Res.string.remote_clear_selection))
                 }
             }
         }

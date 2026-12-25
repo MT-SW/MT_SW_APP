@@ -84,6 +84,7 @@ import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Icon
@@ -151,7 +152,7 @@ private fun ChirpyChatSheet(
                         Text(
                             text = stringResource(CoreRes.string.chirpy_assistant_title),
                             style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(bottom = 12.dp),
+                            modifier = Modifier.crossRoom(44.dp).padding(bottom = 12.dp),
                         )
                     }
                     items(state.messages, key = { it.id }) { message ->

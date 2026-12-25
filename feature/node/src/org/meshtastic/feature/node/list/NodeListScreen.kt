@@ -124,6 +124,7 @@ import org.meshtastic.core.ui.component.ScreenFacts
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.ShareContactDialog
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
@@ -846,7 +847,12 @@ internal fun NeighborMapDialog(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
-                Row(
+                SidedRow(
+                    control = {
+                        IconButton(onClick = onDismiss) {
+                            Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -855,9 +861,6 @@ internal fun NeighborMapDialog(
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f),
                     )
-                    IconButton(onClick = onDismiss) {
-                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
-                    }
                 }
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     if (centerKnown && located > 0) {

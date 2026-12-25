@@ -68,6 +68,18 @@ fun SwitchPreference(
         )
     val tinted = Modifier.switchOnGlass(checked && enabled)
 
+    val rowIcon: (@Composable () -> Unit)? = icon?.let { { Icon(imageVector = it, contentDescription = null) } }
+    val switch: @Composable () -> Unit = {
+        SwitchMotion(targetState = loading) { loading ->
+            if (loading) {
+                ProgressSpinner(size = 24.dp)
+            } else {
+                Switch(enabled = enabled, checked = checked, onCheckedChange = null)
+            }
+        }
+    }
+    val slots = rowSlots(switch, rowIcon)
+
     ListItem(
         checked = checked,
         onCheckedChange = onCheckedChange,
@@ -80,16 +92,8 @@ fun SwitchPreference(
             .assistantHighlight(title),
         enabled = enabled,
         colors = currentColors,
-        leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
-        trailingContent = {
-            SwitchMotion(targetState = loading) { loading ->
-                if (loading) {
-                    ProgressSpinner(size = 24.dp)
-                } else {
-                    Switch(enabled = enabled, checked = checked, onCheckedChange = null)
-                }
-            }
-        },
+        leadingContent = slots.leading,
+        trailingContent = slots.trailing,
         // A present slot counts as a second line for the item's minimum height, even when it draws nothing.
         supportingContent = summary.takeIf { it.isNotEmpty() }?.let { { Text(text = it) } },
         content = { Text(text = title) },

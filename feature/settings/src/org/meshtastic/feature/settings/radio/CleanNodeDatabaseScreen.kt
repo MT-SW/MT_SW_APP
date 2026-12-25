@@ -20,7 +20,6 @@ package org.meshtastic.feature.settings.radio
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -66,6 +65,7 @@ import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.Switch
@@ -130,12 +130,18 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
             Text(stringResource(Res.string.clean_node_database_description), style = MaterialTheme.typography.bodySmall)
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    Switch(checked = onlyMismatchedKeys, onCheckedChange = viewModel::onOnlyMismatchedKeysChanged)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                leftGap = 12.dp,
+            ) {
                 Text(
                     text = stringResource(Res.string.clean_mismatched_key_nodes),
                     modifier = Modifier.weight(1f),
                 )
-                Switch(checked = onlyMismatchedKeys, onCheckedChange = viewModel::onOnlyMismatchedKeysChanged)
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -158,12 +164,18 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
 
                 if (onlyUnknownNodes) {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    SidedRow(
+                        control = {
+                            Switch(checked = ignoreDate, onCheckedChange = viewModel::onIgnoreDateChanged)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        leftGap = 12.dp,
+                    ) {
                         Text(
                             text = stringResource(Res.string.clean_unknown_nodes_any_date),
                             modifier = Modifier.weight(1f),
                         )
-                        Switch(checked = ignoreDate, onCheckedChange = viewModel::onIgnoreDateChanged)
                     }
                 }
             }
@@ -200,9 +212,15 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
 
             Text(stringResource(Res.string.clean_app_node_db_description), style = MaterialTheme.typography.bodySmall)
             Spacer(modifier = Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    Switch(checked = keepFavorites, onCheckedChange = viewModel::onKeepFavoritesChanged)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                leftGap = 12.dp,
+            ) {
                 Text(text = stringResource(Res.string.clean_app_node_db_keep_favorites), modifier = Modifier.weight(1f))
-                Switch(checked = keepFavorites, onCheckedChange = viewModel::onKeepFavoritesChanged)
             }
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(onClick = viewModel::requestClearAppNodeDatabase, modifier = Modifier.fillMaxWidth()) {
@@ -247,10 +265,16 @@ private fun AutoCleanNodesSection(
         Text(stringResource(Res.string.auto_clean_nodes_description), style = MaterialTheme.typography.bodySmall)
         Spacer(modifier = Modifier.height(12.dp))
 
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        SidedRow(
+            control = {
+                Switch(checked = autoCleanEnabled, onCheckedChange = onAutoCleanEnabledChanged)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            leftGap = 12.dp,
+        ) {
             Text(stringResource(Res.string.auto_clean_nodes_enabled))
             Spacer(Modifier.weight(1f))
-            Switch(checked = autoCleanEnabled, onCheckedChange = onAutoCleanEnabledChanged)
         }
 
         if (autoCleanEnabled) {
@@ -323,19 +347,22 @@ private fun DaysThresholdFilter(olderThanDays: Float, onlyUnknownNodes: Boolean,
  */
 @Composable
 private fun UnknownNodesFilter(onlyUnknownNodes: Boolean, onCheckedChanged: (Boolean) -> Unit) {
-    Row(
+    SidedRow(
+        control = {
+            Switch(
+                checked = onlyUnknownNodes,
+                onCheckedChange = null,
+                modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+        },
         modifier =
         Modifier.fillMaxWidth()
             .toggleable(value = onlyUnknownNodes, role = Role.Switch, onValueChange = onCheckedChanged),
         verticalAlignment = Alignment.CenterVertically,
+        leftGap = 12.dp,
     ) {
         Text(stringResource(Res.string.clean_unknown_nodes))
         Spacer(Modifier.weight(1f))
-        Switch(
-            checked = onlyUnknownNodes,
-            onCheckedChange = null,
-            modifier = Modifier.minimumInteractiveComponentSize(),
-        )
     }
 }
 

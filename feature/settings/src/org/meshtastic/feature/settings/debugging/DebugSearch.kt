@@ -48,6 +48,7 @@ import org.meshtastic.core.resources.debug_search_clear
 import org.meshtastic.core.resources.debug_search_next
 import org.meshtastic.core.resources.debug_search_prev
 import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.FileDownload
@@ -163,7 +164,17 @@ fun DebugSearchState(
     var customFilterText by rememberSaveable { mutableStateOf("") }
 
     Column(modifier = modifier.background(color = colorScheme.background).padding(8.dp)) {
-        Row(
+        SidedRow(
+            control = {
+                onExportLogs?.let { onExport ->
+                    IconButton(onClick = onExport) {
+                        Icon(
+                            imageVector = MeshtasticIcons.FileDownload,
+                            contentDescription = stringResource(Res.string.debug_logs_export),
+                        )
+                    }
+                }
+            },
             modifier = Modifier.fillMaxWidth().background(colorScheme.background),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -185,14 +196,6 @@ fun DebugSearchState(
                 logs = logs,
                 modifier = Modifier,
             )
-            onExportLogs?.let { onExport ->
-                IconButton(onClick = onExport) {
-                    Icon(
-                        imageVector = MeshtasticIcons.FileDownload,
-                        contentDescription = stringResource(Res.string.debug_logs_export),
-                    )
-                }
-            }
         }
     }
     DebugActiveFilters(

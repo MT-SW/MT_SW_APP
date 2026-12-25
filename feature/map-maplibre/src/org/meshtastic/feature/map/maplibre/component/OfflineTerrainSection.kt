@@ -19,7 +19,6 @@ package org.meshtastic.feature.map.maplibre.component
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.IconButton
@@ -58,6 +57,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -195,7 +195,12 @@ private fun TerrainDownloadControls(
 
 @Composable
 private fun DownloadedTerrainRow(region: OfflineTerrainRegion, onShow: () -> Unit, onDelete: () -> Unit) {
-    Row(
+    SidedRow(
+        control = {
+            IconButton(onClick = onDelete) {
+                Icon(imageVector = MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
+            }
+        },
         modifier =
         Modifier.fillMaxWidth()
             .padding(vertical = 4.dp)
@@ -221,9 +226,6 @@ private fun DownloadedTerrainRow(region: OfflineTerrainRegion, onShow: () -> Uni
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        }
-        IconButton(onClick = onDelete) {
-            Icon(imageVector = MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
         }
     }
 }

@@ -96,6 +96,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.SwitchPreference
@@ -296,7 +297,15 @@ internal fun TakServerSection(
                 onItemSelected = onChannelSelected,
             )
             HorizontalDivider()
-            Row(
+            SidedRow(
+                control = {
+                    IconButton(onClick = onExport) {
+                        Icon(
+                            imageVector = MeshtasticIcons.Share,
+                            contentDescription = stringResource(Res.string.export_tak_data_package),
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -312,12 +321,6 @@ internal fun TakServerSection(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                IconButton(onClick = onExport) {
-                    Icon(
-                        imageVector = MeshtasticIcons.Share,
-                        contentDescription = stringResource(Res.string.export_tak_data_package),
-                    )
-                }
             }
             Text(
                 text = stringResource(Res.string.tak_server_certs_notice),
@@ -326,7 +329,15 @@ internal fun TakServerSection(
                 modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp),
             )
             HorizontalDivider()
-            Row(
+            SidedRow(
+                control = {
+                    IconButton(onClick = onRegenerateCertificates) {
+                        Icon(
+                            imageVector = MeshtasticIcons.Refresh,
+                            contentDescription = stringResource(Res.string.tak_server_regenerate_certs),
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -340,12 +351,6 @@ internal fun TakServerSection(
                         text = stringResource(Res.string.tak_server_regenerate_certs_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                IconButton(onClick = onRegenerateCertificates) {
-                    Icon(
-                        imageVector = MeshtasticIcons.Refresh,
-                        contentDescription = stringResource(Res.string.tak_server_regenerate_certs),
                     )
                 }
             }
@@ -497,7 +502,17 @@ internal fun TakMeshTestCardContent(
     val v1Results = results.filter { it.protocol == TakProtocol.V1 }
 
     TitledCard(title = stringResource(Res.string.tak_server_test_card_title)) {
-        Row(
+        SidedRow(
+            control = {
+                if (isRunning) {
+                    ProgressSpinner()
+                } else {
+                    Button(onClick = onRunTests) {
+                        Icon(imageVector = MeshtasticIcons.PlayArrow, contentDescription = null)
+                        Text(stringResource(Res.string.tak_server_test_run))
+                    }
+                }
+            },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
@@ -512,14 +527,6 @@ internal fun TakMeshTestCardContent(
                     },
                     style = MaterialTheme.typography.bodyLarge,
                 )
-            }
-            if (isRunning) {
-                ProgressSpinner()
-            } else {
-                Button(onClick = onRunTests) {
-                    Icon(imageVector = MeshtasticIcons.PlayArrow, contentDescription = null)
-                    Text(stringResource(Res.string.tak_server_test_run))
-                }
             }
         }
 

@@ -285,11 +285,13 @@ import org.meshtastic.core.ui.component.PickField
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SegmentedButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
+import org.meshtastic.core.ui.component.buttonsOnLeft
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
@@ -1324,7 +1326,18 @@ private fun OwnFileWarning(modifier: Modifier = Modifier) {
 @Composable
 private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFileChange: (Boolean) -> Unit) {
     StyledCard(modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        SidedRow(
+            control = {
+                if (!unidentified) {
+                    val left = buttonsOnLeft()
+                    if (!left) Spacer(Modifier.width(8.dp))
+                    Switch(checked = customFile, onCheckedChange = onCustomFileChange)
+                    if (left) Spacer(Modifier.width(12.dp))
+                }
+            },
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text =
@@ -1349,10 +1362,6 @@ private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFile
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-            if (!unidentified) {
-                Spacer(Modifier.width(8.dp))
-                Switch(checked = customFile, onCheckedChange = onCustomFileChange)
             }
         }
     }
@@ -2205,7 +2214,15 @@ internal fun WipeDeviceToggle(
     val enabled = refusal == null
     StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(
+            SidedRow(
+                control = {
+                    Switch(
+                        checked = wipeDevice && enabled,
+                        onCheckedChange = null,
+                        enabled = enabled,
+                        modifier = Modifier.minimumInteractiveComponentSize(),
+                    )
+                },
                 modifier =
                 Modifier.toggleable(
                     value = wipeDevice && enabled,
@@ -2214,6 +2231,7 @@ internal fun WipeDeviceToggle(
                     onValueChange = onWipeDeviceChange,
                 ),
                 verticalAlignment = Alignment.CenterVertically,
+                gap = 8.dp,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -2230,13 +2248,6 @@ internal fun WipeDeviceToggle(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Spacer(Modifier.width(8.dp))
-                Switch(
-                    checked = wipeDevice && enabled,
-                    onCheckedChange = null,
-                    enabled = enabled,
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                )
             }
             refusal?.let {
                 Spacer(Modifier.height(4.dp))

@@ -172,6 +172,7 @@ fun EmojiPickerDialog(
         remember(viewModel.customEmojiFrequency) { derivedStateOf { parseRecents(viewModel.customEmojiFrequency) } }
 
     ModalBottomSheet(
+        topRowTaken = true,
         onDismissRequest = onDismiss,
         sheetState =
         rememberBottomSheetState(

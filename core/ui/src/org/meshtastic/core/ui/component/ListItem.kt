@@ -127,7 +127,7 @@ fun SwitchListItem(
         enabled = enabled,
         leadingIcon = leadingIcon,
         leadingIconTint = leadingIconTint,
-        trailingContent = { Switch(checked = checked, enabled = enabled, onCheckedChange = null) },
+        control = { Switch(checked = checked, enabled = enabled, onCheckedChange = null) },
         onClick = onClick,
     )
 }
@@ -158,7 +158,11 @@ fun BasicListItem(
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     onLongClickLabel: String? = null,
+    /** A switch or button of the row: at its end, or before the icon for the left-handed. Replaces [trailingContent]. */
+    control: @Composable (() -> Unit)? = null,
 ) {
+    val icon = leadingIcon.icon(leadingIconTint)
+    val slots = control?.let { rowSlots(it, icon) } ?: RowSlots(icon, trailingContent)
     // The assistant can point at a setting by its title: the row then blinks (see [assistantHighlight]).
     // MT_SW: the highlight under the pointer has rounded corners, not the sharp ones of a rectangle.
     val marked = modifier.assistantHighlight(text).clip(RoundedCornerShape(ROW_CORNER_DP.dp))
@@ -171,8 +175,8 @@ fun BasicListItem(
             onLongClick = onLongClick,
             onLongClickLabel = onLongClickLabel,
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            leadingContent = leadingIcon.icon(leadingIconTint),
-            trailingContent = trailingContent,
+            leadingContent = slots.leading,
+            trailingContent = slots.trailing,
             supportingContent = supportingText?.let { { Text(text = it, color = supportingTextColor) } },
             content = { Text(text = text, color = textColor) },
         )
@@ -204,8 +208,8 @@ fun BasicListItem(
             ),
             content = { Text(text = text, color = textColor) },
             supportingContent = supportingText?.let { { Text(text = it, color = supportingTextColor) } },
-            leadingContent = leadingIcon.icon(leadingIconTint),
-            trailingContent = trailingContent,
+            leadingContent = slots.leading,
+            trailingContent = slots.trailing,
         )
     }
 }

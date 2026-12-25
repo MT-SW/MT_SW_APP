@@ -18,7 +18,6 @@ package org.meshtastic.feature.discovery.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,6 +65,7 @@ import org.meshtastic.core.ui.component.EmptyState
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -162,7 +162,19 @@ private fun SessionListItem(session: DiscoverySessionEntity, onClick: () -> Unit
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = sessionDescription },
     ) {
-        Row(modifier = Modifier.padding(16.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        SidedRow(
+            control = {
+                IconButton(onClick = { showDeleteDialog = true }) {
+                    Icon(
+                        imageVector = MeshtasticIcons.Delete,
+                        contentDescription = stringResource(Res.string.discovery_delete_session),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                }
+            },
+            modifier = Modifier.padding(16.dp).fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             CompletionStatusIcon(session.completionStatus)
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
@@ -178,13 +190,6 @@ private fun SessionListItem(session: DiscoverySessionEntity, onClick: () -> Unit
                     text = uniqueNodes,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            IconButton(onClick = { showDeleteDialog = true }) {
-                Icon(
-                    imageVector = MeshtasticIcons.Delete,
-                    contentDescription = stringResource(Res.string.discovery_delete_session),
-                    tint = MaterialTheme.colorScheme.error,
                 )
             }
         }

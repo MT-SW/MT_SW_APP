@@ -149,6 +149,7 @@ import org.meshtastic.core.ui.component.OpenInPanelButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SecurityIcon
 import org.meshtastic.core.ui.component.SideMotion
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.elementLook
@@ -299,7 +300,12 @@ fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: N
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 border = nodeBorderStroke(nodeColor, active = true),
             ) {
-                Row(
+                SidedRow(
+                    control = {
+                        IconButton(onClick = onClearReply) {
+                            Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.cancel_reply))
+                        }
+                    },
                     modifier = Modifier.padding(start = 10.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -332,9 +338,6 @@ fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: N
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
-                    }
-                    IconButton(onClick = onClearReply) {
-                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.cancel_reply))
                     }
                 }
             }

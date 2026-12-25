@@ -61,6 +61,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.inputFieldColors
@@ -128,13 +129,17 @@ fun FilterSettingsScreen(viewModel: FilterSettingsViewModel, onBack: () -> Unit)
 @Composable
 internal fun FilterEnableCard(enabled: Boolean, onToggle: (Boolean) -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Row(
+        SidedRow(
+            control = {
+                Switch(checked = enabled, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+            },
             modifier =
             Modifier.fillMaxWidth()
                 .toggleable(value = enabled, role = Role.Switch, onValueChange = onToggle)
                 .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
+            leftGap = 12.dp,
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(stringResource(Res.string.filter_enable), style = MaterialTheme.typography.titleMediumEmphasized)
@@ -144,7 +149,6 @@ internal fun FilterEnableCard(enabled: Boolean, onToggle: (Boolean) -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Switch(checked = enabled, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
         }
     }
 }
@@ -186,7 +190,12 @@ private fun FilterWordItem(word: String, onRemove: () -> Unit) {
     val displayText = if (isRegex) word.removePrefix("regex:") else word
 
     Card(modifier = Modifier.fillMaxWidth()) {
-        Row(
+        SidedRow(
+            control = {
+                IconButton(onClick = onRemove) {
+                    Icon(MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
+                }
+            },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -199,9 +208,6 @@ private fun FilterWordItem(word: String, onRemove: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-            IconButton(onClick = onRemove) {
-                Icon(MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
             }
         }
     }

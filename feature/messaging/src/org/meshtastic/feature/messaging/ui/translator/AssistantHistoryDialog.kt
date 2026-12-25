@@ -19,7 +19,6 @@ package org.meshtastic.feature.messaging.ui.translator
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.IconButton
@@ -40,6 +39,7 @@ import org.meshtastic.core.resources.assistant_new
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -64,7 +64,15 @@ fun AssistantHistoryDialog(
         } else {
             Column {
                 chats.forEach { chat ->
-                    Row(
+                    SidedRow(
+                        control = {
+                            IconButton(onClick = { onDelete(chat) }) {
+                                Icon(
+                                    MeshtasticIcons.Delete,
+                                    contentDescription = stringResource(Res.string.assistant_delete),
+                                )
+                            }
+                        },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                         modifier = Modifier.fillMaxWidth().clickable { onOpen(chat) }.padding(vertical = 4.dp),
@@ -76,12 +84,6 @@ fun AssistantHistoryDialog(
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.weight(1f),
                         )
-                        IconButton(onClick = { onDelete(chat) }) {
-                            Icon(
-                                MeshtasticIcons.Delete,
-                                contentDescription = stringResource(Res.string.assistant_delete),
-                            )
-                        }
                     }
                 }
             }

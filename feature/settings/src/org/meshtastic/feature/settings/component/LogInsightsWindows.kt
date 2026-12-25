@@ -52,6 +52,7 @@ import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollWithBar
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.icon.BarChart
 import org.meshtastic.core.ui.icon.MeshHub
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -87,7 +88,11 @@ private fun LogSummaryWindow(onDismiss: () -> Unit) {
     val now = nowMillis
     ModalBottomSheet(onDismissRequest = onDismiss) {
         ScrollWithBar(contentModifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(Res.string.log_insights_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(Res.string.log_insights_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.crossRoom(44.dp),
+            )
             Text(
                 text = stringResource(Res.string.log_insights_since, minutesAgo(now, summary.sinceMillis)),
                 style = MaterialTheme.typography.bodySmall,
@@ -144,7 +149,11 @@ private fun LinkQualityWindow(onDismiss: () -> Unit) {
     val now = nowMillis
     ModalBottomSheet(onDismissRequest = onDismiss) {
         ScrollWithBar(contentModifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(Res.string.link_quality_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(Res.string.link_quality_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.crossRoom(44.dp),
+            )
             Text(
                 text = stringResource(Res.string.log_insights_since, minutesAgo(now, summary.sinceMillis)),
                 style = MaterialTheme.typography.bodySmall,

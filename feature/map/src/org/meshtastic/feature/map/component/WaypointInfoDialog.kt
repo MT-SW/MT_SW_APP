@@ -109,7 +109,7 @@ fun WaypointInfoDialog(
                         role = Role.Switch
                         toggleableState = ToggleableState(alertsEnabled)
                     },
-                    trailingContent = { Switch(checked = alertsEnabled, onCheckedChange = null) },
+                    control = { Switch(checked = alertsEnabled, onCheckedChange = null) },
                     onClick = { onToggleAlerts(!alertsEnabled) },
                 )
             }

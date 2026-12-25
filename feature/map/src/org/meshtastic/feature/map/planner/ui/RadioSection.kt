@@ -93,6 +93,7 @@ import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
@@ -420,7 +421,15 @@ private fun ClutterStatusBlock(status: PlannerClutterStatus) {
 
 @Composable
 private fun WeatherStatusBlock(state: PlannerUiState, vm: PlannerViewModel) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    SidedRow(
+        control = {
+            IconButton(onClick = { vm.refreshWeather() }) {
+                Icon(MeshtasticIcons.Refresh, contentDescription = stringResource(Res.string.planner_weather_refresh))
+            }
+        },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         val status = state.weather
         when (status) {
             PlannerWeatherStatus.Idle ->
@@ -462,9 +471,6 @@ private fun WeatherStatusBlock(state: PlannerUiState, vm: PlannerViewModel) {
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.weight(1f),
                 )
-        }
-        IconButton(onClick = { vm.refreshWeather() }) {
-            Icon(MeshtasticIcons.Refresh, contentDescription = stringResource(Res.string.planner_weather_refresh))
         }
     }
     val ready = state.weather as? PlannerWeatherStatus.Ready

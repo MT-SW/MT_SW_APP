@@ -65,10 +65,13 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.ListItem as StyledListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.rowSlots
+import org.meshtastic.core.ui.component.sideInset
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Hiking
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -83,7 +86,6 @@ import org.meshtastic.feature.map.trip.TripArchive
 import org.meshtastic.feature.map.trip.TripShare
 import org.meshtastic.feature.map.trip.TripStore
 import org.meshtastic.feature.map.trip.stats
-import org.meshtastic.core.ui.component.ListItem as StyledListItem
 
 /**
  * MT_SW: the "Hikes" entry of the map layers menu. It opens a window with everything about hikes: recording the own
@@ -146,7 +148,7 @@ private fun TripsWindow(onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         ScrollWithBar {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = SHEET_CROSS_INSET_DP.dp),
+                modifier = Modifier.fillMaxWidth().sideInset(SHEET_CROSS_INSET_DP.dp, other = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -173,18 +175,7 @@ private fun TripsWindow(onDismiss: () -> Unit) {
                 )
             }
             trips.forEach { trip ->
-                ListItem(
-                    modifier = Modifier.clickable { openId = trip.id },
-                    content = { Text(trip.name) },
-                    supportingContent = {
-                        val stats = trip.stats()
-                        Text(
-                            stringResource(Res.string.trips_item, trip.distanceMeters.toInt(), trip.photoCount) +
-                                " · " +
-                                stats.durationText,
-                        )
-                    },
-                    trailingContent = {
+                val slots = rowSlots(control = {
                         Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
                             val shown = trip.id in visible
                             IconToggleButton(checked = shown, onCheckedChange = { store.setVisible(trip.id, it) }) {
@@ -215,7 +206,20 @@ private fun TripsWindow(onDismiss: () -> Unit) {
                                 )
                             }
                         }
+                    })
+                ListItem(
+                    modifier = Modifier.clickable { openId = trip.id },
+                    content = { Text(trip.name) },
+                    supportingContent = {
+                        val stats = trip.stats()
+                        Text(
+                            stringResource(Res.string.trips_item, trip.distanceMeters.toInt(), trip.photoCount) +
+                                " · " +
+                                stats.durationText,
+                        )
                     },
+                    leadingContent = slots.leading,
+                    trailingContent = slots.trailing,
                 )
             }
             ButtonRow {

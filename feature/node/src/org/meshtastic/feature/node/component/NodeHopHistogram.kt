@@ -59,6 +59,7 @@ import org.meshtastic.core.resources.twenty_four_hours
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import kotlin.time.Duration.Companion.hours
 
@@ -117,7 +118,7 @@ internal fun HopHistogramContent(nodes: List<Node>, window: HopWindow, onSelectW
             Text(
                 text = stringResource(Res.string.hop_histogram_title),
                 style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.semantics { heading() },
+                modifier = Modifier.crossRoom(36.dp).semantics { heading() },
             )
 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

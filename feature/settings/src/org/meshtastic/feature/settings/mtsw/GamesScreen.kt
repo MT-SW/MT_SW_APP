@@ -51,6 +51,7 @@ import org.meshtastic.core.resources.game_menu
 import org.meshtastic.core.resources.game_start
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.MainAppBar
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
@@ -126,13 +127,17 @@ private fun GameCard(game: MtswGame, best: Int, onPlay: () -> Unit) {
                     modifier = Modifier.weight(1f),
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    Button(onClick = onPlay) { Text(stringResource(Res.string.game_start)) }
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(Res.string.game_best, best),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
-                Button(onClick = onPlay) { Text(stringResource(Res.string.game_start)) }
             }
         }
     }

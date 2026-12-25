@@ -17,7 +17,6 @@
 package org.meshtastic.feature.node.component
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,6 +37,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.node_active_alert
 import org.meshtastic.core.resources.node_active_alert_hint
 import org.meshtastic.core.resources.node_away_alert
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
@@ -57,7 +57,13 @@ fun ActiveAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
         shape = MaterialTheme.shapes.extraLarge,
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    Switch(checked = nodeNum in alerts, onCheckedChange = { prefs.setNodeActiveAlert(nodeNum, it) })
+                },
+                verticalAlignment = Alignment.CenterVertically,
+                leftGap = 12.dp,
+            ) {
                 Text(
                     text = stringResource(Res.string.node_active_alert),
                     modifier = Modifier.weight(1f),
@@ -65,7 +71,6 @@ fun ActiveAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
                 )
-                Switch(checked = nodeNum in alerts, onCheckedChange = { prefs.setNodeActiveAlert(nodeNum, it) })
             }
             Spacer(Modifier.height(4.dp))
             Text(
@@ -74,13 +79,18 @@ fun ActiveAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    Switch(checked = nodeNum in away, onCheckedChange = { prefs.setNodeAwayAlert(nodeNum, it) })
+                },
+                verticalAlignment = Alignment.CenterVertically,
+                leftGap = 12.dp,
+            ) {
                 Text(
                     text = stringResource(Res.string.node_away_alert),
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                Switch(checked = nodeNum in away, onCheckedChange = { prefs.setNodeAwayAlert(nodeNum, it) })
             }
         }
     }

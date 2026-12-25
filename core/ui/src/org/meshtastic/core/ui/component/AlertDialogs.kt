@@ -206,7 +206,7 @@ fun MeshtasticDialog(
                     if (choices.isNotEmpty() && dismissable && onDismiss != null) {
                         IconButton(
                             onClick = { dismiss?.invoke() },
-                            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
+                            modifier = Modifier.align(crossCorner()).padding(4.dp),
                         ) {
                             Icon(
                                 imageVector = MeshtasticIcons.Close,

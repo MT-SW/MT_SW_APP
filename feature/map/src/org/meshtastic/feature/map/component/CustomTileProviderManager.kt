@@ -64,6 +64,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Edit
 import org.meshtastic.core.ui.icon.Icon
@@ -123,19 +124,7 @@ fun CustomTileProviderManager(
                 }
             } else {
                 items(providers, key = { it.id }) { config ->
-                    ListItem(
-                        content = { Text(config.name) },
-                        supportingContent = {
-                            Text(
-                                if (config.isLocal) {
-                                    stringResource(Res.string.local_mbtiles_file)
-                                } else {
-                                    config.urlTemplate
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        },
-                        trailingContent = {
+                    val slots = rowSlots(control = {
                             Row {
                                 if (!config.isLocal) {
                                     IconButton(
@@ -157,7 +146,21 @@ fun CustomTileProviderManager(
                                     )
                                 }
                             }
+                        })
+                    ListItem(
+                        content = { Text(config.name) },
+                        supportingContent = {
+                            Text(
+                                if (config.isLocal) {
+                                    stringResource(Res.string.local_mbtiles_file)
+                                } else {
+                                    config.urlTemplate
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                         },
+                        leadingContent = slots.leading,
+                        trailingContent = slots.trailing,
                     )
                     HorizontalDivider()
                 }

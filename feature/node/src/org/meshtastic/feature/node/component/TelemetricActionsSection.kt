@@ -60,6 +60,7 @@ import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalIconButton
 import org.meshtastic.core.ui.component.HintBubble
 import org.meshtastic.core.ui.component.TooltipBox
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
@@ -255,23 +256,7 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
     val requestDescription = stringResource(Res.string.hint_request_now, description)
 
     Column {
-        ListItem(
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            leadingContent = {
-                Icon(
-                    imageVector = vectorResource(feature.icon),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            },
-            content = {
-                Text(
-                    text = stringResource(feature.titleRes),
-                    style = MaterialTheme.typography.bodyLargeEmphasized,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            },
-            trailingContent = {
+        val slots = rowSlots(control = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     AnimatedVisibility(visible = hasLogs) {
                         TooltipBox(
@@ -322,7 +307,24 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
                         }
                     }
                 }
+            }, icon = {
+                Icon(
+                    imageVector = vectorResource(feature.icon),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            })
+        ListItem(
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            leadingContent = slots.leading,
+            content = {
+                Text(
+                    text = stringResource(feature.titleRes),
+                    style = MaterialTheme.typography.bodyLargeEmphasized,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
             },
+            trailingContent = slots.trailing,
         )
 
         ExpandMotion(visible = showContent) {

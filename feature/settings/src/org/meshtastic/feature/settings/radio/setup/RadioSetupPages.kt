@@ -99,6 +99,7 @@ import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.OnboardingNotice
 import org.meshtastic.core.ui.component.OnboardingPageHeader
 import org.meshtastic.core.ui.component.RadioButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Icon
@@ -417,7 +418,22 @@ private fun BeaconOfferRow(
 ) {
     val joinOption = remember(offer, lora, channels) { offer.beacon.beaconJoinOption(lora, channels) }
     Card(modifier = Modifier.fillMaxWidth()) {
-        Row(
+        SidedRow(
+            control = {
+                // Add merges the channel into a free slot with no reboot; Join retunes the radio. NONE has no channel.
+                val label =
+                    if (joinOption == BeaconJoinOption.ADD) {
+                        Res.string.mesh_beacon_offer_add
+                    } else {
+                        Res.string.mesh_beacon_offer_join
+                    }
+                Button(
+                    onClick = { offer.beacon.toJoinChannelSet(joinOption, lora)?.let(onJoin) },
+                    enabled = canWrite && joinOption != BeaconJoinOption.NONE,
+                ) {
+                    Text(stringResource(label))
+                }
+            },
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -434,19 +450,6 @@ private fun BeaconOfferRow(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            }
-            // Add merges the channel into a free slot with no reboot; Join retunes the radio. NONE has no channel.
-            val label =
-                if (joinOption == BeaconJoinOption.ADD) {
-                    Res.string.mesh_beacon_offer_add
-                } else {
-                    Res.string.mesh_beacon_offer_join
-                }
-            Button(
-                onClick = { offer.beacon.toJoinChannelSet(joinOption, lora)?.let(onJoin) },
-                enabled = canWrite && joinOption != BeaconJoinOption.NONE,
-            ) {
-                Text(stringResource(label))
             }
         }
     }

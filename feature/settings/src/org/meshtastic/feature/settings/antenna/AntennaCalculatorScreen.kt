@@ -275,9 +275,11 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MainAppBar
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
@@ -678,7 +680,18 @@ private fun SetupsSection(
                 )
             }
             setups.forEach { setup ->
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                SidedRow(
+                    control = {
+                        Column(horizontalAlignment = buttonsAlignment()) {
+                            TextButton(onClick = { onLoad(setup) }) { Text(stringResource(Res.string.antenna_setup_load)) }
+                            TextButton(onClick = { onDelete(setup) }) {
+                                Text(stringResource(Res.string.antenna_setup_delete))
+                            }
+                        }
+                    },
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
                     Column(Modifier.weight(1f)) {
                         Text(setup.name, style = MaterialTheme.typography.bodyLarge)
                         Text(
@@ -688,12 +701,6 @@ private fun SetupsSection(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                    }
-                    Column(horizontalAlignment = Alignment.End) {
-                        TextButton(onClick = { onLoad(setup) }) { Text(stringResource(Res.string.antenna_setup_load)) }
-                        TextButton(onClick = { onDelete(setup) }) {
-                            Text(stringResource(Res.string.antenna_setup_delete))
-                        }
                     }
                 }
             }
@@ -1143,33 +1150,38 @@ private fun FeederEditor(cfg: FeederConfig, mhz: Double, sep: String, onChange: 
         onItemSelected = { id -> FeederBuilder.presets.firstOrNull { it.id == id }?.let { onChange(it.config) } },
     )
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        SidedRow(
+            control = {
+                TextButton(
+                    onClick = { onChange(FeederBuilder.resize(cfg, count - 1)) },
+                    enabled = count > 0,
+                    modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
+                    contentPadding = PaddingValues(0.dp),
+                ) {
+                    Icon(MeshtasticIcons.Remove, contentDescription = "−", modifier = Modifier.size(COUNT_ICON.dp))
+                }
+                Text(
+                    count.toString(),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                )
+                TextButton(
+                    onClick = { onChange(FeederBuilder.resize(cfg, count + 1)) },
+                    enabled = count < FeederBuilder.MAX_CONNECTORS,
+                    modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
+                    contentPadding = PaddingValues(0.dp),
+                ) {
+                    Icon(MeshtasticIcons.Add, contentDescription = "+", modifier = Modifier.size(COUNT_ICON.dp))
+                }
+            },
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Text(
                 stringResource(Res.string.planner_feeder_connector_count),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            TextButton(
-                onClick = { onChange(FeederBuilder.resize(cfg, count - 1)) },
-                enabled = count > 0,
-                modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
-                contentPadding = PaddingValues(0.dp),
-            ) {
-                Icon(MeshtasticIcons.Remove, contentDescription = "−", modifier = Modifier.size(COUNT_ICON.dp))
-            }
-            Text(
-                count.toString(),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(horizontal = 8.dp),
-            )
-            TextButton(
-                onClick = { onChange(FeederBuilder.resize(cfg, count + 1)) },
-                enabled = count < FeederBuilder.MAX_CONNECTORS,
-                modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
-                contentPadding = PaddingValues(0.dp),
-            ) {
-                Icon(MeshtasticIcons.Add, contentDescription = "+", modifier = Modifier.size(COUNT_ICON.dp))
-            }
         }
     }
     for (i in 0 until count) {

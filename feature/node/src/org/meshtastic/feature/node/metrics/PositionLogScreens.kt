@@ -87,6 +87,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.CenterFocusStrong
 import org.meshtastic.core.ui.icon.Delete
@@ -280,15 +281,19 @@ private fun TrackIconLegend(showHud: Boolean, showSnr: Boolean) {
     var expanded by rememberSaveable { mutableStateOf(true) }
     Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    TextButton(onClick = { expanded = !expanded }) {
+                        Text(stringResource(if (expanded) Res.string.track_legend_hide else Res.string.track_legend_show))
+                    }
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     text = stringResource(Res.string.track_legend_title),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = { expanded = !expanded }) {
-                    Text(stringResource(if (expanded) Res.string.track_legend_hide else Res.string.track_legend_show))
-                }
             }
             ExpandMotion(visible = expanded) {
                 if (showHud) LegendRow(MeshtasticIcons.CenterFocusStrong, Res.string.track_legend_hud)

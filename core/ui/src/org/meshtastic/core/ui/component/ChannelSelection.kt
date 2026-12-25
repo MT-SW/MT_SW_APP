@@ -39,22 +39,29 @@ fun ChannelSelection(
     onSelected: (Boolean) -> Unit,
     channel: Channel,
     supportingContent: (@Composable () -> Unit)? = null,
-) = ChannelItem(
-    index = index,
-    title = title,
-    enabled = enabled,
-    selection = ChannelItemSelection(selected = isSelected, onSelectedChange = onSelected),
-    supportingContent = supportingContent,
 ) {
-    SecurityIcon(channel)
-    Spacer(modifier = Modifier.width(10.dp))
-    // The row is the toggle, so the checkbox only displays state; its interactive-size box keeps the row's layout.
-    Checkbox(
+    val checkbox: @Composable () -> Unit = {
+        // The row is the toggle, so the checkbox only displays state; its interactive-size box keeps the row's layout.
+        Checkbox(
+            enabled = enabled,
+            checked = isSelected,
+            onCheckedChange = null,
+            modifier = Modifier.minimumInteractiveComponentSize(),
+        )
+    }
+    val left = buttonsOnLeft()
+    ChannelItem(
+        index = index,
+        title = title,
         enabled = enabled,
-        checked = isSelected,
-        onCheckedChange = null,
-        modifier = Modifier.minimumInteractiveComponentSize(),
-    )
+        selection = ChannelItemSelection(selected = isSelected, onSelectedChange = onSelected),
+        supportingContent = supportingContent,
+        leading = checkbox.takeIf { left },
+    ) {
+        SecurityIcon(channel)
+        Spacer(modifier = Modifier.width(10.dp))
+        if (!left) checkbox()
+    }
 }
 
 private data class PreviewRow(val title: String, val enabled: Boolean, val selected: Boolean, val key: Int)

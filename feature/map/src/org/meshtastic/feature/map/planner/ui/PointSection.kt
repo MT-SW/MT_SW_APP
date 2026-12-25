@@ -95,6 +95,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
@@ -208,7 +209,16 @@ private fun PointSourceLine(end: PlannerEnd, onClear: () -> Unit) {
                 PlannerPointSource.Station -> Res.string.planner_source_station_used
             },
         )
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    SidedRow(
+        control = {
+            if (end.isComplete) {
+                IconButton(onClick = onClear) {
+                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_clear_point))
+                }
+            }
+        },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.planner_source_label, sourceText),
@@ -222,11 +232,6 @@ private fun PointSourceLine(end: PlannerEnd, onClear: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-        }
-        if (end.isComplete) {
-            IconButton(onClick = onClear) {
-                Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_clear_point))
             }
         }
     }

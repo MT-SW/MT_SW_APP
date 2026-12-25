@@ -102,6 +102,7 @@ import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
@@ -178,21 +179,25 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
     var advanced by remember { mutableStateOf(false) }
     StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    IconButton(
+                        onClick = {
+                            Logger.i { "DFU: advanced settings opened" }
+                            advanced = true
+                        },
+                    ) {
+                        Icon(
+                            imageVector = MeshtasticIcons.Settings,
+                            contentDescription = stringResource(Res.string.firmware_dfu_advanced),
+                        )
+                    }
+                    InfoButton(Res.string.firmware_dfu_title, Res.string.firmware_dfu_info, tint = Color(INFO_YELLOW))
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(text = stringResource(Res.string.firmware_dfu_title), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.weight(1f))
-                IconButton(
-                    onClick = {
-                        Logger.i { "DFU: advanced settings opened" }
-                        advanced = true
-                    },
-                ) {
-                    Icon(
-                        imageVector = MeshtasticIcons.Settings,
-                        contentDescription = stringResource(Res.string.firmware_dfu_advanced),
-                    )
-                }
-                InfoButton(Res.string.firmware_dfu_title, Res.string.firmware_dfu_info, tint = Color(INFO_YELLOW))
             }
             Presets(tuning, viewModel::change)
             if (viewModel.hasLibrary) MethodChoice(tuning, viewModel::change)

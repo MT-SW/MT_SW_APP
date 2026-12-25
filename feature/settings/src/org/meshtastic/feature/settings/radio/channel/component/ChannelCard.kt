@@ -42,6 +42,7 @@ import org.meshtastic.core.resources.move_down
 import org.meshtastic.core.resources.move_up
 import org.meshtastic.core.ui.component.ChannelItem
 import org.meshtastic.core.ui.component.SecurityIcon
+import org.meshtastic.core.ui.component.buttonsOnLeft
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.KeyboardArrowDown
@@ -114,10 +115,20 @@ internal fun ChannelCard(
             ChannelActionButton(MeshtasticIcons.Close, stringResource(Res.string.delete), onDeleteClick)
         }
     } else {
-        ChannelItem(index = index, title = title, enabled = enabled, onClick = onEditClick) {
+        val delete: @Composable () -> Unit = {
+            ChannelActionButton(MeshtasticIcons.Close, stringResource(Res.string.delete), onDeleteClick)
+        }
+        val left = buttonsOnLeft()
+        ChannelItem(
+            index = index,
+            title = title,
+            enabled = enabled,
+            onClick = onEditClick,
+            leading = delete.takeIf { left },
+        ) {
             statusIcons()
             Spacer(modifier = Modifier.width(10.dp))
-            ChannelActionButton(MeshtasticIcons.Close, stringResource(Res.string.delete), onDeleteClick)
+            if (!left) delete()
         }
     }
 }

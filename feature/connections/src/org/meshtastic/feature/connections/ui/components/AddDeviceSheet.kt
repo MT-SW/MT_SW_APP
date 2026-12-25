@@ -88,7 +88,7 @@ internal fun AddDeviceDialog(
             }
         }
     } else {
-        ModalBottomSheet(onDismissRequest = onHideDialog, sheetState = sheetState) {
+        ModalBottomSheet(topRowTaken = true, onDismissRequest = onHideDialog, sheetState = sheetState) {
             AddDeviceForm(onCancel = onHideDialog, onClickAdd = onClickAdd)
         }
     }

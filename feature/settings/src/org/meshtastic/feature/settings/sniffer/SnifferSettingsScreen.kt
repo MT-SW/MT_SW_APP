@@ -78,6 +78,7 @@ import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.settings.export.rememberLogExportSaver
@@ -383,7 +384,10 @@ fun SnifferSettingsScreen(
 
 @Composable
 private fun LoadedLogBanner(fileName: String, onDismiss: () -> Unit) {
-    Row(
+    SidedRow(
+        control = {
+            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.sniffer_dismiss_loaded_file)) }
+        },
         modifier =
         Modifier.fillMaxWidth()
             .background(MaterialTheme.colorScheme.secondaryContainer)
@@ -396,7 +400,6 @@ private fun LoadedLogBanner(fileName: String, onDismiss: () -> Unit) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
-        TextButton(onClick = onDismiss) { Text(stringResource(Res.string.sniffer_dismiss_loaded_file)) }
     }
 }
 

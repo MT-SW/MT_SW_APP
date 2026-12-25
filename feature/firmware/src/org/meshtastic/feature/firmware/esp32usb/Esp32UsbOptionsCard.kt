@@ -78,6 +78,7 @@ import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
@@ -124,27 +125,31 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
     }
     StyledCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            SidedRow(
+                control = {
+                    IconButton(
+                        onClick = {
+                            Logger.i { "ESP32 USB: advanced settings opened" }
+                            window = true
+                        },
+                    ) {
+                        Icon(
+                            imageVector = MeshtasticIcons.Settings,
+                            contentDescription = stringResource(Res.string.firmware_esp_usb_advanced),
+                        )
+                    }
+                    InfoButton(
+                        Res.string.firmware_esp_usb_title,
+                        Res.string.firmware_esp_usb_info,
+                        tint = Color(INFO_YELLOW),
+                    )
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(Res.string.firmware_esp_usb_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = {
-                        Logger.i { "ESP32 USB: advanced settings opened" }
-                        window = true
-                    },
-                ) {
-                    Icon(
-                        imageVector = MeshtasticIcons.Settings,
-                        contentDescription = stringResource(Res.string.firmware_esp_usb_advanced),
-                    )
-                }
-                InfoButton(
-                    Res.string.firmware_esp_usb_title,
-                    Res.string.firmware_esp_usb_info,
-                    tint = Color(INFO_YELLOW),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

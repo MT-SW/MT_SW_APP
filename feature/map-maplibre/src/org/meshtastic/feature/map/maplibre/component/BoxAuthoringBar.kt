@@ -16,10 +16,7 @@
  */
 package org.meshtastic.feature.map.maplibre.component
 
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,10 +26,11 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
-import org.meshtastic.core.resources.geofence_circle_hint
 import org.meshtastic.core.resources.geofence_box_use_view
+import org.meshtastic.core.resources.geofence_circle_hint
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 
 /**
@@ -42,18 +40,20 @@ import org.meshtastic.core.ui.component.TextButton
 @Composable
 internal fun BoxAuthoringBar(onCancel: () -> Unit, onUseVisibleRegion: () -> Unit, modifier: Modifier = Modifier) {
     Card(modifier = modifier) {
-        Row(
+        SidedRow(
+            control = {
+                TextButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
+                Button(onClick = onUseVisibleRegion) { Text(stringResource(Res.string.geofence_box_use_view)) }
+            },
             modifier = Modifier.padding(horizontal = ROW_PADDING_H.dp, vertical = ROW_PADDING_V.dp),
             verticalAlignment = Alignment.CenterVertically,
+            gap = GAP.dp,
         ) {
             Text(
                 text = stringResource(Res.string.geofence_circle_hint),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Spacer(modifier = Modifier.width(GAP.dp))
-            TextButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
-            Button(onClick = onUseVisibleRegion) { Text(stringResource(Res.string.geofence_box_use_view)) }
         }
     }
 }

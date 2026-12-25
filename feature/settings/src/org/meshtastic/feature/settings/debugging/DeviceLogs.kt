@@ -21,7 +21,6 @@ package org.meshtastic.feature.settings.debugging
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -54,6 +53,7 @@ import org.meshtastic.core.resources.debug_logs_export_warning
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.FileDownload
 import org.meshtastic.core.ui.icon.Icon
@@ -129,7 +129,12 @@ fun DeviceLogsContent(logs: List<UiMeshLog>, modifier: Modifier = Modifier) {
     }
 
     Column(modifier = modifier.fillMaxSize().padding(8.dp)) {
-        Row(
+        SidedRow(
+            control = {
+                IconButton(onClick = { showExportWarning = true }) {
+                    Icon(MeshtasticIcons.FileDownload, contentDescription = stringResource(Res.string.debug_logs_export))
+                }
+            },
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -143,9 +148,6 @@ fun DeviceLogsContent(logs: List<UiMeshLog>, modifier: Modifier = Modifier) {
                 shape = InputFieldShape,
                 colors = inputFieldColors(),
             )
-            IconButton(onClick = { showExportWarning = true }) {
-                Icon(MeshtasticIcons.FileDownload, contentDescription = stringResource(Res.string.debug_logs_export))
-            }
         }
         if (lines.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {

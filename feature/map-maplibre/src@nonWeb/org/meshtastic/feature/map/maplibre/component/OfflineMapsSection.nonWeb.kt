@@ -88,6 +88,7 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -282,7 +283,23 @@ private fun OfflinePackRow(
     val bounds = (pack.definition as? OfflinePackDefinition.TilePyramid)?.bounds
     val showLabel = stringResource(Res.string.view_on_map)
 
-    Row(
+    SidedRow(
+        control = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val status = (progress as? DownloadProgress.Healthy)?.status
+                if (status == DownloadStatus.Paused) {
+                    IconButton(onClick = onToggle) {
+                        Icon(
+                            imageVector = MeshtasticIcons.PlayArrow,
+                            contentDescription = stringResource(Res.string.map_start_download),
+                        )
+                    }
+                }
+                IconButton(onClick = onDelete) {
+                    Icon(imageVector = MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
+                }
+            }
+        },
         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -311,20 +328,6 @@ private fun OfflinePackRow(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            val status = (progress as? DownloadProgress.Healthy)?.status
-            if (status == DownloadStatus.Paused) {
-                IconButton(onClick = onToggle) {
-                    Icon(
-                        imageVector = MeshtasticIcons.PlayArrow,
-                        contentDescription = stringResource(Res.string.map_start_download),
-                    )
-                }
-            }
-            IconButton(onClick = onDelete) {
-                Icon(imageVector = MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
             }
         }
     }

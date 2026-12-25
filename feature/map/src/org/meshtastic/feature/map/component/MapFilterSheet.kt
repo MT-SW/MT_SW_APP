@@ -71,7 +71,9 @@ import org.meshtastic.core.resources.show_waypoints
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.ModalBottomSheet
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.label
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Distance
 import org.meshtastic.core.ui.icon.Favorite
@@ -122,7 +124,7 @@ internal fun MapFilterSheetContent(filterState: BaseMapViewModel.MapFilterState,
             Text(
                 text = stringResource(Res.string.map_filter_title),
                 style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.crossRoom(44.dp).padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
             SectionTitle(stringResource(Res.string.map_filter_display_title))
@@ -337,17 +339,18 @@ private fun FilterToggle(
     icon: ImageVector? = null,
     supporting: String? = null,
 ) {
-    ListItem(
-        content = { Text(label) },
-        supportingContent = supporting?.let { { Text(it) } },
-        modifier = Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() }),
-        leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
-        trailingContent = {
+    val slots = rowSlots(control = {
             Checkbox(
                 checked = checked,
                 onCheckedChange = null,
                 modifier = Modifier.minimumInteractiveComponentSize(),
             )
-        },
+        }, icon = icon?.let { { Icon(imageVector = it, contentDescription = null) } })
+    ListItem(
+        content = { Text(label) },
+        supportingContent = supporting?.let { { Text(it) } },
+        modifier = Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() }),
+        leadingContent = slots.leading,
+        trailingContent = slots.trailing,
     )
 }

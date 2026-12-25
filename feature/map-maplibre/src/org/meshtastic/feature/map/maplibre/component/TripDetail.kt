@@ -140,6 +140,7 @@ import org.meshtastic.core.ui.component.ScrollWithBar
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.sideInset
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -223,7 +224,7 @@ internal fun TripDetailWindow(tripId: String, focusStopId: String? = null, onDis
             contentModifier = Modifier.padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Box(modifier = Modifier.padding(end = SHEET_CROSS_INSET_DP.dp)) { NameField(trip, store) }
+            Box(modifier = Modifier.sideInset(SHEET_CROSS_INSET_DP.dp)) { NameField(trip, store) }
             val stats = remember(trip) { trip.stats() }
             Text(
                 text =

@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.antenna.CableDb
 import org.meshtastic.core.model.antenna.FeederBuilder
+import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.planner_feeder_approximate
 import org.meshtastic.core.resources.planner_feeder_breakdown
@@ -74,6 +75,7 @@ import org.meshtastic.core.resources.planner_unit_db
 import org.meshtastic.core.resources.planner_unit_db_per_m
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -81,7 +83,6 @@ import org.meshtastic.core.ui.icon.Remove
 import org.meshtastic.feature.map.planner.state.PlannerEnd
 import org.meshtastic.feature.map.planner.state.PlannerSide
 import org.meshtastic.feature.map.planner.state.PlannerViewModel
-import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 
 private const val MAX_FEEDER_DB = 100.0
 private const val MAX_SECTION_LENGTH_M = 1000.0
@@ -151,25 +152,29 @@ private fun FeederBuilderUi(side: PlannerSide, end: PlannerEnd, vm: PlannerViewM
             options = FeederBuilder.presets.map { it.id to presetName(it.id) },
             onSelect = { vm.applyFeederPreset(side, it) },
         )
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        SidedRow(
+            control = {
+                IconButton(
+                    onClick = { vm.resizeFeederConnectors(side, count - 1) },
+                    enabled = count > 0,
+                ) {
+                    Icon(MeshtasticIcons.Remove, contentDescription = stringResource(Res.string.planner_feeder_fewer))
+                }
+                Text(text = count.toString(), style = MaterialTheme.typography.titleMedium)
+                IconButton(
+                    onClick = { vm.resizeFeederConnectors(side, count + 1) },
+                    enabled = count < FeederBuilder.MAX_CONNECTORS,
+                ) {
+                    Icon(MeshtasticIcons.Add, contentDescription = stringResource(Res.string.planner_feeder_more))
+                }
+            },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 text = stringResource(Res.string.planner_feeder_connector_count),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
-            IconButton(
-                onClick = { vm.resizeFeederConnectors(side, count - 1) },
-                enabled = count > 0,
-            ) {
-                Icon(MeshtasticIcons.Remove, contentDescription = stringResource(Res.string.planner_feeder_fewer))
-            }
-            Text(text = count.toString(), style = MaterialTheme.typography.titleMedium)
-            IconButton(
-                onClick = { vm.resizeFeederConnectors(side, count + 1) },
-                enabled = count < FeederBuilder.MAX_CONNECTORS,
-            ) {
-                Icon(MeshtasticIcons.Add, contentDescription = stringResource(Res.string.planner_feeder_more))
-            }
         }
         for (i in 0 until count) {
             val connectorId = cfg.connectorIds[i]

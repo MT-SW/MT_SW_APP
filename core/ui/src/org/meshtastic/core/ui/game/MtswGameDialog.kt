@@ -70,6 +70,8 @@ import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.SidedButtons
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.WindowDialog
 import org.meshtastic.core.ui.component.WindowKind
@@ -129,8 +131,25 @@ fun MtswGameDialog(
         Surface(modifier = motion.modifier.then(modifier).fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 StyledCard(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    SidedRow(
+                        control = {
+                            SidedButtons(
+                                {
+                                    IconButton(onClick = { askReset = true }) {
+                                        Icon(MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.game_reset))
+                                    }
+                                },
+                                {
+                                    InfoButton(game.title, game.info)
+                                },
+                                {
+                                    IconButton(onClick = close) {
+                                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                                    }
+                                },
+                            )
+                        },
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -143,13 +162,6 @@ fun MtswGameDialog(
                             modifier = Modifier.weight(1f).padding(start = 8.dp),
                             style = MaterialTheme.typography.titleLarge,
                         )
-                        IconButton(onClick = { askReset = true }) {
-                            Icon(MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.game_reset))
-                        }
-                        InfoButton(game.title, game.info)
-                        IconButton(onClick = close) {
-                            Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
-                        }
                     }
                 }
                 if (status != null) {

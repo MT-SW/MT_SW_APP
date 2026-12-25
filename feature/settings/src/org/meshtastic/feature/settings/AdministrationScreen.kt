@@ -19,7 +19,6 @@ package org.meshtastic.feature.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -49,6 +48,7 @@ import org.meshtastic.core.resources.preserve_favorites
 import org.meshtastic.core.resources.reboot_into_dfu_warning
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ListItem
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -197,7 +197,16 @@ internal fun AdminActionDialog(
             title = "${stringResource(route.title)}?",
             text = {
                 if (route == AdminRoute.NODEDB_RESET) {
-                    Row(
+                    SidedRow(
+                        control = {
+                            Switch(
+                                modifier =
+                                Modifier.padding(horizontal = 16.dp, vertical = 8.dp).minimumInteractiveComponentSize(),
+                                enabled = enabled,
+                                checked = state.nodeDbResetPreserveFavorites,
+                                onCheckedChange = null,
+                            )
+                        },
                         modifier =
                         Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                             .fillMaxWidth()
@@ -211,13 +220,6 @@ internal fun AdminActionDialog(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(text = stringResource(Res.string.preserve_favorites))
-                        Switch(
-                            modifier =
-                            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).minimumInteractiveComponentSize(),
-                            enabled = enabled,
-                            checked = state.nodeDbResetPreserveFavorites,
-                            onCheckedChange = null,
-                        )
                     }
                 }
             },

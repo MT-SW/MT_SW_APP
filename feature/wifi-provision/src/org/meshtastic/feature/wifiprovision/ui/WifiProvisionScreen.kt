@@ -170,9 +170,11 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SecretTextField
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Bluetooth
@@ -919,7 +921,14 @@ internal fun ConnectedContent(
         )
 
         // Hidden network toggle
-        Row(
+        SidedRow(
+            control = {
+                Switch(
+                    checked = hiddenNetwork,
+                    onCheckedChange = null,
+                    modifier = Modifier.minimumInteractiveComponentSize(),
+                )
+            },
             modifier =
             Modifier.fillMaxWidth()
                 .toggleable(
@@ -929,13 +938,9 @@ internal fun ConnectedContent(
                 ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
+            leftGap = 12.dp,
         ) {
             Text(stringResource(Res.string.wifi_provision_hidden_network), style = MaterialTheme.typography.bodyMedium)
-            Switch(
-                checked = hiddenNetwork,
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
         }
 
         // Inline provision status (matches web flasher's status chip) — animated entrance
@@ -1072,14 +1077,16 @@ private fun ProvisionSuccessContent(ipAddress: String?, onDone: () -> Unit) {
 
 @Composable
 private fun ProvisionInfoItem(label: String, value: String, copyEnabled: Boolean = true) {
-    ListItem(
-        overlineContent = { Text(text = label, style = MaterialTheme.typography.labelLarge) },
-        content = { Text(text = value, style = MaterialTheme.typography.bodyLargeEmphasized) },
-        trailingContent = {
+    val slots = rowSlots(control = {
             if (copyEnabled) {
                 CopyIconButton(valueToCopy = value)
             }
-        },
+        })
+    ListItem(
+        overlineContent = { Text(text = label, style = MaterialTheme.typography.labelLarge) },
+        content = { Text(text = value, style = MaterialTheme.typography.bodyLargeEmphasized) },
+        leadingContent = slots.leading,
+        trailingContent = slots.trailing,
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     )
 }

@@ -160,6 +160,8 @@ import org.meshtastic.core.ui.component.Rssi
 import org.meshtastic.core.ui.component.Snr
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.TransportIcon
+import org.meshtastic.core.ui.component.buttonsOnLeft
+import org.meshtastic.core.ui.component.crossCorner
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.nodeBorderStroke
 import org.meshtastic.core.ui.component.nodeTintedContainer
@@ -319,7 +321,7 @@ fun MessageItem(
     val showsTranslation = message.showTranslated && message.translatedText != null && searchQuery.isEmpty()
     val bodyText = message.displayedText(searching = searchQuery.isNotEmpty())
     if (activeSheet != null && activeSheet != ActiveSheet.MuteSender) {
-        ModalBottomSheet(onDismissRequest = { activeSheet = null }, sheetState = sheetState) {
+        ModalBottomSheet(topRowTaken = true, onDismissRequest = { activeSheet = null }, sheetState = sheetState) {
             when (activeSheet) {
                 ActiveSheet.Actions -> {
                     val actionsScroll = rememberScrollState()
@@ -1128,8 +1130,13 @@ private fun FullScreenImageViewer(imageUrl: String, onDismiss: () -> Unit) {
                         )
                     },
             )
-            SaveImageButton(imageUrl = imageUrl, modifier = Modifier.align(Alignment.TopStart).padding(16.dp))
-            IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(16.dp)) {
+            // MT_SW: for the left-handed the cross and the save button change places.
+            val left = buttonsOnLeft()
+            SaveImageButton(
+                imageUrl = imageUrl,
+                modifier = Modifier.align(if (left) Alignment.TopEnd else Alignment.TopStart).padding(16.dp),
+            )
+            IconButton(onClick = onDismiss, modifier = Modifier.align(crossCorner()).padding(16.dp)) {
                 Icon(
                     imageVector = MeshtasticIcons.Close,
                     contentDescription = stringResource(Res.string.close),

@@ -177,6 +177,7 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollMomentum
 import org.meshtastic.core.ui.component.ShareContactDialog
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
@@ -1816,16 +1817,20 @@ private fun ImageUploadBar(state: ImageUploadState) {
 
         is ImageUploadState.Uploading ->
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                SidedRow(
+                    control = {
+                        TextButton(onClick = ChatImageUploader::cancel) {
+                            Text(stringResource(Res.string.image_upload_cancel))
+                        }
+                    },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(
                         stringResource(Res.string.image_upload_sending) +
                             " ${state.percent}%" +
                             if (state.attempt > 1) " (${state.attempt}/3)" else "",
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = ChatImageUploader::cancel) {
-                        Text(stringResource(Res.string.image_upload_cancel))
-                    }
                 }
                 ProgressLine(progress = state.percent / 100f, modifier = Modifier.fillMaxWidth())
             }

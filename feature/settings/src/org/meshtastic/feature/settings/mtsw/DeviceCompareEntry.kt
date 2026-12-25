@@ -56,6 +56,7 @@ import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollWithBar
+import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.icon.MeshHub
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 
@@ -78,7 +79,11 @@ fun DeviceCompareEntry(viewModel: DeviceCompareViewModel = metroViewModel()) {
         LaunchedEffect(Unit) { viewModel.refresh() }
         ModalBottomSheet(onDismissRequest = { open = false }) {
             ScrollWithBar(contentModifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(Res.string.device_compare_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(Res.string.device_compare_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.crossRoom(44.dp),
+                )
                 if (rows.isEmpty()) {
                     Text(stringResource(Res.string.device_compare_empty), style = MaterialTheme.typography.bodyMedium)
                 }

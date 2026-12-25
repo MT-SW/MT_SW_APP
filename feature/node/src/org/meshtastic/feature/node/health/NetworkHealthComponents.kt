@@ -94,6 +94,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SegmentedProgressRing
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.clipChartReveal
 import org.meshtastic.core.ui.component.pressSpring
@@ -712,16 +713,19 @@ internal fun NetworkHealthInfoDialog(
                     }
                 }
                 Text(text = stringResource(metric.infoRes), style = MaterialTheme.typography.bodyMedium)
-                Row(
+                SidedRow(
+                    control = {
+                        Switch(checked = heroLocked, onCheckedChange = onHeroLockedChange)
+                    },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    leftGap = 12.dp,
                 ) {
                     Text(
                         text = tr("Blokuj ukrywanie kondycji sieci przy przesuwaniu listy"),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )
-                    Switch(checked = heroLocked, onCheckedChange = onHeroLockedChange)
                 }
             }
         },

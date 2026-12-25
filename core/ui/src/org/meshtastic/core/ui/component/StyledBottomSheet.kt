@@ -108,11 +108,14 @@ object WheelCloseTail {
     var onWindowClosed: () -> Unit = {}
 }
 
-/** Width kept free at the right of a window's first row for the close cross (an icon button plus its margin). */
+/** Width kept free at the side of the cross (see [sideInset]) of a window's first row for the close cross (an icon button plus its margin). */
 const val SHEET_CROSS_INSET_DP = 60
 
 /** How far the close cross stays from the right edge of the window. */
 private const val CROSS_END_DP = 12
+
+/** The height the close cross takes, with its margin. */
+private const val CROSS_ROW_DP = 48
 
 /**
  * MT_SW: the same as the Material bottom sheet `ModalBottomSheet` (the parameters the app uses), but in the look of our
@@ -129,6 +132,11 @@ fun ModalBottomSheet(
     closeCross: Boolean = true,
     /** A narrow, see-through glass window (the same width for all of them) instead of nearly the whole screen. */
     standardWidth: Boolean = false,
+    /**
+     * The window's first row starts at its left edge with something to tap. When the cross stands at the left (for the
+     * left-handed) a line of its own is left free above it.
+     */
+    topRowTaken: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val containerSize = LocalWindowInfo.current.containerSize
@@ -189,7 +197,8 @@ fun ModalBottomSheet(
                 ) {
                     MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surface = Color.Transparent)) {
                         Box {
-                            Column { content() }
+                            val crossRow = topRowTaken && closeCross && buttonsOnLeft()
+                            Column(Modifier.padding(top = if (crossRow) CROSS_ROW_DP.dp else 0.dp)) { content() }
                             // A close cross in the top right corner, laid over the window (it takes no row of its own,
                             // so
                             // there is no empty strip above the title). Headers with buttons of their own leave
@@ -203,7 +212,8 @@ fun ModalBottomSheet(
                                         dismissSmoothly()
                                     },
                                     modifier =
-                                    Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = CROSS_END_DP.dp),
+                                    Modifier.align(crossCorner())
+                                        .padding(start = CROSS_END_DP.dp, top = 4.dp, end = CROSS_END_DP.dp),
                                 ) {
                                     Icon(
                                         imageVector = MeshtasticIcons.Close,

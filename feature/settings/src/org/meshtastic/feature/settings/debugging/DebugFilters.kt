@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.remove_filter
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Add
@@ -229,7 +230,34 @@ fun DebugActiveFilters(
 
     if (filterTexts.isNotEmpty()) {
         Column(modifier = modifier) {
-            Row(
+            SidedRow(
+                control = {
+                    TextButton(
+                        onClick = {
+                            onFilterModeChange(
+                                if (filterMode == FilterMode.OR) {
+                                    FilterMode.AND
+                                } else {
+                                    FilterMode.OR
+                                },
+                            )
+                        },
+                    ) {
+                        Text(
+                            if (filterMode == FilterMode.OR) {
+                                stringResource(Res.string.match_any)
+                            } else {
+                                stringResource(Res.string.match_all)
+                            },
+                        )
+                    }
+                    IconButton(onClick = { onFilterTextsChange(emptyList()) }) {
+                        Icon(
+                            imageVector = MeshtasticIcons.Close,
+                            contentDescription = stringResource(Res.string.debug_filter_clear),
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp).background(colorScheme.background),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -238,31 +266,6 @@ fun DebugActiveFilters(
                     text = stringResource(Res.string.debug_active_filters),
                     style = MaterialTheme.typography.bodyMediumEmphasized,
                 )
-                TextButton(
-                    onClick = {
-                        onFilterModeChange(
-                            if (filterMode == FilterMode.OR) {
-                                FilterMode.AND
-                            } else {
-                                FilterMode.OR
-                            },
-                        )
-                    },
-                ) {
-                    Text(
-                        if (filterMode == FilterMode.OR) {
-                            stringResource(Res.string.match_any)
-                        } else {
-                            stringResource(Res.string.match_all)
-                        },
-                    )
-                }
-                IconButton(onClick = { onFilterTextsChange(emptyList()) }) {
-                    Icon(
-                        imageVector = MeshtasticIcons.Close,
-                        contentDescription = stringResource(Res.string.debug_filter_clear),
-                    )
-                }
             }
             FlowRow(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 0.dp),

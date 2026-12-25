@@ -20,7 +20,6 @@ package org.meshtastic.feature.messaging.ui.translator
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.IconButton
@@ -63,6 +62,7 @@ import org.meshtastic.core.resources.translator_sessions_title
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.MainAppBar
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
@@ -111,9 +111,13 @@ fun AiHomeScreen(
             Text(stringResource(if (showAssistant) Res.string.assistant_info_body else Res.string.translator_info_body))
             val autoScroll by uiPrefs.assistantAutoScroll.collectAsStateWithLifecycle()
             if (showAssistant) {
-                Row(
+                SidedRow(
+                    control = {
+                        Switch(checked = autoScroll, onCheckedChange = { uiPrefs.setAssistantAutoScroll(it) })
+                    },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    leftGap = 12.dp,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -126,12 +130,18 @@ fun AiHomeScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Switch(checked = autoScroll, onCheckedChange = { uiPrefs.setAssistantAutoScroll(it) })
                 }
                 val headerCollapse by uiPrefs.assistantHeaderCollapse.collectAsStateWithLifecycle()
-                Row(
+                SidedRow(
+                    control = {
+                        Switch(
+                            checked = headerCollapse,
+                            onCheckedChange = { uiPrefs.setAssistantHeaderCollapse(it) },
+                        )
+                    },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    leftGap = 12.dp,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -144,10 +154,6 @@ fun AiHomeScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Switch(
-                        checked = headerCollapse,
-                        onCheckedChange = { uiPrefs.setAssistantHeaderCollapse(it) },
-                    )
                 }
                 if (modelReady) {
                     ButtonRow {

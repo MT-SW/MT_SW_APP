@@ -90,6 +90,7 @@ import org.meshtastic.core.ui.component.MeshtasticSearchBar
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.di.MeshtasticDiRoot
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Nodes
@@ -280,13 +281,15 @@ internal fun TelemetryConfigScreen(
 /** Shows the raw readings an index stands for, which the widget otherwise leaves out while the index shows. */
 @Composable
 private fun RawReadingsSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    val slots = rowSlots(control = {
+            Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+        })
     ListItem(
         modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
         content = { Text(stringResource(Res.string.widget_telemetry_raw_readings)) },
         supportingContent = { Text(stringResource(Res.string.widget_telemetry_raw_readings_hint)) },
-        trailingContent = {
-            Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-        },
+        leadingContent = slots.leading,
+        trailingContent = slots.trailing,
     )
 }
 
@@ -309,6 +312,14 @@ private fun ReadingList(
             val shown = reading.id !in hiddenIds
             val hidden = hiddenIds.mapNotNull(TelemetryReading::fromId).toSet()
             val enabled = showRaw || !state.snapshot.isBehindIndex(reading, hidden)
+            val slots = rowSlots(control = {
+                    Switch(
+                        checked = shown,
+                        onCheckedChange = null,
+                        enabled = enabled,
+                        modifier = Modifier.minimumInteractiveComponentSize(),
+                    )
+                }, icon = { Icon(painterResource(tile.icon), contentDescription = null) })
             ListItem(
                 modifier =
                 Modifier.toggleable(
@@ -317,17 +328,10 @@ private fun ReadingList(
                     role = Role.Switch,
                     onValueChange = { on -> onToggle(reading.id, on) },
                 ),
-                leadingContent = { Icon(painterResource(tile.icon), contentDescription = null) },
+                leadingContent = slots.leading,
                 content = { Text(tile.label.resolve()) },
                 supportingContent = { Text(tile.shownValue().resolve()) },
-                trailingContent = {
-                    Switch(
-                        checked = shown,
-                        onCheckedChange = null,
-                        enabled = enabled,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                },
+                trailingContent = slots.trailing,
             )
         }
     }

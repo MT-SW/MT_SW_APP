@@ -68,6 +68,7 @@ import org.meshtastic.core.ui.component.LoadingIndicator
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
@@ -268,7 +269,19 @@ private fun AiSummaryCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(
+            SidedRow(
+                control = {
+                    if (isGenerating) {
+                        ProgressSpinner(modifier = Modifier.padding(4.dp), size = 24.dp)
+                    } else {
+                        IconButton(onClick = onRerunAnalysis) {
+                            Icon(
+                                MeshtasticIcons.Refresh,
+                                contentDescription = stringResource(Res.string.discovery_rerun_analysis),
+                            )
+                        }
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -277,16 +290,6 @@ private fun AiSummaryCard(
                     text = stringResource(Res.string.discovery_stat_analysis),
                     style = MaterialTheme.typography.titleMediumEmphasized,
                 )
-                if (isGenerating) {
-                    ProgressSpinner(modifier = Modifier.padding(4.dp), size = 24.dp)
-                } else {
-                    IconButton(onClick = onRerunAnalysis) {
-                        Icon(
-                            MeshtasticIcons.Refresh,
-                            contentDescription = stringResource(Res.string.discovery_rerun_analysis),
-                        )
-                    }
-                }
             }
             Spacer(modifier = Modifier.height(8.dp))
 

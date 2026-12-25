@@ -75,14 +75,17 @@ import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsOnLeft
 import org.meshtastic.core.ui.component.dragContainer
 import org.meshtastic.core.ui.component.dragDropItemsIndexed
 import org.meshtastic.core.ui.component.fabCorner
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.rememberDragDropState
+import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.DragHandle
 import org.meshtastic.core.ui.icon.Edit
@@ -238,7 +241,15 @@ internal fun EditQuickChatDialog(
                         Res.string.quick_chat_append to MeshtasticIcons.Add
                     }
 
-                Row(
+                SidedRow(
+                    control = {
+
+                        Switch(
+                            checked = isInstant,
+                            onCheckedChange = null,
+                            modifier = Modifier.minimumInteractiveComponentSize(),
+                        )
+                    },
                     modifier =
                     Modifier.toggleable(value = isInstant, role = Role.Switch) { checked ->
                         actionInput =
@@ -251,6 +262,7 @@ internal fun EditQuickChatDialog(
                             )
                     },
                     verticalAlignment = Alignment.CenterVertically,
+                    leftGap = 12.dp,
                 ) {
                     if (isInstant) {
                         Icon(imageVector = icon, contentDescription = null)
@@ -258,12 +270,6 @@ internal fun EditQuickChatDialog(
                     }
 
                     Text(text = stringResource(text), modifier = Modifier.weight(1f))
-
-                    Switch(
-                        checked = isInstant,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
                 }
 
                 if (!newQuickChat) {
@@ -324,25 +330,30 @@ internal fun QuickChatItem(
     onEdit: (QuickChatAction) -> Unit = {},
 ) {
     Card(modifier = modifier.fillMaxWidth().padding(8.dp)) {
+        val left = buttonsOnLeft()
+        val edit: @Composable () -> Unit = {
+            IconButton(onClick = { onEdit(action) }) {
+                Icon(
+                    imageVector = MeshtasticIcons.Edit,
+                    contentDescription = stringResource(Res.string.quick_chat_edit),
+                )
+            }
+        }
+        val mark: @Composable () -> Unit = {
+            if (action.mode == QuickChatAction.Mode.Instant) {
+                Icon(
+                    imageVector = MeshtasticIcons.FastForward,
+                    contentDescription = stringResource(Res.string.quick_chat_instant),
+                )
+            }
+        }
         ListItem(
-            leadingContent = {
-                if (action.mode == QuickChatAction.Mode.Instant) {
-                    Icon(
-                        imageVector = MeshtasticIcons.FastForward,
-                        contentDescription = stringResource(Res.string.quick_chat_instant),
-                    )
-                }
-            },
+            leadingContent = if (left) rowSlots(edit, mark).leading else mark,
             content = { Text(text = action.name) },
             supportingContent = { Text(text = action.message) },
             trailingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { onEdit(action) }) {
-                        Icon(
-                            imageVector = MeshtasticIcons.Edit,
-                            contentDescription = stringResource(Res.string.quick_chat_edit),
-                        )
-                    }
+                    if (!left) edit()
                     Icon(
                         imageVector = MeshtasticIcons.DragHandle,
                         contentDescription = stringResource(Res.string.quick_chat),

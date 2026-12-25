@@ -190,6 +190,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosChip
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.component.TextButton
@@ -903,15 +904,17 @@ private fun SosQuietHoursEditor(
 
 @Composable
 private fun QuietTimeRow(label: String, onStep: (Int) -> Unit) {
-    Row(
+    SidedRow(
+        control = {
+            OutlinedButton(onClick = { onStep(-QUIET_STEP_MINUTES) }) { Text("−") }
+            OutlinedButton(onClick = { onStep(QUIET_STEP_MINUTES) }, modifier = Modifier.padding(start = 8.dp)) {
+                Text("+")
+            }
+        },
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        OutlinedButton(onClick = { onStep(-QUIET_STEP_MINUTES) }) { Text("−") }
-        OutlinedButton(onClick = { onStep(QUIET_STEP_MINUTES) }, modifier = Modifier.padding(start = 8.dp)) {
-            Text("+")
-        }
     }
 }
 

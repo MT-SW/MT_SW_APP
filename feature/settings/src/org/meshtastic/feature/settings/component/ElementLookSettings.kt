@@ -61,7 +61,6 @@ import org.meshtastic.core.resources.button_style_glass
 import org.meshtastic.core.resources.button_style_outline_glass
 import org.meshtastic.core.resources.button_style_summary
 import org.meshtastic.core.resources.buttons_left_hand
-import org.meshtastic.core.resources.buttons_left_hand_growing
 import org.meshtastic.core.resources.buttons_left_hand_info
 import org.meshtastic.core.resources.buttons_left_hand_summary
 import org.meshtastic.core.resources.chart_motion_scale
@@ -356,9 +355,7 @@ private fun ButtonSideSetting(options: UiOptions, onChange: (String, Int) -> Uni
     Row(verticalAlignment = Alignment.CenterVertically) {
         SwitchListItem(
             text = stringResource(Res.string.buttons_left_hand),
-            supportingText =
-            stringResource(Res.string.buttons_left_hand_summary) + "\n" +
-                stringResource(Res.string.buttons_left_hand_growing),
+            supportingText = stringResource(Res.string.buttons_left_hand_summary),
             leadingIcon = MeshtasticIcons.WavingHand,
             checked = left,
             modifier = Modifier.weight(1f),
