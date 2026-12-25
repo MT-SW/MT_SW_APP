@@ -131,6 +131,7 @@
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 - **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
+- Brabhsálaí: fanann an tír-raon sábháilte anois tar éis an leathanach a athlódáil agus oibríonn sé gan idirlíon.
 - Cárta “Ba mhaith liom ceann” sna sonraí nóid aibhsítear anois ina hiomlán faoin gcúrsóir, ní mar stiall chaol.
 - Níl spás folamh os cionn ná faoi na cnaipí beaga a thuilleadh, agus tá scáth ar chnaipí roghnúcháin na bpointí sa phleanálaí mar atá ar an gcuid eile.
 - **Próifíl gléis: fuinneog inscrollaithe.** Ar scáileán beag is féidir leat na lasca deiridh a bhaint amach anois agus próifíl á easpórtáil nó á hiompórtáil.

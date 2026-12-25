@@ -131,6 +131,7 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
+- Navegador: o terreo gardado agora consérvase ao recargar a páxina e funciona sen internet.
 - A tarxeta “Quero un” nos detalles do nodo resáltase agora enteira baixo o punteiro, e non como unha franxa estreita.
 - Os botóns pequenos xa non teñen baleiros enriba nin debaixo, e os botóns de selección de punto do planificador teñen sombra como o resto.
 - **Perfil do dispositivo: xanela desprazable.** Nunha pantalla pequena agora pode chegar aos últimos interruptores ao exportar ou importar un perfil.

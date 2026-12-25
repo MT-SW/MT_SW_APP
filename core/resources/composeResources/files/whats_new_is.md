@@ -131,6 +131,7 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- Vafri: vistað landslag helst nú eftir að síðan er endurhlaðin og virkar án nettengingar.
 - Spjaldið „Ég vil einn svona“ í upplýsingum um hnút er nú auðkennt í heild undir bendlinum, en ekki sem mjó rönd.
 - Litlir hnappar hafa ekki lengur tómt svæði fyrir ofan og neðan og punktahnapparnir í skipuleggjandanum eru með skugga eins og hinir.
 - **Snið tækis: skrunanlegur gluggi.** Á litlum skjá kemstu nú að síðustu rofunum þegar snið er flutt út eða inn.

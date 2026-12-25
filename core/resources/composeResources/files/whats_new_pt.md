@@ -131,6 +131,7 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- Navegador: o terreno guardado agora mantém-se após recarregar a página e funciona sem internet.
 - O cartão “Quero um” nos detalhes do nó fica agora realçado por inteiro sob o cursor, e não como uma faixa estreita.
 - Os botões pequenos já não têm espaços vazios acima e abaixo, e os botões de escolha de ponto do planeador têm sombra como os restantes.
 - **Perfil do dispositivo: janela deslocável.** Num ecrã pequeno já consegue chegar aos últimos interruptores ao exportar ou importar um perfil.

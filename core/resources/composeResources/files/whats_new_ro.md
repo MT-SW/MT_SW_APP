@@ -131,6 +131,7 @@
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 - **Mai puține notificări despre mesaje noi într-o conversație.** Notificarea și numărul de jos apar doar de la 10 mesaje noi; mai puține se strecoară singure.
 ## fix | Erori remediate
+- Browser: terenul salvat rămâne acum după reîncărcarea paginii și funcționează fără internet.
 - Cardul „Vreau unul” din detaliile nodului se evidențiază acum integral sub cursor, nu ca o bandă îngustă.
 - Butoanele mici nu mai au spații goale deasupra și dedesubt, iar butoanele de alegere a punctului din planificator au umbră ca restul.
 - **Profilul dispozitivului: fereastră derulabilă.** Pe un ecran mic puteți ajunge acum și la ultimele comutatoare la exportul sau importul unui profil.

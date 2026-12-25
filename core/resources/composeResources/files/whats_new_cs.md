@@ -131,6 +131,7 @@
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 - **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
+- Prohlížeč: uložený terén nyní zůstane i po obnovení stránky a funguje bez internetu.
 - Karta „Chci jeden taky“ v detailu uzlu se nyní podbarvuje pod kurzorem celá, ne jako úzký pruh.
 - Malá tlačítka už nemají prázdná místa nad a pod sebou a tlačítka výběru bodu v plánovači mají stín jako ostatní.
 - **Profil zařízení: okno lze posouvat.** Na malé obrazovce se při exportu a importu profilu nyní dostanete i k posledním přepínačům.
