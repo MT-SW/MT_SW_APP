@@ -71,6 +71,7 @@ import org.meshtastic.core.resources.firmware_esp_usb_remove_file
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.firmware_esp_usb_wipe
 import org.meshtastic.core.resources.firmware_esp_usb_wipe_confirm
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -181,7 +182,11 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
     if (window) {
         InfoWindow(title = stringResource(Res.string.firmware_esp_usb_advanced), onDismiss = { window = false }) {
             AdvancedSettings(options, ::set)
-            OutlinedButton(onClick = { confirmErase = true }) { Text(stringResource(Res.string.firmware_esp_usb_wipe)) }
+            ButtonRow {
+                OutlinedButton(onClick = { confirmErase = true }) {
+                    Text(stringResource(Res.string.firmware_esp_usb_wipe))
+                }
+            }
         }
     }
     if (confirmErase) {
@@ -294,11 +299,15 @@ private fun ExtraFiles(options: Esp32UsbOptions, onChange: (Esp32UsbOptions) -> 
                 }
             }
         }
-        OutlinedButton(onClick = { replace(options.extras.filterIndexed { i, _ -> i != index }) }) {
-            Text(stringResource(Res.string.firmware_esp_usb_remove_file))
+        ButtonRow {
+            OutlinedButton(onClick = { replace(options.extras.filterIndexed { i, _ -> i != index }) }) {
+                Text(stringResource(Res.string.firmware_esp_usb_remove_file))
+            }
         }
     }
-    OutlinedButton(onClick = { picker("*/*") }) { Text(stringResource(Res.string.firmware_esp_usb_add_file)) }
+    ButtonRow {
+        OutlinedButton(onClick = { picker("*/*") }) { Text(stringResource(Res.string.firmware_esp_usb_add_file)) }
+    }
 }
 
 @Composable

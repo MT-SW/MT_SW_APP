@@ -64,6 +64,7 @@ import org.meshtastic.core.resources.planner_pick_banner
 import org.meshtastic.core.resources.planner_title
 import org.meshtastic.core.resources.planner_title_by
 import org.meshtastic.core.ui.component.BottomBarMotion
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -306,7 +307,9 @@ private fun CreditsFooter() {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        TextButton(onClick = { open = true }) { Text(stringResource(Res.string.planner_credits_button)) }
+        ButtonRow {
+            TextButton(onClick = { open = true }) { Text(stringResource(Res.string.planner_credits_button)) }
+        }
     }
     if (open) PlannerInfoDialog(topic = PlannerInfoTopic.CREDITS, onDismiss = { open = false })
 }

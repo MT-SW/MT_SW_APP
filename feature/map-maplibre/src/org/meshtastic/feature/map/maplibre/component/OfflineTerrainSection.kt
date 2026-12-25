@@ -55,6 +55,7 @@ import org.meshtastic.core.resources.offline_terrain_manager
 import org.meshtastic.core.resources.offline_terrain_regional_detail
 import org.meshtastic.core.resources.view_on_map
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.icon.Delete
@@ -167,12 +168,14 @@ private fun TerrainDownloadControls(
             }
         }
 
-        Button(
-            onClick = { bounds?.let { onStartDownload(it.toGeoBounds()) } },
-            enabled = bounds != null && estimate in 1L..TerrainRegionExtractor.MAX_TILES.toLong() && !isDownloading,
-            modifier = Modifier.padding(vertical = 8.dp),
-        ) {
-            Text(text = stringResource(Res.string.map_start_download))
+        ButtonRow {
+            Button(
+                onClick = { bounds?.let { onStartDownload(it.toGeoBounds()) } },
+                enabled = bounds != null && estimate in 1L..TerrainRegionExtractor.MAX_TILES.toLong() && !isDownloading,
+                modifier = Modifier.padding(vertical = 8.dp),
+            ) {
+                Text(text = stringResource(Res.string.map_start_download))
+            }
         }
 
         ExpandMotion(value = downloadState as? TerrainDownloadState.InProgress) { progress ->

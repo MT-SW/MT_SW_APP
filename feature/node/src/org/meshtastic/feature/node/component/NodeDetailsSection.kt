@@ -88,6 +88,7 @@ import org.meshtastic.core.resources.status_message
 import org.meshtastic.core.resources.transport
 import org.meshtastic.core.resources.uptime
 import org.meshtastic.core.resources.user_id
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Glyph
 import org.meshtastic.core.ui.component.NodeSecurityDialog
 import org.meshtastic.core.ui.component.TextButton
@@ -539,8 +540,10 @@ private fun NoPublicKeyItem(onRequestUserInfo: (() -> Unit)?) {
         Spacer(Modifier.height(4.dp))
         Text(text = body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
         if (onRequestUserInfo != null) {
-            TextButton(onClick = onRequestUserInfo) {
-                Text(stringResource(Res.string.request_user_info))
+            ButtonRow {
+                TextButton(onClick = onRequestUserInfo) {
+                    Text(stringResource(Res.string.request_user_info))
+                }
             }
         }
     }

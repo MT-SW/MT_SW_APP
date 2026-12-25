@@ -70,6 +70,7 @@ import org.meshtastic.core.resources.firmware_nrf_tools_steps
 import org.meshtastic.core.resources.firmware_nrf_tools_sure_check
 import org.meshtastic.core.resources.firmware_nrf_tools_sure_no_firmware
 import org.meshtastic.core.resources.firmware_nrf_tools_sure_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -178,15 +179,17 @@ internal fun NrfDriveOptions(
                         stringResource(Res.string.firmware_nrf_tools_bootloader_warning),
                         color = MaterialTheme.colorScheme.error,
                     )
-                    OutlinedButton(
-                        onClick = {
-                            asking = null
-                            actions.onLoadSavedBootloaders()
-                            manual = true
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(Res.string.firmware_bootloader_manual))
+                    ButtonRow {
+                        OutlinedButton(
+                            onClick = {
+                                asking = null
+                                actions.onLoadSavedBootloaders()
+                                manual = true
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(Res.string.firmware_bootloader_manual))
+                        }
                     }
                     ButtonPair(
                         first = Res.string.firmware_nrf_tools_bootloader_only,
@@ -279,7 +282,9 @@ internal fun NrfDriveOptions(
                 ) {
                     Text(stringResource(Res.string.firmware_nrf_tools_pick_drive))
                 }
-                TextButton(onClick = actions.onCancelNrfTool) { Text(stringResource(Res.string.cancel)) }
+                ButtonRow {
+                    TextButton(onClick = actions.onCancelNrfTool) { Text(stringResource(Res.string.cancel)) }
+                }
             }
 
             NrfDriveToolState.Done -> Text(stringResource(Res.string.firmware_nrf_tools_done))

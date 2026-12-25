@@ -123,6 +123,7 @@ import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.resources.wifi_unavailable
 import org.meshtastic.core.ui.component.AdaptiveTwoPane
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
@@ -1201,10 +1202,12 @@ private fun FirmwareUpdateNoticeCard(notice: FirmwareUpdateNotice, onAction: () 
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Button(modifier = Modifier.padding(top = 12.dp), onClick = onAction) {
-                    Icon(imageVector = MeshtasticIcons.SystemUpdate, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(actionLabel)
+                ButtonRow {
+                    Button(modifier = Modifier.padding(top = 12.dp), onClick = onAction) {
+                        Icon(imageVector = MeshtasticIcons.SystemUpdate, contentDescription = null)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(actionLabel)
+                    }
                 }
             }
         }

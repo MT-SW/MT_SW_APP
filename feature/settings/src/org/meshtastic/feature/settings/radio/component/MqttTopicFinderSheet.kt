@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.mqtt_topic_finder_nothing_yet
 import org.meshtastic.core.resources.mqtt_topic_finder_only_above
 import org.meshtastic.core.resources.mqtt_topic_finder_sample_again
 import org.meshtastic.core.resources.mqtt_topic_finder_subscribing
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.ProgressLine
@@ -205,7 +206,9 @@ private fun clock(seconds: Int): String =
 
 @Composable
 private fun SampleAgain(onRestart: () -> Unit) {
-    TextButton(onClick = onRestart) { Text(stringResource(Res.string.mqtt_topic_finder_sample_again)) }
+    ButtonRow {
+        TextButton(onClick = onRestart) { Text(stringResource(Res.string.mqtt_topic_finder_sample_again)) }
+    }
 }
 
 @Composable

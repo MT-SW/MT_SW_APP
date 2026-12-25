@@ -84,6 +84,7 @@ import org.meshtastic.core.resources.offline_maps_empty
 import org.meshtastic.core.resources.offline_size_warning
 import org.meshtastic.core.resources.view_on_map
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ProgressLine
@@ -171,27 +172,29 @@ internal actual fun OfflineMapsSection(target: OfflineMapTarget, onShowRegion: (
             }
         }
 
-        Button(
-            onClick = {
-                createFailed = false
-                scope.launch {
-                    Logger.i {
-                        val reach = if (radiusKm == 0) "widoczny obszar" else "$radiusKm km"
-                        "Mapa offline: pobieranie, zasięg $reach, " +
-                            "poziomy ${range.first}–${range.last}, kafelków $estimate"
+        ButtonRow {
+            Button(
+                onClick = {
+                    createFailed = false
+                    scope.launch {
+                        Logger.i {
+                            val reach = if (radiusKm == 0) "widoczny obszar" else "$radiusKm km"
+                            "Mapa offline: pobieranie, zasięg $reach, " +
+                                "poziomy ${range.first}–${range.last}, kafelków $estimate"
+                        }
+                        createFailed = area == null || !manager.downloadArea(target, area, pixelRatio)
                     }
-                    createFailed = area == null || !manager.downloadArea(target, area, pixelRatio)
-                }
-            },
-            enabled =
-            canDownloadOfflinePack(
-                managerState is OfflineStorageState.Ready,
-                target.styleUrl ?: target.rasterBasemap?.id,
-                estimate,
-            ) && estimate <= MAX_PACK_TILES,
-            modifier = Modifier.padding(vertical = 8.dp),
-        ) {
-            Text(text = stringResource(Res.string.map_start_download))
+                },
+                enabled =
+                canDownloadOfflinePack(
+                    managerState is OfflineStorageState.Ready,
+                    target.styleUrl ?: target.rasterBasemap?.id,
+                    estimate,
+                ) && estimate <= MAX_PACK_TILES,
+                modifier = Modifier.padding(vertical = 8.dp),
+            ) {
+                Text(text = stringResource(Res.string.map_start_download))
+            }
         }
 
         if (createFailed) {

@@ -128,6 +128,7 @@ import org.meshtastic.core.resources.stop_reading
 import org.meshtastic.core.ui.assistant.AssistantLinks
 import org.meshtastic.core.ui.assistant.SettingHighlight
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.MOTION_CHANGE_MS
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -289,7 +290,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                         }
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                ButtonRow {
                     TextButton(
                         onClick = {
                             val whole = AssistantExport.text(AssistantExport.entries(state.lines), you, assistant)
@@ -441,7 +442,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                             }
                             if (actions.isNotEmpty()) {
                                 FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    horizontalArrangement = buttonsArrangement(8.dp),
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     actions.forEach { action ->

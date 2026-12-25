@@ -71,6 +71,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import org.meshtastic.core.ui.component.ButtonRow
 import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -1870,7 +1871,7 @@ private fun OfflineTerrain(
                 )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        ButtonRow {
             Button(onClick = onSave, enabled = !state.saving && state.observerLat != null) {
                 Text(
                     stringResource(
@@ -1949,7 +1950,7 @@ private fun OfflineBuildings(
                 )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        ButtonRow {
             Button(onClick = onSave, enabled = !state.buildingsSaving) {
                 Text(
                     stringResource(

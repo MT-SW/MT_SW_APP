@@ -654,8 +654,10 @@ fun SosScreen(onBack: () -> Unit) {
                         }
                     }
                 }
-                Button(onClick = { pickingAlarmNodes = true }, modifier = Modifier.padding(horizontal = 16.dp)) {
-                    Text(stringResource(Res.string.sos_nodes_add))
+                ButtonRow {
+                    Button(onClick = { pickingAlarmNodes = true }, modifier = Modifier.padding(horizontal = 16.dp)) {
+                        Text(stringResource(Res.string.sos_nodes_add))
+                    }
                 }
                 val quiet by prefs.quietHours.collectAsStateWithLifecycle()
                 SosQuietHoursEditor(
@@ -892,8 +894,10 @@ private fun SosQuietHoursEditor(
             }
         }
     }
-    Button(onClick = onPickExceptions, modifier = Modifier.padding(horizontal = 16.dp)) {
-        Text(stringResource(Res.string.sos_nodes_add))
+    ButtonRow {
+        Button(onClick = onPickExceptions, modifier = Modifier.padding(horizontal = 16.dp)) {
+            Text(stringResource(Res.string.sos_nodes_add))
+        }
     }
 }
 
@@ -1126,14 +1130,16 @@ private fun SosStatus(
         if (state.attempt > 0) {
             // With chosen nodes the button counts how many of them answered; otherwise how many answers there are.
             val answeredChosen = acks.map { it.nodeNum }.distinct().count { it in config.nodes }
-            OutlinedButton(onClick = { showAcks = true }) {
-                Text(
-                    if (config.nodes.isEmpty()) {
-                        stringResource(Res.string.sos_acks_button, acks.size)
-                    } else {
-                        stringResource(Res.string.sos_acks_button_of, answeredChosen, config.nodes.size)
-                    },
-                )
+            ButtonRow {
+                OutlinedButton(onClick = { showAcks = true }) {
+                    Text(
+                        if (config.nodes.isEmpty()) {
+                            stringResource(Res.string.sos_acks_button, acks.size)
+                        } else {
+                            stringResource(Res.string.sos_acks_button_of, answeredChosen, config.nodes.size)
+                        },
+                    )
+                }
             }
         }
         if (state.running) {

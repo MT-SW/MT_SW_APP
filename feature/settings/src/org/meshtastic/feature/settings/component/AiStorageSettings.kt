@@ -81,6 +81,7 @@ import org.meshtastic.core.resources.photo_folder_change
 import org.meshtastic.core.resources.translator_cancel
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -215,8 +216,10 @@ internal fun AiStorageRow() {
             else -> Unit
         }
         if (computer && i.canChange) {
-            OutlinedButton(enabled = canClick, onClick = change) {
-                Text(stringResource(Res.string.photo_folder_change))
+            ButtonRow {
+                OutlinedButton(enabled = canClick, onClick = change) {
+                    Text(stringResource(Res.string.photo_folder_change))
+                }
             }
         }
         val next = i.nextFolder

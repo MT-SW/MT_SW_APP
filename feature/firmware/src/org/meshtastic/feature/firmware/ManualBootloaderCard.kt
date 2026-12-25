@@ -43,6 +43,7 @@ import org.meshtastic.core.resources.firmware_bootloader_manual_save
 import org.meshtastic.core.resources.firmware_bootloader_risk
 import org.meshtastic.core.resources.firmware_bootloader_risk_accept
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -114,19 +115,21 @@ internal fun ManualBootloaderDialog(actions: FirmwareUpdateActions, onDismiss: (
                 riskAccepted = !riskAccepted
             }
         }
-        OutlinedButton(
-            onClick = {
-                if (target != null && tag != null) {
-                    onDismiss()
-                    if (save) actions.onSaveBootloader(target, tag, replacing.takeIf { needsPlace })
-                    actions.onChooseManualBootloader(target, tag)
-                    actions.onBleBootloaderOwnFile()
-                }
-            },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = ready,
-        ) {
-            Text(stringResource(Res.string.firmware_bootloader_manual_pick_file))
+        ButtonRow {
+            OutlinedButton(
+                onClick = {
+                    if (target != null && tag != null) {
+                        onDismiss()
+                        if (save) actions.onSaveBootloader(target, tag, replacing.takeIf { needsPlace })
+                        actions.onChooseManualBootloader(target, tag)
+                        actions.onBleBootloaderOwnFile()
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = ready,
+            ) {
+                Text(stringResource(Res.string.firmware_bootloader_manual_pick_file))
+            }
         }
     }
 }
@@ -142,13 +145,15 @@ private fun ModelAndVersion(
     val state = actions.savedBootloaders
     if (model == null) {
         state.models.forEach { (target, name) ->
-            TextButton(
-                onClick = {
-                    actions.onLoadModelVersions(target)
-                    onModel(target)
-                },
-            ) {
-                Text(name)
+            ButtonRow {
+                TextButton(
+                    onClick = {
+                        actions.onLoadModelVersions(target)
+                        onModel(target)
+                    },
+                ) {
+                    Text(name)
+                }
             }
         }
     } else {

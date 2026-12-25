@@ -266,7 +266,7 @@ fun WhatsNewDialog(initialRequest: WhatsNewRequest, onDismiss: () -> Unit) {
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = buttonsArrangement(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         TextButton(onClick = { uriHandler.openUri(CHANGELOG_URL) }) {

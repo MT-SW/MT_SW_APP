@@ -56,6 +56,7 @@ import org.meshtastic.core.resources.planner_tx_power_title
 import org.meshtastic.core.resources.planner_tx_power_w
 import org.meshtastic.core.resources.planner_unit_dbi
 import org.meshtastic.core.ui.assistant.AssistantLinks
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.feature.map.di.FeatureMapCommonMainMtswAccessors
@@ -127,14 +128,16 @@ private fun AntennaFromCalculator(state: PlannerUiState, side: PlannerSide, end:
                 onSelect = { id -> setups.firstOrNull { it.id == id }?.let { vm.applyAntennaSetup(side, it) } },
             )
         }
-        OutlinedButton(
-            onClick = {
-                AntennaPrefill.mhz = state.frequencyMHz
-                AntennaPrefill.txDbm = end.txPowerDbm
-                AssistantLinks.open("meshtastic://meshtastic/settings/antenna-calculator")
-            },
-        ) {
-            Text(stringResource(Res.string.planner_calc_open))
+        ButtonRow {
+            OutlinedButton(
+                onClick = {
+                    AntennaPrefill.mhz = state.frequencyMHz
+                    AntennaPrefill.txDbm = end.txPowerDbm
+                    AssistantLinks.open("meshtastic://meshtastic/settings/antenna-calculator")
+                },
+            ) {
+                Text(stringResource(Res.string.planner_calc_open))
+            }
         }
     }
 }

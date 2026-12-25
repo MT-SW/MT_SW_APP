@@ -82,6 +82,7 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
@@ -254,7 +255,7 @@ internal fun PropagationSection(
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = buttonsArrangement(12.dp),
         ) {
             OutlinedButton(
                 enabled = !state.loading && state.regions.size < PropagationController.MAX_REGIONS,

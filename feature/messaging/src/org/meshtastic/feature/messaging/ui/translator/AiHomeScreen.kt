@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.translator_open
 import org.meshtastic.core.resources.translator_sessions_empty
 import org.meshtastic.core.resources.translator_sessions_new
 import org.meshtastic.core.resources.translator_sessions_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SosBarScreen
@@ -149,13 +150,15 @@ fun AiHomeScreen(
                     )
                 }
                 if (modelReady) {
-                    TextButton(
-                        onClick = {
-                            showInfo = false
-                            assistantViewModel.requestCompat()
-                        },
-                    ) {
-                        Text(stringResource(Res.string.compat_run_again))
+                    ButtonRow {
+                        TextButton(
+                            onClick = {
+                                showInfo = false
+                                assistantViewModel.requestCompat()
+                            },
+                        ) {
+                            Text(stringResource(Res.string.compat_run_again))
+                        }
                     }
                 }
             }

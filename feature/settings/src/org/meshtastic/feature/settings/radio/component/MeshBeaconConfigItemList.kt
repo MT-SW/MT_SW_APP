@@ -531,7 +531,9 @@ private fun BroadcastTargetRow(
             onSlotSelect = { sel -> onChange { it.newBuilder().also { wb -> wb.frequency_slot = sel }.build() } },
         )
     }
-    TextButton(onClick = onRemove, enabled = enabled) { Text(stringResource(Res.string.mesh_beacon_target_remove)) }
+    ButtonRow {
+        TextButton(onClick = onRemove, enabled = enabled) { Text(stringResource(Res.string.mesh_beacon_target_remove)) }
+    }
 }
 
 /**

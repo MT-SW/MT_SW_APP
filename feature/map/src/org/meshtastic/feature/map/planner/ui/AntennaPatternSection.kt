@@ -52,6 +52,7 @@ import org.meshtastic.core.resources.planner_pattern_reset
 import org.meshtastic.core.resources.planner_pattern_tilt
 import org.meshtastic.core.resources.planner_pattern_title
 import org.meshtastic.core.ui.component.AntennaPatternPlot
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
@@ -130,7 +131,9 @@ internal fun AntennaPatternSection(side: PlannerSide, end: PlannerEnd, vm: Plann
             min = 0.0,
             max = 60.0,
         )
-        TextButton(onClick = { vm.resetPattern(side) }) { Text(stringResource(Res.string.planner_pattern_reset)) }
+        ButtonRow {
+            TextButton(onClick = { vm.resetPattern(side) }) { Text(stringResource(Res.string.planner_pattern_reset)) }
+        }
     }
     AntennaPatternPlot(
         beamwidthDeg = end.beamwidthDeg,

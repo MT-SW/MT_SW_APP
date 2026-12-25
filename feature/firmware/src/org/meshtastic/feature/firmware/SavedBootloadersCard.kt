@@ -63,6 +63,7 @@ import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.icon.Memory
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Settings
@@ -262,19 +263,23 @@ private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
     val model = state.models.firstOrNull { it.platformioTarget == target }
     if (model == null) {
         state.models.forEach { item ->
-            TextButton(onClick = { target = item.platformioTarget }) { Text(item.displayName) }
+            ButtonRow {
+                TextButton(onClick = { target = item.platformioTarget }) { Text(item.displayName) }
+            }
         }
     } else {
         Text(model.displayName, style = MaterialTheme.typography.titleSmall)
         if (state.releases.isEmpty()) ProgressSpinner()
         state.releases.forEach { release ->
-            TextButton(
-                onClick = {
-                    adding = false
-                    actions.onSaveFirmware(model, release)
-                },
-            ) {
-                Text(release.title.ifBlank { release.id })
+            ButtonRow {
+                TextButton(
+                    onClick = {
+                        adding = false
+                        actions.onSaveFirmware(model, release)
+                    },
+                ) {
+                    Text(release.title.ifBlank { release.id })
+                }
             }
         }
     }
@@ -312,7 +317,7 @@ private fun ModelVersionPicker(
     onVersion: (String, String) -> Unit,
 ) {
     val state = actions.savedBootloaders
-    Column {
+    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = buttonsAlignment()) {
         if (model == null) {
             models.forEach { (target, name) ->
                 TextButton(

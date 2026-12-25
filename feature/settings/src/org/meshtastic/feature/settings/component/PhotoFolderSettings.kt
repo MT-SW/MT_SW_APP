@@ -45,6 +45,7 @@ import org.meshtastic.core.resources.photo_folder_info_1
 import org.meshtastic.core.resources.photo_folder_info_2
 import org.meshtastic.core.resources.photo_folder_info_title
 import org.meshtastic.core.resources.photo_folder_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -99,13 +100,15 @@ fun PhotoFolderSettings() {
                     color = muted,
                 )
             }
-            OutlinedButton(
-                onClick = {
-                    Logger.i { "Folder zdjęć: ustawienia — zmiana folderu" }
-                    changeAppPhotoFolder()?.let { folder = it }
-                },
-            ) {
-                Text(stringResource(Res.string.photo_folder_change))
+            ButtonRow {
+                OutlinedButton(
+                    onClick = {
+                        Logger.i { "Folder zdjęć: ustawienia — zmiana folderu" }
+                        changeAppPhotoFolder()?.let { folder = it }
+                    },
+                ) {
+                    Text(stringResource(Res.string.photo_folder_change))
+                }
             }
         } else {
             val muted = MaterialTheme.colorScheme.onSurfaceVariant

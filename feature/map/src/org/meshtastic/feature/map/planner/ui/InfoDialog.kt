@@ -91,6 +91,7 @@ import org.meshtastic.core.resources.planner_info_weather_title
 import org.meshtastic.core.resources.planner_open_tropo_reference
 import org.meshtastic.core.resources.planner_sight_info
 import org.meshtastic.core.resources.planner_site_hint
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Icon
@@ -207,8 +208,10 @@ fun PlannerInfoDialog(topic: PlannerInfoTopic, onDismiss: () -> Unit) {
             Text(text = stringResource(Res.string.planner_sight_info), style = MaterialTheme.typography.bodyMedium)
         }
         if (topic == PlannerInfoTopic.WEATHER) {
-            TextButton(onClick = { uriHandler.openUri(TROPO_URL) }) {
-                Text(stringResource(Res.string.planner_open_tropo_reference))
+            ButtonRow {
+                TextButton(onClick = { uriHandler.openUri(TROPO_URL) }) {
+                    Text(stringResource(Res.string.planner_open_tropo_reference))
+                }
             }
         }
     }

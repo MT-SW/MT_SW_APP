@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.trips_item
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
@@ -218,14 +219,16 @@ private fun TripsWindow(onDismiss: () -> Unit) {
                     },
                 )
             }
-            TextButton(
-                onClick = {
-                    Logger.d { "Wędrówki: wybór pliku wędrówki do wczytania" }
-                    pickFile("*/*")
-                },
-                modifier = Modifier.padding(horizontal = 8.dp),
-            ) {
-                Text(stringResource(Res.string.trips_import_json))
+            ButtonRow {
+                TextButton(
+                    onClick = {
+                        Logger.d { "Wędrówki: wybór pliku wędrówki do wczytania" }
+                        pickFile("*/*")
+                    },
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                ) {
+                    Text(stringResource(Res.string.trips_import_json))
+                }
             }
         }
     }

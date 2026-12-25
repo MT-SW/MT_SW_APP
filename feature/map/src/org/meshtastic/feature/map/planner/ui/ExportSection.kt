@@ -19,9 +19,7 @@
 
 package org.meshtastic.feature.map.planner.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,7 +28,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -52,6 +49,7 @@ import org.meshtastic.core.resources.planner_export_png
 import org.meshtastic.core.resources.planner_export_saved
 import org.meshtastic.core.resources.planner_export_unavailable
 import org.meshtastic.core.resources.planner_section_export
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
@@ -129,7 +127,7 @@ internal fun ExportSection(
 
     PlannerCard(title = stringResource(Res.string.planner_section_export), info = PlannerInfoTopic.EXPORT) {
         if (hasAnything) ShowOnMapButton(vm = vm, bridge = bridge, onShownOnMap = onShownOnMap)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonRow {
             OutlinedButton(onClick = { export(".pdf", MIME_PDF) { vm.exportPdf(it) } }, enabled = hasAnything) {
                 Text(stringResource(Res.string.planner_export_pdf))
             }

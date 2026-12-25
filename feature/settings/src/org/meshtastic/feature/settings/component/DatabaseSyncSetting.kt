@@ -37,6 +37,7 @@ import org.meshtastic.core.resources.db_sync_summary
 import org.meshtastic.core.resources.db_sync_title
 import org.meshtastic.core.resources.db_sync_working
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.SwitchListItem
@@ -66,24 +67,28 @@ fun DatabaseSyncSettingItems(
             Text(stringResource(Res.string.db_sync_info))
             result?.let { Text(it) }
             if (busy) Text(stringResource(Res.string.db_sync_working))
-            Button(
-                enabled = !busy,
-                onClick = {
-                    if (!busy) {
-                        busy = true
-                        scope.launch {
-                            result =
-                                try {
-                                    done.replace("%1\$d", syncNow().toString())
-                                } catch (@Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception) {
-                                    failed
-                                }
-                            busy = false
+            ButtonRow {
+                Button(
+                    enabled = !busy,
+                    onClick = {
+                        if (!busy) {
+                            busy = true
+                            scope.launch {
+                                result =
+                                    try {
+                                        done.replace("%1\$d", syncNow().toString())
+                                    } catch (
+                                        @Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception,
+                                    ) {
+                                        failed
+                                    }
+                                busy = false
+                            }
                         }
-                    }
-                },
-            ) {
-                Text(stringResource(Res.string.db_sync_now))
+                    },
+                ) {
+                    Text(stringResource(Res.string.db_sync_now))
+                }
             }
         }
     }

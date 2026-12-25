@@ -62,6 +62,7 @@ import org.meshtastic.core.resources.coverage_refresh
 import org.meshtastic.core.resources.coverage_summary
 import org.meshtastic.core.resources.coverage_summary_filtered
 import org.meshtastic.core.resources.coverage_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoButton
@@ -192,12 +193,14 @@ internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (Stri
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
-        OutlinedButton(
-            onClick = { scope.launch { controller.refresh() } },
-            enabled = !state.loading,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        ) {
-            Text(stringResource(Res.string.coverage_refresh))
+        ButtonRow {
+            OutlinedButton(
+                onClick = { scope.launch { controller.refresh() } },
+                enabled = !state.loading,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            ) {
+                Text(stringResource(Res.string.coverage_refresh))
+            }
         }
     }
 }

@@ -38,6 +38,7 @@ import org.meshtastic.core.resources.assistant_history
 import org.meshtastic.core.resources.assistant_history_empty
 import org.meshtastic.core.resources.assistant_new
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
@@ -85,6 +86,8 @@ fun AssistantHistoryDialog(
                 }
             }
         }
-        Button(onClick = onNew) { Text(stringResource(newLabel)) }
+        ButtonRow {
+            Button(onClick = onNew) { Text(stringResource(newLabel)) }
+        }
     }
 }

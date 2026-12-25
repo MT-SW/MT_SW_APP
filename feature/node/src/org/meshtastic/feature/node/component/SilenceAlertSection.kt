@@ -69,6 +69,7 @@ import org.meshtastic.core.resources.node_silence_quiet_to
 import org.meshtastic.core.resources.node_silence_test_button
 import org.meshtastic.core.resources.node_silence_test_hint
 import org.meshtastic.core.resources.save
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InputFieldShape
@@ -195,8 +196,10 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
             )
 
             Spacer(Modifier.height(12.dp))
-            OutlinedButton(onClick = { scope.launch { monitor.sendTest(nodeNum) } }) {
-                Text(stringResource(Res.string.node_silence_test_button))
+            ButtonRow {
+                OutlinedButton(onClick = { scope.launch { monitor.sendTest(nodeNum) } }) {
+                    Text(stringResource(Res.string.node_silence_test_button))
+                }
             }
             Text(
                 text = stringResource(Res.string.node_silence_test_hint),

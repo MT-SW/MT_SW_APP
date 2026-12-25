@@ -326,12 +326,14 @@ fun MessageArchiveScreen(onBack: () -> Unit) {
                 }
             }
 
-            Button(
-                onClick = { scope.launch { archiver.archiveNow() } },
-                enabled = config.folder.isNotBlank() && !state.running,
-                modifier = Modifier.padding(horizontal = 0.dp),
-            ) {
-                Text(stringResource(Res.string.archive_now))
+            ButtonRow {
+                Button(
+                    onClick = { scope.launch { archiver.archiveNow() } },
+                    enabled = config.folder.isNotBlank() && !state.running,
+                    modifier = Modifier.padding(horizontal = 0.dp),
+                ) {
+                    Text(stringResource(Res.string.archive_now))
+                }
             }
             Text(
                 text =

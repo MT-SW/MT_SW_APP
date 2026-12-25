@@ -74,6 +74,7 @@ import org.meshtastic.core.resources.game_link_relays
 import org.meshtastic.core.resources.game_link_won
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.math.sin
@@ -288,7 +289,7 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
             )
             with(fx) { draw(measurer) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonRow {
             if (number > 0) {
                 OutlinedButton(onClick = { number-- }) { Text(stringResource(Res.string.game_link_previous)) }
             }

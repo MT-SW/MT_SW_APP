@@ -67,6 +67,7 @@ import org.meshtastic.core.resources.trips_chart_height
 import org.meshtastic.core.resources.trips_chart_pace
 import org.meshtastic.core.resources.trips_chart_signal
 import org.meshtastic.core.resources.trips_chart_speed
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.rememberChartStyle
@@ -210,7 +211,9 @@ internal fun TripCharts(trip: Trip, onShowOnMap: (Long) -> Unit) {
         }
     }
     selectedT?.let { moment ->
-        TextButton(onClick = { onShowOnMap(moment) }) { Text(stringResource(Res.string.node_show_on_map)) }
+        ButtonRow {
+            TextButton(onClick = { onShowOnMap(moment) }) { Text(stringResource(Res.string.node_show_on_map)) }
+        }
     }
 }
 

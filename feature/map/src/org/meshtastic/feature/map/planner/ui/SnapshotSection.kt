@@ -29,6 +29,7 @@ import org.meshtastic.core.resources.planner_snapshot_clear
 import org.meshtastic.core.resources.planner_snapshot_row
 import org.meshtastic.core.resources.planner_snapshot_save
 import org.meshtastic.core.resources.planner_snapshot_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.map.planner.state.PlannerUiState
@@ -73,7 +74,9 @@ internal fun SnapshotSection(state: PlannerUiState, vm: PlannerViewModel) {
             }
         }
         if (state.snapshots.isNotEmpty()) {
-            TextButton(onClick = vm::clearSnapshots) { Text(stringResource(Res.string.planner_snapshot_clear)) }
+            ButtonRow {
+                TextButton(onClick = vm::clearSnapshots) { Text(stringResource(Res.string.planner_snapshot_clear)) }
+            }
         }
     }
 }

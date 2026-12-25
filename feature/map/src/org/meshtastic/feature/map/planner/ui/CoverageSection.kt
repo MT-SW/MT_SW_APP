@@ -84,6 +84,7 @@ import org.meshtastic.core.resources.planner_unit_dbi
 import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
@@ -202,7 +203,7 @@ internal fun CoverageSection(
         if (!state.end(side).isComplete) {
             PlannerNotice(text = stringResource(Res.string.planner_coverage_need_point, sideName(side)))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        ButtonRow {
             Button(onClick = { vm.computeCoverage() }, enabled = !state.coverageComputing) {
                 Text(stringResource(Res.string.planner_coverage_compute))
             }
@@ -267,7 +268,7 @@ private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
         }
         val progress = state.siteProgress
         if (progress == null) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonRow {
                 Button(onClick = { vm.findBestSites() }, enabled = state.end(state.coverageSide).isComplete) {
                     Text(stringResource(Res.string.planner_site_find))
                 }
@@ -277,12 +278,14 @@ private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
             }
         } else {
             ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
-            OutlinedButton(onClick = { vm.cancelSiteSearch() }) { Text(stringResource(Res.string.planner_cancel)) }
+            ButtonRow {
+                OutlinedButton(onClick = { vm.cancelSiteSearch() }) { Text(stringResource(Res.string.planner_cancel)) }
+            }
         }
         state.sites.forEachIndexed { index, site ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(sitePlaceText(index + 1, site), style = MaterialTheme.typography.bodyMedium)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow {
                     Button(onClick = { vm.compareSite(index + 1, site) }, enabled = !state.comparing) {
                         Text(stringResource(Res.string.planner_sites_compare))
                     }
@@ -326,22 +329,24 @@ internal fun ShowOnMapButton(vm: PlannerViewModel, bridge: PlannerMapBridge, onS
     val areaBuildingsName = stringResource(Res.string.planner_layer_buildings_area)
     val reflectionName = stringResource(Res.string.planner_layer_reflection)
     val scope = rememberCoroutineScope()
-    Button(
-        onClick = {
-            scope.launch {
-                showOnMap(
-                    vm,
-                    strings.copy(generatedAt = plannerGeneratedAt(prefix)),
-                    bridge,
-                    layerName,
-                    linkBuildingsName to areaBuildingsName,
-                    reflectionName,
-                )
-                onShownOnMap()
-            }
-        },
-    ) {
-        Text(stringResource(Res.string.planner_show_on_map))
+    ButtonRow {
+        Button(
+            onClick = {
+                scope.launch {
+                    showOnMap(
+                        vm,
+                        strings.copy(generatedAt = plannerGeneratedAt(prefix)),
+                        bridge,
+                        layerName,
+                        linkBuildingsName to areaBuildingsName,
+                        reflectionName,
+                    )
+                    onShownOnMap()
+                }
+            },
+        ) {
+            Text(stringResource(Res.string.planner_show_on_map))
+        }
     }
 }
 

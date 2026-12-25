@@ -47,6 +47,7 @@ import org.meshtastic.core.resources.planner_point_not_set
 import org.meshtastic.core.resources.planner_point_unnamed
 import org.meshtastic.core.resources.planner_summary_radio
 import org.meshtastic.core.resources.planner_swap_ab
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SegmentedButton
@@ -85,11 +86,7 @@ internal fun SideSelector(state: PlannerUiState, vm: PlannerViewModel) {
                 )
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        ButtonRow {
             OutlinedButton(onClick = { vm.copyAToB() }) { Text(stringResource(Res.string.planner_copy_a_to_b)) }
             TextButton(onClick = { vm.swapAB() }) { Text(stringResource(Res.string.planner_swap_ab)) }
         }

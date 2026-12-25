@@ -124,12 +124,18 @@ private fun MemoryDialog(memory: AssistantMemory, onClose: () -> Unit) {
                         shape = InputFieldShape,
                         colors = inputFieldColors(),
                     )
-                    TextButton(onClick = { memory.delete(note.name) }) {
-                        Text(stringResource(Res.string.ai_memory_delete))
+                    ButtonRow {
+                        TextButton(onClick = { memory.delete(note.name) }) {
+                            Text(stringResource(Res.string.ai_memory_delete))
+                        }
                     }
                 }
                 if (learned.isNotEmpty()) {
-                    TextButton(onClick = { memory.clearLearned() }) { Text(stringResource(Res.string.ai_memory_clear)) }
+                    ButtonRow {
+                        TextButton(onClick = { memory.clearLearned() }) {
+                            Text(stringResource(Res.string.ai_memory_clear))
+                        }
+                    }
                 }
             }
         },

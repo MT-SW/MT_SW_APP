@@ -437,7 +437,7 @@ private fun StopCard(trip: Trip, stop: TripStop, number: Int, focused: Boolean, 
                     )
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
+            ButtonRow {
                 camera?.let {
                     IconButton(onClick = it) {
                         Icon(imageVector = MeshtasticIcons.PhotoCamera, contentDescription = null)
@@ -527,27 +527,33 @@ private fun PhotoDialog(trip: Trip, stopId: String, file: String, onDismiss: () 
                 if (index == stop.shareIndex) {
                     Text(stringResource(Res.string.trips_chosen), style = MaterialTheme.typography.labelMedium)
                 } else {
-                    TextButton(onClick = { store.setShareIndex(trip.id, stopId, index) }) {
-                        Text(stringResource(Res.string.trips_send_this))
+                    ButtonRow {
+                        TextButton(onClick = { store.setShareIndex(trip.id, stopId, index) }) {
+                            Text(stringResource(Res.string.trips_send_this))
+                        }
                     }
                 }
                 if (trip.stops.size > 1) {
-                    TextButton(onClick = { moving = !moving }) { Text(stringResource(Res.string.trips_move_to)) }
+                    ButtonRow {
+                        TextButton(onClick = { moving = !moving }) { Text(stringResource(Res.string.trips_move_to)) }
+                    }
                     if (moving) {
                         trip.stops
                             .sortedBy { it.t }
                             .forEachIndexed { i, other ->
                                 if (other.id != stopId) {
-                                    TextButton(
-                                        onClick = {
-                                            store.movePhoto(trip.id, stopId, file, other.id)
-                                            onDismiss()
-                                        },
-                                    ) {
-                                        Text(
-                                            stringResource(Res.string.trips_stop, i + 1) +
-                                                if (other.title.isNotBlank()) " – ${other.title}" else "",
-                                        )
+                                    ButtonRow {
+                                        TextButton(
+                                            onClick = {
+                                                store.movePhoto(trip.id, stopId, file, other.id)
+                                                onDismiss()
+                                            },
+                                        ) {
+                                            Text(
+                                                stringResource(Res.string.trips_stop, i + 1) +
+                                                    if (other.title.isNotBlank()) " – ${other.title}" else "",
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -668,25 +674,27 @@ private fun ShareSection(trip: Trip, onClose: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
         )
     } else {
-        TextButton(
-            onClick = {
-                progress = 0 to 1
-                scope.launch {
-                    try {
-                        link =
-                            share.share(trip.id, cutStart.toInt(), cutEnd.toInt()) { done, all ->
-                                progress = done to all
-                            }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Logger.w { "Wędrówki: udostępnianie nie udało się: ${e.message}" }
+        ButtonRow {
+            TextButton(
+                onClick = {
+                    progress = 0 to 1
+                    scope.launch {
+                        try {
+                            link =
+                                share.share(trip.id, cutStart.toInt(), cutEnd.toInt()) { done, all ->
+                                    progress = done to all
+                                }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Logger.w { "Wędrówki: udostępnianie nie udało się: ${e.message}" }
+                        }
+                        progress = null
                     }
-                    progress = null
-                }
-            },
-        ) {
-            Text(stringResource(Res.string.trips_share_go))
+                },
+            ) {
+                Text(stringResource(Res.string.trips_share_go))
+            }
         }
     }
     link?.let { url ->

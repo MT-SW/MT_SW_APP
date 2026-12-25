@@ -83,6 +83,7 @@ import org.meshtastic.core.resources.trips_signal_hint
 import org.meshtastic.core.resources.trips_signal_live
 import org.meshtastic.core.resources.trips_signal_title
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoWindow
@@ -124,12 +125,14 @@ internal fun TrackRecordingSection() {
         }
         val camera = rememberCameraLauncher { bytes, _ -> recorder.addPhoto(bytes) }
         if (state.recording && camera != null) {
-            OutlinedButton(onClick = camera) {
-                Icon(imageVector = MeshtasticIcons.PhotoCamera, contentDescription = null)
-                Text(
-                    text = stringResource(Res.string.trips_photo, state.stops.sumOf { it.photos.size }),
-                    modifier = Modifier.padding(start = 8.dp),
-                )
+            ButtonRow {
+                OutlinedButton(onClick = camera) {
+                    Icon(imageVector = MeshtasticIcons.PhotoCamera, contentDescription = null)
+                    Text(
+                        text = stringResource(Res.string.trips_photo, state.stops.sumOf { it.photos.size }),
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
             }
         }
         val prefs: UiPrefs = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().uiPrefs }
@@ -280,11 +283,13 @@ internal fun TrackRecordingSection() {
             )
             Switch(checked = exceptFavorites, onCheckedChange = { QuietMode.setExceptFavorites(it) })
         }
-        OutlinedButton(onClick = { pickingQuietNodes = true }) {
-            Text(stringResource(Res.string.trips_quiet_nodes, exceptNodes.size))
+        ButtonRow {
+            OutlinedButton(onClick = { pickingQuietNodes = true }) {
+                Text(stringResource(Res.string.trips_quiet_nodes, exceptNodes.size))
+            }
         }
         Text(text = stringResource(Res.string.trips_quiet_hint), style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        ButtonRow {
             if (state.recording) {
                 Button(onClick = recorder::stop) { Text(stringResource(Res.string.track_rec_stop)) }
             } else {

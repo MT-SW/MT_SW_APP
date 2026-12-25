@@ -270,6 +270,7 @@ import org.meshtastic.core.resources.skip
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.ExpandMotion
@@ -288,6 +289,7 @@ import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
@@ -2470,8 +2472,10 @@ internal fun BootloaderUpgradeCard(
 
     StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            TextButton(onClick = { showUpgradeConfirmation = true }) {
-                Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
+            ButtonRow {
+                TextButton(onClick = { showUpgradeConfirmation = true }) {
+                    Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
+                }
             }
             latestBootloader?.let {
                 Text(
@@ -2585,13 +2589,15 @@ private fun BootloaderChoiceDialog(
         if (listShown) {
             if (picker.loading) ProgressSpinner()
             picker.versions.forEach { tag ->
-                TextButton(
-                    onClick = {
-                        listShown = false
-                        actions.onChooseBootloaderVersion(tag)
-                    },
-                ) {
-                    Text(tag)
+                ButtonRow {
+                    TextButton(
+                        onClick = {
+                            listShown = false
+                            actions.onChooseBootloaderVersion(tag)
+                        },
+                    ) {
+                        Text(tag)
+                    }
                 }
             }
         }
@@ -2637,16 +2643,18 @@ private fun BootloaderChoiceDialog(
                 color = MaterialTheme.colorScheme.error,
             )
         }
-        OutlinedButton(
-            onClick = {
-                onDismiss()
-                Logger.i { "Bootloader upgrade: confirmed, latest=${picker.isLatest}, official fw=$useOriginal" }
-                if (useOriginal) onUpgrade() else actions.onBleBootloaderOwnFile()
-            },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = ready,
-        ) {
-            Text(stringResource(Res.string.next))
+        ButtonRow {
+            OutlinedButton(
+                onClick = {
+                    onDismiss()
+                    Logger.i { "Bootloader upgrade: confirmed, latest=${picker.isLatest}, official fw=$useOriginal" }
+                    if (useOriginal) onUpgrade() else actions.onBleBootloaderOwnFile()
+                },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = ready,
+            ) {
+                Text(stringResource(Res.string.next))
+            }
         }
     }
 }
@@ -2806,7 +2814,15 @@ private fun UsbStepCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = spacedBy(8.dp)) {
                 Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 Text(text, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                action?.invoke(this)
+                action?.let { buttons ->
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = buttonsAlignment(),
+                        verticalArrangement = spacedBy(8.dp),
+                    ) {
+                        buttons()
+                    }
+                }
             }
         }
     }
@@ -2877,12 +2893,16 @@ private fun BootloaderWarningCard(deviceHardware: DeviceHardware, onDismissForDe
             val infoUrl = deviceHardware.bootloaderInfoUrl
             if (!infoUrl.isNullOrEmpty()) {
                 Spacer(Modifier.height(8.dp))
-                TextButton(onClick = { openUrl(infoUrl) }) { Text(text = stringResource(Res.string.learn_more)) }
+                ButtonRow {
+                    TextButton(onClick = { openUrl(infoUrl) }) { Text(text = stringResource(Res.string.learn_more)) }
+                }
             }
 
             Spacer(Modifier.height(8.dp))
-            TextButton(onClick = onDismissForDevice) {
-                Text(text = stringResource(Res.string.dont_show_again_for_device))
+            ButtonRow {
+                TextButton(onClick = onDismissForDevice) {
+                    Text(text = stringResource(Res.string.dont_show_again_for_device))
+                }
             }
         }
     }
