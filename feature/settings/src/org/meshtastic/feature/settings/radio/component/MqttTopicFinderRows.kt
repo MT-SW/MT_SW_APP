@@ -73,6 +73,7 @@ import org.meshtastic.core.resources.mqtt_topic_finder_nearby
 import org.meshtastic.core.resources.mqtt_topic_finder_nearest
 import org.meshtastic.core.resources.mqtt_topic_finder_nodes
 import org.meshtastic.core.resources.mqtt_topic_finder_use
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.inputFieldColors
@@ -183,8 +184,10 @@ internal fun CustomTopic(onPick: (String) -> Unit) {
             shape = InputFieldShape,
             colors = inputFieldColors(),
         )
-        TextButton(onClick = { onPick(sanitized) }, enabled = custom.isNotEmpty() && problem == null) {
-            Text(stringResource(Res.string.mqtt_topic_finder_use))
+        ButtonRow {
+            TextButton(onClick = { onPick(sanitized) }, enabled = custom.isNotEmpty() && problem == null) {
+                Text(stringResource(Res.string.mqtt_topic_finder_use))
+            }
         }
     }
 }

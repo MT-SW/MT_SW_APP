@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.mesh_beacon_target_remove
 import org.meshtastic.core.resources.mesh_beacon_targets
 import org.meshtastic.core.resources.schema_meshbeacon_broadcast_interval_secs
 import org.meshtastic.core.resources.schema_meshbeacon_broadcast_message
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropDownItem
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.EditTextPreference
@@ -437,11 +438,13 @@ internal fun BroadcastTargetsCard(
             )
         }
         HorizontalDivider()
-        TextButton(
-            onClick = { onChange(targets + MeshBeaconConfig.BroadcastTarget.Builder().build()) },
-            enabled = enabled,
-        ) {
-            Text(stringResource(Res.string.mesh_beacon_target_add))
+        ButtonRow {
+            TextButton(
+                onClick = { onChange(targets + MeshBeaconConfig.BroadcastTarget.Builder().build()) },
+                enabled = enabled,
+            ) {
+                Text(stringResource(Res.string.mesh_beacon_target_add))
+            }
         }
     }
 }

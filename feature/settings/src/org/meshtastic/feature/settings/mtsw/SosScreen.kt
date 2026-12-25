@@ -193,6 +193,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosChip
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -657,21 +658,22 @@ fun SosScreen(onBack: () -> Unit) {
                     onPickExceptions = { pickingQuietNodes = true },
                 )
                 // One plain button tries the alarm as it is for an SOS from any node; the three below try a signal.
-                Button(
-                    onClick = {
-                        alarmCenter.raise(
-                            SosAlert(
-                                id = nowMillis,
-                                contactKey = ContactKey.broadcast(0).value,
-                                senderName = testSender,
-                                text = testText,
-                                test = true,
-                            ),
-                        )
-                    },
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                ) {
-                    Text(stringResource(Res.string.sos_alarm_test))
+                ButtonRow(modifier = Modifier.padding(horizontal = 16.dp)) {
+                    Button(
+                        onClick = {
+                            alarmCenter.raise(
+                                SosAlert(
+                                    id = nowMillis,
+                                    contactKey = ContactKey.broadcast(0).value,
+                                    senderName = testSender,
+                                    text = testText,
+                                    test = true,
+                                ),
+                            )
+                        },
+                    ) {
+                        Text(stringResource(Res.string.sos_alarm_test))
+                    }
                 }
                 Text(
                     text = stringResource(Res.string.sos_alarm_test_signal),
@@ -679,8 +681,8 @@ fun SosScreen(onBack: () -> Unit) {
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
                 FlowRow(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    horizontalArrangement = buttonsArrangement(8.dp),
                 ) {
                     for (style in SosAlarmStyle.entries) {
                         Button(
@@ -1117,10 +1119,12 @@ private fun SosStatus(
                 )
             }
         }
-        if (state.running) Button(onClick = onCancel) { Text(stringResource(Res.string.sos_cancel)) }
+        if (state.running) {
+            ButtonRow { Button(onClick = onCancel) { Text(stringResource(Res.string.sos_cancel)) } }
+        }
         // Nobody confirmed it (or nothing could be sent): one tap sends the whole alarm once more.
         if (!state.running && !state.delivered) {
-            Button(onClick = onResend) { Text(stringResource(Res.string.sos_resend)) }
+            ButtonRow { Button(onClick = onResend) { Text(stringResource(Res.string.sos_resend)) } }
         }
     }
 }

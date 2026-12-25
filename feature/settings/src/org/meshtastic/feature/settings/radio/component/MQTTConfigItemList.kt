@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -103,11 +104,14 @@ import org.meshtastic.core.resources.schema_mqtt_username
 import org.meshtastic.core.resources.schema_mqtt_username_description
 import org.meshtastic.core.resources.tls_enabled_public_broker_summary
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.EditPasswordPreference
 import org.meshtastic.core.ui.component.EditTextPreference
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.TitledCard
+import org.meshtastic.core.ui.component.buttonsArrangement
+import org.meshtastic.core.ui.component.buttonsOnLeft
 import org.meshtastic.feature.settings.navigation.ModuleRoute
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
 import org.meshtastic.feature.settings.radio.RebootBehavior
@@ -303,15 +307,16 @@ fun MQTTConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value = formState.value.newBuilder().also { wb -> wb.root = it }.build()
                     },
                 )
-                TextButton(
-                    onClick = {
-                        lastTopicFinderSession++
-                        topicFinderSession = lastTopicFinderSession
-                    },
-                    enabled = state.connected,
-                    modifier = Modifier.padding(horizontal = 8.dp),
-                ) {
-                    Text(stringResource(Res.string.mqtt_topic_finder))
+                ButtonRow(modifier = Modifier.padding(horizontal = 8.dp)) {
+                    TextButton(
+                        onClick = {
+                            lastTopicFinderSession++
+                            topicFinderSession = lastTopicFinderSession
+                        },
+                        enabled = state.connected,
+                    ) {
+                        Text(stringResource(Res.string.mqtt_topic_finder))
+                    }
                 }
                 HorizontalDivider()
                 SwitchPreference(
@@ -536,16 +541,29 @@ private fun MqttProbeRow(enabled: Boolean, status: MqttProbeStatus?, onTestClick
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        // The button stands at the chosen edge, the answer of the test beside it, towards the middle.
+        val onLeft = buttonsOnLeft()
+        val label = status.toLabel()
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = buttonsArrangement(12.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
+            val answer: @Composable RowScope.() -> Unit = {
+                label?.let { (probeText, probeColor) ->
+                    Text(
+                        text = probeText,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = probeColor,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
+            }
+            if (!onLeft) answer()
             Button(onClick = onTestClick, enabled = enabled && status !is MqttProbeStatus.Probing) {
                 Text(stringResource(Res.string.mqtt_test_connection))
             }
-            val (probeText, probeColor) = status.toLabel() ?: return@Row
-            Text(text = probeText, style = MaterialTheme.typography.bodySmall, color = probeColor)
+            if (onLeft) answer()
         }
     }
 }

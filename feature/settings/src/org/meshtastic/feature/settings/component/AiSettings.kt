@@ -636,8 +636,10 @@ private fun ModelRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (model.pageUrl.isNotBlank()) {
-            TextButton(onClick = { uriHandler.openUri(model.pageUrl) }) {
-                Text(stringResource(Res.string.ai_model_page))
+            ButtonRow {
+                TextButton(onClick = { uriHandler.openUri(model.pageUrl) }) {
+                    Text(stringResource(Res.string.ai_model_page))
+                }
             }
         }
         when {
@@ -650,7 +652,9 @@ private fun ModelRow(
             else ->
                 when (state) {
                     TranslatorModelState.NotDownloaded ->
-                        TextButton(onClick = onDownload) { Text(stringResource(Res.string.ai_model_download)) }
+                        ButtonRow {
+                            TextButton(onClick = onDownload) { Text(stringResource(Res.string.ai_model_download)) }
+                        }
 
                     is TranslatorModelState.Downloading -> {
                         Text(
@@ -658,17 +662,23 @@ private fun ModelRow(
                             style = MaterialTheme.typography.bodySmall,
                         )
                         ProgressLine(progress = state.progress, modifier = Modifier.fillMaxWidth())
-                        TextButton(onClick = onCancel) { Text(stringResource(Res.string.ai_model_cancel)) }
+                        ButtonRow {
+                            TextButton(onClick = onCancel) { Text(stringResource(Res.string.ai_model_cancel)) }
+                        }
                     }
 
                     TranslatorModelState.Ready -> {
                         Text(stringResource(Res.string.translator_ready), style = MaterialTheme.typography.bodySmall)
-                        TextButton(onClick = onDelete) { Text(stringResource(Res.string.ai_model_delete)) }
+                        ButtonRow {
+                            TextButton(onClick = onDelete) { Text(stringResource(Res.string.ai_model_delete)) }
+                        }
                     }
 
                     is TranslatorModelState.Failed -> {
                         Text(stringResource(Res.string.ai_model_failed), style = MaterialTheme.typography.bodySmall)
-                        TextButton(onClick = onDownload) { Text(stringResource(Res.string.ai_model_download)) }
+                        ButtonRow {
+                            TextButton(onClick = onDownload) { Text(stringResource(Res.string.ai_model_download)) }
+                        }
                     }
                 }
         }

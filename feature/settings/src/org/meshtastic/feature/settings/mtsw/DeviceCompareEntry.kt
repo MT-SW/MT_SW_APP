@@ -51,6 +51,7 @@ import org.meshtastic.core.resources.device_compare_utilization
 import org.meshtastic.core.resources.device_history_battery
 import org.meshtastic.core.resources.device_history_load
 import org.meshtastic.core.resources.device_history_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -82,8 +83,10 @@ fun DeviceCompareEntry(viewModel: DeviceCompareViewModel = metroViewModel()) {
                     Text(stringResource(Res.string.device_compare_empty), style = MaterialTheme.typography.bodyMedium)
                 }
                 rows.forEach { row -> DeviceCompareCard(row) }
-                OutlinedButton(onClick = { viewModel.refresh() }) {
-                    Text(stringResource(Res.string.device_compare_refresh))
+                ButtonRow {
+                    OutlinedButton(onClick = { viewModel.refresh() }) {
+                        Text(stringResource(Res.string.device_compare_refresh))
+                    }
                 }
             }
         }

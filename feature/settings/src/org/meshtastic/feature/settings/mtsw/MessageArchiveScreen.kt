@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -84,6 +85,7 @@ import org.meshtastic.core.resources.archive_restore_result
 import org.meshtastic.core.resources.archive_title
 import org.meshtastic.core.resources.mt_sw_other_archive_body
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.EditPasswordPreference
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
@@ -93,6 +95,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.SwitchListItem
+import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -226,8 +229,8 @@ fun MessageArchiveScreen(onBack: () -> Unit) {
                     onValueChanged = { password = it },
                 )
                 FlowRow(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    horizontalArrangement = buttonsArrangement(8.dp),
                 ) {
                     Button(
                         onClick = {
@@ -261,31 +264,33 @@ fun MessageArchiveScreen(onBack: () -> Unit) {
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
-                OutlinedButton(
-                    onClick = {
-                        restoring = true
-                        scope.launch {
-                            restoreResult = archiver.restore(preview = true)
-                            restoring = false
-                        }
-                    },
-                    enabled = config.folder.isNotBlank() && !restoring,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                ) {
-                    Text(stringResource(Res.string.archive_restore_preview_button))
+                ButtonRow(modifier = Modifier.padding(horizontal = 16.dp)) {
+                    OutlinedButton(
+                        onClick = {
+                            restoring = true
+                            scope.launch {
+                                restoreResult = archiver.restore(preview = true)
+                                restoring = false
+                            }
+                        },
+                        enabled = config.folder.isNotBlank() && !restoring,
+                    ) {
+                        Text(stringResource(Res.string.archive_restore_preview_button))
+                    }
                 }
-                Button(
-                    onClick = {
-                        restoring = true
-                        scope.launch {
-                            restoreResult = archiver.restore()
-                            restoring = false
-                        }
-                    },
-                    enabled = config.folder.isNotBlank() && !restoring,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                ) {
-                    Text(stringResource(Res.string.archive_restore_button))
+                ButtonRow(modifier = Modifier.padding(horizontal = 16.dp)) {
+                    Button(
+                        onClick = {
+                            restoring = true
+                            scope.launch {
+                                restoreResult = archiver.restore()
+                                restoring = false
+                            }
+                        },
+                        enabled = config.folder.isNotBlank() && !restoring,
+                    ) {
+                        Text(stringResource(Res.string.archive_restore_button))
+                    }
                 }
                 restoreResult?.let { result ->
                     val resultText =

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -46,6 +47,7 @@ import org.meshtastic.core.resources.notification_test_radio_text
 import org.meshtastic.core.resources.notification_test_sender
 import org.meshtastic.core.resources.notification_test_title
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 import org.meshtastic.proto.ClientNotification
 
@@ -76,8 +78,8 @@ fun NotificationTestSection() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(top = 8.dp),
+                horizontalArrangement = buttonsArrangement(8.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             ) {
                 OutlinedButton(
                     onClick = { scope.launch { manager.showAlertNotification(TEST_CONTACT_KEY, sender, alertText) } },

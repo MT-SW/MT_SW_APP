@@ -42,6 +42,7 @@ import org.meshtastic.core.resources.log_folder_app_button
 import org.meshtastic.core.resources.log_folder_app_info
 import org.meshtastic.core.resources.log_folder_title
 import org.meshtastic.core.resources.photo_folder_change
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.LogSave
@@ -82,14 +83,18 @@ fun LogFolderSettings() {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        OutlinedButton(
-            onClick = {
-                Logger.i { "Log folder: settings, change of folder" }
-                pickFolder()
-            },
-        ) {
-            Text(stringResource(Res.string.photo_folder_change))
+        ButtonRow {
+            OutlinedButton(
+                onClick = {
+                    Logger.i { "Log folder: settings, change of folder" }
+                    pickFolder()
+                },
+            ) {
+                Text(stringResource(Res.string.photo_folder_change))
+            }
         }
-        OutlinedButton(onClick = control::useAppFolder) { Text(stringResource(Res.string.log_folder_app_button)) }
+        ButtonRow {
+            OutlinedButton(onClick = control::useAppFolder) { Text(stringResource(Res.string.log_folder_app_button)) }
+        }
     }
 }

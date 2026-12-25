@@ -47,6 +47,7 @@ import org.meshtastic.core.resources.log_insights_map
 import org.meshtastic.core.resources.log_insights_none
 import org.meshtastic.core.resources.log_insights_since
 import org.meshtastic.core.resources.log_insights_title
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -122,13 +123,15 @@ private fun LogSummaryWindow(onDismiss: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            OutlinedButton(
-                onClick = {
-                    Logger.i { "Podsumowanie logów: liczenie wyczyszczone" }
-                    LogInsights.clear()
-                },
-            ) {
-                Text(stringResource(Res.string.log_insights_clear))
+            ButtonRow {
+                OutlinedButton(
+                    onClick = {
+                        Logger.i { "Podsumowanie logów: liczenie wyczyszczone" }
+                        LogInsights.clear()
+                    },
+                ) {
+                    Text(stringResource(Res.string.log_insights_clear))
+                }
             }
         }
     }
