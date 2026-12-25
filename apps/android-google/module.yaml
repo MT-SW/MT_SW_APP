@@ -16,7 +16,7 @@ dependencies:
 settings:
   android:
     applicationId: pl.sw.mt.google.debug
-    versionName: v6(2.8.6).test.1
+    versionName: v6(2.8.6)
 
 test-settings:
   jvm:
@@ -47,4 +47,4 @@ plugins:
     flavor: google
     applicationId: pl.sw.mt.google.debug
     versionCode: 29326334
-    versionName: v6(2.8.6).test.1
+    versionName: v6(2.8.6)
