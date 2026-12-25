@@ -129,10 +129,6 @@ class RadioChooserViewModel(
     // True from the moment a connected radio drops by itself until it is connected again, or the list is opened.
     private val dropped = MutableStateFlow(false)
 
-    // The slot that the next device picked from the list is saved in (null: a free one). Used once.
-    private var targetSlot: Int? = null
-    private var targetSlotAt = 0L
-
     // The node of each device as the connection card finds it: the node number recorded for the address, looked up in
     // the node list in use. The plate takes it first, so the top bar, the list and the menus show the same name.
     private val knownNodes =
@@ -362,8 +358,8 @@ class RadioChooserViewModel(
         val key = normalizeAddress(address)
         val known = slotsPrefs.slots.value.firstOrNull { normalizeAddress(it.address) == key }
         // The place picked on the connection card counts only for the pick that was just made.
-        val target = targetSlot?.takeIf { nowMillis - targetSlotAt <= TARGET_SLOT_MAX_MS }
-        targetSlot = null
+        val target = slotsPrefs.nextPick()
+        slotsPrefs.clearNextPick()
         val id =
             when {
                 // A device picked for a place is saved in exactly that place, over what was there; when it was saved
@@ -397,8 +393,7 @@ class RadioChooserViewModel(
      * before a device is picked; valid for that pick only.
      */
     fun targetForNextPick(id: Int) {
-        targetSlot = id
-        targetSlotAt = nowMillis
+        slotsPrefs.pickForNext(id)
         Logger.d { "Urządzenia: na karcie wybrano miejsce $id dla następnego urządzenia" }
     }
 
@@ -517,7 +512,6 @@ class RadioChooserViewModel(
         const val NO_DEVICE = "n"
         const val NETWORK_PREFIX = "t"
         val IP_NAME = Regex("""\d{1,3}(\.\d{1,3}){3}(:\d+)?""")
-        const val TARGET_SLOT_MAX_MS = 60_000L
         const val STOP_TIMEOUT_MS = 5_000L
         const val SWITCH_MIN_MS = 700L
         const val BADGE_READ_DELAY_MS = 800L

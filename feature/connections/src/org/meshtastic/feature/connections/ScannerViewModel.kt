@@ -785,10 +785,16 @@ open class ScannerViewModel(
     private suspend fun connectInBackground(address: String): Boolean {
         val prefs = slotsPrefs
         val id =
-            if (prefs != null && canConnectInBackground(address)) {
+            if (prefs != null && canConnectInBackground(address) && !picksShownPlace(prefs)) {
                 val known = prefs.slots.value.firstOrNull { it.address == address }
                 val name = pickedNames[address]
+                // The place picked on the connection card: the device goes there at once, also from another place.
+                val target = prefs.nextPick()
+                prefs.clearNextPick()
                 when {
+                    target != null ->
+                        prefs.put(address, known?.name?.takeIf { it.isNotBlank() } ?: name, target)
+
                     known == null -> prefs.put(address, name)
                     known.name.isNullOrBlank() && name != null -> prefs.put(address, name, known.id)
                     else -> known.id
@@ -801,6 +807,12 @@ open class ScannerViewModel(
             Logger.i { "Device ${address.anonymize()} is connected in the background" }
         }
         return id != null
+    }
+
+    /** True when the place picked for the new device holds the one that is shown: it is then replaced in view. */
+    private fun picksShownPlace(prefs: RadioSlotsPrefs): Boolean {
+        val target = prefs.nextPick() ?: return false
+        return prefs.slots.value.firstOrNull { it.id == target }?.address == radioPrefs.devAddr.value
     }
 
     private fun canConnectInBackground(address: String): Boolean {

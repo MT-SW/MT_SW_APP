@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.meshtastic.core.common.util.normalizeAddress
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.RadioDataStore
 import org.meshtastic.core.prefs.store.PrefsSnapshot
@@ -34,6 +35,8 @@ import org.meshtastic.core.prefs.store.intPrefsKey
 import org.meshtastic.core.prefs.store.stringPrefsKey
 import org.meshtastic.core.repository.RadioSlot
 import org.meshtastic.core.repository.RadioSlotsPrefs
+
+private const val PICK_MAX_MS = 60_000L
 
 /**
  * Saved radios of the connection center. They are not part of the settings backup: an address is tied to the device
@@ -67,6 +70,21 @@ class RadioSlotsPrefsImpl(private val dataStore: RadioDataStore, dispatchers: Co
             val next = decodeIds(prefs[KEY_OFF]).let { if (off) it + id else it - id }
             if (next.isEmpty()) prefs.remove(KEY_OFF) else prefs[KEY_OFF] = next.sorted().joinToString(",")
         }
+    }
+
+    // Kept in memory only: it counts for the pick that was just made.
+    private var picked: Int? = null
+    private var pickedAt = 0L
+
+    override fun pickForNext(id: Int) {
+        picked = id
+        pickedAt = nowMillis
+    }
+
+    override fun nextPick(): Int? = picked?.takeIf { nowMillis - pickedAt <= PICK_MAX_MS }
+
+    override fun clearNextPick() {
+        picked = null
     }
 
     override suspend fun put(address: String, name: String?, id: Int?): Int? {

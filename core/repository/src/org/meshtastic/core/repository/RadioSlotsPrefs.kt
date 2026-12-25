@@ -54,6 +54,15 @@ interface RadioSlotsPrefs {
     /** Makes the radio [id] the one the screens show. Ignored for an id that is not saved. */
     suspend fun select(id: Int)
 
+    /** Says that the radio picked next goes to the place [id], the one shown on the connection card. */
+    fun pickForNext(id: Int) = Unit
+
+    /** The place picked for the radio chosen just now, or null. */
+    fun nextPick(): Int? = null
+
+    /** The pick has been used. */
+    fun clearNextPick() = Unit
+
     companion object {
         const val MAX_SLOTS = 3
     }
