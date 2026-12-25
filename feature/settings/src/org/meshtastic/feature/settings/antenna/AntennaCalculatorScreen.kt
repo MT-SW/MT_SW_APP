@@ -97,7 +97,6 @@ import org.meshtastic.core.model.antenna.Dim
 import org.meshtastic.core.model.antenna.DimKind
 import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
-import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 import org.meshtastic.core.model.antenna.Insulation
 import org.meshtastic.core.model.antenna.Note
 import org.meshtastic.core.model.antenna.PatternKind
@@ -299,6 +298,7 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToLong
 import kotlin.math.sin
+import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 
 private val FREQ_CHIPS = listOf(AntennaMath.OUR_MHZ, 868.0, 433.0, 915.0, 2440.0)
 
@@ -683,7 +683,9 @@ private fun SetupsSection(
                 SidedRow(
                     control = {
                         Column(horizontalAlignment = buttonsAlignment()) {
-                            TextButton(onClick = { onLoad(setup) }) { Text(stringResource(Res.string.antenna_setup_load)) }
+                            TextButton(onClick = { onLoad(setup) }) {
+                                Text(stringResource(Res.string.antenna_setup_load))
+                            }
                             TextButton(onClick = { onDelete(setup) }) {
                                 Text(stringResource(Res.string.antenna_setup_delete))
                             }

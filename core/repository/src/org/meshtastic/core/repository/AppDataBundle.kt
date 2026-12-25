@@ -68,9 +68,9 @@ class CombinedAppDataFiles(private val parts: Set<AppDataFiles>) : AppDataFiles 
 }
 
 /**
- * MT_SW: the file of "Kopia danych aplikacji". It holds all the app settings (the same JSON as the settings backup), the
- * user's files (hikes) and the radio's database, so one file brings back everything. A plain database file from an older
- * version has no header and is still accepted everywhere a backup is read.
+ * MT_SW: the file of "Kopia danych aplikacji". It holds all the app settings (the same JSON as the settings backup),
+ * the user's files (hikes) and the radio's database, so one file brings back everything. A plain database file from an
+ * older version has no header and is still accepted everywhere a backup is read.
  *
  * Without files the header is the first version (`MTSWBK01`: settings, database), which older versions of the app can
  * read. With files it is `MTSWBK02`: settings, then each file as path length, path, content length and content, then a

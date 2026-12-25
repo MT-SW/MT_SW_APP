@@ -52,13 +52,16 @@ fun RasterOverlayToggles(
     Column(modifier = modifier) {
         available.forEach { overlay ->
             val enabled = overlay.id in enabledIds
-            val slots = rowSlots(control = {
-                    Checkbox(
-                        checked = enabled,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                })
+            val slots =
+                rowSlots(
+                    control = {
+                        Checkbox(
+                            checked = enabled,
+                            onCheckedChange = null,
+                            modifier = Modifier.minimumInteractiveComponentSize(),
+                        )
+                    },
+                )
             ListItem(
                 content = { Text(text = stringResource(overlay.label)) },
                 modifier =

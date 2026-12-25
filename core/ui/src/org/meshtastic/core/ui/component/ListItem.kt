@@ -158,7 +158,9 @@ fun BasicListItem(
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     onLongClickLabel: String? = null,
-    /** A switch or button of the row: at its end, or before the icon for the left-handed. Replaces [trailingContent]. */
+    /**
+     * A switch or button of the row: at its end, or before the icon for the left-handed. Replaces [trailingContent].
+     */
     control: @Composable (() -> Unit)? = null,
 ) {
     val icon = leadingIcon.icon(leadingIconTint)

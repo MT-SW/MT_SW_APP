@@ -108,7 +108,10 @@ object WheelCloseTail {
     var onWindowClosed: () -> Unit = {}
 }
 
-/** Width kept free at the side of the cross (see [sideInset]) of a window's first row for the close cross (an icon button plus its margin). */
+/**
+ * Width kept free at the side of the cross (see [sideInset]) of a window's first row for the close cross (an icon
+ * button plus its margin).
+ */
 const val SHEET_CROSS_INSET_DP = 60
 
 /** How far the close cross stays from the right edge of the window. */

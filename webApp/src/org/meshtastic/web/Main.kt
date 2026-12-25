@@ -118,7 +118,10 @@ private fun chooseLanguage(tag: String): Unit = js("{ globalThis.__meshtasticLan
 
 private var firstBrowserLanguage = ""
 
-/** Erases settings, the database files, saved terrain and map data and cached resources of this site, then loads the page afresh. */
+/**
+ * Erases settings, the database files, saved terrain and map data and cached resources of this site, then loads the
+ * page afresh.
+ */
 private fun wipeSiteData(): Unit = js(
     """{
         localStorage.clear();
@@ -188,7 +191,8 @@ private fun DatabaseGate(askedForDatabase: Boolean) {
                 val handoff = TabHandoff.honorReleaseRequests()
                 onDispose { handoff.stop() }
             }
-            // Saved hikes, buildings, propagation areas, planner results and device history must be back before any screen
+            // Saved hikes, buildings, propagation areas, planner results and device history must be back before any
+            // screen
             // or service reads them.
             val mapDataRestored by
                 produceState(initialValue = false) {

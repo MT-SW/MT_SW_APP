@@ -339,13 +339,17 @@ private fun FilterToggle(
     icon: ImageVector? = null,
     supporting: String? = null,
 ) {
-    val slots = rowSlots(control = {
-            Checkbox(
-                checked = checked,
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }, icon = icon?.let { { Icon(imageVector = it, contentDescription = null) } })
+    val slots =
+        rowSlots(
+            control = {
+                Checkbox(
+                    checked = checked,
+                    onCheckedChange = null,
+                    modifier = Modifier.minimumInteractiveComponentSize(),
+                )
+            },
+            icon = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
+        )
     ListItem(
         content = { Text(label) },
         supportingContent = supporting?.let { { Text(it) } },

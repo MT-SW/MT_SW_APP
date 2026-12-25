@@ -38,10 +38,8 @@ internal data class MapRendererRecord(val build: String, val state: String) {
         const val AGAIN = MAP_RENDERER_AGAIN
         private const val SEPARATOR = '|'
 
-        fun parse(text: String?): MapRendererRecord? = text
-            ?.split(SEPARATOR)
-            ?.takeIf { it.size == 2 }
-            ?.let { (build, state) -> MapRendererRecord(build, state) }
+        fun parse(text: String?): MapRendererRecord? =
+            text?.split(SEPARATOR)?.takeIf { it.size == 2 }?.let { (build, state) -> MapRendererRecord(build, state) }
     }
 }
 
@@ -55,10 +53,16 @@ internal fun decideMapRenderer(
     blocker: String?,
 ): Pair<MapRendererChoice, String> = when {
     blocker != null -> MapRendererChoice.OpenGl to blocker
+
     saved == null || saved.build != build -> MapRendererChoice.Trial to "nowa wersja, próba Vulkana"
+
     saved.state == MapRendererRecord.AGAIN -> MapRendererChoice.Trial to "ponowna próba na życzenie"
+
     saved.state == MapRendererRecord.VULKAN -> MapRendererChoice.Vulkan to "Vulkan sprawdzony wcześniej"
-    saved.state == MapRendererRecord.TRYING -> MapRendererChoice.OpenGl to "poprzednia próba Vulkana nie dobiegła końca"
+
+    saved.state == MapRendererRecord.TRYING ->
+        MapRendererChoice.OpenGl to "poprzednia próba Vulkana nie dobiegła końca"
+
     else -> MapRendererChoice.OpenGl to "wcześniejsza próba Vulkana się nie udała"
 }
 

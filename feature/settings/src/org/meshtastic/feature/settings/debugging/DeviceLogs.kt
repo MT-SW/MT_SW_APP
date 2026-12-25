@@ -132,7 +132,10 @@ fun DeviceLogsContent(logs: List<UiMeshLog>, modifier: Modifier = Modifier) {
         SidedRow(
             control = {
                 IconButton(onClick = { showExportWarning = true }) {
-                    Icon(MeshtasticIcons.FileDownload, contentDescription = stringResource(Res.string.debug_logs_export))
+                    Icon(
+                        MeshtasticIcons.FileDownload,
+                        contentDescription = stringResource(Res.string.debug_logs_export),
+                    )
                 }
             },
             modifier = Modifier.fillMaxWidth(),

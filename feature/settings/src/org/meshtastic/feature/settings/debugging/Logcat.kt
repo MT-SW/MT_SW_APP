@@ -173,7 +173,10 @@ fun LogcatContent(modifier: Modifier = Modifier) {
         SidedRow(
             control = {
                 IconButton(onClick = { showExportWarning = true }) {
-                    Icon(MeshtasticIcons.FileDownload, contentDescription = stringResource(Res.string.debug_logs_export))
+                    Icon(
+                        MeshtasticIcons.FileDownload,
+                        contentDescription = stringResource(Res.string.debug_logs_export),
+                    )
                 }
             },
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),

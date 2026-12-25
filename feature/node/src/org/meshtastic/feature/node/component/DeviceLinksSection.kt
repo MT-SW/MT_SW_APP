@@ -75,7 +75,8 @@ fun DeviceLinksSection(links: List<DeviceLink>, modifier: Modifier = Modifier) {
         baseColor = colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.extraLarge,
     ) {
-        // MT_SW: no padding around the header, so a closed card highlights as a whole under the pointer, not as a strip.
+        // MT_SW: no padding around the header, so a closed card highlights as a whole under the pointer, not as a
+        // strip.
         Column(modifier = Modifier.padding(bottom = if (expanded) 16.dp else 0.dp)) {
             Row(
                 modifier =

@@ -125,29 +125,32 @@ fun CustomTileProviderManager(
                 }
             } else {
                 items(providers, key = { it.id }) { config ->
-                    val slots = rowSlots(control = {
-                            Row {
-                                if (!config.isLocal) {
-                                    IconButton(
-                                        onClick = {
-                                            editingConfig = config
-                                            showEditDialog = true
-                                        },
-                                    ) {
+                    val slots =
+                        rowSlots(
+                            control = {
+                                Row {
+                                    if (!config.isLocal) {
+                                        IconButton(
+                                            onClick = {
+                                                editingConfig = config
+                                                showEditDialog = true
+                                            },
+                                        ) {
+                                            Icon(
+                                                MeshtasticIcons.Edit,
+                                                contentDescription = stringResource(Res.string.edit_custom_tile_source),
+                                            )
+                                        }
+                                    }
+                                    IconButton(onClick = { onDelete(config.id) }) {
                                         Icon(
-                                            MeshtasticIcons.Edit,
-                                            contentDescription = stringResource(Res.string.edit_custom_tile_source),
+                                            MeshtasticIcons.Delete,
+                                            contentDescription = stringResource(Res.string.delete_custom_tile_source),
                                         )
                                     }
                                 }
-                                IconButton(onClick = { onDelete(config.id) }) {
-                                    Icon(
-                                        MeshtasticIcons.Delete,
-                                        contentDescription = stringResource(Res.string.delete_custom_tile_source),
-                                    )
-                                }
-                            }
-                        })
+                            },
+                        )
                     ListItem(
                         content = { Text(config.name) },
                         supportingContent = {

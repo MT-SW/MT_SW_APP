@@ -44,11 +44,10 @@ internal class MapDataFiles(private val fs: FileSystem, private val base: Path) 
     fun paths(): List<String> {
         val hikes =
             fs.listOrNull(base / TRIPS).orEmpty().flatMap { hike -> files(hike).map { "$TRIPS/${hike.name}/$it" } }
-        val others =
-            FILE_FOLDERS.flatMap { folder ->
-                // The planner's coverage layers are scratch results, dropped on restart anyway.
-                files(base / folder).filterNot { it.endsWith(".$COVERAGE_EXTENSION") }.map { "$folder/$it" }
-            }
+        val others = FILE_FOLDERS.flatMap { folder ->
+            // The planner's coverage layers are scratch results, dropped on restart anyway.
+            files(base / folder).filterNot { it.endsWith(".$COVERAGE_EXTENSION") }.map { "$folder/$it" }
+        }
         return (hikes + others).sorted()
     }
 

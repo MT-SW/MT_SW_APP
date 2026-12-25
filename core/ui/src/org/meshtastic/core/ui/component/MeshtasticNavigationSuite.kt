@@ -404,8 +404,7 @@ private fun NavigationIconContent(
                     val badgeMotion = rememberMotionMillis() > 0
                     AnimatedVisibility(
                         visible = unreadMessageCount > 0,
-                        enter =
-                        if (badgeMotion) scaleIn(motionSpec()) + fadeIn(motionSpec()) else EnterTransition.None,
+                        enter = if (badgeMotion) scaleIn(motionSpec()) + fadeIn(motionSpec()) else EnterTransition.None,
                         exit =
                         if (badgeMotion) {
                             scaleOut(motionSpec()) + fadeOut(motionSpec())

@@ -243,7 +243,6 @@ internal fun EditQuickChatDialog(
 
                 SidedRow(
                     control = {
-
                         Switch(
                             checked = isInstant,
                             onCheckedChange = null,

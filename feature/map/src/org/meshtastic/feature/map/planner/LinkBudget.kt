@@ -113,8 +113,8 @@ class ProfileSeries(
 )
 
 /**
- * What can be told about a link with no terrain data. Losses are those of an open path, so the margins are the best
- * the link could have.
+ * What can be told about a link with no terrain data. Losses are those of an open path, so the margins are the best the
+ * link could have.
  */
 data class BasicLink(
     val distanceM: Double,
@@ -306,8 +306,9 @@ fun sightState(clearanceM: Double, fresnelRadiusM: Double): SightState = when {
 
 /** The state of the whole link, from its tightest point. */
 val LinkResult.sight: SightState
-    get() = when {
-        !lineOfSightClear -> SightState.BLOCKED
-        worstFresnelRatio < FREE_FRESNEL_SHARE -> SightState.PARTIAL
-        else -> SightState.CLEAR
-    }
+    get() =
+        when {
+            !lineOfSightClear -> SightState.BLOCKED
+            worstFresnelRatio < FREE_FRESNEL_SHARE -> SightState.PARTIAL
+            else -> SightState.CLEAR
+        }

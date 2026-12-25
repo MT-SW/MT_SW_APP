@@ -269,33 +269,40 @@ private fun SessionRow(
     onDelete: () -> Unit,
 ) {
     val count = item.session.readingCount
-    val slots = rowSlots(control = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconToggleButton(checked = item.visible, onCheckedChange = onVisibleChange) {
-                    Icon(
-                        imageVector = if (item.visible) MeshtasticIcons.Visibility else MeshtasticIcons.VisibilityOff,
-                        contentDescription =
-                        stringResource(if (item.visible) Res.string.hide_layer else Res.string.show_layer),
-                    )
+    val slots =
+        rowSlots(
+            control = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconToggleButton(checked = item.visible, onCheckedChange = onVisibleChange) {
+                        Icon(
+                            imageVector =
+                            if (item.visible) MeshtasticIcons.Visibility else MeshtasticIcons.VisibilityOff,
+                            contentDescription =
+                            stringResource(if (item.visible) Res.string.hide_layer else Res.string.show_layer),
+                        )
+                    }
+                    IconButton(onClick = onPlay, enabled = count > 1 && !item.recording) {
+                        Icon(
+                            imageVector = MeshtasticIcons.PlayArrow,
+                            contentDescription = stringResource(Res.string.route_playback_start),
+                        )
+                    }
+                    IconButton(onClick = onExport, enabled = count > 0) {
+                        Icon(
+                            imageVector = MeshtasticIcons.FileDownload,
+                            contentDescription = stringResource(Res.string.signal_survey_export),
+                        )
+                    }
+                    // The session being recorded is closed by the switch, not deleted out from under the recorder.
+                    IconButton(onClick = onDelete, enabled = !item.recording) {
+                        Icon(
+                            imageVector = MeshtasticIcons.Delete,
+                            contentDescription = stringResource(Res.string.delete),
+                        )
+                    }
                 }
-                IconButton(onClick = onPlay, enabled = count > 1 && !item.recording) {
-                    Icon(
-                        imageVector = MeshtasticIcons.PlayArrow,
-                        contentDescription = stringResource(Res.string.route_playback_start),
-                    )
-                }
-                IconButton(onClick = onExport, enabled = count > 0) {
-                    Icon(
-                        imageVector = MeshtasticIcons.FileDownload,
-                        contentDescription = stringResource(Res.string.signal_survey_export),
-                    )
-                }
-                // The session being recorded is closed by the switch, not deleted out from under the recorder.
-                IconButton(onClick = onDelete, enabled = !item.recording) {
-                    Icon(imageVector = MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete))
-                }
-            }
-        })
+            },
+        )
     ListItem(
         content = { Text(DateFormatter.formatDateTimeShort(item.session.startedAtMillis)) },
         supportingContent = { Text(pluralStringResource(Res.plurals.signal_survey_readings, count, count)) },

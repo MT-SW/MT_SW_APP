@@ -178,7 +178,8 @@ class DatabaseBackupViewModel(
                 settings = AppDataBundle.readHeader(source, dataFiles::stage)
                 result = backupService.stageRestore(dbName, source)
             }
-            // Settings and other data apply only once the database part has been accepted, so a bad file changes nothing.
+            // Settings and other data apply only once the database part has been accepted, so a bad file changes
+            // nothing.
             val saved = settings
             if (result is RestoreStageResult.Staged && saved != null) {
                 settingsBackup.import(SettingsBackupScope.All, Buffer().write(saved))

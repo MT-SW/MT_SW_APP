@@ -206,10 +206,9 @@ class PlannerViewModel(
 
     // ------------------------------------------------------------------ end parameters
 
-    fun setAntennaHeight(side: PlannerSide, meters: Double) =
-        editEnd(side, meters) { e, v ->
-            e.copy(antennaHeightM = v.coerceIn(0.0, 2000.0), antennaHeightManual = true)
-        }
+    fun setAntennaHeight(side: PlannerSide, meters: Double) = editEnd(side, meters) { e, v ->
+        e.copy(antennaHeightM = v.coerceIn(0.0, 2000.0), antennaHeightManual = true)
+    }
 
     fun setTxPowerDbm(side: PlannerSide, dbm: Double) =
         editEnd(side, dbm) { e, v -> e.copy(txPowerDbm = v.coerceIn(-10.0, 50.0)) }

@@ -43,8 +43,8 @@ class AssistantBackup(private val history: AssistantHistoryStore, private val me
 
     override fun owns(path: String): Boolean = path.startsWith(ROOT)
 
-    override suspend fun paths(): List<String> = history.list().map { CHATS + it.id + CHAT_SUFFIX } +
-        memory.notes.value.map { MEMORY + it.name + NOTE_SUFFIX }
+    override suspend fun paths(): List<String> =
+        history.list().map { CHATS + it.id + CHAT_SUFFIX } + memory.notes.value.map { MEMORY + it.name + NOTE_SUFFIX }
 
     override suspend fun read(path: String): ByteArray = if (path.startsWith(CHATS)) {
         val id = path.removePrefix(CHATS).removeSuffix(CHAT_SUFFIX)

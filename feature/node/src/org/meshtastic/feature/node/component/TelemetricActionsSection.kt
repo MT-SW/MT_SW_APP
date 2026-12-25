@@ -256,64 +256,68 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
     val requestDescription = stringResource(Res.string.hint_request_now, description)
 
     Column {
-        val slots = rowSlots(control = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AnimatedVisibility(visible = hasLogs) {
-                        TooltipBox(
-                            positionProvider =
-                            TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                            tooltip = { HintBubble(logsDescription) },
-                            state = rememberTooltipState(),
-                        ) {
-                            FilledTonalIconButton(
-                                onClick = {
-                                    feature.logsType?.let {
-                                        onAction(NodeDetailAction.Navigate(it.routeFactory(node.num)))
-                                    }
-                                },
+        val slots =
+            rowSlots(
+                control = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AnimatedVisibility(visible = hasLogs) {
+                            TooltipBox(
+                                positionProvider =
+                                TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+                                tooltip = { HintBubble(logsDescription) },
+                                state = rememberTooltipState(),
                             ) {
-                                Icon(
-                                    imageVector = vectorResource(feature.logsType?.icon ?: feature.icon),
-                                    modifier = Modifier.size(24.dp),
-                                    contentDescription = logsDescription,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
+                                FilledTonalIconButton(
+                                    onClick = {
+                                        feature.logsType?.let {
+                                            onAction(NodeDetailAction.Navigate(it.routeFactory(node.num)))
+                                        }
+                                    },
+                                ) {
+                                    Icon(
+                                        imageVector = vectorResource(feature.logsType?.icon ?: feature.icon),
+                                        modifier = Modifier.size(24.dp),
+                                        contentDescription = logsDescription,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
                             }
                         }
-                    }
 
-                    if (feature.requestAction != null) {
-                        if (hasLogs) Spacer(modifier = Modifier.width(8.dp))
-                        TooltipBox(
-                            positionProvider =
-                            TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                            tooltip = { HintBubble(requestDescription) },
-                            state = rememberTooltipState(),
-                        ) {
-                            CooldownOutlinedIconButton(
-                                onClick = {
-                                    val menuAction = feature.requestAction.invoke(node)
-                                    onAction(NodeDetailAction.HandleNodeMenuAction(menuAction))
-                                },
-                                cooldownTimestamp = feature.cooldownTimestamp,
-                                cooldownDuration = feature.cooldownDuration,
+                        if (feature.requestAction != null) {
+                            if (hasLogs) Spacer(modifier = Modifier.width(8.dp))
+                            TooltipBox(
+                                positionProvider =
+                                TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+                                tooltip = { HintBubble(requestDescription) },
+                                state = rememberTooltipState(),
                             ) {
-                                Icon(
-                                    imageVector = MeshtasticIcons.Refresh,
-                                    contentDescription = requestDescription,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
+                                CooldownOutlinedIconButton(
+                                    onClick = {
+                                        val menuAction = feature.requestAction.invoke(node)
+                                        onAction(NodeDetailAction.HandleNodeMenuAction(menuAction))
+                                    },
+                                    cooldownTimestamp = feature.cooldownTimestamp,
+                                    cooldownDuration = feature.cooldownDuration,
+                                ) {
+                                    Icon(
+                                        imageVector = MeshtasticIcons.Refresh,
+                                        contentDescription = requestDescription,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
                             }
                         }
                     }
-                }
-            }, icon = {
-                Icon(
-                    imageVector = vectorResource(feature.icon),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            })
+                },
+                icon = {
+                    Icon(
+                        imageVector = vectorResource(feature.icon),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                },
+            )
         ListItem(
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             leadingContent = slots.leading,

@@ -1077,11 +1077,14 @@ private fun ProvisionSuccessContent(ipAddress: String?, onDone: () -> Unit) {
 
 @Composable
 private fun ProvisionInfoItem(label: String, value: String, copyEnabled: Boolean = true) {
-    val slots = rowSlots(control = {
-            if (copyEnabled) {
-                CopyIconButton(valueToCopy = value)
-            }
-        })
+    val slots =
+        rowSlots(
+            control = {
+                if (copyEnabled) {
+                    CopyIconButton(valueToCopy = value)
+                }
+            },
+        )
     ListItem(
         overlineContent = { Text(text = label, style = MaterialTheme.typography.labelLarge) },
         content = { Text(text = value, style = MaterialTheme.typography.bodyLargeEmphasized) },

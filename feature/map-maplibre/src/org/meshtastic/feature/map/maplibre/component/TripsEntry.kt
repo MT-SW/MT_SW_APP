@@ -65,7 +65,6 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.ListItem as StyledListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
@@ -86,6 +85,7 @@ import org.meshtastic.feature.map.trip.TripArchive
 import org.meshtastic.feature.map.trip.TripShare
 import org.meshtastic.feature.map.trip.TripStore
 import org.meshtastic.feature.map.trip.stats
+import org.meshtastic.core.ui.component.ListItem as StyledListItem
 
 /**
  * MT_SW: the "Hikes" entry of the map layers menu. It opens a window with everything about hikes: recording the own
@@ -93,7 +93,11 @@ import org.meshtastic.feature.map.trip.stats
  */
 @Composable
 internal fun TripsEntry(modifier: Modifier = Modifier) {
-    StyledListItem(modifier = modifier, text = stringResource(Res.string.trips_title), leadingIcon = MeshtasticIcons.Hiking) {
+    StyledListItem(
+        modifier = modifier,
+        text = stringResource(Res.string.trips_title),
+        leadingIcon = MeshtasticIcons.Hiking,
+    ) {
         Logger.i { "Wędrówki: okno otwarte z menu warstw" }
         TripsWindowRequest.requested.value = true
     }
@@ -175,38 +179,41 @@ private fun TripsWindow(onDismiss: () -> Unit) {
                 )
             }
             trips.forEach { trip ->
-                val slots = rowSlots(control = {
-                        Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
-                            val shown = trip.id in visible
-                            IconToggleButton(checked = shown, onCheckedChange = { store.setVisible(trip.id, it) }) {
-                                androidx.compose.material3.Icon(
-                                    imageVector =
-                                    if (shown) MeshtasticIcons.Visibility else MeshtasticIcons.VisibilityOff,
-                                    contentDescription =
-                                    stringResource(if (shown) Res.string.hide_layer else Res.string.show_layer),
-                                )
+                val slots =
+                    rowSlots(
+                        control = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
+                                val shown = trip.id in visible
+                                IconToggleButton(checked = shown, onCheckedChange = { store.setVisible(trip.id, it) }) {
+                                    androidx.compose.material3.Icon(
+                                        imageVector =
+                                        if (shown) MeshtasticIcons.Visibility else MeshtasticIcons.VisibilityOff,
+                                        contentDescription =
+                                        stringResource(if (shown) Res.string.hide_layer else Res.string.show_layer),
+                                    )
+                                }
+                                IconButton(
+                                    onClick = {
+                                        store.setVisible(trip.id, true)
+                                        playback.playTrip(trip.id)
+                                        onDismiss()
+                                    },
+                                    enabled = trip.points.size > 1,
+                                ) {
+                                    androidx.compose.material3.Icon(
+                                        imageVector = MeshtasticIcons.PlayArrow,
+                                        contentDescription = stringResource(Res.string.route_playback_play),
+                                    )
+                                }
+                                IconButton(onClick = { deleteId = trip.id }) {
+                                    androidx.compose.material3.Icon(
+                                        imageVector = MeshtasticIcons.Delete,
+                                        contentDescription = stringResource(Res.string.delete),
+                                    )
+                                }
                             }
-                            IconButton(
-                                onClick = {
-                                    store.setVisible(trip.id, true)
-                                    playback.playTrip(trip.id)
-                                    onDismiss()
-                                },
-                                enabled = trip.points.size > 1,
-                            ) {
-                                androidx.compose.material3.Icon(
-                                    imageVector = MeshtasticIcons.PlayArrow,
-                                    contentDescription = stringResource(Res.string.route_playback_play),
-                                )
-                            }
-                            IconButton(onClick = { deleteId = trip.id }) {
-                                androidx.compose.material3.Icon(
-                                    imageVector = MeshtasticIcons.Delete,
-                                    contentDescription = stringResource(Res.string.delete),
-                                )
-                            }
-                        }
-                    })
+                        },
+                    )
                 ListItem(
                     modifier = Modifier.clickable { openId = trip.id },
                     content = { Text(trip.name) },

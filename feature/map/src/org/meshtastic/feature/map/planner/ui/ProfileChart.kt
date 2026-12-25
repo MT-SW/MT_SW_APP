@@ -69,10 +69,10 @@ import org.meshtastic.core.resources.planner_profile_empty
 import org.meshtastic.core.resources.planner_section_profile
 import org.meshtastic.core.resources.planner_sight_blocked
 import org.meshtastic.core.resources.planner_sight_partial
-import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
-import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
+import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
+import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.feature.map.planner.ProfileSeries
 import org.meshtastic.feature.map.planner.SightState
 import org.meshtastic.feature.map.planner.sightState

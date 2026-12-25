@@ -33,11 +33,12 @@ internal object MapLoad {
     }
 
     /** The counts as a piece of a log line; reading them starts a new count. */
-    fun take(): String = "przebudowy źródeł $builds (obiektów $features, $millis ms)".also {
-        builds = 0
-        features = 0
-        millis = 0
-    }
+    fun take(): String = "przebudowy źródeł $builds (obiektów $features, $millis ms)"
+        .also {
+            builds = 0
+            features = 0
+            millis = 0
+        }
 }
 
 /** The graphics chip and driver, or what is known of them. Slow, so it is asked for once and off the main thread. */

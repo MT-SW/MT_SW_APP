@@ -201,7 +201,8 @@ internal fun AdminActionDialog(
                         control = {
                             Switch(
                                 modifier =
-                                Modifier.padding(horizontal = 16.dp, vertical = 8.dp).minimumInteractiveComponentSize(),
+                                Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                                    .minimumInteractiveComponentSize(),
                                 enabled = enabled,
                                 checked = state.nodeDbResetPreserveFavorites,
                                 onCheckedChange = null,

@@ -57,7 +57,8 @@ import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.util.createClipEntry
 
-// MT_SW: the highlight of a row has rounded corners and stays inside the card, not a rectangle from edge to edge. The outer and the
+// MT_SW: the highlight of a row has rounded corners and stays inside the card, not a rectangle from edge to edge. The
+// outer and the
 // inner padding add up to the former 20 and 8 dp, so the text stays where it was.
 internal const val PILL_CORNER = 10
 internal const val PILL_OUTER_H = 8

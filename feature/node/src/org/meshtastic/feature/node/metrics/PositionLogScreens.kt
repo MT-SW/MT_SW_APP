@@ -284,7 +284,11 @@ private fun TrackIconLegend(showHud: Boolean, showSnr: Boolean) {
             SidedRow(
                 control = {
                     TextButton(onClick = { expanded = !expanded }) {
-                        Text(stringResource(if (expanded) Res.string.track_legend_hide else Res.string.track_legend_show))
+                        Text(
+                            stringResource(
+                                if (expanded) Res.string.track_legend_hide else Res.string.track_legend_show,
+                            ),
+                        )
                     }
                 },
                 verticalAlignment = Alignment.CenterVertically,

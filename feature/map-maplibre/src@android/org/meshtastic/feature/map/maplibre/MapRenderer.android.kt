@@ -51,8 +51,8 @@ import kotlin.time.TimeSource
 
 /**
  * MT_SW: Vulkan where it has proved itself, OpenGL ES otherwise. The library would take Vulkan wherever the system
- * claims to have it and does not fall back: on an emulator that claims it without a usable GPU the map stayed black.
- * So the first map of an installed build is a trial, noted on disk before it starts.
+ * claims to have it and does not fall back: on an emulator that claims it without a usable GPU the map stayed black. So
+ * the first map of an installed build is a trial, noted on disk before it starts.
  */
 private object MapRenderer {
     var choice by mutableStateOf<MapRendererChoice?>(null)
@@ -167,7 +167,8 @@ private fun logLastExit(context: Context) {
                 }
             Logger.w { "Mapa: aplikacja skończyła się w trakcie próby: $kind (kod ${exit.reason})" }
         }
-    }.onFailure { Logger.w(it) { "Mapa: nie udało się odczytać, jak skończyła się aplikacja" } }
+    }
+        .onFailure { Logger.w(it) { "Mapa: nie udało się odczytać, jak skończyła się aplikacja" } }
 }
 
 /** Why this device must not try Vulkan, or null when it may. */
@@ -175,12 +176,17 @@ private fun vulkanBlocker(context: Context): String? {
     val features = context.packageManager
     return when {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.P -> "Android starszy niż 9"
+
         // Phones are ARM; an x86 ABI means an emulator or a PC, whose Vulkan is not to be trusted.
         Build.SUPPORTED_ABIS.any { it.startsWith("x86") } -> "emulator lub komputer (x86)"
+
         Build.HARDWARE == "goldfish" || Build.HARDWARE == "ranchu" -> "emulator"
+
         !features.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, VULKAN_1_1) ->
             "system nie zgłasza Vulkana 1.1"
+
         !features.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL) -> "brak urządzenia Vulkan"
+
         else -> null
     }
 }
@@ -230,8 +236,7 @@ internal actual fun MapRendererTrial(mapState: MapState) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             Logger.i { "Mapa: próba Vulkana trwa, pierwsza klatka już była: ${MapRenderer.drewAFrame}" }
             if (!MapRenderer.drewAFrame) {
-                val frame =
-                    withTimeoutOrNull(FIRST_FRAME_MS) { mapState.events.first { it is MapEvent.FrameRendered } }
+                val frame = withTimeoutOrNull(FIRST_FRAME_MS) { mapState.events.first { it is MapEvent.FrameRendered } }
                 if (frame == null) {
                     MapRenderer.failed("brak pierwszej klatki przez ${FIRST_FRAME_MS / MILLIS} s")
                     return@repeatOnLifecycle

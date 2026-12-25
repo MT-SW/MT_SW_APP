@@ -138,8 +138,7 @@ class PlannerElevation(
         } catch (e: PlannerElevationException) {
             if (e.failure != PlannerElevationFailure.NETWORK) throw e
             val saved = store ?: throw e
-            val coarser =
-                (finest - 1 downTo MIN_AREA_ZOOM).firstOrNull { z -> tilesAt(z).all(saved::has) } ?: throw e
+            val coarser = (finest - 1 downTo MIN_AREA_ZOOM).firstOrNull { z -> tilesAt(z).all(saved::has) } ?: throw e
             load(coarser)
         }
 

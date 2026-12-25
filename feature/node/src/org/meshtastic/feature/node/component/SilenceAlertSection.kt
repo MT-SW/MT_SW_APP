@@ -183,7 +183,12 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                             imageVector = MeshtasticIcons.Save,
                             contentDescription = stringResource(Res.string.save),
                             // Gold while there is something to save, grey otherwise.
-                            tint = if (hoursValue != null) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                            tint =
+                            if (hoursValue != null) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                LocalContentColor.current
+                            },
                         )
                     }
                 },

@@ -31,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.util.precisionRadiusMetersOrNull
 import org.meshtastic.core.model.util.toDistanceString
@@ -45,7 +44,6 @@ import org.meshtastic.core.resources.schema_mapreportsettings_publish_interval_s
 import org.meshtastic.core.resources.schema_mapreportsettings_should_report_location
 import org.meshtastic.core.resources.schema_mqtt_map_reporting_enabled
 import org.meshtastic.core.resources.schema_mqtt_map_reporting_enabled_description
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
@@ -54,6 +52,7 @@ import org.meshtastic.feature.settings.util.IntervalConfiguration
 import org.meshtastic.feature.settings.util.minIntValue
 import org.meshtastic.proto.ModuleConfig
 import org.meshtastic.proto.publish_interval_secs
+import kotlin.math.roundToInt
 
 private const val POSITION_PRECISION_MIN = 12
 private const val POSITION_PRECISION_MAX = 32

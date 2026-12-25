@@ -510,13 +510,17 @@ private fun FloatingNavItem(entry: NavEntry, selectStyle: Int, onSelect: () -> U
                     }
                 }
                 if (line) {
-                    // The line keeps its place when it is not drawn, so the buttons do not jump when another one is opened.
+                    // The line keeps its place when it is not drawn, so the buttons do not jump when another one is
+                    // opened.
                     Box(
                         modifier =
                         Modifier.padding(top = 3.dp)
                             .width(SELECT_LINE_WIDTH_DP.dp)
                             .height(SELECT_LINE_HEIGHT_DP.dp)
-                            .background(if (entry.selected) colorScheme.primary else Color.Transparent, CircleShape),
+                            .background(
+                                if (entry.selected) colorScheme.primary else Color.Transparent,
+                                CircleShape,
+                            ),
                     )
                 }
             }

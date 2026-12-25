@@ -281,9 +281,12 @@ internal fun TelemetryConfigScreen(
 /** Shows the raw readings an index stands for, which the widget otherwise leaves out while the index shows. */
 @Composable
 private fun RawReadingsSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    val slots = rowSlots(control = {
-            Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-        })
+    val slots =
+        rowSlots(
+            control = {
+                Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+            },
+        )
     ListItem(
         modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
         content = { Text(stringResource(Res.string.widget_telemetry_raw_readings)) },
@@ -312,14 +315,18 @@ private fun ReadingList(
             val shown = reading.id !in hiddenIds
             val hidden = hiddenIds.mapNotNull(TelemetryReading::fromId).toSet()
             val enabled = showRaw || !state.snapshot.isBehindIndex(reading, hidden)
-            val slots = rowSlots(control = {
-                    Switch(
-                        checked = shown,
-                        onCheckedChange = null,
-                        enabled = enabled,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                }, icon = { Icon(painterResource(tile.icon), contentDescription = null) })
+            val slots =
+                rowSlots(
+                    control = {
+                        Switch(
+                            checked = shown,
+                            onCheckedChange = null,
+                            enabled = enabled,
+                            modifier = Modifier.minimumInteractiveComponentSize(),
+                        )
+                    },
+                    icon = { Icon(painterResource(tile.icon), contentDescription = null) },
+                )
             ListItem(
                 modifier =
                 Modifier.toggleable(

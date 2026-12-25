@@ -233,7 +233,9 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
                         control = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 if (state.testing) {
-                                    TextButton(onClick = viewModel::cancelTest) { Text(stringResource(Res.string.cancel)) }
+                                    TextButton(onClick = viewModel::cancelTest) {
+                                        Text(stringResource(Res.string.cancel))
+                                    }
                                 }
                                 CopyIconButton(
                                     valueToCopy =
@@ -288,7 +290,9 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
                                         reading = !reading
                                     },
                                 ) {
-                                    Text(stringResource(if (reading) Res.string.stop_reading else Res.string.read_aloud))
+                                    Text(
+                                        stringResource(if (reading) Res.string.stop_reading else Res.string.read_aloud),
+                                    )
                                 }
                                 CopyIconButton(valueToCopy = state.output)
                             }
