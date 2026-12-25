@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
 export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
+. scripts/bledy-na-dole.sh "${FLAVOR:-foss}Release"
 
 # FLAVOR=google buduje wariant google (scripts/apk-google-release.sh).
 flavor=${FLAVOR:-foss}
@@ -34,7 +35,7 @@ template=android-app.module-template.yaml
 backup=$(mktemp -d)
 cp "$module" "$backup/module.yaml"
 cp "$template" "$backup/template.yaml"
-trap 'cp "$backup/module.yaml" "$module"; cp "$backup/template.yaml" "$template"; rm -rf "$backup"' EXIT
+trap 'kod=$?; cp "$backup/module.yaml" "$module"; cp "$backup/template.yaml" "$template"; rm -rf "$backup"; bledy_na_dole $kod' EXIT
 sed -i.bak -E "s|^([[:space:]]+)applicationId: .*|\1applicationId: $(prop APPLICATION_ID)|; s|^([[:space:]]+)versionCode: .*|\1versionCode: $code|" "$module"
 sed -i.bak -E "s|^([[:space:]]+)versionCode: .*|\1versionCode: $code|" "$template"
 rm -f "$module.bak" "$template.bak"

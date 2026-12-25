@@ -3,6 +3,8 @@
 # Builds an unsigned .ipa (for AltStore / Sideloadly, which sign it with the tester's own Apple ID).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+. scripts/bledy-na-dole.sh iosRelease
 # Ta sama Java co przy budowaniu w Xcode (narzędzie bierze własną). Android Studio podaje swoją w JAVA_HOME, a po zmianie
 # Javy duża część aplikacji budowała się od nowa.
 # The same Java as an Xcode build (the Toolchain's own): Android Studio passes its own in JAVA_HOME, and a changed Java

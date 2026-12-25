@@ -7,6 +7,8 @@ set -euo pipefail
 LLAMA_TAG="b13665"
 WHISPER_REF="v1.9.6"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+. scripts/bledy-na-dole.sh iosSilniki
 WORK="$ROOT/build/llama-ios"
 rm -rf "$WORK"
 mkdir -p "$WORK" "$ROOT/native/ios"

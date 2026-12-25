@@ -10,7 +10,7 @@ export MESHTASTIC_BUILD_LABEL="$base" MESHTASTIC_BUILD_CHANNEL=release
 export MESHTASTIC_BUILD_CODE=$(( $(git rev-list --count HEAD) + ${offset:-0} ))
 mkdir -p build/logs
 site=$(bash scripts/build-web.sh 2>&1 | tee build/logs/webRelease.log | tail -n 1) || {
-  grep -nE '^e:|ERROR|error:' build/logs/webRelease.log | tail -n 60
+  python3 scripts/lista-bledow.py build/logs/webRelease.log
   echo "Błąd budowania, pełny log: build/logs/webRelease.log" >&2
   exit 1
 }

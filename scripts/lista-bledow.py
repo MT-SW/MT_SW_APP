@@ -17,7 +17,7 @@ for i, line in enumerate(lines):
         name = next((l for l in reversed(lines[max(0, i - 6) : i]) if l.startswith("Failed ")), "")
         at = next((l.strip() for l in lines[i + 1 : i + 40] if "at org.meshtastic" in l), "")
         text = " ".join(filter(None, [name, line.split("=>", 1)[1].strip()[:300], at]))
-    elif re.search(r"(^|\] )e: |\.kts?:\d+:\d+: .*\(standard:|: not formatted as |does not open with the license", line):
+    elif re.search(r"(^|\] )e: |\.kts?:\d+:\d+: .*\(standard:|: not formatted as |does not open with the license|: (?:fatal )?error: ", line):
         text = line.strip()
     elif "TaskExecutionFailed: " in line:  # zadanie budowania przerwane wyjątkiem (np. zły plik tekstów)
         text = line.split("TaskExecutionFailed: ", 1)[1].strip()
@@ -27,6 +27,9 @@ for i, line in enumerate(lines):
         text = root.sub("", text)
         if text not in found:
             found.append(text)
+
+if not found:  # nieznany rodzaj błędu: pokaż końcówkę logu, żeby było widać, co się stało
+    found = [root.sub("", l.strip()) for l in lines if l.strip()][-15:]
 
 print(f"\n===== LISTA BŁĘDÓW ({len(found)}) =====")
 for text in found[:150]:
