@@ -34,7 +34,7 @@
 ## better | Förbättringar
 - Stift: „Sätt område på karta“ ritar en cirkel. Du trycker på kartan där cirkeln ska nå fram.
 - De gula „i“-ikonerna har nu temats färg.
-- Läget för vänsterhänta visar att det fortfarande utvecklas.
+- Läget för vänsterhänta är klart: till vänster flyttar också stängningskryssen, brytarna och kryssrutorna (texten står då till höger), knapparna och ikonerna i listraderna och räknarna „−/+“.
 - Knapparna på fler ställen (karta och planerare, vandringar, uppdatering av fast programvara, inställningar, assistent, fönstret ”Nyheter i appen”) står till höger, och i layouten för vänsterhänta till vänster.
 - Sökning i ett samtal går till ett resultat först efter Enter, och de hittade orden står på en avrundad gyllene markering.
 - Antennkalkylator: ”Spara resultat” och ”Använd i planeraren” står bredvid varandra, och ”−” och ”+” är centrerade, avlånga knappar.

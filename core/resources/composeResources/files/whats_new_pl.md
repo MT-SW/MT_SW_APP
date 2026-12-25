@@ -34,7 +34,7 @@
 ## better | Ulepszenia
 - Pineska: „Ustaw obszar” rysuje koło. Dotykasz mapy tam, dokąd ma sięgać.
 - Żółte ikony „i” mają teraz kolor motywu.
-- Przy trybie dla leworęcznych jest informacja, że dopiero go rozwijamy.
+- Tryb dla leworęcznych jest gotowy: na lewo przechodzą też krzyżyki zamykania okien, przełączniki i pola zaznaczania (tekst jest wtedy po prawej), przyciski i ikony w wierszach list oraz liczniki „−/+”.
 - Przyciski w kolejnych miejscach (mapa i planer, wędrówki, aktualizacja oprogramowania, ustawienia, asystent, okno „Nowości”) stoją po prawej, a w układzie dla leworęcznych po lewej.
 - Szukanie w rozmowie przechodzi do wyniku dopiero po Enterze, a znalezione słowa są zaznaczone zaokrąglonym złotym tłem.
 - Kalkulator anten: „Zapisz wynik” i „Użyj w planerze” stoją obok siebie, a „−” i „+” to wyśrodkowane, podłużne przyciski.

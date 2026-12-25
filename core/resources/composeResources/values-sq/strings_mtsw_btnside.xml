@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Butonat majtas (për mëngjarashët)</string>
-    <string name="buttons_left_hand_info">Zhvendos butonat e dritareve dhe kartave dhe butonat pluskues në anën e majtë të ekranit, nën gishtin e madh të dorës së majtë. Fikur si parazgjedhje: butonat janë djathtas.</string>
+    <string name="buttons_left_hand_info">Zhvendos në të majtë, nën gishtin e madh të dorës së majtë: butonat e dritareve, kartave dhe ekraneve, butonat pluskues, kryqet e mbylljes, çelësat dhe kutitë e zgjedhjes (teksti është atëherë në të djathtë), butonat dhe ikonat në rreshtat e listave dhe numëruesit „−/+“. Elementët në qendër, shigjetat, luajtja e rrugës dhe butonat në hartë mbeten aty ku janë. Si parazgjedhje e fikur: butonat janë në të djathtë.</string>
     <string name="buttons_left_hand_summary">Fikur: butonat janë djathtas</string>
 </resources>

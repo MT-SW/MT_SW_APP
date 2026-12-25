@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Gumbi lijevo (za ljevake)</string>
-    <string name="buttons_left_hand_info">Premješta gumbe u prozorima i na karticama te plutajuće gumbe na lijevu stranu zaslona, pod palac lijeve ruke. Prema zadanome isključeno: gumbi su desno.</string>
+    <string name="buttons_left_hand_info">Premješta ulijevo, pod palac lijeve ruke: gumbe u prozorima, na karticama i zaslonima, plutajuće gumbe, križiće za zatvaranje, sklopke i kvadratiće za označavanje (tekst je tada desno), gumbe i ikone u recima popisa te brojače „−/+“. Središnji elementi, strelice, reprodukcija rute i gumbi na karti ostaju gdje jesu. Prema zadanome isključeno: gumbi su desno.</string>
     <string name="buttons_left_hand_summary">Isključeno: gumbi su desno</string>
 </resources>

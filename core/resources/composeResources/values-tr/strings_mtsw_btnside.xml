@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Düğmeler solda (solaklar için)</string>
-    <string name="buttons_left_hand_info">Pencerelerdeki ve kartlardaki düğmeleri ve kayan düğmeleri ekranın sol tarafına, sol elin başparmağının altına taşır. Varsayılan olarak kapalıdır: düğmeler sağdadır.</string>
+    <string name="buttons_left_hand_info">Sola taşır, sol elin başparmağının altında kalacak şekilde: pencerelerdeki, kartlardaki ve ekrandaki düğmeler, kayan düğmeler, kapatma çarpıları, anahtarlar ve onay kutuları (bu durumda metin sağda olur), liste satırlarındaki düğmeler ve simgeler ile „−/+“ sayaçları. Ortalanmış öğeler, oklar, rota oynatma ve haritadaki düğmeler yerinde kalır. Varsayılan olarak kapalı: düğmeler sağdadır.</string>
     <string name="buttons_left_hand_summary">Kapalı: düğmeler sağda</string>
 </resources>

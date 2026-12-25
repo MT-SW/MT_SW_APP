@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Painikkeet vasemmalla (vasenkätisille)</string>
-    <string name="buttons_left_hand_info">Siirtää ikkunoiden ja korttien painikkeet sekä kelluvat painikkeet näytön vasempaan reunaan, vasemman käden peukalon ulottuville. Oletuksena pois: painikkeet ovat oikealla.</string>
+    <string name="buttons_left_hand_info">Siirtää vasemmalle, vasemman käden peukalon alle: ikkunoiden, korttien ja näyttöjen painikkeet, kelluvat painikkeet, sulkemisristit, kytkimet ja valintaruudut (teksti on silloin oikealla), luetteloiden rivien painikkeet ja kuvakkeet sekä «−/+» -laskurit. Keskitetyt asiat, nuolet, reitin toisto ja kartan painikkeet pysyvät paikoillaan. Oletuksena pois: painikkeet ovat oikealla.</string>
     <string name="buttons_left_hand_summary">Pois: painikkeet ovat oikealla</string>
 </resources>

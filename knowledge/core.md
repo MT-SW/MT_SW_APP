@@ -4,7 +4,7 @@
      A short file the assistant gets with EVERY answer. Update it with every change in the project. -->
 
 ## PL
-- Przyciski są domyślnie po prawej; dla leworęcznych: Funkcje MT_SW → Wygląd → „Przyciski po lewej (dla leworęcznych)”.
+- Przyciski są domyślnie po prawej; dla leworęcznych: Funkcje MT_SW → Wygląd → „Przyciski po lewej (dla leworęcznych)”. Na lewo idą wtedy przyciski, krzyżyki zamykania, przełączniki, przyciski i ikony w wierszach list oraz liczniki „−/+”.
 - Ciemna mapa: przy ciemnym motywie domyślna sama; ręczny wybór (przycisk rodzaju mapy, m.in. „OpenStreetMap – ciemna”) zostaje.
 - MT_SW to regionalny projekt sieci mesh LoRa (MT_SW) dla województwa świętokrzyskiego; strona: mt-sw.pl; organizacja MT-SW na GitHubie. Autorzy: Spontaniczne Majsterkowanie i cheaterenator.
 - Części projektu: aplikacja MT_SW_APP (ta aplikacja: Android i telewizor z Androidem, komputer, iPhone i iPad oraz przeglądarka; fork aplikacji MT_SW), firmware MT_SW_FIRMWARE (fork oficjalnego firmware), integracja MT_SW_INTEGRATION (Home Assistant). Protobufów nie rozwijamy: używamy oryginalnych.
@@ -43,7 +43,7 @@
 - Lista węzłów i rozmów: ponowne naciśnięcie jej zakładki płynnie wraca na górę; szybkość: Funkcje MT_SW → Wygląd → „Szybkość przewijania list” (ogranicza też prędkość przewijania w dół po machnięciu; w prawo wolniej, na lewym końcu od razu i bez ograniczenia).
 
 ## EN
-- Buttons are on the right by default; for the left-handed: MT_SW features → Look → "Buttons on the left (left-handed)".
+- Buttons are on the right by default; for the left-handed: MT_SW features → Look → "Buttons on the left (left-handed)". Buttons, close crosses, switches, buttons and icons in list rows and the “−/+” counters then move to the left.
 - Dark map: default in a dark theme; a map picked with the map type button (e.g. “OpenStreetMap – dark”) stays.
 - Home screen widgets (Android and iPhone/iPad): MT_SW statistics, SOS, and from the original app local stats, node tracker and telemetry (for the last two you choose the node; on iPhone with "Edit Widget").
 - More widgets (Android, iPhone/iPad): messages, traceroute, node map; tiles in Android quick settings (SOS, connection, Messages, Map) and buttons in the iPhone Control Center (iOS 18); on iPhone a Live Activity of the connected radio (lock screen, Notification Center, Dynamic Island; switch in Settings next to notifications) and maps from MBTiles files (map → tile sources).

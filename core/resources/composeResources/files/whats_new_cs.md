@@ -34,7 +34,7 @@
 ## better | Vylepšení
 - Špendlík: „Nastavit oblast na mapě“ nakreslí kruh. Klepnete na mapu tam, kam má dosáhnout.
 - Žluté ikony „i“ nyní mají barvu motivu.
-- Režim pro leváky říká, že se stále vyvíjí.
+- Režim pro leváky je hotový: doleva přecházejí také křížky pro zavření oken, přepínače a zaškrtávací pole (text je pak vpravo), tlačítka a ikony v řádcích seznamů a počítadla „−/+“.
 - Tlačítka na dalších místech (mapa a plánovač, výlety, aktualizace firmwaru, nastavení, asistent, okno „Novinky v aplikaci“) stojí vpravo a v rozvržení pro leváky vlevo.
 - Hledání v konverzaci přejde na výsledek až po stisku Enter a nalezená slova jsou označena zaobleným zlatým podkladem.
 - Kalkulačka antén: „Uložit výsledek“ a „Použít v plánovači“ stojí vedle sebe a „−“ a „+“ jsou vycentrovaná, podlouhlá tlačítka.

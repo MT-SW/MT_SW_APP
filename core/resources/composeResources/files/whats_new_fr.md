@@ -34,7 +34,7 @@
 ## better | Améliorations
 - Punaise : « Définir la zone sur la carte » dessine un cercle. Vous touchez la carte au point voulu.
 - Les icônes « i » jaunes ont désormais la couleur du thème.
-- Le mode gaucher indique son développement en cours.
+- Le mode gaucher est terminé : les croix de fermeture des fenêtres, les interrupteurs et les cases à cocher (le texte est alors à droite), les boutons et icônes des lignes de liste et les compteurs « −/+ » passent eux aussi à gauche.
 - Les boutons à d'autres endroits (carte et planificateur, randonnées, mise à jour du micrologiciel, réglages, assistant, la fenêtre « Nouveautés de l'application ») se trouvent à droite, et à gauche dans la disposition pour gauchers.
 - La recherche dans une conversation mène au résultat seulement après Entrée, et les mots trouvés apparaissent sur un repère doré arrondi.
 - Calculatrice des antennes : « Enregistrer le résultat » et « Utiliser dans le planificateur » sont côte à côte, et « − » et « + » sont des boutons centrés et allongés.

@@ -31,7 +31,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Windows: płynniejsze działanie.** Program rysuje teraz przez OpenGL, co usuwa trzaski i przycięcia kursora zgłoszone przez testera.
 * **Rozłącz przy kilku urządzeniach.** Aplikacja przechodzi na inne połączone urządzenie, a karta połączenia zostaje na rozłączonym miejscu.
 * **Strzałka w dół w rozmowie.** Zjeżdża łagodnie, bez szarpnięcia, także z daleka, np. po wyszukiwaniu. Tak samo łagodnie przewija do znalezionej wiadomości.
-* **Przyciski po lewej dla leworęcznych (wszystkie wersje).** Funkcje MT_SW → Wygląd → „Przyciski po lewej”: przyciski w oknach i na kartach oraz pływające przyciski przechodzą na lewą stronę. Domyślnie są po prawej; ustawienie jest w kopii ustawień. Przyciski na mapie zostają na swoim miejscu.
+* **Przyciski po lewej dla leworęcznych (wszystkie wersje).** Funkcje MT_SW → Wygląd → „Przyciski po lewej”: na lewą stronę przechodzą przyciski w oknach i na kartach, pływające przyciski, krzyżyki zamykania, przełączniki i pola zaznaczania (tekst jest wtedy po prawej), przyciski i ikony w wierszach list oraz liczniki „−/+”. Domyślnie są po prawej; ustawienie jest w kopii ustawień. Strzałki, odtwarzanie trasy i przyciski na mapie zostają na swoim miejscu.
 * **Widżety z oryginału wróciły (Android, iPhone/iPad).** Obok naszych są znowu Statystyki lokalne, Śledzenie węzła i Telemetria, z naszym logo. Na iPhonie/iPadzie są w prostszej postaci, a węzeł wybierasz przez „Edytuj widżet”.
 * **Więcej z wersji na iPhone’a (Android, iPhone/iPad).** Nowe widżety: Wiadomości, Trasa i Mapa węzłów; przyciski Wiadomości i Mapa w szybkich ustawieniach Androida oraz Wiadomości, Połącz i Mapa w Centrum sterowania iPhone’a (iOS 18). Na iPhonie doszły też Live Activity (stan połączonego radia na ekranie blokady, w centrum powiadomień i na Dynamic Island; wyłączysz go w ustawieniach aplikacji przy powiadomieniach) i własne mapy z plików MBTiles.
 * **Nowe wiadomości wsuwają się po kolei (wszystkie wersje).** W otwartej rozmowie czekają, aż aplikacja będzie na wierzchu, i wchodzą od dołu jedna po drugiej. Po przewinięciu w górę, gdy czeka co najmniej 10, plakietka pokazuje ile; po stuknięciu wracasz do ostatniej przeczytanej i nowe wjeżdżają. Dawną strzałkę można przywrócić: Ustawienia → Wygląd → „Nowe wiadomości w rozmowie”. Większa zaległość (ponad 5 nieprzeczytanych) pojawia się od razu, a rozmowa otwiera się na pierwszej nieprzeczytanej.
@@ -392,7 +392,8 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * Wszystkie dymki z podpowiedziami są złote, a podświetlenie wierszy ma zaokrąglone rogi.
 * Szukanie w rozmowie przechodzi do wyniku dopiero po Enterze, a znalezione słowa mają zaokrąglone złote tło.
 * Kalkulator anten: przyciski zapisu i planera obok siebie, wyśrodkowane „−” i „+”.
-* Ikony „i” mają kolor motywu; przy trybie dla leworęcznych dopisek, że go rozwijamy.
+* Ikony „i” mają kolor motywu.
+* Tryb dla leworęcznych jest gotowy: na lewo przechodzą też krzyżyki, przełączniki, wiersze list i liczniki „−/+”.
 * Pineska: „Ustaw obszar” rysuje koło zamiast prostokąta.
 * Przyciski w kolejnych miejscach (mapa i planer, wędrówki, aktualizacja oprogramowania, ustawienia, asystent, „Nowości”) stoją po prawej, a w układzie dla leworęcznych po lewej.
 * Karta „Chcę taki” podświetla się w całości, a małe przyciski nie mają pustych pól nad i pod; przyciski punktu w planerze mają cień.
@@ -1334,7 +1335,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Windows: smoother running.** The program now draws with OpenGL, which removes the crackles and pointer hitches a tester reported.
 * **Disconnect with several devices.** The app moves to another connected device, and the connection card stays on the place you disconnected.
 * **The down arrow in a conversation.** It glides down gently, without a jerk, also from far away, e.g. after a search. Moving to a search result is just as gentle.
-* **Buttons on the left for the left-handed (all versions).** MT_SW features → Look → "Buttons on the left": the buttons of windows and cards and the floating buttons move to the left. They are on the right by default; the setting is in the settings backup. The buttons on the map stay where they are.
+* **Buttons on the left for the left-handed (all versions).** MT_SW features → Look → "Buttons on the left": the buttons of windows and cards, the floating buttons, close crosses, switches and tick boxes (the text is then on the right), buttons and icons in list rows and the “−/+” counters move to the left. They are on the right by default; the setting is in the settings backup. Arrows, route playback and the buttons on the map stay where they are.
 * **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, node tracker and telemetry are available again next to ours, with our logo. On iPhone/iPad they are simpler, and you choose the node with "Edit Widget".
 * **More from the iPhone app (Android, iPhone/iPad).** New widgets: messages, traceroute and node map; Messages and Map tiles in Android quick settings, and Messages, Connect and Map buttons in the iPhone Control Center (iOS 18). iPhone also gets a Live Activity (the connected radio on the lock screen, in Notification Center and the Dynamic Island; turn it off in the app settings next to notifications) and your own maps from MBTiles files.
 * **New messages slide in one by one (all versions).** In an open conversation they wait until the app is in front and then come in from the bottom one after another. After scrolling up, when at least 10 wait, a pill shows how many; a tap goes back to the last read one and the new ones slide in. The old arrow can be brought back: Settings → Look → “New messages in a conversation”. A longer backlog (more than 5 unread) is shown at once and the conversation opens on the first unread message.
@@ -1695,7 +1696,8 @@ Every new change goes under the heading of the current version.
 * All the hints are golden, and the highlight of a row has rounded corners.
 * Searching a conversation goes to a result only after Enter, and the words found sit on a rounded golden mark.
 * Antenna calculator: the save and planner buttons side by side, centred “−” and “+”.
-* The “i” icons have the colour of the theme; the left-handed mode says it is still being developed.
+* The “i” icons have the colour of the theme.
+* The left-handed mode is finished: close crosses, switches, list rows and the “−/+” counters move to the left too.
 * Pin: “Set area” draws a circle instead of a rectangle.
 * Buttons in more places (map and planner, hikes, firmware update, settings, assistant, “What’s new”) stand on the right, and on the left in the left-handed layout.
 * The “I want one” card highlights as a whole, small buttons have no empty space above and below, and the planner point buttons have a shadow.

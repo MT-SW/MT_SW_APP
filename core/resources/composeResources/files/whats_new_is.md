@@ -34,7 +34,7 @@
 ## better | Endurbætur
 - Títuprjónn: „Setja svæði á kortið“ teiknar hring. Pikkar á kortið á þann stað sem hringurinn á að ná til.
 - Gulu „i“ táknin hafa nú lit þemans.
-- Stillingin fyrir örvhenta segir að hún sé enn í þróun.
+- Stillingin fyrir örvhenta er tilbúin: til vinstri færast líka lokakrossar glugga, rofar og gátreitir (textinn er þá hægra megin), hnappar og tákn í listaröðum og „−/+“ teljarar.
 - Hnappar á fleiri stöðum (kort og skipuleggjari, gönguferðir, uppfærsla fastbúnaðar, stillingar, aðstoðarmaður, glugginn „Nýjungar í forritinu“) eru hægra megin, en í uppsetningu fyrir örvhenta vinstra megin.
 - Leit í samtali fer á niðurstöðu aðeins eftir Enter, og orðin sem finnast standa á ávölu gylltu merki.
 - Loftnetsreiknir: „Vista niðurstöðu“ og „Nota í skipulagningu“ standa hlið við hlið, og „−“ og „+“ eru miðjuð, aflöng hnappar.

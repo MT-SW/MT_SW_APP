@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">ボタンを左側に（左利き向け）</string>
-    <string name="buttons_left_hand_info">ウィンドウやカードのボタンとフローティングボタンを画面の左側に移し、左手の親指が届くようにします。初期状態はオフで、ボタンは右側です。</string>
+    <string name="buttons_left_hand_info">ウィンドウ、カード、画面のボタン、フローティングボタン、閉じる×、スイッチ、チェックボックス（その場合テキストは右側）、リスト行のボタンとアイコン、「−/+」カウンターを左側に移し、左手の親指が届くようにします。中央揃えのもの、矢印、ルート再生、地図上のボタンはそのままです。初期状態はオフで、ボタンは右側にあります。</string>
     <string name="buttons_left_hand_summary">オフ: ボタンは右側</string>
 </resources>

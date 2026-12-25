@@ -34,7 +34,7 @@
 ## better | Îmbunătățiri
 - Ac: „Setați zona pe hartă” desenează un cerc. Atingeți harta în locul până unde trebuie să ajungă.
 - Pictogramele „i” galbene au acum culoarea temei.
-- Modul pentru stângaci arată că încă este în dezvoltare.
+- Modul pentru stângaci este finalizat: în stânga trec și crucile de închidere, comutatoarele și casetele de bifare (textul este atunci în dreapta), butoanele și pictogramele din rândurile listelor și contoarele „−/+”.
 - Butoanele din mai multe locuri (harta și planificatorul, drumețiile, actualizarea firmware-ului, setările, asistentul, fereastra „Noutăți în aplicație”) stau în dreapta, iar în aspectul pentru stângaci, în stânga.
 - Căutarea într-o conversație duce la rezultat abia după Enter, iar cuvintele găsite stau pe un fundal auriu rotunjit.
 - Calculator de antene: „Salvați rezultatul” și „Folosiți în planificator” stau unul lângă altul, iar „−” și „+” sunt butoane centrate, alungite.

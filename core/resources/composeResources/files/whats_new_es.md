@@ -34,7 +34,7 @@
 ## better | Mejoras
 - Chincheta: “Definir área en el mapa” dibuja un círculo. Tocas el mapa donde debe llegar.
 - Los iconos «i» amarillos ahora tienen el color del tema.
-- El modo para zurdos indica que todavía se está desarrollando.
+- El modo para zurdos está terminado: a la izquierda también pasan las cruces de cierre, los interruptores y las casillas de verificación (el texto queda entonces a la derecha), los botones e iconos de las filas de las listas y los contadores «−/+».
 - Los botones en más lugares (mapa y planificador, excursiones, actualización del firmware, ajustes, asistente, la ventana «Novedades de la aplicación») están a la derecha, y en el diseño para zurdos, a la izquierda.
 - La búsqueda en una conversación lleva al resultado solo después de pulsar Enter, y las palabras encontradas tienen una marca dorada redondeada.
 - Calculadora de antenas: «Guardar resultado» y «Usar en el planificador» están uno al lado del otro, y «−» y «+» son botones centrados y alargados.

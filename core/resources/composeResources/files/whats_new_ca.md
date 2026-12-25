@@ -34,7 +34,7 @@
 ## better | Millores
 - Xinxeta: “Defineix l'àrea al mapa” dibuixa un cercle. Toqueu el mapa fins al lloc on arriba.
 - Les icones «i» grogues ara tenen el color del tema.
-- El mode per a esquerrans indica que encara es desenvolupa.
+- El mode per a esquerrans està acabat: també passen a la banda esquerra les creus de tancar, els interruptors i les caselles de selecció (el text queda a la dreta), els botons i les icones de les files de les llistes i els comptadors «−/+».
 - Els botons en més llocs (mapa i planificador, excursions, actualització del programari, configuració, assistent, la finestra «Novetats de l'aplicació») són a la dreta, i en la disposició per a esquerrans, a l'esquerra.
 - La cerca en una conversa només porta al resultat després de prémer Enter, i les paraules trobades tenen una marca daurada arrodonida.
 - Calculadora d'antenes: «Desa el resultat» i «Usa-la al planificador» són una al costat de l'altra, i «−» i «+» són botons centrats i allargats.

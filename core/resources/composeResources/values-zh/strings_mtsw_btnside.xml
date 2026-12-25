@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">按钮在左侧（适合左撇子）</string>
-    <string name="buttons_left_hand_info">将窗口和卡片中的按钮以及悬浮按钮移到屏幕左侧，方便左手拇指操作。默认关闭：按钮在右侧。</string>
+    <string name="buttons_left_hand_info">移到屏幕左侧，方便左手拇指操作：窗口、卡片和屏幕中的按钮，悬浮按钮，关闭叉号，开关和复选框（此时文字在右侧），列表行中的按钮和图标，以及“−/+”计数器。居中的内容、箭头、路线播放和地图上的按钮保持不变。默认关闭：按钮在右侧。</string>
     <string name="buttons_left_hand_summary">关闭：按钮在右侧</string>
 </resources>

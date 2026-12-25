@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Knoppen links (voor linkshandigen)</string>
-    <string name="buttons_left_hand_info">Verplaatst de knoppen in vensters en kaarten en de zwevende knoppen naar de linkerkant van het scherm, onder de duim van de linkerhand. Standaard uit: knoppen staan rechts.</string>
+    <string name="buttons_left_hand_info">Verplaatst naar links, onder de duim van de linkerhand: de knoppen in vensters, kaarten en schermen, de zwevende knoppen, de sluitkruisjes, de schakelaars en de selectievakjes (de tekst staat dan rechts), de knoppen en pictogrammen in lijstrijen en de tellers „−/+”. Gecentreerde dingen, pijlen, het afspelen van de route en de knoppen op de kaart blijven staan waar ze staan. Standaard uit: de knoppen staan rechts.</string>
     <string name="buttons_left_hand_summary">Uit: knoppen staan rechts</string>
 </resources>

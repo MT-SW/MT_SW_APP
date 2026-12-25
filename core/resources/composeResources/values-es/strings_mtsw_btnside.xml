@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Botones a la izquierda (para zurdos)</string>
-    <string name="buttons_left_hand_info">Mueve los botones de las ventanas y las tarjetas y los botones flotantes al lado izquierdo de la pantalla, bajo el pulgar de la mano izquierda. Desactivado de forma predeterminada: los botones están a la derecha.</string>
+    <string name="buttons_left_hand_info">Lo mueve al lado izquierdo, bajo el pulgar de la mano izquierda: los botones de ventanas, tarjetas y pantallas, los botones flotantes, las cruces de cierre, los interruptores y las casillas de verificación (el texto queda entonces a la derecha), los botones e iconos de las filas de las listas y los contadores «−/+». Los elementos centrados, las flechas, la reproducción de la ruta y los botones del mapa se quedan donde están. Desactivado por defecto: los botones están a la derecha.</string>
     <string name="buttons_left_hand_summary">Desactivado: los botones están a la derecha</string>
 </resources>

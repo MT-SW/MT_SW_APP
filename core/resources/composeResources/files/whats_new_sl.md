@@ -34,7 +34,7 @@
 ## better | Izboljšave
 - Pribadača: „Nastavi območje na zemljevidu“ nariše krog. Tapnete zemljevid na mesto, do koder naj sega.
 - Rumene ikone »i« imajo zdaj barvo teme.
-- Način za levičarje pove, da se še razvija.
+- Način za levičarje je dokončan: na levo prehajajo tudi križci za zapiranje oken, stikala in potrditvena polja (besedilo je takrat desno), gumbi in ikone v vrsticah seznamov ter števci »−/+«.
 - Gumbi na več mestih (zemljevid in načrtovalnik, pohodi, posodobitev vdelane programske opreme, nastavitve, pomočnik, okno »Novosti v aplikaciji«) so desno, v postavitvi za levičarje pa levo.
 - Iskanje po pogovoru pelje do zadetka šele po Enterju, najdene besede pa so označene z zaobljeno zlato podlago.
 - Računalnik anten: »Shrani rezultat« in »Uporabi v načrtovalniku« sta drug ob drugem, »−« in »+« pa sta centrirana, podolgovata gumba.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Boutons à gauche (pour gauchers)</string>
-    <string name="buttons_left_hand_info">Déplace les boutons des fenêtres et des cartes ainsi que les boutons flottants sur le côté gauche de l'écran, sous le pouce de la main gauche. Désactivé par défaut : les boutons sont à droite.</string>
+    <string name="buttons_left_hand_info">Déplace vers la gauche, sous le pouce de la main gauche : les boutons des fenêtres, des cartes et des écrans, les boutons flottants, les croix de fermeture, les interrupteurs et les cases à cocher (le texte est alors à droite), les boutons et icônes des lignes de liste et les compteurs « −/+ ». Les éléments centrés, les flèches, la lecture de l’itinéraire et les boutons de la carte restent à leur place. Désactivé par défaut : les boutons sont à droite.</string>
     <string name="buttons_left_hand_summary">Désactivé : les boutons sont à droite</string>
 </resources>

@@ -34,7 +34,7 @@
 ## better | Amelyorasyon
 - Pinèt: “Mete zòn nan sou kat la” desine yon sèk. Ou tape sou kat la kote sèk la dwe rive.
 - Ikòn “i” jòn yo gen koulè tèm nan kounye a.
-- Mòd pou moun gòch la montre ke li toujou ap devlope.
+- Mòd pou moun gòch la fini: kwa pou fèmen fenèt yo, switch yo ak kare pou chwazi yo (tèks la sou bò dwat lè sa a), bouton ak ikòn nan liy lis yo ak kontè “−/+” yo tou ale sou bò goch.
 - Bouton yo nan plis plas (kat ak planifikatè, randone, mizajou mikwo-lojisyèl, paramèt, asistan, fenèt „Sa ki nouvo nan aplikasyon an“) sou bò dwat, epi nan dispozisyon pou gòch yo sou bò goch.
 - Rechèch nan yon konvèsasyon ale nan yon rezilta sèlman apre Enter, e mo yo jwenn yo parèt sou yon mak dore awondi.
 - Kalkilatris antèn: “Sove rezilta a” ak “Itilize nan planifikatè a” kanpe youn bò lòt, e “−” ak “+” se bouton santre ak long.

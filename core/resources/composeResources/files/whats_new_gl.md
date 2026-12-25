@@ -34,7 +34,7 @@
 ## better | Melloras
 - Alfinete: “Definir a área no mapa” debuxa un círculo. Tocas o mapa no punto ata onde debe chegar.
 - As iconas «i» amarelas teñen agora a cor do tema.
-- O modo para zurdos indica que aínda se está a desenvolver.
+- O modo para zurdos está rematado: á esquerda pasan tamén as cruces de pechar, os interruptores e as caixas de verificación (o texto queda entón á dereita), os botóns e iconas das filas das listas e os contadores «−/+».
 - Os botóns en máis lugares (mapa e planificador, camiñadas, actualización do firmware, axustes, asistente, a xanela «Novidades na aplicación») están á dereita, e no deseño para zurdos, á esquerda.
 - A busca nunha conversa vai ao resultado só despois de Enter, e as palabras atopadas quedan sobre unha marca dourada redondeada.
 - Calculadora de antenas: «Gardar o resultado» e «Usar no planificador» están un ao lado do outro, e «−» e «+» son botóns centrados e alongados.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="buttons_left_hand">Tlačidlá vľavo (pre ľavákov)</string>
-    <string name="buttons_left_hand_info">Presunie tlačidlá v oknách a na kartách aj plávajúce tlačidlá na ľavú stranu obrazovky, pod palec ľavej ruky. Predvolene vypnuté: tlačidlá sú vpravo.</string>
+    <string name="buttons_left_hand_info">Presunie doľava, pod palec ľavej ruky: tlačidlá v oknách, na kartách a obrazovkách, plávajúce tlačidlá, krížiky na zatvorenie, prepínače a začiarkavacie políčka (text je potom vpravo), tlačidlá a ikony v riadkoch zoznamov a počítadlá „−/+“. Vycentrované prvky, šípky, prehrávanie trasy a tlačidlá na mape zostávajú na mieste. Predvolene vypnuté: tlačidlá sú vpravo.</string>
     <string name="buttons_left_hand_summary">Vypnuté: tlačidlá sú vpravo</string>
 </resources>

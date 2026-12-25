@@ -34,7 +34,7 @@
 ## better | Fejlesztések
 - Jelölő: „Terület beállítása a térképen“ kört rajzol. Megkoppint a térképen azt a helyet, ameddig a kör érjen.
 - A sárga „i” ikonok mostantól a téma színét kapják.
-- A balkezes mód jelzi, hogy még fejlesztés alatt áll.
+- A balkezes mód elkészült: balra kerülnek a bezáró keresztek, a kapcsolók és a jelölőnégyzetek (ilyenkor a szöveg jobbra van), a listasorok gombjai és ikonjai, valamint a „−/+” számlálók is.
 - A gombok további helyeken (térkép és tervező, túrák, firmware-frissítés, beállítások, asszisztens, az „Újdonságok az alkalmazásban” ablak) jobbra vannak, a balkezes elrendezésben pedig balra.
 - A beszélgetésben való keresés csak az Enter után visz az találathoz, a megtalált szavak pedig kerekített arany kiemelést kapnak.
 - Antennakalkulátor: „Eredmény mentése” és „Használat a tervezőben” egymás mellett állnak, a „−” és a „+” pedig középre igazított, megnyújtott gombok.
