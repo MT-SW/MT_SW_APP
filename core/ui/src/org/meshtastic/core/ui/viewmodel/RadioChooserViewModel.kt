@@ -122,7 +122,7 @@ data class RadioChooserState(
  * saved radios stay connected in the background while that is allowed, so choosing another radio does not disconnect
  * the first one. Their databases stay separate.
  */
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions") // One action for each thing the saved radios can do.
 @ViewModelKey
 @ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class RadioChooserViewModel(
@@ -193,7 +193,8 @@ class RadioChooserViewModel(
                 (droppedByItself, plate, optionsAndWindows),
             ->
             val (options, otherWindows) = optionsAndWindows
-            val (elsewhere, links, places, opening) = otherWindows
+            val (elsewhere, links, places) = otherWindows
+            val opening = otherWindows.opening
             val backgroundOn = UiOptions(options)[UiOptions.RADIO_BACKGROUND] == 1
             val badges = plate.badges
             val unread = plate.unread
@@ -467,6 +468,7 @@ class RadioChooserViewModel(
      * while the device that is shown stays as it is (no waiting screen, no change of the data). Only when no device is
      * shown at all does it become the shown one. Showing it is done by the user with [choose].
      */
+    @Suppress("ReturnCount") // Each early return is a reason not to connect in the background.
     fun connect(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
         if (RadioClaimControls.isElsewhere(slot.address)) return
@@ -567,30 +569,26 @@ class RadioChooserViewModel(
         }
     }
 
-    private fun asMainPlaces(
-        saved: List<RadioChoice>,
-        places: List<SharedPlace>,
-    ): List<RadioChoice> {
+    private fun asMainPlaces(saved: List<RadioChoice>, places: List<SharedPlace>): List<RadioChoice> {
         val own = saved.filterNot { it.openElsewhere }.associateBy { RadioClaimControls.key(it.address) }
-        val shown =
-            places.map { place ->
-                val key = RadioClaimControls.key(place.address)
-                own[key]?.copy(id = place.id)
-                    ?: RadioChoice(
-                        id = place.id,
-                        name = place.name,
-                        address = place.address,
-                        selected = false,
-                        // The main window has every link, so what it says is how things are.
-                        status = place.link.toStatus(),
-                        active = false,
-                        off = true,
-                        shortName = place.shortName,
-                        nodeNum = place.nodeNum,
-                        openElsewhere = true,
-                        shownIn = place.view,
-                    )
-            }
+        val shown = places.map { place ->
+            val key = RadioClaimControls.key(place.address)
+            own[key]?.copy(id = place.id)
+                ?: RadioChoice(
+                    id = place.id,
+                    name = place.name,
+                    address = place.address,
+                    selected = false,
+                    // The main window has every link, so what it says is how things are.
+                    status = place.link.toStatus(),
+                    active = false,
+                    off = true,
+                    shortName = place.shortName,
+                    nodeNum = place.nodeNum,
+                    openElsewhere = true,
+                    shownIn = place.view,
+                )
+        }
         // A device only this window has takes a number the main one leaves empty.
         val keys = places.map { RadioClaimControls.key(it.address) }.toSet()
         val numbers = places.map { it.id }.toSet()
@@ -610,8 +608,12 @@ class RadioChooserViewModel(
 
     private fun RadioLink?.toStatus(): RadioStatus = when (this) {
         RadioLink.Connected -> RadioStatus.Connected
+
         RadioLink.Disconnected -> RadioStatus.Disconnected
-        RadioLink.Connecting, null -> RadioStatus.Connecting
+
+        RadioLink.Connecting,
+        null,
+        -> RadioStatus.Connecting
     }
 
     private fun RadioStatus.toLink(): RadioLink = when (this) {

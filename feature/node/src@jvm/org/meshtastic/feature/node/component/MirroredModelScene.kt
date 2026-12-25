@@ -36,6 +36,7 @@ import io.github.erkko68.filament.Texture
 import io.github.erkko68.filament.TextureSampler
 import io.github.erkko68.filament.compose.FilamentSceneView
 import io.github.erkko68.filament.compose.rememberFilamentEngine
+import io.github.erkko68.filament.compose.scene.CameraState as FilamentCameraState
 import io.github.erkko68.filament.compose.scene.Direction
 import io.github.erkko68.filament.compose.scene.DirectionalLight
 import io.github.erkko68.filament.compose.scene.Environment
@@ -44,6 +45,7 @@ import io.github.erkko68.filament.compose.scene.LightIntensity
 import io.github.erkko68.filament.compose.scene.Position
 import io.github.erkko68.filament.compose.scene.ShadowConfig
 import io.github.erkko68.filament.compose.scene.Shadows
+import io.github.erkko68.filament.compose.scene.rememberCameraState as rememberFilamentCameraState
 import io.github.erkko68.filament.compose.scene.rememberGltfAsset
 import io.github.erkko68.filament.compose.scene.rememberHdrEnvironment
 import io.github.sceneview.compose.CameraState
@@ -56,8 +58,6 @@ import org.meshtastic.sdk.DisplayImage
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
-import io.github.erkko68.filament.compose.scene.CameraState as FilamentCameraState
-import io.github.erkko68.filament.compose.scene.rememberCameraState as rememberFilamentCameraState
 
 private const val ENVIRONMENT_INTENSITY = 30_000f
 private const val DEGREES_PER_PIXEL = 0.3f
@@ -188,25 +188,25 @@ private fun orbit(camera: CameraState, filament: FilamentCameraState) {
 }
 
 /** Drag to turn, scroll to zoom, as SceneViewer does it. */
-private fun Modifier.orbitInput(camera: CameraState, filament: FilamentCameraState): Modifier = this
-    .pointerInput(camera) {
+private fun Modifier.orbitInput(camera: CameraState, filament: FilamentCameraState): Modifier =
+    this.pointerInput(camera) {
         detectDragGestures { _, drag ->
             camera.azimuth -= drag.x * DEGREES_PER_PIXEL
             camera.elevation += drag.y * DEGREES_PER_PIXEL
             orbit(camera, filament)
         }
     }
-    .pointerInput(camera) {
-        awaitPointerEventScope {
-            while (true) {
-                val scroll = awaitPointerEvent().changes.firstOrNull()?.scrollDelta ?: continue
-                if (scroll.y != 0f) {
-                    camera.distance *= 1f + scroll.y * SCROLL_ZOOM
-                    orbit(camera, filament)
+        .pointerInput(camera) {
+            awaitPointerEventScope {
+                while (true) {
+                    val scroll = awaitPointerEvent().changes.firstOrNull()?.scrollDelta ?: continue
+                    if (scroll.y != 0f) {
+                        camera.distance *= 1f + scroll.y * SCROLL_ZOOM
+                        orbit(camera, filament)
+                    }
                 }
             }
         }
-    }
 
 private fun resourceBytes(path: String): ByteArray {
     val loader = Thread.currentThread().contextClassLoader ?: ScreenGlb::class.java.classLoader

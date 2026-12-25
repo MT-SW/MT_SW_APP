@@ -62,6 +62,7 @@ private val sharedDatabase: Promise<JsAny> by lazy { if (AppProfiles.isMain) dat
 private fun isShared(path: String) = path.startsWith("/buildings/")
 
 private fun databaseOf(path: String) = if (isShared(path)) sharedDatabase else database
+
 private val restoring = Mutex()
 private var restored = false
 

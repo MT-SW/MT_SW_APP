@@ -19,9 +19,9 @@ package org.meshtastic.core.common.profile
 import kotlinx.coroutines.flow.Flow
 
 /**
- * MT_SW: a separate window or tab never has a link to a device of its own. The main one keeps it, and the other talks to
- * the device through it over a channel on the same computer (or inside the same browser), so opening or closing a window
- * never breaks the link.
+ * MT_SW: a separate window or tab never has a link to a device of its own. The main one keeps it, and the other talks
+ * to the device through it over a channel on the same computer (or inside the same browser), so opening or closing a
+ * window never breaks the link.
  */
 interface RadioRelay {
     /** In the main window: the windows and tabs that ask for a device, one for each channel they open. */

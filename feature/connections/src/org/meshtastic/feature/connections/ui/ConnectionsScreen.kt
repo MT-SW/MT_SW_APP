@@ -776,6 +776,7 @@ fun ConnectionsScreen(
                         val kind =
                             when {
                                 shownHere || (nothingSaved && AppProfiles.isMain) -> PageCard.Shown
+
                                 radio != null &&
                                     !radio.openElsewhere &&
                                     !radio.opening &&
@@ -794,7 +795,8 @@ fun ConnectionsScreen(
                             } else {
                                 Card(modifier = Modifier.fillMaxWidth()) {
                                     if (kind == PageCard.Connecting && radio != null) {
-                                        // A device that is being connected in the background is drawn by the very same code as the
+                                        // A device that is being connected in the background is drawn by the very same
+                                        // code as the
                                         // main connection card; only the device shown in the app stays unchanged.
                                         Box(
                                             modifier = Modifier.fillMaxWidth().heightIn(min = CardMinHeight),
@@ -999,13 +1001,8 @@ fun ConnectionsScreen(
             }
             // Android 11 and lower only. Shown after the adapter check so a device with both problems is
             // told about the radio first — turning location on would not help while Bluetooth is off.
-            if (
-                listShown &&
-                activeTransport == DeviceType.BLE &&
-                bluetoothPermission.isGranted &&
-                !bluetoothDisabled &&
-                bleBlockedByLocationServices
-            ) {
+            val bluetoothReady = bluetoothPermission.isGranted && !bluetoothDisabled
+            if (listShown && activeTransport == DeviceType.BLE && bluetoothReady && bleBlockedByLocationServices) {
                 RecoveryCard(
                     message = stringResource(Res.string.ble_scan_needs_location_services),
                     actionLabel = stringResource(Res.string.open_location_settings),
@@ -1249,10 +1246,7 @@ fun ConnectionsScreen(
 }
 
 /** MT_SW: what goes with the card of the shown device besides its state. */
-private class ActiveCardExtras(
-    val corner: (@Composable () -> Unit)?,
-    val ownButtons: (@Composable () -> Unit)?,
-)
+private class ActiveCardExtras(val corner: (@Composable () -> Unit)?, val ownButtons: (@Composable () -> Unit)?)
 
 /** The one gap between the header's cards and controls; the device list spaces its own items. */
 private val HeaderItemSpacing = 12.dp

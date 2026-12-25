@@ -72,8 +72,7 @@ internal fun profileArgument(args: Array<String>): Int = args
     .firstOrNull { it.startsWith(PROFILE_ARG) }
     ?.removePrefix(PROFILE_ARG)
     ?.toIntOrNull()
-    ?.takeIf { it in PROFILE_NUMBERS }
-    ?: AppProfiles.MAIN
+    ?.takeIf { it in PROFILE_NUMBERS } ?: AppProfiles.MAIN
 
 /** A profile is one more copy of the program, started with its number; its data is a folder of its own. */
 internal object DesktopProfileWindows : ProfileWindows {
@@ -110,9 +109,10 @@ internal object DesktopProfileWindows : ProfileWindows {
         runCatching {
             val dir = AppDataRoot.profileDir(profile).also { it.mkdirs() }
             File(dir, PENDING).writeText("")
-            val process = ProcessBuilder(startCommand() + "$PROFILE_ARG$profile")
-                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .redirectError(ProcessBuilder.Redirect.DISCARD)
+            val process =
+                ProcessBuilder(startCommand() + "$PROFILE_ARG$profile")
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
             val window = process.start()
             started[profile] = window
             window.onExit().thenAccept { Logger.i { "Profile $profile: its program ended, code=${it.exitValue()}" } }
@@ -129,7 +129,8 @@ internal object DesktopProfileWindows : ProfileWindows {
         }
         val java = File(File(System.getProperty("java.home"), "bin"), "java").path
         val options = ManagementFactory.getRuntimeMXBean().inputArguments.filterNot { it.startsWith("-agentlib") }
-        return listOf(java) + options +
+        return listOf(java) +
+            options +
             listOf("-cp", System.getProperty("java.class.path"), "org.meshtastic.desktop.MainKt")
     }
 
@@ -186,10 +187,12 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
             val name = hash(key)
             val channel = RandomAccessFile(File(folder, name), "rw").channel
             // Another window looking at the file holds it for a moment, so one refusal is not an answer.
-            val lock = channel.tryLock() ?: run {
-                delay(RETRY_MS)
+            val lock =
                 channel.tryLock()
-            }
+                    ?: run {
+                        delay(RETRY_MS)
+                        channel.tryLock()
+                    }
             if (lock == null) {
                 channel.close()
                 false
@@ -252,10 +255,11 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
     }
 
     override suspend fun readLinks(keys: Set<String>): Map<String, RadioLink> = withContext(Dispatchers.IO) {
-        keys.mapNotNull { key ->
-            val text = runCatching { File(folder, hash(key) + LINK).readText() }.getOrNull()
-            RadioLink.entries.firstOrNull { it.name == text }?.let { key to it }
-        }
+        keys
+            .mapNotNull { key ->
+                val text = runCatching { File(folder, hash(key) + LINK).readText() }.getOrNull()
+                RadioLink.entries.firstOrNull { it.name == text }?.let { key to it }
+            }
             .toMap()
     }
 
@@ -268,9 +272,8 @@ internal object DesktopRadioClaims : LockedRadioClaims() {
     override suspend fun readPlaces(): String? =
         withContext(Dispatchers.IO) { runCatching { File(folder, PLACES).readText() }.getOrNull() }
 
-    private fun hash(key: String): String = MessageDigest.getInstance("SHA-256")
-        .digest(key.toByteArray())
-        .joinToString("") { "%02x".format(it) }
+    private fun hash(key: String): String =
+        MessageDigest.getInstance("SHA-256").digest(key.toByteArray()).joinToString("") { "%02x".format(it) }
 
     private const val ADDRESS = ".device"
     private const val ASK = ".ask"
@@ -344,12 +347,13 @@ private class SocketRelay(private val socket: Socket) : RelayConnection {
 
     override val incoming: Flow<ByteArray> = flow {
         while (true) {
-            val message = runCatching {
-                val length = input.readInt()
-                check(length in 1..MAX_MESSAGE)
-                ByteArray(length).also { input.readFully(it) }
-            }
-                .getOrNull() ?: break
+            val message =
+                runCatching {
+                    val length = input.readInt()
+                    check(length in 1..MAX_MESSAGE)
+                    ByteArray(length).also { input.readFully(it) }
+                }
+                    .getOrNull() ?: break
             emit(message)
         }
     }

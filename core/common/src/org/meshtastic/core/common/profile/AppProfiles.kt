@@ -151,9 +151,18 @@ data class SharedPlace(
 ) {
     companion object {
         private const val FIELDS = 7
+        private const val HEAD_FIELDS = 3
 
         fun encode(places: List<SharedPlace>): String = places.joinToString("\n") {
-            listOf(it.id, it.link.name, it.view.name, it.nodeNum ?: "", oneField(it.shortName), oneField(it.address), oneField(it.name))
+            listOf(
+                it.id,
+                it.link.name,
+                it.view.name,
+                it.nodeNum ?: "",
+                oneField(it.shortName),
+                oneField(it.address),
+                oneField(it.name),
+            )
                 .joinToString("\t")
         }
 
@@ -163,7 +172,8 @@ data class SharedPlace(
             val link = RadioLink.entries.firstOrNull { it.name == parts.getOrNull(1) }
             val view = PlaceView.entries.firstOrNull { it.name == parts.getOrNull(2) }
             if (parts.size != FIELDS || id == null || link == null || view == null) return@mapNotNull null
-            val (nodeNum, shortName, address, name) = parts.drop(3)
+            val (nodeNum, shortName, address) = parts.drop(HEAD_FIELDS)
+            val name = parts.last()
             SharedPlace(
                 id = id,
                 address = address,
@@ -188,6 +198,7 @@ enum class RadioLink {
 data class RadioRequest(val key: String, val disconnect: Boolean)
 
 /** The bookkeeping of [RadioClaims]; a system only says how one lock is taken, freed and listed. */
+@Suppress("TooManyFunctions") // All of [RadioClaims] and the few things a system fills in.
 abstract class LockedRadioClaims : RadioClaims {
     private val order = Mutex()
     private val guard = SynchronizedObject()

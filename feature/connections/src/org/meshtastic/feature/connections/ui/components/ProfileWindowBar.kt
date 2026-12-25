@@ -41,6 +41,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.profile.AppProfiles
 import org.meshtastic.core.common.profile.PlaceView
 import org.meshtastic.core.common.profile.RadioClaimControls
+import org.meshtastic.core.common.profile.RadioClaims
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mtsw_profile_already
 import org.meshtastic.core.resources.mtsw_profile_close_tab
@@ -55,8 +56,6 @@ import org.meshtastic.core.resources.mtsw_profile_open_tab
 import org.meshtastic.core.resources.mtsw_profile_open_window
 import org.meshtastic.core.resources.mtsw_profile_other_tab
 import org.meshtastic.core.resources.mtsw_profile_other_window
-import org.meshtastic.core.resources.mtsw_profile_place_tab
-import org.meshtastic.core.resources.mtsw_profile_place_window
 import org.meshtastic.core.resources.mtsw_profile_question
 import org.meshtastic.core.resources.mtsw_profile_start
 import org.meshtastic.core.resources.mtsw_profile_title
@@ -113,16 +112,28 @@ internal fun ProfileWindowInfo(modifier: Modifier = Modifier) {
  */
 @Composable
 fun ProfileWindowButton(slotId: Int, radio: RadioChoice?, modifier: Modifier = Modifier) {
-    val windows = AppProfiles.windows ?: return
-    if (radio == null || !offersProfileWindows) return
-    val viewModel = metroViewModel<ProfileWindowViewModel>()
+    val windows = AppProfiles.windows
+    if (windows != null && radio != null && offersProfileWindows) {
+        OpenWindowButton(windows.opensTabs, slotId, radio, modifier)
+    }
+}
+
+// Apart, so that the view model is only asked for where there are such windows.
+@Composable
+private fun OpenWindowButton(
+    opensTabs: Boolean,
+    slotId: Int,
+    radio: RadioChoice,
+    modifier: Modifier = Modifier,
+    viewModel: ProfileWindowViewModel = metroViewModel(),
+) {
     // Null while no window is shown, else whether the profile is open already.
     var alreadyOpen by remember(slotId) { mutableStateOf<Boolean?>(null) }
 
     OutlinedButton(onClick = { viewModel.check(slotId) { alreadyOpen = it } }, modifier = modifier.fillMaxWidth()) {
         Text(
             stringResource(
-                if (windows.opensTabs) Res.string.mtsw_profile_open_tab else Res.string.mtsw_profile_open_window,
+                if (opensTabs) Res.string.mtsw_profile_open_tab else Res.string.mtsw_profile_open_window,
             ),
         )
     }
@@ -148,16 +159,28 @@ fun ProfileWindowButton(slotId: Int, radio: RadioChoice?, modifier: Modifier = M
  */
 @Composable
 fun ElsewhereWindowButtons(address: String, modifier: Modifier = Modifier) {
-    val windows = AppProfiles.windows ?: return
-    val claims = RadioClaimControls.current ?: return
-    val viewModel = metroViewModel<ProfileWindowViewModel>()
+    val windows = AppProfiles.windows
+    val claims = RadioClaimControls.current
+    if (windows != null && claims != null) {
+        CloseOtherWindowButtons(windows.opensTabs, claims, address, modifier)
+    }
+}
+
+@Composable
+private fun CloseOtherWindowButtons(
+    opensTabs: Boolean,
+    claims: RadioClaims,
+    address: String,
+    modifier: Modifier = Modifier,
+    viewModel: ProfileWindowViewModel = metroViewModel(),
+) {
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CloseWindowButton(
-            opensTabs = windows.opensTabs,
+            opensTabs = opensTabs,
             onClick = { viewModel.ask(claims, address, disconnect = false) },
             modifier = Modifier.weight(1f),
         )

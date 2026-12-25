@@ -113,11 +113,12 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     private suspend fun watchOtherTabs() {
         while (true) {
-            val chosen = setOf(
-                uiPrefs.assistantModelId.value,
-                uiPrefs.translatorModelId.value,
-                uiPrefs.dictationModelId.value,
-            )
+            val chosen =
+                setOf(
+                    uiPrefs.assistantModelId.value,
+                    uiPrefs.translatorModelId.value,
+                    uiPrefs.dictationModelId.value,
+                )
             val used = loaded.value + chosen - ""
             (marks.keys - used).forEach { id -> marks.remove(id)?.let(::releaseMark) }
             (used - marks.keys).forEach { id ->
@@ -126,7 +127,8 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
             val stored = storedModels()
             modelStates.update { old ->
                 old.filterNot { (id, state) -> state == TranslatorModelState.Ready && id !in stored } +
-                    stored.filter { old[it] !is TranslatorModelState.Downloading }
+                    stored
+                        .filter { old[it] !is TranslatorModelState.Downloading }
                         .associateWith { TranslatorModelState.Ready }
             }
             delay(SHARED_CHECK_MS)

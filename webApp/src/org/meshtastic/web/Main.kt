@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("TooManyFunctions") // The start of the web app: small js() snippets and the shell around the app.
+
 package org.meshtastic.web
 
 import androidx.compose.runtime.Composable
@@ -137,8 +139,9 @@ private fun wipeSiteData() {
 
 /** An extra profile removes only its own keys, database and map data. */
 @Suppress("UnusedParameter") // read by name inside the js() body
-private fun wipeProfileData(profile: Int): Unit = js(
-    """{
+private fun wipeProfileData(profile: Int): Unit =
+    js(
+        """{
         localStorage.clear();
         indexedDB.deleteDatabase('mtsw-mapdata-p' + profile);
         navigator.storage.getDirectory()
@@ -146,7 +149,7 @@ private fun wipeProfileData(profile: Int): Unit = js(
             .catch(() => {})
             .finally(() => location.reload());
     }""",
-)
+    )
 
 private fun wipeAllSiteData(): Unit = js(
     """{
@@ -232,9 +235,10 @@ private fun DatabaseGate(appGraph: WebAppGraph, askedForDatabase: Boolean) {
                     restoreSavedMapData()
                     // An extra profile takes what the main tab left for it, before any service reads its data.
                     if (!AppProfiles.isMain) {
-                        profileStart = safeCatching { appGraph.profileHandoff.apply() }
-                            .onFailure { Logger.w(it) { "The profile could not be prepared" } }
-                            .getOrNull()
+                        profileStart =
+                            safeCatching { appGraph.profileHandoff.apply() }
+                                .onFailure { Logger.w(it) { "The profile could not be prepared" } }
+                                .getOrNull()
                     }
                     value = true
                 }

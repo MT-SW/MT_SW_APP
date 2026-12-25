@@ -577,7 +577,9 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
         withContext(Dispatchers.IO) {
             // MT_SW: one window installs at a time; the others find the program there afterwards.
             withProcessLock(File(root, asset.folder).path) {
-                executable(asset)?.let { return@withProcessLock it }
+                executable(asset)?.let {
+                    return@withProcessLock it
+                }
                 val dir = File(root, asset.folder)
                 dir.deleteRecursively()
                 dir.mkdirs()

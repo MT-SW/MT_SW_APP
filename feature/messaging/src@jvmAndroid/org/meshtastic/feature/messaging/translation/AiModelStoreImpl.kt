@@ -297,7 +297,9 @@ class AiModelStoreImpl(
 
     private fun mark(used: Set<String>) = synchronized(marks) {
         (marks.keys - used).forEach { marks.remove(it)?.invoke() }
-        (used - marks.keys).forEach { id -> tryProcessLock(markPath(id, AppProfiles.current))?.let { marks[id] = it } }
+        (used - marks.keys).forEach { id ->
+            tryProcessLock(markPath(id, AppProfiles.current))?.let { marks[id] = it }
+        }
     }
 
     private fun lookAgain() = gguf.update { old ->

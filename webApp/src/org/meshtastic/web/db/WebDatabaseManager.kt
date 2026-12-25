@@ -48,6 +48,7 @@ private const val FIRST_KEY = "mtsw-db-first"
  * [DatabaseManager] over [SingleDatabaseProvider]: one database per radio, named after its address. The same radio
  * reached another way takes over its earlier database from the next connection on; nothing is merged.
  */
+@Suppress("TooManyFunctions") // Both database interfaces of the app.
 class WebDatabaseManager(private val provider: SingleDatabaseProvider, private val scope: ApplicationCoroutineScope) :
     DatabaseManager,
     DeviceDatabases {

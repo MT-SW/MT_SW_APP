@@ -905,11 +905,11 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
      * without an alias this falls back to the address-hashed name — today's default — for a first-time or primary
      * connection. See [associateDevice].
      */
-    @Suppress("ReturnCount")
     override suspend fun databaseNameFor(address: String): String = withManagerOperation {
         mutex.withLock { resolveDbName(address, canReclaimRecoveredSource = false) }
     }
 
+    @Suppress("ReturnCount")
     private suspend fun resolveDbName(address: String?, canReclaimRecoveredSource: Boolean): String {
         val fallback = buildDbName(address)
         if (fallback == DatabaseConstants.DEFAULT_DB_NAME) return fallback

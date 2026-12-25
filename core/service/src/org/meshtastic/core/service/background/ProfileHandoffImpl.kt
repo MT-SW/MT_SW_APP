@@ -65,6 +65,7 @@ import org.meshtastic.core.resources.mtsw_shared_wiped
  * The handoff is a few lines of text (device, name, language, whether it is a copy) followed by the same file as "Kopia
  * danych aplikacji" when the person chose to copy from the main profile, or by the look settings alone.
  */
+@Suppress("TooManyFunctions") // Both ends of one handoff: the main window and the separate one.
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class ProfileHandoffImpl(
@@ -146,7 +147,8 @@ class ProfileHandoffImpl(
             slotsPrefs.setOff(id, false)
             slotsPrefs.select(id)
         }
-        // The app has already started to connect a device saved before; asking again would break that off and begin anew.
+        // The app has already started to connect a device saved before; asking again would break that off and begin
+        // anew.
         if (radioPrefs.devAddr.value != start.address) radioController.setDeviceAddress(start.address)
     }
 
@@ -219,10 +221,11 @@ class ProfileHandoffImpl(
         val already = client.address in pool.connectedAddresses.value
         say(claims, key, +1, if (already) RadioLink.Connected else RadioLink.Connecting)
         try {
-            val open =
-                safeCatching { pool.attachRelay(client.address, end) }
-                    .onFailure { Logger.w(it) { "Profile ${client.profile}: its device could not be opened" } }
-                    .getOrDefault(false)
+            val open = safeCatching {
+                pool.attachRelay(client.address, end)
+            }
+                .onFailure { Logger.w(it) { "Profile ${client.profile}: its device could not be opened" } }
+                .getOrDefault(false)
             if (!open) return
             say(claims, key, 0, RadioLink.Connected)
             Logger.i { "Profile ${client.profile}: uses its device through this window" }

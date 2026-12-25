@@ -67,6 +67,7 @@ import org.meshtastic.core.ui.viewmodel.RadioStatus
  * device picked from the list is saved here), or a saved radio that is connected in the background or disconnected.
  * Connecting a radio here makes it the one in use; the radio that was in use stays connected in the background.
  */
+@Suppress("LongMethod") // One card from top to bottom; its parts read in the order they are drawn.
 @Composable
 fun RadioSlotCard(
     slotId: Int,
@@ -139,7 +140,8 @@ fun RadioSlotCard(
                 // Nothing here chooses or connects a device another window has; it can only be closed there.
                 if (radio.openElsewhere) {
                     val shown = radio.shownIn != PlaceView.None && radio.status != RadioStatus.Disconnected
-                    // Connected and shown somewhere says it all in one line; connected and shown nowhere reads as below.
+                    // Connected and shown somewhere says it all in one line; connected and shown nowhere reads as
+                    // below.
                     if (!shown || radio.status != RadioStatus.Connected) RadioStateText(radio)
                     if (shown) ShownWhereText(radio.shownIn)
                     elsewhereButtons?.invoke()
@@ -265,6 +267,7 @@ private fun RadioStateText(radio: RadioChoice) {
                     )
 
                 RadioStatus.Connecting -> stringResource(Res.string.radio_status_connecting)
+
                 RadioStatus.Disconnected -> stringResource(Res.string.radio_status_disconnected)
             }
     // A step that only counts up is drawn at once; a new one fades in.
@@ -278,8 +281,7 @@ private fun RadioStateText(radio: RadioChoice) {
             text = it,
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium,
-            color =
-            if (background) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (background) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

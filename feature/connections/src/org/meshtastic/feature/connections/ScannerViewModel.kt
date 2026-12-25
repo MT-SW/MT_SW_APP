@@ -569,11 +569,10 @@ open class ScannerViewModel(
      * [startBleScan] directly so users can still discover/switch devices while connected.
      */
     fun startBleAutoScan() {
-        if (!AppProfiles.isMain) return
-        if (activeTransport.value != DeviceType.BLE) return
+        if (!AppProfiles.isMain || activeTransport.value != DeviceType.BLE) return
         val selectedAddress = currentSelectedAddress()
-        if (!scansBluetoothOnEntry && selectedAddress != null && selectedAddress != NO_DEVICE_SELECTED) return
-        startBleScan()
+        val noDevice = selectedAddress == null || selectedAddress == NO_DEVICE_SELECTED
+        if (scansBluetoothOnEntry || noDevice) startBleScan()
     }
 
     /**
@@ -697,11 +696,9 @@ open class ScannerViewModel(
 
     /** Starts NSD scanning for screen-entry auto-scan only when the Network pane is active. */
     fun startNetworkAutoScan() {
-        if (!AppProfiles.isMain) return
-        if (activeTransport.value != DeviceType.TCP) return
+        if (!AppProfiles.isMain || activeTransport.value != DeviceType.TCP) return
         val selectedAddress = currentSelectedAddress()
-        if (selectedAddress != null && selectedAddress != NO_DEVICE_SELECTED) return
-        startNetworkScan()
+        if (selectedAddress == null || selectedAddress == NO_DEVICE_SELECTED) startNetworkScan()
     }
 
     /** Cancels the active network scan and resets the scanning flag. Idempotent. */
@@ -779,7 +776,9 @@ open class ScannerViewModel(
     /** MT_SW: a separate window connects nothing but the device it was opened with. */
     private fun isNotThisWindows(address: String): Boolean = !AppProfiles.isMain &&
         address != NO_DEVICE_SELECTED &&
-        slotsPrefs?.slots?.value.orEmpty().none { RadioClaimControls.key(it.address) == RadioClaimControls.key(address) }
+        slotsPrefs?.slots?.value.orEmpty().none {
+            RadioClaimControls.key(it.address) == RadioClaimControls.key(address)
+        }
 
     /** MT_SW: looking for devices is for the main window; a browser tab needs it to pick its own radio again. */
     private fun mayLookForDevices() = AppProfiles.isMain || AppProfiles.windows?.opensTabs == true
@@ -805,9 +804,7 @@ open class ScannerViewModel(
                 val target = prefs.nextPick()
                 prefs.clearNextPick()
                 when {
-                    target != null ->
-                        prefs.put(address, known?.name?.takeIf { it.isNotBlank() } ?: name, target)
-
+                    target != null -> prefs.put(address, known?.name?.takeIf { it.isNotBlank() } ?: name, target)
                     known == null -> prefs.put(address, name)
                     known.name.isNullOrBlank() && name != null -> prefs.put(address, name, known.id)
                     else -> known.id
@@ -889,8 +886,9 @@ open class ScannerViewModel(
      * @return `true` if the connection has been initiated; `false` if bonding/permission is pending.
      */
     fun onSelected(entry: DeviceListEntry): Boolean {
-        if (entry is DeviceListEntry.Tcp && !networkSupported) return false
-        if (RadioClaimControls.isElsewhere(entry.fullAddress) || isNotThisWindows(entry.fullAddress)) return false
+        val unsupported = entry is DeviceListEntry.Tcp && !networkSupported
+        val taken = RadioClaimControls.isElsewhere(entry.fullAddress) || isNotThisWindows(entry.fullAddress)
+        if (unsupported || taken) return false
         // Stop discovery the moment the user picks a device, before any connection setup runs. The connect
         // attempt (BLE GATT or TCP) contends with an active BLE scan for the same radio resources during the
         // handshake; cancelling here keeps the lifecycle ordered: scan → stop → connect.

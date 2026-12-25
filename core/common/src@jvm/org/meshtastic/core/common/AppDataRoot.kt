@@ -290,7 +290,10 @@ object AppDataRoot {
 
     /** The lock files of the open windows and devices stay where they are. */
     private fun isLockFile(root: File, file: File): Boolean = file.parentFile.name == RADIO_LOCKS ||
-        (file.parentFile == root && (file.name.startsWith("$INSTANCE_LOCK.") || file.name.startsWith("$INSTANCE_PORT.")))
+        (
+            file.parentFile == root &&
+                (file.name.startsWith("$INSTANCE_LOCK.") || file.name.startsWith("$INSTANCE_PORT."))
+            )
 
     private fun pendingFile() = File(defaultDir, PENDING)
 
@@ -323,7 +326,9 @@ object AppDataRoot {
         val files =
             source
                 .walkTopDown()
-                .filter { it.isFile && !(it.parentFile == source && it.name in SETTINGS_FILES) && !isLockFile(source, it) }
+                .filter {
+                    it.isFile && !(it.parentFile == source && it.name in SETTINGS_FILES) && !isLockFile(source, it)
+                }
                 .toList()
         val total = files.sumOf { it.length() }
         if (freeMb(dest) * MB < total + total / 20 + SPARE_MB * MB) {

@@ -24,6 +24,7 @@ private const val PIXELS_PER_PAGE = 8
 private const val PIXEL_ON = 0xFFE8F4FF.toInt()
 private const val PIXEL_OFF = 0xFF05070A.toInt()
 private const val RGBA_BYTES = 4
+private const val BLUE_OFFSET = 2
 private const val RED_SHIFT = 16
 private const val GREEN_SHIFT = 8
 private const val ALPHA_SHIFT = 24
@@ -58,7 +59,7 @@ internal fun DisplayImage.screenRgba(colors: ScreenColors? = null): ByteArray? {
         val at = i * RGBA_BYTES
         rgba[at] = (pixel ushr RED_SHIFT).toByte()
         rgba[at + 1] = (pixel ushr GREEN_SHIFT).toByte()
-        rgba[at + 2] = pixel.toByte()
+        rgba[at + BLUE_OFFSET] = pixel.toByte()
         rgba[at + 3] = (pixel ushr ALPHA_SHIFT).toByte()
     }
     return rgba

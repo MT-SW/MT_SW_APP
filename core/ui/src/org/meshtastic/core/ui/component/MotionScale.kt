@@ -387,10 +387,12 @@ fun sidePagesTransition(fade: Boolean = true): AnimatedContentTransitionScope<In
         } else {
             val ms = (SIDE_PAGE_MS * scale).roundToInt().coerceAtLeast(1)
             val side = if (targetState > initialState) 1 else -1
-            var enter = slideInHorizontally(tween(ms, easing = Decelerate)) { side * it / SIDE_PAGE_PART } +
-                scaleIn(tween(ms, easing = Decelerate), initialScale = SIDE_PAGE_SHRINK)
-            var exit = slideOutHorizontally(tween(ms, easing = Decelerate)) { -side * it / SIDE_PAGE_PART } +
-                scaleOut(tween(ms, easing = Decelerate), targetScale = SIDE_PAGE_SHRINK)
+            var enter =
+                slideInHorizontally(tween(ms, easing = Decelerate)) { side * it / SIDE_PAGE_PART } +
+                    scaleIn(tween(ms, easing = Decelerate), initialScale = SIDE_PAGE_SHRINK)
+            var exit =
+                slideOutHorizontally(tween(ms, easing = Decelerate)) { -side * it / SIDE_PAGE_PART } +
+                    scaleOut(tween(ms, easing = Decelerate), targetScale = SIDE_PAGE_SHRINK)
             if (fade) {
                 enter += fadeIn(tween(ms))
                 exit += fadeOut(tween(ms / 2))
@@ -405,7 +407,12 @@ fun sidePagesTransition(fade: Boolean = true): AnimatedContentTransitionScope<In
  * element, so while it faded, our shadows and the white glow of the dark theme were left only in the rounded corners.
  */
 @Composable
-fun AnimatedVisibilityScope.SoftFade(inMs: Int, outMs: Int = inMs, content: @Composable () -> Unit) {
+fun AnimatedVisibilityScope.SoftFade(
+    inMs: Int,
+    modifier: Modifier = Modifier,
+    outMs: Int = inMs,
+    content: @Composable () -> Unit,
+) {
     val shown by
         transition.animateFloat(
             transitionSpec = { tween(if (targetState == EnterExitState.Visible) inMs else outMs) },
@@ -415,7 +422,7 @@ fun AnimatedVisibilityScope.SoftFade(inMs: Int, outMs: Int = inMs, content: @Com
         }
     Box(
         modifier =
-        Modifier.graphicsLayer {
+        modifier.graphicsLayer {
             alpha = shown
             compositingStrategy = CompositingStrategy.ModulateAlpha
         },
@@ -426,8 +433,8 @@ fun AnimatedVisibilityScope.SoftFade(inMs: Int, outMs: Int = inMs, content: @Com
 }
 
 /**
- * MT_SW: shows [state] and, when it changes, fades to the new one while the room for it grows or shrinks, at the pace of
- * turning between cards. A change that leaves [contentKey] the same (a counter going up) is drawn at once, and so is
+ * MT_SW: shows [state] and, when it changes, fades to the new one while the room for it grows or shrinks, at the pace
+ * of turning between cards. A change that leaves [contentKey] the same (a counter going up) is drawn at once, and so is
  * everything with the animations off.
  */
 @Composable
@@ -473,10 +480,8 @@ fun AppearMotion(
     AnimatedVisibility(
         visibleState = state,
         modifier = modifier,
-        enter =
-        if (ms == 0) EnterTransition.None else expandVertically(tween(ms, easing = Decelerate), clip = false),
-        exit =
-        if (ms == 0) ExitTransition.None else shrinkVertically(tween(ms, easing = Decelerate), clip = false),
+        enter = if (ms == 0) EnterTransition.None else expandVertically(tween(ms, easing = Decelerate), clip = false),
+        exit = if (ms == 0) ExitTransition.None else shrinkVertically(tween(ms, easing = Decelerate), clip = false),
     ) {
         SoftFade(ms) { content() }
     }
@@ -491,8 +496,7 @@ fun <T : Any> AppearMotion(value: T?, modifier: Modifier = Modifier, content: @C
 }
 
 /** How long turning to the next card takes, by the animation scale; 0 with the animations off. */
-@Composable
-fun rememberSidePageMillis(): Int = (SIDE_PAGE_MS * rememberMotionScale()).roundToInt().coerceAtLeast(0)
+@Composable fun rememberSidePageMillis(): Int = (SIDE_PAGE_MS * rememberMotionScale()).roundToInt().coerceAtLeast(0)
 
 private const val SIDE_PAGE_MS = ITEM_MS * 2
 private const val SIDE_PAGE_PART = 4

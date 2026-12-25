@@ -326,9 +326,10 @@ private fun ApplicationScope.DesktopShell(
     LaunchedEffect(Unit) { awaitCancellation() }
     LaunchedEffect(Unit) {
         if (!profileReady) {
-            profileStart = safeCatching { handoff.apply() }
-                .onFailure { Logger.w(it) { "The profile could not be prepared" } }
-                .getOrNull()
+            profileStart =
+                safeCatching { handoff.apply() }
+                    .onFailure { Logger.w(it) { "The profile could not be prepared" } }
+                    .getOrNull()
             profileReady = true
         }
     }
@@ -574,18 +575,20 @@ private fun ApplicationScope.MeshtasticDesktopApp(
     var isSniTrayRegistered by remember { mutableStateOf(false) }
 
     // An extra profile has no tray icon of its own: closing its window ends it.
-    if (AppProfiles.isMain) DesktopTray(
-        trayState = trayState,
-        tooltip = statusLine ?: stringResource(Res.string.desktop_tray_tooltip),
-        menuItems = trayMenuItems,
-        onShow = { isAppVisible = true },
-        onSniRegistrationChange = { registered ->
-            isSniTrayRegistered = registered
-            // Losing the tray while hidden strands the window just as hiding into no tray would — a panel
-            // crash or a disabled extension gets there after the fact. Bring the window back so close quits.
-            if (!registered) isAppVisible = true
-        },
-    )
+    if (AppProfiles.isMain) {
+        DesktopTray(
+            trayState = trayState,
+            tooltip = statusLine ?: stringResource(Res.string.desktop_tray_tooltip),
+            menuItems = trayMenuItems,
+            onShow = { isAppVisible = true },
+            onSniRegistrationChange = { registered ->
+                isSniTrayRegistered = registered
+                // Losing the tray while hidden strands the window just as hiding into no tray would — a panel
+                // crash or a disabled extension gets there after the fact. Bring the window back so close quits.
+                if (!registered) isAppVisible = true
+            },
+        )
+    }
 
     // A start in the tray needs a tray that can bring the window back: when none shows up the window opens after all.
     LaunchedEffect(Unit) {
@@ -626,8 +629,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             state = sideWindows,
             store = accessors.desktopWindowStore,
             icon = appIcon,
-            appTitle =
-            if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})",
+            appTitle = if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})",
             visible = isAppVisible,
         ) { content ->
             MeshtasticWindowContent(
@@ -729,8 +731,7 @@ private fun ApplicationScope.MeshtasticWindow(
     onCloseRequest: () -> Unit,
 ) {
     val multiBackstack = rememberMultiBackstack(startDestination(uiViewModel.currentDeviceAddressFlow.value))
-    val windowTitle =
-        if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})"
+    val windowTitle = if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})"
 
     Window(
         onCloseRequest = onCloseRequest,

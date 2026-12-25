@@ -137,6 +137,7 @@ class BackgroundRadioCollector(
         unread.update { it - address }
     }
 
+    @Suppress("LongMethod") // The collector's subscriptions, set up in one place.
     override fun start(scope: CoroutineScope) {
         holdScope = scope
         // Statistics are synchronized when a device kept in the background connects or disconnects.
@@ -213,11 +214,14 @@ class BackgroundRadioCollector(
             }
         }
         scope.launch {
-            val own = combine(slotsPrefs.slots, RadioClaimControls.elsewhere) { slots, elsewhere ->
-                // One a window uses through this one stays connected here too.
-                val relayed = RadioClaimControls.relayed.value
-                slots.filter { RadioClaimControls.key(it.address).let { key -> key !in elsewhere || key in relayed } }
-            }
+            val own =
+                combine(slotsPrefs.slots, RadioClaimControls.elsewhere) { slots, elsewhere ->
+                    // One a window uses through this one stays connected here too.
+                    val relayed = RadioClaimControls.relayed.value
+                    slots.filter {
+                        RadioClaimControls.key(it.address).let { key -> key !in elsewhere || key in relayed }
+                    }
+                }
             combine(own, slotsPrefs.offIds, uiPrefs.uiOptions, held) { slots, off, options, paused ->
                 if (UiOptions(options)[UiOptions.RADIO_BACKGROUND] != 1) {
                     return@combine emptySet<String>()

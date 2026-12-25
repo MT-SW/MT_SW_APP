@@ -17,6 +17,8 @@
 @file:Suppress(
     // Every js("...") snippet references its Kotlin parameters inside the JS source, which detekt cannot see.
     "UnusedParameter",
+    // The same snippets are one function each, so they are many.
+    "TooManyFunctions",
 )
 
 package org.meshtastic.web.lifecycle
@@ -52,8 +54,8 @@ private const val WAIT_STEPS = 2400
 
 /**
  * Reads the profile of this tab from its address (`?profile=2`). Must be the first thing the page does: an extra
- * profile keeps every `localStorage` key under a prefix of its own, and its database and map data under names of
- * their own, so nothing of the main profile is read or changed.
+ * profile keeps every `localStorage` key under a prefix of its own, and its database and map data under names of their
+ * own, so nothing of the main profile is read or changed.
  */
 internal fun startWebProfile() {
     AppProfiles.current = readProfile()
@@ -359,15 +361,16 @@ internal object WebRadioRelay : RadioRelay {
 
     private fun take(message: String) {
         val parts = message.split('|', limit = PARTS)
-        if (parts.size != PARTS) return
-        val (to, id, kind, body) = parts
-        if (to != if (AppProfiles.isMain) TO_MAIN else TO_WINDOW) return
+        val side = if (AppProfiles.isMain) TO_MAIN else TO_WINDOW
+        if (parts.size != PARTS || parts.first() != side) return
+        val (_, id, kind) = parts
+        val body = parts.last()
         when (kind) {
-            OPEN -> {
-                val profile = body.substringBefore('\n').toIntOrNull() ?: return
-                val channel = TabRelay(id, to = TO_WINDOW).also { channels[id] = it }
-                asking.trySend(RelayClient(profile, body.substringAfter('\n'), channel))
-            }
+            OPEN ->
+                body.substringBefore('\n').toIntOrNull()?.let { profile ->
+                    val channel = TabRelay(id, to = TO_WINDOW).also { channels[id] = it }
+                    asking.trySend(RelayClient(profile, body.substringAfter('\n'), channel))
+                }
 
             DATA -> body.decodeBase64()?.let { channels[id]?.received?.trySend(it.toByteArray()) }
 
