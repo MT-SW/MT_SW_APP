@@ -715,25 +715,15 @@ fun AssistChip(
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
     colors: ChipColors = AssistChipDefaults.assistChipColors(),
-    shadowOnly: Boolean = false,
 ) {
     MaterialAssistChip(
         onClick = onClick,
         label = label,
         // The room for the finger comes first: the look was drawn over it too and stuck out above and below the chip.
-        modifier =
-        if (shadowOnly) modifier else modifier.minimumInteractiveComponentSize().styledControl(AssistChipDefaults.shape),
+        modifier = modifier.minimumInteractiveComponentSize().styledControl(AssistChipDefaults.shape),
         enabled = enabled,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         colors = colors,
-        elevation =
-        if (shadowOnly) {
-            AssistChipDefaults.assistChipElevation(elevation = CHIP_SHADOW_DP.dp)
-        } else {
-            AssistChipDefaults.assistChipElevation()
-        },
     )
 }
-
-private const val CHIP_SHADOW_DP = 3
