@@ -348,6 +348,7 @@ fun SosScreen(onBack: () -> Unit) {
                     for (index in indices) {
                         val name = channelNames.getOrNull(index).orEmpty()
                         FilterChip(
+                            shadow = true,
                             selected = index in config.channels,
                             onClick = {
                                 val on = index in config.channels
@@ -379,6 +380,7 @@ fun SosScreen(onBack: () -> Unit) {
                     ) {
                         for (num in config.nodes) {
                             FilterChip(
+                                shadow = true,
                                 selected = true,
                                 onClick = { prefs.setConfig(config.copy(nodes = config.nodes - num)) },
                                 label = { Text(sosNodeName(nodeDb[num], num) + "  ✕") },
@@ -471,6 +473,7 @@ fun SosScreen(onBack: () -> Unit) {
                 ) {
                     for (minutes in REPEAT_MINUTES) {
                         FilterChip(
+                            shadow = true,
                             selected = config.repeatMinutes == minutes,
                             onClick = { prefs.setConfig(config.copy(repeatMinutes = minutes)) },
                             label = {
@@ -497,12 +500,14 @@ fun SosScreen(onBack: () -> Unit) {
                     ) {
                         for (count in REPEAT_COUNTS) {
                             FilterChip(
+                                shadow = true,
                                 selected = config.repeatCount == count,
                                 onClick = { prefs.setConfig(config.copy(repeatCount = count)) },
                                 label = { Text("$count") },
                             )
                         }
                         FilterChip(
+                            shadow = true,
                             selected = config.repeatCount == SosConfig.UNLIMITED_REPEATS,
                             onClick = { prefs.setConfig(config.copy(repeatCount = SosConfig.UNLIMITED_REPEATS)) },
                             label = { Text(stringResource(Res.string.sos_repeat_unlimited)) },
@@ -592,6 +597,7 @@ fun SosScreen(onBack: () -> Unit) {
                     ) {
                         for (minutes in GATE_MINUTES) {
                             FilterChip(
+                                shadow = true,
                                 selected = gateMinutes == minutes,
                                 onClick = { prefs.setRepeatGateMinutes(minutes) },
                                 label = { Text(stringResource(Res.string.sos_repeat_gate_minutes, minutes)) },
@@ -627,6 +633,7 @@ fun SosScreen(onBack: () -> Unit) {
                     ) {
                         for (num in alarmNodes) {
                             FilterChip(
+                                shadow = true,
                                 selected = true,
                                 onClick = {
                                     prefs.setAlarmNodes(alarmNodes - num)
@@ -637,6 +644,7 @@ fun SosScreen(onBack: () -> Unit) {
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 for (style in SosAlarmStyle.entries) {
                                     FilterChip(
+                                        shadow = true,
                                         selected = (alarmStyles[num] ?: SosAlarmStyle.SIREN) == style,
                                         onClick = { prefs.setAlarmStyles(alarmStyles + (num to style)) },
                                         label = { Text(stringResource(sosStyleLabel(style))) },
@@ -722,6 +730,7 @@ fun SosScreen(onBack: () -> Unit) {
                 ) {
                     for (days in KEEP_DAYS) {
                         FilterChip(
+                            shadow = true,
                             selected = keepDays == days,
                             onClick = { sosHistory.setKeepDays(days) },
                             label = {
@@ -764,6 +773,7 @@ fun SosScreen(onBack: () -> Unit) {
                     ) {
                         for (screen in SosBarScreens.ALL) {
                             FilterChip(
+                                shadow = true,
                                 selected = screen in barScreens,
                                 onClick = {
                                     // The last card cannot be switched off here; the switch above turns the button off.
@@ -785,6 +795,7 @@ fun SosScreen(onBack: () -> Unit) {
                 ) {
                     for (taps in WIDGET_TAP_CHOICES) {
                         FilterChip(
+                            shadow = true,
                             selected = widgetTaps == taps,
                             onClick = { prefs.setWidgetTaps(taps) },
                             label = { Text("$taps×") },
@@ -805,6 +816,7 @@ fun SosScreen(onBack: () -> Unit) {
                 ) {
                     for (seconds in HOLD_SECONDS) {
                         FilterChip(
+                            shadow = true,
                             selected = config.holdSeconds == seconds,
                             onClick = { prefs.setConfig(config.copy(holdSeconds = seconds)) },
                             label = {
@@ -871,7 +883,12 @@ private fun SosQuietHoursEditor(
     } else {
         FlowRow(modifier = Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((name, num) in exceptions) {
-                FilterChip(selected = true, onClick = { onRemoveException(num) }, label = { Text("$name  ✕") })
+                FilterChip(
+                    shadow = true,
+                    selected = true,
+                    onClick = { onRemoveException(num) },
+                    label = { Text("$name  ✕") },
+                )
             }
         }
     }

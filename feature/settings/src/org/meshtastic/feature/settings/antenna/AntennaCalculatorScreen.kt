@@ -37,10 +37,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -1044,6 +1046,7 @@ private fun FeedSection(
                             stringResource(Res.string.antenna_tx_radio_region, numberText(radioDbm))
                         }
                     FilterChip(
+                        shadow = true,
                         selected = parse(powerText) == radioDbm,
                         onClick = {
                             powerText = numberText(radioDbm)
@@ -1053,6 +1056,7 @@ private fun FeedSection(
                     )
                 }
                 FilterChip(
+                    shadow = true,
                     selected = parse(powerText) == 27.0,
                     onClick = {
                         powerText = numberText(27.0)
@@ -1135,11 +1139,24 @@ private fun FeederEditor(cfg: FeederConfig, mhz: Double, sep: String, onChange: 
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            TextButton(onClick = { onChange(FeederBuilder.resize(cfg, count - 1)) }, enabled = count > 0) { Text("−") }
-            Text(count.toString(), style = MaterialTheme.typography.bodyLarge)
+            TextButton(
+                onClick = { onChange(FeederBuilder.resize(cfg, count - 1)) },
+                enabled = count > 0,
+                modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
+                contentPadding = PaddingValues(0.dp),
+            ) {
+                Text("−")
+            }
+            Text(
+                count.toString(),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(horizontal = 8.dp),
+            )
             TextButton(
                 onClick = { onChange(FeederBuilder.resize(cfg, count + 1)) },
                 enabled = count < FeederBuilder.MAX_CONNECTORS,
+                modifier = Modifier.size(width = COUNT_BUTTON_WIDTH.dp, height = COUNT_BUTTON_HEIGHT.dp),
+                contentPadding = PaddingValues(0.dp),
             ) {
                 Text("+")
             }
@@ -1451,6 +1468,10 @@ private fun milli(dbm: Double, sep: String): String {
     val mw = AntennaMath.mw(dbm)
     return if (mw >= 1000) fmt(mw / 1000, 2, sep) + " W" else fmt(mw, if (mw < 10) 2 else 0, sep) + " mW"
 }
+
+/** The small "−" and "+" of the number of connectors. */
+private const val COUNT_BUTTON_WIDTH = 40
+private const val COUNT_BUTTON_HEIGHT = 32
 
 private fun power(dbm: Double, sep: String) = "${fmt(dbm, 1, sep)} dBm = ${milli(dbm, sep)}"
 

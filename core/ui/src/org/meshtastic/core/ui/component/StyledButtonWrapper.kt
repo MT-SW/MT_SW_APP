@@ -422,7 +422,7 @@ internal fun Modifier.outlineGlassSurface(shape: Shape, decor: FilledDecor): Mod
  * decoration is drawn exactly on the visible button.
  */
 @Composable
-private fun WithoutTouchBox(off: Boolean, content: @Composable () -> Unit) {
+internal fun WithoutTouchBox(off: Boolean, content: @Composable () -> Unit) {
     if (off) {
         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified, content = content)
     } else {
@@ -434,7 +434,7 @@ private fun WithoutTouchBox(off: Boolean, content: @Composable () -> Unit) {
  * MT_SW: without the Material touch box (see [WithoutTouchBox]) a button has no room of its own, so two of them touched
  * each other and their glow ran into the text above. This gives the room back, around whatever size was asked for.
  */
-private fun Modifier.withGap(on: Boolean): Modifier =
+internal fun Modifier.withGap(on: Boolean): Modifier =
     if (on) Modifier.padding(horizontal = BUTTON_GAP_SIDE_DP.dp, vertical = BUTTON_GAP_TOP_DP.dp).then(this) else this
 
 private const val BUTTON_GAP_SIDE_DP = 2

@@ -395,43 +395,49 @@ fun FilterChip(
     elevation: SelectableChipElevation? = FilterChipDefaults.filterChipElevation(),
     border: BorderStroke? = FilterChipDefaults.filterChipBorder(enabled, selected),
     interactionSource: MutableInteractionSource? = null,
+    /** Our shadow under the chip, drawn on the visible chip only; its shape and colours stay as they are. */
+    shadow: Boolean = false,
 ) {
-    if (rememberThinControls()) {
-        MaterialFilterChip(
-            selected = selected,
-            onClick = onClick,
-            label = label,
-            modifier = modifier,
-            enabled = enabled,
-            leadingIcon = leadingIcon,
-            trailingIcon = trailingIcon,
-            shape = shape,
-            colors =
-            FilterChipDefaults.filterChipColors(
-                containerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent,
-                selectedContainerColor = themeAccent().copy(alpha = ON_TINT_ALPHA),
-                selectedLabelColor = themeAccent(),
-            ),
-            elevation = null,
-            border = thinChoiceBorder(selected, enabled),
-            interactionSource = interactionSource,
-        )
-    } else {
-        MaterialFilterChip(
-            selected = selected,
-            onClick = onClick,
-            label = label,
-            modifier = modifier,
-            enabled = enabled,
-            leadingIcon = leadingIcon,
-            trailingIcon = trailingIcon,
-            shape = shape,
-            colors = colors,
-            elevation = elevation,
-            border = border,
-            interactionSource = interactionSource,
-        )
+    // Without the invisible touch box of Material, or the shadow would be a plate bigger than the chip.
+    val placed = if (shadow) modifier.withGap(true).mainActionShadow(shape) else modifier
+    WithoutTouchBox(shadow) {
+        if (rememberThinControls()) {
+            MaterialFilterChip(
+                selected = selected,
+                onClick = onClick,
+                label = label,
+                modifier = placed,
+                enabled = enabled,
+                leadingIcon = leadingIcon,
+                trailingIcon = trailingIcon,
+                shape = shape,
+                colors =
+                FilterChipDefaults.filterChipColors(
+                    containerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                    selectedContainerColor = themeAccent().copy(alpha = ON_TINT_ALPHA),
+                    selectedLabelColor = themeAccent(),
+                ),
+                elevation = null,
+                border = thinChoiceBorder(selected, enabled),
+                interactionSource = interactionSource,
+            )
+        } else {
+            MaterialFilterChip(
+                selected = selected,
+                onClick = onClick,
+                label = label,
+                modifier = placed,
+                enabled = enabled,
+                leadingIcon = leadingIcon,
+                trailingIcon = trailingIcon,
+                shape = shape,
+                colors = colors,
+                elevation = elevation,
+                border = border,
+                interactionSource = interactionSource,
+            )
+        }
     }
 }
 
