@@ -45,7 +45,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -725,21 +724,13 @@ fun AssistChip(
         // The room for the finger comes first, so the look and the shadow are as big as the chip itself.
         modifier =
         if (shadowOnly) {
-            modifier.minimumInteractiveComponentSize().shadow(CHIP_SHADOW_DP.dp, AssistChipDefaults.shape)
+            modifier.minimumInteractiveComponentSize().mainActionShadow(AssistChipDefaults.shape)
         } else {
             modifier.minimumInteractiveComponentSize().styledControl(AssistChipDefaults.shape)
         },
         enabled = enabled,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
-        // A shadow shows only under a filled body.
-        colors =
-        if (shadowOnly) {
-            AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
-        } else {
-            colors
-        },
+        colors = colors,
     )
 }
-
-private const val CHIP_SHADOW_DP = 4
