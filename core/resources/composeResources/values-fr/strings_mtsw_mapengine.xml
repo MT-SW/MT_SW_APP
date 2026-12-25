@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">La carte est actuellement dessinée avec : %1$s</string>
+    <string name="mtsw_map_engine_unknown">Aucune ouverture de la carte depuis le démarrage de cette application.</string>
+</resources>

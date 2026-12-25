@@ -32,6 +32,12 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- **Skilaboðastikan neðst** stendur rétt fyrir ofan neðri flipana og rennur inn og út hægar.
+- Fellilistar (t.d. raðtengi, loftnetsreiknir) eru með ávöl svæði.
+- Gullna ábendingin á neðri flipa birtist yfir öllum hnappinum, þar með talið heitinu.
+- Hnapparnir í stillingunum (t.d. MQTT, aðstoðarmaður, safn, SOS) eru hægra megin og vinstra megin aðeins í útliti fyrir örvhenta.
+- Loftnetsreiknir og SOS: valhnapparnir hafa skugga og hnapparnir fyrir fjölda tengja eru minni.
+- Stillingar (t.d. MQTT): ferköntuðu reitirnir í annarri áferð eru horfnir; línurnar liggja á ávölu spjaldinu.
 - **Afrit gagna forritsins** vistar nú líka gönguferðir með myndum, vistaðar niðurstöður skipuleggjarans, tækjasögu, vistuð útbreiðslusvæði, innflutt kortalög og samtöl og minni aðstoðarmannsins, og endurheimtir þær (allar útgáfur).
 - Allar vísbendingar eru gullnar eins og í upplýsingum um hnút, og áherslan á línu er með ávölum hornum.
 - Vistunartáknið (og sendingartáknið) í reit lýsir gullið þegar er eitthvað til að vista eða senda.
@@ -132,6 +138,8 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
+- Leit í samtali flettir nú einnig að síðustu niðurstöðunni.
+- Tengingar: hnappurinn „Fjarlægja af lista“ er í miðju tækjaspjaldsins.
 - Vafri: stór kortalög glatast ekki lengur þegar síðan er endurhlaðin.
 - Vafri: geymdar niðurstöður skipuleggjarans og tækjasagan glatast ekki lengur þegar síðan er endurhlaðin.
 - Vafri: vistað landslag helst nú eftir að síðan er endurhlaðin og virkar án nettengingar.

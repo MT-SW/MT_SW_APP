@@ -32,6 +32,12 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Dolny pasek z informacjami** stoi tuż nad dolnymi zakładkami oraz wsuwa się i chowa wolniej.
+- Listy rozwijane (np. port szeregowy, kalkulator anten) mają zaokrąglone pola.
+- Złoty dymek nad dolną zakładką pojawia się po najechaniu na całe pole, także na nazwę.
+- Przyciski w ustawieniach (np. MQTT, asystent, archiwum, SOS) stoją po prawej, a po lewej tylko w układzie dla leworęcznych.
+- Kalkulator anten i SOS: przyciski wyboru mają cień, a przyciski liczby złączy są mniejsze.
+- Ustawienia (np. MQTT): znikły prostokątne pola w innym odcieniu; wiersze leżą na zaokrąglonej karcie.
 - **Kopia danych aplikacji** zapisuje teraz także wędrówki ze zdjęciami, zapamiętane wyniki planera, historię urządzeń, zapisane obszary propagacji, zaimportowane warstwy mapy oraz rozmowy i pamięć asystenta, i je przywraca (wszystkie wersje).
 - Wszystkie dymki z podpowiedziami są złote jak w szczegółach węzła, a podświetlenie wierszy ma zaokrąglone rogi.
 - Ikona zapisu (i wysyłania) w polu świeci na złoto, gdy jest co zapisać lub wysłać.
@@ -134,6 +140,8 @@
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
+- Wyszukiwanie w rozmowie przewija teraz także do ostatniego wyniku.
+- Połączenia: przycisk „Usuń z listy” jest na środku karty urządzenia.
 - Przeglądarka: duże warstwy mapy nie giną już po odświeżeniu strony.
 - Przeglądarka: zapamiętane wyniki planera i historia urządzeń nie giną już po odświeżeniu strony.
 - Przeglądarka: zapisany teren („Zapisz teren”) zostaje po odświeżeniu strony i działa bez internetu.

@@ -67,6 +67,12 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Dolny pasek z informacjami** stoi tuż nad dolnymi zakładkami oraz wsuwa się i chowa wolniej.
+* Listy rozwijane (np. port szeregowy, kalkulator anten) mają zaokrąglone pola.
+* Złoty dymek nad dolną zakładką pojawia się po najechaniu na całe pole, także na nazwę.
+* Przyciski w ustawieniach (np. MQTT, asystent, archiwum, SOS) stoją po prawej, a po lewej tylko w układzie dla leworęcznych.
+* Kalkulator anten i SOS: przyciski wyboru mają cień, a przyciski liczby złączy są mniejsze.
+* Ustawienia (np. MQTT): znikły prostokątne pola w innym odcieniu; wiersze leżą na zaokrąglonej karcie.
 * **Kopia danych aplikacji obejmuje teraz wszystko, co trzymasz w aplikacji** (wszystkie wersje): także wędrówki ze zdjęciami, zapamiętane wyniki planera, historię urządzeń, zapisane obszary propagacji, zaimportowane warstwy mapy oraz rozmowy i pamięć asystenta. Przywrócenie dodaje je i nie usuwa pozostałych (lista wyników planera i historia tego samego urządzenia są brane z kopii). Takiej kopii nie wczytają starsze wersje aplikacji. Pobrane mapy, teren, budynki i modele oraz urządzenia zapisane w centrum połączeń zostają poza kopią.
 * **Android: mapa sama wybiera szybszy sposób rysowania.** Gdy urządzenie sobie z nim nie radzi, mapa wraca do dotychczasowego. Sprawdza to od nowa po każdej aktualizacji.
 * **Model 3D urządzenia w przeglądarce.** Można go otworzyć i obracać tak jak w aplikacji.
@@ -152,6 +158,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Wyszukiwanie w rozmowie przewija teraz także do ostatniego wyniku.
+* Połączenia: przycisk „Usuń z listy” jest na środku karty urządzenia.
 * **Przeglądarka: zapisany teren zostaje po odświeżeniu strony.** „Zapisz teren” trzyma teren w trwałej pamięci przeglądarki, więc panorama, planer i liczenie łącza korzystają z niego także bez internetu.
 * **Przeglądarka: budynki, wycieczki i obszary propagacji nie giną po odświeżeniu strony.** Zostają w trwałej pamięci przeglądarki; czyszczenie danych aplikacji je usuwa.
 * **Przeglądarka: duże warstwy mapy nie giną po odświeżeniu strony.** Zaimportowane warstwy zostają w trwałej pamięci przeglądarki, także te, które nie mieściły się w dawnej.
@@ -1357,6 +1365,12 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **The message bar at the bottom** stands just above the bottom tabs and slides in and out more slowly.
+* Drop-down lists (for example serial port, antenna calculator) have rounded fields.
+* The golden hint of a bottom tab appears over the whole button, the name included.
+* Buttons in the settings (for example MQTT, assistant, archive, SOS) are on the right, and on the left only in the left-handed layout.
+* Antenna calculator and SOS: the choice buttons have a shadow, and the buttons for the number of connectors are smaller.
+* Settings (for example MQTT): the square patches of another shade are gone; the rows lie on the rounded card.
 * **The app data backup now includes everything you keep in the app** (all versions): also the hikes with their photos, the remembered planner results, the device history, the saved propagation areas, the imported map layers and the assistant's conversations and memory. Restoring adds them and does not delete the others (the planner result list and the history of the same device are taken from the backup). Older app versions cannot read such a backup. Downloaded maps, terrain, buildings and models, and the devices saved in the connection center, stay out of it.
 * **Android: the map chooses the faster way of drawing by itself.** If a device cannot manage it, the map goes back to the previous way. It checks again after every update.
 * **3D device model in the browser.** It can be opened and turned as in the app.
@@ -1442,6 +1456,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* Search in a conversation now also scrolls to the last result.
+* Connections: the “Remove from the list” button is in the middle of the device card.
 * **Web: saved terrain stays after reloading the page.** "Save terrain" keeps it in the browser's lasting storage, so the panorama, the planner and the link calculation use it without internet too.
 * **Web: buildings, hikes and propagation areas are no longer lost after reloading the page.** They stay in the browser's lasting storage; wiping the app data removes them.
 * **Web: large map layers are no longer lost after reloading the page.** Imported layers stay in the browser's lasting storage, including those too large for the old one.

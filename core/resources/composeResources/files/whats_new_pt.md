@@ -32,6 +32,12 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- **A barra de mensagens em baixo** fica mesmo por cima dos separadores inferiores e desliza para dentro e para fora mais devagar.
+- As listas pendentes (por exemplo, porta série, calculadora de antenas) têm campos arredondados.
+- A sugestão dourada de um separador inferior aparece sobre o botão inteiro, incluindo o nome.
+- Os botões das definições (por exemplo, MQTT, assistente, arquivo, SOS) ficam à direita, e à esquerda só no esquema para canhotos.
+- Calculadora de antenas e SOS: os botões de escolha têm sombra, e os botões do número de conectores são mais pequenos.
+- Definições (por exemplo, MQTT): desapareceram os quadrados de outra tonalidade; as linhas assentam no cartão arredondado.
 - **A cópia dos dados da aplicação** guarda agora também as caminhadas com fotos, os resultados memorizados do planeador, o histórico de dispositivos, as áreas de propagação guardadas, as camadas de mapa importadas e as conversas e a memória do assistente, e restaura-os (todas as versões).
 - Todas as dicas são douradas como as dos detalhes do nó, e o destaque de uma linha tem cantos arredondados.
 - O ícone de guardar (e enviar) num campo acende-se a dourado quando há algo para guardar ou enviar.
@@ -132,6 +138,8 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
+- A pesquisa numa conversa agora também desloca até ao último resultado.
+- Ligações: o botão «Remover da lista» está no meio do cartão do dispositivo.
 - Navegador: as camadas de mapa grandes já não se perdem ao recarregar a página.
 - Navegador: os resultados memorizados do planeador e o histórico de dispositivos já não se perdem ao recarregar a página.
 - Navegador: o terreno guardado agora mantém-se após recarregar a página e funciona sem internet.

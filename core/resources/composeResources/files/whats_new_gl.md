@@ -32,6 +32,12 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- **A barra de mensaxes de abaixo** queda xusto enriba das pestanas inferiores e desprázase cara dentro e cara fóra máis amodo.
+- As listas despregables (por exemplo, porto serie, calculadora de antenas) teñen os campos redondeados.
+- A pista dourada dunha pestana inferior aparece enriba de todo o botón, incluído o nome.
+- Os botóns dos axustes (por exemplo, MQTT, asistente, arquivo, SOS) están á dereita, e á esquerda só no deseño para zurdos.
+- Calculadora de antenas e SOS: os botóns de escolla teñen sombra, e os botóns do número de conectores son máis pequenos.
+- Axustes (por exemplo, MQTT): desapareceron os cadrados doutro ton; as filas quedan sobre a tarxeta redondeada.
 - **A copia dos datos da aplicación** agora garda tamén as excursións coas súas fotos, os resultados gardados do planificador, o historial de dispositivos, as zonas de propagación gardadas, as capas de mapa importadas e as conversas e a memoria do asistente, e restáuraas (todas as versións).
 - Todas as pistas son douradas como as dos detalles do nodo, e o realce dunha fila ten esquinas redondeadas.
 - A icona de gardar (e enviar) dun campo ilumínase en ouro cando hai algo que gardar ou enviar.
@@ -132,6 +138,8 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
+- A busca nunha conversa agora tamén despraza ata o último resultado.
+- Conexións: o botón «Quitar da lista» está no centro da tarxeta do dispositivo.
 - Navegador: as capas de mapa grandes xa non se perden ao recargar a páxina.
 - Navegador: os resultados lembrados do planificador e o historial de dispositivos xa non se perden ao recargar a páxina.
 - Navegador: o terreo gardado agora consérvase ao recargar a páxina e funciona sen internet.

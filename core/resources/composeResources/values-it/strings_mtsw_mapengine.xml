@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">La mappa viene ora disegnata con: %1$s</string>
+    <string name="mtsw_map_engine_unknown">La mappa non è stata aperta dal lancio di questa applicazione.</string>
+</resources>

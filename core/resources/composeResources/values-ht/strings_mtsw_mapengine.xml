@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">Kat la ap desine kounye a ak: %1$s</string>
+    <string name="mtsw_map_engine_unknown">Kat la pa t louvri depi aplikasyon an te kòmanse.</string>
+</resources>

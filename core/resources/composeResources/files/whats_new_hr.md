@@ -32,6 +32,12 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- **Donja traka s porukama** stoji odmah iznad donjih kartica i klizi unutra i van sporije.
+- Padajući popisi (npr. serijski port, kalkulator antena) imaju zaobljena polja.
+- Zlatni savjet donje kartice pojavljuje se iznad cijelog gumba, uključujući naziv.
+- Gumbi u postavkama (npr. MQTT, asistent, arhiva, SOS) su desno, a lijevo samo u rasporedu za ljevake.
+- Kalkulator antena i SOS: gumbi za odabir imaju sjenu, a gumbi za broj konektora su manji.
+- Postavke (npr. MQTT): nestali su kvadratni okviri druge nijanse; retci leže na zaobljenoj kartici.
 - **Sigurnosna kopija podataka aplikacije** sada sprema i ture s fotografijama, zapamćene rezultate planera, povijest uređaja, spremljena područja širenja, uvezene slojeve karte te razgovore i memoriju asistenta, i vraća ih (sve verzije).
 - Svi savjeti su zlatni kao oni u pojedinostima čvora, a isticanje retka ima zaobljene kutove.
 - Ikona spremanja (i slanja) u polju svijetli zlatno kada ima što spremiti ili poslati.
@@ -132,6 +138,8 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
+- Pretraga u razgovoru sada se pomiče i do zadnjeg rezultata.
+- Veze: gumb „Ukloni s popisa“ nalazi se na sredini kartice uređaja.
 - Preglednik: veliki slojevi karte više se ne gube nakon ponovnog učitavanja stranice.
 - Preglednik: zapamćeni rezultati planera i povijest uređaja više se ne gube nakon osvježavanja stranice.
 - Preglednik: spremljeni teren sada ostaje nakon ponovnog učitavanja stranice i radi bez interneta.

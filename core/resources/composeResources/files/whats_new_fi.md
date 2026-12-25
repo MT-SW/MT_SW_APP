@@ -32,6 +32,12 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Alareunan viestipalkki** on aivan alalehtien yläpuolella ja liukuu sisään ja ulos hitaammin.
+- Pudotusvalikoilla (esim. sarjaportti, antennilaskuri) on pyöristetyt kentät.
+- Alalehden kultainen vihje näkyy koko painikkeen päällä, myös nimen.
+- Asetusten painikkeet (esim. MQTT, avustaja, arkisto, SOS) ovat oikealla, ja vasemmalla vain vasenkätisessä asettelussa.
+- Antennilaskuri ja SOS: valintapainikkeissa on varjo, ja liittimien määrän painikkeet ovat pienempiä.
+- Asetukset (esim. MQTT): toisensävyiset neliömäiset laikut ovat poissa; rivit lepäävät pyöristetyn kortin päällä.
 - **Sovelluksen tietojen varmuuskopio** tallentaa nyt myös retket kuvineen, muistetut suunnittelijan tulokset, laitehistorian, tallennetut etenemisalueet, tuodut karttatasot sekä avustajan keskustelut ja muistin, ja palauttaa ne (kaikki versiot).
 - Kaikki vihjeet ovat kultaisia kuten solmun tiedoissa, ja rivin korostuksella on pyöristetyt kulmat.
 - Kentän tallennus- (ja lähetys-) kuvake syttyy kultaisena, kun on jotain tallennettavaa tai lähetettävää.
@@ -132,6 +138,8 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
+- Keskustelun haku vierittää nyt myös viimeiseen tulokseen.
+- Yhteydet: painike „Poista luettelosta“ on laitekortin keskellä.
 - Selain: suuret karttatasot eivät enää katoa, kun sivu ladataan uudelleen.
 - Selain: muistetut suunnittelijan tulokset ja laitehistoria eivät enää katoa, kun sivu ladataan uudelleen.
 - Selain: tallennettu maasto säilyy nyt sivun uudelleenlatauksen jälkeen ja toimii ilman internetiä.

@@ -32,6 +32,12 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Shiriti i mesazheve poshtë** qëndron pikërisht mbi skedat e poshtme dhe hyn e del më ngadalë.
+- Listat rënëse (p.sh. porta serike, llogaritësi i antenave) kanë fusha të rrumbullakosura.
+- Sugjerimi i artë i një skede të poshtme shfaqet mbi gjithë butonin, përfshirë emrin.
+- Butonat te cilësimet (p.sh. MQTT, asistenti, arkivi, SOS) janë në të djathtë, dhe në të majtë vetëm në paraqitjen për të majtët.
+- Llogaritësi i antenave dhe SOS: butonat e zgjedhjes kanë hije, ndërsa butonat e numrit të lidhësve janë më të vegjël.
+- Cilësimet (p.sh. MQTT): u zhdukën fushat katrore të nuancës tjetër; rreshtat qëndrojnë mbi kartelën e rrumbullakosur.
 - **Kopja rezervë e të dhënave të aplikacionit** tani ruan edhe shëtitjet me fotot, rezultatet e ruajtura të planifikuesit, historikun e pajisjeve, zonat e ruajtura të përhapjes, shtresat e importuara të hartës, bisedat dhe kujtesën e asistentit, dhe i rikthen ato (të gjitha versionet).
 - Të gjitha ndihmat janë të arta si ato në detajet e nyjës, dhe theksimi i një rreshti ka qoshe të rrumbullakosura.
 - Ikona e ruajtjes (dhe dërgimit) në një fushë ndriçon me ar kur ka diçka për ruajtur ose dërguar.
@@ -132,6 +138,8 @@
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
+- Kërkimi në një bisedë tani lëviz edhe deri te rezultati i fundit.
+- Lidhjet: butoni „Hiqe nga lista“ është në mes të kartelës së pajisjes.
 - Shfletuesi: shtresat e mëdha të hartës nuk humbasin më pas rifreskimit të faqes.
 - Shfletuesi: rezultatet e ruajtura të planifikuesit dhe historiku i pajisjeve nuk humbasin më pas rifreskimit të faqes.
 - Shfletuesi: terreni i ruajtur tani mbetet pas ringarkimit të faqes dhe punon pa internet.

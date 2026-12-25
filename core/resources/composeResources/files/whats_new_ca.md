@@ -32,6 +32,12 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- **La barra de missatges de baix** queda just sobre les pestanyes inferiors i llisca més a poc a poc.
+- Les llistes desplegables (per exemple port sèrie, calculadora per a antenes) tenen els camps arrodonits.
+- La pista daurada de la pestanya inferior apareix sobre tot el botó, també el nom.
+- Els botons de la configuració (per exemple MQTT, assistent, arxiu, SOS) són a la dreta, i a esquerra només en la disposició per a esquerrans.
+- Calculadora per a antenes i SOS: els botons de selecció tenen ombra, i els botons del nombre de connectors són més petits.
+- Configuració (per exemple MQTT): han desaparegut els quadrats de to diferent; les files es posen sobre la targeta arrodonida.
 - **La còpia de les dades de l'aplicació** ara també desa les excursions amb fotos, els resultats recordats del planificador, l'historial de dispositius, les àrees de propagació desades, les capes del mapa importades i les converses i la memòria de l'assistent, i les restaura (totes les versions).
 - Totes les pistes són daurades com les dels detalls del node, i el ressalt de la fila té cantonades arrodonides.
 - La icona de desar (i enviar) d'un camp s'il·lumina en or quan hi ha alguna cosa per desar o enviar.
@@ -132,6 +138,8 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
+- La cerca en una conversa ara també desplaça fins al darrer resultat.
+- Connexions: el botó «Suprimeix de la llista» és al mig de la targeta del dispositiu.
 - Navegador: les capes grans del mapa ja no es perden en recarregar la pàgina.
 - Navegador: els resultats recordats del planificador i l'historial de dispositius ja no es perden en recarregar la pàgina.
 - Navegador: el terreny desat ara es conserva en recarregar la pàgina i funciona sense internet.

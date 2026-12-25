@@ -32,6 +32,12 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **De berichtenbalk onderaan** staat net boven de onderste tabbladen en schuift langzamer in en uit.
+- Vervolgkeuzelijsten (bijvoorbeeld seriële poort, antennecalculator) hebben afgeronde velden.
+- De gouden hint van een onderste tabblad verschijnt over de hele knop, ook de naam.
+- De knoppen in de instellingen (bijvoorbeeld MQTT, assistent, archief, SOS) staan rechts, en links alleen in de lay-out voor linkshandigen.
+- Antennecalculator en SOS: de keuzeknoppen hebben een schaduw en de knoppen voor het aantal connectoren zijn kleiner.
+- Instellingen (bijvoorbeeld MQTT): de vierkante vlakken in een andere tint zijn weg; de rijen liggen op de afgeronde kaart.
 - **De back-up van appgegevens** bewaart nu ook wandelingen met foto's, de onthouden plannerresultaten, de apparaatgeschiedenis, de opgeslagen propagatiegebieden, de geïmporteerde kaartlagen en de gesprekken en het geheugen van de assistent, en zet ze terug (alle versies).
 - Alle tips zijn goud, net als in de knoopdetails, en de markering van een rij heeft afgeronde hoeken.
 - Het opslaan-pictogram (en verzend-pictogram) in een veld licht goud op als er iets is om op te slaan of te verzenden.
@@ -132,6 +138,8 @@
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 - **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
+- Zoeken in een gesprek scrolt nu ook naar het laatste resultaat.
+- Verbindingen: de knop „Verwijderen uit de lijst“ staat in het midden van de apparaatkaart.
 - Browser: grote kaartlagen gaan niet meer verloren na het herladen van de pagina.
 - Browser: onthouden plannerresultaten en de apparaatgeschiedenis gaan niet meer verloren na het herladen van de pagina.
 - Browser: opgeslagen terrein blijft nu behouden na het herladen van de pagina en werkt zonder internet.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">Karta se sada iscrtavala pomoću: %1$s</string>
+    <string name="mtsw_map_engine_unknown">Karta nije otvarana otkad je aplikacija pokrenuta.</string>
+</resources>

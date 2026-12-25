@@ -32,6 +32,12 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- **Baryè mesaj ki anba a** kanpe jisteman anlè onglet anba yo epi li glise antre ak sòti pi dousman.
+- Lis ki derule (pa egzanp pò seri, kalkilatris antèn) gen chan ki awondi.
+- Ti konsèy dore onglet anba a parèt sou tout bouton an, ak non an.
+- Bouton yo nan paramèt yo (pa egzanp MQTT, asistan, achiv, SOS) sou bò dwat, epi sou bò gòch sèlman nan disposisyon pou gòche.
+- Kalkilatris antèn ak SOS: bouton chwa yo gen yon ombre, e bouton nimewo konektè yo pi piti.
+- Paramèt yo (pa egzanp MQTT): kare ki gen yon lòt tonalite yo disparèt; liy yo chita sou kat awondi a.
 - **Kopi done aplikasyon an** kounye a sove randone yo ak foto yo, rezilta planifikatè ou sonje yo, istwa aparèy yo, zòn pwopagasyon ou sove yo, kouch kat ou enpòte yo ak konvèsasyon ak memwa asistan an, epi li restore yo (tout vèsyon).
 - Tout konsèy yo se lò tankou nan detay nœud la, epi evidans liy lan gen kwen awondi.
 - Ikòn anrejistre (ak voye) nan yon chan klere an lò lè gen yon bagay pou anrejistre oswa voye.
@@ -132,6 +138,8 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
+- Rechèch nan yon konvèsasyon ale kounye a jiska dènye rezilta a tou.
+- Koneksyon yo: bouton „Retire nan lis la“ nan mitan kat aparèy la.
 - Navigatè: gwo kouch kat yo pa pèdi ankò apre ou rechaje paj la.
 - Navigatè: rezilta planifikatè yo ak istwa aparèy yo pa pèdi ankò apre ou rechaje paj la.
 - Navigatè: tèren ou sove a rete kounye a apre ou rechaje paj la epi li mache san entènèt.

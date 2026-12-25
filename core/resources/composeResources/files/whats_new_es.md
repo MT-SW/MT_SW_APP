@@ -32,6 +32,12 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **La barra de mensajes de abajo** queda justo encima de las pestañas inferiores y aparece y desaparece más despacio.
+- Las listas desplegables (por ejemplo, puerto serie, calculadora de antenas) tienen campos redondeados.
+- La pista dorada de una pestaña inferior aparece sobre todo el botón, incluido el nombre.
+- Los botones de los ajustes (por ejemplo, MQTT, asistente, archivo, SOS) están a la derecha, y a la izquierda solo en la disposición para zurdos.
+- Calculadora de antenas y SOS: los botones de elección tienen sombra, y los botones del número de conectores son más pequeños.
+- Ajustes (por ejemplo, MQTT): han desaparecido los recuadros de otro tono; las filas se apoyan en la tarjeta redondeada.
 - **La copia de datos de la aplicación** ahora guarda también las excursiones con fotos, los resultados recordados del planificador, el historial de dispositivos, las zonas de propagación guardadas, las capas de mapa importadas y las conversaciones y la memoria del asistente, y las restaura (todas las versiones).
 - Todas las pistas son doradas como las de los detalles del nodo, y el resaltado de una fila tiene esquinas redondeadas.
 - El icono de guardar (y enviar) de un campo se ilumina en dorado cuando hay algo que guardar o enviar.
@@ -132,6 +138,8 @@
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
+- La búsqueda en una conversación ahora también desplaza hasta el último resultado.
+- Conexiones: el botón «Quitar de la lista» está en el centro de la tarjeta del dispositivo.
 - Navegador: las capas grandes del mapa ya no se pierden al recargar la página.
 - Navegador: los resultados recordados del planificador y el historial de dispositivos ya no se pierden al recargar la página.
 - Navegador: el terreno guardado ahora se conserva al recargar la página y funciona sin internet.

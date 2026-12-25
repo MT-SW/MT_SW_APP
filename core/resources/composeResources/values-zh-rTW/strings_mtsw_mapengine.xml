@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">地圖目前使用以下引擎繪製：%1$s</string>
+    <string name="mtsw_map_engine_unknown">自應用程式啟動後，尚未開啟過地圖。</string>
+</resources>

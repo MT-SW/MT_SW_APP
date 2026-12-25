@@ -32,6 +32,12 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- **Spodný panel so správami** stojí tesne nad spodnými kartami a zasúva sa a schováva pomalšie.
+- Rozbaľovacie zoznamy (napr. sériový port, kalkulátor antén) majú zaoblené polia.
+- Zlatá nápoveda spodnej karty sa zobrazí nad celým tlačidlom vrátane názvu.
+- Tlačidlá v nastaveniach (napr. MQTT, asistent, archív, SOS) sú vpravo a vľavo len v rozložení pre ľavákov.
+- Kalkulátor antén a SOS: voľbové tlačidlá majú tieň a tlačidlá počtu konektorov sú menšie.
+- Nastavenia (napr. MQTT): zmizli štvorcové plochy iného odtieňa; riadky ležia na zaoblenej karte.
 - **Záloha údajov aplikácie** teraz ukladá aj výlety s fotkami, zapamätané výsledky plánovača, históriu zariadení, uložené oblasti šírenia, importované vrstvy mapy a konverzácie a pamäť asistenta a obnovuje ich (všetky verzie).
 - Všetky nápovedy sú zlaté ako v detailoch uzla a zvýraznenie riadku má zaoblené rohy.
 - Ikona uloženia (a odoslania) v poli sa rozsvieti zlato, keď je čo uložiť alebo odoslať.
@@ -132,6 +138,8 @@
 - Zoznam uzlov a správy: zariadenie, ktoré paket preposlalo, je zobrazené ako malá plaketa vo svojej farbe s krátkym názvom namiesto obyčajného textu.
 - **Menej upozornení na nové správy v konverzácii.** Upozornenie a počet dole sa zobrazia až od 10 nových; menej sa jednoducho zasunie samo.
 ## fix | Opravené chyby
+- Hľadanie v konverzácii teraz posúva aj k poslednému výsledku.
+- Pripojenia: tlačidlo „Odstrániť zo zoznamu“ je v strede karty zariadenia.
 - Prehliadač: veľké vrstvy mapy sa po obnovení stránky už nestrácajú.
 - Prehliadač: zapamätané výsledky plánovača a história zariadení sa po obnovení stránky už nestrácajú.
 - Prehliadač: uložený terén teraz zostane aj po obnovení stránky a funguje bez internetu.

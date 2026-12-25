@@ -32,6 +32,12 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **La barra dei messaggi in basso** sta subito sopra le schede inferiori e scorre dentro e fuori più lentamente.
+- Gli elenchi a discesa (ad esempio porta seriale, calcolatore di antenne) hanno campi arrotondati.
+- Il suggerimento dorato di una scheda inferiore appare sopra tutto il pulsante, nome compreso.
+- I pulsanti nelle impostazioni (ad esempio MQTT, assistente, archivio, SOS) stanno a destra, e a sinistra solo nel layout per mancini.
+- Calcolatore di antenne e SOS: i pulsanti di scelta con ombra, e i pulsanti per il numero di connettori sono più piccoli.
+- Impostazioni (ad esempio MQTT): sono scomparsi i riquadri quadrati di tonalità diversa; le righe poggiano sulla scheda arrotondata.
 - **Il backup dei dati dell'app** ora salva anche le escursioni con le foto, i risultati salvati del pianificatore, la cronologia dei dispositivi, le aree di propagazione salvate, i livelli di mappa importati e le conversazioni e la memoria dell'assistente, e li ripristina (tutte le versioni).
 - Tutti i suggerimenti sono dorati come quelli nei dettagli del nodo, e lo sfondo evidenziato delle righe ha angoli arrotondati.
 - L'icona di salvataggio (e invio) in un campo si illumina d'oro quando c'è qualcosa da salvare o inviare.
@@ -132,6 +138,8 @@
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 - **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
+- La ricerca in una conversazione ora scorre anche fino al risultato più recente.
+- Connessioni: il pulsante «Rimuovi dalla lista» è al centro della scheda del dispositivo.
 - Browser: i livelli di mappa grandi non si perdono più ricaricando la pagina.
 - Browser: i risultati memorizzati del pianificatore e la cronologia dei dispositivi non si perdono più ricaricando la pagina.
 - Browser: il terreno salvato ora rimane dopo il ricaricamento della pagina e funziona senza internet.

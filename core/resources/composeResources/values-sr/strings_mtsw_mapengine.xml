@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">Мапа се тренутно исцртава помоћу: %1$s</string>
+    <string name="mtsw_map_engine_unknown">Мапа није отварана од покретања апликације.</string>
+</resources>

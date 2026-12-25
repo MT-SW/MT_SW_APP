@@ -32,6 +32,12 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Az alsó üzenetsáv** közvetlenül az alsó fülek fölött áll, és lassabban csúszik be és ki.
+- A legördülő listák (pl. soros port, antennakalkulátor) lekerekített mezőkkel rendelkeznek.
+- Az alsó fül aranyszínű súgója a teljes gomb fölött jelenik meg, a névvel együtt.
+- A beállítások gombjai (pl. MQTT, asszisztens, archívum, SOS) jobb oldalon vannak, balra csak a balkezes elrendezésben.
+- Antennakalkulátor és SOS: a választógombok árnyékot kapnak, a csatlakozószám gombjai pedig kisebbek.
+- Beállítások (pl. MQTT): eltűntek a másik árnyalatú négyzetes foltok; a sorok a lekerekített kártyán fekszenek.
 - **Az alkalmazásadatok mentése** mostantól a túrákat is elmenti a fényképekkel, a megjegyzett tervezőeredményeket, az eszközelőzményeket, a mentett terjedési területeket, az importált térképrétegeket, valamint az asszisztens beszélgetéseit és memóriáját, és mindezt visszaállítja (minden változat).
 - Minden súgó arany, mint a csomópont részleteiben, a sor kiemelése pedig lekerekített sarkú.
 - A mezőben lévő mentés (és küldés) ikon aranyban világít, ha van mit menteni vagy elküldeni.
@@ -132,6 +138,8 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
+- A beszélgetésen belüli keresés mostantól az utolsó találatig is görget.
+- Kapcsolatok: az „Eltávolítás a listából” gomb az eszközkártya közepén van.
 - Böngésző: a nagy térképrétegek már nem vesznek el az oldal újratöltése után.
 - Böngésző: a megjegyzett tervezőeredmények és az eszközelőzmények már nem vesznek el az oldal újratöltésekor.
 - Böngésző: a mentett domborzat az oldal újratöltése után is megmarad, és internet nélkül is működik.

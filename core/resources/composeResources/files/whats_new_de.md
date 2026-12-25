@@ -32,6 +32,12 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Die Nachrichtenleiste unten** steht direkt über den unteren Reitern und fährt langsamer ein und aus.
+- Dropdown-Listen (z. B. serieller Port, Antennenrechner) haben abgerundete Felder.
+- Der goldene Hinweis eines unteren Reiters erscheint über der ganzen Schaltfläche, einschließlich des Namens.
+- Die Schaltflächen in den Einstellungen (z. B. MQTT, Assistent, Archiv, SOS) stehen rechts, links nur im Linkshänder-Layout.
+- Antennenrechner und SOS: Auswahlschaltflächen haben einen Schatten, und die Schaltflächen für die Anzahl der Anschlüsse sind kleiner.
+- Einstellungen (z. B. MQTT): Die quadratischen Flächen in anderem Farbton sind weg; die Zeilen liegen auf der abgerundeten Karte.
 - **Die Sicherung der App-Daten** speichert jetzt auch Wanderungen mit Fotos, die gemerkten Planer-Ergebnisse, den Geräteverlauf, die gespeicherten Ausbreitungsgebiete, die importierten Kartenebenen sowie die Gespräche und das Gedächtnis des Assistenten und stellt sie wieder her (alle Versionen).
 - Alle Hinweise sind golden wie die in den Knotendetails, und die Hervorhebung einer Zeile hat abgerundete Ecken.
 - Das Speichern-Symbol (und Senden) in einem Feld leuchtet golden, wenn es etwas zu speichern oder zu senden gibt.
@@ -132,6 +138,8 @@
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
+- Die Suche in einer Unterhaltung scrollt jetzt auch zum letzten Treffer.
+- Verbindungen: Die Schaltfläche „Aus der Liste entfernen“ steht in der Mitte der Gerätekarte.
 - Browser: Große Kartenebenen gehen beim Neuladen der Seite nicht mehr verloren.
 - Browser: Gemerkte Planer-Ergebnisse und der Geräteverlauf gehen beim Neuladen der Seite nicht mehr verloren.
 - Browser: Gespeichertes Gelände bleibt nach dem Neuladen der Seite erhalten und funktioniert ohne Internet.

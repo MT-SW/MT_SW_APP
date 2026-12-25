@@ -32,6 +32,12 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Alttaki mesaj çubuğu** alt sekmelerin hemen üstünde durur ve daha yavaş kayarak girip çıkar.
+- Açılır listelerin (ör. seri port, anten hesaplayıcı) alanları yuvarlaktır.
+- Alt sekmenin altın rengi ipucu, adı da dahil olmak üzere tüm düğmenin üstünde görünür.
+- Ayarlardaki düğmeler (ör. MQTT, asistan, arşiv, SOS) sağdadır; solda yalnızca soldan kullanım düzeninde yer alır.
+- Anten hesaplayıcı ve SOS: seçim düğmelerinin gölgesi var, bağlantı sayısı düğmeleri ise daha küçük.
+- Ayarlar (ör. MQTT): farklı tonda kare lekeler kalktı; satırlar yuvarlatılmış kartın üzerinde duruyor.
 - **Uygulama verisi yedeği** artık fotoğraflı yürüyüşleri, hatırlanan planlayıcı sonuçlarını, cihaz geçmişini, kaydedilen yayılım alanlarını, içe aktarılan harita katmanlarını ile asistanın konuşmalarını ve belleğini de kaydediyor ve geri yüklüyor (tüm sürümler).
 - Tüm ipuçları düğüm ayrıntılarındakiler gibi altın renkte, satır vurgusunun köşeleri ise yuvarlatılmış.
 - Bir alandaki kaydet (ve gönder) simgesi, kaydedilecek veya gönderilecek bir şey olduğunda altın renkte parlar.
@@ -132,6 +138,8 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
+- Bir sohbette arama artık son sonuca kadar da kaydırır.
+- Bağlantılar: „Listeden kaldır“ düğmesi cihaz kartının ortasında.
 - Tarayıcı: büyük harita katmanları artık sayfa yenilendikten sonra kaybolmuyor.
 - Tarayıcı: hatırlanan planlayıcı sonuçları ve cihaz geçmişi artık sayfa yenilendiğinde kaybolmuyor.
 - Tarayıcı: kaydedilen arazi artık sayfa yenilendikten sonra da kalıyor ve internetsiz çalışıyor.

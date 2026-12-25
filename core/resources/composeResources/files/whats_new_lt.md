@@ -32,6 +32,12 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Apatinė pranešimų juosta** stovi tiesiai virš apatinių skirtukų ir lėčiau įslysta bei išslysta.
+- Išskleidžiamieji sąrašai (pvz., nuoseklusis prievadas, antenų skaičiuoklė) turi suapvalintus laukus.
+- Auksinė apatinio skirtuko užuomina rodoma virš viso mygtuko, įskaitant pavadinimą.
+- Nustatymų mygtukai (pvz., MQTT, asistentas, archyvas, SOS) yra dešinėje, o kairėje – tik kairiarankių išdėstyme.
+- Antenų skaičiuoklė ir SOS: pasirinkimo mygtukai turi šešėlį, o jungčių skaičiaus mygtukai mažesni.
+- Nustatymai (pvz., MQTT): dingo kitokio atspalvio kvadratiniai plotai; eilutės guli ant suapvalintos kortelės.
 - **Programos duomenų atsarginė kopija** dabar išsaugo ir žygius su nuotraukomis, įsimintus planuotojo rezultatus, įrenginių istoriją, išsaugotas sklidimo sritis, importuotus žemėlapio sluoksnius bei asistento pokalbius ir atmintį, ir juos atkuria (visos versijos).
 - Visi patarimai auksiniai, kaip mazgo išsamiose, o eilutės paryškinimas turi suapvalintus kampus.
 - Įvesties lauko įrašymo (ir siuntimo) piktograma šviečia auksine spalva, kai yra ką įrašyti ar išsiųsti.
@@ -132,6 +138,8 @@
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 - **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
+- Paieška pokalbyje dabar slenka ir iki paskutinio rezultato.
+- Ryšiai: mygtukas „Pašalinti iš sąrašo“ yra įrenginio kortelės viduryje.
 - Naršyklė: dideli žemėlapio sluoksniai nebedingsta iš naujo įkėlus puslapį.
 - Naršyklė: įsiminti planuotojo rezultatai ir įrenginių istorija nebedingsta iš naujo įkėlus puslapį.
 - Naršyklė: išsaugotas reljefas dabar išlieka įkėlus puslapį iš naujo ir veikia be interneto.

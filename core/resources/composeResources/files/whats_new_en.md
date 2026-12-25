@@ -32,6 +32,12 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **The message bar at the bottom** stands just above the bottom tabs and slides in and out more slowly.
+- Drop-down lists (for example serial port, antenna calculator) have rounded fields.
+- The golden hint of a bottom tab appears over the whole button, the name included.
+- Buttons in the settings (for example MQTT, assistant, archive, SOS) are on the right, and on the left only in the left-handed layout.
+- Antenna calculator and SOS: the choice buttons have a shadow, and the buttons for the number of connectors are smaller.
+- Settings (for example MQTT): the square patches of another shade are gone; the rows lie on the rounded card.
 - **App data backup** now also saves the hikes with their photos, the remembered planner results, the device history, the saved propagation areas, the imported map layers and the assistant's conversations and memory, and restores them (all versions).
 - All the hints are golden like those in node details, and the highlight of a row has rounded corners.
 - The save (and send) icon in a field lights up gold when there is something to save or send.
@@ -134,6 +140,8 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
+- Search in a conversation now also scrolls to the last result.
+- Connections: the “Remove from the list” button is in the middle of the device card.
 - Web: large map layers are no longer lost after reloading the page.
 - Web: remembered planner results and the device history are no longer lost after reloading the page.
 - Web: saved terrain ("Save terrain") now stays after reloading the page and works without internet.

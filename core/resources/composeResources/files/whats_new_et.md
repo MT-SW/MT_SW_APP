@@ -32,6 +32,12 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- **Alumine sõnumiriba** on otse alumiste sakkide kohal ja libiseb sisse ja välja aeglasemalt.
+- Rippmenüüd (nt jadaport, antennikalkulaator) on ümarate väljadega.
+- Alumise sakile osutav kuldne vihje ilmub kogu nupu kohale, sealhulgas nime.
+- Seadete nupud (nt MQTT, assistent, arhiiv, SOS) on paremal, vasakul ainult vasakukäelise paigutuse korral.
+- Antennikalkulaator ja SOS: valikunuppudel on vari ning ühenduspesade arvu nupud on väiksemad.
+- Seaded (nt MQTT): kadunud on teistsuguse tooniga ruudukujulised laigud; read asuvad ümara kaardi peal.
 - **Rakenduse andmete varukoopia** salvestab nüüd ka matkad koos fotodega, meeles peetud planeerija tulemused, seadmete ajaloo, salvestatud levialad, imporditud kaardikihid ning assistendi vestlused ja mälu ning taastab need (kõik versioonid).
 - Kõik vihjed on kullakarva nagu sõlme üksikasjades ja rea esiletõstmisel on ümardatud nurgad.
 - Välja salvestamise (ja saatmise) ikoon helendab kullaselt, kui on midagi salvestada või saata.
@@ -132,6 +138,8 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
+- Vestluse otsing kerib nüüd ka viimase tulemuseni.
+- Ühendused: nupp „Eemalda loendist“ on seadme kaardi keskel.
 - Brauser: suured kaardikihid ei kao enam pärast lehe uuesti laadimist.
 - Brauser: meeles peetud planeerija tulemused ja seadmete ajalugu ei kao enam pärast lehe uuesti laadimist.
 - Brauser: salvestatud maastik jääb nüüd pärast lehe uuesti laadimist alles ja töötab ilma internetita.

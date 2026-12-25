@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">המפה מצוירת כעת באמצעות: %1$s</string>
+    <string name="mtsw_map_engine_unknown">המפה לא נפתחה מאז הפעלת האפליקציה.</string>
+</resources>

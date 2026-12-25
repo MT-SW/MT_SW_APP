@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">Die Karte zeichnet jetzt mit: %1$s</string>
+    <string name="mtsw_map_engine_unknown">Die Karte wurde seit dem Start der App nicht geöffnet.</string>
+</resources>

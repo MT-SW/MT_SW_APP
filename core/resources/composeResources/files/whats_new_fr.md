@@ -32,6 +32,12 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- **La barre de messages du bas** se place juste au-dessus des onglets du bas et glisse plus lentement.
+- Les listes déroulantes (par exemple port série, calculateur des antennes) ont des champs arrondis.
+- Le conseil doré pour un onglet du bas apparaît au-dessus du bouton entier, nom compris.
+- Les boutons des réglages (par exemple MQTT, assistant, archive, SOS) sont à droite, et à gauche uniquement dans la disposition pour gauchers.
+- Calculateur des antennes et SOS : les boutons de choix ont une ombre, et les boutons du nombre de connecteurs sont plus petits.
+- Réglages (par exemple MQTT) : les carrés de teinte différente ont disparu ; les lignes reposent sur la carte arrondie.
 - **La sauvegarde des données de l'application** enregistre désormais aussi les randonnées avec leurs photos, les résultats mémorisés du planificateur, l'historique des appareils, les zones de propagation enregistrées, les couches de carte importées ainsi que les conversations et la mémoire de l'assistant, et les restaure (toutes les versions).
 - Toutes les infobulles sont dorées comme dans les détails du nœud, et la mise en surbrillance des lignes a des coins arrondis.
 - L'icône d'enregistrement (et d'envoi) dans un champ s'allume en or lorsqu'il y a quelque chose à enregistrer ou à envoyer.
@@ -132,6 +138,8 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
+- La recherche dans une conversation fait maintenant défiler aussi vers le dernier résultat.
+- Connexions : le bouton « Retirer de la liste » est au milieu de la carte du périphérique.
 - Navigateur : les grandes couches de carte ne sont plus perdues après le rechargement de la page.
 - Navigateur : les résultats mémorisés du planificateur et l'historique des appareils ne sont plus perdus après le rechargement de la page.
 - Navigateur : le relief enregistré est désormais conservé après le rechargement de la page et fonctionne sans internet.

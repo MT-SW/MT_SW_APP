@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">Mapa se nyní vykresluje pomocí: %1$s</string>
+    <string name="mtsw_map_engine_unknown">Mapa se od spuštění aplikace ještě neotevřela.</string>
+</resources>

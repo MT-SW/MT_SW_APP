@@ -32,6 +32,12 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Spodnja vrstica s sporočili** stoji tik nad spodnjimi zavihki in se pomika ven in noter počasneje.
+- Spustni seznami (npr. serijska vrata, kalkulator anten) imajo zaobljena polja.
+- Zlata namig spodnjega zavihka se prikaže nad celotnim gumbom, vključno z imenom.
+- Gumbi v nastavitvah (npr. MQTT, pomočnik, arhiv, SOS) so desno, levo pa le v postavitvi za levičarje.
+- Kalkulator anten in SOS: gumbi za izbiro imajo senco, gumbi za število priključkov pa so manjši.
+- Nastavitve (npr. MQTT): izginile so kvadratne ploskve drugačnega odtenka; vrstice ležijo na zaobljeni kartici.
 - **Varnostna kopija podatkov aplikacije** zdaj shrani tudi pohode s fotografijami, zapomnjene rezultate načrtovalnika, zgodovino naprav, shranjena območja razširjanja, uvožene plasti zemljevida ter pogovore in spomin pomočnika in jih obnovi (vse različice).
 - Vsi namigi so zlati kot v podrobnostih vozlišča, označitev vrstice pa ima zaobljene kote.
 - Ikona shranjevanja (in pošiljanja) v polju zasveti zlato, kadar je kaj za shraniti ali poslati.
@@ -132,6 +138,8 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
+- Iskanje v pogovoru zdaj pomakne tudi do zadnjega zadetka.
+- Povezave: gumb »Odstrani s seznama« je na sredini kartice naprave.
 - Brskalnik: velike plasti zemljevida se po ponovnem nalaganju strani ne izgubijo več.
 - Brskalnik: zapomnjeni rezultati načrtovalnika in zgodovina naprav se po ponovnem nalaganju strani ne izgubijo več.
 - Brskalnik: shranjen teren zdaj ostane po ponovnem nalaganju strani in deluje brez interneta.

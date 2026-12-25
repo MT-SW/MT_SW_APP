@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">Ο χάρτης σχεδιάζεται τώρα με: %1$s</string>
+    <string name="mtsw_map_engine_unknown">Ο χάρτης δεν έχει ανοιχτεί από την εκκίνηση της εφαρμογής.</string>
+</resources>

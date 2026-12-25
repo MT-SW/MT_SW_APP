@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mtsw_map_engine_now">地図は現在 %1$s で描画しています。</string>
+    <string name="mtsw_map_engine_unknown">アプリの起動後、地図はまだ開かれていません。</string>
+</resources>

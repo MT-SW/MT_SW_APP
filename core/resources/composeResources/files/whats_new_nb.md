@@ -32,6 +32,12 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Meldingslinjen nederst** står rett over de nederste fanene og glir inn og ut saktere.
+- Rullegardinlister (f.eks. seriell port, antennekalkulator) har avrundede felt.
+- Det gylne hintet til en nederst fane vises over hele knappen, også navnet.
+- Knappene i innstillingene (f.eks. MQTT, assistent, arkiv, SOS) står til høyre, og til venstre bare i oppsettet for venstrehendte.
+- Antennekalkulator og SOS: valgknappene har skygge, og knappene for antall kontakter er mindre.
+- Innstillinger (f.eks. MQTT): de firkantede feltene i en annen fargetone er borte; radene ligger på det avrundede kortet.
 - **Sikkerhetskopien av appdata** lagrer nå også turer med bilder, lagrede resultater fra planleggeren, enhetshistorikken, lagrede utbredelsesområder, importerte kartlag og assistentens samtaler og minne, og gjenoppretter dem (alle versjoner).
 - Alle hint er gull som i nodedetaljene, og markeringen av en rad har avrundede hjørner.
 - Lagre-ikonet (og send-ikonet) i et felt lyser gull når det er noe å lagre eller sende.
@@ -132,6 +138,8 @@
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 - **Færre varsler om nye meldinger i en samtale.** Varselet og tallet nederst vises bare fra 10 nye; færre glir bare inn av seg selv.
 ## fix | Rettede feil
+- Søk i en samtale ruller nå også til siste resultat.
+- Tilkoblinger: knappen «Fjern fra listen» står midt på enhetskortet.
 - Nettleser: store kartlag går ikke lenger tapt når siden lastes på nytt.
 - Nettleser: lagrede resultater fra planleggeren og enhetshistorikken går ikke lenger tapt når siden lastes på nytt.
 - Nettleser: lagret terreng blir nå værende etter at siden lastes på nytt, og virker uten internett.
