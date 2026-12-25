@@ -191,7 +191,8 @@ class PlannerElevation(
                 onProgress(done, total)
             }
         }
-        return groups.all { (_, _, tiles) -> tiles.all { disk.has(it) } }
+        val kept = disk.flush()
+        return kept && groups.all { (_, _, tiles) -> tiles.all { disk.has(it) } }
     }
 
     override suspend fun prepareArea(center: GeoPoint, radiusKm: Double): (Double, Double) -> Double {

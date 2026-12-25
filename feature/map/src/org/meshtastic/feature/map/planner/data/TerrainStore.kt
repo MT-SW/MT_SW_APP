@@ -18,10 +18,7 @@ package org.meshtastic.feature.map.planner.data
 
 import okio.FileSystem
 import okio.Path
-import okio.Path.Companion.toPath
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.feature.map.layers.mapLayerFileSystem
-import org.meshtastic.feature.map.layers.mapLayersDirectory
 import org.meshtastic.feature.map.terrain.TileIndex
 
 /**
@@ -29,66 +26,51 @@ import org.meshtastic.feature.map.terrain.TileIndex
  * terrain was saved. One file per tile; an empty file records a tile the archive does not have (sea).
  */
 class TerrainStore(
-    private val fileSystem: FileSystem = mapLayerFileSystem(),
-    private val directory: Path = (mapLayersDirectory().parent ?: mapLayersDirectory()) / "terrain",
+    private val files: TerrainFiles = terrainFiles(),
     private val ageDays: suspend () -> Int = { DEFAULT_MAX_AGE_DAYS },
 ) {
-    private fun pathOf(tile: TileIndex): Path = directory / "${tile.zoom}-${tile.x}-${tile.y}.tile".toPath()
+    constructor(
+        fileSystem: FileSystem,
+        directory: Path,
+        ageDays: suspend () -> Int = { DEFAULT_MAX_AGE_DAYS },
+    ) : this(DiskTerrainFiles(fileSystem, directory), ageDays)
 
-    fun has(tile: TileIndex): Boolean = fileSystem.exists(pathOf(tile))
+    private fun nameOf(tile: TileIndex): String = "${tile.zoom}-${tile.x}-${tile.y}.tile"
+
+    /** Makes the saved terrain readable; to be called before anything else is asked of the store. */
+    suspend fun load() = files.load()
+
+    fun has(tile: TileIndex): Boolean = files.savedAt(nameOf(tile)) != null
 
     /** Saved tiles older than this many days are fetched again. */
     var maxAgeDays: Int = DEFAULT_MAX_AGE_DAYS
 
-    /** Reads the chosen age again (the choice is made in the panorama and kept in the settings). */
+    /** Loads the saved terrain and reads the chosen age again (chosen in the panorama and kept in the settings). */
     suspend fun refreshAge() {
+        load()
         maxAgeDays = ageDays()
     }
 
     /** Whether the tile is saved and younger than [maxAgeDays]. */
     fun isFresh(tile: TileIndex): Boolean {
-        val savedAt = fileSystem.metadataOrNull(pathOf(tile))?.lastModifiedAtMillis
+        val savedAt = files.savedAt(nameOf(tile))
         return savedAt != null && nowMillis - savedAt < maxAgeDays * MS_PER_DAY
     }
 
     /** The saved bytes (empty: no tile there), or null when this tile was never saved. */
-    fun read(tile: TileIndex): ByteArray? {
-        val path = pathOf(tile)
-        return try {
-            if (fileSystem.exists(path)) fileSystem.read(path) { readByteArray() } else null
-        } catch (_: Exception) {
-            null
-        }
-    }
+    fun read(tile: TileIndex): ByteArray? = files.read(nameOf(tile))
 
     /** Saves a tile; false when the disk refused (full, no access). */
-    fun write(tile: TileIndex, bytes: ByteArray?): Boolean = try {
-        fileSystem.createDirectories(directory)
-        fileSystem.write(pathOf(tile)) { write(bytes ?: ByteArray(0)) }
-        true
-    } catch (_: Exception) {
-        false
-    }
+    fun write(tile: TileIndex, bytes: ByteArray?): Boolean = files.write(nameOf(tile), bytes ?: ByteArray(0))
+
+    /** Waits until the written tiles are really kept; false when some of them were refused. */
+    suspend fun flush(): Boolean = files.flush()
 
     /** The space the saved terrain takes, in bytes. */
-    fun sizeBytes(): Long = try {
-        if (fileSystem.exists(directory)) {
-            fileSystem.list(directory).sumOf { fileSystem.metadataOrNull(it)?.size ?: 0L }
-        } else {
-            0L
-        }
-    } catch (_: Exception) {
-        0L
-    }
+    fun sizeBytes(): Long = files.sizeBytes()
 
     /** Deletes all saved terrain. */
-    fun clear() {
-        try {
-            if (fileSystem.exists(directory)) fileSystem.deleteRecursively(directory)
-        } catch (_: Exception) {
-            // best effort
-        }
-    }
+    fun clear() = files.clear()
 
     private companion object {
         const val DEFAULT_MAX_AGE_DAYS = 30

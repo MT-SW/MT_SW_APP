@@ -116,10 +116,12 @@ private fun chooseLanguage(tag: String): Unit = js("{ globalThis.__meshtasticLan
 
 private var firstBrowserLanguage = ""
 
-/** Erases settings, the database files and cached resources of this site, then loads the page afresh. */
+/** Erases settings, the database files, saved terrain and cached resources of this site, then loads the page afresh. */
 private fun wipeSiteData(): Unit = js(
     """{
         localStorage.clear();
+        // Not awaited: the browser deletes it once the reload closes this page's connection.
+        indexedDB.deleteDatabase('mtsw-terrain');
         const files = navigator.storage.getDirectory().then(async (root) => {
             for await (const name of root.keys()) await root.removeEntry(name, { recursive: true }).catch(() => {});
         });

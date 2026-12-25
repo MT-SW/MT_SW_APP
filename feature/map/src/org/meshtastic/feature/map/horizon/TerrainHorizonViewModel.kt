@@ -239,6 +239,7 @@ class TerrainHorizonViewModel(
         opened = true
         _state.update { it.copy(focusNodeNum = focusNodeNum) }
         viewModelScope.launch {
+            terrainStore.load()
             _state.update { it.copy(savedBytes = withContext(dispatchers.io) { terrainStore.sizeBytes() }) }
         }
         viewModelScope.launch {
