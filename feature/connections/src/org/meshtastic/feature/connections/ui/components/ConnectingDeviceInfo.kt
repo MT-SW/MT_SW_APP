@@ -91,6 +91,8 @@ fun ConnectingDeviceInfo(
     corner: (@Composable () -> Unit)? = null,
     /** MT_SW: the buttons of a separate window, in place of "Connect" and "Disconnect". */
     ownButtons: (@Composable () -> Unit)? = null,
+    /** MT_SW: what sits right under "Disconnect", with no more room than between two buttons. */
+    belowDisconnect: @Composable () -> Unit = {},
 ) {
     val waitingToRetry = (connectionState as? ConnectionState.Reconnecting)?.retryAt != null
     val now by
@@ -177,7 +179,10 @@ fun ConnectingDeviceInfo(
                 Text(stringResource(Res.string.connect))
             }
         }
-        DisconnectButton(onClick = onClickDisconnect, label = disconnectLabel)
+        Column {
+            DisconnectButton(onClick = onClickDisconnect, label = disconnectLabel)
+            belowDisconnect()
+        }
     }
 }
 

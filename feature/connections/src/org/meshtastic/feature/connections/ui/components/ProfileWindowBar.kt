@@ -17,6 +17,7 @@
 package org.meshtastic.feature.connections.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ButtonDefaults
@@ -176,30 +177,33 @@ private const val LET_GO_MS = 4_000L
 fun OwnWindowButtons(off: Boolean, onDisconnect: () -> Unit, onPick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val windows = AppProfiles.windows ?: return
     val scope = rememberCoroutineScope()
-    if (onPick != null) {
-        Button(onClick = onPick, modifier = modifier.fillMaxWidth()) { Text(stringResource(Res.string.connect)) }
-    }
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        CloseWindowButton(
-            opensTabs = windows.opensTabs,
-            onClick = {
-                scope.launch {
-                    // Closing right after "Disconnect" must not read as closing a connected device.
-                    if (off) delay(LET_GO_MS)
-                    windows.close()
-                }
-            },
-            modifier = Modifier.weight(1f),
-        )
-        DisconnectButton(
-            onClick = onDisconnect,
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.radio_chooser_disconnect),
-        )
+    // Without spacing of its own, so a card with its own spacing does not part the buttons.
+    Column(modifier = modifier.fillMaxWidth()) {
+        if (onPick != null) {
+            Button(onClick = onPick, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.connect)) }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CloseWindowButton(
+                opensTabs = windows.opensTabs,
+                onClick = {
+                    scope.launch {
+                        // Closing right after "Disconnect" must not read as closing a connected device.
+                        if (off) delay(LET_GO_MS)
+                        windows.close()
+                    }
+                },
+                modifier = Modifier.weight(1f),
+            )
+            DisconnectButton(
+                onClick = onDisconnect,
+                modifier = Modifier.weight(1f),
+                label = stringResource(Res.string.radio_chooser_disconnect),
+            )
+        }
     }
 }
 

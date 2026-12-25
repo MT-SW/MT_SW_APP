@@ -19,7 +19,6 @@ package org.meshtastic.feature.connections.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -141,50 +140,53 @@ fun RadioSlotCard(
 }
 
 @Composable
-private fun ColumnScope.RadioSlotButtons(
+private fun RadioSlotButtons(
     status: RadioStatus,
     onUse: () -> Unit,
     onDisconnect: () -> Unit,
     onRemove: () -> Unit,
     windowButton: @Composable () -> Unit,
 ) {
-    // The buttons share the width of the card (never wider than it), whatever the size of the window.
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Button(onClick = onUse, modifier = Modifier.weight(1f)) {
-            Text(
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                text =
-                stringResource(
-                    if (status == RadioStatus.Connected) {
-                        Res.string.radio_slot_use
-                    } else {
-                        Res.string.radio_chooser_connect
-                    },
-                ),
-            )
-        }
-        if (status != RadioStatus.Disconnected) {
-            DisconnectButton(
-                onClick = onDisconnect,
-                modifier = Modifier.weight(1f),
-                label = stringResource(Res.string.radio_chooser_disconnect),
-            )
-        } else {
-            TextButton(onClick = onRemove, modifier = Modifier.weight(1f)) {
+    // One column without spacing of its own: our buttons bring the usual gap with them.
+    Column(modifier = Modifier.fillMaxWidth()) {
+        // The buttons share the width of the card (never wider than it), whatever the size of the window.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Button(onClick = onUse, modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(Res.string.radio_chooser_remove),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    text =
+                    stringResource(
+                        if (status == RadioStatus.Connected) {
+                            Res.string.radio_slot_use
+                        } else {
+                            Res.string.radio_chooser_connect
+                        },
+                    ),
                 )
             }
+            if (status != RadioStatus.Disconnected) {
+                DisconnectButton(
+                    onClick = onDisconnect,
+                    modifier = Modifier.weight(1f),
+                    label = stringResource(Res.string.radio_chooser_disconnect),
+                )
+            } else {
+                TextButton(onClick = onRemove, modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(Res.string.radio_chooser_remove),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
         }
+        windowButton()
     }
-    windowButton()
 }
 
 @Composable

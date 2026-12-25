@@ -718,7 +718,6 @@ fun ConnectionsScreen(
                             }
                         }
                     }
-                    extras.below()
                 }
             }
             AnimatedContent(
@@ -752,12 +751,7 @@ fun ConnectionsScreen(
                         modifier = modifier,
                     )
                 }
-                // Cards that are not RadioSlotCard get the button below their content and the "i" in their top corner.
-                val windowFooter: @Composable () -> Unit = {
-                    if (radio != null && offersProfileWindows) {
-                        windowButton(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
-                    }
-                }
+                // Cards that are not RadioSlotCard get the "i" in their top corner.
                 val windowCorner: (@Composable () -> Unit)? =
                     if (radio != null && offersProfileWindows) {
                         @Composable { ProfileWindowInfo() }
@@ -795,7 +789,7 @@ fun ConnectionsScreen(
                         }
                     val nothingSaved = radio == null && radios.state.radios.isEmpty() && slotId == 1
                     if (shownHere || (nothingSaved && AppProfiles.isMain)) {
-                        activeCard(ActiveCardExtras(windowFooter, windowCorner, ownButtons))
+                        activeCard(ActiveCardExtras(windowCorner, ownButtons))
                     } else {
                         Card(modifier = Modifier.fillMaxWidth()) {
                             if (
@@ -825,9 +819,9 @@ fun ConnectionsScreen(
                                         onClickConnect = { radios.onConnect(slotId) },
                                         corner = windowCorner,
                                         ownButtons = ownButtons,
+                                        belowDisconnect = { windowButton(Modifier) },
                                     )
                                 }
-                                windowFooter()
                             } else {
                                 RadioSlotCard(
                                     slotId = slotId,
@@ -1256,7 +1250,6 @@ fun ConnectionsScreen(
 
 /** MT_SW: what goes with the card of the shown device besides its state. */
 private class ActiveCardExtras(
-    val below: @Composable () -> Unit,
     val corner: (@Composable () -> Unit)?,
     val ownButtons: (@Composable () -> Unit)?,
 )
@@ -1369,6 +1362,7 @@ private fun ConnectingDeviceContent(
     progress: String? = null,
     corner: (@Composable () -> Unit)? = null,
     ownButtons: (@Composable () -> Unit)? = null,
+    belowDisconnect: @Composable () -> Unit = {},
 ) {
     val selectedEntry =
         bleDevices.find { it.fullAddress == selectedDevice }
@@ -1393,6 +1387,7 @@ private fun ConnectingDeviceContent(
         progress = progress,
         corner = corner,
         ownButtons = ownButtons,
+        belowDisconnect = belowDisconnect,
     )
 }
 
