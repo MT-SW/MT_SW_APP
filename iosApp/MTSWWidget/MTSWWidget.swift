@@ -100,16 +100,6 @@ struct StatsEntry: TimelineEntry {
     let config: MTSWConfigIntent
 }
 
-/// Ustawienia widżetu: wybór (co pokazuje) jest w aplikacji i przychodzi razem ze statystykami.
-struct MTSWConfigIntent: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource { "Statystyki MT_SW" }
-    static var description: IntentDescription {
-        IntentDescription("Wybierz, co pokazuje widżet. Średni: nasz węzeł albo ulubione albo cała sieć na zmianę. Duży: u góry nasz węzeł, niżej do wyboru ulubione lub cała sieć. Największy (4x6): nasz węzeł, ulubione i cała sieć.")
-    }
-
-    init() {}
-}
-
 private func readCards(_ raw: Any?) -> [NodeCard] {
     (raw as? [[String: Any]] ?? []).map {
         NodeCard(title: $0["title"] as? String ?? "", lines: $0["lines"] as? [String] ?? [],
