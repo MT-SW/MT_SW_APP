@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.disconnect
@@ -44,6 +45,6 @@ fun DisconnectButton(
         enabled = enabled,
         onClick = onClick,
     ) {
-        Text(label)
+        Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

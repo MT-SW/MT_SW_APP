@@ -156,15 +156,10 @@ fun ElsewhereWindowButtons(address: String, modifier: Modifier = Modifier) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        OutlinedButton(
+        DisconnectButton(
             onClick = { viewModel.ask(claims, address, disconnect = true) },
             modifier = Modifier.weight(1f),
-        ) {
-            Text(
-                text = stringResource(Res.string.radio_chooser_disconnect),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+            label = stringResource(Res.string.radio_chooser_disconnect),
+        )
     }
 }
