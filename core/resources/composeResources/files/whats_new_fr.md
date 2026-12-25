@@ -32,6 +32,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- L’en-tête de la fenêtre d’événement a un reflet holographique qui bouge quand vous inclinez le téléphone (Android 13 et plus) ou déplacez la souris.
 - L’écran de l’appareil s’affiche dans les couleurs de son afficheur : dans l’aperçu, et sur Android aussi sur le modèle 3D (quand le modèle les indique).
 - Connexions : les cartes des trois appareils glissent en douceur lors du changement, sans saut.
 - Les écrans avec une liste de nœuds partagent désormais une seule liste : l’application sollicite moins le téléphone et l’ordinateur.

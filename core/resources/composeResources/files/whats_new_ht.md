@@ -32,6 +32,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Antèt fenèt evènman an gen yon limyè olografik ki deplase lè w panche telefòn nan (Android 13 oswa pi nouvo) oswa lè w deplase sourit la.
 - Ekran aparèy la parèt ak koulè afichaj li: nan apèsi ekran an, epi sou Android tou sou modèl 3D a (lè modèl la bay yo).
 - Koneksyon: kat twa aparèy yo glise dousman lè w chanje, san saut.
 - Ekran ki gen lis nœud yo pataje yon sèl lis kounye a, kidonk aplikasyon an mwens chaje telefòn ak òdinatè a.

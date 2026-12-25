@@ -32,6 +32,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- Tapahtumaikkunan otsikossa on holografinen kiilto, joka liikkuu puhelinta kallistaessa (Android 13 tai uudempi) tai hiirtä liikuttaessa.
 - Laitteen näyttö näkyy sen näytön väreissä: näytön esikatselussa ja Androidissa myös 3D-mallissa (kun malli ilmoittaa ne).
 - Yhteydet: kolmen laitteen kortit liukuvat sujuvasti vaihdettaessa, ilman hyppäystä.
 - Solmuluetteloa näyttävät näkymät käyttävät nyt yhtä yhteistä luetteloa, joten sovellus kuormittaa puhelinta ja tietokonetta vähemmän.

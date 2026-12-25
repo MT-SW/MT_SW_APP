@@ -32,6 +32,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- La capçalera de la finestra de l’esdeveniment té una brillantor hologràfica que es mou en inclinar el telèfon (Android 13 o posterior) o moure el ratolí.
 - La pantalla del dispositiu es mostra amb els colors del seu visor: a la previsualització, i a Android també al model 3D (quan el model els indica).
 - Connexions: les targetes dels tres dispositius llisquen amb fluïdesa en canviar, sense salts.
 - Les pantalles amb llista de nodes comparteixen una sola llista, així l’aplicació carrega menys el telèfon i l’ordinador.

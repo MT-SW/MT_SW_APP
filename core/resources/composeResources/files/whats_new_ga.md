@@ -32,6 +32,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- Tá snas holagrafach ar cheanntásc fhuinneog na hócáide a ghluaiseann nuair a chlaonann tú an fón (Android 13 agus níos nuaí) nó nuair a bhogann tú an luch.
 - Taispeántar scáileán an ghléis i ndathanna a thaispeána: sa réamhamharc, agus ar Android ar an tsamhail 3T freisin (nuair a sholáthraíonn an tsamhail iad).
 - Naisc: sleamhnaíonn cártaí na dtrí ghléas go réidh agus iad á n-athrú, gan léim.
 - Roinneann na scáileáin a bhfuil liosta nód orthu aon liosta amháin anois, agus mar sin cuireann an aip níos lú ualaigh ar an bhfón agus ar an ríomhaire.

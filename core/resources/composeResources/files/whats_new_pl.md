@@ -32,6 +32,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Nagłówek okna o wydarzeniu ma holograficzny połysk, który porusza się przy pochylaniu telefonu (Android 13 i nowszy) albo ruchu myszy.
 - Ekran urządzenia ma kolory jego wyświetlacza: w podglądzie ekranu, a na Androidzie także na modelu 3D (gdy model je podaje).
 - Połączenia: karty trzech urządzeń przesuwają się płynnie przy przełączaniu, bez skoku.
 - Ekrany z listą węzłów korzystają z jednej wspólnej listy, więc aplikacja mniej obciąża telefon i komputer.

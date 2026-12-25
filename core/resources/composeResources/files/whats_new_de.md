@@ -32,6 +32,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Die Kopfzeile des Veranstaltungsfensters hat einen holografischen Glanz, der sich beim Neigen des Telefons (ab Android 13) oder beim Bewegen der Maus verändert.
 - Der Gerätebildschirm erscheint in den Farben seines Displays: in der Bildschirmvorschau und unter Android auch auf dem 3D-Modell (wenn das Modell sie angibt).
 - Verbindungen: Die Karten der drei Geräte gleiten beim Umschalten flüssig, ohne Sprung.
 - Ansichten mit Knotenliste nutzen jetzt eine gemeinsame Liste, so belastet die App Telefon und Computer weniger.

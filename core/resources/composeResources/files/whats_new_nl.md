@@ -32,6 +32,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- De kop van het evenementvenster heeft een holografische glans die beweegt als u de telefoon kantelt (Android 13 en nieuwer) of de muis beweegt.
 - Het apparaatscherm verschijnt in de kleuren van zijn display: in het schermvoorbeeld, en op Android ook op het 3D-model (als het model ze opgeeft).
 - Verbindingen: de kaarten van de drie apparaten schuiven soepel over bij het wisselen, zonder sprong.
 - Schermen met een lijst van knooppunten delen nu één lijst, zodat de app telefoon en computer minder belast.

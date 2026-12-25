@@ -32,6 +32,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o celular (Android 13 ou mais recente) ou mover o mouse.
 - A tela do dispositivo aparece nas cores do seu visor: na pré-visualização, e no Android também no modelo 3D (quando o modelo as informa).
 - Conexões: os cartões dos três dispositivos deslizam suavemente ao trocar, sem pulos.
 - As telas com lista de nós agora compartilham uma única lista, então o app pesa menos no celular e no computador.

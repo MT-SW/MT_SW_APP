@@ -32,6 +32,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- The header of the event window has a holographic shine that moves as you tilt the phone (Android 13 and newer) or move the mouse.
 - The device screen is shown in the colours of its display: in the screen preview, and on Android also on the 3D model (when the model provides them).
 - Connections: the cards of the three devices slide smoothly when you switch, without a jump.
 - Screens that list nodes now share one list, so the app puts less load on the phone and computer.

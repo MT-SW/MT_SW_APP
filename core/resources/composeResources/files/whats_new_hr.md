@@ -32,6 +32,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Zaglavlje prozora o događaju ima holografski sjaj koji se pomiče pri naginjanju telefona (Android 13 i noviji) ili pomicanju miša.
 - Zaslon uređaja prikazuje se u bojama njegova zaslona: u pregledu zaslona, a na Androidu i na 3D modelu (kad ih model navodi).
 - Veze: kartice triju uređaja glatko klize pri prebacivanju, bez skoka.
 - Zasloni s popisom čvorova sada koriste jedan zajednički popis, pa aplikacija manje opterećuje telefon i računalo.

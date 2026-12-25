@@ -32,6 +32,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- L’intestazione della finestra dell’evento ha un riflesso olografico che si muove inclinando il telefono (Android 13 o successivo) o muovendo il mouse.
 - Lo schermo del dispositivo appare nei colori del suo display: nell’anteprima, e su Android anche sul modello 3D (quando il modello li indica).
 - Connessioni: le schede dei tre dispositivi scorrono in modo fluido al cambio, senza salti.
 - Le schermate con l’elenco dei nodi usano ora un unico elenco condiviso, così l’app pesa meno su telefono e computer.

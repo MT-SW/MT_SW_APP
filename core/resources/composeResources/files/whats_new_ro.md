@@ -32,6 +32,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Antetul ferestrei evenimentului are un luciu holografic care se mișcă atunci când înclinați telefonul (Android 13 sau mai nou) sau mișcați mouse-ul.
 - Ecranul dispozitivului apare în culorile afișajului său: în previzualizare, iar pe Android și pe modelul 3D (când modelul le indică).
 - Conexiuni: cardurile celor trei dispozitive glisează fluid la schimbare, fără salt.
 - Ecranele cu lista de noduri folosesc acum o singură listă comună, așa că aplicația solicită mai puțin telefonul și calculatorul.

@@ -397,6 +397,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * Połączenia: „Połącz” i „Usuń z listy” obok siebie.
 * Ekrany z listą węzłów korzystają z jednej wspólnej listy, więc aplikacja mniej obciąża telefon i komputer.
 * Ekran urządzenia ma kolory jego wyświetlacza: w podglądzie ekranu, a na Androidzie także na modelu 3D (gdy model je podaje).
+* Nagłówek okna o wydarzeniu ma holograficzny połysk, który porusza się przy pochylaniu telefonu (Android 13 i nowszy) albo ruchu myszy.
 * Rozmowa: pierwsza wiadomość wjeżdża od dołu jak następne.
 * Połączenia: płynne przełączanie kart urządzeń, bez skoku.
 * Połączenia: karty urządzeń Bluetooth nie przeskakują przy przewijaniu.
@@ -1711,6 +1712,7 @@ Every new change goes under the heading of the current version.
 * Connections: “Connect” and “Remove from the list” side by side.
 * Screens that list nodes now share one list, so the app puts less load on the phone and computer.
 * The device screen is shown in the colours of its display: in the screen preview, and on Android also on the 3D model (when the model provides them).
+* The header of the event window has a holographic shine that moves as you tilt the phone (Android 13 and newer) or move the mouse.
 * Chat: the first message slides in from the bottom like the next ones.
 * Connections: smooth switching between the device cards, without a jump.
 * Connections: Bluetooth device cards no longer jump while scrolling.
