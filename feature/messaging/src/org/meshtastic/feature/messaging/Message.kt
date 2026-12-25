@@ -484,6 +484,7 @@ fun MessageScreen(
             hasUnread = hasUnreadMessages,
             firstUnreadUuid = firstUnreadMessageUuid,
             listReady = listReady,
+            emptyAtOpen = nothingToShow,
         )
     val pendingCount by remember(reveal) { derivedStateOf { reveal?.held(pagedMessages)?.size ?: 0 } }
 

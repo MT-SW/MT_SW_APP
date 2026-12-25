@@ -46,6 +46,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.messages_pending
@@ -195,6 +196,7 @@ internal fun rememberMessageReveal(
     hasUnread: Boolean?,
     firstUnreadUuid: Long?,
     listReady: Boolean,
+    emptyAtOpen: Boolean,
 ): MessageRevealState? {
     val state = remember(contactKey) { MessageRevealState() }
     var resumed by remember { mutableStateOf(false) }
@@ -204,7 +206,14 @@ internal fun rememberMessageReveal(
     }
 
     // Where to start: just before the first unread message, or after everything there is when all was read.
-    LaunchedEffect(state, enabled, messages.itemCount, hasUnread, firstUnreadUuid) {
+    LaunchedEffect(state, enabled, messages.itemCount, hasUnread, firstUnreadUuid, emptyAtOpen) {
+        // An empty conversation: whatever comes from now on is new, so the first message slides in like the others.
+        // Taken from that message itself, it counted as an old one and just appeared.
+        if (enabled && emptyAtOpen && state.cutoff == null) {
+            val now = nowMillis
+            state.cutoff = now
+            state.startedAt = now
+        }
         if (!enabled || state.cutoff != null || messages.itemCount == 0 || hasUnread == null) return@LaunchedEffect
         val items = messages.itemSnapshotList.items
         val start =
