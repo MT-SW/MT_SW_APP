@@ -97,13 +97,6 @@ fun SidedRow(
     }
 }
 
-/** The buttons at the end of a header. For the left-handed they stand in reverse order, the last one at the very edge. */
-@Composable
-fun SidedButtons(vararg buttons: @Composable () -> Unit) {
-    val order = if (buttonsOnLeft()) buttons.reversed() else buttons.asList()
-    order.forEach { it() }
-}
-
 /** The two side slots of a list row or a menu item. */
 class RowSlots(val leading: (@Composable () -> Unit)?, val trailing: (@Composable () -> Unit)?)
 

@@ -74,19 +74,11 @@ fun OnboardingBottomBar(
 ) {
     // The labels wrap rather than clip when a long one meets a large font scale.
     BottomAppBar(modifier = modifier) {
-        val secondary: @Composable () -> Unit = {
-            if (secondaryText != null) {
-                TextButton(onClick = onSecondary) { Text(secondaryText, textAlign = TextAlign.Center) }
-            }
+        if (secondaryText != null) {
+            TextButton(onClick = onSecondary) { Text(secondaryText, textAlign = TextAlign.Center) }
         }
-        val primary: @Composable () -> Unit = {
-            Button(onClick = onPrimary, enabled = primaryEnabled) { Text(primaryText, textAlign = TextAlign.Center) }
-        }
-        // MT_SW: the main button stands on the person's side.
-        val left = buttonsOnLeft()
-        if (left) primary() else secondary()
         Spacer(modifier = Modifier.weight(1f))
-        if (left) secondary() else primary()
+        Button(onClick = onPrimary, enabled = primaryEnabled) { Text(primaryText, textAlign = TextAlign.Center) }
     }
 }
 

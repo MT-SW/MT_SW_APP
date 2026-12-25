@@ -66,7 +66,6 @@ import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
-import org.meshtastic.core.ui.component.SidedButtons
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.component.buttonsAlignment
@@ -244,16 +243,10 @@ private fun SiteList(pins: List<SiteCandidate>, onFocus: (lat: Double, lon: Doub
         Column(modifier = Modifier.padding(start = 12.dp, end = 4.dp, bottom = 8.dp)) {
             SidedRow(
                 control = {
-                    SidedButtons(
-                        {
-                            InfoButton(Res.string.planner_sites_title, Res.string.planner_sites_about)
-                        },
-                        {
-                            IconButton(onClick = { SitePins.listOpen.value = false }) {
-                                Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
-                            }
-                        },
-                    )
+                    InfoButton(Res.string.planner_sites_title, Res.string.planner_sites_about)
+                    IconButton(onClick = { SitePins.listOpen.value = false }) {
+                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                    }
                 },
                 verticalAlignment = Alignment.CenterVertically,
             ) {

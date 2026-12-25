@@ -35,7 +35,6 @@ import org.meshtastic.core.resources.nethistory_gap_info
 import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.SidedButtons
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Close
@@ -55,16 +54,10 @@ internal fun InternetGapBar(hours: Int, onFill: () -> Unit, onDismiss: () -> Uni
         Column(Modifier.padding(start = 12.dp, bottom = 4.dp)) {
             SidedRow(
                 control = {
-                    SidedButtons(
-                        {
-                            InfoButton(Res.string.nethistory_title, Res.string.nethistory_gap_info)
-                        },
-                        {
-                            IconButton(onClick = onDismiss) {
-                                Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
-                            }
-                        },
-                    )
+                    InfoButton(Res.string.nethistory_title, Res.string.nethistory_gap_info)
+                    IconButton(onClick = onDismiss) {
+                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                    }
                 },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
