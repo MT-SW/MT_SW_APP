@@ -86,9 +86,10 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 
 ### Komputer
 
-- Instalatory: Windows (.msi, .exe), macOS (.dmg), Linux (.deb, .rpm, AppImage). Nową wersję instaluje się na starą, bez odinstalowywania.
+- Instalatory: Windows (.msi, .exe), macOS (.dmg), Linux (.flatpak, .deb, .rpm, AppImage). Nową wersję instaluje się na starą, bez odinstalowywania.
 - Uruchamianie z komputerem, także schowane w zasobniku.
 - Enter robi nową linię, Ctrl+Enter wysyła.
+- Mapę, węzeł i czat można otworzyć w osobnym oknie.
 - Paski przewijania jak w Windows, trzecia kolumna widoku węzła idzie za wybranym węzłem.
 - Zapis i wczytywanie konfiguracji urządzenia do pliku.
 - Jedna kopia programu, ikona w zasobniku, folder na dane do wyboru.
@@ -140,7 +141,7 @@ Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane
 - Gotowe szybkie odpowiedzi sieciowe, opis kanału (własna notatka), czerwona otwarta kłódka przy odpowiedzi zaszyfrowanej tylko kluczem kanału.
 - „Wyślij później”: do tygodnia naprzód; czekającą wiadomość widać jako „Zaplanowana” i można ją anulować. Ponawianie po 2, 5, 10, a dalej 15 odebranych pakietach.
 - Źródła uzupełniania: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; bufor MQTT od 1 do 24 godzin. „Sprawdź w sieci” pokazuje bramki, które odebrały wiadomość.
-- **Tłumacz:** wiadomość, tekst przed wysłaniem lub cały kanał; zapis tłumaczeń do pliku. **Dyktowanie:** przycisk „Dyktuj”.
+- **Tłumacz:** wiadomość, tekst przed wysłaniem lub cały kanał; zapis tłumaczeń do pliku. **Dyktowanie:** przycisk „Dyktuj”. W przeglądarce wiadomość przetłumaczy też wbudowany tłumacz przeglądarki.
 
 ## SOS i bezpieczeństwo w terenie
 
@@ -155,7 +156,7 @@ Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane
 
 ## Węzły
 
-- Wyszukiwarka filtrująca listę na bieżąco, nazwa węzła pośredniczącego („przez…”) i liczba skoków na liście.
+- Wyszukiwarka filtrująca listę na bieżąco, nazwa węzła pośredniczącego („przez…”) i liczba skoków na liście. Skoki pokazuje też rząd kresek, tak samo przy odebranych wiadomościach.
 - **Status aktywności:** czy ktoś jest połączony z danym węzłem.
 - **Strażnik węzła** (powiadomienie, gdy węzeł zamilknie), historia dostępności, **raport tygodniowy sieci** (domyślnie wyłączony).
 - **Czyszczenie bazy węzłów:** ręczne (także z radia) i automatyczne po wybranym czasie ciszy; ulubione i ignorowane zostają.
@@ -219,7 +220,7 @@ Pokazuje ruch w sieci, którego zwykle nie widać. Dwa źródła (naraz jedno): 
 - Filtry „Maks. liczba skoków” i „Maks. odległość”, przełącznik połączeń między węzłami, lista wyboru dla węzłów w jednym miejscu, plakietki z ogonkiem wskazującym dokładny punkt.
 - Mapy offline odświeżane co 30 dni (lub przyciskiem); serwer OpenStreetMap nie lubi masowego pobierania, więc pobieraj małe obszary. Własne źródło kafelków i pliki MBTiles.
 - Warstwy: propagacja dla kilku zapisanych obszarów, zasięgi węzłów z filtrem czasu i odległości.
-- **Wędrówki** także: połączenie z Health Connect / Apple Zdrowie, zapis zasięgu z eksportem CSV i GeoJSON, wybór źródła pozycji, tryb ciszy, „Odtwórz wędrówkę” u odbiorcy.
+- **Wędrówki** także: połączenie z Health Connect / Apple Zdrowie, zapis zasięgu z eksportem CSV i GeoJSON, wybór źródła pozycji, tryb ciszy, „Odtwórz wędrówkę” u odbiorcy. „Pokaż na mapie” pod wykresem zaznacza na trasie wybraną chwilę.
 - **Panorama terenu:** budynki, lasy, jakość do wyboru, teren zapisywany do pracy bez internetu (do 100 km).
 
 ## Mesh Link Planer
@@ -250,7 +251,8 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - Wybór **„Oryginalne” albo „Nasze MT_SW”**, z listą modeli i wersji. Nasze pobiera się z kontrolą sumy i można je zapisać, by wgrać bez internetu.
 - Zakładki „Podłączone urządzenie” i „Inne urządzenie”; przez USB lub Bluetooth. Można wgrać własny plik, także na urządzenie spoza listy (z ostrzeżeniem).
 - Gdy żadne urządzenie się nie łączy (nieudane wgranie, pusty układ), można wgrać plik przez kabel.
-- **nRF52 przez Bluetooth:** ustawienia na słabe łącze, pomiar sygnału, ponawianie.
+- **nRF52 przez Bluetooth:** ustawienia na słabe łącze, pomiar sygnału, ponawianie. Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic.
+- **ESP32 przez Bluetooth:** także urządzenie pracujące normalnie, bez łączenia go z aplikacją (wymaga partycji OTA).
 - **Kopia ustawień urządzenia** przed aktualizacją, z przywracaniem.
 - **ESP32 przez USB** (Android i komputer): pełna instalacja, dodatkowe pliki, czyszczenie pamięci, kopia całej pamięci, informacje o układzie, monitor portu. Te narzędzia ESP32 nie są jeszcze sprawdzone na urządzeniu.
 - **Bootloader:** wersja urządzenia, aktualizacja przez Bluetooth i USB (także własny plik), zapisane bootloadery i wydania do użycia w terenie; czyszczenie nRF52 przez Bluetooth; wybór rodzaju nieznanego sprzętu.
@@ -429,9 +431,10 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 
 ### Desktop
 
-- Installers: Windows (.msi, .exe), macOS (.dmg), Linux (.deb, .rpm, AppImage). A new version installs over the old one.
+- Installers: Windows (.msi, .exe), macOS (.dmg), Linux (.flatpak, .deb, .rpm, AppImage). A new version installs over the old one.
 - Start with the computer, also hidden in the tray.
 - Enter makes a new line, Ctrl+Enter sends.
+- The map, a node and a chat can be opened in a separate window.
 - Windows-like scrollbars; the third column of the node view follows the selected node.
 - Saving and loading the device configuration to a file.
 - One copy of the program, a tray icon, a data folder of your choice.
@@ -483,7 +486,7 @@ The Chirpy Hop game: OK starts and stops. A new version installs over the old on
 - Ready network quick replies, a channel description (your own note), a red open lock on a reply encrypted only with a channel key.
 - "Send later": up to a week ahead; a waiting message shows as "Scheduled" and can be cancelled. Retries after 2, 5, 10, then 15 received packets.
 - Sources for filling in: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; MQTT buffer 1 to 24 hours. "Check on the internet" shows the gateways that received a message.
-- **Translator:** a message, text before sending or a whole channel; translations can be saved to a file. **Dictation:** the "Dictate" button.
+- **Translator:** a message, text before sending or a whole channel; translations can be saved to a file. **Dictation:** the "Dictate" button. In the browser, messages can also be translated by the browser's built-in translator.
 
 ## SOS and safety in the field
 
@@ -498,7 +501,7 @@ The Chirpy Hop game: OK starts and stops. A new version installs over the old on
 
 ## Nodes
 
-- A search that filters the list as you type, the relay node's name ("via…") and the hop count on the list.
+- A search that filters the list as you type, the relay node's name ("via…") and the hop count on the list. Hops are also drawn as a row of dashes, on received messages too.
 - **Activity status:** whether someone is connected to a node.
 - **Node watch** (a notification when a node goes silent), availability history, **weekly network report** (off by default).
 - **Node database cleanup:** manual (also on the radio) and automatic after a chosen time of silence; favourites and ignored stay.
@@ -562,7 +565,7 @@ Shows mesh traffic you normally do not see. Two sources (one at a time): **Radio
 - "Max hops" and "Max distance" filters, a switch for links between nodes, a pick list for nodes on one spot, chips with a tail pointing at the exact position.
 - Offline maps refresh every 30 days (or by button); the OpenStreetMap server dislikes bulk downloads, so take small areas. Your own tile source and MBTiles files.
 - Layers: propagation for several saved areas, node coverage filtered by time and distance.
-- **Hikes** also: Health Connect / Apple Health, coverage log with CSV and GeoJSON export, choice of position source, quiet mode, "Replay the hike" for the receiver.
+- **Hikes** also: Health Connect / Apple Health, coverage log with CSV and GeoJSON export, choice of position source, quiet mode, "Replay the hike" for the receiver. "Show on map" under a chart marks the chosen moment on the route.
 - **Terrain panorama:** buildings, forests, selectable quality, terrain saved for offline use (up to 100 km).
 
 ## Mesh Link Planner
@@ -593,7 +596,8 @@ Results are predictions, not guarantees of coverage.
 - Choose **"Original" or "Our MT_SW"**, with lists of models and versions. Ours is downloaded with a checksum check and can be saved to be flashed without internet.
 - "Connected device" and "Other device" tabs; over USB or Bluetooth. You can flash your own file, also to a device missing from the list (with a warning).
 - When no device connects (a failed flash, a blank chip), a file can be written over the cable.
-- **nRF52 over Bluetooth:** settings for a weak link, signal measurement, retries.
+- **nRF52 over Bluetooth:** settings for a weak link, signal measurement, retries. On Android and iPhone/iPad you can also choose to update with the Nordic library.
+- **ESP32 over Bluetooth:** also a device that is running normally, without connecting it to the app (needs an OTA partition).
 - **A copy of the device settings** before an update, with restore.
 - **ESP32 over USB** (Android and desktop): full install, extra files, memory erase, full memory backup, chip information, serial monitor. These ESP32 tools are not yet tried on a device.
 - **Bootloader:** the device's version, update over Bluetooth and USB (also your own file), saved bootloaders and releases for use in the field; nRF52 erase over Bluetooth; choosing the type of unknown hardware.
