@@ -1,14 +1,60 @@
-# MT_SW_APP — aplikacja sieci MT_SW
+<div align="center">
+
+<img src="webApp/resources/icons/icon.png" alt="MT_SW" width="128">
+
+# MT_SW_APP
+
+**Aplikacja do sieci LoRa mesh · An app for LoRa mesh networks**
+
+[![Wersja](https://img.shields.io/github/v/release/MT-SW/MT_SW_APP?label=wersja&color=F5C839)](https://github.com/MT-SW/MT_SW_APP/releases)
+[![Platformy](https://img.shields.io/badge/Android%20%C2%B7%20Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Web-2C2D3C)](#pl-install)
+[![Licencja](https://img.shields.io/badge/licencja-GPL--3.0-2C2D3C)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-wesprzyj-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/spontanicznemajsterkowanie)
+
+[🇵🇱 **Po polsku**](#pl) · [🇬🇧 **English**](#en)
+
+</div>
+
+---
+
+<a id="pl"></a>
+
+# 🇵🇱 Po polsku
 
 Aplikacja do sieci radiowej mesh LoRa, rozwijana dla sieci **Świętokrzyskie** ([mt-sw.pl](https://mt-sw.pl)), ale przydatna w każdej sieci tego typu. Łączy się z radiem przez Bluetooth, Wi-Fi lub USB i pozwala pisać wiadomości, widzieć węzły na mapie, sprawdzać stan sieci i ustawiać urządzenie. Jest to zmieniona, nieoficjalna wersja (fork) aplikacji [Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android): ma to, co oryginał, oraz opisane niżej dodatki.
 
 **Działa na:** Androidzie, komputerze (Windows, macOS z procesorem Apple, Linux), iPhonie i iPadzie oraz w przeglądarce. Wersja na telewizor nie jest jeszcze wydawana. Pliki do pobrania są na [stronie wydań](https://github.com/MT-SW/MT_SW_APP/releases), a lista zmian w [CHANGELOG.md](CHANGELOG.md).
 
-**Spis treści:** [Instalacja](#instalacja-i-wymagania) · [Platformy](#platformy) · [Urządzenia](#łączenie-z-radiem-i-kilka-urządzeń) · [Wiadomości](#wiadomości) · [SOS](#sos-i-bezpieczeństwo-w-terenie) · [Węzły](#węzły) · [Zdalne zarządzanie](#zdalne-zarządzanie) · [Stan sieci](#zdrowie-sieci-i-diagnostyka) · [Sniffer](#sniffer) · [Mapa](#mapa-i-teren) · [Planer](#mesh-link-planer) · [Sygnał](#jakość-sygnału-i-korekta-lna) · [Oprogramowanie radia](#aktualizacja-oprogramowania-radia) · [Wygląd](#wygląd-i-wygoda) · [Dodatki](#widżety-asystent-i-gierki) · [Dane i prywatność](#dane-kopie-i-prywatność) · [Pomoc](#pomoc-zgłoszenia-i-wsparcie) · [Licencje](#licencja-nazwa-i-cudze-treści)
-
 Większość naszych dodatków znajdziesz w **Ustawienia → Funkcje MT_SW**, a dokładniejsze opisy w aplikacji: Pomoc i dokumentacja → „Funkcje MT_SW”.
 
-## Instalacja i wymagania
+**Spis treści:** [Co potrafi](#pl-features) · [Instalacja](#pl-install) · [Wesprzyj projekt](#pl-help) · [Licencja](#pl-license) · [Lista zmian](CHANGELOG.md)
+
+<a id="pl-features"></a>
+
+## ✨ Co potrafi
+
+| | Obszar | W skrócie |
+|---|---|---|
+| 💻 | [**Platformy**](#pl-platforms) | na czym działa |
+| 📟 | [**Urządzenia**](#pl-devices) | do trzech radiów naraz, osobne okna |
+| 💬 | [**Wiadomości**](#pl-messages) | wyślij później, uzupełnianie z sieci, tłumacz |
+| 🆘 | [**SOS i bezpieczeństwo**](#pl-sos) | alarm z pozycją, strażnik powrotu |
+| 📡 | [**Węzły**](#pl-nodes) | lista, strażnik węzła, czyszczenie, etykiety |
+| 🎛️ | [**Zdalne zarządzanie**](#pl-remote) | GPIO, listy i kontakty przez sieć |
+| ❤️ | [**Zdrowie sieci**](#pl-health) | ocena węzłów, wykresy, raporty |
+| 🔍 | [**Sniffer**](#pl-sniffer) | podgląd ruchu z radia i MQTT |
+| 🗺️ | [**Mapa i teren**](#pl-map) | offline, wędrówki, panorama, AR |
+| 📐 | [**Mesh Link Planer**](#pl-planner) | łącza, zasięg, najlepsze miejsce, anteny |
+| 📶 | [**Jakość sygnału**](#pl-signal) | kolory i korekta LNA |
+| 🔧 | [**Aktualizacja radia**](#pl-firmware) | USB i Bluetooth, bez web flashera |
+| 🎨 | [**Wygląd i wygoda**](#pl-look) | motywy, animacje, dla leworęcznych |
+| 🧩 | [**Dodatki**](#pl-extras) | widżety, asystent, gierki |
+| 🔐 | [**Dane i prywatność**](#pl-data) | kopie danych, bez zbierania statystyk |
+| 🤝 | [**Pomoc i wsparcie**](#pl-help) | zgłoszenia i Ko-fi |
+
+<a id="pl-install"></a>
+
+## 📦 Instalacja i wymagania
 
 Pliki są na [stronie wydań](https://github.com/MT-SW/MT_SW_APP/releases) (w danym wydaniu mogą nie być wszystkie).
 
@@ -41,7 +87,8 @@ Potem otwórz `http://localhost:8765`. Serwer dostępny z sieci i przez https op
 
 Budowanie ze źródeł: `./kotlin` (JDK pobiera się sam); Linux ARM64 można zbudować samodzielnie skryptem `scripts/desktop-release.sh`.
 
-### Instalacja na iPhonie i iPadzie krok po kroku
+<details>
+<summary><b>Instalacja na iPhonie i iPadzie krok po kroku</b></summary>
 
 Potrzebne: iPhone lub iPad z iOS 17.5 albo nowszym, komputer (Windows lub Mac), kabel, własne Apple ID (wystarczy darmowe) i plik `.ipa` ze [strony wydań](https://github.com/MT-SW/MT_SW_APP/releases). Aplikacji nie ma w App Store.
 
@@ -67,11 +114,16 @@ Potrzebne: iPhone lub iPad z iOS 17.5 albo nowszym, komputer (Windows lub Mac), 
 - Darmowe Apple ID pozwala mieć naraz najwyżej 3 takie aplikacje (AltStore też się liczy).
 - Aktualizacja: zainstaluj nowy `.ipa` tak samo, z tym samym Apple ID i **bez usuwania** starej aplikacji, to dane zostaną. Przed aktualizacją warto zrobić kopię danych w aplikacji.
 
-## Platformy
+</details>
+
+<a id="pl-platforms"></a>
+
+## 💻 Platformy
 
 Wszystkie wersje powstają z jednego kodu (Kotlin i Compose Multiplatform), więc wyglądają i działają tak samo. Różnice wynikają z możliwości urządzenia.
 
-### iPhone i iPad
+<details>
+<summary><b>iPhone i iPad</b></summary>
 
 Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną. Działa w pionie i w poziomie, łączy się z radiem przez Bluetooth i Wi-Fi (z wyszukiwaniem w sieci), korzysta z powiadomień, GPS, kompasu, barometru, mikrofonu i aparatu, otwiera linki `meshtastic://` (kanały, kontakty) i aktualizuje oprogramowanie radia.
 
@@ -84,7 +136,10 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 - Styl ikony aplikacji do wyboru (jasna, ciemna, przezroczysta, jednokolorowa lub jak w systemie). Ekrany z wykresami na iPadzie: wykres u góry, lista pod spodem.
 - Do samej instalacji nie jest potrzebny Mac; Bluetooth nie działa w symulatorze.
 
-### Komputer
+</details>
+
+<details>
+<summary><b>Komputer</b></summary>
 
 - Instalatory: Windows (.msi, .exe), macOS (.dmg), Linux (.flatpak, .deb, .rpm, AppImage). Nową wersję instaluje się na starą, bez odinstalowywania.
 - Uruchamianie z komputerem, także schowane w zasobniku.
@@ -94,7 +149,10 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 - Zapis i wczytywanie konfiguracji urządzenia do pliku.
 - Jedna kopia programu, ikona w zasobniku, folder na dane do wyboru.
 
-### Przeglądarka
+</details>
+
+<details>
+<summary><b>Przeglądarka</b></summary>
 
 - Te same funkcje bez instalowania. USB i Bluetooth działają w Chrome, Edge i Operze, przez https lub na localhost.
 - Ze względów bezpieczeństwa nie ma kopii kluczy urządzenia ani zapamiętywania haseł blokady.
@@ -105,14 +163,26 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 - Także: kilka zdjęć naraz, odsłuch dzwonka, widok z kamery z nakładką sieci (telefon i tablet), synchronizacja statystyk między radiami, obracany model 3D.
 - „Zgłoś błąd lub pomysł” pobiera plik z opisem i dziennikiem do dołączenia w grupie.
 
-### Telewizor (Android TV / Google TV)
+</details>
+
+<details>
+<summary><b>Telewizor (Android TV / Google TV)</b></summary>
 
 > Wersja na telewizor nie jest jeszcze przetestowana i na razie jej nie wydajemy.
 
 Instaluje się zwykłe APK z mapami bez usług Google (fdroid). Obsługa pilotem, także gry, alarm SOS, mapa, ekran radia i widok horyzontu. Telewizor nie pokazuje powiadomień i zwykle nie ma aparatu ani NFC. Opis jest w Ustawieniach → „Na telewizorze”.
 Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane zostają), a aplikacja mówi o niej po uruchomieniu. Wybór plików działa tylko, gdy telewizor ma takie okno; linki pokazują się jako kod QR dla telefonu.
 
-## Łączenie z radiem i kilka urządzeń
+</details>
+
+<a id="pl-devices"></a>
+
+## 📟 Łączenie z radiem i kilka urządzeń
+
+Do trzech radiów naraz, osobne okna.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - **Centrum połączeń:** do trzech zapisanych urządzeń, z każdym stałe połączenie, także w tle. Przełącznik w górnym pasku zmienia tylko widok, niczego nie rozłącza. Każde urządzenie ma własną bazę, a te pokazywane w tle dalej zbierają wiadomości, węzły, pozycje i telemetrię.
 - **Osobne okno dla urządzenia** (komputer i przeglądarka): cała aplikacja z drugim urządzeniem w osobnym oknie lub karcie, z własnymi ustawieniami i historią.
@@ -128,7 +198,16 @@ Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane
 - **Sieć Wi-Fi radia:** skanowanie sieci i wysłanie danych do radia z listy.
 - Siła sygnału Bluetooth telefonu i Wi-Fi urządzenia (wykres, zerwania łącza i ich powód).
 
-## Wiadomości
+</details>
+
+<a id="pl-messages"></a>
+
+## 💬 Wiadomości
+
+Wyślij później, uzupełnianie z sieci, tłumacz.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - **Długie wiadomości** są dzielone na części i składane u odbiorcy. Osoby z inną aplikacją widzą kolejne części ze znacznikiem.
 - **Zdjęcia:** z galerii lub aparatu. Zdjęcie trafia na publiczny serwer, a przez radio idzie tylko link (aplikacja przed tym ostrzega). Zdjęcie z podglądu można zapisać. Podgląd obrazków z linków włącza się w ustawieniach prywatności.
@@ -143,7 +222,16 @@ Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane
 - Źródła uzupełniania: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; bufor MQTT od 1 do 24 godzin. „Sprawdź w sieci” pokazuje bramki, które odebrały wiadomość.
 - **Tłumacz:** wiadomość, tekst przed wysłaniem lub cały kanał; zapis tłumaczeń do pliku. **Dyktowanie:** przycisk „Dyktuj”. W przeglądarce wiadomość przetłumaczy też wbudowany tłumacz przeglądarki.
 
-## SOS i bezpieczeństwo w terenie
+</details>
+
+<a id="pl-sos"></a>
+
+## 🆘 SOS i bezpieczeństwo w terenie
+
+Alarm z pozycją, strażnik powrotu.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - **Wysyłanie SOS:** przycisk na górnym pasku (trzeba przytrzymać) i duży przycisk w ekranie SOS. Alarm z Twoją pozycją idzie na wybrane kanały i do wybranych węzłów.
 - **Odebranie SOS:** ekran z wielkim napisem i syrena aż do potwierdzenia (na telefonie także przy zablokowanym ekranie, z wibracją i latarką), gotowe odpowiedzi i „Pokaż na mapie”. Alarm uruchamia tylko SOS wysłany z tej aplikacji, nie zwykły tekst.
@@ -154,7 +242,16 @@ Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane
 - Skróty: kafelek w szybkich ustawieniach Androida i skrót Siri „SOS MT_SW”.
 - Strażnik powrotu przypomina przed czasem, a bez potwierdzenia wysyła SOS po 10 minutach.
 
-## Węzły
+</details>
+
+<a id="pl-nodes"></a>
+
+## 📡 Węzły
+
+Lista, strażnik węzła, czyszczenie, etykiety.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - Wyszukiwarka filtrująca listę na bieżąco, nazwa węzła pośredniczącego („przez…”) i liczba skoków na liście. Skoki pokazuje też rząd kresek, tak samo przy odebranych wiadomościach.
 - **Status aktywności:** czy ktoś jest połączony z danym węzłem.
@@ -169,7 +266,16 @@ Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane
 - Dodatkowa linia na liście (pasmo, pakiety, napięcie, sprzęt), okno sąsiadów po dotknięciu ikony.
 - Czyszczenie: próg 1–90 dni, sprawdzanie co 1–30 dni (domyślnie wyłączone), także węzły z niezgodnym kluczem.
 
-## Zdalne zarządzanie
+</details>
+
+<a id="pl-remote"></a>
+
+## 🎛️ Zdalne zarządzanie
+
+GPIO, listy i kontakty przez sieć.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - **Zdalne GPIO:** odczyt i ustawianie pinów innego węzła (moduł Remote Hardware i wymienione klucze); instrukcja jest pod „i” na karcie GPIO.
 - **Zdalne ulubione, ignorowane i kontakty** przez sieć LoRa, z potwierdzeniem doręczenia. Można wybrać wiele węzłów naraz albo wpisać ID węzła, którego nie masz na liście. Z MT_SW_FIRMWARE v3 i kluczem administratora widać zawartość zdalnych list.
@@ -179,7 +285,16 @@ Gra Chirpy Hop: OK to start i stop. Nową wersję instaluje się na starą (dane
 - Ostrzeżenie o trybie przezroczystym (urządzenie tylko przekazuje sygnały innemu programowi).
 - Przyciski GPIO działają po wymianie kluczy z węzłem; `/ping`, `/hello` i `/test` działają też dla węzłów, których rola blokuje zwykłe wiadomości.
 
-## Zdrowie sieci i diagnostyka
+</details>
+
+<a id="pl-health"></a>
+
+## ❤️ Zdrowie sieci i diagnostyka
+
+Ocena węzłów, wykresy, raporty.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 **Zdrowie sieci** to osobna zakładka, której nie ma w oryginale:
 
@@ -195,7 +310,16 @@ Poza tym: statystyki wspólne dla baz różnych radii, dołączanie statystyk z 
 - Filtr po ocenie (dotknięcie liczby, np. „Źle”), cztery widoki wykresu (linia, zegar, słupki, mapa cieplna), pomijanie odczytów ze złym czasem, chowana karta podsumowania.
 - Zasoby węzła (CPU, pamięć) wymagają MT_SW_FIRMWARE. Wyniki diagnostyki można zapisać i udostępnić.
 
-## Sniffer
+</details>
+
+<a id="pl-sniffer"></a>
+
+## 🔍 Sniffer
+
+Podgląd ruchu z radia i MQTT.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 Pokazuje ruch w sieci, którego zwykle nie widać. Dwa źródła (naraz jedno): **Radio** (to, co słyszy podłączone urządzenie) i **MQTT** (ruch na brokerze).
 
@@ -206,7 +330,16 @@ Pokazuje ruch w sieci, którego zwykle nie widać. Dwa źródła (naraz jedno): 
 - **Panel debugowania** ma też kartę z logami samego radia.
 - Potwierdzenie przed włączeniem (MQTT przerywa na ten czas „Proxy MQTT na tym telefonie”), ukrywanie ramek własnego węzła, wczytany log zostaje do wyczyszczenia.
 
-## Mapa i teren
+</details>
+
+<a id="pl-map"></a>
+
+## 🗺️ Mapa i teren
+
+Offline, wędrówki, panorama, AR.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - Mapa MapLibre, domyślnie OpenStreetMap; w ciemnym motywie ciemna. Otwiera się na wszystkich węzłach.
 - **Mapy offline:** pobieranie obszaru (promień do 1000 km, wybór szczegółowości).
@@ -223,7 +356,16 @@ Pokazuje ruch w sieci, którego zwykle nie widać. Dwa źródła (naraz jedno): 
 - **Wędrówki** także: połączenie z Health Connect / Apple Zdrowie, zapis zasięgu z eksportem CSV i GeoJSON, wybór źródła pozycji, tryb ciszy, „Odtwórz wędrówkę” u odbiorcy. „Pokaż na mapie” pod wykresem zaznacza na trasie wybraną chwilę.
 - **Panorama terenu:** budynki, lasy, jakość do wyboru, teren zapisywany do pracy bez internetu (do 100 km).
 
-## Mesh Link Planer
+</details>
+
+<a id="pl-planner"></a>
+
+## 📐 Mesh Link Planer
+
+Łącza, zasięg, najlepsze miejsce, anteny.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 Planer zasięgu radiowego wbudowany w aplikację (model ITM / Longley-Rice).
 
@@ -240,13 +382,31 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - Porównanie wyników (do 12) i eksport także do JSON. Punkty A i B wybierasz samodzielnie; bez danych terenu wynik jest częściowy i planer to mówi.
 - Kalkulator ma 13 typów anten, „Moje anteny”, „Użyj w planerze” i zapis wyniku.
 
-## Jakość sygnału i korekta LNA
+</details>
+
+<a id="pl-signal"></a>
+
+## 📶 Jakość sygnału i korekta LNA
+
+Kolory i korekta LNA.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - Ocena sygnału (SNR względem presetu, RSSI może ją obniżyć) w czterech kolorach: złoty (dobry), czerwony (wystarczający), fioletowy (słaby), biały (brak).
 - **Korekta LNA:** jeśli masz wzmacniacz odbiorczy, wpisujesz jego wzmocnienie, a aplikacja poprawia pokazywany szum i RSSI. Osobno dla własnego urządzenia i dla innych węzłów; surowe dane zostają bez zmian.
 - Wartość szumu tła z własnymi progami kolorów, wykresy i historia z uwzględnioną korektą.
 
-## Aktualizacja oprogramowania radia
+</details>
+
+<a id="pl-firmware"></a>
+
+## 🔧 Aktualizacja oprogramowania radia
+
+USB i Bluetooth, bez web flashera.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - Wybór **„Oryginalne” albo „Nasze MT_SW”**, z listą modeli i wersji. Nasze pobiera się z kontrolą sumy i można je zapisać, by wgrać bez internetu.
 - Zakładki „Podłączone urządzenie” i „Inne urządzenie”; przez USB lub Bluetooth. Można wgrać własny plik, także na urządzenie spoza listy (z ostrzeżeniem).
@@ -258,7 +418,16 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - **Bootloader:** wersja urządzenia, aktualizacja przez Bluetooth i USB (także własny plik), zapisane bootloadery i wydania do użycia w terenie; czyszczenie nRF52 przez Bluetooth; wybór rodzaju nieznanego sprzętu.
 - Czysta instalacja ESP32 sama pobiera plik fabryczny; kompresja, prędkość do 921600, kontrola rozmiaru pliku.
 
-## Wygląd i wygoda
+</details>
+
+<a id="pl-look"></a>
+
+## 🎨 Wygląd i wygoda
+
+Motywy, animacje, dla leworęcznych.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - Nazwa MT_SW_APP, własna ikona i paleta złoto/granat; instaluje się obok oryginalnej aplikacji.
 - Jeden ekran **Wygląd**: motywy (także „Nasycony”), jaskrawość, czcionki, rozmiar interfejsu, ikona, pływający dolny pasek.
@@ -269,7 +438,16 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - Przyciski szkło/klasyczne, style plakietek węzłów, skala interfejsu 50–200%, wybór czcionki i jej grubości (osobno tytuły), suwak szybkości przewijania list, „Nowe wiadomości poniżej”.
 - Powiadomienia o nowych wersjach: sprawdzanie dwa razy dziennie, przypomnienie co dwa dni; wersje testowe opcjonalnie. Testowe powiadomienia.
 
-## Widżety, asystent i gierki
+</details>
+
+<a id="pl-extras"></a>
+
+## 🧩 Widżety, asystent i gierki
+
+Widżety, asystent, gierki.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - **Widżety** (Android, iPhone/iPad): statystyki MT_SW, SOS, statystyki lokalne, śledzenie węzła, telemetria, wiadomości, trasa, mapa węzłów; przyciski w szybkich ustawieniach i Centrum sterowania, Live Activity na iPhonie.
 - **Asystent, tłumacz i dyktowanie** działają na urządzeniu; modele pobiera się w aplikacji. W przeglądarce wybór modeli jest mniejszy.
@@ -277,7 +455,16 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - **Asystent** odpowiada na pytania o sieć i aplikację, liczy (np. długość dipola, EIRP, czas nadawania), szuka w wiadomościach, otwiera ekrany przyciskami, czyta na głos, pamięta rozmowy; internet tylko po włączeniu. Modele pobierasz i usuwasz osobno.
 - **Gierki** mają instrukcje, rekordy i możliwość skasowania postępu; Łącznik ma 12 poziomów.
 
-## Dane, kopie i prywatność
+</details>
+
+<a id="pl-data"></a>
+
+## 🔐 Dane, kopie i prywatność
+
+Kopie danych, bez zbierania statystyk.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - **Kopia danych aplikacji:** jeden plik z danymi radia, ustawieniami i tym, co trzymasz w aplikacji; osobno kopia samych ustawień lub wyglądu. Pliki działają na różnych platformach.
 - **Kopia kluczy** urządzenia w szyfrowanym magazynie (poza przeglądarką).
@@ -285,7 +472,16 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - Logi do zgłaszania błędów zostają u Ciebie, dopóki sam ich nie wyślesz. Aplikacja nie zbiera statystyk ani raportów o awariach ([PRIVACY.md](PRIVACY.md)).
 - Dane węzłów i wiadomości wysłane do sieci mogą być publicznie widoczne w Internecie — mówią o tym warunki przy pierwszym uruchomieniu; bez zgody aplikacja się zamyka.
 
-## Pomoc, zgłoszenia i wsparcie
+</details>
+
+<a id="pl-help"></a>
+
+## 🤝 Pomoc, zgłoszenia i wsparcie
+
+Zgłoszenia i Ko-fi.
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - **Zgłoś błąd lub pomysł** w ustawieniach: odnośniki do Discorda, WhatsApp i Signal.
 - Ekran powitalny z opisem naszych funkcji i pełna dokumentacja po polsku w aplikacji.
@@ -293,7 +489,14 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
 - **Wesprzyj projekt** (Ko-fi): dobrowolne wpłaty trafiają na konto dewelopera aplikacji (spontanicznemajsterkowanie), który dzieli je na potrzeby ekipy (cheaterenator – MT_SW_FIRMWARE, kamkom21 – lokalny bot).
 - Do nas można też napisać przez samą sieć mesh w województwie świętokrzyskim.
 
-## Licencje i podziękowania
+</details>
+
+<a id="pl-licences"></a>
+
+## 📚 Licencje i podziękowania
+
+<details>
+<summary><b>Szczegóły</b></summary>
 
 - Połączenie z urządzeniem: biblioteka Meshtastic SDK (org.meshtastic sdk), licencja GPL-3.0.
 - **Mesh Link Planer – źródła i licencje:**
@@ -307,11 +510,17 @@ Wyniki to przewidywania, nie gwarancja zasięgu.
   - Dane kabli i złączy: karty katalogowe producentów (Times Microwave, Belden, Huber+Suhner, SSB-Electronic, CommScope/Andrew, Fairview Microwave i inni); wartości przybliżone są oznaczone w planerze — szczegóły w [docs/planner-cable-sources.md](docs/planner-cable-sources.md)
 - Program na licencji GPL v3, bez żadnej gwarancji. Wyniki planera są predykcjami, a nie gwarancją zasięgu.
 
-## Podziękowania
+</details>
+
+<a id="pl-credits"></a>
+
+## 🙏 Podziękowania
 
 - Za korektę tłumaczeń oraz część pomysłów na nowe funkcje odpowiada [cheaterenator](https://github.com/cheaterenator).
 
-## Licencja, nazwa i cudze treści
+<a id="pl-license"></a>
+
+## 📜 Licencja, nazwa i cudze treści
 
 Kod jest otwarty, na licencji GNU GPL v3 — możesz go używać, zmieniać i udostępniać dalej na jej zasadach. Prosimy o dobre praktyki:
 
@@ -328,7 +537,9 @@ Zgodność z GPL v3: pełny tekst licencji jest w pliku [LICENSE](LICENSE), a w 
 
 **Znak towarowy:** Meshtastic® jest zarejestrowanym znakiem towarowym Meshtastic LLC. MT_SW_APP to zmodyfikowany fork aplikacji Meshtastic-Android; nie jest powiązany z projektem Meshtastic ani przez niego zatwierdzony.
 
-## Status i zastrzeżenia
+<a id="pl-status"></a>
+
+## ℹ️ Status i zastrzeżenia
 
 - Wydania i wersje testowe są na [stronie wydań](https://github.com/MT-SW/MT_SW_APP/releases); bieżące zmiany na gałęzi `main`.
 - Pełna lista zmian: [CHANGELOG.md](CHANGELOG.md) (sekcja „MT_SW — zmiany forka”).
@@ -337,23 +548,46 @@ Zgodność z GPL v3: pełny tekst licencji jest w pliku [LICENSE](LICENSE), a w 
 ---
 *Bazuje na [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android). Nieoficjalny, niezwiązany z Meshtastic LLC.*
 
+---
 
+<a id="en"></a>
 
-____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
-
-
-
-# MT_SW_APP — the MT_SW network app
+# 🇬🇧 English
 
 An app for LoRa mesh radio networks, developed for the **Świętokrzyskie** network ([mt-sw.pl](https://mt-sw.pl)) but useful in any network of this kind. It connects to a radio over Bluetooth, Wi-Fi or USB and lets you send messages, see nodes on a map, check the health of the network and configure the device. It is a modified, unofficial version (fork) of [Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android): it has what the original has, plus the additions described below.
 
 **Runs on:** Android, desktop (Windows, macOS on Apple processors, Linux), iPhone and iPad, and the web browser. The TV version is not released yet. Downloads are on the [releases page](https://github.com/MT-SW/MT_SW_APP/releases), the list of changes is in [CHANGELOG.md](CHANGELOG.md).
 
-**Contents:** [Installation](#installation-and-requirements) · [Platforms](#platforms) · [Devices](#connecting-and-several-devices) · [Messages](#messages) · [SOS](#sos-and-safety-in-the-field) · [Nodes](#nodes) · [Remote management](#remote-management) · [Network health](#network-health-and-diagnostics) · [Sniffer](#sniffer-1) · [Map](#map-and-terrain) · [Planner](#mesh-link-planner) · [Signal](#signal-quality-and-lna-correction) · [Radio firmware](#radio-firmware-update) · [Look](#look-and-comfort) · [Extras](#widgets-assistant-and-games) · [Data and privacy](#data-backups-and-privacy) · [Help](#help-reports-and-support) · [Licence](#licence-name-and-third-party-content)
-
 Most of our additions are in **Settings → MT_SW features**; fuller descriptions are in the app: Help and documentation → "MT_SW features".
 
-## Installation and requirements
+**Contents:** [What it does](#en-features) · [Installation](#en-install) · [Support the project](#en-help) · [Licence](#en-license) · [Change list](CHANGELOG.md)
+
+<a id="en-features"></a>
+
+## ✨ What it does
+
+| | Area | In short |
+|---|---|---|
+| 💻 | [**Platforms**](#en-platforms) | where it runs |
+| 📟 | [**Devices**](#en-devices) | up to three radios at once, separate windows |
+| 💬 | [**Messages**](#en-messages) | send later, fill in from the internet, translator |
+| 🆘 | [**SOS and safety**](#en-sos) | alarm with your position, return guard |
+| 📡 | [**Nodes**](#en-nodes) | list, node watch, cleanup, labels |
+| 🎛️ | [**Remote management**](#en-remote) | GPIO, lists and contacts over the mesh |
+| ❤️ | [**Network health**](#en-health) | node ratings, charts, reports |
+| 🔍 | [**Sniffer**](#en-sniffer) | traffic from the radio and MQTT |
+| 🗺️ | [**Map and terrain**](#en-map) | offline, hikes, panorama, AR |
+| 📐 | [**Mesh Link Planner**](#en-planner) | links, coverage, best spot, antennas |
+| 📶 | [**Signal quality**](#en-signal) | colours and LNA correction |
+| 🔧 | [**Radio update**](#en-firmware) | USB and Bluetooth, no web flasher |
+| 🎨 | [**Look and comfort**](#en-look) | themes, animations, left-handed layout |
+| 🧩 | [**Extras**](#en-extras) | widgets, assistant, games |
+| 🔐 | [**Data and privacy**](#en-data) | backups, no statistics collected |
+| 🤝 | [**Help and support**](#en-help) | reports and Ko-fi |
+
+<a id="en-install"></a>
+
+## 📦 Installation and requirements
 
 Files are on the [releases page](https://github.com/MT-SW/MT_SW_APP/releases) (a given release may not have all of them).
 
@@ -386,7 +620,8 @@ Then open `http://localhost:8765`. Serving over the network with https is descri
 
 Building from source: `./kotlin` (the JDK is downloaded automatically); Linux ARM64 can be built yourself with `scripts/desktop-release.sh`.
 
-### Installing on iPhone and iPad, step by step
+<details>
+<summary><b>Installing on iPhone and iPad, step by step</b></summary>
 
 You need: an iPhone or iPad with iOS 17.5 or newer, a computer (Windows or Mac), a cable, your own Apple ID (a free one is enough) and the `.ipa` file from the [releases page](https://github.com/MT-SW/MT_SW_APP/releases). The app is not in the App Store.
 
@@ -412,11 +647,16 @@ You need: an iPhone or iPad with iOS 17.5 or newer, a computer (Windows or Mac),
 - A free Apple ID allows at most 3 such apps at a time (AltStore counts too).
 - Updating: install the new `.ipa` the same way, with the same Apple ID and **without deleting** the old app, so the data stays. Make a data backup in the app first.
 
-## Platforms
+</details>
+
+<a id="en-platforms"></a>
+
+## 💻 Platforms
 
 All versions are built from one code base (Kotlin and Compose Multiplatform), so they look and behave the same. Differences come from what the device can do.
 
-### iPhone and iPad
+<details>
+<summary><b>iPhone and iPad</b></summary>
 
 The original Meshtastic-Android app has no iOS version; ours does. It works in portrait and landscape, connects to the radio over Bluetooth and Wi-Fi (with network search), uses notifications, GPS, compass, barometer, microphone and camera, opens `meshtastic://` links (channels, contacts) and updates the radio firmware.
 
@@ -429,7 +669,10 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 - Choice of app icon style (light, dark, clear, tinted or as the system). Chart screens on iPad: chart on top, list below.
 - A Mac is not needed for the installation itself; Bluetooth does not work in the simulator.
 
-### Desktop
+</details>
+
+<details>
+<summary><b>Desktop</b></summary>
 
 - Installers: Windows (.msi, .exe), macOS (.dmg), Linux (.flatpak, .deb, .rpm, AppImage). A new version installs over the old one.
 - Start with the computer, also hidden in the tray.
@@ -439,7 +682,10 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 - Saving and loading the device configuration to a file.
 - One copy of the program, a tray icon, a data folder of your choice.
 
-### Browser
+</details>
+
+<details>
+<summary><b>Browser</b></summary>
 
 - The same features with nothing to install. USB and Bluetooth work in Chrome, Edge and Opera, over https or on localhost.
 - For security reasons there is no backup of device keys and no remembering of lockdown passphrases.
@@ -450,14 +696,26 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 - Also: several photos at once, ringtone preview, camera view with the mesh overlay (phone and tablet), statistics sync between radios, a turnable 3D model.
 - "Report a bug or idea" downloads one file with the note and the log to attach in the group.
 
-### TV (Android TV / Google TV)
+</details>
+
+<details>
+<summary><b>TV (Android TV / Google TV)</b></summary>
 
 > The TV version is not tested yet and we are not releasing it for now.
 
 It is the ordinary APK with maps without Google services (fdroid). Remote control, also for the games, SOS alarm, map, radio screen and horizon view. A TV shows no notifications and usually has no camera or NFC. See Settings → "On a TV".
 The Chirpy Hop game: OK starts and stops. A new version installs over the old one (data stays) and the app announces it at start. Choosing files works only if the TV has a window for it; links appear as a QR code for your phone.
 
-## Connecting and several devices
+</details>
+
+<a id="en-devices"></a>
+
+## 📟 Connecting and several devices
+
+Up to three radios at once, separate windows.
+
+<details>
+<summary><b>Details</b></summary>
 
 - **Connection center:** up to three saved devices, each with a permanent connection, in the background too. The chooser in the top bar only switches the view and disconnects nothing. Every device has its own database, and those in the background keep collecting messages, nodes, positions and telemetry.
 - **A separate window for a device** (desktop and browser): the whole app with a second device in its own window or tab, with its own settings and history.
@@ -473,7 +731,16 @@ The Chirpy Hop game: OK starts and stops. A new version installs over the old on
 - **Radio Wi-Fi:** scan for networks and send the chosen one to the radio.
 - Signal strength of the phone's Bluetooth and of the device's Wi-Fi (chart, link drops and their reason).
 
-## Messages
+</details>
+
+<a id="en-messages"></a>
+
+## 💬 Messages
+
+Send later, fill in from the internet, translator.
+
+<details>
+<summary><b>Details</b></summary>
 
 - **Long messages** are split into parts and put together by the receiver. People with other apps see the parts with a tag.
 - **Photos:** from the gallery or the camera. The photo goes to a public server and only the link goes over radio (the app warns first). A photo from the viewer can be saved. Previews of images from links are switched on in privacy settings.
@@ -488,7 +755,16 @@ The Chirpy Hop game: OK starts and stops. A new version installs over the old on
 - Sources for filling in: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; MQTT buffer 1 to 24 hours. "Check on the internet" shows the gateways that received a message.
 - **Translator:** a message, text before sending or a whole channel; translations can be saved to a file. **Dictation:** the "Dictate" button. In the browser, messages can also be translated by the browser's built-in translator.
 
-## SOS and safety in the field
+</details>
+
+<a id="en-sos"></a>
+
+## 🆘 SOS and safety in the field
+
+Alarm with your position, return guard.
+
+<details>
+<summary><b>Details</b></summary>
 
 - **Sending SOS:** a button in the top bar (hold it) and a big button on the SOS screen. The alarm with your position goes to chosen channels and nodes.
 - **Receiving SOS:** a screen with a big sign and a siren until you confirm (on a phone also when locked, with vibration and torch), ready answers and "Show on the map". Only an SOS sent from this app starts the alarm, not ordinary text.
@@ -499,7 +775,16 @@ The Chirpy Hop game: OK starts and stops. A new version installs over the old on
 - Shortcuts: an Android quick settings tile and the Siri shortcut "SOS MT_SW".
 - The return guard reminds you before the time and sends an SOS 10 minutes after it without a confirmation.
 
-## Nodes
+</details>
+
+<a id="en-nodes"></a>
+
+## 📡 Nodes
+
+List, node watch, cleanup, labels.
+
+<details>
+<summary><b>Details</b></summary>
 
 - A search that filters the list as you type, the relay node's name ("via…") and the hop count on the list. Hops are also drawn as a row of dashes, on received messages too.
 - **Activity status:** whether someone is connected to a node.
@@ -514,7 +799,16 @@ The Chirpy Hop game: OK starts and stops. A new version installs over the old on
 - An extra line on the list (air, packets, voltage, hardware), the neighbour window on tapping the icon.
 - Cleanup: threshold 1–90 days, checked every 1–30 days (off by default), also nodes with a mismatched key.
 
-## Remote management
+</details>
+
+<a id="en-remote"></a>
+
+## 🎛️ Remote management
+
+GPIO, lists and contacts over the mesh.
+
+<details>
+<summary><b>Details</b></summary>
 
 - **Remote GPIO:** read and set pins of another node (Remote Hardware module and exchanged keys); instructions are under "i" on the GPIO card.
 - **Remote favourites, ignored and contacts** over the LoRa mesh, with delivery confirmation. Pick many nodes at once or type the ID of a node that is not on your list. With MT_SW_FIRMWARE v3 and an admin key you can see the remote lists.
@@ -524,7 +818,16 @@ The Chirpy Hop game: OK starts and stops. A new version installs over the old on
 - Transparent mode warning (the device only passes signals to another program).
 - GPIO buttons work after keys are exchanged with the node; `/ping`, `/hello` and `/test` also work for nodes whose role blocks ordinary messages.
 
-## Network health and diagnostics
+</details>
+
+<a id="en-health"></a>
+
+## ❤️ Network health and diagnostics
+
+Node ratings, charts, reports.
+
+<details>
+<summary><b>Details</b></summary>
 
 **Network health** is a separate tab that the original does not have:
 
@@ -540,7 +843,16 @@ Also: statistics shared between the databases of different radios, attaching sta
 - Filter by rating (tap a count, e.g. "Bad"), four chart views (line, gauge, bars, heat map), skipping readings with a wrong time, a collapsing summary card.
 - Node resources (CPU, memory) need MT_SW_FIRMWARE. Diagnostic results can be saved and shared.
 
-## Sniffer
+</details>
+
+<a id="en-sniffer"></a>
+
+## 🔍 Sniffer
+
+Traffic from the radio and MQTT.
+
+<details>
+<summary><b>Details</b></summary>
 
 Shows mesh traffic you normally do not see. Two sources (one at a time): **Radio** (what the connected device hears) and **MQTT** (traffic on the broker).
 
@@ -551,7 +863,16 @@ Shows mesh traffic you normally do not see. Two sources (one at a time): **Radio
 - The **debug panel** also has a tab with the radio's own logs.
 - Confirmation before enabling (MQTT interrupts "MQTT proxy on this phone" meanwhile), hiding your own node's frames, the log stays until cleared.
 
-## Map and terrain
+</details>
+
+<a id="en-map"></a>
+
+## 🗺️ Map and terrain
+
+Offline, hikes, panorama, AR.
+
+<details>
+<summary><b>Details</b></summary>
 
 - A MapLibre map, OpenStreetMap by default, dark in a dark theme. It opens framed on all nodes.
 - **Offline maps:** downloading an area (radius up to 1000 km, choice of detail).
@@ -568,7 +889,16 @@ Shows mesh traffic you normally do not see. Two sources (one at a time): **Radio
 - **Hikes** also: Health Connect / Apple Health, coverage log with CSV and GeoJSON export, choice of position source, quiet mode, "Replay the hike" for the receiver. "Show on map" under a chart marks the chosen moment on the route.
 - **Terrain panorama:** buildings, forests, selectable quality, terrain saved for offline use (up to 100 km).
 
-## Mesh Link Planner
+</details>
+
+<a id="en-planner"></a>
+
+## 📐 Mesh Link Planner
+
+Links, coverage, best spot, antennas.
+
+<details>
+<summary><b>Details</b></summary>
 
 A radio coverage planner built into the app (ITM / Longley-Rice model).
 
@@ -585,13 +915,31 @@ Results are predictions, not guarantees of coverage.
 - Comparison of results (up to 12) and export also to JSON. You choose points A and B yourself; without terrain data the result is partial and the planner says so.
 - The calculator has 13 antenna types, "My antennas", "Use in the planner" and saving the result.
 
-## Signal quality and LNA correction
+</details>
+
+<a id="en-signal"></a>
+
+## 📶 Signal quality and LNA correction
+
+Colours and LNA correction.
+
+<details>
+<summary><b>Details</b></summary>
 
 - A signal rating (SNR against the preset, RSSI can lower it) in four colours: gold (good), red (sufficient), purple (weak), white (none).
 - **LNA correction:** if you have a receive amplifier, enter its gain and the app corrects the displayed noise and RSSI. Separately for your own device and other nodes; raw data is unchanged.
 - The noise floor with its own colour thresholds; charts and history include the correction.
 
-## Radio firmware update
+</details>
+
+<a id="en-firmware"></a>
+
+## 🔧 Radio firmware update
+
+USB and Bluetooth, no web flasher.
+
+<details>
+<summary><b>Details</b></summary>
 
 - Choose **"Original" or "Our MT_SW"**, with lists of models and versions. Ours is downloaded with a checksum check and can be saved to be flashed without internet.
 - "Connected device" and "Other device" tabs; over USB or Bluetooth. You can flash your own file, also to a device missing from the list (with a warning).
@@ -603,7 +951,16 @@ Results are predictions, not guarantees of coverage.
 - **Bootloader:** the device's version, update over Bluetooth and USB (also your own file), saved bootloaders and releases for use in the field; nRF52 erase over Bluetooth; choosing the type of unknown hardware.
 - A clean ESP32 install downloads the factory file itself; compression, speed up to 921600, file size check.
 
-## Look and comfort
+</details>
+
+<a id="en-look"></a>
+
+## 🎨 Look and comfort
+
+Themes, animations, left-handed layout.
+
+<details>
+<summary><b>Details</b></summary>
 
 - The name MT_SW_APP, its own icon and a gold/navy palette; installs next to the original app.
 - One **Look** screen: themes (also "Saturated"), colour intensity, fonts, interface size, icon, floating bottom bar.
@@ -614,7 +971,16 @@ Results are predictions, not guarantees of coverage.
 - Glass or classic buttons, node chip styles, interface scale 50–200%, font and weight choice (titles separately), list scrolling speed slider, "New messages below".
 - New version notifications: checked twice a day, reminder every two days; test versions optional. Test notifications.
 
-## Widgets, assistant and games
+</details>
+
+<a id="en-extras"></a>
+
+## 🧩 Widgets, assistant and games
+
+Widgets, assistant, games.
+
+<details>
+<summary><b>Details</b></summary>
 
 - **Widgets** (Android, iPhone/iPad): MT_SW statistics, SOS, local stats, node tracker, telemetry, messages, traceroute, node map; quick settings and Control Center buttons, a Live Activity on iPhone.
 - **Assistant, translator and dictation** run on the device; models are downloaded in the app. The browser offers fewer models.
@@ -622,7 +988,16 @@ Results are predictions, not guarantees of coverage.
 - The **assistant** answers questions about the mesh and the app, calculates (e.g. dipole length, EIRP, airtime), searches messages, opens screens with buttons, reads aloud, keeps conversations; internet only when enabled. Models are downloaded and removed separately.
 - **Games** have instructions, best scores and a way to delete progress; Linker has 12 levels.
 
-## Data, backups and privacy
+</details>
+
+<a id="en-data"></a>
+
+## 🔐 Data, backups and privacy
+
+Backups, no statistics collected.
+
+<details>
+<summary><b>Details</b></summary>
 
 - **App data backup:** one file with the radio's data, the settings and what you keep in the app; separate backups of settings or look only. Files work across platforms.
 - **Backup of device keys** in an encrypted store (not in the browser).
@@ -630,7 +1005,16 @@ Results are predictions, not guarantees of coverage.
 - Logs for bug reports stay with you until you send them. The app collects no analytics or crash reports ([PRIVACY.md](PRIVACY.md)).
 - Node data and messages sent into the mesh may be publicly visible on the Internet — the terms on first start say so; without consent the app closes.
 
-## Help, reports and support
+</details>
+
+<a id="en-help"></a>
+
+## 🤝 Help, reports and support
+
+Reports and Ko-fi.
+
+<details>
+<summary><b>Details</b></summary>
 
 - **Report a bug or idea** in settings: links to Discord, WhatsApp and Signal.
 - A welcome screen describing our features and documentation inside the app.
@@ -638,7 +1022,14 @@ Results are predictions, not guarantees of coverage.
 - **Support the project** (Ko-fi): voluntary donations go to the account of the app developer (spontanicznemajsterkowanie), who shares them among the team's needs (cheaterenator – MT_SW_FIRMWARE, kamkom21 – local bot).
 - You can also write to us over the mesh network itself in the Świętokrzyskie region.
 
-## Licences and credits
+</details>
+
+<a id="en-licences"></a>
+
+## 📚 Licences and credits
+
+<details>
+<summary><b>Details</b></summary>
 
 - Connection to the device: the Meshtastic SDK library (org.meshtastic sdk), GPL-3.0 licence.
 - **Mesh Link Planner – sources and licences:**
@@ -652,11 +1043,17 @@ Results are predictions, not guarantees of coverage.
   - Cable and connector data: manufacturers' data sheets (Times Microwave, Belden, Huber+Suhner, SSB-Electronic, CommScope/Andrew, Fairview Microwave and others); approximate values are marked in the planner — see [docs/planner-cable-sources.md](docs/planner-cable-sources.md)
 - Released under GPL v3, with no warranty. Planner results are predictions, not guarantees of coverage.
 
-## Credits
+</details>
+
+<a id="en-credits"></a>
+
+## 🙏 Credits
 
 - Translation corrections and some new feature ideas courtesy of [cheaterenator](https://github.com/cheaterenator).
 
-## Licence, name and third-party content
+<a id="en-license"></a>
+
+## 📜 Licence, name and third-party content
 
 The code is open, under the GNU GPL v3 — you may use, modify and redistribute it under its terms. We kindly ask for good practice:
 
@@ -673,7 +1070,9 @@ GPL v3 compliance: the full license text is in the [LICENSE](LICENSE) file, and 
 
 **Trademark:** Meshtastic® is a registered trademark of Meshtastic LLC. MT_SW_APP is a modified fork of Meshtastic-Android; it is not affiliated with or endorsed by the Meshtastic project.
 
-## Status and caveats
+<a id="en-status"></a>
+
+## ℹ️ Status and caveats
 
 - Releases and test versions are on the [releases page](https://github.com/MT-SW/MT_SW_APP/releases); current changes are on the `main` branch.
 - Full list of changes: [CHANGELOG.md](CHANGELOG.md) (section “MT_SW — fork changes”).
