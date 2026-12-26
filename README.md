@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="webApp/resources/icons/icon_clear.png" alt="MT_SW" width="160">
+<img src=".github/assets/mtsw-icon.png" alt="MT_SW" width="160">
 
 # MT_SW_APP
 
