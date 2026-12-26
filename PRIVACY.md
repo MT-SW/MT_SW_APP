@@ -37,6 +37,7 @@ Przy każdym takim połączeniu zewnętrzna usługa widzi twój adres IP:
 - **Aktualizacja firmware** — z serwisu GitHub, tylko gdy ją uruchomisz.
 - **Zdjęcia w czacie** — jeśli wybierzesz „Wyślij”, zdjęcie jest wysyłane na publiczny serwer zdjęć (catbox.moe, a gdy jest niedostępny: litterbox.catbox.moe lub uguu.se), niezwiązany z MT_SW. Przed wysłaniem pytamy o zgodę i opisujemy, dokąd trafia zdjęcie. Każdy, kto zna link, może je zobaczyć, a aplikacja nie może go usunąć.
 - **MQTT** — jeśli skonfigurujesz własny serwer MQTT, dane idą na ten serwer.
+- **Uzupełnij z sieci** — tylko gdy z tego korzystasz: aplikacja pyta wybrane przez ciebie strony zapisujące ruch w sieci (np. MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh) o dawne wiadomości kanałów i o bramki, które odebrały wiadomość.
 
 ## Zgoda na warunki korzystania
 
@@ -56,7 +57,7 @@ Pytania i zgłoszenia (także dotyczące treści od innych użytkowników): zak�
 
 ## Zmiany
 
-Zmiany tej polityki będą w historii repozytorium. Data ostatniej zmiany: 2026-11-05.
+Zmiany tej polityki będą w historii repozytorium. Data ostatniej zmiany: 2026-12-26.
 
 ---
 
@@ -73,7 +74,7 @@ Zmiany tej polityki będą w historii repozytorium. Data ostatniej zmiany: 2026-
 
 ## What data it handles and why
 
-Everything is stored locally on your device (messages, nodes, settings, logs) until you delete it.
+Everything is stored locally on your device (messages, nodes, settings, logs) until you delete it. The only data that can reach the developers is logs from the app, from our other software and from hardware that you choose to share yourself to diagnose problems.
 
 - **Messages, positions and node data** — go through your radio into the mesh network. Other users of the network can receive them. If the radio has channel encryption on, the content is encrypted with the channel key. The app has no control over what recipients do with them.
 - **Phone location** — only if you turn it on: to show your position on the map and (optionally) to send it to the mesh.
@@ -93,6 +94,7 @@ With each such connection the outside service sees your IP address:
 - **Firmware update** — from GitHub, only when you start it.
 - **Chat pictures** — if you choose "Send", the picture is uploaded to a public picture host (catbox.moe, or, when unavailable, litterbox.catbox.moe or uguu.se), which is not connected to MT_SW. We ask for your permission first and explain where the picture goes. Anyone with the link can see it, and the app cannot delete it.
 - **MQTT** — if you configure your own MQTT server, data goes to that server.
+- **Fill in from the internet** — only when you use it: the app asks the traffic recording sites you chose (e.g. MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh) for past channel messages and for the gateways that received a message.
 
 ## Consent to the terms of use
 
@@ -112,4 +114,4 @@ Questions and reports (including about content from other users): the **Issues**
 
 ## Changes
 
-Changes to this policy are kept in the repository history. Last changed: 2026-11-05.
+Changes to this policy are kept in the repository history. Last changed: 2026-12-26.

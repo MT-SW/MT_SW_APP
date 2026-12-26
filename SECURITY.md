@@ -1,15 +1,13 @@
-> **MT_SW_APP:** Podatności w tym forku zgłaszaj prywatnie w zakładce Security repozytorium https://github.com/MT-SW/MT_SW_APP. / Report vulnerabilities in this fork privately via the Security tab of https://github.com/MT-SW/MT_SW_APP.
+# Bezpieczeństwo / Security
 
+## Po polsku
 
-# Security Policy
+Poprawki bezpieczeństwa dostaje tylko najnowsze wydanie MT_SW_APP.
 
-## Supported Versions
+Lukę zgłoś **prywatnie**: zakładka [Security](https://github.com/MT-SW/MT_SW_APP/security) → „Report a vulnerability”. Jeśli nie możesz, napisz do nas przez nasze kanały, bez szczegółów, a umówimy się na prywatny kontakt. Nie opisuj luki w publicznym zgłoszeniu. Napisz, której wersji i systemu dotyczy i jak ją powtórzyć.
 
-| App Version      | Supported          |
-| ---------------- | ------------------ |
-| 2.8.x            | :white_check_mark: |
-| <= 2.7.x         | :x:                |
+## English
 
-## Reporting a Vulnerability
+Only the latest MT_SW_APP release gets security fixes.
 
-We support the private reporting of potential security vulnerabilities. Please go to the Security tab to file a report with a description of the potential vulnerability and reproduction scripts (preferred) or steps, and our developers will review.
+Report a vulnerability **privately**: the [Security](https://github.com/MT-SW/MT_SW_APP/security) tab → "Report a vulnerability". If you cannot, write to us through our channels without details and we will arrange a private contact. Do not describe it in a public issue. Tell us the version and system affected and how to reproduce it.

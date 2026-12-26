@@ -1,4 +1,4 @@
-# `:desktopApp` — Meshtastic Desktop
+# `:desktopApp` — MT_SW_APP na komputer / desktop
 
 The Compose Desktop host for the shared KMP module graph. It runs the same `core:*` modules and the same `feature:*` screens and Navigation 3 graphs as the Android app, and adds only what a JVM desktop needs: the window and tray, native notifications, and packaging. Its TCP, serial/USB and BLE radio links come from `core:data` (`DesktopRadioLinks`).
 
@@ -29,9 +29,7 @@ The packaged app sets no `-Xmx`, so the JVM's default maximum heap applies, a qu
 
 ## Distribution
 
-Releases ship the installers on [GitHub Releases](https://github.com/meshtastic/Meshtastic-Android/releases). The [Flathub](https://flathub.org/apps/org.meshtastic.MeshtasticDesktop) listing is updated by a PR that each production release opens when `FLATHUB_TOKEN` is set (`RELEASE_PROCESS.md` → Flatpak). `RELEASE_PROCESS.md` covers signing and the store workflows.
-
-A Homebrew cask is rendered from `.github/homebrew/meshtastic-desktop.rb` by the `update-homebrew-cask` job in `promote.yml`, which opens a PR against [meshtastic/homebrew-tap](https://github.com/meshtastic/homebrew-tap) on each production release when `HOMEBREW_TAP_TOKEN` is set. `brew install --cask meshtastic/tap/meshtastic-desktop` works once one of those PRs has merged. The cask is Apple silicon only.
+Releases ship the installers on [MT-SW GitHub Releases](https://github.com/MT-SW/MT_SW_APP/releases). This fork publishes on GitHub only: no Flathub, Homebrew or store listings ([RELEASE_PROCESS.md](../RELEASE_PROCESS.md)).
 
 ## ProGuard / Minification
 

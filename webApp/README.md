@@ -30,16 +30,7 @@ The Toolchain copies the npm packages a klib declares into `vendors/` and writes
 
 ## Hosting
 
-The distribution directory is a static site: serve it from any web server that sends `.wasm` as `application/wasm`. Each release attaches it as `meshtastic-web-<version>.zip`, and again as `meshtastic-web-<version>.tar` for the meshtasticd packages: every file gzipped on its own, the layout of meshtastic/web's `build.tar`. Unpack it with `tar -xf` then `gzip -dr`.
-
-The project hosts two copies on Vercel, deployed by `.github/actions/vercel-deploy` as prebuilt static output, so no Vercel build runs:
-
-| Site | Source | Workflow |
-| --- | --- | --- |
-| app.meshtastic.org | the newest production release's zip | `web-stable.yml`, dispatched by a production promotion or by hand with a tag |
-| app-snapshot.meshtastic.org | `main`, versioned `<version>-SNAPSHOT` | `web-snapshot.yml`, on every push to `main` |
-
-Each job reads its Vercel token and project ids from its GitHub environment (`web-stable`, `web-snapshot`), and both environments admit only `main`. The two sites are separate origins, so each keeps its own database, settings and paired radios.
+The distribution directory is a static site. MT_SW releases ship it with our own server (`server/web/server.py`), see [server/web/README.md](../server/web/README.md). This fork hosts no public copy.
 
 For any other host:
 

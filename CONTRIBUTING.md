@@ -1,179 +1,103 @@
-> **MT_SW_APP (PL):** To jest zmodyfikowana wersja aplikacji Meshtastic® (fork, GPL-3.0). Zgłoszenia i propozycje: https://github.com/MT-SW/MT_SW_APP. Poniżej opis procesu oryginału; w tym forku obowiązują dodatkowo nasze zasady pracy (build przez Kotlin Toolchain, polskie tłumaczenia mają pierwszeństwo, zmiany na wszystkich platformach).
->
-> **MT_SW_APP (EN):** This is a modified version of the Meshtastic® app (a fork, GPL-3.0). Issues and ideas: https://github.com/MT-SW/MT_SW_APP. The text below describes the original project's process; this fork adds its own working rules (Kotlin Toolchain build, Polish translations take priority, every change on all platforms).
->
-> Meshtastic® is a registered trademark of Meshtastic LLC. This project is not affiliated with Meshtastic LLC.
+# Współpraca / Contributing
 
+[🇵🇱 Po polsku](#po-polsku) · [🇬🇧 English](#english)
 
-# Contributing to Meshtastic-Android
+---
 
-Thank you for your interest in contributing to Meshtastic-Android! We welcome contributions from everyone.
+## Po polsku
 
-## How to Contribute
+MT_SW_APP to nasza aplikacja sieci LoRa mesh (opis: [README.md](README.md)). Błędy i pomysły możesz zgłosić:
 
-- **Fork the repository** and create your branch from `main`.
-- **Keep each change focused** — one concern per commit.
-- **Test your changes** thoroughly before submitting a pull request.
-- **Submit a pull request** (PR) with a clear description of your changes and the problem they solve.
-- If you are addressing an existing issue, reference it in your PR (for example, `Fixes #123`).
-- First-time contributors are asked to sign the CLA — the CLA-assistant bot will prompt you on your first PR.
+- na GitHubie: [nowe zgłoszenie](https://github.com/MT-SW/MT_SW_APP/issues/new/choose),
+- w aplikacji: Ustawienia → „Zgłoś błąd lub pomysł”,
+- przez nasze kanały: lokalne grupy, Discord, WhatsApp, Signal albo sieć mesh.
 
-## Code Style
+### Dobre zgłoszenie błędu
 
-- Follow the [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) for Kotlin code.
-- Use Android Studio's default formatting settings.
-- Formatting is automated by the `lint` plugin (ktfmt, then ktlint, and the license header). Run `./kotlin do lintFormat` to format your code, and `./kotlin check lint` to check it.
-- Write clear, descriptive variable and function names.
-- Add comments where necessary, especially for complex logic.
-- Keep methods and classes focused and concise.
-- **Strings:** Use localized strings via the **Compose Multiplatform Resource** library in `:core:resources`.
-  - Do **not** use the legacy `androidApp/src/main/res/values/strings.xml`.
-  - **Definition:** Add strings to `core/resources/composeResources/values/strings.xml`.
-  - **Schema strings:** every label and description in the protobufs field metadata is generated into
-    `values/schema_strings.xml`, keyed by schema path (`Res.string.schema_lora_hop_limit`). A settings control
-    that edits one protobuf field uses that key. Do not edit the file or write a `schema_` key by hand
-    (`./kotlin run -m schema-strings -- .` regenerates it); wrong wording is a change to `meshtastic/protobufs`.
-  - **Usage:**
-    ```kotlin
-    import org.jetbrains.compose.resources.stringResource
-    import org.meshtastic.core.resources.Res
-    import org.meshtastic.core.resources.your_string_key
+- krótko: co się dzieje,
+- na czym: system, wersja aplikacji, model i firmware radia,
+- kroki, jak to powtórzyć,
+- czego się spodziewałeś, a co się stało,
+- logi (Ustawienia → Zaawansowane → Panel debugowania) bez haseł, kluczy i cudzych danych. Więcej: [debugging-android.md](debugging-android.md).
 
-    Text(text = stringResource(Res.string.your_string_key))
-    ```
+### Zmiany w kodzie
 
-### Linting
+1. Zrób fork i gałąź od `main`. Jedna zmiana to jeden commit, z opisem po polsku lub angielsku.
+2. Zmiana ma działać na wszystkich platformach: Android, komputer, iPhone/iPad i przeglądarka.
+3. Teksty w aplikacji dodawaj w `core/resources/composeResources` (co najmniej po polsku i angielsku), potem uruchom `python3 scripts/sort-strings.py`.
+4. Zaktualizuj [README.md](README.md) i [CHANGELOG.md](CHANGELOG.md) (po polsku i angielsku).
+5. Sprawdź styl i testy:
 
-Meshtastic-Android uses [Detekt](https://detekt.dev/) for static code analysis and linting of Kotlin code.
+```bash
+./kotlin do lintFormat
+./kotlin check detekt
+./kotlin test -p jvm -p android
+```
 
-- Run `./kotlin check detekt lint` before submitting your pull request to ensure your code passes all lint checks. The detekt plugin has no type resolution, so rules that need the compile classpath are not run; review for them by hand.
-- Fix any Detekt warnings or errors reported in your code.
-- Suppress individual warnings only as a last resort.
-- You can find Detekt configuration in the `config/detekt` directory. If you believe a rule should be changed or suppressed, discuss it in your PR.
+6. Wyślij pull request i napisz, co i po co zmieniasz. Do zmian wyglądu dodaj zrzuty ekranu.
 
-### Testing
+Budowanie: `./kotlin` (JDK pobiera się sam, Gradle nie jest potrzebny). Mapa kodu i zasady: [AGENTS.md](AGENTS.md).
 
-Meshtastic-Android uses unit tests and Android host tests to ensure code quality and reliability.
+### Licencja
 
-- **KMP module tests** live in `test/`, with platform-specific ones in `test@jvm/` and `test@android/`, beside the module's `module.yaml`. `./kotlin test -p jvm` runs them on the JVM and `./kotlin test -p android` as Android host tests.
-- **Android app tests** live in `apps/android-foss/test` and `apps/android-google/test` (Android-only modules keep theirs in `test/`) and run against the plain `android.jar` stubs, which throw for any framework method; code reaches the framework through an interface the test fakes. There is no Robolectric.
-- **Compose UI tests** use the Compose Multiplatform `runComposeUiTest` API in `test` or `test@jvm`, and are the way to test components; no emulator or device tests run in CI.
+Wysyłając zmiany, zgadzasz się, że będą na [licencji GPL v3 lub nowszej](LICENSE), tak jak nasz kod.
 
-#### Guidelines for Testing
+---
 
-- Add or update tests for any new features or bug fixes.
-- Ensure all tests pass by running:
-  - `./kotlin test -p jvm -p android` for unit and Android host tests
-  - `./kotlin build -p iosSimulatorArm64` when touching any KMP module, to compile the iOS target the unit tests don't cover
-  - `./kotlin test -p wasmJs` and `./kotlin build -m webApp` when touching `webApp` or a module that targets `wasmJs` (`webApp/README.md`)
-- For UI components, write JVM Compose tests where possible for faster execution.
-- If your change is difficult to test, explain why in your pull request.
+## English
 
-## Pull Requests
+MT_SW_APP is our LoRa mesh app (see [README.md](README.md)). You can report bugs and ideas:
 
-- Branches use conventional-commit style prefixes, for example `feat/<topic>`:
-    - `feat/` — new user-visible behavior
-    - `fix/` — bug fixes
-    - `chore/` — tooling, deps, CI, cleanup
-    - `docs/` — documentation only
-    - `build/` — build system changes
-    - `ci/` — CI workflow changes
-    - `refactor/` — code structure changes
-    - `test/` — test additions or fixes
-    - `deps/` — dependency updates
-- The branch prefix and a conventional-commit PR title set the PR's changelog label automatically.
-- `release/*` and `automation/*` are reserved for maintainers and automated workflows.
-- Ensure your branch is up to date with the latest `main` branch before submitting a PR.
-- Provide a meaningful title and description for your PR.
-- Include information on how to test and/or replicate if it is not obvious.
-- Include logs where they show the behavior, as a fenced block rather than a screenshot of text. For UI changes see Screenshots below.
-- Be responsive to feedback and make requested changes promptly.
-- Squash commits if requested by a maintainer.
+- on GitHub: [new issue](https://github.com/MT-SW/MT_SW_APP/issues/new/choose),
+- in the app: Settings → "Report a bug or idea",
+- through our channels: local groups, Discord, WhatsApp, Signal or the mesh network.
 
-### Writing the description
+### A good bug report
 
-Delete the tips block from the template first, then:
+- a short summary of what happens,
+- where: system, app version, radio model and firmware,
+- steps to reproduce,
+- what you expected and what actually happened,
+- logs (Settings → Advanced → Debug Panel) without passwords, keys or other people's data. More: [debugging-android.md](debugging-android.md).
 
-- **Lead with why.** One or two sentences on the problem the change solves,
-  before any list of what changed. If it addresses an issue, say `Fixes #123`.
-- **Group what changed** under whichever of these apply, and omit the rest:
-  🌟 New Features · 🛠️ Refactoring & Architecture · 🐛 Bug Fixes ·
-  🧹 Chores (dependencies, formatting, docs).
-- **Call out architecture moves.** Files moving `src@android` → `src`,
-  or Views → Compose, are a KMP migration milestone — say so explicitly rather
-  than leaving it to the diff.
-- **Add a "Testing Performed" section** whenever tests were added or changed,
-  listing them. If a change is hard to test, say why there instead.
+### Code changes
 
-### Screenshots
+1. Fork the repository and branch from `main`. One change is one commit, described in Polish or English.
+2. A change has to work on every platform: Android, desktop, iPhone/iPad and the browser.
+3. Put app texts in `core/resources/composeResources` (at least Polish and English), then run `python3 scripts/sort-strings.py`.
+4. Update [README.md](README.md) and [CHANGELOG.md](CHANGELOG.md) (Polish and English).
+5. Check the style and the tests:
 
-UI changes want images — anything touching Compose, layouts, theming,
-navigation, `feature/**` or `core/ui/**`. Use a Before / After table for a
-visual change or fix:
+```bash
+./kotlin do lintFormat
+./kotlin check detekt
+./kotlin test -p jvm -p android
+```
 
-| Before | After |
-|--------|-------|
-| <img src="<url>" width="300"/> | <img src="<url>" width="300"/> |
+6. Open a pull request and say what you change and why. Add screenshots for visual changes.
 
-Paste or drag images directly into the PR so GitHub hosts them, or reference a
-committed image by **commit-SHA** raw URL
-(`https://raw.githubusercontent.com/<owner>/<repo>/<sha>/<path>`, spaces
-encoded as `%20`) so the link survives the branch being deleted. Never use an
-external image service.
+Building: `./kotlin` (the JDK is downloaded by itself, Gradle is not needed). Code map and rules: [AGENTS.md](AGENTS.md).
 
-**Never invent a URL or a placeholder image.** If a UI change has no real
-screenshot yet, leave the template's commented image block in place for the
-author to fill in.
+### Licence
 
-## Issue Reporting
+By contributing, you agree that your contributions are licensed under the [GPL v3 or later](LICENSE), like our code.
 
-- Search existing issues before opening a new one to avoid duplicates.
-- Provide a clear and descriptive title.
-- Include steps to reproduce, expected behavior, and actual behavior.
-- Attach logs, screenshots, or other helpful context if applicable.
+---
 
-## Forks and rebrands
+## Forks and rebrands / Forki i zmiana nazwy
 
-Meshtastic-Android is GPL-3.0-or-later, so forking it, renaming it, and shipping it, free or
-paid, is allowed. The license and the
-[trademark policy](https://meshtastic.org/docs/legal/licensing-and-trademark/) set the
-conditions, and renaming, moving files, or regenerating headers does not remove them.
+**PL:** Program jest na licencji GPL v3 lub nowszej: możesz go zmieniać, nazwać inaczej i rozdawać, także odpłatnie, pod tymi warunkami:
 
-- **Keep the license.** Your version is GPL-3.0-or-later with `LICENSE` intact. Publish the
-  Corresponding Source of every binary you distribute (section 6d). Added restrictions, or
-  a binary without source, terminate your rights under the license (section 8).
-- **Keep the notices.** Every `Copyright (c) <year> Meshtastic LLC` header and the license
-  text under it stay as they are. Say prominently that you modified the work, and when
-  (section 5a). Stamping your name on files you did not touch claims work you did not do.
-- **Keep the legal notices in the app.** Keep the About screen's copyright notice and its
-  link to the source, with Meshtastic LLC still named (section 5d). Keep the
-  Acknowledgements screen too — that list is the third-party licenses' own requirement,
-  not ours to waive.
-- **Leave the trademarks out of your branding.** The GPL is a copyright license and grants
-  no trademark rights. The Meshtastic name and logo are trademarks of Meshtastic LLC. Do
-  not use them in your app name, icon, store listing title, or domain, and do not
-  imply that Meshtastic sponsors or endorses your product. Replace `app_name` and the
-  launcher icons under `androidApp/src/main/`. The logo in `.github/` and the M-PWRD mark
-  in `core/resources` are usable only under the policy's own rules.
-- **Describe compatibility plainly.** "Works with Meshtastic® nodes" or "a fork of
-  Meshtastic-Android" is fine. Use ® on first mention, add "Meshtastic® is a registered
-  trademark of Meshtastic LLC", say that your product is not affiliated with or endorsed by
-  the Meshtastic project, and, as the policy asks, send the URL to trademark@meshtastic.org
-  within seven days of first use.
-- **Use your own identity.** Change the application ID: the debug ID `applicationId` in each
-  `apps/android-*/module.yaml`, under `settings.android` and the `android-build-config` plugin
-  (it must end in `.debug`), the release ID in `release_id` in `scripts/stamp-build.sh`,
-  `APPLICATION_ID` in `config.properties` (the Play promote and rollout workflows read it), and
-  the `com.geeksville.mesh` package checks in `.github/workflows/release.yml`. Sign with your own key, and use your own
-  Firebase and Datadog projects; the tracked `apps/android-google/google-services.json` is
-  a placeholder.
+- zostaje plik [LICENSE](LICENSE) i [NOTICE](NOTICE), a do każdej wydanej wersji udostępniasz kod źródłowy,
+- nie usuwasz nagłówków o prawach autorskich (także „Meshtastic LLC”) i piszesz wyraźnie, co i kiedy zmieniłeś,
+- w aplikacji zostają informacje o prawach autorskich, odnośnik do kodu i ekran „Podziękowania”,
+- używasz własnej nazwy, ikony, identyfikatora aplikacji i kluczy podpisu; nie przedstawiasz swojej wersji jako naszej,
+- nazwa i logo Meshtastic® są znakami towarowymi Meshtastic LLC ([zasady](https://meshtastic.org/docs/legal/licensing-and-trademark/)); nie używaj ich w nazwie ani ikonie.
 
-Questions about any of this: trademark@meshtastic.org.
+**EN:** The program is licensed under GPL v3 or later: you may change it, rename it and distribute it, also for money, on these conditions:
 
-## Community Standards
-
-- Be respectful and considerate in all interactions.
-- The Meshtastic Android project is subject to the [Meshtastic code of conduct](https://meshtastic.org/docs/legal/conduct/).
-- Help others by reviewing pull requests and answering questions when possible.
-
-Thank you for helping make Meshtastic-Android better! 
+- keep [LICENSE](LICENSE) and [NOTICE](NOTICE), and publish the source code of every binary you distribute,
+- keep the copyright headers (including "Meshtastic LLC") and say prominently what you changed and when,
+- keep the copyright notices, the source link and the Acknowledgements screen in the app,
+- use your own name, icon, application ID and signing keys; do not present your version as ours,
+- the Meshtastic® name and logo are trademarks of Meshtastic LLC ([policy](https://meshtastic.org/docs/legal/licensing-and-trademark/)); do not use them in your name or icon.
