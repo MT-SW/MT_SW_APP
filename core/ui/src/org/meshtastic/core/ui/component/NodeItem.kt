@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -53,7 +54,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -369,9 +373,8 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
     // otherwise with short labels (on our own node in the grid, on a direct node on a line of their own).
     val inHopsLine = !isThisNode && thatNode.hopsAway > 0
     val etherItems = etherInlineItems(thatNode, isThisNode, forceIconsOnly = inHopsLine)
-    // MT_SW: the hops (bars and the relay plate) are wider than one cell of the grid, so they get a line of their own,
-    // as wide as they need; in a cell they were squeezed and the relay plate shrank to a sliver.
-    val hopsItems = mutableListOf<@Composable () -> Unit>()
+    // MT_SW: "same icons" also takes the words off the hops and the channel.
+    val iconsOnly = LocalNodeExtraConfig.current.iconsOnly
     val items =
         buildList<@Composable () -> Unit> {
             if (isThisNode) {
@@ -394,18 +397,8 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
                     )
                 }
             } else {
-                if (thatNode.hopsAway > 0) {
-                    hopsItems.add {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(HOPS_BARS_GAP_DP.dp),
-                        ) {
-                            HopsInfo(hops = thatNode.hopsAway, contentColor = contentColor)
-                            HopsBars(hops = thatNode.hopsAway, contentColor = contentColor)
-                            relayNode?.let { relay -> RelayedByLabel(relayNode = relay, color = contentColor) }
-                        }
-                    }
-                } else if (thatNode.hopsAway == 0 && !thatNode.viaMqtt) {
+                // A relayed node has its hops and channel in the hops line below, not in the grid.
+                if (thatNode.hopsAway == 0 && !thatNode.viaMqtt) {
                     val snr = thatNode.snrOrNull
                     val rssi = thatNode.rssiOrNull
                     if (snr != null || rssi != null) {
@@ -431,33 +424,87 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
                         }
                     }
                 }
-                if (thatNode.channel > 0) {
-                    add { ChannelInfo(channel = thatNode.channel, contentColor = contentColor) }
+                if (thatNode.channel > 0 && !inHopsLine) {
+                    add { ChannelInfo(channel = thatNode.channel, contentColor = contentColor, showText = !iconsOnly) }
                 }
             }
             if (isThisNode) addAll(etherItems)
         }
 
-    if (signalChip != null || hopsItems.isNotEmpty() || items.isNotEmpty() || etherItems.isNotEmpty()) {
+    val hopsLine: @Composable (Modifier) -> Unit = { lineModifier ->
+        HopsChannelLine(thatNode, relayNode, contentColor, iconsOnly, lineModifier)
+    }
+    if (signalChip != null || inHopsLine || items.isNotEmpty() || etherItems.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             signalChip?.invoke()
-            if (inHopsLine && etherItems.isNotEmpty()) {
-                HopsEtherRow(left = hopsItems + items, right = etherItems)
-            } else {
-                // MT_SW: the hops stay in the first line next to the other readings, but take the width they
-                // need (in an equal grid cell the relay plate was squeezed to a sliver); the rest stays in the grid.
-                val firstLine = hopsItems + items.take(GRID_COLUMNS - 1)
-                if (hopsItems.isNotEmpty()) {
-                    HopsFirstLine(firstLine)
-                    if (items.size > GRID_COLUMNS - 1) MetricsGrid(items.drop(GRID_COLUMNS - 1))
-                } else if (items.isNotEmpty()) {
-                    MetricsGrid(items)
+            if (inHopsLine) {
+                if (etherItems.isNotEmpty()) {
+                    HopsEtherRow(left = { hopsLine(Modifier) }, right = etherItems)
+                } else {
+                    hopsLine(Modifier.fillMaxWidth())
                 }
+            } else {
+                if (items.isNotEmpty()) MetricsGrid(items)
                 if (!isThisNode && etherItems.isNotEmpty()) EtherLine(etherItems)
             }
         }
     }
 }
+
+/**
+ * MT_SW: the hops, the relay plate and the channel on one line. When they do not fit (a narrow phone, a bigger font,
+ * a longer language) the words "hops" and "channel" go first and only the icons stay; if even that is too wide, the
+ * line wraps, so that nothing is ever squeezed away.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HopsChannelLine(
+    node: Node,
+    relayNode: Node?,
+    contentColor: Color,
+    iconsOnly: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val line: @Composable (Boolean) -> Unit = { words ->
+        FlowRow(
+            modifier = modifier,
+            horizontalArrangement = SpacedOrApart,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(HOPS_BARS_GAP_DP.dp),
+            ) {
+                HopsInfo(hops = node.hopsAway, contentColor = contentColor, showLabel = words)
+                HopsBars(hops = node.hopsAway, contentColor = contentColor)
+                relayNode?.let { relay -> RelayedByLabel(relayNode = relay, color = contentColor) }
+            }
+            if (node.channel > 0) ChannelInfo(channel = node.channel, contentColor = contentColor, showText = words)
+        }
+    }
+    SubcomposeLayout { constraints ->
+        var chosen = subcompose(true) { line(!iconsOnly) }.first()
+        if (!iconsOnly && chosen.maxIntrinsicWidth(Constraints.Infinity) > constraints.maxWidth) {
+            chosen = subcompose(false) { line(false) }.first()
+        }
+        val placeable = chosen.measure(constraints)
+        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+}
+
+/** Items spread over the whole width of a filled line, and at least [HOPS_CHANNEL_GAP_DP] apart in any line. */
+private val SpacedOrApart =
+    object : Arrangement.Horizontal {
+        override val spacing = HOPS_CHANNEL_GAP_DP.dp
+
+        override fun Density.arrange(
+            totalSize: Int,
+            sizes: IntArray,
+            layoutDirection: LayoutDirection,
+            outPositions: IntArray,
+        ) = with(Arrangement.SpaceBetween) { arrange(totalSize, sizes, layoutDirection, outPositions) }
+    }
 
 /** The humidity to show on a node tile: [relativeHumidity] if reported, else [co2Humidity], never NaN or missing. */
 internal fun reportedHumidity(relativeHumidity: Float?, co2Humidity: Float? = null): Float? =
@@ -537,31 +584,16 @@ private fun gatherSensors(node: Node, tempInFahrenheit: Boolean, contentColor: C
 /** The hops line: hops (and the relay) from the left, the ether icons from the right; wraps only if they do not fit. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun HopsEtherRow(left: List<@Composable () -> Unit>, right: List<@Composable () -> Unit>) {
+private fun HopsEtherRow(left: @Composable () -> Unit, right: List<@Composable () -> Unit>) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            left.forEach { item -> item() }
-        }
+        left()
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             right.forEach { item -> item() }
         }
-    }
-}
-
-/** The first line of a relayed node: the hops (as wide as they need) and the next readings, spread over the width. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun HopsFirstLine(items: List<@Composable () -> Unit>) {
-    FlowRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        items.forEach { item -> Box(contentAlignment = Alignment.CenterStart) { item() } }
     }
 }
 
@@ -812,3 +844,4 @@ fun RelayedByLabel(relayNode: Node, color: Color, modifier: Modifier = Modifier)
 
 private const val RELAY_GAP_DP = 4
 private const val HOPS_BARS_GAP_DP = 4
+private const val HOPS_CHANNEL_GAP_DP = 14

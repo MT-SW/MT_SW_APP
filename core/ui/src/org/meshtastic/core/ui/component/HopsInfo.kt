@@ -42,12 +42,17 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 
 @Composable
-fun HopsInfo(hops: Int, modifier: Modifier = Modifier, contentColor: Color = MaterialTheme.colorScheme.onSurface) {
+fun HopsInfo(
+    hops: Int,
+    modifier: Modifier = Modifier,
+    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    showLabel: Boolean = true,
+) {
     IconInfo(
         modifier = modifier,
         icon = MeshtasticIcons.HopCount,
         contentDescription = stringResource(Res.string.hops_away),
-        label = stringResource(Res.string.hops_away),
+        label = if (showLabel) stringResource(Res.string.hops_away) else null,
         text = hops.toString(),
         contentColor = contentColor,
     )

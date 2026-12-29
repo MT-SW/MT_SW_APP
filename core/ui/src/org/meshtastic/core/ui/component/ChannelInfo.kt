@@ -43,6 +43,7 @@ fun ChannelInfo(
     channel: Int,
     modifier: Modifier = Modifier,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    showText: Boolean = true,
 ) {
     val icon =
         when (channel) {
@@ -62,7 +63,7 @@ fun ChannelInfo(
         modifier = modifier,
         icon = icon,
         contentDescription = stringResource(Res.string.channel),
-        text = stringResource(Res.string.channel),
+        text = if (showText) stringResource(Res.string.channel) else null,
         contentColor = contentColor,
     )
 }
