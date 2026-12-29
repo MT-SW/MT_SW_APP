@@ -291,14 +291,6 @@ Når en nodes maskinvare er gjenkjent, viser detaljvisningen navnet på enheten 
 
 Merkelappen følger alltid merket, så status formidles aldri bare med farge.
 
-### 3D-modell av enheten
-
-Når Meshtastic-nettflasheren har en 3D-modell av nodens maskinvare, har enhetsbildet på detaljskjermen en 3D-merkelapp. Trykk på den for å åpne modellen på full skjerm, der du kan dreie den ved å dra. På Google Play-versjoner plasserer **Vis i rommet ditt** modellen på en ekte overflate i ekte størrelse via ARCore, og på Android 10 og nyere lagrer lukkerknappen visningen i Bilder/MT_SW. FOSS- og datamaskinversjoner viser modellen uten AR-visningen.
-
-Modellen kan også dreies i nettleseren og på iPhone og iPad, også uten AR-visning.
-
-Bananknappen (**Banan for skala**) stiller en banan i ekte størrelse ved siden av enheten, i modellvisningen og i AR-visningen. Bananen er 185 mm (7,3 tommer) høy, så den viser hvor stor enheten er. Den er av hver gang du åpner modellen.
-
 ### Enhetslenker («Jeg vil ha en»)
 
 Når en nodes maskinvare er gjenkjent, viser detaljvisningen en sammenleggbar seksjon **«Jeg vil ha en»** med lenker til steder der du kan kjøpe eller lese mer om enheten: leverandørens produktside, produktvarianter og regionale markedsplassoppføringer (som AliExpress, Amazon og støttede forhandlere), filtrert til landet ditt. Hver lenke åpnes via omdirigeringstjenesten `msh.to`. Enheter uten tilhørende lenker viser ikke seksjonen.

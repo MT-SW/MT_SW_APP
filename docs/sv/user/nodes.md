@@ -291,14 +291,6 @@ När en nods maskinvara känns igen namnger detaljvyn enheten och markerar dess 
 
 Etiketten följer alltid med märket, så statusen förmedlas aldrig enbart med färg.
 
-### 3D-enhetsmodell
-
-När Meshtastic webbflasher har en 3D-modell av nodens maskinvara bär enhetsbilden på detaljskärmen en 3D-märkning. Tryck på den för att öppna modellen i helskärm, där ett drag vrider den. På Google Play-byggen placerar **Visa i ditt utrymme** modellen på en riktig yta i verklig storlek via ARCore, och på Android 10 och senare sparar avtryckaren vyn till Bilder/MT_SW. FOSS- och skrivbordsbyggen visar modellen utan AR-vyn.
-
-Modellen kan även vridas i webbläsaren och på iPhone och iPad, också utan AR-vy.
-
-Bananknappen (**Banan för skala**) ställer en banan i verklig storlek bredvid enheten, i modellvisaren och i AR-vyn. Bananen är 185 mm (7,3 tum) hög, så den visar hur stor enheten är. Den är avstängd varje gång du öppnar modellen.
-
 ### Enhetslänkar ("Jag vill ha en")
 
 När en nods maskinvara känns igen visar detaljvyn ett fällbart avsnitt **"Jag vill ha en"** med länkar till platser där du kan köpa eller läsa mer om enheten: tillverkarens produktsida, produktvarianter och regionala marknadsplatser (till exempel AliExpress, Amazon och stödda återförsäljare), filtrerade till ditt land. Varje länk öppnas via omdirigeringstjänsten `msh.to`. Enheter utan matchande länkar visar inte avsnittet.

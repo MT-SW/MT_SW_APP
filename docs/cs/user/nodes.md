@@ -291,14 +291,6 @@ Když je hardware uzlu rozpoznán, náhled podrobností pojmenuje zařízení a 
 
 Štítek vždy doprovází značku, takže stav není předáván jen barvou.
 
-### 3D model zařízení
-
-Když má webový flashovací nástroj Meshtastic 3D model hardwaru uzlu, obrázek zařízení na obrazovce podrobností nese odznak 3D. Klepnutím ho otevřete na celou obrazovku, kde tažením model otáčíte. V sestavách z Google Play je tlačítko **Zobrazit ve vašem prostoru** umístí na skutečný povrch ve skutečné velikosti přes ARCore, a na Androidu 10 a novějším uloží tlačítko spouště pohled do složky Pictures/MT_SW. Sestavy FOSS a pro počítač zobrazí model bez AR pohledu.
-
-Modelem lze otáčet také v prohlížeči a na iPhonu a iPadu, rovněž bez AR zobrazení.
-
-Tlačítko banánu (**Banán pro měřítko**) postaví banán ve skutečné velikosti vedle zařízení, v prohlížeči modelu i v AR pohledu. Banán je vysoký 185 mm (7,3 palce), takže ukazuje, jak velké zařízení je. Při každém otevření modelu je vypnutý.
-
 ### Odkazy na zařízení („Chci jedno“)
 
 Když je hardware uzlu rozpoznán, náhled podrobností zobrazuje sbalitelnou sekci **„Chci jedno“** s odkazy, kde si zařízení koupit nebo se o něm dozvědět víc: stránka produktu u prodejce, varianty produktu a regionální nabídky na tržištích (například AliExpress, Amazon a podporovaní prodejci), filtrované podle vaší země. Každý odkaz se otevírá přes přesměrovací službu `msh.to`. Zařízení bez odpovídajících odkazů sekci nezobrazují.

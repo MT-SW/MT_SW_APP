@@ -310,11 +310,6 @@
     <string name="device_metrics_numeric_value">%1$s</string>
     <string name="device_metrics_percent_value">%1$s: %2$s%%</string>
     <string name="device_metrics_voltage_value">%1$s: %2$s V</string>
-    <string name="device_model_ar_camera_unavailable">Друго приложение използва камерата. Затворете го и опитайте отново.</string>
-    <string name="device_model_capture">Направете снимка</string>
-    <string name="device_model_capture_failed">Снимката не можа да бъде запазена</string>
-    <string name="device_model_capture_saved">Запазена в Снимки</string>
-    <string name="device_model_load_failed">Не можа да се зареди 3D моделът</string>
     <string name="device_sleeping">Устройството спи</string>
     <string name="device_theme_language">Тема: %1$s, Език: %2$s</string>
     <string name="dew_point">Точка на оросяване</string>

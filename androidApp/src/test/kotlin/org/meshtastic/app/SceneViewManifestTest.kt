@@ -23,8 +23,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
- * The SceneView AAR's manifest marks GLES 3.0 as a required feature. The 3D viewer is optional, so the app manifest
- * neutralizes that; these assertions read the merged manifest and fail if the override is dropped.
+ * GLES 3.0 must stay optional; these assertions read the merged manifest and fail if a library makes it required.
  *
  * MT_SW: the app itself requests VIBRATE (the SOS and send buttons buzz while held), so the merged manifest must keep
  * it. Upstream removes it; Android 16 then throws a SecurityException on the first buzz.
@@ -37,7 +36,7 @@ class SceneViewManifestTest {
     fun `gles 3 is declared but not required`() {
         val gles =
             assertNotNull(manifest.features.firstOrNull { it.glEsVersion == GLES_3_0 }, "no GLES 3.0 uses-feature")
-        assertFalse(gles.required, "GLES 3.0 is required; the viewer must stay optional")
+        assertFalse(gles.required, "GLES 3.0 is required; it must stay optional")
     }
 
     @Test

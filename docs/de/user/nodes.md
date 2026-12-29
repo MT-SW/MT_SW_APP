@@ -291,14 +291,6 @@ Wenn die Hardware eines Knotens erkannt wird, nennt die Detailansicht das Gerät
 
 Das Label begleitet die Markierung immer, daher wird der Status nie allein über die Farbe vermittelt.
 
-### 3D-Gerätemodell
-
-Wenn der Meshtastic-Web-Flasher ein 3D-Modell der Hardware des Knotens hat, trägt das Gerätebild auf dem Detailbildschirm ein 3D-Abzeichen. Tippe darauf, um das Modell im Vollbild zu öffnen, wo ein Ziehen es dreht. Bei Google-Play-Builds platziert **In deinem Raum anzeigen** das Modell über ARCore in Originalgröße auf einer echten Fläche. Ab Android 10 speichert der Auslöser die Ansicht unter Bilder/MT_SW. FOSS- und Desktop-Builds zeigen das Modell ohne AR-Ansicht.
-
-Auch im Browser sowie auf iPhone und iPad lässt sich das Modell drehen, ebenfalls ohne AR-Ansicht.
-
-Der Bananen-Button (**Banane zum Vergleich**) stellt eine Banane in Originalgröße neben das Gerät, sowohl im Modellbetrachter als auch in der AR-Ansicht. Die Banane ist 185 mm (7,3 Zoll) hoch, damit man sieht, wie groß das Gerät ist. Sie ist bei jedem Öffnen des Modells ausgeschaltet.
-
 ### Gerätelinks („Ich will eins")
 
 Wenn die Hardware eines Knotens erkannt wird, zeigt die Detailansicht einen einklappbaren Abschnitt **„Ich will eins"** mit Links zu Orten, an denen man das Gerät kaufen oder mehr darüber erfahren kann: die Produktseite des Herstellers, Produktvarianten und regionale Marktplatz-Angebote (etwa AliExpress, Amazon und unterstützte Händler), gefiltert auf dein Land. Jeder Link öffnet sich über den Weiterleitungsdienst `msh.to`. Geräte ohne passende Links zeigen den Abschnitt nicht.

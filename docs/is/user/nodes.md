@@ -291,14 +291,6 @@ Innbyggðir stöðuvísar sýna helstu mælikvarða í fljótu bragði:
 
 Merkimiðinn fylgir alltaf merkinu, þannig að stöðunni er aldrei miðlað með lit einum saman.
 
-### 3D-líkan af tæki
-
-Þegar vefsmiðjan Meshtastic er með þrívíddarlíkan af vélbúnaði hnútsins fylgir mynd tækisins á upplýsingaskjánum 3D-merki. Ýttu á það til að opna líkanið á öllum skjánum, þar sem hægt er að snúa því með því að draga. Í Google Play útgáfum setur **Skoða í þínu rými** líkanið á raunverulegan flöt í réttri stærð í gegnum ARCore, og á Android 10 og nýrri vistar lokarahnappurinn sýnina í Pictures/MT_SW. FOSS- og skjáborðsútgáfur sýna líkanið án AR-sýnarinnar.
-
-Einnig má snúa líkaninu í vafranum og á iPhone og iPad, líka án AR-sýnar.
-
-Bananahnappurinn (**Banani til samanburðar**) setur banana í réttri stærð við hlið tækisins, bæði í líkanaskoðaranum og í AR-sýninni. Bananinn er 185 mm (7,3 tommur) á hæð, svo hann sýnir hversu stórt tækið er. Hann er óvirkur í hvert skipti sem þú opnar líkanið.
-
 ### Tenglar á tæki („Mig langar í eitt“)
 
 Þegar vélbúnaður hnúts er þekktur sýnir upplýsingasýnin fellanlegan hluta **„Mig langar í eitt“** með tenglum á staði þar sem hægt er að kaupa tækið eða fræðast meira um það: vörusíðu framleiðandans, afbrigði vörunnar og svæðisbundnar sölusíður (svo sem AliExpress, Amazon og studdir söluaðilar), síaðar eftir landinu þínu. Hver tengill opnast í gegnum endurbeiningarþjónustuna `msh.to`. Tæki án samsvarandi tengla sýna ekki hlutann.

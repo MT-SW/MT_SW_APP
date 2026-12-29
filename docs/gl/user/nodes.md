@@ -291,14 +291,6 @@ Cando se recoñece o hardware dun nodo, a vista de detalles indica o nome do dis
 
 A etiqueta acompaña sempre á marca, así que o estado nunca se transmite só pola cor.
 
-### Modelo 3D do dispositivo
-
-Cando o flasher web de MT_SW ten un modelo 3D do hardware do nodo, a imaxe do dispositivo na pantalla de detalles leva un distintivo 3D. Tócao para abrir o modelo a pantalla completa, onde arrastrar o fai xirar. Nas compilacións de Google Play, **Ver no teu espazo** coloca o modelo sobre unha superficie real e a tamaño real mediante ARCore, e en Android 10 e posteriores o botón do obturador garda a vista en Imaxes/MT_SW. As compilacións FOSS e de computador mostran o modelo sen a vista AR.
-
-O modelo tamén se pode xirar no navegador e en iPhone e iPad, igualmente sen vista AR.
-
-O botón do plátano (**Plátano para escala**) coloca un plátano a tamaño real xunto ao dispositivo, no visor do modelo e na vista AR. O plátano mide 185 mm (7,3 pulgadas) de alto, así que mostra o tamaño do dispositivo. Desactívase cada vez que abres o modelo.
-
 ### Ligazóns do dispositivo («Quéroo»)
 
 Cando se recoñece o hardware dun nodo, a vista de detalles mostra unha sección **«Quéroo»** que se pode pregar, con ligazóns para comprar ou saber máis sobre ese dispositivo: a páxina do produto do fabricante, as variantes do produto e as fichas dos mercados rexionais (como AliExpress, Amazon e os comercios admitidos), filtradas polo teu país. Cada ligazón ábrese mediante o servizo de redirección `msh.to`. Os dispositivos sen ligazóns coincidentes non mostran a sección.

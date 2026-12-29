@@ -234,18 +234,6 @@ QR コードが密になりすぎてスキャンできなくなるような長�
 
 マークには必ずラベルが付くため、状態が色だけで伝えられることはありません。
 
-### デバイスの 3D モデル
-
-MT_SW のウェブフラッシャーにノードのハードウェアの 3D モデルがある場合、詳細画面のデバイスの画像に 3D のバッジが表示されます。タップするとモデルが全画面で開き、ドラッグで回転できます。 Google Play 版では、「**空間に表示**」で ARCore を使って実際の面の上に実物大でモデルを置けます。Android 10 以降では、シャッターボタンでその表示を Pictures/MT_SW に保存できます。 FOSS and desktop builds show the model without the AR view.
-
-ブラウザ、iPhone、iPadでもモデルを回転できます（ARビューはありません）。
-
-バナナのボタン（「**大きさ比較用のバナナ**」）を押すと、モデルビューアと AR 表示で、デバイスの横に実物大のバナナが置かれます。バナナの高さは 185 mm（7.3 インチ）なので、デバイスの大きさがわかります。モデルを開くたびにオフになります。
-
-Android XR のヘッドセットでは、Google Play 版の「**空間に表示**」で、モデルがアプリの横の空間に実物大で置かれます。オンにしている場合は、バナナも一緒に表示されます。モデルを動かすには、つまんでドラッグします。
-
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#ミラー) tab, so it needs the same firmware.
-
 ### デバイスのリンク（「これが欲しい」）
 
 ノードのハードウェアが認識されると、詳細ビューに折りたたみ式の\*\*「購入はこちら」\*\*セクションが表示され、そのデバイスを購入したり詳しく知ったりできる場所（ベンダーの製品ページ、製品バリエーション、AliExpress・Amazon・対応小売店などの地域のマーケットプレイスの掲載）が、あなたの国に合わせて絞り込まれて表示されます。各リンクは `msh.to` のリダイレクトサービスを通じて開きます。一致するリンクがないデバイスでは、このセクションは表示されません。

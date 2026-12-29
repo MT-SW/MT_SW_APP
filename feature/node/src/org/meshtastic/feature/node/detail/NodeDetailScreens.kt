@@ -56,7 +56,6 @@ import org.meshtastic.core.ui.util.rememberMeshHudSupported
 import org.meshtastic.feature.node.compass.CompassUiState
 import org.meshtastic.feature.node.compass.CompassViewModel
 import org.meshtastic.feature.node.component.CompassSheetContent
-import org.meshtastic.feature.node.component.DeviceModelDialog
 import org.meshtastic.feature.node.component.FirmwareReleaseSheetContent
 import org.meshtastic.feature.node.component.NodeMenuAction
 import org.meshtastic.feature.node.model.NodeDetailAction
@@ -164,8 +163,6 @@ private fun NodeDetailScaffold(
     onOpenInPanel: (() -> Unit)? = null,
 ) {
     var activeOverlay by remember { mutableStateOf<NodeDetailOverlay?>(null) }
-    // Saved, unlike the overlays: a rotation must not close the model, which the user may be turning the phone for.
-    var deviceModelOpen by rememberSaveable { mutableStateOf(false) }
     if (openCompass) OpenCompassOnArrival(uiState) { activeOverlay = it }
 
     val node = uiState.node
@@ -201,8 +198,6 @@ private fun NodeDetailScaffold(
                     is NodeDetailAction.OpenCompass ->
                         activeOverlay = NodeDetailOverlay.Compass(action.node.num, action.displayUnits)
 
-                    is NodeDetailAction.OpenDeviceModel -> deviceModelOpen = true
-
                     else -> onNodeAction(action)
                 }
             },
@@ -236,9 +231,6 @@ private fun NodeDetailScaffold(
     if (uiState.showNarrowBandWarning) {
         RemoteAdminRegionDialog(onClose = onDismissNarrowBandWarning)
     }
-    uiState.metricsState.deviceHardware
-        ?.takeIf { deviceModelOpen }
-        ?.let { DeviceModelDialog(it, onDismiss = { deviceModelOpen = false }, mirrorScreen = isLocalNode) }
 }
 
 @Composable

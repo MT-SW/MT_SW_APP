@@ -281,14 +281,6 @@ Ha a csomópont hardverét felismerik, a részletek nézet megnevezi az eszközt
 
 A címke mindig a jelölés mellett áll, így az állapotot soha nem csak a szín közvetíti.
 
-### 3D-s eszközmodell
-
-Ha a webes flasher rendelkezik a csomópont hardverének 3D-s modelljével, a részletek képernyőn az eszköz képén 3D-jelvény jelenik meg. Koppints rá, és a modell teljes képernyőn nyílik meg, ahol húzással forgatható. A Google Play-s verziókon a **Megnézés a saját terünkben** ARCore segítségével valós felületre, valós méretben helyezi el a modellt; Android 10-es és újabb rendszeren a rögzítő gomb a nézetet a Képek/MT_SW mappába menti. A FOSS- és asztali verziók a modellt AR-nézet nélkül mutatják.
-
-A modell a böngészőben, valamint iPhone-on és iPaden is forgatható, szintén AR-nézet nélkül.
-
-A banán gomb (**Banán méretarányhoz**) valós méretű banánt állít az eszköz mellé, a modellnézegetőben és az AR-nézetben. A banán 185 mm (7,3 hüvelyk) magas, így megmutatja, mekkora az eszköz. Minden alkalommal kikapcsolva indul, amikor megnyitod a modellt.
-
 ### Eszközlinkek („Ilyet szeretnék”)
 
 Ha a csomópont hardverét felismerik, a részletek nézet egy összecsukható **„Ilyet szeretnék”** szakaszt mutat, amely arra az oldalra mutató linkeket tartalmazza, ahol megvásárolhatod az eszközt vagy többet megtudhatsz róla: a gyártó termékoldalát, a termékváltozatokat és a regionális piactéri hirdetéseket (például AliExpress, Amazon és támogatott kiskereskedők), az országodra szűrve. Minden link az `msh.to` átirányító szolgáltatáson keresztül nyílik meg. Az egyező linkkel nem rendelkező eszközöknél a szakasz nem jelenik meg.

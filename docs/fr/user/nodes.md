@@ -291,14 +291,6 @@ Lorsque le matériel d'un nœud est reconnu, la vue de détails nomme l'appareil
 
 L'étiquette accompagne toujours la marque, donc l'état n'est jamais transmis par la couleur seule.
 
-### Modèle d'appareil en 3D
-
-Lorsque le flasheur web Meshtastic dispose d'un modèle 3D du matériel du nœud, l'image de l'appareil sur l'écran de détails porte un badge 3D. Appuyez dessus pour ouvrir le modèle en plein écran, où un glissement le fait tourner. Sur les versions Google Play, **Voir dans votre espace** place le modèle sur une surface réelle à taille réelle grâce à ARCore, et sur Android 10 et plus récent le bouton de déclenchement enregistre la vue dans Images/MT_SW. Les versions FOSS et bureau affichent le modèle sans la vue en RA.
-
-Le modèle se tourne aussi dans le navigateur et sur iPhone et iPad, également sans vue AR.
-
-Le bouton banane (**Banane pour l'échelle**) pose une banane de taille réelle à côté de l'appareil, dans la visionneuse de modèles et dans la vue en RA. La banane mesure 185 mm (7,3 po) de haut, ce qui montre la taille de l'appareil. Elle est désactivée à chaque ouverture du modèle.
-
 ### Liens vers les appareils (« Je veux en avoir un »)
 
 Lorsque le matériel d'un nœud est reconnu, la vue de détails affiche une section repliable **« Je veux en avoir un »** qui renvoie vers des endroits où acheter ou en savoir plus sur cet appareil : la page produit du fabricant, les variantes du produit et les annonces des marketplaces régionales (comme AliExpress, Amazon et les revendeurs pris en charge), filtrées selon votre pays. Chaque lien passe par le service de redirection `msh.to`. Les appareils sans liens correspondants n'affichent pas cette section.

@@ -12,7 +12,7 @@ The `:feature:node` module handles node-centric features, including the node lis
 Displays all nodes known to the application, with search and filters (`NodeFilterPreferences`, `GetFilteredNodesUseCase`). `AdaptiveNodeListScreen` pairs it with the detail pane.
 
 ### 2. `NodeDetailScreen` and `NodeDetailViewModel`
-Shows the details of one node: hardware info and its 3D device model (`DeviceModelViewModel`, with an optional real-size banana for scale from `BananaForScale`), position, last heard, notes, device links, and the remote administration and request actions.
+Shows the details of one node: hardware info, position, last heard, notes, device links, and the remote administration and request actions.
 
 ### 3. `MetricsViewModel`
 Backs the telemetry screens, each a chart plus a log: device, signal, power, environment, air quality, PAX, host metrics, neighbor info, position (`PositionLogScreens.kt`, with its embedded track map), and traceroute logs. `TracerouteMapScreen` draws a traceroute through the host's `LocalTracerouteMapProvider`. A requested traceroute reads as waiting, answered, no response or rate limited (`tracerouteRequestState()`, from the routing NAK each request's `NodeRequest` reports and a two-minute answer window), and a hop whose node was last heard over MQTT is marked `(MQTT)` by `tracerouteHopName()`. The neighbor-info request is offered only while the connected node has its Neighbor Info module on (`MetricsState.canRequestNeighborInfo`), because firmware drops neighbor info on a node that has it off; `NeighborInfoChart` charts what nodes report.

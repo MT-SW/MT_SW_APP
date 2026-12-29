@@ -32,9 +32,9 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.take
-import kotlinx.coroutines.flow.transformLatest
 import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.TemperatureUnit
@@ -45,14 +45,12 @@ import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.MyNodeInfo
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
-import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.model.util.decodeLocalStatsExtended
 import org.meshtastic.core.model.util.hasValidEnvironmentMetrics
 import org.meshtastic.core.model.util.isDirectSignal
 import org.meshtastic.core.model.util.isMeasuredDirect
 import org.meshtastic.core.repository.DeviceHardwareRepository
 import org.meshtastic.core.repository.DeviceLinkRepository
-import org.meshtastic.core.repository.DeviceModelRepository
 import org.meshtastic.core.repository.EventFirmwareRepository
 import org.meshtastic.core.repository.FirmwareReleaseRepository
 import org.meshtastic.core.repository.MeshLogRepository
@@ -84,7 +82,6 @@ class CommonGetNodeDetailsUseCase(
     private val radioConfigRepository: RadioConfigRepository,
     private val deviceHardwareRepository: DeviceHardwareRepository,
     private val deviceLinkRepository: DeviceLinkRepository,
-    private val deviceModelRepository: DeviceModelRepository,
     private val firmwareReleaseRepository: FirmwareReleaseRepository,
     private val nodeRequestActions: NodeRequestActions,
     private val localeUnitsProvider: LocaleUnitsProvider,
@@ -234,7 +231,7 @@ class CommonGetNodeDetailsUseCase(
                 IdentityGroup(ourNode, myInfo, profile)
             }
 
-        // 3. Device Hardware (+ msh.to links, 3D model) — non-blocking Flow derived from stable (hwModel, pioEnv) key.
+        // 3. Device Hardware (+ msh.to links) — non-blocking Flow derived from stable (hwModel, pioEnv) key.
         val hardwareAndLinksFlow: Flow<HardwareGroup> =
             combine(nodeFlow, identityFlow) { node, identity ->
                 val isLocal = node.num == identity.ourNode?.num
@@ -244,16 +241,12 @@ class CommonGetNodeDetailsUseCase(
                 .distinctUntilChanged()
                 .flatMapLatest { key -> deviceHardwareRepository.observeDeviceHardware(key.hwModel, key.target) }
                 .onStart { emit(null) }
-                .transformLatest { hw ->
+                .mapLatest { hw ->
                     val links =
                         hw?.platformioTarget
                             ?.takeIf { it.isNotBlank() }
                             ?.let { deviceLinkRepository.getLinksForTarget(it) } ?: emptyList()
-                    // The model check is a network round trip, so the hardware card never waits on it.
-                    emit(HardwareGroup(hw, links, hasModel = false))
-                    if (hw?.heroImageFile?.let { deviceModelRepository.hasModel(it) } == true) {
-                        emit(HardwareGroup(hw, links, hasModel = true))
-                    }
+                    HardwareGroup(hw, links)
                 }
 
         // 4. Metadata & Request Timestamps
@@ -329,7 +322,7 @@ class CommonGetNodeDetailsUseCase(
             @Suppress("UNCHECKED_CAST")
             val requests = args[REQUESTS_INDEX] as Pair<List<MeshLog>, List<MeshLog>>
 
-            val (hw, deviceLinks, hasDeviceModel) = args[HARDWARE_INDEX] as HardwareGroup
+            val (hw, deviceLinks) = args[HARDWARE_INDEX] as HardwareGroup
 
             @Suppress("UNCHECKED_CAST")
             val nodeDBbyNum = args[NODES_INDEX] as Map<Int, Node>
@@ -357,7 +350,6 @@ class CommonGetNodeDetailsUseCase(
                     isLocal = isLocal,
                     deviceHardware = hw,
                     deviceLinks = deviceLinks,
-                    hasDeviceModel = hasDeviceModel,
                     reportedTarget = pioEnv,
                     isManaged = identity.profile.config?.security?.is_managed ?: false,
                     canRequestNeighborInfo = identity.profile.module_config?.neighbor_info?.enabled == true,
@@ -436,7 +428,7 @@ class CommonGetNodeDetailsUseCase(
 
     private data class HardwareKey(val hwModel: Int, val target: String?)
 
-    private data class HardwareGroup(val hardware: DeviceHardware?, val links: List<DeviceLink>, val hasModel: Boolean)
+    private data class HardwareGroup(val hardware: DeviceHardware?, val links: List<DeviceLink>)
 
     private data class LogsGroup(
         val telemetry: List<Telemetry>,

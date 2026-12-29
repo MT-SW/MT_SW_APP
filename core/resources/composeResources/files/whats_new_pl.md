@@ -7,6 +7,7 @@
 - Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 - Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 - „O aplikacji” → „Źródła funkcji” wymienia też autorów i licencje obrazków oraz modeli 3D urządzeń.
+- Usunięte modele 3D urządzeń razem z bananem do porównania wielkości (prawa do modeli są zastrzeżone). Podgląd ekranu urządzenia bez własnej palety kolorów jest teraz biało-czarny.
 ## fix | Naprawione błędy
 - Czat (wszystkie wersje): po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 - Sygnał jest wszędzie oceniany tak jak na liście węzłów, według presetu i ustawień radia (także ręcznych), a nie według stałych progów: w Zdrowiu sieci i jego raporcie, na śladzie SNR na mapie, w pliku KML i w widoku horyzontu.

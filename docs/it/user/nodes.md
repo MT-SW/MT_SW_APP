@@ -291,14 +291,6 @@ Quando l'hardware di un nodo viene riconosciuto, la vista di dettaglio ne indica
 
 L'etichetta accompagna sempre il marchio, così lo stato non viene comunicato solo dal colore.
 
-### Modello 3D del dispositivo
-
-Quando il flasher web di Meshtastic ha un modello 3D dell'hardware del nodo, l'immagine del dispositivo nella schermata di dettaglio porta un badge 3D. Toccalo per aprire il modello a schermo intero, dove un trascinamento lo fa ruotare. Nelle versioni Google Play, **Vedi nel tuo spazio** posiziona il modello su una superficie reale alla dimensione reale tramite ARCore, e su Android 10 e successivi il pulsante di scatto salva la vista in Immagini/MT_SW. Le versioni FOSS e desktop mostrano il modello senza la vista AR.
-
-Il modello si può ruotare anche nel browser e su iPhone e iPad, sempre senza vista AR.
-
-Il pulsante banana (**Banana per la scala**) mette una banana di dimensioni reali accanto al dispositivo, nel visualizzatore del modello e nella vista AR. La banana è alta 185 mm (7,3 in), quindi mostra quanto è grande il dispositivo. È disattivato ogni volta che apri il modello.
-
 ### Link al dispositivo ("Lo voglio")
 
 Quando l'hardware di un nodo viene riconosciuto, la vista di dettaglio mostra una sezione **"Lo voglio"** comprimibile con i link ai luoghi dove acquistare o saperne di più su quel dispositivo: la pagina del prodotto del produttore, le varianti del prodotto e gli annunci dei mercati regionali (come AliExpress, Amazon e i rivenditori supportati), filtrati per il tuo paese. Ogni link si apre tramite il servizio di reindirizzamento `msh.to`. I dispositivi senza link corrispondenti non mostrano la sezione.

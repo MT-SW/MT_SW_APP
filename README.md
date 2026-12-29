@@ -160,7 +160,7 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 - Dziennik: panel debugowania albo adres strony z dopiskiem `?log` (działa też, gdy aplikacja się nie uruchamia).
 - Własny serwer: [server/web/README.md](server/web/README.md) (planer i panorama pobierają teren przez ten serwer).
 - Także w przeglądarce: syrena SOS, zdjęcia z kamerki, drukowanie etykiet, aktualizacja radia; warstwy mapy zostają po odświeżeniu.
-- Także: kilka zdjęć naraz, odsłuch dzwonka, widok z kamery z nakładką sieci (telefon i tablet), synchronizacja statystyk między radiami, obracany model 3D.
+- Także: kilka zdjęć naraz, odsłuch dzwonka, widok z kamery z nakładką sieci (telefon i tablet), synchronizacja statystyk między radiami.
 - „Zgłoś błąd lub pomysł” pobiera plik z opisem i dziennikiem do dołączenia w grupie.
 
 </details>
@@ -190,7 +190,6 @@ Do trzech radiów naraz, osobne okna.
 - **Porównanie urządzeń** obok siebie oraz **Konsola** z prostymi poleceniami po polsku.
 - Ikona połączenia zmienia kolor: złoty (połączone), biały (łączenie), czerwony (rozłączone), fioletowy (urządzenie śpi) i mruga przy nadawaniu i odbiorze.
 - Rozpoznaje oprogramowanie radia MT_SW_FIRMWARE i pokazuje jego nazwę.
-- **Model 3D urządzenia** z żywym ekranem radia.
 - **Lokalny serwer TAK** dla programów ATAK i podobnych.
 - Pewniejsze ponowne łączenie Bluetooth; lista ostatnich urządzeń sieciowych pamięta do 20 wpisów.
 - **Wymuś zatrzymanie aplikacji:** rozłącza urządzenie i całkiem zamyka aplikację.
@@ -693,7 +692,7 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 - Log: the debug panel, or the page address with `?log` (works even when the app does not start).
 - Your own server: [server/web/README.md](server/web/README.md) (the planner and the panorama fetch terrain through it).
 - Also in the browser: the SOS siren, webcam photos, label printing, radio update; map layers stay after a reload.
-- Also: several photos at once, ringtone preview, camera view with the mesh overlay (phone and tablet), statistics sync between radios, a turnable 3D model.
+- Also: several photos at once, ringtone preview, camera view with the mesh overlay (phone and tablet), statistics sync between radios.
 - "Report a bug or idea" downloads one file with the note and the log to attach in the group.
 
 </details>
@@ -723,7 +722,6 @@ Up to three radios at once, separate windows.
 - **Device comparison** side by side and a **Console** with simple commands.
 - The connection icon changes colour: gold (connected), white (connecting), red (disconnected), purple (device asleep), and blinks when sending and receiving.
 - Recognizes the MT_SW_FIRMWARE radio firmware and shows its name.
-- **3D model of the device** with the live radio screen.
 - **Local TAK server** for ATAK and similar programs.
 - More reliable Bluetooth reconnection; the list of recent network devices remembers up to 20 entries.
 - **Force stop the app:** disconnects the device and closes the app completely.

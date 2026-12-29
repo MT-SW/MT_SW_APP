@@ -97,19 +97,6 @@
 -keep class org.maplibre.compose.location.internal.** { *; }
 -keep interface org.maplibre.compose.location.internal.** { *; }
 
-# ---- Filament's Panama FFI bindings - the 3D device model viewer ------------
-# Same jextract shape as MapLibre above: each `Fila*Callback$Function` upcall
-# resolves "apply" by name, so the shrinker would strip it.
--keep class io.github.erkko68.filament.ffm.** { *; }
--keep interface io.github.erkko68.filament.ffm.** { *; }
-
-# The JNI bindings too (filament 0.10.1 ships them under `.jni`, and the native filament-c library calls back into
-# them by name, e.g. FilaCallback.invoke(JJ)V). The shrinker sees no Java caller, strips the method, and the packaged
-# app dies with "Failed to load native library 'filament-c': NoSuchMethodError" while desktopRun (no shrinking) works.
--keep class io.github.erkko68.filament.** { *; }
--keep interface io.github.erkko68.filament.** { *; }
--dontwarn io.github.erkko68.filament.**
-
 # ---- LWJGL - the map bridge's Vulkan, OpenGL and Direct3D bindings -----------
 # LWJGL picks its memory backend at <clinit> by walking a list of class names
 # (`MemoryBackendUnsafe*`, `MemoryBackendFFM*`) through Class.forName, and the

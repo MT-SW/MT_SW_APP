@@ -26,7 +26,6 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.testing.device.FakeDeviceHardwareRepository
 import org.meshtastic.core.testing.device.FakeDeviceLinkRepository
-import org.meshtastic.core.testing.device.FakeDeviceModelRepository
 import org.meshtastic.core.testing.device.FakeFirmwareReleaseRepository
 import org.meshtastic.core.testing.node.FakeNodeRepository
 import org.meshtastic.core.testing.packet.FakeMeshLogRepository
@@ -70,7 +69,6 @@ class TracerouteHistoryUseCaseTest {
             radioConfigRepository = FakeRadioConfigRepository(),
             deviceHardwareRepository = FakeDeviceHardwareRepository(),
             deviceLinkRepository = FakeDeviceLinkRepository(),
-            deviceModelRepository = FakeDeviceModelRepository(),
             firmwareReleaseRepository = FakeFirmwareReleaseRepository(),
             nodeRequestActions = nodeRequestActions,
             localeUnitsProvider = FakeLocaleUnitsProvider(),

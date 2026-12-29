@@ -281,14 +281,6 @@ Când hardware-ul unui nod este recunoscut, vederea de detalii numește dispozit
 
 Eticheta însoțește mereu marcajul, deci starea nu este transmisă doar prin culoare.
 
-### Model 3D al dispozitivului
-
-Când programatorul web Meshtastic are un model 3D al hardware-ului nodului, imaginea dispozitivului de pe ecranul de detalii are o insignă 3D. Atingeți-o ca să deschideți modelul pe tot ecranul, unde o glisare îl rotește. Pe versiunile Google Play, **Vezi în spațiul tău** plasează modelul pe o suprafață reală, la dimensiune reală, prin ARCore, iar pe Android 10 și mai nou butonul de declanșare salvează vederea în Imagini/MT_SW. Versiunile FOSS și pentru calculator arată modelul fără vederea AR.
-
-Modelul poate fi rotit și în browser și pe iPhone și iPad, tot fără vizualizarea AR.
-
-Butonul banană (**Banană pentru comparație**) pune o banană de dimensiune reală lângă dispozitiv, în vizualizatorul de modele și în vederea AR. Banana are 185 mm (7,3 in) înălțime, deci arată cât de mare este dispozitivul. Se dezactivează de fiecare dată când deschideți modelul.
-
 ### Linkuri pentru dispozitive („Vreau unul”)
 
 Când hardware-ul unui nod este recunoscut, vederea de detalii arată o secțiune pliabilă **„Vreau unul”** cu linkuri către locuri unde puteți cumpăra sau afla mai multe despre acel dispozitiv: pagina de produs a producătorului, variantele produsului și anunțurile din piețele regionale (precum AliExpress, Amazon și magazinele partenere), filtrate pentru țara dvs. Fiecare link se deschide prin serviciul de redirecționare `msh.to`. Dispozitivele fără linkuri potrivite nu afișează secțiunea.

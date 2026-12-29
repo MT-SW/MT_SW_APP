@@ -29,8 +29,7 @@
         android:required="false" />
 
     <!--
-        SceneView (the 3D device model viewer) declares GLES 3.0 as required, which may not narrow where the app
-        installs (the viewer is optional and falls back to the illustration).
+        A library may declare GLES 3.0 as required, which may not narrow where the app installs.
     -->
     <uses-feature
         android:glEsVersion="0x00030000"

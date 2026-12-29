@@ -28,6 +28,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* Usunięte modele 3D urządzeń razem z bananem do porównania wielkości (prawa do modeli są zastrzeżone). Podgląd ekranu urządzenia bez własnej palety kolorów jest teraz biało-czarny.
 * „O aplikacji” → „Źródła funkcji” wymienia też autorów i licencje obrazków oraz modeli 3D urządzeń.
 * „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
 * Bramki cudzej wiadomości w kanale pokażesz też dotknięciem linijki z sygnałem lub liczbą skoków pod dymkiem; wynik pojawia się w tym miejscu.
@@ -1378,6 +1379,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.
 * "About" → "Feature sources" now also names the authors and licences of the device pictures and 3D models.
 * “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
 * The gateways of someone else’s channel message also show on a tap of the signal or hops line under the bubble; the answer appears right there.

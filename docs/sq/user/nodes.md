@@ -282,14 +282,6 @@ Kur harduer i një nyjeje njihet, detajet emërtojnë pajisjen dhe shënojnë gj
 
 Etiketa shoqëron gjithmonë shenjën, kështu që gjendja nuk përcillet kurrë vetëm me ngjyrë.
 
-### Modeli 3D i pajisjes
-
-Kur programi i flashimit në web të Meshtastic ka një model 3D të harduerit të nyjës, imazhi i pajisjes te ekrani i detajeve mban një shenjë 3D. Prekeni për ta hapur modelin në ekran të plotë, ku një tërheqje e rrotullon. Në versionet Google Play, **Shiko në hapësirën tënde** e vendos modelin mbi një sipërfaqe reale, me madhësi reale, përmes ARCore, dhe në Android 10 e më lart butoni i shutër-it e ruan pamjen në Pictures/MT_SW. Versionet FOSS dhe ato për kompjuter e shfaqin modelin pa pamjen AR.
-
-Modeli mund të rrotullohet edhe në shfletues dhe në iPhone e iPad, po ashtu pa pamjen AR.
-
-Butoni me banane (**Banane për shkallë**) vendos një banane me madhësi reale pranë pajisjes, në shfaqësin e modelit dhe në pamjen AR. Banania është 185 mm (7.3 in) e lartë, kështu që tregon sa e madhe është pajisja. Është i fikur sa herë hapni modelin.
-
 ### Lidhjet e pajisjes («Dua një»)
 
 Kur harduer i një nyjeje njihet, pamja e detajeve tregon një seksion të palosshëm **«Dua një»** me lidhje për vende ku mund ta blini ose të mësoni më shumë për atë pajisje: faqen e produktit të prodhuesit, variantet e produktit dhe shitjet në tregje rajonale (si AliExpress, Amazon dhe shitës të mbështetur), të filtruara sipas vendit tuaj. Çdo lidhje hapet përmes shërbimit të ridrejtimit `msh.to`. Pajisjet pa lidhje përkatëse nuk e shfaqin seksionin.

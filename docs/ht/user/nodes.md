@@ -291,14 +291,6 @@ Lè materyèl yon node rekonèt, vi detay la bay non aparèy la epi make eta sip
 
 Etikèt la toujou akonpaye mak la, kidonk eta a pa janm transmèt sèlman pa koulè.
 
-### Modèl 3D aparèy la
-
-Lè flashè entènèt Meshtastic la gen yon modèl 3D materyèl node a, imaj aparèy la sou ekran detay la pote yon badj 3D. Tape li pou louvri modèl la plen ekran, kote yon glise fè l vire. Sou vèsyon Google Play, **Gade nan espas ou** mete modèl la sou yon sifas reyèl nan gwosè reyèl ak ARCore, epi sou Android 10 ak pi resan bouton obtirasyon an sove vi a nan Pictures/MT_SW. Vèsyon FOSS ak òdinatè montre modèl la san vi AR la.
-
-Ou ka vire modèl la tou nan navigatè a ak sou iPhone ak iPad, san vi AR tou.
-
-Bouton banann nan (**Banann pou echèl**) mete yon banann gwosè reyèl bò kote aparèy la, nan vizyonè modèl la ak nan vi AR la. Banann lan gen 185 mm (7.3 pous) wotè, kidonk li montre ki gwo aparèy la. Li etenn chak fwa ou louvri modèl la.
-
 ### Lyen aparèy ("Mwen ta vle youn")
 
 Lè materyèl yon node rekonèt, vi detay la montre yon seksyon **"Mwen ta vle youn"** ki ka plye ki lye ak kote pou achte oswa aprann plis sou aparèy sa a: paj pwodui fabrikan an, varyant pwodui yo, ak lis mache rejyonal (tankou AliExpress, Amazon, ak machann sipòte yo), filtre pou peyi ou. Chak lyen louvri pa sèvis redirèksyon `msh.to` la. Aparèy ki pa gen lyen ki matche pa montre seksyon an.

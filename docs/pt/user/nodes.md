@@ -291,14 +291,6 @@ Quando o hardware de um nó é reconhecido, a vista de detalhes indica o disposi
 
 O rótulo acompanha sempre a marca, por isso o estado nunca é transmitido só pela cor.
 
-### Modelo 3D do dispositivo
-
-Quando o flasher web do Meshtastic tem um modelo 3D do hardware do nó, a imagem do dispositivo no ecrã de detalhes tem uma etiqueta 3D. Toque nela para abrir o modelo em ecrã inteiro, onde um arrastar o roda. Nas versões da Google Play, **Ver no seu espaço** coloca o modelo sobre uma superfície real, em tamanho real, através do ARCore, e no Android 10 ou mais recente o botão do obturador guarda a vista em Imagens/MT_SW. As versões FOSS e de computador mostram o modelo sem a vista AR.
-
-O modelo também pode ser rodado no navegador e no iPhone e iPad, igualmente sem a vista AR.
-
-O botão da banana (**Banana para comparar**) coloca uma banana em tamanho real ao lado do dispositivo, no visualizador de modelos e na vista AR. A banana tem 185 mm (7,3 in) de altura, para mostrar o tamanho do dispositivo. Fica desligada sempre que abre o modelo.
-
 ### Ligações do dispositivo ("Quero um")
 
 Quando o hardware de um nó é reconhecido, a vista de detalhes mostra uma secção recolhível **"Quero um"** com ligações para locais onde comprar ou saber mais sobre esse dispositivo: a página do produto do fabricante, as variantes do produto e anúncios regionais em mercados (como AliExpress, Amazon e revendedores suportados), filtrados para o seu país. Cada ligação abre através do serviço de redirecionamento `msh.to`. Os dispositivos sem ligações correspondentes não mostram a secção.

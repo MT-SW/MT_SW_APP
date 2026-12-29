@@ -70,7 +70,6 @@ import org.meshtastic.app.intro.AnalyticsIntro
 import org.meshtastic.app.map.getHorizonPickMap
 import org.meshtastic.app.map.getMapViewProvider
 import org.meshtastic.app.node.component.InlineMap
-import org.meshtastic.app.node.deviceModelArViewer
 import org.meshtastic.app.node.metrics.getTracerouteMapOverlayInsets
 import org.meshtastic.app.ui.MainScreen
 import org.meshtastic.app.xr.AppSpatialShell
@@ -125,7 +124,6 @@ import org.meshtastic.core.ui.theme.saturationFor
 import org.meshtastic.core.ui.util.LocalAnalyticsIntroProvider
 import org.meshtastic.core.ui.util.LocalBarcodeScannerProvider
 import org.meshtastic.core.ui.util.LocalBarcodeScannerSupported
-import org.meshtastic.core.ui.util.LocalDeviceModelArViewer
 import org.meshtastic.core.ui.util.LocalDiscoveryMapProvider
 import org.meshtastic.core.ui.util.LocalEventBranding
 import org.meshtastic.core.ui.util.LocalHorizonPickMapProvider
@@ -422,7 +420,6 @@ class MainActivity : AppCompatActivity() {
             LocalMapViewProvider provides getMapViewProvider(),
             LocalHorizonPickMapProvider provides getHorizonPickMap(),
             LocalPlannerAvailable provides true,
-            LocalDeviceModelArViewer provides deviceModelArViewer,
             LocalInlineMapProvider provides { node, modifier -> InlineMap(node, modifier) },
             LocalNodeTrackMapProvider provides
                 { destNum, positions, modifier, selectedPositionTime, onPositionSelected, showAttribution ->

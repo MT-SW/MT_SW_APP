@@ -37,17 +37,7 @@ dependencies:
   - $libs.jetbrains.compose.material3.adaptive.navigation
   - $libs.jetbrains.compose.material3.adaptive.navigation3
 
-dependencies@nonWeb:
-  - $libs.sceneview.compose
-
-dependencies@jvm:
-  - $libs.filament.compose
-
-dependencies@wasmJs:
-  - $libs.kotlinx.browser
-
 dependencies@android:
-  - $libs.sceneview
   - $libs.markdown.renderer.android
 
 test-dependencies:

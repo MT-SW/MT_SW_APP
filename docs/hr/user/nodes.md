@@ -281,14 +281,6 @@ Kad se hardver čvora prepozna, pregled pojedinosti imenuje uređaj i označava 
 
 Oznaka uvijek prati oznaku, pa se status nikad ne prenosi samo bojom.
 
-### 3D model uređaja
-
-Kad Meshtastic web flasher ima 3D model hardvera čvora, slika uređaja na zaslonu pojedinosti nosi 3D oznaku. Dodirnite je da otvorite model preko cijelog zaslona, gdje ga povlačenjem okrećete. Na Google Play verzijama **Pogledaj u svom prostoru** postavlja model na stvarnu površinu u stvarnoj veličini preko ARCore-a, a na Androidu 10 i novijem gumb okidača sprema prikaz u Pictures/MT_SW. FOSS i verzije za računalo prikazuju model bez AR prikaza.
-
-Model se može okretati i u pregledniku te na iPhoneu i iPadu, također bez AR prikaza.
-
-Gumb banane (**Banana za usporedbu**) postavlja banane stvarne veličine pored uređaja, u prikazu modela i u AR prikazu. Banana je visoka 185 mm (7,3 in), pa pokazuje koliko je uređaj velik. Pri svakom otvaranju modela je isključen.
-
 ### Poveznice na uređaj ("Želim jedan")
 
 Kad je hardver čvora prepoznat, pregled pojedinosti prikazuje sklopivi odjeljak **„Želim jedan”** s poveznicama na mjesta gdje možete kupiti uređaj ili saznati više o njemu: stranicu proizvoda proizvođača, varijante proizvoda i oglase na regionalnim tržištima (kao AliExpress, Amazon i podržani trgovci), filtrirane za Vašu zemlju. Svaka se poveznica otvara preko preusmjeravajuće usluge `msh.to`. Uređaji bez odgovarajućih poveznica nemaju taj odjeljak.

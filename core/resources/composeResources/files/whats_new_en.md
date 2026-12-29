@@ -7,6 +7,7 @@
 - The message field is less see-through while you are writing.
 - Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
 - "About" → "Feature sources" now also names the authors and licences of the device pictures and 3D models.
+- The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.
 ## fix | Fixed bugs
 - Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 - The signal is rated everywhere as on the node list, by the radio's preset and settings (manual ones too) instead of fixed limits: in Network health and its report, on the SNR track on the map, in the KML file and in the horizon view.
