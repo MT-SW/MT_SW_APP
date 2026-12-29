@@ -6,7 +6,8 @@
 - Prehode tujega sporočila v kanalu pokaže tudi dotik vrstice s signalom ali skoki pod oblačkom; odgovor se prikaže prav tam.
 - Polje za sporočilo je med pisanjem manj prosojno.
 - Kartica vozlišča: »Samo ikone (brez napisov)« zdaj zajema tudi skoke in kanal, ko pa zmanjka prostora, napisi izginejo in kanal ostane v vrstici skokov. Predogled postavitve vozlišča prikaže, prek katere naprave vozlišče prihaja.
-- „O programu“ → „Viri funkcij“ zdaj navaja tudi avtorje in licence slik naprav ter 3D modelov.
+- „O programu“ → „Viri funkcij“ zdaj navaja tudi, komu pripadajo slike naprav.
+- 3D-modeli naprav so odstranjeni skupaj z banano za primerjavo velikosti (vse pravice do modelov so pridržane). Predogled zaslona naprave brez lastne barvne palete je zdaj črno-bel.
 ## fix | Odpravljene napake
 - Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.
 - Signal se povsod ocenjuje kot na seznamu vozlišč, po prednastavitvi in nastavitvah radia (tudi ročnih), namesto fiksnih mej: v Stanju omrežja in njegovem poročilu, na sledi SNR na zemljevidu, v datoteki KML in v pogledu na obzorje.

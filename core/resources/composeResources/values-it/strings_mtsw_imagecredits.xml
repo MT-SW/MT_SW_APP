@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Immagini e modelli 3D dei dispositivi: immagini dal progetto Meshtastic web-flasher (licenza GPL-3.0); modelli 3D: © Meshtastic LLC, tutti i diritti riservati, l’app li scarica da flasher.meshtastic.org e non li include nel pacchetto. Modello della mascotte Chirpy: © Meshtastic LLC (GPL-3.0). Banana per il confronto delle dimensioni: disegno «Banana icon», autore Keistutis (Openclipart, CC0), con il logo Meshtastic sull’adesivo. Illuminazione nella vista 3D: «Studio Small 09», Sergej Majboroda (Poly Haven, CC0). Nomi, loghi e design dei dispositivi appartengono ai loro produttori.</string>
+    <string name="feature_credits_images">• Immagini dei dispositivi: © Meshtastic LLC, tutti i diritti riservati (non coperte dalla licenza GPL). Provengono dal progetto Meshtastic web-flasher; l’app le scarica da flasher.meshtastic.org e ne include alcune nel pacchetto. Nomi, loghi e design dei dispositivi appartengono ai loro produttori.</string>
 </resources>

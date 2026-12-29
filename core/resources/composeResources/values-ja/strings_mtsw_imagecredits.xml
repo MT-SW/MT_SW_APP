@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• デバイスの画像と3Dモデル: Meshtastic web-flasher プロジェクトの画像（GPL-3.0 ライセンス）。3Dモデル: © Meshtastic LLC、全著作権所有。アプリは flasher.meshtastic.org からダウンロードし、パッケージには含みません。マスコット Chirpy のモデル: © Meshtastic LLC (GPL-3.0)。サイズ比較用のバナナ: Keistutis 作「Banana icon」の絵（Openclipart、CC0）、ステッカーには Meshtastic のロゴ。3D表示の照明: Sergej Majboroda 作「Studio Small 09」（Poly Haven、CC0）。デバイスの名称、ロゴ、デザインはそれぞれの製造元に帰属します。</string>
+    <string name="feature_credits_images">• 機器の画像：© Meshtastic LLC、全著作権所有（GPLライセンスの対象外）。Meshtastic web-flasher プロジェクトに由来し、アプリは flasher.meshtastic.org からダウンロードするほか、一部はパッケージに同梱しています。機器の名称、ロゴ、デザインはそれぞれの製造元に帰属します。</string>
 </resources>

@@ -6,7 +6,8 @@
 - Gateway-urile unui mesaj de canal al altcuiva apar și la atingerea rândului cu semnalul sau salturile de sub balon; răspunsul apare chiar acolo.
 - Câmpul de mesaj este mai puțin transparent în timp ce scrii.
 - Cardul nodului: „Doar pictograme (fără etichete)” acoperă acum și sărturile și canalul, iar când nu mai e loc, etichetele dispar și canalul rămâne pe linia sărturilor. Previzualizarea aspectului nodului arată prin ce dispozitiv ajunge nodul.
-- „Despre” → „Sursele funcțiilor” menționează acum și autorii și licențele imaginilor și modelelor 3D ale dispozitivelor.
+- „Despre” → „Sursele funcțiilor” indică acum și cui aparțin imaginile dispozitivelor.
+- Modelele 3D ale dispozitivelor au fost eliminate împreună cu banana pentru compararea dimensiunilor (toate drepturile asupra modelelor sunt rezervate). Previzualizarea ecranului dispozitivului fără propria paletă de culori este acum alb-negru.
 ## fix | Erori remediate
 - Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.
 - Semnalul este evaluat peste tot ca în lista nodurilor, după presetul și setările radioului (și cele manuale), nu după limite fixe: în Sănătatea rețelei și raportul ei, pe traseul SNR de pe hartă, în fișierul KML și în vederea orizontului.

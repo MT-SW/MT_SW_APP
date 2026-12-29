@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Зображення та 3D-моделі пристроїв: зображення з проєкту Meshtastic web-flasher (ліцензія GPL-3.0); 3D-моделі: © Meshtastic LLC, усі права захищено, застосунок завантажує їх з flasher.meshtastic.org і не постачає в пакеті. Модель маскота Chirpy: © Meshtastic LLC (GPL-3.0). Банан для порівняння розміру: малюнок «Banana icon», автор Keistutis (Openclipart, CC0), з логотипом Meshtastic на наклейці. Освітлення в 3D-перегляді: «Studio Small 09», Sergej Majboroda (Poly Haven, CC0). Назви, логотипи та дизайн пристроїв належать їхнім виробникам.</string>
+    <string name="feature_credits_images">• Зображення пристроїв: © Meshtastic LLC, усі права захищено (на них не поширюється ліцензія GPL). Вони походять з проєкту Meshtastic web-flasher; застосунок завантажує їх з flasher.meshtastic.org, а деякі включено до пакета. Назви, логотипи та дизайн пристроїв належать їхнім виробникам.</string>
 </resources>

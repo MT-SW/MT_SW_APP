@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Slike in 3D modeli naprav: slike iz projekta Meshtastic web-flasher (licenca GPL-3.0); 3D modeli: © Meshtastic LLC, vse pravice pridržane, aplikacija jih prenese z flasher.meshtastic.org in jih ne vključuje v paket. Model maskote Chirpy: © Meshtastic LLC (GPL-3.0). Banana za primerjavo velikosti: risba »Banana icon«, avtor Keistutis (Openclipart, CC0), z logotipom Meshtastic na nalepki. Osvetlitev v 3D pogledu: »Studio Small 09«, Sergej Majboroda (Poly Haven, CC0). Imena, logotipi in oblikovanje naprav pripadajo njihovim proizvajalcem.</string>
+    <string name="feature_credits_images">• Slike naprav: © Meshtastic LLC, vse pravice pridržane (na njih se ne nanaša licenca GPL). Prihajajo iz projekta Meshtastic web-flasher; aplikacija jih prenese z naslova flasher.meshtastic.org, nekatere pa so priložene v paketu. Imena, logotipe in oblikovanje naprav imajo njihovi proizvajalci.</string>
 </resources>

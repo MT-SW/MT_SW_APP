@@ -6,7 +6,8 @@
 - De gateways van een kanaalbericht van iemand anders zie je ook door op de regel met signaal of hops onder de ballon te tikken; het antwoord verschijnt op die plek.
 - Het berichtveld is minder doorzichtig terwijl je schrijft.
 - Knoopkaart: „Alleen pictogrammen (zonder labels)“ omvat nu ook sprongen en kanaal, en als de ruimte op is, verdwijnen de labels en blijft het kanaal op de sprongenregel staan. De voorbeeldweergave van de knoopindeling toont via welk apparaat de knoop binnenkomt.
-- «Over» → «Bronnen van functies» vermeldt nu ook de auteurs en licenties van de apparaatafbeeldingen en 3D-modellen.
+- «Over» → «Bronnen van functies» vermeldt nu ook aan wie de apparaatafbeeldingen toebehoren.
+- De 3D-modellen van apparaten zijn verwijderd samen met de banaan voor de groottevergelijking (alle rechten op de modellen zijn voorbehouden). De voorvertoning van het apparaatscherm zonder eigen kleurenpalet is nu zwart-wit.
 ## fix | Opgeloste fouten
 - Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.
 - Het signaal wordt overal beoordeeld zoals in de knooplijst, volgens de preset en instellingen van de radio (ook de handmatige), in plaats van vaste grenzen: in Netwerkgezondheid en het rapport ervan, op het SNR-spoor op de kaart, in het KML-bestand en in de horizonweergave.

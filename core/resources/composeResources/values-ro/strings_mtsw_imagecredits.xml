@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Imagini și modele 3D ale dispozitivelor: imagini din proiectul Meshtastic web-flasher (licență GPL-3.0); modele 3D: © Meshtastic LLC, toate drepturile rezervate, aplicația le descarcă de la flasher.meshtastic.org și nu le livrează în pachet. Modelul mascotei Chirpy: © Meshtastic LLC (GPL-3.0). Banană pentru compararea dimensiunilor: desenul „Banana icon”, autor Keistutis (Openclipart, CC0), cu logo-ul Meshtastic pe autocolant. Iluminarea din vizualizarea 3D: „Studio Small 09”, Sergej Majboroda (Poly Haven, CC0). Numele, logo-urile și designul dispozitivelor aparțin producătorilor lor.</string>
+    <string name="feature_credits_images">• Imagini ale dispozitivelor: © Meshtastic LLC, toate drepturile rezervate (nu sunt acoperite de licența GPL). Provin din proiectul Meshtastic web-flasher; aplicația le descarcă de la flasher.meshtastic.org și include câteva în pachet. Numele, siglele și designul dispozitivelor aparțin producătorilor lor.</string>
 </resources>

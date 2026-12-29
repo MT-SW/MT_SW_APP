@@ -6,7 +6,8 @@
 - Egy másik személy csatornaüzenetének átjátszói a buborék alatti jel- vagy ugrássor megérintésére is megjelennek; a válasz azonnal ott látszik.
 - Az üzenetmező írás közben kevésbé átlátszó.
 - Csomókártya: a „Csak ikonok (címke nélkül)” mostantól az ugrásokat és a csatornát is érinti, a hely szűkülésekor a címkék eltűnnek, a csatorna pedig az ugrások sorában marad. A csomóelrendezés előnézete mutatja, melyik eszközön keresztül érkezik a csomó.
-- „A programról” → „Funkciók forrásai” most az eszközképek és a 3D-modellek szerzőit és licenceit is megnevezi.
+- Az „A programról” → „Funkciók forrásai” most azt is megadja, kié az eszközképek.
+- Az eszközök 3D-modelljei eltávolításra kerültek a méretösszehasonlításhoz használt banánnal együtt (a modellek minden joga fenntartva). Az eszközképernyő előnézete saját színpaletta nélkül mostantól fekete-fehér.
 ## fix | Javított hibák
 - Csevegés (minden változat): a beszélgetés megnyitásakor csak az új üzenetek csúsznak be egymás után, a közben küldött sajátjaiddal együtt; az olvasottak nem mozdulnak újra.
 - A jelet mindenhol úgy értékeljük, mint a csomólistán, a rádió presetje és beállításai szerint (a kézzel megadottak is), rögzített határértékek helyett: a Hálózat állapotában és annak jelentésében, a térkép SNR-nyomvonalán, a KML-fájlban és a horizontnézetben.

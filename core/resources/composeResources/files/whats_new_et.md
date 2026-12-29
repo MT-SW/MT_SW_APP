@@ -6,7 +6,8 @@
 - Teise inimese kanalisõnumi väravad kuvatakse ka sõnumimulli all oleva signaali- või hüpperea puudutamisel; vastus ilmub kohe sinna.
 - Sõnumi väli on kirjutamise ajal vähem läbipaistev.
 - Sõlmekaart: „Ainult ikoonid (ilma siltideta)“ hõlmab nüüd ka hüppeid ja kanalit ning ruumi nappides silte ei kuvata ja kanal jääb hüpete reale. Sõlme paigutuse eelvaade näitab, millise seadme kaudu sõlm jõuab.
-- „Teave” → „Funktsioonide allikad” nimetab nüüd ka seadmete piltide ja 3D-mudelite autorid ja litsentsid.
+- „Teave“ → „Funktsioonide allikad“ ütleb nüüd ka, kellele seadmete pildid kuuluvad.
+- Seadmete 3D-mudelid eemaldati koos banaaniga suuruse võrdlemiseks (kõik mudelite õigused on kaitstud). Seadme ekraani eelvaade ilma oma värvipaletita on nüüd mustvalge.
 ## fix | Parandatud vead
 - Vestlus (kõik versioonid): vestluse avamisel libisevad ükshaaval sisse ainult uued sõnumid koos nende vahel saadetud enda omadega; loetud sõnumid enam uuesti ei liigu.
 - Signaali hinnatakse kõikjal nagu sõlmede loendis, raadio presetti ja seadistuste järgi (ka käsitsi määratud), mitte kindlate piiride järgi: võrgu tervises ja selle aruandes, kaardi SNR-jäljel, KML-failis ja horisondivaates.

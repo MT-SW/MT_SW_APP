@@ -6,7 +6,8 @@
 - Kito žmogaus kanalo žinutės vartus parodysite ir palietę po burbulu esančią signalo arba šuolių eilutę; atsakymas pasirodo toje pačioje vietoje.
 - Rašant žinutės laukas yra mažiau permatomas.
 - Mazgo kortelė: „Tik piktogramos (be pavadinimų)“ dabar apima ir šuolius, ir kanalą; kai trūksta vietos, etiketės dingsta, o kanalas lieka šuolių eilutėje. Mazgo išdėstymo peržiūra rodo, per kurį įrenginį mazgas pasiekia.
-- „Apie” → „Funkcijų šaltiniai” dabar taip pat nurodo įrenginių paveikslėlių ir 3D modelių autorius bei licencijas.
+- „Apie“ → „Funkcijų šaltiniai“ dabar taip pat nurodo, kam priklauso įrenginių vaizdai.
+- Pašalinti įrenginių 3D modeliai kartu su banana dydžiui palyginti (visos teisės į modelius saugomos). Įrenginio ekrano peržiūra be savos spalvų paletės dabar yra juodai balta.
 ## fix | Ištaisytos klaidos
 - Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.
 - Signalas visur vertinamas kaip mazgų sąraše, pagal radijo preset'ą ir nustatymus (ir rankinius), o ne pagal fiksuotas ribas: Tinklo būklėje ir jos ataskaitoje, žemėlapio SNR take, KML faile ir horizonto rodinyje.

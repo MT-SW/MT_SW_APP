@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Myndir og þrívíddarlíkön tækja: myndir úr verkefninu Meshtastic web-flasher (leyfi GPL-3.0); þrívíddarlíkön: © Meshtastic LLC, allur réttur áskilinn, forritið sækir þau af flasher.meshtastic.org og hefur þau ekki í pakkanum. Líkan af maskottunni Chirpy: © Meshtastic LLC (GPL-3.0). Banani til stærðarsamanburðar: teikningin „Banana icon“ eftir Keistutis (Openclipart, CC0), með Meshtastic-merkinu á límmiðanum. Lýsing í þrívíddarsýninni: „Studio Small 09“ eftir Sergej Majboroda (Poly Haven, CC0). Heiti, merki og útlit tækjanna tilheyra framleiðendum þeirra.</string>
+    <string name="feature_credits_images">• Myndir af tækjum: © Meshtastic LLC, allur réttur áskilinn (GPL-leyfið nær ekki yfir þær). Þær koma úr verkefninu Meshtastic web-flasher; forritið sækir þær af flasher.meshtastic.org og nokkrar eru í pakkanum. Heiti, merki og hönnun tækjanna tilheyra framleiðendum þeirra.</string>
 </resources>

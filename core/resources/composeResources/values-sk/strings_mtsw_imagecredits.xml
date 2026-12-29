@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Obrázky a 3D modely zariadení: obrázky z projektu Meshtastic web-flasher (licencia GPL-3.0); 3D modely: © Meshtastic LLC, všetky práva vyhradené, aplikácia ich sťahuje z flasher.meshtastic.org a nedodáva ich v balíku. Model maskota Chirpy: © Meshtastic LLC (GPL-3.0). Banán na porovnanie veľkosti: kresba „Banana icon“, autor Keistutis (Openclipart, CC0), s logom Meshtastic na nálepke. Osvetlenie v 3D zobrazení: „Studio Small 09“, Sergej Majboroda (Poly Haven, CC0). Názvy, logá a vzhľad zariadení patria ich výrobcom.</string>
+    <string name="feature_credits_images">• Obrázky zariadení: © Meshtastic LLC, všetky práva vyhradené (na tieto obrázky sa nevzťahuje licencia GPL). Pochádzajú z projektu Meshtastic web-flasher; aplikácia ich sťahuje z flasher.meshtastic.org a niekoľko ich prikladá priamo do balíka. Názvy, logá a dizajn zariadení patria ich výrobcom.</string>
 </resources>

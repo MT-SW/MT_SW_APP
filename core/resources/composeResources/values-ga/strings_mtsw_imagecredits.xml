@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Pictiúirí agus samhlacha 3D feiste: pictiúirí ó thionscadal Meshtastic web-flasher (ceadúnas GPL-3.0); samhlacha 3D: © Meshtastic LLC, gach ceart ar cosaint, íoslódálann an aip iad ó flasher.meshtastic.org agus ní sheachadann sí sa phacáiste iad. Samhail an mhaskot Chirpy: © Meshtastic LLC (GPL-3.0). Banana le haghaidh comparáid méide: líníocht «Banana icon», le Keistutis (Openclipart, CC0), le lógó Meshtastic ar an seicéir. Soilsiú san amharc 3D: «Studio Small 09», Sergej Majboroda (Poly Haven, CC0). Is le déantóirí na bhfeistí ainmneacha, lógónna agus dearaí na bhfeistí.</string>
+    <string name="feature_credits_images">• Pictiúir feistí: © Meshtastic LLC, gach ceart ar cosaint (níl siad faoi chumhdach cheadúnas GPL). Tagann siad ó thionscadal Meshtastic web-flasher; íoslódálann an aip iad ó flasher.meshtastic.org agus tá cuid acu sa phacáiste. Is le monaróirí na ngléasanna na hainmneacha, na lógónna agus an dearadh.</string>
 </resources>

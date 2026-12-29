@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Enhetsbilder och 3D-modeller: bilder från projektet Meshtastic web-flasher (licens GPL-3.0); 3D-modeller: © Meshtastic LLC, alla rättigheter förbehållna, appen laddar ner dem från flasher.meshtastic.org och levererar dem inte i paketet. Modell av maskoten Chirpy: © Meshtastic LLC (GPL-3.0). Banan för storlekjämförelse: teckningen ”Banana icon” av Keistutis (Openclipart, CC0), med Meshtastic-logotypen på klistermärket. Belysning i 3D-vyn: ”Studio Small 09” av Sergej Majboroda (Poly Haven, CC0). Namn, logotyper och design för enheterna tillhör deras tillverkare.</string>
+    <string name="feature_credits_images">• Enhetsbilder: © Meshtastic LLC, alla rättigheter förbehållna (omfattas inte av GPL-licensen). De kommer från projektet Meshtastic web-flasher; appen laddar ner dem från flasher.meshtastic.org och några ingår i paketet. Enheternas namn, logotyper och design tillhör deras tillverkare.</string>
 </resources>

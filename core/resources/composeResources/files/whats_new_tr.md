@@ -6,7 +6,8 @@
 - Başkasının kanal mesajının geçitleri, baloncuğun altındaki sinyal veya atlama satırına dokununca da gösterilir; sonuç aynı yerde çıkar.
 - Mesaj alanı yazarken daha az saydamdır.
 - Düğüm kartı: „Yalnızca simgeler (etiketsiz)“ artık atlamaları ve kanalı da kapsıyor; yer kalmadığında etiketler kayboluyor ve kanal atlama satırında kalıyor. Düğüm düzeni önizlemesi, düğümün hangi cihaz üzerinden ulaştığını gösterir.
-- «Hakkında» → «Özellik kaynakları» artık cihaz resimlerinin ve 3B modellerinin yazarlarını ve lisanslarını da belirtiyor.
+- „Hakkında“ → „Özellik kaynakları“ artık cihaz görsellerinin kime ait olduğunu da belirtiyor.
+- Cihazların 3B modelleri, boyut karşılaştırması için kullanılan muzla birlikte kaldırıldı (modellerin tüm hakları saklıdır). Kendi renk paleti olmayan cihaz ekranı önizlemesi artık siyah beyaz.
 ## fix | Düzeltilen hatalar
 - Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.
 - Sinyal, sabit sınırlar yerine her yerde düğüm listesindeki gibi, radyonun preset'ine ve ayarlarına (elle yapılanlar dahil) göre değerlendirilir: Ağ sağlığı ve raporunda, haritadaki SNR izinde, KML dosyasında ve ufuk görünümünde.

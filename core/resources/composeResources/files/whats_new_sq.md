@@ -6,7 +6,8 @@
 - Portat e një mesazhi kanali të dikujt tjetër shfaqen edhe duke prekur rreshtin e sinjalit ose të kërcimeve nën flluskë; përgjigjja del aty.
 - Fusha e mesazhit është më pak e tejdukshme ndërsa shkruani.
 - Kartela e nyjës: „Vetëm ikona (pa etiketa)“ tani përfshin edhe kërcimet dhe kanalin, dhe kur mbaron hapësira, etiketat zhduken dhe kanali mbetet në rreshtin e kërcimeve. Pamja paraprake e paraqitjes së nyjës tregon përmes cilës pajisje arrin nyja.
-- „Rreth” → „Burimet e veçorive” tani përmend edhe autorët dhe licencat e imazheve dhe modeleve 3D të pajisjeve.
+- „Rreth“ → „Burimet e veçorive“ tregon tani edhe se kujt i përkasin imazhet e pajisjeve.
+- Modelet 3D të pajisjeve u hoqën bashkë me bananen për krahasimin e madhësisë (të gjitha të drejtat mbi modelet janë të rezervuara). Pamja paraprake e ekranit të pajisjes pa paletën e vet të ngjyrave është tani e zezë e bardhë.
 ## fix | Gabimet e korrigjuara
 - Biseda (të gjitha versionet): kur hapni një bisedë, hyjnë një nga një vetëm mesazhet e reja, bashkë me tuajat të dërguara mes tyre; të lexuarat nuk lëvizin më.
 - Sinjali vlerësohet kudo si në listën e nyjeve, sipas preset-it dhe cilësimeve të radios (edhe ato manuale), në vend të kufijve të fiksuar: te Shëndeti i rrjetit dhe raporti i tij, te gjurma e SNR në hartë, në skedarin KML dhe te pamja e horizontit.

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Cihaz resimleri ve 3B modeller: Meshtastic web-flasher projesinden resimler (GPL-3.0 lisansı); 3B modeller: © Meshtastic LLC, tüm hakları saklıdır, uygulama bunları flasher.meshtastic.org adresinden indirir ve pakete eklemez. Maskot Chirpy modeli: © Meshtastic LLC (GPL-3.0). Boyut karşılaştırması için muz: Keistutis imzalı «Banana icon» çizimi (Openclipart, CC0), çıkartmasında Meshtastic logosu var. 3B görünümdeki aydınlatma: Sergej Majboroda imzalı «Studio Small 09» (Poly Haven, CC0). Cihazların adları, logoları ve tasarımları üreticilerine aittir.</string>
+    <string name="feature_credits_images">• Cihaz görselleri: © Meshtastic LLC, tüm hakları saklıdır (GPL lisansı kapsamında değildir). Meshtastic web-flasher projesinden gelirler; uygulama bunları flasher.meshtastic.org adresinden indirir ve bir kısmını pakete ekler. Cihazların adları, logoları ve tasarımları üreticilerine aittir.</string>
 </resources>

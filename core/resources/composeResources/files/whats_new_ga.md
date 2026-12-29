@@ -6,7 +6,8 @@
 - Taispeántar geataí teachtaireachta cainéil duine eile freisin nuair a bhuailtear an líne comharthaí nó hops faoin bholgán; tá an freagra le feiceáil díreach ansin.
 - Tá réimse na teachtaireachta níos lú trédhearcach agus tú ag scríobh.
 - Cárta an nóid: clúdaíonn „Deilbhíní amháin (gan lipéid)“ anois na hop agus an cainéal freisin, agus nuair a bhíonn spás teoranta imíonn na lipéid agus fanann an cainéal ar líne na n-hop. Taispeánann réamhamharc leagan amach an nóid cén gléas a shroicheann an nód tríd.
-- «Maidir le» → «Creidiúintí gnéithe» luaigh anois freisin údair agus ceadúnais phictiúirí feiste agus samhlacha 3D.
+- «Maidir le» → «Creidiúintí gnéithe» luann anois freisin cé leis a bhaineann pictiúirí na ngléasanna.
+- Baineadh na samhlacha 3D de na gléasanna mar aon leis an mbanana le méid a chur i gcomparáid (tá gach ceart ar na samhlacha ar cosaint). Tá réamhamharc scáileáin an ghléis gan phailéad dathanna féin dubh agus bán anois.
 ## fix | Earráidí a ceartaíodh
 - Comhrá (gach leagan): nuair a osclaíonn tú comhrá, ní shleamhnaíonn isteach ach na teachtaireachtaí nua, ceann ar cheann, mar aon le do chuid féin a seoladh eatarthu; ní ghluaiseann na cinn léite arís.
 - Déantar an comhartha a mheas ar fud na háite mar atá ar liosta na nód, de réir réamhshocraithe agus socruithe an raidió (na lámhsocruithe freisin), in ionad teorainneacha seasta: i Sláinte an líonra agus ina thuairisc, ar rian an SNR ar an léarscáil, sa chomhad KML agus san amharc ar an léaslíne.

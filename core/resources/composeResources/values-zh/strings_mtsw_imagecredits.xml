@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• 设备图片与 3D 模型：图片来自 Meshtastic web-flasher 项目（许可证 GPL-3.0）；3D 模型：© Meshtastic LLC，保留所有权利，应用从 flasher.meshtastic.org 下载，不随安装包提供。吉祥物 Chirpy 模型：© Meshtastic LLC（GPL-3.0）。用于比较大小的香蕉：Keistutis 的“Banana icon”图（Openclipart，CC0），贴纸上有 Meshtastic 标志。3D 视图的光源：Sergej Majboroda 的“Studio Small 09”（Poly Haven，CC0）。设备的名称、标志和外观归其制造商所有。</string>
+    <string name="feature_credits_images">• 设备图片：© Meshtastic LLC，保留所有权利（不适用 GPL 许可证）。图片来自 Meshtastic web-flasher 项目；应用会从 flasher.meshtastic.org 下载，部分图片也随安装包附带。设备的名称、标志和设计归其制造商所有。</string>
 </resources>

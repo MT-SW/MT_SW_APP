@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Eszközök képei és 3D-modelljei: képek a Meshtastic web-flasher projektből (GPL-3.0 licenc); 3D-modellek: © Meshtastic LLC, minden jog fenntartva, az alkalmazás a flasher.meshtastic.org oldalról tölti le őket, a csomagban nem szerepelnek. A Chirpy maszkot modellje: © Meshtastic LLC (GPL-3.0). Banán a méretösszehasonlításhoz: „Banana icon” rajz, szerző: Keistutis (Openclipart, CC0), a matricán a Meshtastic logóval. Megvilágítás a 3D-nézetben: „Studio Small 09”, szerző: Sergej Majboroda (Poly Haven, CC0). Az eszközök nevei, logói és kialakítása a gyártóikat illetik.</string>
+    <string name="feature_credits_images">• Eszközképek: © Meshtastic LLC, minden jog fenntartva (ezekre nem terjed ki a GPL-licenc). A Meshtastic web-flasher projektből származnak; az alkalmazás a flasher.meshtastic.org címről tölti le őket, néhányat pedig csomagol is. Az eszközök nevei, logói és formatervei gyártóik tulajdonát képezik.</string>
 </resources>

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Apparaatafbeeldingen en 3D-modellen: afbeeldingen uit het Meshtastic web-flasher-project (licentie GPL-3.0); 3D-modellen: © Meshtastic LLC, alle rechten voorbehouden, de app downloadt ze van flasher.meshtastic.org en levert ze niet mee in het pakket. Model van de mascotte Chirpy: © Meshtastic LLC (GPL-3.0). Banaan ter vergelijking van de grootte: tekening «Banana icon» van Keistutis (Openclipart, CC0), met het Meshtastic-logo op de sticker. Verlichting in de 3D-weergave: «Studio Small 09», Sergej Majboroda (Poly Haven, CC0). Namen, logo’s en ontwerpen van apparaten behoren toe aan hun fabrikanten.</string>
+    <string name="feature_credits_images">• Apparaatafbeeldingen: © Meshtastic LLC, alle rechten voorbehouden (niet gedekt door de GPL-licentie). Ze komen uit het Meshtastic web-flasher-project; de app downloadt ze van flasher.meshtastic.org en neemt er enkele mee in het pakket. Namen, logo’s en ontwerpen van apparaten behoren toe aan hun fabrikanten.</string>
 </resources>

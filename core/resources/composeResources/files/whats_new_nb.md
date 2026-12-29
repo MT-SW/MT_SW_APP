@@ -6,7 +6,8 @@
 - Gatewayene for en annens kanalmelding vises også når du trykker på linjen med signal eller hopp under boblen; svaret kommer på samme sted.
 - Meldingsfeltet er mindre gjennomsiktig mens du skriver.
 - Nodekort: «Bare ikoner (uten tekst)» omfatter nå også hopp og kanal, og når plassen er knapp, forsvinner tekstene og kanalen blir værende på hopplinjen. Forhåndsvisningen av nodelayouten viser hvilken enhet noden kommer via.
-- «Om» → «Kilder til funksjoner» nevner nå også forfatterne og lisensene til enhetsbildene og 3D-modellene.
+- «Om» → «Kilder til funksjoner» sier nå også hvem enhetsbildene tilhører.
+- 3D-modellene av enhetene er fjernet sammen med bananen for størrelsessammenligning (alle rettigheter til modellene er forbeholdt). Forhåndsvisningen av enhetsskjermen uten egen fargepalett er nå svart-hvit.
 ## fix | Rettede feil
 - Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.
 - Signalet vurderes overalt som på nodelisten, etter radioens preset og innstillinger (også manuelle), i stedet for faste grenser: i Nettverkshelse og rapporten, på SNR-sporet på kartet, i KML-filen og i horisontvisningen.

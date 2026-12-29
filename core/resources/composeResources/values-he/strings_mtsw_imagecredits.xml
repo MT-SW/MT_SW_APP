@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• תמונות ומודלים תלת-ממדיים של מכשירים: תמונות מפרויקט Meshtastic web-flasher (רישיון GPL-3.0); מודלים תלת-ממדיים: © Meshtastic LLC, כל הזכויות שמורות, היישום מוריד אותם מ-flasher.meshtastic.org ואינו כולל אותם בחבילה. מודל המשמש Chirpy: © Meshtastic LLC (GPL-3.0). בננה להשוואת גודל: ציור „Banana icon“, מאת Keistutis (Openclipart, CC0), עם הלוגו של Meshtastic על המדבקה. תאורה בתצוגה התלת-ממדית: „Studio Small 09“, מאת Sergej Majboroda (Poly Haven, CC0). השמות, הלוגואים והעיצובים של המכשירים שייכים ליצרניהם.</string>
+    <string name="feature_credits_images">• תמונות מכשירים: © Meshtastic LLC, כל הזכויות שמורות (אינן כפופות לרישיון GPL). הן מגיעות מפרויקט Meshtastic web-flasher; האפליקציה מורידה אותן מ-flasher.meshtastic.org וכוללת חלק מהן בחבילה. השמות, הלוגואים והעיצוב של המכשירים שייכים ליצרניהם.</string>
 </resources>

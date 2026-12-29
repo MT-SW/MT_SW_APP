@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Imágenes y modelos 3D de los dispositivos: imágenes del proyecto Meshtastic web-flasher (licencia GPL-3.0); modelos 3D: © Meshtastic LLC, todos los derechos reservados; la aplicación los descarga de flasher.meshtastic.org y no los incluye en el paquete. Modelo de la mascota Chirpy: © Meshtastic LLC (GPL-3.0). Plátano para comparar el tamaño: dibujo «Banana icon», autor Keistutis (Openclipart, CC0), con el logotipo de Meshtastic en la pegatina. Iluminación en la vista 3D: «Studio Small 09», Sergej Majboroda (Poly Haven, CC0). Los nombres, logotipos y diseños de los dispositivos pertenecen a sus fabricantes.</string>
+    <string name="feature_credits_images">• Imágenes de dispositivos: © Meshtastic LLC, todos los derechos reservados (no los cubre la licencia GPL). Proceden del proyecto Meshtastic web-flasher; la aplicación las descarga de flasher.meshtastic.org e incluye algunas en el paquete. Los nombres, logotipos y diseños de los dispositivos pertenecen a sus fabricantes.</string>
 </resources>

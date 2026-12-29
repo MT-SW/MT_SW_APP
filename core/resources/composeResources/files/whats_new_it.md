@@ -6,7 +6,8 @@
 - I gateway che hanno ricevuto un messaggio di canale di un altro si mostrano anche toccando la riga del segnale o dei salti sotto la bolla; la risposta compare proprio lì.
 - Il campo del messaggio è meno trasparente mentre scrivi.
 - Scheda del nodo: «Solo icone (senza etichette)» ora copre anche salti e canale, e quando lo spazio finisce le etichette spariscono e il canale resta sulla riga dei salti. L’anteprima del layout del nodo mostra da quale dispositivo arriva il nodo.
-- «Informazioni» → «Crediti delle funzioni» ora indica anche gli autori e le licenze delle immagini e dei modelli 3D dei dispositivi.
+- «Informazioni» → «Crediti delle funzioni» indica ora anche a chi appartengono le immagini dei dispositivi.
+- Sono stati rimossi i modelli 3D dei dispositivi insieme alla banana per il confronto delle dimensioni (tutti i diritti sui modelli sono riservati). L’anteprima dello schermo del dispositivo senza una tavolozza di colori propria ora è in bianco e nero.
 ## fix | Errori corretti
 - Chat (tutte le versioni): aprendo una conversazione entrano uno alla volta solo i messaggi nuovi, insieme ai tuoi inviati nel frattempo; quelli già letti non si muovono più.
 - Il segnale viene valutato ovunque come nell'elenco dei nodi, in base al preset e alle impostazioni della radio (anche quelle manuali), invece che con limiti fissi: in Stato della rete e nel suo rapporto, sul tracciato SNR della mappa, nel file KML e nella vista dell'orizzonte.

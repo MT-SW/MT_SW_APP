@@ -6,7 +6,8 @@
 - Gatewayerna för någon annans kanalmeddelande visas också när du trycker på raden med signal eller hopp under bubblan; svaret syns på samma ställe.
 - Meddelandefältet är mindre genomskinligt medan du skriver.
 - Nodkort: ”Endast ikoner (inga etiketter)” omfattar nu även hopp och kanal, och när utrymmet tar slut försvinner etiketterna och kanalen ligger kvar på hopplinjen. Förhandsvisningen av nodlayouten visar via vilken enhet noden når fram.
-- «Om» → «Funktionskällor» nämner nu också upphovsmännen och licenserna för enhetsbilderna och 3D-modellerna.
+- „Om“ → „Funktionskällor“ anger nu också vem enhetsbilderna tillhör.
+- 3D-modellerna av enheterna har tagits bort tillsammans med bananen för storleksjämförelse (alla rättigheter till modellerna är förbehållna). Förhandsvisningen av enhetens skärm utan egen färgpalett är nu svartvit.
 ## fix | Åtgärdade fel
 - Chatt (alla versioner): när du öppnar en konversation glider bara de nya meddelandena in ett i taget, tillsammans med dina egna som skickats emellan; lästa meddelanden rör sig inte igen.
 - Signalen bedöms överallt som i nodlistan, efter radions preset och inställningar (även de manuella), i stället för fasta gränser: i Nätverkshälsa och dess rapport, på SNR-spåret på kartan, i KML-filen och i horisontvyn.

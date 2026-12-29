@@ -6,7 +6,8 @@
 - Toisen henkilön kanavaviestin yhdyskäytävät näkyvät myös napauttamalla kuplan alla olevaa signaali- tai hyppyriviä; vastaus ilmestyy heti sinne.
 - Viestikenttä on kirjoittaessa vähemmän läpinäkyvä.
 - Solmukortti: „Vain kuvakkeet (ilman tekstejä)“ kattaa nyt myös hypyt ja kanavan, ja kun tila loppuu, tekstit poistuvat ja kanava jää hyppyjen riville. Solmun asettelun esikatselu näyttää, mitä laitteen kautta solmu saavuttaa.
-- „Tietoja” → „Toimintojen lähteet” mainitsee nyt myös laitekuvien ja 3D-mallien tekijät ja lisenssit.
+- „Tietoja“ → „Toimintojen lähteet“ kertoo nyt myös, kenelle laitekuvat kuuluvat.
+- Laitteiden 3D-mallit poistettiin yhdessä koon vertailuun käytetyn banaanin kanssa (kaikki mallien oikeudet pidätetään). Laitenäytön esikatselu ilman omaa väripalettia on nyt mustavalkoinen.
 ## fix | Korjatut virheet
 - Keskustelu (kaikki versiot): kun avaat keskustelun, vain uudet viestit liukuvat esiin yksi kerrallaan omien väliin lähetettyjen viestien kanssa; jo luetut eivät enää liiku uudelleen.
 - Signaali arvioidaan kaikkialla kuten solmulistassa, radion presetin ja asetusten mukaan (myös manuaalisten), kiinteiden rajojen sijaan: verkon kunnossa ja sen raportissa, kartan SNR-reitillä, KML-tiedostossa ja horisonttinäkymässä.
