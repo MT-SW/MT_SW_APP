@@ -194,7 +194,7 @@ internal fun TripCharts(trip: Trip, onShowOnMap: (Long) -> Unit) {
         }
     }
     if (distance.size >= 2) {
-        Chart(stringResource(Res.string.trips_chart_distance), distance, "km", 2, tertiary, start, end, selectedT) {
+        Chart(stringResource(Res.string.trips_chart_distance), distance, "km", 1, tertiary, start, end, selectedT) {
             selectedT = it
         }
     }

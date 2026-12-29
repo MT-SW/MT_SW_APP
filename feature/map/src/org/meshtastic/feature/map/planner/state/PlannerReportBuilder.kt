@@ -184,7 +184,7 @@ object PlannerReportBuilder {
         val link = state.link
         if (link != null) {
             val pathRows = ArrayList<ReportKeyValue>()
-            pathRows += kv(s.lblDistance, Num.fmt(link.distanceM / 1000.0, 3) + " " + s.unitKm)
+            pathRows += kv(s.lblDistance, Num.fmt(link.distanceM / 1000.0, 1) + " " + s.unitKm)
             pathRows += kv(s.lblAzimuthAB, Num.fmt(link.bearingAToBDeg, 1) + " " + s.unitDeg)
             pathRows += kv(s.lblAzimuthBA, Num.fmt(link.bearingBToADeg, 1) + " " + s.unitDeg)
             pathRows += kv(s.lblElevationAngleA, Num.fmt(link.elevationAAngleDeg, 2) + " " + s.unitDeg)

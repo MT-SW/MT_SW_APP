@@ -738,7 +738,7 @@ private fun HealthSection(trip: Trip, store: TripStore) {
             }
             h.distanceMeters?.let {
                 Text(
-                    stringResource(Res.string.trips_health_distance, NumberFormatter.format(it / METERS_PER_KM, 2)),
+                    stringResource(Res.string.trips_health_distance, NumberFormatter.format(it / METERS_PER_KM, 1)),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

@@ -76,9 +76,9 @@ internal fun fmt(value: Double, decimals: Int): String = NumberFormatter.format(
 internal fun fmtSigned(value: Double, decimals: Int): String =
     (if (value > 0.0) "+" else "") + NumberFormatter.format(value, decimals)
 
-/** "950 m" / "12.34 km". */
+/** "950 m" / "12.3 km". */
 internal fun fmtDistance(meters: Double, unitM: String, unitKm: String): String =
-    if (meters < 1000.0) "${fmt(meters, 0)} $unitM" else "${fmt(meters / 1000.0, 2)} $unitKm"
+    if (meters < 1000.0) "${fmt(meters, 0)} $unitM" else "${fmt(meters / 1000.0, 1)} $unitKm"
 
 @Composable
 internal fun verdictColor(verdict: LinkVerdict): Color = when (verdict) {

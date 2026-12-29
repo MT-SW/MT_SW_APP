@@ -371,7 +371,7 @@ private fun TrackCompareDialog(
 
 @Composable
 private fun trackSummary(name: String, positions: List<Position>): String {
-    val km = NumberFormatter.format(trackLengthMeters(positions) / METERS_PER_KM, 2)
+    val km = NumberFormatter.format(trackLengthMeters(positions) / METERS_PER_KM, 1)
     return stringResource(Res.string.track_compare_summary, name, positions.count { it.hasFix() }, "$km km")
 }
 

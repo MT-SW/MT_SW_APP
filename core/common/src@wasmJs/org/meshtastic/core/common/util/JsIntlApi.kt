@@ -48,11 +48,9 @@ private fun newRelativeTimeFormat(locale: String, options: JsAny): JsRelativeTim
 private fun decimalOptions(fractionDigits: Int): JsAny =
     js("({ minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits, roundingMode: 'halfExpand' })")
 
-private fun unitOptions(unit: String): JsAny = js("({ style: 'unit', unit: unit, unitDisplay: 'short' })")
-
-// Mirrors the JVM/Android actuals' integer-precision elevation formatter (`Precision.integer()`).
-private fun unitIntegerOptions(unit: String): JsAny =
-    js("({ style: 'unit', unit: unit, unitDisplay: 'short', maximumFractionDigits: 0 })")
+// Without the digit limits `Intl` shows up to three decimals ("1.234 km"); the other platforms use a fixed number.
+private fun unitOptions(unit: String, digits: Int): JsAny =
+    js("({ style: 'unit', unit: unit, unitDisplay: 'short', minimumFractionDigits: digits, maximumFractionDigits: digits })")
 
 private fun dateStyleOptions(style: String): JsAny = js("({ dateStyle: style })")
 
@@ -67,12 +65,12 @@ private fun relativeTimeOptions(): JsAny = js("({ numeric: 'auto' })")
 internal fun decimalFormatter(locale: String, fractionDigits: Int): JsNumberFormat =
     newNumberFormat(locale, decimalOptions(fractionDigits))
 
-/** A locale-aware formatter for [unit] (an `Intl.NumberFormat` `unit` identifier, e.g. `"kilometer-per-hour"`). */
-internal fun unitFormatter(locale: String, unit: String): JsNumberFormat = newNumberFormat(locale, unitOptions(unit))
-
-/** Same as [unitFormatter], but forced to integer precision -- for values that must never show a decimal. */
-internal fun unitIntegerFormatter(locale: String, unit: String): JsNumberFormat =
-    newNumberFormat(locale, unitIntegerOptions(unit))
+/**
+ * A locale-aware formatter for [unit] (an `Intl.NumberFormat` `unit` identifier, e.g. `"kilometer-per-hour"`) with a
+ * fixed number of fraction [digits].
+ */
+internal fun unitFormatter(locale: String, unit: String, digits: Int): JsNumberFormat =
+    newNumberFormat(locale, unitOptions(unit, digits))
 
 /** A date-only formatter at the given `Intl.DateTimeFormat` `dateStyle` (`"full"|"long"|"medium"|"short"`). */
 internal fun dateOnlyFormatter(locale: String, style: String): JsDateTimeFormat =

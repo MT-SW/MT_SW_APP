@@ -34,16 +34,16 @@ actual fun formatLengthLocalized(meters: Double, system: MeasurementSystem): Str
     val locale = browserLanguage()
     return if (system == MeasurementSystem.METRIC) {
         if (abs(meters) < METERS_PER_KILOMETER) {
-            unitFormatter(locale, "meter").format(meters)
+            unitFormatter(locale, "meter", 0).format(meters)
         } else {
-            unitFormatter(locale, "kilometer").format(meters / METERS_PER_KILOMETER)
+            unitFormatter(locale, "kilometer", 1).format(meters / METERS_PER_KILOMETER)
         }
     } else {
         val feet = meters * METERS_TO_FEET
         if (abs(feet) < FEET_PER_MILE) {
-            unitFormatter(locale, "foot").format(feet)
+            unitFormatter(locale, "foot", 0).format(feet)
         } else {
-            unitFormatter(locale, "mile").format(feet / FEET_PER_MILE)
+            unitFormatter(locale, "mile", 1).format(feet / FEET_PER_MILE)
         }
     }
 }
@@ -51,15 +51,15 @@ actual fun formatLengthLocalized(meters: Double, system: MeasurementSystem): Str
 /**
  * See [formatLengthLocalized]; elevation pins the small unit (metres or feet) at every magnitude, so unlike length
  * there is no kilometre/mile threshold -- matching the JVM/Android actual's `Precision.integer()` fixed-unit behavior
- * via `unitIntegerFormatter`'s forced zero fraction digits.
+ * via a formatter with zero fraction digits.
  */
 actual fun formatElevationLocalized(meters: Double, system: MeasurementSystem): String? {
     if (!meters.isFinite()) return null
     val locale = browserLanguage()
     return if (system == MeasurementSystem.METRIC) {
-        unitIntegerFormatter(locale, "meter").format(meters)
+        unitFormatter(locale, "meter", 0).format(meters)
     } else {
-        unitIntegerFormatter(locale, "foot").format(meters * METERS_TO_FEET)
+        unitFormatter(locale, "foot", 0).format(meters * METERS_TO_FEET)
     }
 }
 
@@ -68,9 +68,9 @@ actual fun formatSpeedLocalized(metersPerSecond: Double, system: MeasurementSyst
     if (!metersPerSecond.isFinite()) return null
     val locale = browserLanguage()
     return if (system == MeasurementSystem.METRIC) {
-        unitFormatter(locale, "kilometer-per-hour").format(metersPerSecond * METERS_PER_SECOND_TO_KMH)
+        unitFormatter(locale, "kilometer-per-hour", 0).format(metersPerSecond * METERS_PER_SECOND_TO_KMH)
     } else {
-        unitFormatter(locale, "mile-per-hour").format(metersPerSecond * METERS_PER_SECOND_TO_MPH)
+        unitFormatter(locale, "mile-per-hour", 0).format(metersPerSecond * METERS_PER_SECOND_TO_MPH)
     }
 }
 
@@ -79,9 +79,9 @@ actual fun formatRainfallLocalized(millimeters: Double, system: MeasurementSyste
     if (!millimeters.isFinite()) return null
     val locale = browserLanguage()
     return if (system == MeasurementSystem.METRIC) {
-        unitFormatter(locale, "millimeter").format(millimeters)
+        unitFormatter(locale, "millimeter", 0).format(millimeters)
     } else {
-        unitFormatter(locale, "inch").format(millimeters / MILLIMETERS_PER_INCH)
+        unitFormatter(locale, "inch", 2).format(millimeters / MILLIMETERS_PER_INCH)
     }
 }
 
