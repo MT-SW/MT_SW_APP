@@ -59,6 +59,7 @@ class BridgeClientResult(
  *   and `lockdown_status` LOCKED, and nothing else in either direction until it sends the password in
  *   `lockdown_auth`. Nothing of that exchange reaches the radio.
  */
+@Suppress("TooManyFunctions")
 class BridgeRouter(config: RadioBridgeConfig = RadioBridgeConfig()) {
     var config: RadioBridgeConfig = config
         set(value) {
@@ -128,7 +129,7 @@ class BridgeRouter(config: RadioBridgeConfig = RadioBridgeConfig()) {
     }
 
     /** A frame from the radio. [clients] are the connected clients. */
-    @Suppress("ReturnCount")
+    @Suppress("ReturnCount", "CyclomaticComplexMethod")
     fun onFromRadio(payload: ByteArray, clients: Set<Int>): List<BridgeOut> {
         val frame = runCatching { FromRadio.ADAPTER.decode(payload) }.getOrNull() ?: return emptyList()
         if (frame.my_info != null) {
@@ -174,7 +175,7 @@ class BridgeRouter(config: RadioBridgeConfig = RadioBridgeConfig()) {
     }
 
     /** A frame from the client [clientId]. */
-    @Suppress("ReturnCount")
+    @Suppress("ReturnCount", "CyclomaticComplexMethod")
     fun onClientFrame(clientId: Int, payload: ByteArray): BridgeClientResult {
         val frame = runCatching { ToRadio.ADAPTER.decode(payload) }.getOrNull() ?: return BridgeClientResult()
         if (frame.disconnect == true) return BridgeClientResult(close = true)

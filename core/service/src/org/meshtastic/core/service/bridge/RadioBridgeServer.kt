@@ -251,6 +251,7 @@ class RadioBridgeServer(
         }
     }
 
+    @Suppress("LongMethod", "CyclomaticComplexMethod")
     private fun reconcileBle(desired: Map<RadioSlot, RadioBridgeConfig>) {
         val wanted = desired.entries.firstOrNull { it.value.bluetooth }
         val current = synchronized(lock) { bleSlot }

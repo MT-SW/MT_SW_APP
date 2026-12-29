@@ -303,6 +303,7 @@ private fun RadioBridgeLimits(
  * The optional password of the bridge. Only its salted hash is saved, so it cannot be read back: a new one is typed
  * over it or it is removed. [onChange] gets the hash, or an empty text for "no password".
  */
+@Suppress("LongMethod")
 @Composable
 private fun BridgePasswordItem(isSet: Boolean, onChange: (String) -> Unit) {
     var asking by remember { mutableStateOf(false) }
