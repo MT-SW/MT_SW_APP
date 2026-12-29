@@ -159,6 +159,7 @@ fun NodeLayoutSettings(
 
         val previewNode = remember { previewSampleNode() }
         val localNode = remember { previewLocalNode() }
+        val relayNode = remember { previewRelayNode() }
 
         // The preview shows the extra line too, with sample readings, and pages turn by themselves here as well.
         val previewTick = remember { mutableIntStateOf(0) }
@@ -194,6 +195,7 @@ fun NodeLayoutSettings(
                             tempInFahrenheit = false,
                             connectionState = ConnectionState.Connected,
                             showTelemetry = state.showTelemetry,
+                            relayNode = relayNode,
                             neighborCount = 4,
                         )
 
@@ -211,6 +213,7 @@ fun NodeLayoutSettings(
                             showChannel = state.showChannel,
                             showRole = state.showRole,
                             showTelemetry = state.showTelemetry,
+                            relayNode = relayNode,
                             neighborCount = 4,
                         )
                 }
@@ -385,6 +388,20 @@ internal fun previewSampleNode(hopsAway: Int = 1): Node = Node(
         .build(),
     isFavorite = true,
     hopsAway = hopsAway,
+)
+
+/** The device the sample node's last packet came through, so the preview shows the "via" plate too. */
+@Suppress("MagicNumber")
+internal fun previewRelayNode(): Node = Node(
+    num = 0x2F6E8A11,
+    user =
+    User.Builder()
+        .also { wb ->
+            wb.id = "!2f6e8a11"
+            wb.long_name = "Relay Tower"
+            wb.short_name = "RLY"
+        }
+        .build(),
 )
 
 /** Local device node used as reference point for distance calculation in previews. */
