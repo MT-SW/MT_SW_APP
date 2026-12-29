@@ -16,17 +16,22 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.material3.adaptive.Posture
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.window.core.layout.WindowSizeClass
 import co.touchlab.kermit.Logger
 
 /** Last good value, kept outside of composition state so a recomposition with a broken window size can reuse it. */
 private class AdaptiveInfoHolder {
     var last: WindowAdaptiveInfo? = null
 }
+
+/** The last good value of any screen of the program. */
+private var lastKnown: WindowAdaptiveInfo? = null
 
 /**
  * Same as [currentWindowAdaptiveInfoV2], but safe while the window has no valid size (minimised, hidden or being
@@ -37,10 +42,14 @@ private class AdaptiveInfoHolder {
 fun currentWindowAdaptiveInfoSafe(): WindowAdaptiveInfo {
     val holder = remember { AdaptiveInfoHolder() }
     val size = LocalWindowInfo.current.containerSize
-    val last = holder.last
-    if ((size.width <= 0 || size.height <= 0) && last != null) {
+    if (size.width < 0 || size.height < 0 || ((size.width == 0 || size.height == 0) && holder.last != null)) {
+        // MT_SW: a screen built anew in such a moment has no value of its own yet, and the library must not be asked:
+        // it throws while composing, which leaves the whole window broken ("layout state is not idle").
         Logger.d { "Window: no valid size (${size.width}x${size.height}), keeping the last layout" }
-        return last
+        return holder.last ?: lastKnown ?: WindowAdaptiveInfo(WindowSizeClass(0, 0), Posture())
     }
-    return currentWindowAdaptiveInfoV2().also { holder.last = it }
+    return currentWindowAdaptiveInfoV2().also {
+        holder.last = it
+        lastKnown = it
+    }
 }
