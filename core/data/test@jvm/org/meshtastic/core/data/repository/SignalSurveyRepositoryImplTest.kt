@@ -245,7 +245,24 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a session on custom lora settings records no preset`() = runRealTimeTest {
+    fun `a session on custom lora settings records the preset the node list rates them with`() = runRealTimeTest {
+        val lora =
+            Config.LoRaConfig.Builder()
+                .also { wb ->
+                    wb.use_preset = false
+                    wb.bandwidth = 62
+                    wb.spread_factor = 7
+                }
+                .build()
+        radioConfig.setLocalConfigDirect(LocalConfig.Builder().also { wb -> wb.lora = lora }.build())
+        startSettled()
+        service.emitMeshPacket(heardNow())
+
+        assertEquals("NARROW_FAST", awaitReadings(1).single().modemPreset)
+    }
+
+    @Test
+    fun `a session without lora settings records no preset`() = runRealTimeTest {
         startSettled()
         service.emitMeshPacket(heardNow())
 

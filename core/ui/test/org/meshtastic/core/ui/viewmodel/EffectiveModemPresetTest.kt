@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.ui.viewmodel
 
+import org.meshtastic.core.model.effectiveModemPreset
 import org.meshtastic.core.model.snrLimit
 import org.meshtastic.proto.Config.LoRaConfig
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset

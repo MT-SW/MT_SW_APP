@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
+import org.meshtastic.core.model.effectiveModemPreset
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioPrefs
@@ -45,10 +46,9 @@ class SignalSurveyRadio(
     internal val ownFix: Flow<RadioFix?> =
         nodeRepository.ourNodeInfo.map { it?.position?.toRadioFix() }.distinctUntilChanged()
 
-    suspend fun modemPresetName(): String? {
-        val lora = radioConfigRepository.localConfigFlow.firstOrNull()?.lora
-        return lora?.takeIf { it.use_preset }?.modem_preset?.name
-    }
+    /** The preset the readings are rated with; manual LoRa settings map to one the same way as on the node list. */
+    suspend fun modemPresetName(): String? =
+        radioConfigRepository.localConfigFlow.firstOrNull()?.lora?.effectiveModemPreset()?.name
 }
 
 /** A position the radio reported for itself, from its own GPS or a position set on it. */
