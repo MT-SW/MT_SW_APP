@@ -1,5 +1,8 @@
 # 7 | Versión v7 (2.8.6)
+## new | Nuevas funciones
+- **Contraseña para Multiplexer TCP/BT (desactivada por defecto).** Funciones MT_SW → Centro de conexiones → Multiplexer TCP/BT → «Contraseña de acceso». Las aplicaciones de MT_SW, las oficiales y la página web oficial la piden por sí mismas; otros programas quizá no puedan y entonces no se conectarán.
 ## better | Mejoras
+- «Comprobar en internet» para el mensaje de otra persona en un canal (el menú de mantener pulsado) tiene el mismo icono de nube que para el propio.
 - El campo de mensaje es menos transparente mientras escribes.
 - Tarjeta del nodo: «Solo iconos (sin etiquetas)» ahora incluye también los saltos y el canal, y cuando no hay espacio se quitan las etiquetas y el canal se queda en la línea de saltos. La vista previa del diseño del nodo muestra por qué dispositivo llega el nodo.
 ## fix | Errores corregidos

@@ -1,5 +1,8 @@
 # 7 | Versie v7 (2.8.6)
+## new | Nieuwe functies
+- **Wachtwoord voor Multiplexer TCP/BT (standaard uit).** Functies van MT_SW → Verbindingscentrum → Multiplexer TCP/BT → „Toegangswachtwoord“. De apps van MT_SW, de officiële apps en de officiële webpagina vragen er zelf om; andere programma’s kunnen dat misschien niet en maken dan geen verbinding.
 ## better | Verbeteringen
+- „Controleren op internet“ bij een kanaalbericht van iemand anders (het menu bij lang drukken) heeft hetzelfde wolkpictogram als bij je eigen bericht.
 - Het berichtveld is minder doorzichtig terwijl je schrijft.
 - Knoopkaart: „Alleen pictogrammen (zonder labels)“ omvat nu ook sprongen en kanaal, en als de ruimte op is, verdwijnen de labels en blijft het kanaal op de sprongenregel staan. De voorbeeldweergave van de knoopindeling toont via welk apparaat de knoop binnenkomt.
 ## fix | Opgeloste fouten

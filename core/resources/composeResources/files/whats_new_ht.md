@@ -1,5 +1,8 @@
 # 7 | Vèsyon v7 (2.8.6)
+## new | Nouvo fonksyon
+- **Modpas pou Multiplexer TCP/BT (etenn pa defo).** Fonksyon MT_SW → Sant koneksyon → Multiplexer TCP/BT → „Modpas aksè”. Aplikasyon MT_SW yo, aplikasyon ofisyèl yo ak paj entènèt ofisyèl la mande li pou tèt yo; lòt pwogram ka pa kapab fè sa, epi konsa yo p ap konekte.
 ## better | Amelyorasyon
+- „Verifye sou entènèt” pou yon mesaj chanèl yon lòt moun (meni ki louvri ak yon long peze) gen menm ikòn nwaj la tankou pou pa w.
 - Chan mesaj la mwens transparan pandan w ap ekri.
 - Kat nœud la: „Ikòn sèlman (san etikèt)“ kounye a kouvri tou sote yo ak chanèl la, e lè plas la rive sere, etikèt yo disparèt epi chanèl la rete sou liy sote yo. Apèsi disposisyon nœud la montre ki aparèy nœud la rive pase pa li.
 ## fix | Bug ki fikse

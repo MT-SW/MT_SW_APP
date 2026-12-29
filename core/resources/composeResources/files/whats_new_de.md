@@ -1,5 +1,8 @@
 # 7 | Version v7 (2.8.6)
+## new | Neue Funktionen
+- **Passwort für Multiplexer TCP/BT (standardmäßig aus).** MT_SW-Funktionen → Verbindungszentrale → Multiplexer TCP/BT → „Zugangspasswort“. Die Apps von MT_SW, die offiziellen Apps und die offizielle Webseite fragen selbst danach; andere Programme können das vielleicht nicht, dann verbinden sie sich nicht.
 ## better | Verbesserungen
+- „Im Internet prüfen“ bei der Nachricht eines anderen im Kanal (das Menü beim langen Drücken) hat dasselbe Wolkensymbol wie bei der eigenen.
 - Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.
 - Knotenkarte: „Nur Symbole (ohne Beschriftung)“ umfasst jetzt auch Sprünge und Kanal, und wenn der Platz knapp wird, verschwinden die Beschriftungen und der Kanal bleibt in der Sprungzeile. Die Vorschau des Knotenlayouts zeigt, über welches Gerät der Knoten ankommt.
 ## fix | Behobene Fehler

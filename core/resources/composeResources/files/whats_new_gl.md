@@ -1,5 +1,8 @@
 # 7 | Versión v7 (2.8.6)
+## new | Novas funcións
+- **Contrasinal para Multiplexer TCP/BT (desactivado por defecto).** Funcións MT_SW → Centro de conexións → Multiplexer TCP/BT → «Contrasinal de acceso». As aplicacións MT_SW, as aplicacións oficiais e a páxina web oficial pídenno por si mesmas; outros programas poden non conseguilo e, entón, non se conectarán.
 ## better | Melloras
+- «Comprobar en internet» para a mensaxe doutra persoa no canal (o menú de premer longo) ten a mesma icona de nube que para a propia.
 - O campo da mensaxe é menos transparente mentres escribes.
 - Tarxeta do nodo: «Só iconas (sen etiquetas)» inclúe agora tamén os saltos e o canal, e cando non hai espazo as etiquetas desaparecen e o canal queda na liña dos saltos. A vista previa da disposición do nodo mostra por que dispositivo chega o nodo.
 ## fix | Erros corrixidos

@@ -1,5 +1,8 @@
 # 7 | Verze v7 (2.8.6)
+## new | Nové funkce
+- **Heslo pro Multiplexer TCP/BT (ve výchozím nastavení vypnuto).** Funkce MT_SW → Centrum připojení → Multiplexer TCP/BT → „Přístupové heslo“. Aplikace MT_SW, oficiální aplikace a oficiální webová stránka si ho vyžádají samy; jiné programy to nemusí umět a pak se nepřipojí.
 ## better | Vylepšení
+- Položka „Kontrola na internetu“ u cizí zprávy v kanálu (nabídka dlouhým stisknutím) má stejnou ikonu oblačku jako u vlastní.
 - Pole pro psaní zprávy je při psaní méně průhledné.
 - Karta uzlu: „Jen ikony (bez popisků)“ nyní zahrnují i skoky a kanál, a když není místo, popisky zmizí a kanál zůstane na řádku se skoky. Náhled rozložení uzlu ukazuje, přes které zařízení uzel dorazí.
 ## fix | Opravené chyby

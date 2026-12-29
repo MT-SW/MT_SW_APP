@@ -1,5 +1,8 @@
 # 7 | Verzió v7 (2.8.6)
+## new | Új funkciók
+- **Jelszó a Multiplexer TCP/BT-hez (alapértelmezés szerint ki).** MT_SW funkciók → Kapcsolatközpont → Multiplexer TCP/BT → „Hozzáférési jelszó“. Az MT_SW alkalmazások, a hivatalos alkalmazások és a hivatalos weboldal maguktól kérik; más programok ezt esetleg nem tudják, és akkor nem csatlakoznak.
 ## better | Fejlesztések
+- A másik személy csatornaüzenetén (hosszú nyomással megnyíló menü) az „Ellenőrzés az interneten” ugyanazt a felhőikont mutatja, mint a sajátján.
 - Az üzenetmező írás közben kevésbé átlátszó.
 - Csomókártya: a „Csak ikonok (címke nélkül)” mostantól az ugrásokat és a csatornát is érinti, a hely szűkülésekor a címkék eltűnnek, a csatorna pedig az ugrások sorában marad. A csomóelrendezés előnézete mutatja, melyik eszközön keresztül érkezik a csomó.
 ## fix | Javított hibák

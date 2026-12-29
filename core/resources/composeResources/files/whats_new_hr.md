@@ -1,5 +1,8 @@
 # 7 | Verzija v7 (2.8.6)
+## new | Nove funkcije
+- **Lozinka za Multiplexer TCP/BT (zadano isključeno).** MT_SW funkcije → Centar za povezivanje → Multiplexer TCP/BT → „Pristupna lozinka“. Aplikacije MT_SW, službene aplikacije i službena web-stranica traže je same; drugi programi to možda ne znaju i tada se neće povezati.
 ## better | Poboljšanja
+- Za tuđu poruku u kanalu (izbornik dugim pritiskom) „Provjeri na internetu“ ima istu ikonu oblaka kao za vlastitu.
 - Polje za poruku manje je prozirno dok pišete.
 - Kartica čvora: „Samo ikone (bez oznaka)“ sada obuhvaća i skokove i kanal, a kad nema mjesta, oznake nestaju i kanal ostaje u retku skokova. Pregled rasporeda čvora prikazuje preko kojeg uređaja čvor dolazi.
 ## fix | Ispravljene greške

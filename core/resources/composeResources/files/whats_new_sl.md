@@ -1,5 +1,8 @@
 # 7 | Različica v7 (2.8.6)
+## new | Nove funkcije
+- **Geslo za Multiplexer TCP/BT (privzeto izklopljeno).** Funkcije MT_SW → Središče povezav → Multiplexer TCP/BT → „Geslo za dostop“. Aplikacije MT_SW, uradne aplikacije in uradna spletna stran ga zahtevajo same; drugi programi tega morda ne znajo, potem se ne povežejo.
 ## better | Izboljšave
+- Pri tuji sporočilu v kanalu (meni z dolgim pritiskom) „Preveri na internetu“ kaže isto ikono oblaka kot pri lastnem.
 - Polje za sporočilo je med pisanjem manj prosojno.
 - Kartica vozlišča: »Samo ikone (brez napisov)« zdaj zajema tudi skoke in kanal, ko pa zmanjka prostora, napisi izginejo in kanal ostane v vrstici skokov. Predogled postavitve vozlišča prikaže, prek katere naprave vozlišče prihaja.
 ## fix | Odpravljene napake

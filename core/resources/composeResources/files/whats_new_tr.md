@@ -1,5 +1,8 @@
 # 7 | v7 sürümü (2.8.6)
+## new | Yeni özellikler
+- **Multiplexer TCP/BT için parola (varsayılan olarak kapalı).** MT_SW özellikleri → Bağlantı merkezi → Multiplexer TCP/BT → „Erişim parolası“. MT_SW uygulamaları, resmi uygulamalar ve resmi web sayfası parolayı kendiliğinden ister; diğer programlar bunu yapamayabilir ve o durumda bağlanamazlar.
 ## better | İyileştirmeler
+- Başkasının kanal mesajında (uzun basma menüsü) bulunan „İnternette kontrol et“ seçeneği, kendi mesajınızdakiyle aynı bulut simgesine sahiptir.
 - Mesaj alanı yazarken daha az saydamdır.
 - Düğüm kartı: „Yalnızca simgeler (etiketsiz)“ artık atlamaları ve kanalı da kapsıyor; yer kalmadığında etiketler kayboluyor ve kanal atlama satırında kalıyor. Düğüm düzeni önizlemesi, düğümün hangi cihaz üzerinden ulaştığını gösterir.
 ## fix | Düzeltilen hatalar

@@ -1,5 +1,8 @@
 # 7 | Leagan v7 (2.8.6)
+## new | Gnéithe nua
+- **Pasfhocal do Multiplexer TCP/BT (as ar dtús).** Gnéithe MT_SW → Lárionad nasc → Multiplexer TCP/BT → „Pasfhocal rochtana”. Iarrann aipeanna MT_SW, na haipeanna oifigiúla agus an leathanach gréasáin oifigiúil an pasfhocal leo féin; is féidir nach mbeidh clár eile in ann é sin a dhéanamh, agus ansin ní nascfar é.
 ## better | Feabhsuithe
+- Tá an deilbhín scamaill céanna ar „Seiceáil ar an idirlíon” do theachtaireacht cainéil duine eile (roghchlár an bhrú fhada) agus ar do theachtaireacht féin.
 - Tá réimse na teachtaireachta níos lú trédhearcach agus tú ag scríobh.
 - Cárta an nóid: clúdaíonn „Deilbhíní amháin (gan lipéid)“ anois na hop agus an cainéal freisin, agus nuair a bhíonn spás teoranta imíonn na lipéid agus fanann an cainéal ar líne na n-hop. Taispeánann réamhamharc leagan amach an nóid cén gléas a shroicheann an nód tríd.
 ## fix | Earráidí a ceartaíodh

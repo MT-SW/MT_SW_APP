@@ -1,5 +1,8 @@
 # 7 | Versão v7 (2.8.6)
+## new | Novos recursos
+- **Senha para Multiplexer TCP/BT (desativada por padrão).** Funções MT_SW → Central de conexões → Multiplexer TCP/BT → «Senha de acesso». Os aplicativos MT_SW, os aplicativos oficiais e a página oficial na web a pedem por conta própria; outros programas talvez não consigam e, nesse caso, não se conectarão.
 ## better | Melhorias
+- «Verificar na internet» para a mensagem de outra pessoa no canal (o menu de toque longo) tem o mesmo ícone de nuvem que para a sua própria.
 - O campo de mensagem fica menos transparente enquanto você escreve.
 - Cartão do nó: «Somente ícones (sem legendas)» agora também cobre saltos e canal, e quando falta espaço as legendas somem e o canal fica na linha de saltos. A prévia do layout do nó mostra por qual dispositivo o nó chega.
 ## fix | Erros corrigidos

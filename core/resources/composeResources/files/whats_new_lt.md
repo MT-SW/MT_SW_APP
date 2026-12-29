@@ -1,5 +1,8 @@
 # 7 | v7 versija (2.8.6)
+## new | Naujos funkcijos
+- **Slaptažodis Multiplexer TCP/BT (pagal numatytuosius išjungtas).** MT_SW funkcijos → Jungčių centras → Multiplexer TCP/BT → „Prieigos slaptažodis“. MT_SW programėlės, oficialios programėlės ir oficiali tinklalapis jo prašo patys; kitos programos to gali nemokėti ir tada neprisijungs.
 ## better | Patobulinimai
+- Kito vartotojo kanalo žinutei (meniu ilgu paspaudimu) „Patikrinti internete“ rodo tą pačią debesies piktogramą kaip ir savo žinutei.
 - Rašant žinutės laukas yra mažiau permatomas.
 - Mazgo kortelė: „Tik piktogramos (be pavadinimų)“ dabar apima ir šuolius, ir kanalą; kai trūksta vietos, etiketės dingsta, o kanalas lieka šuolių eilutėje. Mazgo išdėstymo peržiūra rodo, per kurį įrenginį mazgas pasiekia.
 ## fix | Ištaisytos klaidos

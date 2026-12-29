@@ -1,5 +1,8 @@
 # 7 | Útgáfa v7 (2.8.6)
+## new | Nýir eiginleikar
+- **Lykilorð fyrir Multiplexer TCP/BT (slökkt sjálfgefið).** MT_SW eiginleikar → Tengimiðstöð → Multiplexer TCP/BT → „Aðgangslykilorð“. MT_SW-forritin, opinberu forritin og opinbera vefsíðan biðja sjálf um það; önnur forrit geta kannski ekki þetta og tengjast þá ekki.
 ## better | Endurbætur
+- „Athuga á netinu“ fyrir skilaboð annars manns í rás (valmyndin við langa ýtingu) hefur sama skýjatákn og fyrir eigin skilaboð.
 - Skilaboðareiturinn er minna gegnsær á meðan skrifað er.
 - Hnútakort: „Aðeins tákn (án skýringa)“ nær nú einnig til stökka og rásar, og þegar plássið þrýtur hverfa skýringarnar og rásin er áfram í stökkalínunni. Forskoðun á útliti hnútsins sýnir í gegnum hvaða tæki hnúturinn berst.
 ## fix | Lagfærðar villur

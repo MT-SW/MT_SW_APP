@@ -1,5 +1,8 @@
 # 7 | Versio v7 (2.8.6)
+## new | Uudet toiminnot
+- **Salasana Multiplexer TCP/BT:lle (oletuksena pois).** MT_SW-toiminnot → Yhteyskeskus → Multiplexer TCP/BT → „Käyttösalasana“. MT_SW-sovellukset, viralliset sovellukset ja virallinen verkkosivu pyytävät sitä itse; muut ohjelmat eivät ehkä osaa tätä, jolloin ne eivät yhdistä.
 ## better | Parannukset
+- Toisen henkilön kanavaviestissä (valikko pitkällä painalluksella) „Tarkista internetistä“ näyttää saman pilvikuvakkeen kuin omassa viestissä.
 - Viestikenttä on kirjoittaessa vähemmän läpinäkyvä.
 - Solmukortti: „Vain kuvakkeet (ilman tekstejä)“ kattaa nyt myös hypyt ja kanavan, ja kun tila loppuu, tekstit poistuvat ja kanava jää hyppyjen riville. Solmun asettelun esikatselu näyttää, mitä laitteen kautta solmu saavuttaa.
 ## fix | Korjatut virheet

@@ -1,5 +1,8 @@
 # 7 | Versió v7 (2.8.6)
+## new | Funcions noves
+- **Contrasenya per a Multiplexer TCP/BT (desactivada per defecte).** Funcions MT_SW → Centre de connexions → Multiplexer TCP/BT → «Contrasenya d’accés». Les aplicacions MT_SW, les aplicacions oficials i la pàgina web oficial la demanen per si mateixes; altres programes potser no ho poden fer i aleshores no es connectaran.
 ## better | Millores
+- «Comprova a Internet» per al missatge d’una altra persona al canal (el menú de prémer llarg) té la mateixa icona de núvol que per al propi.
 - El camp de missatge és menys transparent mentre escriviu.
 - Targeta del node: «Només icones (sense etiquetes)» ara inclou també salts i canal, i quan no hi ha prou espai desapareixen les etiquetes i el canal es queda a la línia dels salts. La vista prèvia de la disposició del node mostra per quin dispositiu arriba el node.
 ## fix | Errors corregits

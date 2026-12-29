@@ -1,5 +1,8 @@
 # 7 | Versjon v7 (2.8.6)
+## new | Nye funksjoner
+- **Passord for Multiplexer TCP/BT (av som standard).** MT_SW-funksjoner → Tilkoblingssenter → Multiplexer TCP/BT → «Tilgangspassord». MT_SW-appene, de offisielle appene og den offisielle nettsiden ber om det selv; andre programmer klarer kanskje ikke det, og da kobler de seg ikke til.
 ## better | Forbedringer
+- «Sjekk på internett» for andres kanalmelding (menyen ved langt trykk) har samme skyikon som for din egen.
 - Meldingsfeltet er mindre gjennomsiktig mens du skriver.
 - Nodekort: «Bare ikoner (uten tekst)» omfatter nå også hopp og kanal, og når plassen er knapp, forsvinner tekstene og kanalen blir værende på hopplinjen. Forhåndsvisningen av nodelayouten viser hvilken enhet noden kommer via.
 ## fix | Rettede feil
