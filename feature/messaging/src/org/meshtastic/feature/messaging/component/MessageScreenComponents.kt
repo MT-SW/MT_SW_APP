@@ -46,6 +46,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
@@ -273,7 +274,7 @@ fun BoxScope.ScrollToBottomFab(
  * @param ourNode The current user's node information, to display "You" if replying to self.
  */
 @Composable
-fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: Node?) {
+fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: Node?, textLines: Int = 2) {
     // MT_SW: it slides up from behind the field and goes back down the same way. The last message is kept, so that the
     // card is still there while it leaves.
     var shown by remember { mutableStateOf(originalMessage) }
@@ -335,7 +336,7 @@ fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: N
                             modifier = Modifier.semantics { isSensitiveData = true },
                             text = message.text.ellipsize(SNIPPET_CHARACTER_LIMIT),
                             style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 2,
+                            maxLines = textLines,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -508,11 +509,19 @@ fun MessageTopBar(
     bulk: BulkActions? = null,
     onOpenInPanel: (() -> Unit)? = null,
     directChat: Boolean = false,
+    cramped: Boolean = false,
 ) = TopAppBar(
     modifier = modifier,
     title = {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(text = title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // MT_SW: cramped, the name is smaller and may take two lines, instead of being cut after a few letters.
+            Text(
+                text = title,
+                modifier = Modifier.weight(1f, fill = false),
+                style = if (cramped) MaterialTheme.typography.titleSmall else LocalTextStyle.current,
+                maxLines = if (cramped) 2 else 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             Spacer(modifier = Modifier.width(10.dp))
 
             if (channels != null && channelIndexParam != null) {

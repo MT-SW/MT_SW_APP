@@ -32,6 +32,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -225,6 +226,9 @@ internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
 internal const val TRANSPARENT_MODE_SEND_NOTICE_TAG = "transparent_mode_send_notice"
 
 private const val MAX_LINES = 3
+
+/** The width of the chat divided by the font scale, below which it counts as cramped. A usual phone has 360 or more. */
+private const val CRAMPED_WIDTH_DP = 300
 
 /** Room left under the message field, so it does not sit on the bottom edge. */
 private val INPUT_BOTTOM_GAP = 20.dp
@@ -698,8 +702,14 @@ fun MessageScreen(
         )
     }
 
+    // MT_SW: with a very large interface or font the chat has little room for text. Then, and only then, some things
+    // take less of it, so that nothing lies on anything else.
+    var chatWidth by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
+    val cramped = chatWidth > 0 && chatWidth / density.density / density.fontScale < CRAMPED_WIDTH_DP
+
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().onSizeChanged { chatWidth = it.width },
         topBar = {
             val barKind =
                 if (inSelectionMode) {
@@ -786,6 +796,7 @@ fun MessageScreen(
                         onToggleShowFiltered = viewModel::toggleShowFiltered,
                         onNavigateToFilterSettings = navigateToFilterSettings,
                         onSearchClick = viewModel::toggleSearch,
+                        cramped = cramped,
                         onInternetHistory =
                         if (historySources.isNotEmpty() && isChannelChat) {
                             ({ showInternetHistory = true })
@@ -820,7 +831,8 @@ fun MessageScreen(
                     sendBlockedByTransparentMode = sendBlockedByTransparentMode,
                 ) {
                     Column {
-                        AnimatedVisibility(visible = showQuickChat) {
+                        // MT_SW: cramped, the quick buttons make way for the reply card until it is closed.
+                        AnimatedVisibility(visible = showQuickChat && !(cramped && originalMessage != null)) {
                             QuickChatRow(
                                 enabled = connectionState is ConnectionState.Connected,
                                 actions = quickChatActions,
@@ -837,6 +849,7 @@ fun MessageScreen(
                             originalMessage = originalMessage?.let { SplitReassembly().quoted(it) },
                             onClearReply = { replyingToPacketId = null },
                             ourNode = ourNode,
+                            textLines = if (cramped) 1 else 2,
                         )
                         MessageInput(
                             newestMessageId = if (pagedMessages.itemCount > 0) pagedMessages.peek(0)?.uuid else null,
@@ -1537,7 +1550,9 @@ internal fun MessageInput(
                         modifier =
                         Modifier.padding(horizontal = 8.dp)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
-                            .padding(horizontal = 4.dp),
+                            .padding(horizontal = 4.dp)
+                            // Too wide for the row (a very large interface): it slides instead of squashing.
+                            .horizontalScroll(rememberScrollState()),
                     )
                 }
             }
@@ -1602,7 +1617,10 @@ internal fun MessageInput(
             enabled = isEnabled,
             shape = InputFieldShape,
             isError = isOverLimit,
-            placeholder = { Text(stringResource(Res.string.type_a_message)) },
+            placeholder = {
+                // One line: a wrapped hint made the field taller than the room held for it.
+                Text(stringResource(Res.string.type_a_message), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            },
             // A multi-line field must keep its Enter key: Compose only sets IME_FLAG_NO_ENTER_ACTION for
             // ImeAction.Default, and without it an IME may swap Enter for the action, leaving no way to type a newline.
             keyboardOptions =

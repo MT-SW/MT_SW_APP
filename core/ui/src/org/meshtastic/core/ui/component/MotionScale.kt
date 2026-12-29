@@ -347,6 +347,11 @@ fun Modifier.smoothHeight(anchorBottom: Boolean = true, withArrival: Boolean = f
     val holder = remember { HeightHolder() }
     return layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
+        // The look-ahead pass asks where things end up; only the real pass may move the height, or the two pull it
+        // apart and it can stay smaller than what is drawn.
+        if (isLookingAhead) {
+            return@layout layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+        }
         val height =
             holder.animation ?: Animatable(placeable.height, Int.VectorConverter).also { holder.animation = it }
         if (height.targetValue != placeable.height) {
