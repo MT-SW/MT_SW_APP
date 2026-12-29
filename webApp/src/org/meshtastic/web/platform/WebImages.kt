@@ -24,9 +24,11 @@ import coil3.decode.DecodeResult
 import coil3.decode.Decoder
 import coil3.fetch.SourceFetchResult
 import coil3.request.Options
+import coil3.svg.SvgDecoder
 import okio.use
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.Image
+import org.meshtastic.core.ui.image.CssInliningDecoderFactory
 
 /**
  * A phone stores a portrait photo lying on its side with a note to turn it. Coil 3.7 in the browser reads the size
@@ -57,10 +59,18 @@ private class TurnedJpegDecoder(private val result: SourceFetchResult) : Decoder
 
 private const val JPEG_MARK: Short = -40 // FF D8
 
-/** The picture loader of the web app: Coil's own, with our reading of photos first. */
+/**
+ * The picture loader of the web app: Coil's own, with our reading of photos first, and the same SVG reading as on Desktop
+ * and iPhone, without which the flasher's device pictures come out black.
+ */
 @Composable
 fun SetUpWebImages() {
     setSingletonImageLoaderFactory { context ->
-        ImageLoader.Builder(context).components { add(TurnedJpegDecoder.Factory) }.build()
+        ImageLoader.Builder(context)
+            .components {
+                add(TurnedJpegDecoder.Factory)
+                add(CssInliningDecoderFactory(SvgDecoder.Factory(renderToBitmap = true)))
+            }
+            .build()
     }
 }
