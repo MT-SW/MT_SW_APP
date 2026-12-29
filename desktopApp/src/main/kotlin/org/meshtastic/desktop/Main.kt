@@ -791,6 +791,7 @@ private fun FrameWindowScope.MeshtasticWindowContent(
     val screenWakeLock = remember { DesktopScreenWakeLock() }
 
     CoilImageLoaderSetup(accessors)
+    RedrawOnReturn(window)
     // Provided ahead of any map, so no map attaches to a renderer its host can't use.
     ProvideMapRendererCheck(window) {
         // Each window hands MapLibre its own GPU context; the map composites into Compose from there.
