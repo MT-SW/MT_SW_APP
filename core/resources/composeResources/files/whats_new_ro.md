@@ -33,6 +33,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- Câmpul de mesaj este mai puțin transparent în timp ce scrii.
 - **Carduri de dispozitiv fluide (toate versiunile).** Butoanele și liniile de pe carduri din „Conectare” apar și dispar ușor, iar cardul își schimbă înălțimea lin; cu animațiile oprite, nu se mișcă nimic.
 - **Conexiuni: „Eliminați din listă” doar pentru un dispozitiv deconectat.**
 - Antetul ferestrei evenimentului are un luciu holografic care se mișcă atunci când înclinați telefonul (Android 13 sau mai nou) sau mișcați mouse-ul.

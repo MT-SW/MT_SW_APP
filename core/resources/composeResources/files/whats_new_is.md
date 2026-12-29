@@ -33,6 +33,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Skilaboðareiturinn er minna gegnsær á meðan skrifað er.
 - **Mjúk tækjaspjöld (allar útgáfur).** Hnappar og línur á spjöldunum í „Tengjast“ dofna og birtast mjúklega og spjaldið breytir hæð mjúklega; með hreyfimyndir slökkt hreyfist ekkert.
 - **Tengingar: „Fjarlægja af listanum“ aðeins fyrir aftengt tæki.**
 - Haus viðburðargluggans hefur hólógrafískan gljáa sem hreyfist þegar símanum er hallað (Android 13 og nýrra) eða músin er hreyfð.

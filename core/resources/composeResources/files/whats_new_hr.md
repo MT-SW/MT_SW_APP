@@ -33,6 +33,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Polje za poruku manje je prozirno dok pišete.
 - **Glatke kartice uređaja (sve verzije).** Gumbi i crte na karticama u „Poveži“ nježno nestaju i pojavljuju se, a kartica se glatko mijenja u visini; s isključenim animacijama ništa se ne miče.
 - **Veze: „Ukloni s popisa“ samo za odspojeni uređaj.**
 - Zaglavlje prozora o događaju ima holografski sjaj koji se pomiče pri naginjanju telefona (Android 13 i noviji) ili pomicanju miša.

@@ -33,6 +33,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Le champ de message est moins transparent pendant la saisie.
 - **Cartes d'appareil fluides (toutes les versions).** Les boutons et les lignes des cartes dans « Connecter » s'estompent et réapparaissent doucement, et la carte change de hauteur en douceur ; animations désactivées, rien ne bouge.
 - **Connexions : « Retirer de la liste » seulement pour un appareil déconnecté.**
 - L’en-tête de la fenêtre d’événement a un reflet holographique qui bouge quand vous inclinez le téléphone (Android 13 et plus) ou déplacez la souris.

@@ -33,6 +33,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Chan mesaj la mwens transparan pandan w ap ekri.
 - **Kat aparèy fliyid (tout vèsyon).** Bouton ak liy sou kat yo nan «Konekte» disparèt epi parèt doucman, e kat la chanje wotè a fasil; ak animasyon yo etenn, pa gen anyen ki bouje.
 - **Koneksyon yo: «Retire nan lis la» sèlman pou yon aparèy dekonekte.**
 - Antèt fenèt evènman an gen yon limyè olografik ki deplase lè w panche telefòn nan (Android 13 oswa pi nouvo) oswa lè w deplase sourit la.

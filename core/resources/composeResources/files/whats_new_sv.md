@@ -33,6 +33,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- Meddelandefältet är mindre genomskinligt medan du skriver.
 - **Mjuka enhetskort (alla versioner).** Knappar och linjer på korten i „Anslut” tonar försiktigt ut och in, och kortet ändrar höjd mjukt; med animationer avstängda rör sig ingenting.
 - **Anslutningar: „Ta bort från listan“ bara för en frånkopplad enhet.**
 - Rubriken i evenemangsfönstret har en holografisk glans som rör sig när du lutar telefonen (Android 13 och senare) eller flyttar musen.

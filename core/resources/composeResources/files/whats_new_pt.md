@@ -33,6 +33,7 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- O campo de mensagem fica menos transparente enquanto escreve.
 - **Cartões de dispositivos suaves (todas as versões).** Os botões e as linhas dos cartões em „Ligar” desvanecem suavemente e voltam, e o cartão muda de altura de forma suave; com as animações desligadas, nada se mexe.
 - **Ligações: „Remover da lista” só para um dispositivo desligado.**
 - O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o telemóvel (Android 13 ou mais recente) ou mover o rato.

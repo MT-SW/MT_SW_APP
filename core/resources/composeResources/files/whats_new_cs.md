@@ -33,6 +33,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Pole pro psaní zprávy je při psaní méně průhledné.
 - **Plynulé karty zařízení (všechny verze).** Tlačítka a čáry na kartách v „Připojit“ jemně mizí a znovu se objevují a karta plynule mění výšku; při vypnutých animacích se nic nehýbe.
 - **Připojení: „Odebrat ze seznamu“ jen u odpojeného zařízení.**
 - Záhlaví okna o události má holografický lesk, který se pohybuje při naklánění telefonu (Android 13 a novější) nebo pohybu myši.

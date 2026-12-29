@@ -33,6 +33,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.
 - **Sanfte Gerätekarten (alle Versionen).** Schaltflächen und Linien auf den Karten in „Verbindung herstellen“ blenden sanft ein und aus, und die Karte ändert ihre Höhe weich; bei ausgeschalteten Animationen bewegt sich nichts.
 - **Verbindungen: „Aus der Liste entfernen“ nur bei einem getrennten Gerät.**
 - Die Kopfzeile des Veranstaltungsfensters hat einen holografischen Glanz, der sich beim Neigen des Telefons (ab Android 13) oder beim Bewegen der Maus verändert.

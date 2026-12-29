@@ -1556,12 +1556,19 @@ internal fun MessageInput(
             } else {
                 MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = inputFade)
             }
+        // MT_SW: while writing, a see-through box is a little less see-through, so the text reads better.
+        val writingContainer =
+            if (inputLook.look == ElementLook.FLAT) {
+                Color.Transparent
+            } else {
+                inputContainer.copy(alpha = inputFade + (1f - inputFade) * WRITING_OPAQUE_SHARE)
+            }
         // MT_SW: the counter lives inside the field (next to the buttons), not in a strip under it.
         val showCounter = isEnabled && currentByteLength >= maxByteSize - COUNTER_VISIBLE_WITHIN_BYTES
         OutlinedTextField(
             colors =
             OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = inputContainer,
+                focusedContainerColor = writingContainer,
                 unfocusedContainerColor = inputContainer,
                 disabledContainerColor = inputContainer,
             ),
@@ -1865,6 +1872,9 @@ private const val BAR_SEARCH = 1
 private const val BAR_SELECTION = 2
 private const val INPUT_PERCENT = 100f
 private const val INPUT_MIN_ALPHA = 0.12f
+
+/** How much of its see-through part the message box loses while it is written in. */
+private const val WRITING_OPAQUE_SHARE = 0.4f
 
 /** The part of the screen's entrance after which the messages start to show (the screen is mostly in by then). */
 private const val MESSAGES_SHOWN_AT = 0.4f

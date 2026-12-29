@@ -33,6 +33,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- Az üzenetmező írás közben kevésbé átlátszó.
 - **Sima eszközkártyák (minden verzió).** A „Csatlakozás” lapon a kártyák gombjai és vonalai finoman elhalványulnak és visszatérnek, a kártya magassága pedig simán változik; animációk nélkül semmi sem mozdul.
 - **Kapcsolatok: a „Törlés a listából” csak leválasztott eszköznél.**
 - Az eseményablak fejlécén holografikus csillogás van, amely a telefon megdöntésekor (Android 13 és újabb) vagy az egér mozgatásakor elmozdul.

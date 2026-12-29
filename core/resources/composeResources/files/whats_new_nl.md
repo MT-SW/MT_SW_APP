@@ -33,6 +33,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Het berichtveld is minder doorzichtig terwijl je schrijft.
 - **Soepele apparaatkaarten (alle versies).** Knoppen en lijnen op de kaarten in „Verbinding maken” vervagen zacht en komen weer terug, en de kaart verandert soepel van hoogte; met animaties uit beweegt niets.
 - **Verbindingen: „Verwijderen uit de lijst” alleen bij een verbroken apparaat.**
 - De kop van het evenementvenster heeft een holografische glans die beweegt als u de telefoon kantelt (Android 13 en nieuwer) of de muis beweegt.
