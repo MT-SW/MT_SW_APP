@@ -16,20 +16,26 @@
  */
 package org.meshtastic.core.service.bridge
 
-import org.meshtastic.core.repository.RadioBridgeConfig
-import org.meshtastic.core.service.background.HandshakeConstants
-import org.meshtastic.proto.Data
-import org.meshtastic.proto.FromRadio
-import org.meshtastic.proto.MeshPacket
-import org.meshtastic.proto.MyNodeInfo
-import org.meshtastic.proto.NodeInfo
-import org.meshtastic.proto.PortNum
-import org.meshtastic.proto.ToRadio
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import okio.ByteString.Companion.encodeUtf8
+import okio.ByteString.Companion.toByteString
+import org.meshtastic.core.repository.BridgePassword
+import org.meshtastic.core.repository.RadioBridgeConfig
+import org.meshtastic.core.service.background.HandshakeConstants
+import org.meshtastic.proto.AdminMessage
+import org.meshtastic.proto.Data
+import org.meshtastic.proto.FromRadio
+import org.meshtastic.proto.LockdownAuth
+import org.meshtastic.proto.LockdownStatus
+import org.meshtastic.proto.MeshPacket
+import org.meshtastic.proto.MyNodeInfo
+import org.meshtastic.proto.NodeInfo
+import org.meshtastic.proto.PortNum
+import org.meshtastic.proto.ToRadio
 
 class BridgeRouterTest {
     private fun myInfo() = FromRadio.Builder().also { it.my_info = MyNodeInfo.Builder().build() }.build().encode()
@@ -216,5 +222,61 @@ class BridgeRouterTest {
         router.onFromRadio(complete(HandshakeConstants.CONFIG_NONCE), emptySet())
 
         assertTrue(!router.hasConfiguration)
+    }
+
+    private fun password(text: String): ByteArray {
+        val auth = LockdownAuth.Builder().also { it.passphrase = text.encodeUtf8() }.build()
+        val admin = AdminMessage.Builder().also { it.lockdown_auth = auth }.build()
+        val data =
+            Data.Builder()
+                .also {
+                    it.portnum = PortNum.ADMIN_APP
+                    it.payload = AdminMessage.ADAPTER.encode(admin).toByteString()
+                }
+                .build()
+        return ToRadio.Builder()
+            .also { it.packet = MeshPacket.Builder().also { p -> p.decoded = data }.build() }
+            .build()
+            .encode()
+    }
+
+    private fun lockState(out: BridgeOut) = FromRadio.ADAPTER.decode(out.payload).lockdown_status?.state
+
+    @Test
+    fun `without the password a client gets no data and sends nothing`() {
+        val router = BridgeRouter(RadioBridgeConfig(passwordHash = BridgePassword.hash("secret")))
+        ready(router)
+
+        val config = router.onClientFrame(1, wantConfig(99))
+        val message = router.onClientFrame(1, toRadio(PortNum.TEXT_MESSAGE_APP, 3))
+
+        assertEquals(LockdownStatus.State.LOCKED, lockState(config.replies.last()))
+        assertNull(message.toRadio)
+        assertTrue(router.onFromRadio(packetFrom(PortNum.TEXT_MESSAGE_APP), setOf(1)).isEmpty())
+    }
+
+    @Test
+    fun `the right password opens the bridge and never reaches the radio`() {
+        val router = BridgeRouter(RadioBridgeConfig(passwordHash = BridgePassword.hash("secret")))
+        ready(router)
+
+        val wrong = router.onClientFrame(1, password("guess"))
+        val right = router.onClientFrame(1, password("secret"))
+
+        assertEquals(LockdownStatus.State.UNLOCK_FAILED, lockState(wrong.replies.single()))
+        assertEquals(LockdownStatus.State.UNLOCKED, lockState(right.replies.single()))
+        assertNull(right.toRadio)
+        assertEquals(1, router.onFromRadio(packetFrom(PortNum.TEXT_MESSAGE_APP), setOf(1)).size)
+    }
+
+    @Test
+    fun `a new password locks the clients out again`() {
+        val router = BridgeRouter(RadioBridgeConfig(passwordHash = BridgePassword.hash("secret")))
+        ready(router)
+        router.onClientFrame(1, password("secret"))
+
+        router.config = RadioBridgeConfig(passwordHash = BridgePassword.hash("other"))
+
+        assertTrue(router.onFromRadio(packetFrom(PortNum.TEXT_MESSAGE_APP), setOf(1)).isEmpty())
     }
 }

@@ -22,9 +22,14 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 #### Wersja v7 (2.8.6)
 
+##### Nowe funkcje
+
+* **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Bez hasła łączący się program nie dostaje nic i nic nie wyśle. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
+
 ##### Ulepszenia
 
 * „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
+
 * Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 * Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 
@@ -1364,9 +1369,14 @@ The main things of every version, split by kind of change (the "What's new in th
 
 #### Version v7 (2.8.6)
 
+##### New features
+
+* **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. Without it a connecting program gets nothing and can send nothing. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
+
 ##### Improvements
 
 * “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
+
 * The message field is less see-through while you are writing.
 * Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
 

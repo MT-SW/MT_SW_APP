@@ -18,9 +18,12 @@
 
 package org.meshtastic.feature.settings.mtsw
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,18 +32,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.BleShareProblem
+import org.meshtastic.core.repository.BridgePassword
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.radio_bridge_address
 import org.meshtastic.core.resources.radio_bridge_ble_failed
 import org.meshtastic.core.resources.radio_bridge_ble_name
@@ -64,25 +72,41 @@ import org.meshtastic.core.resources.radio_bridge_enabled
 import org.meshtastic.core.resources.radio_bridge_lan
 import org.meshtastic.core.resources.radio_bridge_max_clients
 import org.meshtastic.core.resources.radio_bridge_no_radio
+import org.meshtastic.core.resources.radio_bridge_password
+import org.meshtastic.core.resources.radio_bridge_password_hint
+import org.meshtastic.core.resources.radio_bridge_password_info
+import org.meshtastic.core.resources.radio_bridge_password_off
+import org.meshtastic.core.resources.radio_bridge_password_on
+import org.meshtastic.core.resources.radio_bridge_password_remove
+import org.meshtastic.core.resources.radio_bridge_password_show
 import org.meshtastic.core.resources.radio_bridge_port
 import org.meshtastic.core.resources.radio_bridge_read_only
 import org.meshtastic.core.resources.radio_bridge_refresh_now
+import org.meshtastic.core.resources.save
+import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.NodeChip
+import org.meshtastic.core.ui.component.SecretTextField
 import org.meshtastic.core.ui.component.SwitchListItem
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.utf8ByteLimit
 import org.meshtastic.core.ui.icon.AdminPanelSettings
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.BluetoothConnected
+import org.meshtastic.core.ui.icon.Lock
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Message
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.icon.Udp
 import org.meshtastic.core.ui.icon.Visibility
+import org.meshtastic.core.ui.icon.VisibilityOff
 import org.meshtastic.core.ui.util.rememberBluetoothAdvertisePermissionState
 import org.meshtastic.proto.User
 
@@ -249,6 +273,7 @@ private fun RadioBridgeLimits(
         likeInput = true,
         onItemSelected = { value -> update { it.copy(configMaxAgeMinutes = value) } },
     )
+    BridgePasswordItem(config.passwordHash.isNotEmpty()) { hash -> update { it.copy(passwordHash = hash) } }
     ListItem(
         text = stringResource(Res.string.radio_bridge_refresh_now),
         leadingIcon = MeshtasticIcons.Refresh,
@@ -271,6 +296,82 @@ private fun RadioBridgeLimits(
         leadingIcon = MeshtasticIcons.Message,
         checked = config.blockMessages,
         onClick = { update { it.copy(blockMessages = !it.blockMessages) } },
+    )
+}
+
+/**
+ * The optional password of the bridge. Only its salted hash is saved, so it cannot be read back: a new one is typed
+ * over it or it is removed. [onChange] gets the hash, or an empty text for "no password".
+ */
+@Composable
+private fun BridgePasswordItem(isSet: Boolean, onChange: (String) -> Unit) {
+    var asking by remember { mutableStateOf(false) }
+    ListItem(
+        text = stringResource(Res.string.radio_bridge_password),
+        supportingText =
+        stringResource(if (isSet) Res.string.radio_bridge_password_on else Res.string.radio_bridge_password_off),
+        leadingIcon = MeshtasticIcons.Lock,
+        onClick = { asking = true },
+    )
+    if (!asking) return
+    var password by remember { mutableStateOf("") }
+    var shown by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = { asking = false },
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.radio_bridge_password), modifier = Modifier.weight(1f))
+                InfoButton(
+                    Res.string.radio_bridge_password,
+                    Res.string.radio_bridge_password_info,
+                    tint = Color(INFO_YELLOW),
+                )
+            }
+        },
+        text = {
+            SecretTextField(
+                value = password,
+                onValueChange = { password = it },
+                revealed = shown,
+                modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
+                placeholder = { Text(stringResource(Res.string.radio_bridge_password_hint)) },
+                trailingIcon = {
+                    IconButton(onClick = { shown = !shown }) {
+                        Icon(
+                            if (shown) MeshtasticIcons.VisibilityOff else MeshtasticIcons.Visibility,
+                            contentDescription = stringResource(Res.string.radio_bridge_password_show),
+                        )
+                    }
+                },
+                inputTransformation = utf8ByteLimit(BridgePassword.MAX_BYTES),
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    Logger.i { "Multiplexer: a password was set" }
+                    onChange(BridgePassword.hash(password))
+                    asking = false
+                },
+                enabled = password.isNotEmpty(),
+            ) {
+                Text(stringResource(Res.string.save))
+            }
+        },
+        dismissButton = {
+            if (isSet) {
+                TextButton(
+                    onClick = {
+                        Logger.i { "Multiplexer: the password was removed" }
+                        onChange("")
+                        asking = false
+                    },
+                ) {
+                    Text(stringResource(Res.string.radio_bridge_password_remove))
+                }
+            }
+            TextButton(onClick = { asking = false }) { Text(stringResource(Res.string.cancel)) }
+        },
     )
 }
 
@@ -316,3 +417,5 @@ private const val PORT_DIGITS = 5
 private const val CLIENT_TAIL = 5
 private const val MINUTES_IN_HOUR = 60
 private const val MINUTES_IN_HOUR_LESS = 59
+
+private const val INFO_YELLOW = 0xFFF5C839

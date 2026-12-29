@@ -19,7 +19,12 @@ package org.meshtastic.core.repository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import okio.Buffer
 import okio.ByteString
+import okio.ByteString.Companion.decodeHex
+import okio.ByteString.Companion.encodeUtf8
+import okio.ByteString.Companion.toByteString
+import kotlin.random.Random
 
 /**
  * The TCP bridge (MT_SW) of one radio: a local server that other programs can connect to as if they connected to the
@@ -48,6 +53,8 @@ data class RadioBridgeConfig(
     val bluetooth: Boolean = false,
     /** The name shown to those who search over Bluetooth; empty means [DEFAULT_BLUETOOTH_NAME]. */
     val bluetoothName: String = "",
+    /** A salted hash of the password clients must give (see [BridgePassword]); empty = no password. */
+    val passwordHash: String = "",
 ) {
     /** The port to listen on for the saved radio [slotId]: the chosen one, or the default of that radio. */
     fun portFor(slotId: Int): Int = if (port in MIN_PORT..MAX_PORT) port else defaultPort(slotId)
@@ -69,6 +76,28 @@ data class RadioBridgeConfig(
         /** 4404 for radio 1, 4405 for radio 2, 4406 for radio 3 (4403 is the port of the radio itself). */
         fun defaultPort(slotId: Int): Int = RADIO_PORT + slotId.coerceAtLeast(1)
     }
+}
+
+/**
+ * The optional password of a bridge. Clients give it the way they unlock a radio in lockdown mode (the
+ * `lockdown_auth` admin command), so the official apps ask for it by themselves. Only a salted hash is kept.
+ */
+object BridgePassword {
+    /** The most bytes the protocol carries. */
+    const val MAX_BYTES = 32
+
+    private const val SALT_BYTES = 16
+
+    fun hash(password: String, salt: ByteString = Random.nextBytes(SALT_BYTES).toByteString()): String =
+        salt.hex() + ":" + digest(salt, password.encodeUtf8())
+
+    fun matches(stored: String, attempt: ByteString): Boolean {
+        val salt = stored.substringBefore(':').decodeHex()
+        return stored.substringAfter(':') == digest(salt, attempt)
+    }
+
+    private fun digest(salt: ByteString, password: ByteString): String =
+        Buffer().write(salt).write(password).readByteString().sha256().hex()
 }
 
 /** The bridge settings of every saved radio, kept per radio id (see [RadioSlotsPrefs]). */

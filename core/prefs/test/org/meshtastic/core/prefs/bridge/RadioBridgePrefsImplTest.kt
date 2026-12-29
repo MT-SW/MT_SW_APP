@@ -27,7 +27,7 @@ class RadioBridgePrefsImplTest {
         val all =
             mapOf(
                 1 to RadioBridgeConfig(enabled = true, port = 5000, lanAccess = true, readOnly = true, maxClients = 8),
-                3 to RadioBridgeConfig(blockAdmin = true, blockMessages = true),
+                3 to RadioBridgeConfig(blockAdmin = true, blockMessages = true, passwordHash = "00ff:abcd"),
             )
 
         assertEquals(all, RadioBridgePrefsImpl.decode(RadioBridgePrefsImpl.encode(all)))

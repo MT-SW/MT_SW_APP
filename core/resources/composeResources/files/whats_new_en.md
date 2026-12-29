@@ -1,4 +1,6 @@
 # 7 | Version v7 (2.8.6)
+## new | New features
+- **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
 ## better | Improvements
 - “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
 - The message field is less see-through while you are writing.

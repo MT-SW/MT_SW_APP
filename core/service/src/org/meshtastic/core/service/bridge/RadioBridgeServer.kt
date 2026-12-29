@@ -120,6 +120,7 @@ class RadioBridgeServer(
     private val bleAdvertisingState = MutableStateFlow<Boolean?>(null)
     override val bluetoothAdvertising: StateFlow<Boolean?> = bleAdvertisingState
     private var bleName = ""
+    private var blePassword = ""
 
     /** Where a server listens; a change of this moves the server, a change of anything else does not. */
     private data class Listen(val port: Int, val lanAccess: Boolean)
@@ -188,8 +189,15 @@ class RadioBridgeServer(
                     toStop.add(instance)
                 }
             }
-            // Restrictions and the number of clients apply at once.
-            for ((id, instance) in instances) wanted[id]?.let { instance.router.config = it }
+            // Restrictions and the number of clients apply at once. A new password closes the network clients: they
+            // connect again and are asked for it.
+            for ((id, instance) in instances) {
+                val config = wanted[id] ?: continue
+                if (instance.router.config.passwordHash != config.passwordHash) {
+                    instance.clients.values.forEach { it.close() }
+                }
+                instance.router.config = config
+            }
         }
         toStop.forEach { it.job?.cancel() }
         for ((slot, config) in desired.filter { it.value.enabled }) {
@@ -250,6 +258,20 @@ class RadioBridgeServer(
             val router = routerFor(wanted.key.address)
             synchronized(lock) { router.config = wanted.value }
         }
+        // Bluetooth clients cannot be closed, so they are told the new lock state instead.
+        val password = wanted?.value?.passwordHash.orEmpty()
+        if (current != null && current.address == wanted?.key?.address && password != blePassword) {
+            val told =
+                synchronized(lock) {
+                    val router = routers[current.address] ?: return@synchronized emptyList()
+                    bleSessions.values.filter { it.allowed }.mapNotNull { session ->
+                        session.clear()
+                        offerBle(router.lockStatus(session.clientId))
+                    }
+                }
+            told.forEach(::notifyBle)
+        }
+        blePassword = password
         val name = wanted?.value?.bluetoothName?.trim().orEmpty().ifEmpty { RadioBridgeConfig.DEFAULT_BLUETOOTH_NAME }
         if (current?.address == wanted?.key?.address && (current == null || name == bleName)) return
         bleName = name
