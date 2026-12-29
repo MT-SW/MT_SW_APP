@@ -5,6 +5,7 @@
 - Kito vartotojo kanalo žinutei (meniu ilgu paspaudimu) „Patikrinti internete“ rodo tą pačią debesies piktogramą kaip ir savo žinutei.
 - Rašant žinutės laukas yra mažiau permatomas.
 - Mazgo kortelė: „Tik piktogramos (be pavadinimų)“ dabar apima ir šuolius, ir kanalą; kai trūksta vietos, etiketės dingsta, o kanalas lieka šuolių eilutėje. Mazgo išdėstymo peržiūra rodo, per kurį įrenginį mazgas pasiekia.
+- „Apie” → „Funkcijų šaltiniai” dabar taip pat nurodo įrenginių paveikslėlių ir 3D modelių autorius bei licencijas.
 ## fix | Ištaisytos klaidos
 - Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.
 - Signalas visur vertinamas kaip mazgų sąraše, pagal radijo preset'ą ir nustatymus (ir rankinius), o ne pagal fiksuotas ribas: Tinklo būklėje ir jos ataskaitoje, žemėlapio SNR take, KML faile ir horizonto rodinyje.

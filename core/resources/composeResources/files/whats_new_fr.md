@@ -6,6 +6,7 @@
 - Les passerelles d’un message de canal d’une autre personne s’affichent aussi en appuyant sur la ligne du signal ou des sauts sous la bulle ; la réponse apparaît juste là.
 - Le champ de message est moins transparent pendant la saisie.
 - Carte du nœud : « Icônes seules (sans libellés) » couvre désormais aussi les sauts et le canal, et quand la place manque, les libellés disparaissent et le canal reste sur la ligne des sauts. L’aperçu de la disposition du nœud montre par quel appareil le nœud arrive.
+- « A propros » → « Crédits des fonctionnalités » cite désormais aussi les auteurs et les licences des images et des modèles 3D des appareils.
 ## fix | Bogues corrigés
 - Discussion (toutes les versions) : à l’ouverture d’une conversation, seuls les nouveaux messages arrivent un à un, avec les vôtres envoyés entre eux ; les messages déjà lus ne bougent plus.
 - Le signal est évalué partout comme dans la liste des nœuds, selon le preset et les réglages de la radio (y compris les réglages manuels), au lieu de seuils fixes : dans Santé du réseau et son rapport, sur la trace SNR de la carte, dans le fichier KML et dans la vue de l'horizon.

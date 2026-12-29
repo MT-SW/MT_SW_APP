@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="feature_credits_images">• Slike i 3D modeli uređaja: slike iz projekta Meshtastic web-flasher (licenca GPL-3.0); 3D modeli: © Meshtastic LLC, sva prava pridržana, aplikacija ih preuzima s flasher.meshtastic.org i ne isporučuje ih u paketu. Model maskote Chirpy: © Meshtastic LLC (GPL-3.0). Banana za usporedbu veličine: crtež „Banana icon“, autor Keistutis (Openclipart, CC0), s logotipom Meshtastic na naljepnici. Osvjetljenje u 3D prikazu: „Studio Small 09“, Sergej Majboroda (Poly Haven, CC0). Nazivi, logotipi i dizajn uređaja pripadaju njihovim proizvođačima.</string>
+</resources>

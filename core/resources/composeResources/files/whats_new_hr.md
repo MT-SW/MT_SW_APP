@@ -6,6 +6,7 @@
 - Pristupnici poruke iz kanala nekog drugog prikazuju se i dodirom retka signala ili skokova ispod oblačića; odgovor se odmah pojavljuje tu.
 - Polje za poruku manje je prozirno dok pišete.
 - Kartica čvora: „Samo ikone (bez oznaka)“ sada obuhvaća i skokove i kanal, a kad nema mjesta, oznake nestaju i kanal ostaje u retku skokova. Pregled rasporeda čvora prikazuje preko kojeg uređaja čvor dolazi.
+- „O programu” → „Izvori funkcija” sada navodi i autore i licence slika uređaja i 3D modela.
 ## fix | Ispravljene greške
 - Razgovor (sve verzije): pri otvaranju razgovora jedna po jedna ulaze samo nove poruke, zajedno s vašima poslanima između njih; pročitane se više ne pomiču ponovno.
 - Signal se svuda ocjenjuje kao na popisu čvorova, prema presetu i postavkama radija (i ručnim), umjesto fiksnih granica: u Zdravlju mreže i njezinu izvješću, na tragu SNR-a na karti, u datoteci KML i u prikazu horizonta.

@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="feature_credits_images">• Laitekuvat ja 3D-mallit: kuvat Meshtastic web-flasher -projektista (lisenssi GPL-3.0); 3D-mallit: © Meshtastic LLC, kaikki oikeudet pidätetään, sovellus lataa ne osoitteesta flasher.meshtastic.org eikä toimita niitä paketissa. Maskotti Chirpyn malli: © Meshtastic LLC (GPL-3.0). Banaani kokovertailuun: piirros „Banana icon“, tekijä Keistutis (Openclipart, CC0), tarrassa Meshtastic-logo. Valaistus 3D-näkymässä: „Studio Small 09“, Sergej Majboroda (Poly Haven, CC0). Laitteiden nimet, logot ja muotoilu kuuluvat niiden valmistajille.</string>
+</resources>

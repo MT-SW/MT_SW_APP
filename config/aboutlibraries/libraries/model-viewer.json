@@ -1,7 +1,7 @@
 {
   "uniqueId": "google:model-viewer",
   "name": "model-viewer",
-  "description": "3D device model viewer used in the iPhone/iPad app (model-viewer.min.js).",
+  "description": "3D device model viewer used in the iPhone/iPad and browser versions (model-viewer.min.js).",
   "website": "https://github.com/google/model-viewer",
   "developers": [
     {

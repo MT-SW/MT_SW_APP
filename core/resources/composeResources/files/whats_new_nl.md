@@ -5,6 +5,7 @@
 - „Controleren op internet“ bij een kanaalbericht van iemand anders (het menu bij lang drukken) heeft hetzelfde wolkpictogram als bij je eigen bericht.
 - Het berichtveld is minder doorzichtig terwijl je schrijft.
 - Knoopkaart: „Alleen pictogrammen (zonder labels)“ omvat nu ook sprongen en kanaal, en als de ruimte op is, verdwijnen de labels en blijft het kanaal op de sprongenregel staan. De voorbeeldweergave van de knoopindeling toont via welk apparaat de knoop binnenkomt.
+- «Over» → «Bronnen van functies» vermeldt nu ook de auteurs en licenties van de apparaatafbeeldingen en 3D-modellen.
 ## fix | Opgeloste fouten
 - Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.
 - Het signaal wordt overal beoordeeld zoals in de knooplijst, volgens de preset en instellingen van de radio (ook de handmatige), in plaats van vaste grenzen: in Netwerkgezondheid en het rapport ervan, op het SNR-spoor op de kaart, in het KML-bestand en in de horizonweergave.

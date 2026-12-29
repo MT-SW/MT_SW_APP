@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="feature_credits_images">• Изображения и 3D-модели устройств: изображения из проекта Meshtastic web-flasher (лицензия GPL-3.0); 3D-модели: © Meshtastic LLC, все права защищены, приложение загружает их с flasher.meshtastic.org и не включает в пакет. Модель маскота Chirpy: © Meshtastic LLC (GPL-3.0). Банан для сравнения размера: рисунок «Banana icon», автор Keistutis (Openclipart, CC0), с логотипом Meshtastic на наклейке. Освещение в 3D-просмотре: «Studio Small 09», Sergej Majboroda (Poly Haven, CC0). Названия, логотипы и внешний вид устройств принадлежат их производителям.</string>
+</resources>

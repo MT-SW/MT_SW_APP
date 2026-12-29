@@ -5,6 +5,7 @@
 - «Sjekk på internett» for andres kanalmelding (menyen ved langt trykk) har samme skyikon som for din egen.
 - Meldingsfeltet er mindre gjennomsiktig mens du skriver.
 - Nodekort: «Bare ikoner (uten tekst)» omfatter nå også hopp og kanal, og når plassen er knapp, forsvinner tekstene og kanalen blir værende på hopplinjen. Forhåndsvisningen av nodelayouten viser hvilken enhet noden kommer via.
+- «Om» → «Kilder til funksjoner» nevner nå også forfatterne og lisensene til enhetsbildene og 3D-modellene.
 ## fix | Rettede feil
 - Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.
 - Signalet vurderes overalt som på nodelisten, etter radioens preset og innstillinger (også manuelle), i stedet for faste grenser: i Nettverkshelse og rapporten, på SNR-sporet på kartet, i KML-filen og i horisontvisningen.

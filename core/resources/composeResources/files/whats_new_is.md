@@ -6,6 +6,7 @@
 - Gáttir skilaboða úr rás annars manns birtast einnig þegar ýtt er á línuna með merkinu eða stökkunum undir blöðrunni; svarið birtist strax þar.
 - Skilaboðareiturinn er minna gegnsær á meðan skrifað er.
 - Hnútakort: „Aðeins tákn (án skýringa)“ nær nú einnig til stökka og rásar, og þegar plássið þrýtur hverfa skýringarnar og rásin er áfram í stökkalínunni. Forskoðun á útliti hnútsins sýnir í gegnum hvaða tæki hnúturinn berst.
+- „Um smáforrit” → „Heimildir eiginleika“ nefnir nú einnig höfunda og leyfi mynda og þrívíddarlíkana tækjanna.
 ## fix | Lagfærðar villur
 - Spjall (allar útgáfur): þegar samtal er opnað renna aðeins nýju skilaboðin inn eitt af öðru, ásamt þínum sem send voru á milli; lesin skilaboð hreyfast ekki aftur.
 - Merkið er metið alls staðar eins og á hnútalistanum, eftir forstillingu og stillingum útvarpsins (líka handvirkum), í stað fastra marka: í Ástandi netsins og skýrslu þess, á SNR-slóðinni á kortinu, í KML-skránni og í sjóndeildarhringssýninni.

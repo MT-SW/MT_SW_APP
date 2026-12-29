@@ -5,6 +5,7 @@
 - «Verificar na internet» para a mensagem de outra pessoa no canal (o menu de toque longo) tem o mesmo ícone de nuvem que para a sua própria.
 - O campo de mensagem fica menos transparente enquanto você escreve.
 - Cartão do nó: «Somente ícones (sem legendas)» agora também cobre saltos e canal, e quando falta espaço as legendas somem e o canal fica na linha de saltos. A prévia do layout do nó mostra por qual dispositivo o nó chega.
+- «Sobre» → «Fontes das funções» agora também cita os autores e as licenças das imagens e dos modelos 3D dos dispositivos.
 ## fix | Erros corrigidos
 - Chat (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, junto com as suas enviadas entre elas; as já lidas não se movem de novo.
 - O sinal é avaliado em todo lugar como na lista de nós, pelo preset e pelas configurações do rádio (também as manuais), em vez de limites fixos: em Saúde da rede e no seu relatório, na trilha de SNR do mapa, no arquivo KML e na visão do horizonte.

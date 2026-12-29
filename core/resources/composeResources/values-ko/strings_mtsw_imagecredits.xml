@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="feature_credits_images">• 기기 이미지와 3D 모델: Meshtastic web-flasher 프로젝트의 이미지 (GPL-3.0 라이선스). 3D 모델: © Meshtastic LLC, 모든 권리 보유; 앱은 flasher.meshtastic.org에서 내려받으며 패키지에는 포함하지 않습니다. 마스코트 Chirpy 모델: © Meshtastic LLC (GPL-3.0). 크기 비교용 바나나: Keistutis의 “Banana icon” 그림 (Openclipart, CC0), 스티커에 Meshtastic 로고. 3D 보기의 조명: Sergej Majboroda의 “Studio Small 09” (Poly Haven, CC0). 기기의 이름, 로고와 디자인은 각 제조사에 속합니다.</string>
+</resources>

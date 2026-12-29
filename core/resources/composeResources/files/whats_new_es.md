@@ -6,6 +6,7 @@
 - Las pasarelas de un mensaje de canal de otra persona también se muestran al pulsar la línea de señal o de saltos bajo la burbuja; la respuesta aparece justo ahí.
 - El campo de mensaje es menos transparente mientras escribes.
 - Tarjeta del nodo: «Solo iconos (sin etiquetas)» ahora incluye también los saltos y el canal, y cuando no hay espacio se quitan las etiquetas y el canal se queda en la línea de saltos. La vista previa del diseño del nodo muestra por qué dispositivo llega el nodo.
+- «Acerca de» → «Créditos de funciones» ahora también indica los autores y las licencias de las imágenes y los modelos 3D de los dispositivos.
 ## fix | Errores corregidos
 - Chat (todas las versiones): al abrir una conversación solo entran, uno a uno, los mensajes nuevos, junto con los tuyos enviados entre ellos; los ya leídos no vuelven a moverse.
 - La señal se valora en todas partes como en la lista de nodos, según el preset y los ajustes de la radio (también los manuales), en lugar de límites fijos: en Estado de la red y su informe, en la traza del SNR del mapa, en el archivo KML y en la vista del horizonte.

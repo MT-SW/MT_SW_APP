@@ -5,6 +5,7 @@
 - Položka „Kontrola na internete“ pri cudzej správe v kanáli (ponuka dlhým stlačením) má rovnakú ikonu oblaku ako pri vlastnej.
 - Pole na písanie správy je pri písaní menej priehľadné.
 - Karta uzla: „Len ikony (bez popisov)“ teraz zahŕňa aj skoky a kanál, a keď je málo miesta, popisy zmiznú a kanál zostane na riadku skokov. Náhľad rozloženia uzla zobrazuje, cez ktoré zariadenie uzol prichádza.
+- „O aplikácii“ → „Zdroje funkcií“ teraz uvádza aj autorov a licencie obrázkov a 3D modelov zariadení.
 ## fix | Opravené chyby
 - Čet (všetky verzie): po otvorení konverzácie postupne prichádzajú len nové správy aj s vašimi odoslanými medzi nimi; prečítané sa už znova nehýbu.
 - Signál sa všade hodnotí rovnako ako v zozname uzlov, podľa presetu a nastavení rádia (aj ručných), a nie podľa pevných hraníc: v Zdraví siete a jeho správe, na stope SNR na mape, v súbore KML a v pohľade na horizont.

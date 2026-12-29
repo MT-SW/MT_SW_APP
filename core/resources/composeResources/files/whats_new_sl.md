@@ -5,6 +5,7 @@
 - Pri tuji sporočilu v kanalu (meni z dolgim pritiskom) „Preveri na internetu“ kaže isto ikono oblaka kot pri lastnem.
 - Polje za sporočilo je med pisanjem manj prosojno.
 - Kartica vozlišča: »Samo ikone (brez napisov)« zdaj zajema tudi skoke in kanal, ko pa zmanjka prostora, napisi izginejo in kanal ostane v vrstici skokov. Predogled postavitve vozlišča prikaže, prek katere naprave vozlišče prihaja.
+- „O programu“ → „Viri funkcij“ zdaj navaja tudi avtorje in licence slik naprav ter 3D modelov.
 ## fix | Odpravljene napake
 - Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.
 - Signal se povsod ocenjuje kot na seznamu vozlišč, po prednastavitvi in nastavitvah radia (tudi ročnih), namesto fiksnih mej: v Stanju omrežja in njegovem poročilu, na sledi SNR na zemljevidu, v datoteki KML in v pogledu na obzorje.

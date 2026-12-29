@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="feature_credits_images">• صور الأجهزة والنماذج ثلاثية الأبعاد: صور من مشروع Meshtastic web-flasher (ترخيص GPL-3.0)؛ النماذج ثلاثية الأبعاد: © Meshtastic LLC، جميع الحقوق محفوظة، ويحملها التطبيق من flasher.meshtastic.org ولا يتضمنها. نموذج الشخصية Chirpy: © Meshtastic LLC (GPL-3.0). موز للمقارنة بالحجم: رسم «Banana icon» للمؤلف Keistutis (Openclipart، CC0)، مع شعار Meshtastic على ملصقه. الإضاءة في العرض ثلاثي الأبعاد: «Studio Small 09» للمؤلف Sergej Majboroda (Poly Haven، CC0). أسماء الأجهزة وشعاراتها وتصميمها تعود لصانعيها.</string>
+</resources>

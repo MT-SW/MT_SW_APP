@@ -6,6 +6,7 @@
 - The gateways of someone else’s channel message also show on a tap of the signal or hops line under the bubble; the answer appears right there.
 - The message field is less see-through while you are writing.
 - Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
+- "About" → "Feature sources" now also names the authors and licences of the device pictures and 3D models.
 ## fix | Fixed bugs
 - Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 - The signal is rated everywhere as on the node list, by the radio's preset and settings (manual ones too) instead of fixed limits: in Network health and its report, on the SNR track on the map, in the KML file and in the horizon view.

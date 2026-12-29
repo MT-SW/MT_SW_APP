@@ -5,6 +5,7 @@
 - Başkasının kanal mesajında (uzun basma menüsü) bulunan „İnternette kontrol et“ seçeneği, kendi mesajınızdakiyle aynı bulut simgesine sahiptir.
 - Mesaj alanı yazarken daha az saydamdır.
 - Düğüm kartı: „Yalnızca simgeler (etiketsiz)“ artık atlamaları ve kanalı da kapsıyor; yer kalmadığında etiketler kayboluyor ve kanal atlama satırında kalıyor. Düğüm düzeni önizlemesi, düğümün hangi cihaz üzerinden ulaştığını gösterir.
+- «Hakkında» → «Özellik kaynakları» artık cihaz resimlerinin ve 3B modellerinin yazarlarını ve lisanslarını da belirtiyor.
 ## fix | Düzeltilen hatalar
 - Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.
 - Sinyal, sabit sınırlar yerine her yerde düğüm listesindeki gibi, radyonun preset'ine ve ayarlarına (elle yapılanlar dahil) göre değerlendirilir: Ağ sağlığı ve raporunda, haritadaki SNR izinde, KML dosyasında ve ufuk görünümünde.

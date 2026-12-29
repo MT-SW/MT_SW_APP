@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="feature_credits_images">• 裝置圖片與 3D 模型：圖片來自 Meshtastic web-flasher 專案（授權 GPL-3.0）；3D 模型：© Meshtastic LLC，保留所有權利，應用程式從 flasher.meshtastic.org 下載，不隨安裝包提供。吉祥物 Chirpy 模型：© Meshtastic LLC（GPL-3.0）。用於比較大小的香蕉：Keistutis 的「Banana icon」圖（Openclipart，CC0），貼紙上有 Meshtastic 標誌。3D 檢視的光源：Sergej Majboroda 的「Studio Small 09」（Poly Haven，CC0）。裝置的名稱、標誌與外觀屬於各自的製造商。</string>
+</resources>

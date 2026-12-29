@@ -6,6 +6,7 @@
 - Brány, které přijaly zprávu z kanálu od jiného člověka, se zobrazí také po klepnutí na řádek signálu nebo skoků pod bublinou; odpověď se objeví přímo tam.
 - Pole pro psaní zprávy je při psaní méně průhledné.
 - Karta uzlu: „Jen ikony (bez popisků)“ nyní zahrnují i skoky a kanál, a když není místo, popisky zmizí a kanál zůstane na řádku se skoky. Náhled rozložení uzlu ukazuje, přes které zařízení uzel dorazí.
+- „O aplikaci“ → „Zdroje funkcí“ nyní uvádí také autory a licence obrázků a 3D modelů zařízení.
 ## fix | Opravené chyby
 - Chat (všechny verze): po otevření konverzace postupně přijíždějí jen nové zprávy i s vašimi odeslanými mezi nimi; přečtené se už znovu nepohybují.
 - Signál se všude hodnotí stejně jako na seznamu uzlů, podle presetu a nastavení rádia (i ručních), a ne pevnými hranicemi: v Zdraví sítě a jejím přehledu, ve stopě SNR na mapě, v souboru KML a v pohledu na horizont.

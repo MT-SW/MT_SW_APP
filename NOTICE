@@ -30,3 +30,15 @@ The flashing code is our own, following the protocol documented by Espressif esp
 Ideas for some options come from spacehuhntech/espwebtool (MIT); no code was taken from it.
 Reading the flash uses Espressif's esp-flasher-stub 2.0.0 binaries, shipped unchanged (Apache-2.0 OR MIT,
 Copyright (c) Espressif Systems); licence texts are next to them in files/esp32stub.
+
+Device pictures and 3D models / obrazki i modele 3D urządzeń:
+- The drawings in core/resources/composeResources/files/*.svg and the device pictures downloaded from
+  flasher.meshtastic.org come from the Meshtastic web-flasher project (github.com/meshtastic/web-flasher, GPL-3.0).
+- Device 3D models are Copyright (c) 2026 Meshtastic LLC, All Rights Reserved, and are NOT covered by the GPL
+  (github.com/meshtastic/3d-assets, models/LICENSE-models.md). They are not part of this repository or of the app
+  packages; the app downloads them from flasher.meshtastic.org.
+- models/chirpy.glb: Copyright (c) 2026 Meshtastic LLC, GPL-3.0-or-later.
+- models/banana_for_scale.glb: built from "Banana icon" by Keistutis (openclipart.org/detail/189457/banana, CC0);
+  the Meshtastic logo on its label is a trademark of Meshtastic LLC.
+- environments/studio_small_09.hdr: "Studio Small 09" by Sergej Majboroda, Poly Haven (polyhaven.com, CC0).
+- Device names, logos and designs belong to their manufacturers.

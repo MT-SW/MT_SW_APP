@@ -6,6 +6,7 @@
 - Les passarel·les que han rebut el missatge d’un altre al canal també es mostren en tocar la línia del senyal o dels salts sota la bombolla; la resposta apareix allà mateix.
 - El camp de missatge és menys transparent mentre escriviu.
 - Targeta del node: «Només icones (sense etiquetes)» ara inclou també salts i canal, i quan no hi ha prou espai desapareixen les etiquetes i el canal es queda a la línia dels salts. La vista prèvia de la disposició del node mostra per quin dispositiu arriba el node.
+- «Sobre» → «Fonts de les funcions» ara també indica els autors i les llicències de les imatges i dels models 3D dels dispositius.
 ## fix | Errors corregits
 - Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.
 - El senyal s'avalua a tot arreu com a la llista de nodes, segons el preset i la configuració de la ràdio (també les manuals), en lloc de límits fixos: a Salut de la xarxa i al seu informe, a la traça del SNR del mapa, al fitxer KML i a la vista de l'horitzó.

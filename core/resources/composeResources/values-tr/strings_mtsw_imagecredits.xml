@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="feature_credits_images">• Cihaz resimleri ve 3B modeller: Meshtastic web-flasher projesinden resimler (GPL-3.0 lisansı); 3B modeller: © Meshtastic LLC, tüm hakları saklıdır, uygulama bunları flasher.meshtastic.org adresinden indirir ve pakete eklemez. Maskot Chirpy modeli: © Meshtastic LLC (GPL-3.0). Boyut karşılaştırması için muz: Keistutis imzalı «Banana icon» çizimi (Openclipart, CC0), çıkartmasında Meshtastic logosu var. 3B görünümdeki aydınlatma: Sergej Majboroda imzalı «Studio Small 09» (Poly Haven, CC0). Cihazların adları, logoları ve tasarımları üreticilerine aittir.</string>
+</resources>

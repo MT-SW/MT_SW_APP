@@ -6,6 +6,7 @@
 - As pasarelas dunha mensaxe de canal doutra persoa amósanse tamén ao tocar a liña do sinal ou dos saltos baixo a burbulla; a resposta aparece alí mesmo.
 - O campo da mensaxe é menos transparente mentres escribes.
 - Tarxeta do nodo: «Só iconas (sen etiquetas)» inclúe agora tamén os saltos e o canal, e cando non hai espazo as etiquetas desaparecen e o canal queda na liña dos saltos. A vista previa da disposición do nodo mostra por que dispositivo chega o nodo.
+- «Acerca de» → «Fontes das funcións» agora tamén indica os autores e as licenzas das imaxes e dos modelos 3D dos dispositivos.
 ## fix | Erros corrixidos
 - Chat (todas as versións): ao abrir unha conversa só entran, unha a unha, as mensaxes novas, xunto coas túas enviadas entre elas; as xa lidas non se volven mover.
 - O sinal avalíase en todas partes como na lista de nodos, segundo o preset e os axustes da radio (tamén os manuais), en lugar de límites fixos: en Estado da rede e o seu informe, na traza do SNR do mapa, no ficheiro KML e na vista do horizonte.

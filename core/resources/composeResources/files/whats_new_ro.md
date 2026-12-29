@@ -5,6 +5,7 @@
 - „Verifică pe internet” pentru mesajul altcuiva de pe canal (meniul de apăsare lungă) are aceeași pictogramă de nor ca pentru al tău.
 - Câmpul de mesaj este mai puțin transparent în timp ce scrii.
 - Cardul nodului: „Doar pictograme (fără etichete)” acoperă acum și sărturile și canalul, iar când nu mai e loc, etichetele dispar și canalul rămâne pe linia sărturilor. Previzualizarea aspectului nodului arată prin ce dispozitiv ajunge nodul.
+- „Despre” → „Sursele funcțiilor” menționează acum și autorii și licențele imaginilor și modelelor 3D ale dispozitivelor.
 ## fix | Erori remediate
 - Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.
 - Semnalul este evaluat peste tot ca în lista nodurilor, după presetul și setările radioului (și cele manuale), nu după limite fixe: în Sănătatea rețelei și raportul ei, pe traseul SNR de pe hartă, în fișierul KML și în vederea orizontului.

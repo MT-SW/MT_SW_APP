@@ -6,6 +6,7 @@
 - Gateway yo nan yon mesaj chanèl yon lòt moun parèt tou lè w tape sou liy siyal la oswa sou liy sote yo anba bil la; repons lan parèt jisteman la.
 - Chan mesaj la mwens transparan pandan w ap ekri.
 - Kat nœud la: „Ikòn sèlman (san etikèt)“ kounye a kouvri tou sote yo ak chanèl la, e lè plas la rive sere, etikèt yo disparèt epi chanèl la rete sou liy sote yo. Apèsi disposisyon nœud la montre ki aparèy nœud la rive pase pa li.
+- «Sou» → «Sous fonksyon yo» mansyone kounye a tou otè ak lisans imaj aparèy yo ak modèl 3D yo.
 ## fix | Bug ki fikse
 - Chat (tout vèsyon): lè ou louvri yon konvèsasyon, se sèlman nouvo mesaj yo ki glise antre youn apre lòt, ansanm ak pa w yo voye ant yo; mesaj ou li deja yo pa deplase ankò.
 - Yo evalye siyal la pafwa tankou nan lis nod yo, dapre preset ak paramèt radyo a (menm sa ki manyèl yo), olye limit fiks: nan Sante rezo a ak rapò li, sou tras SNR sou kat la, nan fichye KML la ak nan vi orizon an.

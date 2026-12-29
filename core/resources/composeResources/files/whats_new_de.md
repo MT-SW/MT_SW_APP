@@ -6,6 +6,7 @@
 - Die Gateways einer Kanalnachricht eines anderen werden auch angezeigt, wenn Sie auf die Zeile mit Signal oder Hops unter der Blase tippen; die Antwort erscheint direkt dort.
 - Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.
 - Knotenkarte: „Nur Symbole (ohne Beschriftung)“ umfasst jetzt auch Sprünge und Kanal, und wenn der Platz knapp wird, verschwinden die Beschriftungen und der Kanal bleibt in der Sprungzeile. Die Vorschau des Knotenlayouts zeigt, über welches Gerät der Knoten ankommt.
+- „Über“ → „Funktionsquellen“ nennt jetzt auch die Autoren und Lizenzen der Gerätebilder und 3D-Modelle.
 ## fix | Behobene Fehler
 - Chat (alle Versionen): Beim Öffnen einer Unterhaltung gleiten nur die neuen Nachrichten nacheinander herein, samt den eigenen, die dazwischen gesendet wurden; Gelesenes bewegt sich nicht erneut.
 - Das Signal wird überall wie in der Knotenliste bewertet, nach der Voreinstellung und den Einstellungen des Funkgeräts (auch den manuellen) statt nach festen Grenzen: in Netzwerkzustand und dessen Bericht, auf der SNR-Spur der Karte, in der KML-Datei und in der Horizontansicht.

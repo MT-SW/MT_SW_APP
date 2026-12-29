@@ -62,6 +62,7 @@ import org.meshtastic.core.resources.data_wipe_settings_title
 import org.meshtastic.core.resources.documentation
 import org.meshtastic.core.resources.feature_credits_apple
 import org.meshtastic.core.resources.feature_credits_description
+import org.meshtastic.core.resources.feature_credits_images
 import org.meshtastic.core.resources.feature_credits_title
 import org.meshtastic.core.resources.feature_credits_web_ai
 import org.meshtastic.core.resources.feature_credits_widgets
@@ -304,7 +305,9 @@ private fun FeatureCreditsSection(modifier: Modifier = Modifier) {
                 "\n" +
                 stringResource(Res.string.feature_credits_widgets) +
                 "\n" +
-                stringResource(Res.string.feature_credits_apple),
+                stringResource(Res.string.feature_credits_apple) +
+                "\n" +
+                stringResource(Res.string.feature_credits_images),
             modifier = Modifier.padding(16.dp),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
