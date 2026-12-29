@@ -1,5 +1,6 @@
 # 7 | Wersja v7 (2.8.6)
 ## better | Ulepszenia
+- „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
 - Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 - Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 ## fix | Naprawione błędy

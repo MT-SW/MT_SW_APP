@@ -76,6 +76,7 @@ import org.meshtastic.core.resources.translate
 import org.meshtastic.core.resources.unmute_sender_action
 import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.icon.AddReaction
+import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Copy
 import org.meshtastic.core.ui.icon.Dangerous
 import org.meshtastic.core.ui.icon.Delete
@@ -83,7 +84,6 @@ import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.HopCount
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.KeyOff
-import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.LockOpen
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.More
@@ -222,7 +222,7 @@ fun MessageActionsContent(
         if (onCheckInternet != null) {
             ListItem(
                 content = { Text(stringResource(Res.string.netcheck_title)) },
-                leadingContent = { Icon(MeshtasticIcons.Language, contentDescription = null) },
+                leadingContent = { Icon(MeshtasticIcons.CloudDownload, contentDescription = null) },
                 modifier = Modifier.clickable(role = Role.Button, onClick = onCheckInternet),
             )
         }

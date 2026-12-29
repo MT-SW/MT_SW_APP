@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.6)
 ## better | Improvements
+- “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
 - The message field is less see-through while you are writing.
 - Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
 ## fix | Fixed bugs

@@ -37,7 +37,7 @@ Przy każdym takim połączeniu zewnętrzna usługa widzi twój adres IP:
 - **Aktualizacja firmware** — z serwisu GitHub, tylko gdy ją uruchomisz.
 - **Zdjęcia w czacie** — jeśli wybierzesz „Wyślij”, zdjęcie jest wysyłane na publiczny serwer zdjęć (catbox.moe, a gdy jest niedostępny: litterbox.catbox.moe lub uguu.se), niezwiązany z MT_SW. Przed wysłaniem pytamy o zgodę i opisujemy, dokąd trafia zdjęcie. Każdy, kto zna link, może je zobaczyć, a aplikacja nie może go usunąć.
 - **MQTT** — jeśli skonfigurujesz własny serwer MQTT, dane idą na ten serwer.
-- **Uzupełnij z sieci** — tylko gdy z tego korzystasz: aplikacja pyta wybrane przez ciebie strony zapisujące ruch w sieci (np. MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh) o dawne wiadomości kanałów i o bramki, które odebrały wiadomość.
+- **Uzupełnij z sieci** — tylko gdy z tego korzystasz: aplikacja pyta wybrane przez ciebie strony zapisujące ruch w sieci (np. MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh) o dawne wiadomości kanałów i o bramki, które odebrały wiadomość. Przy „Sprawdź w sieci”, także dla wiadomości od innej osoby, strona dostaje tylko numer pakietu, nigdy treści.
 
 ## Zgoda na warunki korzystania
 
@@ -94,7 +94,7 @@ With each such connection the outside service sees your IP address:
 - **Firmware update** — from GitHub, only when you start it.
 - **Chat pictures** — if you choose "Send", the picture is uploaded to a public picture host (catbox.moe, or, when unavailable, litterbox.catbox.moe or uguu.se), which is not connected to MT_SW. We ask for your permission first and explain where the picture goes. Anyone with the link can see it, and the app cannot delete it.
 - **MQTT** — if you configure your own MQTT server, data goes to that server.
-- **Fill in from the internet** — only when you use it: the app asks the traffic recording sites you chose (e.g. MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh) for past channel messages and for the gateways that received a message.
+- **Fill in from the internet** — only when you use it: the app asks the traffic recording sites you chose (e.g. MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh) for past channel messages and for the gateways that received a message. For “Check on the internet”, also for someone else’s message, the site gets only the packet number, never the text.
 
 ## Consent to the terms of use
 

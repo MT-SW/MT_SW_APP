@@ -24,6 +24,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
 * Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 * Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 
@@ -1365,6 +1366,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
 * The message field is less see-through while you are writing.
 * Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
 
