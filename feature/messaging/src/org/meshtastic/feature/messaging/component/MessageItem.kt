@@ -61,6 +61,7 @@ import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -97,6 +98,7 @@ import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
+import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -137,6 +139,7 @@ import org.meshtastic.core.resources.mute_always
 import org.meshtastic.core.resources.mute_sender_info
 import org.meshtastic.core.resources.mute_sender_marker
 import org.meshtastic.core.resources.mute_sender_title
+import org.meshtastic.core.resources.netcheck_title
 import org.meshtastic.core.resources.nethistory_mark
 import org.meshtastic.core.resources.reply
 import org.meshtastic.core.resources.security_channel_key_message
@@ -191,7 +194,9 @@ import org.meshtastic.core.ui.util.HikeImporter
 import org.meshtastic.core.ui.util.HikeLinks
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.createClipEntry
+import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardDialog
+import org.meshtastic.feature.messaging.InternetHeardSection
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.downloadImageBytes
 import org.meshtastic.feature.messaging.isOwnImageHost
@@ -199,7 +204,6 @@ import org.meshtastic.feature.messaging.receivedRelayNode
 import org.meshtastic.feature.messaging.rememberImageSaver
 import org.meshtastic.feature.messaging.rememberSpeaker
 import org.meshtastic.feature.messaging.toImageFileExtension
-import kotlin.time.Clock
 
 internal const val MESSAGE_STATUS_LABEL_TEST_TAG = "message_status_label"
 
@@ -299,6 +303,12 @@ fun MessageItem(
         graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs
     }
     var checkInternet by remember { mutableStateOf(false) }
+    // MT_SW: a tap on the signal and hops line of a received channel message shows the gateways right under it.
+    val historySources by
+        remember { historyPrefs?.sources ?: MutableStateFlow(emptyList()) }.collectAsState()
+    val tellsHeard = !isDirectMessage && historySources.any { it.type.tellsGateways }
+    var heardOpen by remember(message.uuid) { mutableStateOf(false) }
+    var heardAsks by remember(message.uuid) { mutableIntStateOf(0) }
     if (checkInternet) {
         InternetHeardDialog(packetId = message.packetId, onDismiss = { checkInternet = false })
     }
@@ -810,7 +820,30 @@ fun MessageItem(
                         if (!message.fromLocal) {
                             // All mesh diagnostics (signature, signal or hops, transport) grouped in one compact
                             // run.
-                            DiagnosticsRow {
+                            DiagnosticsRow(
+                                modifier =
+                                if (tellsHeard && !inSelectionMode) {
+                                    // Long press stays what it is on the rest of the bubble.
+                                    Modifier.combinedClickable(
+                                        onClickLabel = stringResource(Res.string.netcheck_title),
+                                        role = Role.Button,
+                                        onClick = {
+                                            if (quickReactionsOpen) {
+                                                onQuickReactionsOpenChange(false)
+                                            } else {
+                                                heardOpen = !heardOpen
+                                            }
+                                        },
+                                        onLongClick = {
+                                            onLongClick()
+                                            onQuickReactionsOpenChange(true)
+                                        },
+                                    )
+                                        .padding(vertical = 2.dp)
+                                } else {
+                                    Modifier
+                                },
+                            ) {
                                 // XEdDSA is only set on verified broadcasts, never DMs — so this never shows on a
                                 // DM.
                                 if (message.xeddsaSigned) {
@@ -913,6 +946,14 @@ fun MessageItem(
                                 isDirectMessage = isDirectMessage,
                                 onStatusClick = onStatusClick,
                             )
+                        }
+                    }
+
+                    if (heardOpen && tellsHeard && !message.fromLocal) {
+                        InternetHeardSection(message.packetId, heardAsks)
+                        // The same cloud and "i" as in the status window of a sent message.
+                        Row(modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                            InternetHeardButton(onClick = { heardAsks++ })
                         }
                     }
                 }

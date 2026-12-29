@@ -3,6 +3,7 @@
 - **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
 ## better | Ulepszenia
 - „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
+- Bramki cudzej wiadomości w kanale pokażesz też dotknięciem linijki z sygnałem lub liczbą skoków pod dymkiem; wynik pojawia się w tym miejscu.
 - Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 - Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 ## fix | Naprawione błędy

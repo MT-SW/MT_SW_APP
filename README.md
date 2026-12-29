@@ -219,7 +219,7 @@ Wyślij później, uzupełnianie z sieci, tłumacz.
 - **Kto przekazał wiadomość:** pełna lista węzłów pośredniczących w oknie „Status doręczenia”. Kolory statusów pokazują, czy wiadomość dotarła.
 - Gotowe szybkie odpowiedzi sieciowe, opis kanału (własna notatka), czerwona otwarta kłódka przy odpowiedzi zaszyfrowanej tylko kluczem kanału.
 - „Wyślij później”: do tygodnia naprzód; czekającą wiadomość widać jako „Zaplanowana” i można ją anulować. Ponawianie po 2, 5, 10, a dalej 15 odebranych pakietach.
-- Źródła uzupełniania: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; bufor MQTT od 1 do 24 godzin. „Sprawdź w sieci” pokazuje bramki, które odebrały wiadomość.
+- Źródła uzupełniania: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; bufor MQTT od 1 do 24 godzin. „Sprawdź w sieci” pokazuje bramki, które odebrały wiadomość; przy cudzej wystarczy dotknąć linijki z sygnałem lub skokami pod dymkiem.
 - **Tłumacz:** wiadomość, tekst przed wysłaniem lub cały kanał; zapis tłumaczeń do pliku. **Dyktowanie:** przycisk „Dyktuj”. W przeglądarce wiadomość przetłumaczy też wbudowany tłumacz przeglądarki.
 
 </details>
@@ -752,7 +752,7 @@ Send later, fill in from the internet, translator.
 - **Who relayed a message:** the full list of relay nodes in "Delivery status". Status colours show whether it arrived.
 - Ready network quick replies, a channel description (your own note), a red open lock on a reply encrypted only with a channel key.
 - "Send later": up to a week ahead; a waiting message shows as "Scheduled" and can be cancelled. Retries after 2, 5, 10, then 15 received packets.
-- Sources for filling in: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; MQTT buffer 1 to 24 hours. "Check on the internet" shows the gateways that received a message.
+- Sources for filling in: MT_SW, lorastats.pl, MeshView, MeshMap, PotatoMesh; MQTT buffer 1 to 24 hours. "Check on the internet" shows the gateways that received a message; for someone else’s, a tap on the signal or hops line under the bubble is enough.
 - **Translator:** a message, text before sending or a whole channel; translations can be saved to a file. **Dictation:** the "Dictate" button. In the browser, messages can also be translated by the browser's built-in translator.
 
 </details>
