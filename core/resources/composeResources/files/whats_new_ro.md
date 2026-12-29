@@ -3,6 +3,7 @@
 - **Parolă pentru Multiplexer TCP/BT (dezactivată implicit).** Funcții MT_SW → Centrul de conexiuni → Multiplexer TCP/BT → „Parolă de acces”. Aplicațiile MT_SW, aplicațiile oficiale și pagina web oficială o cer singure; alte programe s-ar putea să nu poată și atunci nu se vor conecta.
 ## better | Îmbunătățiri
 - „Verifică pe internet” pentru mesajul altcuiva de pe canal (meniul de apăsare lungă) are aceeași pictogramă de nor ca pentru al tău.
+- Gateway-urile unui mesaj de canal al altcuiva apar și la atingerea rândului cu semnalul sau salturile de sub balon; răspunsul apare chiar acolo.
 - Câmpul de mesaj este mai puțin transparent în timp ce scrii.
 - Cardul nodului: „Doar pictograme (fără etichete)” acoperă acum și sărturile și canalul, iar când nu mai e loc, etichetele dispar și canalul rămâne pe linia sărturilor. Previzualizarea aspectului nodului arată prin ce dispozitiv ajunge nodul.
 - „Despre” → „Sursele funcțiilor” menționează acum și autorii și licențele imaginilor și modelelor 3D ale dispozitivelor.
