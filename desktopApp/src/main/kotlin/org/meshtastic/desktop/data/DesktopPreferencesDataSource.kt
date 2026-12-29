@@ -56,15 +56,20 @@ class DesktopPreferencesDataSource(
                 Logger.w(e) { "Could not read saved window bounds; using defaults" }
                 emptyPreferences()
             }
+        // MT_SW: the size of a minimised window (160x28 on Windows) may have been saved; the program then opened tiny.
+        val width = prefs[WINDOW_WIDTH] ?: DEFAULT_WIDTH
+        val height = prefs[WINDOW_HEIGHT] ?: DEFAULT_HEIGHT
+        val usable = isUsableSize(width, height)
         return WindowBounds(
-            width = prefs[WINDOW_WIDTH] ?: DEFAULT_WIDTH,
-            height = prefs[WINDOW_HEIGHT] ?: DEFAULT_HEIGHT,
+            width = if (usable) width else DEFAULT_WIDTH,
+            height = if (usable) height else DEFAULT_HEIGHT,
             x = prefs[WINDOW_X] ?: Float.NaN,
             y = prefs[WINDOW_Y] ?: Float.NaN,
         )
     }
 
     fun setWindowBounds(width: Float, height: Float, x: Float, y: Float) {
+        if (!isUsableSize(width, height)) return
         scope.launch {
             dataStore.edit { prefs ->
                 prefs[WINDOW_WIDTH] = width
@@ -80,6 +85,11 @@ class DesktopPreferencesDataSource(
         val WINDOW_HEIGHT = floatPreferencesKey("window_height")
         val WINDOW_X = floatPreferencesKey("window_x")
         val WINDOW_Y = floatPreferencesKey("window_y")
+        private const val MIN_WIDTH = 300f
+        private const val MIN_HEIGHT = 200f
+
+        private fun isUsableSize(width: Float, height: Float) = width >= MIN_WIDTH && height >= MIN_HEIGHT
+
         private const val DEFAULT_WIDTH = 1024f
         private const val DEFAULT_HEIGHT = 768f
     }
