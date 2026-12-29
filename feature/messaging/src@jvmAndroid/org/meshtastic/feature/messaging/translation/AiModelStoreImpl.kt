@@ -96,7 +96,7 @@ class AiModelStoreImpl(
     private val chosen: Flow<Set<String>> = flowOf(emptySet()),
 ) : AiModelStore {
 
-    private val storageState = MutableStateFlow(storageInfoNow())
+    private val storageState = MutableStateFlow(storageInfoNow(withSize = false))
     private val storageMoveState = MutableStateFlow<AiStorageMove>(AiStorageMove.Idle)
     private val askFolderState = MutableStateFlow(location?.needsFirstQuestion() == true)
 
@@ -107,14 +107,15 @@ class AiModelStoreImpl(
     override val storageMove: StateFlow<AiStorageMove> = storageMoveState
     override val askStorageFolder: StateFlow<Boolean> = askFolderState
 
-    private fun storageInfoNow(): AiStorageInfo? = location?.let { l ->
+    /** [withSize] counts every file of the data folder, which takes seconds: never on the UI thread. */
+    private fun storageInfoNow(withSize: Boolean): AiStorageInfo? = location?.let { l ->
         AiStorageInfo(
             l.base.path,
             l.freeMb(),
             l.choices.map { it.path },
             l.nextBase?.path,
             l.canChange,
-            l.movableMb(),
+            if (withSize) l.movableMb() else null,
             l.previousError(),
         )
     }
@@ -136,11 +137,11 @@ class AiModelStoreImpl(
         }
         // Phone: the files are copied now, so the models in memory are switched off first so nothing keeps them open.
         // Computer: only a request is saved (the copy is made at the next start), nothing needs to be switched off.
-        if (l.movableMb() == null) unloadAll?.invoke()
+        if (withContext(Dispatchers.IO) { l.movableMb() } == null) unloadAll?.invoke()
         storageMoveState.value = AiStorageMove.Moving(0f)
         val error = l.move(File(folder)) { storageMoveState.value = AiStorageMove.Moving(it) }
         storageMoveState.value = if (error == null) AiStorageMove.Done else AiStorageMove.Failed(error)
-        storageState.value = storageInfoNow()
+        storageState.value = withContext(Dispatchers.IO) { storageInfoNow(withSize = true) }
     }
 
     override fun freeSpaceAfterMb(id: String): Long? {
@@ -163,6 +164,7 @@ class AiModelStoreImpl(
     override val legacyFreedMb: StateFlow<Int> = legacyFreed
 
     init {
+        scope.launch(Dispatchers.IO) { storageState.value = storageInfoNow(withSize = true) }
         scope.launch(Dispatchers.IO) {
             cleanLegacyOnce()
             // The NLLB-200 model (CC BY-NC) was removed from the app: delete what an older version downloaded.
