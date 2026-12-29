@@ -22,6 +22,7 @@ import androidx.compose.ui.awt.ComposeWindow
 import co.touchlab.kermit.Logger
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
+import java.beans.PropertyChangeListener
 import java.util.concurrent.TimeUnit
 import javax.swing.Timer
 import kotlin.concurrent.thread
@@ -66,9 +67,17 @@ internal fun RedrawOnReturn(window: ComposeWindow) {
                 override fun windowDeactivated(e: WindowEvent) = Logger.i(tag = TAG) { "Okno: nieaktywne" }
             }
         window.addWindowListener(listener)
+        // Another resolution, a screen plugged in or out, the window moved to another one.
+        val screenChange = PropertyChangeListener { _ ->
+            val mode = window.graphicsConfiguration?.device?.displayMode
+            val screen = "${mode?.width}x${mode?.height} ${mode?.refreshRate} Hz"
+            back("zmiana ekranu ($screen), okno ${window.width}x${window.height}")
+        }
+        window.addPropertyChangeListener("graphicsConfiguration", screenChange)
         onDispose {
             later.stop()
             window.removeWindowListener(listener)
+            window.removePropertyChangeListener("graphicsConfiguration", screenChange)
         }
     }
 }
