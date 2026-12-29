@@ -27,12 +27,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -49,6 +52,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.FrameWindowScope
+import androidx.compose.ui.window.LocalWindowExceptionHandlerFactory
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
@@ -500,7 +504,7 @@ private fun ApplicationScope.ThemeAndLocaleProvider(
 /** Composes the system tray, window, and Coil image loader. */
 @Suppress("ViewModelForwarding")
 @Composable
-@OptIn(ExperimentalCoilApi::class)
+@OptIn(ExperimentalCoilApi::class, ExperimentalComposeUiApi::class)
 private fun ApplicationScope.MeshtasticDesktopApp(
     uiViewModel: UIViewModel,
     isDarkTheme: Boolean,
@@ -625,22 +629,25 @@ private fun ApplicationScope.MeshtasticDesktopApp(
                 exitApplication()
             }
         }
-        SideWindows(
-            state = sideWindows,
-            store = accessors.desktopWindowStore,
-            icon = appIcon,
-            appTitle = if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})",
-            visible = isAppVisible,
-        ) { content ->
-            MeshtasticWindowContent(
-                uiViewModel,
-                isDarkTheme,
-                monochrome,
-                saturation,
-                accessors,
-                ::exitApplication,
-                content,
-            )
+        val panelErrors = remember { WindowErrors() }
+        CompositionLocalProvider(LocalWindowExceptionHandlerFactory provides panelErrors) {
+            SideWindows(
+                state = sideWindows,
+                store = accessors.desktopWindowStore,
+                icon = appIcon,
+                appTitle = if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})",
+                visible = isAppVisible,
+            ) { content ->
+                MeshtasticWindowContent(
+                    uiViewModel,
+                    isDarkTheme,
+                    monochrome,
+                    saturation,
+                    accessors,
+                    ::exitApplication,
+                    content,
+                )
+            }
         }
     }
 }
@@ -718,7 +725,7 @@ private fun WindowBoundsManager(
 /** Renders the main application window with keyboard shortcuts, Coil image loading, and the Compose UI tree. */
 @Suppress("ViewModelForwarding")
 @Composable
-@OptIn(ExperimentalCoilApi::class)
+@OptIn(ExperimentalCoilApi::class, ExperimentalComposeUiApi::class)
 private fun ApplicationScope.MeshtasticWindow(
     uiViewModel: UIViewModel,
     isDarkTheme: Boolean,
@@ -733,39 +740,46 @@ private fun ApplicationScope.MeshtasticWindow(
     val multiBackstack = rememberMultiBackstack(startDestination(uiViewModel.currentDeviceAddressFlow.value))
     val windowTitle = if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})"
 
-    Window(
-        onCloseRequest = onCloseRequest,
-        title = windowTitle,
-        icon = appIcon,
-        state = windowState,
-        visible = visible,
-        onPreviewKeyEvent = { event -> handleKeyboardShortcut(event, multiBackstack, ::exitApplication) },
-    ) {
-        WindowMenu()
-        // Which way the window is drawn: needed to trace stutter on somebody else's computer.
-        LaunchedEffect(Unit) {
-            delay(DRAWING_LOG_DELAY_MS)
-            val hz = window.graphicsConfiguration?.device?.displayMode?.refreshRate
-            Logger.i { "Okno: rysowanie ${window.renderApi}, ekran $hz Hz" }
-        }
-        MeshtasticWindowContent(uiViewModel, isDarkTheme, monochrome, saturation, accessors, ::exitApplication) {
-            // First start: show the welcome screen once, then the app.
-            val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
-            val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
-            if (dataNoticeAcceptedAt == null) {
-                // Still reading the stored consent: show nothing rather than flash the notice.
-            } else if (dataNoticeAcceptedAt == 0L) {
-                DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
-            } else if (logFolderMissing(AppLogControls.current)) {
-                // The folder for the logs must be chosen first (every system).
-                AppLogControls.current?.let { LogFolderScreen(it) }
-            } else if (introCompleted || accessors.launchOptions.skipOnboarding) {
-                DesktopMainScreen(uiViewModel, multiBackstack)
-                AppUpdateDialog()
-                BridgePairingDialog()
-                StorageFolderFirstRunDialog()
-            } else {
-                DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
+    // MT_SW: after a drawing error the window is built anew; the screens opened in it stay (the back stack is above).
+    var generation by remember { mutableIntStateOf(0) }
+    val errors = remember { WindowErrors { generation++ } }
+    CompositionLocalProvider(LocalWindowExceptionHandlerFactory provides errors) {
+        key(generation) {
+            Window(
+                onCloseRequest = onCloseRequest,
+                title = windowTitle,
+                icon = appIcon,
+                state = windowState,
+                visible = visible,
+                onPreviewKeyEvent = { event -> handleKeyboardShortcut(event, multiBackstack, ::exitApplication) },
+            ) {
+                WindowMenu()
+                // Which way the window is drawn: needed to trace stutter on somebody else's computer.
+                LaunchedEffect(Unit) {
+                    delay(DRAWING_LOG_DELAY_MS)
+                    val hz = window.graphicsConfiguration?.device?.displayMode?.refreshRate
+                    Logger.i { "Okno: rysowanie ${window.renderApi}, ekran $hz Hz" }
+                }
+                MeshtasticWindowContent(uiViewModel, isDarkTheme, monochrome, saturation, accessors, ::exitApplication) {
+                    // First start: show the welcome screen once, then the app.
+                    val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
+                    val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
+                    if (dataNoticeAcceptedAt == null) {
+                        // Still reading the stored consent: show nothing rather than flash the notice.
+                    } else if (dataNoticeAcceptedAt == 0L) {
+                        DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
+                    } else if (logFolderMissing(AppLogControls.current)) {
+                        // The folder for the logs must be chosen first (every system).
+                        AppLogControls.current?.let { LogFolderScreen(it) }
+                    } else if (introCompleted || accessors.launchOptions.skipOnboarding) {
+                        DesktopMainScreen(uiViewModel, multiBackstack)
+                        AppUpdateDialog()
+                        BridgePairingDialog()
+                        StorageFolderFirstRunDialog()
+                    } else {
+                        DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
+                    }
+                }
             }
         }
     }
