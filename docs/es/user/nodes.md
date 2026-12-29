@@ -87,7 +87,7 @@ La pantalla **Salud de la red** muestra cómo están todos los nodos a la vez. A
 Límites de cada pestaña:
 
 - **Energía**: bueno: 50 % o más, o alimentación externa; regular: 20-49 %; malo: 5-19 %; muy malo: menos del 5 %.
-- **Señal**: el color sale del SNR de la última recepción directa: bueno desde 0 dB; regular de -7,5 a 0 dB; malo de -15 a -7,5 dB; muy malo por debajo de -15 dB. Un nodo sin ningún SNR (por ejemplo, el tuyo) se valora por su nivel de ruido: hasta -110 dBm bueno, hasta -100 regular, hasta -90 malo, por encima de eso muy malo. El número grande de la lista es el nivel de ruido, después de la corrección LNA si hay una configurada.
+- **Señal**: el color de un nodo sigue su nivel de ruido (noise floor), tras la corrección LNA si está configurada: bueno por debajo de -100 dBm; regular de -100 a -90 dBm; malo de -90 a -80 dBm; muy malo de -80 dBm hacia arriba. El número grande de la lista es justamente ese nivel de ruido. El SNR (en los gráficos, el resumen y el informe) se valora como en la lista de nodos, según el preset y los ajustes de la radio, véase [Cómo funciona el medidor de señal de MT_SW](signal-meter).
 - **Éter** (utilización del canal): bueno: menos del 15 %; regular: 15-25 %; malo: 25-40 %; muy malo: 40 % o más.
 - **Vecinos**: bueno: 3 o más; regular: 2; malo: 1; muy malo: 0.
 - **Entorno, Recursos, Tráfico**: sin veredicto de color; la tarjeta muestra cuántos nodos informan de datos.

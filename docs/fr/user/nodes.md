@@ -87,7 +87,7 @@ L'écran **Santé du réseau** montre l'état de tous les nœuds à la fois. En 
 Limites de chaque onglet :
 
 - **Énergie** : bon : 50 % ou plus, ou alimentation externe ; moyen : 20-49 % ; mauvais : 5-19 % ; très mauvais : moins de 5 %.
-- **Signal** : la couleur vient du SNR de la dernière réception directe : bon à partir de 0 dB ; moyen de -7,5 à 0 dB ; mauvais de -15 à -7,5 dB ; très mauvais en dessous de -15 dB. Un nœud sans aucun SNR (par exemple le vôtre) est jugé selon son bruit de fond : jusqu'à -110 dBm bon, jusqu'à -100 moyen, jusqu'à -90 mauvais, au-delà très mauvais. Le grand chiffre dans la liste est le bruit de fond, après correction LNA si elle est définie.
+- **Signal** : la couleur d'un nœud suit son bruit de fond (noise floor), après correction LNA si elle est réglée : bon en dessous de -100 dBm ; moyen de -100 à -90 dBm ; mauvais de -90 à -80 dBm ; très mauvais à partir de -80 dBm. Le grand nombre de la liste est justement ce bruit de fond. Le SNR (sur les graphiques, dans le résumé et le rapport) est évalué comme dans la liste des nœuds, selon le preset et les réglages de la radio, voir [Comment fonctionne le compteur de signal MT_SW](signal-meter).
 - **Éther** (taux d'occupation du canal) : bon : moins de 15 % ; moyen : 15-25 % ; mauvais : 25-40 % ; très mauvais : 40 % et plus.
 - **Voisins** : bon : 3 ou plus ; moyen : 2 ; mauvais : 1 ; très mauvais : 0.
 - **Environnement, Ressources, Trafic** : pas de jugement par couleur ; la carte indique combien de nœuds fournissent des données.

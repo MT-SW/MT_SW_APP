@@ -87,7 +87,7 @@ La schermata **Stato della rete** mostra come stanno tutti i nodi insieme. In al
 Limiti su ogni scheda:
 
 - **Alimentazione**: buono: 50% o più, oppure alimentazione esterna; discreto: 20-49%; scarso: 5-19%; molto scarso: sotto il 5%.
-- **Segnale**: il colore deriva dall'SNR dell'ultima ricezione diretta: buono da 0 dB; discreto da -7,5 a 0 dB; scarso da -15 a -7,5 dB; molto scarso sotto -15 dB. Un nodo senza alcun SNR (per esempio il tuo) viene giudicato in base al rumore di fondo: fino a -110 dBm buono, fino a -100 discreto, fino a -90 scarso, sopra molto scarso. Il numero grande nell'elenco è il rumore di fondo, dopo la correzione LNA se ne è impostata una.
+- **Segnale**: il colore di un nodo segue il suo rumore di fondo (noise floor), dopo la correzione LNA se impostata: buono sotto -100 dBm; discreto da -100 a -90 dBm; scarso da -90 a -80 dBm; molto scarso da -80 dBm in su. Il numero grande nell'elenco è proprio quel rumore di fondo. L'SNR (nei grafici, nel riepilogo e nel rapporto) è valutato come nell'elenco dei nodi, in base al preset e alle impostazioni della radio, vedi [Come funziona l'indicatore del segnale di MT_SW](signal-meter).
 - **Etere** (utilizzo del canale): buono: sotto il 15%; discreto: 15-25%; scarso: 25-40%; molto scarso: 40% e oltre.
 - **Vicini**: buono: 3 o più; discreto: 2; scarso: 1; molto scarso: 0.
 - **Ambiente, Risorse, Traffico**: nessun giudizio di colore; la scheda mostra quanti nodi inviano dati.

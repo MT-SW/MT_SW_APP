@@ -84,7 +84,7 @@ Zaslon **Zdravlje mreže** pokazuje kako su svi čvorovi istodobno. Na vrhu je p
 Granice na svakoj kartici:
 
 - **Napajanje**: dobro: 50% ili više, ili vanjsko napajanje; zadovoljavajuće: 20-49%; loše: 5-19%; vrlo loše: ispod 5%.
-- **Signal**: boja dolazi iz SNR-a zadnjeg izravnog prijema: dobro od 0 dB; zadovoljavajuće od -7,5 do 0 dB; loše od -15 do -7,5 dB; vrlo loše ispod -15 dB. Čvor bez ikakvog SNR-a (npr. Vaš vlastiti) procjenjuje se prema razini šuma: do -110 dBm dobro, do -100 zadovoljavajuće, do -90 loše, iznad toga vrlo loše. Velika brojka na popisu je razina šuma, nakon LNA korekcije ako je postavljena.
+- **Signal**: boja čvora slijedi njegovu razinu šuma (noise floor), nakon LNA korekcije ako je postavljena: dobro ispod -100 dBm; zadovoljavajuće od -100 do -90 dBm; loše od -90 do -80 dBm; vrlo loše od -80 dBm naviše. Veliki broj na popisu upravo je ta razina šuma. SNR (na grafikonima, u sažetku i izvješću) ocjenjuje se kao na popisu čvorova, prema presetu i postavkama radija, vidi [Kako radi mjerač signala MT_SW](signal-meter).
 - **Eter** (iskorištenost kanala): dobro: ispod 15%; zadovoljavajuće: 15-25%; loše: 25-40%; vrlo loše: 40% i više.
 - **Susjedi**: dobro: 3 ili više; zadovoljavajuće: 2; loše: 1; vrlo loše: 0.
 - **Okoliš, Resursi, Promet**: nema ocjene bojom; kartica pokazuje koliko čvorova javlja podatke.

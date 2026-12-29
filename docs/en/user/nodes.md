@@ -87,7 +87,7 @@ The **Network Health** screen shows how all nodes are doing at once. At the top 
 Limits on each tab:
 
 - **Power**: good: 50% or more, or external power; fair: 20-49%; poor: 5-19%; very poor: below 5%.
-- **Signal**: the color comes from the SNR of the last direct reception: good from 0 dB; fair from -7.5 to 0 dB; poor from -15 to -7.5 dB; very poor below -15 dB. A node without any SNR (for example your own) is judged by its noise floor: up to -110 dBm good, up to -100 fair, up to -90 poor, above that very poor. The big number on the list is the noise floor, after LNA correction if one is set.
+- **Signal**: the color of a node follows its noise floor, after LNA correction if one is set: good below -100 dBm; fair from -100 to -90 dBm; poor from -90 to -80 dBm; very poor from -80 dBm up. The big number on the list is that noise floor. SNR (in the charts, the summary and the report) is rated as on the node list, by the radio's preset and settings, see [How the signal meter works](signal-meter).
 - **Ether** (channel utilization): good: below 15%; fair: 15-25%; poor: 25-40%; very poor: 40% and more.
 - **Neighbors**: good: 3 or more; fair: 2; poor: 1; very poor: 0.
 - **Environment, Resources, Traffic**: no color verdict; the card shows how many nodes report data.

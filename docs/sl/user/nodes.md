@@ -84,7 +84,7 @@ Zaslon **Zdravje mreže** prikazuje, kako so vsa vozlišča na voljo hkrati. Na 
 Meje na posameznem zavihku:
 
 - **Napajanje**: dobro: 50 % ali več, ali zunanje napajanje; zadovoljivo: 20–49 %; slabo: 5–19 %; zelo slabo: pod 5 %.
-- **Signal**: barva je določena z SNR zadnjega neposrednega sprejema: dobro od 0 dB; zadovoljivo od -7,5 do 0 dB; slabo od -15 do -7,5 dB; zelo slabo pod -15 dB. Vozlišče brez katerega koli SNR (na primer vaše) se presoja po ravni šuma: do -110 dBm dobro, do -100 zadovoljivo, do -90 slabo, nad tem zelo slabo. Velika številka na seznamu je raven šuma, po korekciji LNA, če je nastavljena.
+- **Signal**: barva vozlišča sledi njegovi ravni šuma (noise floor) po korekciji LNA, če je nastavljena: dobro pod -100 dBm; zadovoljivo od -100 do -90 dBm; slabo od -90 do -80 dBm; zelo slabo od -80 dBm navzgor. Veliko število na seznamu je prav ta raven šuma. SNR (na grafih, v povzetku in poročilu) se ocenjuje kot na seznamu vozlišč, po prednastavitvi in nastavitvah radia, glej [Kako deluje merilnik signala MT_SW](signal-meter).
 - **Eter** (zasedenost kanala): dobro: pod 15 %; zadovoljivo: 15–25 %; slabo: 25–40 %; zelo slabo: 40 % in več.
 - **Sosedi**: dobro: 3 ali več; zadovoljivo: 2; slabo: 1; zelo slabo: 0.
 - **Okolje, Viri, Promet**: brez barvne presoje; kartica prikaže, koliko vozlišč poroča podatke.

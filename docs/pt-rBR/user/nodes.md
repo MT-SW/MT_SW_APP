@@ -87,7 +87,7 @@ A tela **Saúde da rede** mostra como todos os nós estão ao mesmo tempo. No to
 Limites em cada aba:
 
 - **Energia**: bom: 50% ou mais, ou energia externa; regular: 20-49%; ruim: 5-19%; muito ruim: abaixo de 5%.
-- **Sinal**: a cor vem do SNR da última recepção direta: bom a partir de 0 dB; regular de -7,5 a 0 dB; ruim de -15 a -7,5 dB; muito ruim abaixo de -15 dB. Um nó sem nenhum SNR (por exemplo, o seu próprio) é avaliado pelo nível de ruído: até -110 dBm bom, até -100 regular, até -90 ruim, acima disso muito ruim. O número grande na lista é o nível de ruído, após a correção LNA, se houver uma configurada.
+- **Sinal**: a cor de um nó acompanha o seu nível de ruído (noise floor), após a correção LNA, se houver: bom abaixo de -100 dBm; regular de -100 a -90 dBm; ruim de -90 a -80 dBm; muito ruim de -80 dBm para cima. O número grande na lista é justamente esse nível de ruído. O SNR (nos gráficos, no resumo e no relatório) é avaliado como na lista de nós, pelo preset e pelas configurações do rádio, veja [Como funciona o medidor de sinal do MT_SW](signal-meter).
 - **Éter** (utilização do canal): bom: abaixo de 15%; regular: 15-25%; ruim: 25-40%; muito ruim: 40% ou mais.
 - **Vizinhos**: bom: 3 ou mais; regular: 2; ruim: 1; muito ruim: 0.
 - **Ambiente, Recursos, Tráfego**: sem veredito de cor; o cartão mostra quantos nós informam dados.

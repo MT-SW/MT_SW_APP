@@ -87,7 +87,7 @@ Ekran **Sante Rezo** montre kijan tout node yo ap fè an menm tan. Anlè gen yon
 Limit sou chak onglè:
 
 - **Kouran**: bon: 50% oswa plis, oswa kouran ekstèn; pase pas: 20-49%; pòv: 5-19%; trè pòv: anba 5%.
-- **Siyal**: koulè a soti nan SNR dènye resepsyon dirèk la: bon depi 0 dB; pase pas depi -7.5 a 0 dB; pòv depi -15 a -7.5 dB; trè pòv anba -15 dB. Yon node ki pa gen okenn SNR (pou egzanp pa ou) jije dapre nivo bri plansè li: jiska -110 dBm bon, jiska -100 pase pas, jiska -90 pòv, pi wo pase sa trè pòv. Gwo nimewo ki sou lis la se nivo bri plansè a, apre korijans LNA si yon sèl li mete.
+- **Siyal**: koulè yon nod swiv nivo bri li (noise floor), apre koreksyon LNA si yo mete l: bon anba -100 dBm; pase pas soti -100 rive -90 dBm; pòv soti -90 rive -80 dBm; trè pòv soti -80 dBm rive anwo. Gwo nimewo ki nan lis la se jisteman nivo bri sa a. SNR (sou graf yo, nan rezime a ak nan rapò a) yo evalye l tankou nan lis nod yo, dapre preset ak paramèt radyo a, gade [Ki jan Mèt Siyal MT_SW la mache](signal-meter).
 - **Eter** (itilizasyon kanal): bon: anba 15%; pase pas: 15-25%; pòv: 25-40%; trè pòv: 40% oswa plis.
 - **Vwazen**: bon: 3 oswa plis; pase pas: 2; pòv: 1; trè pòv: 0.
 - **Anviwònman, Resous, Trafik**: pa gen jijman koulè; kat la montre konbyen node ki rapòte done.

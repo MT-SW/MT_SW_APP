@@ -84,7 +84,7 @@ Taispeánann scáileán **Sláinte an Líonra** conas atá na nóid go léir ag 
 Teorainneacha ar gach cluaisín:
 
 - **Cumhacht**: maith: 50% nó níos mó, nó cumhacht sheachtrach; measartha: 20-49%; lag: 5-19%; an-lag: faoi 5%.
-- **Comhartha**: tagann an dath ó SNR na glactha díreache is deireanaí: maith ó 0 dB; measartha ó -7.5 go 0 dB; lag ó -15 go -7.5 dB; an-lag faoi -15 dB. Breithnítear nód gan aon SNR (m.sh. do nód féin) ar a urlár torainn: suas le -110 dBm maith, suas le -100 measartha, suas le -90 lag, os a cionn sin an-lag. Is é an uimhir mhór ar an liosta urlár an torainn, tar éis ceartú LNA má tá sé socraithe.
+- **Comhartha**: leanann dath nód a leibhéal torainn (noise floor), tar éis ceartú LNA mura bhfuil sé socraithe: maith faoi -100 dBm; measartha ó -100 go -90 dBm; lag ó -90 go -80 dBm; an-lag ó -80 dBm suas. Is é an leibhéal torainn céanna an uimhir mhór ar an liosta. Déantar SNR (sna gráifeanna, sa achoimre agus sa tuarascáil) a mheas mar ar an liosta nód, de réir réamhshocraithe agus socruithe an raidió, féach [Conas a oibríonn Méadar Comhartha MT_SW](signal-meter).
 - **Eitear** (úsáid an chainéil): maith: faoi 15%; measartha: 15-25%; lag: 25-40%; an-lag: 40% nó níos mó.
 - **Comharsana**: maith: 3 nó níos mó; measartha: 2; lag: 1; an-lag: 0.
 - **Timpeallacht, Acmhainní, Trácht**: gan breith dathúil; taispeánann an cárta cé mhéad nód a thuairiscíonn sonraí.

@@ -87,7 +87,7 @@ Obrazovka **Stav sítě** ukazuje, jak si všechny uzly vedou najednou. Nahoře 
 Hranice na každé záložce:
 
 - **Napájení**: dobré: 50 % nebo více, nebo externí napájení; slabé: 20–49 %; špatné: 5–19 %; velmi špatné: pod 5 %.
-- **Signál**: barva vychází z SNR posledního přímého příjmu: dobré od 0 dB; slabé od -7,5 do 0 dB; špatné od -15 do -7,5 dB; velmi špatné pod -15 dB. Uzel bez jakékoli SNR (například váš vlastní) se hodnotí podle šumové hladiny: až -110 dBm dobré, až -100 slabé, až -90 špatné, nad to velmi špatné. Velké číslo v seznamu je šumová hladina, po korekci LNA, pokud je nastavena.
+- **Signál**: barva uzlu vychází z jeho šumového prahu (noise floor), po korekci LNA, je-li nastavena: dobré pod -100 dBm; slabé od -100 do -90 dBm; špatné od -90 do -80 dBm; velmi špatné od -80 dBm výš. Velké číslo v seznamu je právě tento šumový práh. SNR (v grafech, v souhrnu a v přehledu) se hodnotí stejně jako v seznamu uzlů, podle presetu a nastavení rádia, viz [Jak funguje měřič signálu MT_SW](signal-meter).
 - **Éter** (využití kanálu): dobré: pod 15 %; slabé: 15–25 %; špatné: 25–40 %; velmi špatné: 40 % a více.
 - **Sousedé**: dobré: 3 nebo více; slabé: 2; špatné: 1; velmi špatné: 0.
 - **Prostředí, Zdroje, Provoz**: bez barevného hodnocení; karta ukazuje, kolik uzlů hlásí data.

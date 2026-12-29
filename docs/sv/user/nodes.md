@@ -87,7 +87,7 @@ Skärmen **Nätverkshälsa** visar hur alla noder mår samtidigt. Överst finns 
 Gränser på varje flik:
 
 - **Ström**: bra: 50 % eller mer, eller extern ström; godtagbar: 20–49 %; dålig: 5–19 %; mycket dålig: under 5 %.
-- **Signal**: färgen kommer från SNR vid senaste direkta mottagning: bra från 0 dB; godtagbar från -7,5 till 0 dB; dålig från -15 till -7,5 dB; mycket dålig under -15 dB. En nod utan något SNR (till exempel din egen) bedöms efter sitt brusgolv: upp till -110 dBm bra, upp till -100 godtagbar, upp till -90 dålig, över det mycket dålig. Det stora talet i listan är brusgolvet, efter LNA-korrigering om en sådan är inställd.
+- **Signal**: färgen på en nod följer dess brusgolv (noise floor), efter LNA-korrigering om den är inställd: bra under -100 dBm; godtagbar från -100 till -90 dBm; dålig från -90 till -80 dBm; mycket dålig från -80 dBm och uppåt. Det stora talet i listan är just detta brusgolv. SNR (i diagrammen, sammanfattningen och rapporten) bedöms som i nodlistan, efter radions preset och inställningar, se [Så fungerar MT_SW:s signalmätare](signal-meter).
 - **Etern** (kanalutnyttjande): bra: under 15 %; godtagbar: 15–25 %; dålig: 25–40 %; mycket dålig: 40 % och mer.
 - **Grannar**: bra: 3 eller fler; godtagbar: 2; dålig: 1; mycket dålig: 0.
 - **Miljö, Resurser, Trafik**: ingen färgbedömning; kortet visar hur många noder som rapporterar data.

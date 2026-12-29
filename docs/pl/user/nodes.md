@@ -86,7 +86,7 @@ Karta **Zdrowie sieci** pokazuje, jak radzą sobie wszystkie węzły naraz. Na g
 Limity w każdej zakładce:
 
 - **Zasilanie** — dobrze: 50% lub więcej albo zasilanie zewnętrzne; średnio: 20–49%; źle: 5–19%; bardzo źle: poniżej 5%.
-- **Sygnał** — kolor wynika z SNR ostatniego bezpośredniego odbioru: dobrze od 0 dB; średnio od −7,5 do 0 dB; źle od −15 do −7,5 dB; bardzo źle poniżej −15 dB. Węzeł bez żadnego SNR (na przykład Twój własny) jest oceniany po poziomie szumu: do −110 dBm dobrze, do −100 średnio, do −90 źle, powyżej bardzo źle. Duża liczba na liście to poziom szumu (noise floor), po korekcie LNA, jeśli jest ustawiona.
+- **Sygnał** — kolor węzła wynika z poziomu szumu (noise floor), po korekcie LNA, jeśli jest ustawiona: dobrze poniżej −100 dBm; średnio od −100 do −90 dBm; źle od −90 do −80 dBm; bardzo źle od −80 dBm w górę. Duża liczba na liście to właśnie ten poziom szumu. SNR (na wykresach, w podsumowaniu i w raporcie) jest oceniany tak jak na liście węzłów, według presetu i ustawień radia — zobacz [Jak działa miernik sygnału](signal-meter).
 - **Eter** (zajęcie kanału) — dobrze: poniżej 15%; średnio: 15–25%; źle: 25–40%; bardzo źle: 40% i więcej.
 - **Sąsiedzi** — dobrze: 3 lub więcej; średnio: 2; źle: 1; bardzo źle: 0.
 - **Środowisko, Zasoby, Ruch** — bez oceny kolorem; karta pokazuje, ile węzłów zgłasza dane.

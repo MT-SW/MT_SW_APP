@@ -85,7 +85,7 @@ Ekrani **Shëndeti i rrjetit** tregon se si po shkojnë të gjitha nyjat njëher
 Kufijtë në secilën skedë:
 
 - **Energjia**: mirë: 50% ose më shumë, ose energji e jashtme; mesatare: 20-49%; e dobët: 5-19%; shumë e dobët: nën 5%.
-- **Sinjali**: ngjyra vjen nga SNR i marrjes së fundit të drejtpërdrejtë: mirë nga 0 dB; mesatare nga -7.5 deri në 0 dB; e dobët nga -15 deri në -7.5 dB; shumë e dobët nën -15 dB. Një nyjë pa asnjë SNR (për shembull, e juaja) gjykohet sipas nivelit të zhurmës së saj: deri në -110 dBm mirë, deri në -100 mesatare, deri në -90 e dobët, mbi atë shumë e dobët. Numri i madh në listë është niveli i zhurmës, pas korrigjimit LNA nëse është caktuar një.
+- **Sinjali**: ngjyra e nyjes ndjek nivelin e zhurmës së saj (noise floor), pas korrigjimit LNA nëse është caktuar: mirë nën -100 dBm; mesatare nga -100 deri në -90 dBm; e dobët nga -90 deri në -80 dBm; shumë e dobët nga -80 dBm e lart. Numri i madh në listë është pikërisht ky nivel zhurme. SNR (në grafikë, përmbledhje dhe raport) vlerësohet si në listën e nyjeve, sipas preset-it dhe cilësimeve të radios, shih [Si funksionon matësi i sinjalit të MT_SW](signal-meter).
 - **Eteri** (shfrytëzimi i kanalit): mirë: nën 15%; mesatare: 15-25%; e dobët: 25-40%; shumë e dobët: 40% e më shumë.
 - **Fqinjët**: mirë: 3 ose më shumë; mesatare: 2; e dobët: 1; shumë e dobët: 0.
 - **Mjedisi, Burimet, Trafiku**: nuk ka gjykim me ngjyrë; kartela tregon sa nyje raportojnë të dhëna.

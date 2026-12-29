@@ -87,7 +87,7 @@ Het scherm **Netwerkgezondheid** toont in één keer hoe alle nodes het doen. Bo
 Grenzen per tabblad:
 
 - **Stroom**: goed: 50% of meer, of externe voeding; matig: 20-49%; slecht: 5-19%; zeer slecht: onder 5%.
-- **Signaal**: de kleur komt van de SNR van de laatste directe ontvangst: goed vanaf 0 dB; matig van -7,5 tot 0 dB; slecht van -15 tot -7,5 dB; zeer slecht onder -15 dB. Een node zonder enige SNR (bijvoorbeeld je eigen node) wordt beoordeeld op zijn ruisvloer: tot -110 dBm goed, tot -100 matig, tot -90 slecht, daarboven zeer slecht. Het grote getal in de lijst is de ruisvloer, na LNA-correctie als die is ingesteld.
+- **Signaal**: de kleur van een knoop volgt zijn ruisvloer (noise floor), na LNA-correctie als die is ingesteld: goed onder -100 dBm; matig van -100 tot -90 dBm; slecht van -90 tot -80 dBm; zeer slecht vanaf -80 dBm. Het grote getal in de lijst is precies die ruisvloer. De SNR (in de grafieken, het overzicht en het rapport) wordt beoordeeld zoals op de knooplijst, volgens de preset en instellingen van de radio, zie [Hoe de MT_SW-signaalmeter werkt](signal-meter).
 - **Ether** (kanaalbezetting): goed: onder 15%; matig: 15-25%; slecht: 25-40%; zeer slecht: 40% en meer.
 - **Buren**: goed: 3 of meer; matig: 2; slecht: 1; zeer slecht: 0.
 - **Omgeving, Bronnen, Verkeer**: geen kleuroordeel; de kaart toont hoeveel nodes gegevens melden.

@@ -87,7 +87,7 @@ A pantalla **Saúde da rede** mostra como lle van todos os nodos á vez. Arriba 
 Límites de cada lapela:
 
 - **Potencia**: bo: 50% ou máis, ou alimentación externa; regular: 20-49%; malo: 5-19%; moi malo: menos do 5%.
-- **Sinal**: a cor sae do SNR da última recepción directa: bo desde 0 dB; regular de -7,5 a 0 dB; malo de -15 a -7,5 dB; moi malo por baixo de -15 dB. Un nodo sen ningún SNR (por exemplo, o teu propio) xúzgase polo seu chan de ruído: ata -110 dBm bo, ata -100 regular, ata -90 malo, por riba diso moi malo. O número grande da lista é o chan de ruído, despois da corrección LNA se está configurada.
+- **Sinal**: a cor dun nodo segue o seu nivel de ruído (noise floor), despois da corrección LNA se está definida: bo por baixo de -100 dBm; regular de -100 a -90 dBm; malo de -90 a -80 dBm; moi malo de -80 dBm cara arriba. O número grande da lista é precisamente ese nivel de ruído. O SNR (nos gráficos, no resumo e no informe) avalíase como na lista de nodos, segundo o preset e os axustes da radio, ver [Como funciona o medidor de sinal de MT_SW](signal-meter).
 - **Éter** (uso do canal): bo: por baixo do 15%; regular: 15-25%; malo: 25-40%; moi malo: 40% ou máis.
 - **Veciños**: bo: 3 ou máis; regular: 2; malo: 1; moi malo: 0.
 - **Ambiente, Recursos, Tráfico**: sen xuízo de cor; a tarxeta mostra cantos nodos informan de datos.

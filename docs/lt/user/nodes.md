@@ -84,7 +84,7 @@ Ekranas **Tinklo sveikata** rodo, kaip visi mazgai veikia vienu metu. Viršuje y
 Ribos kiekviename skirtuke:
 
 - **Energija**: gerai: 50% ar daugiau arba išorinis maitinimas; patenkinamai: 20–49%; blogai: 5–19%; labai blogai: mažiau nei 5%.
-- **Signalas**: spalva priklauso nuo paskutinio tiesioginio priėmimo SNR: gerai nuo 0 dB; patenkinamai nuo −7,5 iki 0 dB; blogai nuo −15 iki −7,5 dB; labai blogai žemiau −15 dB. Mazgas be jokio SNR (pvz., jūsų pats) vertinamas pagal triukšmo lygį: iki −110 dBm gerai, iki −100 patenkinamai, iki −90 blogai, daugiau — labai blogai. Didelis skaičius sąraše yra triukšmo lygis, po LNA korekcijos, jei ji nustatyta.
+- **Signalas**: mazgo spalva seka jo triukšmo lygį (noise floor) po LNA korekcijos, jei ji nustatyta: gerai žemiau -100 dBm; patenkinamai nuo -100 iki -90 dBm; blogai nuo -90 iki -80 dBm; labai blogai nuo -80 dBm ir daugiau. Didysis skaičius sąraše ir yra šis triukšmo lygis. SNR (grafikuose, santraukoje ir ataskaitoje) įvertinamas kaip mazgų sąraše, pagal radijo preset'ą ir nustatymus, žr. [Kaip veikia MT_SW signalo matuoklis](signal-meter).
 - **Eteris** (kanalo užimtumas): gerai: mažiau nei 15%; patenkinamai: 15–25%; blogai: 25–40%; labai blogai: 40% ir daugiau.
 - **Kaimynai**: gerai: 3 ar daugiau; patenkinamai: 2; blogai: 1; labai blogai: 0.
 - **Aplinka, Ištekliai, Srautas**: spalvos vertinimo nėra; kortelėje rodoma, kiek mazgų pateikia duomenis.

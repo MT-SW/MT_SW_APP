@@ -84,7 +84,7 @@ Obrazovka **Stav siete** ukazuje, ako sa všetkým uzlom darí naraz. Hore je kr
 Limity na každej karte:
 
 - **Napájanie**: dobré: 50 % alebo viac, alebo externé napájanie; stredné: 20–49 %; slabé: 5–19 %; veľmi slabé: menej ako 5 %.
-- **Signál**: farba vychádza z SNR posledného priameho príjmu: dobré od 0 dB; stredné od -7,5 do 0 dB; slabé od -15 do -7,5 dB; veľmi slabé pod -15 dB. Uzol bez akéhokoľvek SNR (napríklad váš vlastný) sa posudzuje podľa šumovej podlahy: do -110 dBm dobré, do -100 stredné, do -90 slabé, nad to veľmi slabé. Veľké číslo v zozname je šumová podlaha, po korekcii LNA, ak je nastavená.
+- **Signál**: farba uzla sleduje jeho úroveň šumu (noise floor) po korekcii LNA, ak je nastavená: dobré pod -100 dBm; stredné od -100 do -90 dBm; zlé od -90 do -80 dBm; veľmi zlé od -80 dBm vyššie. Veľké číslo v zozname je práve táto úroveň šumu. SNR (v grafoch, v súhrne a správe) sa hodnotí ako v zozname uzlov, podľa presetu a nastavení rádia, pozri [Ako funguje signálový merač MT_SW](signal-meter).
 - **Éter** (vyťaženie kanála): dobré: pod 15 %; stredné: 15–25 %; slabé: 25–40 %; veľmi slabé: 40 % a viac.
 - **Susedia**: dobré: 3 alebo viac; stredné: 2; slabé: 1; veľmi slabé: 0.
 - **Prostredie, Zdroje, Prevádzka**: bez farebného hodnotenia; karta ukazuje, koľko uzlov hlási údaje.

@@ -84,7 +84,7 @@ Näyttö **Verkon terveys** kertoo, miten kaikki solmut voivat yhtä aikaa. Ylh�
 Rajat kullakin välilehdellä:
 
 - **Virta**: hyvä: 50 % tai enemmän tai ulkoinen virta; tyydyttävä: 20–49 %; huono: 5–19 %; erittäin huono: alle 5 %.
-- **Signaali**: väri tulee viimeisen suoran vastaanoton SNR-arvosta: hyvä 0 dB:stä ylöspäin; tyydyttävä −7,5…0 dB; huono −15…−7,5 dB; erittäin huono alle −15 dB. Solmu, jolla ei ole lainkaan SNR-arvoa (esimerkiksi oma solmu), arvioidaan kohinatason mukaan: hyvä jos enintään −110 dBm, tyydyttävä jos enintään −100, huono jos enintään −90, sen yli erittäin huono. Luettelon suuri luku on kohinataso LNA-korjauksen jälkeen, jos sellainen on asetettu.
+- **Signaali**: solmun väri seuraa sen kohinatasoa (noise floor) LNA-korjauksen jälkeen, jos se on asetettu: hyvä alle -100 dBm; tyydyttävä välillä -100 ja -90 dBm; huono välillä -90 ja -80 dBm; erittäin huono -80 dBm ja sen yli. Luettelon suuri luku on juuri tämä kohinataso. SNR (kaavioissa, yhteenvedossa ja raportissa) arvioidaan kuten solmulistassa, radion presetin ja asetusten mukaan, katso [Kuinka MT_SW-signaalimittari toimii](signal-meter).
 - **Eetteri** (kanavan käyttöaste): hyvä: alle 15 %; tyydyttävä: 15–25 %; huono: 25–40 %; erittäin huono: 40 % ja enemmän.
 - **Naapurit**: hyvä: 3 tai enemmän; tyydyttävä: 2; huono: 1; erittäin huono: 0.
 - **Ympäristö, Resurssit, Liikenne**: ei väriarviota; kortti näyttää, kuinka moni solmu ilmoittaa tietoja.

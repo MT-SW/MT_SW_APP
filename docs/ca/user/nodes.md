@@ -84,7 +84,7 @@ La pantalla **Salut de la xarxa** mostra com van tots els nodes alhora. A dalt h
 Límits de cada pestanya:
 
 - **Energia**: bo: 50 % o més, o alimentació externa; regular: 20-49 %; dolent: 5-19 %; molt dolent: menys del 5 %.
-- **Senyal**: el color surt del SNR de la darrera recepció directa: bo des de 0 dB; regular de -7,5 a 0 dB; dolent de -15 a -7,5 dB; molt dolent per sota de -15 dB. Un node sense cap SNR (per exemple el vostre) es jutja pel seu nivell de soroll: fins a -110 dBm bo, fins a -100 regular, fins a -90 dolent, per sobre d'això molt dolent. El número gran de la llista és el nivell de soroll, després de la correcció LNA si n'hi ha una de configurada.
+- **Senyal**: el color d'un node segueix el seu nivell de soroll (noise floor), després de la correcció LNA si n'hi ha una: bo per sota de -100 dBm; regular de -100 a -90 dBm; dolent de -90 a -80 dBm; molt dolent de -80 dBm amunt. El número gran de la llista és justament aquest nivell de soroll. El SNR (als gràfics, al resum i a l'informe) es valora com a la llista de nodes, segons el preset i la configuració de la ràdio, vegeu [Com funciona el mesurador de senyal de MT_SW](signal-meter).
 - **Èter** (utilització del canal): bo: per sota del 15 %; regular: 15-25 %; dolent: 25-40 %; molt dolent: 40 % o més.
 - **Veïns**: bo: 3 o més; regular: 2; dolent: 1; molt dolent: 0.
 - **Entorn, Recursos, Trànsit**: sense veredicte de color; la targeta mostra quants nodes informen dades.

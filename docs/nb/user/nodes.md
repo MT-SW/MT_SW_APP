@@ -87,7 +87,7 @@ Skjermbildet **Nettverkshelse** viser hvordan alle nodene har det samtidig. Øve
 Grenser på hver fane:
 
 - **Strøm**: bra: 50 % eller mer, eller ekstern strøm; greit: 20–49 %; dårlig: 5–19 %; svært dårlig: under 5 %.
-- **Signal**: fargen kommer fra SNR for siste direkte mottak: bra fra 0 dB; greit fra -7,5 til 0 dB; dårlig fra -15 til -7,5 dB; svært dårlig under -15 dB. En node uten noen SNR (for eksempel din egen) vurderes ut fra støygulvet: opptil -110 dBm bra, opptil -100 greit, opptil -90 dårlig, over det svært dårlig. Det store tallet på listen er støygulvet, etter LNA-korreksjon hvis den er satt.
+- **Signal**: fargen på en node følger støygulvet (noise floor), etter LNA-korreksjon hvis den er satt: bra under -100 dBm; greit fra -100 til -90 dBm; dårlig fra -90 til -80 dBm; svært dårlig fra -80 dBm og oppover. Det store tallet på listen er nettopp dette støygulvet. SNR (i diagrammene, oppsummeringen og rapporten) vurderes som på nodelisten, etter radioens preset og innstillinger, se [Slik fungerer MT_SW-signalmåleren](signal-meter).
 - **Eter** (kanalbruk): bra: under 15 %; greit: 15–25 %; dårlig: 25–40 %; svært dårlig: 40 % og mer.
 - **Naboer**: bra: 3 eller flere; greit: 2; dårlig: 1; svært dårlig: 0.
 - **Miljø, Ressurser, Trafikk**: ingen fargevurdering; kortet viser hvor mange noder som rapporterer data.

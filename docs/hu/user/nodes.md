@@ -84,7 +84,7 @@ A **Hálózati állapot** képernyő egyszerre mutatja, hogy minden csomópont h
 Határértékek fülenként:
 
 - **Teljesítmény**: jó: 50% vagy több, vagy külső áram; elfogadható: 20–49%; gyenge: 5–19%; nagyon gyenge: 5% alatt.
-- **Jel**: a szín az utolsó közvetlen vétel SNR-jéből származik: jó 0 dB-től; elfogadható −7,5 és 0 dB között; gyenge −15 és −7,5 dB között; nagyon gyenge −15 dB alatt. Olyan csomópontot, amelynek nincs SNR-je (például a sajátod), a zajszintje alapján ítélnek meg: −110 dBm-ig jó, −100 dBm-ig elfogadható, −90 dBm-ig gyenge, e fölött nagyon gyenge. A listán lévő nagy szám a zajszint, LNA-korrekcióval, ha van beállítva.
+- **Jel**: a csomó színe a zajszintjét (noise floor) követi, az LNA-korrekció után, ha be van állítva: jó -100 dBm alatt; elfogadható -100 és -90 dBm között; gyenge -90 és -80 dBm között; nagyon gyenge -80 dBm felett. A listán látható nagy szám éppen ez a zajszint. Az SNR (a diagramokon, az összegzésben és a jelentésben) a csomólistán látottak szerint értékelődik, a rádió presetje és beállításai szerint, lásd: [Hogyan működik az MT_SW jelerősség-mérője](signal-meter).
 - **Éter** (csatornakihasználtság): jó: 15% alatt; elfogadható: 15–25%; gyenge: 25–40%; nagyon gyenge: 40% és több.
 - **Szomszédok**: jó: 3 vagy több; elfogadható: 2; gyenge: 1; nagyon gyenge: 0.
 - **Környezet, Erőforrások, Forgalom**: nincs színes ítélet; a kártya azt mutatja, hány csomópont küld adatot.

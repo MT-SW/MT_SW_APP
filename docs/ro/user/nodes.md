@@ -84,7 +84,7 @@ Ecranul **Sănătatea rețelei** arată cum se descurcă toate nodurile deodată
 Limitele din fiecare filă:
 
 - **Alimentare**: bun: 50% sau mai mult, sau alimentare externă; acceptabil: 20-49%; slab: 5-19%; foarte slab: sub 5%.
-- **Semnal**: culoarea vine din SNR-ul ultimei recepții directe: bun de la 0 dB; acceptabil de la -7,5 la 0 dB; slab de la -15 la -7,5 dB; foarte slab sub -15 dB. Un nod fără niciun SNR (de exemplu propriul nod) se judecă după nivelul de zgomot: până la -110 dBm bun, până la -100 acceptabil, până la -90 slab, peste aceasta foarte slab. Numărul mare din listă este nivelul de zgomot, după corecția LNA dacă este setată una.
+- **Semnal**: culoarea unui nod urmează nivelul lui de zgomot (noise floor), după corecția LNA dacă este setată: bun sub -100 dBm; acceptabil între -100 și -90 dBm; slab între -90 și -80 dBm; foarte slab de la -80 dBm în sus. Numărul mare din listă este chiar acest nivel de zgomot. SNR (pe grafice, în sumar și în raport) se evaluează ca în lista nodurilor, după presetul și setările radioului, vezi [Cum funcționează măsurătorul semnalului MT_SW](signal-meter).
 - **Eter** (utilizarea canalului): bun: sub 15%; acceptabil: 15-25%; slab: 25-40%; foarte slab: 40% și peste.
 - **Vecini**: bun: 3 sau mai mulți; acceptabil: 2; slab: 1; foarte slab: 0.
 - **Mediu, Resurse, Trafic**: fără verdict de culoare; cartela arată câte noduri raportează date.

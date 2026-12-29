@@ -87,7 +87,7 @@ Harici güçte (adaptör, güneş paneli) olan düğüm tam şarjlı görünür.
 Her sekmedeki sınırlar:
 
 - **Güç**: iyi: %50 ya da üzeri, ya da harici güç; orta: %20-49; zayıf: %5-19; çok zayıf: %5'in altı.
-- **Sinyal**: renk, son doğrudan alımın SNR değerinden gelir: 0 dB'den itibaren iyi; -7,5 ile 0 dB arası orta; -15 ile -7,5 dB arası zayıf; -15 dB'nin altı çok zayıf. Hiç SNR'si olmayan düğüm (örneğin sizin düğümünüz) gürültü tabanına göre değerlendirilir: -110 dBm'e kadar iyi, -100'e kadar orta, -90'a kadar zayıf, bunun üstü çok zayıf. Listedeki büyük sayı gürültü tabanıdır; ayarlandıysa LNA düzeltmesinden sonra gösterilir.
+- **Sinyal**: bir düğümün rengi, LNA düzeltmesi ayarlıysa uygulandıktan sonra gürültü tabanına (noise floor) göre belirlenir: -100 dBm altı iyi; -100 ile -90 dBm arası orta; -90 ile -80 dBm arası zayıf; -80 dBm ve üzeri çok zayıf. Listedeki büyük sayı tam olarak bu gürültü tabanıdır. SNR (grafiklerde, özetde ve raporda) düğüm listesindeki gibi, radyonun preset'ine ve ayarlarına göre değerlendirilir, bkz. [MT_SW sinyal ölçerinin çalışma biçimi](signal-meter).
 - **Eter** (kanal kullanımı): iyi: %15'in altı; orta: %15-25; zayıf: %25-40; çok zayıf: %40 ve üzeri.
 - **Komşular**: iyi: 3 ya da daha fazla; orta: 2; zayıf: 1; çok zayıf: 0.
 - **Çevre, Kaynaklar, Trafik**: renkli bir değerlendirme yoktur; kart veri bildiren düğüm sayısını gösterir.

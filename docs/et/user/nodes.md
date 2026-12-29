@@ -84,7 +84,7 @@ Ekraan **Võrgu tervis** näitab kõigi sõlmede olekut korraga. Üleval on rõn
 Piirid igal sakil:
 
 - **Toide**: hea: 50% või rohkem või väline toide; rahuldav: 20–49%; halb: 5–19%; väga halb: alla 5%.
-- **Signaal**: värv tuleneb viimase otsese vastuvõtu SNR-ist: hea alates 0 dB; rahuldav -7,5 kuni 0 dB; halb -15 kuni -7,5 dB; väga halb alla -15 dB. Sõlme, millel pole ühtegi SNR-i (näiteks sinu oma), hinnatakse müratasemega: kuni -110 dBm hea, kuni -100 rahuldav, kuni -90 halb, sellest kõrgem väga halb. Loendi suur number on müratase, LNA korrektsiooniga, kui see on seadistatud.
+- **Signaal**: sõlme värv järgib selle müratasemet (noise floor) pärast LNA-korrektsiooni, kui see on seadistatud: hea alla -100 dBm; rahuldav -100 kuni -90 dBm; halb -90 kuni -80 dBm; väga halb -80 dBm ja üle selle. Nimekirjas olev suur number ongi see müratase. SNR (graafikutel, kokkuvõttes ja aruandes) hinnatakse nagu sõlmede loendis, raadio presetti ja seadistuste järgi, vt [Kuidas MT_SW signaalimõõtja töötab](signal-meter).
 - **Eeter** (kanali kasutus): hea: alla 15%; rahuldav: 15–25%; halb: 25–40%; väga halb: 40% ja rohkem.
 - **Naabrid**: hea: 3 või rohkem; rahuldav: 2; halb: 1; väga halb: 0.
 - **Keskkond, ressursid, liiklus**: värvilist hinnangut ei anta; kaart näitab, mitu sõlme andmeid edastab.

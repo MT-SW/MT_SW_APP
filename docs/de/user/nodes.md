@@ -87,7 +87,7 @@ Der Bildschirm **Netzwerkzustand** zeigt, wie es allen Knoten zusammen geht. Obe
 Grenzwerte pro Reiter:
 
 - **Strom**: gut: 50 % oder mehr, oder externe Stromversorgung; mittel: 20–49 %; schlecht: 5–19 %; sehr schlecht: unter 5 %.
-- **Signal**: Die Farbe ergibt sich aus dem SNR des letzten direkten Empfangs: gut ab 0 dB; mittel von -7,5 bis 0 dB; schlecht von -15 bis -7,5 dB; sehr schlecht unter -15 dB. Ein Knoten ohne SNR (zum Beispiel dein eigener) wird nach seinem Grundrauschen beurteilt: bis -110 dBm gut, bis -100 mittel, bis -90 schlecht, darüber sehr schlecht. Die große Zahl in der Liste ist das Grundrauschen, nach LNA-Korrektur, falls eine eingestellt ist.
+- **Signal**: Die Farbe eines Knotens richtet sich nach seinem Rauschpegel (Noise Floor), nach LNA-Korrektur, falls eingestellt: gut unter -100 dBm; mittel von -100 bis -90 dBm; schlecht von -90 bis -80 dBm; sehr schlecht ab -80 dBm. Die große Zahl in der Liste ist genau dieser Rauschpegel. SNR (in den Diagrammen, der Zusammenfassung und dem Bericht) wird wie in der Knotenliste bewertet, nach der Voreinstellung und den Einstellungen des Funkgeräts, siehe [So funktioniert das MT_SW-Signalmessgerät](signal-meter).
 - **Äther** (Kanalauslastung): gut: unter 15 %; mittel: 15–25 %; schlecht: 25–40 %; sehr schlecht: 40 % und mehr.
 - **Nachbarn**: gut: 3 oder mehr; mittel: 2; schlecht: 1; sehr schlecht: 0.
 - **Umgebung, Ressourcen, Verkehr**: kein Farburteil; die Karte zeigt, wie viele Knoten Daten melden.

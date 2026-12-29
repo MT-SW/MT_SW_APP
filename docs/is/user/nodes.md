@@ -87,7 +87,7 @@ Skjárinn **Heilsa netsins** sýnir hvernig allir hnútar standa sig í einu. Ef
 Mörk á hverjum flipa:
 
 - **Rafmagn**: gott: 50% eða meira, eða ytra rafmagn; sæmilegt: 20-49%; slæmt: 5-19%; mjög slæmt: minna en 5%.
-- **Merki**: liturinn kemur af SNR síðustu beinnar móttöku: gott frá 0 dB; sæmilegt frá -7,5 til 0 dB; slæmt frá -15 til -7,5 dB; mjög slæmt undir -15 dB. Hnútur án nokkurs SNR (til dæmis þinn eigin) er metinn eftir hávaðagólfi sínu: allt að -110 dBm gott, allt að -100 sæmilegt, allt að -90 slæmt, og fyrir ofan það mjög slæmt. Stóra talan á listanum er hávaðagólfið, eftir LNA-leiðréttingu ef hún er stillt.
+- **Merki**: litur hnúts fylgir suðgólfi hans (noise floor), eftir LNA-leiðréttingu ef hún er stillt: gott undir -100 dBm; sæmilegt frá -100 til -90 dBm; slæmt frá -90 til -80 dBm; mjög slæmt frá -80 dBm og upp. Stóra talan á listanum er einmitt þetta suðgólf. SNR (á línuritum, í samantekt og skýrslu) er metið eins og á hnútalistanum, eftir forstillingu og stillingum útvarpsins, sjá [Hvernig merkismælir MT_SW virkar](signal-meter).
 - **Eter** (nýting rásar): gott: undir 15%; sæmilegt: 15-25%; slæmt: 25-40%; mjög slæmt: 40% og meira.
 - **Nágrannar**: gott: 3 eða fleiri; sæmilegt: 2; slæmt: 1; mjög slæmt: 0.
 - **Umhverfi, tilföng, umferð**: engin litadómur; kortið sýnir hversu margir hnútar skila gögnum.
