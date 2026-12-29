@@ -43,7 +43,7 @@ La línea extra bajo cada nodo tiene tres partes, que se activan en **Ajustes �
 
 Las tres opciones de estadísticas están activadas por defecto. Solo se muestran los datos más recientes de los paquetes del nodo, sin historial ni mediciones en directo; si el último paquete no traía un valor, se toma de uno anterior. Los campos que un nodo no envía quedan ocultos.
 
-Pantalla: **Páginas** (una página cada vez; las páginas cambian solas, y deslizar a la izquierda o a la derecha las cambia a mano y pausa el cambio automático un momento) o **Todo a la vez**. El interruptor **Solo iconos (sin etiquetas)** funciona independientemente del diseño; el botón (i) junto a él explica los iconos. La vista previa de los ajustes refleja todos los interruptores a la vez.
+Pantalla: **Páginas** (una página cada vez; las páginas cambian solas, y deslizar a la izquierda o a la derecha las cambia a mano y pausa el cambio automático un momento) o **Todo a la vez**. El interruptor **Solo iconos (sin etiquetas)** funciona independientemente del diseño y también quita las etiquetas de saltos y canal de la tarjeta del nodo (en el diseño completo); el botón (i) junto a él explica los iconos. La vista previa de los ajustes refleja todos los interruptores a la vez.
 
 ### Indicadores de estado del nodo
 

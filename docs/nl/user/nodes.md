@@ -43,7 +43,7 @@ De extra regel onder elke node heeft drie onderdelen, in te schakelen via **Inst
 
 Alle drie de statistiekopties staan standaard aan. Alleen de nieuwste gegevens uit de pakketten van de node worden getoond, zonder geschiedenis en zonder live metingen; ontbrak er in het laatste pakket een waarde, dan wordt die uit een eerder pakket gehaald. Velden die een node niet verstuurt, worden verborgen.
 
-Weergave: **Pagina's** (één pagina tegelijk; de pagina's wisselen vanzelf, en vegen naar links of rechts wisselt ze met de hand en pauzeert de automatische wissel even) of **Alles tegelijk**. De schakelaar **Alleen pictogrammen (geen labels)** werkt los van de indeling; de knop (i) ernaast legt de pictogrammen uit. De voorbeeldweergave in de instellingen toont alle schakelaars tegelijk.
+Weergave: **Pagina's** (één pagina tegelijk; de pagina's wisselen vanzelf, en vegen naar links of rechts wisselt ze met de hand en pauzeert de automatische wissel even) of **Alles tegelijk**. De schakelaar **Alleen pictogrammen (geen labels)** werkt los van de indeling en haalt ook de labels van sprongen en kanaal van de knoopkaart weg (in de volledige indeling); de knop (i) ernaast legt de pictogrammen uit. De voorbeeldweergave in de instellingen toont alle schakelaars tegelijk.
 
 ### Indicatoren van nodestatus
 

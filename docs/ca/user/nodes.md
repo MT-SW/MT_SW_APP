@@ -43,7 +43,7 @@ La línia addicional sota cada node té tres parts, que s'activen a **Configurac
 
 Les tres opcions d'estadístiques estan activades per defecte. Només es mostren les dades més recents dels paquets del node, sense historial ni mesuraments en directe; si l'últim paquet no tenia un valor, es pren d'un de anterior. Els camps que un node no envia s'amaguen.
 
-Visualització: **Pàgines** (una pàgina alhora; les pàgines canvien soles, i si lliscau cap a l'esquerra o cap a la dreta les canvieu manualment i el canvi automàtic s'atura una estona) o **Tot alhora**. L'interruptor **Només icones (sense etiquetes)** funciona independentment de la disposició; el botó (i) al costat explica les icones. La vista prèvia de la configuració reflecteix tots els interruptors alhora.
+Visualització: **Pàgines** (una pàgina alhora; les pàgines canvien soles, i si lliscau cap a l'esquerra o cap a la dreta les canvieu manualment i el canvi automàtic s'atura una estona) o **Tot alhora**. L'interruptor **Només icones (sense etiquetes)** funciona independentment de la disposició i també treu les etiquetes dels salts i del canal de la targeta del node (en la disposició completa); el botó (i) al costat explica les icones. La vista prèvia de la configuració reflecteix tots els interruptors alhora.
 
 ### Indicadors d'estat del node
 

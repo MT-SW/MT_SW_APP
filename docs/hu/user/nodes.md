@@ -43,7 +43,7 @@ A minden csomópont alatti extra sor három részből áll, ezeket a **Beállít
 
 Mindhárom statisztikai beállítás alapból be van kapcsolva. Csak a csomópont csomagjaiból származó legfrissebb adat látszik, előzmények és élő mérések nélkül; ha az utolsó csomag nem tartalmazott értéket, azt egy korábbiból veszik. A csomópont által nem küldött mezők el vannak rejtve.
 
-Megjelenítés: **Oldalak** (egyszerre egy oldal; az oldalak maguktól váltanak, balra vagy jobbra húzva kézzel is lapozhatsz, és ilyenkor az automatikus váltás egy pillanatra szünetel) vagy **Mind egyszerre**. A **Csak ikonok (címkék nélkül)** kapcsoló az elrendezéstől függetlenül működik; mellette lévő (i) gomb magyarázza az ikonokat. Az előnézet a beállításokban egyszerre mutatja az összes kapcsoló hatását.
+Megjelenítés: **Oldalak** (egyszerre egy oldal; az oldalak maguktól váltanak, balra vagy jobbra húzva kézzel is lapozhatsz, és ilyenkor az automatikus váltás egy pillanatra szünetel) vagy **Mind egyszerre**. A **Csak ikonok (címkék nélkül)** kapcsoló az elrendezéstől függetlenül működik és a csomókártyáról is eltávolítja az ugrások és a csatorna címkéit (a teljes elrendezésben); mellette lévő (i) gomb magyarázza az ikonokat. Az előnézet a beállításokban egyszerre mutatja az összes kapcsoló hatását.
 
 ### Csomópont-állapotjelzők
 

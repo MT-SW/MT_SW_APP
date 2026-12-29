@@ -43,7 +43,7 @@ Tá trí chuid ag an líne bhreise faoi gach nód, a chasann tú air in **Socrui
 
 Tá na trí rogha staitisticí ar siúl de réir réamhshocraithe. Ní thaispeántar ach na sonraí is nuaí ó phacáistí an nóid, gan stair ná tomhais bheo; mura raibh luach sa phacáiste is deireanaí, tógtar é ó cheann níos luaithe. Ní thaispeántar réimsí nach seolann nód.
 
-Taispeáint: **Leathanaigh** (leathanach amháin ag an am; athraíonn na leathanaigh iad féin, agus má shwipeálann tú ar chlé nó ar dheis athraíonn tú iad de láimh agus stopann an t-athrú uathoibríoch ar feadh nóiméid) nó **Uile ag an am céanna**. Oibríonn an lasc **Ní thaispeántar ach deilbhíní (gan lipéid)** neamhspleách ar an leagan amach; míníonn an cnaipe (i) in aice leis na deilbhíní. Léiríonn an réamhamharc sna socruithe gach lasc ag an am céanna.
+Taispeáint: **Leathanaigh** (leathanach amháin ag an am; athraíonn na leathanaigh iad féin, agus má shwipeálann tú ar chlé nó ar dheis athraíonn tú iad de láimh agus stopann an t-athrú uathoibríoch ar feadh nóiméid) nó **Uile ag an am céanna**. Oibríonn an lasc **Ní thaispeántar ach deilbhíní (gan lipéid)** neamhspleách ar an leagan amach agus baintear freisin lipéid na n-hop agus an chainéil as cárta an nóid (sa leagan amach iomlán); míníonn an cnaipe (i) in aice leis na deilbhíní. Léiríonn an réamhamharc sna socruithe gach lasc ag an am céanna.
 
 ### Táscairí Stádas an Nóid
 

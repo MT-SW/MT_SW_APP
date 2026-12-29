@@ -43,7 +43,7 @@ Papildoma eilutė po kiekvienu mazgu turi tris dalis, įjungiamas **Nustatymai �
 
 Visi trys statistikos nustatymai pagal numatymą įjungti. Rodomi tik naujausi mazgo paketų duomenys, be istorijos ir be gyvų matavimų; jei paskutiniame pakete vertės nebuvo, ji paimama iš ankstesnio. Laukai, kurių mazgas nesiunčia, paslepiami.
 
-Rodymas: **Puslapiais** (po vieną puslapį; puslapiai keičiasi patys, o perbraukimas kairėn ar dešinėn keičia juos rankiniu būdu ir trumpam sustabdo automatinį keitimą) arba **Visi vienu metu**. Jungiklis **Tik piktogramos (be etikečių)** veikia nepriklausomai nuo išdėstymo; mygtukas (i) šalia jo paaiškina piktogramas. Peržiūra nustatymuose vienu metu atspindi visus jungiklius.
+Rodymas: **Puslapiais** (po vieną puslapį; puslapiai keičiasi patys, o perbraukimas kairėn ar dešinėn keičia juos rankiniu būdu ir trumpam sustabdo automatinį keitimą) arba **Visi vienu metu**. Jungiklis **Tik piktogramos (be etikečių)** veikia nepriklausomai nuo išdėstymo ir taip pat pašalina šuolių ir kanalo etiketes iš mazgo kortelės (visame išdėstyme); mygtukas (i) šalia jo paaiškina piktogramas. Peržiūra nustatymuose vienu metu atspindi visus jungiklius.
 
 ### Mazgo būsenos rodikliai
 

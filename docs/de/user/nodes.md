@@ -43,7 +43,7 @@ Die Zusatzzeile unter jedem Knoten hat drei Teile, die unter **Einstellungen →
 
 Alle drei Statistikoptionen sind standardmäßig aktiv. Es werden nur die neuesten Daten aus den Paketen des Knotens angezeigt, ohne Verlauf und ohne Live-Messungen; fehlt im letzten Paket ein Wert, wird er aus einem früheren übernommen. Felder, die ein Knoten nicht sendet, werden ausgeblendet.
 
-Anzeige: **Seiten** (eine Seite gleichzeitig; die Seiten wechseln von selbst, und Wischen nach links oder rechts wechselt sie von Hand und pausiert den automatischen Wechsel kurz) oder **Alle auf einmal**. Der Schalter **Nur Symbole (ohne Beschriftung)** funktioniert unabhängig vom Layout; die (i)-Schaltfläche daneben erklärt die Symbole. Die Vorschau in den Einstellungen zeigt alle Schalter gleichzeitig.
+Anzeige: **Seiten** (eine Seite gleichzeitig; die Seiten wechseln von selbst, und Wischen nach links oder rechts wechselt sie von Hand und pausiert den automatischen Wechsel kurz) oder **Alle auf einmal**. Der Schalter **Nur Symbole (ohne Beschriftung)** funktioniert unabhängig vom Layout und entfernt außerdem die Beschriftungen für Sprünge und Kanal von der Knotenkarte (im vollständigen Layout); die (i)-Schaltfläche daneben erklärt die Symbole. Die Vorschau in den Einstellungen zeigt alle Schalter gleichzeitig.
 
 ### Statusanzeigen der Knoten
 

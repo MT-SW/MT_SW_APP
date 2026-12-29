@@ -43,7 +43,7 @@ Dodatna vrstica pod vsakim vozliščem ima tri dele, vklopljene v **Nastavitve �
 
 Vse tri možnosti statistike so privzeto vklopljene. Prikazani so samo najnovejši podatki iz paketov vozlišča, brez zgodovine in brez sprotnih meritev; če zadnji paket vrednosti ni vseboval, se vzame iz prejšnjega. Polja, ki jih vozlišče ne pošilja, so skrita.
 
-Prikaz: **Strani** (ena stran naenkrat; strani se menjajo same, z vlečenjem levo ali desno pa jih menjate ročno, samodejna menjava se za trenutek ustavi) ali **Vse naenkrat**. Stikalo **Samo ikone (brez oznak)** deluje neodvisno od postavitve; gumb (i) ob njem pojasni ikone. Predogled v nastavitvah prikaže vsa stikala hkrati.
+Prikaz: **Strani** (ena stran naenkrat; strani se menjajo same, z vlečenjem levo ali desno pa jih menjate ročno, samodejna menjava se za trenutek ustavi) ali **Vse naenkrat**. Stikalo **Samo ikone (brez oznak)** deluje neodvisno od postavitve in odstrani tudi oznake skokov in kanala s kartice vozlišča (v polni postavitvi); gumb (i) ob njem pojasni ikone. Predogled v nastavitvah prikaže vsa stikala hkrati.
 
 ### Oznake stanja vozlišč
 

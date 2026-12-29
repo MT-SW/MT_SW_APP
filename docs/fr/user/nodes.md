@@ -43,7 +43,7 @@ La ligne supplémentaire sous chaque nœud comporte trois parties, à activer da
 
 Les trois options de statistiques sont activées par défaut. Seules les données les plus récentes des paquets du nœud sont affichées, sans historique ni mesures en direct ; si le dernier paquet ne contenait pas une valeur, elle est prise dans un paquet plus ancien. Les champs que le nœud n'envoie pas sont masqués.
 
-Affichage : **Pages** (une page à la fois ; les pages changent d'elles-mêmes, et un glissement vers la gauche ou la droite les change à la main et suspend le changement automatique un instant) ou **Tout en même temps**. L'interrupteur **Icônes seulement (sans étiquettes)** fonctionne indépendamment de la disposition ; le bouton (i) à côté explique les icônes. L'aperçu des réglages reflète tous les interrupteurs en même temps.
+Affichage : **Pages** (une page à la fois ; les pages changent d'elles-mêmes, et un glissement vers la gauche ou la droite les change à la main et suspend le changement automatique un instant) ou **Tout en même temps**. L'interrupteur **Icônes seulement (sans étiquettes)** fonctionne indépendamment de la disposition et retire aussi les libellés des sauts et du canal de la carte du nœud (dans la disposition complète) ; le bouton (i) à côté explique les icônes. L'aperçu des réglages reflète tous les interrupteurs en même temps.
 
 ### Indicateurs d'état des nœuds
 

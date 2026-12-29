@@ -25,11 +25,14 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Ulepszenia
 
 * Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
+* Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 
 ##### Poprawione błędy
 
 * **Czat (wszystkie wersje).** Po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 * **Progi sygnału (wszystkie wersje).** Sygnał jest wszędzie oceniany tak jak na liście węzłów, według presetu i ustawień radia (także ręcznych), a nie według stałych progów: w Zdrowiu sieci i jego raporcie, na śladzie SNR na mapie, w pliku KML i w widoku horyzontu.
+* Odległość ma wszędzie jedno miejsce po przecinku; w przeglądarce bywały trzy (tak samo przy prędkości i opadach).
+* Czyszczenie bazy węzłów: pasek usuwania z urządzenia ma nasz wygląd z obrysem.
 
 #### Wersja v6 (2.8.6)
 
@@ -1360,11 +1363,14 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Improvements
 
 * The message field is less see-through while you are writing.
+* Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
 
 ##### Fixed bugs
 
 * **Chat (all versions).** On opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 * **Signal limits (all versions).** The signal is rated everywhere as on the node list, by the radio's preset and settings (manual ones too) instead of fixed limits: in Network health and its report, on the SNR track on the map, in the KML file and in the horizon view.
+* Distance has one decimal everywhere; the browser could show three (the same for speed and rain).
+* Node database cleanup: the removal progress bar has our outlined look.
 
 #### Version v6 (2.8.6)
 

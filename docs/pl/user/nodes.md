@@ -43,7 +43,7 @@ Dodatkowa linia pod każdym węzłem składa się z trzech części, włączanyc
 
 Domyślnie wszystkie trzy opcje statystyk są włączone. Pokazywane są tylko najnowsze dane z pakietów węzła, bez historii i bez pomiarów na bieżąco; jeśli ostatni pakiet nie miał jakiejś wartości, brana jest ona z wcześniejszego. Pola, których węzeł nie wysyła, są ukryte.
 
-Sposób pokazywania: **Strony** (jedna strona naraz; strony zmieniają się same, a przesunięcie palcem w lewo lub w prawo zmienia je ręcznie i na chwilę wstrzymuje automat) albo **Wszystko naraz**. Przełącznik **Same ikony (bez podpisów)** działa niezależnie od układu; przycisk (i) obok niego pokazuje znaczenie ikon. Podgląd w ustawieniach od razu odzwierciedla wszystkie przełączniki.
+Sposób pokazywania: **Strony** (jedna strona naraz; strony zmieniają się same, a przesunięcie palcem w lewo lub w prawo zmienia je ręcznie i na chwilę wstrzymuje automat) albo **Wszystko naraz**. Przełącznik **Same ikony (bez podpisów)** działa niezależnie od układu i zdejmuje też podpisy skoków i kanału na karcie węzła (w układzie pełnym); przycisk (i) obok niego pokazuje znaczenie ikon. Podgląd w ustawieniach od razu odzwierciedla wszystkie przełączniki.
 
 ### Wskaźniki stanu węzła
 

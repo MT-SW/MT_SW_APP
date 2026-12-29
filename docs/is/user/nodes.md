@@ -43,7 +43,7 @@ Aukalínan undir hverjum hnút hefur þrjá hluta, kveikt á undir **Stillingar 
 
 Allir þrír valkostir tölfræðinnar eru kveiktir sjálfgefið. Aðeins nýjustu gögnin úr pökkum hnútsins eru sýnd, án sögu og án beinna mælinga; ef síðasti pakki vantaði gildi er það tekið úr eldri pakka. Reitir sem hnútur sendir ekki eru faldir.
 
-Birting: **Síður** (ein síða í einu; síðurnar skipta sér sjálfkrafa, og strok til vinstri eða hægri skiptir um síðu handvirkt og gerir sjálfvirka skiptingu hlé í smá stund) eða **Allt í einu**. Rofinn **Aðeins tákn (án merkimiða)** virkar óháð útlitinu; hnappurinn (i) við hliðina útskýrir táknin. Forskoðunin í stillingunum endurspeglar alla rofana í einu.
+Birting: **Síður** (ein síða í einu; síðurnar skipta sér sjálfkrafa, og strok til vinstri eða hægri skiptir um síðu handvirkt og gerir sjálfvirka skiptingu hlé í smá stund) eða **Allt í einu**. Rofinn **Aðeins tákn (án merkimiða)** virkar óháð útlitinu og fjarlægir einnig skýringar stökka og rásar af hnútakortinu (í heildarútliti); hnappurinn (i) við hliðina útskýrir táknin. Forskoðunin í stillingunum endurspeglar alla rofana í einu.
 
 ### Stöðuvísar hnúta
 

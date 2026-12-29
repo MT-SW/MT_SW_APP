@@ -43,7 +43,7 @@ Dodatočný riadok pod každým uzlom má tri časti, zapínané v **Nastavenia 
 
 Všetky tri možnosti štatistík sú predvolene zapnuté. Zobrazujú sa iba najnovšie údaje z paketov uzla, bez histórie a bez živých meraní; ak posledný paket hodnotu neobsahoval, berie sa z predchádzajúceho. Polia, ktoré uzol neposiela, sú skryté.
 
-Zobrazenie: **Stránky** (jedna stránka naraz; stránky sa menia samy a potiahnutie doľava alebo doprava ich mení ručne a na chvíľu pozastaví automatickú zmenu) alebo **Všetko naraz**. Prepínač **Iba ikony (bez popisov)** funguje nezávisle od rozloženia; tlačidlo (i) vedľa neho vysvetľuje ikony. Náhľad v nastaveniach odráža všetky prepínače naraz.
+Zobrazenie: **Stránky** (jedna stránka naraz; stránky sa menia samy a potiahnutie doľava alebo doprava ich mení ručne a na chvíľu pozastaví automatickú zmenu) alebo **Všetko naraz**. Prepínač **Iba ikony (bez popisov)** funguje nezávisle od rozloženia a tiež odstraňuje popisy skokov a kanála z karty uzla (v úplnom rozložení); tlačidlo (i) vedľa neho vysvetľuje ikony. Náhľad v nastaveniach odráža všetky prepínače naraz.
 
 ### Stavové indikátory uzla
 

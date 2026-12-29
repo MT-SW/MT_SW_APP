@@ -43,7 +43,7 @@ Linia suplimentară de sub fiecare nod are trei părți, activate în **Setări 
 
 Toate cele trei opțiuni de statistici sunt active implicit. Se afișează doar cele mai noi date din pachetele nodului, fără istoric și fără măsurători în timp real; dacă ultimul pachet nu avea o valoare, aceasta se ia dintr-un pachet anterior. Câmpurile pe care un nod nu le trimite sunt ascunse.
 
-Afișare: **Pagini** (câte o pagină pe rând; paginile se schimbă singure, iar glisarea spre stânga sau dreapta le schimbă manual și oprește pentru o clipă schimbarea automată) sau **Toate deodată**. Comutatorul **Doar pictograme (fără etichete)** funcționează independent de aspect; butonul (i) de lângă el explică pictogramele. Previzualizarea din setări reflectă toate comutatoarele deodată.
+Afișare: **Pagini** (câte o pagină pe rând; paginile se schimbă singure, iar glisarea spre stânga sau dreapta le schimbă manual și oprește pentru o clipă schimbarea automată) sau **Toate deodată**. Comutatorul **Doar pictograme (fără etichete)** funcționează independent de aspect și elimină și etichetele sărturilor și canalului de pe cardul nodului (în aspectul complet); butonul (i) de lângă el explică pictogramele. Previzualizarea din setări reflectă toate comutatoarele deodată.
 
 ### Indicatoarele stării nodului
 

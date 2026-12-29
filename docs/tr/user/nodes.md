@@ -43,7 +43,7 @@ Her düğümün altındaki ek satır üç parçadan oluşur; bunları **Ayarlar 
 
 Üç istatistik seçeneğinin hepsi varsayılan olarak açıktır. Yalnızca düğümün paketlerindeki en yeni veri gösterilir; geçmiş ya da canlı ölçüm yoktur. Son pakette bir değer yoksa, değer önceki bir paketten alınır. Düğümün göndermediği alanlar gizlenir.
 
-Görünüm: **Sayfalar** (her seferinde bir sayfa; sayfalar kendiliğinden değişir, sağa ya da sola kaydırarak elle değiştirebilirsiniz ve bu, otomatik değişimi bir süre durdurur) ya da **Hepsi birden**. **Yalnızca simgeler (etiket yok)** anahtarı düzenden bağımsız çalışır; yanındaki (i) düğmesi simgeleri açıklar. Ayarlardaki önizleme tüm anahtarların etkisini aynı anda gösterir.
+Görünüm: **Sayfalar** (her seferinde bir sayfa; sayfalar kendiliğinden değişir, sağa ya da sola kaydırarak elle değiştirebilirsiniz ve bu, otomatik değişimi bir süre durdurur) ya da **Hepsi birden**. **Yalnızca simgeler (etiket yok)** anahtarı düzenden bağımsız çalışır ve ayrıca düğüm kartından atlama ve kanal etiketlerini de kaldırır (tam düzende); yanındaki (i) düğmesi simgeleri açıklar. Ayarlardaki önizleme tüm anahtarların etkisini aynı anda gösterir.
 
 ### Düğüm durumu göstergeleri
 

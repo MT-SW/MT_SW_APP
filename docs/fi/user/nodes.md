@@ -43,7 +43,7 @@ Jokaisen solmun alla oleva lisärivi koostuu kolmesta osasta, jotka kytketään 
 
 Kaikki kolme tilastovaihtoehtoa ovat oletuksena päällä. Näytetään vain solmun paketeista saatu uusin tieto, ilman historiaa ja ilman reaaliaikaisia mittauksia; jos viimeisessä paketissa ei ollut arvoa, se otetaan aiemmasta paketista. Kentät, joita solmu ei lähetä, piilotetaan.
 
-Näyttö: **Sivut** (yksi sivu kerrallaan; sivut vaihtuvat itsestään, ja pyyhkäisy vasemmalle tai oikealle vaihtaa ne käsin ja pysäyttää automaattisen vaihdon hetkeksi) tai **Kaikki kerralla**. Kytkin **Vain kuvakkeet (ei nimiä)** toimii ulkoasusta riippumatta; sen vieressä oleva (i)-painike selittää kuvakkeet. Asetusten esikatselu näyttää kaikki kytkimet samanaikaisesti.
+Näyttö: **Sivut** (yksi sivu kerrallaan; sivut vaihtuvat itsestään, ja pyyhkäisy vasemmalle tai oikealle vaihtaa ne käsin ja pysäyttää automaattisen vaihdon hetkeksi) tai **Kaikki kerralla**. Kytkin **Vain kuvakkeet (ei nimiä)** toimii ulkoasusta riippumatta ja poistaa myös solmukortilta hyppyjen ja kanavan tekstit (täydessä asettelussa); sen vieressä oleva (i)-painike selittää kuvakkeet. Asetusten esikatselu näyttää kaikki kytkimet samanaikaisesti.
 
 ### Solmun tilailmaisimet
 

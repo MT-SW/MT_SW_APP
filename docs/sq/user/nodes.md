@@ -43,7 +43,7 @@ Rreshti shtesë nën çdo nyjë ka tri pjesë, të ndezura te **Cilësimet → P
 
 Të tre opsionet e statistikave janë të ndezura si parazgjedhje. Shfaqen vetëm të dhënat më të reja nga paketat e nyjës, pa histori dhe pa matje të drejtpërdrejta; nëse paketa e fundit nuk kishte një vlerë, ajo merret nga një e mëparshme. Fushat që një nyjë nuk i dërgon fshihen.
 
-Shfaqja: **Faqe** (një faqe në një kohë; faqet ndryshojnë vetë, dhe rrëshqitja majtas ose djathtas i ndryshon me dorë dhe e pezullon për pak çastin ndryshimin automatik) ose **Të gjitha njëherësh**. Ndërrimi **Vetëm ikonat (pa etiketa)** funksionon pavarësisht nga paraqitja; butoni (i) pranë tij shpjegon ikonat. Pamja paraprake në cilësime pasqyron të gjitha ndërrimet njëherësh.
+Shfaqja: **Faqe** (një faqe në një kohë; faqet ndryshojnë vetë, dhe rrëshqitja majtas ose djathtas i ndryshon me dorë dhe e pezullon për pak çastin ndryshimin automatik) ose **Të gjitha njëherësh**. Ndërrimi **Vetëm ikonat (pa etiketa)** funksionon pavarësisht nga paraqitja dhe heq gjithashtu etiketat e kërcimeve dhe të kanalit nga karta e nyjës (në paraqitjen e plotë); butoni (i) pranë tij shpjegon ikonat. Pamja paraprake në cilësime pasqyron të gjitha ndërrimet njëherësh.
 
 ### Treguesit e statusit të nyjës
 

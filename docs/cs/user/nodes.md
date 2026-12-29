@@ -43,7 +43,7 @@ Dodatečný řádek pod každým uzlem má tři části, zapínají se v **Nasta
 
 Všechny tři možnosti statistik jsou ve výchozím nastavení zapnuté. Zobrazují se jen nejnovější data z paketů uzlu, bez historie a bez živých měření; pokud poslední paket hodnotu neobsahoval, vezme se z dřívějšího. Pole, která uzel neposílá, se skryjí.
 
-Zobrazení: **Stránky** (vždy jedna stránka; stránky se mění samy a přejetí prstem doleva nebo doprava je změní ručně a na chvíli pozastaví automatickou změnu) nebo **Vše najednou**. Přepínač **Jen ikony (bez popisků)** funguje nezávisle na rozložení; tlačítko (i) vedle něj vysvětluje ikony. Náhled v nastavení odráží všechny přepínače najednou.
+Zobrazení: **Stránky** (vždy jedna stránka; stránky se mění samy a přejetí prstem doleva nebo doprava je změní ručně a na chvíli pozastaví automatickou změnu) nebo **Vše najednou**. Přepínač **Jen ikony (bez popisků)** funguje nezávisle na rozložení a také odstraňuje popisky skoků a kanálu z karty uzlu (v úplném rozložení); tlačítko (i) vedle něj vysvětluje ikony. Náhled v nastavení odráží všechny přepínače najednou.
 
 ### Indikátory stavu uzlu
 

@@ -43,7 +43,7 @@ La riga extra sotto ogni nodo ha tre parti, attivabili in **Impostazioni → Lay
 
 Tutte e tre le opzioni statistiche sono attive per impostazione predefinita. Viene mostrato solo il dato più recente dai pacchetti del nodo, senza cronologia e senza misure in tempo reale; se nell'ultimo pacchetto mancava un valore, viene preso da un pacchetto precedente. I campi che un nodo non invia sono nascosti.
 
-Visualizzazione: **Pagine** (una pagina alla volta; le pagine cambiano da sole, e scorrere a sinistra o a destra le cambia a mano e sospende per un attimo il cambio automatico) oppure **Tutto insieme**. L'interruttore **Solo icone (senza etichette)** funziona indipendentemente dal layout; il pulsante (i) accanto spiega le icone. L'anteprima nelle impostazioni riflette tutti gli interruttori insieme.
+Visualizzazione: **Pagine** (una pagina alla volta; le pagine cambiano da sole, e scorrere a sinistra o a destra le cambia a mano e sospende per un attimo il cambio automatico) oppure **Tutto insieme**. L'interruttore **Solo icone (senza etichette)** funziona indipendentemente dal layout e rimuove anche le etichette di salti e canale dalla scheda del nodo (nel layout completo); il pulsante (i) accanto spiega le icone. L'anteprima nelle impostazioni riflette tutti gli interruttori insieme.
 
 ### Indicatori di stato del nodo
 

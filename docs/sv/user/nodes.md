@@ -43,7 +43,7 @@ Den extra raden under varje nod har tre delar, som aktiveras under **Inställnin
 
 Alla tre statistikalternativen är på som standard. Bara det senaste datat från nodens paket visas, utan historik och utan live-mätningar; om det senaste paketet saknade ett värde hämtas det från ett tidigare. Fält som en nod inte skickar döljs.
 
-Visning: **Sidor** (en sida i taget; sidorna byts av sig själva, och att svepa åt vänster eller höger byter dem för hand och pausar den automatiska växlingen en stund) eller **Alla samtidigt**. Växeln **Endast ikoner (utan etiketter)** fungerar oberoende av layouten; knappen (i) bredvid den förklarar ikonerna. Förhandsvisningen i inställningarna visar alla växlar samtidigt.
+Visning: **Sidor** (en sida i taget; sidorna byts av sig själva, och att svepa åt vänster eller höger byter dem för hand och pausar den automatiska växlingen en stund) eller **Alla samtidigt**. Växeln **Endast ikoner (utan etiketter)** fungerar oberoende av layouten och tar även bort etiketterna för hopp och kanal från nodkortet (i den fullständiga layouten); knappen (i) bredvid den förklarar ikonerna. Förhandsvisningen i inställningarna visar alla växlar samtidigt.
 
 ### Statusindikatorer för noder
 

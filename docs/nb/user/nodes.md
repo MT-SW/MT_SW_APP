@@ -43,7 +43,7 @@ Den ekstra linjen under hver node har tre deler, som slås på under **Innstilli
 
 Alle tre statistikkvalgene er på som standard. Bare de nyeste dataene fra nodens pakker vises, uten historikk og uten målinger i sanntid; hvis siste pakke manglet en verdi, hentes den fra en tidligere pakke. Felt som en node ikke sender, skjules.
 
-Visning: **Sider** (én side om gangen; sidene bytter seg selv, og sveip til venstre eller høyre bytter dem manuelt og stopper den automatiske endringen en stund) eller **Alle samtidig**. Bryteren **Kun ikoner (uten etiketter)** virker uavhengig av layouten; knappen (i) ved siden av forklarer ikonene. Forhåndsvisningen i innstillingene viser alle bryterne samtidig.
+Visning: **Sider** (én side om gangen; sidene bytter seg selv, og sveip til venstre eller høyre bytter dem manuelt og stopper den automatiske endringen en stund) eller **Alle samtidig**. Bryteren **Kun ikoner (uten etiketter)** virker uavhengig av layouten og fjerner også hopp- og kanaletikettene fra nodekortet (i hele layouten); knappen (i) ved siden av forklarer ikonene. Forhåndsvisningen i innstillingene viser alle bryterne samtidig.
 
 ### Statusindikatorer for noder
 

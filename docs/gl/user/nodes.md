@@ -43,7 +43,7 @@ A liña extra de cada nodo ten tres partes, activadas en **Axustes → Disposici
 
 As tres opcións de estatísticas están activadas por defecto. Móstranse só os datos máis recentes dos paquetes do nodo, sen historial e sen medicións en directo; se o último paquete non tiña un valor, tómase dun anterior. Os campos que un nodo non envía ocúltanse.
 
-Visualización: **Páxinas** (unha páxina de cada vez; as páxinas cambian soas, e deslizar a esquerda ou á dereita cámbiaas á man e pausa o cambio automático durante un momento) ou **Todo de golpe**. O interruptor **Só iconas (sen etiquetas)** funciona independentemente da disposición; o botón (i) ao lado explica as iconas. A vista previa dos axustes reflicte todos os interruptores ao mesmo tempo.
+Visualización: **Páxinas** (unha páxina de cada vez; as páxinas cambian soas, e deslizar a esquerda ou á dereita cámbiaas á man e pausa o cambio automático durante un momento) ou **Todo de golpe**. O interruptor **Só iconas (sen etiquetas)** funciona independentemente da disposición e tamén quita as etiquetas de saltos e canle da tarxeta do nodo (na disposición completa); o botón (i) ao lado explica as iconas. A vista previa dos axustes reflicte todos os interruptores ao mesmo tempo.
 
 ### Indicadores do estado do nodo
 

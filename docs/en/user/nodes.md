@@ -43,7 +43,7 @@ The extra line under every node has three parts, switched on in **Settings → N
 
 All three statistics options are on by default. Only the newest data from the node's packets is shown, with no history and no live measurements; if the last packet lacked a value, it is taken from an earlier one. Fields a node does not send are hidden.
 
-Display: **Pages** (one page at a time; pages change by themselves, and swiping left or right changes them by hand and pauses the automatic change for a moment) or **All at once**. The **Icons only (no labels)** switch works independently of the layout; the (i) button next to it explains the icons. The preview in the settings reflects every switch at once.
+Display: **Pages** (one page at a time; pages change by themselves, and swiping left or right changes them by hand and pauses the automatic change for a moment) or **All at once**. The **Icons only (no labels)** switch works independently of the layout and also removes the hops and channel labels from the node card (in the complete layout); the (i) button next to it explains the icons. The preview in the settings reflects every switch at once.
 
 ### Node Status indicators
 

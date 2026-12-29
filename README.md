@@ -253,7 +253,7 @@ Lista, strażnik węzła, czyszczenie, etykiety.
 <details>
 <summary><b>Szczegóły</b></summary>
 
-- Wyszukiwarka filtrująca listę na bieżąco, nazwa węzła pośredniczącego („przez…”) i liczba skoków na liście. Skoki pokazuje też rząd kresek, tak samo przy odebranych wiadomościach.
+- Wyszukiwarka filtrująca listę na bieżąco, nazwa węzła pośredniczącego („przez…”) i liczba skoków na liście. Skoki pokazuje też rząd kresek, tak samo przy odebranych wiadomościach. „Same ikony” zdejmują podpisy skoków i kanału, a gdy brakuje miejsca, znikają one same.
 - **Status aktywności:** czy ktoś jest połączony z danym węzłem.
 - **Strażnik węzła** (powiadomienie, gdy węzeł zamilknie), historia dostępności, **raport tygodniowy sieci** (domyślnie wyłączony).
 - **Czyszczenie bazy węzłów:** ręczne (także z radia) i automatyczne po wybranym czasie ciszy; ulubione i ignorowane zostają.
@@ -786,7 +786,7 @@ List, node watch, cleanup, labels.
 <details>
 <summary><b>Details</b></summary>
 
-- A search that filters the list as you type, the relay node's name ("via…") and the hop count on the list. Hops are also drawn as a row of dashes, on received messages too.
+- A search that filters the list as you type, the relay node's name ("via…") and the hop count on the list. Hops are also drawn as a row of dashes, on received messages too. "Icons only" removes the hops and channel labels, and they drop by themselves when space runs out.
 - **Activity status:** whether someone is connected to a node.
 - **Node watch** (a notification when a node goes silent), availability history, **weekly network report** (off by default).
 - **Node database cleanup:** manual (also on the radio) and automatic after a chosen time of silence; favourites and ignored stay.

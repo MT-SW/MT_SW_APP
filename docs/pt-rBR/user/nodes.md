@@ -43,7 +43,7 @@ A linha extra abaixo de cada nó tem três partes, ativadas em **Configurações
 
 As três opções de estatísticas vêm ativadas por padrão. Só são mostrados os dados mais recentes dos pacotes do nó, sem histórico e sem medições ao vivo; se o último pacote não tinha um valor, ele é tirado de um pacote anterior. Campos que o nó não envia ficam ocultos.
 
-Exibição: **Páginas** (uma página por vez; as páginas mudam sozinhas, e deslizar para a esquerda ou para a direita as muda manualmente e pausa a troca automática por um momento) ou **Tudo de uma vez**. A opção **Somente ícones (sem rótulos)** funciona independentemente do layout; o botão (i) ao lado explica os ícones. A prévia nas configurações reflete todas as opções ao mesmo tempo.
+Exibição: **Páginas** (uma página por vez; as páginas mudam sozinhas, e deslizar para a esquerda ou para a direita as muda manualmente e pausa a troca automática por um momento) ou **Tudo de uma vez**. A opção **Somente ícones (sem rótulos)** funciona independentemente do layout e também remove os rótulos de saltos e canal do cartão do nó (no layout completo); o botão (i) ao lado explica os ícones. A prévia nas configurações reflete todas as opções ao mesmo tempo.
 
 ### Indicadores de status do nó
 

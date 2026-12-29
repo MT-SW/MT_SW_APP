@@ -43,7 +43,7 @@ Dodatni redak ispod svakog čvora ima tri dijela, uključena u **Postavke → Iz
 
 Sve tri mogućnosti statistike uključene su prema zadanim postavkama. Prikazuju se samo najnoviji podaci iz paketa čvora, bez povijesti i bez mjerenja uživo; ako u zadnjem paketu vrijednost nedostaje, uzima se iz ranijeg. Polja koja čvor ne šalje su skrivena.
 
-Prikaz: **Stranice** (jedna stranica odjednom; stranice se mijenjaju same, a prijelaz lijevo ili desno ih mijenja ručno i na trenutak zaustavi automatsku promjenu) ili **Sve odjednom**. Prekidač **Samo ikone (bez oznaka)** radi neovisno o rasporedu; gumb (i) pored njega objašnjava ikone. Pregled u postavkama odražava sve prekidače odjednom.
+Prikaz: **Stranice** (jedna stranica odjednom; stranice se mijenjaju same, a prijelaz lijevo ili desno ih mijenja ručno i na trenutak zaustavi automatsku promjenu) ili **Sve odjednom**. Prekidač **Samo ikone (bez oznaka)** radi neovisno o rasporedu i uklanja oznake skokova i kanala s kartice čvora (u potpunom rasporedu); gumb (i) pored njega objašnjava ikone. Pregled u postavkama odražava sve prekidače odjednom.
 
 ### Oznake stanja čvora
 

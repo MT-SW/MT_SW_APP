@@ -43,7 +43,7 @@ A linha extra de cada nó tem três partes, ativadas em **Definições → Layou
 
 As três opções de estatísticas estão ativas por omissão. Mostram-se apenas os dados mais recentes dos pacotes do nó, sem histórico nem medições em tempo real; se o último pacote não tinha um valor, é usado o de um pacote anterior. Os campos que um nó não envia ficam ocultos.
 
-Apresentação: **Páginas** (uma página de cada vez; as páginas mudam sozinhas, e deslizar para a esquerda ou para a direita muda-as manualmente e pausa a mudança automática durante um momento) ou **Tudo de uma vez**. O interruptor **Só ícones (sem rótulos)** funciona independentemente do layout; o botão (i) ao lado explica os ícones. A pré-visualização nas definições reflete todos os interruptores de uma só vez.
+Apresentação: **Páginas** (uma página de cada vez; as páginas mudam sozinhas, e deslizar para a esquerda ou para a direita muda-as manualmente e pausa a mudança automática durante um momento) ou **Tudo de uma vez**. O interruptor **Só ícones (sem rótulos)** funciona independentemente do layout e também remove os rótulos de saltos e canal do cartão do nó (no layout completo); o botão (i) ao lado explica os ícones. A pré-visualização nas definições reflete todos os interruptores de uma só vez.
 
 ### Indicadores de estado do nó
 

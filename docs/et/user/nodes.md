@@ -43,7 +43,7 @@ Iga sõlme all olev lisarida koosneb kolmest osast, mis lülitatakse sisse **Sea
 
 Kõik kolm statistikavalikut on vaikimisi sisse lülitatud. Näidatakse ainult sõlme pakettidest pärinevaid uusimaid andmeid, ilma ajaloo ja reaalajas mõõtmisteta; kui viimases paketis väärtust polnud, võetakse see varasemast. Väljad, mida sõlm ei saada, on peidetud.
 
-Kuvamine: **Lehed** (üks leht korraga; lehed vahetuvad iseenesest, vasakule või paremale pühkimine vahetab need käsitsi ja peatab automaatse vahetuse hetkeks) või **Kõik korraga**. Lüliti **Ainult ikoonid (ilma siltideta)** töötab paigutusest sõltumatult; selle kõrval olev (i) nupp selgitab ikoone. Seadete eelvaade kajastab kõiki lüliteid korraga.
+Kuvamine: **Lehed** (üks leht korraga; lehed vahetuvad iseenesest, vasakule või paremale pühkimine vahetab need käsitsi ja peatab automaatse vahetuse hetkeks) või **Kõik korraga**. Lüliti **Ainult ikoonid (ilma siltideta)** töötab paigutusest sõltumatult ning eemaldab ka sõlmekaardilt hüpete ja kanali sildid (täispaigutuses); selle kõrval olev (i) nupp selgitab ikoone. Seadete eelvaade kajastab kõiki lüliteid korraga.
 
 ### Sõlme oleku näidikud
 
