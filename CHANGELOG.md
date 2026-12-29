@@ -45,6 +45,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * Czyszczenie bazy węzłów: pasek usuwania z urządzenia ma nasz wygląd z obrysem.
 * Komputer (Windows): po przywróceniu lub wybraniu okna aplikacja rysuje je od nowa — próba naprawy „powidoków” innych programów.
 * Komputer: po błędzie okna aplikacja odbudowuje je sama, zamiast pokazywać „Unknown error” i zostawiać okno nieodświeżone.
+* Komputer: zmiana rozdzielczości, odpięcie ekranu czy przełączenie okna nie zawieszają już aplikacji, okno nie otwiera się maleńkie, a przy starcie nie zacina się przez dużo danych.
 * Czat przy bardzo dużym interfejsie lub czcionce: nic na siebie nie nachodzi. Podpowiedź w polu pisania jest w jednej linii, a gdy jest bardzo ciasno, ramka odpowiedzi jest niższa i na ten czas zastępuje szybkie przyciski, nazwa rozmowy może zaś zająć dwie linie.
 
 #### Wersja v6 (2.8.6)
@@ -1396,6 +1397,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * Node database cleanup: the removal progress bar has our outlined look.
 * Desktop (Windows): the window is redrawn when you restore or return to it, an attempt to fix leftover pictures of other programs.
 * Desktop: after a window error the app rebuilds the window itself instead of showing “Unknown error” and leaving it not redrawn.
+* Desktop: changing the resolution, unplugging a screen or switching windows no longer hangs the app, the window no longer opens tiny, and a lot of data no longer stalls the start.
 * Chat with a very large interface or font: nothing lies on anything else. The hint in the message field stays on one line, and when space is very tight the reply card is lower and replaces the quick buttons while it is open, and the conversation name may take two lines.
 
 #### Version v6 (2.8.6)
