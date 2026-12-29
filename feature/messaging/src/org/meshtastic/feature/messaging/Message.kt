@@ -344,6 +344,8 @@ fun MessageScreen(
     val translationAvailable by viewModel.translationAvailable.collectAsStateWithLifecycle()
     val translationDialogState by viewModel.translationDialogState.collectAsStateWithLifecycle()
 
+    LaunchedEffect(contactKey) { Logger.i { "Wiadomości: otwarta rozmowa (${ContactKey(contactKey).logLabel})" } }
+
     // Read the stored draft before wiring the composer up, so its initial empty value cannot erase one.
     LaunchedEffect(contactKey) { viewModel.loadDraft(contactKey) }
 

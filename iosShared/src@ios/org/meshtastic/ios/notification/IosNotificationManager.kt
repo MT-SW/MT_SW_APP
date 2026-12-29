@@ -124,6 +124,7 @@ private class ForegroundBanner :
             return
         }
         val link = didReceiveNotificationResponse.notification.request.content.userInfo[USER_INFO_DEEP_LINK] as? String
+        Logger.i { "Powiadomienie: dotknięte, z celem: ${link != null}" }
         if (link != null) handleIosDeepLink(link)
         withCompletionHandler()
     }

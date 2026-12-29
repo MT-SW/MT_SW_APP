@@ -57,6 +57,7 @@ import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.currentLocaleCode
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.EventFirmwareEdition
 import org.meshtastic.core.model.MeshActivity
 import org.meshtastic.core.model.MyNodeInfo
@@ -75,6 +76,7 @@ import org.meshtastic.core.model.service.TracerouteResponse
 import org.meshtastic.core.model.util.MESHTASTIC_HOST
 import org.meshtastic.core.model.util.dispatchMeshtasticUri
 import org.meshtastic.core.model.util.isOtaStatusNotification
+import org.meshtastic.core.navigation.ContactsRoute
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.navigation.DeepLinkRouter
 import org.meshtastic.core.navigation.TopLevelDestination
@@ -235,6 +237,11 @@ class UIViewModel(
         // Try navigation routing first
         val navKeys = DeepLinkRouter.route(uri)
         if (navKeys != null) {
+            val chat = navKeys.filterIsInstance<ContactsRoute.Messages>().lastOrNull()
+            Logger.i {
+                "Link: ${navKeys.last()::class.simpleName}" +
+                    chat?.let { " (${ContactKey(it.contactKey).logLabel})" }.orEmpty()
+            }
             pendingRequests.navigate(navKeys)
             return
         }

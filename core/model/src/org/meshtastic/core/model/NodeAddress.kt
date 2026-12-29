@@ -107,6 +107,13 @@ value class ContactKey(val value: String) {
     val channelOrNull: Int?
         get() = if (isRetired) null else value.firstOrNull()?.takeIf { it.isDigit() }?.digitToInt()
 
+    /** MT_SW: what may be written to the log about a conversation: its channel and kind, never who it is with. */
+    val logLabel: String
+        get() {
+            val kind = if (addressString == NodeAddress.ID_BROADCAST) "grupowa" else "prywatna"
+            return "kanał ${channelOrNull ?: "-"}, $kind"
+        }
+
     /** The channel index (first character). Returns 0 if the key is empty or has no channel digit. */
     val channel: Int
         get() = channelOrNull ?: 0
