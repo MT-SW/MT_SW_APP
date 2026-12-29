@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -65,6 +64,7 @@ import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.SosBarScreen
@@ -200,8 +200,8 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                LinearProgressIndicator(
-                    progress = { progress.done.toFloat() / progress.total.coerceAtLeast(1) },
+                ProgressLine(
+                    progress = progress.done.toFloat() / progress.total.coerceAtLeast(1),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
