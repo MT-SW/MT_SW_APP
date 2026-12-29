@@ -1,3 +1,8 @@
+# 7 | Versio v7 (2.8.6)
+## better | Parannukset
+- Viestikenttä on kirjoittaessa vähemmän läpinäkyvä.
+## fix | Korjatut virheet
+- Keskustelu (kaikki versiot): kun avaat keskustelun, vain uudet viestit liukuvat esiin yksi kerrallaan omien väliin lähetettyjen viestien kanssa; jo luetut eivät enää liiku uudelleen.
 # 6 | Versio v6 (2.8.6)
 ## new | Uudet toiminnot
 - **Erillinen ikkuna laitteelle (tietokone ja selain).** Tallennetun laitteen kortin alla kohdassa „Yhdistä“ on „Avaa erillisessä ikkunassa“ (selaimessa „Avaa uudessa välilehdessä“): koko sovellus laitteen kanssa, omilla asetuksilla ja historialla, jotka voivat alkaa päänäkymän kopiolla. Yksi laite toimii kerrallaan vain yhdessä ikkunassa. Ei testattu laitteella. Niin kauan kuin se on auki näin, sitä ei voi valita eikä yhdistää mihinkään muualle (sen kohdalla lukee „Avoinna erillisessä ikkunassa“). Kun tuo ikkuna tai välilehti on suljettu, laitteen voi valita päänäkymässä uudelleen (kun „Katkaise yhteys“ on painettu, pysyy irrotettuna). Tällaisen laitteen kortissa on kaksi painiketta: punainen „Sulje ikkuna“ ja „Katkaise yhteys“, joka katkaisee yhteyden ja sulkee tuon ikkunan. Tekoälymallit moottoreineen sekä ladattu maasto ja rakennukset ovat kaikkien ikkunoiden yhteisiä, joten mitään ei ladata kahdesti; erillisessä ikkunassa poistaminen kysyy ensin vahvistusta. Yhdessä ikkunassa ladattu malli näkyy heti muissa, ja mallia, jota toinen ikkuna käyttää, ei voi poistaa. Päänäkymän „Tyhjennä kaikki sovelluksen tiedot“ varoittaa auki olevista erillisistä ikkunoista ja sulkee ne ennen poistamista. Erillinen ikkuna näyttää samat kolme paikkaa kuin päänäkymä (vain katseluun), eikä erikseen avatun laitteen lukemattomia viestejä lasketa päänäkymässä. Erillisessä ikkunassa ei ole laitelistaa eikä se lisää mitään: sen laitteella on vain „Sulje ikkuna“ ja „Katkaise yhteys“, ja päänäkymä hallitsee kaikkea. „Katkaise yhteys“ erillisessä ikkunassa sulkee sen myös; katkennut yhteys ei. Ikkunassa parhaillaan näkyvällä laitteella ei ole painiketta „Avaa erillisessä ikkunassa“. Muiden laitteiden kohdalla jokainen ikkuna näyttää, missä ne ovat juuri nyt: näytetään päänäkymässä tai toisessa ikkunassa, toimivat taustalla tai ovat irrotettuina. Päänäkymä pitää yhteyden laitteeseen aina, ja erillinen ikkuna käyttää sitä sen kautta, joten ikkunan avaaminen tai sulkeminen ei irrota laitetta koskaan. Päänäkymän on pysyttävä auki, ja radion laiteohjelmisto päivitetään päänäkymästä.
@@ -33,7 +38,6 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
-- Viestikenttä on kirjoittaessa vähemmän läpinäkyvä.
 - **Sujuvat laitekortit (kaikki versiot).** Painikkeet ja viivat kohdassa „Yhdistä“ häivyttyvät ja ilmestyvät pehmeästi, ja kortti vaihtaa korkeutta sujuvasti; animaatiot pois päältä mikään ei liiku.
 - **Yhteydet: „Poista luettelosta“ vain irrotetulle laitteelle.**
 - Tapahtumaikkunan otsikossa on holografinen kiilto, joka liikkuu puhelinta kallistaessa (Android 13 tai uudempi) tai hiirtä liikuttaessa.
@@ -155,7 +159,6 @@
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 - **Vähemmän ilmoituksia uusista viesteistä keskustelussa.** Ilmoitus ja luku alhaalla näkyvät vasta 10 uuden jälkeen; vähemmät liukuvat vain itsestään paikalle.
 ## fix | Korjatut virheet
-- Keskustelu (kaikki versiot): kun avaat keskustelun, vain uudet viestit liukuvat esiin yksi kerrallaan omien väliin lähetettyjen viestien kanssa; jo luetut eivät enää liiku uudelleen.
 - Selain, Bluetooth: jos yhteys epäonnistuu (esimerkiksi heikommalla Bluetooth-sovittimella), sovellus yrittää vielä kaksi kertaa ja toistaa epäonnistuneen luvun tai kirjoituksen.
 - Yhteydet: kortilta valittu laite menee heti sille kortille, ei ensimmäiseen vapaaseen.
 - Oikealta vasemmalle kirjoitettavissa kielissä lähetysnuoli ja sivunuolet osoittavat oikeaan suuntaan.

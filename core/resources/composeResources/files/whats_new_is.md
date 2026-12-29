@@ -1,3 +1,8 @@
+# 7 | Útgáfa v7 (2.8.6)
+## better | Endurbætur
+- Skilaboðareiturinn er minna gegnsær á meðan skrifað er.
+## fix | Lagfærðar villur
+- Spjall (allar útgáfur): þegar samtal er opnað renna aðeins nýju skilaboðin inn eitt af öðru, ásamt þínum sem send voru á milli; lesin skilaboð hreyfast ekki aftur.
 # 6 | Útgáfa v6 (2.8.6)
 ## new | Nýir eiginleikar
 - **Sérstakur gluggi fyrir tæki (tölva og vafri).** Undir spjaldi vistaðs tækis í „Tengjast“ er „Opna í sérstökum glugga“ (í vafranum „Opna í nýjum flipa“): allt forritið með þessu tæki, með eigin stillingum og feril, sem geta byrjað með afriti úr aðalglugganum. Eitt tæki virkar í einum glugga í einu. Ekki prófað á tæki. Meðan það er opið þannig er ekki hægt að velja það né tengja annars staðar (á þess stað stendur „Opið í sérstökum glugga“). Eftir að þeim glugga eða flipa er lokað er hægt að velja tækið aftur í aðalglugganum (eftir „Aftengja“ er það áfram aftengt). Á korti slíks tækis eru tveir hnappar: rauði „Loka glugganum“ og „Aftengja“, sem aftengir og lokar þeim glugga. AI-líkön ásamt vélum sínum og sótt landslag og byggingar eru sameiginleg öllum gluggum, þannig að ekkert er sótt tvisvar; í sérstökum glugga biður eyðing fyrst um staðfestingu. Líkan sem er sótt í einum glugga birtist strax í hinum, og líkan sem annar gluggi notar er ekki hægt að eyða. „Eyða öllum gögnum forritsins“ í aðalglugganum varar við opnum sérstökum gluggum og lokar þeim áður en eytt er. Sérstaki glugginn sýnir sömu þrjá staði og aðalglugginn (aðeins til áhorfs), og ólesin skilaboð tækis sem er opnað sérstaklega eru ekki talin í aðalglugganum. Sérstaki glugginn hefur engan tækjalista og bætir engu við: tækið hans hefur aðeins „Loka glugganum“ og „Aftengja“, og aðalglugginn stýrir öllu. „Aftengja“ í sérstakan glugga lokar honum líka; týnd tenging gerir það ekki. Tækið sem er sýnt í glugganum núna hefur ekki hnappinn „Opna í sérstökum glugga“. Fyrir hin tækin sýnir hver gluggi hvar þau eru núna: sýnd í aðalglugganum eða öðrum glugga, vinna í bakgrunni eða eru aftengd. Aðalglugginn heldur alltaf tengingunni við tækið og sérstaki glugginn notar hana í gegnum hann, þannig að opnun eða lokun glugga aftengir tækið aldrei. Aðalglugginn verður að vera opinn og fastbúnaður útvarpsins er uppfærður úr aðalglugganum.
@@ -33,7 +38,6 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
-- Skilaboðareiturinn er minna gegnsær á meðan skrifað er.
 - **Mjúk tækjaspjöld (allar útgáfur).** Hnappar og línur á spjöldunum í „Tengjast“ dofna og birtast mjúklega og spjaldið breytir hæð mjúklega; með hreyfimyndir slökkt hreyfist ekkert.
 - **Tengingar: „Fjarlægja af listanum“ aðeins fyrir aftengt tæki.**
 - Haus viðburðargluggans hefur hólógrafískan gljáa sem hreyfist þegar símanum er hallað (Android 13 og nýrra) eða músin er hreyfð.
@@ -155,7 +159,6 @@
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 - **Færri tilkynningar um ný skilaboð í samtali.** Tilkynningin og talan neðst birtast aðeins frá 10 nýjum; færri renna einfaldlega inn af sjálfu sér.
 ## fix | Lagfærðar villur
-- Spjall (allar útgáfur): þegar samtal er opnað renna aðeins nýju skilaboðin inn eitt af öðru, ásamt þínum sem send voru á milli; lesin skilaboð hreyfast ekki aftur.
 - Vafri, Bluetooth: ef tenging mistekst (til dæmis með veikari Bluetooth-millistykki) reynir forritið tvisvar í viðbót og endurtekur misheppnaðan lestur eða ritun.
 - Tengingar: tæki sem er valið á spjaldi fer strax á það spjald, ekki á það fyrsta laust.
 - Í tungumálum sem skrifuð eru frá hægri til vinstri vísa senda-örin og hliðarörvarnar í rétta átt.

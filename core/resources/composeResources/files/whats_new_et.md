@@ -1,3 +1,8 @@
+# 7 | Versioon v7 (2.8.6)
+## better | Täiustused
+- Sõnumi väli on kirjutamise ajal vähem läbipaistev.
+## fix | Parandatud vead
+- Vestlus (kõik versioonid): vestluse avamisel libisevad ükshaaval sisse ainult uued sõnumid koos nende vahel saadetud enda omadega; loetud sõnumid enam uuesti ei liigu.
 # 6 | Versioon v6 (2.8.6)
 ## new | Uued funktsioonid
 - **Seadme eraldi aken (arvuti ja brauser).** Salvestatud seadme kaardi all jaotises „Ühenda“ on „Ava eraldi aknas“ (brauseris „Ava uuel vahelehel“): kogu rakendus selle seadmega, oma seadete ja ajalooga, mis võivad alata peamise akna koopiaga. Üks seade töötab korraga ainult ühes aknas. Pole seadmel katsetatud. Kuni see on nii avatud, ei saa seda kusagil mujal valida ega ühendada (selle kohal on «Avatud eraldi aknas»). Pärast selle akna või vahelehe sulgemist saab seadme peaaknas uuesti valida (pärast „Katkesta ühendus“ jääb lahti ühendatuks). Sellise seadme kaardil on kaks nuppu: punane „Sulge aken“ ja „Katkesta ühendus“, mis katkestab ühenduse ja sulgeb selle akna. AI mudelid koos mootoritega ning allalaaditud maastik ja hooned on kõigi akende ühised, nii et midagi ei laadita kaks korda; eraldi aknas küsitakse kustutamisel enne kinnitust. Ühes aknas allalaaditud mudel ilmub kohe teistesse ja mudelit, mida kasutab teine aken, ei saa kustutada. Peaaknas „Kustuta kõik rakenduse andmed“ hoiatab avatud eraldi akende eest ja sulgeb need enne kustutamist. Eraldi aken näitab samu kolme kohta mis peaaken (ainult vaatamiseks) ning eraldi avatud seadme lugemata sõnumeid peaaknas ei arvestata. Eraldi aknal pole seadmete loendit ega see midagi juurde ei too: selle seadmel on ainult „Sulge aken“ ja „Katkesta ühendus“ ning peaaken haldab kõike. „Katkesta ühendus“ eraldi aknas sulgeb selle samuti; katkenud ühendus ei sulge. Aknas praegu kuvatud seadmel pole nuppu „Ava eraldi aknas“. Teiste seadmete puhul näitab iga aken, kus need praegu on: kuvatud peaaknas või teises aknas, töötavad taustal või on lahti ühendatud. Peaaken hoiab seadmega ühendust alati ja eraldi aken kasutab seda selle kaudu, seega akna avamine või sulgemine seadet kunagi lahti ei ühenda. Peaaken peab jääma lahti ning raadio püsivara uuendatakse peaaknast.
@@ -33,7 +38,6 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
-- Sõnumi väli on kirjutamise ajal vähem läbipaistev.
 - **Sujuvad seadmekaardid (kõik versioonid).** Nupud ja jooned kaartidel jaotises „Ühenda“ kaovad ja ilmuvad pehmelt ning kaart muudab kõrgust sujuvalt; animatsioonide väljalülitamisel ei liigu miski.
 - **Ühendused: „Eemalda loendist“ ainult lahtiühendatud seadmele.**
 - Sündmuse akna päises on holograafiline läige, mis liigub telefoni kallutamisel (Android 13 ja uuem) või hiire liigutamisel.
@@ -155,7 +159,6 @@
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 - **Vähem teateid uutest sõnumitest vestluses.** Teade ja arv all ilmuvad alles alates 10 uuest; vähem libiseb lihtsalt ise sisse.
 ## fix | Parandatud vead
-- Vestlus (kõik versioonid): vestluse avamisel libisevad ükshaaval sisse ainult uued sõnumid koos nende vahel saadetud enda omadega; loetud sõnumid enam uuesti ei liigu.
 - Brauser, Bluetooth: kui ühendus ebaõnnestub (näiteks nõrgema Bluetooth-adapteriga), proovib rakendus veel kaks korda ja kordab ebaõnnestunud lugemist või kirjutamist.
 - Ühendused: kaardil valitud seade läheb kohe sellele kaardile, mitte esimesele vabale.
 - Paremalt vasakule kirjutatavates keeltes näitavad saatmise nool ja külgnooled õiges suunas.

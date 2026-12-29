@@ -1,3 +1,8 @@
+# 7 | Različica v7 (2.8.6)
+## better | Izboljšave
+- Polje za sporočilo je med pisanjem manj prosojno.
+## fix | Odpravljene napake
+- Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.
 # 6 | Različica v6 (2.8.6)
 ## new | Nove funkcije
 - **Ločeno okno za napravo (računalnik in brskalnik).** Pod kartico naprave v »Poveži« je »Odpri v ločenem oknu« (v brskalniku »v novem zavihku«): cela aplikacija z to napravo, z lastnimi nastavitvami in zgodovino, ki se lahko začne kot kopija glavnega okna. Ena naprava deluje v enem oknu naenkrat. Na napravi ni preizkušeno. Dokler je odprta ločeno, je ni mogoče izbrati ali povezati nikjer drugje (tam piše »Odprto v ločenem oknu«). Ko se okno zapre, se vrne samo. Na kartici naprave, odprte ločeno, sta dva gumba: rdeči »Zapri okno« (v brskalniku »Zapri zavihek«) in »Odklopi«, ki napravo odklopi in samo zapre to okno. Modeli UI z motorji ter preneseni teren in stavbe so skupni vsem oknom, zato se ne prenašajo dvakrat; v ločenem oknu je za njihovo brisanje potrebna potrditev. Model, prenesen v enem oknu, se prikaže v drugih, model, ki ga uporablja drugo okno, pa ni mogoče izbrisati. »Izbriši vse podatke aplikacije« v glavnem oknu opozori na odprta ločena okna in jih pred brisanjem zapre. Ko se to okno ali zavihek zapre, ga je v glavnem oknu spet mogoče izbrati (po »Prekini povezavo« ostane prekinjeno). Ločeno okno prikazuje ista tri mesta kot glavno (samo za ogled), neprebrana sporočila naprave, odprte ločeno, pa se v glavnem oknu ne štejejo. Ločeno okno nima seznama naprav in ničesar ne dodaja: njegova naprava ima le »Zapri okno« in »Prekini povezavo«, vse pa upravlja glavno okno. »Prekini povezavo« v ločenem oknu ga tudi zapre; izgubljena povezava ne. Naprava, ki je zdaj prikazana v oknu, nima gumba »Odpri v ločenem oknu«. Pri drugih napravah vsako okno prikazuje, kje so trenutno: prikazane v glavnem ali drugem oknu, delujejo v ozadju ali pa so prekinjene. Glavno okno vedno drži povezavo z napravo, ločeno okno pa jo uporablja prek njega, zato odpiranje ali zapiranje okna naprave nikoli ne odklopi. Glavno okno mora ostati odprto, vdelana programska oprema radia pa se posodablja iz glavnega okna.
@@ -33,7 +38,6 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
-- Polje za sporočilo je med pisanjem manj prosojno.
 - **Gladke kartice naprav (vse različice).** Gumbi in črte na karticah v »Poveži« se nežno pojavljajo in izginjajo, kartica pa gladko spreminja višino; ob izklopljenih animacijah se nič ne premika.
 - **Povezave: »Odstrani s seznama« samo pri prekinjeni napravi.**
 - Glava okna o dogodku ima holografski lesk, ki se premika ob nagibanju telefona (Android 13 in novejši) ali premikanju miške.
@@ -155,7 +159,6 @@
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 - **Manj obvestil o novih sporočilih v pogovoru.** Obvestilo in število spodaj se prikažeta šele od 10 novih; manjše število se preprosto samo zdrsne noter.
 ## fix | Odpravljene napake
-- Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.
 - Brskalnik, Bluetooth: če povezava ne uspe (na primer s šibkejšim vmesnikom Bluetooth), aplikacija poskusi še dvakrat in ponovi neuspelo branje ali pisanje.
 - Povezave: naprava, izbrana na kartici, gre takoj na to kartico, ne na prvo prosto.
 - V jezikih, pisanih od desne proti levi, puščica za pošiljanje in stranski puščici kažejo v pravo smer.

@@ -1,3 +1,8 @@
+# 7 | Versjon v7 (2.8.6)
+## better | Forbedringer
+- Meldingsfeltet er mindre gjennomsiktig mens du skriver.
+## fix | Rettede feil
+- Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.
 # 6 | Versjon v6 (2.8.6)
 ## new | Nye funksjoner
 - **Eget vindu for en enhet (datamaskin og nettleser).** Under kortet til en enhet i «Koble til» finnes «Åpne i eget vindu» (i nettleseren «i ny fane»): hele appen med den enheten, med egne innstillinger og historikk, som kan starte som en kopi av hovedvinduets. Én enhet fungerer i ett vindu om gangen. Ikke testet på en enhet. Mens den er åpnet separat, kan den ikke velges eller kobles til noe annet sted (der står «Åpnet i et eget vindu»). Den kommer tilbake av seg selv når vinduet lukkes. På kortet til en enhet som er åpnet separat finnes to knapper: en rød «Lukk vindu» (i nettleseren «Lukk fane») og «Koble fra», som kobler fra enheten og lukker det vinduet av seg selv. AI-modellene med motorene, og det nedlastede terrenget og bygningene, deles av alle vinduene, så de lastes ikke ned to ganger; i et eget vindu krever sletting av dem bekreftelse. En modell lastet ned i ett vindu vises i de andre, og en modell som et annet vindu bruker, kan ikke slettes. «Slett alle appdata» i hovedvinduet advarer om åpne egne vinduer og lukker dem før sletting. Etter at det vinduet eller fanen er lukket, kan enheten velges igjen i hovedvinduet (etter «Koble fra» er den frakoblet). Det egne vinduet viser de samme tre stedene som hovedvinduet (bare visning), og uleste meldinger fra en enhet som er åpnet separat, telles ikke i hovedvinduet. Det egne vinduet har ingen enhetsliste og legger ikke til noe: enheten i det har bare «Lukk vindu» og «Koble fra», og hovedvinduet administrerer alt. «Koble fra» i det egne vinduet lukker også det; et tapt samband gjør ikke det. Enheten som vises i vinduet nå, har ingen knapp «Åpne i eget vindu». For de andre enhetene viser hvert vindu hvor de er akkurat nå: vist i hovedvinduet eller et annet vindu, kjører i bakgrunnen, eller frakoblet. Hovedvinduet holder alltid forbindelsen til enheten, og det separate vinduet bruker den gjennom den, så å åpne eller lukke et vindu kobler aldri fra enheten. Hovedvinduet må være åpent, og fastvaren i radioen oppdateres fra hovedvinduet.
@@ -33,7 +38,6 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
-- Meldingsfeltet er mindre gjennomsiktig mens du skriver.
 - **Jevne enhetskort (alle versjoner).** Knapper og linjer på kortene i «Koble til» toner rolig ut og inn, og kortet endrer høyde jevnt; når animasjoner er av, beveger ingenting seg.
 - **Tilkoblinger: «Fjern fra listen» bare for en frakoblet enhet.**
 - Overskriften i arrangementsvinduet har en holografisk glans som beveger seg når du vipper telefonen (Android 13 og nyere) eller flytter musen.
@@ -155,7 +159,6 @@
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 - **Færre varsler om nye meldinger i en samtale.** Varselet og tallet nederst vises bare fra 10 nye; færre glir bare inn av seg selv.
 ## fix | Rettede feil
-- Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.
 - Nettleser, Bluetooth: hvis tilkoblingen mislykkes (for eksempel med en svakere Bluetooth-adapter), prøver appen to ganger til og gjentar mislykket lesing eller skriving.
 - Tilkoblinger: en enhet valgt på et kort går straks til det kortet, ikke til det første ledige.
 - I språk som skrives fra høyre til venstre peker sendepilen og sidepilene riktig vei.

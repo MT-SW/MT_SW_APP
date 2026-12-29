@@ -1,3 +1,8 @@
+# 7 | Versión v7 (2.8.6)
+## better | Mejoras
+- El campo de mensaje es menos transparente mientras escribes.
+## fix | Errores corregidos
+- Chat (todas las versiones): al abrir una conversación solo entran, uno a uno, los mensajes nuevos, junto con los tuyos enviados entre ellos; los ya leídos no vuelven a moverse.
 # 6 | Versión v6 (2.8.6)
 ## new | Nuevas funciones
 - **Ventana aparte para un dispositivo (ordenador y navegador).** Debajo de la tarjeta de un dispositivo guardado en «Conectar» está «Abrir en una ventana aparte» (en el navegador «Abrir en una pestaña nueva»): toda la aplicación con ese dispositivo, con sus propios ajustes e historial, que pueden empezar con una copia de la ventana principal. Un dispositivo funciona en una sola ventana a la vez. No probado en un dispositivo. Mientras esté abierto así, no se puede elegir ni conectar en ningún otro sitio (en su lugar aparece «Abierto en una ventana aparte»). Tras cerrar esa ventana o pestaña se puede volver a elegir en la ventana principal (tras «Desconectar» se queda desconectado). En la tarjeta de un dispositivo así hay dos botones: el rojo «Cerrar ventana» y «Desconectar», que desconecta y cierra esa ventana. Los modelos de IA con sus motores, y el terreno y los edificios descargados, los comparten todas las ventanas, así que no se descargan dos veces; en una ventana aparte, borrarlos pide confirmación primero. Un modelo descargado en una ventana aparece enseguida en las demás, y un modelo que usa otra ventana no se puede borrar. «Borrar todos los datos de la aplicación» en la ventana principal avisa de las ventanas aparte abiertas y las cierra antes de borrar. La ventana aparte muestra los mismos tres lugares que la principal (solo para ver), y los mensajes no leídos de un dispositivo abierto aparte no se cuentan en la ventana principal. La ventana aparte no tiene lista de dispositivos y no añade nada: su dispositivo solo tiene «Cerrar ventana» y «Desconectar», y la ventana principal lo gestiona todo. «Desconectar» en la ventana aparte también la cierra; una conexión perdida, no. El dispositivo que se muestra ahora en la ventana no tiene el botón «Abrir en una ventana aparte». Para los demás dispositivos, cada ventana muestra dónde están ahora: mostrados en la ventana principal u otra ventana, funcionando en segundo plano o desconectados. La ventana principal siempre mantiene la conexión con el dispositivo y la ventana aparte la usa a través de ella, así que abrir o cerrar una ventana nunca desconecta el dispositivo. La ventana principal tiene que quedar abierta, y el firmware de la radio se actualiza desde la principal.
@@ -33,7 +38,6 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
-- El campo de mensaje es menos transparente mientras escribes.
 - **Tarjetas de dispositivo suaves (todas las versiones).** Los botones y las líneas de las tarjetas en «Conectar» se desvanecen y reaparecen suavemente, y la tarjeta cambia de altura con suavidad; con las animaciones apagadas no se mueve nada.
 - **Conexiones: «Quitar de la lista» solo para un dispositivo desconectado.**
 - La cabecera de la ventana del evento tiene un brillo holográfico que se mueve al inclinar el teléfono (Android 13 o posterior) o mover el ratón.
@@ -155,7 +159,6 @@
 - Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 - **Menos avisos de mensajes nuevos en una conversación.** El aviso y el número de abajo aparecen solo a partir de 10 nuevos; con menos, simplemente se desliza solo.
 ## fix | Errores corregidos
-- Chat (todas las versiones): al abrir una conversación solo entran, uno a uno, los mensajes nuevos, junto con los tuyos enviados entre ellos; los ya leídos no vuelven a moverse.
 - Navegador, Bluetooth: si falla la conexión (por ejemplo, con un adaptador Bluetooth débil), la aplicación lo intenta dos veces más y repite las lecturas o escrituras fallidas.
 - Conexiones: un dispositivo elegido en una tarjeta va enseguida a esa tarjeta, no a la primera libre.
 - En idiomas de derecha a izquierda, la flecha de envío y las flechas laterales apuntan al lado correcto.

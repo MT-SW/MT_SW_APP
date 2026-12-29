@@ -1,3 +1,8 @@
+# 7 | v7 versija (2.8.6)
+## better | Patobulinimai
+- Rašant žinutės laukas yra mažiau permatomas.
+## fix | Ištaisytos klaidos
+- Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.
 # 6 | v6 versija (2.8.6)
 ## new | Naujos funkcijos
 - **Atskiras langas įrenginiui (kompiuteris ir naršyklė).** Įrenginio kortelėje skiltyje „Prisijungti“ yra „Atidaryti atskirame lange“ (naršyklėje „naujame skirtuke“): visa programėlė su tuo įrenginiu, su savo nustatymais ir istorija, kuri gali prasidėti kaip pagrindinio lango kopija. Vienas įrenginys veikia viename lange vienu metu. Įrenginyje neišbandyta. Kol jis atidarytas atskirai, jo negalima pasirinkti ar prijungti niekur kitur (toje vietoje rodoma „Atidarytas atskirame lange“). Uždarius langą, jis grįžta savaime. Atskirai atidaryto įrenginio kortelėje yra du mygtukai: raudonas „Uždaryti langą“ (naršyklėje „Uždaryti skirtuką“) ir „Atjungti“, kuris atjungia įrenginį ir pats uždaro tą langą. AI modeliai su varikliais, taip pat atsisiųstas reljefas ir pastatai yra bendri visiems langams, todėl jie neatsisiunčiami antrą kartą; atskirame lange jų ištrynimui reikia patvirtinimo. Viename lange atsisiųstas modelis rodomas ir kituose, o modelio, kurį naudoja kitas langas, ištrinti negalima. „Išvalyti visus programos duomenis“ pagrindiniame lange įspėja apie atidarytus atskirus langus ir prieš trynimą juos uždaro. Tą langą ar skirtuką uždarius, įrenginį vėl galima pasirinkti pagrindiniame lange (po „Atjungti“ lieka atjungtas). Atskirame lange rodomos tos pačios trys vietos kaip ir pagrindiniame (tik peržiūrai), o atskirai atidaryto įrenginio neskaitytos žinutės pagrindiniame lange neskaičiuojamos. Atskirame lange nėra įrenginių sąrašo ir nieko papildomai nėra: jo įrenginys turi tik „Uždaryti langą“ ir „Atjungti“, o viską tvarko pagrindinis langas. „Atjungti“ atskirame lange taip pat uždaro jį; prarastas ryšys – ne. Įrenginys, šiuo metu rodomas šiame lange, neturi mygtuko „Atidaryti atskirame lange“. Kitiems įrenginiams kiekvienas langas rodo, kur jie yra dabar: rodomi pagrindiniame ar kitame lange, veikia fone arba yra atjungti. Pagrindinis langas visada laiko ryšį su įrenginiu, o atskiras langas naudoja jį per jį, todėl langų atidarymas ar uždarymas įrenginio niekada neatjungia. Pagrindinis langas turi likti atidarytas, o radijo programinė įranga atnaujinama iš pagrindinio.
@@ -33,7 +38,6 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
-- Rašant žinutės laukas yra mažiau permatomas.
 - **Sklandžios įrenginių kortelės (visos versijos).** „Prijungti“ kortelių mygtukai ir linijos švelniai išnyksta ir vėl atsiranda, o kortelės aukštis keičiasi sklandžiai; išjungus animacijas, niekas nejuda.
 - **Prijungimai: „Pašalinti iš sąrašo“ tik atjungtam įrenginiui.**
 - Renginio lango antraštė turi holografinį blizgesį, kuris juda pakreipus telefoną („Android 13“ ir naujesnė) arba judinant pelę.
@@ -155,7 +159,6 @@
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 - **Mažiau pranešimų apie naujas žinutes pokalbyje.** Pranešimas ir skaičius apačioje rodomi tik nuo 10 naujų; mažesnis skaičius tiesiog pats įslysta.
 ## fix | Ištaisytos klaidos
-- Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.
 - Naršyklė, „Bluetooth“: nepavykus prisijungti (pvz., su silpnesniu „Bluetooth“ adapteriu), programa bando dar du kartus ir pakartoja nepavykusį skaitymą ar rašymą.
 - Prijungimai: kortelėje pasirinktas įrenginys iš karto patenka į tą kortelę, o ne į pirmą laisvą.
 - Kalbose, rašomose iš dešinės į kairę, siuntimo rodyklė ir šoninės rodyklės rodo teisinga kryptimi.

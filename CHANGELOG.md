@@ -20,6 +20,16 @@ Wpisy niżej opisują wyłącznie to, co ten fork dokłada do oryginału, od poc
 
 Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokazuje okno „Nowości w aplikacji”).
 
+#### Wersja v7 (2.8.6)
+
+##### Ulepszenia
+
+* Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
+
+##### Poprawione błędy
+
+* **Czat (wszystkie wersje).** Po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
+
 #### Wersja v6 (2.8.6)
 
 ##### Nowe funkcje
@@ -68,7 +78,6 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
-* Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 * **Czyszczenie węzłów (wszystkie wersje).** Przy usuwaniu z radia widać pasek postępu, kilka usunięć czeka naraz na odpowiedź radia (szybciej), a niepotwierdzone są zapisane i ponawiane po każdym połączeniu.
 * Linux: przy AppImage nie powstaje już dodatkowy plik `.zsync`.
 * **Płynne karty urządzeń (wszystkie wersje).** Wszystko na kartach w „Połącz” (przyciski, napisy, ikony, siła sygnału, karty) zmienia się łagodnie, a karta płynnie zmienia wysokość; przy wyłączonych animacjach bez ruchu.
@@ -164,7 +173,6 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
-* **Czat (wszystkie wersje).** Po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 * **Przeglądarka: Bluetooth na słabszych kartach.** Nieudane łączenie jest powtarzane jeszcze dwa razy, a nieudany odczyt, zapis i włączenie powiadomień są ponawiane, także przy aktualizacji urządzenia. Niedokończona próba nie blokuje już karty, a dziennik pokazuje każdy krok. Niesprawdzone na urządzeniu.
 * Połączenia: urządzenie wybrane na karcie od razu trafia na tę kartę, a nie na pierwszą wolną.
 * Wyszukiwanie w rozmowie przewija teraz także do ostatniego wyniku.
@@ -1346,6 +1354,16 @@ The entries below describe only what this fork adds on top of the original, from
 
 The main things of every version, split by kind of change (the "What's new in the app" window shows the same).
 
+#### Version v7 (2.8.6)
+
+##### Improvements
+
+* The message field is less see-through while you are writing.
+
+##### Fixed bugs
+
+* **Chat (all versions).** On opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
+
 #### Version v6 (2.8.6)
 
 ##### New features
@@ -1394,7 +1412,6 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
-* The message field is less see-through while you are writing.
 * **Node cleanup (all versions).** A progress bar shows the removal from the radio, several removals wait for the radio's answer at once (faster), and unconfirmed ones are kept and retried after every connection.
 * Linux: the extra `.zsync` file is no longer made with the AppImage.
 * **Smooth device cards (all versions).** Everything on the cards in “Connect” (buttons, lines, icons, signal strength, the cards themselves) changes gently and the card changes height smoothly; with animations off nothing moves.
@@ -1490,7 +1507,6 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
-* **Chat (all versions).** On opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 * **Browser: Bluetooth on weaker adapters.** A failed connect is tried twice more, and a failed read, write or notification start is repeated, also during a device update. An unfinished attempt no longer keeps the adapter busy, and the log shows every step. Not tested on a device.
 * Connections: a device picked on a card goes to that card at once, not to the first free one.
 * Search in a conversation now also scrolls to the last result.

@@ -1,3 +1,8 @@
+# 7 | Version v7 (2.8.6)
+## better | Verbesserungen
+- Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.
+## fix | Behobene Fehler
+- Chat (alle Versionen): Beim Öffnen einer Unterhaltung gleiten nur die neuen Nachrichten nacheinander herein, samt den eigenen, die dazwischen gesendet wurden; Gelesenes bewegt sich nicht erneut.
 # 6 | Version v6 (2.8.6)
 ## new | Neue Funktionen
 - **Eigenes Fenster für ein Gerät (Computer und Browser).** Unter der Karte eines Geräts in „Verbindung herstellen“ gibt es „In einem eigenen Fenster öffnen“ (im Browser „In einem neuen Tab öffnen“): die ganze App mit diesem Gerät, mit eigenen Einstellungen und eigenem Verlauf, die mit einer Kopie aus dem Hauptfenster starten können. Ein Gerät arbeitet immer nur in einem Fenster gleichzeitig. Nicht am Gerät getestet. Solange es so geöffnet ist, kann es nirgendwo sonst ausgewählt oder verbunden werden (an seiner Stelle steht „In einem eigenen Fenster geöffnet“). Nach dem Schließen dieses Fensters oder Tabs kann es im Hauptfenster wieder ausgewählt werden (nach „Trennen“ bleibt es getrennt). Auf der Karte eines solchen Geräts gibt es zwei Tasten: das rote „Fenster schließen“ und „Verbindung trennen“, das trennt und dieses Fenster schließt. KI-Modelle mit ihren Engines sowie das heruntergeladene Gelände und die Gebäude werden von allen Fenstern gemeinsam genutzt, sodass nichts zweimal geladen wird; in einem eigenen Fenster fragt das Löschen zuerst nach. Ein in einem Fenster heruntergeladenes Modell erscheint sofort in den anderen, und ein Modell, das ein anderes Fenster verwendet, kann nicht gelöscht werden. „Alle Daten der App löschen“ im Hauptfenster warnt vor offenen eigenen Fenstern und schließt sie vor dem Löschen. Das eigene Fenster zeigt dieselben drei Orte wie das Hauptfenster (nur zum Ansehen), und ungelesene Nachrichten eines separat geöffneten Geräts werden im Hauptfenster nicht mitgezählt. Das eigene Fenster hat keine Geräteliste und fügt nichts hinzu: sein Gerät hat nur „Fenster schließen“ und „Trennen“, und das Hauptfenster verwaltet alles. „Trennen“ im eigenen Fenster schließt es ebenfalls; eine verlorene Verbindung nicht. Das gerade im Fenster angezeigte Gerät hat keine Schaltfläche „In einem eigenen Fenster öffnen“. Bei den anderen Geräten zeigt jedes Fenster, wo sie gerade sind: im Hauptfenster oder einem anderen Fenster angezeigt, im Hintergrund aktiv oder getrennt. Das Hauptfenster hält immer die Verbindung zum Gerät, und das eigene Fenster nutzt sie darüber, daher trennt das Öffnen oder Schließen eines Fensters das Gerät nie. Das Hauptfenster muss geöffnet bleiben, und die Firmware des Funkgeräts wird über das Hauptfenster aktualisiert.
@@ -33,7 +38,6 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
-- Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.
 - **Sanfte Gerätekarten (alle Versionen).** Schaltflächen und Linien auf den Karten in „Verbindung herstellen“ blenden sanft ein und aus, und die Karte ändert ihre Höhe weich; bei ausgeschalteten Animationen bewegt sich nichts.
 - **Verbindungen: „Aus der Liste entfernen“ nur bei einem getrennten Gerät.**
 - Die Kopfzeile des Veranstaltungsfensters hat einen holografischen Glanz, der sich beim Neigen des Telefons (ab Android 13) oder beim Bewegen der Maus verändert.
@@ -155,7 +159,6 @@
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 - **Weniger Hinweise auf neue Nachrichten in einem Gespräch.** Der Hinweis und die Zahl unten erscheinen erst ab 10 neuen; weniger gleiten einfach von selbst herein.
 ## fix | Behobene Fehler
-- Chat (alle Versionen): Beim Öffnen einer Unterhaltung gleiten nur die neuen Nachrichten nacheinander herein, samt den eigenen, die dazwischen gesendet wurden; Gelesenes bewegt sich nicht erneut.
 - Browser, Bluetooth: Schlägt die Verbindung fehl (z. B. mit einem schwächeren Bluetooth-Adapter), versucht die App es noch zweimal und wiederholt fehlgeschlagenes Lesen oder Schreiben.
 - Verbindungen: Ein auf einer Karte gewähltes Gerät kommt sofort auf diese Karte, nicht auf die erste freie.
 - In Sprachen mit Schreibrichtung von rechts nach links zeigen der Sendepfeil und die Seitenpfeile in die richtige Richtung.

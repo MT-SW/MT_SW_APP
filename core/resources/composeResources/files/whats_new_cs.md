@@ -1,3 +1,8 @@
+# 7 | Verze v7 (2.8.6)
+## better | Vylepšení
+- Pole pro psaní zprávy je při psaní méně průhledné.
+## fix | Opravené chyby
+- Chat (všechny verze): po otevření konverzace postupně přijíždějí jen nové zprávy i s vašimi odeslanými mezi nimi; přečtené se už znovu nepohybují.
 # 6 | Verze v6 (2.8.6)
 ## new | Nové funkce
 - **Samostatné okno pro zařízení (počítač a prohlížeč).** Pod kartou uloženého zařízení v „Připojit“ je „Otevřít v samostatném okně“ (v prohlížeči „Otevřít v nové kartě“): celá aplikace s tímto zařízením, s vlastním nastavením a historií, které mohou začít s kopií z hlavního okna. Jedno zařízení funguje naráz jen v jednom okně. Nebylo ověřeno na zařízení. Dokud je takto otevřené, nelze jej vybrat ani připojit nikde jinde (na jeho místě je vidět „Otevřeno v samostatném okně“). Po zavření toho okna nebo karty jej lze znovu vybrat v hlavním okně (po „Odpojit“ zůstane odpojeno). Na kartě takového zařízení jsou dvě tlačítka: červené „Zavřít okno“ a „Odpojit“, které odpojí a zavře to okno. Modely AI s jejich enginy a stažený terén a budovy sdílejí všechna okna, takže se nestahují dvakrát; v samostatném okně se jejich smazání nejdřív potvrzuje. Model stažený v jednom okně je hned vidět v ostatních a model, který používá jiné okno, nelze smazat. „Vymazat všechna data aplikace“ v hlavním okně upozorní na otevřená samostatná okna a před smazáním je zavře. Samostatné okno ukazuje stejná tři místa jako hlavní (jen k prohlížení) a nepřečtené zprávy zařízení otevřeného samostatně se v hlavním okně nepočítají. Samostatné okno nemá seznam zařízení a nic nepřidává: jeho zařízení má jen „Zavřít okno“ a „Odpojit“ a hlavní okno spravuje všechno. „Odpojit“ v samostatném okně jej také zavře; ztracené spojení ne. Zařízení zobrazené v okně nemá tlačítko „Otevřít v samostatném okně“. Pro ostatní zařízení každé okno ukazuje, kde právě jsou: zobrazená v hlavním nebo jiném okně, pracující na pozadí, nebo odpojená. Hlavní okno vždy drží spojení se zařízením a samostatné ho používá prostřednictvím něj, takže otevření nebo zavření okna zařízení nikdy neodpojí. Hlavní okno musí zůstat otevřené a firmware rádia se aktualizuje z hlavního okna.
@@ -33,7 +38,6 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
-- Pole pro psaní zprávy je při psaní méně průhledné.
 - **Plynulé karty zařízení (všechny verze).** Tlačítka a čáry na kartách v „Připojit“ jemně mizí a znovu se objevují a karta plynule mění výšku; při vypnutých animacích se nic nehýbe.
 - **Připojení: „Odebrat ze seznamu“ jen u odpojeného zařízení.**
 - Záhlaví okna o události má holografický lesk, který se pohybuje při naklánění telefonu (Android 13 a novější) nebo pohybu myši.
@@ -155,7 +159,6 @@
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 - **Méně upozornění na nové zprávy v konverzaci.** Upozornění a počet dole se zobrazí až od 10 nových; menší počet se jen sám zasune.
 ## fix | Opravené chyby
-- Chat (všechny verze): po otevření konverzace postupně přijíždějí jen nové zprávy i s vašimi odeslanými mezi nimi; přečtené se už znovu nepohybují.
 - Prohlížeč, Bluetooth: když se spojení nepodaří (například se slabším adaptérem Bluetooth), aplikace to zkusí ještě dvakrát a neúspěšné čtení nebo zápis zopakuje.
 - Připojení: zařízení vybrané na kartě se hned přesune na tu kartu, ne na první volnou.
 - V jazycích psaných zprava doleva míří šipka odeslání a boční šipky správným směrem.

@@ -1,3 +1,8 @@
+# 7 | Version v7 (2.8.6)
+## better | Förbättringar
+- Meddelandefältet är mindre genomskinligt medan du skriver.
+## fix | Åtgärdade fel
+- Chatt (alla versioner): när du öppnar en konversation glider bara de nya meddelandena in ett i taget, tillsammans med dina egna som skickats emellan; lästa meddelanden rör sig inte igen.
 # 6 | Version v6 (2.8.6)
 ## new | Nya funktioner
 - **Eget fönster för en enhet (dator och webbläsare).** Under enhetens kort i „Anslut“ finns „Öppna i eget fönster“ (i webbläsaren „i ny flik“): hela appen med den enheten, med egna inställningar och historik, som kan börja som en kopia av huvudfönstret. En enhet fungerar i ett fönster i taget. Inte testad på en enhet. Medan den är öppen separat kan den inte väljas eller anslutas någon annanstans (där står „Öppnad i eget fönster”). När fönstret stängs kommer den tillbaka av sig själv. På kortet för en enhet som öppnats separat finns två knappar: en röd „Stäng fönster” (i webbläsaren „Stäng flik”) och „Koppla från”, som kopplar från enheten och stänger det fönstret av sig själv. AI-modellerna med sina motorer, och det nedladdade terrängen och byggnaderna, delas av alla fönster, så de laddas inte ner två gånger; i ett eget fönster krävs bekräftelse för att radera dem. En modell som laddats ner i ett fönster visas i de andra, och en modell som ett annat fönster använder går inte att radera. „Radera all appdata“ i huvudfönstret varnar för öppna egna fönster och stänger dem innan radering. När det fönstret eller fliken har stängts kan enheten väljas igen i huvudfönstret (efter „Koppla från“ förblir den frånkopplad). Det egna fönstret visar samma tre platser som huvudfönstret (bara visning), och olästa meddelanden från en enhet som öppnats separat räknas inte i huvudfönstret. Det egna fönstret har ingen enhetslista och lägger inte till något: dess enhet har bara „Stäng fönster” och „Koppla från”, och huvudfönstret hanterar allt. „Koppla från“ i det egna fönstret stänger också det; en förlorad anslutning gör inte det. Enheten som visas i fönstret just nu har ingen knapp „Öppna i eget fönster”. För de andra enheterna visar varje fönster var de finns just nu: visade i huvudfönstret eller ett annat fönster, körs i bakgrunden, eller frånkopplade. Huvudfönstret håller alltid anslutningen till enheten och det egna fönstret använder den genom den, så att öppna eller stänga ett fönster aldrig kopplar från enheten. Huvudfönstret måste vara öppet, och radions firmware uppdateras från huvudfönstret.
@@ -33,7 +38,6 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
-- Meddelandefältet är mindre genomskinligt medan du skriver.
 - **Mjuka enhetskort (alla versioner).** Knappar och linjer på korten i „Anslut” tonar försiktigt ut och in, och kortet ändrar höjd mjukt; med animationer avstängda rör sig ingenting.
 - **Anslutningar: „Ta bort från listan“ bara för en frånkopplad enhet.**
 - Rubriken i evenemangsfönstret har en holografisk glans som rör sig när du lutar telefonen (Android 13 och senare) eller flyttar musen.
@@ -155,7 +159,6 @@
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 - **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
-- Chatt (alla versioner): när du öppnar en konversation glider bara de nya meddelandena in ett i taget, tillsammans med dina egna som skickats emellan; lästa meddelanden rör sig inte igen.
 - Webbläsare, Bluetooth: om anslutningen misslyckas (till exempel med en svagare Bluetooth-adapter) försöker appen två gånger till och upprepar misslyckad läsning eller skrivning.
 - Anslutningar: en enhet som väljs på ett kort går direkt till det kortet, inte till det första lediga.
 - I språk som skrivs från höger till vänster pekar skickapilen och sidopilarna åt rätt håll.

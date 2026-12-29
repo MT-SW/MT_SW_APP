@@ -1,3 +1,8 @@
+# 7 | Versione v7 (2.8.6)
+## better | Miglioramenti
+- Il campo del messaggio è meno trasparente mentre scrivi.
+## fix | Errori corretti
+- Chat (tutte le versioni): aprendo una conversazione entrano uno alla volta solo i messaggi nuovi, insieme ai tuoi inviati nel frattempo; quelli già letti non si muovono più.
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
 - **Finestra separata per un dispositivo (computer e browser).** Sotto la scheda di un dispositivo salvato in “Connetti” si trova “Apri in una finestra separata” (nel browser “in una nuova scheda”): tutto il programma con quel dispositivo, con impostazioni e cronologia proprie, che può partire come copia di quelle della finestra principale. Un dispositivo funziona in una sola finestra alla volta. Non provato su un dispositivo. Finché è aperto così, non si può scegliere né collegare in nessun altro posto (al suo posto si legge “Aperto in una finestra separata”); torna da solo quando la finestra viene chiusa. Sulla scheda di un dispositivo aperto separatamente ci sono due pulsanti: un “Chiudi finestra” rosso (nel browser “Chiudi scheda”) e “Disconnetti”, che disconnette il dispositivo e chiude da solo quella finestra. I modelli AI con i motori e il terreno e gli edifici scaricati sono condivisi da tutte le finestre, quindi non vengono scaricati due volte; in una finestra separata la loro eliminazione richiede una conferma. Un modello scaricato in una finestra compare nelle altre, e un modello usato da altra finestra non si può eliminare. “Cancella tutti i dati dell'app” nella finestra principale avvisa delle finestre separate aperte e le chiude prima di eliminare. Dopo la chiusura di quella finestra o scheda si può di nuovo scegliere nella finestra principale (dopo “Disconnetti” resta disconnesso). La finestra separata mostra gli stessi tre posti della principale (solo in lettura), e i messaggi non letti di un dispositivo aperto separatamente non vengono contati nella finestra principale. La finestra separata non ha un elenco dei dispositivi e non aggiunge nulla: il suo dispositivo ha solo “Chiudi finestra” e “Disconnetti”, e la finestra principale gestisce tutto. “Disconnetti” nella finestra separata la chiude anche; un collegamento perso no. Il dispositivo mostrato ora nella finestra non ha il pulsante “Apri in una finestra separata”. Per gli altri dispositivi ogni finestra mostra dove si trovano in questo momento: mostrati nella finestra principale o in altra finestra, in funzione in background, oppure disconnessi. La finestra principale tiene sempre il collegamento con il dispositivo e quella separata lo usa tramite essa, quindi aprire o chiudere una finestra non disconnette mai il dispositivo. La finestra principale deve restare aperta, e il firmware della radio si aggiorna da quella principale.
@@ -33,7 +38,6 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
-- Il campo del messaggio è meno trasparente mentre scrivi.
 - **Schede dei dispositivi fluide (tutte le versioni).** I pulsanti e le linee sulle schede in “Connetti” sfumano dolcemente e tornano, e la scheda cambia altezza in modo fluido; con le animazioni disattivate non si muove nulla.
 - **Connessioni: “Rimuovi dall'elenco” solo per un dispositivo disconnesso.**
 - L’intestazione della finestra dell’evento ha un riflesso olografico che si muove inclinando il telefono (Android 13 o successivo) o muovendo il mouse.
@@ -155,7 +159,6 @@
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 - **Meno avvisi di nuovi messaggi in una conversazione.** L’avviso e il numero in basso compaiono solo da 10 nuovi; con meno scorre da solo dentro.
 ## fix | Errori corretti
-- Chat (tutte le versioni): aprendo una conversazione entrano uno alla volta solo i messaggi nuovi, insieme ai tuoi inviati nel frattempo; quelli già letti non si muovono più.
 - Browser, Bluetooth: se la connessione non riesce (per esempio con un adattatore Bluetooth debole), l'app riprova altre due volte e ripete letture o scritture non riuscite.
 - Connessioni: il dispositivo scelto su una scheda va subito su quella scheda, non sulla prima libera.
 - Nelle lingue da destra a sinistra la freccia di invio e le frecce laterali puntano nella direzione giusta.

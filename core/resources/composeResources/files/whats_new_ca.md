@@ -1,3 +1,8 @@
+# 7 | Versió v7 (2.8.6)
+## better | Millores
+- El camp de missatge és menys transparent mentre escriviu.
+## fix | Errors corregits
+- Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.
 # 6 | Versió v6 (2.8.6)
 ## new | Funcions noves
 - **Finestra separada per a un dispositiu (ordinador i navegador).** Sota la targeta d'un dispositiu desat a «Connectar» hi ha «Obre en una finestra separada» (al navegador «Obre en una pestanya nova»): tota l'aplicació amb aquest dispositiu, amb la seva pròpia configuració i historial, que es poden iniciar amb una còpia de la finestra principal. Un dispositiu funciona en una sola finestra alhora. No provat en un dispositiu. Mentre és obert així, no es pot triar ni connectar enlloc més (al seu lloc hi diu «Oberta en una finestra separada»). Després de tancar aquella finestra o pestanya es pot tornar a triar a la finestra principal (després de «Desconnecta» es queda desconnectat). A la targeta d'un dispositiu així hi ha dos botons: el vermell «Tanca la finestra» i «Desconnecta», que desconnecta i tanca aquella finestra. Els models d'IA amb els seus motors, i el terreny i els edificis baixats, són compartits per totes les finestres, així que no es baixen dues vegades; en una finestra separada, esborrar-los demana confirmació primer. Un model baixat en una finestra es veu de seguida a les altres, i un model que fa servir una altra finestra no es pot esborrar. «Esborra totes les dades de l'aplicació» a la finestra principal avisa de les finestres separades obertes i les tanca abans d'esborrar. La finestra separada mostra els mateixos tres llocs que la principal (només per veure), i els missatges no llegits d'un dispositiu obert per separat no es compten a la finestra principal. La finestra separada no té llista de dispositius i no hi afegeix res: el seu dispositiu només té «Tanca la finestra» i «Desconnecta», i la finestra principal ho gestiona tot. «Desconnecta» a la finestra separada també la tanca; un enllaç perdut, no. El dispositiu que es mostra ara a la finestra no té el botó «Obre en una finestra separada». Per als altres dispositius, cada finestra mostra on són ara: mostrats a la finestra principal o en una altra finestra, treballant en segon pla, o desconnectats. La finestra principal sempre manté la connexió amb el dispositiu, i la separada la fa servir a través d'ella, així que obrir o tancar una finestra mai no desconnecta el dispositiu. La finestra principal ha d'estar oberta, i el firmware de la ràdio s'actualitza des de la principal.
@@ -33,7 +38,6 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
-- El camp de missatge és menys transparent mentre escriviu.
 - **Targetes de dispositiu suaus (totes les versions).** Els botons i les línies de les targetes a «Connectar» s'esvaeixen i tornen a aparèixer suaument, i la targeta canvia d'alçada de manera suau; amb les animacions desactivades no es mou res.
 - **Connexions: «Elimina de la llista» només per a un dispositiu desconnectat.**
 - La capçalera de la finestra de l’esdeveniment té una brillantor hologràfica que es mou en inclinar el telèfon (Android 13 o posterior) o moure el ratolí.
@@ -155,7 +159,6 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
-- Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.
 - Navegador, Bluetooth: si la connexió falla (per exemple amb un adaptador Bluetooth feble), l'aplicació ho torna a provar dues vegades i repeteix les lectures o escriptures fallides.
 - Connexions: un dispositiu triat en una targeta va directament a aquella targeta, no a la primera de lliure.
 - En idiomes de dreta a esquerra, la fletxa d’enviar i les fletxes laterals apunten cap al costat correcte.

@@ -1,3 +1,8 @@
+# 7 | Verzió v7 (2.8.6)
+## better | Fejlesztések
+- Az üzenetmező írás közben kevésbé átlátszó.
+## fix | Javított hibák
+- Csevegés (minden változat): a beszélgetés megnyitásakor csak az új üzenetek csúsznak be egymás után, a közben küldött sajátjaiddal együtt; az olvasottak nem mozdulnak újra.
 # 6 | Verzió v6 (2.8.6)
 ## new | Új funkciók
 - **Külön ablak egy eszközhöz (számítógép és böngésző).** A „Csatlakozás” lapon a mentett eszköz kártyája alatt van a „Megnyitás külön ablakban” gomb (böngészőben „Megnyitás új lapon”): a teljes alkalmazás az eszközzel, saját beállításokkal és előzményekkel, amelyek indulhatnak a főablak másolatával. Egy eszköz egyszerre csak egy ablakban működik. Eszközön nincs tesztelve. Amíg így van megnyitva, sehol máshol nem választható ki és nem csatlakoztatható (a helyén a „Külön ablakban megnyitva” felirat látszik). A külön ablak vagy lap bezárása után a főablakban újra kiválasztható (a „Leválasztás” után leválasztva marad). Egy ilyen eszköz kártyáján két gomb van: a piros „Ablak bezárása” és a „Leválasztás”, amely leválasztja, és bezárja azt az ablakot. Az AI-modellek a motorjaikkal, valamint a letöltött terep és épületek minden ablak számára közösek, így semmi sem töltődik le kétszer; külön ablakban a törlés előbb megerősítést kér. Az egyik ablakban letöltött modell azonnal megjelenik a többiben, a másik ablak által használt modell pedig nem törölhető. A főablakban a „Az összes alkalmazásadat törlése” figyelmeztet a nyitva lévő külön ablakokra, és törlés előtt bezárja őket. A külön ablak ugyanazt a három helyet mutatja, mint a főablak (csak megtekintésre), a külön megnyitott eszköz olvasatlan üzenetei pedig nem számítódnak be a főablakba. A külön ablaknak nincs eszközlistája, és nem ad hozzá semmit: a saját eszköze csak a „Ablak bezárása” és a „Leválasztás” gombot kapja, a főablak pedig mindent kezel. A „Leválasztás” a külön ablakban szintén bezárja; az elveszett kapcsolat nem. Az ablakban jelenleg látható eszköznek nincs „Megnyitás külön ablakban” gombja. A többi eszköznél minden ablak megmutatja, hol vannak éppen: a főablakban vagy egy másik ablakban látszanak, háttérben működnek, vagy le vannak választva. A főablak mindig tartja a kapcsolatot az eszközzel, a külön ablak pedig ezen keresztül használja, így egy ablak megnyitása vagy bezárása sosem választja le az eszközt. A főablaknak nyitva kell maradnia, a rádió firmware-ét pedig a főablakból frissítik.
@@ -33,7 +38,6 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
-- Az üzenetmező írás közben kevésbé átlátszó.
 - **Sima eszközkártyák (minden verzió).** A „Csatlakozás” lapon a kártyák gombjai és vonalai finoman elhalványulnak és visszatérnek, a kártya magassága pedig simán változik; animációk nélkül semmi sem mozdul.
 - **Kapcsolatok: a „Törlés a listából” csak leválasztott eszköznél.**
 - Az eseményablak fejlécén holografikus csillogás van, amely a telefon megdöntésekor (Android 13 és újabb) vagy az egér mozgatásakor elmozdul.
@@ -155,7 +159,6 @@
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 - **Kevesebb értesítés új üzenetekről egy beszélgetésben.** Az értesítés és a szám alul csak 10 új üzenettől jelenik meg; a kevesebb magától becsúszik.
 ## fix | Javított hibák
-- Csevegés (minden változat): a beszélgetés megnyitásakor csak az új üzenetek csúsznak be egymás után, a közben küldött sajátjaiddal együtt; az olvasottak nem mozdulnak újra.
 - Böngésző, Bluetooth: ha a kapcsolat nem sikerül (például gyengébb Bluetooth-adapterrel), az alkalmazás még kétszer próbálkozik, és megismétli a sikertelen olvasást vagy írást.
 - Kapcsolatok: a kártyán kiválasztott eszköz azonnal arra a kártyára kerül, nem az első szabad helyre.
 - A jobbról balra írt nyelveken a küldés nyíl és az oldalsó nyilak a helyes irányba mutatnak.

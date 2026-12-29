@@ -1,3 +1,8 @@
+# 7 | Versão v7 (2.8.6)
+## better | Melhorias
+- O campo de mensagem fica menos transparente enquanto escreve.
+## fix | Erros corrigidos
+- Conversa (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, juntamente com as suas enviadas pelo meio; as já lidas não voltam a mover-se.
 # 6 | Versão v6 (2.8.6)
 ## new | Novas funcionalidades
 - **Janela separada para um dispositivo (computador e navegador).** Sob o cartão de um dispositivo em „Ligar“ existe „Abrir numa janela separada“ (no navegador „num novo separador“): a aplicação inteira com esse dispositivo, com definições e histórico próprios, que pode começar como cópia da janela principal. Um dispositivo funciona numa janela de cada vez. Não testado num dispositivo. Enquanto estiver aberto à parte, não pode ser escolhido nem ligado em mais nenhum lado (no seu lugar lê-se „Aberto numa janela separada”). Volta sozinho quando a janela é fechada. No cartão de um dispositivo aberto à parte há dois botões: um „Fechar janela” vermelho (no navegador „Fechar separador”) e „Desligar”, que desliga o dispositivo e fecha sozinha essa janela. Os modelos de IA com os respetivos motores, e o terreno e os edifícios transferidos, são partilhados por todas as janelas, por isso não são transferidos duas vezes; numa janela separada, eliminá-los exige confirmação. Um modelo transferido numa janela aparece nas outras, e um modelo que outra janela está a usar não pode ser eliminado. „Limpar todos os dados da aplicação” na janela principal avisa sobre as janelas separadas abertas e fecha-as antes de eliminar. Depois de fechar essa janela ou separador, o dispositivo pode voltar a ser escolhido na janela principal (depois de „Desligar” continua desligado). A janela separada mostra os mesmos três lugares que a principal (apenas para ver), e as mensagens não lidas de um dispositivo aberto à parte não são contadas na janela principal. A janela separada não tem lista de dispositivos e não acrescenta nada: o seu dispositivo tem só „Fechar janela” e „Desligar”, e a janela principal gere tudo. „Desligar” na janela separada também a fecha; uma ligação perdida não. O dispositivo mostrado agora na janela não tem o botão „Abrir numa janela separada”. Para os outros dispositivos, cada janela mostra onde estão neste momento: mostrados na janela principal ou noutra janela, a funcionar em segundo plano, ou desligados. A janela principal mantém sempre a ligação ao dispositivo e a janela separada usa-a através dela, por isso abrir ou fechar uma janela nunca desliga o dispositivo. A janela principal tem de ficar aberta, e o firmware do rádio é atualizado a partir da principal.
@@ -33,7 +38,6 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
-- O campo de mensagem fica menos transparente enquanto escreve.
 - **Cartões de dispositivos suaves (todas as versões).** Os botões e as linhas dos cartões em „Ligar” desvanecem suavemente e voltam, e o cartão muda de altura de forma suave; com as animações desligadas, nada se mexe.
 - **Ligações: „Remover da lista” só para um dispositivo desligado.**
 - O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o telemóvel (Android 13 ou mais recente) ou mover o rato.
@@ -155,7 +159,6 @@
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens numa conversa.** O aviso e o número em baixo só aparecem a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
-- Conversa (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, juntamente com as suas enviadas pelo meio; as já lidas não voltam a mover-se.
 - Navegador, Bluetooth: se a ligação falhar (por exemplo, com um adaptador Bluetooth fraco), a aplicação tenta mais duas vezes e repete leituras ou escritas falhadas.
 - Ligações: um dispositivo escolhido num cartão vai logo para esse cartão, e não para o primeiro livre.
 - Nos idiomas da direita para a esquerda, a seta de envio e as setas laterais apontam para o lado certo.

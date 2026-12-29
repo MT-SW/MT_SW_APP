@@ -1,3 +1,8 @@
+# 7 | Verzija v7 (2.8.6)
+## better | Poboljšanja
+- Polje za poruku manje je prozirno dok pišete.
+## fix | Ispravljene greške
+- Razgovor (sve verzije): pri otvaranju razgovora jedna po jedna ulaze samo nove poruke, zajedno s vašima poslanima između njih; pročitane se više ne pomiču ponovno.
 # 6 | Verzija v6 (2.8.6)
 ## new | Nove funkcije
 - **Zasebni prozor za uređaj (računalo i preglednik).** Ispod kartice spremljenog uređaja u „Poveži“ nalazi se „Otvori u zasebnom prozoru“ (u pregledniku „Otvori u novoj kartici“): cijela aplikacija s tim uređajem, s vlastitim postavkama i poviješću, koje mogu započeti s kopijom glavnog prozora. Jedan uređaj radi u jednom prozoru odjednom. Nije provjereno na uređaju. Dok je otvoren tako, ne može se odabrati ni povezati nigdje drugdje (na njegovom mjestu piše „Otvoreno u zasebnom prozoru“). Nakon zatvaranja tog prozora ili kartice uređaj se može ponovno odabrati u glavnom prozoru (nakon „Odspoji“ ostaje odspojeno). Na kartici takvog uređaja su dva gumba: crveni „Zatvori prozor“ i „Odspoji“, koji odspaja i zatvara taj prozor. AI modeli s motorima te preuzeti teren i zgrade zajednički su svim prozorima, pa se ništa ne preuzima dvaput; u zasebnom prozoru brisanje ih najprije traži potvrdu. Model preuzet u jednom prozoru odmah se vidi u ostalima, a model koji koristi drugi prozor ne može se izbrisati. „Obriši sve podatke aplikacije“ u glavnom prozoru upozorava na otvorene zasebne prozore i zatvara ih prije brisanja. Zasebni prozor prikazuje ista tri mjesta kao glavni (samo za pregled), a nepročitane poruke uređaja otvorenog zasebno ne broje se u glavnom prozoru. Zasebni prozor nema popis uređaja i ništa ne dodaje: njegov uređaj ima samo „Zatvori prozor“ i „Odspoji“, a glavni prozor upravlja svime. „Odspoji“ u zasebnom prozoru ga također zatvara; izgubljena veza ne. Uređaj koji je trenutno prikazan u prozoru nema gumb „Otvori u zasebnom prozoru“. Za ostale uređaje svaki prozor pokazuje gdje su upravo sada: prikazani u glavnom ili drugom prozoru, rade u pozadini ili su odspojeni. Glavni prozor uvijek drži vezu s uređajem, a zasebni je koristi preko njega, pa otvaranje ili zatvaranje prozora nikad ne odspaja uređaj. Glavni prozor mora ostati otvoren, a firmver radija ažurira se iz glavnog prozora.
@@ -33,7 +38,6 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
-- Polje za poruku manje je prozirno dok pišete.
 - **Glatke kartice uređaja (sve verzije).** Gumbi i crte na karticama u „Poveži“ nježno nestaju i pojavljuju se, a kartica se glatko mijenja u visini; s isključenim animacijama ništa se ne miče.
 - **Veze: „Ukloni s popisa“ samo za odspojeni uređaj.**
 - Zaglavlje prozora o događaju ima holografski sjaj koji se pomiče pri naginjanju telefona (Android 13 i noviji) ili pomicanju miša.
@@ -155,7 +159,6 @@
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 - **Manje obavijesti o novim porukama u razgovoru.** Obavijest i broj dolje pojavljuju se tek od 10 novih; manje se jednostavno same uklize.
 ## fix | Ispravljene greške
-- Razgovor (sve verzije): pri otvaranju razgovora jedna po jedna ulaze samo nove poruke, zajedno s vašima poslanima između njih; pročitane se više ne pomiču ponovno.
 - Preglednik, Bluetooth: ako veza ne uspije (npr. sa slabijim Bluetooth adapterom), aplikacija pokušava još dva puta i ponavlja neuspjelo čitanje ili pisanje.
 - Veze: uređaj odabran na kartici odmah ide na tu karticu, a ne na prvu slobodnu.
 - U jezicima koji se pišu zdesna nalijevo strelica slanja i bočne strelice pokazuju u pravom smjeru.

@@ -1,3 +1,8 @@
+# 7 | Version v7 (2.8.6)
+## better | Improvements
+- The message field is less see-through while you are writing.
+## fix | Fixed bugs
+- Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 # 6 | Version v6 (2.8.6)
 ## new | New features
 - **A separate window for a device (computer and browser).** Under a device's card in “Connect” there is “Open in a separate window” (in the browser “in a new tab”): the whole app with that device, with its own settings and history, which can start as a copy of the main window's. One device works in one window at a time. While it is open like that, it cannot be chosen or connected anywhere else (its place says “Opened in a separate window”); after the window is closed it can be chosen in the main one again (after “Disconnect” it stays disconnected). The separate window shows the same three places as the main one (view only), and unread messages of a device opened separately are not counted in the main window. The separate window has no device list and adds nothing: its own device has only “Close window” and “Disconnect”, and the main window manages everything. “Disconnect” in the separate window also closes it; a lost link does not. The device shown in the window has no such button. For the other devices every window shows where they are right now: shown in the main or another window, working in the background, or disconnected. The main window always holds the link to the device and the separate one uses it through it, so opening or closing a window never disconnects the device. The main window has to stay open, and radio firmware is updated from the main one. The card of such a device has two buttons: a red “Close window”, and “Disconnect”, which disconnects and closes that window. AI models with their engines and the downloaded terrain and buildings are shared by all windows, so nothing is downloaded twice; in a separate window, deleting them asks first. A model downloaded in one window shows up in the others, and a model another window is using cannot be deleted. “Erase all app data” in the main window warns about open separate windows and closes them before deleting. Not tested on a device.
@@ -33,7 +38,6 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
-- The message field is less see-through while you are writing.
 - **Smooth device cards (all versions).** Everything on the cards in “Connect” (buttons, lines, icons, signal strength, the cards themselves) changes gently and the card changes height smoothly; with animations off nothing moves.
 - **Connections: “Remove from the list” only for a disconnected device.**
 - The header of the event window has a holographic shine that moves as you tilt the phone (Android 13 and newer) or move the mouse.
@@ -157,7 +161,6 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
-- Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 - Browser, Bluetooth: when a connection fails (for example on a weaker Bluetooth adapter), the app tries twice more, and repeats a failed read or write.
 - Connections: a device picked on a card goes to that card at once, not to the first free one.
 - In right-to-left languages the send arrow and the side arrows point the right way.

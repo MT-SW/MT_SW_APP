@@ -1,3 +1,8 @@
+# 7 | Version v7 (2.8.6)
+## better | Améliorations
+- Le champ de message est moins transparent pendant la saisie.
+## fix | Bogues corrigés
+- Discussion (toutes les versions) : à l’ouverture d’une conversation, seuls les nouveaux messages arrivent un à un, avec les vôtres envoyés entre eux ; les messages déjà lus ne bougent plus.
 # 6 | Version v6 (2.8.6)
 ## new | Nouvelles fonctionnalités
 - **Fenêtre séparée pour un appareil (ordinateur et navigateur).** Sous la carte d'un appareil dans « Connecter », il y a « Ouvrir dans une fenêtre séparée » (dans le navigateur « Ouvrir dans un nouvel onglet ») : toute l'application avec cet appareil, avec ses propres réglages et son historique, qui peuvent démarrer avec une copie de la fenêtre principale. Un appareil ne fonctionne que dans une fenêtre à la fois. Non testé sur un appareil. Tant qu'il est ouvert ainsi, il ne peut être choisi ni connecté nulle part ailleurs (à sa place, on lit « Ouvert dans une fenêtre séparée »). Une fois cette fenêtre ou cet onglet fermé, l'appareil peut de nouveau être choisi dans la fenêtre principale (après « Déconnecter », il reste déconnecté). Sur la carte d'un tel appareil, il y a deux boutons : le rouge « Fermer la fenêtre » et « Déconnecter », qui déconnecte et ferme cette fenêtre. Les modèles d'IA avec leurs moteurs, ainsi que le relief et les bâtiments téléchargés, sont partagés par toutes les fenêtres, donc rien n'est téléchargé deux fois ; dans une fenêtre séparée, leur suppression demande d'abord une confirmation. Un modèle téléchargé dans une fenêtre apparaît tout de suite dans les autres, et un modèle qu'utilise une autre fenêtre ne peut pas être supprimé. « Effacer toutes les données de l’application » dans la fenêtre principale prévient des fenêtres séparées ouvertes et les ferme avant la suppression. La fenêtre séparée affiche les mêmes trois emplacements que la principale (en lecture seule), et les messages non lus d'un appareil ouvert séparément ne sont pas comptés dans la fenêtre principale. La fenêtre séparée n'a pas de liste d'appareils et n'ajoute rien : son appareil n'a que « Fermer la fenêtre » et « Déconnecter », et la fenêtre principale gère tout. « Déconnecter » dans la fenêtre séparée la ferme aussi ; une liaison perdue, non. L'appareil affiché actuellement dans la fenêtre n'a pas le bouton « Ouvrir dans une fenêtre séparée ». Pour les autres appareils, chaque fenêtre montre où ils se trouvent en ce moment : affichés dans la fenêtre principale ou une autre fenêtre, actifs en arrière-plan, ou déconnectés. La fenêtre principale garde toujours la liaison avec l'appareil, et la fenêtre séparée s'en sert par son intermédiaire, donc ouvrir ou fermer une fenêtre ne déconnecte jamais l'appareil. La fenêtre principale doit rester ouverte, et le micrologiciel de la radio se met à jour depuis la principale.
@@ -33,7 +38,6 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
-- Le champ de message est moins transparent pendant la saisie.
 - **Cartes d'appareil fluides (toutes les versions).** Les boutons et les lignes des cartes dans « Connecter » s'estompent et réapparaissent doucement, et la carte change de hauteur en douceur ; animations désactivées, rien ne bouge.
 - **Connexions : « Retirer de la liste » seulement pour un appareil déconnecté.**
 - L’en-tête de la fenêtre d’événement a un reflet holographique qui bouge quand vous inclinez le téléphone (Android 13 et plus) ou déplacez la souris.
@@ -155,7 +159,6 @@
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 - **Moins de notifications de nouveaux messages dans une conversation.** L’avis et le nombre en bas n’apparaissent qu’à partir de 10 nouveaux ; un nombre plus petit glisse simplement tout seul.
 ## fix | Bogues corrigés
-- Discussion (toutes les versions) : à l’ouverture d’une conversation, seuls les nouveaux messages arrivent un à un, avec les vôtres envoyés entre eux ; les messages déjà lus ne bougent plus.
 - Navigateur, Bluetooth : si la connexion échoue (par exemple avec un adaptateur Bluetooth faible), l'application réessaie deux fois et répète les lectures ou écritures échouées.
 - Connexions : un appareil choisi sur une carte va tout de suite sur cette carte, et non sur la première libre.
 - Dans les langues écrites de droite à gauche, la flèche d’envoi et les flèches latérales pointent du bon côté.

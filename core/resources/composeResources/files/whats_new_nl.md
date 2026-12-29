@@ -1,3 +1,8 @@
+# 7 | Versie v7 (2.8.6)
+## better | Verbeteringen
+- Het berichtveld is minder doorzichtig terwijl je schrijft.
+## fix | Opgeloste fouten
+- Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
 - **Apart venster voor een apparaat (computer en browser).** Onder de kaart van een apparaat in „Verbinding maken” staat „Openen in apart venster” (in de browser „in nieuw tabblad”): de hele app met dat apparaat, met eigen instellingen en geschiedenis, die kan starten als kopie van die van het hoofdvenster. Eén apparaat werkt tegelijk in één venster. Niet getest op een apparaat. Zolang het apart geopend is, kan het nergens anders gekozen of verbonden worden (op die plek staat „Geopend in een apart venster”). Als het venster gesloten wordt, komt het vanzelf terug. Op de kaart van een apart geopend apparaat staan twee knoppen: een rode „Venster sluiten” (in de browser „Tabblad sluiten”) en „Verbinding verbreken”, die het apparaat loskoppelt en dat venster zelf sluit. De AI-modellen met hun engines, en het gedownloade terrein en de gebouwen, worden gedeeld door alle vensters, dus ze worden niet twee keer gedownload; in een apart venster vraagt het verwijderen ervan om een bevestiging. Een model dat in het ene venster is gedownload, verschijnt in de andere, en een model dat een ander venster gebruikt, kan niet worden verwijderd. „Alle gegevens van de app wissen” in het hoofdvenster waarschuwt voor open aparte vensters en sluit ze voordat het wist. Nadat dat venster of tabblad is gesloten, kan het apparaat weer in het hoofdvenster worden gekozen (na „Verbreken” blijft het verbroken). Het aparte venster toont dezelfde drie plekken als het hoofdvenster (alleen bekijken), en ongelezen berichten van een apart geopend apparaat worden niet geteld in het hoofdvenster. Het aparte venster heeft geen apparatenlijst en voegt niets toe: het eigen apparaat heeft alleen „Venster sluiten” en „Verbreken”, en het hoofdvenster beheert alles. „Verbreken” in het aparte venster sluit het ook; een verloren verbinding doet dat niet. Het apparaat dat nu in het venster wordt getoond, heeft geen knop „Openen in apart venster”. Bij de andere apparaten toont elk venster waar ze nu zijn: getoond in het hoofdvenster of een ander venster, werkend op de achtergrond, of verbroken. Het hoofdvenster houdt altijd de verbinding met het apparaat vast en het aparte venster gebruikt die daarlangs, dus het openen of sluiten van een venster verbreekt het apparaat nooit. Het hoofdvenster moet open blijven, en de firmware van de radio wordt vanuit het hoofdvenster bijgewerkt.
@@ -33,7 +38,6 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
-- Het berichtveld is minder doorzichtig terwijl je schrijft.
 - **Soepele apparaatkaarten (alle versies).** Knoppen en lijnen op de kaarten in „Verbinding maken” vervagen zacht en komen weer terug, en de kaart verandert soepel van hoogte; met animaties uit beweegt niets.
 - **Verbindingen: „Verwijderen uit de lijst” alleen bij een verbroken apparaat.**
 - De kop van het evenementvenster heeft een holografische glans die beweegt als u de telefoon kantelt (Android 13 en nieuwer) of de muis beweegt.
@@ -155,7 +159,6 @@
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 - **Minder meldingen over nieuwe berichten in een gesprek.** De melding en het aantal onderaan verschijnen pas vanaf 10 nieuwe; minder schuift gewoon vanzelf in beeld.
 ## fix | Opgeloste fouten
-- Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.
 - Browser, Bluetooth: mislukt de verbinding (bijvoorbeeld met een zwakkere Bluetooth-adapter), dan probeert de app het nog twee keer en herhaalt een mislukte lees- of schrijfactie.
 - Verbindingen: een apparaat dat op een kaart is gekozen, gaat meteen naar die kaart, niet naar de eerste vrije.
 - In talen van rechts naar links wijzen de verzendpijl en de zijpijlen de juiste kant op.

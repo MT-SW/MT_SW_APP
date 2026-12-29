@@ -1,3 +1,8 @@
+# 7 | Versiunea v7 (2.8.6)
+## better | Îmbunătățiri
+- Câmpul de mesaj este mai puțin transparent în timp ce scrii.
+## fix | Erori remediate
+- Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.
 # 6 | Versiunea v6 (2.8.6)
 ## new | Funcții noi
 - **Fereastră separată pentru un dispozitiv (calculator și browser).** Sub cardul unui dispozitiv din „Conectare” există „Deschide într-o fereastră separată” (în browser „într-un tab nou”): toată aplicația cu acel dispozitiv, cu setări și istoric proprii, care poate porni ca o copie a ferestrei principale. Un dispozitiv funcționează într-o singură fereastră o dată. Netestat pe un dispozitiv. Cât timp este deschis separat, nu poate fi ales sau conectat în niciun alt loc (acolo scrie „Deschis într-o fereastră separată”). Revine singur când fereastra se închide. Pe cardul unui dispozitiv deschis separat sunt două butoane: un „Închide fereastra” roșu (în browser „Închide tabul”) și „Deconectați”, care deconectează dispozitivul și închide singură fereastra aceea. Modelele AI cu motoarele lor, precum și terenul și clădirile descărcate, sunt comune pentru toate ferestrele, deci nu se descarcă de două ori; într-o fereastră separată, ștergerea lor cere confirmare. Un model descărcat într-o fereastră apare în celelalte, iar un model pe care o altă fereastră îl folosește nu poate fi șters. „Șterge toate datele aplicației” din fereastra principală avertizează despre ferestrele separate deschise și le închide înainte de ștergere. După ce se închide acea fereastră sau tab, dispozitivul poate fi ales din nou în fereastra principală (după „Deconectare” rămâne deconectat). Fereastra separată arată aceleași trei locuri ca cea principală (doar vizualizare), iar mesajele necitite ale unui dispozitiv deschis separat nu se numără în fereastra principală. Fereastra separată nu are listă de dispozitive și nu adaugă nimic: dispozitivul ei are doar „Închide fereastra” și „Deconectare”, iar fereastra principală gestionează totul. „Deconectare” în fereastra separată o închide și pe ea; o legătură pierdută nu. Dispozitivul afișat acum în fereastră nu are butonul „Deschide într-o fereastră separată”. Pentru celelalte dispozitive, fiecare fereastră arată unde se află acum: afișate în fereastra principală sau în altă fereastră, funcționând în fundal sau deconectate. Fereastra principală ține mereu legătura cu dispozitivul, iar cea separată o folosește prin ea, așa că deschiderea sau închiderea unei ferestre nu deconectează niciodată dispozitivul. Fereastra principală trebuie să rămână deschisă, iar firmware-ul radioului se actualizează din cea principală.
@@ -33,7 +38,6 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
-- Câmpul de mesaj este mai puțin transparent în timp ce scrii.
 - **Carduri de dispozitiv fluide (toate versiunile).** Butoanele și liniile de pe carduri din „Conectare” apar și dispar ușor, iar cardul își schimbă înălțimea lin; cu animațiile oprite, nu se mișcă nimic.
 - **Conexiuni: „Eliminați din listă” doar pentru un dispozitiv deconectat.**
 - Antetul ferestrei evenimentului are un luciu holografic care se mișcă atunci când înclinați telefonul (Android 13 sau mai nou) sau mișcați mouse-ul.
@@ -155,7 +159,6 @@
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 - **Mai puține notificări despre mesaje noi într-o conversație.** Notificarea și numărul de jos apar doar de la 10 mesaje noi; mai puține se strecoară singure.
 ## fix | Erori remediate
-- Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.
 - Browser, Bluetooth: dacă conectarea eșuează (de exemplu cu un adaptor Bluetooth mai slab), aplicația mai încearcă de două ori și repetă citirea sau scrierea eșuată.
 - Conexiuni: un dispozitiv ales pe un card merge imediat pe acel card, nu pe primul liber.
 - În limbile scrise de la dreapta la stânga, săgeata de trimitere și săgețile laterale indică direcția corectă.

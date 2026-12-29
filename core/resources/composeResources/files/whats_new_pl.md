@@ -1,3 +1,8 @@
+# 7 | Wersja v7 (2.8.6)
+## better | Ulepszenia
+- Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
+## fix | Naprawione błędy
+- Czat (wszystkie wersje): po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
 - **Osobne okno dla urządzenia (komputer i przeglądarka).** Pod kartą urządzenia w „Połącz” jest „Otwórz w osobnym oknie” (w przeglądarce „w nowej karcie”): cała aplikacja z tym urządzeniem, z własnymi ustawieniami i historią, które można na start skopiować z głównego okna. Jedno urządzenie działa naraz tylko w jednym oknie. Dopóki jest tak otwarte, nie da się go wybrać ani połączyć nigdzie indziej (w tym miejscu widać „Otwarte w osobnym oknie”); po zamknięciu okna znów można je wybrać w głównym (po „Rozłącz” zostaje rozłączone). Osobne okno pokazuje te same trzy miejsca co główne (tylko do podglądu), a nieodczytane wiadomości urządzenia otwartego osobno nie są liczone w głównym. W osobnym oknie nie ma listy urządzeń ani dodawania: przy swoim urządzeniu są tylko „Zamknij okno” i „Rozłącz”, a wszystkim zarządza główne okno. „Rozłącz” w osobnym oknie także je zamyka; chwilowa utrata łączności go nie zamyka. Urządzenie wyświetlane w oknie nie ma tego przycisku. Przy pozostałych urządzeniach każde okno pokazuje na bieżąco, gdzie są: wyświetlane w głównym lub w innym oknie, pracujące w tle albo rozłączone. Łącze z urządzeniem zawsze trzyma główne okno, a osobne korzysta z niego przez nie, więc otwarcie i zamknięcie okna nigdy nie rozłącza urządzenia. Główne okno musi być przy tym otwarte, a aktualizację oprogramowania radia rób w głównym. Na karcie takiego urządzenia są dwa przyciski: czerwony „Zamknij okno” oraz „Rozłącz”, który rozłącza i zamyka tamto okno. Modele AI z silnikami oraz pobrany teren i budynki są wspólne dla wszystkich okien, więc nie pobierają się drugi raz; w osobnym oknie ich usunięcie wymaga potwierdzenia. Model pobrany w jednym oknie widać od razu w pozostałych, a modelu używanego przez inne okno nie da się usunąć. „Wyczyść wszystkie dane aplikacji” w głównym oknie ostrzega o otwartych osobnych oknach i zamyka je przed usunięciem. Niesprawdzone na urządzeniu.
@@ -33,7 +38,6 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
-- Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 - **Płynne karty urządzeń (wszystkie wersje).** Wszystko na kartach w „Połącz” (przyciski, napisy, ikony, siła sygnału, karty) zmienia się łagodnie, a karta płynnie zmienia wysokość; przy wyłączonych animacjach bez ruchu.
 - **Połączenia: „Usuń z listy” tylko przy rozłączonym urządzeniu.**
 - Nagłówek okna o wydarzeniu ma holograficzny połysk, który porusza się przy pochylaniu telefonu (Android 13 i nowszy) albo ruchu myszy.
@@ -157,7 +161,6 @@
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 - **Mniej powiadomień o nowych wiadomościach w rozmowie.** Informacja i licznik na dole pokazują się dopiero od 10 nowych; mniejsza liczba po prostu wsuwa się sama.
 ## fix | Naprawione błędy
-- Czat (wszystkie wersje): po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 - Przeglądarka, Bluetooth: gdy połączenie się nie uda (np. na słabszej karcie Bluetooth w komputerze), aplikacja próbuje jeszcze dwa razy, a nieudany odczyt lub zapis powtarza.
 - Połączenia: urządzenie wybrane na karcie od razu trafia na tę kartę, a nie na pierwszą wolną.
 - W językach pisanych od prawej do lewej strzałka wysyłania i strzałki w bok wskazują właściwą stronę.

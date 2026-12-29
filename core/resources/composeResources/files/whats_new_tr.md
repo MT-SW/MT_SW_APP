@@ -1,3 +1,8 @@
+# 7 | v7 sürümü (2.8.6)
+## better | İyileştirmeler
+- Mesaj alanı yazarken daha az saydamdır.
+## fix | Düzeltilen hatalar
+- Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
 - **Bir cihaz için ayrı pencere (bilgisayar ve tarayıcı).** „Bağlan“ bölümündeki kayıtlı cihazın kartının altında „Ayrı pencerede aç“ (tarayıcıda „yeni sekmede“) vardır: o cihazla birlikte tüm uygulama, kendi ayarları ve geçmişiyle; ana pencerenin bir kopyası olarak da başlayabilir. Bir cihaz aynı anda tek pencerede çalışır. Bir cihazda test edilmedi. Ayrı olarak açıkken başka hiçbir yerden seçilemez ya da bağlanamaz (orada „Ayrı pencerede açık“ yazar). Pencere kapandığında kendiliğinden geri gelir. Ayrı açılmış bir cihazın kartında iki düğme vardır: kırmızı „Pencereyi kapat” (tarayıcıda „Sekmeyi kapat”) ve „Bağlantıyı Kes”; bu, cihazın bağlantısını keser ve o pencereyi kendiliğinden kapatır. Motorlarıyla birlikte yapay zekâ modelleri ile indirilmiş arazi ve binalar tüm pencereler için ortaktır, bu yüzden iki kez indirilmezler; ayrı bir pencerede bunları silmek onay gerektirir. Bir pencerede indirilen model diğerlerinde görünür; başka bir pencerenin kullandığı model ise silinemez. Ana pencerede „Tüm uygulama verilerini sil”, açık ayrı pencereler konusunda uyarır ve silmeden önce onları kapatır. Bu pencere veya sekme kapatıldıktan sonra cihaz ana pencerede yeniden seçilebilir („Bağlantıyı kes“ sonrasında bağlantısı kesik kalır). Ayrı pencere, ana pencereyle aynı üç yeri gösterir (yalnızca görüntüleme); ayrı açılmış bir cihazın okunmamış mesajları ana pencerede sayılmaz. Ayrı pencerede cihaz listesi yoktur ve bir şey eklemez: kendi cihazında yalnızca „Pencereyi kapat” ve „Bağlantıyı kes” bulunur, her şeyi ana pencere yönetir. Ayrı pencerede „Bağlantıyı kes”, o pencereyi de kapatır; kopan bağlantı kapatmaz. Pencerede şu an gösterilen cihazda „Ayrı pencerede aç” düğmesi yoktur. Diğer cihazlar için her pencere, şu an nerede olduklarını gösterir: ana pencerede veya başka bir pencerede gösteriliyor, arka planda çalışıyor ya da bağlantısı kesik. Ana pencere cihazla bağlantıyı her zaman tutar ve ayrı pencere bunu onun üzerinden kullanır; bu yüzden bir pencereyi açmak veya kapatmak cihazın bağlantısını asla kesmez. Ana pencere açık kalmalıdır ve radyo yazılımı ana pencereden güncellenir.
@@ -33,7 +38,6 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
-- Mesaj alanı yazarken daha az saydamdır.
 - **Yumuşak cihaz kartları (tüm sürümler).** „Bağlan” ekranındaki kartlarda düğmeler ve çizgiler yumuşakça solup geri gelir ve kart yüksekliği akıcı biçimde değişir; animasyonlar kapalıyken hiçbir şey hareket etmez.
 - **Bağlantılar: „Listeden kaldır“ yalnızca bağlantısı kesilmiş cihazda görünür.**
 - Etkinlik penceresinin başlığında, telefonu eğdiğinizde (Android 13 ve sonrası) veya fareyi hareket ettirdiğinizde oynayan holografik bir parıltı var.
@@ -155,7 +159,6 @@
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 - **Bir sohbette yeni mesajlar için daha az bildirim.** Alttaki bildirim ve sayı yalnızca 10 yeni mesajdan itibaren görünür; daha azı kendiliğinden kayarak gelir.
 ## fix | Düzeltilen hatalar
-- Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.
 - Tarayıcı, Bluetooth: bağlantı başarısız olursa (örneğin zayıf bir Bluetooth bağdaştırıcısında) uygulama iki kez daha dener ve başarısız okuma veya yazmayı yineler.
 - Bağlantılar: bir kartta seçilen cihaz, ilk boş karta değil, doğrudan o karta gider.
 - Sağdan sola yazılan dillerde gönder oku ve yan oklar doğru yönü gösterir.

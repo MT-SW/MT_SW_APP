@@ -1,3 +1,8 @@
+# 7 | Versioni v7 (2.8.6)
+## better | Përmirësime
+- Fusha e mesazhit është më pak e tejdukshme ndërsa shkruani.
+## fix | Gabimet e korrigjuara
+- Biseda (të gjitha versionet): kur hapni një bisedë, hyjnë një nga një vetëm mesazhet e reja, bashkë me tuajat të dërguara mes tyre; të lexuarat nuk lëvizin më.
 # 6 | Versioni v6 (2.8.6)
 ## new | Veçori të reja
 - **Dritare e veçantë për një pajisje (kompjuter dhe shfletues).** Nën kartën e një pajisjeje te „Lidh“ ka „Hap në dritare të veçantë“ (në shfletues „në skedë të re“): i gjithë aplikacioni me atë pajisje, me cilësimet dhe historikun e vet, që mund të fillojë si kopje e dritares kryesore. Një pajisje punon në një dritare në të njëjtën kohë. Nuk është testuar në pajisje. Ndërsa është e hapur veçmas, nuk mund të zgjidhet ose të lidhet në asnjë vend tjetër (aty shkruhet „Hapur në dritare të veçantë“). Kur dritarja mbyllet, kthehet vetvetiu. Në kartën e një pajisjeje të hapur veçmas ka dy butona: një „Mbyll dritaren” të kuq (në shfletues „Mbyll skedën”) dhe „Shkëput”, që shkëput pajisjen dhe mbyll vetë atë dritare. Modelet e AI me motorët e tyre, si dhe terreni dhe ndërtesat e shkarkuara, janë të përbashkëta për të gjitha dritaret, prandaj nuk shkarkohen dy herë; në një dritare të veçantë, fshirja e tyre kërkon konfirmim. Një model i shkarkuar në një dritare shfaqet në të tjerat, ndërsa një model që po e përdor një dritare tjetër nuk mund të fshihet. „Pastro të gjitha të dhënat e aplikacionit“ në dritaren kryesore paralajmëron për dritare të veçanta të hapura dhe i mbyll ato para fshirjes. Pasi mbyllet ajo dritare ose skedë, pajisja mund të zgjidhet përsëri në dritaren kryesore (pas „Shkëput” mbetet i shkëputur). Dritarja e veçantë tregon të njëjtat tre vende si ajo kryesore (vetëm për shikim), dhe mesazhet e palexuara të një pajisjeje të hapur veçmas nuk numërohen në dritaren kryesore. Dritarja e veçantë nuk ka listë pajisjesh dhe nuk shton asgjë: pajisja e saj ka vetëm „Mbyll dritaren” dhe „Shkëput”, ndërsa dritarja kryesore menaxhon gjithçka. „Shkëput” në dritaren e veçantë e mbyll edhe atë; një lidhje e humbur jo. Pajisja që shfaqet tani në dritare nuk ka butonin „Hap në dritare të veçantë”. Për pajisjet e tjera, çdo dritare tregon se ku janë tani: të shfaqura në dritaren kryesore ose në një tjetër dritare, duke punuar në sfond, ose të shkëputura. Dritarja kryesore mban gjithmonë lidhjen me pajisjen, ndërsa ajo e veçantë e përdor atë përmes saj, prandaj hapja ose mbyllja e një dritareje nuk e shkëput kurrë pajisjen. Dritarja kryesore duhet të mbetet e hapur, dhe firmware-i i radios përditësohet nga ajo kryesore.
@@ -33,7 +38,6 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
-- Fusha e mesazhit është më pak e tejdukshme ndërsa shkruani.
 - **Kartela të lëmuara të pajisjeve (të gjitha versionet).** Butonat dhe vijat në kartelat te „Lidh” zbehen butësisht dhe kthehen, ndërsa kartela ndryshon lartësinë me lëmi; me animacionet të fikura, asgjë nuk lëviz.
 - **Lidhjet: „Hiq nga lista“ vetëm për një pajisje të shkëputur.**
 - Kreu i dritares së ngjarjes ka një shkëlqim holografik që lëviz kur anoni telefonin (Android 13 e lart) ose lëvizni miun.
@@ -155,7 +159,6 @@
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 - **Më pak njoftime për mesazhe të reja në bisedë.** Njoftimi dhe numri poshtë shfaqen vetëm nga 10 të reja; më pak thjesht rrëshqasin vetë.
 ## fix | Gabimet e korrigjuara
-- Biseda (të gjitha versionet): kur hapni një bisedë, hyjnë një nga një vetëm mesazhet e reja, bashkë me tuajat të dërguara mes tyre; të lexuarat nuk lëvizin më.
 - Shfletuesi, Bluetooth: nëse lidhja dështon (p.sh. me një përshtatës Bluetooth më të dobët), aplikacioni provon edhe dy herë dhe përsërit leximin ose shkrimin e dështuar.
 - Lidhjet: një pajisje e zgjedhur në një kartë shkon menjëherë në atë kartë, jo në të parën të lirë.
 - Në gjuhët që shkruhen nga e djathta në të majtë, shigjeta e dërgimit dhe shigjetat anësore tregojnë drejtimin e duhur.

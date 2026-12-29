@@ -1,3 +1,8 @@
+# 7 | Versión v7 (2.8.6)
+## better | Melloras
+- O campo da mensaxe é menos transparente mentres escribes.
+## fix | Erros corrixidos
+- Chat (todas as versións): ao abrir unha conversa só entran, unha a unha, as mensaxes novas, xunto coas túas enviadas entre elas; as xa lidas non se volven mover.
 # 6 | Versión v6 (2.8.6)
 ## new | Novas funcións
 - **Xanela separada para un dispositivo (ordenador e navegador).** Baixo a tarxeta dun dispositivo gardado en «Conectar» está «Abrir nunha xanela separada» (no navegador «Abrir nunha lapela nova»): a aplicación completa con ese dispositivo, con axustes e historial propios, que poden comezar cunha copia da xanela principal. Un dispositivo funciona nunha soa xanela de cada vez. Non probado nun dispositivo. Mentres está aberto así, non se pode escoller nin conectar en ningún outro sitio (no seu lugar aparece «Aberta nunha xanela separada»). Despois de pechar esa xanela ou lapela pódese volver escoller na xanela principal (despois de «Desconectar» queda desconectado). Na tarxeta dun dispositivo así hai dous botóns: o vermello «Pechar a xanela» e «Desconectar», que desconecta e pecha esa xanela. Os modelos de IA cos seus motores, e o terreo e os edificios descargados, son compartidos por todas as xanelas, así que non se descargan dúas veces; nunha xanela separada, borralos pide confirmación primeiro. Un modelo descargado nunha xanela vese de seguida nas demais, e un modelo que usa outra xanela non se pode borrar. «Borrar todos os datos da aplicación» na xanela principal avisa das xanelas separadas abertas e pécheas antes de borrar. A xanela separada amosa os mesmos tres lugares que a principal (só para ver), e as mensaxes non lidas dun dispositivo aberto por separado non se contan na xanela principal. A xanela separada non ten lista de dispositivos e non engade nada: o seu dispositivo só ten «Pechar a xanela» e «Desconectar», e a xanela principal xestiona todo. «Desconectar» na xanela separada tamén a pecha; unha conexión perdida, non. O dispositivo que se amosa agora na xanela non ten o botón «Abrir nunha xanela separada». Para os outros dispositivos, cada xanela amosa onde están agora: amosados na xanela principal ou noutra xanela, traballando en segundo plano ou desconectados. A xanela principal mantén sempre a conexión co dispositivo, e a xanela separada úsaa a través dela, así que abrir ou pechar unha xanela nunca desconecta o dispositivo. A xanela principal ten que quedar aberta, e o firmware da radio actualízase desde a principal.
@@ -33,7 +38,6 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
-- O campo da mensaxe é menos transparente mentres escribes.
 - **Tarxetas de dispositivo suaves (todas as versións).** Os botóns e as liñas das tarxetas en «Conectar» esvanécense e aparecen suavemente, e a tarxeta cambia de altura con suavidade; coas animacións desactivadas non se move nada.
 - **Conexións: «Eliminar da lista» só para un dispositivo desconectado.**
 - A cabeceira da xanela do evento ten un brillo holográfico que se move ao inclinar o teléfono (Android 13 ou posterior) ou mover o rato.
@@ -155,7 +159,6 @@
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 - **Menos avisos de novas mensaxes nunha conversa.** O aviso e o número de abaixo só aparecen a partir de 10 novas; menos deslízanse sós.
 ## fix | Erros corrixidos
-- Chat (todas as versións): ao abrir unha conversa só entran, unha a unha, as mensaxes novas, xunto coas túas enviadas entre elas; as xa lidas non se volven mover.
 - Navegador, Bluetooth: se falla a conexión (por exemplo, cun adaptador Bluetooth débil), a aplicación inténtao dúas veces máis e repite as lecturas ou escrituras fallidas.
 - Conexións: un dispositivo escollido nunha tarxeta vai de inmediato a esa tarxeta, non á primeira libre.
 - Nos idiomas de dereita a esquerda, a frecha de envío e as frechas laterais apuntan cara ao lado correcto.

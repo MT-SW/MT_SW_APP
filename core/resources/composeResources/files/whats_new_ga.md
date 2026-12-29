@@ -1,3 +1,8 @@
+# 7 | Leagan v7 (2.8.6)
+## better | Feabhsuithe
+- Tá réimse na teachtaireachta níos lú trédhearcach agus tú ag scríobh.
+## fix | Earráidí a ceartaíodh
+- Comhrá (gach leagan): nuair a osclaíonn tú comhrá, ní shleamhnaíonn isteach ach na teachtaireachtaí nua, ceann ar cheann, mar aon le do chuid féin a seoladh eatarthu; ní ghluaiseann na cinn léite arís.
 # 6 | Leagan v6 (2.8.6)
 ## new | Gnéithe nua
 - **Fuinneog ar leith do ghléas (ríomhaire agus brabhsálaí).** Faoi chárta gléis shábháilte i „Ceangail“ tá „Oscail i bhfuinneog ar leith“ (sa bhrabhsálaí „Oscail i gcluaisín nua“): an t-iarratas iomlán leis an ngléas sin, le socruithe agus stair féin, a fhéadfaidh tosú le cóip ón bpríomhfhuinneog. Oibríonn gléas amháin i bhfuinneog amháin ag an am. Níor tástáladh ar ghléas é. Fad atá sé oscailte mar sin, ní féidir é a roghnú ná a nascadh áit ar bith eile (tá «Oscailte i bhfuinneog ar leith» ina áit). Tar éis na fuinneoige nó an chluaisín sin a dhúnadh, is féidir an gléas a roghnú arís sa phríomhfhuinneog (tar éis „Dínasc“ fanann sé dínasctha). Ar chárta gléis den sórt sin tá dhá chnaipe: an dearg „Dún an fhuinneog“ agus „Dínasc“, a dhínascann agus a dhúnann an fhuinneog sin. Tá na samhlacha AI lena n-innill, agus an tír-raon agus na foirgnimh íoslódáilte, roinnte ag gach fuinneog, mar sin ní íoslódáiltear faoi dhó iad; i bhfuinneog ar leith iarrtar deimhniú ar dtús ar scriosadh. Feictear samhail a íoslódáladh i bhfuinneog amháin láithreach sna cinn eile, agus ní féidir samhail atá in úsáid ag fuinneog eile a scriosadh. Tugann „Scrios sonraí uile na haipe“ sa phríomhfhuinneog rabhadh faoi fhuinneoga ar leith atá oscailte agus dúnann sé iad sula scriostar. Taispeánann an fhuinneog ar leith na trí áit chéanna is atá sa phríomhfhuinneog (le féachaint amháin), agus ní chuirtear na teachtaireachtaí neamhléite de ghléas a oscailtear ar leith san áireamh sa phríomhfhuinneog. Níl liosta gléas ag an bhfuinneog ar leith agus ní chuireann sí aon rud leis: níl ag a gléas ach „Dún an fhuinneog“ agus „Dínasc“, agus bainistíonn an phríomhfhuinneog gach rud. Dúnann „Dínasc“ sa fhuinneog ar leith é freisin; nasc caillte, ní dhúnann. Níl cnaipe „Oscail i bhfuinneog ar leith“ ag an ngléas atá le feiceáil sa fhuinneog faoi láthair. Do na gléasanna eile taispeánann gach fuinneog cá bhfuil siad anois: taispeánta sa phríomhfhuinneog nó i bhfuinneog eile, ag obair sa chúlra, nó dínasctha. Coinníonn an phríomhfhuinneog an nasc leis an ngléas i gcónaí, agus úsáideann an fhuinneog ar leith é tríd, mar sin ní dhínascann fuinneog a oscailt nó a dhúnadh an gléas riamh. Caithfidh an phríomhfhuinneog a bheith oscailte, agus déantar firmware an raidió a nuashonrú ón bpríomhfhuinneog.
@@ -33,7 +38,6 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
-- Tá réimse na teachtaireachta níos lú trédhearcach agus tú ag scríobh.
 - **Cártaí gléis réidh (gach leagan).** Dúnann agus athtógtar cnaipí agus línte ar na cártaí i „Ceangail“ go bog, agus athraíonn airde an chárta go réidh; le beochan as, ní bhogann aon rud.
 - **Naisc: „Bain as an liosta“ do ghléas dínasctha amháin.**
 - Tá snas holagrafach ar cheanntásc fhuinneog na hócáide a ghluaiseann nuair a chlaonann tú an fón (Android 13 agus níos nuaí) nó nuair a bhogann tú an luch.
@@ -155,7 +159,6 @@
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 - **Níos lú fógraí faoi theachtaireachtaí nua i gcomhrá.** Taispeántar an fógra agus an uimhir thíos ach ó 10 nua; cuireann níos lú iad féin isteach go ciúin.
 ## fix | Earráidí a ceartaíodh
-- Comhrá (gach leagan): nuair a osclaíonn tú comhrá, ní shleamhnaíonn isteach ach na teachtaireachtaí nua, ceann ar cheann, mar aon le do chuid féin a seoladh eatarthu; ní ghluaiseann na cinn léite arís.
 - Brabhsálaí, Bluetooth: má theipeann ar an gceangal (mar shampla le hoiriúnaitheoir Bluetooth níos laige), déanann an aip dhá iarracht eile agus déanann sí léamh nó scríobh ar theip air arís.
 - Naisc: téann gléas a roghnaítear ar chárta díreach chuig an gcárta sin, ní chuig an gcéad cheann saor.
 - I dteangacha a scríobhtar ó dheas go clé, díríonn saighead an tseolta agus na saigheada taoibh an treo ceart.

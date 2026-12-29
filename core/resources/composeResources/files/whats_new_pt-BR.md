@@ -1,3 +1,8 @@
+# 7 | Versão v7 (2.8.6)
+## better | Melhorias
+- O campo de mensagem fica menos transparente enquanto você escreve.
+## fix | Erros corrigidos
+- Chat (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, junto com as suas enviadas entre elas; as já lidas não se movem de novo.
 # 6 | Versão v6 (2.8.6)
 ## new | Novos recursos
 - **Janela separada para um dispositivo (computador e navegador).** Embaixo do cartão de um dispositivo em „Conectar“ fica „Abrir em janela separada“ (no navegador „em nova aba“): o aplicativo inteiro com esse dispositivo, com configurações e histórico próprios, que pode começar como cópia da janela principal. Um dispositivo funciona em uma janela por vez. Não testado em um dispositivo. Enquanto estiver aberto separadamente, não pode ser escolhido nem conectado em nenhum outro lugar (no lugar dele aparece „Aberto em janela separada”). Ele volta sozinho quando a janela é fechada. No cartão de um dispositivo aberto separadamente há dois botões: um „Fechar janela” vermelho (no navegador „Fechar aba”) e „Desconectar”, que desconecta o dispositivo e fecha sozinha essa janela. Os modelos de IA com seus motores, e o terreno e os prédios baixados, são compartilhados por todas as janelas, então não são baixados duas vezes; em uma janela separada, excluí-los exige confirmação. Um modelo baixado em uma janela aparece nas outras, e um modelo que outra janela está usando não pode ser excluído. “Apagar todos os dados do aplicativo” na janela principal avisa sobre as janelas separadas abertas e as fecha antes de excluir. Depois que essa janela ou aba for fechada, o dispositivo pode ser escolhido de novo na janela principal (depois de „Desconectar” continua desconectado). A janela separada mostra os mesmos três lugares da principal (só para visualizar), e as mensagens não lidas de um dispositivo aberto separadamente não são contadas na janela principal. A janela separada não tem lista de dispositivos e não acrescenta nada: o dispositivo dela tem só „Fechar janela” e „Desconectar”, e a janela principal gerencia tudo. „Desconectar” na janela separada também a fecha; uma conexão perdida não. O dispositivo mostrado agora na janela não tem o botão „Abrir em janela separada”. Para os outros dispositivos, cada janela mostra onde eles estão agora: mostrados na janela principal ou em outra janela, funcionando em segundo plano, ou desconectados. A janela principal sempre mantém a conexão com o dispositivo e a janela separada a usa por meio dela, então abrir ou fechar uma janela nunca desconecta o dispositivo. A janela principal precisa ficar aberta, e o firmware do rádio é atualizado a partir da principal.
@@ -33,7 +38,6 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
-- O campo de mensagem fica menos transparente enquanto você escreve.
 - **Cartões de dispositivos suaves (todas as versões).** Os botões e as linhas dos cartões em „Conectar” desaparecem e reaparecem suavemente, e o cartão muda de altura de forma suave; com as animações desligadas, nada se move.
 - **Conexões: „Remover da lista” só para um dispositivo desconectado.**
 - O cabeçalho da janela do evento tem um brilho holográfico que se move ao inclinar o celular (Android 13 ou mais recente) ou mover o mouse.
@@ -155,7 +159,6 @@
 - Lista de nós e mensagens: o dispositivo que retransmitiu um pacote aparece como uma pequena placa na sua cor, com o nome curto, em vez de texto simples.
 - **Menos avisos sobre novas mensagens em uma conversa.** O aviso e o número embaixo aparecem só a partir de 10 novas; menos deslizam sozinhos.
 ## fix | Erros corrigidos
-- Chat (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, junto com as suas enviadas entre elas; as já lidas não se movem de novo.
 - Navegador, Bluetooth: se a conexão falhar (por exemplo, com um adaptador Bluetooth fraco), o app tenta mais duas vezes e repete leituras ou gravações que falharam.
 - Conexões: um dispositivo escolhido em um cartão vai logo para esse cartão, e não para o primeiro livre.
 - Em idiomas da direita para a esquerda, a seta de envio e as setas laterais apontam para o lado certo.

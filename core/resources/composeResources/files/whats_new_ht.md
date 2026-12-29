@@ -1,3 +1,8 @@
+# 7 | Vèsyon v7 (2.8.6)
+## better | Amelyorasyon
+- Chan mesaj la mwens transparan pandan w ap ekri.
+## fix | Bug ki fikse
+- Chat (tout vèsyon): lè ou louvri yon konvèsasyon, se sèlman nouvo mesaj yo ki glise antre youn apre lòt, ansanm ak pa w yo voye ant yo; mesaj ou li deja yo pa deplase ankò.
 # 6 | Vèsyon v6 (2.8.6)
 ## new | Nouvo fonksyon
 - **Fenèt separe pou yon aparèy (òdinatè ak navigatè).** Anba kat yon aparèy sove nan «Konekte» gen «Louvri nan yon fenèt separe» (nan navigatè a «Louvri nan yon nouvo onglè»): tout aplikasyon an ak aparèy la, ak pwòp paramèt ak istwa li yo, ki ka kòmanse ak yon kopi fenèt prensipal la. Yon aparèy travay nan yon sèl fenèt a la fwa. Pa teste sou yon aparèy. Pandan l louvri konsa, yo pa ka chwazi l oswa konekte l nan yon lòt kote (nan plas li gen «Louvri nan yon fenèt separe»). Apre w fèmen fenèt oswa onglè sa a, ou ka chwazi aparèy la ankò nan fenèt prensipal la (apre «Dekonekte» li rete dekonekte). Sou kat yon aparèy konsa gen de bouton: wouj la «Fèmen fenèt la» ak «Dekonekte», ki dekonekte epi ki fèmen fenèt sa a. Modèl AI yo ak motè yo, ansanm ak teren ak bilding yo telechaje yo, pataje pa tout fenèt yo, kidonk anyen pa telechaje de fwa; nan yon fenèt separe, efase yo mande konfimasyon an premye. Yon modèl telechaje nan yon fenèt parèt imedyatman nan lòt yo, e yon modèl yon lòt fenèt ap itilize pa ka efase. «Efase tout done aplikasyon an» nan fenèt prensipal la avèti sou fenèt separe ki louvri yo epi fèmen yo anvan efasman. Fenèt separe a montre menm twa kote ak prensipal la (sèlman pou gade), e mesaj ki pa li yo nan yon aparèy ki louvri separeman pa konte nan fenèt prensipal la. Fenèt separe a pa gen lis aparèy e li pa ajoute anyen: aparèy li a gen sèlman «Fèmen fenèt la» ak «Dekonekte», epi fenèt prensipal la jere tout bagay. «Dekonekte» nan fenèt separe a fèmen li tou; yon koneksyon ki pèdi, non. Aparèy ki montre nan fenèt la kounye a pa gen bouton «Louvri nan yon fenèt separe». Pou lòt aparèy yo, chak fenèt montre kote yo ye kounye a: yo montre nan fenèt prensipal la oswa nan yon lòt fenèt, yo ap travay nan background, oswa yo dekonekte. Fenèt prensipal la toujou kenbe koneksyon ak aparèy la, e fenèt separe a itilize l atravè li, kidonk louvri oswa fèmen yon fenèt pa janm dekonekte aparèy la. Fenèt prensipal la dwe rete louvri, e yo mete firmware radyo a ajou depi fenèt prensipal la.
@@ -33,7 +38,6 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
-- Chan mesaj la mwens transparan pandan w ap ekri.
 - **Kat aparèy fliyid (tout vèsyon).** Bouton ak liy sou kat yo nan «Konekte» disparèt epi parèt doucman, e kat la chanje wotè a fasil; ak animasyon yo etenn, pa gen anyen ki bouje.
 - **Koneksyon yo: «Retire nan lis la» sèlman pou yon aparèy dekonekte.**
 - Antèt fenèt evènman an gen yon limyè olografik ki deplase lè w panche telefòn nan (Android 13 oswa pi nouvo) oswa lè w deplase sourit la.
@@ -155,7 +159,6 @@
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 - **Mwens avi sou nouvo mesaj nan yon konvèsasyon.** Avi a ak nimewo ki anba a parèt sèlman depi 10 nouvo; mwens yo glise poukont yo.
 ## fix | Bug ki fikse
-- Chat (tout vèsyon): lè ou louvri yon konvèsasyon, se sèlman nouvo mesaj yo ki glise antre youn apre lòt, ansanm ak pa w yo voye ant yo; mesaj ou li deja yo pa deplase ankò.
 - Navigatè, Bluetooth: si koneksyon an echwe (pa egzanp ak yon adaptè Bluetooth ki pi fèb), aplikasyon an eseye de fwa ankò epi repete lekti oswa ekriti ki echwe.
 - Koneksyon yo: yon aparèy yo chwazi sou yon kat ale dirèkteman sou kat sa a, pa sou premye kat ki lib la.
 - Nan lang ki ekri sot adwat ale agoch, flèch voye a ak flèch sou kote yo montre bon direksyon an.
