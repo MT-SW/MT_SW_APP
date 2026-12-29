@@ -163,6 +163,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Czat (wszystkie wersje).** Po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 * **Przeglądarka: Bluetooth na słabszych kartach.** Nieudane łączenie jest powtarzane jeszcze dwa razy, a nieudany odczyt, zapis i włączenie powiadomień są ponawiane, także przy aktualizacji urządzenia. Niedokończona próba nie blokuje już karty, a dziennik pokazuje każdy krok. Niesprawdzone na urządzeniu.
 * Połączenia: urządzenie wybrane na karcie od razu trafia na tę kartę, a nie na pierwszą wolną.
 * Wyszukiwanie w rozmowie przewija teraz także do ostatniego wyniku.
@@ -1487,6 +1488,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Chat (all versions).** On opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 * **Browser: Bluetooth on weaker adapters.** A failed connect is tried twice more, and a failed read, write or notification start is repeated, also during a device update. An unfinished attempt no longer keeps the adapter busy, and the log shows every step. Not tested on a device.
 * Connections: a device picked on a card goes to that card at once, not to the first free one.
 * Search in a conversation now also scrolls to the last result.

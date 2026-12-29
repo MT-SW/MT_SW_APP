@@ -156,6 +156,7 @@
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 - **Fewer notices about new messages in a conversation.** The notice and the number at the bottom appear only from 10 new ones; fewer just slide in by themselves.
 ## fix | Fixed bugs
+- Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 - Browser, Bluetooth: when a connection fails (for example on a weaker Bluetooth adapter), the app tries twice more, and repeats a failed read or write.
 - Connections: a device picked on a card goes to that card at once, not to the first free one.
 - In right-to-left languages the send arrow and the side arrows point the right way.

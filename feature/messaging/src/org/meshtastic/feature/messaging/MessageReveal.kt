@@ -73,15 +73,14 @@ private const val PILL_ALPHA = 0.82f
 
 /**
  * The oldest message that slides in when a conversation is opened, as a position in the list (0 is the newest), or null
- * while the pages do not reach far enough to tell. Everything unread slides in; of a very long backlog only the newest.
+ * when none of the newest ones is unread. Everything unread slides in; of a very long backlog only the newest.
  *
- * @param firstUnreadIndex where the first unread message stands, or -1 when it is not among the [loaded] ones.
+ * It is read from the loaded messages themselves. It was taken from a separate "first unread" question, whose answer
+ * could come later than "there is something unread" (or be an old one): then the whole end of the conversation, seen
+ * long ago too, was hidden and slid in again.
  */
-internal fun oldestSlidingIndex(firstUnreadIndex: Int, loaded: Int): Int? = when {
-    firstUnreadIndex in 0 until MAX_ONE_BY_ONE -> firstUnreadIndex
-    firstUnreadIndex >= MAX_ONE_BY_ONE || loaded >= MAX_ONE_BY_ONE -> MAX_ONE_BY_ONE - 1
-    else -> null
-}
+internal fun oldestSlidingIndex(messages: List<Message>): Int? =
+    messages.take(MAX_ONE_BY_ONE).indexOfLast { !it.read && !it.fromLocal && !it.filtered }.takeIf { it >= 0 }
 
 /**
  * MT_SW: new messages of an open conversation do not appear all at once (nor wait behind an arrow): they are held back
@@ -90,8 +89,15 @@ internal fun oldestSlidingIndex(firstUnreadIndex: Int, loaded: Int): Int? = when
  */
 @Stable
 class MessageRevealState {
-    /** Received messages newer than this moment are still held back; null holds nothing. */
+    /** Messages newer than this moment are still held back; null holds nothing. */
     var cutoff by mutableStateOf<Long?>(null)
+
+    /**
+     * One's own messages up to this moment wait in the queue too: they were in the conversation when it was opened,
+     * between the unread ones. Shown at once they all rose together, ahead of the received ones that came before them.
+     * Whatever is sent later is never held.
+     */
+    internal var ownQueuedUntil = Long.MIN_VALUE
 
     /** Where the queue began, so the messages let in animate like the ones that just arrived. */
     var startedAt: Long? = null
@@ -107,7 +113,9 @@ class MessageRevealState {
     /** When the last message was let in: only the next one of a queue waits for its turn. */
     internal var lastShown: TimeMark? = null
 
-    fun holds(message: Message): Boolean = cutoff?.let { !message.fromLocal && message.receivedTime > it } ?: false
+    fun holds(message: Message): Boolean = cutoff?.let {
+        message.receivedTime > it && (!message.fromLocal || message.receivedTime <= ownQueuedUntil)
+    } ?: false
 
     fun held(messages: LazyPagingItems<Message>): List<Message> = messages.itemSnapshotList.items.filter { holds(it) }
 
@@ -135,9 +143,34 @@ class MessageRevealState {
 
     /** Lets everything in at once and goes to the end. */
     suspend fun showAll(listState: LazyListState, messages: LazyPagingItems<Message>) {
-        cutoff = messages.itemSnapshotList.items.maxOfOrNull { it.receivedTime } ?: cutoff
+        val items = messages.itemSnapshotList.items
+        // Only the newest one (just sent) still rises in; the ones that waited are simply there, not all rising at once.
+        startedAt = items.drop(1).maxOfOrNull { it.receivedTime } ?: startedAt
+        cutoff = items.maxOfOrNull { it.receivedTime } ?: cutoff
         following = true
         listState.scrollToItem(0)
+    }
+}
+
+/**
+ * Holds back what has to slide in. With something unread but none of it among the loaded newest ones (the answers are a
+ * moment apart) nothing is decided yet.
+ */
+private fun MessageRevealState.startQueue(items: List<Message>, hasUnread: Boolean) {
+    val newest = items.maxOfOrNull { it.receivedTime } ?: return
+    val oldest = if (hasUnread) oldestSlidingIndex(items) else null
+    if (hasUnread && oldest == null) {
+        Logger.i { "Wiadomości: są nieprzeczytane, ale nie ma ich wśród ${items.size} wczytanych, czekam" }
+        return
+    }
+    val start = oldest?.let { items[it].receivedTime - 1 } ?: newest
+    if (oldest != null) ownQueuedUntil = newest
+    cutoff = start
+    startedAt = start
+    val held = items.filter { holds(it) }
+    Logger.i {
+        "Wiadomości: kolejka od pozycji ${oldest ?: "-"}, czeka ${held.count { !it.fromLocal }} odebranych i " +
+            "${held.count { it.fromLocal }} własnych, wczytanych ${items.size}"
     }
 }
 
@@ -194,7 +227,6 @@ internal fun rememberMessageReveal(
     listState: LazyListState,
     messages: LazyPagingItems<Message>,
     hasUnread: Boolean?,
-    firstUnreadUuid: Long?,
     listReady: Boolean,
     emptyAtOpen: Boolean,
 ): MessageRevealState? {
@@ -205,8 +237,10 @@ internal fun rememberMessageReveal(
         onPauseOrDispose { resumed = false }
     }
 
-    // Where to start: just before the first unread message, or after everything there is when all was read.
-    LaunchedEffect(state, enabled, messages.itemCount, hasUnread, firstUnreadUuid, emptyAtOpen) {
+    // Where to start: just before the oldest unread message, or after everything there is when all was read. The newest
+    // message is watched too: a full page keeps its count when a new message pushes the oldest one out.
+    val newestLoaded = if (messages.itemCount > 0) messages.peek(0)?.uuid else null
+    LaunchedEffect(state, enabled, messages.itemCount, newestLoaded, hasUnread, emptyAtOpen) {
         // An empty conversation: whatever comes from now on is new, so the first message slides in like the others.
         // Taken from that message itself, it counted as an old one and just appeared.
         if (enabled && emptyAtOpen && state.cutoff == null) {
@@ -215,19 +249,10 @@ internal fun rememberMessageReveal(
             state.startedAt = now
         }
         if (!enabled || state.cutoff != null || messages.itemCount == 0 || hasUnread == null) return@LaunchedEffect
-        val items = messages.itemSnapshotList.items
-        val start =
-            if (hasUnread) {
-                val index = items.indexOfFirst { it.uuid == firstUnreadUuid }
-                oldestSlidingIndex(index, items.size)?.let { items[it].receivedTime - 1 }
-            } else {
-                items.maxOfOrNull { it.receivedTime }
-            }
-        state.cutoff = start
-        state.startedAt = start
+        state.startQueue(messages.itemSnapshotList.items, hasUnread)
     }
 
-    // A message of one's own is never held: sending also means wanting to see the end. The newest message of either
+    // A message sent now is never held: sending also means wanting to see the end. The newest message of either
     // side is remembered, so the first own one after a received one is followed too (it used to stay below the screen).
     var lastNewest by remember(contactKey) { mutableStateOf<Long?>(null) }
     LaunchedEffect(state, messages.itemCount, listReady) {

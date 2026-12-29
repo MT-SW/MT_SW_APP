@@ -154,6 +154,7 @@
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 - **Menys avisos de missatges nous en una conversa.** Avís i número de baix apareixen només a partir de 10 de nous; menys lliscant surt sol.
 ## fix | Errors corregits
+- Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.
 - Navegador, Bluetooth: si la connexió falla (per exemple amb un adaptador Bluetooth feble), l'aplicació ho torna a provar dues vegades i repeteix les lectures o escriptures fallides.
 - Connexions: un dispositiu triat en una targeta va directament a aquella targeta, no a la primera de lliure.
 - En idiomes de dreta a esquerra, la fletxa d’enviar i les fletxes laterals apunten cap al costat correcte.

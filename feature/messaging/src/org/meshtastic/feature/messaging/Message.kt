@@ -482,11 +482,14 @@ fun MessageScreen(
             listState = listState,
             messages = pagedMessages,
             hasUnread = hasUnreadMessages,
-            firstUnreadUuid = firstUnreadMessageUuid,
             listReady = listReady,
             emptyAtOpen = nothingToShow,
         )
     val pendingCount by remember(reveal) { derivedStateOf { reveal?.held(pagedMessages)?.size ?: 0 } }
+
+    // The number on the pill counts received messages only; one's own can wait in the queue between them.
+    val pendingReceived by
+        remember(reveal) { derivedStateOf { reveal?.held(pagedMessages)?.count { !it.fromLocal } ?: 0 } }
 
     // The button to scroll down shows only once the list has stayed away from the bottom a moment, so it does not
     // flash while a new message slides into view by itself.
@@ -526,7 +529,7 @@ fun MessageScreen(
             if (firstUnreadMessageUuid == null) return@LaunchedEffect // Wait for UUID query
 
             val index = firstUnreadIndex
-            val sliding = if (gradualMessages) oldestSlidingIndex(index ?: -1, pagedMessages.itemCount) else null
+            val sliding = if (gradualMessages) oldestSlidingIndex(pagedMessages.itemSnapshotList.items) else null
             if (sliding != null) {
                 // Sliding in starts just before the oldest waiting message. At once, not as a glide: the list is about
                 // to be shown and must stand still until the first one slides in.
@@ -950,9 +953,9 @@ fun MessageScreen(
             }
             // Show FAB if we can scroll towards the newest messages (index 0).
             // MT_SW: a handful of new messages slides in by itself; only a bigger number is worth announcing.
-            val showPill = reveal != null && pendingCount >= NEW_MESSAGES_NOTICE_FROM && !reveal.following
+            val showPill = reveal != null && pendingReceived >= NEW_MESSAGES_NOTICE_FROM && !reveal.following
             FadeMotion(
-                value = pendingCount.takeIf { showPill },
+                value = pendingReceived.takeIf { showPill },
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset + 8.dp),
             ) { count ->
                 PendingMessagesPill(

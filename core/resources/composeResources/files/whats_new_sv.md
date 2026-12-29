@@ -154,6 +154,7 @@
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 - **Färre aviseringar om nya meddelanden i en konversation.** Aviseringen och siffran nederst visas först från 10 nya; färre glider bara in av sig själva.
 ## fix | Åtgärdade fel
+- Chatt (alla versioner): när du öppnar en konversation glider bara de nya meddelandena in ett i taget, tillsammans med dina egna som skickats emellan; lästa meddelanden rör sig inte igen.
 - Webbläsare, Bluetooth: om anslutningen misslyckas (till exempel med en svagare Bluetooth-adapter) försöker appen två gånger till och upprepar misslyckad läsning eller skrivning.
 - Anslutningar: en enhet som väljs på ett kort går direkt till det kortet, inte till det första lediga.
 - I språk som skrivs från höger till vänster pekar skickapilen och sidopilarna åt rätt håll.
