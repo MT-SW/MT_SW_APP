@@ -3229,7 +3229,7 @@
     <string name="network_health_info_neighbors">שכנים (כמה צמתים הצומת שומע). טוב: 3 או יותר. בינוני: 2. גרוע: 1. גרוע מאוד: 0, הצומת מבודד.</string>
     <string name="network_health_info_none">בכרטיסייה הזו אין צבעים, כי לערכים שלה אין גבול אחד בין טוב לרע.</string>
     <string name="network_health_info_power">הספק. טוב: 50 אחוז סוללה או יותר, או מקור חיצוני. בינוני: 20 עד 49 אחוז. גרוע: 5 עד 19 אחוז. גרוע מאוד: מתחת ל-5 אחוז.</string>
-    <string name="network_health_info_signal">אות (SNR של הקליטה הישירה האחרונה). טוב: 0 dB או יותר. בינוני: מ-7.5- עד 0 dB. גרוע: מ-15- עד 7.5- dB. גרוע מאוד: מתחת ל-15- dB. המספר הגדול הוא רמת הרעש (אחרי תיקון LNA, אם הוגדרה); הצבע נגזר מה-SNR.</string>
+    <string name="network_health_info_signal_preset">אות (SNR של הקליטה הישירה האחרונה). טוב: %1$s dB או יותר. בינוני: מ%2$s עד %1$s dB. גרוע: מ%3$s עד %2$s dB. גרוע מאוד: מתחת ל%3$s dB. המספר הגדול הוא רמת הרעש (אחרי תיקון LNA, אם הוגדרה); הצבע נקבע לפי רמת הרעש, ובהיעדרה לפי ה-SNR.</string>
     <string name="network_health_info_title">איך לקרוא את הצבעים</string>
     <string name="network_health_level_bad">גרוע</string>
     <string name="network_health_level_critical">גרוע מאוד</string>

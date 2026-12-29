@@ -3035,7 +3035,7 @@
     <string name="network_health_info_neighbors">Komşular (bir düğümün kaç düğüm duyduğu). İyi: 3 veya daha fazla. Orta: 2. Kötü: 1. Çok kötü: 0, düğüm izole.</string>
     <string name="network_health_info_none">Bu sekmede renk yok, çünkü değerlerinin tek bir iyi veya kötü sınırı yok.</string>
     <string name="network_health_info_power">Güç. İyi: pil yüzde 50 veya daha fazla ya da harici güç. Orta: yüzde 20 ile 49. Kötü: yüzde 5 ile 19. Çok kötü: yüzde 5'in altında.</string>
-    <string name="network_health_info_signal">Sinyal (son doğrudan alımın SNR'si). İyi: 0 dB veya üzeri. Orta: -7,5 ile 0 dB arası. Kötü: -15 ile -7,5 dB arası. Çok kötü: -15 dB'nin altında. Büyük sayı gürültü tabanıdır (LNA düzeltmesi ayarlandıysa uygulanmış hali); rengi SNR belirler.</string>
+    <string name="network_health_info_signal_preset">Sinyal (son doğrudan alımın SNR'si). İyi: %1$s dB veya üzeri. Orta: %2$s ile %1$s dB arası. Kötü: %3$s ile %2$s dB arası. Çok kötü: %3$s dB'nin altında. Büyük sayı gürültü tabanıdır (LNA düzeltmesi ayarlandıysa uygulanmış hali); rengi gürültü tabanı, o yoksa SNR belirler.</string>
     <string name="network_health_info_title">Renkleri nasıl okursunuz</string>
     <string name="network_health_level_bad">Kötü</string>
     <string name="network_health_level_critical">Çok kötü</string>

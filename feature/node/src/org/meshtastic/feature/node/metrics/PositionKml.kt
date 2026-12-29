@@ -20,6 +20,7 @@ import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.model.fixOrNull
 import org.meshtastic.core.model.util.GeoConstants
 import org.meshtastic.core.ui.util.snrRgb
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.Position
 import kotlin.math.roundToInt
 import kotlin.time.Instant
@@ -33,7 +34,12 @@ import kotlin.time.Instant
  * Coordinates and values are formatted invariantly: KML is XML another program parses, and a comma decimal breaks it.
  * Styles are shared per whole dB, so a long track does not write one style per point.
  */
-internal fun buildCoverageKml(positions: List<Position>, snrByTime: Map<Int, Float>, name: String): String {
+internal fun buildCoverageKml(
+    positions: List<Position>,
+    snrByTime: Map<Int, Float>,
+    name: String,
+    preset: ModemPreset?,
+): String {
     val points =
         positions
             .sortedBy { it.time }
@@ -52,7 +58,7 @@ internal fun buildCoverageKml(positions: List<Position>, snrByTime: Map<Int, Flo
         append("<kml xmlns=\"http://www.opengis.net/kml/2.2\">\n<Document>\n")
         append("  <name>${(name.ifBlank { "SNR" } + " - SNR").xmlEscaped()}</name>\n")
         for (bucket in buckets) {
-            val color = kmlColor(snrRgb(bucket?.toFloat()))
+            val color = kmlColor(snrRgb(bucket?.toFloat(), preset))
             append("  <Style id=\"${styleId(bucket)}\">")
             append("<LineStyle><color>$color</color><width>4</width></LineStyle>")
             append("<IconStyle><color>$color</color><scale>0.6</scale>")
@@ -86,7 +92,7 @@ internal class CoverageTrack(val name: String, val positions: List<Position>, va
  * directly, coloured by SNR. Loaded as a map layer it shows where the network is heard well and where it is not.
  * Positions without a measurement are left out, since a grey dot says nothing about coverage.
  */
-internal fun buildNetworkCoverageKml(tracks: List<CoverageTrack>, name: String): String {
+internal fun buildNetworkCoverageKml(tracks: List<CoverageTrack>, name: String, preset: ModemPreset?): String {
     val perNode = tracks.map { track ->
         track.name to
             track.positions
@@ -108,7 +114,7 @@ internal fun buildNetworkCoverageKml(tracks: List<CoverageTrack>, name: String):
         append("<kml xmlns=\"http://www.opengis.net/kml/2.2\">\n<Document>\n")
         append("  <name>${name.xmlEscaped()}</name>\n")
         for (bucket in buckets) {
-            val color = kmlColor(snrRgb(bucket?.toFloat()))
+            val color = kmlColor(snrRgb(bucket?.toFloat(), preset))
             append("  <Style id=\"${styleId(bucket)}\"><IconStyle><color>$color</color><scale>0.6</scale>")
             append("<Icon><href>$DOT_ICON</href></Icon></IconStyle></Style>\n")
         }

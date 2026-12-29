@@ -3183,7 +3183,7 @@
     <string name="network_health_info_neighbors">Naboer (hvor mange noder en node hører). God: 3 eller mer. Middels: 2. Dårlig: 1. Svært dårlig: 0, noden er isolert.</string>
     <string name="network_health_info_none">Denne fanen har ingen farger, fordi verdiene dens ikke har én grense mellom bra og dårlig.</string>
     <string name="network_health_info_power">Strøm. God: 50 prosent batteri eller mer, eller ekstern strøm. Middels: 20 til 49 prosent. Dårlig: 5 til 19 prosent. Svært dårlig: under 5 prosent.</string>
-    <string name="network_health_info_signal">Signal (SNR for siste direkte mottak). God: 0 dB eller mer. Middels: fra -7,5 til 0 dB. Dårlig: fra -15 til -7,5 dB. Svært dårlig: under -15 dB. Det store tallet er støygulvet (etter LNA-korreksjon, hvis satt); fargen kommer fra SNR-en.</string>
+    <string name="network_health_info_signal_preset">Signal (SNR for siste direkte mottak). God: %1$s dB eller mer. Middels: fra %2$s til %1$s dB. Dårlig: fra %3$s til %2$s dB. Svært dårlig: under %3$s dB. Det store tallet er støygulvet (etter LNA-korreksjon, hvis satt); fargen følger støygulvet, eller SNR-en når det mangler.</string>
     <string name="network_health_info_title">Slik leser du fargene</string>
     <string name="network_health_level_bad">Dårlig</string>
     <string name="network_health_level_critical">Svært dårlig</string>

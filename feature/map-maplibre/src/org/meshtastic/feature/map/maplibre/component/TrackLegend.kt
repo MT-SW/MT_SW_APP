@@ -38,7 +38,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.meshtastic.core.ui.util.SNR_LEGEND
+import org.meshtastic.core.ui.component.formatThreshold
+import org.meshtastic.core.ui.util.LocalModemPreset
+import org.meshtastic.core.ui.util.snrLegend
 
 /**
  * Key to the track map: the SNR colour ramp when the track is coloured by signal, and which colour is which node when a
@@ -65,7 +67,8 @@ internal fun TrackLegend(
             }
             if (showSnr) {
                 Text(text = "SNR (dB)", style = MaterialTheme.typography.labelSmall)
-                val ramp = SNR_LEGEND.map { (_, rgb) -> Color(OPAQUE or rgb) }
+                val legend = snrLegend(LocalModemPreset.current)
+                val ramp = legend.map { (_, rgb) -> Color(OPAQUE or rgb) }
                 Box(
                     modifier =
                     Modifier.fillMaxWidth()
@@ -75,13 +78,16 @@ internal fun TrackLegend(
                 )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     val labelStyle = MaterialTheme.typography.labelSmall
-                    Text(text = SNR_LEGEND.first().first.toInt().toString(), style = labelStyle)
-                    Text(text = "+" + SNR_LEGEND.last().first.toInt(), style = labelStyle)
+                    Text(text = legendLabel(legend.first().first), style = labelStyle)
+                    Text(text = legendLabel(legend.last().first), style = labelStyle)
                 }
             }
         }
     }
 }
+
+/** A limit of the legend with its sign: which side of zero it falls on depends on the preset. */
+private fun legendLabel(snr: Float): String = (if (snr > 0f) "+" else "") + formatThreshold(snr)
 
 @Composable
 private fun LegendRow(color: Color, name: String) {

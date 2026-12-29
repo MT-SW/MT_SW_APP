@@ -3226,7 +3226,7 @@
     <string name="network_health_info_neighbors">Nágrannar (hversu marga hnúta hnúturinn heyrir). Gott: 3 eða fleiri. Miðlungs: 2. Slæmt: 1. Mjög slæmt: 0, hnúturinn er einangraður.</string>
     <string name="network_health_info_none">Í þessum flipa eru engir litir, því gildin hafa ekki eitt mörk milli góðs og slæms.</string>
     <string name="network_health_info_power">Orka. Gott: 50 prósent rafhlöðu eða meira, eða ytri aflgjafi. Miðlungs: 20 til 49 prósent. Slæmt: 5 til 19 prósent. Mjög slæmt: undir 5 prósent.</string>
-    <string name="network_health_info_signal">Merki (SNR síðustu beinu móttöku). Gott: 0 dB eða meira. Miðlungs: frá -7,5 til 0 dB. Slæmt: frá -15 til -7,5 dB. Mjög slæmt: undir -15 dB. Stóra talan er hávaðamörkin (eftir LNA-leiðréttingu, ef hún er stillt); liturinn kemur frá SNR.</string>
+    <string name="network_health_info_signal_preset">Merki (SNR síðustu beinu móttöku). Gott: %1$s dB eða meira. Miðlungs: frá %2$s til %1$s dB. Slæmt: frá %3$s til %2$s dB. Mjög slæmt: undir %3$s dB. Stóra talan er hávaðamörkin (eftir LNA-leiðréttingu, ef hún er stillt); liturinn fylgir hávaðamörkunum, annars SNR.</string>
     <string name="network_health_info_title">Hvernig á að lesa litina</string>
     <string name="network_health_level_bad">Slæmt</string>
     <string name="network_health_level_critical">Mjög slæmt</string>

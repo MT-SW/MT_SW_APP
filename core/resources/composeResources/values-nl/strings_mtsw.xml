@@ -3101,7 +3101,7 @@
     <string name="network_health_info_neighbors">Buren (hoeveel nodes een node hoort). Goed: 3 of meer. Redelijk: 2. Slecht: 1. Zeer slecht: 0, de node is geïsoleerd.</string>
     <string name="network_health_info_none">Dit tabblad heeft geen kleuren, omdat de waarden geen enkele grens tussen goed en slecht hebben.</string>
     <string name="network_health_info_power">Voeding. Goed: 50 procent batterij of meer, of externe voeding. Redelijk: 20 tot 49 procent. Slecht: 5 tot 19 procent. Zeer slecht: onder 5 procent.</string>
-    <string name="network_health_info_signal">Signaal (SNR van de laatste directe ontvangst). Goed: 0 dB of meer. Redelijk: van -7,5 tot 0 dB. Slecht: van -15 tot -7,5 dB. Zeer slecht: onder -15 dB. Het grote getal is de ruisvloer (na LNA-correctie, indien ingesteld); de kleur komt van de SNR.</string>
+    <string name="network_health_info_signal_preset">Signaal (SNR van de laatste directe ontvangst). Goed: %1$s dB of meer. Redelijk: van %2$s tot %1$s dB. Slecht: van %3$s tot %2$s dB. Zeer slecht: onder %3$s dB. Het grote getal is de ruisvloer (na LNA-correctie, indien ingesteld); de kleur volgt de ruisvloer, of de SNR als die ontbreekt.</string>
     <string name="network_health_info_title">Hoe u de kleuren leest</string>
     <string name="network_health_level_bad">Slecht</string>
     <string name="network_health_level_critical">Zeer slecht</string>

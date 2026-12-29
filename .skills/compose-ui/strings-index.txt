@@ -3349,7 +3349,7 @@ network_health_info_intro
 network_health_info_neighbors
 network_health_info_none
 network_health_info_power
-network_health_info_signal
+network_health_info_signal_preset
 network_health_info_title
 network_health_level_bad
 network_health_level_critical

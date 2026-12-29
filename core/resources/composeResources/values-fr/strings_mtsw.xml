@@ -2497,7 +2497,7 @@
     <string name="network_health_info_neighbors">Voisins (nombre de nœuds qu'un nœud entend). Bon : 3 ou plus. Moyen : 2. Mauvais : 1. Très mauvais : 0, le nœud est isolé.</string>
     <string name="network_health_info_none">Cet onglet n'a pas de couleurs, car ses valeurs n'ont pas de limite unique entre bon et mauvais.</string>
     <string name="network_health_info_power">Alimentation. Bon : 50 % de batterie ou plus, ou alimentation externe. Moyen : 20 à 49 %. Mauvais : 5 à 19 %. Très mauvais : moins de 5 %.</string>
-    <string name="network_health_info_signal">Signal (SNR de la dernière réception directe). Bon : 0 dB ou plus. Moyen : de -7,5 à 0 dB. Mauvais : de -15 à -7,5 dB. Très mauvais : en dessous de -15 dB. Le grand chiffre est le plancher de bruit (après correction LNA, si elle est réglée) ; la couleur provient du SNR.</string>
+    <string name="network_health_info_signal_preset">Signal (SNR de la dernière réception directe). Bon : %1$s dB ou plus. Moyen : de %2$s à %1$s dB. Mauvais : de %3$s à %2$s dB. Très mauvais : en dessous de %3$s dB. Le grand chiffre est le plancher de bruit (après correction LNA, si elle est réglée) ; la couleur suit le plancher de bruit ou, à défaut, le SNR.</string>
     <string name="network_health_info_title">Comment lire les couleurs</string>
     <string name="network_health_level_bad">Mauvais</string>
     <string name="network_health_level_critical">Très mauvais</string>

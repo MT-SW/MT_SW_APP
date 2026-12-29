@@ -97,9 +97,11 @@ import org.meshtastic.core.ui.component.SegmentedProgressRing
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.clipChartReveal
+import org.meshtastic.core.ui.component.formatThreshold
 import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.component.rememberChartReveal
 import org.meshtastic.core.ui.component.rememberThinRings
+import org.meshtastic.core.ui.component.snrBands
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.BatteryEmpty
 import org.meshtastic.core.ui.icon.ChannelUtilization
@@ -119,6 +121,7 @@ import org.meshtastic.core.ui.icon.Temperature
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.tr
 
 private const val THIN_BAR_HEIGHT_DP = 8
@@ -712,7 +715,7 @@ internal fun NetworkHealthInfoDialog(
                         Text(text = stringResource(level.labelRes), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
-                Text(text = stringResource(metric.infoRes), style = MaterialTheme.typography.bodyMedium)
+                Text(text = metricInfo(metric), style = MaterialTheme.typography.bodyMedium)
                 SidedRow(
                     control = {
                         Switch(checked = heroLocked, onCheckedChange = onHeroLockedChange)
@@ -730,5 +733,18 @@ internal fun NetworkHealthInfoDialog(
             }
         },
         onDismiss = onDismiss,
+    )
+}
+
+/** The explanation of a tab's limits; the signal ones are those of the radio's current preset. */
+@Composable
+private fun metricInfo(metric: NetworkHealthMetric): String {
+    if (metric != NetworkHealthMetric.SIGNAL) return stringResource(metric.infoRes)
+    val bands = LocalModemPreset.current.snrBands()
+    return stringResource(
+        metric.infoRes,
+        formatThreshold(bands.good),
+        formatThreshold(bands.fair),
+        formatThreshold(bands.bad),
     )
 }

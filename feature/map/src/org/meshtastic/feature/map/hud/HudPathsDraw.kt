@@ -32,13 +32,14 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.dp
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.common.util.formatString
+import org.meshtastic.core.ui.component.SnrBands
 import org.meshtastic.core.ui.util.AgoLabels
 import org.meshtastic.core.ui.util.formatAgo
 import org.meshtastic.feature.map.trackFadeAlpha
 import org.meshtastic.feature.map.trackRecency
 
-private const val SNR_FLOOR_DB = -20f
-private const val SNR_SPAN_DB = 30f
+/** An arc is at full strength this far above the preset's "good" limit, and at its faintest at the "bad" one. */
+private const val SNR_FULL_MARGIN_DB = 10f
 private const val UNKNOWN_SNR_QUALITY = 0.5f
 private const val ARC_MIN_ALPHA = 0.55f
 
@@ -168,6 +169,10 @@ private fun DrawScope.drawTag(text: String, at: Offset, textMeasurer: TextMeasur
     drawText(layout, topLeft = topLeft + Offset(pad, pad / 2))
 }
 
+/** 0 (faintest arc) to 1 (strongest) for a link's [snr], on the same [bands] the node list rates it with. */
+internal fun arcStrength(snr: Float, bands: SnrBands): Float =
+    ((snr - bands.bad) / (bands.good + SNR_FULL_MARGIN_DB - bands.bad)).coerceIn(0f, 1f)
+
 /**
  * A traceroute in the air: each link a lifted arc between its hops, the forward leg arching up and the return leg down,
  * in the traceroute map's two colors. A link's reported SNR sets its width and strength and labels its apex. Hops with
@@ -185,6 +190,7 @@ internal fun DrawScope.drawRoute(
     labelStyle: TextStyle,
     labels: RouteLabels,
     sparkSeconds: Double,
+    bands: SnrBands,
 ) {
     val tags = mutableListOf<Pair<String, Offset>>()
     listOfNotNull(route.forward, route.back).forEach { leg ->
@@ -201,7 +207,7 @@ internal fun DrawScope.drawRoute(
                 val skipped = index - previous - 1
                 // One reported SNR per link, so a link across skipped hops has none.
                 val snr = if (skipped == 0) leg.snrDb.getOrNull(index - 1) else null
-                val quality = snr?.let { ((it - SNR_FLOOR_DB) / SNR_SPAN_DB).coerceIn(0f, 1f) } ?: UNKNOWN_SNR_QUALITY
+                val quality = snr?.let { arcStrength(it, bands) } ?: UNKNOWN_SNR_QUALITY
                 val width = ArcMinWidth.toPx() + ArcExtraWidth.toPx() * quality
                 val stroke = color.copy(alpha = ARC_MIN_ALPHA + (1 - ARC_MIN_ALPHA) * quality)
                 val far = viewerLeg(start, point)

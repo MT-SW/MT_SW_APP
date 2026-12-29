@@ -2648,7 +2648,7 @@
     <string name="network_health_info_neighbors">Vizinhos (quantos nós ouve um nó). Bom: 3 ou mais. Médio: 2. Mau: 1. Muito mau: 0, o nó está isolado.</string>
     <string name="network_health_info_none">Este separador não tem cores, porque os seus valores não têm um único limite entre bom e mau.</string>
     <string name="network_health_info_power">Energia. Bom: 50 por cento de bateria ou mais, ou alimentação externa. Médio: 20 a 49 por cento. Mau: 5 a 19 por cento. Muito mau: abaixo de 5 por cento.</string>
-    <string name="network_health_info_signal">Sinal (SNR da última receção direta). Bom: 0 dB ou mais. Médio: de -7,5 a 0 dB. Mau: de -15 a -7,5 dB. Muito mau: abaixo de -15 dB. O número grande é o nível de ruído de fundo (após a correção LNA, se definida); a cor depende do SNR.</string>
+    <string name="network_health_info_signal_preset">Sinal (SNR da última receção direta). Bom: %1$s dB ou mais. Médio: de %2$s a %1$s dB. Mau: de %3$s a %2$s dB. Muito mau: abaixo de %3$s dB. O número grande é o nível de ruído de fundo (após a correção LNA, se definida); a cor depende do ruído de fundo ou, se não existir, do SNR.</string>
     <string name="network_health_info_title">Como ler as cores</string>
     <string name="network_health_level_bad">Mau</string>
     <string name="network_health_level_critical">Muito mau</string>

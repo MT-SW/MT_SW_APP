@@ -2235,7 +2235,7 @@
     <string name="network_health_info_neighbors">Sousedé (kolik uzlů daný uzel slyší). Dobře: 3 nebo více. Průměrně: 2. Špatně: 1. Velmi špatně: 0, uzel je izolovaný.</string>
     <string name="network_health_info_none">Tato karta nemá barvy, protože její hodnoty nemají jednu hranici mezi dobrým a špatným.</string>
     <string name="network_health_info_power">Napájení. Dobře: 50 % baterie nebo více, nebo externí napájení. Průměrně: 20 až 49 %. Špatně: 5 až 19 %. Velmi špatně: pod 5 %.</string>
-    <string name="network_health_info_signal">Signál (SNR posledního přímého příjmu). Dobře: 0 dB nebo více. Průměrně: od -7,5 do 0 dB. Špatně: od -15 do -7,5 dB. Velmi špatně: pod -15 dB. Velké číslo je šum (po korekci LNA, pokud je nastavena); barva vychází z SNR.</string>
+    <string name="network_health_info_signal_preset">Signál (SNR posledního přímého příjmu). Dobře: %1$s dB nebo více. Průměrně: od %2$s do %1$s dB. Špatně: od %3$s do %2$s dB. Velmi špatně: pod %3$s dB. Velké číslo je šum (po korekci LNA, pokud je nastavena); barva vychází z šumu, a pokud chybí, z SNR.</string>
     <string name="network_health_info_title">Jak číst barvy</string>
     <string name="network_health_level_bad">Špatně</string>
     <string name="network_health_level_critical">Velmi špatně</string>

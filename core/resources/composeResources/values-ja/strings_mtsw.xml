@@ -2406,7 +2406,7 @@
     <string name="network_health_info_neighbors">隣接ノード（そのノードが聞こえるノードの数）。良好: 3以上。普通: 2。不良: 1。非常に不良: 0、そのノードは孤立しています。</string>
     <string name="network_health_info_none">このタブの値には良し悪しを分ける単一の基準がないため、色はありません。</string>
     <string name="network_health_info_power">電源。良好: バッテリー50％以上、または外部電源。普通: 20〜49％。不良: 5〜19％。非常に不良: 5％未満。</string>
-    <string name="network_health_info_signal">信号（最後に直接受信したときのSNR）。良好: 0 dB以上。普通: -7.5〜0 dB。不良: -15〜-7.5 dB。非常に不良: -15 dB未満。大きな数字はノイズフロアです（LNA補正を設定している場合は補正後の値）。色はSNRで決まります。</string>
+    <string name="network_health_info_signal_preset">信号（最後に直接受信したときのSNR）。良好: %1$s dB以上。普通: %2$s〜%1$s dB。不良: %3$s〜%2$s dB。非常に不良: %3$s dB未満。大きな数字はノイズフロアです（LNA補正を設定している場合は補正後の値）。色はノイズフロアで決まり、ない場合はSNRで決まります。</string>
     <string name="network_health_info_title">色の見方</string>
     <string name="network_health_level_bad">不良</string>
     <string name="network_health_level_critical">非常に不良</string>

@@ -28,16 +28,19 @@ import org.meshtastic.core.resources.network_health_info_ether
 import org.meshtastic.core.resources.network_health_info_neighbors
 import org.meshtastic.core.resources.network_health_info_none
 import org.meshtastic.core.resources.network_health_info_power
-import org.meshtastic.core.resources.network_health_info_signal
+import org.meshtastic.core.resources.network_health_info_signal_preset
 import org.meshtastic.core.resources.network_health_level_bad
 import org.meshtastic.core.resources.network_health_level_critical
 import org.meshtastic.core.resources.network_health_level_good
 import org.meshtastic.core.resources.network_health_level_medium
 import org.meshtastic.core.resources.network_health_level_unknown
+import org.meshtastic.core.ui.component.Quality
+import org.meshtastic.core.ui.component.determineSignalQuality
 import org.meshtastic.core.ui.theme.StatusColors.StatusConnecting
 import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 
 /**
  * How one node is doing in one metric tab. The order is from best to worst; [UNKNOWN] comes last and means "no verdict"
@@ -64,11 +67,6 @@ internal fun worstLevel(levels: Iterable<HealthLevel>): HealthLevel =
 private const val BATTERY_GOOD = 50
 private const val BATTERY_MEDIUM = 20
 private const val BATTERY_BAD = 5
-
-// SNR of the last direct reception, in dB.
-private const val SNR_GOOD = 0f
-private const val SNR_MEDIUM = -7.5f
-private const val SNR_BAD = -15f
 
 // Channel utilization, in percent.
 private const val ETHER_GOOD = 15f
@@ -111,12 +109,14 @@ private fun powerLevel(node: NodeHealthInfo): HealthLevel {
     }
 }
 
-internal fun snrLevel(snr: Float): HealthLevel = when {
-    snr >= SNR_GOOD -> HealthLevel.GOOD
-    snr >= SNR_MEDIUM -> HealthLevel.MEDIUM
-    snr >= SNR_BAD -> HealthLevel.BAD
-    else -> HealthLevel.CRITICAL
-}
+/** SNR of a direct reception, rated exactly as on the node list: against the limits of the radio's [preset]. */
+internal fun snrLevel(snr: Float, preset: ModemPreset?): HealthLevel =
+    when (determineSignalQuality(snr, preset)) {
+        Quality.GOOD -> HealthLevel.GOOD
+        Quality.FAIR -> HealthLevel.MEDIUM
+        Quality.BAD -> HealthLevel.BAD
+        Quality.NONE -> HealthLevel.CRITICAL
+    }
 
 /**
  * Noise floor in dBm, after the LNA correction like everywhere else: the further below zero, the quieter the band. The
@@ -194,7 +194,7 @@ internal val NetworkHealthMetric.infoRes: StringResource
         when (this) {
             NetworkHealthMetric.POWER -> Res.string.network_health_info_power
 
-            NetworkHealthMetric.SIGNAL -> Res.string.network_health_info_signal
+            NetworkHealthMetric.SIGNAL -> Res.string.network_health_info_signal_preset
 
             NetworkHealthMetric.ETHER -> Res.string.network_health_info_ether
 

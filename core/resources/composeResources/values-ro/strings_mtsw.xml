@@ -2802,7 +2802,7 @@
     <string name="network_health_info_neighbors">Vecini (câte noduri aude un nod). Bun: 3 sau mai mult. Mediu: 2. Slab: 1. Foarte slab: 0, nodul este izolat.</string>
     <string name="network_health_info_none">Această filă nu are culori, pentru că valorile ei nu au o singură limită bună sau rea.</string>
     <string name="network_health_info_power">Alimentare. Bun: 50 la sută din baterie sau mai mult, ori alimentare externă. Mediu: 20 până la 49 la sută. Slab: 5 până la 19 la sută. Foarte slab: sub 5 la sută.</string>
-    <string name="network_health_info_signal">Semnal (SNR-ul ultimei recepții directe). Bun: 0 dB sau mai mult. Mediu: de la -7,5 până la 0 dB. Slab: de la -15 până la -7,5 dB. Foarte slab: sub -15 dB. Numărul mare este nivelul de zgomot (după corecția LNA, dacă este setată); culoarea vine din SNR.</string>
+    <string name="network_health_info_signal_preset">Semnal (SNR-ul ultimei recepții directe). Bun: %1$s dB sau mai mult. Mediu: de la %2$s până la %1$s dB. Slab: de la %3$s până la %2$s dB. Foarte slab: sub %3$s dB. Numărul mare este nivelul de zgomot (după corecția LNA, dacă este setată); culoarea urmează nivelul de zgomot sau, în lipsa lui, SNR.</string>
     <string name="network_health_info_title">Cum se citesc culorile</string>
     <string name="network_health_level_bad">Slab</string>
     <string name="network_health_level_critical">Foarte slab</string>

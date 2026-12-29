@@ -17,7 +17,9 @@
 package org.meshtastic.feature.node.metrics
 
 import org.meshtastic.core.ui.util.SNR_UNKNOWN_RGB
+import org.meshtastic.core.ui.util.snrLegend
 import org.meshtastic.core.ui.util.snrRgb
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.Position
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -42,18 +44,27 @@ class PositionCoverageTest {
 
     @Test
     fun `snr colour clamps at both ends and is grey without a measurement`() {
-        assertEquals(0xD32F2F, snrRgb(-40f))
-        assertEquals(0x2E7D32, snrRgb(20f))
-        assertEquals(SNR_UNKNOWN_RGB, snrRgb(null))
-        assertEquals(SNR_UNKNOWN_RGB, snrRgb(Float.NaN))
+        assertEquals(0xD32F2F, snrRgb(-40f, ModemPreset.LONG_FAST))
+        assertEquals(0x2E7D32, snrRgb(20f, ModemPreset.LONG_FAST))
+        assertEquals(SNR_UNKNOWN_RGB, snrRgb(null, ModemPreset.LONG_FAST))
+        assertEquals(SNR_UNKNOWN_RGB, snrRgb(Float.NaN, ModemPreset.LONG_FAST))
     }
 
     @Test
     fun `snr colour blends between steps`() {
-        // Halfway between -6 (0xFBC02D) and 0 (0x9CCC65): every channel sits between its two ends.
-        val rgb = snrRgb(-3f)
+        // LongFast: halfway between "good" at -17.5 (0xFBC02D) and -11.5 (0x9CCC65).
+        val rgb = snrRgb(-14.5f, ModemPreset.LONG_FAST)
         val red = (rgb shr 16) and 0xFF
         assertTrue(red in 0x9C..0xFB)
+    }
+
+    @Test
+    fun `snr colour follows the preset's limits`() {
+        // -10 dB is under ShortFast's "bad" limit and far above LongFast's "good" one.
+        assertEquals(0xD32F2F, snrRgb(-16f, ModemPreset.SHORT_FAST))
+        assertEquals(0x2E7D32, snrRgb(-6f, ModemPreset.LONG_FAST))
+        assertEquals(0xFBC02D, snrRgb(-7.5f, ModemPreset.SHORT_FAST))
+        assertEquals(snrLegend(ModemPreset.LONG_SLOW).map { it.first }, listOf(-27.5f, -25.5f, -20f, -14f, -9f))
     }
 
     @Test
@@ -63,7 +74,7 @@ class PositionCoverageTest {
 
     @Test
     fun `kml has one leg per pair of fixes and one dot per fix`() {
-        val kml = buildCoverageKml(track, mapOf(100 to -10f, 200 to -4f, 300 to 3f), "Node & co")
+        val kml = buildCoverageKml(track, mapOf(100 to -10f, 200 to -4f, 300 to 3f), "Node & co", null)
         assertEquals(2, Regex("<LineString>").findAll(kml).count())
         assertEquals(3, Regex("<Point>").findAll(kml).count())
         assertTrue(kml.contains("Node &amp; co"))
@@ -71,7 +82,7 @@ class PositionCoverageTest {
 
     @Test
     fun `kml writes coordinates with a dot and in longitude latitude order`() {
-        val kml = buildCoverageKml(track, emptyMap(), "n")
+        val kml = buildCoverageKml(track, emptyMap(), "n", null)
         assertTrue(kml.contains("13.4050000,52.5200000,0"))
         // No measurement anywhere: everything is the grey style.
         assertTrue(kml.contains("snr_none"))
@@ -79,7 +90,7 @@ class PositionCoverageTest {
 
     @Test
     fun `kml dots carry their snr`() {
-        val kml = buildCoverageKml(track, mapOf(200 to -4.5f), "n")
+        val kml = buildCoverageKml(track, mapOf(200 to -4.5f), "n", null)
         assertTrue(kml.contains("<name>-4.5 dB</name>"))
         assertTrue(kml.contains("<name>-</name>"))
     }
@@ -101,6 +112,7 @@ class PositionCoverageTest {
                     CoverageTrack("B", track, emptyMap()),
                 ),
                 "SNR",
+                null,
             )
         assertEquals(1, Regex("<Folder>").findAll(kml).count())
         assertEquals(2, Regex("<Point>").findAll(kml).count())

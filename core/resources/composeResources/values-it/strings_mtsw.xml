@@ -2388,7 +2388,7 @@
     <string name="network_health_info_neighbors">Vicini (quanti nodi sente un nodo). Buono: 3 o più. Discreto: 2. Scarso: 1. Molto scarso: 0, il nodo è isolato.</string>
     <string name="network_health_info_none">Questa scheda non ha colori, perché i suoi valori non hanno un unico limite tra buono e cattivo.</string>
     <string name="network_health_info_power">Alimentazione. Buono: batteria al 50% o più, oppure alimentazione esterna. Discreto: dal 20 al 49%. Scarso: dal 5 al 19%. Molto scarso: sotto il 5%.</string>
-    <string name="network_health_info_signal">Segnale (SNR dell'ultima ricezione diretta). Buono: 0 dB o più. Discreto: da -7,5 a 0 dB. Scarso: da -15 a -7,5 dB. Molto scarso: sotto -15 dB. Il numero grande è il rumore di fondo (dopo la correzione LNA, se impostata); il colore deriva dall'SNR.</string>
+    <string name="network_health_info_signal_preset">Segnale (SNR dell'ultima ricezione diretta). Buono: %1$s dB o più. Discreto: da %2$s a %1$s dB. Scarso: da %3$s a %2$s dB. Molto scarso: sotto %3$s dB. Il numero grande è il rumore di fondo (dopo la correzione LNA, se impostata); il colore segue il rumore di fondo o, se manca, l'SNR.</string>
     <string name="network_health_info_title">Come leggere i colori</string>
     <string name="network_health_level_bad">Scarso</string>
     <string name="network_health_level_critical">Molto scarso</string>

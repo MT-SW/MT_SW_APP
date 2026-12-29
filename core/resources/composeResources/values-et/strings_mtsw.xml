@@ -2275,7 +2275,7 @@
     <string name="network_health_info_neighbors">Naabrid (mitut sõlme see sõlm kuuleb). Hea: 3 või rohkem. Keskmine: 2. Halb: 1. Väga halb: 0, sõlm on isoleeritud.</string>
     <string name="network_health_info_none">Selles sakis pole värve, sest selle väärtustel ei ole ühte head ega halba piiri.</string>
     <string name="network_health_info_power">Toide. Hea: 50 protsenti akut või rohkem või väline toide. Keskmine: 20 kuni 49 protsenti. Halb: 5 kuni 19 protsenti. Väga halb: alla 5 protsendi.</string>
-    <string name="network_health_info_signal">Signaal (viimase otsese vastuvõtu SNR). Hea: 0 dB või rohkem. Keskmine: -7,5 kuni 0 dB. Halb: -15 kuni -7,5 dB. Väga halb: alla -15 dB. Suur number on müratase (pärast LNA korrektsiooni, kui see on seatud); värv tuleneb SNR-ist.</string>
+    <string name="network_health_info_signal_preset">Signaal (viimase otsese vastuvõtu SNR). Hea: %1$s dB või rohkem. Keskmine: %2$s kuni %1$s dB. Halb: %3$s kuni %2$s dB. Väga halb: alla %3$s dB. Suur number on müratase (pärast LNA korrektsiooni, kui see on seatud); värv tuleneb mürast, selle puudumisel SNR-ist.</string>
     <string name="network_health_info_title">Kuidas värve lugeda</string>
     <string name="network_health_level_bad">Halb</string>
     <string name="network_health_level_critical">Väga halb</string>

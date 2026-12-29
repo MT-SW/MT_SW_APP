@@ -28,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -39,18 +40,23 @@ import org.meshtastic.core.model.NodePresenceLogs
 import org.meshtastic.core.model.NodePresenceState
 import org.meshtastic.core.model.PresenceChange
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.model.effectiveModemPreset
 import org.meshtastic.core.model.swapBatteryPolarity
 import org.meshtastic.core.model.util.ON_DEMAND_PORT_NUM
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeRepository
+import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.repository.nodePresenceFlow
+import org.meshtastic.core.ui.component.Quality
+import org.meshtastic.core.ui.component.determineSignalQuality
 import org.meshtastic.core.ui.util.toPosition
 import org.meshtastic.core.ui.util.tr
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
 import org.meshtastic.feature.node.domain.usecase.positionSnrByTime
 import org.meshtastic.feature.node.metrics.CoverageTrack
 import org.meshtastic.feature.node.metrics.buildNetworkCoverageKml
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.NeighborInfo
 import org.meshtastic.proto.PortNum
 
@@ -156,7 +162,11 @@ class NetworkSummaryViewModel(
     private val nodeRepository: NodeRepository,
     private val meshLogRepository: MeshLogRepository,
     private val uiPrefs: UiPrefs,
+    private val radioConfigRepository: RadioConfigRepository,
 ) : ViewModel() {
+
+    /** The preset the signal is rated with, the same as on the node list. */
+    private val modemPreset = radioConfigRepository.localConfigFlow.map { it.lora?.effectiveModemPreset() }
 
     /**
      * The measured signal of every node's positions as KML (see buildNetworkCoverageKml), or null when nothing was
@@ -176,7 +186,11 @@ class NetworkSummaryViewModel(
                         snrByTime = snr,
                     )
                 }
-        if (tracks.isEmpty()) null else buildNetworkCoverageKml(tracks, "SNR").encodeToByteArray()
+        if (tracks.isEmpty()) {
+            null
+        } else {
+            buildNetworkCoverageKml(tracks, "SNR", modemPreset.first()).encodeToByteArray()
+        }
     }
 
     val uiState: StateFlow<NetworkSummaryUiState> =
@@ -196,6 +210,7 @@ class NetworkSummaryViewModel(
                 .getLogsByPortNumSince(ON_DEMAND_PORT_NUM, nowMillis - WEEK_WINDOW_MILLIS)
                 .calmed()
                 .map { NodePresenceLogs.history(it) },
+            modemPreset.distinctUntilChanged(),
         ) { values ->
             @Suppress("UNCHECKED_CAST")
             val nodes = values[0] as List<org.meshtastic.core.model.Node>
@@ -219,6 +234,7 @@ class NetworkSummaryViewModel(
 
             @Suppress("UNCHECKED_CAST")
             val presenceChanges = values[6] as List<PresenceChange>
+            val preset = values[7] as ModemPreset?
             val presenceNow = nowMillis
             val presenceStates = nodes.mapNotNull { node ->
                 presence[node.num]?.effective(presenceNow, node.lastHeard, presenceExpiryMillis)
@@ -254,7 +270,8 @@ class NetworkSummaryViewModel(
                     .sortedByDescending { it.snr }
                     .take(TOP_LIST_COUNT)
                     .map { SignalLeader(nameByNum[it.num] ?: "?", it.snr) }
-            val weakSignalNodes = snrByNode.filter { it.snr < WEAK_SNR_THRESHOLD }
+            // Weak is what the node list shows below "fair" for this preset.
+            val weakSignalNodes = snrByNode.filter { determineSignalQuality(it.snr, preset) <= Quality.BAD }
 
             // Noise floors shown with each node's LNA gain correction (display-only). Local logs may carry node 0
             // (see remapLocal).
@@ -448,7 +465,7 @@ class NetworkSummaryViewModel(
             val batteryRated =
                 bucketize(batteryLevels.map { it.toFloat() }, BATTERY_GOOD, BATTERY_MEDIUM, BATTERY_BAD)
             val batteryDistribution = batteryRated + (nodes.size - batteryRated.sum()).coerceAtLeast(0)
-            val snrRated = bucketize(snrByNode.map { it.snr }, SNR_GOOD, SNR_MEDIUM, SNR_BAD)
+            val snrRated = snrBuckets(snrByNode.map { it.snr }, preset)
             val snrDistribution = snrRated + (nodes.size - snrRated.sum()).coerceAtLeast(0)
             val messagesPerDay =
                 (DAYS_IN_WEEK - 1 downTo 0).map { daysAgo ->
@@ -524,18 +541,20 @@ class NetworkSummaryViewModel(
         private const val BATTERY_GOOD = 50f
         private const val BATTERY_MEDIUM = 20f
         private const val BATTERY_BAD = 5f
-        private const val SNR_GOOD = 0f
-        private const val SNR_MEDIUM = -7.5f
-        private const val SNR_BAD = -15f
         private const val HISTORY_WINDOW_MILLIS = 24 * 60 * 60 * 1000L
         private const val WEEK_WINDOW_MILLIS = 7 * 24 * 60 * 60 * 1000L
         private const val PRESENCE_HISTORY_LIMIT = 300
         private const val LOW_BATTERY_THRESHOLD = 20
         private const val MAINS_POWERED_THRESHOLD = 100
-        private const val WEAK_SNR_THRESHOLD = -10f
         private const val HIGH_CHANNEL_UTIL_THRESHOLD = 25f
         private const val TOP_LIST_COUNT = 3
         private const val MILLIS_PER_SEC = 1000L
         private const val SECONDS_PER_HOUR = 3600L
     }
+}
+
+/** How many [values] the node list would rate good, fair, bad and none on [preset], in this order. */
+internal fun snrBuckets(values: List<Float>, preset: ModemPreset?): List<Int> {
+    val rated = values.groupingBy { determineSignalQuality(it, preset) }.eachCount()
+    return listOf(Quality.GOOD, Quality.FAIR, Quality.BAD, Quality.NONE).map { rated[it] ?: 0 }
 }

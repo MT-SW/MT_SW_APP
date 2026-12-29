@@ -3412,7 +3412,7 @@
     <string name="network_health_info_neighbors">Neighbors (how many nodes a node hears). Good: 3 or more. Fair: 2. Poor: 1. Very poor: 0, the node is isolated.</string>
     <string name="network_health_info_none">This tab has no colors, because its values have no single good or bad limit.</string>
     <string name="network_health_info_power">Power. Good: 50 percent battery or more, or external power. Fair: 20 to 49 percent. Poor: 5 to 19 percent. Very poor: below 5 percent.</string>
-    <string name="network_health_info_signal">Signal (SNR of the last direct reception). Good: 0 dB or more. Fair: from -7.5 to 0 dB. Poor: from -15 to -7.5 dB. Very poor: below -15 dB. The big number is the noise floor (after LNA correction, if set); the color comes from the SNR.</string>
+    <string name="network_health_info_signal_preset">Signal (SNR of the last direct reception). Good: above %1$s dB. Fair: from %2$s to %1$s dB. Poor: from %3$s to %2$s dB. Very poor: below %3$s dB. The big number is the noise floor (after LNA correction, if set); the color follows the noise floor, or the SNR when there is none.</string>
     <string name="network_health_info_title">How to read the colors</string>
     <string name="network_health_level_bad">Poor</string>
     <string name="network_health_level_critical">Very poor</string>

@@ -3226,7 +3226,7 @@
     <string name="network_health_info_neighbors">Comharsanaigh (cé mhéad nód a chloiseann nód). Maith: 3 nó níos mó. Meán: 2. Olc: 1. An-olc: 0, tá an nód scoite amach.</string>
     <string name="network_health_info_none">Níl dathanna sa chluaisín seo, mar níl teorainn amháin mhaith nó olc ag a luachanna.</string>
     <string name="network_health_info_power">Cumhacht. Maith: 50 faoin gcéad ceallra nó níos mó, nó cumhacht sheachtrach. Meán: 20 go 49 faoin gcéad. Olc: 5 go 19 faoin gcéad. An-olc: faoi bhun 5 faoin gcéad.</string>
-    <string name="network_health_info_signal">Comhartha (SNR an fháltais dhíreach is déanaí). Maith: 0 dB nó níos mó. Meán: ó -7,5 go 0 dB. Olc: ó -15 go -7,5 dB. An-olc: faoi bhun -15 dB. Is é an uimhir mhór leibhéal an torainn (tar éis ceartú LNA, má tá sé socraithe); tagann an dath ón SNR.</string>
+    <string name="network_health_info_signal_preset">Comhartha (SNR an fháltais dhíreach is déanaí). Maith: %1$s dB nó níos mó. Meán: ó %2$s go %1$s dB. Olc: ó %3$s go %2$s dB. An-olc: faoi bhun %3$s dB. Is é an uimhir mhór leibhéal an torainn (tar éis ceartú LNA, má tá sé socraithe); leanann an dath leibhéal an torainn, nó an SNR mura bhfuil sé ann.</string>
     <string name="network_health_info_title">Conas na dathanna a léamh</string>
     <string name="network_health_level_bad">Olc</string>
     <string name="network_health_level_critical">An-olc</string>

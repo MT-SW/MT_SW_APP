@@ -71,11 +71,13 @@ import org.meshtastic.core.ui.component.drawChartArc
 import org.meshtastic.core.ui.component.drawChartBar
 import org.meshtastic.core.ui.component.rememberChartStyle
 import org.meshtastic.core.ui.component.rememberThinRings
+import org.meshtastic.core.ui.component.snrBands
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.KeyboardArrowDown
 import org.meshtastic.core.ui.icon.KeyboardArrowUp
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.tr
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.min
@@ -104,11 +106,13 @@ internal data class LevelScale(
     val higherIsBetter: Boolean,
     val min: Float,
     val max: Float,
+    /** The good and medium limits must be exceeded, not just reached, as in the node list's SNR rating. */
+    val strict: Boolean = false,
 ) {
     fun level(v: Float): HealthLevel = if (higherIsBetter) {
         when {
-            v >= good -> HealthLevel.GOOD
-            v >= medium -> HealthLevel.MEDIUM
+            v > good || (!strict && v == good) -> HealthLevel.GOOD
+            v > medium || (!strict && v == medium) -> HealthLevel.MEDIUM
             v >= bad -> HealthLevel.BAD
             else -> HealthLevel.CRITICAL
         }
@@ -140,12 +144,24 @@ internal data class LevelScale(
 }
 
 /** Same limits as the rest of the Network Health screens. */
-internal fun scaleFor(metric: NetworkHealthMetric, label: String): LevelScale? = when {
+internal fun scaleFor(metric: NetworkHealthMetric, label: String, preset: ModemPreset?): LevelScale? = when {
     metric == NetworkHealthMetric.POWER && label == "Bateria" -> LevelScale(50f, 20f, 5f, true, 0f, 100f)
-    metric == NetworkHealthMetric.SIGNAL && label == "SNR" -> LevelScale(0f, -7.5f, -15f, true, -20f, 10f)
+    metric == NetworkHealthMetric.SIGNAL && label == "SNR" -> snrScale(preset)
     metric == NetworkHealthMetric.ETHER && label == "Zajęcie kanału" -> LevelScale(15f, 25f, 40f, false, 0f, 60f)
     metric == NetworkHealthMetric.SIGNAL && label == "Szum tła" -> LevelScale(-100f, -90f, -80f, false, -130f, -60f)
     else -> null
+}
+
+private const val SNR_SCALE_MIN = -20f
+private const val SNR_SCALE_MAX = 10f
+private const val SNR_SCALE_FOOT = 2.5f
+
+/** The bottom of the SNR chart and ring: low enough to show the "very bad" band of a slow preset too. */
+internal fun snrScaleMin(preset: ModemPreset?): Float = minOf(SNR_SCALE_MIN, preset.snrBands().bad - SNR_SCALE_FOOT)
+
+private fun snrScale(preset: ModemPreset?): LevelScale {
+    val bands = preset.snrBands()
+    return LevelScale(bands.good, bands.fair, bands.bad, true, snrScaleMin(preset), SNR_SCALE_MAX, strict = true)
 }
 
 /** Colour of every verdict, resolved once. */

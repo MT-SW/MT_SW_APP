@@ -558,9 +558,10 @@ open class MetricsViewModel(
         data: List<org.meshtastic.proto.Position>,
         snrByTime: Map<Int, Float>,
         trackName: String,
+        preset: org.meshtastic.proto.Config.LoRaConfig.ModemPreset?,
     ) {
         safeLaunch(context = dispatchers.io, tag = "exportKml") {
-            fileService.write(uri) { sink -> sink.writeUtf8(buildCoverageKml(data, snrByTime, trackName)) }
+            fileService.write(uri) { sink -> sink.writeUtf8(buildCoverageKml(data, snrByTime, trackName, preset)) }
         }
     }
 

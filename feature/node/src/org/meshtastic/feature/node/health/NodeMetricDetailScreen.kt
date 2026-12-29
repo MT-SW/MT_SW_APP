@@ -88,7 +88,9 @@ import org.meshtastic.core.ui.theme.GraphColors.Orange
 import org.meshtastic.core.ui.theme.GraphColors.Red
 import org.meshtastic.core.ui.util.LnaCorrection
 import org.meshtastic.core.ui.util.LocalLnaCorrection
+import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.tr
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 
 private val SERIES_COLORS = listOf(Green, Blue, Gold, Orange, Red)
 
@@ -208,7 +210,7 @@ fun NodeMetricDetailScreen(
                                 series = s,
                                 color = SERIES_COLORS.getOrElse(index) { Color.Gray },
                                 rx = rx,
-                                scale = scaleFor(uiState.metric, s.label),
+                                scale = scaleFor(uiState.metric, s.label, LocalModemPreset.current),
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                         }
@@ -437,7 +439,7 @@ private const val BATTERY_MEDIUM = 20f
 private const val BATTERY_BAD = 5f
 
 /** Verdict for the headline value of a tab, or [HealthLevel.UNKNOWN] when that tab has no verdict. */
-private fun headlineLevel(metric: NetworkHealthMetric, value: Float?): HealthLevel {
+private fun headlineLevel(metric: NetworkHealthMetric, value: Float?, preset: ModemPreset?): HealthLevel {
     if (value == null) return HealthLevel.UNKNOWN
     return when (metric) {
         NetworkHealthMetric.POWER ->
@@ -448,7 +450,7 @@ private fun headlineLevel(metric: NetworkHealthMetric, value: Float?): HealthLev
                 else -> HealthLevel.CRITICAL
             }
 
-        NetworkHealthMetric.SIGNAL -> snrLevel(value)
+        NetworkHealthMetric.SIGNAL -> snrLevel(value, preset)
 
         NetworkHealthMetric.ETHER -> etherLevel(value)
 
@@ -459,6 +461,7 @@ private fun headlineLevel(metric: NetworkHealthMetric, value: Float?): HealthLev
 /** Top card of the detail screen: tab icon in the verdict colour, node name, the latest value and a trend line. */
 @Composable
 private fun NodeMetricHero(uiState: NodeMetricDetailUiState) {
+    val preset = LocalModemPreset.current
     val headline = uiState.series.firstOrNull { it.label == headlineLabelFor(uiState) }
     val latest = headline?.latestValue
     // The verdict comes from the SNR on the signal tab, even though the big number is the noise floor.
@@ -474,13 +477,13 @@ private fun NodeMetricHero(uiState: NodeMetricDetailUiState) {
         if (uiState.metric == NetworkHealthMetric.SIGNAL && noiseRaw != null) {
             noiseFloorLevel(noiseRaw)
         } else {
-            headlineLevel(uiState.metric, verdictValue)
+            headlineLevel(uiState.metric, verdictValue, preset)
         }
     val gaugeFraction =
         if (uiState.metric == NetworkHealthMetric.SIGNAL && noiseRaw != null) {
             ((NOISE_RING_MAX - noiseRaw) / NOISE_RING_RANGE).coerceIn(0f, 1f)
         } else {
-            gaugeFraction(uiState.metric, verdictValue)
+            gaugeFraction(uiState.metric, verdictValue, preset)
         }
     val noVerdictTab = level == HealthLevel.UNKNOWN && !uiState.metric.hasVerdict()
     val accent = if (noVerdictTab) MaterialTheme.colorScheme.primary else level.color()
@@ -540,19 +543,18 @@ private fun NodeMetricHero(uiState: NodeMetricDetailUiState) {
 
 private const val NOISE_RING_MAX = -80f
 private const val NOISE_RING_RANGE = 50f
-private const val SNR_GAUGE_MIN = -20f
-private const val SNR_GAUGE_RANGE = 30f
+private const val SNR_GAUGE_MAX = 10f
 private const val PERCENT_MAX = 100f
 
 /** How full the ring around the icon is (0 to 1); a full faint ring when the tab has no scale. */
-private fun gaugeFraction(metric: NetworkHealthMetric, value: Float?): Float {
+private fun gaugeFraction(metric: NetworkHealthMetric, value: Float?, preset: ModemPreset?): Float {
     if (value == null) return 0f
     return when (metric) {
         NetworkHealthMetric.POWER,
         NetworkHealthMetric.ETHER,
         -> value / PERCENT_MAX
 
-        NetworkHealthMetric.SIGNAL -> (value - SNR_GAUGE_MIN) / SNR_GAUGE_RANGE
+        NetworkHealthMetric.SIGNAL -> (value - snrScaleMin(preset)) / (SNR_GAUGE_MAX - snrScaleMin(preset))
 
         else -> 1f
     }.coerceIn(0f, 1f)

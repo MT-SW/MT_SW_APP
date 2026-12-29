@@ -3249,7 +3249,7 @@
     <string name="network_health_info_neighbors">الجيران (عدد العقد التي تسمعها العقدة). جيد: 3 أو أكثر. متوسط: 2. سيئ: 1. سيئ جدًا: 0، والعقدة معزولة.</string>
     <string name="network_health_info_none">لا توجد ألوان في هذا التبويب، لأن قيمه ليس لها حد واحد بين الجيد والسيئ.</string>
     <string name="network_health_info_power">الطاقة. جيد: 50 بالمئة من البطارية أو أكثر، أو طاقة خارجية. متوسط: من 20 إلى 49 بالمئة. سيئ: من 5 إلى 19 بالمئة. سيئ جدًا: أقل من 5 بالمئة.</string>
-    <string name="network_health_info_signal">الإشارة (SNR لآخر استقبال مباشر). جيد: 0 dB أو أكثر. متوسط: من -7.5 إلى 0 dB. سيئ: من -15 إلى -7.5 dB. سيئ جدًا: أقل من -15 dB. الرقم الكبير هو مستوى الضوضاء الأرضي (بعد تصحيح LNA إن كان مضبوطًا)؛ واللون يأتي من SNR.</string>
+    <string name="network_health_info_signal_preset">الإشارة (SNR لآخر استقبال مباشر). جيد: %1$s dB أو أكثر. متوسط: من %2$s إلى %1$s dB. سيئ: من %3$s إلى %2$s dB. سيئ جدًا: أقل من %3$s dB. الرقم الكبير هو مستوى الضوضاء الأرضي (بعد تصحيح LNA إن كان مضبوطًا)؛ ويتبع اللون مستوى الضوضاء، أو SNR عند عدم توفره.</string>
     <string name="network_health_info_title">كيف تقرأ الألوان</string>
     <string name="network_health_level_bad">سيئ</string>
     <string name="network_health_level_critical">سيئ جدًا</string>

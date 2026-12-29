@@ -3182,7 +3182,7 @@
     <string name="network_health_info_neighbors">Fqinjët (sa nyje dëgjon një nyje). Mirë: 3 ose më shumë. Mesatare: 2. Keq: 1. Shumë keq: 0, nyja është e izoluar.</string>
     <string name="network_health_info_none">Kjo skedë nuk ka ngjyra, sepse vlerat e saj nuk kanë një kufi të vetëm mes të mirës dhe të keqes.</string>
     <string name="network_health_info_power">Energjia. Mirë: 50 përqind bateri ose më shumë, ose energji e jashtme. Mesatare: 20 deri 49 përqind. Keq: 5 deri 19 përqind. Shumë keq: nën 5 përqind.</string>
-    <string name="network_health_info_signal">Sinjali (SNR i marrjes së fundit direkte). Mirë: 0 dB ose më shumë. Mesatare: nga -7,5 deri 0 dB. Keq: nga -15 deri -7,5 dB. Shumë keq: nën -15 dB. Numri i madh është niveli i zhurmës (pas korrigjimit LNA, nëse është vendosur); ngjyra vjen nga SNR.</string>
+    <string name="network_health_info_signal_preset">Sinjali (SNR i marrjes së fundit direkte). Mirë: %1$s dB ose më shumë. Mesatare: nga %2$s deri %1$s dB. Keq: nga %3$s deri %2$s dB. Shumë keq: nën %3$s dB. Numri i madh është niveli i zhurmës (pas korrigjimit LNA, nëse është vendosur); ngjyra ndjek nivelin e zhurmës, ose SNR kur mungon.</string>
     <string name="network_health_info_title">Si të lexosh ngjyrat</string>
     <string name="network_health_level_bad">Keq</string>
     <string name="network_health_level_critical">Shumë keq</string>

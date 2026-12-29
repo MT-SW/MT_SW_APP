@@ -17,6 +17,8 @@
 package org.meshtastic.core.ui.util
 
 import androidx.compose.runtime.compositionLocalOf
+import org.meshtastic.core.ui.component.snrBands
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.Position
 
 /** Second track drawn on the position map next to the node's own, for comparing two routes. */
@@ -39,27 +41,45 @@ data class TrackOverlay(
 @Suppress("CompositionLocalAllowlist")
 val LocalTrackOverlay = compositionLocalOf { TrackOverlay() }
 
-/** Colour steps of the coverage track, weakest first: SNR in dB to 0xRRGGBB. */
-private val SNR_STEPS = listOf(-20f to 0xD32F2F, -12f to 0xF57C00, -6f to 0xFBC02D, 0f to 0x9CCC65, 5f to 0x2E7D32)
+/** Colours of the coverage track, weakest first, as 0xRRGGBB. */
+private val SNR_COLORS = listOf(0xD32F2F, 0xF57C00, 0xFBC02D, 0x9CCC65, 0x2E7D32)
+
+/** How far above the preset's "good" limit the light and the dark green sit, in dB. */
+private const val STRONG_MARGIN_DB = 6f
+private const val VERY_STRONG_MARGIN_DB = 11f
 
 /** A point with no measured SNR. */
 const val SNR_UNKNOWN_RGB: Int = 0x9E9E9E
 
-/** The SNR range the legend shows. */
-val SNR_LEGEND: List<Pair<Float, Int>> = SNR_STEPS
+/**
+ * The colour steps of the coverage track and its legend, weakest first: SNR in dB to 0xRRGGBB. The limits are those the
+ * node list rates [preset] with ([snrBands]): red at "bad", orange at "fair", yellow at "good", greens above it.
+ */
+fun snrLegend(preset: ModemPreset?): List<Pair<Float, Int>> {
+    val bands = preset.snrBands()
+    return listOf(
+        bands.bad,
+        bands.fair,
+        bands.good,
+        bands.good + STRONG_MARGIN_DB,
+        bands.good + VERY_STRONG_MARGIN_DB,
+    )
+        .zip(SNR_COLORS)
+}
 
 /**
- * Colour for a received [snr], as 0xRRGGBB. Blends linearly between the steps and clamps at both ends; null (no direct
- * measurement) is grey.
+ * Colour for a received [snr] on [preset], as 0xRRGGBB. Blends linearly between the steps and clamps at both ends; null
+ * (no direct measurement) is grey.
  */
 @Suppress("ReturnCount")
-fun snrRgb(snr: Float?): Int {
+fun snrRgb(snr: Float?, preset: ModemPreset?): Int {
     if (snr == null || snr.isNaN()) return SNR_UNKNOWN_RGB
-    if (snr <= SNR_STEPS.first().first) return SNR_STEPS.first().second
-    if (snr >= SNR_STEPS.last().first) return SNR_STEPS.last().second
-    val upper = SNR_STEPS.indexOfFirst { it.first >= snr }
-    val (lowSnr, lowRgb) = SNR_STEPS[upper - 1]
-    val (highSnr, highRgb) = SNR_STEPS[upper]
+    val steps = snrLegend(preset)
+    if (snr <= steps.first().first) return steps.first().second
+    if (snr >= steps.last().first) return steps.last().second
+    val upper = steps.indexOfFirst { it.first >= snr }
+    val (lowSnr, lowRgb) = steps[upper - 1]
+    val (highSnr, highRgb) = steps[upper]
     val share = (snr - lowSnr) / (highSnr - lowSnr)
     fun channel(shift: Int): Int {
         val a = (lowRgb shr shift) and CHANNEL_MASK

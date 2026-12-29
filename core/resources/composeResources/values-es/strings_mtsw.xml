@@ -2907,7 +2907,7 @@
     <string name="network_health_info_neighbors">Vecinos (cuántos nodos oye un nodo). Bueno: 3 o más. Regular: 2. Malo: 1. Muy malo: 0, el nodo está aislado.</string>
     <string name="network_health_info_none">Esta pestaña no tiene colores, porque sus valores no tienen un único límite entre bueno y malo.</string>
     <string name="network_health_info_power">Alimentación. Bueno: 50 por ciento de batería o más, o alimentación externa. Regular: del 20 al 49 por ciento. Malo: del 5 al 19 por ciento. Muy malo: por debajo del 5 por ciento.</string>
-    <string name="network_health_info_signal">Señal (SNR de la última recepción directa). Bueno: 0 dB o más. Regular: de -7,5 a 0 dB. Malo: de -15 a -7,5 dB. Muy malo: por debajo de -15 dB. El número grande es el nivel de ruido (tras la corrección LNA, si se ha configurado); el color depende del SNR.</string>
+    <string name="network_health_info_signal_preset">Señal (SNR de la última recepción directa). Bueno: %1$s dB o más. Regular: de %2$s a %1$s dB. Malo: de %3$s a %2$s dB. Muy malo: por debajo de %3$s dB. El número grande es el nivel de ruido (tras la corrección LNA, si se ha configurado); el color depende del nivel de ruido o, si no lo hay, del SNR.</string>
     <string name="network_health_info_title">Cómo leer los colores</string>
     <string name="network_health_level_bad">Malo</string>
     <string name="network_health_level_critical">Muy malo</string>

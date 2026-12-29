@@ -3209,7 +3209,7 @@
     <string name="network_health_info_neighbors">Veïns (quants nodes sent un node). Bé: 3 o més. Regular: 2. Malament: 1. Molt malament: 0, el node està aïllat.</string>
     <string name="network_health_info_none">Aquesta pestanya no té colors, perquè els seus valors no tenen un únic límit entre bo i dolent.</string>
     <string name="network_health_info_power">Energia. Bé: 50 per cent de bateria o més, o alimentació externa. Regular: de 20 a 49 per cent. Malament: de 5 a 19 per cent. Molt malament: per sota del 5 per cent.</string>
-    <string name="network_health_info_signal">Senyal (SNR de l'última recepció directa). Bé: 0 dB o més. Regular: de -7,5 a 0 dB. Malament: de -15 a -7,5 dB. Molt malament: per sota de -15 dB. El número gran és el nivell de soroll (després de la correcció LNA, si n'hi ha una de definida); el color depèn del SNR.</string>
+    <string name="network_health_info_signal_preset">Senyal (SNR de l'última recepció directa). Bé: %1$s dB o més. Regular: de %2$s a %1$s dB. Malament: de %3$s a %2$s dB. Molt malament: per sota de %3$s dB. El número gran és el nivell de soroll (després de la correcció LNA, si n'hi ha una de definida); el color depèn del soroll de fons o, si no n'hi ha, de l'SNR.</string>
     <string name="network_health_info_title">Com llegir els colors</string>
     <string name="network_health_level_bad">Malament</string>
     <string name="network_health_level_critical">Molt malament</string>

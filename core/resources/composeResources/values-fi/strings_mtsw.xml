@@ -2232,7 +2232,7 @@
     <string name="network_health_info_neighbors">Naapurit (kuinka monta solmua solmu kuulee). Hyvä: 3 tai enemmän. Kohtalainen: 2. Huono: 1. Erittäin huono: 0, solmu on eristynyt.</string>
     <string name="network_health_info_none">Tässä välilehdessä ei ole värejä, koska sen arvoilla ei ole yhtä hyvän ja huonon välistä rajaa.</string>
     <string name="network_health_info_power">Virta. Hyvä: 50 % akkua tai enemmän tai ulkoinen virta. Kohtalainen: 20–49 %. Huono: 5–19 %. Erittäin huono: alle 5 %.</string>
-    <string name="network_health_info_signal">Signaali (viimeisen suoran vastaanoton SNR). Hyvä: 0 dB tai enemmän. Kohtalainen: välillä −7,5 ja 0 dB. Huono: välillä −15 ja −7,5 dB. Erittäin huono: alle −15 dB. Iso luku on kohinataso (LNA-korjauksen jälkeen, jos asetettu); väri tulee SNR:stä.</string>
+    <string name="network_health_info_signal_preset">Signaali (viimeisen suoran vastaanoton SNR). Hyvä: %1$s dB tai enemmän. Kohtalainen: välillä %2$s ja %1$s dB. Huono: välillä %3$s ja %2$s dB. Erittäin huono: alle %3$s dB. Iso luku on kohinataso (LNA-korjauksen jälkeen, jos asetettu); väri tulee kohinatasosta tai sen puuttuessa SNR:stä.</string>
     <string name="network_health_info_title">Värien lukeminen</string>
     <string name="network_health_level_bad">Huono</string>
     <string name="network_health_level_critical">Erittäin huono</string>

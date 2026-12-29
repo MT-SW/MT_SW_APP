@@ -3047,7 +3047,7 @@
     <string name="network_health_info_neighbors">이웃 (노드가 듣는 노드 수). 좋음: 3개 이상. 보통: 2개. 나쁨: 1개. 매우 나쁨: 0개, 노드가 고립되어 있습니다.</string>
     <string name="network_health_info_none">이 탭은 값에 좋음과 나쁨을 가르는 하나의 기준이 없으므로 색이 없습니다.</string>
     <string name="network_health_info_power">전원. 좋음: 배터리 50% 이상 또는 외부 전원. 보통: 20~49%. 나쁨: 5~19%. 매우 나쁨: 5% 미만.</string>
-    <string name="network_health_info_signal">신호 (마지막 직접 수신의 SNR). 좋음: 0dB 이상. 보통: -7.5~0dB. 나쁨: -15~-7.5dB. 매우 나쁨: -15dB 미만. 큰 숫자는 잡음 수준입니다(LNA 보정을 설정했다면 보정 후 값). 색은 SNR에서 정해집니다.</string>
+    <string name="network_health_info_signal_preset">신호 (마지막 직접 수신의 SNR). 좋음: %1$sdB 이상. 보통: %2$s~%1$sdB. 나쁨: %3$s~%2$sdB. 매우 나쁨: %3$sdB 미만. 큰 숫자는 잡음 수준입니다(LNA 보정을 설정했다면 보정 후 값). 색은 잡음 수준을 따르며, 없으면 SNR을 따릅니다.</string>
     <string name="network_health_info_title">색 읽는 법</string>
     <string name="network_health_level_bad">나쁨</string>
     <string name="network_health_level_critical">매우 나쁨</string>

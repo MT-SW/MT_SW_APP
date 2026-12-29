@@ -2486,7 +2486,7 @@
     <string name="network_health_info_neighbors">Съседи (колко възела чува даден възел). Добре: 3 или повече. Средно: 2. Лошо: 1. Много лошо: 0, възелът е изолиран.</string>
     <string name="network_health_info_none">Този раздел няма цветове, защото стойностите му нямат една обща граница между добро и лошо.</string>
     <string name="network_health_info_power">Захранване. Добре: 50 процента батерия или повече, или външно захранване. Средно: от 20 до 49 процента. Лошо: от 5 до 19 процента. Много лошо: под 5 процента.</string>
-    <string name="network_health_info_signal">Сигнал (SNR на последното пряко приемане). Добре: 0 dB или повече. Средно: от -7,5 до 0 dB. Лошо: от -15 до -7,5 dB. Много лошо: под -15 dB. Голямото число е нивото на шума (след корекция LNA, ако е зададена); цветът идва от SNR.</string>
+    <string name="network_health_info_signal_preset">Сигнал (SNR на последното пряко приемане). Добре: %1$s dB или повече. Средно: от %2$s до %1$s dB. Лошо: от %3$s до %2$s dB. Много лошо: под %3$s dB. Голямото число е нивото на шума (след корекция LNA, ако е зададена); цветът следва нивото на шума, а ако липсва – SNR.</string>
     <string name="network_health_info_title">Как да четете цветовете</string>
     <string name="network_health_level_bad">Лошо</string>
     <string name="network_health_level_critical">Много лошо</string>

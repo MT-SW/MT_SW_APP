@@ -2465,7 +2465,7 @@
     <string name="network_health_info_neighbors">Nachbarn (wie viele Knoten ein Knoten hört). Gut: 3 oder mehr. Mittel: 2. Schlecht: 1. Sehr schlecht: 0, der Knoten ist isoliert.</string>
     <string name="network_health_info_none">Dieser Tab hat keine Farben, weil seine Werte keine einzige Grenze zwischen gut und schlecht haben.</string>
     <string name="network_health_info_power">Stromversorgung. Gut: 50 Prozent Akku oder mehr, oder externe Stromversorgung. Mittel: 20 bis 49 Prozent. Schlecht: 5 bis 19 Prozent. Sehr schlecht: unter 5 Prozent.</string>
-    <string name="network_health_info_signal">Signal (SNR des letzten direkten Empfangs). Gut: 0 dB oder mehr. Mittel: von -7,5 bis 0 dB. Schlecht: von -15 bis -7,5 dB. Sehr schlecht: unter -15 dB. Die große Zahl ist der Rauschpegel (nach LNA-Korrektur, falls gesetzt); die Farbe kommt vom SNR.</string>
+    <string name="network_health_info_signal_preset">Signal (SNR des letzten direkten Empfangs). Gut: %1$s dB oder mehr. Mittel: von %2$s bis %1$s dB. Schlecht: von %3$s bis %2$s dB. Sehr schlecht: unter %3$s dB. Die große Zahl ist der Rauschpegel (nach LNA-Korrektur, falls gesetzt); die Farbe folgt dem Rauschpegel, ohne ihn dem SNR.</string>
     <string name="network_health_info_title">So lesen Sie die Farben</string>
     <string name="network_health_level_bad">Schlecht</string>
     <string name="network_health_level_critical">Sehr schlecht</string>

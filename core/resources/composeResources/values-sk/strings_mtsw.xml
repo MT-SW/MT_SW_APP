@@ -3108,7 +3108,7 @@
     <string name="network_health_info_neighbors">Susedia (koľko uzlov daný uzol počuje). Dobré: 3 alebo viac. Priemerné: 2. Zlé: 1. Veľmi zlé: 0, uzol je izolovaný.</string>
     <string name="network_health_info_none">Táto karta nemá farby, pretože jej hodnoty nemajú jednu hranicu medzi dobrým a zlým.</string>
     <string name="network_health_info_power">Napájanie. Dobré: 50 % batérie alebo viac, alebo externé napájanie. Stredné: 20 až 49 %. Zlé: 5 až 19 %. Veľmi zlé: menej ako 5 %.</string>
-    <string name="network_health_info_signal">Signál (SNR posledného priameho príjmu). Dobré: 0 dB alebo viac. Stredné: od -7,5 do 0 dB. Zlé: od -15 do -7,5 dB. Veľmi zlé: menej ako -15 dB. Veľké číslo je úroveň šumu (po korekcii LNA, ak je nastavená); farbu určuje SNR.</string>
+    <string name="network_health_info_signal_preset">Signál (SNR posledného priameho príjmu). Dobré: %1$s dB alebo viac. Stredné: od %2$s do %1$s dB. Zlé: od %3$s do %2$s dB. Veľmi zlé: menej ako %3$s dB. Veľké číslo je úroveň šumu (po korekcii LNA, ak je nastavená); farbu určuje šum, a ak chýba, SNR.</string>
     <string name="network_health_info_title">Ako čítať farby</string>
     <string name="network_health_level_bad">Zlé</string>
     <string name="network_health_level_critical">Veľmi zlé</string>

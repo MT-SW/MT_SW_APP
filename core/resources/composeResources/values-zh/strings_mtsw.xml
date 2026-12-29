@@ -2372,7 +2372,7 @@
     <string name="network_health_info_neighbors">邻居（一个节点能听到多少个节点）。良好：3 个或更多。一般：2 个。较差：1 个。很差：0 个，节点被孤立。</string>
     <string name="network_health_info_none">此选项卡没有颜色，因为其数值没有统一的好坏界限。</string>
     <string name="network_health_info_power">电源。良好：电池 50% 或更多，或外部供电。一般：20% 至 49%。较差：5% 至 19%。很差：低于 5%。</string>
-    <string name="network_health_info_signal">信号（最近一次直接接收的 SNR）。良好：0 dB 或更高。一般：-7.5 至 0 dB。较差：-15 至 -7.5 dB。很差：低于 -15 dB。大数字是底噪（如已设置，则为 LNA 校正后的值）；颜色取决于 SNR。</string>
+    <string name="network_health_info_signal_preset">信号（最近一次直接接收的 SNR）。良好：%1$s dB 或更高。一般：%2$s 至 %1$s dB。较差：%3$s 至 %2$s dB。很差：低于 %3$s dB。大数字是底噪（如已设置，则为 LNA 校正后的值）；颜色取决于底噪，没有时则取决于 SNR。</string>
     <string name="network_health_info_title">如何看懂颜色</string>
     <string name="network_health_level_bad">较差</string>
     <string name="network_health_level_critical">很差</string>

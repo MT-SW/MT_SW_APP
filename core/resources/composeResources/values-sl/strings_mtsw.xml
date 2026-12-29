@@ -3209,7 +3209,7 @@
     <string name="network_health_info_neighbors">Sosedi (koliko vozlišč sliši dano vozlišče). Dobro: 3 ali več. Povprečno: 2. Slabo: 1. Zelo slabo: 0, vozlišče je osamljeno.</string>
     <string name="network_health_info_none">Ta zavihek nima barv, ker njegove vrednosti nimajo ene same meje med dobrim in slabim.</string>
     <string name="network_health_info_power">Moč. Dobro: 50 odst. baterije ali več ali zunanje napajanje. Povprečno: 20 do 49 odst. Slabo: 5 do 19 odst. Zelo slabo: pod 5 odst.</string>
-    <string name="network_health_info_signal">Signal (SNR zadnjega neposrednega sprejema). Dobro: 0 dB ali več. Povprečno: od -7,5 do 0 dB. Slabo: od -15 do -7,5 dB. Zelo slabo: pod -15 dB. Velika številka je raven šuma (po korekciji LNA, če je nastavljena); barva izhaja iz SNR.</string>
+    <string name="network_health_info_signal_preset">Signal (SNR zadnjega neposrednega sprejema). Dobro: %1$s dB ali več. Povprečno: od %2$s do %1$s dB. Slabo: od %3$s do %2$s dB. Zelo slabo: pod %3$s dB. Velika številka je raven šuma (po korekciji LNA, če je nastavljena); barva sledi ravni šuma, če je ni, pa SNR.</string>
     <string name="network_health_info_title">Kako brati barve</string>
     <string name="network_health_level_bad">Slabo</string>
     <string name="network_health_level_critical">Zelo slabo</string>

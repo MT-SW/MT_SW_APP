@@ -3188,7 +3188,7 @@
     <string name="network_health_info_neighbors">Vwazen (konbyen ne yon ne tande). Bon: 3 oswa plis. Mwayen: 2. Mal: 1. Trè mal: 0, ne a izole.</string>
     <string name="network_health_info_none">Onglè sa a pa gen koulè, paske valè li yo pa gen yon sèl limit ant bon ak move.</string>
     <string name="network_health_info_power">Alimantasyon. Bon: 50 pousan batri oswa plis, oswa kouran ekstèn. Mwayen: 20 a 49 pousan. Mal: 5 a 19 pousan. Trè mal: anba 5 pousan.</string>
-    <string name="network_health_info_signal">Siyal (SNR nan dènye resepsyon dirèk la). Bon: 0 dB oswa plis. Mwayen: soti nan -7,5 a 0 dB. Mal: soti nan -15 a -7,5 dB. Trè mal: anba -15 dB. Gwo nimewo a se nivo bri a (apre koreksyon LNA, si li mete l); koulè a soti nan SNR la.</string>
+    <string name="network_health_info_signal_preset">Siyal (SNR nan dènye resepsyon dirèk la). Bon: %1$s dB oswa plis. Mwayen: soti nan %2$s a %1$s dB. Mal: soti nan %3$s a %2$s dB. Trè mal: anba %3$s dB. Gwo nimewo a se nivo bri a (apre koreksyon LNA, si li mete l); koulè a swiv nivo bri a, oswa SNR la lè pa gen li.</string>
     <string name="network_health_info_title">Kijan pou w li koulè yo</string>
     <string name="network_health_level_bad">Mal</string>
     <string name="network_health_level_critical">Trè mal</string>

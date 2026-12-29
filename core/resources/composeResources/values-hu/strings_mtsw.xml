@@ -2913,7 +2913,7 @@
     <string name="network_health_info_neighbors">Szomszédok (hány csomópontot hall egy csomópont). Jó: 3 vagy több. Közepes: 2. Rossz: 1. Nagyon rossz: 0, a csomópont elszigetelt.</string>
     <string name="network_health_info_none">Ennek a lapnak nincsenek színei, mert az értékeinek nincs egyetlen határa a jó és a rossz között.</string>
     <string name="network_health_info_power">Tápellátás. Jó: 50 százalék vagy több akkumulátor, vagy külső áramellátás. Közepes: 20–49 százalék. Rossz: 5–19 százalék. Nagyon rossz: 5 százalék alatt.</string>
-    <string name="network_health_info_signal">Jel (az utolsó közvetlen vétel SNR-je). Jó: 0 dB vagy több. Közepes: -7,5 és 0 dB között. Rossz: -15 és -7,5 dB között. Nagyon rossz: -15 dB alatt. A nagy szám a zajszint (LNA-korrekcióval, ha be van állítva); a színt az SNR adja.</string>
+    <string name="network_health_info_signal_preset">Jel (az utolsó közvetlen vétel SNR-je). Jó: %1$s dB vagy több. Közepes: %2$s és %1$s dB között. Rossz: %3$s és %2$s dB között. Nagyon rossz: %3$s dB alatt. A nagy szám a zajszint (LNA-korrekcióval, ha be van állítva); a színt a zajszint, annak hiányában az SNR adja.</string>
     <string name="network_health_info_title">Hogyan olvasd a színeket</string>
     <string name="network_health_level_bad">Rossz</string>
     <string name="network_health_level_critical">Nagyon rossz</string>

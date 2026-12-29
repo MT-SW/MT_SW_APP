@@ -2945,7 +2945,7 @@
     <string name="network_health_info_neighbors">Vizinhos (quantos nós um nó ouve). Bom: 3 ou mais. Médio: 2. Ruim: 1. Muito ruim: 0, o nó está isolado.</string>
     <string name="network_health_info_none">Esta aba não tem cores, porque seus valores não têm um único limite entre bom e ruim.</string>
     <string name="network_health_info_power">Energia. Bom: 50 por cento de bateria ou mais, ou alimentação externa. Médio: de 20 a 49 por cento. Ruim: de 5 a 19 por cento. Muito ruim: abaixo de 5 por cento.</string>
-    <string name="network_health_info_signal">Sinal (SNR da última recepção direta). Bom: 0 dB ou mais. Médio: de -7,5 a 0 dB. Ruim: de -15 a -7,5 dB. Muito ruim: abaixo de -15 dB. O número grande é o piso de ruído (após a correção do LNA, se configurada); a cor vem do SNR.</string>
+    <string name="network_health_info_signal_preset">Sinal (SNR da última recepção direta). Bom: %1$s dB ou mais. Médio: de %2$s a %1$s dB. Ruim: de %3$s a %2$s dB. Muito ruim: abaixo de %3$s dB. O número grande é o piso de ruído (após a correção do LNA, se configurada); a cor segue o piso de ruído ou, se não houver, o SNR.</string>
     <string name="network_health_info_title">Como ler as cores</string>
     <string name="network_health_level_bad">Ruim</string>
     <string name="network_health_level_critical">Muito ruim</string>

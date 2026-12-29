@@ -98,6 +98,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Route
 import org.meshtastic.core.ui.icon.Snr
+import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.LocalNodeTrackMapProvider
 import org.meshtastic.core.ui.util.LocalTrackOverlay
 import org.meshtastic.core.ui.util.TrackCompare
@@ -129,8 +130,9 @@ fun PositionLogScreen(
     // Coverage view: the track coloured by the SNR it was heard with, saved as KML, and a second track beside it.
     val snrByTime = state.positionSnr
     var colorBySnr by rememberSaveable { mutableStateOf(false) }
+    val modemPreset = LocalModemPreset.current
     val exportKmlLauncher = rememberSaveFileLauncher { uri ->
-        viewModel.savePositionKml(uri, positions, snrByTime, gpxTrackName)
+        viewModel.savePositionKml(uri, positions, snrByTime, gpxTrackName, modemPreset)
     }
     val compare by viewModel.trackCompare.collectAsStateWithLifecycle()
     val compareCandidates by viewModel.compareCandidates.collectAsStateWithLifecycle()

@@ -3210,7 +3210,7 @@
     <string name="network_health_info_neighbors">Veciños (cantos nodos escoita un nodo). Bo: 3 ou máis. Regular: 2. Mal: 1. Moi mal: 0, o nodo está illado.</string>
     <string name="network_health_info_none">Nesta lapela non hai cores, porque os seus valores non teñen un único límite entre o bo e o malo.</string>
     <string name="network_health_info_power">Alimentación. Bo: 50 por cento de batería ou máis, ou alimentación externa. Regular: do 20 ao 49 por cento. Mal: do 5 ao 19 por cento. Moi mal: menos do 5 por cento.</string>
-    <string name="network_health_info_signal">Sinal (SNR da última recepción directa). Bo: 0 dB ou máis. Regular: de -7,5 a 0 dB. Mal: de -15 a -7,5 dB. Moi mal: menos de -15 dB. O número grande é o nivel de ruído de fondo (despois da corrección LNA, se está definida); a cor depende do SNR.</string>
+    <string name="network_health_info_signal_preset">Sinal (SNR da última recepción directa). Bo: %1$s dB ou máis. Regular: de %2$s a %1$s dB. Mal: de %3$s a %2$s dB. Moi mal: menos de %3$s dB. O número grande é o nivel de ruído de fondo (despois da corrección LNA, se está definida); a cor depende do nivel de ruído ou, se non o hai, do SNR.</string>
     <string name="network_health_info_title">Como ler as cores</string>
     <string name="network_health_level_bad">Mal</string>
     <string name="network_health_level_critical">Moi mal</string>

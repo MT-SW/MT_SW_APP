@@ -2646,7 +2646,7 @@
     <string name="network_health_info_neighbors">鄰居（一個節點能聽到多少個節點）。良好：3 個或以上。普通：2 個。不佳：1 個。非常差：0 個，節點被隔離。</string>
     <string name="network_health_info_none">此分頁沒有顏色，因為其數值沒有單一的好壞界線。</string>
     <string name="network_health_info_power">電源。良好：電池 50% 或以上，或使用外接電源。普通：20% 至 49%。不佳：5% 至 19%。非常差：低於 5%。</string>
-    <string name="network_health_info_signal">訊號（最近一次直接接收的 SNR）。良好：0 dB 或以上。普通：-7.5 至 0 dB。不佳：-15 至 -7.5 dB。非常差：低於 -15 dB。大數字為雜訊底線（若已設定 LNA 校正則為校正後的數值）；顏色取決於 SNR。</string>
+    <string name="network_health_info_signal_preset">訊號（最近一次直接接收的 SNR）。良好：%1$s dB 或以上。普通：%2$s 至 %1$s dB。不佳：%3$s 至 %2$s dB。非常差：低於 %3$s dB。大數字為雜訊底線（若已設定 LNA 校正則為校正後的數值）；顏色取決於雜訊底線，沒有時則取決於 SNR。</string>
     <string name="network_health_info_title">如何解讀顏色</string>
     <string name="network_health_level_bad">不佳</string>
     <string name="network_health_level_critical">非常差</string>

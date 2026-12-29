@@ -62,9 +62,10 @@ import org.meshtastic.core.resources.planner_sites_count
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.theme.monoSafe
 import org.meshtastic.core.ui.util.BestSiteRequest
+import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.LocalTrackOverlay
-import org.meshtastic.core.ui.util.SNR_LEGEND
 import org.meshtastic.core.ui.util.SNR_UNKNOWN_RGB
+import org.meshtastic.core.ui.util.snrLegend
 import org.meshtastic.core.ui.util.snrRgb
 import org.meshtastic.feature.map.LastHeardFilter
 import org.meshtastic.feature.map.SharedMapViewModel
@@ -92,6 +93,7 @@ import org.meshtastic.feature.map.planner.ui.SitePinsButton
 import org.meshtastic.feature.map.planner.ui.SitePinsOverlay
 import org.meshtastic.feature.map.trackFadeAlpha
 import org.meshtastic.feature.map.trackRecency
+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.sdk.PositionUtils
 import org.maplibre.spatialk.geojson.Position as GeoPosition
 import org.meshtastic.proto.Position as ProtoPosition
@@ -382,7 +384,11 @@ internal fun trackLineStops(points: List<GeoPosition>, recency: List<Float>): Li
  * heard with (grey where none was measured). Same rules as [trackLineStops] — strictly ascending progress, the newer
  * vertex winning when one adds no length.
  */
-internal fun trackSignalStops(points: List<GeoPosition>, snr: List<Float?>): List<Pair<Double, Int>> {
+internal fun trackSignalStops(
+    points: List<GeoPosition>,
+    snr: List<Float?>,
+    preset: ModemPreset?,
+): List<Pair<Double, Int>> {
     val along = DoubleArray(points.size)
     for (i in 1 until points.size) {
         val (a, b) = points[i - 1] to points[i]
@@ -392,7 +398,7 @@ internal fun trackSignalStops(points: List<GeoPosition>, snr: List<Float?>): Lis
     val stops = mutableListOf<Pair<Double, Int>>()
     points.indices.forEach { i ->
         val progress = if (total > 0) along[i] / total else 0.0
-        val stop = progress to snrRgb(snr[i])
+        val stop = progress to snrRgb(snr[i], preset)
         if (stops.isNotEmpty() && progress <= stops.last().first) stops[stops.lastIndex] = stop else stops += stop
     }
     return stops
@@ -417,14 +423,16 @@ private fun TrackLineLayer(points: List<TrackPoint>, color: Color, snrByTime: Ma
                 ),
             )
         }
+    val preset = LocalModemPreset.current
     val stops =
-        remember(points, snrByTime) {
+        remember(points, snrByTime, preset) {
             if (snrByTime == null) {
                 trackLineStops(points.map { it.first }, points.recency()).map { (progress, alpha) ->
                     progress to color.copy(alpha = alpha)
                 }
             } else {
-                trackSignalStops(points.map { it.first }, points.map { snrByTime[it.second] }).map { (progress, rgb) ->
+                val snr = points.map { snrByTime[it.second] }
+                trackSignalStops(points.map { it.first }, snr, preset).map { (progress, rgb) ->
                     progress to Color(OPAQUE or rgb)
                 }
             }
@@ -452,12 +460,13 @@ private fun TrackPointLayer(
     onPositionSelect: ((Int) -> Unit)?,
 ) {
     val source = rememberFeatureSource(points, snrByTime) { pointFeatures(points, snrByTime) }
+    val preset = LocalModemPreset.current
     CircleLayer(id = "track-points", source = source) {
         this.color =
             if (snrByTime == null) {
                 const(color)
             } else {
-                interpolate(linear(), feature[TRACK_SNR_KEY].asNumber(), *snrColorStops())
+                interpolate(linear(), feature[TRACK_SNR_KEY].asNumber(), *snrColorStops(preset))
             }
         radius = const(5.dp)
         strokeColor = const(Color.White)
@@ -480,9 +489,9 @@ private fun TrackPointLayer(
 }
 
 /** The colour ramp of a point by its SNR: the legend's steps, with a grey tail for points nobody measured. */
-private fun snrColorStops() = (
+private fun snrColorStops(preset: ModemPreset?) = (
     listOf(NO_SNR.toDouble() to SNR_UNKNOWN_RGB, UNMEASURED_EDGE to SNR_UNKNOWN_RGB) +
-        SNR_LEGEND.map { (snr, rgb) -> snr.toDouble() to rgb }
+        snrLegend(preset).map { (snr, rgb) -> snr.toDouble() to rgb }
     )
     .map { (snr, rgb) -> snr to const(Color(OPAQUE or rgb)) }
     .toTypedArray()

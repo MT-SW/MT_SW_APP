@@ -3080,7 +3080,7 @@
     <string name="network_health_info_neighbors">Суседи (колико чворова чује дати чвор). Добро: 3 или више. Средње: 2. Лоше: 1. Врло лоше: 0, чвор је изолован.</string>
     <string name="network_health_info_none">Ова картица нема боја, јер њене вредности немају једну границу између доброг и лошег.</string>
     <string name="network_health_info_power">Напајање. Добро: 50 проц. батерије или више, или спољно напајање. Средње: од 20 до 49 проц. Лоше: од 5 до 19 проц. Врло лоше: испод 5 проц.</string>
-    <string name="network_health_info_signal">Сигнал (SNR последњег директног пријема). Добро: 0 dB или више. Средње: од -7,5 до 0 dB. Лоше: од -15 до -7,5 dB. Врло лоше: испод -15 dB. Велики број је ниво шума (после LNA корекције, ако је постављена); боја долази из SNR-а.</string>
+    <string name="network_health_info_signal_preset">Сигнал (SNR последњег директног пријема). Добро: %1$s dB или више. Средње: од %2$s до %1$s dB. Лоше: од %3$s до %2$s dB. Врло лоше: испод %3$s dB. Велики број је ниво шума (после LNA корекције, ако је постављена); боја прати ниво шума, а ако га нема, SNR.</string>
     <string name="network_health_info_title">Како читати боје</string>
     <string name="network_health_level_bad">Лоше</string>
     <string name="network_health_level_critical">Врло лоше</string>

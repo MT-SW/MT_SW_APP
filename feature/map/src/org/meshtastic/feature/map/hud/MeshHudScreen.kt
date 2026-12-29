@@ -73,7 +73,9 @@ import org.meshtastic.core.resources.signal_survey_hud_recording
 import org.meshtastic.core.resources.signal_survey_readings
 import org.meshtastic.core.ui.component.PermissionRecoveryCard
 import org.meshtastic.core.ui.component.Quality
+import org.meshtastic.core.ui.component.snrBands
 import org.meshtastic.core.ui.theme.TracerouteColors
+import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.core.ui.util.rememberAgoLabels
@@ -296,6 +298,7 @@ fun MeshHudScreen(
                 drawLayer(overlayLayer)
             },
         ) {
+            val snrBands = LocalModemPreset.current.snrBands()
             // Decoration only: every target it marks is a chip or radar dot with its own semantics.
             Canvas(Modifier.fillMaxSize().clearAndSetSemantics {}) {
                 val state = poseState.value
@@ -316,6 +319,7 @@ fun MeshHudScreen(
                         tapeStyle,
                         routeLabels,
                         sparkSeconds,
+                        snrBands,
                     )
                 }
                 if (targets.showPrecision) {

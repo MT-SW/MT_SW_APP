@@ -225,6 +225,7 @@ import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.icon.Snr
 import org.meshtastic.core.ui.icon.Voltage
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
+import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.rememberFileExporter
 import org.meshtastic.core.ui.util.rememberShareText
 import org.meshtastic.feature.node.health.BarList
@@ -1044,7 +1045,7 @@ private fun PingColumn(
                     label = stringResource(Res.string.on_demand_snr),
                     value = "$it",
                     icon = MeshtasticIcons.Snr,
-                    color = snrLevel(it).color(),
+                    color = snrLevel(it, LocalModemPreset.current).color(),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -1076,18 +1077,19 @@ private fun PingColumn(
 /** Nodes seen by the asked node: a coloured badge per node (by SNR), plus the overall spread of signal quality. */
 @Composable
 private fun NodesOnlineVisual(entries: List<org.meshtastic.proto.NodeEntry>) {
+    val preset = LocalModemPreset.current
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         DistributionBar(
             counts =
             listOf(
-                entries.count { snrLevel(it.snr) == HealthLevel.GOOD },
-                entries.count { snrLevel(it.snr) == HealthLevel.MEDIUM },
-                entries.count { snrLevel(it.snr) == HealthLevel.BAD },
-                entries.count { snrLevel(it.snr) == HealthLevel.CRITICAL },
+                entries.count { snrLevel(it.snr, preset) == HealthLevel.GOOD },
+                entries.count { snrLevel(it.snr, preset) == HealthLevel.MEDIUM },
+                entries.count { snrLevel(it.snr, preset) == HealthLevel.BAD },
+                entries.count { snrLevel(it.snr, preset) == HealthLevel.CRITICAL },
             ),
         )
         entries.forEach { entry ->
-            val level = snrLevel(entry.snr)
+            val level = snrLevel(entry.snr, preset)
             val tint = level.color()
             Row(
                 verticalAlignment = Alignment.CenterVertically,

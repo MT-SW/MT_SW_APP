@@ -3212,7 +3212,7 @@
     <string name="network_health_info_neighbors">Kaimynai (kiek mazgų girdi šis mazgas). Gerai: 3 ar daugiau. Vidutiniškai: 2. Blogai: 1. Labai blogai: 0, mazgas izoliuotas.</string>
     <string name="network_health_info_none">Šioje kortelėje nėra spalvų, nes jos reikšmės neturi vienos ribos tarp gero ir blogo.</string>
     <string name="network_health_info_power">Maitinimas. Gerai: 50 proc. baterijos ar daugiau arba išorinis maitinimas. Vidutiniškai: 20–49 proc. Blogai: 5–19 proc. Labai blogai: mažiau nei 5 proc.</string>
-    <string name="network_health_info_signal">Signalas (paskutinio tiesioginio priėmimo SNR). Gerai: 0 dB ar daugiau. Vidutiniškai: nuo -7,5 iki 0 dB. Blogai: nuo -15 iki -7,5 dB. Labai blogai: mažiau nei -15 dB. Didelis skaičius – triukšmo lygis (po LNA korekcijos, jei nustatyta); spalva priklauso nuo SNR.</string>
+    <string name="network_health_info_signal_preset">Signalas (paskutinio tiesioginio priėmimo SNR). Gerai: %1$s dB ar daugiau. Vidutiniškai: nuo %2$s iki %1$s dB. Blogai: nuo %3$s iki %2$s dB. Labai blogai: mažiau nei %3$s dB. Didelis skaičius – triukšmo lygis (po LNA korekcijos, jei nustatyta); spalva priklauso nuo triukšmo lygio, o jo nesant – nuo SNR.</string>
     <string name="network_health_info_title">Kaip skaityti spalvas</string>
     <string name="network_health_level_bad">Blogai</string>
     <string name="network_health_level_critical">Labai blogai</string>

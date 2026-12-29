@@ -2661,7 +2661,7 @@
     <string name="network_health_info_neighbors">Grannar (hur många noder en nod hör). Bra: 3 eller fler. Medel: 2. Dålig: 1. Mycket dålig: 0, noden är isolerad.</string>
     <string name="network_health_info_none">Den här fliken har inga färger, eftersom dess värden saknar en enda gräns mellan bra och dålig.</string>
     <string name="network_health_info_power">Ström. Bra: 50 procent batteri eller mer, eller extern strömförsörjning. Medel: 20 till 49 procent. Dålig: 5 till 19 procent. Mycket dålig: under 5 procent.</string>
-    <string name="network_health_info_signal">Signal (SNR för den senaste direkta mottagningen). Bra: 0 dB eller mer. Medel: från -7,5 till 0 dB. Dålig: från -15 till -7,5 dB. Mycket dålig: under -15 dB. Det stora talet är brusgolvet (efter LNA-korrigering, om den är inställd); färgen kommer från SNR.</string>
+    <string name="network_health_info_signal_preset">Signal (SNR för den senaste direkta mottagningen). Bra: %1$s dB eller mer. Medel: från %2$s till %1$s dB. Dålig: från %3$s till %2$s dB. Mycket dålig: under %3$s dB. Det stora talet är brusgolvet (efter LNA-korrigering, om den är inställd); färgen följer brusgolvet, eller SNR när det saknas.</string>
     <string name="network_health_info_title">Så läser du färgerna</string>
     <string name="network_health_level_bad">Dålig</string>
     <string name="network_health_level_critical">Mycket dålig</string>
