@@ -153,6 +153,7 @@ fun EnvironmentMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Un
                     availableTimeFrames = availableTimeFrames,
                     onTimeFrameSelected = viewModel::setTimeFrame,
                     modifier = Modifier.padding(horizontal = 16.dp),
+                    isTelemetryCut = state.isTelemetryCut,
                 )
                 // A sensor that only reports voltage and current has no weather to chart; offer both views otherwise.
                 if (hasPower && hasWeather) {
