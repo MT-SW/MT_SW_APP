@@ -30,6 +30,9 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- Nadat Bluetooth uit en weer aan is gezet, herstelt de app de verbinding met het apparaat zelf.
+- De firmware-update van het apparaat wacht langer op een traag apparaat, overschrijft geen apparaat dat ondertussen is gekozen en meldt wanneer de terugzetting naar fabrieksinstellingen niet is toegepast.
+- Desktop (Linux): het .deb-pakket installeert ook op een systeem zonder desktop.
 - Open je een gesprek via een melding, dan schuiven nieuwe berichten weer van onderen binnen.
 - Netwerkgezondheid: SNR wordt alleen getoond bij direct gehoorde knooppunten, niet bij die via relais. De lijst op het signaaltabblad toont alleen de ruis.
 - Bovenbalk op de telefoon: bij veel pictogrammen schuiven ze opzij en duwen ze de terugpijl niet meer weg.

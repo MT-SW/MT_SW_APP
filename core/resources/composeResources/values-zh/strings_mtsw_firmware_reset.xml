@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">固件已写入，但未选择已更新的设备。请选择该设备以重新连接。</string>
+    <string name="firmware_update_reset_not_applied">所请求的恢复出厂设置未生效。</string>
+    <string name="firmware_update_success_reset_not_applied">固件更新已验证，但恢复出厂设置未生效。</string>
+    <string name="firmware_update_success_reset_unconfirmed">固件更新已验证，但无法确认恢复出厂设置的结果。</string>
+</resources>

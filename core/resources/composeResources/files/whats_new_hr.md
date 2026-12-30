@@ -30,6 +30,9 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- Nakon isključivanja i ponovnog uključivanja Bluetootha aplikacija sama ponovno uspostavlja vezu s uređajem.
+- Ažuriranje firmvera uređaja čeka duže spori uređaj, ne prepisuje uređaj odabran u međuvremenu i javlja kada vraćanje na tvorničke postavke nije primijenjeno.
+- Računalo (Linux): paket .deb instalira se i na sustav bez radne površine.
 - Kada se razgovor otvori iz obavijesti, nove poruke ponovno klize odozdo.
 - Zdravlje mreže: SNR se prikazuje samo za čvorove koji se čuju izravno, ne preko releja. Popis na kartici signala prikazuje samo šum.
 - Gornja traka na telefonu: kad je ikona mnogo, listaju se u stranu i više ne istiskuju strelicu natrag.

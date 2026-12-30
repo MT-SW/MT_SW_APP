@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Die Firmware wurde geschrieben, aber das aktualisierte Gerät ist nicht ausgewählt. Wählen Sie es aus, um sich erneut zu verbinden.</string>
+    <string name="firmware_update_reset_not_applied">Das angeforderte Zurücksetzen auf die Werkseinstellungen wurde nicht angewendet.</string>
+    <string name="firmware_update_success_reset_not_applied">Firmware-Update geprüft, aber das Zurücksetzen auf die Werkseinstellungen wurde nicht angewendet.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Firmware-Update geprüft, aber das Ergebnis des Zurücksetzens auf die Werkseinstellungen konnte nicht bestätigt werden.</string>
+</resources>

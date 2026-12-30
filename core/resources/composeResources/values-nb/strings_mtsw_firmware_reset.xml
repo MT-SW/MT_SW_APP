@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Fastvaren ble skrevet, men den oppdaterte enheten er ikke valgt. Velg den for å koble til igjen.</string>
+    <string name="firmware_update_reset_not_applied">Den forespurte tilbakestillingen til fabrikkinnstillinger ble ikke brukt.</string>
+    <string name="firmware_update_success_reset_not_applied">Fastvareoppdateringen er bekreftet, men tilbakestillingen til fabrikkinnstillinger ble ikke brukt.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Fastvareoppdateringen er bekreftet, men resultatet av tilbakestillingen til fabrikkinnstillinger kunne ikke bekreftes.</string>
+</resources>

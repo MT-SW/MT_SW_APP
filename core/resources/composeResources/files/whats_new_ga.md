@@ -30,6 +30,9 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- Tar éis Bluetooth a dhúnadh agus a athoscailt, athnascann an aip leis an ngléas as a stuaim féin.
+- Fanann nuashonrú firmware an ghléis níos faide le gléas mall, ní fhorscríobhann gléas a roghnaíodh idir an dá linn, agus deir sé nuair nár cuireadh an athshocrú monarchana i bhfeidhm.
+- Ríomhaire deisce (Linux): suiteálann an pacáiste .deb ar chóras gan deasc freisin.
 - Nuair a osclaítear comhrá ó fhógra, sleamhnaíonn na teachtaireachtaí nua isteach ón mbun arís.
 - Sláinte an líonra: ní thaispeántar SNR ach do nóid a chloistear go díreach, ní trí athsheachadáin. Ní thaispeánann an liosta sa chluaisín comhartha ach an torann.
 - An barra barr ar ghuthán: nuair a bhíonn go leor deilbhíní ann, scrollaíonn siad i leataobh agus ní bhrúnn siad an tsaighead siar amach.

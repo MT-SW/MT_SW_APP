@@ -30,6 +30,9 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- Dopo aver spento e riacceso il Bluetooth, l’app ripristina da sola la connessione con il dispositivo.
+- L’aggiornamento del firmware del dispositivo attende più a lungo un dispositivo lento, non sovrascrive un dispositivo scelto nel frattempo e segnala quando il ripristino delle impostazioni di fabbrica non è stato applicato.
+- Computer (Linux): il pacchetto .deb si installa anche su un sistema senza desktop.
 - Aprendo una conversazione da una notifica, i nuovi messaggi tornano a entrare dal basso.
 - Salute della rete: l’SNR appare solo per i nodi sentiti direttamente, non per quelli tramite ripetitori. L’elenco nella scheda del segnale mostra solo il rumore.
 - Barra superiore sul telefono: quando le icone sono molte scorrono di lato e non spingono più via la freccia indietro.

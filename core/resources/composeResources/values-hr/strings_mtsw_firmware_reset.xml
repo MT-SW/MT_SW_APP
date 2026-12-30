@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Firmver je upisan, ali ažurirani uređaj nije odabran. Odaberite ga za ponovno povezivanje.</string>
+    <string name="firmware_update_reset_not_applied">Traženo vraćanje na tvorničke postavke nije primijenjeno.</string>
+    <string name="firmware_update_success_reset_not_applied">Ažuriranje firmvera je provjereno, ali vraćanje na tvorničke postavke nije primijenjeno.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Ažuriranje firmvera je provjereno, ali ishod vraćanja na tvorničke postavke nije bilo moguće potvrditi.</string>
+</resources>

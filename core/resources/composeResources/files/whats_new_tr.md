@@ -30,6 +30,9 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- Bluetooth kapatılıp yeniden açıldıktan sonra uygulama cihazla bağlantıyı kendiliğinden yeniden kurar.
+- Cihazın donanım yazılımı güncellemesi yavaş bir cihaz için daha uzun süre bekler, bu arada seçilen bir cihazın üzerine yazmaz ve fabrika ayarlarına sıfırlamanın uygulanmadığını bildirir.
+- Masaüstü (Linux): .deb paketi masaüstü olmayan bir sistemde de kurulur.
 - Bir sohbet bildirimden açıldığında yeni mesajlar yine alttan kayarak gelir.
 - Ağ sağlığı: SNR yalnızca doğrudan duyulan düğümlerde gösterilir, röleler üzerinden gelenlerde gösterilmez. Sinyal sekmesindeki listede yalnızca gürültü gösterilir.
 - Telefonda üst çubuk: simge çok olunca yana kaydırılır ve geri okunu artık dışarı itmez.

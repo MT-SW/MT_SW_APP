@@ -34,6 +34,7 @@ import org.meshtastic.core.repository.NodeRestartTracker
 import org.meshtastic.core.testing.ble.FakeBluetoothRepository
 import org.meshtastic.core.testing.device.FakeDeviceHardwareRepository
 import org.meshtastic.core.testing.device.FakeFirmwareReleaseRepository
+import org.meshtastic.core.testing.node.FakeNodeManager
 import org.meshtastic.core.testing.node.FakeNodeRepository
 import org.meshtastic.core.testing.platform.FakePlatformAnalytics
 import org.meshtastic.core.testing.prefs.FakeRadioPrefs
@@ -121,6 +122,7 @@ class FirmwareUpdateIntegrationTest {
         FakeUiPrefs(),
         FakeRadioConfigRepository(),
         mock(MockMode.autofill),
+        FakeNodeManager(),
     )
 
     @Test

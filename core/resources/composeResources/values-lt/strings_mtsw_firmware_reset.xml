@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Programinė įranga įrašyta, bet atnaujintas įrenginys nepasirinktas. Pasirinkite jį, kad vėl prisijungtumėte.</string>
+    <string name="firmware_update_reset_not_applied">Prašytas gamyklinių nustatymų atkūrimas nebuvo pritaikytas.</string>
+    <string name="firmware_update_success_reset_not_applied">Programinės įrangos atnaujinimas patikrintas, bet gamyklinių nustatymų atkūrimas nebuvo pritaikytas.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Programinės įrangos atnaujinimas patikrintas, bet gamyklinių nustatymų atkūrimo rezultato nepavyko patvirtinti.</string>
+</resources>

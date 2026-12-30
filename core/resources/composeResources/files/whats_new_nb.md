@@ -30,6 +30,9 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- Etter at Bluetooth er slått av og på igjen, gjenopptar appen forbindelsen til enheten av seg selv.
+- Fastvareoppdateringen for enheten venter lenger på en treg enhet, overskriver ikke en enhet som er valgt i mellomtiden og sier fra når tilbakestillingen til fabrikkinnstillinger ikke ble brukt.
+- Datamaskin (Linux): .deb-pakken installeres også på et system uten skrivebord.
 - Når en samtale åpnes fra et varsel, glir nye meldinger igjen inn nedenfra.
 - Nettverkshelse: SNR vises bare for noder som høres direkte, ikke for dem via reléer. Listen i signalfanen viser bare støyen.
 - Topplinjen på telefon: når det er mange ikoner, kan de rulles sidelengs og skyver ikke bort tilbakepilen.

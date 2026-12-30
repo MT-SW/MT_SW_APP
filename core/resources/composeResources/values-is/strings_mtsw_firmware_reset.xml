@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Vélbúnaðarhugbúnaðurinn var skrifaður, en uppfærða tækið er ekki valið. Veldu það til að tengjast aftur.</string>
+    <string name="firmware_update_reset_not_applied">Beðið var um endurstillingu á verksmiðjustillingar en hún var ekki framkvæmd.</string>
+    <string name="firmware_update_success_reset_not_applied">Uppfærsla vélbúnaðarhugbúnaðar var staðfest, en endurstilling á verksmiðjustillingar var ekki framkvæmd.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Uppfærsla vélbúnaðarhugbúnaðar var staðfest, en ekki tókst að staðfesta niðurstöðu endurstillingar á verksmiðjustillingar.</string>
+</resources>

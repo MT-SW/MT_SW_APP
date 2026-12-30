@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Donanım yazılımı yazıldı, ancak güncellenen cihaz seçili değil. Yeniden bağlanmak için cihazı seçin.</string>
+    <string name="firmware_update_reset_not_applied">İstenen fabrika ayarlarına sıfırlama uygulanmadı.</string>
+    <string name="firmware_update_success_reset_not_applied">Donanım yazılımı güncellemesi doğrulandı, ancak fabrika ayarlarına sıfırlama uygulanmadı.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Donanım yazılımı güncellemesi doğrulandı, ancak fabrika ayarlarına sıfırlama sonucu onaylanamadı.</string>
+</resources>

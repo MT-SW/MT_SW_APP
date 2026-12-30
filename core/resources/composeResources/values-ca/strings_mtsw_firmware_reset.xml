@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">El microprogramari s’ha escrit, però el dispositiu actualitzat no està seleccionat. Seleccioneu-lo per tornar a connectar-vos.</string>
+    <string name="firmware_update_reset_not_applied">No s’ha aplicat el restabliment de fàbrica sol·licitat.</string>
+    <string name="firmware_update_success_reset_not_applied">S’ha verificat l’actualització del microprogramari, però no s’ha aplicat el restabliment de fàbrica.</string>
+    <string name="firmware_update_success_reset_unconfirmed">S’ha verificat l’actualització del microprogramari, però no s’ha pogut confirmar el resultat del restabliment de fàbrica.</string>
+</resources>

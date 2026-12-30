@@ -30,6 +30,9 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- Apre w fèmen epi rouvri Bluetooth, aplikasyon an rekomanse koneksyon ak aparèy la pou kont li.
+- Mizajou firmware aparèy la ap tann pi lontan pou yon aparèy ki lent, li pa ranplase yon aparèy ki te chwazi nan entèval la, epi li di kilè restorasyon default faktori a pa te aplike.
+- Dèskto (Linux): pake .deb la enstale tou sou yon sistèm ki pa gen dèskto.
 - Lè ou louvri yon konvèsasyon nan yon notifikasyon, nouvo mesaj yo glise soti anba ankò.
 - Sante rezo a: SNR parèt sèlman pou nœud ou tande dirèkteman, pa pou sa ki pase pa relè. Lis ki nan onglè siyal la montre sèlman bri a.
 - Ba anwo a sou telefòn: lè gen anpil ikòn, yo glise sou kote epi yo pa pouse flèch retou a deyò.

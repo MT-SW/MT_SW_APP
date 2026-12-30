@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">O firmware foi gravado, mas o dispositivo atualizado não está selecionado. Selecione-o para se reconectar.</string>
+    <string name="firmware_update_reset_not_applied">A redefinição de fábrica solicitada não foi aplicada.</string>
+    <string name="firmware_update_success_reset_not_applied">Atualização do firmware verificada, mas a redefinição de fábrica não foi aplicada.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Atualização do firmware verificada, mas não foi possível confirmar o resultado da redefinição de fábrica.</string>
+</resources>

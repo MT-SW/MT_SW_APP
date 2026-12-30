@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Firmvér bol zapísaný, ale aktualizované zariadenie nie je vybrané. Vyberte ho na opätovné pripojenie.</string>
+    <string name="firmware_update_reset_not_applied">Požadované obnovenie továrenských nastavení nebolo vykonané.</string>
+    <string name="firmware_update_success_reset_not_applied">Aktualizácia firmvéru bola overená, ale obnovenie továrenských nastavení nebolo vykonané.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Aktualizácia firmvéru bola overená, ale výsledok obnovenia továrenských nastavení sa nepodarilo potvrdiť.</string>
+</resources>

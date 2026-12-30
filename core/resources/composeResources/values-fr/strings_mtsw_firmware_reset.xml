@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Le micrologiciel a été écrit, mais l’appareil mis à jour n’est pas sélectionné. Sélectionnez-le pour vous reconnecter.</string>
+    <string name="firmware_update_reset_not_applied">La réinitialisation d’usine demandée n’a pas été appliquée.</string>
+    <string name="firmware_update_success_reset_not_applied">Mise à jour du micrologiciel vérifiée, mais la réinitialisation d’usine n’a pas été appliquée.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Mise à jour du micrologiciel vérifiée, mais le résultat de la réinitialisation d’usine n’a pas pu être confirmé.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Прошивку записано, але оновлений пристрій не вибрано. Виберіть його, щоб підключитися знову.</string>
+    <string name="firmware_update_reset_not_applied">Запитаного скидання до заводських налаштувань не виконано.</string>
+    <string name="firmware_update_success_reset_not_applied">Оновлення прошивки перевірено, але скидання до заводських налаштувань не виконано.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Оновлення прошивки перевірено, але не вдалося підтвердити результат скидання до заводських налаштувань.</string>
+</resources>

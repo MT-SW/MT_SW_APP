@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Firmware-i u shkrua, por pajisja e përditësuar nuk është zgjedhur. Zgjidheni që të rilidheni.</string>
+    <string name="firmware_update_reset_not_applied">Rivendosja në gjendjen e fabrikës e kërkuar nuk u aplikua.</string>
+    <string name="firmware_update_success_reset_not_applied">Përditësimi i firmware-it u verifikua, por rivendosja në gjendjen e fabrikës nuk u aplikua.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Përditësimi i firmware-it u verifikua, por rezultati i rivendosjes në gjendjen e fabrikës nuk mund të konfirmohej.</string>
+</resources>

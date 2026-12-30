@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Firmware skrevs, men den uppdaterade enheten är inte vald. Välj den för att ansluta igen.</string>
+    <string name="firmware_update_reset_not_applied">Den begärda återställningen till fabriksinställningarna tillämpades inte.</string>
+    <string name="firmware_update_success_reset_not_applied">Firmwareuppdateringen verifierades, men återställningen till fabriksinställningarna tillämpades inte.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Firmwareuppdateringen verifierades, men resultatet av återställningen till fabriksinställningarna kunde inte bekräftas.</string>
+</resources>

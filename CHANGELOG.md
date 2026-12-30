@@ -59,6 +59,9 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Bluetooth wraca sam (z oryginału, wszystkie wersje).** Po wyłączeniu i włączeniu Bluetooth aplikacja sama wznawia połączenie z urządzeniem.
+* **Aktualizacja oprogramowania urządzenia (z oryginału).** Aplikacja dłużej czeka na wolne urządzenie po aktualizacji, nie nadpisuje urządzenia wybranego w międzyczasie i mówi, gdy czyszczenie do ustawień fabrycznych nie zostało wykonane.
+* **Komputer (Linux, z oryginału).** Paczka .deb instaluje się także w systemie bez pulpitu.
 * Po wejściu w rozmowę z powiadomienia nowe wiadomości znów wsuwają się od dołu.
 * Zdrowie sieci: SNR pokazuje się tylko dla węzłów słyszanych bezpośrednio, nie dla tych przez przekaźniki. Na liście w zakładce sygnału jest tylko szum.
 * Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.
@@ -1447,6 +1450,9 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Bluetooth comes back by itself (from the original, all versions).** After Bluetooth is turned off and on again, the app resumes the connection with the device.
+* **Device firmware update (from the original).** The app waits longer for a slow device after an update, does not override a device chosen in the meantime and says when the factory reset was not applied.
+* **Desktop (Linux, from the original).** The .deb package also installs on a system without a desktop.
 * When a conversation is opened from a notification, the new messages slide in from the bottom again.
 * Network health: SNR is shown only for nodes heard directly, not for those that come through relays. The list on the signal tab shows only the noise floor.
 * Repeated readings and packets no longer show up several times in lists and charts.

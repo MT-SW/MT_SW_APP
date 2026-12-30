@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Laiteohjelmisto kirjoitettiin, mutta päivitettyä laitetta ei ole valittu. Valitse se, jotta yhteys muodostuu uudelleen.</string>
+    <string name="firmware_update_reset_not_applied">Pyydettyä tehdasasetusten palautusta ei suoritettu.</string>
+    <string name="firmware_update_success_reset_not_applied">Laiteohjelmiston päivitys tarkistettiin, mutta tehdasasetusten palautusta ei suoritettu.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Laiteohjelmiston päivitys tarkistettiin, mutta tehdasasetusten palautuksen tulosta ei voitu vahvistaa.</string>
+</resources>

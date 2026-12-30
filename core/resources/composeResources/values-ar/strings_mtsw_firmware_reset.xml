@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">تم كتابة البرنامج الثابت، لكن الجهاز المحدَّث غير مختار. اختره لإعادة الاتصال.</string>
+    <string name="firmware_update_reset_not_applied">لم تُطبَّق إعادة ضبط المصنع المطلوبة.</string>
+    <string name="firmware_update_success_reset_not_applied">تم التحقق من تحديث البرنامج الثابت، لكن إعادة ضبط المصنع لم تُطبَّق.</string>
+    <string name="firmware_update_success_reset_unconfirmed">تم التحقق من تحديث البرنامج الثابت، لكن تعذّر تأكيد نتيجة إعادة ضبط المصنع.</string>
+</resources>

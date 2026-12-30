@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">El firmware se escribió, pero el dispositivo actualizado no está seleccionado. Selecciónelo para volver a conectarse.</string>
+    <string name="firmware_update_reset_not_applied">No se aplicó el restablecimiento de fábrica solicitado.</string>
+    <string name="firmware_update_success_reset_not_applied">Actualización de firmware verificada, pero no se aplicó el restablecimiento de fábrica.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Actualización de firmware verificada, pero no se pudo confirmar el resultado del restablecimiento de fábrica.</string>
+</resources>

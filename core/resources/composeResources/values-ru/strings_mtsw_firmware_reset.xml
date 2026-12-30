@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Прошивка записана, но обновлённое устройство не выбрано. Выберите его, чтобы подключиться снова.</string>
+    <string name="firmware_update_reset_not_applied">Запрошенный сброс к заводским настройкам не был выполнен.</string>
+    <string name="firmware_update_success_reset_not_applied">Обновление прошивки проверено, но сброс к заводским настройкам не был выполнен.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Обновление прошивки проверено, но не удалось подтвердить результат сброса к заводским настройкам.</string>
+</resources>

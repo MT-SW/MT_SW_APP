@@ -30,6 +30,9 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- Despois de apagar e acender de novo o Bluetooth, a aplicación retoma por si mesma a conexión co dispositivo.
+- A actualización do firmware do dispositivo agarda máis tempo por un dispositivo lento, non substitúe un dispositivo escollido mentres tanto e indica cando non se aplicou o restablecemento de fábrica.
+- Escritorio (Linux): o paquete .deb instálase tamén nun sistema sen escritorio.
 - Ao abrir unha conversa desde unha notificación, as mensaxes novas volven entrar desde abaixo.
 - Saúde da rede: o SNR só se amosa nos nodos escoitados directamente, non nos que chegan por repetidores. A lapela de sinal amosa na lista só o ruído.
 - Barra superior no teléfono: se hai moitas iconas, desprázanse de lado e xa non botan fóra a frecha de volver.

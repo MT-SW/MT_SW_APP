@@ -30,6 +30,9 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- Après avoir désactivé puis réactivé Bluetooth, l’application rétablit elle-même la connexion avec l’appareil.
+- La mise à jour du micrologiciel attend plus longtemps un appareil lent, ne remplace pas un appareil choisi entre-temps et indique quand la réinitialisation d’usine n’a pas été appliquée.
+- Ordinateur (Linux) : le paquet .deb s’installe aussi sur un système sans bureau.
 - En ouvrant une conversation depuis une notification, les nouveaux messages arrivent de nouveau par le bas.
 - Santé du réseau : le SNR n’apparaît que pour les nœuds entendus directement, pas pour ceux passant par des relais. La liste de l’onglet signal n’affiche que le bruit.
 - Barre du haut sur téléphone : quand il y a beaucoup d’icônes, elles défilent sur le côté sans chasser la flèche de retour.

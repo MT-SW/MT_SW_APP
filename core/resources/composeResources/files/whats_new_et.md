@@ -30,6 +30,9 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- Pärast Bluetoothi välja- ja uuesti sisselülitamist taastab rakendus ühenduse seadmega ise.
+- Seadme püsivara uuendus ootab aeglase seadme puhul kauem, ei kirjuta üle vahepeal valitud seadet ning teatab, millal tehaseseadete taastamist ei rakendatud.
+- Lauaarvuti (Linux): .deb-pakett paigaldub ka süsteemi, kus pole töölauda.
 - Teavitusest avatud vestluses libisevad uued sõnumid taas altpoolt sisse.
 - Võrgu tervis: SNR-i näidatakse ainult otse kuuldud sõlmedel, mitte vahendajate kaudu tulevatel. Signaali vahekaardi loendis on ainult müra.
 - Ülariba telefonis: kui ikoone on palju, saab neid külgsuunas kerida ja need ei lükka tagasinoolt välja.

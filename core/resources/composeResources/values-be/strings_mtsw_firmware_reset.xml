@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Прашыўка запісана, але абноўленая прылада не абрана. Абярыце яе, каб перападключыцца.</string>
+    <string name="firmware_update_reset_not_applied">Запытаны скід да заводскіх налад не быў выкананы.</string>
+    <string name="firmware_update_success_reset_not_applied">Абнаўленне прашыўкі праверана, але скід да заводскіх налад не быў выкананы.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Абнаўленне прашыўкі праверана, але не ўдалося пацвердзіць вынік скіду да заводскіх налад.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">ファームウェアは書き込まれましたが、更新された機器が選択されていません。再接続するには機器を選択してください。</string>
+    <string name="firmware_update_reset_not_applied">要求された工場出荷時へのリセットは適用されませんでした。</string>
+    <string name="firmware_update_success_reset_not_applied">ファームウェアの更新は確認されましたが、工場出荷時へのリセットは適用されませんでした。</string>
+    <string name="firmware_update_success_reset_unconfirmed">ファームウェアの更新は確認されましたが、工場出荷時へのリセットの結果を確認できませんでした。</string>
+</resources>

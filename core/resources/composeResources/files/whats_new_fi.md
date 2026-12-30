@@ -30,6 +30,9 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- Kun Bluetooth on sammutettu ja kytketty uudelleen päälle, sovellus palauttaa yhteyden laitteeseen itse.
+- Laitteen laiteohjelmiston päivitys odottaa hitaan laitteen kohdalla pidempään, ei korvaa välillä valittua laitetta ja ilmoittaa, kun tehdasasetusten palautusta ei suoritettu.
+- Tietokone (Linux): .deb-paketti asentuu myös järjestelmään, jossa ei ole työpöytää.
 - Kun keskustelu avataan ilmoituksesta, uudet viestit liukuvat taas näkyviin alhaalta.
 - Verkon kunto: SNR näytetään vain suoraan kuulluille solmuille, ei toistimien kautta tuleville. Signaalivälilehden luettelossa näkyy vain kohina.
 - Puhelimen yläpalkki: kun kuvakkeita on paljon, ne vierivät sivulle eivätkä työnnä takaisin-nuolta pois.

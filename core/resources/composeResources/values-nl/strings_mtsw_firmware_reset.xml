@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">De firmware is weggeschreven, maar het bijgewerkte apparaat is niet geselecteerd. Selecteer het om opnieuw verbinding te maken.</string>
+    <string name="firmware_update_reset_not_applied">De gevraagde terugzetting naar fabrieksinstellingen is niet toegepast.</string>
+    <string name="firmware_update_success_reset_not_applied">Firmware-update geverifieerd, maar de terugzetting naar fabrieksinstellingen is niet toegepast.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Firmware-update geverifieerd, maar het resultaat van de terugzetting naar fabrieksinstellingen kon niet worden bevestigd.</string>
+</resources>

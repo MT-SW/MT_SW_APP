@@ -30,6 +30,9 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- După ce Bluetooth este oprit și pornit din nou, aplicația reia singură conexiunea cu dispozitivul.
+- Actualizarea firmware-ului dispozitivului așteaptă mai mult un dispozitiv lent, nu suprascrie un dispozitiv ales între timp și anunță când resetarea la setările din fabrică nu a fost aplicată.
+- Desktop (Linux): pachetul .deb se instalează și pe un sistem fără desktop.
 - La deschiderea unei conversații dintr-o notificare, mesajele noi intră din nou de jos.
 - Sănătatea rețelei: SNR apare doar la nodurile auzite direct, nu la cele prin relee. Lista din fila de semnal arată doar zgomotul.
 - Bara de sus pe telefon: când sunt multe pictograme, se derulează lateral și nu mai scot săgeata înapoi.

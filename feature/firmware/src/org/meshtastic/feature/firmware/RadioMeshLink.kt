@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import org.meshtastic.core.model.util.isOtaStatusNotification
+import org.meshtastic.core.repository.FirmwareUpdateAuthorization
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioBackgroundMonitor
@@ -33,7 +34,7 @@ import org.meshtastic.proto.ClientNotification
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.firmwareupdate.MeshLink
 
-/** [MeshLink] over the app's radio connection. */
+/** Builds a per-flash [MeshLink] over the app's radio connection. No flash may release another flash's link. */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class RadioMeshLink(
@@ -55,8 +56,13 @@ class RadioMeshLink(
 
     // Sent without waiting for the radio's answer, as the app always has: a rebooting radio may never acknowledge, so
     // the firmware's notification decides. The status flag tells the app to route that notification to the update.
-    override suspend fun requestOta(event: AdminMessage.OTAEvent): AdminResult<Unit> {
-        firmwareUpdateStatusRepository.beginOtaPreflight()
+    override suspend fun requestOta(event: AdminMessage.OTAEvent): AdminResult<Unit> = requestOta(event, flash)
+
+    private suspend fun requestOta(
+        event: AdminMessage.OTAEvent,
+        authorization: FirmwareUpdateAuthorization?,
+    ): AdminResult<Unit> {
+        firmwareUpdateStatusRepository.beginOtaPreflight(authorization)
         val myNodeNum = nodeRepository.myNodeInfo.value?.myNodeNum ?: return AdminResult.Success(Unit)
         radioController.requestRebootOta(
             myNodeNum,
@@ -66,15 +72,57 @@ class RadioMeshLink(
         return AdminResult.Success(Unit)
     }
 
-    override fun endRequest() = firmwareUpdateStatusRepository.finishOtaPreflight()
+    // The preflight ends here; a request the radio rejects never reaches release(), so this closes it.
+    override fun endRequest() = firmwareUpdateStatusRepository.finishOtaPreflight(flash)
 
-    // "n" is the no-op interface: the service disconnects and does not reconnect.
-    // The background collection would otherwise connect to the released device in the middle of the update.
-    // The preflight ends here; a request the radio rejects never reaches this, so [endRequest] closes it.
+    /** The authorization of the flash the app's own engines are running, or `null` outside of one. */
+    private var flash: FirmwareUpdateAuthorization? = null
+
+    /** Runs one flash: [release] called by the engines meanwhile belongs to [authorization]. */
+    suspend fun <T> during(authorization: FirmwareUpdateAuthorization?, block: suspend () -> T): T {
+        flash = authorization
+        return try {
+            block()
+        } finally {
+            flash = null
+        }
+    }
+
     override suspend fun release() {
-        firmwareUpdateStatusRepository.finishOtaPreflight()
+        val authorization = flash
+        if (authorization != null) {
+            releaseForFlash(authorization)
+        } else {
+            // A cable update or a USB tool: "n" is the no-op interface, the service does not reconnect.
+            firmwareUpdateStatusRepository.finishOtaPreflight()
+            holdBackground()
+            radioController.setDeviceAddress("n")
+        }
+    }
+
+    // The background collection would otherwise connect to the released device in the middle of the update.
+    private fun holdBackground() {
         radioPrefs.devAddr.value?.let { background.hold(it) }
-        radioController.setDeviceAddress("n")
+    }
+
+    // The controller owns the temporary deselection: it only releases the flash's armed target, keeps the unique
+    // restore authorization for that release, and never pulls down another radio a stale release finds selected. A
+    // stale release also leaves a newer flash's OTA status preflight active.
+    suspend fun releaseForFlash(authorization: FirmwareUpdateAuthorization) {
+        firmwareUpdateStatusRepository.finishOtaPreflight(authorization)
+        holdBackground()
+        radioController.releaseForFirmwareUpdate(authorization)
+    }
+
+    /** A [MeshLink] bound to the one flash [authorization] whose release it may perform. */
+    fun forAuthorization(authorization: FirmwareUpdateAuthorization): MeshLink = object : MeshLink {
+        override val notifications: Flow<ClientNotification>
+            get() = this@RadioMeshLink.notifications
+
+        override suspend fun requestOta(event: AdminMessage.OTAEvent): AdminResult<Unit> =
+            this@RadioMeshLink.requestOta(event, authorization)
+
+        override suspend fun release() = releaseForFlash(authorization)
     }
 
     override val nodeNum: Int?

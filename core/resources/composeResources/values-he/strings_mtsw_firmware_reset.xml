@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">הקושחה נכתבה, אבל המכשיר המעודכן לא נבחר. בחר אותו כדי להתחבר מחדש.</string>
+    <string name="firmware_update_reset_not_applied">איפוס היצרן שהתבקש לא בוצע.</string>
+    <string name="firmware_update_success_reset_not_applied">עדכון הקושחה אומת, אבל איפוס היצרן לא בוצע.</string>
+    <string name="firmware_update_success_reset_unconfirmed">עדכון הקושחה אומת, אבל לא ניתן לאשר את תוצאת איפוס היצרן.</string>
+</resources>

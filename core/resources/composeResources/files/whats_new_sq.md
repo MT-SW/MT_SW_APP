@@ -30,6 +30,9 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- Pasi Bluetooth fiket dhe ndizet përsëri, aplikacioni rivendos vetë lidhjen me pajisjen.
+- Përditësimi i firmware-it të pajisjes pret më gjatë për një pajisje të ngadaltë, nuk mbishkruan pajisjen e zgjedhur ndërkohë dhe njofton kur rivendosja në gjendjen e fabrikës nuk u aplikua.
+- Desktop (Linux): paketa .deb instalohet edhe në një sistem pa desktop.
 - Kur hapet një bisedë nga një njoftim, mesazhet e reja rrëshqasin përsëri nga poshtë.
 - Gjendja e rrjetit: SNR shfaqet vetëm për nyjat e dëgjuara drejtpërdrejt, jo përmes përsëritësve. Lista te skeda e sinjalit tregon vetëm zhurmën.
 - Shiriti i sipërm në telefon: kur ikonat janë shumë, lëvizin anash dhe nuk e nxjerrin më shigjetën prapa.

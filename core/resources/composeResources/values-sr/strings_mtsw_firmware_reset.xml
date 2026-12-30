@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Фирмвер је уписан, али ажурирани уређај није изабран. Изаберите га за поновно повезивање.</string>
+    <string name="firmware_update_reset_not_applied">Тражено враћање на фабричка подешавања није примењено.</string>
+    <string name="firmware_update_success_reset_not_applied">Ажурирање фирмвера је проверено, али враћање на фабричка подешавања није примењено.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Ажурирање фирмвера је проверено, али исход враћања на фабричка подешавања није могао да се потврди.</string>
+</resources>

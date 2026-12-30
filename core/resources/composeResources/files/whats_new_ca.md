@@ -30,6 +30,9 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- Després d’apagar i tornar a encendre el Bluetooth, l’aplicació reprèn la connexió amb el dispositiu per si sola.
+- L’actualització del microprogramari del dispositiu espera més temps per a un dispositiu lent, no substitueix el dispositiu escollit mentrestant i indica quan no s’ha aplicat el restabliment de fàbrica.
+- Escriptori (Linux): el paquet .deb també s’instal·la en un sistema sense escriptori.
 - En obrir una conversa des d’una notificació, els missatges nous tornen a entrar des de baix.
 - Salut de la xarxa: l’SNR només es mostra per als nodes sentits directament, no per als que arriben per repetidors. A la llista de la pestanya de senyal només hi ha el soroll.
 - Barra superior al telèfon: quan hi ha moltes icones es desplacen de costat i ja no treuen la fletxa enrere.

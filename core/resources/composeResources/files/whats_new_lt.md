@@ -30,6 +30,9 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- Išjungus ir vėl įjungus Bluetooth, programa pati atkuria ryšį su įrenginiu.
+- Įrenginio programinės įrangos atnaujinimas ilgiau laukia lėto įrenginio, nepakeičia tuo tarpu pasirinkto įrenginio ir praneša, kada gamyklinių nustatymų atkūrimas nebuvo pritaikytas.
+- Kompiuteris (Linux): .deb paketas įdiegiamas ir į sistemą be darbalaukio.
 - Atvėrus pokalbį iš pranešimo, naujos žinutės vėl įslenka iš apačios.
 - Tinklo būklė: SNR rodomas tik tiesiogiai girdimiems mazgams, ne per retransliatorius. Signalo kortelės sąraše rodomas tik triukšmas.
 - Viršutinė juosta telefone: kai piktogramų daug, jos slenkamos į šoną ir nebeišstumia rodyklės atgal.

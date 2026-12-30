@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Το λογισμικό εγγράφηκε, αλλά η ενημερωμένη συσκευή δεν είναι επιλεγμένη. Επιλέξτε τη για να συνδεθείτε ξανά.</string>
+    <string name="firmware_update_reset_not_applied">Η αίτηση επαναφοράς εργοστασιακών ρυθμίσεων δεν εφαρμόστηκε.</string>
+    <string name="firmware_update_success_reset_not_applied">Η ενημέρωση λογισμικού επαληθεύτηκε, αλλά η επαναφορά εργοστασιακών ρυθμίσεων δεν εφαρμόστηκε.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Η ενημέρωση λογισμικού επαληθεύτηκε, αλλά δεν ήταν δυνατή η επιβεβαίωση του αποτελέσματος της επαναφοράς εργοστασιακών ρυθμίσεων.</string>
+</resources>

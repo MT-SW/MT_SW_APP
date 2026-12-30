@@ -70,6 +70,7 @@ import org.meshtastic.core.resources.firmware_update_battery_low
 import org.meshtastic.core.resources.firmware_update_no_device
 import org.meshtastic.core.resources.firmware_update_stage_sending
 import org.meshtastic.core.testing.ble.FakeBluetoothRepository
+import org.meshtastic.core.testing.node.FakeNodeManager
 import org.meshtastic.core.testing.node.FakeNodeRepository
 import org.meshtastic.core.testing.prefs.FakeUiPrefs
 import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
@@ -105,6 +106,7 @@ class FirmwareUpdateViewModelTest {
     private val deviceHardwareRepository: DeviceHardwareRepository = mock(MockMode.autofill)
     private val maintenanceUf2Repository: MaintenanceUf2Repository = mock(MockMode.autofill)
     private val nodeRepository = FakeNodeRepository()
+    private val nodeManager = FakeNodeManager()
     private val radioController = FakeRadioController()
     private val radioPrefs: RadioPrefs = mock(MockMode.autofill)
     private val bootloaderWarningDataSource: BootloaderWarningSource = mock(MockMode.autofill)
@@ -153,6 +155,18 @@ class FirmwareUpdateViewModelTest {
                 hwModel = org.meshtastic.proto.HardwareModel.TLORA_V2,
             )
         nodeRepository.setOurNode(node)
+        radioController.localNodeNum = 123
+        // The SDK handshake publishes a fresh session report when a session arrives.
+        radioController.onActiveSessionAdmitted = { session ->
+            val info = nodeRepository.myNodeInfo.value
+            nodeManager.publishConnectionIdentity(
+                sessionGeneration = session.generation,
+                address = session.address,
+                nodeNum = info?.myNodeNum ?: 123,
+                deviceId = info?.deviceId,
+                firmwareVersion = info?.firmwareVersion,
+            )
+        }
 
         // Setup file handler
         every { fileHandler.cleanupAllTemporaryFiles() } returns Unit
@@ -189,6 +203,7 @@ class FirmwareUpdateViewModelTest {
         FakeUiPrefs(),
         radioConfigRepository,
         mock(MockMode.autofill),
+        nodeManager,
     )
 
     private val firmwareUpdateStatusRepository = FirmwareUpdateStatusRepository()

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Vdelana programska oprema je zapisana, vendar posodobljena naprava ni izbrana. Izberite jo za ponovno povezavo.</string>
+    <string name="firmware_update_reset_not_applied">Zahtevana ponastavitev na tovarniške nastavitve ni bila uveljavljena.</string>
+    <string name="firmware_update_success_reset_not_applied">Posodobitev vdelane programske opreme je preverjena, vendar ponastavitev na tovarniške nastavitve ni bila uveljavljena.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Posodobitev vdelane programske opreme je preverjena, vendar rezultata ponastavitve na tovarniške nastavitve ni bilo mogoče potrditi.</string>
+</resources>

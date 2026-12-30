@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">韌體已寫入，但未選取已更新的裝置。請選取該裝置以重新連線。</string>
+    <string name="firmware_update_reset_not_applied">所要求的恢復原廠設定未套用。</string>
+    <string name="firmware_update_success_reset_not_applied">韌體更新已驗證，但恢復原廠設定未套用。</string>
+    <string name="firmware_update_success_reset_unconfirmed">韌體更新已驗證，但無法確認恢復原廠設定的結果。</string>
+</resources>

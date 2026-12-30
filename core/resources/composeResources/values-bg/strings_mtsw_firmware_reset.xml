@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Фърмуерът е записан, но обновеното устройство не е избрано. Изберете го, за да се свържете отново.</string>
+    <string name="firmware_update_reset_not_applied">Заявеното възстановяване на фабричните настройки не е изпълнено.</string>
+    <string name="firmware_update_success_reset_not_applied">Актуализацията на фърмуера е проверена, но възстановяването на фабричните настройки не е изпълнено.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Актуализацията на фърмуера е проверена, но резултатът от възстановяването на фабричните настройки не можа да бъде потвърден.</string>
+</resources>

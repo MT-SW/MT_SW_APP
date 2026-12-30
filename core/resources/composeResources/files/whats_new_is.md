@@ -30,6 +30,9 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- Eftir að Bluetooth hefur verið slökkt og kveikt aftur tengist forritið tækinu sjálft aftur.
+- Uppfærsla vélbúnaðarhugbúnaðar tækisins bíður lengur eftir hægu tæki, yfirskrifar ekki tæki sem var valið í millitíðinni og tilkynnir þegar endurstilling á verksmiðjustillingar var ekki framkvæmd.
+- Tölva (Linux): .deb-pakkinn setur sig líka upp á kerfi án skjáborðs.
 - Þegar samtal er opnað úr tilkynningu renna ný skilaboð aftur inn að neðan.
 - Heilsa netsins: SNR sést aðeins hjá hnútum sem heyrist í beint, ekki um endurvarpa. Listinn á merkisflipanum sýnir aðeins suðið.
 - Efsta stikan í síma: þegar táknin eru mörg er hægt að skruna þeim til hliðar og þau ýta ekki bakörinni út.

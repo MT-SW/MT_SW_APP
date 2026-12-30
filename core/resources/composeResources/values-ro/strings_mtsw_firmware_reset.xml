@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Firmware-ul a fost scris, dar dispozitivul actualizat nu este selectat. Selectați-l pentru a vă reconecta.</string>
+    <string name="firmware_update_reset_not_applied">Resetarea la setările din fabrică solicitată nu a fost aplicată.</string>
+    <string name="firmware_update_success_reset_not_applied">Actualizarea firmware-ului a fost verificată, dar resetarea la setările din fabrică nu a fost aplicată.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Actualizarea firmware-ului a fost verificată, dar rezultatul resetării la setările din fabrică nu a putut fi confirmat.</string>
+</resources>

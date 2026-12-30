@@ -26,6 +26,7 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.SoftDeviceVariant
+import org.meshtastic.core.repository.FirmwareUpdateAuthorization
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.isBle
@@ -61,6 +62,7 @@ internal enum class FirmwareUpdateRoute {
 class DefaultFirmwareUpdateManager(
     private val radioPrefs: RadioPrefs,
     private val secureDfuHandler: SecureDfuHandler,
+    private val meshLink: RadioMeshLink,
     private val usbUpdateHandler: UsbUpdateHandler,
     private val esp32OtaUpdateHandler: Esp32OtaUpdateHandler,
     private val esp32UsbUpdateHandler: Esp32UsbUpdateHandler,
@@ -75,20 +77,21 @@ class DefaultFirmwareUpdateManager(
         address: String,
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
-    ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
+        authorization: FirmwareUpdateAuthorization?,
+    ): FirmwareArtifact? = flash(authorization) {
         // A device picked over Bluetooth with no connection to the app: one found in its update mode has its
         // application address one below the one it advertises from; a working one is addressed as it is, and the
         // update mode is started over Bluetooth first.
         standaloneDfuAddress(address)?.let {
             if (hardware.isEsp32Arc && !standaloneInUpdateMode(address)) {
-                return@withOperation standaloneEsp32Ota(release, hardware, it, updateState, firmwareUri)
+                return@flash standaloneEsp32Ota(release, hardware, it, updateState, firmwareUri)
             }
             val inUpdateMode = standaloneInUpdateMode(address)
             Logger.i {
                 "Update: start, route=NordicDfu (device picked over Bluetooth, no app connection, " +
                     "inUpdateMode=$inUpdateMode), ownFile=${firmwareUri != null}"
             }
-            return@withOperation nordicDfu(
+            return@flash nordicDfu(
                 release,
                 hardware,
                 if (inUpdateMode) applicationAddressOf(it) else it,
@@ -157,6 +160,15 @@ class DefaultFirmwareUpdateManager(
         }
     }
 
+    /**
+     * One flash at a time, holding the radio operation. While it runs, the radio released by the update engine is
+     * released under [authorization], so the same flash may take it back.
+     */
+    private suspend fun <T> flash(authorization: FirmwareUpdateAuthorization?, block: suspend () -> T): T =
+        radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
+            meshLink.during(authorization) { block() }
+        }
+
     /** A working ESP32 picked over Bluetooth with no app connection: the OTA request goes straight to the device. */
     private suspend fun standaloneEsp32Ota(
         release: FirmwareRelease,
@@ -184,7 +196,8 @@ class DefaultFirmwareUpdateManager(
         address: String,
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
-    ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
+        authorization: FirmwareUpdateAuthorization?,
+    ): FirmwareArtifact? = flash(authorization) {
         // Recovery is inherently a BLE DFU operation — route straight to the DFU handler rather than the
         // connection-type dispatch in route(), which would fail with no live connection. The handler derives
         // MAC+1 from address and its buttonless trigger already no-ops when the device is already in DFU mode.
@@ -198,7 +211,8 @@ class DefaultFirmwareUpdateManager(
         withFirmware: Boolean,
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
-    ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
+        authorization: FirmwareUpdateAuthorization?,
+    ): FirmwareArtifact? = flash(authorization) {
         val picked = standaloneDfuAddress(address)
         check((picked != null || radioPrefs.isBle()) && hardware.isNrf52Arc) {
             "BLE erase needs an nRF52 node on BLE"
@@ -206,7 +220,7 @@ class DefaultFirmwareUpdateManager(
         // The firmware is in hand before anything on the device is touched.
         val obtained =
             if (withFirmware) imageObtainer.nordicDfu(release, hardware, firmwareUri, updateState) else null
-        if (obtained != null && obtained.image == null) return@withOperation obtained.artifact
+        if (obtained != null && obtained.image == null) return@flash obtained.artifact
         val erasers = SoftDeviceVariant.entries.associate { it.wireValue to nrfEraserPackage(it) }
         val job = DfuJob.Erase(erasers, hardware.softDeviceVariant?.wireValue, obtained?.image)
         val onEvent = UpdateStateMapper(updateState)::onEvent
@@ -241,7 +255,8 @@ class DefaultFirmwareUpdateManager(
         bootloader: BootloaderDfuZip,
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
-    ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
+        authorization: FirmwareUpdateAuthorization?,
+    ): FirmwareArtifact? = flash(authorization) {
         // A device picked over Bluetooth with no app connection is addressed like for a firmware update.
         val picked = standaloneDfuAddress(address)
         check((picked != null || radioPrefs.isBle()) && hardware.isNrf52Arc) {

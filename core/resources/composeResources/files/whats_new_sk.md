@@ -30,6 +30,9 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- Po vypnutí a opätovnom zapnutí Bluetooth aplikácia obnoví spojenie so zariadením sama.
+- Aktualizácia firmvéru zariadenia dlhšie čaká na pomalé zariadenie, neprepíše zariadenie vybrané medzitým a oznámi, kedy obnovenie továrenských nastavení nebolo vykonané.
+- Počítač (Linux): balík .deb sa nainštaluje aj na systém bez pracovnej plochy.
 - Po otvorení konverzácie z upozornenia sa nové správy opäť vysúvajú zdola.
 - Zdravie siete: SNR sa zobrazuje len pri uzloch počutých priamo, nie cez prevádzače. V zozname na karte signálu je len šum.
 - Horná lišta v telefóne: keď je ikon veľa, posúvajú sa do strán a nevytlačia šípku späť.

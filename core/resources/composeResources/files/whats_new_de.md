@@ -30,6 +30,9 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- Nach dem Aus- und Wiedereinschalten von Bluetooth nimmt die App die Verbindung zum Gerät selbst wieder auf.
+- Das Firmware-Update des Geräts wartet bei einem langsamen Gerät länger, überschreibt kein zwischenzeitlich gewähltes Gerät und meldet, wenn das Zurücksetzen auf die Werkseinstellungen nicht angewendet wurde.
+- Desktop (Linux): Das .deb-Paket wird auch auf einem System ohne Desktop installiert.
 - Wird ein Gespräch aus einer Benachrichtigung geöffnet, gleiten neue Nachrichten wieder von unten herein.
 - Netzzustand: SNR wird nur für direkt gehörte Knoten angezeigt, nicht für Knoten über Relais. Die Liste im Signal-Reiter zeigt nur das Rauschen.
 - Obere Leiste am Telefon: Viele Symbole lassen sich seitlich scrollen und verdrängen den Zurück-Pfeil nicht mehr.

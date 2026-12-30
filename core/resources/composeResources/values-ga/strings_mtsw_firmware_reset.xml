@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Scríobhadh an firmware, ach níl an gléas nuashonraithe roghnaithe. Roghnaigh é chun athnascadh.</string>
+    <string name="firmware_update_reset_not_applied">Níor cuireadh an athshocrú monarchana iarrtha i bhfeidhm.</string>
+    <string name="firmware_update_success_reset_not_applied">Seiceáladh an nuashonrú firmware, ach níor cuireadh an athshocrú monarchana i bhfeidhm.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Seiceáladh an nuashonrú firmware, ach níorbh fhéidir toradh an athshocraithe monarchana a dhearbhú.</string>
+</resources>

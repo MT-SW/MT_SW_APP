@@ -30,6 +30,9 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- A Bluetooth ki- és újra bekapcsolása után az alkalmazás magától visszaállítja a kapcsolatot az eszközzel.
+- Az eszköz firmware-frissítése lassú eszköznél tovább vár, nem írja felül a közben kiválasztott eszközt, és jelzi, ha a gyári visszaállítás nem lett alkalmazva.
+- Asztali gép (Linux): a .deb csomag asztali környezet nélküli rendszeren is települ.
 - Ha egy beszélgetést értesítésből nyit meg, az új üzenetek ismét alulról csúsznak be.
 - Hálózat állapota: az SNR csak a közvetlenül hallott csomópontoknál látszik, az átjátszón át érkezőknél nem. A jel lap listájában csak a zaj látszik.
 - Felső sáv telefonon: sok ikon esetén oldalra görgethetők, és nem szorítják ki a vissza nyilat.

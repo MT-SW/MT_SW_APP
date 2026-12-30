@@ -30,6 +30,9 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- After Bluetooth is turned off and on again, the app resumes the connection with the device by itself.
+- The device firmware update waits longer for a slow device, does not override a device chosen in the meantime and says when the factory reset was not applied.
+- Desktop (Linux): the .deb package also installs on a system without a desktop.
 - When a conversation is opened from a notification, the new messages slide in from the bottom again.
 - Network health: SNR is shown only for nodes heard directly, not for those that come through relays. The list on the signal tab shows only the noise floor.
 - Top bar on a phone: when there are many icons they scroll sideways and no longer push the back arrow off.

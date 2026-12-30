@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Oprogramowanie zostało wgrane, ale zaktualizowane urządzenie nie jest wybrane. Wybierz je, aby połączyć się ponownie.</string>
+    <string name="firmware_update_reset_not_applied">Zlecone czyszczenie do ustawień fabrycznych nie zostało wykonane.</string>
+    <string name="firmware_update_success_reset_not_applied">Aktualizacja sprawdzona, ale czyszczenie do ustawień fabrycznych nie zostało wykonane.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Aktualizacja sprawdzona, ale nie udało się potwierdzić czyszczenia do ustawień fabrycznych.</string>
+</resources>

@@ -131,6 +131,14 @@ class DefaultFirmwareUpdateManagerTest {
         return DefaultFirmwareUpdateManager(
             radioPrefs = radioPrefs,
             secureDfuHandler = secureDfuHandler,
+            meshLink =
+            RadioMeshLink(
+                FakeRadioController(),
+                FakeNodeRepository(),
+                FirmwareUpdateStatusRepository(),
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            ),
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = esp32OtaHandler,
             esp32UsbUpdateHandler =
@@ -430,6 +438,14 @@ class DefaultFirmwareUpdateManagerTest {
         return DefaultFirmwareUpdateManager(
             radioPrefs = radioPrefs,
             secureDfuHandler = secureDfuHandler,
+            meshLink =
+            RadioMeshLink(
+                FakeRadioController(),
+                FakeNodeRepository(),
+                FirmwareUpdateStatusRepository(),
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            ),
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = handler,
             esp32UsbUpdateHandler =

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Firmware a ekri, men aparèy ki mete ajou a pa chwazi. Chwazi l pou rekonekte.</string>
+    <string name="firmware_update_reset_not_applied">Restorasyon default faktori ki te mande a pa te aplike.</string>
+    <string name="firmware_update_success_reset_not_applied">Mizajou firmware a verifye, men restorasyon default faktori a pa te aplike.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Mizajou firmware a verifye, men yo pa t ka konfime rezilta restorasyon default faktori a.</string>
+</resources>

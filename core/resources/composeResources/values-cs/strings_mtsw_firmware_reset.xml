@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_reconnect_needs_selection">Firmware byl zapsán, ale aktualizované zařízení není vybráno. Vyberte jej pro opětovné připojení.</string>
+    <string name="firmware_update_reset_not_applied">Požadované obnovení továrního nastavení nebylo provedeno.</string>
+    <string name="firmware_update_success_reset_not_applied">Aktualizace firmwaru byla ověřena, ale obnovení továrního nastavení nebylo provedeno.</string>
+    <string name="firmware_update_success_reset_unconfirmed">Aktualizace firmwaru byla ověřena, ale výsledek obnovení továrního nastavení nelze potvrdit.</string>
+</resources>

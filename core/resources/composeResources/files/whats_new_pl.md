@@ -30,6 +30,9 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- Po wyłączeniu i włączeniu Bluetooth aplikacja sama wznawia połączenie z urządzeniem.
+- Aktualizacja oprogramowania urządzenia dłużej czeka na wolne urządzenie, nie nadpisuje urządzenia wybranego w międzyczasie i mówi, gdy czyszczenie do ustawień fabrycznych nie zostało wykonane.
+- Komputer (Linux): paczka .deb instaluje się także w systemie bez pulpitu.
 - Po wejściu w rozmowę z powiadomienia nowe wiadomości znów wsuwają się od dołu.
 - Zdrowie sieci: SNR pokazuje się tylko dla węzłów słyszanych bezpośrednio, nie dla tych przez przekaźniki. Na liście w zakładce sygnału jest tylko szum.
 - Górny pasek na telefonie: gdy ikon jest dużo, przewijają się na boki i nie wypychają strzałki wstecz.
