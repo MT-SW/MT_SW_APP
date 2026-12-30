@@ -54,7 +54,6 @@ import org.meshtastic.core.resources.netcheck_info
 import org.meshtastic.core.resources.netcheck_none
 import org.meshtastic.core.resources.netcheck_received
 import org.meshtastic.core.resources.netcheck_title
-import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.NodeChip
@@ -75,9 +74,9 @@ internal fun canCheckInternet(): Boolean {
 
 /** The same answer in a window of its own, for a received message, which has no status window. */
 @Composable
-internal fun InternetHeardDialog(packetId: Int, askAtOnce: Boolean, onDismiss: () -> Unit) {
-    // Opened by the check itself it asks straight away; opened by a tap on the message it waits for the cloud.
-    var asks by remember { mutableIntStateOf(if (askAtOnce) 1 else 0) }
+internal fun InternetHeardDialog(packetId: Int, onDismiss: () -> Unit) {
+    // Opening it is the request: what is remembered shows at once, otherwise the person's pages are asked.
+    var asks by remember { mutableIntStateOf(0) }
     InfoWindow(
         title = stringResource(Res.string.netcheck_title),
         onDismiss = onDismiss,
@@ -85,11 +84,7 @@ internal fun InternetHeardDialog(packetId: Int, askAtOnce: Boolean, onDismiss: (
         info = { InternetHeardButton(onClick = { asks++ }) },
     ) {
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (asks > 0 || rememberedGateways(packetId) != null) {
-                Gateways(packetId, asks)
-            } else {
-                Button(onClick = { asks++ }) { Text(stringResource(Res.string.netcheck_title)) }
-            }
+            Gateways(packetId, asks)
         }
     }
 }
