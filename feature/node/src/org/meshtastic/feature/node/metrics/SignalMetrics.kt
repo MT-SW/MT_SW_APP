@@ -459,7 +459,7 @@ private fun SignalMetricsChart(
             if (noiseFloorData.size > 1) listOf(noiseFloorData.first(), noiseFloorData.last()) else emptyList()
         }
     val rssiData = remember(meshPackets) { meshPackets.filter { it.rx_rssi != null } }
-    val snrData = remember(meshPackets) { meshPackets.filter { it.snrOrNull() != null } }
+    val snrData = remember(meshPackets) { meshPackets.filter { it.snrOrNull()?.isFinite() == true } }
     val wifiRssiData = remember(wifi) { wifi.filter { it.isConnected } }
     val bleRssiData = remember(wifi) { wifi.filter { it.isBleConnected } }
     val legendData =

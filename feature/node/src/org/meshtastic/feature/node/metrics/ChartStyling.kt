@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.node.metrics
 
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -82,7 +81,7 @@ private fun rememberGlassDrop(base: Color): LineCartesianLayer.PointProvider = r
             component =
             ShapeComponent(
                 fill = Fill(lerp(base, Color.White, DROP_LIGHTEN)),
-                shape = CircleShape,
+                shape = ChartDotShape,
                 strokeFill = Fill(Color.White.copy(alpha = DROP_RIM_ALPHA)),
                 strokeThickness = DROP_RIM,
             ),
@@ -148,7 +147,7 @@ object ChartStyling {
 
     @Composable
     private fun rememberLoneReadingPoints(color: Color): LineCartesianLayer.PointProvider = remember(color) {
-        val dot = ShapeComponent(fill = Fill(color), shape = CircleShape)
+        val dot = ShapeComponent(fill = Fill(color), shape = ChartDotShape)
         LoneReadingPointProvider(LineCartesianLayer.Point(dot, LONE_READING_DOT_SIZE))
     }
 
@@ -343,13 +342,13 @@ object ChartStyling {
                         // A glass drop like the ones on the line, a little bigger: a lighter fill with a bright rim.
                         ShapeComponent(
                             fill = Fill(lerp(color.copy(alpha = 1f), Color.White, DROP_LIGHTEN)),
-                            shape = CircleShape,
+                            shape = ChartDotShape,
                             strokeFill = Fill(Color.White.copy(alpha = DROP_RIM_ALPHA)),
                             strokeThickness = SELECTED_DROP_RIM,
                         )
                     }
                 } else {
-                    { color: Color -> ShapeComponent(fill = Fill(color.copy(alpha = 1f)), shape = CircleShape) }
+                    { color: Color -> ShapeComponent(fill = Fill(color.copy(alpha = 1f)), shape = ChartDotShape) }
                 }
             } else {
                 null

@@ -18,7 +18,6 @@
 
 package org.meshtastic.feature.node.metrics
 
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -417,7 +416,7 @@ private class ObservedPointProvider(private val observedX: Set<Double>, color: C
             component =
             ShapeComponent(
                 fill = Fill(ringFill),
-                shape = CircleShape,
+                shape = ChartDotShape,
                 strokeFill = Fill(color),
                 strokeThickness = OBSERVED_RING_STROKE,
             ),
