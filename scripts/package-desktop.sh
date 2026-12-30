@@ -194,17 +194,15 @@ modules=$(printf '%s,%s,%s' "$pinned" "$found" "$mscapi" | tr ',' '\n' | grep -E
 # application control policy can refuse to load it. The app does not start without either.
 if [ "$id" = windows-x64 ]; then
   python3 -I - "$work/in/app.jar" "$work/runtime/bin" <<'PY'
-import io, os, sys, zipfile
+import os, sys, zipfile
 jar, bin_dir = sys.argv[1:]
 wanted = {"skiko-windows-x64.dll", "icudtl.dat", "natives/windows_x64/sqliteJni.dll"}
+# app.jar is the plain jar made above, so the libraries' files sit in it under their own names (not as whole jars).
 with zipfile.ZipFile(jar) as app:
-    for entry in app.namelist():
-        if os.path.basename(entry).startswith(("skiko-awt-runtime-", "sqlite-bundled-jvm-")):
-            with zipfile.ZipFile(io.BytesIO(app.read(entry))) as library:
-                for name in wanted & set(library.namelist()):
-                    with open(os.path.join(bin_dir, os.path.basename(name)), "wb") as out:
-                        out.write(library.read(name))
-                    wanted.remove(name)
+    for name in wanted & set(app.namelist()):
+        with open(os.path.join(bin_dir, os.path.basename(name)), "wb") as out:
+            out.write(app.read(name))
+        wanted.remove(name)
 if wanted:
     sys.exit(f"no {', '.join(sorted(wanted))} in {jar}")
 PY
