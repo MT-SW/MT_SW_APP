@@ -9,7 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
-- Tá a bpictiúir féin anois ag CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 agus CoreS3.
+- Tá a bpictiúir féin anois ag Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 agus CoreS3.
 - Taispeánann nóid ar Raspberry Pi nó ar ríomhaire Linux eile pictiúr de Raspberry Pi 5 le clár LoRa in ionad comhartha ceiste; i sonraí an nóid is féidir é a mhéadú chun na cláir, na nascóirí agus na bioráin a fheiceáil.
 - Íoslódálann nuashonrú na dochtearraí an comhad leis féin anois freisin do: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Is lú an t-ualach a chuireann liosta na nóid ar an ngléas nuair atá stair fhada ann.

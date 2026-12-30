@@ -9,7 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
-- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 i CoreS3 ja tenen dibuix propi.
+- Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 i CoreS3 ja tenen dibuix propi.
 - Els nodes que funcionen en una Raspberry Pi o un altre ordinador amb Linux mostren, en lloc d’un interrogant, la imatge d’una Raspberry Pi 5 amb una placa LoRa; als detalls del node es pot ampliar per veure les plaques, els connectors i els pins.
 - L’actualització del microprogramari ara baixa sola el fitxer també per a: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - La llista de nodes carrega menys el dispositiu quan hi ha un historial llarg.

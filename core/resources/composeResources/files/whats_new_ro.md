@@ -9,7 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
-- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 și CoreS3 au acum propriile desene.
+- Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 și CoreS3 au acum propriile desene.
 - Nodurile care rulează pe un Raspberry Pi sau alt computer cu Linux au, în locul semnului întrebării, imaginea unui Raspberry Pi 5 cu o placă LoRa; în detaliile nodului poate fi mărită pentru a vedea plăcile, conectorii și pinii.
 - Actualizarea de firmware descarcă acum singură fișierul și pentru: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Lista de noduri solicită mai puțin dispozitivul când istoricul este lung.

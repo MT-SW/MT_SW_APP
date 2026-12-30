@@ -9,7 +9,7 @@
 - **Комп’ютер:** файл startup.log записує кожен запуск; якщо помилка зупиняє застосунок, повідомлення називає причину і цей файл.
 - **ТВ:** карта у версії FOSS працює з пультом.
 ## better | Покращення
-- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 і CoreS3 тепер мають власні малюнки.
+- Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 і CoreS3 тепер мають власні малюнки.
 - Вузли на Raspberry Pi та інших комп’ютерах із Linux замість знака питання мають зображення Raspberry Pi 5 з LoRa-платою; у подробицях вузла його можна збільшити й побачити плати, роз’єми та контакти.
 - Оновлення прошивки тепер саме завантажує файл також для: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Список вузлів менше навантажує пристрій за великої накопиченої історії.

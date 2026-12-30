@@ -9,7 +9,7 @@
 - **Υπολογιστής:** το αρχείο startup.log καταγράφει κάθε εκκίνηση· αν ένα σφάλμα σταματήσει την εφαρμογή, ένα μήνυμα αναφέρει την αιτία και αυτό το αρχείο.
 - **TV:** ο χάρτης στην έκδοση FOSS λειτουργεί με το τηλεχειριστήριο.
 ## better | Βελτιώσεις
-- Τα CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 και CoreS3 έχουν πλέον δικές τους εικόνες.
+- Τα Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 και CoreS3 έχουν πλέον δικές τους εικόνες.
 - Οι κόμβοι που τρέχουν σε Raspberry Pi ή άλλο υπολογιστή Linux δείχνουν αντί για ερωτηματικό την εικόνα ενός Raspberry Pi 5 με πλακέτα LoRa· στις λεπτομέρειες του κόμβου μπορεί να μεγεθυνθεί για να φανούν οι πλακέτες, οι υποδοχές και τα pin.
 - Η ενημέρωση υλικολογισμικού κατεβάζει πλέον μόνη της το αρχείο και για: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Η λίστα κόμβων επιβαρύνει λιγότερο τη συσκευή όταν υπάρχει μεγάλο ιστορικό.
