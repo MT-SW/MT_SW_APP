@@ -167,6 +167,18 @@ class FirmwareUpdateViewModelTest {
                 firmwareVersion = info?.firmwareVersion,
             )
         }
+        // And again when fresh metadata lands on a session that is already up.
+        nodeRepository.onMyNodeInfoSet = { info ->
+            radioController.activeSession.value?.let { session ->
+                nodeManager.publishConnectionIdentity(
+                    sessionGeneration = session.generation,
+                    address = session.address,
+                    nodeNum = info?.myNodeNum ?: 123,
+                    deviceId = info?.deviceId,
+                    firmwareVersion = info?.firmwareVersion,
+                )
+            }
+        }
 
         // Setup file handler
         every { fileHandler.cleanupAllTemporaryFiles() } returns Unit
