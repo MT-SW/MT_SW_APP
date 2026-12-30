@@ -83,6 +83,7 @@ import org.meshtastic.core.resources.save
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.FullScreenLoading
 import org.meshtastic.core.ui.component.MainAppBar
+import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.rememberChartStyle
@@ -303,7 +304,8 @@ fun <T> BaseMetricScreen(
     infoData: List<InfoDialogData> = emptyList(),
     infoExtraContent: (@Composable () -> Unit)? = null,
     onRequestTelemetry: (() -> Unit)? = null,
-    onExportCsv: (() -> Unit)? = null,
+    onExportCsv: ((MetricFileFormat) -> Unit)? = null,
+    moreExports: Map<String, () -> Unit> = emptyMap(),
     extraActions: @Composable () -> Unit = {},
     chartPart: @Composable (Modifier, Double?, VicoScrollState, (Double) -> Unit) -> Unit,
     listPart: @Composable (Modifier, Double?, LazyListState, (Double) -> Unit) -> Unit,
@@ -314,6 +316,20 @@ fun <T> BaseMetricScreen(
 ) {
     var displayInfoDialog by rememberSaveable { mutableStateOf(false) }
     var isChartExpanded by rememberSaveable { mutableStateOf(false) }
+    var chooseExport by remember { mutableStateOf(false) }
+    if (chooseExport) {
+        val formats =
+            if (onExportCsv != null && data.isNotEmpty()) {
+                MetricFileFormat.entries.associate { format -> format.label to { onExportCsv(format) } }
+            } else {
+                emptyMap()
+            }
+        MeshtasticDialog(
+            title = stringResource(Res.string.save),
+            choices = formats + moreExports,
+            onDismiss = { chooseExport = false },
+        )
+    }
 
     val lazyListState = rememberLazyListState()
     val vicoScrollState =
@@ -337,8 +353,9 @@ fun <T> BaseMetricScreen(
                 onNavigateUp = onNavigateUp,
                 actions = {
                     extraActions()
-                    if (onExportCsv != null && data.isNotEmpty()) {
-                        IconButton(onClick = onExportCsv) {
+                    // MT_SW: one save button for every file this screen can write.
+                    if ((onExportCsv != null && data.isNotEmpty()) || moreExports.isNotEmpty()) {
+                        IconButton(onClick = { chooseExport = true }) {
                             Icon(
                                 imageVector = MeshtasticIcons.Save,
                                 contentDescription = stringResource(Res.string.save),

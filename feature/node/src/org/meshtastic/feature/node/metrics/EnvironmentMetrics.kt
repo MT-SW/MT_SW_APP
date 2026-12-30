@@ -144,7 +144,7 @@ fun EnvironmentMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Un
         timeProvider = { it.time.toDouble() },
         infoData = listOf(InfoDialogData(Res.string.iaq, Res.string.iaq_definition, Environment.IAQ.color)),
         onRequestTelemetry = { viewModel.requestTelemetry(TelemetryType.ENVIRONMENT) },
-        onExportCsv = { exportLauncher("environment_metrics.csv", "text/csv") },
+        onExportCsv = { format -> exportLauncher(viewModel.exportAs(format, "environment_metrics"), format.mime) },
         infoExtraContent = state.node?.num?.let { num -> @Composable { CurrentPolaritySwitch(num) } },
         controlPart = {
             Column {

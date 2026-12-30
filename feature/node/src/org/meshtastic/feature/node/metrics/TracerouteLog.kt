@@ -195,7 +195,7 @@ fun TracerouteLogScreen(
         data = points,
         timeProvider = { it.timeSeconds },
         infoData = TRACEROUTE_INFO_DATA,
-        onExportCsv = { exportLauncher("traceroute.csv", "text/csv") },
+        onExportCsv = { format -> exportLauncher(viewModel.exportAs(format, "traceroute"), format.mime) },
         extraActions = {
             if (!state.isLocal) {
                 RequestTracerouteButton(

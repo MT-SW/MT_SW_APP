@@ -87,7 +87,6 @@ import org.meshtastic.core.resources.noise_floor_no_reading
 import org.meshtastic.core.resources.request
 import org.meshtastic.core.resources.rssi
 import org.meshtastic.core.resources.rssi_definition
-import org.meshtastic.core.resources.save
 import org.meshtastic.core.resources.signal_quality
 import org.meshtastic.core.resources.snr
 import org.meshtastic.core.resources.snr_definition
@@ -235,6 +234,9 @@ fun SignalMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, m
     val lnaNodeNum = state.node?.num
     val isLocalNode = lnaNodeNum != null && lnaNodeNum == myNodeNum
 
+    val localStatsLabel = stringResource(Res.string.noise_floor) + " (CSV)"
+    val wifiLabel = stringResource(Res.string.wifi_export) + " (CSV)"
+
     BaseMetricScreen(
         isLoading = isLoading,
         onNavigateUp = onNavigateUp,
@@ -246,9 +248,22 @@ fun SignalMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, m
         modifier = modifier,
         onExportCsv =
         if (signalData.isNotEmpty()) {
-            { signalExportLauncher("signal_metrics.csv", "text/csv") }
+            { format -> signalExportLauncher(viewModel.exportAs(format, "signal_metrics"), format.mime) }
         } else {
             null
+        },
+        moreExports =
+        buildMap {
+            if (localStatsData.isNotEmpty()) {
+                put(localStatsLabel) {
+                    localStatsExportLauncher(viewModel.exportAs(MetricFileFormat.CSV, "local_stats"), "text/csv")
+                }
+            }
+            if (wifiData.isNotEmpty()) {
+                put(wifiLabel) {
+                    wifiExportLauncher(viewModel.exportAs(MetricFileFormat.CSV, "wifi_signal"), "text/csv")
+                }
+            }
         },
         infoData =
         buildList {
@@ -353,12 +368,8 @@ fun SignalMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, m
         bottomContent = {
             LocalStatsActionButtons(
                 hasLocalStats = hasAnyLocalStats,
-                hasVisibleLocalStats = localStatsData.isNotEmpty(),
                 onClear = viewModel::clearLocalStats,
                 onRequest = { viewModel.requestTelemetry(TelemetryType.LOCAL_STATS) },
-                onSave = { localStatsExportLauncher("local_stats.csv", "text/csv") },
-                hasWifi = wifiData.isNotEmpty(),
-                onSaveWifi = { wifiExportLauncher("wifi_signal.csv", "text/csv") },
             )
         },
     )
@@ -368,12 +379,8 @@ fun SignalMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, m
 @Composable
 private fun LocalStatsActionButtons(
     hasLocalStats: Boolean,
-    hasVisibleLocalStats: Boolean,
     onClear: () -> Unit,
     onRequest: () -> Unit,
-    onSave: () -> Unit,
-    hasWifi: Boolean,
-    onSaveWifi: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FlowRow(
@@ -396,20 +403,6 @@ private fun LocalStatsActionButtons(
             Icon(imageVector = MeshtasticIcons.Refresh, contentDescription = null)
             Spacer(Modifier.width(8.dp))
             Text(text = stringResource(Res.string.request), maxLines = 1)
-        }
-        if (hasVisibleLocalStats) {
-            OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = onSave) {
-                Icon(imageVector = MeshtasticIcons.Save, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(text = stringResource(Res.string.save), maxLines = 1)
-            }
-        }
-        if (hasWifi) {
-            OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = onSaveWifi) {
-                Icon(imageVector = MeshtasticIcons.Save, contentDescription = stringResource(Res.string.wifi_export))
-                Spacer(Modifier.width(8.dp))
-                Text(text = stringResource(Res.string.wifi_export), maxLines = 1)
-            }
         }
     }
 }

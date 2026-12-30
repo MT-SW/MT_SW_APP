@@ -195,7 +195,7 @@ fun PowerMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
         data = data,
         timeProvider = { it.time.toDouble() },
         onRequestTelemetry = { viewModel.requestTelemetry(TelemetryType.POWER) },
-        onExportCsv = { exportLauncher("power_metrics.csv", "text/csv") },
+        onExportCsv = { format -> exportLauncher(viewModel.exportAs(format, "power_metrics"), format.mime) },
         infoExtraContent = state.node?.num?.let { num -> @Composable { CurrentPolaritySwitch(num) } },
         controlPart = {
             Column {

@@ -112,7 +112,7 @@ fun NeighborInfoLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit,
         data = entries,
         timeProvider = { it.timeSeconds },
         infoData = NEIGHBOR_INFO_INFO_DATA,
-        onExportCsv = { exportLauncher("neighbor_info.csv", "text/csv") }.takeIf { reports.isNotEmpty() },
+        onExportCsv = { format -> exportLauncher(viewModel.exportAs(format, "neighbor_info"), format.mime) }.takeIf { reports.isNotEmpty() },
         extraActions = {
             if (!state.isLocal && state.canRequestNeighborInfo) {
                 RequestNeighborInfoButton(

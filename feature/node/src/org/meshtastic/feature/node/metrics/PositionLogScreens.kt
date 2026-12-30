@@ -58,7 +58,6 @@ import org.meshtastic.core.resources.clear_position_track_message
 import org.meshtastic.core.resources.clear_position_track_title
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.delete
-import org.meshtastic.core.resources.export_gpx
 import org.meshtastic.core.resources.mesh_hud_open
 import org.meshtastic.core.resources.mt_sw_other_compare_body
 import org.meshtastic.core.resources.mt_sw_other_coverage_body
@@ -68,7 +67,6 @@ import org.meshtastic.core.resources.track_compare_empty
 import org.meshtastic.core.resources.track_compare_off
 import org.meshtastic.core.resources.track_compare_summary
 import org.meshtastic.core.resources.track_compare_title
-import org.meshtastic.core.resources.track_export_kml
 import org.meshtastic.core.resources.track_info_title
 import org.meshtastic.core.resources.track_legend_compare
 import org.meshtastic.core.resources.track_legend_gpx
@@ -91,12 +89,11 @@ import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.CenterFocusStrong
 import org.meshtastic.core.ui.icon.Delete
-import org.meshtastic.core.ui.icon.FileDownload
 import org.meshtastic.core.ui.icon.Icon
-import org.meshtastic.core.ui.icon.Layers
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Route
+import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Snr
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.LocalNodeTrackMapProvider
@@ -153,7 +150,16 @@ fun PositionLogScreen(
             nodeName = nodeName,
             data = positions,
             timeProvider = { it.time.toDouble() },
-            onExportCsv = { exportPositionLauncher("position.csv", "text/csv") },
+            onExportCsv = { format -> exportPositionLauncher(viewModel.exportAs(format, "position"), format.mime) },
+            moreExports =
+            buildMap {
+                if (hasTrackPoint) {
+                    put("GPX") { exportGpxLauncher("track.gpx", "application/gpx+xml") }
+                }
+                if (snrByTime.isNotEmpty()) {
+                    put("KML") { exportKmlLauncher("coverage.kml", "application/vnd.google-earth.kml+xml") }
+                }
+            },
             extraActions = {
                 if (hasTrackPoint && onOpenMeshHud != null) {
                     IconButton(onClick = onOpenMeshHud) {
@@ -178,14 +184,6 @@ fun PositionLogScreen(
                             tint = if (colorBySnr) MaterialTheme.colorScheme.primary else LocalContentColor.current,
                         )
                     }
-                    IconButton(
-                        onClick = { exportKmlLauncher("coverage.kml", "application/vnd.google-earth.kml+xml") },
-                    ) {
-                        Icon(
-                            imageVector = MeshtasticIcons.Layers,
-                            contentDescription = stringResource(Res.string.track_export_kml),
-                        )
-                    }
                 }
                 if (hasTrackPoint) {
                     IconButton(onClick = { showCompareDialog = true }) {
@@ -194,14 +192,6 @@ fun PositionLogScreen(
                             contentDescription = stringResource(Res.string.track_compare),
                             tint =
                             if (compare != null) MaterialTheme.colorScheme.primary else LocalContentColor.current,
-                        )
-                    }
-                }
-                if (hasTrackPoint) {
-                    IconButton(onClick = { exportGpxLauncher("track.gpx", "application/gpx+xml") }) {
-                        Icon(
-                            imageVector = MeshtasticIcons.FileDownload,
-                            contentDescription = stringResource(Res.string.export_gpx),
                         )
                     }
                 }
@@ -305,10 +295,10 @@ private fun TrackIconLegend(showHud: Boolean, showSnr: Boolean) {
                 if (showHud) LegendRow(MeshtasticIcons.CenterFocusStrong, Res.string.track_legend_hud)
                 if (showSnr) {
                     LegendRow(MeshtasticIcons.Snr, Res.string.track_legend_snr)
-                    LegendRow(MeshtasticIcons.Layers, Res.string.track_legend_kml)
+                    LegendRow(MeshtasticIcons.Save, Res.string.track_legend_kml)
                 }
                 LegendRow(MeshtasticIcons.Route, Res.string.track_legend_compare)
-                LegendRow(MeshtasticIcons.FileDownload, Res.string.track_legend_gpx)
+                LegendRow(MeshtasticIcons.Save, Res.string.track_legend_gpx)
             }
         }
     }

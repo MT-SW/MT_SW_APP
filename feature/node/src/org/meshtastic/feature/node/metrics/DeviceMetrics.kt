@@ -191,7 +191,7 @@ fun DeviceMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
         infoData = infoItems,
         infoExtraContent = state.node?.num?.let { num -> @Composable { BatteryPolaritySwitch(num) } },
         onRequestTelemetry = { viewModel.requestTelemetry(TelemetryType.DEVICE) },
-        onExportCsv = { exportLauncher("device_metrics.csv", "text/csv") },
+        onExportCsv = { format -> exportLauncher(viewModel.exportAs(format, "device_metrics"), format.mime) },
         controlPart = {
             TimeFrameSelector(
                 selectedTimeFrame = timeFrame,

@@ -18,6 +18,11 @@
 
 package org.meshtastic.core.ui.component
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -227,6 +232,9 @@ fun MainAppBar(
     }
 }
 
+/** The largest part of the room beside the SOS button that the icons of a screen may take. */
+private const val ACTIONS_WIDTH_SHARE = 0.65f
+
 @Composable
 private fun TopBarActions(
     ourNode: Node?,
@@ -267,5 +275,23 @@ private fun TopBarActions(
         RadioChooserButton(actions = extras.radios, modifier = Modifier.padding(end = 8.dp))
     }
 
-    actions()
+    // MT_SW: many icons scroll sideways instead of pushing the back arrow and the title off a narrow screen; the one
+    // cut at the edge shows there is more.
+    Row(
+        modifier =
+        Modifier.layout { measurable, constraints ->
+            val max =
+                if (constraints.hasBoundedWidth) {
+                    (constraints.maxWidth * ACTIONS_WIDTH_SHARE).toInt()
+                } else {
+                    constraints.maxWidth
+                }
+            val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = max))
+            layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+        }
+            .horizontalScroll(rememberScrollState()),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        actions()
+    }
 }

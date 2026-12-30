@@ -533,13 +533,29 @@ open class MetricsViewModel(
         epochSeconds: (T) -> Long,
         rowMapper: (T) -> String,
     ) {
+        val format = exportFormat
+        val title = exportName
         export(uri, tag = "exportCsv") { sink ->
-            sink.writeUtf8(header)
-            rows.forEach { item ->
-                val dt = Instant.fromEpochSeconds(epochSeconds(item)).toLocalDateTime(TimeZone.currentSystemDefault())
-                sink.writeUtf8("${csvRow(dt.date, dt.time)},${rowMapper(item)}\n")
+            val csv = buildString {
+                append(header)
+                rows.forEach { item ->
+                    val dt =
+                        Instant.fromEpochSeconds(epochSeconds(item)).toLocalDateTime(TimeZone.currentSystemDefault())
+                    append("${csvRow(dt.date, dt.time)},${rowMapper(item)}\n")
+                }
             }
+            sink.write(metricFile(csv, title, format))
         }
+    }
+
+    private var exportFormat = MetricFileFormat.CSV
+    private var exportName = ""
+
+    /** Remembers the file kind chosen for the next saved history and returns the file name to offer. */
+    fun exportAs(format: MetricFileFormat, name: String): String {
+        exportFormat = format
+        exportName = name
+        return "$name.${format.extension}"
     }
 
     private fun export(uri: CommonUri, tag: String, write: suspend (BufferedSink) -> Unit) {

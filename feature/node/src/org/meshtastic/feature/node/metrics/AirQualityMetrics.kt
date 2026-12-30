@@ -236,7 +236,7 @@ fun AirQualityMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Uni
         data = data,
         timeProvider = { it.time.toDouble() },
         onRequestTelemetry = { viewModel.requestTelemetry(TelemetryType.AIR_QUALITY) },
-        onExportCsv = { exportLauncher("air_quality_metrics.csv", "text/csv") },
+        onExportCsv = { format -> exportLauncher(viewModel.exportAs(format, "air_quality_metrics"), format.mime) },
         controlPart = {
             Column {
                 TimeFrameSelector(

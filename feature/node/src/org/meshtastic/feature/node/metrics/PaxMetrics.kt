@@ -218,7 +218,7 @@ fun PaxMetricsScreen(metricsViewModel: MetricsViewModel, onNavigateUp: () -> Uni
         data = paxMetrics,
         timeProvider = { (it.first.received_date / MS_PER_SEC).toDouble() },
         onRequestTelemetry = { metricsViewModel.requestTelemetry(TelemetryType.PAX) },
-        onExportCsv = { exportLauncher("pax_metrics.csv", "text/csv") },
+        onExportCsv = { format -> exportLauncher(metricsViewModel.exportAs(format, "pax_metrics"), format.mime) },
         controlPart = {
             TimeFrameSelector(
                 selectedTimeFrame = timeFrame,

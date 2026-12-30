@@ -110,7 +110,7 @@ fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, 
         timeProvider = { it.time.toDouble() },
         infoData = HOST_METRICS_INFO_DATA,
         onRequestTelemetry = { viewModel.requestTelemetry(TelemetryType.HOST) },
-        onExportCsv = { exportLauncher("host_metrics.csv", "text/csv") },
+        onExportCsv = { format -> exportLauncher(viewModel.exportAs(format, "host_metrics"), format.mime) },
         controlPart = {
             TimeFrameSelector(
                 selectedTimeFrame = timeFrame,
