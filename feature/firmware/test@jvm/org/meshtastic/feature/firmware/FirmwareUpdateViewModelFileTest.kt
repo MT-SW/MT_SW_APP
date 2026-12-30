@@ -309,7 +309,7 @@ class FirmwareUpdateViewModelFileTest {
         assertIs<FirmwareUpdateMethod.Usb>(state.updateMethod)
 
         // Mock startUpdate to transition to Success
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -321,7 +321,10 @@ class FirmwareUpdateViewModelFileTest {
         advanceUntilIdle()
 
         assertEquals("firmware-tbeam-2.8.0.uf2", viewModel.pendingLocalFirmwareFile.value?.fileName)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(), any(),
+            authorization = any(),
+        ) }
 
         viewModel.confirmLocalFirmwareFile()
         advanceUntilIdle()
@@ -366,7 +369,10 @@ class FirmwareUpdateViewModelFileTest {
         val state = viewModel.state.value
         assertIs<FirmwareUpdateState.Error>(state)
         assertNull(viewModel.pendingLocalFirmwareFile.value)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(), any(),
+            authorization = any(),
+        ) }
     }
 
     @Test
@@ -389,7 +395,10 @@ class FirmwareUpdateViewModelFileTest {
         val pendingFile = viewModel.pendingLocalFirmwareFile.value
         assertEquals("firmware-tbeam-2.8.0-ota.zip", pendingFile?.fileName)
         assertEquals(extractedArtifact.uri, pendingFile?.uri)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(), any(),
+            authorization = any(),
+        ) }
     }
 
     @Test
@@ -559,7 +568,7 @@ class FirmwareUpdateViewModelFileTest {
         assertIs<FirmwareUpdateMethod.Ble>(state.updateMethod)
 
         // Mock startUpdate — the firmwareUri should be the original URI after filename validation.
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -573,7 +582,10 @@ class FirmwareUpdateViewModelFileTest {
         viewModel.confirmLocalFirmwareFile()
         advanceUntilIdle()
 
-        verifySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), firmwareUri = selectedUri) }
+        verifySuspend { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(), firmwareUri = selectedUri,
+            authorization = any(),
+        ) }
 
         val finalState = viewModel.state.value
         assertTrue(
@@ -622,7 +634,7 @@ class FirmwareUpdateViewModelFileTest {
                 fileName = "firmware.uf2",
                 isTemporary = true,
             )
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -650,7 +662,7 @@ class FirmwareUpdateViewModelFileTest {
                 fileName = "extracted.uf2",
                 isTemporary = true,
             )
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -675,7 +687,7 @@ class FirmwareUpdateViewModelFileTest {
 
         // Mock startUpdate to transition to Error
         val errorText = UiText.DynamicString("Flash failed")
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -791,7 +803,10 @@ class FirmwareUpdateViewModelFileTest {
 
         assertNull(viewModel.pendingLocalFirmwareFile.value)
         assertFalse(viewModel.state.value is FirmwareUpdateState.Error)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(), any(),
+            authorization = any(),
+        ) }
     }
 
     @Test
@@ -813,7 +828,10 @@ class FirmwareUpdateViewModelFileTest {
 
         assertIs<FirmwareUpdateState.Error>(viewModel.state.value)
         assertNull(viewModel.pendingLocalFirmwareFile.value)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) }
+        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(), any(),
+            authorization = any(),
+        ) }
     }
 
     // ── USB maintenance gating (factory erase / bootloader upgrade) ────────────────────────────────
@@ -1056,7 +1074,7 @@ class FirmwareUpdateViewModelFileTest {
                 fileName = "firmware.uf2",
                 isTemporary = true,
             )
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -1132,7 +1150,10 @@ class FirmwareUpdateViewModelFileTest {
         advanceUntilIdle()
         assertNotNull(viewModel.bootloaderFault.value)
 
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), any()) } returns null
+        everySuspend { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(), any(),
+            authorization = any(),
+        ) } returns null
         viewModel.prepareLocalFirmwareFile(firmwareUri("firmware-tbeam-2.8.0.uf2"))
         advanceUntilIdle()
         viewModel.confirmLocalFirmwareFile()
@@ -1288,7 +1309,7 @@ class FirmwareUpdateViewModelFileTest {
         advanceUntilIdle()
 
         val artifact = FirmwareArtifact(uri = CommonUri.parse("file:///tmp/firmware.uf2"), fileName = "firmware.uf2")
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) } calls
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) } calls
             {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit

@@ -292,7 +292,7 @@ class FirmwareUpdateViewModelTest {
         val recorded = RecordingAnalytics()
         viewModel = createViewModel(recorded)
         advanceUntilIdle()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -318,7 +318,7 @@ class FirmwareUpdateViewModelTest {
         viewModel = createViewModel(recorded)
         advanceUntilIdle()
         val parked = CompletableDeferred<Unit>()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -349,7 +349,7 @@ class FirmwareUpdateViewModelTest {
         viewModel = createViewModel(recorded)
         advanceUntilIdle()
         val artifact = FirmwareArtifact(uri = CommonUri.parse("file:///tmp/firmware.uf2"), fileName = "firmware.uf2")
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -380,7 +380,7 @@ class FirmwareUpdateViewModelTest {
         advanceUntilIdle()
 
         // Mock with 4 arguments
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -406,7 +406,7 @@ class FirmwareUpdateViewModelTest {
         advanceUntilIdle()
         val transferring = CompletableDeferred<Unit>()
         val message = UiText.DynamicString("Writing firmware")
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -432,7 +432,7 @@ class FirmwareUpdateViewModelTest {
     fun `startUpdate with wipe factory-resets only after verification succeeds`() = runTest {
         advanceUntilIdle()
 
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -460,7 +460,7 @@ class FirmwareUpdateViewModelTest {
     fun `startUpdate with wipe never factory-resets when verification fails`() = runTest {
         advanceUntilIdle()
 
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -481,7 +481,7 @@ class FirmwareUpdateViewModelTest {
         advanceUntilIdle()
         val notUpgraded =
             FirmwareUpdateState.Error(UiText.DynamicString("bootloader not upgraded"), firmwareReinstalled = true)
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -503,7 +503,7 @@ class FirmwareUpdateViewModelTest {
         advanceUntilIdle()
         val notUpgraded =
             FirmwareUpdateState.Error(UiText.DynamicString("bootloader not upgraded"), firmwareReinstalled = true)
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -527,7 +527,7 @@ class FirmwareUpdateViewModelTest {
         val analytics = RecordingAnalytics()
         viewModel = createViewModel(analytics)
         advanceUntilIdle()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -550,7 +550,7 @@ class FirmwareUpdateViewModelTest {
         val analytics = RecordingAnalytics()
         viewModel = createViewModel(analytics)
         advanceUntilIdle()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -582,7 +582,7 @@ class FirmwareUpdateViewModelTest {
         )
         viewModel = createViewModel()
         advanceUntilIdle()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -632,7 +632,7 @@ class FirmwareUpdateViewModelTest {
     fun `retrying verification waits for the device again without flashing it again`() = runTest {
         advanceUntilIdle()
         var flashes = 0
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 flashes++
                 @Suppress("UNCHECKED_CAST")
@@ -660,7 +660,7 @@ class FirmwareUpdateViewModelTest {
         every { firmwareReleaseRepository.stableRelease } returns flowOf(release)
         viewModel = createViewModel()
         advanceUntilIdle()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -688,7 +688,7 @@ class FirmwareUpdateViewModelTest {
         viewModel = createViewModel()
         advanceUntilIdle()
         val before = viewModel.currentFirmwareVersion.value
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -718,7 +718,7 @@ class FirmwareUpdateViewModelTest {
     @Test
     fun `an error that wrote nothing retires the recovery record`() = runTest {
         useRecoverableBleNode()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -748,7 +748,7 @@ class FirmwareUpdateViewModelTest {
     fun `cancelling during the download retires the recovery record`() = runTest {
         useRecoverableBleNode()
         val parked = CompletableDeferred<Unit>()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -779,7 +779,7 @@ class FirmwareUpdateViewModelTest {
                 ),
             )
         val parked = CompletableDeferred<Unit>()
-        everySuspend { firmwareUpdateManager.recoverDfuDevice(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.recoverDfuDevice(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -804,7 +804,7 @@ class FirmwareUpdateViewModelTest {
         val releaseOld = CompletableDeferred<Unit>()
         val parkedNew = CompletableDeferred<Unit>()
         var runs = 0
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -861,7 +861,7 @@ class FirmwareUpdateViewModelTest {
     fun `cancelling a download that persisted no record leaves another device's record alone`() = runTest {
         advanceUntilIdle() // the default node has a non-BLE address, so it persists no recovery record
         val parked = CompletableDeferred<Unit>()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -882,7 +882,7 @@ class FirmwareUpdateViewModelTest {
     fun `cancelling after the device entered its bootloader keeps the recovery record`() = runTest {
         advanceUntilIdle()
         val parked = CompletableDeferred<Unit>()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -901,7 +901,7 @@ class FirmwareUpdateViewModelTest {
 
     private fun TestScope.assertFailureRetiresRecord(failure: Exception) {
         useRecoverableBleNode()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -939,7 +939,7 @@ class FirmwareUpdateViewModelTest {
                     deviceName = "My Node",
                 ),
             )
-        everySuspend { firmwareUpdateManager.recoverDfuDevice(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.recoverDfuDevice(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -962,7 +962,7 @@ class FirmwareUpdateViewModelTest {
     @Test
     fun `a failed run that persisted no record leaves another device's record alone`() = runTest {
         advanceUntilIdle() // the default node has a non-BLE address, so it persists no recovery record
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -981,7 +981,7 @@ class FirmwareUpdateViewModelTest {
     fun `a maintenance run on another device does not inherit an earlier run's record`() = runTest {
         // A BLE run persists a record and fails after writing, so the record stays and the run still owns it.
         useRecoverableBleNode()
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -1024,7 +1024,7 @@ class FirmwareUpdateViewModelTest {
     fun `startUpdate without wipe never factory-resets`() = runTest {
         advanceUntilIdle()
 
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -1335,7 +1335,7 @@ class FirmwareUpdateViewModelTest {
             }
         var requested: BootloaderDfuZip? = null
         var reinstalled: FirmwareRelease? = null
-        everySuspend { firmwareUpdateManager.upgradeBootloaderOverBle(any(), any(), any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.upgradeBootloaderOverBle(any(), any(), any(), any(), any(), any(), authorization = any()) }
             .calls {
                 reinstalled = it.args[0] as FirmwareRelease
                 requested = it.args[3] as BootloaderDfuZip
@@ -1375,7 +1375,10 @@ class FirmwareUpdateViewModelTest {
         assertNull(blocked.bleBootloaderUpgrade)
         viewModel.startUpdate()
         advanceUntilIdle()
-        verifySuspend(VerifyMode.not) { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        verifySuspend(VerifyMode.not) { firmwareUpdateManager.startUpdate(
+            any(), any(), any(), any(),
+            authorization = any(),
+        ) }
 
         pairing(Config.BluetoothConfig.PairingMode.FIXED_PIN)
         advanceUntilIdle()
@@ -1478,7 +1481,7 @@ class FirmwareUpdateViewModelTest {
                     deviceName = "My Node",
                 ),
             )
-        everySuspend { firmwareUpdateManager.recoverDfuDevice(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.recoverDfuDevice(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -1581,7 +1584,7 @@ class FirmwareUpdateViewModelTest {
     fun `BLE post-update reconnect requests GATT cache invalidation`() = runTest {
         advanceUntilIdle()
 
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -1604,7 +1607,7 @@ class FirmwareUpdateViewModelTest {
 
         every { radioPrefs.devAddr } returns MutableStateFlow("t192.168.1.100")
 
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
@@ -1627,7 +1630,7 @@ class FirmwareUpdateViewModelTest {
 
         every { radioPrefs.devAddr } returns MutableStateFlow("xAA:BB:CC:DD:EE:FF")
 
-        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any(), authorization = any()) }
             .calls {
                 @Suppress("UNCHECKED_CAST")
                 val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
