@@ -30,6 +30,7 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- Po otvorení konverzácie z upozornenia sa nové správy opäť vysúvajú zdola.
 - Zdravie siete: SNR sa zobrazuje len pri uzloch počutých priamo, nie cez prevádzače. V zozname na karte signálu je len šum.
 - Horná lišta v telefóne: keď je ikon veľa, posúvajú sa do strán a nevytlačia šípku späť.
 - Multiplexer: prístupové heslo vidno hneď, aj pred zapnutím zdieľania.

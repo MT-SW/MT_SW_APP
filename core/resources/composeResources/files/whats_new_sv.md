@@ -30,6 +30,7 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- När en konversation öppnas från en avisering glider nya meddelanden åter in nedifrån.
 - Nätverkets hälsa: SNR visas bara för noder som hörs direkt, inte för dem via reläer. Listan på signalfliken visar bara bruset.
 - Övre fältet på telefonen: när ikonerna är många kan de rullas i sidled och trycker inte bort bakåtpilen.
 - Multiplexer: åtkomstlösenordet syns direkt, även innan delningen är påslagen.

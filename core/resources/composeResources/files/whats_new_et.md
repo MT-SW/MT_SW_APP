@@ -30,6 +30,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- Teavitusest avatud vestluses libisevad uued sõnumid taas altpoolt sisse.
 - Võrgu tervis: SNR-i näidatakse ainult otse kuuldud sõlmedel, mitte vahendajate kaudu tulevatel. Signaali vahekaardi loendis on ainult müra.
 - Ülariba telefonis: kui ikoone on palju, saab neid külgsuunas kerida ja need ei lükka tagasinoolt välja.
 - Multiplekser: juurdepääsuparool on kohe näha, ka enne jagamise sisselülitamist.

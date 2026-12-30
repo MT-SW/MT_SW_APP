@@ -58,6 +58,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Po wejściu w rozmowę z powiadomienia nowe wiadomości znów wsuwają się od dołu.
 * Zdrowie sieci: SNR pokazuje się tylko dla węzłów słyszanych bezpośrednio, nie dla tych przez przekaźniki. Na liście w zakładce sygnału jest tylko szum.
 * Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.
 * Ten sam odczyt lub pozycja przysłane ponownie przez radio nie są już zapisywane drugi raz.
@@ -1444,6 +1445,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* When a conversation is opened from a notification, the new messages slide in from the bottom again.
 * Network health: SNR is shown only for nodes heard directly, not for those that come through relays. The list on the signal tab shows only the noise floor.
 * Repeated readings and packets no longer show up several times in lists and charts.
 * A reading or position handed over again by the radio is no longer stored a second time.

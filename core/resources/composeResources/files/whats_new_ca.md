@@ -30,6 +30,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- En obrir una conversa des d’una notificació, els missatges nous tornen a entrar des de baix.
 - Salut de la xarxa: l’SNR només es mostra per als nodes sentits directament, no per als que arriben per repetidors. A la llista de la pestanya de senyal només hi ha el soroll.
 - Barra superior al telèfon: quan hi ha moltes icones es desplacen de costat i ja no treuen la fletxa enrere.
 - Multiplexor: la contrasenya d’accés es veu de seguida, també abans d’activar la compartició.

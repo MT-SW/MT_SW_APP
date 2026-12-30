@@ -30,6 +30,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- Kada se razgovor otvori iz obavijesti, nove poruke ponovno klize odozdo.
 - Zdravlje mreže: SNR se prikazuje samo za čvorove koji se čuju izravno, ne preko releja. Popis na kartici signala prikazuje samo šum.
 - Gornja traka na telefonu: kad je ikona mnogo, listaju se u stranu i više ne istiskuju strelicu natrag.
 - Multiplekser: lozinka za pristup vidi se odmah, i prije uključivanja dijeljenja.

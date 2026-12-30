@@ -30,6 +30,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- Nuair a osclaítear comhrá ó fhógra, sleamhnaíonn na teachtaireachtaí nua isteach ón mbun arís.
 - Sláinte an líonra: ní thaispeántar SNR ach do nóid a chloistear go díreach, ní trí athsheachadáin. Ní thaispeánann an liosta sa chluaisín comhartha ach an torann.
 - An barra barr ar ghuthán: nuair a bhíonn go leor deilbhíní ann, scrollaíonn siad i leataobh agus ní bhrúnn siad an tsaighead siar amach.
 - Ilphléacsóir: feictear an focal faire rochtana láithreach, fiú sula gcuirtear an roinnt ar siúl.

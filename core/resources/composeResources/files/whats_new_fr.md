@@ -30,6 +30,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- En ouvrant une conversation depuis une notification, les nouveaux messages arrivent de nouveau par le bas.
 - Santé du réseau : le SNR n’apparaît que pour les nœuds entendus directement, pas pour ceux passant par des relais. La liste de l’onglet signal n’affiche que le bruit.
 - Barre du haut sur téléphone : quand il y a beaucoup d’icônes, elles défilent sur le côté sans chasser la flèche de retour.
 - Multiplexeur : le mot de passe d’accès est visible tout de suite, même avant d’activer le partage.

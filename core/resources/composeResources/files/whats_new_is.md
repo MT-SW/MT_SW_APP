@@ -30,6 +30,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- Þegar samtal er opnað úr tilkynningu renna ný skilaboð aftur inn að neðan.
 - Heilsa netsins: SNR sést aðeins hjá hnútum sem heyrist í beint, ekki um endurvarpa. Listinn á merkisflipanum sýnir aðeins suðið.
 - Efsta stikan í síma: þegar táknin eru mörg er hægt að skruna þeim til hliðar og þau ýta ekki bakörinni út.
 - Margfaldari: aðgangsorðið sést strax, líka áður en kveikt er á deilingu.

@@ -30,6 +30,7 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- Ao abrir uma conversa a partir de uma notificação, as mensagens novas voltam a entrar por baixo.
 - Saúde da rede: o SNR só aparece nos nós ouvidos diretamente, não nos que chegam por repetidores. A lista da aba de sinal mostra só o ruído.
 - Barra superior no celular: quando há muitos ícones, eles rolam para o lado e não empurram mais a seta de voltar.
 - Multiplexador: a senha de acesso aparece logo, mesmo antes de ligar o compartilhamento.

@@ -30,6 +30,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- Wird ein Gespräch aus einer Benachrichtigung geöffnet, gleiten neue Nachrichten wieder von unten herein.
 - Netzzustand: SNR wird nur für direkt gehörte Knoten angezeigt, nicht für Knoten über Relais. Die Liste im Signal-Reiter zeigt nur das Rauschen.
 - Obere Leiste am Telefon: Viele Symbole lassen sich seitlich scrollen und verdrängen den Zurück-Pfeil nicht mehr.
 - Multiplexer: Das Zugangspasswort ist sofort sichtbar, auch bevor die Freigabe eingeschaltet ist.

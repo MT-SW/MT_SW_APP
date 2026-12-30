@@ -30,6 +30,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- Open je een gesprek via een melding, dan schuiven nieuwe berichten weer van onderen binnen.
 - Netwerkgezondheid: SNR wordt alleen getoond bij direct gehoorde knooppunten, niet bij die via relais. De lijst op het signaaltabblad toont alleen de ruis.
 - Bovenbalk op de telefoon: bij veel pictogrammen schuiven ze opzij en duwen ze de terugpijl niet meer weg.
 - Multiplexer: het toegangswachtwoord is meteen zichtbaar, ook voordat delen aanstaat.
