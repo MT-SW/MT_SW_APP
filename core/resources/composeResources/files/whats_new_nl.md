@@ -37,6 +37,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- **Windows:** bij het verbreken van de USB-kabelverbinding gaan ESP32-radio’s met eigen USB niet meer naar de firmware-downloadmodus.
 - **De apparaatfoto sluit niet meer vanzelf.** Tikken of klikken op de foto op volledig scherm sluit hem niet; gebruik de X-knop (of Terug / Esc).
 - Nadat Bluetooth uit en weer aan is gezet, herstelt de app de verbinding met het apparaat zelf.
 - De firmware-update van het apparaat wacht langer op een traag apparaat, overschrijft geen apparaat dat ondertussen is gekozen en meldt wanneer de terugzetting naar fabrieksinstellingen niet is toegepast.

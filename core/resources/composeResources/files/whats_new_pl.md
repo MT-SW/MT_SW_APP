@@ -37,6 +37,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- **Windows:** po rozłączeniu kabla USB radia z układem ESP32 i własnym gniazdem USB nie przełączają się już w tryb wgrywania oprogramowania.
 - **Obrazek urządzenia nie zamyka się sam.** Dotknięcie lub kliknięcie obrazka na całym ekranie go nie zamyka; służy do tego przycisk X (albo „wstecz” / Esc).
 - Po wyłączeniu i włączeniu Bluetooth aplikacja sama wznawia połączenie z urządzeniem.
 - Aktualizacja oprogramowania urządzenia dłużej czeka na wolne urządzenie, nie nadpisuje urządzenia wybranego w międzyczasie i mówi, gdy czyszczenie do ustawień fabrycznych nie zostało wykonane.

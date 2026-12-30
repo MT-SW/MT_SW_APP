@@ -37,6 +37,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Windows:** ao desligar o cabo USB, os rádios ESP32 com USB nativo já não passam para o modo de transferência do firmware.
 - **A imagem do dispositivo já não se fecha sozinha.** Tocar ou clicar na imagem em ecrã inteiro não a fecha; use o botão X (ou Voltar / Esc).
 - Depois de desligar e voltar a ligar o Bluetooth, a aplicação retoma sozinha a ligação ao dispositivo.
 - A atualização do firmware do dispositivo espera mais tempo por um dispositivo lento, não substitui um dispositivo escolhido entretanto e indica quando a reposição de fábrica não foi aplicada.

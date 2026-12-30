@@ -37,6 +37,7 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- **Windows:** när USB-kabelanslutningen kopplas från går ESP32-radior med inbyggt USB inte längre in i nedladdningsläget för fast programvara.
 - **Enhetsbilden stängs inte längre av sig själv.** Ett tryck eller klick på bilden i helskärm stänger den inte; använd X-knappen (eller Tillbaka / Esc).
 - När Bluetooth har stängts av och slagits på igen återupptar appen anslutningen till enheten av sig själv.
 - Firmwareuppdateringen för enheten väntar längre på en långsam enhet, skriver inte över en enhet som valts under tiden och meddelar när återställningen till fabriksinställningarna inte tillämpades.

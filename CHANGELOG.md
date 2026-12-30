@@ -66,6 +66,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Windows: kabel USB.** Po rozłączeniu kabla USB radia z układem ESP32 i własnym gniazdem USB nie przełączają się już w tryb wgrywania oprogramowania. Zmiana z oryginału: biblioteka meshtastic-sdk 0.11.2.
 * **Obrazek urządzenia nie zamyka się sam.** Dotknięcie lub kliknięcie obrazka na całym ekranie go nie zamyka; służy do tego przycisk X (albo „wstecz” / Esc).
 * **Bluetooth wraca sam (z oryginału, wszystkie wersje).** Po wyłączeniu i włączeniu Bluetooth aplikacja sama wznawia połączenie z urządzeniem.
 * **Aktualizacja oprogramowania urządzenia (z oryginału).** Aplikacja dłużej czeka na wolne urządzenie po aktualizacji, nie nadpisuje urządzenia wybranego w międzyczasie i mówi, gdy czyszczenie do ustawień fabrycznych nie zostało wykonane.
@@ -1465,6 +1466,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Windows: USB cable.** Disconnecting the USB cable connection no longer switches ESP32 radios with native USB into firmware download mode. From the original: the meshtastic-sdk 0.11.2 library.
 * **The device picture no longer closes by itself.** A tap or click on the full-screen picture does not close it; use the X button (or Back / Esc).
 * **Bluetooth comes back by itself (from the original, all versions).** After Bluetooth is turned off and on again, the app resumes the connection with the device.
 * **Device firmware update (from the original).** The app waits longer for a slow device after an update, does not override a device chosen in the meantime and says when the factory reset was not applied.

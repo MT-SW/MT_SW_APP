@@ -37,6 +37,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Windows:** po prekinitvi povezave s kablom USB radii s čipom ESP32 in vgrajenim USB ne preidejo več v način prenosa vdelane programske opreme.
 - **Slika naprave se ne zapre več sama.** Dotik ali klik na sliko na celotnem zaslonu je ne zapre; uporabite gumb X (ali Nazaj / Esc).
 - Ko se Bluetooth izklopi in znova vklopi, aplikacija povezavo z napravo sama obnovi.
 - Posodobitev vdelane programske opreme naprave dlje čaka na počasno napravo, ne prepiše naprave, izbrane med tem, in sporoči, kdaj ponastavitev na tovarniške nastavitve ni bila uveljavljena.

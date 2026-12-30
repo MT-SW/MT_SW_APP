@@ -37,6 +37,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Windows:** lè ou dekonekte kab USB a, radyo ESP32 ki gen USB entegre pa antre ankò nan mòd telechajman firmware.
 - **Imaj aparèy la pa fèmen poukont li ankò.** Tap oswa klik sou imaj tout ekran an pa fèmen l; sèvi ak bouton X la (oswa Retounen / Esc).
 - Apre w fèmen epi rouvri Bluetooth, aplikasyon an rekomanse koneksyon ak aparèy la pou kont li.
 - Mizajou firmware aparèy la ap tann pi lontan pou yon aparèy ki lent, li pa ranplase yon aparèy ki te chwazi nan entèval la, epi li di kilè restorasyon default faktori a pa te aplike.

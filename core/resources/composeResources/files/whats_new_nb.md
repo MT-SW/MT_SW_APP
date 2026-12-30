@@ -37,6 +37,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **Windows:** når USB-kabelforbindelsen kobles fra, går ESP32-radioer med innebygd USB ikke lenger i nedlastingsmodus for fastvare.
 - **Enhetsbildet lukkes ikke lenger av seg selv.** Trykk eller klikk på bildet på hele skjermen lukker det ikke; bruk X-knappen (eller Tilbake / Esc).
 - Etter at Bluetooth er slått av og på igjen, gjenopptar appen forbindelsen til enheten av seg selv.
 - Fastvareoppdateringen for enheten venter lenger på en treg enhet, overskriver ikke en enhet som er valgt i mellomtiden og sier fra når tilbakestillingen til fabrikkinnstillinger ikke ble brukt.

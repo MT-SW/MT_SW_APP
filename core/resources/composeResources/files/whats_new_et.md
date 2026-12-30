@@ -37,6 +37,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Windows:** USB-kaabli ühenduse katkestamine ei lülita enam sisseehitatud USB-ga ESP32 raadioid püsivara laadimise režiimi.
 - **Seadme pilt ei sulgu enam iseenesest.** Täisekraani pildi puudutamine või klõpsamine ei sulge seda; kasutage nuppu X (või Tagasi / Esc).
 - Pärast Bluetoothi välja- ja uuesti sisselülitamist taastab rakendus ühenduse seadmega ise.
 - Seadme püsivara uuendus ootab aeglase seadme puhul kauem, ei kirjuta üle vahepeal valitud seadet ning teatab, millal tehaseseadete taastamist ei rakendatud.

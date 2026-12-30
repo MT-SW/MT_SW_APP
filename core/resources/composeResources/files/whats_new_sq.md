@@ -37,6 +37,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Windows:** kur shkëputet kablloja USB, radiot ESP32 me USB të integruar nuk kalojnë më në modalitetin e shkarkimit të firmware-it.
 - **Figura e pajisjes nuk mbyllet më vetvetiu.** Prekja ose klikimi në figurën në ekran të plotë nuk e mbyll; përdorni butonin X (ose Mbrapa / Esc).
 - Pasi Bluetooth fiket dhe ndizet përsëri, aplikacioni rivendos vetë lidhjen me pajisjen.
 - Përditësimi i firmware-it të pajisjes pret më gjatë për një pajisje të ngadaltë, nuk mbishkruan pajisjen e zgjedhur ndërkohë dhe njofton kur rivendosja në gjendjen e fabrikës nuk u aplikua.

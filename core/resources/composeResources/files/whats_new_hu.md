@@ -37,6 +37,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **Windows:** az USB-kábeles kapcsolat bontása már nem kapcsolja a beépített USB-s ESP32 rádiókat firmware-letöltő módba.
 - **Az eszközkép már nem záródik be magától.** A teljes képernyős képre koppintás vagy kattintás nem zárja be; használja az X gombot (vagy Vissza / Esc).
 - A Bluetooth ki- és újra bekapcsolása után az alkalmazás magától visszaállítja a kapcsolatot az eszközzel.
 - Az eszköz firmware-frissítése lassú eszköznél tovább vár, nem írja felül a közben kiválasztott eszközt, és jelzi, ha a gyári visszaállítás nem lett alkalmazva.

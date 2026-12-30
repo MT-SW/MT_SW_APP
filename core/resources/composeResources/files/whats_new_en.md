@@ -37,6 +37,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **Windows:** disconnecting the USB cable connection no longer switches ESP32 radios with native USB into firmware download mode.
 - **The device picture no longer closes by itself.** A tap or click on the full-screen picture does not close it; use the X button (or Back / Esc).
 - After Bluetooth is turned off and on again, the app resumes the connection with the device by itself.
 - The device firmware update waits longer for a slow device, does not override a device chosen in the meantime and says when the factory reset was not applied.

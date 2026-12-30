@@ -37,6 +37,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Windows :** la déconnexion du câble USB ne fait plus passer les radios ESP32 à USB natif en mode de téléchargement du micrologiciel.
 - **L’image de l’appareil ne se ferme plus toute seule.** Un toucher ou un clic sur l’image en plein écran ne la ferme pas ; utilisez le bouton X (ou Retour / Esc).
 - Après avoir désactivé puis réactivé Bluetooth, l’application rétablit elle-même la connexion avec l’appareil.
 - La mise à jour du micrologiciel attend plus longtemps un appareil lent, ne remplace pas un appareil choisi entre-temps et indique quand la réinitialisation d’usine n’a pas été appliquée.

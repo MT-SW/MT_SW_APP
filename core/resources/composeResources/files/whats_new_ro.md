@@ -37,6 +37,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Windows:** la deconectarea cablului USB, radiourile ESP32 cu USB nativ nu mai trec în modul de descărcare a firmware-ului.
 - **Imaginea dispozitivului nu se mai închide singură.** O atingere sau un clic pe imaginea de pe tot ecranul nu o închide; folosiți butonul X (sau Înapoi / Esc).
 - După ce Bluetooth este oprit și pornit din nou, aplicația reia singură conexiunea cu dispozitivul.
 - Actualizarea firmware-ului dispozitivului așteaptă mai mult un dispozitiv lent, nu suprascrie un dispozitiv ales între timp și anunță când resetarea la setările din fabrică nu a fost aplicată.

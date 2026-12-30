@@ -37,6 +37,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Windows:** en desconnectar el cable USB, les ràdios ESP32 amb USB natiu ja no passen al mode de càrrega del microprogramari.
 - **La imatge del dispositiu ja no es tanca sola.** Tocar o fer clic a la imatge a pantalla completa no la tanca; useu el botó X (o «Enrere» / Esc).
 - Després d’apagar i tornar a encendre el Bluetooth, l’aplicació reprèn la connexió amb el dispositiu per si sola.
 - L’actualització del microprogramari del dispositiu espera més temps per a un dispositiu lent, no substitueix el dispositiu escollit mentrestant i indica quan no s’ha aplicat el restabliment de fàbrica.

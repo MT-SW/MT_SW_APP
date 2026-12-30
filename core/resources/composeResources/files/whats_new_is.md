@@ -37,6 +37,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Windows:** þegar USB-snúrutengingin er rofin fara ESP32-talstöðvar með innbyggt USB ekki lengur í niðurhalsham fastbúnaðar.
 - **Mynd tækisins lokast ekki lengur af sjálfu sér.** Smellur á myndina á öllum skjánum lokar henni ekki; notaðu X-hnappinn (eða Til baka / Esc).
 - Eftir að Bluetooth hefur verið slökkt og kveikt aftur tengist forritið tækinu sjálft aftur.
 - Uppfærsla vélbúnaðarhugbúnaðar tækisins bíður lengur eftir hægu tæki, yfirskrifar ekki tæki sem var valið í millitíðinni og tilkynnir þegar endurstilling á verksmiðjustillingar var ekki framkvæmd.

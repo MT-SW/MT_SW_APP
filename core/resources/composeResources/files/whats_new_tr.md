@@ -37,6 +37,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Windows:** USB kablo bağlantısı kesildiğinde yerleşik USB’li ESP32 telsizler artık aygıt yazılımı indirme moduna geçmiyor.
 - **Cihaz resmi artık kendiliğinden kapanmıyor.** Tam ekran resme dokunmak veya tıklamak onu kapatmaz; X düğmesini kullanın (veya Geri / Esc).
 - Bluetooth kapatılıp yeniden açıldıktan sonra uygulama cihazla bağlantıyı kendiliğinden yeniden kurar.
 - Cihazın donanım yazılımı güncellemesi yavaş bir cihaz için daha uzun süre bekler, bu arada seçilen bir cihazın üzerine yazmaz ve fabrika ayarlarına sıfırlamanın uygulanmadığını bildirir.

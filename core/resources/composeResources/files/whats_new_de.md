@@ -37,6 +37,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Windows:** Beim Trennen der USB-Kabelverbindung wechseln ESP32-Funkgeräte mit eigenem USB nicht mehr in den Firmware-Download-Modus.
 - **Das Gerätebild schließt sich nicht mehr von selbst.** Ein Tippen oder Klicken auf das Bild im Vollbild schließt es nicht; verwenden Sie dafür die X-Taste (oder Zurück / Esc).
 - Nach dem Aus- und Wiedereinschalten von Bluetooth nimmt die App die Verbindung zum Gerät selbst wieder auf.
 - Das Firmware-Update des Geräts wartet bei einem langsamen Gerät länger, überschreibt kein zwischenzeitlich gewähltes Gerät und meldet, wenn das Zurücksetzen auf die Werkseinstellungen nicht angewendet wurde.

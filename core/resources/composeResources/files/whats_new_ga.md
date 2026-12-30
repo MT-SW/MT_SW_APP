@@ -37,6 +37,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Windows:** nuair a dhícheanglaítear an cábla USB, ní théann raidiónna ESP32 le USB dúchasach isteach sa mhód íoslódála dochtearraí a thuilleadh.
 - **Ní dhúnann íomhá an ghléis ina haonar a thuilleadh.** Ní dhúnann tapáil nó cliceáil ar an íomhá ar an scáileán iomlán í; úsáid an cnaipe X (nó Ar ais / Esc).
 - Tar éis Bluetooth a dhúnadh agus a athoscailt, athnascann an aip leis an ngléas as a stuaim féin.
 - Fanann nuashonrú firmware an ghléis níos faide le gléas mall, ní fhorscríobhann gléas a roghnaíodh idir an dá linn, agus deir sé nuair nár cuireadh an athshocrú monarchana i bhfeidhm.

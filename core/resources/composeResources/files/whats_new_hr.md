@@ -37,6 +37,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Windows:** nakon prekida veze USB kabelom radiji s čipom ESP32 i ugrađenim USB-om više ne prelaze u način preuzimanja firmvera.
 - **Slika uređaja više se ne zatvara sama od sebe.** Dodir ili klik na sliku na cijelom zaslonu ne zatvara je; koristite gumb X (ili Natrag / Esc).
 - Nakon isključivanja i ponovnog uključivanja Bluetootha aplikacija sama ponovno uspostavlja vezu s uređajem.
 - Ažuriranje firmvera uređaja čeka duže spori uređaj, ne prepisuje uređaj odabran u međuvremenu i javlja kada vraćanje na tvorničke postavke nije primijenjeno.

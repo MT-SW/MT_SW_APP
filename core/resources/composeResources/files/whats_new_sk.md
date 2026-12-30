@@ -37,6 +37,7 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- **Windows:** po odpojení kábla USB sa rádiá s čipom ESP32 a vlastným USB už neprepínajú do režimu nahrávania firmvéru.
 - **Obrázok zariadenia sa už sám nezatvára.** Klepnutie alebo kliknutie na obrázok na celej obrazovke ho nezatvorí; použite tlačidlo X (alebo Späť / Esc).
 - Po vypnutí a opätovnom zapnutí Bluetooth aplikácia obnoví spojenie so zariadením sama.
 - Aktualizácia firmvéru zariadenia dlhšie čaká na pomalé zariadenie, neprepíše zariadenie vybrané medzitým a oznámi, kedy obnovenie továrenských nastavení nebolo vykonané.
