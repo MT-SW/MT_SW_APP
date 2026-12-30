@@ -47,6 +47,7 @@ import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import org.meshtastic.proto.HardwareModel
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
@@ -58,6 +59,15 @@ fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
     listOfNotNull(deviceHardware.heroImageFile?.removeSuffix(".svg"), deviceHardware.platformioTarget).firstOrNull {
         it in DEVICE_IMAGE_NAMES
     }
+
+/**
+ * MT_SW: a stand-in for a model the device list does not know, so that our drawing named after the model itself (for
+ * example `heltec-sensor-hub` for HELTEC_SENSOR_HUB) is still shown. Without such a drawing it stays an unknown board.
+ */
+fun unlistedDeviceHardware(hwModel: Int): DeviceHardware = DeviceHardware(
+    hwModel = hwModel,
+    platformioTarget = HardwareModel.fromValue(hwModel)?.name?.lowercase()?.replace('_', '-').orEmpty(),
+)
 
 /**
  * MT_SW: of the two drawings of one device, the cased one or the bare board ([boardOnly]); [name] itself when we have

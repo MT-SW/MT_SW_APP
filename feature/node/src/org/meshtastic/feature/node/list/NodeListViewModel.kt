@@ -75,6 +75,7 @@ import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.nodePresenceFlow
 import org.meshtastic.core.ui.component.bundledDeviceImageName
+import org.meshtastic.core.ui.component.unlistedDeviceHardware
 import org.meshtastic.core.ui.viewmodel.safeLaunch
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
 import org.meshtastic.feature.node.detail.NodeManagementActions
@@ -513,7 +514,8 @@ class NodeListViewModel(
         }
 
     private suspend fun resolveDeviceImageName(hwModel: Int) {
-        val hw = deviceHardwareRepository.getDeviceHardwareByModel(hwModel).getOrNull() ?: return
+        val hw =
+            deviceHardwareRepository.getDeviceHardwareByModel(hwModel).getOrNull() ?: unlistedDeviceHardware(hwModel)
         val name = bundledDeviceImageName(hw) ?: return
         _deviceImageNames.value = _deviceImageNames.value + (hwModel to name)
     }
