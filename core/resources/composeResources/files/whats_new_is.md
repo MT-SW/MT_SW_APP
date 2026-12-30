@@ -8,6 +8,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Ljóst þema: gyllti liturinn er dekkri svo smár texti sjáist vel.
 - Mælingar og staðsetningarsaga: einn vistunarhnappur og svo velurðu snið (CSV, TXT, HTML, JSON, PDF og fyrir slóð líka GPX og KML).
 - Hlutinn „Mig langar í eitt“ með verslunartenglum var fjarlægður úr upplýsingum hnúts.
 - Skjárinn „Device links“ var fjarlægður úr stillingum.

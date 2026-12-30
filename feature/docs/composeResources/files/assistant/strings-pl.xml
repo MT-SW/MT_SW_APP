@@ -395,10 +395,7 @@
 
 
 
-
     <string name="debug_panel">Panel debugowania</string>
-
-
 
 
 
@@ -864,9 +861,7 @@
 
 
 
-
     <string name="filter_settings">Filtry wiadomości</string>
-
 
 
 
@@ -1079,10 +1074,7 @@
 
 
 
-
     <string name="help_and_documentation">Pomoc i dokumentacja</string>
-
-
 
 
 
@@ -1500,9 +1492,7 @@
 
 
 
-
     <string name="messages">Wiadomości</string>
-
 
 
 
@@ -1988,11 +1978,7 @@
 
 
 
-
-
     <string name="quick_chat">Szablony wiadomości</string>
-
-
 
 
 
@@ -2672,11 +2658,6 @@
 
 
 
-
-
-
-
-
     <string name="mt_sw_features_title">Funkcje MT_SW</string>
 
 
@@ -2702,7 +2683,6 @@
 
 
     <string name="translator_title">Tłumacz offline</string>
-
 
 
 

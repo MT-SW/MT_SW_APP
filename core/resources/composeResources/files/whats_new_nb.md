@@ -8,6 +8,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Lyst tema: gullfargen er mørkere, så liten tekst blir lesbar.
 - Målinger og posisjonshistorikk: én lagreknapp, deretter velger du format (CSV, TXT, HTML, JSON, PDF, og for sporet også GPX og KML).
 - Delen «Jeg vil ha en» med butikklenker er fjernet fra nodedetaljene.
 - Skjermen «Device links» er fjernet fra innstillingene.

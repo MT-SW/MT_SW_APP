@@ -8,6 +8,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- Light theme: the gold colour is darker, so small text is readable.
 - Measurements and position history: one save button, then you pick the format (CSV, TXT, HTML, JSON, PDF, and for the track also GPX and KML).
 - The “I want one” section with shop links is removed from node details.
 - The “Device Links” screen is removed from Settings.

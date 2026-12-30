@@ -8,6 +8,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Šviesi tema: auksinė spalva tamsesnė, kad smulkus tekstas būtų įskaitomas.
 - Matavimai ir pozicijų istorija: vienas įrašymo mygtukas, tada pasirenkate formatą (CSV, TXT, HTML, JSON, PDF, o maršrutui ir GPX bei KML).
 - Iš mazgo informacijos pašalintas skyrius „Noriu tokio“ su parduotuvių nuorodomis.
 - Iš nustatymų pašalintas ekranas „Device links“.

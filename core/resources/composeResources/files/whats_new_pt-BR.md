@@ -8,6 +8,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- Tema claro: o dourado está mais escuro para o texto pequeno ficar legível.
 - Medições e histórico de posições: um único botão de salvar e depois você escolhe o formato (CSV, TXT, HTML, JSON, PDF e, no trajeto, também GPX e KML).
 - A seção “Quero um” com links de lojas foi removida dos detalhes do nó.
 - A tela “Device links” foi removida das configurações.

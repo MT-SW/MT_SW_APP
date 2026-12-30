@@ -8,6 +8,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- Licht thema: het goud is donkerder, zodat kleine tekst leesbaar is.
 - Metingen en positiegeschiedenis: één opslagknop, daarna kies je het formaat (CSV, TXT, HTML, JSON, PDF, en voor de route ook GPX en KML).
 - Het onderdeel „Ik wil er een” met winkellinks is uit de nodedetails verwijderd.
 - Het scherm „Device links” is uit de instellingen verwijderd.

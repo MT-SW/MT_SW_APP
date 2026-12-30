@@ -8,6 +8,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Világos téma: az arany szín sötétebb, hogy az apró szöveg olvasható legyen.
 - Mérések és pozícióelőzmények: egyetlen mentés gomb, utána választod a formátumot (CSV, TXT, HTML, JSON, PDF, útvonalnál GPX és KML is).
 - A csomópont részleteiből eltávolítottuk a bolti hivatkozásokat tartalmazó „Kérek egyet” szakaszt.
 - A(z) „Device links” képernyőt eltávolítottuk a beállításokból.

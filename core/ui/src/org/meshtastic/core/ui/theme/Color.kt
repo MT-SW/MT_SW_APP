@@ -24,7 +24,8 @@ import androidx.compose.ui.graphics.Color
 // See: standards/meshtastic_design_standards_v1_3.md §8
 
 // ─── Light Scheme (§8.2) ───
-val primaryLight = Color(0xFFAA8309) // Gold 700
+// MT_SW: dark enough to read as small text (4.5:1) on every light surface.
+val primaryLight = Color(0xFF735800) // Gold 800
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFFBEBB6) // Gold 300
 val onPrimaryContainerLight = Color(0xFF2C2202) // Gold 950

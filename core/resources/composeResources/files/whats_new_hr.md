@@ -8,6 +8,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Svijetla tema: zlatna boja je tamnija da sitni tekst bude čitljiv.
 - Mjerenja i povijest položaja: jedan gumb za spremanje, zatim birate format (CSV, TXT, HTML, JSON, PDF, a za trag i GPX i KML).
 - Iz pojedinosti čvora uklonjen je odjeljak „Želim jedan“ s poveznicama na trgovine.
 - Zaslon „Device links“ uklonjen je iz postavki.

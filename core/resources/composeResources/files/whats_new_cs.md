@@ -8,6 +8,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Světlý motiv: zlatá barva je tmavší, aby byl drobný text čitelný.
 - Měření a historie poloh: jedno tlačítko uložení, pak vyberete formát (CSV, TXT, HTML, JSON, PDF a u trasy také GPX a KML).
 - Z podrobností uzlu byla odstraněna sekce „Chci takový“ s odkazy na obchody.
 - Z nastavení byla odstraněna obrazovka „Odkazy na zařízení“.

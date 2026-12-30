@@ -8,6 +8,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- Tema claro: o dourado é máis escuro para que o texto pequeno se lea ben.
 - Medicións e historial de posicións: un só botón de gardar e despois elixes o formato (CSV, TXT, HTML, JSON, PDF, e para o percorrido tamén GPX e KML).
 - Retirouse dos detalles do nodo a sección «Quero un» con ligazóns a tendas.
 - Retirouse dos axustes a pantalla «Device links».

@@ -8,6 +8,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Ljust tema: guldfärgen är mörkare så att liten text går att läsa.
 - Mätningar och positionshistorik: en spara-knapp, sedan väljer du format (CSV, TXT, HTML, JSON, PDF och för spåret även GPX och KML).
 - Avsnittet ”Jag vill ha en” med butikslänkar har tagits bort från noddetaljerna.
 - Skärmen ”Device links” har tagits bort från inställningarna.

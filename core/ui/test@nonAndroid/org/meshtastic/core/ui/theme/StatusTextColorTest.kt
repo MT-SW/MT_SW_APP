@@ -27,8 +27,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-private const val MIN_GOLD_CONTRAST = 3.0f
-
 /** Pins status and primary text at WCAG AA contrast on the light surfaces it sits on, which the icon hues miss. */
 class StatusTextColorTest {
 
@@ -38,8 +36,7 @@ class StatusTextColorTest {
     fun primaryTextMeetsAaTextContrastOnEveryLightContainer() {
         listOf(surfaceLight, surfaceContainerLowLight, surfaceContainerHighLight, surfaceContainerHighestLight)
             .forEach {
-                // MT_SW: the highlight stays our gold, which holds the 3:1 of large text, not the 4.5:1 of small.
-                assertTrue(contrastRatio(light.primaryText, it) >= MIN_GOLD_CONTRAST)
+                assertAaText(light.primaryText, it)
             }
     }
 

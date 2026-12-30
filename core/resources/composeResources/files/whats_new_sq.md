@@ -8,6 +8,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Tema e çelët: ari është më i errët që teksti i vogël të lexohet.
 - Matjet dhe historia e pozicioneve: një buton ruajtjeje, pastaj zgjidhni formatin (CSV, TXT, HTML, JSON, PDF, dhe për gjurmën edhe GPX e KML).
 - Seksioni «Dua një» me lidhje dyqanesh u hoq nga hollësitë e nyjës.
 - Ekrani «Device links» u hoq nga cilësimet.

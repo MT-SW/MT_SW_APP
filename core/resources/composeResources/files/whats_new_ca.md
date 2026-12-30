@@ -8,6 +8,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Tema clar: el daurat és més fosc perquè el text petit es llegeixi bé.
 - Mesures i historial de posicions: un sol botó per desar i després tries el format (CSV, TXT, HTML, JSON, PDF, i per al recorregut també GPX i KML).
 - S’ha eliminat la secció «En vull un» amb enllaços a botigues dels detalls del node.
 - S’ha eliminat la pantalla «Device links» de la configuració.

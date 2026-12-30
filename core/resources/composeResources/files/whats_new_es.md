@@ -8,6 +8,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- Tema claro: el dorado es más oscuro para que el texto pequeño se lea bien.
 - Mediciones e historial de posiciones: un solo botón de guardar y después eliges el formato (CSV, TXT, HTML, JSON, PDF, y para el recorrido también GPX y KML).
 - Se ha quitado de los detalles del nodo la sección «Quiero uno» con enlaces a tiendas.
 - Se ha quitado de Ajustes la pantalla «Device links».

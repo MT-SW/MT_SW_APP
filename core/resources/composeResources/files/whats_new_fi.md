@@ -8,6 +8,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- Vaalea teema: kultaväri on tummempi, jotta pieni teksti on luettavaa.
 - Mittaukset ja sijaintihistoria: yksi tallennuspainike, sitten valitset muodon (CSV, TXT, HTML, JSON, PDF ja reitille myös GPX ja KML).
 - Solmun tiedoista on poistettu kauppalinkkejä sisältänyt ”Haluan tällaisen” -osio.
 - Näkymä ”Laitteen linkit” on poistettu asetuksista.

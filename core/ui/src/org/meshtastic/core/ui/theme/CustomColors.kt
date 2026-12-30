@@ -227,7 +227,7 @@ object StatusColors {
             if (isEffectivelyDark) {
                 Color(0xFFEBB60C) // Gold 600
             } else {
-                Color(0xFFAA8309) // Gold 700 — matches primary, for consistency across the app
+                Color(0xFF735800) // Gold 800 — matches primary, for consistency across the app
             }
 
     val ColorScheme.StatusYellow: Color

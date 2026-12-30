@@ -8,6 +8,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Tema chiaro: l’oro è più scuro perché il testo piccolo si legga bene.
 - Misure e cronologia delle posizioni: un solo pulsante di salvataggio, poi scegli il formato (CSV, TXT, HTML, JSON, PDF e per il percorso anche GPX e KML).
 - La sezione «Ne voglio uno» con i link ai negozi è stata rimossa dai dettagli del nodo.
 - La schermata «Link dispositivi» è stata rimossa dalle impostazioni.
