@@ -67,6 +67,7 @@ import org.meshtastic.core.resources.ic_system_update
 import org.meshtastic.core.resources.ic_thumb_up
 import org.meshtastic.core.resources.ic_translate
 import org.meshtastic.core.resources.ic_upload
+import org.meshtastic.core.resources.ic_zoom_in
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
 val MeshtasticIcons.Add: ImageVector
@@ -179,3 +180,5 @@ val MeshtasticIcons.ListUpdate: ImageVector
         val outline = rememberUiOptions()[UiOptions.ICON_STYLE] == UiOptions.ICON_STYLE_OUTLINE
         return styledVectorResource(if (outline) Res.drawable.ic_list_update_outline else Res.drawable.ic_list_update)
     }
+val MeshtasticIcons.ZoomIn: ImageVector
+    @Composable get() = styledVectorResource(Res.drawable.ic_zoom_in)

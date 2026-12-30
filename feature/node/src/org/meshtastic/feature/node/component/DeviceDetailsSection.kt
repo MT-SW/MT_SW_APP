@@ -49,16 +49,19 @@ import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.HardwareSupportTier
 import org.meshtastic.core.model.supportTier
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.device_picture_enlarge
 import org.meshtastic.core.resources.ic_unverified
 import org.meshtastic.core.resources.supported
 import org.meshtastic.core.resources.supported_by_community
 import org.meshtastic.core.resources.supported_by_maker
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DeviceImageViewer
+import org.meshtastic.core.ui.component.mainActionShadow
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Verified
 import org.meshtastic.core.ui.icon.Wrench
+import org.meshtastic.core.ui.icon.ZoomIn
 import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
 import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.core.ui.theme.StatusColors.StatusSky
@@ -99,22 +102,40 @@ internal fun DeviceHeroSection(
     }
 }
 
-/** The device illustration in a round plate of the node's color. */
+/**
+ * The device illustration in a round plate of the node's color, with a small magnifier button in the corner saying that
+ * the picture can be enlarged. A tap on either does it.
+ */
 @Composable
 private fun DeviceAvatar(bgColor: Long, deviceHardware: DeviceHardware, onClick: () -> Unit, size: Int = 64) {
-    Box(
-        modifier =
-        Modifier.size(size.dp)
-            .clip(CircleShape)
-            .background(color = Color(bgColor).copy(alpha = .5f), shape = CircleShape)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        DeviceHardwareImage(
-            deviceHardware,
-            Modifier.fillMaxSize().padding(12.dp),
-            contentScale = ContentScale.Inside,
-            contentDescription = deviceHardware.displayName,
+    Box(modifier = Modifier.size(size.dp)) {
+        Box(
+            modifier =
+            Modifier.fillMaxSize()
+                .clip(CircleShape)
+                .background(color = Color(bgColor).copy(alpha = .5f), shape = CircleShape)
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            DeviceHardwareImage(
+                deviceHardware,
+                Modifier.fillMaxSize().padding(12.dp),
+                contentScale = ContentScale.Inside,
+                contentDescription = deviceHardware.displayName,
+            )
+        }
+        Icon(
+            imageVector = MeshtasticIcons.ZoomIn,
+            contentDescription = stringResource(Res.string.device_picture_enlarge),
+            tint = colorScheme.onSurfaceVariant,
+            modifier =
+            Modifier.align(Alignment.BottomEnd)
+                .size(28.dp)
+                .mainActionShadow(CircleShape)
+                .clip(CircleShape)
+                .background(colorScheme.surfaceContainerHighest)
+                .clickable(onClick = onClick)
+                .padding(5.dp),
         )
     }
 }
