@@ -34,7 +34,7 @@ class SignalLimitsTest {
     }
 
     @Test
-    fun `the chart limits agree with the verdict, also on the limits themselves`() {
+    fun `the chart limits agree with the verdict also on the limits themselves`() {
         val presets =
             listOf(ModemPreset.SHORT_FAST, ModemPreset.LONG_SLOW, ModemPreset.NARROW_FAST, ModemPreset.LITE_SLOW)
         presets.forEach { preset ->
@@ -46,7 +46,7 @@ class SignalLimitsTest {
     }
 
     @Test
-    fun `the distribution counts each node once, by the preset`() {
+    fun `the distribution counts each node once by the preset`() {
         val snr = listOf(-5f, -12f, -14f, -30f)
         assertEquals(listOf(1, 1, 1, 1), snrBuckets(snr, ModemPreset.SHORT_FAST))
         assertEquals(listOf(3, 0, 0, 1), snrBuckets(snr, ModemPreset.LONG_FAST))
