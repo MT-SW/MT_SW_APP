@@ -96,9 +96,9 @@ fun DeviceLogsContent(logs: List<UiMeshLog>, modifier: Modifier = Modifier) {
 
     val export =
         rememberLogExporters(
-            text = { redactText(deviceLogLines(logs, "").reversed().joinToString("\n")) },
+            text = { sanitizeForExport(deviceLogLines(logs, "").reversed().joinToString("\n")) },
             json = {
-                linesToJson("device_log", redactText(deviceLogLines(logs, "").reversed().joinToString("\n")).lines())
+                linesToJson("device_log", sanitizeForExport(deviceLogLines(logs, "").reversed().joinToString("\n")).lines())
             },
         )
     var showExportFormat by rememberSaveable { mutableStateOf(false) }
