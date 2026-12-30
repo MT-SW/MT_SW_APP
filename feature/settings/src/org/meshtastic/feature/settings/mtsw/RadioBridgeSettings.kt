@@ -131,6 +131,10 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
         RadioBridgeDeviceSettings(device) { change ->
             viewModel.update(device.slotId, change)
         }
+        // Always in sight, so it can be set before the device is shared; it guards both ways of sharing.
+        BridgePasswordItem(device.config.passwordHash.isNotEmpty()) { hash ->
+            viewModel.update(device.slotId) { it.copy(passwordHash = hash) }
+        }
         if (viewModel.bluetoothSupported) {
             SwitchListItem(
                 text = stringResource(Res.string.radio_bridge_bluetooth),
@@ -273,7 +277,6 @@ private fun RadioBridgeLimits(
         likeInput = true,
         onItemSelected = { value -> update { it.copy(configMaxAgeMinutes = value) } },
     )
-    BridgePasswordItem(config.passwordHash.isNotEmpty()) { hash -> update { it.copy(passwordHash = hash) } }
     ListItem(
         text = stringResource(Res.string.radio_bridge_refresh_now),
         leadingIcon = MeshtasticIcons.Refresh,
