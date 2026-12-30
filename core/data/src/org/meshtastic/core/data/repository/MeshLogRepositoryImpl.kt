@@ -239,7 +239,8 @@ open class MeshLogRepositoryImpl(
 
     override fun getMeshPacketsFromLimited(nodeNum: Int, portNum: Int, maxItem: Int): Flow<List<MeshPacket>> =
         getLogsFromLimited(nodeNum, portNum, maxItem)
-            .map { list -> list.mapNotNull { it.fromRadio.packet } }
+            // MT_SW: the radio can hand the same packet over many times and the log keeps every copy.
+            .map { list -> list.mapNotNull { it.fromRadio.packet }.distinct() }
             .flowOn(dispatchers.io)
 
     override fun getTelemetryFromLimited(nodeNum: Int, maxItem: Int): Flow<List<Telemetry>> =
@@ -254,6 +255,8 @@ open class MeshLogRepositoryImpl(
                     .distinctUntilChanged()
                     .conflate()
                     .map(history::follow)
+                    // MT_SW: the same reading is often logged many times; repeats broke the chart lines into dots.
+                    .map { it.distinct() }
             }
         }
         .distinctUntilChanged()
@@ -462,10 +465,11 @@ open class MeshLogRepositoryImpl(
                     selectedDb
                         .meshLogDao()
                         .getPortLogsBefore(logId, PortNum.TELEMETRY_APP.value, last, TELEMETRY_SNAPSHOT_PAGE_SIZE)
-                val match = page.firstOrNull { parseTelemetryLog(it.log.asExternalModel()) == telemetry }
-                match?.let { selectedDb.meshLogDao().deleteLogsByUuid(listOf(it.log.uuid)) }
+                // MT_SW: every copy of the reading goes, or the deleted one would come back from another copy.
+                val matches = page.filter { parseTelemetryLog(it.log.asExternalModel()) == telemetry }
+                if (matches.isNotEmpty()) selectedDb.meshLogDao().deleteLogsByUuid(matches.map { it.log.uuid })
                 last = page.lastOrNull()
-            } while (match == null && page.size == TELEMETRY_SNAPSHOT_PAGE_SIZE)
+            } while (page.size == TELEMETRY_SNAPSHOT_PAGE_SIZE)
         }
         Unit
     }

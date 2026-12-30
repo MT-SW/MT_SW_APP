@@ -22,6 +22,8 @@ import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import kotlin.time.Duration.Companion.minutes
 
 private const val GAP_MEDIAN_MULTIPLIER = 3
+// Readings this close together are one reading repeated, not the node's reporting interval.
+private const val SAME_READING_SECONDS = 10
 private val MIN_GAP_SECONDS = 5.minutes.inWholeSeconds
 
 /**
@@ -34,9 +36,14 @@ private val MIN_GAP_SECONDS = 5.minutes.inWholeSeconds
 internal fun <T> splitAtGaps(items: List<T>, timeSeconds: (T) -> Int): List<List<T>> {
     if (items.size < 2) return listOf(items).filter { it.isNotEmpty() }
     val deltas = items.zipWithNext { a, b -> (timeSeconds(b) - timeSeconds(a)).toLong() }
-    val sorted = deltas.sorted()
+    val sorted = deltas.filter { it > SAME_READING_SECONDS }.sorted()
     val mid = sorted.size / 2
-    val median = if (sorted.size % 2 == 0) (sorted[mid - 1] + sorted[mid]) / 2 else sorted[mid]
+    val median =
+        when {
+            sorted.isEmpty() -> 0L
+            sorted.size % 2 == 0 -> (sorted[mid - 1] + sorted[mid]) / 2
+            else -> sorted[mid]
+        }
     val threshold = maxOf(median * GAP_MEDIAN_MULTIPLIER, MIN_GAP_SECONDS)
     val runs = mutableListOf(mutableListOf(items.first()))
     items.zipWithNext().forEachIndexed { index, (_, next) ->

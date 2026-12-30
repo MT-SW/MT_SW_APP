@@ -59,6 +59,15 @@ class ChartGapsTest {
         assertEquals(listOf(listOf(0, 30, 60), listOf(361)), split(0, 30, 60, 361))
     }
 
+    /** The same reading logged several times must not count as the reporting interval. */
+    @Test
+    fun repeatedReadingsDoNotCutTheLineIntoDots() {
+        assertEquals(
+            listOf(listOf(0, 0, 0, 1800, 1800, 1800, 3600, 3600, 3600)),
+            split(0, 0, 0, 1800, 1800, 1800, 3600, 3600, 3600),
+        )
+    }
+
     @Test
     fun isolatedReadingBetweenGapsIsItsOwnRun() {
         assertEquals(
