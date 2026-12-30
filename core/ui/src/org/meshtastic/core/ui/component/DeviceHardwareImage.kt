@@ -17,21 +17,47 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
-import coil3.request.crossfade
-import org.jetbrains.compose.resources.painterResource
 import org.meshtastic.core.model.DeviceHardware
-import org.meshtastic.core.model.heroImageUrl
+import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.img_hw_unknown
+
+private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
 /**
- * The flasher's illustration of [deviceHardware], falling back to the generic board while it loads, when it fails, or
- * when the hardware has none. Pass a [contentDescription] only where the radio is not already named beside the picture.
+ * MT_SW: the name of our bundled picture of [deviceHardware]: the one its image list names, else the one named after its
+ * firmware target, else null when we have neither.
+ */
+fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
+    listOfNotNull(deviceHardware.heroImageFile?.removeSuffix(".svg"), deviceHardware.platformioTarget)
+        .firstOrNull { it in DEVICE_IMAGE_NAMES }
+
+/**
+ * MT_SW: what the picture loader is given for our picture [name]: the bytes bundled in the app, so nothing is fetched
+ * from the internet, the same way on every platform. Null without a name and while the file is being read.
+ */
+@Composable
+fun rememberDeviceImageModel(name: String?): ImageRequest? {
+    val context = LocalPlatformContext.current
+    val bytes by
+        produceState<ByteArray?>(initialValue = null, name) {
+            value = name?.let { Res.readBytes("files/devices/$it.svg") }
+        }
+    return remember(bytes) {
+        bytes?.let { ImageRequest.Builder(context).data(it).memoryCacheKey("mtsw-device-$name").build() }
+    }
+}
+
+/**
+ * Our drawing of [deviceHardware], or of an unknown board when there is none. [full] takes the fuller drawing (front and
+ * back) where one exists. Pass a [contentDescription] only where the radio is not already named beside the picture.
  */
 @Composable
 fun DeviceHardwareImage(
@@ -39,19 +65,13 @@ fun DeviceHardwareImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
     contentDescription: String? = null,
+    full: Boolean = false,
 ) {
-    val fallbackPainter = painterResource(Res.drawable.img_hw_unknown)
+    val name = bundledDeviceImageName(deviceHardware) ?: UNKNOWN_DEVICE_IMAGE
     AsyncImage(
-        model =
-        ImageRequest.Builder(LocalPlatformContext.current)
-            .data(deviceHardware.heroImageUrl)
-            .crossfade(true)
-            .build(),
+        model = rememberDeviceImageModel("$name-duzy".takeIf { full && it in DEVICE_IMAGE_NAMES } ?: name),
         contentScale = contentScale,
         contentDescription = contentDescription,
-        placeholder = fallbackPainter,
-        error = fallbackPainter,
-        fallback = fallbackPainter,
         modifier = modifier,
     )
 }

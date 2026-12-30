@@ -43,8 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.resources.Res
@@ -84,6 +82,7 @@ import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.rememberDeviceImageModel
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Code
@@ -107,17 +106,17 @@ private const val WEBSITE_URL = "https://mt-sw.pl"
 private const val DOCS_URL = "https://meshtastic.org/docs/getting-started"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 
-private data class PopularDevice(val name: String, val svgFileName: String)
+private data class PopularDevice(val name: String, val imageName: String)
 
 private val POPULAR_DEVICES =
     listOf(
-        PopularDevice(name = "T-Deck Plus", svgFileName = "t-deck.svg"),
-        PopularDevice(name = "R1 Neo", svgFileName = "muzi_r1_neo.svg"),
-        PopularDevice(name = "T1000-E Tracker", svgFileName = "tracker-t1000-e.svg"),
-        PopularDevice(name = "Station G2", svgFileName = "station-g2.svg"),
-        PopularDevice(name = "WisMesh Tag", svgFileName = "rak_wismesh_tag.svg"),
-        PopularDevice(name = "Mesh Pocket", svgFileName = "heltec_mesh_pocket.svg"),
-        PopularDevice(name = "ThinkNode M1", svgFileName = "thinknode_m1.svg"),
+        PopularDevice(name = "T-Deck Plus", imageName = "t-deck"),
+        PopularDevice(name = "R1 Neo", imageName = "muzi_r1_neo"),
+        PopularDevice(name = "T1000-E Tracker", imageName = "tracker-t1000-e"),
+        PopularDevice(name = "Station G2", imageName = "station-g2"),
+        PopularDevice(name = "WisMesh Tag", imageName = "rak_wismesh_tag"),
+        PopularDevice(name = "Mesh Pocket", imageName = "heltec_mesh_pocket"),
+        PopularDevice(name = "ThinkNode M1", imageName = "thinknode_m1"),
     )
 
 /**
@@ -359,9 +358,8 @@ private fun NeedHardwareRow(onOpenHardwareLink: () -> Unit, modifier: Modifier =
             modifier = Modifier.width(DEVICE_IMAGE_WIDTH).height(DEVICE_IMAGE_HEIGHT),
             contentAlignment = Alignment.Center,
         ) {
-            val imageUri = remember(device.svgFileName) { Res.getUri("files/${device.svgFileName}") }
             AsyncImage(
-                model = ImageRequest.Builder(LocalPlatformContext.current).data(imageUri).build(),
+                model = rememberDeviceImageModel(device.imageName),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize(),

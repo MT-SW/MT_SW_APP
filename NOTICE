@@ -32,9 +32,12 @@ Reading the flash uses Espressif's esp-flasher-stub 2.0.0 binaries, shipped unch
 Copyright (c) Espressif Systems); licence texts are next to them in files/esp32stub.
 
 Device pictures / obrazki urządzeń:
-- The device drawings in core/resources/composeResources/files/*.svg and the pictures the app downloads from
-  flasher.meshtastic.org are Copyright (c) 2024 Meshtastic LLC, All Rights Reserved, and are NOT covered by the
-  GPL (github.com/meshtastic/web-flasher, public/img/devices/README.md). The bundled ones came with the upstream
-  Meshtastic-Android app.
+- The device drawings in grafika-urzadzen/ (copies for the app: core/resources/composeResources/files/devices/) are
+  MT_SW's own, GPL-3.0-or-later, except:
+  seeed-sensecap-indicator.svg, based on the Seeed Studio 3D model Indicator_3D.stp, CC BY-SA 4.0
+  (https://wiki.seeedstudio.com/License/; changes: view, colours, lettering);
+  m5stack_cardputer.svg, based on the M5Stack model Cardputer-Adv.stl (github.com/m5stack/M5_Hardware), MIT,
+  Copyright (c) 2021 M5Stack, licence text in grafika-urzadzen/LICENSE-M5Stack.txt.
+  Letter shapes in the app's copies come from Roboto (Apache-2.0, Copyright Google).
 - files/models/chirpy.glb: Copyright (c) 2026 Meshtastic LLC, GPL-3.0-or-later.
 - Device names, logos and designs belong to their manufacturers.

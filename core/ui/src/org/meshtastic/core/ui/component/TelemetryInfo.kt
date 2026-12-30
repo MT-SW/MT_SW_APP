@@ -223,7 +223,7 @@ fun UptimeInfo(
 fun HardwareInfo(
     hwModel: String,
     modifier: Modifier = Modifier,
-    deviceImageUrl: String? = null,
+    deviceImageName: String? = null,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
     Row(
@@ -231,9 +231,9 @@ fun HardwareInfo(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        if (deviceImageUrl != null) {
+        if (deviceImageName != null) {
             AsyncImage(
-                model = deviceImageUrl,
+                model = rememberDeviceImageModel(deviceImageName),
                 contentDescription = stringResource(Res.string.hardware_model),
                 modifier = Modifier.size(SIZE_ICON.dp),
                 contentScale = ContentScale.Fit,

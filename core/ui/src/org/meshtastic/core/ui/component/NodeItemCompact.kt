@@ -123,7 +123,7 @@ fun NodeItemCompact(
     showRole: Boolean = true,
     showTelemetry: Boolean = true,
     tempInFahrenheit: Boolean = false,
-    deviceImageUrl: String? = null,
+    deviceImageName: String? = null,
     relayNode: Node? = null,
     neighborCount: Int? = null,
 ) {
@@ -261,7 +261,7 @@ fun NodeItemCompact(
                     showHops = showHops,
                     showChannel = showChannel,
                     showRole = showRole,
-                    deviceImageUrl = deviceImageUrl,
+                    deviceImageName = deviceImageName,
                     relayNode = relayNode,
                 )
             }
@@ -464,7 +464,7 @@ private fun CompactFooterRow(
     showHops: Boolean,
     showChannel: Boolean,
     showRole: Boolean,
-    deviceImageUrl: String?,
+    deviceImageName: String?,
     relayNode: Node? = null,
 ) {
     val tertiaryColor = MaterialTheme.colorScheme.outline
@@ -475,7 +475,7 @@ private fun CompactFooterRow(
                 add {
                     HardwareModelInfo(
                         hwModelName = thatNode.user.hw_model.name,
-                        deviceImageUrl = deviceImageUrl,
+                        deviceImageName = deviceImageName,
                         contentColor = tertiaryColor,
                     )
                 }
@@ -615,11 +615,11 @@ private fun isFutureDate(lastHeard: Int): Boolean {
 }
 
 @Composable
-private fun HardwareModelInfo(hwModelName: String, deviceImageUrl: String?, contentColor: Color) {
+private fun HardwareModelInfo(hwModelName: String, deviceImageName: String?, contentColor: Color) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-        if (deviceImageUrl != null) {
+        if (deviceImageName != null) {
             AsyncImage(
-                model = deviceImageUrl,
+                model = rememberDeviceImageModel(deviceImageName),
                 contentDescription = hwModelName,
                 modifier = Modifier.size(COMPACT_ICON_SIZE_DP.dp),
                 contentScale = ContentScale.Fit,

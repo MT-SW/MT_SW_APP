@@ -150,7 +150,7 @@ fun NodeItem(
     deviceType: DeviceType? = null,
     isActive: Boolean = false,
     showTelemetry: Boolean = true,
-    deviceImageUrl: String? = null,
+    deviceImageName: String? = null,
     relayNode: Node? = null,
     neighborCount: Int? = null,
 ) {
@@ -308,7 +308,7 @@ fun NodeItem(
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
 
-            NodeItemFooter(thatNode = thatNode, contentColor = contentColor, deviceImageUrl = deviceImageUrl)
+            NodeItemFooter(thatNode = thatNode, contentColor = contentColor, deviceImageName = deviceImageName)
         }
     }
 }
@@ -799,7 +799,7 @@ private fun NodeItemHeader(
 }
 
 @Composable
-private fun NodeItemFooter(thatNode: Node, contentColor: Color, deviceImageUrl: String?) {
+private fun NodeItemFooter(thatNode: Node, contentColor: Color, deviceImageName: String?) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -807,7 +807,7 @@ private fun NodeItemFooter(thatNode: Node, contentColor: Color, deviceImageUrl: 
     ) {
         HardwareInfo(
             hwModel = thatNode.user.hw_model.name,
-            deviceImageUrl = deviceImageUrl,
+            deviceImageName = deviceImageName,
             contentColor = contentColor,
         )
         RoleInfo(role = thatNode.user.role, contentColor = contentColor)

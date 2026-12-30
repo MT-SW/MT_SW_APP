@@ -255,7 +255,7 @@ fun NodeListScreen(
     val totalNodeCount by viewModel.totalNodeCount.collectAsStateWithLifecycle(0)
     val unfilteredNodes by viewModel.unfilteredNodeList.collectAsStateWithLifecycle()
     val unheardNodes by viewModel.unheardBannerNodes.collectAsStateWithLifecycle()
-    val deviceImageUrls by viewModel.deviceImageUrls.collectAsStateWithLifecycle()
+    val deviceImageNames by viewModel.deviceImageNames.collectAsStateWithLifecycle()
     val neighborReports by viewModel.neighborReports.collectAsStateWithLifecycle()
     var neighborsOpenFor by remember { mutableStateOf<Int?>(null) }
     // One lambda for the whole list: a new one on every recomposition made every card redraw each time.
@@ -579,7 +579,7 @@ fun NodeListScreen(
                                                 deviceType = deviceType,
                                                 isActive = isActive,
                                                 showTelemetry = showTelemetry,
-                                                deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
+                                                deviceImageName = deviceImageNames[node.user.hw_model.value],
                                                 relayNode = relayNode,
                                                 neighborCount = neighborReports[node.num]?.neighbors?.size,
                                             )
@@ -603,7 +603,7 @@ fun NodeListScreen(
                                                 showRole = showRole,
                                                 showTelemetry = showTelemetry,
                                                 tempInFahrenheit = state.tempInFahrenheit,
-                                                deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
+                                                deviceImageName = deviceImageNames[node.user.hw_model.value],
                                                 relayNode = relayNode,
                                                 neighborCount = neighborReports[node.num]?.neighbors?.size,
                                             )

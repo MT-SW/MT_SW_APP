@@ -101,7 +101,7 @@ private fun DeviceAvatar(bgColor: Long, deviceHardware: DeviceHardware, size: In
     ) {
         DeviceHardwareImage(
             deviceHardware,
-            Modifier.fillMaxSize().padding(16.dp),
+            Modifier.fillMaxSize().padding(12.dp),
             contentScale = ContentScale.Inside,
             contentDescription = deviceHardware.displayName,
         )

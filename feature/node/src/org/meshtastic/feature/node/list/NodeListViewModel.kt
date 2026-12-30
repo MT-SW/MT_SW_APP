@@ -60,10 +60,8 @@ import org.meshtastic.core.model.NodePresence
 import org.meshtastic.core.model.NodePresenceState
 import org.meshtastic.core.model.NodeSortOption
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.model.deviceImageUrl
 import org.meshtastic.core.model.directMessageContactKey
 import org.meshtastic.core.model.effectiveLongName
-import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.model.noiseFloorOrNull
 import org.meshtastic.core.model.util.LocalStatsExtended
 import org.meshtastic.core.model.util.decodeLocalStatsExtended
@@ -76,6 +74,7 @@ import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.nodePresenceFlow
+import org.meshtastic.core.ui.component.bundledDeviceImageName
 import org.meshtastic.core.ui.viewmodel.safeLaunch
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
 import org.meshtastic.feature.node.detail.NodeManagementActions
@@ -472,14 +471,14 @@ class NodeListViewModel(
 
     fun keepUnheardNodes(nodes: List<Node>) = nodeFilterPreferences.keepUnheardNodes(nodes.mapTo(HashSet()) { it.num })
 
-    private val _deviceImageUrls = MutableStateFlow<Map<Int, String>>(emptyMap())
+    private val _deviceImageNames = MutableStateFlow<Map<Int, String>>(emptyMap())
     private val resolvedModels = HashSet<Int>()
 
-    /** Maps hw_model int value → device image URL from the flasher CDN. */
-    val deviceImageUrls: StateFlow<Map<Int, String>> = _deviceImageUrls.asStateFlow()
+    /** Maps hw_model int value → name of our bundled device picture. */
+    val deviceImageNames: StateFlow<Map<Int, String>> = _deviceImageNames.asStateFlow()
 
     init {
-        // Resolve device image URLs as nodes arrive. Reads the shared node table: collecting nodeList here would keep
+        // Resolve device pictures as nodes arrive. Reads the shared node table: collecting nodeList here would keep
         // its sorted query running while another screen is showing.
         viewModelScope.launch {
             nodeRepository.getNodes().collect { nodes ->
@@ -487,7 +486,7 @@ class NodeListViewModel(
                 // were asked for again on every node update, which kept the database busy for nothing.
                 val newModels = nodes.map { it.user.hw_model.value }.distinct().filter { resolvedModels.add(it) }
                 for (hwModel in newModels) {
-                    resolveDeviceImageUrl(hwModel)
+                    resolveDeviceImageName(hwModel)
                 }
             }
         }
@@ -513,11 +512,10 @@ class NodeListViewModel(
             nodes.filter { it.num in kept && it.heardOnCurrentLora }.mapTo(HashSet()) { it.num }
         }
 
-    private suspend fun resolveDeviceImageUrl(hwModel: Int) {
+    private suspend fun resolveDeviceImageName(hwModel: Int) {
         val hw = deviceHardwareRepository.getDeviceHardwareByModel(hwModel).getOrNull() ?: return
-        val imageFile = hw.heroImageFile ?: return
-        val url = deviceImageUrl(imageFile)
-        _deviceImageUrls.value = _deviceImageUrls.value + (hwModel to url)
+        val name = bundledDeviceImageName(hw) ?: return
+        _deviceImageNames.value = _deviceImageNames.value + (hwModel to name)
     }
 
     var nodeFilterText: String
@@ -565,7 +563,6 @@ class NodeListViewModel(
         private const val MILLIS_PER_MINUTE = 60_000L
         private const val EXTRA_STATS_WINDOW_MILLIS = 3 * 24 * 60 * 60 * 1000L
         private const val MAX_PACKETS_PER_NODE = 200
-        private const val FLASHER_DEVICE_IMAGE_BASE_URL = "https://flasher.meshtastic.org/img/devices/"
     }
 }
 
