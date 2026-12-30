@@ -230,9 +230,9 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
             contentColor = MaterialTheme.colorScheme.onSurface,
         ) {
             Box(Modifier.fillMaxSize()) {
+                // The enlarged picture takes the whole window; the margin belongs to the picture, so it grows with it.
                 Box(
                     Modifier.fillMaxSize()
-                        .padding(start = 16.dp, end = 16.dp, top = 64.dp, bottom = 16.dp)
                         .clipToBounds()
                         .onSizeChanged { area = it }
                         .zoomGestures(::move),
@@ -244,7 +244,8 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                             scaleY = zoom
                             translationX = shift.x
                             translationY = shift.y
-                        },
+                        }
+                            .padding(start = 16.dp, end = 16.dp, top = 64.dp, bottom = 16.dp),
                         contentDescription = deviceHardware.displayName,
                         full = true,
                         sharpWhenZoomed = true,
