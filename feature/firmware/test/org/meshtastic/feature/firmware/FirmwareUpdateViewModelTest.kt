@@ -1335,7 +1335,17 @@ class FirmwareUpdateViewModelTest {
             }
         var requested: BootloaderDfuZip? = null
         var reinstalled: FirmwareRelease? = null
-        everySuspend { firmwareUpdateManager.upgradeBootloaderOverBle(any(), any(), any(), any(), any(), any(), authorization = any()) }
+        everySuspend {
+            firmwareUpdateManager.upgradeBootloaderOverBle(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        }
             .calls {
                 reinstalled = it.args[0] as FirmwareRelease
                 requested = it.args[3] as BootloaderDfuZip
@@ -1375,10 +1385,15 @@ class FirmwareUpdateViewModelTest {
         assertNull(blocked.bleBootloaderUpgrade)
         viewModel.startUpdate()
         advanceUntilIdle()
-        verifySuspend(VerifyMode.not) { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(),
-            authorization = any(),
-        ) }
+        verifySuspend(VerifyMode.not) {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        }
 
         pairing(Config.BluetoothConfig.PairingMode.FIXED_PIN)
         advanceUntilIdle()

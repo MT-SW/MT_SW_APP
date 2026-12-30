@@ -2905,6 +2905,7 @@ class FirmwareUpdateViewModel(
                     if (ownership != null) {
                         admission = VerifiedAdmission(step.node, ownership)
                     } else {
+                        Logger.d { "Post-update check: the radio could not be taken over yet, checking again" }
                         step = awaitVerifiedSession(address, expected)
                     }
                 }
@@ -3023,6 +3024,7 @@ class FirmwareUpdateViewModel(
                 TargetWait.Lost -> return TargetWait.Lost
                 else -> return TargetWait.Reacquire
             }
+        Logger.d { "Post-update check: connected, session ${session.generation}; waiting for its version report" }
 
         // A reconnect alone can be the old firmware still running; wait for a fresh handshake report for this exact
         // session and release, never a cached node row from the previous session.
@@ -3040,6 +3042,7 @@ class FirmwareUpdateViewModel(
                 TargetWait.Lost -> return TargetWait.Lost
                 else -> return TargetWait.Reacquire
             }
+        Logger.d { "Post-update check: version ${identity.firmwareVersion} reported; waiting for our node" }
         // The fresh report's node number must also be the local node installed in both repository views; a cached
         // replacement identity with a matching version alone never verifies or supplies the reset target.
         val ourNode = awaitTargetNode(address, session, nodeRepository.ourNodeInfo) { it?.num == identity.nodeNum }
@@ -3049,6 +3052,7 @@ class FirmwareUpdateViewModel(
             awaitTargetNode(address, session, nodeRepository.myNodeInfo) {
                 it?.myNodeNum == identity.nodeNum
             }
+        Logger.d { "Post-update check: our node ready=${localNode is TargetWait.Ready}" }
         return when {
             localNode == TargetWait.Lost -> TargetWait.Lost
 

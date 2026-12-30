@@ -321,10 +321,16 @@ class FirmwareUpdateViewModelFileTest {
         advanceUntilIdle()
 
         assertEquals("firmware-tbeam-2.8.0.uf2", viewModel.pendingLocalFirmwareFile.value?.fileName)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(), any(),
-            authorization = any(),
-        ) }
+        verifySuspend(exactly(0)) {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        }
 
         viewModel.confirmLocalFirmwareFile()
         advanceUntilIdle()
@@ -369,10 +375,16 @@ class FirmwareUpdateViewModelFileTest {
         val state = viewModel.state.value
         assertIs<FirmwareUpdateState.Error>(state)
         assertNull(viewModel.pendingLocalFirmwareFile.value)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(), any(),
-            authorization = any(),
-        ) }
+        verifySuspend(exactly(0)) {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        }
     }
 
     @Test
@@ -395,10 +407,16 @@ class FirmwareUpdateViewModelFileTest {
         val pendingFile = viewModel.pendingLocalFirmwareFile.value
         assertEquals("firmware-tbeam-2.8.0-ota.zip", pendingFile?.fileName)
         assertEquals(extractedArtifact.uri, pendingFile?.uri)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(), any(),
-            authorization = any(),
-        ) }
+        verifySuspend(exactly(0)) {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        }
     }
 
     @Test
@@ -582,10 +600,16 @@ class FirmwareUpdateViewModelFileTest {
         viewModel.confirmLocalFirmwareFile()
         advanceUntilIdle()
 
-        verifySuspend { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(), firmwareUri = selectedUri,
-            authorization = any(),
-        ) }
+        verifySuspend {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                firmwareUri = selectedUri,
+                authorization = any(),
+            )
+        }
 
         val finalState = viewModel.state.value
         assertTrue(
@@ -803,10 +827,16 @@ class FirmwareUpdateViewModelFileTest {
 
         assertNull(viewModel.pendingLocalFirmwareFile.value)
         assertFalse(viewModel.state.value is FirmwareUpdateState.Error)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(), any(),
-            authorization = any(),
-        ) }
+        verifySuspend(exactly(0)) {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        }
     }
 
     @Test
@@ -828,10 +858,16 @@ class FirmwareUpdateViewModelFileTest {
 
         assertIs<FirmwareUpdateState.Error>(viewModel.state.value)
         assertNull(viewModel.pendingLocalFirmwareFile.value)
-        verifySuspend(exactly(0)) { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(), any(),
-            authorization = any(),
-        ) }
+        verifySuspend(exactly(0)) {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        }
     }
 
     // ── USB maintenance gating (factory erase / bootloader upgrade) ────────────────────────────────
@@ -1150,10 +1186,16 @@ class FirmwareUpdateViewModelFileTest {
         advanceUntilIdle()
         assertNotNull(viewModel.bootloaderFault.value)
 
-        everySuspend { firmwareUpdateManager.startUpdate(
-            any(), any(), any(), any(), any(),
-            authorization = any(),
-        ) } returns null
+        everySuspend {
+            firmwareUpdateManager.startUpdate(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                authorization = any(),
+            )
+        } returns null
         viewModel.prepareLocalFirmwareFile(firmwareUri("firmware-tbeam-2.8.0.uf2"))
         advanceUntilIdle()
         viewModel.confirmLocalFirmwareFile()
