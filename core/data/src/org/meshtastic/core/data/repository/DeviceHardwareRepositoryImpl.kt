@@ -33,6 +33,7 @@ import org.meshtastic.core.data.datasource.decode
 import org.meshtastic.core.data.util.SingleFlightRefresher
 import org.meshtastic.core.data.util.staleWhileRevalidateFlow
 import org.meshtastic.core.database.entity.DeviceHardwareEntity
+import org.meshtastic.core.database.entity.asEntity
 import org.meshtastic.core.database.entity.asExternalModel
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.BootloaderOtaQuirk
@@ -216,8 +217,7 @@ class DeviceHardwareRepositoryImpl(
         if (refreshGate.shouldRefresh(nowMillis, forceRefresh = false, cacheNeedsRefresh = false)) {
             refresher.refresh(maxWaitMs = NETWORK_REFRESH_TIMEOUT_MS)
         }
-        localDataSource
-            .getAll()
+        (localDataSource.getAll() + EXTRA_DEVICE_HARDWARE.map { it.asEntity() })
             .filter { it.platformioTarget.isNotBlank() }
             // Each entry is one row with its own target, so its SoftDevice is exact: erasing needs it.
             .map { it.asExternalModel().copy(softDeviceVariant = SoftDeviceVariant.fromWire(it.softDevice)) }
@@ -250,6 +250,8 @@ class DeviceHardwareRepositoryImpl(
         localDataSource.getByHwModel(hwModel).ifEmpty {
             target?.let { listOfNotNull(localDataSource.getByTarget(it)) } ?: emptyList()
         }
+            // MT_SW: boards the server's list lacks.
+            .ifEmpty { listOfNotNull(extraDeviceHardware(hwModel, target)?.asEntity()) }
 
     /**
      * Seeds the local DB from bundled JSON when it is empty, or when it predates rows carrying a SoftDevice. Returns

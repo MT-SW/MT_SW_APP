@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- L’aggiornamento del firmware ora scarica da sé il file anche per: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - L’elenco dei nodi pesa meno sul dispositivo con una cronologia lunga.
 - Nei dettagli del nodo, l’hardware proprio o sconosciuto mostra l’immagine di un dispositivo sconosciuto.
 - Tema chiaro: l’oro è più scuro perché il testo piccolo si legga bene.

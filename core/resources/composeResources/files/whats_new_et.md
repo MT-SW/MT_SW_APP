@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Püsivara uuendus laadib nüüd faili ise alla ka seadmetele: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Sõlmede loend koormab pika ajaloo korral seadet vähem.
 - Sõlme üksikasjades on omatehtud või tundmatul riistvaral tundmatu seadme pilt.
 - Hele teema: kuldne värv on tumedam, et väike tekst oleks loetav.

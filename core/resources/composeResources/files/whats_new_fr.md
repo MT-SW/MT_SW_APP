@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- La mise à jour du micrologiciel télécharge désormais le fichier aussi pour : CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - La liste des nœuds sollicite moins l’appareil avec un long historique.
 - Dans les détails du nœud, le matériel personnel ou inconnu affiche l’image d’un appareil inconnu.
 - Thème clair : le doré est plus foncé pour que les petits textes soient lisibles.

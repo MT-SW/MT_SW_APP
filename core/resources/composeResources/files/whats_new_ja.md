@@ -9,6 +9,7 @@
 - **パソコン:** 起動のたびに startup.log ファイルに記録されます。エラーでアプリが停止すると、原因とそのファイルを示すメッセージが表示されます。
 - **テレビ:** FOSS 版の地図がリモコンで操作できます。
 ## better | 改善
+- ファームウェア更新は次の機器でもファイルを自動で取得します：CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3。
 - 長い履歴があっても、ノード一覧の端末への負荷が軽くなりました。
 - ノード詳細で、自作や不明なハードウェアには不明な機器の画像を表示します。
 - ライトテーマ：小さな文字が読めるように金色を濃くしました。

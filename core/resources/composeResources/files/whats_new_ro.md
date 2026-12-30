@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- Actualizarea de firmware descarcă acum singură fișierul și pentru: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Lista de noduri solicită mai puțin dispozitivul când istoricul este lung.
 - În detaliile nodului, hardware-ul propriu sau necunoscut are imaginea unui dispozitiv necunoscut.
 - Tema deschisă: auriul este mai închis, ca textul mic să se citească.

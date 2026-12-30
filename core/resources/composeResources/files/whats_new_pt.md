@@ -9,6 +9,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- A atualização de firmware passa a transferir o ficheiro também para: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - A lista de nós pesa menos no dispositivo com um histórico longo.
 - Nos detalhes do nó, o hardware próprio ou desconhecido mostra a imagem de um dispositivo desconhecido.
 - Tema claro: o dourado é mais escuro para o texto pequeno se ler bem.

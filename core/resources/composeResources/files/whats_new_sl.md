@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Posodobitev vdelane programske opreme zdaj sama prenese datoteko tudi za: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Seznam vozlišč manj obremenjuje napravo pri dolgi zbrani zgodovini.
 - V podrobnostih vozlišča ima lastna ali neznana strojna oprema sliko neznane naprave.
 - Svetla tema: zlata barva je temnejša, da je drobno besedilo berljivo.

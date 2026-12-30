@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Mizajou lojisyèl aparèy la telechaje dosye a poukont li pou sa yo tou: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Lis ne yo peze mwens sou aparèy la lè gen anpil istwa anrejistre.
 - Nan detay ne a, materyèl prive oswa enkoni gen foto yon aparèy enkoni.
 - Tèm klè: koulè lò a pi fonse pou ti tèks yo ka li byen.

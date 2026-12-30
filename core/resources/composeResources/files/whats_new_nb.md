@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Fastvareoppdateringen laster nå ned filen selv også for: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Nodelisten belaster enheten mindre når det er samlet lang historikk.
 - I nodedetaljene har egen eller ukjent maskinvare et bilde av en ukjent enhet.
 - Lyst tema: gullfargen er mørkere, så liten tekst blir lesbar.

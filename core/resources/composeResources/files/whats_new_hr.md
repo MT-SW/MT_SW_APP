@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Ažuriranje firmvera sada samo preuzima datoteku i za: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Popis čvorova manje opterećuje uređaj uz dugu prikupljenu povijest.
 - U detaljima čvora vlastiti ili nepoznati hardver ima sliku nepoznatog uređaja.
 - Svijetla tema: zlatna boja je tamnija da sitni tekst bude čitljiv.

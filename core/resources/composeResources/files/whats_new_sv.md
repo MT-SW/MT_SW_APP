@@ -9,6 +9,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Firmwareuppdateringen hämtar nu filen själv även för: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Nodlistan belastar enheten mindre när en lång historik har samlats.
 - I noddetaljerna får egen eller okänd hårdvara en bild av en okänd enhet.
 - Ljust tema: guldfärgen är mörkare så att liten text går att läsa.

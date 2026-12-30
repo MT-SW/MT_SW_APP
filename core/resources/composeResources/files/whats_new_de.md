@@ -9,6 +9,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Das Firmware-Update lädt die Datei jetzt auch für diese Geräte selbst: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Die Knotenliste belastet das Gerät bei langem Verlauf weniger.
 - In den Knotendetails hat eigene oder unbekannte Hardware das Bild eines unbekannten Geräts.
 - Helles Design: Das Gold ist dunkler, damit kleine Schrift lesbar ist.
