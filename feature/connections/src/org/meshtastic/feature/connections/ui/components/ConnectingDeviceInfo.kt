@@ -48,6 +48,7 @@ import org.meshtastic.core.resources.connection_failed
 import org.meshtastic.core.resources.connection_failure_bluetooth_unavailable
 import org.meshtastic.core.resources.connection_failure_unknown
 import org.meshtastic.core.resources.connection_phase_connecting
+import org.meshtastic.core.resources.connection_phase_handshake_config
 import org.meshtastic.core.resources.connection_phase_handshake_nodes
 import org.meshtastic.core.resources.connection_phase_handshake_nodes_of
 import org.meshtastic.core.resources.connection_phase_handshake_nodes_received

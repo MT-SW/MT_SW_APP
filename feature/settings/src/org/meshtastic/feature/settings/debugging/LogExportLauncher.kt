@@ -27,6 +27,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.debug_export_failed
 import org.meshtastic.core.resources.debug_logs_exported
 import org.meshtastic.core.resources.getStringSuspend
+import org.meshtastic.core.ui.util.rememberFileExporter
 import org.meshtastic.core.ui.util.rememberFileStreamExporter
 import org.meshtastic.core.ui.util.rememberShowToast
 
