@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import org.meshtastic.core.ui.component.MapZoomControls
 import org.meshtastic.core.ui.theme.AppTheme
 
 @PreviewLightDark

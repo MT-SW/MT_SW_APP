@@ -18,7 +18,6 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -59,13 +58,9 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
-import org.meshtastic.core.resources.zoom_in
-import org.meshtastic.core.resources.zoom_out
-import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.icon.Remove
 import org.meshtastic.core.ui.image.CssInliningDecoderFactory
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.proto.HardwareModel
@@ -233,17 +228,16 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                         sharpWhenZoomed = true,
                     )
                 }
-                Row(Modifier.align(Alignment.TopEnd).padding(4.dp)) {
-                    IconButton(onClick = { move(BUTTON_STEP) }) {
-                        Icon(MeshtasticIcons.Add, contentDescription = stringResource(Res.string.zoom_in))
-                    }
-                    IconButton(onClick = { move(1f / BUTTON_STEP) }) {
-                        Icon(MeshtasticIcons.Remove, contentDescription = stringResource(Res.string.zoom_out))
-                    }
-                    IconButton(onClick = onDismiss) {
-                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
-                    }
+                IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
+                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
                 }
+                // The very + and - of the maps, in the corner where the maps have them.
+                MapZoomControls(
+                    onZoomIn = { move(BUTTON_STEP) },
+                    onZoomOut = { move(1f / BUTTON_STEP) },
+                    modifier =
+                    Modifier.align(if (buttonsOnLeft()) Alignment.BottomStart else Alignment.BottomEnd).padding(8.dp),
+                )
             }
         }
     }

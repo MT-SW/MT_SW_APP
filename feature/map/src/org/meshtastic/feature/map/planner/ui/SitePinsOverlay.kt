@@ -64,6 +64,7 @@ import org.meshtastic.core.resources.planner_sites_searching
 import org.meshtastic.core.resources.planner_sites_title
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.MapButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SidedRow
@@ -74,7 +75,6 @@ import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.util.BestSiteRequest
-import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.planner.SiteCandidate
 import org.meshtastic.feature.map.planner.SitePins
 import org.meshtastic.feature.map.planner.state.PlannerSide

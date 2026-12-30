@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.map.component
+package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -36,8 +36,6 @@ import org.meshtastic.core.resources.map_view_3d
 import org.meshtastic.core.resources.map_view_flat
 import org.meshtastic.core.resources.zoom_in
 import org.meshtastic.core.resources.zoom_out
-import org.meshtastic.core.ui.component.MAP_GLASS_MIN_ALPHA
-import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Remove
@@ -53,7 +51,7 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
  * publishes no zoom ornament at all, so its maps draw this instead — placed the same way, so the two flavors feel alike
  * and the reachable half of a phone screen is where the frequent control lives.
  *
- * Separate from [MapControlsOverlay] on purpose. That toolbar holds the occasional controls — filter, basemap, layers —
+ * Separate from the map's controls overlay on purpose. That toolbar holds the occasional controls — filter, basemap, layers —
  * and belongs at the top; zoom belongs where the thumb is.
  */
 @Composable
