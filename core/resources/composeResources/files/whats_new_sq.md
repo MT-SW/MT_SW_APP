@@ -23,7 +23,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
-- Gjendja e rrjetit: SNR shfaqet vetëm për nyjat e dëgjuara drejtpërdrejt, jo përmes përsëritësve.
+- Gjendja e rrjetit: SNR shfaqet vetëm për nyjat e dëgjuara drejtpërdrejt, jo përmes përsëritësve. Lista te skeda e sinjalit tregon vetëm zhurmën.
 - Shiriti i sipërm në telefon: kur ikonat janë shumë, lëvizin anash dhe nuk e nxjerrin më shigjetën prapa.
 - Multiplekser: fjalëkalimi i hyrjes shihet menjëherë, edhe para se të ndizet ndarja.
 - Leximet dhe paketat e përsëritura nuk shfaqen më disa herë në lista dhe grafikë.

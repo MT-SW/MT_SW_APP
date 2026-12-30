@@ -23,7 +23,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
-- Ağ sağlığı: SNR yalnızca doğrudan duyulan düğümlerde gösterilir, röleler üzerinden gelenlerde gösterilmez.
+- Ağ sağlığı: SNR yalnızca doğrudan duyulan düğümlerde gösterilir, röleler üzerinden gelenlerde gösterilmez. Sinyal sekmesindeki listede yalnızca gürültü gösterilir.
 - Telefonda üst çubuk: simge çok olunca yana kaydırılır ve geri okunu artık dışarı itmez.
 - Çoğullayıcı: erişim parolası paylaşım açılmadan önce de hemen görünür.
 - Yinelenen ölçümler ve paketler artık listelerde ve grafiklerde birkaç kez görünmüyor.

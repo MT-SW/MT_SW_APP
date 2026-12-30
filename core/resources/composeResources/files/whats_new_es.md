@@ -23,7 +23,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
-- Salud de la red: el SNR se muestra solo en los nodos oídos directamente, no en los que llegan por repetidores.
+- Salud de la red: el SNR se muestra solo en los nodos oídos directamente, no en los que llegan por repetidores. La lista de la pestaña de señal muestra solo el ruido.
 - Barra superior en el teléfono: si hay muchos iconos, se desplazan de lado y ya no expulsan la flecha de volver.
 - Multiplexor: la contraseña de acceso se ve enseguida, también antes de activar el uso compartido.
 - Las lecturas y los paquetes repetidos ya no aparecen varias veces en las listas y los gráficos.

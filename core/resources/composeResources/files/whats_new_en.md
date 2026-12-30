@@ -23,7 +23,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
-- Network health: SNR is shown only for nodes heard directly, not for those that come through relays.
+- Network health: SNR is shown only for nodes heard directly, not for those that come through relays. The list on the signal tab shows only the noise floor.
 - Top bar on a phone: when there are many icons they scroll sideways and no longer push the back arrow off.
 - Multiplexer: the access password is shown right away, also before sharing is turned on.
 - Repeated readings and packets no longer show up several times in lists and charts.

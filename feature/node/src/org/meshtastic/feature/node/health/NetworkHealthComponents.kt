@@ -78,7 +78,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.network_health_hero_no_data
@@ -533,13 +532,7 @@ internal fun NodeHealthRow(
                                     },
                                 )
                                 Text(
-                                    text =
-                                    buildString {
-                                        append(if (node.isOnline) tr("Online") else tr("Offline"))
-                                        if (metric == NetworkHealthMetric.SIGNAL && node.snr != null) {
-                                            append(" · SNR ${MetricFormatter.snr(node.snr)}")
-                                        }
-                                    },
+                                    text = if (node.isOnline) tr("Online") else tr("Offline"),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

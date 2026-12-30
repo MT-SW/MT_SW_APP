@@ -50,7 +50,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
-* Zdrowie sieci: SNR pokazuje się tylko dla węzłów słyszanych bezpośrednio, nie dla tych przez przekaźniki.
+* Zdrowie sieci: SNR pokazuje się tylko dla węzłów słyszanych bezpośrednio, nie dla tych przez przekaźniki. Na liście w zakładce sygnału jest tylko szum.
 * Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.
 * Ten sam odczyt lub pozycja przysłane ponownie przez radio nie są już zapisywane drugi raz.
 * Szczegóły węzła: minimapa i przyciski pod nią są na środku, na całą szerokość karty.
@@ -1428,7 +1428,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
-* Network health: SNR is shown only for nodes heard directly, not for those that come through relays.
+* Network health: SNR is shown only for nodes heard directly, not for those that come through relays. The list on the signal tab shows only the noise floor.
 * Repeated readings and packets no longer show up several times in lists and charts.
 * A reading or position handed over again by the radio is no longer stored a second time.
 * Node details: the minimap and the buttons below it are centred and span the whole card.
