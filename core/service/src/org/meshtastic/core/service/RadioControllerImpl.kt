@@ -354,6 +354,17 @@ class RadioControllerImpl(
         meshPrefs.setDeviceAddress(address)
     }
 
+    /** A change of device keeps the open connection in the background; "no device" closes it. */
+    private suspend fun closeOldLink(address: String) {
+        if (address == NO_DEVICE_ADDRESS || address.isBlank()) {
+            Logger.i { "Disconnect asked: the connection is closed" }
+            radioInterfaceService.disconnect()
+        } else {
+            Logger.i { "Device change: the connection stays open" }
+            radioInterfaceService.disconnectForSwitch()
+        }
+    }
+
     /** What happens before the switch lock: a stop closes the link at once; a device open elsewhere is refused. */
     private suspend fun mayChooseDevice(address: String): Boolean {
         // A stop must not wait behind a slow switch that holds the lock (a database switch took seconds while a device
@@ -388,13 +399,7 @@ class RadioControllerImpl(
                 // the new device's database.
                 // On a change of device the one in use stays connected: its open connection goes to the background.
                 // Choosing no device is a disconnect, so the connection is closed.
-                if (address == NO_DEVICE_ADDRESS || address.isBlank()) {
-                    Logger.i { "Disconnect asked: the connection is closed" }
-                    radioInterfaceService.disconnect()
-                } else {
-                    Logger.i { "Device change: the connection stays open" }
-                    radioInterfaceService.disconnectForSwitch()
-                }
+                closeOldLink(address)
                 var writtenAdmission: LinkAdmissionState? = null
                 var replacedAdmission: LinkAdmissionState? = null
                 val admissionBefore = radioInterfaceService.linkAdmission.value
