@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- La actualizarea firmware-ului se pot alege manual mai multe dispozitive: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 au acum desen propriu.
 - T-Connect Pro, Feather DIY, WisMesh Dongle au acum desen propriu.
 - Raspberry Pi Pico 2 și Wio-E5 mini au acum desen propriu, cu pinii etichetați la mărire.

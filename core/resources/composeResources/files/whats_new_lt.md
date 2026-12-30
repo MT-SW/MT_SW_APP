@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Atnaujinant programinę įrangą rankiniu būdu galima pasirinkti daugiau įrenginių: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 dabar turi savo paveikslėlius.
 - T-Connect Pro, Feather DIY, WisMesh Dongle dabar turi savo paveikslėlius.
 - Raspberry Pi Pico 2 ir Wio-E5 mini dabar turi savo paveikslėlį, padidinus rodomi kontaktų pavadinimai.

@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Í uppfærslu fastbúnaðar má nú velja fleiri tæki handvirkt: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 fá nú eigin mynd.
 - T-Connect Pro, Feather DIY, WisMesh Dongle fá nú eigin mynd.
 - Raspberry Pi Pico 2 og Wio-E5 mini fá nú eigin mynd, með merktum pinnum þegar stækkað er.

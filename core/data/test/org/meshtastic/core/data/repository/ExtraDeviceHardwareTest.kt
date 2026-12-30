@@ -38,7 +38,21 @@ class ExtraDeviceHardwareTest {
     @Test
     fun `every extra board has what the updater needs`() {
         EXTRA_DEVICE_HARDWARE.forEach {
-            assertEquals(true, it.platformioTarget.isNotBlank() && it.architecture.startsWith("esp32"))
+            val known = it.architecture.startsWith("esp32") || it.architecture == "nrf52840"
+            assertEquals(true, it.platformioTarget.isNotBlank() && known)
         }
+    }
+
+    @Test
+    fun `no target is listed twice`() {
+        val targets = EXTRA_DEVICE_HARDWARE.map { it.platformioTarget }
+        assertEquals(targets.distinct(), targets)
+    }
+
+    @Test
+    fun `finds an added board by the target the radio reports`() {
+        val model = HardwareModel.RADIOMASTER_900_BANDIT_NANO.value
+        val target = "radiomaster_900_bandit_micro"
+        assertEquals(target, extraDeviceHardware(model, target)?.platformioTarget)
     }
 }

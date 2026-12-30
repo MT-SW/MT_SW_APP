@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Te përditësimi i firmware-it mund të zgjidhen me dorë më shumë pajisje: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 tani kanë figurën e vet.
 - T-Connect Pro, Feather DIY, WisMesh Dongle tani kanë figurën e vet.
 - Raspberry Pi Pico 2 dhe Wio-E5 mini tani kanë figurën e vet, me emrat e kunjave kur zmadhohet.

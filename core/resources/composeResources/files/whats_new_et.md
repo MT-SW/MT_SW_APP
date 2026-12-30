@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Püsivara uuendamisel saab käsitsi valida rohkem seadmeid: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 said oma pildi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle said oma pildi.
 - Raspberry Pi Pico 2 ja Wio-E5 mini said oma pildi, suurendatult on viigud nimetatud.

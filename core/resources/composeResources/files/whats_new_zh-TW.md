@@ -9,6 +9,7 @@
 - **電腦版：** startup.log 檔案會記錄每次啟動；若錯誤導致應用程式停止，訊息會說明原因並指出該檔案。
 - **電視版：** FOSS 版本的地圖可以使用遙控器操作。
 ## better | 改進
+- 韌體更新現在可以手動選擇更多裝置: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 現在有了自己的圖片。
 - T-Connect Pro, Feather DIY, WisMesh Dongle 現在有了自己的圖片。
 - Raspberry Pi Pico 2 與 Wio-E5 mini 現在有了自己的圖片，放大後顯示腳位名稱。

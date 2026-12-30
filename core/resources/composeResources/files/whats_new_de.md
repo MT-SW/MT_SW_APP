@@ -9,6 +9,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Beim Firmware-Update lassen sich jetzt mehr Geräte von Hand wählen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 haben jetzt eigene Bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle haben jetzt eigene Bilder.
 - Raspberry Pi Pico 2 und Wio-E5 mini haben jetzt ein eigenes Bild, vergrößert mit beschrifteten Pins.

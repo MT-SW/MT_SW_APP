@@ -9,6 +9,7 @@
 - **Комп’ютер:** файл startup.log записує кожен запуск; якщо помилка зупиняє застосунок, повідомлення називає причину і цей файл.
 - **ТВ:** карта у версії FOSS працює з пультом.
 ## better | Покращення
+- Під час оновлення прошивки можна вручну вибрати більше пристроїв: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 тепер мають власні малюнки.
 - T-Connect Pro, Feather DIY, WisMesh Dongle тепер мають власні малюнки.
 - Raspberry Pi Pico 2 і Wio-E5 mini тепер мають власний малюнок із підписаними виводами у збільшенні.

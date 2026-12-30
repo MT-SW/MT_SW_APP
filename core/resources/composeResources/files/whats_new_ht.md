@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Nan mizajou firmware a ou ka chwazi plis aparèy alamen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 gen pwòp imaj yo kounye a.
 - T-Connect Pro, Feather DIY, WisMesh Dongle gen pwòp imaj yo kounye a.
 - Raspberry Pi Pico 2 ak Wio-E5 mini gen pwòp imaj yo kounye a, ak non pin yo lè yo agrandi.

@@ -9,6 +9,7 @@
 - **컴퓨터:** 실행할 때마다 startup.log 파일에 기록됩니다. 오류로 앱이 멈추면 원인과 해당 파일을 알려주는 메시지가 나옵니다.
 - **TV:** FOSS 버전의 지도를 리모컨으로 조작할 수 있습니다.
 ## better | 개선
+- 펌웨어 업데이트에서 직접 선택할 수 있는 장치가 늘었습니다: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15에 전용 그림이 생겼습니다.
 - T-Connect Pro, Feather DIY, WisMesh Dongle에 전용 그림이 생겼습니다.
 - Raspberry Pi Pico 2와 Wio-E5 mini에 전용 그림이 생겼으며, 확대하면 핀 이름이 보입니다.

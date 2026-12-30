@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- A l’actualització del microprogramari es poden triar més aparells a mà: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ja tenen dibuix propi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ja tenen dibuix propi.
 - Raspberry Pi Pico 2 i Wio-E5 mini ja tenen dibuix propi, amb els pins etiquetats en ampliar-lo.

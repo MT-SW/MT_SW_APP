@@ -9,6 +9,7 @@
 - **الحاسوب:** ملف startup.log يسجّل كل تشغيل؛ وإذا أوقف خطأ التطبيق، تذكر رسالة السبب وهذا الملف.
 - **التلفاز:** الخريطة في إصدار FOSS تعمل مع جهاز التحكم.
 ## better | تحسينات
+- يمكن الآن اختيار أجهزة أكثر يدويًا في تحديث البرنامج الثابت: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - أصبح لكل من XIAO RP2040, XIAO RP2350, XIAO nRF54L15 صورته الخاصة.
 - أصبح لكل من T-Connect Pro, Feather DIY, WisMesh Dongle صورته الخاصة.
 - أصبح لكل من Raspberry Pi Pico 2 و Wio-E5 mini صورته الخاصة، مع أسماء الأطراف عند التكبير.

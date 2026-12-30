@@ -9,6 +9,7 @@
 - **Рачунар:** датотека startup.log бележи свако покретање; ако грешка заустави апликацију, порука наводи узрок и ову датотеку.
 - **ТВ:** мапа у FOSS верзији ради са даљинским управљачем.
 ## better | Побољшања
+- У ажурирању фирмвера могу се ручно изабрати додатни уређаји: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 сада имају своју слику.
 - T-Connect Pro, Feather DIY, WisMesh Dongle сада имају своју слику.
 - Raspberry Pi Pico 2 и Wio-E5 mini сада имају своју слику, са означеним пиновима при увећању.

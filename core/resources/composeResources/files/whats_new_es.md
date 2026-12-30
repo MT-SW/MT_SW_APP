@@ -9,6 +9,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- En la actualización del firmware se pueden elegir a mano más dispositivos: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ya tienen su propio dibujo.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ya tienen su propio dibujo.
 - Raspberry Pi Pico 2 y Wio-E5 mini ya tienen su propio dibujo, con los pines rotulados al ampliarlo.

@@ -22,8 +22,8 @@ import org.meshtastic.proto.HardwareModel
 /**
  * MT_SW: boards with released firmware files that the server's device list does not have. They live in the code, not in
  * the database, so a list refresh or a database migration cannot remove them; a server entry for the same model or
- * target wins. Target and architecture are the ones of the firmware's `platformio.ini`. All are ESP32 boards, so the
- * updater needs nothing more than these two to pick the file.
+ * target wins. Target and architecture are the ones of the firmware's `platformio.ini`; the updater needs nothing more
+ * than these two to pick the file. None has a SoftDevice set, so erasing an nRF52 one stays refused.
  */
 internal val EXTRA_DEVICE_HARDWARE: List<NetworkDeviceHardware> =
     listOf(
@@ -36,6 +36,19 @@ internal val EXTRA_DEVICE_HARDWARE: List<NetworkDeviceHardware> =
         // Their firmware reports PRIVATE_HW, so only the target of the connected radio tells them apart.
         extra(HardwareModel.PRIVATE_HW, "hackaday-communicator", "esp32-s3", "Hackaday Communicator"),
         extra(HardwareModel.PRIVATE_HW, "thinknode_g3", "esp32-s3", "ELECROW ThinkNode G3"),
+        extra(HardwareModel.PRIVATE_HW, "feather_diy", "nrf52840", "Feather DIY (nRF52840)", "feather_diy"),
+        // Released targets the list lacks: by hand they could not be picked. Their model may be listed already.
+        extra(HardwareModel.M5STACK, "m5stack-coreink", "esp32", "M5Stack CoreInk"),
+        extra(HardwareModel.RADIOMASTER_900_BANDIT, "radiomaster_900_bandit", "esp32", "RadioMaster 900 Bandit"),
+        extra(
+            HardwareModel.RADIOMASTER_900_BANDIT_NANO,
+            "radiomaster_900_bandit_micro",
+            "esp32",
+            "RadioMaster 900 Bandit Micro",
+            "radiomaster_900_bandit_micro",
+        ),
+        extra(HardwareModel.TLORA_V2_1_1P6, "tlora-v3-3-0-tcxo", "esp32", "LILYGO T-LoRa V2.1-1.6 TCXO"),
+        extra(HardwareModel.WIO_WM1110, "wio-sdk-wm1110", "nrf52840", "Seeed Wio-WM1110 Dev Kit"),
     )
 
 private fun extra(

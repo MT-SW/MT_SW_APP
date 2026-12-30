@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- U ažuriranju firmvera mogu se ručno odabrati dodatni uređaji: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 sada imaju vlastitu sliku.
 - T-Connect Pro, Feather DIY, WisMesh Dongle sada imaju vlastitu sliku.
 - Raspberry Pi Pico 2 i Wio-E5 mini sada imaju vlastitu sliku, s označenim pinovima pri uvećanju.

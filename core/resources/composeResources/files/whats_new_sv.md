@@ -9,6 +9,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Vid uppdatering av fast programvara kan fler enheter väljas för hand: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 har fått egna bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle har fått egna bilder.
 - Raspberry Pi Pico 2 och Wio-E5 mini har fått egna bilder, med stiftens namn när de förstoras.

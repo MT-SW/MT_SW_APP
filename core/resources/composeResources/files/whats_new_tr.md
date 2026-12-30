@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Yazılım güncellemesinde daha fazla cihaz elle seçilebilir: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 artık kendi çizimine sahip.
 - T-Connect Pro, Feather DIY, WisMesh Dongle artık kendi çizimine sahip.
 - Raspberry Pi Pico 2 ve Wio-E5 mini artık kendi çizimine sahip; büyütüldüğünde pin adları görünür.

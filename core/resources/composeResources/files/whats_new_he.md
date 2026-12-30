@@ -9,6 +9,7 @@
 - **מחשב:** קובץ startup.log רושם כל הפעלה; אם שגיאה עוצרת את האפליקציה, הודעה מציינת את הסיבה ואת הקובץ הזה.
 - **טלוויזיה:** המפה בגרסת FOSS עובדת עם שלט הרחוק.
 ## better | שיפורים
+- בעדכון הקושחה אפשר לבחור ידנית עוד מכשירים: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - ל-XIAO RP2040, XIAO RP2350, XIAO nRF54L15 יש כעת תמונה משלהם.
 - ל-T-Connect Pro, Feather DIY, WisMesh Dongle יש כעת תמונה משלהם.
 - ל-Raspberry Pi Pico 2 ול-Wio-E5 mini יש כעת תמונה משלהם, עם שמות הפינים בהגדלה.
