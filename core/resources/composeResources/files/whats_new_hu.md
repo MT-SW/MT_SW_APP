@@ -8,6 +8,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Mérések és pozícióelőzmények: egyetlen mentés gomb, utána választod a formátumot (CSV, TXT, HTML, JSON, PDF, útvonalnál GPX és KML is).
 - A csomópont részleteiből eltávolítottuk a bolti hivatkozásokat tartalmazó „Kérek egyet” szakaszt.
 - A(z) „Device links” képernyőt eltávolítottuk a beállításokból.
 - A másik személy csatornaüzenetén (hosszú nyomással megnyíló menü) az „Ellenőrzés az interneten” ugyanazt a felhőikont mutatja, mint a sajátján.
@@ -22,6 +23,8 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- Felső sáv telefonon: sok ikon esetén oldalra görgethetők, és nem szorítják ki a vissza nyilat.
+- Multiplexer: a hozzáférési jelszó rögtön látszik, a megosztás bekapcsolása előtt is.
 - Az ismétlődő mérések és csomagok már nem jelennek meg többször a listákban és a grafikonokon.
 - Csomópont részletei: a kis térkép és az alatta lévő gombok középen vannak, a kártya teljes szélességében.
 - Csevegés (minden változat): a beszélgetés megnyitásakor csak az új üzenetek csúsznak be egymás után, a közben küldött sajátjaiddal együtt; az olvasottak nem mozdulnak újra.

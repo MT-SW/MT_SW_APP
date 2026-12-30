@@ -8,6 +8,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- Tomhais agus stair suíomhanna: cnaipe sábhála amháin, ansin roghnaíonn tú an fhormáid (CSV, TXT, HTML, JSON, PDF, agus GPX agus KML don rian).
 - Baineadh an rannán „Ba mhaith liom ceann“ le naisc siopaí ó shonraí an nóid.
 - Baineadh an scáileán „Device links“ ó na socruithe.
 - Tá an deilbhín scamaill céanna ar „Seiceáil ar an idirlíon” do theachtaireacht cainéil duine eile (roghchlár an bhrú fhada) agus ar do theachtaireacht féin.
@@ -22,6 +23,8 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- An barra barr ar ghuthán: nuair a bhíonn go leor deilbhíní ann, scrollaíonn siad i leataobh agus ní bhrúnn siad an tsaighead siar amach.
+- Ilphléacsóir: feictear an focal faire rochtana láithreach, fiú sula gcuirtear an roinnt ar siúl.
 - Ní thaispeántar léamha agus paicéid dhúblacha arís agus arís eile i liostaí ná i gcairteacha.
 - Sonraí an nóid: tá an mionléarscáil agus na cnaipí fúithi sa lár, ar leithead iomlán an chárta.
 - Comhrá (gach leagan): nuair a osclaíonn tú comhrá, ní shleamhnaíonn isteach ach na teachtaireachtaí nua, ceann ar cheann, mar aon le do chuid féin a seoladh eatarthu; ní ghluaiseann na cinn léite arís.

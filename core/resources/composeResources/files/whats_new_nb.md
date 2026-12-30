@@ -8,6 +8,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Målinger og posisjonshistorikk: én lagreknapp, deretter velger du format (CSV, TXT, HTML, JSON, PDF, og for sporet også GPX og KML).
 - Delen «Jeg vil ha en» med butikklenker er fjernet fra nodedetaljene.
 - Skjermen «Device links» er fjernet fra innstillingene.
 - «Sjekk på internett» for andres kanalmelding (menyen ved langt trykk) har samme skyikon som for din egen.
@@ -22,6 +23,8 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- Topplinjen på telefon: når det er mange ikoner, kan de rulles sidelengs og skyver ikke bort tilbakepilen.
+- Multiplekser: tilgangspassordet vises med en gang, også før deling er slått på.
 - Gjentatte målinger og pakker vises ikke lenger flere ganger i lister og grafer.
 - Nodedetaljer: minikartet og knappene under det står midtstilt i hele kortets bredde.
 - Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.

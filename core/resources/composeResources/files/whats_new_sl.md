@@ -8,6 +8,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Meritve in zgodovina položajev: en gumb za shranjevanje, nato izberete obliko (CSV, TXT, HTML, JSON, PDF, za sled pa tudi GPX in KML).
 - Iz podrobnosti vozlišča je odstranjen razdelek »Želim enega« s povezavami do trgovin.
 - Iz nastavitev je odstranjen zaslon »Device links«.
 - Pri tuji sporočilu v kanalu (meni z dolgim pritiskom) „Preveri na internetu“ kaže isto ikono oblaka kot pri lastnem.
@@ -22,6 +23,8 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- Zgornja vrstica na telefonu: če je ikon veliko, se pomikajo vstran in ne izrinejo puščice nazaj.
+- Multiplekser: geslo za dostop je vidno takoj, tudi pred vklopom deljenja.
 - Ponovljene meritve in paketi se na seznamih in grafih ne prikazujejo več večkrat.
 - Podrobnosti vozlišča: mali zemljevid in gumbi pod njim so na sredini, čez celotno širino kartice.
 - Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.

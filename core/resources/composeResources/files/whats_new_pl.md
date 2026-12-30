@@ -8,6 +8,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Pomiary i historia pozycji: jeden przycisk zapisu, po naciśnięciu wybierasz format (CSV, TXT, HTML, JSON, PDF, a dla trasy też GPX i KML).
 - Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła.
 - Usunięty ekran „Linki urządzenia” w Ustawieniach.
 - „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
@@ -22,6 +23,8 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- Górny pasek na telefonie: gdy ikon jest dużo, przewijają się na boki i nie wypychają strzałki wstecz.
+- Multiplexer: „Hasło dostępu” widać od razu, także przed włączeniem udostępniania.
 - Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.
 - Szczegóły węzła: minimapa i przyciski pod nią są na środku, na całą szerokość karty.
 - Czat (wszystkie wersje): po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.

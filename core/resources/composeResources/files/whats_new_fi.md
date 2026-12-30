@@ -8,6 +8,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- Mittaukset ja sijaintihistoria: yksi tallennuspainike, sitten valitset muodon (CSV, TXT, HTML, JSON, PDF ja reitille myös GPX ja KML).
 - Solmun tiedoista on poistettu kauppalinkkejä sisältänyt ”Haluan tällaisen” -osio.
 - Näkymä ”Laitteen linkit” on poistettu asetuksista.
 - Toisen henkilön kanavaviestissä (valikko pitkällä painalluksella) „Tarkista internetistä“ näyttää saman pilvikuvakkeen kuin omassa viestissä.
@@ -22,6 +23,8 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- Puhelimen yläpalkki: kun kuvakkeita on paljon, ne vierivät sivulle eivätkä työnnä takaisin-nuolta pois.
+- Multiplekseri: käyttösalasana näkyy heti, myös ennen jakamisen käynnistämistä.
 - Toistuvat lukemat ja paketit eivät enää näy luetteloissa ja kaavioissa moneen kertaan.
 - Solmun tiedot: pienoiskartta ja sen alla olevat painikkeet ovat keskellä kortin koko leveydellä.
 - Keskustelu (kaikki versiot): kun avaat keskustelun, vain uudet viestit liukuvat esiin yksi kerrallaan omien väliin lähetettyjen viestien kanssa; jo luetut eivät enää liiku uudelleen.

@@ -8,6 +8,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Misure e cronologia delle posizioni: un solo pulsante di salvataggio, poi scegli il formato (CSV, TXT, HTML, JSON, PDF e per il percorso anche GPX e KML).
 - La sezione «Ne voglio uno» con i link ai negozi è stata rimossa dai dettagli del nodo.
 - La schermata «Link dispositivi» è stata rimossa dalle impostazioni.
 - «Verifica su internet» per il messaggio di un altro nel canale (il menu con pressione prolungata) ha la stessa icona a nuvola dei propri messaggi.
@@ -22,6 +23,8 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- Barra superiore sul telefono: quando le icone sono molte scorrono di lato e non spingono più via la freccia indietro.
+- Multiplexer: la password di accesso si vede subito, anche prima di attivare la condivisione.
 - Le letture e i pacchetti ripetuti non compaiono più volte negli elenchi e nei grafici.
 - Dettagli del nodo: la minimappa e i pulsanti sotto sono al centro, per tutta la larghezza della scheda.
 - Chat (tutte le versioni): aprendo una conversazione entrano uno alla volta solo i messaggi nuovi, insieme ai tuoi inviati nel frattempo; quelli già letti non si muovono più.

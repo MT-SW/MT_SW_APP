@@ -8,6 +8,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- Measurements and position history: one save button, then you pick the format (CSV, TXT, HTML, JSON, PDF, and for the track also GPX and KML).
 - The “I want one” section with shop links is removed from node details.
 - The “Device Links” screen is removed from Settings.
 - “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
@@ -22,6 +23,8 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- Top bar on a phone: when there are many icons they scroll sideways and no longer push the back arrow off.
+- Multiplexer: the access password is shown right away, also before sharing is turned on.
 - Repeated readings and packets no longer show up several times in lists and charts.
 - Node details: the minimap and the buttons below it are centred and span the whole card.
 - Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.

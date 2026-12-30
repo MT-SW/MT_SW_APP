@@ -8,6 +8,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Mesures i historial de posicions: un sol botó per desar i després tries el format (CSV, TXT, HTML, JSON, PDF, i per al recorregut també GPX i KML).
 - S’ha eliminat la secció «En vull un» amb enllaços a botigues dels detalls del node.
 - S’ha eliminat la pantalla «Device links» de la configuració.
 - «Comprova a Internet» per al missatge d’una altra persona al canal (el menú de prémer llarg) té la mateixa icona de núvol que per al propi.
@@ -22,6 +23,8 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- Barra superior al telèfon: quan hi ha moltes icones es desplacen de costat i ja no treuen la fletxa enrere.
+- Multiplexor: la contrasenya d’accés es veu de seguida, també abans d’activar la compartició.
 - Les lectures i els paquets repetits ja no apareixen diverses vegades a les llistes ni als gràfics.
 - Detalls del node: el minimapa i els botons de sota són al centre i ocupen tota l’amplada de la targeta.
 - Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.

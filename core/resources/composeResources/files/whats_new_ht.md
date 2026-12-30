@@ -8,6 +8,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Mezi ak istwa pozisyon: yon sèl bouton pou anrejistre, apre sa ou chwazi fòma a (CSV, TXT, HTML, JSON, PDF, e pou chemen an GPX ak KML tou).
 - Yo retire seksyon « Mwen ta vle youn » ak lyen magazen yo nan detay nœud la.
 - Yo retire ekran « Device links » nan paramèt yo.
 - „Verifye sou entènèt” pou yon mesaj chanèl yon lòt moun (meni ki louvri ak yon long peze) gen menm ikòn nwaj la tankou pou pa w.
@@ -22,6 +23,8 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- Ba anwo a sou telefòn: lè gen anpil ikòn, yo glise sou kote epi yo pa pouse flèch retou a deyò.
+- Multiplexer: modpas aksè a parèt touswit, menm anvan ou aktive pataj la.
 - Lekti ak pake ki repete yo pa parèt plizyè fwa ankò nan lis yo ak graf yo.
 - Detay nœud la: ti kat la ak bouton ki anba li yo nan mitan, sou tout lajè kat la.
 - Chat (tout vèsyon): lè ou louvri yon konvèsasyon, se sèlman nouvo mesaj yo ki glise antre youn apre lòt, ansanm ak pa w yo voye ant yo; mesaj ou li deja yo pa deplase ankò.

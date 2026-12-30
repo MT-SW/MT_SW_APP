@@ -8,6 +8,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- Medições e histórico de posições: um só botão de guardar e depois escolhe o formato (CSV, TXT, HTML, JSON, PDF e, no percurso, também GPX e KML).
 - A secção «Quero um» com ligações para lojas foi retirada dos detalhes do nó.
 - O ecrã «Ligações do dispositivo» foi retirado das definições.
 - «Verificar na internet» para a mensagem de outra pessoa num canal (o menu de toque longo) tem o mesmo ícone de nuvem que para a sua própria.
@@ -22,6 +23,8 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- Barra superior no telefone: quando há muitos ícones, deslizam para o lado e já não empurram a seta de voltar.
+- Multiplexador: a palavra-passe de acesso vê-se logo, mesmo antes de ativar a partilha.
 - As leituras e os pacotes repetidos já não aparecem várias vezes nas listas e nos gráficos.
 - Detalhes do nó: o minimapa e os botões por baixo estão ao centro, em toda a largura do cartão.
 - Conversa (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, juntamente com as suas enviadas pelo meio; as já lidas não voltam a mover-se.

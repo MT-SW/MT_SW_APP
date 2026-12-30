@@ -8,6 +8,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- Merania a história polôh: jedno tlačidlo uloženia, potom vyberiete formát (CSV, TXT, HTML, JSON, PDF a pri trase aj GPX a KML).
 - Z podrobností uzla bola odstránená sekcia „Chcem taký“ s odkazmi na obchody.
 - Z nastavení bola odstránená obrazovka „Device links“.
 - Položka „Kontrola na internete“ pri cudzej správe v kanáli (ponuka dlhým stlačením) má rovnakú ikonu oblaku ako pri vlastnej.
@@ -22,6 +23,8 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- Horná lišta v telefóne: keď je ikon veľa, posúvajú sa do strán a nevytlačia šípku späť.
+- Multiplexer: prístupové heslo vidno hneď, aj pred zapnutím zdieľania.
 - Opakované hodnoty a pakety sa už v zoznamoch a grafoch nezobrazujú viackrát.
 - Podrobnosti uzla: minimapa a tlačidlá pod ňou sú v strede, na celú šírku karty.
 - Čet (všetky verzie): po otvorení konverzácie postupne prichádzajú len nové správy aj s vašimi odoslanými medzi nimi; prečítané sa už znova nehýbu.

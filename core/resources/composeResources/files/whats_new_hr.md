@@ -8,6 +8,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Mjerenja i povijest položaja: jedan gumb za spremanje, zatim birate format (CSV, TXT, HTML, JSON, PDF, a za trag i GPX i KML).
 - Iz pojedinosti čvora uklonjen je odjeljak „Želim jedan“ s poveznicama na trgovine.
 - Zaslon „Device links“ uklonjen je iz postavki.
 - Za tuđu poruku u kanalu (izbornik dugim pritiskom) „Provjeri na internetu“ ima istu ikonu oblaka kao za vlastitu.
@@ -22,6 +23,8 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- Gornja traka na telefonu: kad je ikona mnogo, listaju se u stranu i više ne istiskuju strelicu natrag.
+- Multiplekser: lozinka za pristup vidi se odmah, i prije uključivanja dijeljenja.
 - Ponovljena očitanja i paketi više se ne prikazuju po nekoliko puta na popisima i grafovima.
 - Pojedinosti čvora: mala karta i gumbi ispod nje su u sredini, preko cijele širine kartice.
 - Razgovor (sve verzije): pri otvaranju razgovora jedna po jedna ulaze samo nove poruke, zajedno s vašima poslanima između njih; pročitane se više ne pomiču ponovno.

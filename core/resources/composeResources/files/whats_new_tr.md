@@ -8,6 +8,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Ölçümler ve konum geçmişi: tek bir kaydet düğmesi, ardından biçimi seçersiniz (CSV, TXT, HTML, JSON, PDF, iz için ayrıca GPX ve KML).
 - Düğüm ayrıntılarından mağaza bağlantılı “Bundan istiyorum” bölümü kaldırıldı.
 - “Device links” ekranı ayarlardan kaldırıldı.
 - Başkasının kanal mesajında (uzun basma menüsü) bulunan „İnternette kontrol et“ seçeneği, kendi mesajınızdakiyle aynı bulut simgesine sahiptir.
@@ -22,6 +23,8 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- Telefonda üst çubuk: simge çok olunca yana kaydırılır ve geri okunu artık dışarı itmez.
+- Çoğullayıcı: erişim parolası paylaşım açılmadan önce de hemen görünür.
 - Yinelenen ölçümler ve paketler artık listelerde ve grafiklerde birkaç kez görünmüyor.
 - Düğüm ayrıntıları: küçük harita ve altındaki düğmeler ortada, kartın tüm genişliğinde.
 - Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.

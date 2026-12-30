@@ -8,6 +8,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Matjet dhe historia e pozicioneve: një buton ruajtjeje, pastaj zgjidhni formatin (CSV, TXT, HTML, JSON, PDF, dhe për gjurmën edhe GPX e KML).
 - Seksioni «Dua një» me lidhje dyqanesh u hoq nga hollësitë e nyjës.
 - Ekrani «Device links» u hoq nga cilësimet.
 - „Kontrollo në internet” për një mesazh kanali të një tjetri (menyja me shtypje të gjatë) ka të njëjtën ikonë resi si për mesazhin tuaj.
@@ -22,6 +23,8 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- Shiriti i sipërm në telefon: kur ikonat janë shumë, lëvizin anash dhe nuk e nxjerrin më shigjetën prapa.
+- Multiplekser: fjalëkalimi i hyrjes shihet menjëherë, edhe para se të ndizet ndarja.
 - Leximet dhe paketat e përsëritura nuk shfaqen më disa herë në lista dhe grafikë.
 - Detajet e nyjës: harta e vogël dhe butonat poshtë saj janë në mes, në gjithë gjerësinë e kartës.
 - Biseda (të gjitha versionet): kur hapni një bisedë, hyjnë një nga një vetëm mesazhet e reja, bashkë me tuajat të dërguara mes tyre; të lexuarat nuk lëvizin më.

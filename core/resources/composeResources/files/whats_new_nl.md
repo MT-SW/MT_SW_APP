@@ -8,6 +8,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- Metingen en positiegeschiedenis: één opslagknop, daarna kies je het formaat (CSV, TXT, HTML, JSON, PDF, en voor de route ook GPX en KML).
 - Het onderdeel „Ik wil er een” met winkellinks is uit de nodedetails verwijderd.
 - Het scherm „Device links” is uit de instellingen verwijderd.
 - „Controleren op internet“ bij een kanaalbericht van iemand anders (het menu bij lang drukken) heeft hetzelfde wolkpictogram als bij je eigen bericht.
@@ -22,6 +23,8 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- Bovenbalk op de telefoon: bij veel pictogrammen schuiven ze opzij en duwen ze de terugpijl niet meer weg.
+- Multiplexer: het toegangswachtwoord is meteen zichtbaar, ook voordat delen aanstaat.
 - Herhaalde metingen en pakketten verschijnen niet meer meerdere keren in lijsten en grafieken.
 - Nodedetails: de minikaart en de knoppen eronder staan in het midden, over de volle breedte van de kaart.
 - Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.

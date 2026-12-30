@@ -8,6 +8,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- Medições e histórico de posições: um único botão de salvar e depois você escolhe o formato (CSV, TXT, HTML, JSON, PDF e, no trajeto, também GPX e KML).
 - A seção “Quero um” com links de lojas foi removida dos detalhes do nó.
 - A tela “Device links” foi removida das configurações.
 - «Verificar na internet» para a mensagem de outra pessoa no canal (o menu de toque longo) tem o mesmo ícone de nuvem que para a sua própria.
@@ -22,6 +23,8 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- Barra superior no celular: quando há muitos ícones, eles rolam para o lado e não empurram mais a seta de voltar.
+- Multiplexador: a senha de acesso aparece logo, mesmo antes de ligar o compartilhamento.
 - Leituras e pacotes repetidos não aparecem mais várias vezes nas listas e nos gráficos.
 - Detalhes do nó: o minimapa e os botões abaixo dele ficam centralizados, na largura toda do cartão.
 - Chat (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, junto com as suas enviadas entre elas; as já lidas não se movem de novo.

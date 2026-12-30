@@ -8,6 +8,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Matavimai ir pozicijų istorija: vienas įrašymo mygtukas, tada pasirenkate formatą (CSV, TXT, HTML, JSON, PDF, o maršrutui ir GPX bei KML).
 - Iš mazgo informacijos pašalintas skyrius „Noriu tokio“ su parduotuvių nuorodomis.
 - Iš nustatymų pašalintas ekranas „Device links“.
 - Kito vartotojo kanalo žinutei (meniu ilgu paspaudimu) „Patikrinti internete“ rodo tą pačią debesies piktogramą kaip ir savo žinutei.
@@ -22,6 +23,8 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- Viršutinė juosta telefone: kai piktogramų daug, jos slenkamos į šoną ir nebeišstumia rodyklės atgal.
+- Multiplekseris: prieigos slaptažodis matomas iškart, net prieš įjungiant bendrinimą.
 - Pasikartojantys rodmenys ir paketai sąrašuose ir grafikuose nebėra rodomi po kelis kartus.
 - Mazgo informacija: mažasis žemėlapis ir mygtukai po juo yra viduryje, per visą kortelės plotį.
 - Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.

@@ -8,6 +8,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- Măsurători și istoricul pozițiilor: un singur buton de salvare, apoi alegi formatul (CSV, TXT, HTML, JSON, PDF, iar pentru traseu și GPX și KML).
 - Secțiunea „Vreau unul” cu linkuri spre magazine a fost eliminată din detaliile nodului.
 - Ecranul „Device links” a fost eliminat din setări.
 - „Verifică pe internet” pentru mesajul altcuiva de pe canal (meniul de apăsare lungă) are aceeași pictogramă de nor ca pentru al tău.
@@ -22,6 +23,8 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- Bara de sus pe telefon: când sunt multe pictograme, se derulează lateral și nu mai scot săgeata înapoi.
+- Multiplexor: parola de acces se vede imediat, și înainte de a porni partajarea.
 - Citirile și pachetele repetate nu mai apar de mai multe ori în liste și grafice.
 - Detalii nod: mini-harta și butoanele de sub ea sunt la mijloc, pe toată lățimea cardului.
 - Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.

@@ -8,6 +8,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Mõõtmised ja asukohaajalugu: üks salvestusnupp, seejärel valid vormingu (CSV, TXT, HTML, JSON, PDF ning raja jaoks ka GPX ja KML).
 - Sõlme üksikasjadest eemaldati jaotis „Tahan ühte“ poodide linkidega.
 - Seadetest eemaldati kuva „Seadme lingid“.
 - Teise inimese kanalisõnumi puhul (menüü pikal vajutusel) on „Kontroll internetis“ sama pilvikoon kui oma sõnumi puhul.
@@ -22,6 +23,8 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- Ülariba telefonis: kui ikoone on palju, saab neid külgsuunas kerida ja need ei lükka tagasinoolt välja.
+- Multiplekser: juurdepääsuparool on kohe näha, ka enne jagamise sisselülitamist.
 - Korduvaid näite ja pakette ei kuvata enam loendites ega graafikutel mitu korda.
 - Sõlme üksikasjad: minikaart ja selle all olevad nupud on keskel, kogu kaardi laiuses.
 - Vestlus (kõik versioonid): vestluse avamisel libisevad ükshaaval sisse ainult uued sõnumid koos nende vahel saadetud enda omadega; loetud sõnumid enam uuesti ei liigu.

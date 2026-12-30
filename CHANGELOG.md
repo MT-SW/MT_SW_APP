@@ -136,6 +136,9 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Model 3D z bananem (komputer).** Widok sam oddala się tak, żeby oba się zmieściły.
 * **Wersja w przeglądarce:** pakiety zapisują się szybciej na słabszych lub zajętych komputerach.
 * **Nowy silnik mapy.** Mapa korzysta z przebudowanego silnika na wszystkich urządzeniach; wygląd i obsługa zostają takie same.
+- Pomiary i historia pozycji: jeden przycisk zapisu, po naciśnięciu wybierasz format (CSV, TXT, HTML, JSON, PDF, a dla trasy też GPX i KML).
+- Górny pasek na telefonie: gdy ikon jest dużo, przewijają się na boki i nie wypychają strzałki wstecz.
+- Multiplexer: „Hasło dostępu” widać od razu, także przed włączeniem udostępniania.
 - Modele AI na liście są ułożone od najmniejszego do największego.
 * **Listy wyboru rozwijają się spod przycisku (wszystkie wersje).** Lista ma szerokość przycisku i wysuwa się spod niego wolniej, tak że widać rozwijanie; przy zamykaniu zwija się z powrotem. Gdy tekst się nie mieści, lista płynnie rozszerza się z szerokości przycisku. Długie listy się przewijają i nie wychodzą poza ekran.
 * **Spokojniejsze przewijanie list (wszystkie wersje).** Ponowne naciśnięcie zakładki węzłów lub wiadomości przewija listę na górę jednym płynnym ruchem, bez przeskoków; im dalej od góry, tym trochę dłużej, z wyraźnym hamowaniem na końcu. Machnięcie palcem w dół ma ograniczoną prędkość. Szybkość ustawisz suwakiem „Szybkość przewijania list” w Funkcje MT_SW → Wygląd.
@@ -1510,6 +1513,9 @@ The main things of every version, split by kind of change (the "What's new in th
 * **3D model with the banana (desktop).** The view moves back so both fit.
 * **Web version:** packets are saved faster on slow or busy computers.
 * **New map engine.** The map uses a rebuilt engine on all devices; its look and controls stay the same.
+- Measurements and position history: one save button, then you pick the format (CSV, TXT, HTML, JSON, PDF, and for the track also GPX and KML).
+- Top bar on a phone: when there are many icons they scroll sideways and no longer push the back arrow off.
+- Multiplexer: the access password is shown right away, also before sharing is turned on.
 - AI models in the list are ordered from the smallest to the biggest.
 * **Lists unroll from under their button (all versions).** A list is as wide as its button and slides out from under it more slowly, so the unrolling is visible; on closing it rolls back. When a text does not fit, the list widens smoothly from the width of the button. Long lists scroll and never leave the screen.
 * **Calmer list scrolling (all versions).** Pressing the node or message tab again now takes the list back to the top in one smooth motion, with no skips; the farther down you are, the slightly longer it takes, braking visibly at the end. A downward flick has a speed limit. Set the speed with the “List scrolling speed” slider in MT_SW features → Look.

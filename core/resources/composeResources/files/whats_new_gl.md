@@ -8,6 +8,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- Medicións e historial de posicións: un só botón de gardar e despois elixes o formato (CSV, TXT, HTML, JSON, PDF, e para o percorrido tamén GPX e KML).
 - Retirouse dos detalles do nodo a sección «Quero un» con ligazóns a tendas.
 - Retirouse dos axustes a pantalla «Device links».
 - «Comprobar en internet» para a mensaxe doutra persoa no canal (o menú de premer longo) ten a mesma icona de nube que para a propia.
@@ -22,6 +23,8 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- Barra superior no teléfono: se hai moitas iconas, desprázanse de lado e xa non botan fóra a frecha de volver.
+- Multiplexor: o contrasinal de acceso vese de contado, tamén antes de activar a compartición.
 - As lecturas e os paquetes repetidos xa non aparecen varias veces nas listas nin nos gráficos.
 - Detalles do nodo: o minimapa e os botóns de abaixo están no centro, en todo o ancho da tarxeta.
 - Chat (todas as versións): ao abrir unha conversa só entran, unha a unha, as mensaxes novas, xunto coas túas enviadas entre elas; as xa lidas non se volven mover.

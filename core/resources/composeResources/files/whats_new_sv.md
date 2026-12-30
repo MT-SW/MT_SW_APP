@@ -8,6 +8,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Mätningar och positionshistorik: en spara-knapp, sedan väljer du format (CSV, TXT, HTML, JSON, PDF och för spåret även GPX och KML).
 - Avsnittet ”Jag vill ha en” med butikslänkar har tagits bort från noddetaljerna.
 - Skärmen ”Device links” har tagits bort från inställningarna.
 - ”Kontrollera på internet” för andras kanalmeddelande (menyn vid långt tryck) har samma molnikon som för ditt eget.
@@ -22,6 +23,8 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- Övre fältet på telefonen: när ikonerna är många kan de rullas i sidled och trycker inte bort bakåtpilen.
+- Multiplexer: åtkomstlösenordet syns direkt, även innan delningen är påslagen.
 - Upprepade mätvärden och paket visas inte längre flera gånger i listor och diagram.
 - Noddetaljer: minikartan och knapparna under den ligger i mitten över kortets hela bredd.
 - Chatt (alla versioner): när du öppnar en konversation glider bara de nya meddelandena in ett i taget, tillsammans med dina egna som skickats emellan; lästa meddelanden rör sig inte igen.

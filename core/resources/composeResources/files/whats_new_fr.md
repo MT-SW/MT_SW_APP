@@ -8,6 +8,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Mesures et historique des positions : un seul bouton d’enregistrement, puis vous choisissez le format (CSV, TXT, HTML, JSON, PDF, et pour le tracé aussi GPX et KML).
 - La section « J’en veux un » avec les liens vers des boutiques est retirée des détails du nœud.
 - L’écran « Liens de l'appareil » est retiré des réglages.
 - « Vérifier sur internet » pour le message du canal d’un autre (le menu d’appui long) a la même icône de nuage que pour le vôtre.
@@ -22,6 +23,8 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- Barre du haut sur téléphone : quand il y a beaucoup d’icônes, elles défilent sur le côté sans chasser la flèche de retour.
+- Multiplexeur : le mot de passe d’accès est visible tout de suite, même avant d’activer le partage.
 - Les mesures et les paquets répétés ne s’affichent plus plusieurs fois dans les listes et les graphiques.
 - Détails du nœud : la mini-carte et les boutons en dessous sont centrés, sur toute la largeur de la carte.
 - Discussion (toutes les versions) : à l’ouverture d’une conversation, seuls les nouveaux messages arrivent un à un, avec les vôtres envoyés entre eux ; les messages déjà lus ne bougent plus.

@@ -8,6 +8,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Mælingar og staðsetningarsaga: einn vistunarhnappur og svo velurðu snið (CSV, TXT, HTML, JSON, PDF og fyrir slóð líka GPX og KML).
 - Hlutinn „Mig langar í eitt“ með verslunartenglum var fjarlægður úr upplýsingum hnúts.
 - Skjárinn „Device links“ var fjarlægður úr stillingum.
 - „Athuga á netinu“ fyrir skilaboð annars manns í rás (valmyndin við langa ýtingu) hefur sama skýjatákn og fyrir eigin skilaboð.
@@ -22,6 +23,8 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- Efsta stikan í síma: þegar táknin eru mörg er hægt að skruna þeim til hliðar og þau ýta ekki bakörinni út.
+- Margfaldari: aðgangsorðið sést strax, líka áður en kveikt er á deilingu.
 - Endurteknir aflestrar og pakkar birtast ekki lengur oft í listum og gröfum.
 - Upplýsingar um hnút: smákortið og hnapparnir fyrir neðan eru fyrir miðju, yfir alla breidd spjaldsins.
 - Spjall (allar útgáfur): þegar samtal er opnað renna aðeins nýju skilaboðin inn eitt af öðru, ásamt þínum sem send voru á milli; lesin skilaboð hreyfast ekki aftur.

@@ -8,6 +8,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Messwerte und Positionsverlauf: eine Speichern-Taste, danach wählst du das Format (CSV, TXT, HTML, JSON, PDF, für die Strecke auch GPX und KML).
 - Der Abschnitt „Ich will eins“ mit Shop-Links wurde aus den Knotendetails entfernt.
 - Der Bildschirm „Device links“ wurde aus den Einstellungen entfernt.
 - „Im Internet prüfen“ bei der Nachricht eines anderen im Kanal (das Menü beim langen Drücken) hat dasselbe Wolkensymbol wie bei der eigenen.
@@ -22,6 +23,8 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- Obere Leiste am Telefon: Viele Symbole lassen sich seitlich scrollen und verdrängen den Zurück-Pfeil nicht mehr.
+- Multiplexer: Das Zugangspasswort ist sofort sichtbar, auch bevor die Freigabe eingeschaltet ist.
 - Wiederholte Messwerte und Pakete erscheinen in Listen und Diagrammen nicht mehr mehrfach.
 - Knotendetails: Die Minikarte und die Schaltflächen darunter stehen mittig über die ganze Kartenbreite.
 - Chat (alle Versionen): Beim Öffnen einer Unterhaltung gleiten nur die neuen Nachrichten nacheinander herein, samt den eigenen, die dazwischen gesendet wurden; Gelesenes bewegt sich nicht erneut.
