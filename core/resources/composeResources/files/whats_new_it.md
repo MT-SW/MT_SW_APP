@@ -10,6 +10,7 @@
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 e CoreS3 ora hanno un disegno proprio.
+- I nodi in esecuzione su un Raspberry Pi o un altro computer Linux mostrano, al posto del punto interrogativo, l’immagine di un Raspberry Pi 5 con scheda LoRa; nei dettagli del nodo si può ingrandire per vedere le schede, i connettori e i pin.
 - L’aggiornamento del firmware ora scarica da sé il file anche per: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - L’elenco dei nodi pesa meno sul dispositivo con una cronologia lunga.
 - Nei dettagli del nodo, l’hardware proprio o sconosciuto mostra l’immagine di un dispositivo sconosciuto.

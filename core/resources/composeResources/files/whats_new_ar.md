@@ -10,6 +10,7 @@
 - **التلفاز:** الخريطة في إصدار FOSS تعمل مع جهاز التحكم.
 ## better | تحسينات
 - أصبح لأجهزة Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic وCore2 وCoreS3 رسوماتها الخاصة.
+- العُقد العاملة على Raspberry Pi أو أي حاسوب Linux آخر تعرض الآن صورة Raspberry Pi 5 مع لوحة LoRa بدلًا من علامة الاستفهام؛ ويمكن تكبيرها في تفاصيل العقدة لرؤية اللوحات والمنافذ والدبابيس.
 - أصبح تحديث البرنامج الثابت ينزّل الملف تلقائيًا أيضًا لـ: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - قائمة العقد أخف على الجهاز عند وجود سجل طويل متراكم.
 - تعرض تفاصيل العقدة صورة جهاز غير معروف للعتاد الخاص أو المجهول.

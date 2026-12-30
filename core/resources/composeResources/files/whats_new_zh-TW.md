@@ -10,6 +10,7 @@
 - **電視版：** FOSS 版本的地圖可以使用遙控器操作。
 ## better | 改進
 - Heltec Capsule Sensor V3、Heltec HRU-3601、M5Stack CoreBasic、Core2 和 CoreS3 現在有了自己的圖片。
+- 執行於 Raspberry Pi 或其他 Linux 電腦的節點，現在顯示搭載 LoRa 擴充板的 Raspberry Pi 5 圖片，而非問號；在節點詳情中可放大查看電路板、接頭與接腳。
 - 韌體更新現在也能為下列裝置自動下載檔案：CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3。
 - 歷史紀錄很多時，節點清單對裝置的負擔更小。
 - 節點詳情中，自製或未知硬體會顯示未知裝置圖片。

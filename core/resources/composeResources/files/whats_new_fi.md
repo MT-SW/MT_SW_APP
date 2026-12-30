@@ -10,6 +10,7 @@
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ja CoreS3 saivat omat kuvat.
+- Raspberry Pi:llä tai muulla Linux-tietokoneella toimivat solmut näyttävät kysymysmerkin sijaan kuvan Raspberry Pi 5:stä LoRa-lisäkortilla; solmun tiedoissa sen voi suurentaa ja nähdä piirilevyt, liittimet ja nastat.
 - Laiteohjelmiston päivitys lataa nyt tiedoston itse myös laitteille: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Solmuluettelo kuormittaa laitetta vähemmän, kun historiaa on kertynyt paljon.
 - Solmun tiedoissa omalla tai tuntemattomalla laitteistolla on tuntemattoman laitteen kuva.

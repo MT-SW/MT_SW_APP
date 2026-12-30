@@ -10,6 +10,7 @@
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 und CoreS3 haben jetzt eigene Bilder.
+- Knoten auf einem Raspberry Pi oder einem anderen Linux-Rechner zeigen statt eines Fragezeichens ein Bild eines Raspberry Pi 5 mit LoRa-Aufsatz; in den Knotendetails lässt es sich vergrößern, um Platinen, Anschlüsse und Pins zu sehen.
 - Das Firmware-Update lädt die Datei jetzt auch für diese Geräte selbst: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Die Knotenliste belastet das Gerät bei langem Verlauf weniger.
 - In den Knotendetails hat eigene oder unbekannte Hardware das Bild eines unbekannten Geräts.

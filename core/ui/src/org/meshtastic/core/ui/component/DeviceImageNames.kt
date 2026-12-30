@@ -87,6 +87,8 @@ internal val DEVICE_IMAGE_NAMES: Set<String> =
         "nodara",
         "pico",
         "picomputer-s3",
+        "portduino-duzy",
+        "portduino",
         "promicro",
         "radiomaster_900_bandit_nano",
         "rak-wismesh-tap-v2",

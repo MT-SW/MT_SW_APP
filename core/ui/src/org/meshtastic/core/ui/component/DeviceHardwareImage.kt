@@ -69,6 +69,10 @@ fun unlistedDeviceHardware(hwModel: Int): DeviceHardware = DeviceHardware(
     platformioTarget = HardwareModel.fromValue(hwModel)?.name?.lowercase()?.replace('_', '-').orEmpty(),
 )
 
+/** MT_SW: whether our picture of [deviceHardware] also has a fuller drawing, worth opening on the whole screen. */
+fun hasFullDeviceDrawing(deviceHardware: DeviceHardware): Boolean =
+    bundledDeviceImageName(deviceHardware)?.let { "$it-duzy" in DEVICE_IMAGE_NAMES } == true
+
 /**
  * MT_SW: of the two drawings of one device, the cased one or the bare board ([boardOnly]); [name] itself when we have
  * only one.

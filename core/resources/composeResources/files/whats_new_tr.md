@@ -10,6 +10,7 @@
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ve CoreS3 artık kendi çizimlerine sahip.
+- Raspberry Pi veya başka bir Linux bilgisayarda çalışan düğümler soru işareti yerine LoRa kartlı bir Raspberry Pi 5 görseli gösterir; düğüm ayrıntılarında büyütülüp kartlar, bağlantılar ve pinler görülebilir.
 - Donanım yazılımı güncellemesi artık şunlar için de dosyayı kendisi indiriyor: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Uzun geçmiş biriktiğinde düğüm listesi cihazı daha az yorar.
 - Düğüm ayrıntılarında özel veya bilinmeyen donanım için bilinmeyen cihaz resmi gösterilir.

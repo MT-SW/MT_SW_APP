@@ -10,6 +10,7 @@
 - **ТВ:** карта ў версіі FOSS працуе з пультом.
 ## better | Паляпшэнні
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 і CoreS3 цяпер маюць уласныя малюнкі.
+- Вузлы на Raspberry Pi і іншых камп’ютарах з Linux замест пытальніка паказваюць выяву Raspberry Pi 5 з LoRa-платай; у падрабязнасцях вузла яе можна павялічыць і ўбачыць платы, раздымы і кантакты.
 - Абнаўленне прашыўкі цяпер само спампоўвае файл таксама для: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Спіс вузлоў менш нагружае прыладу пры вялікай назапашанай гісторыі.
 - У падрабязнасцях вузла ўласнае або невядомае абсталяванне мае выяву невядомай прылады.

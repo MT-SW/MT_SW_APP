@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.supported_by_maker
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.unlistedDeviceHardware
 import org.meshtastic.core.ui.component.DeviceImageViewer
+import org.meshtastic.core.ui.component.hasFullDeviceDrawing
 import org.meshtastic.core.ui.component.mainActionShadow
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -105,10 +106,19 @@ internal fun DeviceHeroSection(
 
 /**
  * MT_SW: hardware that is not on the device list (a private or home-made radio): the drawing of its model if we have one,
- * else of an unknown board, with nothing to name or to enlarge.
+ * else of an unknown board, with nothing to name. Only a drawing with a fuller version can be enlarged.
  */
 @Composable
 internal fun UnknownDeviceSection(bgColor: Long, hwModel: Int, modifier: Modifier = Modifier) {
+    val hardware = remember(hwModel) { unlistedDeviceHardware(hwModel) }
+    if (hasFullDeviceDrawing(hardware)) {
+        var showPicture by remember(hwModel) { mutableStateOf(false) }
+        Box(modifier = modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
+            DeviceAvatar(bgColor, hardware, size = 80, onClick = { showPicture = true })
+        }
+        if (showPicture) DeviceImageViewer(hardware, onDismiss = { showPicture = false })
+        return
+    }
     Box(
         modifier =
         modifier
@@ -119,7 +129,7 @@ internal fun UnknownDeviceSection(bgColor: Long, hwModel: Int, modifier: Modifie
         contentAlignment = Alignment.Center,
     ) {
         DeviceHardwareImage(
-            unlistedDeviceHardware(hwModel),
+            hardware,
             Modifier.fillMaxSize().padding(12.dp),
             contentScale = ContentScale.Inside,
         )

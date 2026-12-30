@@ -43,7 +43,7 @@
 - Przy wyborze pliku lokalnego dla nRF52 aplikacja podpowiada, jaki plik wybrać (Bluetooth: OTA .zip, USB: .uf2), a żółte „i” opisuje oba rodzaje.
 - Kopia ustawień urządzenia przed aktualizacją firmware (nazwy, konfiguracja, moduły, kanały, klucze): domyślnie włączona, z przyciskiem przywracania i opcją samoczynnego przywrócenia po wyczyszczeniu (domyślnie wyłączona).
 - Lista węzłów i rozmów: ponowne naciśnięcie jej zakładki płynnie wraca na górę; szybkość: Funkcje MT_SW → Wygląd → „Szybkość przewijania list” (ogranicza też prędkość przewijania w dół po machnięciu; w prawo wolniej, na lewym końcu od razu i bez ograniczenia).
-- Obrazki urządzeń to własne rysunki MT_SW wbudowane w aplikację (nic nie jest pobierane z internetu); dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie.
+- Obrazki urządzeń to własne rysunki MT_SW wbudowane w aplikację (nic nie jest pobierane z internetu); dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie. Węzły działające na Raspberry Pi lub innym komputerze z Linuksem mają rysunek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła powiększa się do płytek, złączy i pinów.
 
 ## EN
 - Buttons are on the right by default; for the left-handed: MT_SW features → Look → "Buttons on the left (left-handed)". Buttons, close crosses, switches, buttons and icons in list rows and the “−/+” counters then move to the left. On the map the zoom buttons and the map credit move to the left too.
@@ -81,4 +81,4 @@
 
 **Narzędzia ESP32 (Android i komputer).** Automatyczna kopia ustawień przed wgraniem (można wyłączyć), kontrola czy plik mieści się w partycji, kopia całej pamięci do pliku, informacje o układzie i monitor portu. Niesprawdzone na urządzeniu. Ekran: Aktualizacja oprogramowania przy połączeniu kablem.
 **Czysta instalacja z wydania przez USB.** Przy włączonej pełnej instalacji aplikacja sama pobiera plik .factory.bin dla urządzenia. Niesprawdzone na urządzeniu.
-- Device pictures are MT_SW’s own drawings built into the app (nothing is downloaded from the internet); a tap on the picture in node details shows it on the whole screen.
+- Device pictures are MT_SW’s own drawings built into the app (nothing is downloaded from the internet); a tap on the picture in node details shows it on the whole screen. Nodes running on a Raspberry Pi or another Linux computer have a drawing of a Raspberry Pi 5 with a LoRa HAT; in the node details it enlarges to the boards, connectors and pins.

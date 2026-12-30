@@ -10,6 +10,7 @@
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 e CoreS3 passam a ter desenho próprio.
+- Os nós num Raspberry Pi ou noutro computador com Linux mostram, em vez de um ponto de interrogação, a imagem de um Raspberry Pi 5 com uma placa LoRa; nos detalhes do nó pode ampliá-la para ver as placas, os conectores e os pinos.
 - A atualização de firmware passa a transferir o ficheiro também para: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - A lista de nós pesa menos no dispositivo com um histórico longo.
 - Nos detalhes do nó, o hardware próprio ou desconhecido mostra a imagem de um dispositivo desconhecido.

@@ -10,6 +10,7 @@
 - **ТВ:** мапа у FOSS верзији ради са даљинским управљачем.
 ## better | Побољшања
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 и CoreS3 сада имају сопствене цртеже.
+- Чворови на Raspberry Pi и другим Linux рачунарима уместо упитника приказују слику Raspberry Pi 5 са LoRa плочом; у детаљима чвора може се увећати да се виде плоче, конектори и пинови.
 - Ажурирање фирмвера сада само преузима датотеку и за: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Списак чворова мање оптерећује уређај уз дугу прикупљену историју.
 - У детаљима чвора сопствени или непознат хардвер има слику непознатог уређаја.

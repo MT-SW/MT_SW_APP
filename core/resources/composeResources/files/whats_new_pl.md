@@ -10,6 +10,7 @@
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
 - Własny obrazek mają teraz Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 i CoreS3.
+- Węzły działające na Raspberry Pi i innych komputerach z Linuksem mają zamiast znaku zapytania obrazek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła można go powiększyć i zobaczyć płytki, złącza i piny.
 - Aktualizacja oprogramowania sama pobiera plik także dla: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Lista węzłów mniej obciąża urządzenie przy dużej, długo zbieranej historii.
 - W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.

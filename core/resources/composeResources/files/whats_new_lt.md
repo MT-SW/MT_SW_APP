@@ -10,6 +10,7 @@
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ir CoreS3 dabar turi savo piešinius.
+- Mazgai, veikiantys Raspberry Pi ar kitame Linux kompiuteryje, vietoj klaustuko rodo Raspberry Pi 5 su LoRa plokšte paveikslėlį; mazgo informacijoje jį galima padidinti ir pamatyti plokštes, jungtis ir kontaktus.
 - Programinės aparatinės įrangos naujinimas dabar pats atsisiunčia failą ir šiems: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Mazgų sąrašas mažiau apkrauna įrenginį, kai sukaupta ilga istorija.
 - Mazgo informacijoje nuosava ar nežinoma įranga rodoma nežinomo įrenginio paveikslėliu.

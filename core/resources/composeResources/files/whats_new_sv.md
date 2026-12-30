@@ -10,6 +10,7 @@
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
 - Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 och CoreS3 har nu egna teckningar.
+- Noder som körs på en Raspberry Pi eller en annan Linuxdator visar i stället för ett frågetecken en bild av en Raspberry Pi 5 med LoRa-tilläggskort; i noddetaljerna kan den förstoras så att kort, kontakter och stift syns.
 - Firmwareuppdateringen hämtar nu filen själv även för: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Nodlistan belastar enheten mindre när en lång historik har samlats.
 - I noddetaljerna får egen eller okänd hårdvara en bild av en okänd enhet.

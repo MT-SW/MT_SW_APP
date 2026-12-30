@@ -10,6 +10,7 @@
 - **טלוויזיה:** המפה בגרסת FOSS עובדת עם שלט הרחוק.
 ## better | שיפורים
 - ל-Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ו-CoreS3 יש כעת ציורים משלהם.
+- צמתים שפועלים על Raspberry Pi או מחשב Linux אחר מציגים כעת תמונה של Raspberry Pi 5 עם כרטיס LoRa במקום סימן שאלה; בפרטי הצומת אפשר להגדיל אותה ולראות את הכרטיסים, המחברים והפינים.
 - עדכון הקושחה מוריד כעת את הקובץ בעצמו גם עבור: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - רשימת הצמתים מעמיסה פחות על המכשיר כשנצברה היסטוריה ארוכה.
 - בפרטי הצומת, לחומרה פרטית או לא מוכרת יש תמונה של מכשיר לא ידוע.
