@@ -103,6 +103,29 @@ internal fun DeviceHeroSection(
 }
 
 /**
+ * MT_SW: hardware that is not on the device list (a private or home-made radio): the drawing of an unknown board alone,
+ * with nothing to name or to enlarge.
+ */
+@Composable
+internal fun UnknownDeviceSection(bgColor: Long, modifier: Modifier = Modifier) {
+    Box(
+        modifier =
+        modifier
+            .padding(horizontal = 20.dp, vertical = 12.dp)
+            .size(80.dp)
+            .clip(CircleShape)
+            .background(color = Color(bgColor).copy(alpha = .5f), shape = CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        DeviceHardwareImage(
+            DeviceHardware(),
+            Modifier.fillMaxSize().padding(12.dp),
+            contentScale = ContentScale.Inside,
+        )
+    }
+}
+
+/**
  * The device illustration in a round plate of the node's color, with a small magnifier button in the corner saying that
  * the picture can be enlarged. A tap on either does it.
  */

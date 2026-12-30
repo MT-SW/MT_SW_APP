@@ -9,6 +9,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- Nos detalhes do nó, o hardware próprio ou desconhecido mostra a imagem de um dispositivo desconhecido.
 - Tema claro: o dourado é mais escuro para o texto pequeno se ler bem.
 - Medições e histórico de posições: um só botão de guardar e depois escolhe o formato (CSV, TXT, HTML, JSON, PDF e, no percurso, também GPX e KML).
 - A secção «Quero um» com ligações para lojas foi retirada dos detalhes do nó.

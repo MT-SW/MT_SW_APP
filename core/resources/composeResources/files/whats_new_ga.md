@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- I sonraí an nóid, tá pictiúr gléis anaithnid ag crua-earraí príobháideacha nó anaithnide.
 - Téama geal: tá an dath órga níos dorcha ionas go mbeidh téacs beag inléite.
 - Tomhais agus stair suíomhanna: cnaipe sábhála amháin, ansin roghnaíonn tú an fhormáid (CSV, TXT, HTML, JSON, PDF, agus GPX agus KML don rian).
 - Baineadh an rannán „Ba mhaith liom ceann“ le naisc siopaí ó shonraí an nóid.

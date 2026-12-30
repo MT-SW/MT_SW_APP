@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.
 - Jasny motyw: złoty kolor jest ciemniejszy, żeby małe napisy były czytelne.
 - Pomiary i historia pozycji: jeden przycisk zapisu, po naciśnięciu wybierasz format (CSV, TXT, HTML, JSON, PDF, a dla trasy też GPX i KML).
 - Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła.

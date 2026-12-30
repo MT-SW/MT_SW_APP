@@ -35,6 +35,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.
 * Jasny motyw: złoty kolor jest ciemniejszy, żeby małe napisy były czytelne.
 * Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła oraz ekran „Linki urządzenia” w Ustawieniach.
 * Usunięte modele 3D urządzeń razem z bananem do porównania wielkości (prawa do modeli są zastrzeżone). Podgląd ekranu urządzenia bez własnej palety kolorów jest teraz biało-czarny.
@@ -1415,6 +1416,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* Node details show an unknown-device picture for private or unknown hardware.
 * Light theme: the gold colour is darker, so small text is readable.
 * The “I want one” section with shop links is removed from node details, and so is the “Device links” screen in Settings.
 * The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.

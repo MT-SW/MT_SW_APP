@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Sõlme üksikasjades on omatehtud või tundmatul riistvaral tundmatu seadme pilt.
 - Hele teema: kuldne värv on tumedam, et väike tekst oleks loetav.
 - Mõõtmised ja asukohaajalugu: üks salvestusnupp, seejärel valid vormingu (CSV, TXT, HTML, JSON, PDF ning raja jaoks ka GPX ja KML).
 - Sõlme üksikasjadest eemaldati jaotis „Tahan ühte“ poodide linkidega.

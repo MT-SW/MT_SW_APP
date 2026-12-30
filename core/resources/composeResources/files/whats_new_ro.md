@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- În detaliile nodului, hardware-ul propriu sau necunoscut are imaginea unui dispozitiv necunoscut.
 - Tema deschisă: auriul este mai închis, ca textul mic să se citească.
 - Măsurători și istoricul pozițiilor: un singur buton de salvare, apoi alegi formatul (CSV, TXT, HTML, JSON, PDF, iar pentru traseu și GPX și KML).
 - Secțiunea „Vreau unul” cu linkuri spre magazine a fost eliminată din detaliile nodului.

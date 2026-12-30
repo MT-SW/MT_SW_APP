@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Dans les détails du nœud, le matériel personnel ou inconnu affiche l’image d’un appareil inconnu.
 - Thème clair : le doré est plus foncé pour que les petits textes soient lisibles.
 - Mesures et historique des positions : un seul bouton d’enregistrement, puis vous choisissez le format (CSV, TXT, HTML, JSON, PDF, et pour le tracé aussi GPX et KML).
 - La section « J’en veux un » avec les liens vers des boutiques est retirée des détails du nœud.
