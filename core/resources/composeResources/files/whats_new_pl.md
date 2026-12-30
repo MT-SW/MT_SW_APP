@@ -22,6 +22,8 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.
+- Szczegóły węzła: minimapa i przyciski pod nią są na środku, na całą szerokość karty.
 - Czat (wszystkie wersje): po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 - Sygnał jest wszędzie oceniany tak jak na liście węzłów, według presetu i ustawień radia (także ręcznych), a nie według stałych progów: w Zdrowiu sieci i jego raporcie, na śladzie SNR na mapie, w pliku KML i w widoku horyzontu.
 - Odległość ma wszędzie jedno miejsce po przecinku; w przeglądarce bywały trzy (tak samo przy prędkości i opadach).

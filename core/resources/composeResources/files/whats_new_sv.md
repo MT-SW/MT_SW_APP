@@ -22,6 +22,8 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- Upprepade mätvärden och paket visas inte längre flera gånger i listor och diagram.
+- Noddetaljer: minikartan och knapparna under den ligger i mitten över kortets hela bredd.
 - Chatt (alla versioner): när du öppnar en konversation glider bara de nya meddelandena in ett i taget, tillsammans med dina egna som skickats emellan; lästa meddelanden rör sig inte igen.
 - Signalen bedöms överallt som i nodlistan, efter radions preset och inställningar (även de manuella), i stället för fasta gränser: i Nätverkshälsa och dess rapport, på SNR-spåret på kartan, i KML-filen och i horisontvyn.
 - Avståndet visas med en decimal överallt; webbläsaren kunde visa tre (samma för hastighet och regn).

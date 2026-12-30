@@ -22,6 +22,8 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- Ní thaispeántar léamha agus paicéid dhúblacha arís agus arís eile i liostaí ná i gcairteacha.
+- Sonraí an nóid: tá an mionléarscáil agus na cnaipí fúithi sa lár, ar leithead iomlán an chárta.
 - Comhrá (gach leagan): nuair a osclaíonn tú comhrá, ní shleamhnaíonn isteach ach na teachtaireachtaí nua, ceann ar cheann, mar aon le do chuid féin a seoladh eatarthu; ní ghluaiseann na cinn léite arís.
 - Déantar an comhartha a mheas ar fud na háite mar atá ar liosta na nód, de réir réamhshocraithe agus socruithe an raidió (na lámhsocruithe freisin), in ionad teorainneacha seasta: i Sláinte an líonra agus ina thuairisc, ar rian an SNR ar an léarscáil, sa chomhad KML agus san amharc ar an léaslíne.
 - Tá deachúil amháin ag an achar i ngach áit; d’fhéadfadh an brabhsálaí trí cinn a thaispeáint (mar an gcéanna do luas agus do bháisteach).

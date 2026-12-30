@@ -1495,6 +1495,9 @@
 
 
 
+
+
+
     <string name="dictation_enabled_summary">Turns on voice dictation in chat and in the translator. Switching it off also frees the dictation model from memory.</string>
     <string name="dictation_enabled_title">Dictation</string>
     <string name="dictation_external_mic_summary">When a headset is connected (Bluetooth, wired or USB), dictation everywhere in the app records from its microphone instead of the phone's or computer's own.</string>

@@ -22,6 +22,8 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- Ponovljena očitanja i paketi više se ne prikazuju po nekoliko puta na popisima i grafovima.
+- Pojedinosti čvora: mala karta i gumbi ispod nje su u sredini, preko cijele širine kartice.
 - Razgovor (sve verzije): pri otvaranju razgovora jedna po jedna ulaze samo nove poruke, zajedno s vašima poslanima između njih; pročitane se više ne pomiču ponovno.
 - Signal se svuda ocjenjuje kao na popisu čvorova, prema presetu i postavkama radija (i ručnim), umjesto fiksnih granica: u Zdravlju mreže i njezinu izvješću, na tragu SNR-a na karti, u datoteci KML i u prikazu horizonta.
 - Udaljenost ima jednu decimalu svuda; preglednik je mogao prikazivati tri (isto za brzinu i kišu).

@@ -22,6 +22,8 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- Gjentatte målinger og pakker vises ikke lenger flere ganger i lister og grafer.
+- Nodedetaljer: minikartet og knappene under det står midtstilt i hele kortets bredde.
 - Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.
 - Signalet vurderes overalt som på nodelisten, etter radioens preset og innstillinger (også manuelle), i stedet for faste grenser: i Nettverkshelse og rapporten, på SNR-sporet på kartet, i KML-filen og i horisontvisningen.
 - Avstand vises med ett desimal overalt; nettleseren kunne vise tre (samme for fart og regn).

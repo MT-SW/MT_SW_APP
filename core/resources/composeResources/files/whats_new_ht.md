@@ -22,6 +22,8 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- Lekti ak pake ki repete yo pa parèt plizyè fwa ankò nan lis yo ak graf yo.
+- Detay nœud la: ti kat la ak bouton ki anba li yo nan mitan, sou tout lajè kat la.
 - Chat (tout vèsyon): lè ou louvri yon konvèsasyon, se sèlman nouvo mesaj yo ki glise antre youn apre lòt, ansanm ak pa w yo voye ant yo; mesaj ou li deja yo pa deplase ankò.
 - Yo evalye siyal la pafwa tankou nan lis nod yo, dapre preset ak paramèt radyo a (menm sa ki manyèl yo), olye limit fiks: nan Sante rezo a ak rapò li, sou tras SNR sou kat la, nan fichye KML la ak nan vi orizon an.
 - Distans lan gen yon chif apre vigil alatèt; navigatè a te ka montre twa (menm bagay pou vitès ak lapli).

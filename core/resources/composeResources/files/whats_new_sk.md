@@ -22,6 +22,8 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- Opakované hodnoty a pakety sa už v zoznamoch a grafoch nezobrazujú viackrát.
+- Podrobnosti uzla: minimapa a tlačidlá pod ňou sú v strede, na celú šírku karty.
 - Čet (všetky verzie): po otvorení konverzácie postupne prichádzajú len nové správy aj s vašimi odoslanými medzi nimi; prečítané sa už znova nehýbu.
 - Signál sa všade hodnotí rovnako ako v zozname uzlov, podľa presetu a nastavení rádia (aj ručných), a nie podľa pevných hraníc: v Zdraví siete a jeho správe, na stope SNR na mape, v súbore KML a v pohľade na horizont.
 - Vzdialenosť má všade jedno desatinné miesto; prehliadač mohol zobrazovať tri (to isté pre rýchlosť a dážď).

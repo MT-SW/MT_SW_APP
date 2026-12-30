@@ -22,6 +22,8 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- Yinelenen ölçümler ve paketler artık listelerde ve grafiklerde birkaç kez görünmüyor.
+- Düğüm ayrıntıları: küçük harita ve altındaki düğmeler ortada, kartın tüm genişliğinde.
 - Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.
 - Sinyal, sabit sınırlar yerine her yerde düğüm listesindeki gibi, radyonun preset'ine ve ayarlarına (elle yapılanlar dahil) göre değerlendirilir: Ağ sağlığı ve raporunda, haritadaki SNR izinde, KML dosyasında ve ufuk görünümünde.
 - Mesafe her yerde tek ondalık basamakla gösterilir; tarayıcı üç basamak gösterebiliyordu (hız ve yağış için de aynı).

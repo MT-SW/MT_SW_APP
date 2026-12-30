@@ -22,6 +22,8 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- Endurteknir aflestrar og pakkar birtast ekki lengur oft í listum og gröfum.
+- Upplýsingar um hnút: smákortið og hnapparnir fyrir neðan eru fyrir miðju, yfir alla breidd spjaldsins.
 - Spjall (allar útgáfur): þegar samtal er opnað renna aðeins nýju skilaboðin inn eitt af öðru, ásamt þínum sem send voru á milli; lesin skilaboð hreyfast ekki aftur.
 - Merkið er metið alls staðar eins og á hnútalistanum, eftir forstillingu og stillingum útvarpsins (líka handvirkum), í stað fastra marka: í Ástandi netsins og skýrslu þess, á SNR-slóðinni á kortinu, í KML-skránni og í sjóndeildarhringssýninni.
 - Fjarlægð hefur einn aukastaf alls staðar; vafrinn gat sýnt þrjá (sama gildir um hraða og rigningu).

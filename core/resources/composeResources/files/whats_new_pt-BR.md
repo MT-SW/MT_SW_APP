@@ -22,6 +22,8 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- Leituras e pacotes repetidos não aparecem mais várias vezes nas listas e nos gráficos.
+- Detalhes do nó: o minimapa e os botões abaixo dele ficam centralizados, na largura toda do cartão.
 - Chat (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, junto com as suas enviadas entre elas; as já lidas não se movem de novo.
 - O sinal é avaliado em todo lugar como na lista de nós, pelo preset e pelas configurações do rádio (também as manuais), em vez de limites fixos: em Saúde da rede e no seu relatório, na trilha de SNR do mapa, no arquivo KML e na visão do horizonte.
 - A distância tem uma casa decimal em todos os lugares; o navegador podia mostrar três (o mesmo para velocidade e chuva).

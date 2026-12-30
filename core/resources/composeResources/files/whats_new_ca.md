@@ -22,6 +22,8 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- Les lectures i els paquets repetits ja no apareixen diverses vegades a les llistes ni als gràfics.
+- Detalls del node: el minimapa i els botons de sota són al centre i ocupen tota l’amplada de la targeta.
 - Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.
 - El senyal s'avalua a tot arreu com a la llista de nodes, segons el preset i la configuració de la ràdio (també les manuals), en lloc de límits fixos: a Salut de la xarxa i al seu informe, a la traça del SNR del mapa, al fitxer KML i a la vista de l'horitzó.
 - La distància té un decimal a tot arreu; el navegador en podia mostrar tres (igual per a la velocitat i la pluja).

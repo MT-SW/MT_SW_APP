@@ -22,6 +22,8 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- Las lecturas y los paquetes repetidos ya no aparecen varias veces en las listas y los gráficos.
+- Detalles del nodo: el minimapa y los botones de debajo están centrados y ocupan todo el ancho de la tarjeta.
 - Chat (todas las versiones): al abrir una conversación solo entran, uno a uno, los mensajes nuevos, junto con los tuyos enviados entre ellos; los ya leídos no vuelven a moverse.
 - La señal se valora en todas partes como en la lista de nodos, según el preset y los ajustes de la radio (también los manuales), en lugar de límites fijos: en Estado de la red y su informe, en la traza del SNR del mapa, en el archivo KML y en la vista del horizonte.
 - La distancia tiene un decimal en todas partes; el navegador podía mostrar tres (lo mismo para la velocidad y la lluvia).

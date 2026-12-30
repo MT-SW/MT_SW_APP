@@ -22,6 +22,8 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- Az ismétlődő mérések és csomagok már nem jelennek meg többször a listákban és a grafikonokon.
+- Csomópont részletei: a kis térkép és az alatta lévő gombok középen vannak, a kártya teljes szélességében.
 - Csevegés (minden változat): a beszélgetés megnyitásakor csak az új üzenetek csúsznak be egymás után, a közben küldött sajátjaiddal együtt; az olvasottak nem mozdulnak újra.
 - A jelet mindenhol úgy értékeljük, mint a csomólistán, a rádió presetje és beállításai szerint (a kézzel megadottak is), rögzített határértékek helyett: a Hálózat állapotában és annak jelentésében, a térkép SNR-nyomvonalán, a KML-fájlban és a horizontnézetben.
 - A távolság mindenhol egy tizedesjegyet mutat; a böngésző három jegyet is mutathatott (ugyanez a sebességre és az esőre).

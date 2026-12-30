@@ -22,6 +22,8 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- Leximet dhe paketat e përsëritura nuk shfaqen më disa herë në lista dhe grafikë.
+- Detajet e nyjës: harta e vogël dhe butonat poshtë saj janë në mes, në gjithë gjerësinë e kartës.
 - Biseda (të gjitha versionet): kur hapni një bisedë, hyjnë një nga një vetëm mesazhet e reja, bashkë me tuajat të dërguara mes tyre; të lexuarat nuk lëvizin më.
 - Sinjali vlerësohet kudo si në listën e nyjeve, sipas preset-it dhe cilësimeve të radios (edhe ato manuale), në vend të kufijve të fiksuar: te Shëndeti i rrjetit dhe raporti i tij, te gjurma e SNR në hartë, në skedarin KML dhe te pamja e horizontit.
 - Distanca ka një shifër dhjetore kudo; shfletuesi mund të shfaqte tre (njësoj për shpejtësinë dhe shiun).

@@ -22,6 +22,8 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- Toistuvat lukemat ja paketit eivät enää näy luetteloissa ja kaavioissa moneen kertaan.
+- Solmun tiedot: pienoiskartta ja sen alla olevat painikkeet ovat keskellä kortin koko leveydellä.
 - Keskustelu (kaikki versiot): kun avaat keskustelun, vain uudet viestit liukuvat esiin yksi kerrallaan omien väliin lähetettyjen viestien kanssa; jo luetut eivät enää liiku uudelleen.
 - Signaali arvioidaan kaikkialla kuten solmulistassa, radion presetin ja asetusten mukaan (myös manuaalisten), kiinteiden rajojen sijaan: verkon kunnossa ja sen raportissa, kartan SNR-reitillä, KML-tiedostossa ja horisonttinäkymässä.
 - Etäisyydessä on kaikkialla yksi desimaali; selain saattoi näyttää kolme (sama nopeudelle ja sateelle).

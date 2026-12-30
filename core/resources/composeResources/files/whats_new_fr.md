@@ -22,6 +22,8 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- Les mesures et les paquets répétés ne s’affichent plus plusieurs fois dans les listes et les graphiques.
+- Détails du nœud : la mini-carte et les boutons en dessous sont centrés, sur toute la largeur de la carte.
 - Discussion (toutes les versions) : à l’ouverture d’une conversation, seuls les nouveaux messages arrivent un à un, avec les vôtres envoyés entre eux ; les messages déjà lus ne bougent plus.
 - Le signal est évalué partout comme dans la liste des nœuds, selon le preset et les réglages de la radio (y compris les réglages manuels), au lieu de seuils fixes : dans Santé du réseau et son rapport, sur la trace SNR de la carte, dans le fichier KML et dans la vue de l'horizon.
 - La distance affiche une décimale partout ; le navigateur pouvait en afficher trois (idem pour la vitesse et la pluie).

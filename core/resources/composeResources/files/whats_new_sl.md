@@ -22,6 +22,8 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- Ponovljene meritve in paketi se na seznamih in grafih ne prikazujejo več večkrat.
+- Podrobnosti vozlišča: mali zemljevid in gumbi pod njim so na sredini, čez celotno širino kartice.
 - Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.
 - Signal se povsod ocenjuje kot na seznamu vozlišč, po prednastavitvi in nastavitvah radia (tudi ročnih), namesto fiksnih mej: v Stanju omrežja in njegovem poročilu, na sledi SNR na zemljevidu, v datoteki KML in v pogledu na obzorje.
 - Razdalja ima povsod eno decimalko; brskalnik bi lahko prikazal tri (enako za hitrost in dež).

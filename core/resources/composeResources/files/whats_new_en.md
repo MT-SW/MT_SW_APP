@@ -22,6 +22,8 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- Repeated readings and packets no longer show up several times in lists and charts.
+- Node details: the minimap and the buttons below it are centred and span the whole card.
 - Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 - The signal is rated everywhere as on the node list, by the radio's preset and settings (manual ones too) instead of fixed limits: in Network health and its report, on the SNR track on the map, in the KML file and in the horizon view.
 - Distance has one decimal everywhere; the browser could show three (the same for speed and rain).

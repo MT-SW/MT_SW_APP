@@ -22,6 +22,8 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- Wiederholte Messwerte und Pakete erscheinen in Listen und Diagrammen nicht mehr mehrfach.
+- Knotendetails: Die Minikarte und die Schaltflächen darunter stehen mittig über die ganze Kartenbreite.
 - Chat (alle Versionen): Beim Öffnen einer Unterhaltung gleiten nur die neuen Nachrichten nacheinander herein, samt den eigenen, die dazwischen gesendet wurden; Gelesenes bewegt sich nicht erneut.
 - Das Signal wird überall wie in der Knotenliste bewertet, nach der Voreinstellung und den Einstellungen des Funkgeräts (auch den manuellen) statt nach festen Grenzen: in Netzwerkzustand und dessen Bericht, auf der SNR-Spur der Karte, in der KML-Datei und in der Horizontansicht.
 - Die Entfernung hat überall eine Nachkommastelle; der Browser konnte drei zeigen (ebenso bei Geschwindigkeit und Regen).

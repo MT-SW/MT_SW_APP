@@ -22,6 +22,8 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- Pasikartojantys rodmenys ir paketai sąrašuose ir grafikuose nebėra rodomi po kelis kartus.
+- Mazgo informacija: mažasis žemėlapis ir mygtukai po juo yra viduryje, per visą kortelės plotį.
 - Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.
 - Signalas visur vertinamas kaip mazgų sąraše, pagal radijo preset'ą ir nustatymus (ir rankinius), o ne pagal fiksuotas ribas: Tinklo būklėje ir jos ataskaitoje, žemėlapio SNR take, KML faile ir horizonto rodinyje.
 - Atstumas visur rodomas su vienu skaitmeniu po kablelio; naršyklė galėjo rodyti tris (tas pats greičiui ir lietui).

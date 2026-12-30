@@ -22,6 +22,8 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- Citirile și pachetele repetate nu mai apar de mai multe ori în liste și grafice.
+- Detalii nod: mini-harta și butoanele de sub ea sunt la mijloc, pe toată lățimea cardului.
 - Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.
 - Semnalul este evaluat peste tot ca în lista nodurilor, după presetul și setările radioului (și cele manuale), nu după limite fixe: în Sănătatea rețelei și raportul ei, pe traseul SNR de pe hartă, în fișierul KML și în vederea orizontului.
 - Distanța are o zecimală peste tot; browserul putea afișa trei (la fel pentru viteză și ploaie).

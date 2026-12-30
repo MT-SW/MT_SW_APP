@@ -22,6 +22,8 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- Korduvaid näite ja pakette ei kuvata enam loendites ega graafikutel mitu korda.
+- Sõlme üksikasjad: minikaart ja selle all olevad nupud on keskel, kogu kaardi laiuses.
 - Vestlus (kõik versioonid): vestluse avamisel libisevad ükshaaval sisse ainult uued sõnumid koos nende vahel saadetud enda omadega; loetud sõnumid enam uuesti ei liigu.
 - Signaali hinnatakse kõikjal nagu sõlmede loendis, raadio presetti ja seadistuste järgi (ka käsitsi määratud), mitte kindlate piiride järgi: võrgu tervises ja selle aruandes, kaardi SNR-jäljel, KML-failis ja horisondivaates.
 - Kaugus on kõikjal ühe komakohaga; brauser võis näidata kolme (sama kiiruse ja vihma puhul).

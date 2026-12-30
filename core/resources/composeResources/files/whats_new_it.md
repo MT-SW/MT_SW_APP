@@ -22,6 +22,8 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- Le letture e i pacchetti ripetuti non compaiono più volte negli elenchi e nei grafici.
+- Dettagli del nodo: la minimappa e i pulsanti sotto sono al centro, per tutta la larghezza della scheda.
 - Chat (tutte le versioni): aprendo una conversazione entrano uno alla volta solo i messaggi nuovi, insieme ai tuoi inviati nel frattempo; quelli già letti non si muovono più.
 - Il segnale viene valutato ovunque come nell'elenco dei nodi, in base al preset e alle impostazioni della radio (anche quelle manuali), invece che con limiti fissi: in Stato della rete e nel suo rapporto, sul tracciato SNR della mappa, nel file KML e nella vista dell'orizzonte.
 - La distanza ha un decimale ovunque; il browser poteva mostrarne tre (lo stesso per velocità e pioggia).

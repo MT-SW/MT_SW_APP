@@ -22,6 +22,8 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- As leituras e os pacotes repetidos já não aparecem várias vezes nas listas e nos gráficos.
+- Detalhes do nó: o minimapa e os botões por baixo estão ao centro, em toda a largura do cartão.
 - Conversa (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, juntamente com as suas enviadas pelo meio; as já lidas não voltam a mover-se.
 - O sinal é avaliado em todo o lado como na lista de nós, pelo preset e pelas definições do rádio (também as manuais), em vez de limites fixos: em Saúde da rede e no seu relatório, no percurso de SNR do mapa, no ficheiro KML e na vista do horizonte.
 - A distância tem uma casa decimal em todo o lado; o navegador podia mostrar três (o mesmo para velocidade e chuva).

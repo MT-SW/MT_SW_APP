@@ -22,6 +22,8 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- Herhaalde metingen en pakketten verschijnen niet meer meerdere keren in lijsten en grafieken.
+- Nodedetails: de minikaart en de knoppen eronder staan in het midden, over de volle breedte van de kaart.
 - Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.
 - Het signaal wordt overal beoordeeld zoals in de knooplijst, volgens de preset en instellingen van de radio (ook de handmatige), in plaats van vaste grenzen: in Netwerkgezondheid en het rapport ervan, op het SNR-spoor op de kaart, in het KML-bestand en in de horizonweergave.
 - Afstand heeft overal één decimaal; de browser kon er drie tonen (hetzelfde voor snelheid en regen).

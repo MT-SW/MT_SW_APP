@@ -50,6 +50,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.
+* Szczegóły węzła: minimapa i przyciski pod nią są na środku, na całą szerokość karty.
 * Przeglądarka: obrazki urządzeń nie są już czarne.
 * **Czat (wszystkie wersje).** Po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 * **Progi sygnału (wszystkie wersje).** Sygnał jest wszędzie oceniany tak jak na liście węzłów, według presetu i ustawień radia (także ręcznych), a nie według stałych progów: w Zdrowiu sieci i jego raporcie, na śladzie SNR na mapie, w pliku KML i w widoku horyzontu.
@@ -1421,6 +1423,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* Repeated readings and packets no longer show up several times in lists and charts.
+* Node details: the minimap and the buttons below it are centred and span the whole card.
 * Browser: device pictures no longer come out black.
 * **Chat (all versions).** On opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 * **Signal limits (all versions).** The signal is rated everywhere as on the node list, by the radio's preset and settings (manual ones too) instead of fixed limits: in Network health and its report, on the SNR track on the map, in the KML file and in the horizon view.
