@@ -140,7 +140,6 @@ class MetricsViewModelTest {
         testScheduler.advanceUntilIdle()
         assertEquals(listOf(1234), getNodeDetailsUseCase.requestedNodes)
     }
-    }
 
     @Test
     fun `availableTimeFrames always offers every time frame`() = runTest(testDispatcher) {

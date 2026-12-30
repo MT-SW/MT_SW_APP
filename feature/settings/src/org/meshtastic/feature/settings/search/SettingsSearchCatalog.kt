@@ -54,7 +54,6 @@ import org.meshtastic.core.resources.button_gradient
 import org.meshtastic.core.resources.button_outline
 import org.meshtastic.core.resources.button_style
 import org.meshtastic.core.resources.buttons_left_hand
-import org.meshtastic.core.resources.device_pictures_boards
 import org.meshtastic.core.resources.chart_motion_scale
 import org.meshtastic.core.resources.chart_motion_style
 import org.meshtastic.core.resources.chart_style
@@ -75,6 +74,7 @@ import org.meshtastic.core.resources.device_backup_restore
 import org.meshtastic.core.resources.device_backup_restore_auto
 import org.meshtastic.core.resources.device_backup_title
 import org.meshtastic.core.resources.device_compare_title
+import org.meshtastic.core.resources.device_pictures_boards
 import org.meshtastic.core.resources.dictation_enabled_title
 import org.meshtastic.core.resources.dictation_external_mic_title
 import org.meshtastic.core.resources.element_group_bubbles

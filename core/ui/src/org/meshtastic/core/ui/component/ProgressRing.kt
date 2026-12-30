@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import kotlin.math.PI
@@ -259,8 +260,15 @@ fun ProgressSpinner(modifier: Modifier = Modifier, size: Dp = 48.dp, color: Colo
     // A short wait shows nothing at all and a longer one fades the circle in, so it never flashes for a moment.
     val shown = remember { Animatable(0f) }
     val still = LocalInspectionMode.current
+    val fades = rememberMotionScale(UiOptions.POP_MOTION_SCALE) > 0f
     LaunchedEffect(Unit) {
-        shown.animateTo(1f, tween(SPINNER_FADE_MILLIS, delayMillis = SPINNER_DELAY_MILLIS))
+        if (fades) {
+            shown.animateTo(1f, tween(SPINNER_FADE_MILLIS, delayMillis = SPINNER_DELAY_MILLIS))
+        } else {
+            // Animations off: the same short wait, then the circle is just there.
+            delay(SPINNER_DELAY_MILLIS.toLong())
+            shown.snapTo(1f)
+        }
     }
     val faded = modifier.graphicsLayer { alpha = if (still) 1f else shown.value }
     if (rememberThinRings()) {

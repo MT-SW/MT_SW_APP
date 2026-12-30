@@ -107,7 +107,7 @@ private const val NO_DEVICE_ADDRESS = "n"
  * Only the cross-cutting concerns that don't belong to any single sub-interface live here directly: connection-state
  * surfacing, packet-id generation, location provisioning, and device-address switching.
  */
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<RadioController>())
 @ContributesBinding(AppScope::class, binding = binding<AdminController>())

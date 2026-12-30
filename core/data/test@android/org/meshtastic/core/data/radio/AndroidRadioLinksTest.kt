@@ -19,12 +19,19 @@ package org.meshtastic.core.data.radio
 import android.app.Application
 import android.hardware.usb.UsbDevice
 import com.hoho.android.usbserial.driver.UsbSerialDriver
+import dev.mokkery.MockMode
+import dev.mokkery.answering.returns
+import dev.mokkery.every
+import dev.mokkery.matcher.any
+import dev.mokkery.mock
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.TestScope
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.network.repository.UsbRepository
+import org.meshtastic.core.repository.SharedForegroundTransport
+import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.core.repository.TransportDisconnectReason
 import org.meshtastic.core.testing.ble.FakeBluetoothRepository
 import org.meshtastic.core.testing.network.FakeNetworkRepository
@@ -46,7 +53,7 @@ class AndroidRadioLinksTest {
             hiddenFeaturesUnlock = HiddenFeaturesUnlock(),
             bluetoothRepository = FakeBluetoothRepository(),
             pipeline = RadioSessionPipeline(unused(), unused(), unused()),
-            shared = unused(),
+            shared = lazy { sharedTransports() },
         )
 
     @Test
@@ -61,6 +68,14 @@ class AndroidRadioLinksTest {
         assertEquals(TransportDisconnectReason.BleScanRegistrationFailed, link.failureReason(refusal))
         assertNull(link.failureReason(MeshtasticException.Transport("open failed", RuntimeException("GATT 133"))))
     }
+}
+
+/** MT_SW: an opened link asks for the app view's side of the shared connection, which the test never runs. */
+private fun sharedTransports(): SharedRadioTransports {
+    val foreground = mock<SharedForegroundTransport>(MockMode.autofill)
+    val shared = mock<SharedRadioTransports>(MockMode.autofill)
+    every { shared.foreground(any(), any()) } returns foreground
+    return shared
 }
 
 /** A USB bus this test never reaches: only the BLE link is opened here. */

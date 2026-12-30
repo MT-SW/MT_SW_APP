@@ -61,9 +61,6 @@ import org.meshtastic.core.resources.button_style_glass
 import org.meshtastic.core.resources.button_style_outline_glass
 import org.meshtastic.core.resources.button_style_summary
 import org.meshtastic.core.resources.buttons_left_hand
-import org.meshtastic.core.resources.device_pictures_boards_summary
-import org.meshtastic.core.resources.device_pictures_boards_info
-import org.meshtastic.core.resources.device_pictures_boards
 import org.meshtastic.core.resources.buttons_left_hand_info
 import org.meshtastic.core.resources.buttons_left_hand_summary
 import org.meshtastic.core.resources.chart_motion_scale
@@ -76,6 +73,9 @@ import org.meshtastic.core.resources.chart_motion_style_right
 import org.meshtastic.core.resources.chart_motion_style_steps
 import org.meshtastic.core.resources.control_style_thin
 import org.meshtastic.core.resources.control_style_thin_summary
+import org.meshtastic.core.resources.device_pictures_boards
+import org.meshtastic.core.resources.device_pictures_boards_info
+import org.meshtastic.core.resources.device_pictures_boards_summary
 import org.meshtastic.core.resources.dialog_see_through
 import org.meshtastic.core.resources.dialog_see_through_summary
 import org.meshtastic.core.resources.element_group_assistant
@@ -227,8 +227,8 @@ import org.meshtastic.core.ui.icon.Download
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.ScrollSpeed
 import org.meshtastic.core.ui.icon.Upload
-import org.meshtastic.core.ui.icon.WavingHand
 import org.meshtastic.core.ui.icon.ViewInAr
+import org.meshtastic.core.ui.icon.WavingHand
 import org.meshtastic.feature.settings.radio.rememberSettingsBackupActions
 
 private const val STRENGTH_STEP = 5

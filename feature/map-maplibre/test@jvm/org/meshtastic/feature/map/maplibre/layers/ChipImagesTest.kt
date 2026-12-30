@@ -40,7 +40,8 @@ import kotlin.test.assertSame
 /**
  * Zooming changes which chips are on the map many times a second, so an image already drawn has to be reused (#8232).
  */
-/** A point inside the chip body, past the shadow and clear of the label, at density 1. */
+// A point inside the chip body, past the shadow and clear of the label, at density 1.
+
 private const val BODY_X = 7
 private const val BODY_Y = 14
 
