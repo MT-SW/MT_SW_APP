@@ -36,9 +36,7 @@ import org.meshtastic.core.resources.map_view_3d
 import org.meshtastic.core.resources.map_view_flat
 import org.meshtastic.core.resources.zoom_in
 import org.meshtastic.core.resources.zoom_out
-import org.meshtastic.core.ui.component.LocalMapButtonInToolbar
 import org.meshtastic.core.ui.component.MAP_GLASS_MIN_ALPHA
-import org.meshtastic.core.ui.component.MapButton
 import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.MeshtasticIcons

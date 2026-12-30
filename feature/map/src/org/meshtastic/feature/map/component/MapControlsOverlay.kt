@@ -44,9 +44,7 @@ import org.meshtastic.core.resources.orient_north
 import org.meshtastic.core.resources.planner_title
 import org.meshtastic.core.resources.refresh
 import org.meshtastic.core.resources.toggle_my_position
-import org.meshtastic.core.ui.component.LocalMapButtonInToolbar
 import org.meshtastic.core.ui.component.MAP_GLASS_MIN_ALPHA
-import org.meshtastic.core.ui.component.MapButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.icon.CellTower

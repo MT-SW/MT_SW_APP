@@ -17,12 +17,12 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.gestures.detectTransformGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.zoom_in
 import org.meshtastic.core.resources.zoom_out
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Close
+import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Remove
 import org.meshtastic.core.ui.image.CssInliningDecoderFactory
@@ -232,16 +233,17 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                         sharpWhenZoomed = true,
                     )
                 }
-                MapButton(
-                    MeshtasticIcons.Close,
-                    stringResource(Res.string.close),
-                    onClick = onDismiss,
-                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
-                )
-                ZoomButtons(
-                    onZoom = { move(it, Offset.Zero, Offset.Zero) },
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                )
+                Row(Modifier.align(Alignment.TopEnd).padding(4.dp)) {
+                    IconButton(onClick = { move(BUTTON_STEP) }) {
+                        Icon(MeshtasticIcons.Add, contentDescription = stringResource(Res.string.zoom_in))
+                    }
+                    IconButton(onClick = { move(1f / BUTTON_STEP) }) {
+                        Icon(MeshtasticIcons.Remove, contentDescription = stringResource(Res.string.zoom_out))
+                    }
+                    IconButton(onClick = onDismiss) {
+                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                    }
+                }
             }
         }
     }
@@ -266,12 +268,3 @@ private fun Modifier.zoomGestures(move: (factor: Float, around: Offset, pan: Off
                 }
             }
         }
-
-/** The + and - of the map. */
-@Composable
-private fun ZoomButtons(onZoom: (factor: Float) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MapButton(MeshtasticIcons.Add, stringResource(Res.string.zoom_in), onClick = { onZoom(BUTTON_STEP) })
-        MapButton(MeshtasticIcons.Remove, stringResource(Res.string.zoom_out), onClick = { onZoom(1f / BUTTON_STEP) })
-    }
-}

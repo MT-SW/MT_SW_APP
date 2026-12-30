@@ -44,13 +44,13 @@ import org.meshtastic.core.resources.mirror_key_left
 import org.meshtastic.core.resources.mirror_key_right
 import org.meshtastic.core.resources.mirror_key_up
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
-import org.meshtastic.core.ui.component.MapButton
 import org.meshtastic.core.ui.icon.KeyboardArrowDown
 import org.meshtastic.core.ui.icon.KeyboardArrowLeft
 import org.meshtastic.core.ui.icon.KeyboardArrowRight
 import org.meshtastic.core.ui.icon.KeyboardArrowUp
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.LocalTvMode
+import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.component.MapZoomControls
 import org.meshtastic.feature.map.maplibre.ZOOM_STEP
 import org.meshtastic.feature.map.maplibre.style.Basemap
