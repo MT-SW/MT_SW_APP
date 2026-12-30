@@ -10,6 +10,7 @@
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
 - **Bez paska o przerwie bez radia.** W kanałach nie pokazuje się już „Brak radia przez ok. X godz.”. „Uzupełnij z sieci” nadal jest pod chmurką obok lupy.
+- **Powiększanie obrazka urządzenia.** Na całym ekranie obrazek powiększysz przyciskami + i −, dwoma palcami albo kółkiem myszy i przesuniesz palcem lub myszą; rysunek zostaje ostry.
 - W aktualizacji oprogramowania można ręcznie wybrać więcej urządzeń: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - Własny obrazek mają też XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Własny obrazek mają też T-Connect Pro, Feather DIY, WisMesh Dongle.
@@ -36,6 +37,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- **Obrazek urządzenia nie zamyka się sam.** Dotknięcie lub kliknięcie obrazka na całym ekranie go nie zamyka; służy do tego przycisk X (albo „wstecz” / Esc).
 - Po wyłączeniu i włączeniu Bluetooth aplikacja sama wznawia połączenie z urządzeniem.
 - Aktualizacja oprogramowania urządzenia dłużej czeka na wolne urządzenie, nie nadpisuje urządzenia wybranego w międzyczasie i mówi, gdy czyszczenie do ustawień fabrycznych nie zostało wykonane.
 - Komputer (Linux): paczka .deb instaluje się także w systemie bez pulpitu.

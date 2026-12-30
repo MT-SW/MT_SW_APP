@@ -10,6 +10,7 @@
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
 - **Enam ei ole ribaa raadiota puudumise kohta.** Kanalites ei kuvata enam „Raadio puudub umbes X tundi“. „Täienda internetist“ on endiselt pilvenupu all otsingu kõrval.
+- **Seadme pildi suurendamine.** Täisekraanil suurendate pilti nuppudega + ja −, kahe sõrmega või hiireratta abil ning lohistate seda; joonis jääb teravaks.
 - Püsivara uuendamisel saab käsitsi valida rohkem seadmeid: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 said oma pildi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle said oma pildi.
@@ -36,6 +37,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Seadme pilt ei sulgu enam iseenesest.** Täisekraani pildi puudutamine või klõpsamine ei sulge seda; kasutage nuppu X (või Tagasi / Esc).
 - Pärast Bluetoothi välja- ja uuesti sisselülitamist taastab rakendus ühenduse seadmega ise.
 - Seadme püsivara uuendus ootab aeglase seadme puhul kauem, ei kirjuta üle vahepeal valitud seadet ning teatab, millal tehaseseadete taastamist ei rakendatud.
 - Lauaarvuti (Linux): .deb-pakett paigaldub ka süsteemi, kus pole töölauda.

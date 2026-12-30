@@ -10,6 +10,7 @@
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
 - **Kein Hinweisbalken mehr über eine Unterbrechung ohne Radio.** In den Kanälen wird nicht mehr „Kein Radio seit ca. X Std.“ angezeigt. „Aus dem Internet ergänzen“ steht weiterhin unter dem Wolken-Button neben der Suche.
+- **Gerätebild vergrößern.** Auf dem ganzen Bildschirm vergrößern Sie das Bild mit den Tasten + und −, mit zwei Fingern oder dem Mausrad und verschieben es durch Ziehen; die Zeichnung bleibt scharf.
 - Beim Firmware-Update lassen sich jetzt mehr Geräte von Hand wählen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 haben jetzt eigene Bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle haben jetzt eigene Bilder.
@@ -36,6 +37,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Das Gerätebild schließt sich nicht mehr von selbst.** Ein Tippen oder Klicken auf das Bild im Vollbild schließt es nicht; verwenden Sie dafür die X-Taste (oder Zurück / Esc).
 - Nach dem Aus- und Wiedereinschalten von Bluetooth nimmt die App die Verbindung zum Gerät selbst wieder auf.
 - Das Firmware-Update des Geräts wartet bei einem langsamen Gerät länger, überschreibt kein zwischenzeitlich gewähltes Gerät und meldet, wenn das Zurücksetzen auf die Werkseinstellungen nicht angewendet wurde.
 - Desktop (Linux): Das .deb-Paket wird auch auf einem System ohne Desktop installiert.

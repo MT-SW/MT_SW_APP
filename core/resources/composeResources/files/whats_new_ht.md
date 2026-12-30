@@ -10,6 +10,7 @@
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
 - **Pa gen plis baraj sou yon koupi san radyo.** Kanal yo pa montre „Pa gen radyo depi apeprè X è“ ankò. „Ranpli soti sou entènèt“ rete anba bouton nwaj la, toupre rechèch la.
+- **Agrandi imaj aparèy la.** Sou tout ekran an, agrandi imaj la ak bouton + ak −, ak de dwèt oswa woulèt souris la, epi deplase l; desen an rete klè.
 - Nan mizajou firmware a ou ka chwazi plis aparèy alamen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 gen pwòp imaj yo kounye a.
 - T-Connect Pro, Feather DIY, WisMesh Dongle gen pwòp imaj yo kounye a.
@@ -36,6 +37,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Imaj aparèy la pa fèmen poukont li ankò.** Tap oswa klik sou imaj tout ekran an pa fèmen l; sèvi ak bouton X la (oswa Retounen / Esc).
 - Apre w fèmen epi rouvri Bluetooth, aplikasyon an rekomanse koneksyon ak aparèy la pou kont li.
 - Mizajou firmware aparèy la ap tann pi lontan pou yon aparèy ki lent, li pa ranplase yon aparèy ki te chwazi nan entèval la, epi li di kilè restorasyon default faktori a pa te aplike.
 - Dèskto (Linux): pake .deb la enstale tou sou yon sistèm ki pa gen dèskto.

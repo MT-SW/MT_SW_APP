@@ -10,6 +10,7 @@
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
 - **Ikke mer linje om avbrudd uten radio.** Kanaler viser ikke lenger «Ingen radio i ca. X t». «Fyll inn fra internett» står fortsatt under skyknappen ved siden av søket.
+- **Forstørre enhetsbildet.** På hele skjermen forstørrer du bildet med knappene + og −, med to fingre eller musehjulet, og drar det dit du vil; tegningen forblir skarp.
 - Ved fastvareoppdatering kan flere enheter velges for hånd: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 har fått egne bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle har fått egne bilder.
@@ -36,6 +37,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **Enhetsbildet lukkes ikke lenger av seg selv.** Trykk eller klikk på bildet på hele skjermen lukker det ikke; bruk X-knappen (eller Tilbake / Esc).
 - Etter at Bluetooth er slått av og på igjen, gjenopptar appen forbindelsen til enheten av seg selv.
 - Fastvareoppdateringen for enheten venter lenger på en treg enhet, overskriver ikke en enhet som er valgt i mellomtiden og sier fra når tilbakestillingen til fabrikkinnstillinger ikke ble brukt.
 - Datamaskin (Linux): .deb-pakken installeres også på et system uten skrivebord.

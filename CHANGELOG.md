@@ -46,6 +46,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Ulepszenia
 
 * **Bez paska o przerwie bez radia.** W kanałach nie pokazuje się już „Brak radia przez ok. X godz.”. „Uzupełnij z sieci” nadal jest pod chmurką obok lupy.
+* **Powiększanie obrazka urządzenia.** Na całym ekranie obrazek powiększysz przyciskami + i −, dwoma palcami albo kółkiem myszy i przesuniesz palcem lub myszą; rysunek zostaje ostry.
 * Lista węzłów mniej obciąża urządzenie przy dużej, długo zbieranej historii.
 * W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.
 * Jasny motyw: złoty kolor jest ciemniejszy, żeby małe napisy były czytelne.
@@ -65,6 +66,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Obrazek urządzenia nie zamyka się sam.** Dotknięcie lub kliknięcie obrazka na całym ekranie go nie zamyka; służy do tego przycisk X (albo „wstecz” / Esc).
 * **Bluetooth wraca sam (z oryginału, wszystkie wersje).** Po wyłączeniu i włączeniu Bluetooth aplikacja sama wznawia połączenie z urządzeniem.
 * **Aktualizacja oprogramowania urządzenia (z oryginału).** Aplikacja dłużej czeka na wolne urządzenie po aktualizacji, nie nadpisuje urządzenia wybranego w międzyczasie i mówi, gdy czyszczenie do ustawień fabrycznych nie zostało wykonane.
 * **Komputer (Linux, z oryginału).** Paczka .deb instaluje się także w systemie bez pulpitu.
@@ -1443,6 +1445,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Improvements
 
 * **No more bar about a break without the radio.** Channels no longer show “No radio for about X h”. “Fill in from the internet” is still under the cloud button next to search.
+* **Enlarging the device picture.** On the whole screen, enlarge the picture with the + and − buttons, two fingers or the mouse wheel, and drag it around; the drawing stays sharp.
 * The node list is lighter on the device when a long history has been collected.
 * Node details show an unknown-device picture for private or unknown hardware.
 * Light theme: the gold colour is darker, so small text is readable.
@@ -1462,6 +1465,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **The device picture no longer closes by itself.** A tap or click on the full-screen picture does not close it; use the X button (or Back / Esc).
 * **Bluetooth comes back by itself (from the original, all versions).** After Bluetooth is turned off and on again, the app resumes the connection with the device.
 * **Device firmware update (from the original).** The app waits longer for a slow device after an update, does not override a device chosen in the meantime and says when the factory reset was not applied.
 * **Desktop (Linux, from the original).** The .deb package also installs on a system without a desktop.

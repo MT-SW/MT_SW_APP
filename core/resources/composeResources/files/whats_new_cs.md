@@ -10,6 +10,7 @@
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
 - **Žádný pruh o přestávce bez rádia.** V kanálech se již nezobrazuje „Bez rádia přibližně X h“. „Doplnit z internetu“ je stále pod tlačítkem cloudu vedle hledání.
+- **Zvětšení obrázku zařízení.** Na celou obrazovku zvětšíte obrázek tlačítky + a −, dvěma prsty nebo kolečkem myši a posunete jej; kresba zůstane ostrá.
 - V aktualizaci firmwaru lze ručně vybrat další zařízení: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - Vlastní obrázek mají nově i XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Vlastní obrázek mají nově i T-Connect Pro, Feather DIY, WisMesh Dongle.
@@ -36,6 +37,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- **Obrázek zařízení se už sám nezavírá.** Klepnutí nebo kliknutí na obrázek na celou obrazovku jej nezavře; slouží k tomu tlačítko X (nebo Zpět / Esc).
 - Po vypnutí a opětovném zapnutí Bluetooth aplikace obnoví spojení se zařízením sama.
 - Aktualizace firmwaru zařízení počká déle na pomalé zařízení, nepřepíše zařízení vybrané mezitím a upozorní, kdy obnovení továrního nastavení nebylo provedeno.
 - Počítač (Linux): balíček .deb se nainstaluje i na systém bez grafického prostředí.

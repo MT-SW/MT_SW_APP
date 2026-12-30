@@ -10,6 +10,7 @@
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
 - **Ja no hi ha la barra sobre una pausa sense ràdio.** Als canals ja no es mostra «Sense ràdio durant uns X h». «Recuperació de la xarxa» continua sota el botó del núvol, al costat de la cerca.
+- **Ampliació de la imatge del dispositiu.** A pantalla completa, amplieu la imatge amb els botons + i −, amb dos dits o amb la roda del ratolí, i arrossegueu-la; el dibuix es manté nítid.
 - A l’actualització del microprogramari es poden triar més aparells a mà: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ja tenen dibuix propi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ja tenen dibuix propi.
@@ -36,6 +37,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **La imatge del dispositiu ja no es tanca sola.** Tocar o fer clic a la imatge a pantalla completa no la tanca; useu el botó X (o «Enrere» / Esc).
 - Després d’apagar i tornar a encendre el Bluetooth, l’aplicació reprèn la connexió amb el dispositiu per si sola.
 - L’actualització del microprogramari del dispositiu espera més temps per a un dispositiu lent, no substitueix el dispositiu escollit mentrestant i indica quan no s’ha aplicat el restabliment de fàbrica.
 - Escriptori (Linux): el paquet .deb també s’instal·la en un sistema sense escriptori.

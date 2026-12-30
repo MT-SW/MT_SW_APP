@@ -10,6 +10,7 @@
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
 - **Plus de bandeau sur une coupure sans radio.** Les canaux n’affichent plus « Pas de radio depuis environ X h ». « Compléter depuis internet » reste sous le bouton nuage, à côté de la recherche.
+- **Agrandissement de l’image de l’appareil.** En plein écran, agrandissez l’image avec les boutons + et −, avec deux doigts ou la molette de la souris, puis déplacez-la ; le dessin reste net.
 - La mise à jour du micrologiciel permet de choisir plus d’appareils à la main: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ont désormais leur propre dessin.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ont désormais leur propre dessin.
@@ -36,6 +37,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **L’image de l’appareil ne se ferme plus toute seule.** Un toucher ou un clic sur l’image en plein écran ne la ferme pas ; utilisez le bouton X (ou Retour / Esc).
 - Après avoir désactivé puis réactivé Bluetooth, l’application rétablit elle-même la connexion avec l’appareil.
 - La mise à jour du micrologiciel attend plus longtemps un appareil lent, ne remplace pas un appareil choisi entre-temps et indique quand la réinitialisation d’usine n’a pas été appliquée.
 - Ordinateur (Linux) : le paquet .deb s’installe aussi sur un système sans bureau.

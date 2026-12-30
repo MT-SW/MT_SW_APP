@@ -16,7 +16,7 @@
  */
 @file:Suppress("CompositionLocalAllowlist")
 
-package org.meshtastic.feature.map.component
+package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.IconButton
@@ -29,15 +29,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.ui.component.FilledIconButton
-import org.meshtastic.core.ui.component.MAP_GLASS_MIN_ALPHA
-import org.meshtastic.core.ui.component.StyledSurface
-import org.meshtastic.core.ui.component.glassContentColor
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
 /** True inside a glass toolbar: its buttons are then plain icons on the toolbar's own surface (no nested glass). */
-internal val LocalMapButtonInToolbar = compositionLocalOf { false }
+val LocalMapButtonInToolbar = compositionLocalOf { false }
 
 /**
  * A compact round icon button used in map control overlays (zoom, layers, location...). In the plain look it is a

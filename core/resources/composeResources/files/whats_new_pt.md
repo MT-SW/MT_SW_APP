@@ -10,6 +10,7 @@
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
 - **Não há mais barra sobre uma pausa sem rádio.** Os canais não mostram mais “Sem rádio há cerca de X h”. “Completar a partir da internet” continua abaixo do botão de nuvem, ao lado da pesquisa.
+- **Ampliar a imagem do dispositivo.** Em ecrã inteiro, amplie a imagem com os botões + e −, com dois dedos ou com a roda do rato, e arraste-a; o desenho mantém-se nítido.
 - Na atualização do firmware é possível escolher mais dispositivos à mão: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 têm agora desenho próprio.
 - T-Connect Pro, Feather DIY, WisMesh Dongle têm agora desenho próprio.
@@ -36,6 +37,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **A imagem do dispositivo já não se fecha sozinha.** Tocar ou clicar na imagem em ecrã inteiro não a fecha; use o botão X (ou Voltar / Esc).
 - Depois de desligar e voltar a ligar o Bluetooth, a aplicação retoma sozinha a ligação ao dispositivo.
 - A atualização do firmware do dispositivo espera mais tempo por um dispositivo lento, não substitui um dispositivo escolhido entretanto e indica quando a reposição de fábrica não foi aplicada.
 - Computador (Linux): o pacote .deb também se instala num sistema sem ambiente de trabalho.

@@ -16,40 +16,64 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.center
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toOffset
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
+import coil3.svg.SvgDecoder
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
+import org.meshtastic.core.resources.zoom_in
+import org.meshtastic.core.resources.zoom_out
+import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Close
-import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.Remove
+import org.meshtastic.core.ui.image.CssInliningDecoderFactory
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.proto.HardwareModel
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
+
+private const val MAX_ZOOM = 8f
+private const val BUTTON_STEP = 1.5f
+private const val WHEEL_STEP = 1.2f
 
 /** MT_SW: our drawing for a model whose entry in the device list names a picture shared with other boards. */
 private val OWN_DRAWING_BY_MODEL = mapOf(HardwareModel.MESHSTICK_1262.value to "meshstick-1262")
@@ -104,16 +128,28 @@ internal fun chosenDeviceDrawing(name: String, boardOnly: Boolean): String {
 /**
  * MT_SW: what the picture loader is given for our picture [name]: the bytes bundled in the app, so nothing is fetched
  * from the internet, the same way on every platform. Null without a name and while the file is being read.
+ * [sharpWhenZoomed] keeps the drawing as lines instead of the bitmap the app's picture loader makes of it, so that it
+ * stays sharp when the viewer enlarges it.
  */
 @Composable
-fun rememberDeviceImageModel(name: String?): ImageRequest? {
+fun rememberDeviceImageModel(name: String?, sharpWhenZoomed: Boolean = false): ImageRequest? {
     val context = LocalPlatformContext.current
     val bytes by
         produceState<ByteArray?>(initialValue = null, name) {
             value = name?.let { Res.readBytes("files/devices/$it.svg") }
         }
     return remember(bytes) {
-        bytes?.let { ImageRequest.Builder(context).data(it).memoryCacheKey("mtsw-device-$name").build() }
+        bytes?.let {
+            val request = ImageRequest.Builder(context).data(it)
+            if (sharpWhenZoomed) {
+                request
+                    .decoderFactory(CssInliningDecoderFactory(SvgDecoder.Factory(renderToBitmap = false)))
+                    .memoryCacheKey("mtsw-device-$name-lines")
+            } else {
+                request.memoryCacheKey("mtsw-device-$name")
+            }
+            request.build()
+        }
     }
 }
 
@@ -128,38 +164,114 @@ fun DeviceHardwareImage(
     contentScale: ContentScale = ContentScale.Fit,
     contentDescription: String? = null,
     full: Boolean = false,
+    sharpWhenZoomed: Boolean = false,
 ) {
     val boardOnly = rememberUiOptions()[UiOptions.DEVICE_PICTURE] == UiOptions.DEVICE_PICTURE_BOARD
     val name =
         bundledDeviceImageName(deviceHardware)?.let { chosenDeviceDrawing(it, boardOnly) } ?: UNKNOWN_DEVICE_IMAGE
     AsyncImage(
-        model = rememberDeviceImageModel("$name-duzy".takeIf { full && it in DEVICE_IMAGE_NAMES } ?: name),
+        model =
+        rememberDeviceImageModel(
+            "$name-duzy".takeIf { full && it in DEVICE_IMAGE_NAMES } ?: name,
+            sharpWhenZoomed,
+        ),
         contentScale = contentScale,
         contentDescription = contentDescription,
         modifier = modifier,
     )
 }
 
-/** MT_SW: the picture of [deviceHardware] alone on the whole screen; a tap anywhere or the cross closes it. */
+/**
+ * MT_SW: the picture of [deviceHardware] alone on the whole screen. It is enlarged with the buttons, two fingers or the
+ * mouse wheel and moved by dragging; only the cross, Back or Esc closes it.
+ */
 @Composable
 fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    var zoom by remember { mutableFloatStateOf(1f) }
+    var shift by remember { mutableStateOf(Offset.Zero) }
+    var area by remember { mutableStateOf(IntSize.Zero) }
+
+    // [around] is measured from the middle of the picture; the point under it stays there while the size changes.
+    fun move(factor: Float, around: Offset = Offset.Zero, pan: Offset = Offset.Zero) {
+        val next = (zoom * factor).coerceIn(1f, MAX_ZOOM)
+        val moved = around - (around - shift) * (next / zoom) + pan
+        val maxX = area.width * (next - 1f) / 2f
+        val maxY = area.height * (next - 1f) / 2f
+        zoom = next
+        shift = Offset(moved.x.coerceIn(-maxX, maxX), moved.y.coerceIn(-maxY, maxY))
+    }
+
+    LaunchedEffect(Unit) { Logger.i { "Device picture: ${deviceHardware.platformioTarget} on the whole screen" } }
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
+    ) {
         Surface(
             modifier = Modifier.fillMaxSize().safeDrawingPadding(),
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
-            Box(Modifier.fillMaxSize().clickable(onClick = onDismiss)) {
-                DeviceHardwareImage(
-                    deviceHardware,
-                    Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 56.dp, bottom = 16.dp),
-                    contentDescription = deviceHardware.displayName,
-                    full = true,
+            Box(Modifier.fillMaxSize()) {
+                Box(
+                    Modifier.fillMaxSize()
+                        .padding(start = 16.dp, end = 16.dp, top = 64.dp, bottom = 16.dp)
+                        .clipToBounds()
+                        .onSizeChanged { area = it }
+                        .zoomGestures(::move),
+                ) {
+                    DeviceHardwareImage(
+                        deviceHardware,
+                        Modifier.fillMaxSize().graphicsLayer {
+                            scaleX = zoom
+                            scaleY = zoom
+                            translationX = shift.x
+                            translationY = shift.y
+                        },
+                        contentDescription = deviceHardware.displayName,
+                        full = true,
+                        sharpWhenZoomed = true,
+                    )
+                }
+                MapButton(
+                    MeshtasticIcons.Close,
+                    stringResource(Res.string.close),
+                    onClick = onDismiss,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
                 )
-                IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
-                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                ZoomButtons(
+                    onZoom = { move(it, Offset.Zero, Offset.Zero) },
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Two fingers or a drag (also with the mouse) and the mouse wheel; [move] gets points from the middle. */
+private fun Modifier.zoomGestures(move: (factor: Float, around: Offset, pan: Offset) -> Unit): Modifier =
+    pointerInput(Unit) {
+        detectTransformGestures { centroid, pan, factor, _ -> move(factor, centroid - size.center.toOffset(), pan) }
+    }
+        .pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) {
+                    val event = awaitPointerEvent()
+                    val change = event.changes.firstOrNull()
+                    val turn = change?.scrollDelta?.y ?: 0f
+                    if (event.type == PointerEventType.Scroll && change != null && turn != 0f) {
+                        val factor = if (turn < 0f) WHEEL_STEP else 1f / WHEEL_STEP
+                        move(factor, change.position - size.center.toOffset(), Offset.Zero)
+                        change.consume()
+                    }
                 }
             }
         }
+
+/** The + and - of the map. */
+@Composable
+private fun ZoomButtons(onZoom: (factor: Float) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        MapButton(MeshtasticIcons.Add, stringResource(Res.string.zoom_in), onClick = { onZoom(BUTTON_STEP) })
+        MapButton(MeshtasticIcons.Remove, stringResource(Res.string.zoom_out), onClick = { onZoom(1f / BUTTON_STEP) })
     }
 }

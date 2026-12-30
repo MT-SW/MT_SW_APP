@@ -10,6 +10,7 @@
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
 - **Nu mai există bara despre o pauză fără radio.** Canalele nu mai afișează „Fără radio de cca X h“. „Completează din internet“ rămâne sub butonul cu nor, lângă căutare.
+- **Mărirea imaginii dispozitivului.** Pe tot ecranul, măriți imaginea cu butoanele + și −, cu două degete sau cu rotița mouse-ului, și trageți-o; desenul rămâne clar.
 - La actualizarea firmware-ului se pot alege manual mai multe dispozitive: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 au acum desen propriu.
 - T-Connect Pro, Feather DIY, WisMesh Dongle au acum desen propriu.
@@ -36,6 +37,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Imaginea dispozitivului nu se mai închide singură.** O atingere sau un clic pe imaginea de pe tot ecranul nu o închide; folosiți butonul X (sau Înapoi / Esc).
 - După ce Bluetooth este oprit și pornit din nou, aplicația reia singură conexiunea cu dispozitivul.
 - Actualizarea firmware-ului dispozitivului așteaptă mai mult un dispozitiv lent, nu suprascrie un dispozitiv ales între timp și anunță când resetarea la setările din fabrică nu a fost aplicată.
 - Desktop (Linux): pachetul .deb se instalează și pe un sistem fără desktop.

@@ -10,6 +10,7 @@
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
 - **Nebėra juostos apie pertrauką be radijo.** Kanaluose neberodoma „Nėra radijo apie X val.“. „Papildyti iš interneto“ vis dar yra po debesies mygtuku šalia paieškos.
+- **Įrenginio paveikslėlio didinimas.** Visame ekrane paveikslėlį didinkite mygtukais + ir −, dviem pirštais arba pelės ratuku ir tempkite; brėžinys išlieka aiškus.
 - Atnaujinant programinę įrangą rankiniu būdu galima pasirinkti daugiau įrenginių: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 dabar turi savo paveikslėlius.
 - T-Connect Pro, Feather DIY, WisMesh Dongle dabar turi savo paveikslėlius.
@@ -36,6 +37,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **Įrenginio paveikslėlis nebeužsidaro pats.** Palietimas ar spustelėjimas visame ekrane rodomo paveikslėlio jo neuždaro; naudokite X mygtuką (arba Atgal / Esc).
 - Išjungus ir vėl įjungus Bluetooth, programa pati atkuria ryšį su įrenginiu.
 - Įrenginio programinės įrangos atnaujinimas ilgiau laukia lėto įrenginio, nepakeičia tuo tarpu pasirinkto įrenginio ir praneša, kada gamyklinių nustatymų atkūrimas nebuvo pritaikytas.
 - Kompiuteris (Linux): .deb paketas įdiegiamas ir į sistemą be darbalaukio.

@@ -10,6 +10,7 @@
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
 - **Ekki lengur stika um hlé án útvarps.** Rásirnar sýna ekki lengur „Enginn útvarpsmerki í u.þ.b. X klst.“. „Fylla inn af netinu“ er enn undir skýjahnappinum við hliðina á leitinni.
+- **Stækkun á mynd tækisins.** Á öllum skjánum stækkarðu myndina með + og − hnöppunum, með tveimur fingrum eða músarhjólinu og dregur hana til; teikningin helst skörp.
 - Í uppfærslu fastbúnaðar má nú velja fleiri tæki handvirkt: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 fá nú eigin mynd.
 - T-Connect Pro, Feather DIY, WisMesh Dongle fá nú eigin mynd.
@@ -36,6 +37,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Mynd tækisins lokast ekki lengur af sjálfu sér.** Smellur á myndina á öllum skjánum lokar henni ekki; notaðu X-hnappinn (eða Til baka / Esc).
 - Eftir að Bluetooth hefur verið slökkt og kveikt aftur tengist forritið tækinu sjálft aftur.
 - Uppfærsla vélbúnaðarhugbúnaðar tækisins bíður lengur eftir hægu tæki, yfirskrifar ekki tæki sem var valið í millitíðinni og tilkynnir þegar endurstilling á verksmiðjustillingar var ekki framkvæmd.
 - Tölva (Linux): .deb-pakkinn setur sig líka upp á kerfi án skjáborðs.

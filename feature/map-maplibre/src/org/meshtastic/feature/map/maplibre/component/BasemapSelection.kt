@@ -31,11 +31,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.map_dark_default
 import org.meshtastic.core.resources.map_tile_source
+import org.meshtastic.core.ui.component.MapButton
 import org.meshtastic.core.ui.icon.Map
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.map.component.BasemapChoice
 import org.meshtastic.feature.map.component.BasemapMenu
-import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.Basemaps
 import org.meshtastic.feature.map.tiles.BasemapViewModel

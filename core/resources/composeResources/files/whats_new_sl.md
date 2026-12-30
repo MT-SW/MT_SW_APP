@@ -10,6 +10,7 @@
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
 - **Ni več vrstice o prekinitvi brez radia.** Kanali ne prikazujejo več „Brez radia približno X h“. „Dopolni iz interneta“ je še vedno pod gumbom z oblakom poleg iskanja.
+- **Povečava slike naprave.** Na celotnem zaslonu sliko povečate z gumboma + in −, z dvema prstoma ali s kolescem miške, in jo povlečete; risba ostane ostra.
 - Pri posodobitvi vdelane programske opreme je mogoče ročno izbrati več naprav: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 imajo zdaj svojo sliko.
 - T-Connect Pro, Feather DIY, WisMesh Dongle imajo zdaj svojo sliko.
@@ -36,6 +37,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Slika naprave se ne zapre več sama.** Dotik ali klik na sliko na celotnem zaslonu je ne zapre; uporabite gumb X (ali Nazaj / Esc).
 - Ko se Bluetooth izklopi in znova vklopi, aplikacija povezavo z napravo sama obnovi.
 - Posodobitev vdelane programske opreme naprave dlje čaka na počasno napravo, ne prepiše naprave, izbrane med tem, in sporoči, kdaj ponastavitev na tovarniške nastavitve ni bila uveljavljena.
 - Namizni računalnik (Linux): paket .deb se namesti tudi v sistem brez namizja.

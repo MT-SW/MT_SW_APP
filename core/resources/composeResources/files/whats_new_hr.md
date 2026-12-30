@@ -10,6 +10,7 @@
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
 - **Više nema trake o prekidu bez radija.** Kanali više ne prikazuju „Nema radija već oko X h“. „Dopuni s interneta“ i dalje je ispod gumba oblaka pokraj pretraživanja.
+- **Povećavanje slike uređaja.** Na cijelom zaslonu povećajte sliku gumbima + i −, dvama prstima ili kotačićem miša te je povucite; crtež ostaje oštar.
 - U ažuriranju firmvera mogu se ručno odabrati dodatni uređaji: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 sada imaju vlastitu sliku.
 - T-Connect Pro, Feather DIY, WisMesh Dongle sada imaju vlastitu sliku.
@@ -36,6 +37,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Slika uređaja više se ne zatvara sama od sebe.** Dodir ili klik na sliku na cijelom zaslonu ne zatvara je; koristite gumb X (ili Natrag / Esc).
 - Nakon isključivanja i ponovnog uključivanja Bluetootha aplikacija sama ponovno uspostavlja vezu s uređajem.
 - Ažuriranje firmvera uređaja čeka duže spori uređaj, ne prepisuje uređaj odabran u međuvremenu i javlja kada vraćanje na tvorničke postavke nije primijenjeno.
 - Računalo (Linux): paket .deb instalira se i na sustav bez radne površine.

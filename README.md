@@ -261,7 +261,7 @@ Lista, strażnik węzła, czyszczenie, etykiety.
 - Okna pomocy z opisem ról urządzeń, ikon bezpieczeństwa i połączenia; role mają polskie nazwy, nieaktualne są ukryte.
 - **Kolor węzła przy generowaniu klucza:** aplikacja szuka klucza, który da wybrany kolor (firmware 2.8 lub nowszy).
 - **Etykiety z kodem QR** na drukarkach Niimbot D110 i B1; zapis kodu QR do pliku.
-- **Własne obrazki urządzeń** wbudowane w aplikację (nic nie jest pobierane z internetu); dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie. Własny lub nieznany sprzęt ma obrazek nieznanego urządzenia. Węzły działające na Raspberry Pi lub innym komputerze z Linuksem mają rysunek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła powiększa się do płytek, złączy i pinów.
+- **Własne obrazki urządzeń** wbudowane w aplikację (nic nie jest pobierane z internetu); dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie, gdzie powiększysz go przyciskami + i −, dwoma palcami lub kółkiem myszy, przesuniesz i zamkniesz przyciskiem X. Własny lub nieznany sprzęt ma obrazek nieznanego urządzenia. Węzły działające na Raspberry Pi lub innym komputerze z Linuksem mają rysunek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła powiększa się do płytek, złączy i pinów.
 - **Aktualizacja oprogramowania** sama dobiera plik także dla urządzeń spoza listy serwera: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Ręcznie w aktualizacji można wybrać też: M5Stack CoreInk, RadioMaster 900 Bandit i Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY i Wio-WM1110 Dev Kit.
 - **Obrazki: w obudowie albo same płytki** do wyboru w ustawieniach wyglądu (RAK4631, Heltec V3, T114).
@@ -797,7 +797,7 @@ List, node watch, cleanup, labels.
 - Help sheets explaining device roles, security and connection icons; roles have localized names and outdated ones are hidden.
 - **Node colour when generating a key:** the app searches for a key that gives the chosen colour (firmware 2.8 or newer).
 - **QR code labels** on Niimbot D110 and B1 printers; saving a QR code to a file.
-- **Our own device pictures** built into the app (nothing is downloaded from the internet); a tap on the picture in node details shows it on the whole screen. Nodes running on a Raspberry Pi or another Linux computer have a drawing of a Raspberry Pi 5 with a LoRa HAT; in the node details it enlarges to the boards, connectors and pins.
+- **Our own device pictures** built into the app (nothing is downloaded from the internet); a tap on the picture in node details shows it on the whole screen, where you can enlarge it with the + and − buttons, two fingers or the mouse wheel, drag it around and close it with the X button. Nodes running on a Raspberry Pi or another Linux computer have a drawing of a Raspberry Pi 5 with a LoRa HAT; in the node details it enlarges to the boards, connectors and pins.
 - **Firmware update** also picks the file for devices the server list lacks: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - You can now also pick by hand in the firmware update: M5Stack CoreInk, RadioMaster 900 Bandit and Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY and Wio-WM1110 Dev Kit.
 - **Pictures in a case or bare boards**, your choice in Look settings (RAK4631, Heltec V3, T114). Private or unknown hardware shows an unknown-device picture.

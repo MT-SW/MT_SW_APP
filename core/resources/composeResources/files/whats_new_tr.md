@@ -10,6 +10,7 @@
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
 - **Radyosuz kesinti hakkında artık çubuk yok.** Kanallarda artık „Yaklaşık X saattir radyo yok“ gösterilmiyor. „İnternetten tamamla“ hâlâ arama yanındaki bulut düğmesinin altında.
+- **Cihaz resmini büyütme.** Tam ekranda + ve − düğmeleriyle, iki parmakla ya da fare tekerleğiyle resmi büyütün ve sürükleyin; çizim keskin kalır.
 - Yazılım güncellemesinde daha fazla cihaz elle seçilebilir: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 artık kendi çizimine sahip.
 - T-Connect Pro, Feather DIY, WisMesh Dongle artık kendi çizimine sahip.
@@ -36,6 +37,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Cihaz resmi artık kendiliğinden kapanmıyor.** Tam ekran resme dokunmak veya tıklamak onu kapatmaz; X düğmesini kullanın (veya Geri / Esc).
 - Bluetooth kapatılıp yeniden açıldıktan sonra uygulama cihazla bağlantıyı kendiliğinden yeniden kurar.
 - Cihazın donanım yazılımı güncellemesi yavaş bir cihaz için daha uzun süre bekler, bu arada seçilen bir cihazın üzerine yazmaz ve fabrika ayarlarına sıfırlamanın uygulanmadığını bildirir.
 - Masaüstü (Linux): .deb paketi masaüstü olmayan bir sistemde de kurulur.
