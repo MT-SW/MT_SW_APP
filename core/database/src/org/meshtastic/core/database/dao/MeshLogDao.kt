@@ -26,6 +26,7 @@ import org.meshtastic.core.database.DatabaseConstants.SQLITE_MAX_BIND_PARAMETERS
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.database.entity.MeshLogRow
 import org.meshtastic.core.database.entity.RxSessionEntity
+import org.meshtastic.proto.FromRadio
 
 /** See [MeshLogDao.observeExtent]. */
 data class LogExtent(val count: Int, val newest: Long?)
@@ -241,6 +242,12 @@ interface MeshLogDao {
     fun getLogsOnPort(portNum: Int, excludeFromNum: Int, maxItem: Int): Flow<List<MeshLog>>
 
     @Insert suspend fun insert(log: MeshLog)
+
+    /** MT_SW: whether this very frame from this node is already stored. */
+    @Query(
+        "SELECT EXISTS(SELECT 1 FROM log WHERE port_num = :portNum AND from_num = :fromNum AND from_radio = :fromRadio)",
+    )
+    suspend fun hasFrame(fromNum: Int, portNum: Int, fromRadio: FromRadio): Boolean
 
     @Insert suspend fun insertAll(logs: List<MeshLog>)
 

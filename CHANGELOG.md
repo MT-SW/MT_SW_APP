@@ -51,6 +51,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Poprawione błędy
 
 * Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.
+* Ten sam odczyt lub pozycja przysłane ponownie przez radio nie są już zapisywane drugi raz.
 * Szczegóły węzła: minimapa i przyciski pod nią są na środku, na całą szerokość karty.
 * Przeglądarka: obrazki urządzeń nie są już czarne.
 * **Czat (wszystkie wersje).** Po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
@@ -1424,6 +1425,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Fixed bugs
 
 * Repeated readings and packets no longer show up several times in lists and charts.
+* A reading or position handed over again by the radio is no longer stored a second time.
 * Node details: the minimap and the buttons below it are centred and span the whole card.
 * Browser: device pictures no longer come out black.
 * **Chat (all versions).** On opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.

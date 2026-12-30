@@ -149,6 +149,38 @@ abstract class CommonMeshLogRepositoryTest {
         assertEquals(zeroTemp, resultMetrics.temperature ?: 0f, 0.01f)
     }
 
+    /** The radio hands the same report over again after a reconnect; a new reception is another frame. */
+    @Test
+    fun `insert stores a repeated report packet once`() = runTest(testDispatcher) {
+        fun report(uuid: String, rxTime: Int) = MeshLog(
+            uuid = uuid,
+            message_type = "Packet",
+            received_date = nowMillis,
+            raw_message = "",
+            fromNum = 7,
+            portNum = PortNum.TELEMETRY_APP.value,
+            fromRadio =
+            FromRadio.Builder()
+                .also { wb ->
+                    wb.packet =
+                        MeshPacket.Builder()
+                            .also {
+                                it.id = 5
+                                it.from = 7
+                                it.rx_time = rxTime
+                            }
+                            .build()
+                }
+                .build(),
+        )
+
+        repository.insert(report("a", rxTime = 100))
+        repository.insert(report("b", rxTime = 100))
+        repository.insert(report("c", rxTime = 200))
+
+        assertEquals(setOf("a", "c"), repository.getAllLogs().first().map { it.uuid }.toSet())
+    }
+
     @Test
     fun `deleteLogs redirects local node number to NODE_NUM_LOCAL`() = runTest(testDispatcher) {
         val localNodeNum = 999

@@ -390,7 +390,31 @@ open class MeshLogRepositoryImpl(
     private suspend fun MeshtasticDatabase.storeWithSessions(entries: List<LogEntry>) {
         val dao = meshLogDao()
         val ids = entries.mapNotNull { it.log.session }.distinct().associateWith { dao.sessionIdOf(it.asEntity()) }
-        dao.insertAll(entries.map { entry -> entry.log.asEntity(entry.log.session?.let(ids::get)) })
+        val rows = entries.map { entry -> entry.log.asEntity(entry.log.session?.let(ids::get)) }
+        dao.insertAll(dao.withoutRepeats(rows))
+    }
+
+    /**
+     * MT_SW: the radio can hand the same packet over again, for example after every reconnect. A report about a node
+     * (position, telemetry and the like) is stored once; a packet heard anew differs in its reception time, so it is
+     * still stored. Messages and the other kinds of the log are stored as they come.
+     */
+    private suspend fun MeshLogDao.withoutRepeats(rows: List<MeshLogEntity>): List<MeshLogEntity> {
+        val kept = mutableListOf<MeshLogEntity>()
+        for (row in rows) {
+            val packet = row.fromRadio.packet
+            val repeatable =
+                row.portNum in REPORT_PORTS && packet != null && packet.id != 0 && packet.rxTimeOrNull() != null
+            val repeated =
+                repeatable &&
+                    (
+                        kept.any {
+                            it.fromNum == row.fromNum && it.portNum == row.portNum && it.fromRadio == row.fromRadio
+                        } || hasFrame(row.fromNum, row.portNum, row.fromRadio)
+                        )
+            if (!repeated) kept.add(row)
+        }
+        return kept
     }
 
     /** Clears all logs from the database. */
@@ -576,6 +600,18 @@ open class MeshLogRepositoryImpl(
 
         /** The `portNum` that asks for a node's logs on every port. */
         private const val ANY_PORT = -1
+
+        /** MT_SW: what nodes report about themselves (the ports the statistics sync carries); stored once. */
+        private val REPORT_PORTS =
+            listOf(
+                PortNum.POSITION_APP,
+                PortNum.PAXCOUNTER_APP,
+                PortNum.TELEMETRY_APP,
+                PortNum.TRACEROUTE_APP,
+                PortNum.NEIGHBORINFO_APP,
+                PortNum.MAP_REPORT_APP,
+            )
+                .map { it.value }
 
         /**
          * Rows per retention delete transaction. Each deleted row also dirties roughly one random page of the uuid
