@@ -36,8 +36,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -68,7 +69,7 @@ import org.meshtastic.proto.HardwareModel
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
-/** How much of the theme colour is mixed into the background of the whole-screen picture. */
+/** How much of the theme colour lies over black (dark theme) or white behind the whole-screen picture. */
 private const val TINT = 0.14f
 
 private const val MAX_ZOOM = 8f
@@ -210,7 +211,10 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
             modifier = Modifier.fillMaxSize().safeDrawingPadding(),
             shape = MaterialTheme.shapes.large,
             // A delicate touch of the theme colour (our gold): on plain grey the buttons were hard to see.
-            color = lerp(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.primary, TINT),
+            color =
+            MaterialTheme.colorScheme.primary
+                .copy(alpha = TINT)
+                .compositeOver(if (isDarkSurface()) Color.Black else Color.White),
             contentColor = MaterialTheme.colorScheme.onSurface,
         ) {
             Box(Modifier.fillMaxSize()) {
