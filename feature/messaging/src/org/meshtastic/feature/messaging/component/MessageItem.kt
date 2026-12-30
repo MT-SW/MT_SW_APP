@@ -14,6 +14,9 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+/** The rounding of the highlight of the tappable lines under a bubble. */
+private const val TAP_CORNER_DP = 8
+
 @file:Suppress(
     "MaxLineLength",
     "ComplexCondition",
@@ -825,7 +828,7 @@ fun MessageItem(
                                 modifier =
                                 if (tellsHeard && !inSelectionMode) {
                                     // Long press stays what it is on the rest of the bubble.
-                                    Modifier.combinedClickable(
+                                    Modifier.clip(RoundedCornerShape(TAP_CORNER_DP.dp)).combinedClickable(
                                         onClickLabel = stringResource(Res.string.netcheck_title),
                                         role = Role.Button,
                                         onClick = {
@@ -1028,6 +1031,7 @@ private fun MessageStatusLabel(
             .fillMaxWidth()
             .testTag(MESSAGE_STATUS_LABEL_TEST_TAG)
             .semantics { this[MessageStatusColorKey] = statusColor }
+            .clip(RoundedCornerShape(TAP_CORNER_DP.dp))
             .clickable(
                 onClickLabel = stringResource(Res.string.action_show_message_status),
                 role = Role.Button,

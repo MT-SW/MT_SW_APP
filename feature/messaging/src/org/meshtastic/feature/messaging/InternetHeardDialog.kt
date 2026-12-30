@@ -75,7 +75,7 @@ internal fun canCheckInternet(): Boolean {
 /** The same answer in a window of its own, for a received message, which has no status window. */
 @Composable
 internal fun InternetHeardDialog(packetId: Int, onDismiss: () -> Unit) {
-    // Opening it is the request: what is remembered shows at once, otherwise the person's pages are asked.
+    // Like the status window of a sent message: nothing is fetched until the cloud is pressed.
     var asks by remember { mutableIntStateOf(0) }
     InfoWindow(
         title = stringResource(Res.string.netcheck_title),
@@ -84,7 +84,7 @@ internal fun InternetHeardDialog(packetId: Int, onDismiss: () -> Unit) {
         info = { InternetHeardButton(onClick = { asks++ }) },
     ) {
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Gateways(packetId, asks)
+            if (asks > 0 || rememberedGateways(packetId) != null) Gateways(packetId, asks)
         }
     }
 }
@@ -117,8 +117,8 @@ internal fun InternetHeardSection(packetId: Int, asks: Int) {
 }
 
 /**
- * Which gateways received this channel message. The answer is remembered, so the person's pages are asked only when
- * nothing is remembered yet, or again on a press of the cloud ([asks]). Known nodes show their own plates; an unknown
+ * Which gateways received this channel message. The answer is remembered; the person's pages are asked only on a
+ * press of the cloud ([asks]). Known nodes show their own plates; an unknown
  * one shows the last characters of its id.
  */
 @Composable
@@ -127,7 +127,8 @@ private fun ColumnScope.Gateways(packetId: Int, asks: Int) {
     val remembered = rememberedGateways(packetId)
     var answered by remember(packetId) { mutableStateOf<List<Int>?>(null) }
     LaunchedEffect(packetId, asks) {
-        if (asks == 0 && graph.historySourcePrefs.heard.value[packetId] != null) return@LaunchedEffect
+        // Never by itself: only the person's own press asks the pages.
+        if (asks == 0) return@LaunchedEffect
         val numbers = coroutineScope {
             graph.historySourcePrefs.sources.value
                 .filter { it.type.tellsGateways }
