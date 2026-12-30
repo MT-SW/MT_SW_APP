@@ -333,7 +333,8 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
         )
 
         ExpandMotion(visible = showContent) {
-            Column(modifier = Modifier.padding(start = 56.dp, end = 20.dp, bottom = 12.dp)) {
+            // MT_SW: centred and as wide as the card (the minimap and its buttons), not indented under the row's icon.
+            Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
                 feature.content?.invoke(node, onAction)
             }
         }
