@@ -5573,4 +5573,7 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Acercar</string>
     <string name="zoom_out">Alejar</string>
+    <string name="device_model_capture">Hacer una foto</string>
+    <string name="device_model_capture_failed">No se pudo guardar la foto</string>
+    <string name="device_model_capture_saved">Guardado en Fotos</string>
 </resources>

@@ -6229,4 +6229,7 @@
     <string name="zoom_in">Zoom inn</string>
     <string name="zoom_out">Zoom ut</string>
     <string name="schema_mqtt_tls_enabled_description">Koble til MQTT-serveren over TLS.</string>
+    <string name="device_model_capture">Ta et bilde</string>
+    <string name="device_model_capture_failed">Kunne ikke lagre bildet</string>
+    <string name="device_model_capture_saved">Lagret i Bilder</string>
 </resources>

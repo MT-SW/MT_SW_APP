@@ -6339,4 +6339,7 @@
     <string name="xr_terrain_zoom">זום</string>
     <string name="zoom_in">הגדל</string>
     <string name="zoom_out">הקטן</string>
+    <string name="device_model_capture">צלם תמונה</string>
+    <string name="device_model_capture_failed">לא ניתן לשמור את התמונה</string>
+    <string name="device_model_capture_saved">נשמר בתמונות</string>
 </resources>

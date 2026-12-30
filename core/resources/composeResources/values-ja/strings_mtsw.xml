@@ -4797,4 +4797,7 @@
     <string name="xr_terrain_zoom">ズーム</string>
     <string name="zoom_in">拡大</string>
     <string name="zoom_out">縮小</string>
+    <string name="device_model_capture">写真を撮る</string>
+    <string name="device_model_capture_failed">写真を保存できませんでした</string>
+    <string name="device_model_capture_saved">写真に保存しました</string>
 </resources>

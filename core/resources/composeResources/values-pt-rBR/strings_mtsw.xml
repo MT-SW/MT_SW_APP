@@ -5760,4 +5760,7 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Aumentar zoom</string>
     <string name="zoom_out">Diminuir zoom</string>
+    <string name="device_model_capture">Tirar foto</string>
+    <string name="device_model_capture_failed">Não foi possível salvar a foto</string>
+    <string name="device_model_capture_saved">Salvo em Fotos</string>
 </resources>

@@ -5128,4 +5128,7 @@
     <string name="xr_terrain_on_desk">Visa på skrivbordet</string>
     <string name="xr_terrain_unavailable">Terrängen kunde inte läsas in. Kontrollera anslutningen och försök igen.</string>
     <string name="xr_terrain_zoom">Zooma</string>
+    <string name="device_model_capture">Ta en bild</string>
+    <string name="device_model_capture_failed">Det gick inte att spara bilden</string>
+    <string name="device_model_capture_saved">Sparad i Bilder</string>
 </resources>

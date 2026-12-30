@@ -2587,4 +2587,7 @@
     <string name="mqtt_server_not_mqtt">Сервер не ответил по протоколу MQTT. Проверьте адрес брокера, порт и настройку TLS.</string>
     <string name="telemetry_history_cut">Показаны последние %1$d показаний. В журнале пакетов могут быть более старые.</string>
     <string name="traceroute_round_trip_description">Время в секундах между отправкой запроса traceroute и получением ответа.</string>
+    <string name="device_model_capture">Сделать снимок</string>
+    <string name="device_model_capture_failed">Невозможно сохранить изображение</string>
+    <string name="device_model_capture_saved">Сохранено в изображениях</string>
 </resources>

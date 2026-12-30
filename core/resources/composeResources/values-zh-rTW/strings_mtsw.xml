@@ -5035,4 +5035,7 @@
     <string name="xr_terrain_unavailable">無法載入地形。請檢查連線後再試一次。</string>
     <string name="xr_terrain_zoom">縮放</string>
     <string name="schema_mqtt_tls_enabled_description">透過 TLS 連線至 MQTT 伺服器。</string>
+    <string name="device_model_capture">拍照</string>
+    <string name="device_model_capture_failed">無法儲存照片</string>
+    <string name="device_model_capture_saved">已儲存到「照片」</string>
 </resources>

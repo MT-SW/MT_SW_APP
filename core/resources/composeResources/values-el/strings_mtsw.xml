@@ -6239,4 +6239,7 @@
     <string name="xr_terrain_zoom">Ζουμ</string>
     <string name="zoom_in">Μεγέθυνση</string>
     <string name="zoom_out">Σμίκρυνση</string>
+    <string name="device_model_capture">Τραβήξτε φωτογραφία</string>
+    <string name="device_model_capture_failed">Δεν ήταν δυνατή η αποθήκευση της φωτογραφίας</string>
+    <string name="device_model_capture_saved">Αποθηκεύτηκε στις Φωτογραφίες</string>
 </resources>

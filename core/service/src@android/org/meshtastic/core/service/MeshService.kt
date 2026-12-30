@@ -165,16 +165,6 @@ class MeshService : Service() {
                 stop = mqttProxyWakeLock::stop,
             )
         }
-
-        serviceScope.launch {
-            accessors.backgroundLocationUse.active.collect { inUse ->
-                val changed = inUse != locationInUse
-                locationInUse = inUse
-                if (changed) {
-                    startForegroundSafely(androidNotifications.getServiceNotification(), currentServiceType())
-                }
-            }
-        }
     }
 
     private fun currentServiceType(): Int = ForegroundStartPolicy.foregroundServiceType(

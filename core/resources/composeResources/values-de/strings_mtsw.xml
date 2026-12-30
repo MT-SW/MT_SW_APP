@@ -4795,4 +4795,7 @@
     <string name="xr_terrain_on_desk">Auf dem Schreibtisch ansehen</string>
     <string name="xr_terrain_unavailable">Das Gelände konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="device_model_capture">Foto aufnehmen</string>
+    <string name="device_model_capture_failed">Das Foto konnte nicht gespeichert werden</string>
+    <string name="device_model_capture_saved">In Fotos gespeichert</string>
 </resources>

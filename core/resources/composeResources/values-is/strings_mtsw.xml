@@ -6329,4 +6329,7 @@
     <string name="xr_terrain_zoom">Aðdráttur</string>
     <string name="zoom_in">Auka aðdrátt</string>
     <string name="zoom_out">Minnka aðdrátt</string>
+    <string name="device_model_capture">Taka mynd</string>
+    <string name="device_model_capture_failed">Ekki tókst að vista myndina</string>
+    <string name="device_model_capture_saved">Vistað í Myndum</string>
 </resources>

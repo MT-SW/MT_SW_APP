@@ -6279,4 +6279,7 @@
     <string name="zoom_in">Povečaj</string>
     <string name="zoom_out">Pomanjšaj</string>
     <string name="schema_mqtt_tls_enabled_description">Povežite se s strežnikom MQTT prek TLS.</string>
+    <string name="device_model_capture">Posnemi fotografijo</string>
+    <string name="device_model_capture_failed">Fotografije ni bilo mogoče shraniti</string>
+    <string name="device_model_capture_saved">Shranjeno v Fotografije</string>
 </resources>

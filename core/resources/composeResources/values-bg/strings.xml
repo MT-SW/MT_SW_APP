@@ -1456,4 +1456,7 @@
     <string name="mqtt_server_not_mqtt">Сървърът не отговори с MQTT. Проверете адреса на брокера, порта и настройката за TLS.</string>
     <string name="telemetry_history_cut">Показват се най-новите %1$d показания. В регистъра на пакетите могат да има по-стари.</string>
     <string name="traceroute_round_trip_description">Времето в секунди между изпращането на заявката за проследяване на маршрута и получаването на отговора.</string>
+    <string name="device_model_capture">Направете снимка</string>
+    <string name="device_model_capture_failed">Снимката не можа да бъде запазена</string>
+    <string name="device_model_capture_saved">Запазена в Снимки</string>
 </resources>

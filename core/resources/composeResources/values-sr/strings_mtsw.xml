@@ -5883,4 +5883,7 @@
     <string name="xr_terrain_zoom">Увећање</string>
     <string name="zoom_in">Увећај</string>
     <string name="zoom_out">Умањи</string>
+    <string name="device_model_capture">Направи фотографију</string>
+    <string name="device_model_capture_failed">Фотографију није могуће сачувати</string>
+    <string name="device_model_capture_saved">Сачувано у Сликама</string>
 </resources>

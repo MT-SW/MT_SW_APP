@@ -4947,4 +4947,7 @@
     <string name="xr_terrain_on_desk">Voir sur votre bureau</string>
     <string name="xr_terrain_unavailable">Impossible de charger le terrain. Vérifiez la connexion et réessayez.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="device_model_capture">Prendre une photo</string>
+    <string name="device_model_capture_failed">Impossible d’enregistrer la photo</string>
+    <string name="device_model_capture_saved">Enregistrée dans Photos</string>
 </resources>

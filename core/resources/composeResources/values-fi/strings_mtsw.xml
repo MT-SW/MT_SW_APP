@@ -4487,4 +4487,7 @@
     <string name="xr_terrain_on_desk">Näytä pöydälläsi</string>
     <string name="xr_terrain_unavailable">Maastoa ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="xr_terrain_zoom">Zoomaus</string>
+    <string name="device_model_capture">Ota kuva</string>
+    <string name="device_model_capture_failed">Kuvaa ei voitu tallentaa</string>
+    <string name="device_model_capture_saved">Tallennettu Kuviin</string>
 </resources>

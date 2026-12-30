@@ -5647,4 +5647,7 @@
     <string name="mqtt_server_not_mqtt">Serwer nie odpowiedział jako MQTT. Sprawdź adres brokera, port i ustawienie TLS.</string>
     <string name="telemetry_history_cut">Pokazano %1$d najnowszych odczytów. W logu ramek mogą być starsze.</string>
     <string name="traceroute_round_trip_description">Czas w sekundach od wysłania zapytania o trasę do otrzymania odpowiedzi.</string>
+    <string name="device_model_capture">Zrób zdjęcie</string>
+    <string name="device_model_capture_failed">Nie udało się zapisać zdjęcia</string>
+    <string name="device_model_capture_saved">Zapisano w Zdjęciach</string>
 </resources>

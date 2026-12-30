@@ -6278,4 +6278,7 @@
     <string name="zoom_in">Apropa</string>
     <string name="zoom_out">Allunya</string>
     <string name="schema_mqtt_tls_enabled_description">Connecteu-vos al servidor MQTT mitjançant TLS.</string>
+    <string name="device_model_capture">Fes una foto</string>
+    <string name="device_model_capture_failed">No s'ha pogut desar la foto</string>
+    <string name="device_model_capture_saved">Desat a Fotos</string>
 </resources>

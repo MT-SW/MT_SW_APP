@@ -6244,4 +6244,7 @@
     <string name="xr_terrain_zoom">Zmadhimi</string>
     <string name="zoom_in">Zmadho</string>
     <string name="zoom_out">Zvogëlo</string>
+    <string name="device_model_capture">Bëj një foto</string>
+    <string name="device_model_capture_failed">Fotoja nuk mundi të ruhej</string>
+    <string name="device_model_capture_saved">U ruajt te Fotografitë</string>
 </resources>

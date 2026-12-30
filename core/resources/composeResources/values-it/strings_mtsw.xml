@@ -4731,4 +4731,7 @@
     <string name="xr_terrain_on_desk">Guarda sulla scrivania</string>
     <string name="xr_terrain_unavailable">Impossibile caricare il terreno. Controlla la connessione e riprova.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="device_model_capture">Scatta una foto</string>
+    <string name="device_model_capture_failed">Impossibile salvare la foto</string>
+    <string name="device_model_capture_saved">Salvata in Foto</string>
 </resources>

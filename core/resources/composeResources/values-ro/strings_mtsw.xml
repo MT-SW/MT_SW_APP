@@ -5362,4 +5362,7 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Mărire</string>
     <string name="zoom_out">Micșorare</string>
+    <string name="device_model_capture">Faceți o fotografie</string>
+    <string name="device_model_capture_failed">Fotografia nu a putut fi salvată</string>
+    <string name="device_model_capture_saved">Salvat în Imagini</string>
 </resources>

@@ -1896,4 +1896,7 @@
     <string name="mqtt_server_not_mqtt">Server neodpověděl protokolem MQTT. Zkontrolujte adresu brokera, port a nastavení TLS.</string>
     <string name="telemetry_history_cut">Zobrazeno nejnovějších %1$d hodnot. Starší hodnoty může obsahovat záznam paketů.</string>
     <string name="traceroute_round_trip_description">Čas v sekundách mezi odesláním žádosti o trasování a přijetím její odpovědi.</string>
+    <string name="device_model_capture">Vyfotit</string>
+    <string name="device_model_capture_failed">Fotku se nepodařilo uložit</string>
+    <string name="device_model_capture_saved">Uloženo do složky Obrázky</string>
 </resources>

@@ -6383,4 +6383,7 @@
     <string name="xr_terrain_zoom">التكبير</string>
     <string name="zoom_in">تكبير</string>
     <string name="zoom_out">تصغير</string>
+    <string name="device_model_capture">التقاط صورة</string>
+    <string name="device_model_capture_failed">تعذّر حفظ الصورة</string>
+    <string name="device_model_capture_saved">تم الحفظ في الصور</string>
 </resources>

@@ -963,4 +963,7 @@
     <string name="mqtt_server_not_mqtt">O servidor não respondeu com MQTT. Verifique o endereço do broker, a porta e a definição de TLS.</string>
     <string name="telemetry_history_cut">A mostrar as %1$d leituras mais recentes. O registo de pacotes pode conter leituras mais antigas.</string>
     <string name="traceroute_round_trip_description">O tempo, em segundos, entre o envio do pedido de traceroute e a receção da resposta.</string>
+    <string name="device_model_capture">Tirar uma fotografia</string>
+    <string name="device_model_capture_failed">Não foi possível guardar a fotografia</string>
+    <string name="device_model_capture_saved">Guardada em Imagens</string>
 </resources>

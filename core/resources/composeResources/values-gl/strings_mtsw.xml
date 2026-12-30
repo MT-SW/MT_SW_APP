@@ -6293,4 +6293,7 @@
     <string name="zoom_in">Ampliar</string>
     <string name="zoom_out">Reducir</string>
     <string name="schema_mqtt_tls_enabled_description">Conéctate ao servidor MQTT mediante TLS.</string>
+    <string name="device_model_capture">Facer unha foto</string>
+    <string name="device_model_capture_failed">Non se puido gardar a foto</string>
+    <string name="device_model_capture_saved">Gardada en Fotos</string>
 </resources>

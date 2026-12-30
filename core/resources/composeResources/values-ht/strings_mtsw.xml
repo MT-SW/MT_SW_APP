@@ -6251,4 +6251,7 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Ogmante</string>
     <string name="zoom_out">Diminye</string>
+    <string name="device_model_capture">Pran yon foto</string>
+    <string name="device_model_capture_failed">Pa t kapab sove foto a</string>
+    <string name="device_model_capture_saved">Sove nan Foto yo</string>
 </resources>

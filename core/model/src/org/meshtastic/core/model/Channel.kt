@@ -30,6 +30,27 @@ import org.meshtastic.sdk.hash
 
 data class Channel(val settings: ChannelSettings = default.settings, val loraConfig: LoRaConfig = default.loraConfig) {
     companion object {
+        // These bytes must match the well known and not secret bytes used the default channel AES128 key device code
+        private val channelDefaultKey =
+            byteArrayOfInts(
+                0xd4,
+                0xf1,
+                0xbb,
+                0x3a,
+                0x20,
+                0x29,
+                0x07,
+                0x59,
+                0xf0,
+                0xbc,
+                0xff,
+                0xab,
+                0xcf,
+                0x4e,
+                0x69,
+                0x01,
+            )
+
         private val defaultPSK = byteArrayOfInts(1) // a shortstring code to indicate we need our default PSK
 
         // The default channel that devices ship with
@@ -48,6 +69,25 @@ data class Channel(val settings: ChannelSettings = default.settings, val loraCon
             )
 
         fun getRandomKey(size: Int = 32): ByteString = platformRandomBytes(size).toByteString()
+
+        /**
+         * Whether firmware treats this channel's key as publicly decryptable, as `Channels::usesPublicKey` does.
+         *
+         * @param primary the primary channel when [settings] is a secondary, which inherits its key when unset.
+         */
+        fun usesPublicKey(settings: ChannelSettings, primary: ChannelSettings? = null): Boolean {
+            val psk = settings.psk
+            return when (psk.size) {
+                0 -> primary == null || usesPublicKey(primary)
+
+                1 -> true
+
+                // The last byte selects a member of the default-key family, so it is not compared.
+                channelDefaultKey.size -> psk.rangeEquals(0, channelDefaultKey, 0, channelDefaultKey.size - 1)
+
+                else -> false
+            }
+        }
     }
 
     // Return the name of our channel as a human readable string.  If empty string, assume "Default" per mesh.proto spec

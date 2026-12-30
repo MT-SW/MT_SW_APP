@@ -6041,4 +6041,7 @@
     <string name="xr_terrain_zoom">Priblíženie</string>
     <string name="zoom_in">Priblížiť</string>
     <string name="zoom_out">Oddialiť</string>
+    <string name="device_model_capture">Odfotiť</string>
+    <string name="device_model_capture_failed">Fotku sa nepodarilo uložiť</string>
+    <string name="device_model_capture_saved">Uložené do Fotiek</string>
 </resources>

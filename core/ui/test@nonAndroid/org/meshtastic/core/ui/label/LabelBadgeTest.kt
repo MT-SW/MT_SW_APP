@@ -47,7 +47,6 @@ class LabelBadgeTest {
                     LabelOp.Text("HELLO", x = 209, yCenter = 38, size = 46, white = true),
                     LabelOp.Text("MY NODE IS", x = 200, yCenter = 74, size = 26, white = true),
                     LabelOp.Block(x = 16, y = 338, width = 524, height = 38, radius = 14),
-                    LabelOp.Mark(right = 528, bottom = 368, height = 22, white = true),
                     LabelOp.Text("!deadbeef", x = 28, yCenter = 357, size = 28, white = true),
                     LabelOp.Text("Wandering Pack Goblin", x = 20, yCenter = 119, size = 41),
                     LabelOp.Qr(keyedQr.modules, x = 356, y = 150, dotsPerModule = 4),

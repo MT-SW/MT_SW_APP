@@ -5573,4 +5573,7 @@
     <string name="xr_terrain_zoom">Nagyítás</string>
     <string name="zoom_in">Nagyítás</string>
     <string name="zoom_out">Kicsinyítés</string>
+    <string name="device_model_capture">Fénykép készítése</string>
+    <string name="device_model_capture_failed">A fényképet nem sikerült menteni</string>
+    <string name="device_model_capture_saved">Mentve a Képekbe</string>
 </resources>

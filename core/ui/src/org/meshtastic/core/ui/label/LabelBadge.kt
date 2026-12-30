@@ -48,8 +48,6 @@ private const val BADGE_TOP_LINE_DROP = 2
 
 private const val BADGE_STRIP_DOTS = 38
 private const val BADGE_STRIP_TEXT_SIZE = 28
-private const val BADGE_MARK_DOTS = 22
-private const val BADGE_MARK_GAP_DOTS = 12
 
 private const val BADGE_QR_INSET_DOTS = 4
 private const val BADGE_QR_GAP_DOTS = 12
@@ -107,16 +105,7 @@ private class BadgeBuilder(
 
         ops += LabelOp.Block(left, stripTop, fullRoom, BADGE_STRIP_DOTS, BADGE_RADIUS_DOTS)
         val stripY = stripTop + BADGE_STRIP_DOTS / 2
-        val markWidth = (MARK_UNITS_WIDE / MARK_UNITS_TALL * BADGE_MARK_DOTS).roundToInt()
-        ops +=
-            LabelOp.Mark(
-                right = left + fullRoom - BADGE_PAD_DOTS,
-                bottom = stripY - BADGE_MARK_DOTS / 2 + BADGE_MARK_DOTS,
-                height = BADGE_MARK_DOTS,
-                white = true,
-            )
-        val stripRoom = innerRoom - markWidth - BADGE_MARK_GAP_DOTS
-        val stripText = type.fit(strip, stripRoom, BADGE_STRIP_TEXT_SIZE, BADGE_WHITE_MIN_SIZE)
+        val stripText = type.fit(strip, innerRoom, BADGE_STRIP_TEXT_SIZE, BADGE_WHITE_MIN_SIZE)
         ops += LabelOp.Text(stripText.text, left + BADGE_PAD_DOTS, stripY, stripText.size, white = true)
 
         val top = type.fit(topLine, fullRoom, BADGE_TOP_LINE_SIZE, BADGE_TOP_LINE_MIN_SIZE)

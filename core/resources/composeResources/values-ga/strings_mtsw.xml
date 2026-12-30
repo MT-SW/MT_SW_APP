@@ -6319,4 +6319,7 @@
     <string name="xr_terrain_zoom">Zúmáil</string>
     <string name="zoom_in">Zúmáil isteach</string>
     <string name="zoom_out">Zúmáil amach</string>
+    <string name="device_model_capture">Tóg pictiúr</string>
+    <string name="device_model_capture_failed">Níorbh fhéidir an pictiúr a shábháil</string>
+    <string name="device_model_capture_saved">Sábháilte sna Pictiúir</string>
 </resources>
