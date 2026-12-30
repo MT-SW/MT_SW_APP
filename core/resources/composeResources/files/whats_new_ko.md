@@ -9,6 +9,7 @@
 - **컴퓨터:** 실행할 때마다 startup.log 파일에 기록됩니다. 오류로 앱이 멈추면 원인과 해당 파일을 알려주는 메시지가 나옵니다.
 - **TV:** FOSS 버전의 지도를 리모컨으로 조작할 수 있습니다.
 ## better | 개선
+- **무선 장치 없이 끊긴 상태를 알리는 막대가 없어졌습니다.** 채널에 「약 X시간 동안 무선 장치 없음」이 더 이상 표시되지 않습니다. 「인터넷에서 채우기」는 검색 옆 구름 버튼 아래에 그대로 있습니다.
 - 펌웨어 업데이트에서 직접 선택할 수 있는 장치가 늘었습니다: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15에 전용 그림이 생겼습니다.
 - T-Connect Pro, Feather DIY, WisMesh Dongle에 전용 그림이 생겼습니다.

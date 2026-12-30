@@ -9,6 +9,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- **Už žiadny pruh o prerušení bez rádia.** Kanály už nezobrazujú „Bez rádia asi X h“. „Doplniť z internetu“ je stále pod tlačidlom oblaku vedľa hľadania.
 - V aktualizácii firmvéru možno ručne vybrať ďalšie zariadenia: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - Vlastný obrázok majú po novom aj XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Vlastný obrázok majú po novom aj T-Connect Pro, Feather DIY, WisMesh Dongle.

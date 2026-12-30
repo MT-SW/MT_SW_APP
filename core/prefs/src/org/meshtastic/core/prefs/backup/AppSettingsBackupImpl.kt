@@ -273,12 +273,12 @@ class AppSettingsBackupImpl(
                 "received_journal",
                 // Messages heard over MQTT for the last hours: the same rule.
                 "history_mqtt_buffer",
-                // When this installation last saw its radio.
+                // Left by versions that offered to fill in after a break without the radio.
                 "history_last_connected",
+                "history_gap_since",
                 // A running return plan and messages waiting for a node belong to this installation and radio.
                 "field_return_plan",
                 "field_waiting_messages",
-                "history_gap_since",
                 "whats_new_seen_build",
                 "whats_new_seen_stable",
                 "whats_new_full_pending",

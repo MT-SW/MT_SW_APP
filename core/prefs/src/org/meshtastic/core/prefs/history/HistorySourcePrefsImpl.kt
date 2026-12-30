@@ -29,7 +29,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
 import org.meshtastic.core.prefs.store.stringPrefsKey
@@ -51,9 +50,6 @@ class HistorySourcePrefsImpl(
 
     override val sources: StateFlow<List<HistorySource>> =
         dataStore.data.map { decode(it[KEY]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
-
-    override val gapSince: StateFlow<Long?> =
-        dataStore.data.map { it[GAP]?.toLongOrNull() }.stateIn(scope, SharingStarted.Eagerly, null)
 
     override val fillHours: StateFlow<Int> =
         dataStore.data
@@ -94,24 +90,6 @@ class HistorySourcePrefsImpl(
         scope.launch { dataStore.edit { it[FILL] = hours.toString() } }
     }
 
-    override fun noteConnected() {
-        scope.launch {
-            dataStore.edit { prefs ->
-                val now = nowMillis
-                val last = prefs[LAST]?.toLongOrNull()
-                if (last != null && now - last >= GAP_MS) {
-                    Logger.i { "Internet history: radio back after ${(now - last) / 60_000} min, offering to fill in" }
-                    prefs[GAP] = last.toString()
-                }
-                prefs[LAST] = now.toString()
-            }
-        }
-    }
-
-    override fun dismissGap() {
-        scope.launch { dataStore.edit { it[GAP] = "" } }
-    }
-
     // There is one MQTT source: choosing another number of hours replaces it.
     override fun add(source: HistorySource) = change { list ->
         Logger.i { "Internet history: source ${source.type} added" }
@@ -150,11 +128,8 @@ class HistorySourcePrefsImpl(
 
     private companion object {
         val KEY = stringPrefsKey("history_sources")
-        val LAST = stringPrefsKey("history_last_connected")
-        val GAP = stringPrefsKey("history_gap_since")
         val FILL = stringPrefsKey("history_fill_hours")
         val HEARD = stringPrefsKey("history_heard_by")
         const val HEARD_LIMIT = 500
-        const val GAP_MS = 2 * 60 * 60 * 1000L
     }
 }

@@ -9,6 +9,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- **Xa non hai barra sobre unha pausa sen radio.** Nos canais xa non se amosa «Sen radio desde hai uns X h». «Completar desde internet» segue baixo o botón da nube, xunto á busca.
 - Na actualización do firmware pódense escoller máis dispositivos a man: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 xa teñen debuxo propio.
 - T-Connect Pro, Feather DIY, WisMesh Dongle xa teñen debuxo propio.

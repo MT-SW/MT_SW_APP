@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- **Níl an barra faoi bhriseadh gan raidió níos mó.** Ní thaispeánfar „Gan raidió ar feadh thart ar X uair“ sna cainéil a thuilleadh. Fanann „Líon isteach ón idirlíon“ faoi chnaipe an scamaill in aice leis an gcuardach.
 - Is féidir tuilleadh gléasanna a roghnú de láimh sa nuashonrú dochtearraí: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - Tá a bpictiúr féin anois ag XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Tá a bpictiúr féin anois ag T-Connect Pro, Feather DIY, WisMesh Dongle.

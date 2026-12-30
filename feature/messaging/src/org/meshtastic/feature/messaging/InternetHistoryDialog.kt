@@ -85,15 +85,10 @@ private const val NAME_PROBES = 20
  */
 @Composable
 @Suppress("ModifierMissing")
-fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () -> Unit, atLeastHours: Int? = null) {
+fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () -> Unit) {
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
     val scope = rememberCoroutineScope()
-    var hours by remember {
-        mutableStateOf(
-            atLeastHours?.let { wanted -> HistoryHours.FILL.firstOrNull { it >= wanted } ?: HistoryHours.FILL.last() }
-                ?: graph.historySourcePrefs.fillHours.value,
-        )
-    }
+    var hours by remember { mutableStateOf(graph.historySourcePrefs.fillHours.value) }
     var busy by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<List<HistoryMessage>?>(null) }
     var added by remember { mutableStateOf<List<HistoryMessage>?>(null) }
@@ -127,7 +122,6 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
             }
         val myNodeNum = graph.nodeRepository.myNodeInfo.value?.myNodeNum ?: 0
         added = graph.packetRepository.addFromInternet(messages, channelIndex, myNodeNum)
-        graph.historySourcePrefs.dismissGap()
         Logger.i { "Internet history: ${messages.size} read, ${added?.size} added" }
         busy = false
     }

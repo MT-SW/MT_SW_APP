@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- **不再显示无电台时的中断提示条。** 频道中不再显示“约 X 小时无电台”。“从网络补全”仍在搜索旁的云按钮下方。
 - 固件更新现在可以手动选择更多设备: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 现在有了自己的图片。
 - T-Connect Pro, Feather DIY, WisMesh Dongle 现在有了自己的图片。

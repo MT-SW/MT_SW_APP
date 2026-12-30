@@ -72,14 +72,6 @@ interface HistorySourcePrefs {
 
     fun remove(source: HistorySource)
 
-    /** When the radio was last connected before a break of hours; null when there is nothing to offer. */
-    val gapSince: StateFlow<Long?>
-
-    /** Called while the radio is connected; a long silence before this call becomes [gapSince]. */
-    fun noteConnected()
-
-    fun dismissGap()
-
     /** How many hours back the filling in starts with, one of [HistoryHours.FILL]. */
     val fillHours: StateFlow<Int>
 

@@ -9,6 +9,7 @@
 - **パソコン:** 起動のたびに startup.log ファイルに記録されます。エラーでアプリが停止すると、原因とそのファイルを示すメッセージが表示されます。
 - **テレビ:** FOSS 版の地図がリモコンで操作できます。
 ## better | 改善
+- **無線機なしの中断を示すバーをなくしました。** チャンネルに「約X時間 無線機なし」と表示されなくなりました。「インターネットから補完」は検索の横のクラウドボタンの下にあります。
 - ファームウェア更新で手動選択できる機器が増えました: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 に専用の画像が付きました。
 - T-Connect Pro, Feather DIY, WisMesh Dongle に専用の画像が付きました。

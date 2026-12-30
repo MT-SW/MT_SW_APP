@@ -321,8 +321,6 @@ fun MessageScreen(
     val historySourcePrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().historySourcePrefs }
     val historySources by historySourcePrefs.sources.collectAsStateWithLifecycle()
     var showInternetHistory by remember { mutableStateOf(false) }
-    val gapSince by historySourcePrefs.gapSince.collectAsStateWithLifecycle()
-    val gapHours = gapSince?.let { ((nowMillis - it) / (60 * 60 * 1000L)).toInt() + 1 }
     val senderMutes by senderMutePrefs.mutes.collectAsStateWithLifecycle()
     val contactSettings by viewModel.contactSettings.collectAsStateWithLifecycle(initialValue = emptyMap())
     val homoglyphEncodingEnabled by viewModel.homoglyphEncodingEnabled.collectAsStateWithLifecycle(initialValue = false)
@@ -649,7 +647,6 @@ fun MessageScreen(
             channelIndex = channelIndex,
             channelName = channelName,
             onDismiss = { showInternetHistory = false },
-            atLeastHours = gapHours,
         )
     }
 
@@ -948,16 +945,6 @@ fun MessageScreen(
                         },
                     ),
                     quickEmojis = viewModel.frequentEmojis,
-                )
-            }
-            FadeMotion(
-                value = gapHours?.takeIf { historySources.isNotEmpty() && isChannelChat },
-                modifier = Modifier.align(Alignment.TopCenter),
-            ) { hours ->
-                InternetGapBar(
-                    hours = hours,
-                    onFill = { showInternetHistory = true },
-                    onDismiss = historySourcePrefs::dismissGap,
                 )
             }
             FadeMotion(

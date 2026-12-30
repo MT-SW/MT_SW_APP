@@ -9,6 +9,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- **Ei enää palkkia radiottomasta tauosta.** Kanavilla ei enää näytetä „Ei radiota noin X h“. „Täydennä internetistä“ on edelleen pilvinapin alla haun vieressä.
 - Laiteohjelmiston päivityksessä voi valita käsin useampia laitteita: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 saivat omat kuvat.
 - T-Connect Pro, Feather DIY, WisMesh Dongle saivat omat kuvat.

@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- **Nincs többé sáv a rádió nélküli szünetről.** A csatornákon már nem jelenik meg a „Nincs rádió kb. X órája“. A „Kiegészítés az internetről“ továbbra is a felhőgomb alatt van a keresés mellett.
 - A firmware frissítésekor kézzel több eszköz is választható: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - Saját képet kapott: XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Saját képet kapott: T-Connect Pro, Feather DIY, WisMesh Dongle.

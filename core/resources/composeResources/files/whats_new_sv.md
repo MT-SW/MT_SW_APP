@@ -9,6 +9,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- **Ingen stapel längre om ett avbrott utan radio.** Kanalerna visar inte längre ”Ingen radio på ca X tim”. ”Fyll på från internet” finns fortfarande under molnknappen bredvid sökningen.
 - Vid uppdatering av fast programvara kan fler enheter väljas för hand: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 har fått egna bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle har fått egna bilder.

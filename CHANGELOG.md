@@ -45,6 +45,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Bez paska o przerwie bez radia.** W kanałach nie pokazuje się już „Brak radia przez ok. X godz.”. „Uzupełnij z sieci” nadal jest pod chmurką obok lupy.
 * Lista węzłów mniej obciąża urządzenie przy dużej, długo zbieranej historii.
 * W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.
 * Jasny motyw: złoty kolor jest ciemniejszy, żeby małe napisy były czytelne.
@@ -1441,6 +1442,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **No more bar about a break without the radio.** Channels no longer show “No radio for about X h”. “Fill in from the internet” is still under the cloud button next to search.
 * The node list is lighter on the device when a long history has been collected.
 * Node details show an unknown-device picture for private or unknown hardware.
 * Light theme: the gold colour is darker, so small text is readable.

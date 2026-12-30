@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- **Geen balk meer over een onderbreking zonder radio.** In de kanalen staat niet langer „Geen radio sinds ca. X u“. „Aanvullen van internet“ staat nog onder de wolkknop naast zoeken.
 - Bij de firmware-update kunnen meer apparaten met de hand worden gekozen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 hebben nu een eigen afbeelding.
 - T-Connect Pro, Feather DIY, WisMesh Dongle hebben nu een eigen afbeelding.
