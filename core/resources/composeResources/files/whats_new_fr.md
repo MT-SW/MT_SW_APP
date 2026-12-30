@@ -23,6 +23,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- Santé du réseau : le SNR n’apparaît que pour les nœuds entendus directement, pas pour ceux passant par des relais.
 - Barre du haut sur téléphone : quand il y a beaucoup d’icônes, elles défilent sur le côté sans chasser la flèche de retour.
 - Multiplexeur : le mot de passe d’accès est visible tout de suite, même avant d’activer le partage.
 - Les mesures et les paquets répétés ne s’affichent plus plusieurs fois dans les listes et les graphiques.

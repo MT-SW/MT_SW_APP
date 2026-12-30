@@ -23,6 +23,7 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- Salute della rete: l’SNR appare solo per i nodi sentiti direttamente, non per quelli tramite ripetitori.
 - Barra superiore sul telefono: quando le icone sono molte scorrono di lato e non spingono più via la freccia indietro.
 - Multiplexer: la password di accesso si vede subito, anche prima di attivare la condivisione.
 - Le letture e i pacchetti ripetuti non compaiono più volte negli elenchi e nei grafici.

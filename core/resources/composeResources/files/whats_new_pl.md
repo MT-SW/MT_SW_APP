@@ -23,6 +23,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- Zdrowie sieci: SNR pokazuje się tylko dla węzłów słyszanych bezpośrednio, nie dla tych przez przekaźniki.
 - Górny pasek na telefonie: gdy ikon jest dużo, przewijają się na boki i nie wypychają strzałki wstecz.
 - Multiplexer: „Hasło dostępu” widać od razu, także przed włączeniem udostępniania.
 - Powtórzone odczyty i pakiety nie pokazują się już po kilka razy na listach i wykresach.

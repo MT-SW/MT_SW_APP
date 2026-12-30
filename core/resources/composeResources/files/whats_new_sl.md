@@ -23,6 +23,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- Stanje omrežja: SNR je prikazan samo za vozlišča, slišana neposredno, ne prek repetitorjev.
 - Zgornja vrstica na telefonu: če je ikon veliko, se pomikajo vstran in ne izrinejo puščice nazaj.
 - Multiplekser: geslo za dostop je vidno takoj, tudi pred vklopom deljenja.
 - Ponovljene meritve in paketi se na seznamih in grafih ne prikazujejo več večkrat.

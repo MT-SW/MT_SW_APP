@@ -23,6 +23,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- Saúde da rede: o SNR só aparece nos nós ouvidos diretamente, não nos que chegam por repetidores.
 - Barra superior no telefone: quando há muitos ícones, deslizam para o lado e já não empurram a seta de voltar.
 - Multiplexador: a palavra-passe de acesso vê-se logo, mesmo antes de ativar a partilha.
 - As leituras e os pacotes repetidos já não aparecem várias vezes nas listas e nos gráficos.

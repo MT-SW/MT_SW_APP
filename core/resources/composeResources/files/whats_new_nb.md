@@ -23,6 +23,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- Nettverkshelse: SNR vises bare for noder som høres direkte, ikke for dem via reléer.
 - Topplinjen på telefon: når det er mange ikoner, kan de rulles sidelengs og skyver ikke bort tilbakepilen.
 - Multiplekser: tilgangspassordet vises med en gang, også før deling er slått på.
 - Gjentatte målinger og pakker vises ikke lenger flere ganger i lister og grafer.

@@ -23,6 +23,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- Verkon kunto: SNR näytetään vain suoraan kuulluille solmuille, ei toistimien kautta tuleville.
 - Puhelimen yläpalkki: kun kuvakkeita on paljon, ne vierivät sivulle eivätkä työnnä takaisin-nuolta pois.
 - Multiplekseri: käyttösalasana näkyy heti, myös ennen jakamisen käynnistämistä.
 - Toistuvat lukemat ja paketit eivät enää näy luetteloissa ja kaavioissa moneen kertaan.

@@ -23,6 +23,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- Hálózat állapota: az SNR csak a közvetlenül hallott csomópontoknál látszik, az átjátszón át érkezőknél nem.
 - Felső sáv telefonon: sok ikon esetén oldalra görgethetők, és nem szorítják ki a vissza nyilat.
 - Multiplexer: a hozzáférési jelszó rögtön látszik, a megosztás bekapcsolása előtt is.
 - Az ismétlődő mérések és csomagok már nem jelennek meg többször a listákban és a grafikonokon.

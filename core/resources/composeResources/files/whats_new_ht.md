@@ -23,6 +23,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- Sante rezo a: SNR parèt sèlman pou nœud ou tande dirèkteman, pa pou sa ki pase pa relè.
 - Ba anwo a sou telefòn: lè gen anpil ikòn, yo glise sou kote epi yo pa pouse flèch retou a deyò.
 - Multiplexer: modpas aksè a parèt touswit, menm anvan ou aktive pataj la.
 - Lekti ak pake ki repete yo pa parèt plizyè fwa ankò nan lis yo ak graf yo.

@@ -23,6 +23,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- Tinklo būklė: SNR rodomas tik tiesiogiai girdimiems mazgams, ne per retransliatorius.
 - Viršutinė juosta telefone: kai piktogramų daug, jos slenkamos į šoną ir nebeišstumia rodyklės atgal.
 - Multiplekseris: prieigos slaptažodis matomas iškart, net prieš įjungiant bendrinimą.
 - Pasikartojantys rodmenys ir paketai sąrašuose ir grafikuose nebėra rodomi po kelis kartus.

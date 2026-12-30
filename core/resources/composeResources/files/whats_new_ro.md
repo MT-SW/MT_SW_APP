@@ -23,6 +23,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- Sănătatea rețelei: SNR apare doar la nodurile auzite direct, nu la cele prin relee.
 - Bara de sus pe telefon: când sunt multe pictograme, se derulează lateral și nu mai scot săgeata înapoi.
 - Multiplexor: parola de acces se vede imediat, și înainte de a porni partajarea.
 - Citirile și pachetele repetate nu mai apar de mai multe ori în liste și grafice.
