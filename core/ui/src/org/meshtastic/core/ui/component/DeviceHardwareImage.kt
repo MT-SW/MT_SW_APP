@@ -69,7 +69,8 @@ import org.meshtastic.proto.HardwareModel
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
-/** How much of the theme colour lies over black (dark theme) or white behind the whole-screen picture. */
+/** The background of the whole-screen picture: the theme colour over black (dark theme: amber) or white. */
+private const val AMBER = 0.43f
 private const val TINT = 0.14f
 
 private const val MAX_ZOOM = 8f
@@ -212,9 +213,11 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
             shape = MaterialTheme.shapes.large,
             // A delicate touch of the theme colour (our gold): on plain grey the buttons were hard to see.
             color =
-            MaterialTheme.colorScheme.primary
-                .copy(alpha = TINT)
-                .compositeOver(if (isDarkSurface()) Color.Black else Color.White),
+            if (isDarkSurface()) {
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = AMBER).compositeOver(Color.Black)
+            } else {
+                MaterialTheme.colorScheme.primary.copy(alpha = TINT).compositeOver(Color.White)
+            },
             contentColor = MaterialTheme.colorScheme.onSurface,
         ) {
             Box(Modifier.fillMaxSize()) {
