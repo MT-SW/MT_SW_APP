@@ -53,6 +53,7 @@ import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
+import coil3.size.Size
 import coil3.svg.SvgDecoder
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.DeviceHardware
@@ -74,6 +75,9 @@ private const val AMBER = 0.43f
 private const val TINT = 0.14f
 
 private const val MAX_ZOOM = 8f
+
+/** Longest side of the picture drawn for the viewer, so that it stays sharp when enlarged. */
+private const val SHARP_PIXELS = 4096
 private const val BUTTON_STEP = 1.5f
 private const val WHEEL_STEP = 1.2f
 
@@ -129,8 +133,9 @@ internal fun chosenDeviceDrawing(name: String, boardOnly: Boolean): String {
 /**
  * MT_SW: what the picture loader is given for our picture [name]: the bytes bundled in the app, so nothing is fetched
  * from the internet, the same way on every platform. Null without a name and while the file is being read.
- * [sharpWhenZoomed] keeps the drawing as lines instead of the bitmap the app's picture loader makes of it, so that it
- * stays sharp when the viewer enlarges it.
+ * [sharpWhenZoomed] draws it large ([SHARP_PIXELS]) instead of at the size shown, so that it stays sharp when the
+ * viewer enlarges it. It stays a bitmap: drawn as lines, Android places the picture relative to the whole screen and
+ * it runs off the bottom right corner.
  */
 @Composable
 fun rememberDeviceImageModel(name: String?, sharpWhenZoomed: Boolean = false): ImageRequest? {
@@ -144,8 +149,9 @@ fun rememberDeviceImageModel(name: String?, sharpWhenZoomed: Boolean = false): I
             val request = ImageRequest.Builder(context).data(it)
             if (sharpWhenZoomed) {
                 request
-                    .decoderFactory(CssInliningDecoderFactory(SvgDecoder.Factory(renderToBitmap = false)))
-                    .memoryCacheKey("mtsw-device-$name-lines")
+                    .decoderFactory(CssInliningDecoderFactory(SvgDecoder.Factory()))
+                    .size(Size(SHARP_PIXELS, SHARP_PIXELS))
+                    .memoryCacheKey("mtsw-device-$name-large")
             } else {
                 request.memoryCacheKey("mtsw-device-$name")
             }
