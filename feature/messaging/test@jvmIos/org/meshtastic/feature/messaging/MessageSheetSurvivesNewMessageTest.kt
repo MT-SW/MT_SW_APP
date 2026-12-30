@@ -109,7 +109,15 @@ class MessageSheetSurvivesNewMessageTest {
                     selectedIds = mutableStateOf(emptySet()),
                     contactKey = "0^all",
                 ),
-                handlers = MessageListHandlers({ _, _ -> }, { _, _ -> }, {}, {}, {}, {}),
+                handlers =
+                MessageListHandlers(
+                    onUnreadChanged = { _, _ -> },
+                    onSendReaction = { _, _ -> },
+                    onClickChip = {},
+                    onDeleteMessages = {},
+                    onResendMessage = {},
+                    onReply = {},
+                ),
                 modifier = Modifier.height(height),
                 quickEmojis = listOf("👍"),
             )

@@ -123,8 +123,8 @@ val ColorScheme.link: Color
     get() = if (background.luminance() < DARK_SURFACE_LUMINANCE) BluePalette.B300 else BluePalette.B800
 
 /**
- * [ColorScheme.primary] as a text color. MT_SW keeps its own primary (our gold) here: the original swaps its light green
- * for a darker one, which would replace our highlight color.
+ * [ColorScheme.primary] as a text color. MT_SW keeps its own primary (our gold) here: the original swaps its light
+ * green for a darker one, which would replace our highlight color.
  */
 val ColorScheme.primaryText: Color
     get() = primary

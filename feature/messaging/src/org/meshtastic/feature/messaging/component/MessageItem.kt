@@ -97,7 +97,6 @@ import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
-import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -203,6 +202,7 @@ import org.meshtastic.feature.messaging.receivedRelayNode
 import org.meshtastic.feature.messaging.rememberImageSaver
 import org.meshtastic.feature.messaging.rememberSpeaker
 import org.meshtastic.feature.messaging.toImageFileExtension
+import kotlin.time.Clock
 
 /** The rounding of the highlight of the tappable lines under a bubble. */
 private const val TAP_CORNER_DP = 8
@@ -306,8 +306,7 @@ fun MessageItem(
     }
     var checkInternet by remember { mutableStateOf(false) }
     // MT_SW: a tap on the signal and hops line of a received channel message opens the window with the gateways.
-    val historySources by
-        remember { historyPrefs?.sources ?: MutableStateFlow(emptyList()) }.collectAsState()
+    val historySources by remember { historyPrefs?.sources ?: MutableStateFlow(emptyList()) }.collectAsState()
     val tellsHeard = !isDirectMessage && historySources.any { it.type.tellsGateways }
     if (checkInternet) {
         InternetHeardDialog(
@@ -828,21 +827,22 @@ fun MessageItem(
                                 modifier =
                                 if (tellsHeard && !inSelectionMode) {
                                     // Long press stays what it is on the rest of the bubble.
-                                    Modifier.clip(RoundedCornerShape(TAP_CORNER_DP.dp)).combinedClickable(
-                                        onClickLabel = stringResource(Res.string.netcheck_title),
-                                        role = Role.Button,
-                                        onClick = {
-                                            if (quickReactionsOpen) {
-                                                onQuickReactionsOpenChange(false)
-                                            } else {
-                                                checkInternet = true
-                                            }
-                                        },
-                                        onLongClick = {
-                                            onLongClick()
-                                            onQuickReactionsOpenChange(true)
-                                        },
-                                    )
+                                    Modifier.clip(RoundedCornerShape(TAP_CORNER_DP.dp))
+                                        .combinedClickable(
+                                            onClickLabel = stringResource(Res.string.netcheck_title),
+                                            role = Role.Button,
+                                            onClick = {
+                                                if (quickReactionsOpen) {
+                                                    onQuickReactionsOpenChange(false)
+                                                } else {
+                                                    checkInternet = true
+                                                }
+                                            },
+                                            onLongClick = {
+                                                onLongClick()
+                                                onQuickReactionsOpenChange(true)
+                                            },
+                                        )
                                         .padding(horizontal = 4.dp, vertical = 4.dp)
                                 } else {
                                     Modifier

@@ -227,7 +227,6 @@ sealed interface SettingsRoute : Route {
 
     @Serializable data object NodeList : SettingsRoute
 
-
     @Serializable data object AppFunctionsSettings : SettingsRoute
 
     @Serializable data object MtSwFeatures : SettingsRoute

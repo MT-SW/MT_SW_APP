@@ -79,8 +79,8 @@ data class RadioBridgeConfig(
 }
 
 /**
- * The optional password of a bridge. Clients give it the way they unlock a radio in lockdown mode (the
- * `lockdown_auth` admin command), so the official apps ask for it by themselves. Only a salted hash is kept.
+ * The optional password of a bridge. Clients give it the way they unlock a radio in lockdown mode (the `lockdown_auth`
+ * admin command), so the official apps ask for it by themselves. Only a salted hash is kept.
  */
 object BridgePassword {
     /** The most bytes the protocol carries. */

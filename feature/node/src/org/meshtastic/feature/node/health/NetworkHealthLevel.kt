@@ -119,13 +119,12 @@ private fun powerLevel(node: NodeHealthInfo): HealthLevel {
 }
 
 /** SNR of a direct reception, rated exactly as on the node list: against the limits of the radio's [preset]. */
-internal fun snrLevel(snr: Float, preset: ModemPreset?): HealthLevel =
-    when (determineSignalQuality(snr, preset)) {
-        Quality.GOOD -> HealthLevel.GOOD
-        Quality.FAIR -> HealthLevel.MEDIUM
-        Quality.BAD -> HealthLevel.BAD
-        Quality.NONE -> HealthLevel.CRITICAL
-    }
+internal fun snrLevel(snr: Float, preset: ModemPreset?): HealthLevel = when (determineSignalQuality(snr, preset)) {
+    Quality.GOOD -> HealthLevel.GOOD
+    Quality.FAIR -> HealthLevel.MEDIUM
+    Quality.BAD -> HealthLevel.BAD
+    Quality.NONE -> HealthLevel.CRITICAL
+}
 
 /**
  * Noise floor in dBm, after the LNA correction like everywhere else: the further below zero, the quieter the band. The

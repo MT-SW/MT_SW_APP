@@ -322,8 +322,8 @@ import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.icon.Wifi
 import org.meshtastic.core.ui.theme.LocalMonospaceFontFamily
-import org.meshtastic.core.ui.util.KeepScreenOn
 import org.meshtastic.core.ui.theme.primaryText
+import org.meshtastic.core.ui.util.KeepScreenOn
 import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher

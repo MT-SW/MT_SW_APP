@@ -49,12 +49,13 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
 /**
- * MT_SW: the name of our bundled picture of [deviceHardware]: the one its image list names, else the one named after its
- * firmware target, else null when we have neither.
+ * MT_SW: the name of our bundled picture of [deviceHardware]: the one its image list names, else the one named after
+ * its firmware target, else null when we have neither.
  */
 fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
-    listOfNotNull(deviceHardware.heroImageFile?.removeSuffix(".svg"), deviceHardware.platformioTarget)
-        .firstOrNull { it in DEVICE_IMAGE_NAMES }
+    listOfNotNull(deviceHardware.heroImageFile?.removeSuffix(".svg"), deviceHardware.platformioTarget).firstOrNull {
+        it in DEVICE_IMAGE_NAMES
+    }
 
 /**
  * MT_SW: what the picture loader is given for our picture [name]: the bytes bundled in the app, so nothing is fetched
@@ -73,8 +74,8 @@ fun rememberDeviceImageModel(name: String?): ImageRequest? {
 }
 
 /**
- * Our drawing of [deviceHardware], or of an unknown board when there is none. [full] takes the fuller drawing (front and
- * back) where one exists. Pass a [contentDescription] only where the radio is not already named beside the picture.
+ * Our drawing of [deviceHardware], or of an unknown board when there is none. [full] takes the fuller drawing (front
+ * and back) where one exists. Pass a [contentDescription] only where the radio is not already named beside the picture.
  */
 @Composable
 fun DeviceHardwareImage(

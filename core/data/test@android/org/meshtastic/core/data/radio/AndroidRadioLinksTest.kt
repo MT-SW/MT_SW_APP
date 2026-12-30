@@ -46,6 +46,7 @@ class AndroidRadioLinksTest {
             hiddenFeaturesUnlock = HiddenFeaturesUnlock(),
             bluetoothRepository = FakeBluetoothRepository(),
             pipeline = RadioSessionPipeline(unused(), unused(), unused()),
+            shared = unused(),
         )
 
     @Test

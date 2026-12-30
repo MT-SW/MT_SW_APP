@@ -3425,7 +3425,7 @@
     <string name="network_health_level_unknown">No data</string>
     <string name="network_health_online">Online %1$d / %2$d</string>
     <string name="network_health_problems_only">Problems only</string>
-    <string name="network_layer_url_hint" translatable="false">https://example.com/map.kml or .geojson</string>
+    <string name="network_layer_url_hint">https://example.com/map.kml or .geojson</string>
     <string name="network_report_message">In the last 7 days your device heard %1$d nodes; %2$d are active now, %3$d are known in all.</string>
     <string name="network_report_setting">Weekly network report</string>
     <string name="network_report_title">Network report for the week</string>

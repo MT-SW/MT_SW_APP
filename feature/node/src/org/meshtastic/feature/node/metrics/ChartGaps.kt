@@ -22,6 +22,7 @@ import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import kotlin.time.Duration.Companion.minutes
 
 private const val GAP_MEDIAN_MULTIPLIER = 3
+
 // Readings this close together are one reading repeated, not the node's reporting interval.
 private const val SAME_READING_SECONDS = 10
 private val MIN_GAP_SECONDS = 5.minutes.inWholeSeconds

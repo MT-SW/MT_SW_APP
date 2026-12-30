@@ -29,10 +29,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -54,8 +54,8 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import co.touchlab.kermit.Logger
 import androidx.compose.ui.unit.toSize
+import co.touchlab.kermit.Logger
 import kotlinx.serialization.json.JsonObject
 import org.maplibre.compose.expression.Expression
 import org.maplibre.compose.expression.dsl.asBoolean
@@ -323,7 +323,7 @@ private fun MapChipKey.rasterize(
             chipStyle = chipStyle,
         )
     // Taller than the chip itself: the extra strip at the bottom is the tail plus a blank gap, drawn (or
-        // left blank) by ChipPainter.
+    // left blank) by ChipPainter.
     val chipSize =
         DpSize(
             width + SHADOW_DP.dp * 2,

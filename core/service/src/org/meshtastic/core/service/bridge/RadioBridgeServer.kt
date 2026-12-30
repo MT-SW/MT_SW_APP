@@ -265,10 +265,12 @@ class RadioBridgeServer(
             val told =
                 synchronized(lock) {
                     val router = routers[current.address] ?: return@synchronized emptyList()
-                    bleSessions.values.filter { it.allowed }.mapNotNull { session ->
-                        session.clear()
-                        offerBle(router.lockStatus(session.clientId))
-                    }
+                    bleSessions.values
+                        .filter { it.allowed }
+                        .mapNotNull { session ->
+                            session.clear()
+                            offerBle(router.lockStatus(session.clientId))
+                        }
                 }
             told.forEach(::notifyBle)
         }

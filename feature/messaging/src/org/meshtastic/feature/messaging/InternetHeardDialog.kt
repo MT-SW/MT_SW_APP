@@ -117,9 +117,8 @@ internal fun InternetHeardSection(packetId: Int, asks: Int) {
 }
 
 /**
- * Which gateways received this channel message. The answer is remembered; the person's pages are asked only on a
- * press of the cloud ([asks]). Known nodes show their own plates; an unknown
- * one shows the last characters of its id.
+ * Which gateways received this channel message. The answer is remembered; the person's pages are asked only on a press
+ * of the cloud ([asks]). Known nodes show their own plates; an unknown one shows the last characters of its id.
  */
 @Composable
 private fun ColumnScope.Gateways(packetId: Int, asks: Int) {

@@ -372,7 +372,6 @@
     <string name="critical_alerts_dnd_request_text">Aby zapewnić otrzymywanie krytycznych alertów, takich jak wiadomości SOS, nawet gdy urządzenie jest w trybie "Nie przeszkadzać", musisz przyznać specjalne uprawnienie. Włącz to w ustawieniach powiadomień.</string>
     <string name="current">Prąd</string>
     <string name="currently">Obecnie:</string>
-    <string name="datadog_link" translatable="false">Datadog: https://www.datadoghq.com/</string>
     <string name="date">Data</string>
     <string name="date_separator_today">Dziś</string>
     <string name="date_separator_yesterday">Wczoraj</string>
@@ -499,7 +498,6 @@
     <string name="mqtt_topic_finder_connecting">Łączenie…</string>
     <string name="mqtt_topic_finder_counts">Liczby to węzły usłyszane podczas próbki. Ruchliwe tematy wypełniają się w kilka sekund; ciche mogą zostać na zerze.</string>
     <string name="mqtt_topic_finder_custom">Własny temat</string>
-    <string name="mqtt_topic_finder_custom_example">msh/US/WA/seattle</string>
     <string name="mqtt_topic_finder_custom_hint">Do 31 bajtów, bez ukośnika na końcu, bez + i #.</string>
     <string name="mqtt_topic_finder_failed_closed">Broker zamknął połączenie.</string>
     <string name="mqtt_topic_finder_failed_connect">Nie udało się połączyć z brokerem.</string>
@@ -547,7 +545,6 @@
     <string name="deep_link_disconnect_message">Link prosi tę aplikację o rozłączenie z Twoim urządzeniem. Kontynuuj tylko jeśli ufasz źródłu tego linku.</string>
     <string name="deep_link_disconnect_title">Rozłączyć z urządzeniem?</string>
     <string name="default_">Domyślny</string>
-    <string name="default_mqtt_address" translatable="false">mqtt.meshtastic.org</string>
     <!-- DELETE -->
     <string name="delete">Usuń</string>
     <string name="delete_custom_tile_source">Usuń własne źródło kafelków mapy</string>
@@ -805,7 +802,6 @@
     <string name="edit_custom_tile_source">Edytuj własne źródło kafelków mapy</string>
     <string name="eight_hours">8 Godzin</string>
     <string name="electrical_conductivity">Przewodność</string>
-    <string name="elevation_suffix" translatable="false">MSL</string>
     <!-- EMOJI -->
     <string name="emoji_category_activities">Aktywności</string>
     <string name="emoji_category_animals_nature">Zwierzęta i przyroda</string>
@@ -870,7 +866,6 @@
     <string name="filter_whole_word">Dopasuj całe słowo</string>
     <string name="filter_words">Filtruj słowa</string>
     <string name="filter_words_summary">Wiadomości zawierające te słowa zostaną ukryte</string>
-    <string name="firebase_link" translatable="false">Firebase: https://firebase.google.com/</string>
     <!-- FIRMWARE -->
     <string name="firmware">Oprogramowanie</string>
     <string name="firmware_edition">Edycja firmware</string>
@@ -1029,7 +1024,6 @@
     <string name="format_italic">Kursywa</string>
     <string name="format_link">Link</string>
     <string name="format_strikethrough">Przekreślenie</string>
-    <string name="fr_HT" translatable="false">Kreyòl ayisyen</string>
     <string name="free_memory">Wolna pamięć</string>
     <string name="free_memory_description">Dostępna pamięć systemowa w bajtach</string>
     <string name="freq">Częst.</string>
@@ -1190,8 +1184,6 @@
     <!-- LAYER -->
     <string name="layer_subtitle">%1$s • %2$s</string>
     <string name="layer_type_coverage">Szacowany zasięg</string>
-    <string name="layer_type_geojson" translatable="false">GeoJSON</string>
-    <string name="layer_type_kml" translatable="false">KML</string>
     <string name="layer_type_network">Warstwa sieciowa</string>
     <string name="learn_more">Dowiedz się więcej</string>
     <string name="legacy_admin_channel">Stary kanał administracyjny</string>
@@ -1356,7 +1348,6 @@
     <string name="map_type_normal">Normalna</string>
     <string name="map_type_satellite">Satelita</string>
     <string name="map_type_terrain">Terenowa</string>
-    <string name="map_zoom_levels" translatable="false">(z%1$d–%2$d)</string>
     <string name="map_engine_unavailable">Mapa niedostępna na tym urządzeniu</string>
     <string name="map_engine_unavailable_detail">Ta wersja aplikacji nie zawiera renderera mapy dla procesora Twojego telefonu. Wszystko inne działa normalnie.</string>
     <string name="map_filter_roles_title">Role węzłów</string>
@@ -1511,7 +1502,6 @@
     <string name="modules_already_unlocked">Moduły już odblokowane</string>
     <string name="modules_unlocked">Moduły odblokowane</string>
     <string name="more_reactions">Więcej reakcji</string>
-    <string name="mpwrd_os" translatable="false">mPWRD-OS</string>
     <!-- MQTT -->
     <string name="mqtt">MQTT</string>
     <string name="mqtt_config">Konfiguracja MQTT</string>
@@ -1979,12 +1969,10 @@
     <string name="preview_text">Tekst</string>
     <string name="primary">Podstawowy</string>
     <string name="primary_channel_feature">Okresowe nadawanie pozycji i telemetrii</string>
-    <string name="privacy_url" translatable="false">https://meshtastic.org/docs/legal/privacy/</string>
     <string name="project_information">Informacje o projekcie</string>
     <string name="provide_device_location_to_mesh">Podaj lokalizację tego urządzenia do sieci</string>
     <string name="provider_name_exists">Nazwa dostawcy już istnieje.</string>
     <string name="psk">PSK</string>
-    <string name="pt_BR" translatable="false">Português do Brasil</string>
     <string name="ptt_pin">Pin PTT (Push-To-Talk)</string>
     <string name="public_key">Klucz publiczny</string>
     <string name="public_key_changed">Klucz publiczny zmieniony</string>
@@ -2013,7 +2001,6 @@
     <string name="recent_network_devices">Ostatnie urządzenia sieciowe</string>
     <string name="reconnecting">Ponowne łączenie…</string>
     <string name="red">Czerwony</string>
-    <string name="redacted" translatable="false">***[REDACTED]***</string>
     <string name="refresh">Odśwież</string>
     <string name="refresh_metadata">Odśwież metadane</string>
     <string name="regenerate_keys_confirmation">Czy na pewno chcesz wygenerować nowy klucz prywatny?\n\nWęzły, które mogły wcześniej wymienić klucze z tym węzłem, będą musiały go usunąć i ponownie wymienić klucze, aby wznowić bezpieczną komunikację.</string>
@@ -2156,7 +2143,6 @@
     <string name="rssi">RSSI:</string>
     <string name="rssi_definition">Received Signal Strength Indicator - miara używana do określenia poziomu mocy odbieranej przez antenę. Wyższa wartość RSSI zazwyczaj oznacza silniejsze i bardziej stabilne połączenie.</string>
     <string name="salinity">Zasolenie</string>
-    <string name="sample_message" translatable="false">hey I found the cache, it is over here next to the big tiger. I'm kinda scared.</string>
     <string name="sats">Sat.</string>
     <!-- SAVE -->
     <string name="save">Zapisz</string>
@@ -2571,7 +2557,6 @@
     <string name="url_must_be_http">URL musi zaczynać się od http:// lub https://.</string>
     <string name="url_must_contain_placeholders">URL musi zawierać symbole zastępcze.</string>
     <string name="url_template">Szablon URL</string>
-    <string name="url_template_hint" translatable="false">https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png</string>
     <string name="usb">USB</string>
     <string name="usb_permission_denied">Odmowa uprawnienia USB. Podłącz urządzenie ponownie, aby spróbować jeszcze raz.</string>
     <!-- USE -->
@@ -2634,14 +2619,12 @@
     <string name="wifi_provision_success_missing_ip">IP niedostępne</string>
     <string name="wifi_provision_success_open_ssh">Otwórz klienta SSH</string>
     <string name="wifi_provision_success_open_ssh_fallback">Jeśli żadna aplikacja się nie otworzy, skopiuj polecenie SSH i wklej je do swojego klienta SSH.</string>
-    <string name="wifi_provision_success_password_value" translatable="false">1234</string>
     <string name="wifi_provision_success_setup_description">Zaloguj się przez SSH, aby zmienić domyślną nazwę użytkownika i hasło.</string>
     <string name="wifi_provision_success_setup_title">Dokończ konfigurację urządzenia</string>
     <string name="wifi_provision_success_ssh_command">ssh %1$s@%2$s</string>
     <string name="wifi_provision_success_ssh_label">Polecenie SSH</string>
     <string name="wifi_provision_success_ssh_unavailable">Polecenie SSH dostępne po przypisaniu IP.</string>
     <string name="wifi_provision_success_username">Nazwa użytkownika</string>
-    <string name="wifi_provision_success_username_value" translatable="false">root</string>
     <string name="wifi_provisioning">Konfiguracja Wi-Fi dla mPWRD-OS</string>
     <string name="wifi_qr_code_error">Nieprawidłowy format kodu QR</string>
     <string name="wifi_qr_code_scan">Skanuj kod QR Wi-Fi</string>
@@ -2660,8 +2643,6 @@
     <string name="write_nfc_text">Przyłóż zapisywalny tag NFC do tyłu telefonu.</string>
     <!-- XR -->
     <string name="you">Ty</string>
-    <string name="zh_CN" translatable="false">简体中文</string>
-    <string name="zh_TW" translatable="false">繁體中文</string>
     <string name="zoom_in">Powiększ</string>
     <string name="zoom_out">Pomniejsz</string>
     <string name="map_view_3d">Widok 3D</string>
@@ -2911,7 +2892,6 @@
     <string name="mesh_hud_cardinal_south">S</string>
     <string name="mesh_hud_cardinal_west">W</string>
     <string name="mesh_hud_chip_description">%1$s, %2$s, na godzinie %3$d</string>
-    <string name="mesh_hud_chirpy_glyphs">🔋🔥</string>
     <string name="mesh_hud_chirpy_says">Chirpy mówi: „To zużyje baterię i rozgrzeje telefon!”</string>
     <string name="mesh_hud_coach_dismiss">Rozumiem</string>
     <string name="mesh_hud_coach_find">Przytrzymaj węzeł, aby go znaleźć.</string>

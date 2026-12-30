@@ -89,7 +89,6 @@ import org.meshtastic.feature.map.maplibre.component.rememberWaypointEditing
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
 import org.meshtastic.feature.map.maplibre.layers.CustomLayer
 import org.meshtastic.feature.map.maplibre.style.Basemap
-import org.meshtastic.feature.map.maplibre.style.MapOverlay
 import org.meshtastic.feature.map.maplibre.style.MapOverlays
 import org.meshtastic.feature.map.planner.ui.PlannerMapBridge
 import org.meshtastic.feature.map.planner.ui.PlannerMapPickBanner

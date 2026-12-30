@@ -125,7 +125,9 @@ enum class Quality(
     GOOD(Res.string.good, Res.drawable.ic_signal_cellular_4_bar, { colorScheme.StatusOnline }),
 }
 
-/** [Quality.color] for text. MT_SW keeps the icon colours: they are our palette, not the original's yellow and orange. */
+/**
+ * [Quality.color] for text. MT_SW keeps the icon colours: they are our palette, not the original's yellow and orange.
+ */
 val Quality.textColor: Color
     @Composable get() = color()
 

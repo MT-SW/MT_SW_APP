@@ -245,7 +245,8 @@ interface MeshLogDao {
 
     /** MT_SW: whether this very frame from this node is already stored. */
     @Query(
-        "SELECT EXISTS(SELECT 1 FROM log WHERE port_num = :portNum AND from_num = :fromNum AND from_radio = :fromRadio)",
+        "SELECT EXISTS(SELECT 1 FROM log " +
+            "WHERE port_num = :portNum AND from_num = :fromNum AND from_radio = :fromRadio)",
     )
     suspend fun hasFrame(fromNum: Int, portNum: Int, fromRadio: FromRadio): Boolean
 

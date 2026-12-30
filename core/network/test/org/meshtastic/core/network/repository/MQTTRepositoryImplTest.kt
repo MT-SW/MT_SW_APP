@@ -471,7 +471,7 @@ class MQTTRepositoryImplTest {
         val harness = createHarness()
         harness.client.failConnectWith(MqttException.ProtocolError(ReasonCode.MALFORMED_PACKET, "not MQTT"))
 
-        val outcome = backgroundScope.async { safeCatching { harness.repository.proxyMessageFlow.collect {} } }
+        val outcome = backgroundScope.async { safeCatching { harness.repository.proxyMessageFlow().collect {} } }
         runCurrent()
         advanceTimeBy(60_000)
         runCurrent()

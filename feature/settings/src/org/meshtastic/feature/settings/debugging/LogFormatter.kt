@@ -24,8 +24,8 @@ import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import okio.BufferedSink
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.ui.util.JsonText
 import org.meshtastic.core.common.util.safeCatching
+import org.meshtastic.core.ui.util.JsonText
 import kotlin.time.Instant.Companion.fromEpochMilliseconds
 
 // Credential-bearing proto fields, matched as a suffix of the rendered field name (`psk` also covers `wifi_psk`).

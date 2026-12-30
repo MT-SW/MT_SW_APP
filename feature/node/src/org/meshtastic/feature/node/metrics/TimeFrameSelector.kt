@@ -18,8 +18,8 @@ package org.meshtastic.feature.node.metrics
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
@@ -34,10 +34,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.telemetry_history_cut
+import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.feature.node.model.TimeFrame
 
 @Composable

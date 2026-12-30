@@ -56,8 +56,8 @@ class BridgeClientResult(
  *   administration packet that is not an answer to a client is never shown to clients.
  * - **Restrictions** of [config] (all off by default) limit what clients may send.
  * - **Password** (off by default). The bridge behaves like a radio in lockdown mode: a client gets only the node number
- *   and `lockdown_status` LOCKED, and nothing else in either direction until it sends the password in
- *   `lockdown_auth`. Nothing of that exchange reaches the radio.
+ *   and `lockdown_status` LOCKED, and nothing else in either direction until it sends the password in `lockdown_auth`.
+ *   Nothing of that exchange reaches the radio.
  */
 @Suppress("TooManyFunctions")
 class BridgeRouter(config: RadioBridgeConfig = RadioBridgeConfig()) {
@@ -291,25 +291,29 @@ class BridgeRouter(config: RadioBridgeConfig = RadioBridgeConfig()) {
         val frames = ArrayList<ByteArray>()
         if (nonce != HandshakeConstants.NODE_INFO_NONCE) {
             val decoded = configFrames.mapNotNull { runCatching { FromRadio.ADAPTER.decode(it) }.getOrNull() }
-            decoded.firstNotNullOfOrNull { it.my_info }?.let { info ->
-                val own = MyNodeInfo.Builder().also { it.my_node_num = info.my_node_num }.build()
-                frames.add(FromRadio.Builder().also { it.my_info = own }.build().encode())
-            }
+            decoded
+                .firstNotNullOfOrNull { it.my_info }
+                ?.let { info ->
+                    val own = MyNodeInfo.Builder().also { it.my_node_num = info.my_node_num }.build()
+                    frames.add(FromRadio.Builder().also { it.my_info = own }.build().encode())
+                }
             frames.add(FromRadio.Builder().also { it.metadata = DeviceMetadata.Builder().build() }.build().encode())
-            decoded.firstNotNullOfOrNull { it.config?.lora }?.let { lora ->
-                val public =
-                    Config.LoRaConfig.Builder()
-                        .also {
-                            it.use_preset = lora.use_preset
-                            it.modem_preset = lora.modem_preset
-                            it.region = lora.region
-                            it.channel_num = lora.channel_num
-                            it.hop_limit = lora.hop_limit
-                        }
-                        .build()
-                val config = Config.Builder().also { it.lora = public }.build()
-                frames.add(FromRadio.Builder().also { it.config = config }.build().encode())
-            }
+            decoded
+                .firstNotNullOfOrNull { it.config?.lora }
+                ?.let { lora ->
+                    val public =
+                        Config.LoRaConfig.Builder()
+                            .also {
+                                it.use_preset = lora.use_preset
+                                it.modem_preset = lora.modem_preset
+                                it.region = lora.region
+                                it.channel_num = lora.channel_num
+                                it.hop_limit = lora.hop_limit
+                            }
+                            .build()
+                    val config = Config.Builder().also { it.lora = public }.build()
+                    frames.add(FromRadio.Builder().also { it.config = config }.build().encode())
+                }
         }
         return (frames + done).map { BridgeOut(clientId, it) } +
             status(clientId, LockdownStatus.State.LOCKED, reason = NEEDS_AUTH)

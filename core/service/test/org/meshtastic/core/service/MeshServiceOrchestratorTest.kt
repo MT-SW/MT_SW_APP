@@ -19,16 +19,18 @@ package org.meshtastic.core.service
 import co.touchlab.kermit.Severity
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.repository.LinkAdmissionState
 import org.meshtastic.core.repository.NetworkReportMonitor
 import org.meshtastic.core.repository.NodeActiveMonitor
 import org.meshtastic.core.repository.NodeSilenceMonitor
@@ -45,8 +47,6 @@ import org.meshtastic.core.testing.prefs.FakeTakPrefs
 import org.meshtastic.core.testing.radio.FakeMeshConnectionManager
 import org.meshtastic.core.testing.radio.FakeRadioBackgroundMonitor
 import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
-import kotlinx.coroutines.withContext
-import org.meshtastic.core.repository.LinkAdmissionState
 import org.meshtastic.core.testing.radio.FakeServiceRepository
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -77,6 +77,8 @@ class MeshServiceOrchestratorTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val dispatchers = CoroutineDispatchers(io = testDispatcher, main = testDispatcher, default = testDispatcher)
+    private val deviceSwitchLock = DeviceSwitchMutex()
+    private val deviceSwitchMutex = deviceSwitchLock.mutex
 
     /** Stubs the shared flow dependencies used by every test and returns an orchestrator. */
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -104,6 +106,7 @@ class MeshServiceOrchestratorTest {
             databaseManager = databaseManager,
             connectionManager = connectionManager,
             dispatchers = dispatchers,
+            deviceSwitchLock = deviceSwitchLock,
             localNetworkAccess = localNetworkAccess,
             lastBleNodeRecorder = {},
             nodeSilenceMonitor =

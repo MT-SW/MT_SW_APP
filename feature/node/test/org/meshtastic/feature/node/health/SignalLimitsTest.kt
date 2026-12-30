@@ -35,13 +35,14 @@ class SignalLimitsTest {
 
     @Test
     fun `the chart limits agree with the verdict, also on the limits themselves`() {
-        listOf(ModemPreset.SHORT_FAST, ModemPreset.LONG_SLOW, ModemPreset.NARROW_FAST, ModemPreset.LITE_SLOW)
-            .forEach { preset ->
-                val scale = checkNotNull(scaleFor(NetworkHealthMetric.SIGNAL, "SNR", preset))
-                listOf(scale.good, scale.medium, scale.bad, scale.bad - 1f, scale.good + 1f).forEach { snr ->
-                    assertEquals(snrLevel(snr, preset), scale.level(snr), "$preset at $snr")
-                }
+        val presets =
+            listOf(ModemPreset.SHORT_FAST, ModemPreset.LONG_SLOW, ModemPreset.NARROW_FAST, ModemPreset.LITE_SLOW)
+        presets.forEach { preset ->
+            val scale = checkNotNull(scaleFor(NetworkHealthMetric.SIGNAL, "SNR", preset))
+            listOf(scale.good, scale.medium, scale.bad, scale.bad - 1f, scale.good + 1f).forEach { snr ->
+                assertEquals(snrLevel(snr, preset), scale.level(snr), "$preset at $snr")
             }
+        }
     }
 
     @Test

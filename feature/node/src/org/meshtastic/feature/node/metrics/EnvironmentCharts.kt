@@ -243,9 +243,10 @@ fun EnvironmentMetricsChart(
 
         val colorToLabel = allLegendData.associate { it.color to legendLabel(it) }
         val legendLabels =
-            allLegendData.mapNotNull { legend ->
-                (legend.metricKey as? Environment)?.let { it to colorToLabel[legend.color].orEmpty() }
-            }
+            allLegendData
+                .mapNotNull { legend ->
+                    (legend.metricKey as? Environment)?.let { it to colorToLabel[legend.color].orEmpty() }
+                }
                 .toMap()
         val metricToLabel = legendMetrics.associateWith { colorToLabel[it.color].orEmpty() }
         val colorToUnit = allLegendData.associate { legend ->
@@ -375,8 +376,7 @@ fun EnvironmentMetricsChart(
                 summary =
                 environmentSummary(
                     metrics = allLegendData.mapNotNull { it.metricKey as? Environment } - hiddenMetrics,
-                    metricData =
-                    otherMetricsData + (Environment.BAROMETRIC_PRESSURE to pressureData),
+                    metricData = otherMetricsData + (Environment.BAROMETRIC_PRESSURE to pressureData),
                     labels = legendLabels,
                     isFahrenheit = isFahrenheit,
                     isImperial = isImperial,

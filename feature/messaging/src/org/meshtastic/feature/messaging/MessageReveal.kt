@@ -144,7 +144,8 @@ class MessageRevealState {
     /** Lets everything in at once and goes to the end. */
     suspend fun showAll(listState: LazyListState, messages: LazyPagingItems<Message>) {
         val items = messages.itemSnapshotList.items
-        // Only the newest one (just sent) still rises in; the ones that waited are simply there, not all rising at once.
+        // Only the newest one (just sent) still rises in; the ones that waited are simply there, not all rising at
+        // once.
         startedAt = items.drop(1).maxOfOrNull { it.receivedTime } ?: startedAt
         cutoff = items.maxOfOrNull { it.receivedTime } ?: cutoff
         following = true

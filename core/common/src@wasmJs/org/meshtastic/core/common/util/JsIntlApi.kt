@@ -49,8 +49,10 @@ private fun decimalOptions(fractionDigits: Int): JsAny =
     js("({ minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits, roundingMode: 'halfExpand' })")
 
 // Without the digit limits `Intl` shows up to three decimals ("1.234 km"); the other platforms use a fixed number.
-private fun unitOptions(unit: String, digits: Int): JsAny =
-    js("({ style: 'unit', unit: unit, unitDisplay: 'short', minimumFractionDigits: digits, maximumFractionDigits: digits })")
+@Suppress("MaxLineLength")
+private fun unitOptions(unit: String, digits: Int): JsAny = js(
+    "({ style: 'unit', unit: unit, unitDisplay: 'short', minimumFractionDigits: digits, maximumFractionDigits: digits })",
+)
 
 private fun dateStyleOptions(style: String): JsAny = js("({ dateStyle: style })")
 

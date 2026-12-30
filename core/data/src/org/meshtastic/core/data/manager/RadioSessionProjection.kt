@@ -31,8 +31,8 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.Node
-import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.ReceiveSession
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.util.RANGE_TEST_PORT
 import org.meshtastic.core.model.util.decodeOrNull
 import org.meshtastic.core.model.util.effectivePortNum

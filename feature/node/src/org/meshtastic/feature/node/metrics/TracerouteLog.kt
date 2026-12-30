@@ -102,7 +102,6 @@ import org.meshtastic.core.ui.icon.PersonSearch
 import org.meshtastic.core.ui.icon.Route
 import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Visibility
-import org.meshtastic.core.ui.theme.GraphColors
 import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple

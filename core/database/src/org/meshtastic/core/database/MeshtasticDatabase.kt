@@ -373,9 +373,9 @@ abstract class MeshtasticDatabase : RoomDatabase() {
             }
 
         /**
-         * Adds which connection wrote a log row. Written by hand because `log` must only gain columns: it is the largest
-         * table, and a copy of it would take minutes. The fork's 72 is the soft device move, so unlike the original
-         * there are no pre-release tables to drop.
+         * Adds which connection wrote a log row. Written by hand because `log` must only gain columns: it is the
+         * largest table, and a copy of it would take minutes. The fork's 72 is the soft device move, so unlike the
+         * original there are no pre-release tables to drop.
          */
         internal val MIGRATION_72_73: Migration =
             object : Migration(72, 73) {

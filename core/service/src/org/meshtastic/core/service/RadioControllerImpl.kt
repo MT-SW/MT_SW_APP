@@ -37,8 +37,8 @@ import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.profile.RadioClaimControls
 import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.common.util.ignoreExceptionSuspend
-import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.isValidDeviceAddress
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.repository.AdminController
 import org.meshtastic.core.repository.AdminEditScope
 import org.meshtastic.core.repository.ConnectionIdentity
@@ -340,8 +340,8 @@ class RadioControllerImpl(
         }
     }
 
-    @Suppress("TooGenericExceptionCaught")
-    override suspend fun setDeviceAddress(address: String) {
+    /** What happens before the switch lock: a stop closes the link at once; a device open elsewhere is refused. */
+    private suspend fun mayChooseDevice(address: String): Boolean {
         // A stop must not wait behind a slow switch that holds the lock (a database switch took seconds while a device
         // was connecting): the link is closed first, and the switch to "no device" follows under the lock.
         if (address == NO_DEVICE_ADDRESS || address.isBlank()) {
@@ -349,10 +349,14 @@ class RadioControllerImpl(
             ignoreExceptionSuspend { radioInterfaceService.disconnect() }
         }
         // MT_SW: a device open in another window or tab cannot be chosen here.
-        if (RadioClaimControls.isElsewhere(address)) {
-            Logger.i { "Device address request refused: it is open in another window" }
-            return
-        }
+        val elsewhere = RadioClaimControls.isElsewhere(address)
+        if (elsewhere) Logger.i { "Device address request refused: it is open in another window" }
+        return !elsewhere
+    }
+
+    @Suppress("TooGenericExceptionCaught")
+    override suspend fun setDeviceAddress(address: String) {
+        if (!mayChooseDevice(address)) return
         val askedAt = nowMillis
         deviceSwitchMutex.withLock {
             val target = if (address == NO_DEVICE_ADDRESS || address.isBlank()) "none" else "a device"

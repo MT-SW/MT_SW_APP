@@ -37,7 +37,6 @@ object SchemaCatalog {
     private const val PROTO_PACKAGE = "meshtastic."
     private const val GENERATED_PACKAGE = "org.meshtastic.proto."
     private const val PREFIX = "schema_"
-    private const val DEVICE_ROLE_PREFIX = "schema_device_role_"
     private const val DESCRIPTION_SUFFIX = "_description"
     private const val KEYWORDS_SUFFIX = "_keywords"
     private val topLevelContainers = setOf("Config", "ModuleConfig")
@@ -111,10 +110,8 @@ object SchemaCatalog {
         )
     }
 
-    /** The device role names. They are the same in every language, so users and the docs mean the same role. */
-    fun untranslated(): Set<String> = all().keys.filterTo(HashSet()) {
-        it.startsWith(DEVICE_ROLE_PREFIX) && !it.endsWith(DESCRIPTION_SUFFIX) && !it.endsWith(KEYWORDS_SUFFIX)
-    }
+    /** MT_SW: nothing generated is left in English; the device role names are translated in this fork. */
+    fun untranslated(): Set<String> = emptySet()
 
     /**
      * The resource for a field or enum value. Each message segment is lowercased with a trailing `Config` dropped, and

@@ -21,7 +21,6 @@ import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.schemaLabelRes
 import org.meshtastic.core.model.util.keepingTransparentModeOf
-import org.meshtastic.core.model.util.withOnWirePrecision
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.disabled
 import org.meshtastic.core.resources.enabled

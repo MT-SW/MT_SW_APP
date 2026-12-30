@@ -42,7 +42,9 @@ private var lastKnown: WindowAdaptiveInfo? = null
 fun currentWindowAdaptiveInfoSafe(): WindowAdaptiveInfo {
     val holder = remember { AdaptiveInfoHolder() }
     val size = LocalWindowInfo.current.containerSize
-    if (size.width < 0 || size.height < 0 || ((size.width == 0 || size.height == 0) && holder.last != null)) {
+    val negative = size.width < 0 || size.height < 0
+    val empty = size.width == 0 || size.height == 0
+    if (negative || (empty && holder.last != null)) {
         // MT_SW: a screen built anew in such a moment has no value of its own yet, and the library must not be asked:
         // it throws while composing, which leaves the whole window broken ("layout state is not idle").
         Logger.d { "Window: no valid size (${size.width}x${size.height}), keeping the last layout" }

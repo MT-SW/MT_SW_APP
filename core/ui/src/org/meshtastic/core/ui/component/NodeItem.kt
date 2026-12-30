@@ -463,9 +463,9 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
 }
 
 /**
- * MT_SW: the hops, the relay plate and the channel on one line. When they do not fit (a narrow phone, a bigger font,
- * a longer language) the words "hops" and "channel" go first and only the icons stay; if even that is too wide, the
- * line wraps, so that nothing is ever squeezed away.
+ * MT_SW: the hops, the relay plate and the channel on one line. When they do not fit (a narrow phone, a bigger font, a
+ * longer language) the words "hops" and "channel" go first and only the icons stay; if even that is too wide, the line
+ * wraps, so that nothing is ever squeezed away.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
