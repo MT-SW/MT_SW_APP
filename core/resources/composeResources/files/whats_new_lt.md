@@ -37,6 +37,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **nRF52 naujinimas:** senesnės įkrovos programos dabar gauna mažus duomenų paketus, todėl įkėlimas nebenutrūksta (tik trunka ilgiau). Android išlaiko pirmąjį ryšį su įkrovos programa, ir tai pataiso naujinimą Android 17.
 - **Windows:** atjungus USB kabelį, ESP32 radijai su integruotu USB nebeperjungiami į programinės įrangos įkėlimo režimą.
 - **Įrenginio paveikslėlis nebeužsidaro pats.** Palietimas ar spustelėjimas visame ekrane rodomo paveikslėlio jo neuždaro; naudokite X mygtuką (arba Atgal / Esc).
 - Išjungus ir vėl įjungus Bluetooth, programa pati atkuria ryšį su įrenginiu.

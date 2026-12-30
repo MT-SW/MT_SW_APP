@@ -37,6 +37,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Atualização nRF52:** os carregadores de arranque antigos recebem agora pequenos pacotes de dados e o envio já não falha (demora mais). O Android mantém a primeira ligação ao carregador, o que corrige a atualização no Android 17.
 - **Windows:** ao desligar o cabo USB, os rádios ESP32 com USB nativo já não passam para o modo de transferência do firmware.
 - **A imagem do dispositivo já não se fecha sozinha.** Tocar ou clicar na imagem em ecrã inteiro não a fecha; use o botão X (ou Voltar / Esc).
 - Depois de desligar e voltar a ligar o Bluetooth, a aplicação retoma sozinha a ligação ao dispositivo.

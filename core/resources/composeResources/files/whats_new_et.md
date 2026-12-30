@@ -37,6 +37,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **nRF52 uuendus:** vanemad alglaadurid saavad nüüd väikesed andmepaketid, nii et üleslaadimine ei katke (kestab siis kauem). Android ei katkesta enam esimest ühendust alglaaduriga, mis parandab uuendamise Android 17-s.
 - **Windows:** USB-kaabli ühenduse katkestamine ei lülita enam sisseehitatud USB-ga ESP32 raadioid püsivara laadimise režiimi.
 - **Seadme pilt ei sulgu enam iseenesest.** Täisekraani pildi puudutamine või klõpsamine ei sulge seda; kasutage nuppu X (või Tagasi / Esc).
 - Pärast Bluetoothi välja- ja uuesti sisselülitamist taastab rakendus ühenduse seadmega ise.

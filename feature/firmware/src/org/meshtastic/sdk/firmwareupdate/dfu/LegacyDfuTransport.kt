@@ -166,6 +166,9 @@ class LegacyDfuTransport(
      */
     private var bootloaderVersion: KotlinVersion? = null
 
+    /** Set with [bootloaderVersion]; see [needsSlowStream]. */
+    private var slowStream = false
+
     /**
      * Best-effort DIS read: a bootloader without DIS, or a read that stalls, leaves the version unknown. The outer
      * [withTimeoutOrNull] is deliberate: a timeout inside `profile()` is a [CancellationException] that [otaCatching]
@@ -174,6 +177,8 @@ class LegacyDfuTransport(
     private suspend fun readBootloaderVersion() {
         val firmwareRevision = readDisString(FIRMWARE_REVISION_UUID)
         bootloaderVersion = firmwareRevision?.let(::parseBootloaderVersion)
+        slowStream = firmwareRevision?.let(::needsSlowStream) == true
+        if (slowStream) log.i(TAG) { "Legacy DFU: old stock bootloader, using 20-byte packets and a short PRN window" }
         log.i(TAG) { "Legacy DFU: DIS firmware revision = '${firmwareRevision ?: "?"}' (version=$bootloaderVersion)" }
     }
 
@@ -265,7 +270,8 @@ class LegacyDfuTransport(
             pendingInitPacket
                 ?: throw DfuException.TransferFailed("transferInitPacket must be called before transferFirmware")
         log.i(TAG) { "Legacy DFU: Starting upload (init=${initPacket.size}B, firmware=${firmware.size}B)..." }
-        // Only upload sessions need the version (it gates the retry after a drop); reset-prime connects skip it.
+        // Only upload sessions need the version (it gates the retry after a drop and the
+        // stream's pace); reset-prime connects skip it.
         readBootloaderVersion()
 
         // ── 1. START_DFU + image sizes on Packet, then response ─────────────
@@ -328,13 +334,16 @@ class LegacyDfuTransport(
         log.i(TAG) { "Legacy DFU: Upload complete, device rebooting into new firmware." }
     }
 
-    /** The stricter of the profile's receipt interval and the user's choice. */
+    /** The strictest of the profile's receipt interval, the user's choice and what an old bootloader can hold. */
     private val receiptInterval: Int
-        get() = minOf(streamProfile.prnIntervalPackets, receiptIntervalLimit.coerceAtLeast(1))
+        get() {
+            val chosen = minOf(streamProfile.prnIntervalPackets, receiptIntervalLimit.coerceAtLeast(1))
+            return if (slowStream) minOf(chosen, SLOW_STREAM_PRN_INTERVAL_PACKETS) else chosen
+        }
 
     /**
-     * Low-speed when the bootloader did not negotiate a larger MTU, leaving us on the 20-byte packet floor. Valid once
-     * [connectToDfuMode] has established the connection (the MTU is known by then).
+     * Low-speed when we are on the 20-byte packet floor: no larger MTU was negotiated, or the bootloader version, read
+     * when [transferFirmware] starts, is known to drop larger packets. Valid once [connectToDfuMode] has connected.
      */
     override val isLowSpeedTransfer: Boolean
         get() = computeStreamPacketSize() <= LEGACY_DFU_PACKET_SIZE
@@ -343,14 +352,15 @@ class LegacyDfuTransport(
      * Determine the per-packet size for firmware streaming.
      *
      * Uses the negotiated ATT MTU − 3 (the largest `WITHOUT_RESPONSE` write the link allows), capped at
-     * [MAX_HIGH_MTU_PACKET_SIZE] and floored to a 4-byte boundary. This is **self-gating**: a bootloader that cannot
-     * accept large DFU writes never negotiates a large MTU, so we fall back to the 20-byte [LEGACY_DFU_PACKET_SIZE]
-     * floor. The advertised name (`AdaDFU` vs OTAFIX `_DFU`) is NOT used — the negotiated MTU is the direct capability
-     * signal. The Adafruit nRF52 bootloader's DFU data characteristic accepts up to MTU−3 = 244 bytes (it copies the
+     * [MAX_HIGH_MTU_PACKET_SIZE] and floored to a 4-byte boundary, or the 20-byte [LEGACY_DFU_PACKET_SIZE] floor when
+     * the link did not negotiate a larger MTU. The MTU alone is not enough: stock 0.4 to 0.6 bootloaders negotiate 247
+     * and then drop packets over 20 bytes, so a [needsSlowStream] bootloader always gets the floor. From 0.10.0 the
+     * Adafruit nRF52 bootloader's DFU data characteristic accepts up to MTU−3 = 244 bytes (it copies the
      * actual write length into a 600-byte pool buffer), but **rejects any write whose length is not a multiple of 4**
      * (`BLE_DFU_RESP_VAL_NOT_SUPPORTED`) — hence the word-alignment floor.
      */
     private fun computeStreamPacketSize(): Int {
+        if (slowStream) return LEGACY_DFU_PACKET_SIZE
         val negotiated =
             bleConnection.maximumWriteValueLength(LinkWriteType.WITHOUT_RESPONSE) ?: return LEGACY_DFU_PACKET_SIZE
         val sized = negotiated.coerceIn(LEGACY_DFU_PACKET_SIZE, MAX_HIGH_MTU_PACKET_SIZE)
@@ -363,16 +373,13 @@ class LegacyDfuTransport(
      * so a link drop during a PRN wait surfaces as a typed [LegacyDfuException.MidStreamDisconnect] carrying host-side
      * and confirmed-progress diagnostics, not a generic handshake-style [DfuException.ConnectionFailed].
      *
-     * Every [streamProfile.prnIntervalPackets] packets the loop awaits a [LegacyDfuResponse.PacketReceipt] and verifies
+     * Every [receiptInterval] packets the loop awaits a [LegacyDfuResponse.PacketReceipt] and verifies
      * the bootloader's bytes-received count. The [streamOffset], [streamLastPrnOffset], and [streamLastPrnLatencyMs]
      * snapshots give the watcher's onDrop callback visible diagnostic values.
      */
     // Cancellations are logged with the stream offset for diagnosis, then rethrown.
     @Suppress("CyclomaticComplexMethod", "NestedBlockDepth", "LongMethod", "SuspendFunSwallowedCancellation")
     private suspend fun streamFirmware(firmware: ByteArray, onProgress: suspend (Float) -> Unit) {
-        // Packet size = negotiated ATT MTU − 3, word-aligned and capped at 244 (see computeStreamPacketSize). Falls
-        // back to 20 bytes when the bootloader did not negotiate a larger MTU, which is the self-gating safety against
-        // bootloaders that can't accept large DFU writes — the 20-byte path is the slow but universally-safe default.
         val smallPackets = streamProfile.smallPackets || forceSmallPackets
         val mtu = if (smallPackets) LEGACY_DFU_PACKET_SIZE else computeStreamPacketSize()
         val prnInterval = receiptInterval

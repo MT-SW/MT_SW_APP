@@ -37,6 +37,7 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- **Aggiornamento nRF52:** i bootloader meno recenti ora ricevono piccoli pacchetti di dati, così il caricamento non si interrompe più (richiede più tempo). Android mantiene la prima connessione al bootloader, il che risolve l’aggiornamento su Android 17.
 - **Windows:** scollegando il cavo USB le radio ESP32 con USB nativa non passano più alla modalità di scaricamento del firmware.
 - **L’immagine del dispositivo non si chiude più da sola.** Toccare o cliccare l’immagine a schermo intero non la chiude; usa il pulsante X (o Indietro / Esc).
 - Dopo aver spento e riacceso il Bluetooth, l’app ripristina da sola la connessione con il dispositivo.

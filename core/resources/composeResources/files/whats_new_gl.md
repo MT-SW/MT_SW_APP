@@ -37,6 +37,7 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- **Actualización nRF52:** os cargadores de arranque antigos reciben agora paquetes de datos pequenos e a carga xa non falla (tarda máis). Android mantén a primeira conexión co cargador, o que arranxa a actualización en Android 17.
 - **Windows:** ao desconectar o cable USB, as radios ESP32 con USB nativo xa non pasan ao modo de descarga do firmware.
 - **A imaxe do dispositivo xa non se pecha sola.** Tocar ou facer clic na imaxe en pantalla completa non a pecha; use o botón X (ou Atrás / Esc).
 - Despois de apagar e acender de novo o Bluetooth, a aplicación retoma por si mesma a conexión co dispositivo.

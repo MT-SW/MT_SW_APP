@@ -37,6 +37,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **nRF52-päivitys:** vanhemmat käynnistyslataimet saavat nyt pieniä datapaketteja, joten siirto ei enää keskeydy (se kestää silloin kauemmin). Android pitää ensimmäisen yhteyden käynnistyslataimeen, mikä korjaa päivityksen Android 17:ssä.
 - **Windows:** USB-kaapeliyhteyden katkaiseminen ei enää siirrä omalla USB:llä varustettuja ESP32-radioita laiteohjelmiston lataustilaan.
 - **Laitekuva ei enää sulkeudu itsestään.** Koko näytön kuvan napauttaminen tai klikkaus ei sulje sitä; käytä X-painiketta (tai Edellinen / Esc).
 - Kun Bluetooth on sammutettu ja kytketty uudelleen päälle, sovellus palauttaa yhteyden laitteeseen itse.

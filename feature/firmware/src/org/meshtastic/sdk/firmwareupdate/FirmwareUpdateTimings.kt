@@ -53,8 +53,11 @@ class DfuTransportTimings(
     val commandTimeout: Duration = 30.seconds,
     /** Settle after the Control Point CCCD write is confirmed, before the first command. */
     val subscriptionSettle: Duration = 500.milliseconds,
-    /** Bound on a whole firmware stream, the longest operation either transport runs. */
-    val streamTimeout: Duration = 15.minutes,
+    /**
+     * Bound on a whole firmware stream, the longest operation either transport runs. 20-byte packets with a receipt
+     * every 4 take 10 minutes for a 750 KB image on a good link; each write and receipt has its own shorter bound.
+     */
+    val streamTimeout: Duration = 30.minutes,
     /**
      * Connects the buttonless trigger tries before giving up. BlueZ refuses a connect for several seconds after the
      * mesh link is released (HCI 0x3e), so the attempts and [triggerConnectRetryDelay] together span about 10 s. Only a
@@ -68,8 +71,6 @@ class DfuTransportTimings(
      * Bound on one GATT write. A platform stack can leave a write suspended forever, which no link-state event ends.
      */
     val writeTimeout: Duration = 5.seconds,
-    /** Wait between clearing the service cache of a bootloader at the radio's own address and connecting again. */
-    val cacheRefreshReconnectDelay: Duration = 1.seconds,
 )
 
 class SecureDfuTimings(

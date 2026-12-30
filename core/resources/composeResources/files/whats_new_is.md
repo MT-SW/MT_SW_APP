@@ -37,6 +37,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **nRF52 uppfærsla:** eldri ræsihleðarar fá nú litla gagnapakka svo sendingin rofnar ekki (hún tekur þá lengri tíma). Android heldur fyrstu tengingunni við ræsihleðarann, sem lagar uppfærsluna á Android 17.
 - **Windows:** þegar USB-snúrutengingin er rofin fara ESP32-talstöðvar með innbyggt USB ekki lengur í niðurhalsham fastbúnaðar.
 - **Mynd tækisins lokast ekki lengur af sjálfu sér.** Smellur á myndina á öllum skjánum lokar henni ekki; notaðu X-hnappinn (eða Til baka / Esc).
 - Eftir að Bluetooth hefur verið slökkt og kveikt aftur tengist forritið tækinu sjálft aftur.

@@ -37,6 +37,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **nRF52 update:** older bootloaders now get small data packets, so the upload no longer fails (it takes longer then). Android keeps the first connection to the bootloader, which fixes the update on Android 17.
 - **Windows:** disconnecting the USB cable connection no longer switches ESP32 radios with native USB into firmware download mode.
 - **The device picture no longer closes by itself.** A tap or click on the full-screen picture does not close it; use the X button (or Back / Esc).
 - After Bluetooth is turned off and on again, the app resumes the connection with the device by itself.
