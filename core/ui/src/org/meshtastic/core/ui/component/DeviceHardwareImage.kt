@@ -248,6 +248,7 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                 MapZoomControls(
                     onZoomIn = { move(BUTTON_STEP) },
                     onZoomOut = { move(1f / BUTTON_STEP) },
+                    shadow = false,
                     modifier =
                     Modifier.align(if (buttonsOnLeft()) Alignment.BottomStart else Alignment.BottomEnd)
                         .padding(horizontal = 20.dp, vertical = 24.dp),
