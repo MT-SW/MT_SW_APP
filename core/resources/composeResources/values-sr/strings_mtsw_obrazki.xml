@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Слике уређаја: само плочице</string>
+    <string name="device_pictures_boards_summary">За уређаје нацртане у оба облика. Искључено: уређај у кућишту.</string>
+    <string name="device_pictures_boards_info">Оба цртежа имамо за RAK4631, Heltec V3 и T114. Остали уређаји имају један цртеж који се не мења.</string>
+</resources>

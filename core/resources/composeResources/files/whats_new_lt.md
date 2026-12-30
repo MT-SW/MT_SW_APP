@@ -1,5 +1,6 @@
 # 7 | v7 versija (2.8.7)
 ## new | Naujos funkcijos
+- Galite pasirinkti, ar paveikslėliuose rodomas įrenginys korpuse, ar tik plokštė (išvaizdos nustatymai).
 - **Savi įrenginių vaizdai.** Programėlėje įdėti mūsų įrenginių piešiniai, ir ji nebeatsisiunčia vaizdų iš interneto. Palietus vaizdą mazgo informacijoje, jis rodomas visame ekrane (kai kuriems įrenginiams – priekis ir galas).
 - **Slaptažodis Multiplexer TCP/BT (pagal numatytuosius išjungtas).** MT_SW funkcijos → Jungčių centras → Multiplexer TCP/BT → „Prieigos slaptažodis“. MT_SW programėlės, oficialios programėlės ir oficiali tinklalapis jo prašo patys; kitos programos to gali nemokėti ir tada neprisijungs.
 - **Paketų žurnale rodomas ryšys.** Kiekviename įraše matyti, ar paketas gautas per Bluetooth, tinklą ar kabeliu, kada prasidėjo tas ryšys ir ar radijo modulis paketą išgirdo, prieš programai prisijungiant.

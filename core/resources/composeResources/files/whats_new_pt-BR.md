@@ -1,5 +1,6 @@
 # 7 | Versão v7 (2.8.7)
 ## new | Novos recursos
+- Você pode escolher se as imagens mostram o dispositivo na caixa ou só a placa (configurações de aparência).
 - **Imagens próprias dos dispositivos.** O aplicativo tem nossos desenhos dos dispositivos embutidos e não baixa mais imagens da internet. Um toque na imagem nos detalhes do nó a mostra em tela cheia (em alguns dispositivos, frente e verso).
 - **Senha para Multiplexer TCP/BT (desativada por padrão).** Funções MT_SW → Central de conexões → Multiplexer TCP/BT → «Senha de acesso». Os aplicativos MT_SW, os aplicativos oficiais e a página oficial na web a pedem por conta própria; outros programas talvez não consigam e, nesse caso, não se conectarão.
 - **O log de pacotes mostra a conexão.** Cada entrada indica se o pacote chegou por Bluetooth, rede ou cabo, quando essa conexão começou e se o rádio ouviu o pacote antes de o app se conectar.

@@ -1,5 +1,6 @@
 # 7 | Vèsyon v7 (2.8.7)
 ## new | Nouvo fonksyon
+- Ou ka chwazi si foto yo montre aparèy la nan bwat li oswa sèlman kat la (anviwònman aparans).
 - **Pwòp imaj aparèy nou yo.** Aplikasyon an gen desen aparèy nou yo ladan l epi li pa telechaje imaj sou entènèt ankò. Yon tap sou imaj la nan detay nœud la montre l sou tout ekran an (pou kèk aparèy, devan ak dèyè).
 - **Modpas pou Multiplexer TCP/BT (etenn pa defo).** Fonksyon MT_SW → Sant koneksyon → Multiplexer TCP/BT → „Modpas aksè”. Aplikasyon MT_SW yo, aplikasyon ofisyèl yo ak paj entènèt ofisyèl la mande li pou tèt yo; lòt pwogram ka pa kapab fè sa, epi konsa yo p ap konekte.
 - **Jounal pakè a montre koneksyon an.** Chak antre montre si pakè a te vini pa Bluetooth, rezo oswa kab, ki lè koneksyon sa a te kòmanse, epi si radyo a te tande pakè a anvan aplikasyon an te konekte.

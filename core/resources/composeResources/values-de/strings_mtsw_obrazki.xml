@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Gerätebilder: nur Platinen</string>
+    <string name="device_pictures_boards_summary">Für Geräte, die in beiden Formen gezeichnet sind. Aus: Gerät im Gehäuse.</string>
+    <string name="device_pictures_boards_info">Beide Zeichnungen gibt es für RAK4631, Heltec V3 und T114. Die übrigen Geräte haben eine Zeichnung, die gleich bleibt.</string>
+</resources>

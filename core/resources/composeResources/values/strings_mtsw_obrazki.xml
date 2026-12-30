@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Device pictures: bare boards</string>
+    <string name="device_pictures_boards_summary">For devices we have drawn in both forms. Off: the device in its case.</string>
+    <string name="device_pictures_boards_info">We have both drawings for RAK4631, Heltec V3 and T114. The other devices have one drawing and it does not change.</string>
+</resources>

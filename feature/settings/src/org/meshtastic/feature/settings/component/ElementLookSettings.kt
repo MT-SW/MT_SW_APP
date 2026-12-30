@@ -61,6 +61,9 @@ import org.meshtastic.core.resources.button_style_glass
 import org.meshtastic.core.resources.button_style_outline_glass
 import org.meshtastic.core.resources.button_style_summary
 import org.meshtastic.core.resources.buttons_left_hand
+import org.meshtastic.core.resources.device_pictures_boards_summary
+import org.meshtastic.core.resources.device_pictures_boards_info
+import org.meshtastic.core.resources.device_pictures_boards
 import org.meshtastic.core.resources.buttons_left_hand_info
 import org.meshtastic.core.resources.buttons_left_hand_summary
 import org.meshtastic.core.resources.chart_motion_scale
@@ -225,6 +228,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.ScrollSpeed
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.core.ui.icon.WavingHand
+import org.meshtastic.core.ui.icon.ViewInAr
 import org.meshtastic.feature.settings.radio.rememberSettingsBackupActions
 
 private const val STRENGTH_STEP = 5
@@ -346,6 +350,32 @@ fun ElementBasicSettings(options: UiOptions, onChange: (String, Int) -> Unit) {
     ButtonSideSetting(options, onChange)
     ChartStyleSettings(options, onChange)
     NodeChipStyleSettings(options, onChange)
+    DevicePictureSetting(options, onChange)
+}
+
+/** Cased device or bare board, for the drawings of the devices we have in both forms. */
+@Composable
+private fun DevicePictureSetting(options: UiOptions, onChange: (String, Int) -> Unit) {
+    val board = options[UiOptions.DEVICE_PICTURE] == UiOptions.DEVICE_PICTURE_BOARD
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        SwitchListItem(
+            text = stringResource(Res.string.device_pictures_boards),
+            supportingText = stringResource(Res.string.device_pictures_boards_summary),
+            leadingIcon = MeshtasticIcons.ViewInAr,
+            checked = board,
+            modifier = Modifier.weight(1f),
+            onClick = {
+                val picture = if (board) UiOptions.DEVICE_PICTURE_CASE else UiOptions.DEVICE_PICTURE_BOARD
+                Logger.i { "Wygląd: obrazki urządzeń ${if (board) "w obudowie" else "jako płytki"}" }
+                onChange(UiOptions.DEVICE_PICTURE, picture)
+            },
+        )
+        InfoButton(
+            Res.string.device_pictures_boards,
+            Res.string.device_pictures_boards_info,
+            tint = MaterialTheme.colorScheme.primary,
+        )
+    }
 }
 
 /** The buttons on the right (the default) or on the left, for the left-handed; it works on every screen. */

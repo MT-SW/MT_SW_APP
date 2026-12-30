@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Įrenginių paveikslėliai: tik plokštės</string>
+    <string name="device_pictures_boards_summary">Įrenginiams, nupieštiems abiem būdais. Išjungta: įrenginys korpuse.</string>
+    <string name="device_pictures_boards_info">Abu piešinius turi RAK4631, Heltec V3 ir T114. Kiti įrenginiai turi vieną piešinį ir jis nesikeičia.</string>
+</resources>

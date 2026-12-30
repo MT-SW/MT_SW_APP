@@ -1,5 +1,6 @@
 # 7 | Leagan v7 (2.8.7)
 ## new | Gnéithe nua
+- Is féidir leat a roghnú an dtaispeánann na pictiúir an gléas ina chás nó an clár amháin (socruithe cuma).
 - **Pictiúirí dár ngléasanna féin.** Tá ár líníochtaí de na gléasanna ionsuite san aip agus ní íoslódálann sí pictiúirí ón idirlíon a thuilleadh. Má bhrúitear ar an bpictiúr i sonraí an nóid, taispeánfar é ar an scáileán iomlán (do roinnt gléasanna, tosaigh agus cúl).
 - **Pasfhocal do Multiplexer TCP/BT (as ar dtús).** Gnéithe MT_SW → Lárionad nasc → Multiplexer TCP/BT → „Pasfhocal rochtana”. Iarrann aipeanna MT_SW, na haipeanna oifigiúla agus an leathanach gréasáin oifigiúil an pasfhocal leo féin; is féidir nach mbeidh clár eile in ann é sin a dhéanamh, agus ansin ní nascfar é.
 - **Taispeánann logchomhad na bpaicéad an nasc.** Taispeánann gach iontráil an tháinig sé trí Bluetooth, trí líonra nó trí chábla, cathain a thosaigh an nasc sin agus an chuala an raidió an paicéad sula ndearna an aip nasc.

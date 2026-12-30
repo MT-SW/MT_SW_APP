@@ -1,5 +1,6 @@
 # 7 | Versión v7 (2.8.7)
 ## new | Nuevas funciones
+- Puedes elegir si las imágenes muestran el dispositivo con su caja o solo la placa (ajustes de apariencia).
 - **Imágenes propias de los dispositivos.** La aplicación lleva incorporados nuestros dibujos de los dispositivos y ya no descarga imágenes de internet. Tocar la imagen en los detalles del nodo la muestra a pantalla completa (en algunos dispositivos, delante y detrás).
 - **Contraseña para Multiplexer TCP/BT (desactivada por defecto).** Funciones MT_SW → Centro de conexiones → Multiplexer TCP/BT → «Contraseña de acceso». Las aplicaciones de MT_SW, las oficiales y la página web oficial la piden por sí mismas; otros programas quizá no puedan y entonces no se conectarán.
 - **El registro de paquetes muestra la conexión.** Cada entrada indica si llegó por Bluetooth, red o cable, cuándo empezó esa conexión y si la radio escuchó el paquete antes de que la app se conectara.

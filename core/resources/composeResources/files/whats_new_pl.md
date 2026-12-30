@@ -1,5 +1,6 @@
 # 7 | Wersja v7 (2.8.7)
 ## new | Nowe funkcje
+- Możesz wybrać, czy obrazki urządzeń pokazują urządzenie w obudowie, czy samą płytkę (ustawienia wyglądu).
 - **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
 - **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
 - **Log pakietów pokazuje połączenie.** Przy każdym wpisie widać, czy przyszedł przez Bluetooth, sieć czy kabel, od kiedy trwało to połączenie i czy pakiet urządzenie odebrało jeszcze przed połączeniem.

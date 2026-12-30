@@ -1,5 +1,6 @@
 # 7 | Versioon v7 (2.8.7)
 ## new | Uued funktsioonid
+- Saad valida, kas piltidel on seade korpuses või ainult plaat (välimuse seaded).
 - **Meie enda seadmepildid.** Rakendusse on sisse ehitatud meie seadmejoonised ning see ei laadi enam pilte internetist. Pildi puudutamine sõlme üksikasjades näitab seda kogu ekraanil (mõnel seadmel esi- ja tagakülg).
 - **Parool Multiplexer TCP/BT jaoks (vaikimisi väljas).** MT_SW features → Ühenduste keskus → Multiplexer TCP/BT → „Juurdepääsuparool“. MT_SW rakendused, ametlikud rakendused ja ametlik veebileht küsivad seda ise; teised programmid ei pruugi seda osata ja siis nad ei ühendu.
 - **Paketilogi näitab ühendust.** Iga kirje näitab, kas pakett tuli Bluetoothi, võrgu või kaabli kaudu, millal see ühendus algas ja kas raadio kuulis paketti enne, kui rakendus ühendati.

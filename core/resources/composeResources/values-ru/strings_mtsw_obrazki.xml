@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Изображения устройств: только платы</string>
+    <string name="device_pictures_boards_summary">Для устройств, нарисованных в обоих видах. Выключено: устройство в корпусе.</string>
+    <string name="device_pictures_boards_info">Оба рисунка есть для RAK4631, Heltec V3 и T114. У остальных устройств один рисунок, и он не меняется.</string>
+</resources>

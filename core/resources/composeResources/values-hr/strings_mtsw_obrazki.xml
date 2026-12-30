@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Slike uređaja: samo pločice</string>
+    <string name="device_pictures_boards_summary">Za uređaje nacrtane u oba oblika. Isključeno: uređaj u kućištu.</string>
+    <string name="device_pictures_boards_info">Oba crteža imamo za RAK4631, Heltec V3 i T114. Ostali uređaji imaju jedan crtež koji se ne mijenja.</string>
+</resources>

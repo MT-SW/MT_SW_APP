@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Enhetsbilder: bara kretskort</string>
+    <string name="device_pictures_boards_summary">För enheter som ritats i båda formerna. Av: enheten i sitt hölje.</string>
+    <string name="device_pictures_boards_info">Båda teckningarna finns för RAK4631, Heltec V3 och T114. Övriga enheter har en teckning som inte ändras.</string>
+</resources>

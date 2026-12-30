@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Изображения на устройства: само платки</string>
+    <string name="device_pictures_boards_summary">За устройствата, нарисувани и в двата вида. Изключено: устройството в кутия.</string>
+    <string name="device_pictures_boards_info">И двете рисунки има за RAK4631, Heltec V3 и T114. Останалите устройства имат една рисунка и тя не се променя.</string>
+</resources>

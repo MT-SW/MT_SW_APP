@@ -1,5 +1,6 @@
 # 7 | Različica v7 (2.8.7)
 ## new | Nove funkcije
+- Izberete lahko, ali slike prikazujejo napravo v ohišju ali samo ploščico (nastavitve videza).
 - **Lastne slike naprav.** Aplikacija ima vgrajene naše risbe naprav in ne prenaša več slik iz interneta. Dotik slike v podrobnostih vozlišča jo prikaže čez cel zaslon (pri nekaterih napravah sprednja in zadnja stran).
 - **Geslo za Multiplexer TCP/BT (privzeto izklopljeno).** Funkcije MT_SW → Središče povezav → Multiplexer TCP/BT → „Geslo za dostop“. Aplikacije MT_SW, uradne aplikacije in uradna spletna stran ga zahtevajo same; drugi programi tega morda ne znajo, potem se ne povežejo.
 - **Dnevnik paketov prikazuje povezavo.** Vsak vnos pokaže, ali je paket prišel prek Bluetootha, omrežja ali kabla, kdaj se je ta povezava začela in ali je radijska postaja paket slišala, preden se je aplikacija povezala.

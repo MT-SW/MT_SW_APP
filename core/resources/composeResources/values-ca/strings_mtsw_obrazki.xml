@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Imatges dels dispositius: només plaques</string>
+    <string name="device_pictures_boards_summary">Per als dispositius dibuixats de les dues maneres. Desactivat: el dispositiu amb la caixa.</string>
+    <string name="device_pictures_boards_info">Tenim els dos dibuixos de RAK4631, Heltec V3 i T114. La resta de dispositius en tenen un i no canvia.</string>
+</resources>

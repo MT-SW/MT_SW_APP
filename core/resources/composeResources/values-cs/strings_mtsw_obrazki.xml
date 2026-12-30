@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Obrázky zařízení: jen desky</string>
+    <string name="device_pictures_boards_summary">Pro zařízení nakreslená v obou podobách. Vypnuto: zařízení v krabičce.</string>
+    <string name="device_pictures_boards_info">Obě kresby máme pro RAK4631, Heltec V3 a T114. Ostatní zařízení mají jednu kresbu a ta se nemění.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Imaxes dos dispositivos: só placas</string>
+    <string name="device_pictures_boards_summary">Para os dispositivos debuxados das dúas formas. Desactivado: o dispositivo na caixa.</string>
+    <string name="device_pictures_boards_info">Temos os dous debuxos de RAK4631, Heltec V3 e T114. Os demais dispositivos teñen un e non cambia.</string>
+</resources>

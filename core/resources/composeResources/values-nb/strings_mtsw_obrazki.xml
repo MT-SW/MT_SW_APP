@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Enhetsbilder: bare kretskort</string>
+    <string name="device_pictures_boards_summary">For enheter som er tegnet i begge former. Av: enheten i kabinettet.</string>
+    <string name="device_pictures_boards_info">Vi har begge tegningene av RAK4631, Heltec V3 og T114. De andre enhetene har én tegning som ikke endres.</string>
+</resources>

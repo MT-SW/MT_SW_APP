@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Cihaz resimleri: yalnızca kartlar</string>
+    <string name="device_pictures_boards_summary">İki biçimde de çizilmiş cihazlar için. Kapalı: cihaz kutusunda.</string>
+    <string name="device_pictures_boards_info">RAK4631, Heltec V3 ve T114 için iki çizim de var. Diğer cihazların tek çizimi var ve değişmiyor.</string>
+</resources>

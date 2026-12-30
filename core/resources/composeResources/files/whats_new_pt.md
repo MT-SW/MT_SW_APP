@@ -1,5 +1,6 @@
 # 7 | Versão v7 (2.8.7)
 ## new | Novas funcionalidades
+- Pode escolher se as imagens mostram o dispositivo na caixa ou só a placa (definições de aspeto).
 - **Imagens próprias dos dispositivos.** A aplicação tem os nossos desenhos dos dispositivos incorporados e já não transfere imagens da Internet. Um toque na imagem nos detalhes do nó mostra-a em ecrã inteiro (em alguns dispositivos, frente e verso).
 - **Palavra-passe para Multiplexer TCP/BT (desligada por predefinição).** Funcionalidades MT_SW → Centro de ligações → Multiplexer TCP/BT → «Palavra-passe de acesso». As apps MT_SW, as apps oficiais e a página oficial na web pedem-na por si mesmas; outros programas podem não o conseguir e, então, não se ligarão.
 - **O registo de pacotes mostra a ligação.** Cada entrada indica se o pacote chegou por Bluetooth, rede ou cabo, quando essa ligação começou e se o rádio ouviu o pacote antes de a aplicação se ligar.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Imágenes de dispositivos: solo placas</string>
+    <string name="device_pictures_boards_summary">Para los dispositivos dibujados de las dos formas. Desactivado: el dispositivo con su caja.</string>
+    <string name="device_pictures_boards_info">Tenemos los dos dibujos de RAK4631, Heltec V3 y T114. Los demás dispositivos tienen uno y no cambia.</string>
+</resources>

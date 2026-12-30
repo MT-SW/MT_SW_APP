@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Nya funktioner
+- Du kan välja om enhetsbilderna visar enheten i hölje eller bara kretskortet (utseendeinställningar).
 - **Egna enhetsbilder.** Appen har våra teckningar av enheterna inbyggda och laddar inte längre ned bilder från internet. Ett tryck på bilden i noddetaljerna visar den på hela skärmen (för vissa enheter framsida och baksida).
 - **Lösenord för Multiplexer TCP/BT (av som standard).** MT_SW-funktioner → Anslutningscenter → Multiplexer TCP/BT → ”Åtkomstlösenord”. MT_SW-apparna, de officiella apparna och den officiella webbsidan frågar själva efter det; andra program kanske inte kan det, och då ansluter de inte.
 - **Paketloggen visar anslutningen.** Varje post visar om paketet kom via Bluetooth, nätverk eller kabel, när anslutningen började och om radion hörde paketet innan appen anslöt.

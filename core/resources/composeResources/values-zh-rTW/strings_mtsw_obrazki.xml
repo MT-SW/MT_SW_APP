@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">裝置圖片：僅電路板</string>
+    <string name="device_pictures_boards_summary">適用於兩種樣式都已繪製的裝置。關閉：顯示含外殼的裝置。</string>
+    <string name="device_pictures_boards_info">RAK4631、Heltec V3 與 T114 有兩種圖。其他裝置只有一張圖，不會改變。</string>
+</resources>

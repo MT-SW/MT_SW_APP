@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Myndir af tækjum: aðeins prentplötur</string>
+    <string name="device_pictures_boards_summary">Fyrir tæki sem eru teiknuð á báða vegu. Slökkt: tækið í hulstri.</string>
+    <string name="device_pictures_boards_info">Báðar teikningar eru til fyrir RAK4631, Heltec V3 og T114. Hin tækin hafa eina teikningu sem breytist ekki.</string>
+</resources>

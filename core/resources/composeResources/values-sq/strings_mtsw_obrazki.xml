@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Figurat e pajisjeve: vetëm pllakat</string>
+    <string name="device_pictures_boards_summary">Për pajisjet e vizatuara në të dyja format. Joaktiv: pajisja me kuti.</string>
+    <string name="device_pictures_boards_info">Të dy vizatimet i kemi për RAK4631, Heltec V3 dhe T114. Pajisjet e tjera kanë një vizatim që nuk ndryshon.</string>
+</resources>

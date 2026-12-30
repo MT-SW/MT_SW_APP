@@ -1,5 +1,6 @@
 # 7 | Versió v7 (2.8.7)
 ## new | Funcions noves
+- Pots triar si les imatges mostren el dispositiu amb la caixa o només la placa (configuració d’aparença).
 - **Imatges pròpies dels dispositius.** L’aplicació inclou els nostres dibuixos dels dispositius i ja no baixa imatges d’internet. Tocar la imatge als detalls del node la mostra a pantalla completa (en alguns dispositius, davant i darrere).
 - **Contrasenya per a Multiplexer TCP/BT (desactivada per defecte).** Funcions MT_SW → Centre de connexions → Multiplexer TCP/BT → «Contrasenya d’accés». Les aplicacions MT_SW, les aplicacions oficials i la pàgina web oficial la demanen per si mateixes; altres programes potser no ho poden fer i aleshores no es connectaran.
 - **El registre de paquets mostra la connexió.** Cada entrada indica si ha arribat per Bluetooth, xarxa o cable, quan va començar aquella connexió i si la ràdio va sentir el paquet abans que l'aplicació es connectés.

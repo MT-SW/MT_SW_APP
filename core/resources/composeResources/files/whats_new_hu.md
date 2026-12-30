@@ -1,5 +1,6 @@
 # 7 | Verzió v7 (2.8.7)
 ## new | Új funkciók
+- Kiválaszthatod, hogy a képek dobozban vagy csak lapként mutassák az eszközt (megjelenés beállításai).
 - **Saját eszközképek.** Az alkalmazásba beépítettük a saját eszközrajzainkat, és már nem tölt le képeket az internetről. Az eszköz képére koppintva a csomópont részleteiben az teljes képernyőn jelenik meg (egyes eszközöknél elöl és hátul is).
 - **Jelszó a Multiplexer TCP/BT-hez (alapértelmezés szerint ki).** MT_SW funkciók → Kapcsolatközpont → Multiplexer TCP/BT → „Hozzáférési jelszó“. Az MT_SW alkalmazások, a hivatalos alkalmazások és a hivatalos weboldal maguktól kérik; más programok ezt esetleg nem tudják, és akkor nem csatlakoznak.
 - **A csomagnapló mutatja a kapcsolatot.** Minden bejegyzés megmutatja, hogy a csomag Bluetoothon, hálózaton vagy kábelen érkezett-e, mikor kezdődött az adott kapcsolat, és hallotta-e a rádió a csomagot, mielőtt az alkalmazás csatlakozott.

@@ -1,5 +1,6 @@
 # 7 | Verzia v7 (2.8.7)
 ## new | Nové funkcie
+- Môžete si vybrať, či obrázky ukazujú zariadenie v krabičke, alebo len dosku (nastavenia vzhľadu).
 - **Vlastné obrázky zariadení.** Aplikácia má zabudované naše kresby zariadení a už nesťahuje obrázky z internetu. Klepnutie na obrázok v podrobnostiach uzla ho zobrazí na celú obrazovku (pri niektorých zariadeniach predná a zadná strana).
 - **Heslo pre Multiplexer TCP/BT (predvolene vypnuté).** Funkcie MT_SW → Centrum pripojení → Multiplexer TCP/BT → „Prístupové heslo“. Aplikácie MT_SW, oficiálne aplikácie a oficiálna webová stránka si ho vyžiadajú sami; iné programy to nemusia vedieť a potom sa nepripoja.
 - **Záznam paketov zobrazuje pripojenie.** Každý záznam ukazuje, či paket prišiel cez Bluetooth, sieť alebo kábel, kedy toto pripojenie začalo a či rádio paket zachytilo pred pripojením aplikácie.

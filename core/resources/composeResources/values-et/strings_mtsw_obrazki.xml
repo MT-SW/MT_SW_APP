@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Seadmete pildid: ainult plaadid</string>
+    <string name="device_pictures_boards_summary">Seadmetele, mis on joonistatud mõlemal kujul. Väljas: seade korpuses.</string>
+    <string name="device_pictures_boards_info">Mõlemad joonised on olemas seadmetel RAK4631, Heltec V3 ja T114. Teistel on üks joonis ja see ei muutu.</string>
+</resources>

@@ -1,5 +1,6 @@
 # 7 | Útgáfa v7 (2.8.7)
 ## new | Nýir eiginleikar
+- Þú getur valið hvort myndirnar sýni tækið í hulstri eða aðeins prentplötuna (útlitsstillingar).
 - **Eigin myndir af tækjum.** Forritið hefur innbyggðar okkar teikningar af tækjunum og sækir ekki lengur myndir af netinu. Ef ýtt er á myndina í upplýsingum hnúts birtist hún á öllum skjánum (fyrir sum tæki, framhlið og bakhlið).
 - **Lykilorð fyrir Multiplexer TCP/BT (slökkt sjálfgefið).** MT_SW eiginleikar → Tengimiðstöð → Multiplexer TCP/BT → „Aðgangslykilorð“. MT_SW-forritin, opinberu forritin og opinbera vefsíðan biðja sjálf um það; önnur forrit geta kannski ekki þetta og tengjast þá ekki.
 - **Pakkaskráin sýnir tenginguna.** Hver færsla sýnir hvort pakkinn kom um Bluetooth, net eða snúru, hvenær sú tenging hófst og hvort útvarpið heyrði pakkann áður en forritið tengdist.

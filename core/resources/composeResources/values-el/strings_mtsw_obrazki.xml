@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Εικόνες συσκευών: μόνο πλακέτες</string>
+    <string name="device_pictures_boards_summary">Για συσκευές σχεδιασμένες και στις δύο μορφές. Ανενεργό: η συσκευή στη θήκη της.</string>
+    <string name="device_pictures_boards_info">Και τα δύο σχέδια υπάρχουν για RAK4631, Heltec V3 και T114. Οι άλλες συσκευές έχουν ένα σχέδιο που δεν αλλάζει.</string>
+</resources>

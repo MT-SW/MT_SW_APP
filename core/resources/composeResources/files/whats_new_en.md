@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | New features
+- You can choose whether device pictures show the device in its case or the bare board (Look settings).
 - **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
 - **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
 - **The packet log shows the connection.** Each entry shows whether it came over Bluetooth, network or cable, when that connection started, and whether the radio heard the packet before the app connected.

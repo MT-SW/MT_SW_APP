@@ -1,5 +1,6 @@
 # 7 | Versioni v7 (2.8.7)
 ## new | Veçori të reja
+- Mund të zgjidhni nëse figurat tregojnë pajisjen me kuti apo vetëm pllakën (cilësimet e pamjes).
 - **Imazhet tona të pajisjeve.** Aplikacioni i ka të integruara vizatimet tona të pajisjeve dhe nuk shkarkon më imazhe nga interneti. Prekja e imazhit te hollësitë e nyjës e shfaq në ekran të plotë (për disa pajisje, përpara dhe prapa).
 - **Fjalëkalim për Multiplexer TCP/BT (çaktivizuar si parazgjedhje).** Veçoritë MT_SW → Qendra e lidhjeve → Multiplexer TCP/BT → „Fjalëkalim qasjeje”. Aplikacionet MT_SW, aplikacionet zyrtare dhe faqja zyrtare në internet e kërkojnë vetë; programet e tjera mund të mos e bëjnë dot këtë, dhe atëherë nuk do të lidhen.
 - **Regjistri i paketave tregon lidhjen.** Çdo hyrje tregon nëse paketa erdhi përmes Bluetooth, rrjetit apo kabllit, kur filloi ajo lidhje dhe nëse radioja e dëgjoi paketën përpara se aplikacioni të lidhej.

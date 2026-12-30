@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Eszközképek: csak a lapok</string>
+    <string name="device_pictures_boards_summary">A mindkét formában megrajzolt eszközökhöz. Kikapcsolva: az eszköz a dobozában.</string>
+    <string name="device_pictures_boards_info">Mindkét rajz megvan ezekhez: RAK4631, Heltec V3 és T114. A többi eszköznek egy rajza van, az nem változik.</string>
+</resources>

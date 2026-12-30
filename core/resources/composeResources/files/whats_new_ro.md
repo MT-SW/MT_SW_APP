@@ -1,5 +1,6 @@
 # 7 | Versiunea v7 (2.8.7)
 ## new | Funcții noi
+- Poți alege dacă imaginile arată dispozitivul în carcasă sau doar placa (setări de aspect).
 - **Imagini proprii ale dispozitivelor.** Aplicația are încorporate desenele noastre ale dispozitivelor și nu mai descarcă imagini de pe internet. Atingerea imaginii din detaliile nodului o afișează pe tot ecranul (la unele dispozitive, față și spate).
 - **Parolă pentru Multiplexer TCP/BT (dezactivată implicit).** Funcții MT_SW → Centrul de conexiuni → Multiplexer TCP/BT → „Parolă de acces”. Aplicațiile MT_SW, aplicațiile oficiale și pagina web oficială o cer singure; alte programe s-ar putea să nu poată și atunci nu se vor conecta.
 - **Jurnalul de pachete arată conexiunea.** Fiecare intrare arată dacă pachetul a venit prin Bluetooth, rețea sau cablu, când a început acea conexiune și dacă radioul a auzit pachetul înainte ca aplicația să se conecteze.

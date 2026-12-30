@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">기기 그림: 기판만</string>
+    <string name="device_pictures_boards_summary">두 형태로 그린 기기에 적용됩니다. 끄면 케이스에 든 기기가 보입니다.</string>
+    <string name="device_pictures_boards_info">RAK4631, Heltec V3, T114는 두 그림이 모두 있습니다. 다른 기기는 그림이 하나라서 바뀌지 않습니다.</string>
+</resources>

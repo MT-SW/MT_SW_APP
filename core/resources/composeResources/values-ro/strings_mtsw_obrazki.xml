@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Imaginile dispozitivelor: doar plăcile</string>
+    <string name="device_pictures_boards_summary">Pentru dispozitivele desenate în ambele forme. Oprit: dispozitivul în carcasă.</string>
+    <string name="device_pictures_boards_info">Avem ambele desene pentru RAK4631, Heltec V3 și T114. Celelalte dispozitive au un desen care nu se schimbă.</string>
+</resources>

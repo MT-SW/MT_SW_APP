@@ -1,5 +1,6 @@
 # 7 | Verzija v7 (2.8.7)
 ## new | Nove funkcije
+- Možete odabrati prikazuju li slike uređaj u kućištu ili samo pločicu (postavke izgleda).
 - **Vlastite slike uređaja.** Aplikacija ima ugrađene naše crteže uređaja i više ne preuzima slike s interneta. Dodir na sliku u pojedinostima čvora prikazuje je na cijelom zaslonu (kod nekih uređaja prednja i stražnja strana).
 - **Lozinka za Multiplexer TCP/BT (zadano isključeno).** MT_SW funkcije → Centar za povezivanje → Multiplexer TCP/BT → „Pristupna lozinka“. Aplikacije MT_SW, službene aplikacije i službena web-stranica traže je same; drugi programi to možda ne znaju i tada se neće povezati.
 - **Zapisnik paketa prikazuje vezu.** Svaki unos pokazuje je li paket stigao putem Bluetootha, mreže ili kabela, kada je ta veza počela i je li radio čuo paket prije nego što se aplikacija povezala.

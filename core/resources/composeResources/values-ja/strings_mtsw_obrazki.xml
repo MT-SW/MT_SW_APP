@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">デバイス画像：基板のみ</string>
+    <string name="device_pictures_boards_summary">両方の形で描かれた機器が対象です。オフ：ケース入りで表示します。</string>
+    <string name="device_pictures_boards_info">両方の絵があるのは RAK4631、Heltec V3、T114 です。他の機器は絵が1つで変わりません。</string>
+</resources>

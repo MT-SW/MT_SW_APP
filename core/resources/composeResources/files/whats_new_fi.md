@@ -1,5 +1,6 @@
 # 7 | Versio v7 (2.8.7)
 ## new | Uudet toiminnot
+- Voit valita, näyttävätkö laitekuvat laitteen kotelossa vai pelkän piirilevyn (ulkoasun asetukset).
 - **Omat laitekuvat.** Sovellukseen on sisäänrakennettu omat laitepiirroksemme, eikä se enää lataa kuvia internetistä. Kuvan napauttaminen solmun tiedoissa näyttää sen koko näytön kokoisena (joillakin laitteilla etu- ja takapuoli).
 - **Salasana Multiplexer TCP/BT:lle (oletuksena pois).** MT_SW-toiminnot → Yhteyskeskus → Multiplexer TCP/BT → „Käyttösalasana“. MT_SW-sovellukset, viralliset sovellukset ja virallinen verkkosivu pyytävät sitä itse; muut ohjelmat eivät ehkä osaa tätä, jolloin ne eivät yhdistä.
 - **Pakettiloki näyttää yhteyden.** Jokainen merkintä kertoo, tuliko paketti Bluetoothin, verkon vai kaapelin kautta, milloin yhteys alkoi ja kuuliko radio paketin ennen kuin sovellus yhdistyi.

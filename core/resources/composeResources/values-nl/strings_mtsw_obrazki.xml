@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Apparaatafbeeldingen: alleen printplaten</string>
+    <string name="device_pictures_boards_summary">Voor apparaten die in beide vormen zijn getekend. Uit: het apparaat in de behuizing.</string>
+    <string name="device_pictures_boards_info">Beide tekeningen zijn er voor RAK4631, Heltec V3 en T114. De andere apparaten hebben één tekening die niet verandert.</string>
+</resources>

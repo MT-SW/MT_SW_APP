@@ -39,12 +39,14 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.DeviceHardware
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
@@ -56,6 +58,16 @@ fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
     listOfNotNull(deviceHardware.heroImageFile?.removeSuffix(".svg"), deviceHardware.platformioTarget).firstOrNull {
         it in DEVICE_IMAGE_NAMES
     }
+
+/**
+ * MT_SW: of the two drawings of one device, the cased one or the bare board ([boardOnly]); [name] itself when we have
+ * only one.
+ */
+internal fun chosenDeviceDrawing(name: String, boardOnly: Boolean): String {
+    val board = name.removeSuffix("-case").removeSuffix("_case")
+    val wanted = if (boardOnly) listOf(board) else listOf("$board-case", "${board}_case")
+    return wanted.firstOrNull { it in DEVICE_IMAGE_NAMES } ?: name
+}
 
 /**
  * MT_SW: what the picture loader is given for our picture [name]: the bytes bundled in the app, so nothing is fetched
@@ -85,7 +97,9 @@ fun DeviceHardwareImage(
     contentDescription: String? = null,
     full: Boolean = false,
 ) {
-    val name = bundledDeviceImageName(deviceHardware) ?: UNKNOWN_DEVICE_IMAGE
+    val boardOnly = rememberUiOptions()[UiOptions.DEVICE_PICTURE] == UiOptions.DEVICE_PICTURE_BOARD
+    val name =
+        bundledDeviceImageName(deviceHardware)?.let { chosenDeviceDrawing(it, boardOnly) } ?: UNKNOWN_DEVICE_IMAGE
     AsyncImage(
         model = rememberDeviceImageModel("$name-duzy".takeIf { full && it in DEVICE_IMAGE_NAMES } ?: name),
         contentScale = contentScale,

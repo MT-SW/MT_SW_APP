@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Slike naprav: samo ploščice</string>
+    <string name="device_pictures_boards_summary">Za naprave, narisane v obeh oblikah. Izklopljeno: naprava v ohišju.</string>
+    <string name="device_pictures_boards_info">Obe risbi imamo za RAK4631, Heltec V3 in T114. Druge naprave imajo eno risbo, ki se ne spremeni.</string>
+</resources>

@@ -1,5 +1,6 @@
 # 7 | v7 sürümü (2.8.7)
 ## new | Yeni özellikler
+- Cihaz resimlerinin cihazı kutusunda mı yoksa yalnızca kartı mı göstereceğini seçebilirsiniz (görünüm ayarları).
 - **Kendi cihaz görsellerimiz.** Uygulamaya cihazların kendi çizimlerimiz yerleşik geliyor ve artık internetten görsel indirmiyor. Düğüm ayrıntılarında görsele dokunmak onu tam ekranda gösterir (bazı cihazlarda ön ve arka yüz).
 - **Multiplexer TCP/BT için parola (varsayılan olarak kapalı).** MT_SW özellikleri → Bağlantı merkezi → Multiplexer TCP/BT → „Erişim parolası“. MT_SW uygulamaları, resmi uygulamalar ve resmi web sayfası parolayı kendiliğinden ister; diğer programlar bunu yapamayabilir ve o durumda bağlanamazlar.
 - **Paket günlüğü bağlantıyı gösterir.** Her kayıt, paketin Bluetooth, ağ veya kablo üzerinden gelip gelmediğini, bu bağlantının ne zaman başladığını ve uygulama bağlanmadan önce telsizin paketi duyup duymadığını gösterir.

@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Nouvelles fonctionnalités
+- Vous pouvez choisir si les images montrent l’appareil dans son boîtier ou la carte seule (réglages d’apparence).
 - **Nos propres images d’appareils.** L’application intègre nos dessins des appareils et ne télécharge plus d’images depuis internet. Un appui sur l’image dans les détails du nœud l’affiche en plein écran (pour certains appareils, avant et arrière).
 - **Mot de passe pour Multiplexer TCP/BT (désactivé par défaut).** Fonctionnalités MT_SW → Centre de connexions → Multiplexer TCP/BT → « Mot de passe d’accès ». Les applications MT_SW, les applications officielles et la page web officielle le demandent d’elles-mêmes ; d’autres programmes ne le peuvent peut-être pas et alors ne se connecteront pas.
 - **Le journal des paquets montre la connexion.** Chaque entrée indique si le paquet est arrivé par Bluetooth, réseau ou câble, à quel moment cette connexion a commencé et si la radio a entendu le paquet avant que l'application ne se connecte.

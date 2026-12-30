@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Images des appareils : cartes nues</string>
+    <string name="device_pictures_boards_summary">Pour les appareils dessinés sous les deux formes. Désactivé : l’appareil dans son boîtier.</string>
+    <string name="device_pictures_boards_info">Les deux dessins existent pour RAK4631, Heltec V3 et T114. Les autres appareils n’en ont qu’un, qui ne change pas.</string>
+</resources>

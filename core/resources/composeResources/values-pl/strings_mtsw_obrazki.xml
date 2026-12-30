@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Obrazki urządzeń: same płytki</string>
+    <string name="device_pictures_boards_summary">Dla urządzeń narysowanych w obu wersjach. Wyłączone: urządzenie w obudowie.</string>
+    <string name="device_pictures_boards_info">Obie wersje obrazka mają: RAK4631, Heltec V3 i T114. Pozostałe urządzenia mają jeden rysunek i on się nie zmienia.</string>
+</resources>

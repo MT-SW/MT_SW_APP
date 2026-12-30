@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">תמונות מכשירים: לוחות בלבד</string>
+    <string name="device_pictures_boards_summary">למכשירים שצוירו בשתי הצורות. כבוי: המכשיר בתוך המארז.</string>
+    <string name="device_pictures_boards_info">שני הציורים קיימים עבור RAK4631, Heltec V3 ו-T114. לשאר המכשירים יש ציור אחד והוא לא משתנה.</string>
+</resources>

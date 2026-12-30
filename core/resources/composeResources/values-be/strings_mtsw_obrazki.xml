@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Выявы прылад: толькі платы</string>
+    <string name="device_pictures_boards_summary">Для прылад, намаляваных у абодвух выглядах. Выключана: прылада ў корпусе.</string>
+    <string name="device_pictures_boards_info">Абедзве выявы ёсць для RAK4631, Heltec V3 і T114. Астатнія прылады маюць адзін малюнак, і ён не мяняецца.</string>
+</resources>

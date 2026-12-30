@@ -1,5 +1,6 @@
 # 7 | Versie v7 (2.8.7)
 ## new | Nieuwe functies
+- Je kunt kiezen of afbeeldingen het apparaat in de behuizing of alleen de printplaat tonen (weergave-instellingen).
 - **Eigen apparaatafbeeldingen.** De app heeft onze tekeningen van de apparaten ingebouwd en downloadt geen afbeeldingen meer van internet. Tikken op de afbeelding in de nodedetails toont die op het hele scherm (bij sommige apparaten voor- en achterkant).
 - **Wachtwoord voor Multiplexer TCP/BT (standaard uit).** Functies van MT_SW → Verbindingscentrum → Multiplexer TCP/BT → „Toegangswachtwoord“. De apps van MT_SW, de officiële apps en de officiële webpagina vragen er zelf om; andere programma’s kunnen dat misschien niet en maken dan geen verbinding.
 - **Het pakketlogboek toont de verbinding.** Elke regel laat zien of het pakket via Bluetooth, netwerk of kabel kwam, wanneer die verbinding begon en of de radio het pakket hoorde voordat de app verbond.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Pictiúir gléasanna: cláir amháin</string>
+    <string name="device_pictures_boards_summary">Do ghléasanna atá tarraingthe sa dá chruth. Múchta: an gléas ina chás.</string>
+    <string name="device_pictures_boards_info">Tá an dá líníocht againn do RAK4631, Heltec V3 agus T114. Níl ach líníocht amháin ag na cinn eile agus ní athraíonn sí.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">صور الأجهزة: اللوحات فقط</string>
+    <string name="device_pictures_boards_summary">للأجهزة المرسومة بالشكلين. عند الإيقاف: الجهاز داخل علبته.</string>
+    <string name="device_pictures_boards_info">لدينا الرسمان لكل من RAK4631 وHeltec V3 وT114. بقية الأجهزة لها رسم واحد لا يتغير.</string>
+</resources>

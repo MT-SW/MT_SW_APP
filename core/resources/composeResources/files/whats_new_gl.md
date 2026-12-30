@@ -1,5 +1,6 @@
 # 7 | Versión v7 (2.8.7)
 ## new | Novas funcións
+- Podes escoller se as imaxes amosan o dispositivo na caixa ou só a placa (axustes de aparencia).
 - **Imaxes propias dos dispositivos.** A aplicación inclúe os nosos debuxos dos dispositivos e xa non descarga imaxes da internet. Tocar a imaxe nos detalles do nodo móstrana en pantalla completa (en algúns dispositivos, dianteira e traseira).
 - **Contrasinal para Multiplexer TCP/BT (desactivado por defecto).** Funcións MT_SW → Centro de conexións → Multiplexer TCP/BT → «Contrasinal de acceso». As aplicacións MT_SW, as aplicacións oficiais e a páxina web oficial pídenno por si mesmas; outros programas poden non conseguilo e, entón, non se conectarán.
 - **O rexistro de paquetes mostra a conexión.** Cada entrada indica se o paquete chegou por Bluetooth, rede ou cable, cando comezou esa conexión e se a radio escoitou o paquete antes de que a aplicación se conectase.

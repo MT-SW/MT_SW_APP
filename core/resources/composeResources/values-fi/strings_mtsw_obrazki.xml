@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Laitekuvat: pelkät piirilevyt</string>
+    <string name="device_pictures_boards_summary">Laitteille, joista on molemmat piirrokset. Pois: laite kotelossa.</string>
+    <string name="device_pictures_boards_info">Molemmat piirrokset ovat laitteista RAK4631, Heltec V3 ja T114. Muilla on yksi piirros, joka ei muutu.</string>
+</resources>

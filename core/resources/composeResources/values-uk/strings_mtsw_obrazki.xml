@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_pictures_boards">Зображення пристроїв: лише плати</string>
+    <string name="device_pictures_boards_summary">Для пристроїв, намальованих в обох виглядах. Вимкнено: пристрій у корпусі.</string>
+    <string name="device_pictures_boards_info">Обидва малюнки є для RAK4631, Heltec V3 і T114. Інші пристрої мають один малюнок, і він не змінюється.</string>
+</resources>

@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Neue Funktionen
+- Du kannst wählen, ob Gerätebilder das Gerät im Gehäuse oder nur die Platine zeigen (Einstellungen zum Aussehen).
 - **Eigene Gerätebilder.** Die App enthält unsere Zeichnungen der Geräte und lädt keine Bilder mehr aus dem Internet. Ein Tippen auf das Bild in den Knotendetails zeigt es auf dem ganzen Bildschirm (bei einigen Geräten mit Vorder- und Rückseite).
 - **Passwort für Multiplexer TCP/BT (standardmäßig aus).** MT_SW-Funktionen → Verbindungszentrale → Multiplexer TCP/BT → „Zugangspasswort“. Die Apps von MT_SW, die offiziellen Apps und die offizielle Webseite fragen selbst danach; andere Programme können das vielleicht nicht, dann verbinden sie sich nicht.
 - **Das Paketprotokoll zeigt die Verbindung.** Jeder Eintrag zeigt, ob das Paket über Bluetooth, Netzwerk oder Kabel kam, wann diese Verbindung begann und ob das Funkgerät das Paket schon gehört hat, bevor die App verbunden war.
