@@ -145,7 +145,11 @@ fun NodeDetailsSection(
                 )
                 SectionDivider()
             } else {
-                UnknownDeviceSection(bgColor = node.colors.second.toLong(), hwModel = node.user.hw_model.value)
+                UnknownDeviceSection(
+                    bgColor = node.colors.second.toLong(),
+                    hwModel = node.user.hw_model.value,
+                    reportedTarget = reportedTarget,
+                )
                 SectionDivider()
             }
             MainNodeDetails(node, relayNodeName, isLocal, onRequestUserInfo)

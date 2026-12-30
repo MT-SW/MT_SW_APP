@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- RadioMaster Bandit og Bandit Micro, RAK3172 og Raspberry Pi Pico 2 W fá nú eigin mynd (sú síðasta sést þegar talstöðin er tengd); stækkaðar sýna RAK3172 og Pico 2 W merkta pinna.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 og CoreS3 eru nú með eigin myndir.
 - Hnútar á Raspberry Pi eða annarri Linux-tölvu sýna mynd af Raspberry Pi 5 með LoRa-spjaldi í stað spurningarmerkis; í upplýsingum um hnútinn má stækka hana og sjá spjöldin, tengin og pinnana.
 - Uppfærsla fastbúnaðar sækir nú skrána sjálf líka fyrir: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.

@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- RadioMaster Bandit 和 Bandit Micro、RAK3172、Raspberry Pi Pico 2 W 现在有了自己的图片（最后一个在电台连接时显示）；放大后 RAK3172 和 Pico 2 W 显示引脚名称。
 - Hackaday Communicator、M5Stack CoreInk、ThinkNode G3、LILYGO T-Lora V2.1 1.6 TCXO、CircuitMess Chatter 2、LILYGO T-ETH Elite、Heltec Sensor Hub、Elecrow Meshstick 1262、Heltec Capsule Sensor V3、Heltec HRU-3601、M5Stack CoreBasic、Core2 和 CoreS3 现在有了自己的图片。
 - 运行在 Raspberry Pi 或其他 Linux 电脑上的节点，现在显示带 LoRa 扩展板的 Raspberry Pi 5 图片，而不是问号；在节点详情中可放大查看电路板、接口和引脚。
 - 固件更新现在也能为以下设备自动下载文件：CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3。

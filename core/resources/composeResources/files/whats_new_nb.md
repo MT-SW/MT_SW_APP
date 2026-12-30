@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- RadioMaster Bandit og Bandit Micro, RAK3172 og Raspberry Pi Pico 2 W har fått eget bilde (det siste vises når radioen er tilkoblet); forstørret viser RAK3172 og Pico 2 W navn på pinnene.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 og CoreS3 har nå egne tegninger.
 - Noder på en Raspberry Pi eller en annen Linux-maskin viser et bilde av en Raspberry Pi 5 med LoRa-tilleggskort i stedet for et spørsmålstegn; i nodedetaljene kan det forstørres så du ser kort, kontakter og pinner.
 - Fastvareoppdateringen laster nå ned filen selv også for: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.

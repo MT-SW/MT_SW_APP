@@ -9,6 +9,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- RadioMaster Bandit e Bandit Micro, RAK3172 e Raspberry Pi Pico 2 W agora têm desenho próprio (o último aparece com o rádio conectado); ampliados, RAK3172 e Pico 2 W mostram os pinos identificados.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 e CoreS3 agora têm desenho próprio.
 - Nós rodando em um Raspberry Pi ou outro computador com Linux mostram, no lugar do ponto de interrogação, a imagem de um Raspberry Pi 5 com uma placa LoRa; nos detalhes do nó é possível ampliá-la para ver as placas, os conectores e os pinos.
 - A atualização de firmware agora baixa sozinha o arquivo também para: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.

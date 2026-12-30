@@ -9,6 +9,7 @@
 - **الحاسوب:** ملف startup.log يسجّل كل تشغيل؛ وإذا أوقف خطأ التطبيق، تذكر رسالة السبب وهذا الملف.
 - **التلفاز:** الخريطة في إصدار FOSS تعمل مع جهاز التحكم.
 ## better | تحسينات
+- أصبح لكل من RadioMaster Bandit و Bandit Micro و RAK3172 و Raspberry Pi Pico 2 W صورته الخاصة (الأخير يظهر عند اتصال الراديو)؛ وعند تكبير RAK3172 و Pico 2 W تظهر أسماء الأطراف.
 - أصبح لأجهزة Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic وCore2 وCoreS3 رسوماتها الخاصة.
 - العُقد العاملة على Raspberry Pi أو أي حاسوب Linux آخر تعرض الآن صورة Raspberry Pi 5 مع لوحة LoRa بدلًا من علامة الاستفهام؛ ويمكن تكبيرها في تفاصيل العقدة لرؤية اللوحات والمنافذ والدبابيس.
 - أصبح تحديث البرنامج الثابت ينزّل الملف تلقائيًا أيضًا لـ: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.

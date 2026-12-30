@@ -9,6 +9,7 @@
 - **Компьютер:** файл startup.log записывает каждый запуск; если ошибка останавливает приложение, сообщение называет причину и этот файл.
 - **ТВ:** карта в версии FOSS работает с пультом.
 ## better | Улучшения
+- Свой рисунок получили RadioMaster Bandit и Bandit Micro, RAK3172 и Raspberry Pi Pico 2 W (последний виден, когда радио подключено); при увеличении на RAK3172 и Pico 2 W подписаны выводы.
 - У Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 и CoreS3 теперь свои рисунки.
 - Узлы на Raspberry Pi и других компьютерах с Linux вместо знака вопроса показывают изображение Raspberry Pi 5 с LoRa-платой; в подробностях узла его можно увеличить и увидеть платы, разъёмы и контакты.
 - Обновление прошивки теперь само скачивает файл также для: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.

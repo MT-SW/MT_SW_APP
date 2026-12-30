@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Saját képet kapott a RadioMaster Bandit és Bandit Micro, a RAK3172 és a Raspberry Pi Pico 2 W (az utóbbi csatlakoztatott rádiónál látszik); nagyítva a RAK3172 és a Pico 2 W lábai fel vannak címkézve.
 - A Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 és CoreS3 saját rajzot kapott.
 - A Raspberry Pi-n vagy más Linuxos számítógépen futó csomópontok kérdőjel helyett egy LoRa-kiegészítővel ellátott Raspberry Pi 5 képét mutatják; a csomópont részleteinél nagyítható, hogy látszódjanak a lapok, csatlakozók és lábak.
 - A firmware-frissítés mostantól ezekhez is magától letölti a fájlt: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.

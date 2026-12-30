@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- RadioMaster Bandit ve Bandit Micro, RAK3172 ve Raspberry Pi Pico 2 W artık kendi çizimine sahip (sonuncusu telsiz bağlıyken görünür); büyütüldüğünde RAK3172 ve Pico 2 W pin adlarını gösterir.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ve CoreS3 artık kendi çizimlerine sahip.
 - Raspberry Pi veya başka bir Linux bilgisayarda çalışan düğümler soru işareti yerine LoRa kartlı bir Raspberry Pi 5 görseli gösterir; düğüm ayrıntılarında büyütülüp kartlar, bağlantılar ve pinler görülebilir.
 - Donanım yazılımı güncellemesi artık şunlar için de dosyayı kendisi indiriyor: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.

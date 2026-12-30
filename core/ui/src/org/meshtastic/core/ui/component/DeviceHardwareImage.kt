@@ -72,11 +72,15 @@ fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
 
 /**
  * MT_SW: a stand-in for a model the device list does not know, so that our drawing named after the model itself (for
- * example `heltec-sensor-hub` for HELTEC_SENSOR_HUB) is still shown. Without such a drawing it stays an unknown board.
+ * example `heltec-sensor-hub` for HELTEC_SENSOR_HUB) is still shown. A drawing named after [reportedTarget], the
+ * firmware target the radio reports, comes first (`pico2w` shares its model with the Pico 2). Without either drawing it
+ * stays an unknown board.
  */
-fun unlistedDeviceHardware(hwModel: Int): DeviceHardware = DeviceHardware(
+fun unlistedDeviceHardware(hwModel: Int, reportedTarget: String? = null): DeviceHardware = DeviceHardware(
     hwModel = hwModel,
-    platformioTarget = HardwareModel.fromValue(hwModel)?.name?.lowercase()?.replace('_', '-').orEmpty(),
+    platformioTarget =
+    reportedTarget?.takeIf { it in DEVICE_IMAGE_NAMES }
+        ?: HardwareModel.fromValue(hwModel)?.name?.lowercase()?.replace('_', '-').orEmpty(),
 )
 
 /** MT_SW: whether our picture of [deviceHardware] also has a fuller drawing, worth opening on the whole screen. */

@@ -109,10 +109,15 @@ internal fun DeviceHeroSection(
  * else of an unknown board, with nothing to name. Only a drawing with a fuller version can be enlarged.
  */
 @Composable
-internal fun UnknownDeviceSection(bgColor: Long, hwModel: Int, modifier: Modifier = Modifier) {
-    val hardware = remember(hwModel) { unlistedDeviceHardware(hwModel) }
+internal fun UnknownDeviceSection(
+    bgColor: Long,
+    hwModel: Int,
+    reportedTarget: String?,
+    modifier: Modifier = Modifier,
+) {
+    val hardware = remember(hwModel, reportedTarget) { unlistedDeviceHardware(hwModel, reportedTarget) }
     if (hasFullDeviceDrawing(hardware)) {
-        var showPicture by remember(hwModel) { mutableStateOf(false) }
+        var showPicture by remember(hardware) { mutableStateOf(false) }
         Box(modifier = modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
             DeviceAvatar(bgColor, hardware, size = 80, onClick = { showPicture = true })
         }

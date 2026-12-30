@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- RadioMaster Bandit ak Bandit Micro, RAK3172 ak Raspberry Pi Pico 2 W gen pwòp imaj yo kounye a (dènye a parèt lè radyo a konekte); lè yo agrandi, RAK3172 ak Pico 2 W montre non pin yo.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ak CoreS3 gen pwòp desen yo kounye a.
 - Nœud ki ap mache sou yon Raspberry Pi oswa yon lòt òdinatè Linux montre yon foto Raspberry Pi 5 ak yon kat LoRa olye de yon pwen entewogasyon; nan detay nœud la ou ka agrandi li pou wè kat yo, konektè yo ak pin yo.
 - Mizajou lojisyèl aparèy la telechaje dosye a poukont li pou sa yo tou: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
