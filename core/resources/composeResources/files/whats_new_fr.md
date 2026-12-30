@@ -9,7 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 et CoreS3 ont désormais leur propre dessin.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 et CoreS3 ont désormais leur propre dessin.
 - Les nœuds fonctionnant sur un Raspberry Pi ou un autre ordinateur Linux affichent, à la place d’un point d’interrogation, l’image d’un Raspberry Pi 5 avec une carte d’extension LoRa ; dans les détails du nœud, on peut l’agrandir pour voir les cartes, les connecteurs et les broches.
 - La mise à jour du micrologiciel télécharge désormais le fichier aussi pour : CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - La liste des nœuds sollicite moins l’appareil avec un long historique.

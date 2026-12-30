@@ -9,7 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 and CoreS3 now have their own pictures.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 and CoreS3 now have their own pictures.
 - Nodes running on a Raspberry Pi or another Linux computer now show a picture of a Raspberry Pi 5 with a LoRa HAT instead of a question mark; in the node details it can be enlarged to see the boards, connectors and pins.
 - The firmware update now downloads the file itself also for: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - The node list is lighter on the device when a long history has been collected.

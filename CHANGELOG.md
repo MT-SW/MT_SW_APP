@@ -27,6 +27,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
 * **Rysunki M5Stack.** CoreBasic, Core2 i CoreS3.
 * **Rysunki Heltec.** Capsule Sensor V3 i HRU-3601 jako bryły 3D.
+* **Kolejne rysunki.** CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub i Elecrow Meshstick 1262; Raspberry Pi ma dokładniejszy rysunek z monitorem.
 * **Raspberry Pi i Linux.** Węzły działające na Linuksie mają zamiast znaku zapytania rysunek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła powiększa się do widoku z płytkami, złączami i pinami.
 * **Aktualizacja oprogramowania dla kolejnych urządzeń.** Plik pobiera się sam (z naszych i oryginalnych wydań) także dla: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3. Hackaday Communicator i ThinkNode G3 aplikacja rozpoznaje tylko przy podłączonym radiu.
 * **Obrazki urządzeń: w obudowie albo same płytki.** Do wyboru w ustawieniach wyglądu; obie wersje mają RAK4631, Heltec V3 i T114.
@@ -1414,6 +1415,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
 * **M5Stack pictures.** CoreBasic, Core2 and CoreS3.
 * **Heltec pictures.** Capsule Sensor V3 and HRU-3601 as 3D shapes.
+* **More pictures.** CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub and Elecrow Meshstick 1262; the Raspberry Pi drawing is more detailed and has a monitor.
 * **Raspberry Pi and Linux.** Nodes running on Linux show a drawing of a Raspberry Pi 5 with a LoRa HAT instead of a question mark; in the node details it enlarges to a view with the boards, connectors and pins.
 * **Firmware update for more devices.** The file is downloaded for you (from our and the original releases) also for: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3. Hackaday Communicator and ThinkNode G3 are recognised only on the connected radio.
 * **Device pictures: in a case or bare boards.** Your choice in Look settings; RAK4631, Heltec V3 and T114 have both.

@@ -9,7 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ja CoreS3 said oma pildi.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ja CoreS3 said oma pildi.
 - Raspberry Pi või muu Linuxi arvuti peal töötavad sõlmed näitavad küsimärgi asemel pilti Raspberry Pi 5-st koos LoRa lisaplaadiga; sõlme üksikasjades saab seda suurendada ning näha plaate, pesasid ja viike.
 - Püsivara uuendus laadib nüüd faili ise alla ka seadmetele: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Sõlmede loend koormab pika ajaloo korral seadet vähem.

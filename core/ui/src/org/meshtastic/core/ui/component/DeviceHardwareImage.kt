@@ -51,14 +51,20 @@ import org.meshtastic.proto.HardwareModel
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
+/** MT_SW: our drawing for a model whose entry in the device list names a picture shared with other boards. */
+private val OWN_DRAWING_BY_MODEL = mapOf(HardwareModel.MESHSTICK_1262.value to "meshstick-1262")
+
 /**
  * MT_SW: the name of our bundled picture of [deviceHardware]: the one its image list names, else the one named after
  * its firmware target, else null when we have neither.
  */
 fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
-    listOfNotNull(deviceHardware.heroImageFile?.removeSuffix(".svg"), deviceHardware.platformioTarget).firstOrNull {
-        it in DEVICE_IMAGE_NAMES
-    }
+    listOfNotNull(
+        OWN_DRAWING_BY_MODEL[deviceHardware.hwModel],
+        deviceHardware.heroImageFile?.removeSuffix(".svg"),
+        deviceHardware.platformioTarget,
+    )
+        .firstOrNull { it in DEVICE_IMAGE_NAMES }
 
 /**
  * MT_SW: a stand-in for a model the device list does not know, so that our drawing named after the model itself (for

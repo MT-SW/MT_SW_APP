@@ -9,7 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 en CoreS3 hebben nu een eigen tekening.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 en CoreS3 hebben nu een eigen tekening.
 - Nodes op een Raspberry Pi of een andere Linux-computer tonen in plaats van een vraagteken een afbeelding van een Raspberry Pi 5 met LoRa-uitbreidingsbord; in de nodedetails kun je die vergroten om de printplaten, aansluitingen en pinnen te zien.
 - De firmware-update haalt het bestand nu ook zelf op voor: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - De knooppuntlijst belast het apparaat minder bij een lange geschiedenis.

@@ -9,7 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 in CoreS3 imajo zdaj svoje risbe.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 in CoreS3 imajo zdaj svoje risbe.
 - Vozlišča na Raspberry Pi in drugih računalnikih z Linuxom namesto vprašaja prikazujejo sliko Raspberry Pi 5 z LoRa ploščo; v podrobnostih vozlišča jo lahko povečate in si ogledate plošče, priključke in nožice.
 - Posodobitev vdelane programske opreme zdaj sama prenese datoteko tudi za: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Seznam vozlišč manj obremenjuje napravo pri dolgi zbrani zgodovini.

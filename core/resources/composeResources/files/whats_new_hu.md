@@ -9,7 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
-- A Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 és CoreS3 saját rajzot kapott.
+- A CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 és CoreS3 saját rajzot kapott.
 - A Raspberry Pi-n vagy más Linuxos számítógépen futó csomópontok kérdőjel helyett egy LoRa-kiegészítővel ellátott Raspberry Pi 5 képét mutatják; a csomópont részleteinél nagyítható, hogy látszódjanak a lapok, csatlakozók és lábak.
 - A firmware-frissítés mostantól ezekhez is magától letölti a fájlt: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - A csomópontlista kevésbé terheli az eszközt hosszú előzmények mellett.

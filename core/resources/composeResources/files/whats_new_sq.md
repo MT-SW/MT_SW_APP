@@ -9,7 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 dhe CoreS3 tani kanë vizatimet e veta.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 dhe CoreS3 tani kanë vizatimet e veta.
 - Nyjet që punojnë në Raspberry Pi ose kompjuter tjetër me Linux shfaqin, në vend të pikëpyetjes, figurën e një Raspberry Pi 5 me kartë LoRa; te detajet e nyjes mund të zmadhohet për të parë pllakat, lidhësit dhe pinat.
 - Përditësimi i firmware-it tani e shkarkon vetë skedarin edhe për: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Lista e nyjave e rëndon më pak pajisjen kur ka histori të gjatë.

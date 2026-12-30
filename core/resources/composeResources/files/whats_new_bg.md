@@ -9,7 +9,7 @@
 - **Компютър:** файлът startup.log записва всяко стартиране; ако грешка спре приложението, съобщението посочва причината и този файл.
 - **ТВ:** картата във версията FOSS работи с дистанционното.
 ## better | Подобрения
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 и CoreS3 вече имат свои картинки.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 и CoreS3 вече имат свои картинки.
 - Възлите на Raspberry Pi и други компютри с Linux показват вместо въпросителен знак изображение на Raspberry Pi 5 с LoRa платка; в подробностите за възела то може да се увеличи, за да се видят платките, конекторите и изводите.
 - Обновяването на фърмуера вече само изтегля файла и за: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Списъкът с възли натоварва по-малко устройството при дълга натрупана история.

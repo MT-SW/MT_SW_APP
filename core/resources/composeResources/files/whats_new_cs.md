@@ -9,7 +9,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
-- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 a CoreS3 mají nyní vlastní obrázky.
+- CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 a CoreS3 mají nyní vlastní obrázky.
 - Uzly běžící na Raspberry Pi nebo jiném počítači s Linuxem mají místo otazníku obrázek Raspberry Pi 5 s LoRa nástavbou; v podrobnostech uzlu ho lze zvětšit a prohlédnout si desky, konektory a piny.
 - Aktualizace firmwaru si nyní sama stáhne soubor i pro: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Seznam uzlů méně zatěžuje zařízení při dlouhé nasbírané historii.
