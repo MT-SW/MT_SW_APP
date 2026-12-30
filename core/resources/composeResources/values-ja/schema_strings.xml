@@ -267,7 +267,4 @@
     <string name="schema_serial_serial_mode_log_description">ファームウェアでは未実装です。シリアルポートで受信したデータは引き続きメッシュに送信されますが、他のノードからのメッセージはシリアルポートに書き込まれません。</string>
     <string name="schema_serial_serial_mode_logtext_description">ファームウェアでは未実装です。シリアルポートで受信したデータは引き続きメッシュに送信されますが、他のノードからのメッセージはシリアルポートに書き込まれません。</string>
     <string name="schema_serial_serial_mode_ve_direct_description">ファームウェアでは未実装です。シリアルポートで受信したデータは引き続きメッシュに送信されますが、他のノードからのメッセージはシリアルポートに書き込まれません。</string>
-    <string name="schema_network_web_allowed_origin">追加のウェブオリジン</string>
-    <string name="schema_network_web_allowed_origin_description">meshtastic.org のウェブクライアント以外に、ブラウザからこのノードを操作することを許可するウェブサイト。例：http://192.168.1.10:8080</string>
-    <string name="schema_power_ocv_keywords">開放電圧|バッテリー|電圧|校正|セル|ocv|open circuit voltage|battery|calibration|cell</string>
 </resources>
