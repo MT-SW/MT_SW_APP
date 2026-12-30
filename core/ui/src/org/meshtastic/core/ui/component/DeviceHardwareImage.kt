@@ -155,8 +155,8 @@ fun rememberDeviceImageModel(name: String?, sharpWhenZoomed: Boolean = false): I
 }
 
 /**
- * MT_SW: like [rememberDeviceImageModel], for a small picture known only by its [name] (the node list): the case or bare
- * board switch of the settings is applied to it, as on the node's details.
+ * MT_SW: like [rememberDeviceImageModel], for a small picture known only by its [name] (the node list): the case or
+ * bare board switch of the settings is applied to it, as on the node's details.
  */
 @Composable
 internal fun rememberChosenDeviceImageModel(name: String): ImageRequest? {
@@ -232,19 +232,17 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
             Box(Modifier.fillMaxSize()) {
                 // The enlarged picture takes the whole window; the margin belongs to the picture, so it grows with it.
                 Box(
-                    Modifier.fillMaxSize()
-                        .clipToBounds()
-                        .onSizeChanged { area = it }
-                        .zoomGestures(::move),
+                    Modifier.fillMaxSize().clipToBounds().onSizeChanged { area = it }.zoomGestures(::move),
                 ) {
                     DeviceHardwareImage(
                         deviceHardware,
-                        Modifier.fillMaxSize().graphicsLayer {
-                            scaleX = zoom
-                            scaleY = zoom
-                            translationX = shift.x
-                            translationY = shift.y
-                        }
+                        Modifier.fillMaxSize()
+                            .graphicsLayer {
+                                scaleX = zoom
+                                scaleY = zoom
+                                translationX = shift.x
+                                translationY = shift.y
+                            }
                             .padding(start = 16.dp, end = 16.dp, top = 64.dp, bottom = 16.dp),
                         contentDescription = deviceHardware.displayName,
                         full = true,
