@@ -283,26 +283,19 @@ fun main(args: Array<String>) {
                     if (SKIP_ONBOARDING_ARG in args) graph.launchOptions.skipOnboarding = true
                 }
             }
-            val accessors = remember {
-                graphAccessor<DesktopAppAccessors>().also { graph ->
-                    if (DesktopBuildConfig.IS_DEBUG) {
-                        if (SKIP_CONNECT_CONFIRM_ARG in args) graph.launchOptions.skipDeepLinkConfirmation = true
-                        if (SKIP_ONBOARDING_ARG in args) graph.launchOptions.skipOnboarding = true
-                    }
-                }
-            }
-            LaunchedEffect(Unit) { publishExitApplication(::exitApplication) }
+        }
+        LaunchedEffect(Unit) { publishExitApplication(::exitApplication) }
 
-            // Windows each own a ViewModelStore; app-wide ViewModels outlive them, so they get a root store cleared
-            // when application() leaves the composition.
-            val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
-            DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
-            CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
-                MeshtasticDiRoot(appGraph.metroViewModelFactory) {
-                    DesktopShell(args, forcedWindowSize, accessors, startupLog)
-                }
+        // Windows each own a ViewModelStore; app-wide ViewModels outlive them, so they get a root store cleared
+        // when application() leaves the composition.
+        val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
+        DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
+        CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
+            MeshtasticDiRoot(appGraph.metroViewModelFactory) {
+                DesktopShell(args, forcedWindowSize, accessors, startupLog)
             }
         }
+    }
 
     // Runs on the main thread with the UI already gone. The native sender must be closed before the graph is released,
     // because it owns libnotify's process-wide handle on Linux. Both guarded: a teardown failure must not turn a
