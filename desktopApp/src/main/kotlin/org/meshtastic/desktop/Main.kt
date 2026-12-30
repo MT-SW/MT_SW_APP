@@ -253,58 +253,59 @@ fun main(args: Array<String>) {
     // Only now: the profile and a move of the data folder decide where the startup log goes. Resolving the data
     // directory also restricts the default location before any store writes into it.
     runWithStartupLog { startupLog ->
-    installQuitHandler()
-    val forcedWindowSize = if (DesktopBuildConfig.IS_DEBUG) windowSizeArg(args) else null
-    DesktopWheelTail.install()
-    if (AppProfiles.isMain) AutostartControls.current = DesktopAutostart.create()
-    SosAlarmSounds.current = DesktopSosAlarmSound()
-    // No wallpaper colours on a computer: the saturated theme is the default look.
-    UiPrefsDefaults.theme = MODE_VIVID
-    // exitProcessOnExit = false is what makes the shutdown block below reachable at all: with the default (true),
-    // application() calls System.exit(0) itself as soon as the Compose loop ends, and control never returns here.
-    // Do not "simplify" this back to a bare application {} — that silently disables every teardown that follows.
-    //
-    // MapLibre is not configured here: InstallMapRuntime does it before the first map.
-    application(exitProcessOnExit = false) {
-        val appGraph = remember {
-            installDesktopLogging(isDebug = DesktopBuildConfig.IS_DEBUG)
-            RoomPoolTimeoutLog.install()
-            Logger.i { "MT_SW_APP — Starting" }
-            DesktopUiWatchdog.start()
-            createGraph<DesktopAppGraph>().also {
-                AppGraphHolder.graph = it
-                startupLog.step("services created")
+        installQuitHandler()
+        val forcedWindowSize = if (DesktopBuildConfig.IS_DEBUG) windowSizeArg(args) else null
+        DesktopWheelTail.install()
+        if (AppProfiles.isMain) AutostartControls.current = DesktopAutostart.create()
+        SosAlarmSounds.current = DesktopSosAlarmSound()
+        // No wallpaper colours on a computer: the saturated theme is the default look.
+        UiPrefsDefaults.theme = MODE_VIVID
+        // exitProcessOnExit = false is what makes the shutdown block below reachable at all: with the default (true),
+        // application() calls System.exit(0) itself as soon as the Compose loop ends, and control never returns here.
+        // Do not "simplify" this back to a bare application {} — that silently disables every teardown that follows.
+        //
+        // MapLibre is not configured here: InstallMapRuntime does it before the first map.
+        application(exitProcessOnExit = false) {
+            val appGraph = remember {
+                installDesktopLogging(isDebug = DesktopBuildConfig.IS_DEBUG)
+                RoomPoolTimeoutLog.install()
+                Logger.i { "MT_SW_APP — Starting" }
+                DesktopUiWatchdog.start()
+                createGraph<DesktopAppGraph>().also {
+                    AppGraphHolder.graph = it
+                    startupLog.step("services created")
+                }
             }
-        }
-        val accessors = remember {
-            graphAccessor<DesktopAppAccessors>().also { graph ->
-                if (DesktopBuildConfig.IS_DEBUG) {
-                    if (SKIP_CONNECT_CONFIRM_ARG in args) graph.launchOptions.skipDeepLinkConfirmation = true
-                    if (SKIP_ONBOARDING_ARG in args) graph.launchOptions.skipOnboarding = true
+            val accessors = remember {
+                graphAccessor<DesktopAppAccessors>().also { graph ->
+                    if (DesktopBuildConfig.IS_DEBUG) {
+                        if (SKIP_CONNECT_CONFIRM_ARG in args) graph.launchOptions.skipDeepLinkConfirmation = true
+                        if (SKIP_ONBOARDING_ARG in args) graph.launchOptions.skipOnboarding = true
+                    }
+                }
+            }
+            LaunchedEffect(Unit) { publishExitApplication(::exitApplication) }
+
+            // Windows each own a ViewModelStore; app-wide ViewModels outlive them, so they get a root store cleared
+            // when application() leaves the composition.
+            val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
+            DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
+            CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
+                MeshtasticDiRoot(appGraph.metroViewModelFactory) {
+                    DesktopShell(args, forcedWindowSize, accessors, startupLog)
                 }
             }
         }
-        LaunchedEffect(Unit) { publishExitApplication(::exitApplication) }
 
-        // Windows each own a ViewModelStore; app-wide ViewModels outlive them, so they get a root store cleared
-        // when application() leaves the composition.
-        val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
-        DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
-        CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
-            MeshtasticDiRoot(appGraph.metroViewModelFactory) {
-                DesktopShell(args, forcedWindowSize, accessors, startupLog)
-            }
-        }
-    }
-
-    // Runs on the main thread with the UI already gone. The native sender must be closed before the graph is released,
-    // because it owns libnotify's process-wide handle on Linux. Both guarded: a teardown failure must not turn a
-    // clean quit into a non-zero exit.
-    runCatching { (graphAccessor<DesktopAppAccessors>().nativeNotificationSender as? AutoCloseable)?.close() }
-        .onFailure { Logger.w(it) { "Closing the native notification sender failed during shutdown" } }
-    runCatching { AppGraphHolder.graph = null }
-        .onFailure { Logger.w(it) { "Releasing the app graph failed during shutdown" } }
-    Logger.i { "MT_SW_APP — Stopped" }
+        // Runs on the main thread with the UI already gone. The native sender must be closed before the graph is
+        // released,
+        // because it owns libnotify's process-wide handle on Linux. Both guarded: a teardown failure must not turn a
+        // clean quit into a non-zero exit.
+        runCatching { (graphAccessor<DesktopAppAccessors>().nativeNotificationSender as? AutoCloseable)?.close() }
+            .onFailure { Logger.w(it) { "Closing the native notification sender failed during shutdown" } }
+        runCatching { AppGraphHolder.graph = null }
+            .onFailure { Logger.w(it) { "Releasing the app graph failed during shutdown" } }
+        Logger.i { "MT_SW_APP — Stopped" }
     }
 
     // Restores the exit application() no longer performs. Not optional: lingering non-daemon threads (coroutine
@@ -646,7 +647,8 @@ private fun ApplicationScope.MeshtasticDesktopApp(
                 state = sideWindows,
                 store = accessors.desktopWindowStore,
                 icon = appIcon,
-                appTitle = if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})",
+                appTitle =
+                if (AppProfiles.isMain) APP_WINDOW_TITLE else "$APP_WINDOW_TITLE (${AppProfiles.current - 1})",
                 visible = isAppVisible,
             ) { content ->
                 MeshtasticWindowContent(
@@ -778,7 +780,14 @@ private fun ApplicationScope.MeshtasticWindow(
                     val hz = window.graphicsConfiguration?.device?.displayMode?.refreshRate
                     Logger.i { "Okno: rysowanie ${window.renderApi}, ekran $hz Hz" }
                 }
-                MeshtasticWindowContent(uiViewModel, isDarkTheme, monochrome, saturation, accessors, ::exitApplication) {
+                MeshtasticWindowContent(
+                    uiViewModel,
+                    isDarkTheme,
+                    monochrome,
+                    saturation,
+                    accessors,
+                    ::exitApplication,
+                ) {
                     // First start: show the welcome screen once, then the app.
                     val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
                     val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()

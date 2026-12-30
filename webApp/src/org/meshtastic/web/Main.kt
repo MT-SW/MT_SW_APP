@@ -62,9 +62,9 @@ import org.meshtastic.core.ui.theme.isMonochromeMode
 import org.meshtastic.core.ui.theme.saturationFor
 import org.meshtastic.core.ui.util.DiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
+import org.meshtastic.core.ui.util.LocalEmojiFontReady
 import org.meshtastic.core.ui.util.LocalEventBranding
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
-import org.meshtastic.core.ui.util.LocalEmojiFontReady
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.feature.intro.AppIntroGate
 import org.meshtastic.feature.map.layers.restoreSavedMapData

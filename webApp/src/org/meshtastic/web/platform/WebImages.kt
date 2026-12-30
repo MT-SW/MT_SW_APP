@@ -60,8 +60,8 @@ private class TurnedJpegDecoder(private val result: SourceFetchResult) : Decoder
 private const val JPEG_MARK: Short = -40 // FF D8
 
 /**
- * The picture loader of the web app: Coil's own, with our reading of photos first, and the same SVG reading as on Desktop
- * and iPhone, without which pictures styled with CSS classes come out black.
+ * The picture loader of the web app: Coil's own, with our reading of photos first, and the same SVG reading as on
+ * Desktop and iPhone, without which pictures styled with CSS classes come out black.
  */
 @Composable
 fun SetUpWebImages() {
