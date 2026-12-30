@@ -426,8 +426,8 @@ internal fun PowerLineChart(
                         currentLabel,
                         currentData,
                         { it.time },
-                        { retrieveCurrent(selectedChannel, it) },
-                        selectedChannel,
+                        { currentOf(it) },
+                        chartKey,
                     ) {
                         MetricFormatter.current(it.toFloat(), 1)
                     },
@@ -435,8 +435,8 @@ internal fun PowerLineChart(
                         voltageLabel,
                         voltageData,
                         { it.time },
-                        { retrieveVoltage(selectedChannel, it) },
-                        selectedChannel,
+                        { voltageOf(it) },
+                        chartKey,
                     ) {
                         MetricFormatter.voltage(it.toFloat(), 2)
                     },

@@ -104,7 +104,13 @@ class CommonGetNodeDetailsUseCase(
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun summary(nodeId: Int): Flow<NodeDetailUiState> =
         nodeRepository.effectiveLogNodeId(nodeId).flatMapLatest { effectiveNodeId ->
-            buildFlow(nodeId, effectiveNodeId, fullHistory = false, sources = NodeLogSource.ALL)
+            buildFlow(
+                nodeId,
+                effectiveNodeId,
+                fullHistory = false,
+                sources = NodeLogSource.ALL,
+                maxTelemetry = MeshLogRepository.DEFAULT_MAX_LOGS,
+            )
         }
 
     /**
