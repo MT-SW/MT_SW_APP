@@ -9,7 +9,7 @@
 - **Компютър:** файлът startup.log записва всяко стартиране; ако грешка спре приложението, съобщението посочва причината и този файл.
 - **ТВ:** картата във версията FOSS работи с дистанционното.
 ## better | Подобрения
-- M5Stack CoreBasic, Core2 и CoreS3 вече имат свои картинки.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 и CoreS3 вече имат свои картинки.
 - Обновяването на фърмуера вече само изтегля файла и за: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Списъкът с възли натоварва по-малко устройството при дълга натрупана история.
 - В детайлите за възела собственият или непознат хардуер има изображение на непознато устройство.

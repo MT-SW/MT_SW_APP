@@ -30,6 +30,8 @@ internal val DEVICE_IMAGE_NAMES: Set<String> =
         "crowpanel_5_0",
         "crowpanel_7_0",
         "diy",
+        "heltec-capsule-sensor-v3",
+        "heltec-hru-3601",
         "heltec-ht62-esp32c3-sx1262",
         "heltec-mesh-node-t114-case",
         "heltec-mesh-node-t114",

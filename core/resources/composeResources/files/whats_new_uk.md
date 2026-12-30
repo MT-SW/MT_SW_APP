@@ -9,7 +9,7 @@
 - **Комп’ютер:** файл startup.log записує кожен запуск; якщо помилка зупиняє застосунок, повідомлення називає причину і цей файл.
 - **ТВ:** карта у версії FOSS працює з пультом.
 ## better | Покращення
-- M5Stack CoreBasic, Core2 і CoreS3 тепер мають власні малюнки.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 і CoreS3 тепер мають власні малюнки.
 - Оновлення прошивки тепер саме завантажує файл також для: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Список вузлів менше навантажує пристрій за великої накопиченої історії.
 - У подробицях вузла власне або невідоме обладнання має зображення невідомого пристрою.

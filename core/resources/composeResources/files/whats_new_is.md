@@ -9,7 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
-- M5Stack CoreBasic, Core2 og CoreS3 eru nú með eigin myndir.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 og CoreS3 eru nú með eigin myndir.
 - Uppfærsla fastbúnaðar sækir nú skrána sjálf líka fyrir: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Hnútalistinn reynir minna á tækið þegar löng saga hefur safnast.
 - Í upplýsingum hnúts fær eigin eða óþekktur vélbúnaður mynd af óþekktu tæki.

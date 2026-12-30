@@ -9,7 +9,7 @@
 - **الحاسوب:** ملف startup.log يسجّل كل تشغيل؛ وإذا أوقف خطأ التطبيق، تذكر رسالة السبب وهذا الملف.
 - **التلفاز:** الخريطة في إصدار FOSS تعمل مع جهاز التحكم.
 ## better | تحسينات
-- أصبح لأجهزة M5Stack CoreBasic وCore2 وCoreS3 رسوماتها الخاصة.
+- أصبح لأجهزة Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic وCore2 وCoreS3 رسوماتها الخاصة.
 - أصبح تحديث البرنامج الثابت ينزّل الملف تلقائيًا أيضًا لـ: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - قائمة العقد أخف على الجهاز عند وجود سجل طويل متراكم.
 - تعرض تفاصيل العقدة صورة جهاز غير معروف للعتاد الخاص أو المجهول.

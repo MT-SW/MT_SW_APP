@@ -9,7 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
-- M5Stack CoreBasic, Core2 and CoreS3 now have their own pictures.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 and CoreS3 now have their own pictures.
 - The firmware update now downloads the file itself also for: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - The node list is lighter on the device when a long history has been collected.
 - Node details show an unknown-device picture for private or unknown hardware.

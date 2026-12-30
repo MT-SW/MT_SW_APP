@@ -9,7 +9,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
-- M5Stack CoreBasic, Core2 a CoreS3 majú teraz vlastné obrázky.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 a CoreS3 majú teraz vlastné obrázky.
 - Aktualizácia firmvéru si teraz sama stiahne súbor aj pre: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Zoznam uzlov menej zaťažuje zariadenie pri dlhej nazbieranej histórii.
 - V detailoch uzla má vlastný alebo neznámy hardvér obrázok neznámeho zariadenia.

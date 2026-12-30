@@ -9,7 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
-- M5Stack CoreBasic, Core2 ve CoreS3 artık kendi çizimlerine sahip.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ve CoreS3 artık kendi çizimlerine sahip.
 - Donanım yazılımı güncellemesi artık şunlar için de dosyayı kendisi indiriyor: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Uzun geçmiş biriktiğinde düğüm listesi cihazı daha az yorar.
 - Düğüm ayrıntılarında özel veya bilinmeyen donanım için bilinmeyen cihaz resmi gösterilir.

@@ -9,7 +9,7 @@
 - **컴퓨터:** 실행할 때마다 startup.log 파일에 기록됩니다. 오류로 앱이 멈추면 원인과 해당 파일을 알려주는 메시지가 나옵니다.
 - **TV:** FOSS 버전의 지도를 리모컨으로 조작할 수 있습니다.
 ## better | 개선
-- M5Stack CoreBasic, Core2, CoreS3에 전용 그림이 생겼습니다.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2, CoreS3에 전용 그림이 생겼습니다.
 - 이제 다음 기기도 펌웨어 업데이트가 파일을 자동으로 내려받습니다: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - 기록이 많이 쌓여도 노드 목록이 기기에 주는 부담이 줄었습니다.
 - 노드 정보에서 자체 제작 또는 알 수 없는 하드웨어에는 알 수 없는 기기 그림이 표시됩니다.

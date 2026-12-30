@@ -9,7 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
-- M5Stack CoreBasic, Core2 i CoreS3 ja tenen dibuix propi.
+- Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 i CoreS3 ja tenen dibuix propi.
 - L’actualització del microprogramari ara baixa sola el fitxer també per a: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - La llista de nodes carrega menys el dispositiu quan hi ha un historial llarg.
 - Als detalls del node, el maquinari propi o desconegut mostra la imatge d’un dispositiu desconegut.
