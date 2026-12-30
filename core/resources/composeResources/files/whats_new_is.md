@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 fá nú eigin mynd.
 - T-Connect Pro, Feather DIY, WisMesh Dongle fá nú eigin mynd.
 - Raspberry Pi Pico 2 og Wio-E5 mini fá nú eigin mynd, með merktum pinnum þegar stækkað er.
 - RadioMaster Bandit og Bandit Micro, RAK3172 og Raspberry Pi Pico 2 W fá nú eigin mynd (sú síðasta sést þegar talstöðin er tengd); stækkaðar sýna RAK3172 og Pico 2 W merkta pinna.

@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Własny obrazek mają też XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Własny obrazek mają też T-Connect Pro, Feather DIY, WisMesh Dongle.
 - Własny obrazek z opisem pinów po powiększeniu mają też Raspberry Pi Pico 2 i Wio-E5 mini.
 - Własny obrazek mają też RadioMaster Bandit i Bandit Micro, RAK3172 i Raspberry Pi Pico 2 W (ten ostatni widać, gdy radio jest podłączone); po powiększeniu RAK3172 i Pico 2 W mają opisane piny.

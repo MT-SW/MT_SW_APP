@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 artık kendi çizimine sahip.
 - T-Connect Pro, Feather DIY, WisMesh Dongle artık kendi çizimine sahip.
 - Raspberry Pi Pico 2 ve Wio-E5 mini artık kendi çizimine sahip; büyütüldüğünde pin adları görünür.
 - RadioMaster Bandit ve Bandit Micro, RAK3172 ve Raspberry Pi Pico 2 W artık kendi çizimine sahip (sonuncusu telsiz bağlıyken görünür); büyütüldüğünde RAK3172 ve Pico 2 W pin adlarını gösterir.

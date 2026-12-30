@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 tani kanë figurën e vet.
 - T-Connect Pro, Feather DIY, WisMesh Dongle tani kanë figurën e vet.
 - Raspberry Pi Pico 2 dhe Wio-E5 mini tani kanë figurën e vet, me emrat e kunjave kur zmadhohet.
 - RadioMaster Bandit dhe Bandit Micro, RAK3172 dhe Raspberry Pi Pico 2 W tani kanë figurën e vet (e fundit shfaqet kur radioja është e lidhur); të zmadhuara, RAK3172 dhe Pico 2 W tregojnë emrat e kunjave.

@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ont désormais leur propre dessin.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ont désormais leur propre dessin.
 - Raspberry Pi Pico 2 et Wio-E5 mini ont désormais leur propre dessin, avec le nom des broches une fois agrandi.
 - RadioMaster Bandit et Bandit Micro, RAK3172 et Raspberry Pi Pico 2 W ont désormais leur propre dessin (le dernier s’affiche quand la radio est connectée) ; agrandis, RAK3172 et Pico 2 W montrent le nom des broches.

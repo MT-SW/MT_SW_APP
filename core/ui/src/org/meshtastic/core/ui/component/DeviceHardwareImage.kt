@@ -57,6 +57,9 @@ private val OWN_DRAWING_BY_MODEL = mapOf(HardwareModel.MESHSTICK_1262.value to "
 /** MT_SW: boards that keep the list entry of another one; the target the radio reports picks their own drawing. */
 private val OWN_DRAWING_TARGETS = setOf("tlora-v3-3-0-tcxo", "t-connect-pro", "feather_diy", "rak_wismesh_dongle")
 
+/** MT_SW: targets of the same board that share one drawing. */
+private val DRAWING_OF_TARGET = mapOf("xiao_nrf54l15_lr2021" to "xiao_nrf54l15")
+
 /**
  * MT_SW: the name of our bundled picture of [deviceHardware]: the one its image list names, else the one named after
  * its firmware target, else null when we have neither.
@@ -67,6 +70,7 @@ fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
         deviceHardware.platformioTarget.takeIf { it in OWN_DRAWING_TARGETS },
         deviceHardware.heroImageFile?.removeSuffix(".svg"),
         deviceHardware.platformioTarget,
+        DRAWING_OF_TARGET[deviceHardware.platformioTarget],
     )
         .firstOrNull { it in DEVICE_IMAGE_NAMES }
 
@@ -79,7 +83,7 @@ fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
 fun unlistedDeviceHardware(hwModel: Int, reportedTarget: String? = null): DeviceHardware = DeviceHardware(
     hwModel = hwModel,
     platformioTarget =
-    reportedTarget?.takeIf { it in DEVICE_IMAGE_NAMES }
+    reportedTarget?.let { DRAWING_OF_TARGET[it] ?: it }?.takeIf { it in DEVICE_IMAGE_NAMES }
         ?: HardwareModel.fromValue(hwModel)?.name?.lowercase()?.replace('_', '-').orEmpty(),
 )
 

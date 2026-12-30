@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 now have their own pictures.
 - T-Connect Pro, Feather DIY, WisMesh Dongle now have their own pictures.
 - Raspberry Pi Pico 2 and Wio-E5 mini now have their own picture, with labelled pins when enlarged.
 - RadioMaster Bandit and Bandit Micro, RAK3172 and Raspberry Pi Pico 2 W now have their own picture (the last one shows while the radio is connected); enlarged, RAK3172 and Pico 2 W show labelled pins.

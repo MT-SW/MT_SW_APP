@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 au acum desen propriu.
 - T-Connect Pro, Feather DIY, WisMesh Dongle au acum desen propriu.
 - Raspberry Pi Pico 2 și Wio-E5 mini au acum desen propriu, cu pinii etichetați la mărire.
 - RadioMaster Bandit și Bandit Micro, RAK3172 și Raspberry Pi Pico 2 W au acum desen propriu (ultimul se vede când radioul este conectat); mărite, RAK3172 și Pico 2 W arată pinii etichetați.

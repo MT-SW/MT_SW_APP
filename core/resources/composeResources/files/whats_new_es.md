@@ -9,6 +9,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ya tienen su propio dibujo.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ya tienen su propio dibujo.
 - Raspberry Pi Pico 2 y Wio-E5 mini ya tienen su propio dibujo, con los pines rotulados al ampliarlo.
 - RadioMaster Bandit y Bandit Micro, RAK3172 y Raspberry Pi Pico 2 W ya tienen su propio dibujo (el último se ve con la radio conectada); al ampliar, RAK3172 y Pico 2 W muestran los pines rotulados.

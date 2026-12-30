@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 imajo zdaj svojo sliko.
 - T-Connect Pro, Feather DIY, WisMesh Dongle imajo zdaj svojo sliko.
 - Raspberry Pi Pico 2 in Wio-E5 mini imata zdaj svojo sliko, povečana z označenimi nožicami.
 - RadioMaster Bandit in Bandit Micro, RAK3172 in Raspberry Pi Pico 2 W imajo zdaj svojo sliko (zadnja se vidi, ko je radio povezan); povečana RAK3172 in Pico 2 W imata označene nožice.

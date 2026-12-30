@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Saját képet kapott: XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Saját képet kapott: T-Connect Pro, Feather DIY, WisMesh Dongle.
 - Saját képet kapott a Raspberry Pi Pico 2 és a Wio-E5 mini, nagyítva feliratozott lábakkal.
 - Saját képet kapott a RadioMaster Bandit és Bandit Micro, a RAK3172 és a Raspberry Pi Pico 2 W (az utóbbi csatlakoztatott rádiónál látszik); nagyítva a RAK3172 és a Pico 2 W lábai fel vannak címkézve.

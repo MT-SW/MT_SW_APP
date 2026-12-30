@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ja tenen dibuix propi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ja tenen dibuix propi.
 - Raspberry Pi Pico 2 i Wio-E5 mini ja tenen dibuix propi, amb els pins etiquetats en ampliar-lo.
 - RadioMaster Bandit i Bandit Micro, RAK3172 i Raspberry Pi Pico 2 W ja tenen dibuix propi (l’últim es veu amb la ràdio connectada); ampliats, RAK3172 i Pico 2 W mostren els pins etiquetats.

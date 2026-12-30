@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 said oma pildi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle said oma pildi.
 - Raspberry Pi Pico 2 ja Wio-E5 mini said oma pildi, suurendatult on viigud nimetatud.
 - RadioMaster Bandit ja Bandit Micro, RAK3172 ja Raspberry Pi Pico 2 W said oma pildi (viimane on näha, kui raadio on ühendatud); suurendatult on RAK3172 ja Pico 2 W viigud nimetatud.

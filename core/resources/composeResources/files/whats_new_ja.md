@@ -9,6 +9,7 @@
 - **パソコン:** 起動のたびに startup.log ファイルに記録されます。エラーでアプリが停止すると、原因とそのファイルを示すメッセージが表示されます。
 - **テレビ:** FOSS 版の地図がリモコンで操作できます。
 ## better | 改善
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 に専用の画像が付きました。
 - T-Connect Pro, Feather DIY, WisMesh Dongle に専用の画像が付きました。
 - Raspberry Pi Pico 2 と Wio-E5 mini に専用の画像が付き、拡大するとピン名が表示されます。
 - RadioMaster Bandit と Bandit Micro、RAK3172、Raspberry Pi Pico 2 W に専用の画像が付きました（最後のものは無線機の接続中に表示）。拡大すると RAK3172 と Pico 2 W のピン名が表示されます。

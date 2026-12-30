@@ -9,6 +9,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 saivat omat kuvat.
 - T-Connect Pro, Feather DIY, WisMesh Dongle saivat omat kuvat.
 - Raspberry Pi Pico 2 ja Wio-E5 mini saivat oman kuvan, jossa nastat on nimetty suurennettuna.
 - RadioMaster Bandit ja Bandit Micro, RAK3172 ja Raspberry Pi Pico 2 W saivat oman kuvan (viimeinen näkyy, kun radio on yhdistetty); suurennettuna RAK3172:n ja Pico 2 W:n nastat on nimetty.

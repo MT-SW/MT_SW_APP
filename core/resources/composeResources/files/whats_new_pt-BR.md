@@ -9,6 +9,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 agora têm desenho próprio.
 - T-Connect Pro, Feather DIY, WisMesh Dongle agora têm desenho próprio.
 - Raspberry Pi Pico 2 e Wio-E5 mini agora têm desenho próprio, com os pinos identificados ao ampliar.
 - RadioMaster Bandit e Bandit Micro, RAK3172 e Raspberry Pi Pico 2 W agora têm desenho próprio (o último aparece com o rádio conectado); ampliados, RAK3172 e Pico 2 W mostram os pinos identificados.

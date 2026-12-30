@@ -127,6 +127,10 @@ internal val DEVICE_IMAGE_NAMES: Set<String> =
         "seeed_wio_tracker_l1_pro_1w",
         "seeed_wio_tracker_l2",
         "seeed_xiao_nrf52_kit",
+        "seeed_xiao_rp2040-duzy",
+        "seeed_xiao_rp2040",
+        "seeed_xiao_rp2350-duzy",
+        "seeed_xiao_rp2350",
         "station-g1",
         "station-g2",
         "station-g3",
@@ -179,4 +183,6 @@ internal val DEVICE_IMAGE_NAMES: Set<String> =
         "wio_tracker_l1_case",
         "wio_tracker_l1_eink",
         "wismesh_pod",
+        "xiao_nrf54l15-duzy",
+        "xiao_nrf54l15",
     )

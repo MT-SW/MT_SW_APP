@@ -9,6 +9,7 @@
 - **컴퓨터:** 실행할 때마다 startup.log 파일에 기록됩니다. 오류로 앱이 멈추면 원인과 해당 파일을 알려주는 메시지가 나옵니다.
 - **TV:** FOSS 버전의 지도를 리모컨으로 조작할 수 있습니다.
 ## better | 개선
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15에 전용 그림이 생겼습니다.
 - T-Connect Pro, Feather DIY, WisMesh Dongle에 전용 그림이 생겼습니다.
 - Raspberry Pi Pico 2와 Wio-E5 mini에 전용 그림이 생겼으며, 확대하면 핀 이름이 보입니다.
 - RadioMaster Bandit와 Bandit Micro, RAK3172, Raspberry Pi Pico 2 W에 전용 그림이 생겼습니다(마지막 것은 무전기가 연결되어 있을 때 표시). 확대하면 RAK3172와 Pico 2 W의 핀 이름이 보입니다.

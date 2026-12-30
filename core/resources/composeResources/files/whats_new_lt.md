@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 dabar turi savo paveikslėlius.
 - T-Connect Pro, Feather DIY, WisMesh Dongle dabar turi savo paveikslėlius.
 - Raspberry Pi Pico 2 ir Wio-E5 mini dabar turi savo paveikslėlį, padidinus rodomi kontaktų pavadinimai.
 - RadioMaster Bandit ir Bandit Micro, RAK3172 ir Raspberry Pi Pico 2 W dabar turi savo paveikslėlį (pastarasis matomas, kai radijas prijungtas); padidinus RAK3172 ir Pico 2 W rodomi kontaktų pavadinimai.

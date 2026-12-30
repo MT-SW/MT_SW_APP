@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 har fått egne bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle har fått egne bilder.
 - Raspberry Pi Pico 2 og Wio-E5 mini har fått eget bilde, med navn på pinnene når det forstørres.
 - RadioMaster Bandit og Bandit Micro, RAK3172 og Raspberry Pi Pico 2 W har fått eget bilde (det siste vises når radioen er tilkoblet); forstørret viser RAK3172 og Pico 2 W navn på pinnene.

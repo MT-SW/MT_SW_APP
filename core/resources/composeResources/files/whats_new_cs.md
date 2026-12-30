@@ -9,6 +9,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Vlastní obrázek mají nově i XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Vlastní obrázek mají nově i T-Connect Pro, Feather DIY, WisMesh Dongle.
 - Vlastní obrázek s popsanými piny po zvětšení mají nově i Raspberry Pi Pico 2 a Wio-E5 mini.
 - Vlastní obrázek mají nově RadioMaster Bandit a Bandit Micro, RAK3172 a Raspberry Pi Pico 2 W (ten poslední je vidět při připojeném rádiu); po zvětšení mají RAK3172 a Pico 2 W popsané piny.

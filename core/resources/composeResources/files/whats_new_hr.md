@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- XIAO RP2040, XIAO RP2350, XIAO nRF54L15 sada imaju vlastitu sliku.
 - T-Connect Pro, Feather DIY, WisMesh Dongle sada imaju vlastitu sliku.
 - Raspberry Pi Pico 2 i Wio-E5 mini sada imaju vlastitu sliku, s označenim pinovima pri uvećanju.
 - RadioMaster Bandit i Bandit Micro, RAK3172 i Raspberry Pi Pico 2 W sada imaju vlastitu sliku (posljednja se vidi dok je radio spojen); uvećani RAK3172 i Pico 2 W imaju označene pinove.
