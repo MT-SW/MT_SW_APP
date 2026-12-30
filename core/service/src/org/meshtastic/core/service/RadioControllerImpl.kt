@@ -340,6 +340,20 @@ class RadioControllerImpl(
         }
     }
 
+    /** The chosen device is chosen again. Call with the switch lock held. */
+    private suspend fun repairSameDevice(address: String) {
+        // This is intentionally more than a preference no-op: when the selected transport is disconnected,
+        // setDeviceAddress() cycles it as a repair attempt; when it is already connected, the transport
+        // reports a no-op and the postcondition below confirms that the requested address remains selected.
+        val accepted = radioInterfaceService.setDeviceAddress(address)
+        // SharedRadioInterfaceService reports an already-connected no-op as false; confirm that postcondition
+        // without allowing a genuine rejection to persist preferences or publish a success callback.
+        check(accepted || radioInterfaceService.getDeviceAddress() == address) {
+            "Transport rejected the existing device address"
+        }
+        meshPrefs.setDeviceAddress(address)
+    }
+
     /** What happens before the switch lock: a stop closes the link at once; a device open elsewhere is refused. */
     private suspend fun mayChooseDevice(address: String): Boolean {
         // A stop must not wait behind a slow switch that holds the lock (a database switch took seconds while a device
@@ -367,16 +381,7 @@ class RadioControllerImpl(
             val transportAddress = radioInterfaceService.getDeviceAddress()
             val previousAddress = transportAddress ?: meshPrefs.deviceAddress.value
             if (address == previousAddress && !needsActivationRerun(address)) {
-                // This is intentionally more than a preference no-op: when the selected transport is disconnected,
-                // setDeviceAddress() cycles it as a repair attempt; when it is already connected, the transport
-                // reports a no-op and the postcondition below confirms that the requested address remains selected.
-                val accepted = radioInterfaceService.setDeviceAddress(address)
-                // SharedRadioInterfaceService reports an already-connected no-op as false; confirm that postcondition
-                // without allowing a genuine rejection to persist preferences or publish a success callback.
-                check(accepted || radioInterfaceService.getDeviceAddress() == address) {
-                    "Transport rejected the existing device address"
-                }
-                meshPrefs.setDeviceAddress(address)
+                repairSameDevice(address)
             } else {
                 // Revoke the old radio session before publishing a different database. Otherwise the old session
                 // can deliver one last frame after switchDevice() has moved currentDb, writing stale-session data into
