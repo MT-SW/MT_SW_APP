@@ -281,14 +281,6 @@ Quan es reconeix el maquinari d'un node, la vista de detalls indica el dispositi
 
 L'etiqueta sempre acompanya la marca, així que l'estat mai no es transmet només amb el color.
 
-### Enllaços del dispositiu («En vull un»)
-
-Quan es reconeix el maquinari d'un node, la vista de detalls mostra una secció plegable **«En vull un»** amb enllaços a llocs on comprar o saber més sobre aquell dispositiu: la pàgina de producte del fabricant, les variants del producte, i les fitxes dels mercats regionals (com AliExpress, Amazon i els distribuïdors admesos), filtrades pel vostre país. Cada enllaç s'obre pel servei de redirecció `msh.to`. Els dispositius sense enllaços coincidents no mostren la secció.
-
-També hi ha un directori complet i navegable de tots els enllaços a **Configuració → Enllaços del dispositiu**. L'element s'amaga mentre teniu la configuració oberta per a un node remot.
-
-Alguns d'aquests són enllaços d'afiliació. Les dues ubicacions ho diuen a sobre dels enllaços: els enllaços de productes poden ser d'afiliació, i les compres poden donar a Meshtastic una comissió.
-
 ### Intèrpret d'ordres remot
 
 **Obre el terminal**, a la targeta **Administració** del node, obre un intèrpret d'ordres en un node Linux que executa `meshtasticd` 2.8.2 o posterior, transmès per la xarxa. El node l'accepta només des d'un node la clau pública del qual és a la llista **Seguretat → Clau d'administrador** del node, la mateixa llista que fa servir l'administració remota. L'intèrpret està desactivat tret que l'operador del node l'activi, amb `DMShell: true` a `Security` al seu `config.yaml`. L'aplicació inicia primer aquesta sessió d'administrador si no n'hi ha cap, i el títol de la targeta indica si és activa. La fila pot aparèixer a qualsevol node `meshtasticd` abans que l'aplicació conegui la seva versió de firmware; un node més antic rebutja l'intèrpret quan s'obre. El terminal ocupa tota la finestra. Si el node no respon mai, la pantalla ho indica després d'un minut; un node amb l'intèrpret desactivat no respon res.

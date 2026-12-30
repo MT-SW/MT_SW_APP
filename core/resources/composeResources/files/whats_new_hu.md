@@ -2,6 +2,7 @@
 ## new | Új funkciók
 - **Jelszó a Multiplexer TCP/BT-hez (alapértelmezés szerint ki).** MT_SW funkciók → Kapcsolatközpont → Multiplexer TCP/BT → „Hozzáférési jelszó“. Az MT_SW alkalmazások, a hivatalos alkalmazások és a hivatalos weboldal maguktól kérik; más programok ezt esetleg nem tudják, és akkor nem csatlakoznak.
 ## better | Fejlesztések
+- A csomópont részleteiből eltávolítottuk a bolti hivatkozásokat tartalmazó „Kérek egyet” szakaszt.
 - A másik személy csatornaüzenetén (hosszú nyomással megnyíló menü) az „Ellenőrzés az interneten” ugyanazt a felhőikont mutatja, mint a sajátján.
 - Egy másik személy csatornaüzenetének átjátszói a buborék alatti jel- vagy ugrássor megérintésére is megjelennek; a válasz azonnal ott látszik.
 - Az üzenetmező írás közben kevésbé átlátszó.

@@ -279,14 +279,6 @@ Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów podaje nazwę urzą
 
 Etykieta zawsze towarzyszy oznaczeniu, więc status nigdy nie jest przekazywany samym kolorem.
 
-### Linki do urządzeń („Chcę taki”)
-
-Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów pokazuje zwijaną sekcję **„Chcę taki”** z linkami do miejsc, gdzie można kupić to urządzenie lub dowiedzieć się o nim więcej: strona produktu producenta, warianty produktu i oferty regionalnych sklepów (takich jak AliExpress, Amazon i wspierani sprzedawcy), przefiltrowane do Twojego kraju. Każdy link otwiera się przez usługę przekierowań `msh.to`. Urządzenia bez pasujących linków nie pokazują tej sekcji.
-
-Pełny, przeglądalny katalog wszystkich linków jest też dostępny w **Ustawienia → Linki urządzenia**. Pozycja jest ukryta, gdy ustawienia są otwarte dla zdalnego węzła.
-
-Niektóre z tych linków są linkami afiliacyjnymi. Oba miejsca informują o tym nad linkami: linki do produktów mogą być afiliacyjne, a zakupy mogą przynosić twórcom oryginału prowizję.
-
 ### Zdalny terminal
 
 **Otwórz terminal**, w karcie **Zarządzanie** węzła, otwiera powłokę na węźle z Linuksem uruchamiającym `meshtasticd` 2.8.2 lub nowszy, przesyłaną przez sieć mesh. Węzeł akceptuje ją tylko od węzła, którego klucz publiczny jest na jego liście **Bezpieczeństwo → Klucz administratora**, tej samej, której używa zdalne zarządzanie. Aplikacja najpierw rozpoczyna tę sesję administracyjną, jeśli jej nie ma, a tytuł karty pokazuje, czy jest aktywna. Wiersz może się pojawić na każdym węźle `meshtasticd`, zanim aplikacja pozna jego wersję firmware; starszy węzeł odrzuca powłokę przy otwieraniu. Terminal zajmuje całe okno. Powłoka jest wyłączona, dopóki operator węzła jej nie włączy: `DMShell: true` w sekcji `Security` pliku `config.yaml`. Jeśli węzeł nigdy nie odpowie, ekran informuje o tym po minucie; węzeł z wyłączoną powłoką nie odpowiada wcale.

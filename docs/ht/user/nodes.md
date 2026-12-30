@@ -291,14 +291,6 @@ Lè materyèl yon node rekonèt, vi detay la bay non aparèy la epi make eta sip
 
 Etikèt la toujou akonpaye mak la, kidonk eta a pa janm transmèt sèlman pa koulè.
 
-### Lyen aparèy ("Mwen ta vle youn")
-
-Lè materyèl yon node rekonèt, vi detay la montre yon seksyon **"Mwen ta vle youn"** ki ka plye ki lye ak kote pou achte oswa aprann plis sou aparèy sa a: paj pwodui fabrikan an, varyant pwodui yo, ak lis mache rejyonal (tankou AliExpress, Amazon, ak machann sipòte yo), filtre pou peyi ou. Chak lyen louvri pa sèvis redirèksyon `msh.to` la. Aparèy ki pa gen lyen ki matche pa montre seksyon an.
-
-Yon répertwa konplè ak ki ka navige nan tout lyen yo disponib tou nan **Paramèt → Lyen Aparèy**. Eleman an kache pandan ou gen Paramèt ouvè pou yon node lwen.
-
-Kèk nan lyen sa yo se lyen afilye. De kote yo di sa anlè lyen yo: lyen pwodui yo ka lyen afilye, epi achte ka fè Meshtastic yon komisyon.
-
 ### Shell lwen
 
 **Louvri terminal**, nan kat **Administrasyon** node a, louvri yon shell sou yon node Linux ki kouri `meshtasticd` 2.8.2 oswa pi resan, transpòte sou mesh la. Node a aksepte l sèlman depi yon node ki kle piblik li nan lis **Sekirite → Kle admin** li, menm lis administrasyon lwen itilize. Shell la etenn sof si operatè node a limen l, ak `DMShell: true` anba `Security` nan `config.yaml` li. Aplikasyon an kòmanse sesyon admin sa a an premye si pa gen youn, epi tit kat la montre si li aktif. Liy lan ka parèt sou nenpòt node `meshtasticd` anvan aplikasyon an konnen vèsyon mikwojisyèl li; yon ansyen node refize shell la lè li louvri. Terminal la pran tout fenèt la. Si node a pa janm reponn, ekran an di sa apre yon minit; yon node ak shell etenn pa reponn anyen.

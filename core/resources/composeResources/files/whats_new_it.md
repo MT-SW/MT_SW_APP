@@ -2,6 +2,7 @@
 ## new | Nuove funzioni
 - **Password per Multiplexer TCP/BT (disattivata per impostazione predefinita).** Funzioni MT_SW → Centro connessioni → Multiplexer TCP/BT → «Password di accesso». Le app MT_SW, le app ufficiali e la pagina web ufficiale la chiedono da sole; altri programmi potrebbero non riuscirci e allora non si collegheranno.
 ## better | Miglioramenti
+- La sezione «Ne voglio uno» con i link ai negozi è stata rimossa dai dettagli del nodo.
 - «Verifica su internet» per il messaggio di un altro nel canale (il menu con pressione prolungata) ha la stessa icona a nuvola dei propri messaggi.
 - I gateway che hanno ricevuto un messaggio di canale di un altro si mostrano anche toccando la riga del segnale o dei salti sotto la bolla; la risposta compare proprio lì.
 - Il campo del messaggio è meno trasparente mentre scrivi.

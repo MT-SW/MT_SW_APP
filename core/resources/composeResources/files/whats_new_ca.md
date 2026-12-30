@@ -2,6 +2,7 @@
 ## new | Funcions noves
 - **Contrasenya per a Multiplexer TCP/BT (desactivada per defecte).** Funcions MT_SW → Centre de connexions → Multiplexer TCP/BT → «Contrasenya d’accés». Les aplicacions MT_SW, les aplicacions oficials i la pàgina web oficial la demanen per si mateixes; altres programes potser no ho poden fer i aleshores no es connectaran.
 ## better | Millores
+- S’ha eliminat la secció «En vull un» amb enllaços a botigues dels detalls del node.
 - «Comprova a Internet» per al missatge d’una altra persona al canal (el menú de prémer llarg) té la mateixa icona de núvol que per al propi.
 - Les passarel·les que han rebut el missatge d’un altre al canal també es mostren en tocar la línia del senyal o dels salts sota la bombolla; la resposta apareix allà mateix.
 - El camp de missatge és menys transparent mentre escriviu.

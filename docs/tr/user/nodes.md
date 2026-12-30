@@ -291,14 +291,6 @@ Düğümün donanımı tanındığında, ayrıntı görünümü cihazın adını
 
 Etiket her zaman işaretin yanında durur; böylece durum yalnızca renkle aktarılmaz.
 
-### Cihaz bağlantıları ("Bir tane istiyorum")
-
-Düğümün donanımı tanındığında, ayrıntı görünümünde daraltılabilir bir **"Bir tane istiyorum"** bölümü görünür; bu bölüm o cihazı satın alabileceğiniz ya da hakkında daha fazla bilgi edinebileceğiniz yerlere bağlantı verir: satıcının ürün sayfası, ürün çeşitleri ve ülkenize göre süzülmüş bölgesel pazar yeri ilanları (AliExpress, Amazon ve desteklenen satıcılar gibi). Her bağlantı `msh.to` yönlendirme servisi üzerinden açılır. Eşleşen bağlantısı olmayan cihazlarda bu bölüm görünmez.
-
-Her bağlantının tam ve taranabilir dizini **Ayarlar → Cihaz bağlantıları** altında da bulunur. Bu öğe, uzak bir düğüm için Ayarlar açıkken gizlenir.
-
-Bazı bağlantılar ortaklık (affiliate) bağlantılarıdır. Bunu her iki yer de bağlantıların üstünde belirtir: ürün bağlantıları ortaklık bağlantısı olabilir ve satın alımlar Meshtastic'e komisyon kazandırabilir.
-
 ### Uzak kabuk
 
 Düğümün **Yönetim** kartındaki **Terminali aç**, `meshtasticd` 2.8.2 ya da daha yeni çalışan bir Linux düğümünde, ağ üzerinden taşınan bir kabuk açar. Düğüm bunu yalnızca **Güvenlik → Yönetici anahtarı** listesinde açık anahtarı bulunan bir düğümden kabul eder; uzak yönetimin kullandığı liste de budur. Kabuk, düğümün işletmecisi `config.yaml` dosyasında `Security` altında `DMShell: true` ile açmadıkça kapalıdır. Uygulama, yoksa önce bir yönetici oturumu başlatır ve kartın başlığı bunun etkin olup olmadığını gösterir. Satır, uygulama düğümün firmware sürümünü bilmeden önce herhangi bir `meshtasticd` düğümünde görünebilir; eski bir düğüm kabuğu açılırken reddeder. Terminal pencerenin tamamını kaplar. Düğüm hiç yanıt vermezse, ekran bir dakika sonra bunu söyler; kabuğu kapalı olan düğüm hiç yanıt vermez.

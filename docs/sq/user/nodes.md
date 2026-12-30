@@ -282,14 +282,6 @@ Kur harduer i një nyjeje njihet, detajet emërtojnë pajisjen dhe shënojnë gj
 
 Etiketa shoqëron gjithmonë shenjën, kështu që gjendja nuk përcillet kurrë vetëm me ngjyrë.
 
-### Lidhjet e pajisjes («Dua një»)
-
-Kur harduer i një nyjeje njihet, pamja e detajeve tregon një seksion të palosshëm **«Dua një»** me lidhje për vende ku mund ta blini ose të mësoni më shumë për atë pajisje: faqen e produktit të prodhuesit, variantet e produktit dhe shitjet në tregje rajonale (si AliExpress, Amazon dhe shitës të mbështetur), të filtruara sipas vendit tuaj. Çdo lidhje hapet përmes shërbimit të ridrejtimit `msh.to`. Pajisjet pa lidhje përkatëse nuk e shfaqin seksionin.
-
-Një drejtori e plotë, e shfletueshme, e të gjitha lidhjeve gjendet gjithashtu te **Cilësimet → Lidhjet e pajisjes**. Ky zë fshihet ndërsa keni hapur cilësimet për një nyjë të largët.
-
-Disa nga këto janë lidhje afiliimi. Të dy vendet e thonë këtë mbi lidhjet: lidhjet e produkteve mund të jenë lidhje afiliimi, dhe blerjet mund t'i sjellin Meshtastic një komision.
-
 ### Shell i largët
 
 **Hap terminalin**, në kartelën **Administrimi** të nyjës, hap një shell në një nyjë Linux që përdor `meshtasticd` 2.8.2 ose më të ri, e transportuar përmes rrjetit. Nyja e pranon vetëm nga një nyjë, çelësi publik i së cilës është në listën e saj **Siguria → Çelësi admin**, e njëjta listë që përdor administrimi nga larg. Shell-i është i fikur përveç nëse operatori i nyjës e ndez, me `DMShell: true` nën `Security` në `config.yaml`-in e saj. Aplikacioni e nis fillimisht atë seancë admin nëse nuk ka një, dhe titulli i kartelës tregon nëse është aktive. Rreshti mund të shfaqet në çdo nyjë `meshtasticd` përpara se aplikacioni të njohë versionin e firmware-it; një nyjë më e vjetër e refuzon shell-in kur hapet. Terminali zë të gjithë dritaren. Nëse nyja nuk përgjigjet kurrë, ekrani e thotë këtë pas një minute; një nyjë me shell-in të fikur nuk përgjigjet fare.

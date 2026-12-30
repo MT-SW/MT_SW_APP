@@ -281,14 +281,6 @@ Ha a csomópont hardverét felismerik, a részletek nézet megnevezi az eszközt
 
 A címke mindig a jelölés mellett áll, így az állapotot soha nem csak a szín közvetíti.
 
-### Eszközlinkek („Ilyet szeretnék”)
-
-Ha a csomópont hardverét felismerik, a részletek nézet egy összecsukható **„Ilyet szeretnék”** szakaszt mutat, amely arra az oldalra mutató linkeket tartalmazza, ahol megvásárolhatod az eszközt vagy többet megtudhatsz róla: a gyártó termékoldalát, a termékváltozatokat és a regionális piactéri hirdetéseket (például AliExpress, Amazon és támogatott kiskereskedők), az országodra szűrve. Minden link az `msh.to` átirányító szolgáltatáson keresztül nyílik meg. Az egyező linkkel nem rendelkező eszközöknél a szakasz nem jelenik meg.
-
-Az összes link böngészhető teljes könyvtára a **Beállítások → Eszközlinkek** menüpontban is elérhető. Az elem el van rejtve, amíg távoli csomópont beállításai vannak megnyitva.
-
-Ezek közül néhány társult (affiliate) link. Mindkét helyen fent megmondják: a termékhivatkozások lehetnek társult linkek, és a vásárlások jutalékot hozhatnak a Meshtastic projektnek.
-
 ### Távoli shell
 
 Az **Adminisztráció** kártyán lévő **Terminál megnyitása** gomb a mesh-en keresztül átvitt shellt nyit meg egy `meshtasticd` 2.8.2-es vagy újabb verziót futtató Linux csomóponton. A csomópont csak olyan csomóponttól fogadja el, amelynek nyilvános kulcsa szerepel a **Biztonság → Admin kulcs** listáján — ugyanazon a listán, amelyet a távoli adminisztráció is használ. A shell alapból ki van kapcsolva, amíg a csomópont üzemeltetője be nem kapcsolja a `config.yaml` fájljában a `Security` alatt lévő `DMShell: true` beállítással. Ha még nincs admin-munkamenet, az alkalmazás előbb elindítja azt, a kártya címe pedig megmutatja, hogy aktív-e. A sor bármelyik `meshtasticd` csomóponton megjelenhet, mielőtt az alkalmazás ismeri a firmware-verzióját; a régebbi csomópont megnyitáskor elutasítja a shellt. A terminál az egész ablakot elfoglalja. Ha a csomópont sosem válaszol, a képernyő egy perc után megmondja; a kikapcsolt shellű csomópont semmire sem válaszol.

@@ -281,14 +281,6 @@ Kada se hardver čvora prepozna, prikaz detalja imenuje uređaj i označava njeg
 
 Oznaka uvek prati ikonicu, tako da se stanje nikada ne prenosi samo bojom.
 
-### Veze za uređaj („Želim jedan")
-
-Kada se hardver čvora prepozna, prikaz detalja prikazuje sakrivljiv odeljak **„Želim jedan"** sa vezama ka mestima za kupovinu ili za više informacija o tom uređaju: stranica proizvođača sa proizvodom, varijante proizvoda i oglasi na regionalnim tržištima (kao AliExpress, Amazon i podržani prodavci), filtrirano za vašu državu. Svaka veza se otvara preko preusmeravanja `msh.to` usluge. Uređaji bez odgovarajućih veza ne prikazuju taj odeljak.
-
-Potpun direktorijum svih veza, po kojem možete da listate, dostupan je i u **Podešavanja → Veze za uređaje**. Stavka je sakrivena dok imate otvorena podešavanja za udaljeni čvor.
-
-Neke od ovih veza su partnerske. Oba mesta to kažu iznad veza: veze ka proizvodima mogu biti partnerske, a kupovine mogu doneti Meshtastic-u proviziju.
-
 ### Daljinska školjka
 
 **Otvori terminal**, u kartici **Administracija** čvora, otvara školjku na Linux čvoru koji pokreće `meshtasticd` 2.8.2 ili noviji, prenetu preko mreže. Čvor je prihvata samo od čvora čiji je javni ključ na njegovoj listi **Bezbednost → Administrativni ključ**, istoj listi koju koristi daljinska administracija. Školjka je isključena dok operater čvora ne uključi `DMShell: true` pod `Security` u svom `config.yaml`. Aplikacija prvo pokreće tu administrativnu sesiju ako je nema, a naslov kartice pokazuje da li je aktivna. Red se može pojaviti na bilo kom `meshtasticd` čvoru pre nego što aplikacija zna njegovu verziju firmvera; stariji čvor odbija školjku kada se ona otvori. Terminal zauzima ceo prozor. Ako čvor nikad ne odgovori, ekran to kaže posle minut; čvor sa isključenom školjkom ne odgovara ničim.

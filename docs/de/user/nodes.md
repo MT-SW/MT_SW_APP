@@ -291,14 +291,6 @@ Wenn die Hardware eines Knotens erkannt wird, nennt die Detailansicht das Gerät
 
 Das Label begleitet die Markierung immer, daher wird der Status nie allein über die Farbe vermittelt.
 
-### Gerätelinks („Ich will eins")
-
-Wenn die Hardware eines Knotens erkannt wird, zeigt die Detailansicht einen einklappbaren Abschnitt **„Ich will eins"** mit Links zu Orten, an denen man das Gerät kaufen oder mehr darüber erfahren kann: die Produktseite des Herstellers, Produktvarianten und regionale Marktplatz-Angebote (etwa AliExpress, Amazon und unterstützte Händler), gefiltert auf dein Land. Jeder Link öffnet sich über den Weiterleitungsdienst `msh.to`. Geräte ohne passende Links zeigen den Abschnitt nicht.
-
-Ein vollständiges, durchsuchbares Verzeichnis aller Links ist außerdem unter **Einstellungen → Gerätelinks** verfügbar. Der Eintrag ist ausgeblendet, solange die Einstellungen für einen Remote-Knoten geöffnet sind.
-
-Einige davon sind Partnerlinks. Beide Orte weisen oberhalb der Links darauf hin: Produktlinks können Partnerlinks sein, und Käufe können Meshtastic eine Provision einbringen.
-
 ### Remote-Shell
 
 **Terminal öffnen** in der Karte **Administration** des Knotens öffnet eine Shell auf einem Linux-Knoten mit `meshtasticd` 2.8.2 oder neuer, die über das Mesh übertragen wird. Der Knoten nimmt sie nur von einem Knoten an, dessen öffentlicher Schlüssel in seiner Liste **Sicherheit → Admin-Schlüssel** steht, derselben Liste, die auch die Fernadministration nutzt. Die Shell ist aus, bis der Betreiber des Knotens sie mit `DMShell: true` unter `Security` in seiner `config.yaml` einschaltet. Die App startet zuerst eine Admin-Sitzung, falls keine besteht; der Titel der Karte zeigt, ob sie aktiv ist. Die Zeile kann bei jedem `meshtasticd`-Knoten erscheinen, bevor die App seine Firmware-Version kennt. Ein älterer Knoten verweigert die Shell beim Öffnen. Das Terminal füllt das ganze Fenster. Antwortet der Knoten nie, sagt der Bildschirm es nach einer Minute; ein Knoten mit ausgeschalteter Shell antwortet überhaupt nicht.

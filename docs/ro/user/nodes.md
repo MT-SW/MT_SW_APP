@@ -281,14 +281,6 @@ Când hardware-ul unui nod este recunoscut, vederea de detalii numește dispozit
 
 Eticheta însoțește mereu marcajul, deci starea nu este transmisă doar prin culoare.
 
-### Linkuri pentru dispozitive („Vreau unul”)
-
-Când hardware-ul unui nod este recunoscut, vederea de detalii arată o secțiune pliabilă **„Vreau unul”** cu linkuri către locuri unde puteți cumpăra sau afla mai multe despre acel dispozitiv: pagina de produs a producătorului, variantele produsului și anunțurile din piețele regionale (precum AliExpress, Amazon și magazinele partenere), filtrate pentru țara dvs. Fiecare link se deschide prin serviciul de redirecționare `msh.to`. Dispozitivele fără linkuri potrivite nu afișează secțiunea.
-
-Un catalog complet, care poate fi parcurs, cu toate linkurile este disponibil și la **Setări → Linkuri pentru dispozitive**. Elementul este ascuns cât timp aveți deschise Setările pentru un nod de la distanță.
-
-Unele dintre aceste linkuri sunt linkuri de afiliere. Ambele locuri o spun deasupra linkurilor: linkurile de produse pot fi linkuri de afiliere, iar achizițiile pot aduce Meshtastic un comision.
-
 ### Shell de la distanță
 
 **Deschide terminalul**, din cartela **Administrare** a nodului, deschide un shell pe un nod Linux care rulează `meshtasticd` 2.8.2 sau mai nou, transportat prin mesh. Nodul îl acceptă doar de la un nod a cărui cheie publică este în lista sa **Securitate → Cheie admin**, aceeași listă pe care o folosește administrarea de la distanță. Shell-ul este dezactivat până când operatorul nodului îl activează, cu `DMShell: true` sub `Security` în fișierul său `config.yaml`. Aplicația pornește mai întâi sesiunea de administrare dacă nu există una, iar titlul cartelei arată dacă este activă. Rândul poate apărea pe orice nod `meshtasticd` înainte ca aplicația să cunoască versiunea de firmware; un nod mai vechi refuză shell-ul când se deschide. Terminalul ocupă toată fereastra. Dacă nodul nu răspunde niciodată, ecranul o spune după un minut; un nod cu shell-ul dezactivat nu răspunde deloc.

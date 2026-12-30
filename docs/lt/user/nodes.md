@@ -281,14 +281,6 @@ Kai mazgo aparatinė įranga atpažįstama, informacijos vaizde nurodomas įreng
 
 Žymė visada pridedama kartu su ženklu, todėl būsena niekada nereiškiama vien spalva.
 
-### Įrenginio nuorodos („Noriu vieno“)
-
-Kai mazgo aparatinė įranga atpažįstama, informacijos vaizde rodomas išskleidžiamas skyrius **„Noriu vieno“**, su nuorodomis į vietas, kur galima nusipirkti ar sužinoti daugiau apie tą įrenginį: gamintojo produkto puslapis, produkto variantai ir regioninės prekybos vietos (pvz., AliExpress, Amazon ir palaikomi pardavėjai), filtruojamos pagal jūsų šalį. Kiekviena nuoroda atsidaro per `msh.to` peradresavimo paslaugą. Įrenginiai be atitinkamų nuorodų šio skyriaus nerodo.
-
-Pilnas naršomas visų nuorodų katalogas taip pat pasiekiamas **Nustatymai → Įrenginių nuorodos**. Šis punktas paslėptas, kai nustatymai atidaryti nuotoliniam mazgui.
-
-Kai kurios nuorodos yra partnerių nuorodos. Abi vietos tai nurodo virš nuorodų: produktų nuorodos gali būti partnerių nuorodos, o pirkimai gali atnešti Meshtastic komisinį atlyginimą.
-
 ### Nuotolinis apvalkalas
 
 **Atidaryti terminalą**, mazgo kortelėje **Administravimas**, atveria apvalkalą Linux mazge, kuriame veikia `meshtasticd` 2.8.2 ar naujesnė versija, perduodamą per tinklą. Mazgas jį priima tik iš mazgo, kurio viešasis raktas yra jo sąraše **Saugumas → Administratoriaus raktas** — to paties sąrašo, kurį naudoja nuotolinis administravimas. Apvalkalas išjungtas, kol mazgo operatorius jo neįjungia nustatydamas `DMShell: true` skyriuje `Security` savo `config.yaml` faile. Programa pirmiausia pradeda administravimo sesiją, jei jos nėra, o kortelės antraštė rodo, ar ji aktyvi. Eilutė gali pasirodyti bet kuriame `meshtasticd` mazge, dar prieš tai, kai programa sužino jo programinės įrangos versiją; senesnis mazgas atmeta apvalkalą, kai jis atidaromas. Terminalas užima visą langą. Jei mazgas niekada neatsako, ekrane po minutės tai pasakoma; mazgas su išjungtu apvalkalu neatsako niekaip.

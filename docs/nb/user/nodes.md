@@ -291,14 +291,6 @@ Når en nodes maskinvare er gjenkjent, viser detaljvisningen navnet på enheten 
 
 Merkelappen følger alltid merket, så status formidles aldri bare med farge.
 
-### Enhetslenker («Jeg vil ha en»)
-
-Når en nodes maskinvare er gjenkjent, viser detaljvisningen en sammenleggbar seksjon **«Jeg vil ha en»** med lenker til steder der du kan kjøpe eller lese mer om enheten: leverandørens produktside, produktvarianter og regionale markedsplassoppføringer (som AliExpress, Amazon og støttede forhandlere), filtrert til landet ditt. Hver lenke åpnes via omdirigeringstjenesten `msh.to`. Enheter uten tilhørende lenker viser ikke seksjonen.
-
-En fullstendig, søkbar katalog over alle lenker finnes også under **Innstillinger → Enhetslenker**. Elementet er skjult mens du har Innstillinger åpne for en ekstern node.
-
-Noen av disse er tilknyttede lenker. Begge stedene sier det over lenkene: produktlenker kan være tilknyttede lenker, og kjøp kan gi Meshtastic en provisjon.
-
 ### Fjernskall
 
 **Åpne terminal**, i nodens kort **Administrasjon**, åpner et skall på en Linux-node som kjører `meshtasticd` 2.8.2 eller nyere, sendt over meshnettet. Noden godtar det bare fra en node hvis offentlige nøkkel står i listen **Sikkerhet → Admin-nøkkel**, den samme listen fjernadministrasjon bruker. Skallet er av med mindre nodens operatør slår det på, med `DMShell: true` under `Security` i `config.yaml`. Appen starter først den administrative økten hvis det ikke finnes en, og tittelen på kortet viser om den er aktiv. Raden kan vises på alle `meshtasticd`-noder før appen kjenner fastvareversjonen; en eldre node avviser skallet når det åpnes. Terminalen tar hele vinduet. Hvis noden aldri svarer, sier skjermen det etter ett minutt; en node med skallet av svarer ikke i det hele tatt.

@@ -291,14 +291,6 @@ Když je hardware uzlu rozpoznán, náhled podrobností pojmenuje zařízení a 
 
 Štítek vždy doprovází značku, takže stav není předáván jen barvou.
 
-### Odkazy na zařízení („Chci jedno“)
-
-Když je hardware uzlu rozpoznán, náhled podrobností zobrazuje sbalitelnou sekci **„Chci jedno“** s odkazy, kde si zařízení koupit nebo se o něm dozvědět víc: stránka produktu u prodejce, varianty produktu a regionální nabídky na tržištích (například AliExpress, Amazon a podporovaní prodejci), filtrované podle vaší země. Každý odkaz se otevírá přes přesměrovací službu `msh.to`. Zařízení bez odpovídajících odkazů sekci nezobrazují.
-
-Úplný prohledatelný adresář všech odkazů je také v **Nastavení → Odkazy na zařízení**. Položka je skrytá, když máte otevřené nastavení vzdáleného uzlu.
-
-Některé z těchto odkazů jsou přidružené. Obě místa to říkají nad odkazy: produktové odkazy mohou být přidružené a nákupy mohou přinést Meshtastic provizi.
-
 ### Vzdálený shell
 
 **Otevřít terminál** v kartě **Administrace** uzlu otevře shell na uzlu s Linuxem, na kterém běží `meshtasticd` 2.8.2 nebo novější, přenášený přes mesh. Uzel jej přijme jen od uzlu, jehož veřejný klíč je v jeho seznamu **Zabezpečení → Administrátorský klíč**, tedy stejném seznamu, který používá vzdálená správa. Shell je vypnutý, dokud ho provozovatel uzlu nezapne volbou `DMShell: true` v sekci `Security` v jeho `config.yaml`. Aplikace nejdřív spustí administrátorskou relaci, pokud žádná není, a nadpis karty ukazuje, zda je aktivní. Řádek se může objevit u libovolného uzlu `meshtasticd` dřív, než aplikace zná jeho verzi firmwaru; starší uzel shell při otevření odmítne. Terminál zabere celé okno. Pokud uzel nikdy neodpoví, obrazovka to řekne po minutě; uzel s vypnutým shellem neodpoví vůbec.

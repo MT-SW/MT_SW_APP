@@ -2,6 +2,7 @@
 ## new | Uudet toiminnot
 - **Salasana Multiplexer TCP/BT:lle (oletuksena pois).** MT_SW-toiminnot → Yhteyskeskus → Multiplexer TCP/BT → „Käyttösalasana“. MT_SW-sovellukset, viralliset sovellukset ja virallinen verkkosivu pyytävät sitä itse; muut ohjelmat eivät ehkä osaa tätä, jolloin ne eivät yhdistä.
 ## better | Parannukset
+- Solmun tiedoista on poistettu kauppalinkkejä sisältänyt ”Haluan tällaisen” -osio.
 - Toisen henkilön kanavaviestissä (valikko pitkällä painalluksella) „Tarkista internetistä“ näyttää saman pilvikuvakkeen kuin omassa viestissä.
 - Toisen henkilön kanavaviestin yhdyskäytävät näkyvät myös napauttamalla kuplan alla olevaa signaali- tai hyppyriviä; vastaus ilmestyy heti sinne.
 - Viestikenttä on kirjoittaessa vähemmän läpinäkyvä.

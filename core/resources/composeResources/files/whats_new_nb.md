@@ -2,6 +2,7 @@
 ## new | Nye funksjoner
 - **Passord for Multiplexer TCP/BT (av som standard).** MT_SW-funksjoner → Tilkoblingssenter → Multiplexer TCP/BT → «Tilgangspassord». MT_SW-appene, de offisielle appene og den offisielle nettsiden ber om det selv; andre programmer klarer kanskje ikke det, og da kobler de seg ikke til.
 ## better | Forbedringer
+- Delen «Jeg vil ha en» med butikklenker er fjernet fra nodedetaljene.
 - «Sjekk på internett» for andres kanalmelding (menyen ved langt trykk) har samme skyikon som for din egen.
 - Gatewayene for en annens kanalmelding vises også når du trykker på linjen med signal eller hopp under boblen; svaret kommer på samme sted.
 - Meldingsfeltet er mindre gjennomsiktig mens du skriver.

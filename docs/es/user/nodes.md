@@ -291,14 +291,6 @@ Cuando se reconoce el hardware de un nodo, la vista de detalle indica el disposi
 
 La etiqueta siempre acompaña a la marca, así que el estado nunca se transmite solo con el color.
 
-### Enlaces de dispositivo («Lo quiero»)
-
-Cuando se reconoce el hardware de un nodo, la vista de detalle muestra una sección plegable **«Lo quiero»** con enlaces a sitios donde comprar o informarse sobre ese dispositivo: la página de producto del fabricante, las variantes del producto y los anuncios de mercados regionales (como AliExpress, Amazon y distribuidores compatibles), filtrados por tu país. Cada enlace se abre a través del servicio de redirección `msh.to`. Los dispositivos sin enlaces coincidentes no muestran la sección.
-
-Un directorio completo y navegable de todos los enlaces también está disponible en **Ajustes → Enlaces de dispositivos**. El elemento está oculto mientras tienes abiertos los Ajustes de un nodo remoto.
-
-Algunos de estos son enlaces de afiliado. Ambos lugares lo indican encima de los enlaces: los enlaces de producto pueden ser de afiliado, y las compras pueden generar una comisión para Meshtastic.
-
 ### Shell remota
 
 **Abrir terminal**, en la tarjeta **Administración** del nodo, abre un shell en un nodo Linux que ejecuta `meshtasticd` 2.8.2 o posterior, transportado por la malla. El nodo solo lo acepta desde un nodo cuya clave pública esté en su lista **Seguridad → Clave de administrador**, la misma lista que usa la administración remota. El shell está desactivado a menos que el operador del nodo lo active, con `DMShell: true` bajo `Security` en su `config.yaml`. La app inicia primero esa sesión de administración si no hay una, y el título de la tarjeta muestra si está activa. La fila puede aparecer en cualquier nodo `meshtasticd` antes de que la app conozca su versión de firmware; un nodo más antiguo rechaza el shell al abrirlo. El terminal ocupa toda la ventana. Si el nodo nunca responde, la pantalla lo indica tras un minuto; un nodo con el shell desactivado no responde nada.

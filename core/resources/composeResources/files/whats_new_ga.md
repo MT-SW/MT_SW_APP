@@ -2,6 +2,7 @@
 ## new | Gnéithe nua
 - **Pasfhocal do Multiplexer TCP/BT (as ar dtús).** Gnéithe MT_SW → Lárionad nasc → Multiplexer TCP/BT → „Pasfhocal rochtana”. Iarrann aipeanna MT_SW, na haipeanna oifigiúla agus an leathanach gréasáin oifigiúil an pasfhocal leo féin; is féidir nach mbeidh clár eile in ann é sin a dhéanamh, agus ansin ní nascfar é.
 ## better | Feabhsuithe
+- Baineadh an rannán „Ba mhaith liom ceann“ le naisc siopaí ó shonraí an nóid.
 - Tá an deilbhín scamaill céanna ar „Seiceáil ar an idirlíon” do theachtaireacht cainéil duine eile (roghchlár an bhrú fhada) agus ar do theachtaireacht féin.
 - Taispeántar geataí teachtaireachta cainéil duine eile freisin nuair a bhuailtear an líne comharthaí nó hops faoin bholgán; tá an freagra le feiceáil díreach ansin.
 - Tá réimse na teachtaireachta níos lú trédhearcach agus tú ag scríobh.

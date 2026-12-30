@@ -291,14 +291,6 @@ Innbyggðir stöðuvísar sýna helstu mælikvarða í fljótu bragði:
 
 Merkimiðinn fylgir alltaf merkinu, þannig að stöðunni er aldrei miðlað með lit einum saman.
 
-### Tenglar á tæki („Mig langar í eitt“)
-
-Þegar vélbúnaður hnúts er þekktur sýnir upplýsingasýnin fellanlegan hluta **„Mig langar í eitt“** með tenglum á staði þar sem hægt er að kaupa tækið eða fræðast meira um það: vörusíðu framleiðandans, afbrigði vörunnar og svæðisbundnar sölusíður (svo sem AliExpress, Amazon og studdir söluaðilar), síaðar eftir landinu þínu. Hver tengill opnast í gegnum endurbeiningarþjónustuna `msh.to`. Tæki án samsvarandi tengla sýna ekki hlutann.
-
-Heildarskrá yfir alla tengla sem hægt er að fletta í er einnig aðgengileg undir **Stillingar → Tenglar á tæki**. Atriðið er falið meðan þú hefur Stillingar opnar fyrir fjarhnút.
-
-Sumir þessara tengla eru samstarfstenglar. Báðir staðir segja það fyrir ofan tenglana: vöru tenglar geta verið samstarfstenglar, og kaup geta fært Meshtastic þóknun.
-
 ### Fjarskel
 
 **Opna flugstöð**, á kortinu **Stjórnun** hnútsins, opnar skel á Linux-hnúti sem keyrir `meshtasticd` 2.8.2 eða nýrri, flutta yfir mesh-netið. Hnúturinn tekur aðeins við henni frá hnút sem almenni lykillinn er á listanum **Öryggi → Stjórnunarlykill**, sami listinn og fjarstjórnun notar. Skelin er óvirk nema rekstraraðili hnútsins kveiki á henni, með `DMShell: true` undir `Security` í `config.yaml` hans. Appið ræsir þá stjórnunarlotu fyrst ef hún er ekki til staðar, og titill kortsins sýnir hvort hún er virk. Röðin getur birst á hvaða `meshtasticd` hnút sem er áður en appið þekkir útgáfu fastbúnaðar hans; eldri hnútur hafnar skelinni þegar hún opnast. Flugstöðin tekur allan gluggann. Ef hnúturinn svarar aldrei segir skjárinn það eftir eina mínútu; hnútur með slökkta skel svarar engu.

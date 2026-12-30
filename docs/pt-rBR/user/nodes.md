@@ -291,14 +291,6 @@ Quando o hardware de um nó é reconhecido, a visão de detalhes informa o nome 
 
 O rótulo sempre acompanha a marca, então a situação nunca é transmitida só pela cor.
 
-### Links do dispositivo ("Quero um")
-
-Quando o hardware de um nó é reconhecido, a visão de detalhes mostra uma seção recolhível **"Quero um"** com links para lugares onde comprar ou saber mais sobre esse dispositivo: a página de produto do fabricante, variantes do produto e anúncios de marketplaces regionais (como AliExpress, Amazon e lojas parceiras), filtrados para o seu país. Cada link abre pelo serviço de redirecionamento `msh.to`. Dispositivos sem links correspondentes não mostram a seção.
-
-Um diretório completo e navegável de todos os links também fica disponível em **Configurações → Links de dispositivos**. O item fica oculto enquanto você estiver com as Configurações abertas para um nó remoto.
-
-Alguns desses são links de afiliados. Os dois lugares avisam isso acima dos links: links de produtos podem ser de afiliados, e compras podem render uma comissão para a Meshtastic.
-
 ### Shell remoto
 
 **Abrir terminal**, no cartão **Administração** do nó, abre um shell em um nó Linux que roda `meshtasticd` 2.8.2 ou mais recente, transportado pela mesh. O nó aceita somente de um nó cuja chave pública esteja na lista **Segurança → Chave de administrador** dele, a mesma lista que a administração remota usa. O shell fica desligado a menos que o operador do nó o ative, com `DMShell: true` em `Security` no `config.yaml` dele. O aplicativo inicia primeiro a sessão de administrador, se ainda não houver uma, e o título do cartão mostra se ela está ativa. A linha pode aparecer em qualquer nó `meshtasticd` antes de o aplicativo conhecer a versão do firmware; um nó mais antigo recusa o shell quando ele é aberto. O terminal ocupa a janela inteira. Se o nó nunca responder, a tela avisa depois de um minuto; um nó com o shell desligado não responde nada.

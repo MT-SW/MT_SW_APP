@@ -281,14 +281,6 @@ Nuair a aithnítear crua-earraí nóid, luaitear an gléas sa radharc mionsonra�
 
 Tagann an lipéad i gcónaí leis an marc, mar sin ní chuirtear an stádas in iúl le dath amháin.
 
-### Naisc ghléis ("Ba mhaith liom ceann")
-
-Nuair a aithnítear crua-earraí nóid, taispeánann an radharc mionsonraí cuid inbhailte **"Ba mhaith liom ceann"** ag nascadh le háiteanna ina gceannaíonn tú an gléas sin nó ar a dtuilleann tú tuilleadh eolais faoi: leathanach táirge an díoltóra, athróga táirge, agus liostaí margaidh réigiúnacha (mar AliExpress, Amazon, agus miondíoltóirí tacaithe), scagtha de réir do thíre. Oscailtear gach nasc tríd an tseirbhís athsheolta `msh.to`. Ní thaispeánann gléasanna gan naisc chomhoiriúnacha an chuid.
-
-Tá eolaire iomlán inbhrabhsáilte de gach nasc ar fáil freisin ag **Socruithe → Naisc Gléis**. Tá an mír folaithe fad a bhíonn Socruithe oscailte agat do nód cianda.
-
-Is naisc chumasctha cuid acu. Deir an dá áit sin os cionn na naisc: féadfaidh naisc táirge a bheith ina naisc chumasctha, agus féadfaidh ceannacháin Meshtastic coimisiún a thuilleamh.
-
 ### Sliogán cianda
 
 Osclaíonn **Oscail an teirminéal**, sa chárta **Riaradh** de nód, sliogán ar nód Linux a rith `meshtasticd` 2.8.2 nó níos nuaí, a iompraítear thar an mogall. Glacann an nód leis ach amháin ó nód a bhfuil a eochair phoiblí sa liosta **Slándáil → Eochair riaracháin** aige, an liosta céanna a úsáideann riarachán cianda. Tá an sliogán as cumas mura gcasann oibreoir an nóid air, le `DMShell: true` faoi `Security` ina `config.yaml`. Tosaíonn an aip seisiún an riaracháin sin ar dtús mura bhfuil ann cheana, agus taispeánann teideal an chárta an bhfuil sé gníomhach. Is féidir an líne a bheith le feiceáil ar aon nód `meshtasticd` sula n-aithníonn an aip a leagan firmware; diúltaíonn nód níos sine don sliogán nuair a oscailtear é. Glacann an teirminéal an fhuinneog ar fad. Mura bhfreagraíonn an nód riamh, deir an scáileán é tar éis nóiméid; ní fhreagraíonn nód a bhfuil an sliogán as cumas aige ar chor ar bith.

@@ -281,14 +281,6 @@ Kun solmun laitteisto tunnistetaan, tietonäkymä nimeää laitteen ja merkitsee
 
 Merkin kanssa näkyy aina teksti, joten tila ei välity pelkällä värillä.
 
-### Laitelinkit ("Haluan yhden")
-
-Kun solmun laitteisto tunnistetaan, tietonäkymä näyttää taitettavan osion **"Haluan yhden"**, jossa on linkit paikkoihin, joista laitteen voi ostaa tai josta siitä voi lisätä tietoa: valmistajan tuotesivu, tuotevariantit ja alueelliset markkinapaikkailmoitukset (kuten AliExpress, Amazon ja tuetut jälleenmyyjät), suodatettuna maasi mukaan. Jokainen linkki avautuu `msh.to`-uudelleenohjauspalvelun kautta. Laitteilla, joille ei ole sopivia linkkejä, osiota ei näytetä.
-
-Täydellinen selattava hakemisto kaikista linkeistä on myös kohdassa **Asetukset → Laitelinkit**. Kohta on piilotettu, kun avaat asetukset etäsolmulle.
-
-Osa linkeistä on kumppanilinkkejä. Molemmat paikat kertovat tästä linkkien yläpuolella: tuotelinkit voivat olla kumppanilinkkejä, ja ostoksista voi saada Meshtasticille palkkion.
-
 ### Etäkuori
 
 **Avaa pääte**, solmun **Ylläpito**-kortissa, avaa komentokehotteen Linux-solmulle, jossa on `meshtasticd` 2.8.2 tai uudempi. Yhteys kulkee verkon kautta. Solmu hyväksyy sen vain solmulta, jonka julkinen avain on sen **Turvallisuus → Ylläpitäjän avain** -listalla, samalla listalla kuin etähallinta käyttää. Kuori on pois päältä, ellei solmun ylläpitäjä kytke sitä päälle asettamalla `config.yaml`-tiedoston kohtaan `Security` rivin `DMShell: true`. Sovellus käynnistää ensin ylläpitoistunnon, jos sellaista ei ole, ja kortin otsikko kertoo, onko se aktiivinen. Rivi voi näkyä millä tahansa `meshtasticd`-solmulla ennen kuin sovellus tietää sen laiteohjelmaversion; vanhempi solmu kieltäytyy kuoresta, kun se avataan. Pääte vie koko ikkunan. Jos solmu ei koskaan vastaa, näyttö kertoo siitä minuutin kuluttua; solmu, jonka kuori on pois päältä, ei vastaa mitään.

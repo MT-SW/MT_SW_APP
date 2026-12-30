@@ -291,14 +291,6 @@ Wanneer de hardware van een node wordt herkend, noemt de detailweergave het appa
 
 Het label staat altijd naast de markering, zodat de status nooit alleen door kleur wordt overgebracht.
 
-### Apparaatlinks ("Ik wil er een")
-
-Wanneer de hardware van een node wordt herkend, toont de detailweergave een inklapbare sectie **"Ik wil er een"** met links naar plaatsen om het apparaat te kopen of er meer over te leren: de productpagina van de verkoper, productvarianten en regionale marktplaatsvermeldingen (zoals AliExpress, Amazon en ondersteunde winkels), gefilterd op je land. Elke link opent via de redirectdienst `msh.to`. Apparaten zonder passende links tonen de sectie niet.
-
-Een volledige, doorzoekbare map van alle links is ook beschikbaar via **Instellingen → Apparaatlinks**. Het item is verborgen terwijl je de instellingen voor een externe node open hebt.
-
-Sommige van deze links zijn partnerlinks. Beide plaatsen zeggen dat boven de links: productlinks kunnen partnerlinks zijn, en aankopen kunnen Meshtastic een commissie opleveren.
-
 ### Externe shell
 
 **Terminal openen**, in de kaart **Beheer** van de node, opent een shell op een Linux-node met `meshtasticd` 2.8.2 of nieuwer, verstuurd via het mesh. De node accepteert hem alleen van een node wiens publieke sleutel in zijn lijst **Beveiliging → Admin key** staat, dezelfde lijst die externe beheer gebruikt. De shell staat uit tenzij de beheerder van de node hem aanzet, met `DMShell: true` onder `Security` in zijn `config.yaml`. De app start eerst die beheersessie als er nog geen is, en de titel van de kaart laat zien of die actief is. De rij kan op elke `meshtasticd`-node verschijnen voordat de app de firmwareversie kent; een oudere node weigert de shell wanneer die wordt geopend. De terminal neemt het hele venster in. Antwoordt de node nooit, dan zegt het scherm dat na een minuut; een node met de shell uit antwoordt niets.

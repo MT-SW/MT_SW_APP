@@ -2,6 +2,7 @@
 ## new | Uued funktsioonid
 - **Parool Multiplexer TCP/BT jaoks (vaikimisi väljas).** MT_SW features → Ühenduste keskus → Multiplexer TCP/BT → „Juurdepääsuparool“. MT_SW rakendused, ametlikud rakendused ja ametlik veebileht küsivad seda ise; teised programmid ei pruugi seda osata ja siis nad ei ühendu.
 ## better | Täiustused
+- Sõlme üksikasjadest eemaldati jaotis „Tahan ühte“ poodide linkidega.
 - Teise inimese kanalisõnumi puhul (menüü pikal vajutusel) on „Kontroll internetis“ sama pilvikoon kui oma sõnumi puhul.
 - Teise inimese kanalisõnumi väravad kuvatakse ka sõnumimulli all oleva signaali- või hüpperea puudutamisel; vastus ilmub kohe sinna.
 - Sõnumi väli on kirjutamise ajal vähem läbipaistev.

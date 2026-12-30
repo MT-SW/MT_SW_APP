@@ -281,14 +281,6 @@ Kui sõlme riistvara on tuvastatud, nimetab üksikasjavaade seadme ja märgib se
 
 Silt käib alati märgi kaasas, seega staatust ei edastata ainult värviga.
 
-### Seadme lingid („Tahan ühte")
-
-Kui sõlme riistvara on tuvastatud, näitab üksikasjade vaade kokkuklapitavat jaotist **„Tahan ühte"**, mis viitab kohtadele, kust seadet osta või millest rohkem teada saada: tootja tootelehele, tootevariantidele ja piirkondlikele turuplatsi kirjetele (nagu AliExpress, Amazon ja toetatud jaemüüjad), filtreeritud sinu riigi järgi. Iga link avaneb läbi ümbersuunamisteenuse `msh.to`. Seadmetel, millele vastavaid linke pole, jaotist ei kuvata.
-
-Täielik sirvitav kataloog kõigist linkidest on samuti kättesaadav **Seaded → Seadme lingid** all. Kirje on peidetud, kui oled kaugsõlme seadistused avanud.
-
-Osa neist on partnerlingid. Mõlemad kohad ütlevad seda linkide kohal: tootelingid võivad olla partnerlingid ning ostud võivad tuua projektile provisjoni.
-
 ### Kaugkäsurida
 
 **Ava terminal** sõlme kaardil **Administreerimine** avab käsurea Linuxi sõlmel, mis töötab `meshtasticd` versiooniga 2.8.2 või uuemaga, edastatuna kärgvõrgu kaudu. Sõlm aktsepteerib seda ainult sõlmelt, mille avalik võti on tema nimekirjas **Security → Admin key**, sama nimekiri, mida kasutatakse kaughalduseks. Käsurida on välja lülitatud, kuni sõlme haldaja selle sisse lülitab, käsuga `DMShell: true` jaotises `Security` failis `config.yaml`. Rakendus alustab selleks esmalt administraatori seanssi, kui seda pole, ja kaardi pealkiri näitab, kas see on aktiivne. Rida võib ilmuda igal `meshtasticd` sõlmel enne, kui rakendus teab selle püsivara versiooni; vanem sõlm keeldub käsureast seansi avamisel. Terminal võtab kogu akna. Kui sõlm ei vasta kunagi, ütleb ekraan seda ühe minuti pärast; sõlm, millel käsurida on välja lülitatud, ei vasta üldse.

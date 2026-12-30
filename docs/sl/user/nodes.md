@@ -281,14 +281,6 @@ Ko je strojna oprema vozlišča prepoznana, pogled s podrobnostmi imenuje naprav
 
 Oznaka vedno spremlja značko, zato stanje ni podano samo z barvo.
 
-### Povezave do naprave („Želim jo“)
-
-Kadar je strojna oprema vozlišča prepoznana, pogled s podrobnostmi prikaže zložljiv razdelek **„Želim jo“**, ki vodi na mesta, kjer lahko napravo kupite ali o njej preberete več: stran izdelka pri proizvajalcu, različice izdelka in regionalne tržnice (na primer AliExpress, Amazon in podprti trgovci), filtrirane glede na vašo državo. Vsaka povezava se odpre prek preusmeritvene storitve `msh.to`. Naprave brez ustreznih povezav tega razdelka nimajo.
-
-Popoln, pregleden imenik vseh povezav je na voljo na **Nastavitve → Povezave naprav**. Element je skrit, medtem ko imate odprte nastavitve za oddaljeno vozlišče.
-
-Nekatere od teh so partnerske povezave. Obe mesti to povesta nad povezavami: povezave do izdelkov so lahko partnerske, nakupi pa lahko Meshtasticu prinesejo provizijo.
-
 ### Oddaljena lupina
 
 **Odpri terminal** v kartici **Administracija** vozlišča odpre lupino na Linux vozlišču, ki poganja `meshtasticd` 2.8.2 ali novejši, prenesno prek mesh mreže. Vozlišče jo sprejme samo od vozlišča, čigar javni ključ je na njegovem seznamu **Varnost → Administratorski ključ**, to je isti seznam, ki ga uporablja oddaljena administracija. Lupina je izklopljena, dokler je upravljavec vozlišča ne vklopi z `DMShell: true` pod `Security` v njegovi datoteki `config.yaml`. Aplikacija najprej zažene to skrbniško sejo, če ta ne obstaja, naslov kartice pa pove, ali je aktivna. Vrstica se lahko prikaže na katerem koli vozlišču `meshtasticd`, preden aplikacija pozna njegovo različico firmwarea; starejše vozlišče ob odprtju lupino zavrne. Terminal zavzame celotno okno. Če vozlišče nikoli ne odgovori, zaslon to po minuti pove; vozlišče z izklopljeno lupino ne odgovori nikoli.

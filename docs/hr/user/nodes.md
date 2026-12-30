@@ -281,14 +281,6 @@ Kad se hardver čvora prepozna, pregled pojedinosti imenuje uređaj i označava 
 
 Oznaka uvijek prati oznaku, pa se status nikad ne prenosi samo bojom.
 
-### Poveznice na uređaj ("Želim jedan")
-
-Kad je hardver čvora prepoznat, pregled pojedinosti prikazuje sklopivi odjeljak **„Želim jedan”** s poveznicama na mjesta gdje možete kupiti uređaj ili saznati više o njemu: stranicu proizvoda proizvođača, varijante proizvoda i oglase na regionalnim tržištima (kao AliExpress, Amazon i podržani trgovci), filtrirane za Vašu zemlju. Svaka se poveznica otvara preko preusmjeravajuće usluge `msh.to`. Uređaji bez odgovarajućih poveznica nemaju taj odjeljak.
-
-Potpuni pregledni imenik svih poveznica dostupan je i pod **Postavke → Poveznice uređaja**. Stavka je skrivena dok su postavke otvorene za udaljeni čvor.
-
-Neke od ovih poveznica su partnerske. Na oba mjesta to stoji iznad poveznica: poveznice proizvoda mogu biti partnerske, a kupnje mogu donijeti proviziju za Meshtastic.
-
 ### Udaljena ljuska
 
 **Otvori terminal**, u kartici **Administracija** čvora, otvara ljusku na Linux čvoru koji radi `meshtasticd` 2.8.2 ili noviji, prenesenu preko mreže. Čvor je prihvaća samo od čvora čiji je javni ključ na njegovom popisu **Sigurnost → Administratorski ključ**, istom popisu koji koristi daljinska administracija. Ljuska je isključena dok njezin operater ne uključi `DMShell: true` pod `Security` u svojoj `config.yaml`. Aplikacija prvo pokreće tu administratorsku sesiju ako ne postoji, a naslov kartice pokazuje je li aktivna. Redak se može pojaviti na svakom čvoru `meshtasticd` prije nego aplikacija zna njegovu verziju firmwarea; stariji čvor odbija ljusku kad se otvori. Terminal zauzima cijeli prozor. Ako čvor nikad ne odgovori, zaslon to kaže nakon minute; čvor s isključenom ljuskom ne odgovara ništa.

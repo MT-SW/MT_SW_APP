@@ -2,6 +2,7 @@
 ## new | Naujos funkcijos
 - **Slaptažodis Multiplexer TCP/BT (pagal numatytuosius išjungtas).** MT_SW funkcijos → Jungčių centras → Multiplexer TCP/BT → „Prieigos slaptažodis“. MT_SW programėlės, oficialios programėlės ir oficiali tinklalapis jo prašo patys; kitos programos to gali nemokėti ir tada neprisijungs.
 ## better | Patobulinimai
+- Iš mazgo informacijos pašalintas skyrius „Noriu tokio“ su parduotuvių nuorodomis.
 - Kito vartotojo kanalo žinutei (meniu ilgu paspaudimu) „Patikrinti internete“ rodo tą pačią debesies piktogramą kaip ir savo žinutei.
 - Kito žmogaus kanalo žinutės vartus parodysite ir palietę po burbulu esančią signalo arba šuolių eilutę; atsakymas pasirodo toje pačioje vietoje.
 - Rašant žinutės laukas yra mažiau permatomas.

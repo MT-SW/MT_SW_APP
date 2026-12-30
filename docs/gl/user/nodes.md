@@ -291,14 +291,6 @@ Cando se recoñece o hardware dun nodo, a vista de detalles indica o nome do dis
 
 A etiqueta acompaña sempre á marca, así que o estado nunca se transmite só pola cor.
 
-### Ligazóns do dispositivo («Quéroo»)
-
-Cando se recoñece o hardware dun nodo, a vista de detalles mostra unha sección **«Quéroo»** que se pode pregar, con ligazóns para comprar ou saber máis sobre ese dispositivo: a páxina do produto do fabricante, as variantes do produto e as fichas dos mercados rexionais (como AliExpress, Amazon e os comercios admitidos), filtradas polo teu país. Cada ligazón ábrese mediante o servizo de redirección `msh.to`. Os dispositivos sen ligazóns coincidentes non mostran a sección.
-
-Tamén hai un directorio completo e navegable de todas as ligazóns en **Axustes → Ligazóns de dispositivos**. O elemento está oculto mentres tes abertos os axustes dun nodo remoto.
-
-Algunhas destas son ligazóns de afiliado. Os dous lugares dío enriba das ligazóns: as ligazóns de produtos poden ser de afiliado, e as compras poden darlle a MT_SW unha comisión.
-
 ### Shell remoto
 
 **Abrir terminal**, na tarxeta **Administración** do nodo, abre un shell nun nodo Linux que executa `meshtasticd` 2.8.2 ou posterior, transportado pola malla. O nodo acéptao só desde un nodo cuxa clave pública estea na súa lista **Seguridade → Clave de administrador**, a mesma lista que usa a administración remota. O shell está desactivado salvo que o operador do nodo o active, con `DMShell: true` en `Security` no seu `config.yaml`. A aplicación inicia antes esa sesión de administración se non existe unha, e o título da tarxeta mostra se está activa. A fila pode aparecer en calquera nodo `meshtasticd` antes de que a aplicación coñeza a súa versión de firmware; un nodo máis antigo rexeita o shell ao abrirse. O terminal ocupa toda a xanela. Se o nodo nunca responde, a pantalla di iso ao cabo dun minuto; un nodo con shell desactivado non responde nada.

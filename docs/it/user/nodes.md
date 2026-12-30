@@ -291,14 +291,6 @@ Quando l'hardware di un nodo viene riconosciuto, la vista di dettaglio ne indica
 
 L'etichetta accompagna sempre il marchio, così lo stato non viene comunicato solo dal colore.
 
-### Link al dispositivo ("Lo voglio")
-
-Quando l'hardware di un nodo viene riconosciuto, la vista di dettaglio mostra una sezione **"Lo voglio"** comprimibile con i link ai luoghi dove acquistare o saperne di più su quel dispositivo: la pagina del prodotto del produttore, le varianti del prodotto e gli annunci dei mercati regionali (come AliExpress, Amazon e i rivenditori supportati), filtrati per il tuo paese. Ogni link si apre tramite il servizio di reindirizzamento `msh.to`. I dispositivi senza link corrispondenti non mostrano la sezione.
-
-Un elenco completo e consultabile di tutti i link è disponibile anche in **Impostazioni → Link dei dispositivi**. La voce è nascosta mentre hai aperte le Impostazioni di un nodo remoto.
-
-Alcuni di questi sono link di affiliazione. Entrambi i luoghi lo dicono sopra i link: i link ai prodotti possono essere link di affiliazione, e gli acquisti possono far guadagnare a Meshtastic una commissione.
-
 ### Shell remota
 
 **Apri terminale**, nella scheda **Amministrazione** del nodo, apre una shell su un nodo Linux che esegue `meshtasticd` 2.8.2 o successivo, trasportata attraverso la mesh. Il nodo l'accetta solo da un nodo la cui chiave pubblica è nell'elenco **Sicurezza → Chiave admin** dello stesso nodo, lo stesso elenco usato dall'amministrazione remota. La shell è disattivata finché l'operatore del nodo non la attiva, con `DMShell: true` sotto `Security` nel suo `config.yaml`. L'app avvia prima quella sessione di amministrazione se non ce n'è una, e il titolo della scheda mostra se è attiva. La riga può comparire su qualsiasi nodo `meshtasticd` prima che l'app conosca la sua versione del firmware; un nodo più vecchio rifiuta la shell quando viene aperta. Il terminale occupa tutta la finestra. Se il nodo non risponde mai, la schermata lo dice dopo un minuto; un nodo con la shell disattivata non risponde affatto.

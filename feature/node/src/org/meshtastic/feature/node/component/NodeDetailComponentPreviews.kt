@@ -469,30 +469,3 @@ fun NodeDetailsSectionWithMakerDeviceHeroPreview() {
         }
     }
 }
-
-@PreviewLightDark
-@Composable
-private fun DeviceLinksSectionPreview() {
-    val links =
-        listOf(
-            org.meshtastic.core.model.DeviceLink(
-                shortCode = "heltec-v3",
-                description = "Heltec V3",
-                isVendor = true,
-                targets = listOf("heltec-v3"),
-            ),
-            org.meshtastic.core.model.DeviceLink(
-                shortCode = "rokland-heltec-v3",
-                description = "Rokland",
-                regions = listOf("US"),
-                targets = listOf("heltec-v3"),
-            ),
-            org.meshtastic.core.model.DeviceLink(
-                shortCode = "heltec-v3_aliexpress",
-                description = "AliExpress",
-                regions = emptyList(),
-                targets = listOf("heltec-v3"),
-            ),
-        )
-    AppTheme { Surface { DeviceLinksSection(links = links) } }
-}

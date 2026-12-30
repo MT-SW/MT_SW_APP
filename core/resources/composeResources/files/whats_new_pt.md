@@ -2,6 +2,7 @@
 ## new | Novas funcionalidades
 - **Palavra-passe para Multiplexer TCP/BT (desligada por predefinição).** Funcionalidades MT_SW → Centro de ligações → Multiplexer TCP/BT → «Palavra-passe de acesso». As apps MT_SW, as apps oficiais e a página oficial na web pedem-na por si mesmas; outros programas podem não o conseguir e, então, não se ligarão.
 ## better | Melhorias
+- A secção «Quero um» com ligações para lojas foi retirada dos detalhes do nó.
 - «Verificar na internet» para a mensagem de outra pessoa num canal (o menu de toque longo) tem o mesmo ícone de nuvem que para a sua própria.
 - Os gateways de uma mensagem de canal de outra pessoa também aparecem ao tocar na linha do sinal ou dos saltos por baixo do balão; a resposta surge nesse local.
 - O campo de mensagem fica menos transparente enquanto escreve.

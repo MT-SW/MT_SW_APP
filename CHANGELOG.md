@@ -28,6 +28,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła.
 * Usunięte modele 3D urządzeń razem z bananem do porównania wielkości (prawa do modeli są zastrzeżone). Podgląd ekranu urządzenia bez własnej palety kolorów jest teraz biało-czarny.
 * „O aplikacji” → „Źródła funkcji” podaje też, do kogo należą obrazki urządzeń.
 * „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
@@ -1380,6 +1381,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* The “I want one” section with shop links is removed from node details.
 * The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.
 * "About" → "Feature sources" now also says who owns the device pictures.
 * “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.

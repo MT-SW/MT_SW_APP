@@ -56,7 +56,6 @@ import org.meshtastic.feature.node.component.ActiveAlertSection
 import org.meshtastic.feature.node.component.AdministrationSection
 import org.meshtastic.feature.node.component.AvailabilityHistorySection
 import org.meshtastic.feature.node.component.DeviceActions
-import org.meshtastic.feature.node.component.DeviceLinksSection
 import org.meshtastic.feature.node.component.DisplayNameSection
 import org.meshtastic.feature.node.component.NodeDetailsSection
 import org.meshtastic.feature.node.component.NodeMenuAction
@@ -151,9 +150,6 @@ fun NodeDetailList(
                         onAction(NodeDetailAction.HandleNodeMenuAction(NodeMenuAction.RequestUserInfo(node)))
                     },
                 )
-            }
-            if (uiState.metricsState.deviceLinks.isNotEmpty()) {
-                item { DeviceLinksSection(links = uiState.metricsState.deviceLinks) }
             }
             item {
                 if (!settled) {

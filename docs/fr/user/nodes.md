@@ -291,14 +291,6 @@ Lorsque le matériel d'un nœud est reconnu, la vue de détails nomme l'appareil
 
 L'étiquette accompagne toujours la marque, donc l'état n'est jamais transmis par la couleur seule.
 
-### Liens vers les appareils (« Je veux en avoir un »)
-
-Lorsque le matériel d'un nœud est reconnu, la vue de détails affiche une section repliable **« Je veux en avoir un »** qui renvoie vers des endroits où acheter ou en savoir plus sur cet appareil : la page produit du fabricant, les variantes du produit et les annonces des marketplaces régionales (comme AliExpress, Amazon et les revendeurs pris en charge), filtrées selon votre pays. Chaque lien passe par le service de redirection `msh.to`. Les appareils sans liens correspondants n'affichent pas cette section.
-
-Un répertoire complet et consultable de tous les liens est aussi disponible dans **Réglages → Liens vers les appareils**. L'élément est masqué pendant que vous avez les Réglages ouverts pour un nœud distant.
-
-Certains de ces liens sont des liens d'affiliation. Les deux endroits l'indiquent au-dessus des liens : les liens produits peuvent être des liens d'affiliation, et les achats peuvent rapporter une commission à Meshtastic.
-
 ### Shell distant
 
 **Ouvrir le terminal**, dans la carte **Administration** du nœud, ouvre un shell sur un nœud Linux qui exécute `meshtasticd` 2.8.2 ou plus récent, transporté par le mesh. Le nœud l'accepte uniquement depuis un nœud dont la clé publique figure dans sa liste **Sécurité → Clé d'administration**, la même liste que celle utilisée par l'administration à distance. Le shell est désactivé à moins que l'opérateur du nœud ne l'active avec `DMShell: true` sous `Security` dans son `config.yaml`. L'application lance d'abord cette session d'administration s'il n'y en a pas une, et le titre de la carte indique si elle est active. La ligne peut apparaître sur n'importe quel nœud `meshtasticd` avant que l'application connaisse sa version de firmware ; un nœud plus ancien refuse le shell à l'ouverture. Le terminal occupe toute la fenêtre. Si le nœud ne répond jamais, l'écran l'indique au bout d'une minute ; un nœud dont le shell est désactivé ne répond à rien.

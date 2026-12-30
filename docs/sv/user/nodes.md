@@ -291,14 +291,6 @@ När en nods maskinvara känns igen namnger detaljvyn enheten och markerar dess 
 
 Etiketten följer alltid med märket, så statusen förmedlas aldrig enbart med färg.
 
-### Enhetslänkar ("Jag vill ha en")
-
-När en nods maskinvara känns igen visar detaljvyn ett fällbart avsnitt **"Jag vill ha en"** med länkar till platser där du kan köpa eller läsa mer om enheten: tillverkarens produktsida, produktvarianter och regionala marknadsplatser (till exempel AliExpress, Amazon och stödda återförsäljare), filtrerade till ditt land. Varje länk öppnas via omdirigeringstjänsten `msh.to`. Enheter utan matchande länkar visar inte avsnittet.
-
-En fullständig, bläddringsbar katalog över alla länkar finns också under **Inställningar → Enhetslänkar**. Posten är dold medan du har Inställningar öppna för en fjärrnod.
-
-Några av dessa är affiliatelänkar. Båda platserna säger det ovanför länkarna: produktlänkar kan vara affiliatelänkar, och köp kan ge Meshtastic en provision.
-
 ### Fjärrskal
 
 **Öppna terminal**, i nodens kort **Administration**, öppnar ett skal på en Linux-nod som kör `meshtasticd` 2.8.2 eller nyare, överfört via meshet. Noden tar bara emot det från en nod vars publika nyckel finns i dess lista **Säkerhet → Admin-nyckel**, samma lista som fjärradministration använder. Skalet är av om operatören av noden inte slår på det, med `DMShell: true` under `Security` i dess `config.yaml`. Appen startar först administrationssessionen om det inte finns någon, och kortets titel visar om den är aktiv. Raden kan dyka upp på vilken `meshtasticd`-nod som helst innan appen känner till dess firmwareversion; en äldre nod vägrar skalet när det öppnas. Terminalen tar hela fönstret. Om noden aldrig svarar säger skärmen det efter en minut; en nod med skalet avstängt svarar inte alls.

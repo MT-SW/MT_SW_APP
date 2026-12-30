@@ -2,6 +2,7 @@
 ## new | Nouvelles fonctionnalités
 - **Mot de passe pour Multiplexer TCP/BT (désactivé par défaut).** Fonctionnalités MT_SW → Centre de connexions → Multiplexer TCP/BT → « Mot de passe d’accès ». Les applications MT_SW, les applications officielles et la page web officielle le demandent d’elles-mêmes ; d’autres programmes ne le peuvent peut-être pas et alors ne se connecteront pas.
 ## better | Améliorations
+- La section « J’en veux un » avec les liens vers des boutiques est retirée des détails du nœud.
 - « Vérifier sur internet » pour le message du canal d’un autre (le menu d’appui long) a la même icône de nuage que pour le vôtre.
 - Les passerelles d’un message de canal d’une autre personne s’affichent aussi en appuyant sur la ligne du signal ou des sauts sous la bulle ; la réponse apparaît juste là.
 - Le champ de message est moins transparent pendant la saisie.
