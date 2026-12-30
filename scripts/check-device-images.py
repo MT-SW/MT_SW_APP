@@ -1,55 +1,54 @@
 #!/usr/bin/env python3
-"""MT_SW: sprawdza obrazki urządzeń przy każdej migracji. Niczego nie pobiera poza nazwami plików.
+"""MT_SW: obrazki urządzeń przy każdej migracji. Wszystko na miejscu, bez internetu.
 
-Obrazki z web-flashera (public/img/devices) są (c) Meshtastic LLC, wszelkie prawa zastrzeżone: skrypt ich nie kopiuje.
+Aplikacja pokazuje tylko nasze rysunki z grafika-urzadzen/. Obrazki Meshtastic (flasher) są (c) Meshtastic LLC,
+wszelkie prawa zastrzeżone, i nie wolno ich pobierać ani wbudowywać. Skrypt kończy się błędem, gdy migracja
+przywróciła ich pobieranie lub pliki albo gdy kopie dla aplikacji są nieaktualne.
 
-    python3 scripts/check-device-images.py            # raport
-    python3 scripts/check-device-images.py --accept   # po obejrzeniu: zapamiętaj obecne pliki
+    python3 scripts/check-device-images.py
 """
 
 import json
 import pathlib
+import subprocess
 import sys
-import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARDWARE = ROOT / "androidApp/src/main/assets/device_hardware.json"
-KNOWN = ROOT / "scripts/device-images-known.txt"
-LISTING = "https://api.github.com/repos/meshtastic/web-flasher/contents/public/img/devices"
+OURS = ROOT / "grafika-urzadzen"
+BUNDLED = ROOT / "core/resources/composeResources/files"
+FORBIDDEN = "img/devices|DEVICE_IMAGE_BASE_URL|heroImageUrl|img_hw_unknown"
 
 
 def main() -> None:
-    request = urllib.request.Request(LISTING, headers={"User-Agent": "check-device-images"})
-    with urllib.request.urlopen(request, timeout=30) as answer:
-        remote = {entry["name"]: entry["sha"] for entry in json.load(answer)}
+    ours = {path.stem for path in OURS.glob("*.svg")}
 
-    without, missing = [], []
+    without = []
     for device in json.loads(HARDWARE.read_text(encoding="utf-8")):
-        images = [name for name in device.get("images") or [] if name.endswith(".svg")]
-        label = f"{device.get('displayName')} ({device.get('platformioTarget')})"
-        if not images:
-            without.append(label)
-        missing += [f"{label}: {name}" for name in images if name not in remote]
+        names = [name.removesuffix(".svg") for name in device.get("images") or []]
+        names.append(device.get("platformioTarget"))
+        if not any(name in ours for name in names):
+            without.append(f"{device.get('displayName')} ({device.get('platformioTarget')})")
 
-    known = {}
-    if KNOWN.exists():
-        known = dict(line.split() for line in KNOWN.read_text(encoding="utf-8").splitlines() if line.strip())
-    new = sorted(name for name in remote if name not in known)
-    changed = sorted(name for name in remote if name in known and remote[name] != known[name])
+    found = subprocess.run(
+        ["git", "grep", "-nE", FORBIDDEN, "--", "*.kt", "*.swift", "*.js"],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    ).stdout.splitlines()
+    foreign = [str(path.relative_to(ROOT)) for path in BUNDLED.glob("*.svg")]
+    bundled = {path.stem for path in (BUNDLED / "devices").glob("*.svg")}
+    stale = sorted(ours ^ bundled)
 
     for title, rows in (
-        ("Urządzenia bez obrazka na liście sprzętu", without),
-        ("Obrazki z listy sprzętu, których nie ma u źródła", missing),
-        ("Nowe pliki do obejrzenia (logo Meshtastic)", new),
-        ("Zmienione pliki do obejrzenia (README.md = licencja: przeczytaj)", changed),
+        ("Urządzenia bez naszego rysunku (pokazują nieznane)", without),
+        ("BŁĄD: kod znowu sięga po obrazki Meshtastic", found),
+        ("BŁĄD: obce rysunki w zasobach aplikacji", foreign),
+        ("BŁĄD: kopie nieaktualne (uruchom: java scripts/DeviceImages.java)", stale),
     ):
         print(f"{title}: {len(rows)}")
         for row in rows:
             print(f"  {row}")
 
-    if "--accept" in sys.argv[1:]:
-        KNOWN.write_text("".join(f"{name} {sha}\n" for name, sha in sorted(remote.items())), encoding="utf-8")
-        print(f"Zapamiętane: {len(remote)} plików w {KNOWN.relative_to(ROOT)}")
+    sys.exit(1 if found or foreign or stale else 0)
 
 
 if __name__ == "__main__":
