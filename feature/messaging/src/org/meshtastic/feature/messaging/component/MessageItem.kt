@@ -14,9 +14,6 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-/** The rounding of the highlight of the tappable lines under a bubble. */
-private const val TAP_CORNER_DP = 8
-
 @file:Suppress(
     "MaxLineLength",
     "ComplexCondition",
@@ -206,6 +203,9 @@ import org.meshtastic.feature.messaging.receivedRelayNode
 import org.meshtastic.feature.messaging.rememberImageSaver
 import org.meshtastic.feature.messaging.rememberSpeaker
 import org.meshtastic.feature.messaging.toImageFileExtension
+
+/** The rounding of the highlight of the tappable lines under a bubble. */
+private const val TAP_CORNER_DP = 8
 
 internal const val MESSAGE_STATUS_LABEL_TEST_TAG = "message_status_label"
 
