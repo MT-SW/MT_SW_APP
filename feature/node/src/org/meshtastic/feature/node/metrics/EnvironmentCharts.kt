@@ -33,6 +33,7 @@ import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
 import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
 import com.patrykandpatrick.vico.compose.common.data.ExtraStore
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MeasureUnitKind
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
@@ -405,6 +406,15 @@ fun EnvironmentMetricsChart(
                 },
                 bottomAxis = CommonCharts.rememberBottomTimeAxis(),
                 marker = marker,
+                // MT_SW: the IAQ ratings sit behind the lines of our one combined chart, on the axis IAQ is read from.
+                decorations =
+                if (Environment.IAQ in otherMetrics) {
+                    val iaq = stringResource(Res.string.iaq)
+                    val bands = iaqBands().map { it.copy(label = "$iaq: ${it.label}") }
+                    listOf(rememberSeverityBands(bands, Axis.Position.Vertical.End))
+                } else {
+                    emptyList()
+                },
                 selectedX = selectedX,
                 onPointSelected = onPointSelected,
                 vicoScrollState = vicoScrollState,
