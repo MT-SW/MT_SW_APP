@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Lis ne yo peze mwens sou aparèy la lè gen anpil istwa anrejistre.
 - Nan detay ne a, materyèl prive oswa enkoni gen foto yon aparèy enkoni.
 - Tèm klè: koulè lò a pi fonse pou ti tèks yo ka li byen.
 - Mezi ak istwa pozisyon: yon sèl bouton pou anrejistre, apre sa ou chwazi fòma a (CSV, TXT, HTML, JSON, PDF, e pou chemen an GPX ak KML tou).

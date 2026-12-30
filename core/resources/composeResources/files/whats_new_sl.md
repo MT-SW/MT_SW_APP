@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Seznam vozlišč manj obremenjuje napravo pri dolgi zbrani zgodovini.
 - V podrobnostih vozlišča ima lastna ali neznana strojna oprema sliko neznane naprave.
 - Svetla tema: zlata barva je temnejša, da je drobno besedilo berljivo.
 - Meritve in zgodovina položajev: en gumb za shranjevanje, nato izberete obliko (CSV, TXT, HTML, JSON, PDF, za sled pa tudi GPX in KML).

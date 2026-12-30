@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Mazgų sąrašas mažiau apkrauna įrenginį, kai sukaupta ilga istorija.
 - Mazgo informacijoje nuosava ar nežinoma įranga rodoma nežinomo įrenginio paveikslėliu.
 - Šviesi tema: auksinė spalva tamsesnė, kad smulkus tekstas būtų įskaitomas.
 - Matavimai ir pozicijų istorija: vienas įrašymo mygtukas, tada pasirenkate formatą (CSV, TXT, HTML, JSON, PDF, o maršrutui ir GPX bei KML).

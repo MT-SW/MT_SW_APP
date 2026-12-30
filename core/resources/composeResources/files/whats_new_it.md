@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- L’elenco dei nodi pesa meno sul dispositivo con una cronologia lunga.
 - Nei dettagli del nodo, l’hardware proprio o sconosciuto mostra l’immagine di un dispositivo sconosciuto.
 - Tema chiaro: l’oro è più scuro perché il testo piccolo si legga bene.
 - Misure e cronologia delle posizioni: un solo pulsante di salvataggio, poi scegli il formato (CSV, TXT, HTML, JSON, PDF e per il percorso anche GPX e KML).

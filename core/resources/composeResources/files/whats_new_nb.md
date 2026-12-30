@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Nodelisten belaster enheten mindre når det er samlet lang historikk.
 - I nodedetaljene har egen eller ukjent maskinvare et bilde av en ukjent enhet.
 - Lyst tema: gullfargen er mørkere, så liten tekst blir lesbar.
 - Målinger og posisjonshistorikk: én lagreknapp, deretter velger du format (CSV, TXT, HTML, JSON, PDF, og for sporet også GPX og KML).

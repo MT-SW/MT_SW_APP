@@ -9,6 +9,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Die Knotenliste belastet das Gerät bei langem Verlauf weniger.
 - In den Knotendetails hat eigene oder unbekannte Hardware das Bild eines unbekannten Geräts.
 - Helles Design: Das Gold ist dunkler, damit kleine Schrift lesbar ist.
 - Messwerte und Positionsverlauf: eine Speichern-Taste, danach wählst du das Format (CSV, TXT, HTML, JSON, PDF, für die Strecke auch GPX und KML).

@@ -35,6 +35,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* Lista węzłów mniej obciąża urządzenie przy dużej, długo zbieranej historii.
 * W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.
 * Jasny motyw: złoty kolor jest ciemniejszy, żeby małe napisy były czytelne.
 * Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła oraz ekran „Linki urządzenia” w Ustawieniach.
@@ -1416,6 +1417,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* The node list is lighter on the device when a long history has been collected.
 * Node details show an unknown-device picture for private or unknown hardware.
 * Light theme: the gold colour is darker, so small text is readable.
 * The “I want one” section with shop links is removed from node details, and so is the “Device links” screen in Settings.
