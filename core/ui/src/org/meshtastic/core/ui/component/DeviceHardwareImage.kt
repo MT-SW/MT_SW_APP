@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -66,6 +67,9 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.proto.HardwareModel
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
+
+/** How much of the theme colour is mixed into the background of the whole-screen picture. */
+private const val TINT = 0.14f
 
 private const val MAX_ZOOM = 8f
 private const val BUTTON_STEP = 1.5f
@@ -205,7 +209,9 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
         Surface(
             modifier = Modifier.fillMaxSize().safeDrawingPadding(),
             shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            // A delicate touch of the theme colour (our gold): on plain grey the buttons were hard to see.
+            color = lerp(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.primary, TINT),
+            contentColor = MaterialTheme.colorScheme.onSurface,
         ) {
             Box(Modifier.fillMaxSize()) {
                 Box(
@@ -235,9 +241,9 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                 MapZoomControls(
                     onZoomIn = { move(BUTTON_STEP) },
                     onZoomOut = { move(1f / BUTTON_STEP) },
-                    shadow = false,
                     modifier =
-                    Modifier.align(if (buttonsOnLeft()) Alignment.BottomStart else Alignment.BottomEnd).padding(8.dp),
+                    Modifier.align(if (buttonsOnLeft()) Alignment.BottomStart else Alignment.BottomEnd)
+                        .padding(horizontal = 20.dp, vertical = 24.dp),
                 )
             }
         }

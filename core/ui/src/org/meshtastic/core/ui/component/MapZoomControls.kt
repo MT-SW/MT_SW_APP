@@ -62,8 +62,6 @@ fun MapZoomControls(
     compact: Boolean = false,
     onToggleTilt: (() -> Unit)? = null,
     tilted: Boolean = false,
-    /** MT_SW: false where the pair must cast no shadow or glow at all (the device picture on the whole screen). */
-    shadow: Boolean = true,
 ) {
     val style = rememberUiOptions().element(UiOptions.GROUP_MAP)
     // The small thumbnail map is short: a smaller pair leaves its credit strip free.
@@ -91,8 +89,7 @@ fun MapZoomControls(
             modifier = if (style.look == ElementLook.FLAT) Modifier else Modifier.size(buttonDp.dp),
         )
     }
-    // The toolbar of the plain look and the depth look both bring a shadow of their own.
-    if (style.look == ElementLook.FLAT && shadow) {
+    if (style.look == ElementLook.FLAT) {
         VerticalFloatingToolbar(
             expanded = true,
             // Grey in the black-and-white themes, like the other buttons over the map.
@@ -104,12 +101,11 @@ fun MapZoomControls(
     } else {
         // Same see-through look as the toolbar at the top (the map must show through, so no solid plate).
         StyledSurface(
-            style = if (!shadow && style.look == ElementLook.DEPTH) style.copy(look = ElementLook.FLAT) else style,
+            style = style,
             shape = CircleShape,
-            modifier = if (style.look == ElementLook.FLAT) modifier.monochromeLayer() else modifier,
+            modifier = modifier,
             baseColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             floating = true,
-            castShadow = shadow,
             fallbackMinAlpha = MAP_GLASS_MIN_ALPHA,
         ) {
             Column(
