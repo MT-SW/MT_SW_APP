@@ -619,7 +619,7 @@ private fun HardwareModelInfo(hwModelName: String, deviceImageName: String?, con
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         if (deviceImageName != null) {
             AsyncImage(
-                model = rememberDeviceImageModel(deviceImageName),
+                model = rememberChosenDeviceImageModel(deviceImageName),
                 contentDescription = hwModelName,
                 modifier = Modifier.size(COMPACT_ICON_SIZE_DP.dp),
                 contentScale = ContentScale.Fit,

@@ -233,7 +233,7 @@ fun HardwareInfo(
     ) {
         if (deviceImageName != null) {
             AsyncImage(
-                model = rememberDeviceImageModel(deviceImageName),
+                model = rememberChosenDeviceImageModel(deviceImageName),
                 contentDescription = stringResource(Res.string.hardware_model),
                 modifier = Modifier.size(SIZE_ICON.dp),
                 contentScale = ContentScale.Fit,

@@ -155,6 +155,16 @@ fun rememberDeviceImageModel(name: String?, sharpWhenZoomed: Boolean = false): I
 }
 
 /**
+ * MT_SW: like [rememberDeviceImageModel], for a small picture known only by its [name] (the node list): the case or bare
+ * board switch of the settings is applied to it, as on the node's details.
+ */
+@Composable
+internal fun rememberChosenDeviceImageModel(name: String): ImageRequest? {
+    val boardOnly = rememberUiOptions()[UiOptions.DEVICE_PICTURE] == UiOptions.DEVICE_PICTURE_BOARD
+    return rememberDeviceImageModel(chosenDeviceDrawing(name, boardOnly))
+}
+
+/**
  * Our drawing of [deviceHardware], or of an unknown board when there is none. [full] takes the fuller drawing (front
  * and back) where one exists. Pass a [contentDescription] only where the radio is not already named beside the picture.
  */
