@@ -3,6 +3,7 @@
 - **Heslo pre Multiplexer TCP/BT (predvolene vypnuté).** Funkcie MT_SW → Centrum pripojení → Multiplexer TCP/BT → „Prístupové heslo“. Aplikácie MT_SW, oficiálne aplikácie a oficiálna webová stránka si ho vyžiadajú sami; iné programy to nemusia vedieť a potom sa nepripoja.
 ## better | Vylepšenia
 - Z podrobností uzla bola odstránená sekcia „Chcem taký“ s odkazmi na obchody.
+- Z nastavení bola odstránená obrazovka „Device links“.
 - Položka „Kontrola na internete“ pri cudzej správe v kanáli (ponuka dlhým stlačením) má rovnakú ikonu oblaku ako pri vlastnej.
 - Brány cudzej správy v kanáli zobrazíte aj ťuknutím na riadok so signálom alebo počtom skokov pod bublinou; výsledok sa ukáže priamo tam.
 - Pole na písanie správy je pri písaní menej priehľadné.

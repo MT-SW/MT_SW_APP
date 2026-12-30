@@ -3,6 +3,7 @@
 - **Lozinka za Multiplexer TCP/BT (zadano isključeno).** MT_SW funkcije → Centar za povezivanje → Multiplexer TCP/BT → „Pristupna lozinka“. Aplikacije MT_SW, službene aplikacije i službena web-stranica traže je same; drugi programi to možda ne znaju i tada se neće povezati.
 ## better | Poboljšanja
 - Iz pojedinosti čvora uklonjen je odjeljak „Želim jedan“ s poveznicama na trgovine.
+- Zaslon „Device links“ uklonjen je iz postavki.
 - Za tuđu poruku u kanalu (izbornik dugim pritiskom) „Provjeri na internetu“ ima istu ikonu oblaka kao za vlastitu.
 - Pristupnici poruke iz kanala nekog drugog prikazuju se i dodirom retka signala ili skokova ispod oblačića; odgovor se odmah pojavljuje tu.
 - Polje za poruku manje je prozirno dok pišete.

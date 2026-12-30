@@ -3,6 +3,7 @@
 - **Modpas pou Multiplexer TCP/BT (etenn pa defo).** Fonksyon MT_SW → Sant koneksyon → Multiplexer TCP/BT → „Modpas aksè”. Aplikasyon MT_SW yo, aplikasyon ofisyèl yo ak paj entènèt ofisyèl la mande li pou tèt yo; lòt pwogram ka pa kapab fè sa, epi konsa yo p ap konekte.
 ## better | Amelyorasyon
 - Yo retire seksyon « Mwen ta vle youn » ak lyen magazen yo nan detay nœud la.
+- Yo retire ekran « Device links » nan paramèt yo.
 - „Verifye sou entènèt” pou yon mesaj chanèl yon lòt moun (meni ki louvri ak yon long peze) gen menm ikòn nwaj la tankou pou pa w.
 - Gateway yo nan yon mesaj chanèl yon lòt moun parèt tou lè w tape sou liy siyal la oswa sou liy sote yo anba bil la; repons lan parèt jisteman la.
 - Chan mesaj la mwens transparan pandan w ap ekri.

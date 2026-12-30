@@ -3,6 +3,7 @@
 - **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
 ## better | Improvements
 - The “I want one” section with shop links is removed from node details.
+- The “Device Links” screen is removed from Settings.
 - “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
 - The gateways of someone else’s channel message also show on a tap of the signal or hops line under the bubble; the answer appears right there.
 - The message field is less see-through while you are writing.

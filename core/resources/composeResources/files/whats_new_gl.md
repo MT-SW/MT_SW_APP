@@ -3,6 +3,7 @@
 - **Contrasinal para Multiplexer TCP/BT (desactivado por defecto).** Funcións MT_SW → Centro de conexións → Multiplexer TCP/BT → «Contrasinal de acceso». As aplicacións MT_SW, as aplicacións oficiais e a páxina web oficial pídenno por si mesmas; outros programas poden non conseguilo e, entón, non se conectarán.
 ## better | Melloras
 - Retirouse dos detalles do nodo a sección «Quero un» con ligazóns a tendas.
+- Retirouse dos axustes a pantalla «Device links».
 - «Comprobar en internet» para a mensaxe doutra persoa no canal (o menú de premer longo) ten a mesma icona de nube que para a propia.
 - As pasarelas dunha mensaxe de canal doutra persoa amósanse tamén ao tocar a liña do sinal ou dos saltos baixo a burbulla; a resposta aparece alí mesmo.
 - O campo da mensaxe é menos transparente mentres escribes.

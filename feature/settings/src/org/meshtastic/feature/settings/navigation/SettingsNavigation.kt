@@ -49,8 +49,6 @@ import org.meshtastic.feature.settings.AboutScreen
 import org.meshtastic.feature.settings.AcknowledgementsScreen
 import org.meshtastic.feature.settings.AdministrationScreen
 import org.meshtastic.feature.settings.DeviceConfigurationScreen
-import org.meshtastic.feature.settings.DeviceLinkDirectoryScreen
-import org.meshtastic.feature.settings.DeviceLinkDirectoryViewModel
 import org.meshtastic.feature.settings.ModuleConfigurationScreen
 import org.meshtastic.feature.settings.NodeListScreen
 import org.meshtastic.feature.settings.SettingsScreen
@@ -508,12 +506,6 @@ fun EntryProviderScope<NavKey>.settingsGraph(
         )
     }
 
-    entry<SettingsRoute.DeviceLinks> {
-        DeviceLinkDirectoryScreen(
-            viewModel = metroViewModel<DeviceLinkDirectoryViewModel>(),
-            onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
-        )
-    }
     entry<SettingsRoute.AppFunctionsSettings> {
         val viewModel: AppFunctionsSettingsViewModel = metroViewModel()
         AppFunctionsSettingsScreen(viewModel = viewModel, onBack = dropUnlessResumed { backStack.removeLastOrNull() })

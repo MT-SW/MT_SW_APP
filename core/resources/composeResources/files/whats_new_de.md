@@ -3,6 +3,7 @@
 - **Passwort für Multiplexer TCP/BT (standardmäßig aus).** MT_SW-Funktionen → Verbindungszentrale → Multiplexer TCP/BT → „Zugangspasswort“. Die Apps von MT_SW, die offiziellen Apps und die offizielle Webseite fragen selbst danach; andere Programme können das vielleicht nicht, dann verbinden sie sich nicht.
 ## better | Verbesserungen
 - Der Abschnitt „Ich will eins“ mit Shop-Links wurde aus den Knotendetails entfernt.
+- Der Bildschirm „Device links“ wurde aus den Einstellungen entfernt.
 - „Im Internet prüfen“ bei der Nachricht eines anderen im Kanal (das Menü beim langen Drücken) hat dasselbe Wolkensymbol wie bei der eigenen.
 - Die Gateways einer Kanalnachricht eines anderen werden auch angezeigt, wenn Sie auf die Zeile mit Signal oder Hops unter der Blase tippen; die Antwort erscheint direkt dort.
 - Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.

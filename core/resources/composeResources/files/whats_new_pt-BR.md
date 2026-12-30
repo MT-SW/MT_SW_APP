@@ -3,6 +3,7 @@
 - **Senha para Multiplexer TCP/BT (desativada por padrão).** Funções MT_SW → Central de conexões → Multiplexer TCP/BT → «Senha de acesso». Os aplicativos MT_SW, os aplicativos oficiais e a página oficial na web a pedem por conta própria; outros programas talvez não consigam e, nesse caso, não se conectarão.
 ## better | Melhorias
 - A seção “Quero um” com links de lojas foi removida dos detalhes do nó.
+- A tela “Device links” foi removida das configurações.
 - «Verificar na internet» para a mensagem de outra pessoa no canal (o menu de toque longo) tem o mesmo ícone de nuvem que para a sua própria.
 - Os gateways de uma mensagem de canal de outra pessoa também aparecem ao tocar na linha do sinal ou dos saltos abaixo do balão; a resposta aparece ali mesmo.
 - O campo de mensagem fica menos transparente enquanto você escreve.

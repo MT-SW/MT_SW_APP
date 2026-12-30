@@ -49,7 +49,6 @@ import org.meshtastic.core.resources.app_functions_settings
 import org.meshtastic.core.resources.app_functions_settings_summary
 import org.meshtastic.core.resources.app_settings
 import org.meshtastic.core.resources.bottom_nav_settings
-import org.meshtastic.core.resources.device_links
 import org.meshtastic.core.resources.discovery_local_mesh
 import org.meshtastic.core.resources.filter_settings
 import org.meshtastic.core.resources.fr_HT
@@ -73,7 +72,6 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ChevronRight
-import org.meshtastic.core.ui.icon.Device
 import org.meshtastic.core.ui.icon.Distance
 import org.meshtastic.core.ui.icon.FilterList
 import org.meshtastic.core.ui.icon.FormatPaint
@@ -194,7 +192,7 @@ fun SettingsScreen(
                             onNavigate = onNavigate,
                         )
                     }
-                    HelpSection(isLocal = state.isLocal, onNavigate = onNavigate)
+                    HelpSection(onNavigate = onNavigate)
                 }
             }
         }
@@ -556,21 +554,11 @@ private fun ColumnScope.AppScreenLinks(appFunctionsAvailable: Boolean, onNavigat
 }
 
 @Composable
-private fun HelpSection(isLocal: Boolean, onNavigate: (Route) -> Unit) {
-    if (!settingsPlatform.helpDocs && !isLocal) return
+private fun HelpSection(onNavigate: (Route) -> Unit) {
+    if (!settingsPlatform.helpDocs) return
     ExpressiveSection(title = stringResource(Res.string.help_and_documentation)) {
-        if (settingsPlatform.helpDocs) {
-            ListItem(
-                text = stringResource(Res.string.help_and_documentation),
-                leadingIcon = MeshtasticIcons.HelpOutline,
-            ) {
-                onNavigate(SettingsRoute.HelpDocs)
-            }
-        }
-        if (isLocal) {
-            ListItem(text = stringResource(Res.string.device_links), leadingIcon = MeshtasticIcons.Device) {
-                onNavigate(SettingsRoute.DeviceLinks)
-            }
+        ListItem(text = stringResource(Res.string.help_and_documentation), leadingIcon = MeshtasticIcons.HelpOutline) {
+            onNavigate(SettingsRoute.HelpDocs)
         }
     }
 }

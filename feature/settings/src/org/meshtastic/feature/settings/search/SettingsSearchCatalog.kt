@@ -74,7 +74,6 @@ import org.meshtastic.core.resources.device_backup_restore
 import org.meshtastic.core.resources.device_backup_restore_auto
 import org.meshtastic.core.resources.device_backup_title
 import org.meshtastic.core.resources.device_compare_title
-import org.meshtastic.core.resources.device_links
 import org.meshtastic.core.resources.dictation_enabled_title
 import org.meshtastic.core.resources.dictation_external_mic_title
 import org.meshtastic.core.resources.element_group_bubbles
@@ -520,7 +519,6 @@ object SettingsSearchCatalog {
             Res.string.node_layout_neighbors to SettingsRoute.NodeList,
             Res.string.wifi_devices to WifiProvisionRoute.WifiProvision(),
             Res.string.filter_settings to SettingsRoute.FilterSettings,
-            Res.string.device_links to SettingsRoute.DeviceLinks,
             Res.string.debug_panel to SettingsRoute.DebugPanel,
             Res.string.log_retention_days to SettingsRoute.DataAndLogs,
             Res.string.background_keepalive_title to SettingsRoute.MtSwFeatures,

@@ -3,6 +3,7 @@
 - **Lösenord för Multiplexer TCP/BT (av som standard).** MT_SW-funktioner → Anslutningscenter → Multiplexer TCP/BT → ”Åtkomstlösenord”. MT_SW-apparna, de officiella apparna och den officiella webbsidan frågar själva efter det; andra program kanske inte kan det, och då ansluter de inte.
 ## better | Förbättringar
 - Avsnittet ”Jag vill ha en” med butikslänkar har tagits bort från noddetaljerna.
+- Skärmen ”Device links” har tagits bort från inställningarna.
 - ”Kontrollera på internet” för andras kanalmeddelande (menyn vid långt tryck) har samma molnikon som för ditt eget.
 - Gatewayerna för någon annans kanalmeddelande visas också när du trycker på raden med signal eller hopp under bubblan; svaret syns på samma ställe.
 - Meddelandefältet är mindre genomskinligt medan du skriver.

@@ -3,6 +3,7 @@
 - **Contraseña para Multiplexer TCP/BT (desactivada por defecto).** Funciones MT_SW → Centro de conexiones → Multiplexer TCP/BT → «Contraseña de acceso». Las aplicaciones de MT_SW, las oficiales y la página web oficial la piden por sí mismas; otros programas quizá no puedan y entonces no se conectarán.
 ## better | Mejoras
 - Se ha quitado de los detalles del nodo la sección «Quiero uno» con enlaces a tiendas.
+- Se ha quitado de Ajustes la pantalla «Device links».
 - «Comprobar en internet» para el mensaje de otra persona en un canal (el menú de mantener pulsado) tiene el mismo icono de nube que para el propio.
 - Las pasarelas de un mensaje de canal de otra persona también se muestran al pulsar la línea de señal o de saltos bajo la burbuja; la respuesta aparece justo ahí.
 - El campo de mensaje es menos transparente mientras escribes.

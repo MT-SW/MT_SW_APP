@@ -3,6 +3,7 @@
 - **Fjalëkalim për Multiplexer TCP/BT (çaktivizuar si parazgjedhje).** Veçoritë MT_SW → Qendra e lidhjeve → Multiplexer TCP/BT → „Fjalëkalim qasjeje”. Aplikacionet MT_SW, aplikacionet zyrtare dhe faqja zyrtare në internet e kërkojnë vetë; programet e tjera mund të mos e bëjnë dot këtë, dhe atëherë nuk do të lidhen.
 ## better | Përmirësime
 - Seksioni «Dua një» me lidhje dyqanesh u hoq nga hollësitë e nyjës.
+- Ekrani «Device links» u hoq nga cilësimet.
 - „Kontrollo në internet” për një mesazh kanali të një tjetri (menyja me shtypje të gjatë) ka të njëjtën ikonë resi si për mesazhin tuaj.
 - Portat e një mesazhi kanali të dikujt tjetër shfaqen edhe duke prekur rreshtin e sinjalit ose të kërcimeve nën flluskë; përgjigjja del aty.
 - Fusha e mesazhit është më pak e tejdukshme ndërsa shkruani.

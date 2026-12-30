@@ -3,6 +3,7 @@
 - **Geslo za Multiplexer TCP/BT (privzeto izklopljeno).** Funkcije MT_SW → Središče povezav → Multiplexer TCP/BT → „Geslo za dostop“. Aplikacije MT_SW, uradne aplikacije in uradna spletna stran ga zahtevajo same; drugi programi tega morda ne znajo, potem se ne povežejo.
 ## better | Izboljšave
 - Iz podrobnosti vozlišča je odstranjen razdelek »Želim enega« s povezavami do trgovin.
+- Iz nastavitev je odstranjen zaslon »Device links«.
 - Pri tuji sporočilu v kanalu (meni z dolgim pritiskom) „Preveri na internetu“ kaže isto ikono oblaka kot pri lastnem.
 - Prehode tujega sporočila v kanalu pokaže tudi dotik vrstice s signalom ali skoki pod oblačkom; odgovor se prikaže prav tam.
 - Polje za sporočilo je med pisanjem manj prosojno.

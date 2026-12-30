@@ -3,6 +3,7 @@
 - **Lykilorð fyrir Multiplexer TCP/BT (slökkt sjálfgefið).** MT_SW eiginleikar → Tengimiðstöð → Multiplexer TCP/BT → „Aðgangslykilorð“. MT_SW-forritin, opinberu forritin og opinbera vefsíðan biðja sjálf um það; önnur forrit geta kannski ekki þetta og tengjast þá ekki.
 ## better | Endurbætur
 - Hlutinn „Mig langar í eitt“ með verslunartenglum var fjarlægður úr upplýsingum hnúts.
+- Skjárinn „Device links“ var fjarlægður úr stillingum.
 - „Athuga á netinu“ fyrir skilaboð annars manns í rás (valmyndin við langa ýtingu) hefur sama skýjatákn og fyrir eigin skilaboð.
 - Gáttir skilaboða úr rás annars manns birtast einnig þegar ýtt er á línuna með merkinu eða stökkunum undir blöðrunni; svarið birtist strax þar.
 - Skilaboðareiturinn er minna gegnsær á meðan skrifað er.

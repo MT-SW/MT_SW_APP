@@ -3,6 +3,7 @@
 - **Multiplexer TCP/BT için parola (varsayılan olarak kapalı).** MT_SW özellikleri → Bağlantı merkezi → Multiplexer TCP/BT → „Erişim parolası“. MT_SW uygulamaları, resmi uygulamalar ve resmi web sayfası parolayı kendiliğinden ister; diğer programlar bunu yapamayabilir ve o durumda bağlanamazlar.
 ## better | İyileştirmeler
 - Düğüm ayrıntılarından mağaza bağlantılı “Bundan istiyorum” bölümü kaldırıldı.
+- “Device links” ekranı ayarlardan kaldırıldı.
 - Başkasının kanal mesajında (uzun basma menüsü) bulunan „İnternette kontrol et“ seçeneği, kendi mesajınızdakiyle aynı bulut simgesine sahiptir.
 - Başkasının kanal mesajının geçitleri, baloncuğun altındaki sinyal veya atlama satırına dokununca da gösterilir; sonuç aynı yerde çıkar.
 - Mesaj alanı yazarken daha az saydamdır.
