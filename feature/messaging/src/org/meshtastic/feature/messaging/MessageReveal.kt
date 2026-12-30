@@ -157,8 +157,8 @@ class MessageRevealState {
  * Holds back what has to slide in. With something unread but none of it among the loaded newest ones (the answers are a
  * moment apart) nothing is decided yet.
  *
- * The loaded messages have the last word on what is unread: [hasUnread] can still hold the answer of the previous
- * visit (a conversation opened again, from a notification), and the new messages then simply stood there.
+ * The loaded messages have the last word on what is unread: [hasUnread] can still hold the answer of the previous visit
+ * (a conversation opened again, from a notification), and the new messages then simply stood there.
  */
 private fun MessageRevealState.startQueue(items: List<Message>, hasUnread: Boolean) {
     val newest = items.maxOfOrNull { it.receivedTime } ?: return

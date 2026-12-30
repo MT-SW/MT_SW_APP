@@ -355,8 +355,8 @@ class LegacyDfuTransport(
      * [MAX_HIGH_MTU_PACKET_SIZE] and floored to a 4-byte boundary, or the 20-byte [LEGACY_DFU_PACKET_SIZE] floor when
      * the link did not negotiate a larger MTU. The MTU alone is not enough: stock 0.4 to 0.6 bootloaders negotiate 247
      * and then drop packets over 20 bytes, so a [needsSlowStream] bootloader always gets the floor. From 0.10.0 the
-     * Adafruit nRF52 bootloader's DFU data characteristic accepts up to MTU−3 = 244 bytes (it copies the
-     * actual write length into a 600-byte pool buffer), but **rejects any write whose length is not a multiple of 4**
+     * Adafruit nRF52 bootloader's DFU data characteristic accepts up to MTU−3 = 244 bytes (it copies the actual write
+     * length into a 600-byte pool buffer), but **rejects any write whose length is not a multiple of 4**
      * (`BLE_DFU_RESP_VAL_NOT_SUPPORTED`) — hence the word-alignment floor.
      */
     private fun computeStreamPacketSize(): Int {
@@ -373,9 +373,9 @@ class LegacyDfuTransport(
      * so a link drop during a PRN wait surfaces as a typed [LegacyDfuException.MidStreamDisconnect] carrying host-side
      * and confirmed-progress diagnostics, not a generic handshake-style [DfuException.ConnectionFailed].
      *
-     * Every [receiptInterval] packets the loop awaits a [LegacyDfuResponse.PacketReceipt] and verifies
-     * the bootloader's bytes-received count. The [streamOffset], [streamLastPrnOffset], and [streamLastPrnLatencyMs]
-     * snapshots give the watcher's onDrop callback visible diagnostic values.
+     * Every [receiptInterval] packets the loop awaits a [LegacyDfuResponse.PacketReceipt] and verifies the bootloader's
+     * bytes-received count. The [streamOffset], [streamLastPrnOffset], and [streamLastPrnLatencyMs] snapshots give the
+     * watcher's onDrop callback visible diagnostic values.
      */
     // Cancellations are logged with the stream offset for diagnosis, then rethrown.
     @Suppress("CyclomaticComplexMethod", "NestedBlockDepth", "LongMethod", "SuspendFunSwallowedCancellation")

@@ -1641,9 +1641,11 @@ class FirmwareUpdateViewModel(
             }
             try {
                 authorization =
-                    originalDeviceAddress?.takeUnless { standaloneUpdate || isSerialInterfaceAddress(it) }?.let {
-                        radioController.beginFirmwareUpdate(it)
-                    }
+                    originalDeviceAddress
+                        ?.takeUnless { standaloneUpdate || isSerialInterfaceAddress(it) }
+                        ?.let {
+                            radioController.beginFirmwareUpdate(it)
+                        }
                 tempFirmwareFile = runUpdate(authorization)
                 when (val finalState = state.value) {
                     is FirmwareUpdateState.Success ->
@@ -1720,11 +1722,13 @@ class FirmwareUpdateViewModel(
         if (!errorWithResetOutcome.nothingWritten || strandedBefore) return
         // Only a record this run wrote is its own to retire; another device's record stays.
         if (runPersistedRecord) retireRecoveryRecord()
-        originalDeviceAddress?.takeUnless { standaloneUpdate }?.let { target ->
-            if (!radioController.restoreAfterFirmwareUpdate(target, authorization, refreshGattCache = false)) {
-                Logger.w { "Post-update cleanup left a newer radio selection in place" }
+        originalDeviceAddress
+            ?.takeUnless { standaloneUpdate }
+            ?.let { target ->
+                if (!radioController.restoreAfterFirmwareUpdate(target, authorization, refreshGattCache = false)) {
+                    Logger.w { "Post-update cleanup left a newer radio selection in place" }
+                }
             }
-        }
     }
 
     /**

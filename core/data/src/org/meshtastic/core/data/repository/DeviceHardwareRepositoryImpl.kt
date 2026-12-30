@@ -246,12 +246,13 @@ class DeviceHardwareRepositoryImpl(
     )
 
     /** Looks up entities by hwModel, falling back to a target-only lookup when needed. */
-    private suspend fun lookupEntities(hwModel: Int, target: String?): List<DeviceHardwareEntity> =
-        localDataSource.getByHwModel(hwModel).ifEmpty {
+    private suspend fun lookupEntities(hwModel: Int, target: String?): List<DeviceHardwareEntity> = localDataSource
+        .getByHwModel(hwModel)
+        .ifEmpty {
             target?.let { listOfNotNull(localDataSource.getByTarget(it)) } ?: emptyList()
         }
-            // MT_SW: boards the server's list lacks.
-            .ifEmpty { listOfNotNull(extraDeviceHardware(hwModel, target)?.asEntity()) }
+        // MT_SW: boards the server's list lacks.
+        .ifEmpty { listOfNotNull(extraDeviceHardware(hwModel, target)?.asEntity()) }
 
     /**
      * Seeds the local DB from bundled JSON when it is empty, or when it predates rows carrying a SoftDevice. Returns

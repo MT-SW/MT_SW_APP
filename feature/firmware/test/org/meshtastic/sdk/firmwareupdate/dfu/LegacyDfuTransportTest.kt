@@ -313,8 +313,7 @@ internal class LegacyDfuTransportTest {
 
             // MAX_DFU_PKT_LEN is 20 there, and its receive pool holds 8 packets (HCI_RX_BUF_QUEUE_SIZE).
             assertEquals(20, env.packetWrites().maxOf { it.data.size })
-            val prnRequest =
-                env.controlPointWrites().single { it.data[0] == LegacyDfuOpcode.PACKET_RECEIPT_NOTIF_REQ }
+            val prnRequest = env.controlPointWrites().single { it.data[0] == LegacyDfuOpcode.PACKET_RECEIPT_NOTIF_REQ }
             assertContentEquals(byteArrayOf(0x08, 4, 0), prnRequest.data, "$profile")
         }
     }

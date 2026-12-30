@@ -51,8 +51,8 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
  * publishes no zoom ornament at all, so its maps draw this instead — placed the same way, so the two flavors feel alike
  * and the reachable half of a phone screen is where the frequent control lives.
  *
- * Separate from the map's controls overlay on purpose. That toolbar holds the occasional controls — filter, basemap, layers —
- * and belongs at the top; zoom belongs where the thumb is.
+ * Separate from the map's controls overlay on purpose. That toolbar holds the occasional controls — filter, basemap,
+ * layers — and belongs at the top; zoom belongs where the thumb is.
  */
 @Composable
 fun MapZoomControls(

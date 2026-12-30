@@ -29,7 +29,12 @@ internal val EXTRA_DEVICE_HARDWARE: List<NetworkDeviceHardware> =
     listOf(
         extra(HardwareModel.CHATTER_2, "chatter2", "esp32", "CircuitMess Chatter 2", "chatter-2"),
         extra(HardwareModel.HELTEC_HRU_3601, "heltec-hru-3601", "esp32-c3", "Heltec HRU-3601"),
-        extra(HardwareModel.HELTEC_CAPSULE_SENSOR_V3, "heltec_capsule_sensor_v3", "esp32-s3", "Heltec Capsule Sensor V3"),
+        extra(
+            HardwareModel.HELTEC_CAPSULE_SENSOR_V3,
+            "heltec_capsule_sensor_v3",
+            "esp32-s3",
+            "Heltec Capsule Sensor V3",
+        ),
         extra(HardwareModel.HELTEC_SENSOR_HUB, "heltec_sensor_hub", "esp32-s3", "Heltec Sensor Hub"),
         extra(HardwareModel.M5STACK_CORES3, "m5stack-cores3", "esp32-s3", "M5Stack CoreS3"),
         extra(HardwareModel.T_ETH_ELITE, "t-eth-elite", "esp32-s3", "LILYGO T-ETH Elite"),

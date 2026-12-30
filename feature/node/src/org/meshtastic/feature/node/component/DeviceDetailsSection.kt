@@ -55,10 +55,10 @@ import org.meshtastic.core.resources.supported
 import org.meshtastic.core.resources.supported_by_community
 import org.meshtastic.core.resources.supported_by_maker
 import org.meshtastic.core.ui.component.DeviceHardwareImage
-import org.meshtastic.core.ui.component.unlistedDeviceHardware
 import org.meshtastic.core.ui.component.DeviceImageViewer
 import org.meshtastic.core.ui.component.hasFullDeviceDrawing
 import org.meshtastic.core.ui.component.mainActionShadow
+import org.meshtastic.core.ui.component.unlistedDeviceHardware
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Verified
@@ -105,8 +105,8 @@ internal fun DeviceHeroSection(
 }
 
 /**
- * MT_SW: hardware that is not on the device list (a private or home-made radio): the drawing of its model if we have one,
- * else of an unknown board, with nothing to name. Only a drawing with a fuller version can be enlarged.
+ * MT_SW: hardware that is not on the device list (a private or home-made radio): the drawing of its model if we have
+ * one, else of an unknown board, with nothing to name. Only a drawing with a fuller version can be enlarged.
  */
 @Composable
 internal fun UnknownDeviceSection(

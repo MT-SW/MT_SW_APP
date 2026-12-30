@@ -140,8 +140,8 @@ class DfuProtocolIds(val serviceUuid: Uuid, val controlPoint: Uuid, val connecti
  * where a protocol checks that the device really is its bootloader.
  *
  * The peripheral detection resolved ([locator]) is tried first; otherwise, or once it fails, each candidate [scan]
- * returns is tried in rank order. A candidate that [verify] rejects as [LegacyDfuException.UnsupportedBootloader] is the
- * radio's application, and is recorded on [locator] and skipped. Throws [DfuException.ConnectionFailed] when no
+ * returns is tried in rank order. A candidate that [verify] rejects as [LegacyDfuException.UnsupportedBootloader] is
+ * the radio's application, and is recorded on [locator] and skipped. Throws [DfuException.ConnectionFailed] when no
  * candidate is found, or the last candidate's failure when none connects.
  *
  * The first link is the one used. When its setup fails at the radio's own address, the platform's service cache is

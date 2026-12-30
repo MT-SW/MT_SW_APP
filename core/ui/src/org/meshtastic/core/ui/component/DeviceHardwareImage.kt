@@ -90,15 +90,14 @@ private val DRAWING_OF_TARGET = mapOf("xiao_nrf54l15_lr2021" to "xiao_nrf54l15")
  * MT_SW: the name of our bundled picture of [deviceHardware]: the one its image list names, else the one named after
  * its firmware target, else null when we have neither.
  */
-fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? =
-    listOfNotNull(
-        OWN_DRAWING_BY_MODEL[deviceHardware.hwModel],
-        deviceHardware.platformioTarget.takeIf { it in OWN_DRAWING_TARGETS },
-        deviceHardware.heroImageFile?.removeSuffix(".svg"),
-        deviceHardware.platformioTarget,
-        DRAWING_OF_TARGET[deviceHardware.platformioTarget],
-    )
-        .firstOrNull { it in DEVICE_IMAGE_NAMES }
+fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? = listOfNotNull(
+    OWN_DRAWING_BY_MODEL[deviceHardware.hwModel],
+    deviceHardware.platformioTarget.takeIf { it in OWN_DRAWING_TARGETS },
+    deviceHardware.heroImageFile?.removeSuffix(".svg"),
+    deviceHardware.platformioTarget,
+    DRAWING_OF_TARGET[deviceHardware.platformioTarget],
+)
+    .firstOrNull { it in DEVICE_IMAGE_NAMES }
 
 /**
  * MT_SW: a stand-in for a model the device list does not know, so that our drawing named after the model itself (for
