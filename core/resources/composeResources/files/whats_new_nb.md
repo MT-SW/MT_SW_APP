@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Over et dusin flere enheter har fått tegninger (M5Stack, Heltec, LilyGO, Chatter m.fl.), også enheter utenfor enhetslisten.
 - Nodelisten belaster enheten mindre når det er samlet lang historikk.
 - I nodedetaljene har egen eller ukjent maskinvare et bilde av en ukjent enhet.
 - Lyst tema: gullfargen er mørkere, så liten tekst blir lesbar.

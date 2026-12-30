@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Meira en tylft tækja til viðbótar fékk myndir (M5Stack, Heltec, LilyGO, Chatter o.fl.), líka tæki utan tækjalistans.
 - Hnútalistinn reynir minna á tækið þegar löng saga hefur safnast.
 - Í upplýsingum hnúts fær eigin eða óþekktur vélbúnaður mynd af óþekktu tæki.
 - Ljóst þema: gyllti liturinn er dekkri svo smár texti sjáist vel.

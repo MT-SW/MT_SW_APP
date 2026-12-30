@@ -9,6 +9,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- Mais de uma dúzia de dispositivos passaram a ter desenho (M5Stack, Heltec, LilyGO, Chatter e outros), incluindo alguns fora da lista.
 - A lista de nós pesa menos no dispositivo com um histórico longo.
 - Nos detalhes do nó, o hardware próprio ou desconhecido mostra a imagem de um dispositivo desconhecido.
 - Tema claro: o dourado é mais escuro para o texto pequeno se ler bem.

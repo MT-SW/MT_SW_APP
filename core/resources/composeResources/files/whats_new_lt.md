@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Dar daugiau nei tuzinas įrenginių gavo piešinius (M5Stack, Heltec, LilyGO, Chatter ir kt.), taip pat ir nesančių įrenginių sąraše.
 - Mazgų sąrašas mažiau apkrauna įrenginį, kai sukaupta ilga istorija.
 - Mazgo informacijoje nuosava ar nežinoma įranga rodoma nežinomo įrenginio paveikslėliu.
 - Šviesi tema: auksinė spalva tamsesnė, kad smulkus tekstas būtų įskaitomas.

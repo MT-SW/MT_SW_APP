@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Cihaz listesinde olmayanlar da dahil bir düzineden fazla cihaza daha çizim eklendi (M5Stack, Heltec, LilyGO, Chatter ve diğerleri).
 - Uzun geçmiş biriktiğinde düğüm listesi cihazı daha az yorar.
 - Düğüm ayrıntılarında özel veya bilinmeyen donanım için bilinmeyen cihaz resmi gösterilir.
 - Açık tema: küçük yazılar okunsun diye altın rengi daha koyu.

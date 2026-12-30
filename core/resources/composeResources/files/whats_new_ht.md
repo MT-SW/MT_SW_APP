@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Plis pase yon douzèn lòt aparèy gen desen (M5Stack, Heltec, LilyGO, Chatter ak lòt), menm sa ki pa nan lis aparèy yo.
 - Lis ne yo peze mwens sou aparèy la lè gen anpil istwa anrejistre.
 - Nan detay ne a, materyèl prive oswa enkoni gen foto yon aparèy enkoni.
 - Tèm klè: koulè lò a pi fonse pou ti tèks yo ka li byen.

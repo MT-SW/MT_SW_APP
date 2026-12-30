@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- Over a dozen more devices have pictures (M5Stack, Heltec, LilyGO, Chatter and others), including ones outside the device list.
 - The node list is lighter on the device when a long history has been collected.
 - Node details show an unknown-device picture for private or unknown hardware.
 - Light theme: the gold colour is darker, so small text is readable.

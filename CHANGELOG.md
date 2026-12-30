@@ -25,6 +25,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Nowe funkcje
 
 * **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
+* **Więcej rysunków urządzeń.** M5Stack Core, Core2 i CoreS3, Heltec Capsule Sensor V3, HRU-3601 i Sensor Hub, CircuitMess Chatter, LilyGO T-ETH Elite i T-Display S3 Pro, Raspberry Pi Pico 2, RAK3172, Seeed Wio-E5, Adafruit Feather RP2040 RFM95, RadioMaster Bandit; rysunek pokazuje się też dla modelu spoza listy urządzeń.
 * **Obrazki urządzeń: w obudowie albo same płytki.** Do wyboru w ustawieniach wyglądu; obie wersje mają RAK4631, Heltec V3 i T114.
 * **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Bez hasła łączący się program nie dostaje nic i nic nie wyśle. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
 * **Log pakietów pokazuje połączenie.** Przy każdym wpisie widać, czy przyszedł przez Bluetooth, sieć czy kabel, od kiedy trwało to połączenie i czy pakiet urządzenie odebrało jeszcze przed połączeniem.
@@ -1407,6 +1408,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### New features
 
 * **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
+* **More device pictures.** M5Stack Core, Core2 and CoreS3, Heltec Capsule Sensor V3, HRU-3601 and Sensor Hub, CircuitMess Chatter, LilyGO T-ETH Elite and T-Display S3 Pro, Raspberry Pi Pico 2, RAK3172, Seeed Wio-E5, Adafruit Feather RP2040 RFM95, RadioMaster Bandit; a model outside the device list shows its picture too.
 * **Device pictures: in a case or bare boards.** Your choice in Look settings; RAK4631, Heltec V3 and T114 have both.
 * **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. Without it a connecting program gets nothing and can send nothing. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
 * **The packet log shows the connection.** Each entry shows whether it came over Bluetooth, network or cable, when that connection started, and whether the radio heard the packet before the app connected.

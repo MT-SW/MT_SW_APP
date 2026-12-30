@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- Nog meer dan twaalf apparaten hebben een tekening (M5Stack, Heltec, LilyGO, Chatter e.a.), ook apparaten buiten de apparatenlijst.
 - De knooppuntlijst belast het apparaat minder bij een lange geschiedenis.
 - In de knooppuntdetails krijgt eigen of onbekende hardware een afbeelding van een onbekend apparaat.
 - Licht thema: het goud is donkerder, zodat kleine tekst leesbaar is.

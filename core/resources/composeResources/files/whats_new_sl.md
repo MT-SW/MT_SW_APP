@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Še več kot ducat naprav ima risbe (M5Stack, Heltec, LilyGO, Chatter in druge), tudi takšne, ki jih ni na seznamu.
 - Seznam vozlišč manj obremenjuje napravo pri dolgi zbrani zgodovini.
 - V podrobnostih vozlišča ima lastna ali neznana strojna oprema sliko neznane naprave.
 - Svetla tema: zlata barva je temnejša, da je drobno besedilo berljivo.

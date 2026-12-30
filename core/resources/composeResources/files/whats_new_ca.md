@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Més d’una dotzena de dispositius nous tenen dibuix (M5Stack, Heltec, LilyGO, Chatter i altres), també alguns que no són a la llista.
 - La llista de nodes carrega menys el dispositiu quan hi ha un historial llarg.
 - Als detalls del node, el maquinari propi o desconegut mostra la imatge d’un dispositiu desconegut.
 - Tema clar: el daurat és més fosc perquè el text petit es llegeixi bé.

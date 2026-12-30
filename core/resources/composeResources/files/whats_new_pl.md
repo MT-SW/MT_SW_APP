@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Rysunki dostało kilkanaście kolejnych urządzeń (M5Stack, Heltec, LilyGO, Chatter i inne), także takich spoza listy urządzeń.
 - Lista węzłów mniej obciąża urządzenie przy dużej, długo zbieranej historii.
 - W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.
 - Jasny motyw: złoty kolor jest ciemniejszy, żeby małe napisy były czytelne.
