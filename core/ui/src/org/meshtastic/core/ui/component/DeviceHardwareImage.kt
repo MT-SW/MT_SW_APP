@@ -16,18 +16,35 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.close
+import org.meshtastic.core.ui.icon.Close
+import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.MeshtasticIcons
 
 private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 
@@ -74,4 +91,28 @@ fun DeviceHardwareImage(
         contentDescription = contentDescription,
         modifier = modifier,
     )
+}
+
+/** MT_SW: the picture of [deviceHardware] alone on the whole screen; a tap anywhere or the cross closes it. */
+@Composable
+fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(
+            modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+            Box(Modifier.fillMaxSize().clickable(onClick = onDismiss)) {
+                DeviceHardwareImage(
+                    deviceHardware,
+                    Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 56.dp, bottom = 16.dp),
+                    contentDescription = deviceHardware.displayName,
+                    full = true,
+                )
+                IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
+                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                }
+            }
+        }
+    }
 }

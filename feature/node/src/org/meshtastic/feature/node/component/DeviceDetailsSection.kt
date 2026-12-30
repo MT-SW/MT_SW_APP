@@ -17,6 +17,7 @@
 package org.meshtastic.feature.node.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,6 +54,7 @@ import org.meshtastic.core.resources.supported
 import org.meshtastic.core.resources.supported_by_community
 import org.meshtastic.core.resources.supported_by_maker
 import org.meshtastic.core.ui.component.DeviceHardwareImage
+import org.meshtastic.core.ui.component.DeviceImageViewer
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Verified
@@ -72,7 +78,11 @@ internal fun DeviceHeroSection(
         modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        DeviceAvatar(bgColor, deviceHardware, size = 80)
+        var showPicture by remember(deviceHardware) { mutableStateOf(false) }
+        DeviceAvatar(bgColor, deviceHardware, size = 80, onClick = { showPicture = true })
+        if (showPicture) {
+            DeviceImageViewer(deviceHardware, onDismiss = { showPicture = false })
+        }
 
         Spacer(Modifier.width(16.dp))
 
@@ -91,12 +101,13 @@ internal fun DeviceHeroSection(
 
 /** The device illustration in a round plate of the node's color. */
 @Composable
-private fun DeviceAvatar(bgColor: Long, deviceHardware: DeviceHardware, size: Int = 64) {
+private fun DeviceAvatar(bgColor: Long, deviceHardware: DeviceHardware, onClick: () -> Unit, size: Int = 64) {
     Box(
         modifier =
         Modifier.size(size.dp)
             .clip(CircleShape)
-            .background(color = Color(bgColor).copy(alpha = .5f), shape = CircleShape),
+            .background(color = Color(bgColor).copy(alpha = .5f), shape = CircleShape)
+            .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         DeviceHardwareImage(
