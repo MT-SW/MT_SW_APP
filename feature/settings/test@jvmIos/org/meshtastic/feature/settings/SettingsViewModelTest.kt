@@ -32,10 +32,12 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.domain.usecase.settings.ExportDataUseCase
 import org.meshtastic.core.domain.usecase.settings.ExportNodeDatabaseUseCase
 import org.meshtastic.core.domain.usecase.settings.IsOtaCapableUseCase
+import org.meshtastic.core.domain.usecase.settings.SetMeshLogSettingsUseCase
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.testing.database.FakeDatabaseManager
 import org.meshtastic.core.testing.node.FakeNodeRepository
 import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.platform.FakeApplicationCoroutineScope
 import org.meshtastic.core.testing.platform.FakeBuildConfigProvider
 import org.meshtastic.core.testing.platform.FakeFileService
 import org.meshtastic.core.testing.prefs.FakeAppPreferences
@@ -49,6 +51,9 @@ import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.PortNum
 import org.meshtastic.sdk.ConnectionState
 import kotlin.test.AfterTest
+import io.kotest.property.Arb
+import io.kotest.property.arbitrary.int
+import io.kotest.property.checkAll
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -87,6 +92,12 @@ class SettingsViewModelTest {
             }
 
         val uiPrefs = appPreferences.ui
+        val setMeshLogSettingsUseCase =
+            SetMeshLogSettingsUseCase(
+                meshLogRepository,
+                appPreferences.meshLog,
+                FakeApplicationCoroutineScope(testDispatcher),
+            )
         val exportDataUseCase = ExportDataUseCase(nodeRepository, meshLogRepository)
         val exportNodeDatabaseUseCase = ExportNodeDatabaseUseCase(nodeRepository)
 
@@ -98,7 +109,9 @@ class SettingsViewModelTest {
                 uiPrefs = uiPrefs,
                 buildConfigProvider = buildConfigProvider,
                 databaseManager = databaseManager,
+                meshLogPrefs = appPreferences.meshLog,
                 notificationPrefs = notificationPrefs,
+                setMeshLogSettingsUseCase = setMeshLogSettingsUseCase,
                 exportDataUseCase = exportDataUseCase,
                 exportNodeDatabaseUseCase = exportNodeDatabaseUseCase,
                 isOtaCapableUseCase = isOtaCapableUseCase,
@@ -358,5 +371,13 @@ class SettingsViewModelTest {
     fun `cachedDeviceCountExceeding counts devices past the new limit`() = runTest {
         databaseManager.existingDatabases.addAll(listOf("a", "b", "c", "d", "e"))
         assertEquals(3, viewModel.cachedDeviceCountExceeding(2))
+    }
+
+    @Test
+    fun `test property based bounds for mesh log retention days`() = runTest {
+        checkAll(Arb.int(-100, 500)) { input ->
+            viewModel.setMeshLogRetentionDays(input)
+            assertTrue(viewModel.meshLogRetentionDays.value in -1..365)
+        }
     }
 }

@@ -35,12 +35,14 @@ import org.meshtastic.core.common.util.UnitsOverride
 import org.meshtastic.core.domain.usecase.settings.ExportDataUseCase
 import org.meshtastic.core.domain.usecase.settings.ExportNodeDatabaseUseCase
 import org.meshtastic.core.domain.usecase.settings.IsOtaCapableUseCase
+import org.meshtastic.core.domain.usecase.settings.SetMeshLogSettingsUseCase
 import org.meshtastic.core.model.MyNodeInfo
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeExtraMode
 import org.meshtastic.core.model.NodeListDensity
 import org.meshtastic.core.model.util.RANGE_TEST_PORT
 import org.meshtastic.core.repository.FileService
+import org.meshtastic.core.repository.MeshLogPrefs
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.repository.RadioConfigRepository
@@ -61,7 +63,9 @@ class SettingsViewModel(
     private val uiPrefs: UiPrefs,
     private val buildConfigProvider: BuildConfigProvider,
     private val databaseManager: DatabaseManager,
+    private val meshLogPrefs: MeshLogPrefs,
     private val notificationPrefs: NotificationPrefs,
+    private val setMeshLogSettingsUseCase: SetMeshLogSettingsUseCase,
     private val exportDataUseCase: ExportDataUseCase,
     private val exportNodeDatabaseUseCase: ExportNodeDatabaseUseCase,
     isOtaCapableUseCase: IsOtaCapableUseCase,
@@ -167,6 +171,11 @@ class SettingsViewModel(
     fun setReactionsEnabled(enabled: Boolean) = notificationPrefs.setReactionsEnabled(enabled)
 
     fun setNewWaypointsEnabled(enabled: Boolean) = notificationPrefs.setNewWaypointsEnabled(enabled)
+
+    // MT_SW: how long the packet log is kept, also offered in our settings (the original has it only in the log).
+    val meshLogRetentionDays: StateFlow<Int> = meshLogPrefs.retentionDays
+
+    fun setMeshLogRetentionDays(days: Int) = setMeshLogSettingsUseCase.setRetentionDays(days)
 
     fun setProvideLocation(value: Boolean) {
         myNodeNum?.let { uiPrefs.setShouldProvideNodeLocation(it, value) }

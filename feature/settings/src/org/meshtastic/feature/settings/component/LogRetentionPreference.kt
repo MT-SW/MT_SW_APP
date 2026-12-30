@@ -69,6 +69,7 @@ fun LogRetentionPreference(
         }
     DropDownPreference(
         title = stringResource(Res.string.log_retention_days),
+        enabled = true,
         items =
         if (onOff == null) {
             choices + extra
