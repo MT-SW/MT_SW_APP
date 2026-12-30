@@ -178,15 +178,21 @@ interface MeshLogDao {
     /**
      * The single most recent [MeshLog] per distinct sender, across every port — used for live per-node reads (e.g.
      * relay-node display) without a persisted column.
+     *
+     * MT_SW: jumps from sender to sender along the (from_num, received_date) index, so its cost follows the number of
+     * nodes, not the size of the history (hundreds of thousands of rows after weeks of use).
      */
     @Query(
         """
-        SELECT l.* FROM log l
-        INNER JOIN (
-            SELECT from_num, MAX(received_date) AS max_date
-            FROM log
-            GROUP BY from_num
-        ) latest ON l.from_num = latest.from_num AND l.received_date = latest.max_date
+        WITH RECURSIVE senders(num) AS (
+            SELECT MIN(from_num) FROM log
+            UNION ALL
+            SELECT (SELECT MIN(from_num) FROM log WHERE from_num > senders.num) FROM senders
+            WHERE senders.num IS NOT NULL
+        )
+        SELECT l.* FROM senders
+        INNER JOIN log l ON l.from_num = senders.num
+            AND l.received_date = (SELECT MAX(received_date) FROM log WHERE from_num = senders.num)
         """,
     )
     fun getLatestLogPerNode(): Flow<List<MeshLog>>

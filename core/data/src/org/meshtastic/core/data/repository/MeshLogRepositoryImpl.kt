@@ -229,7 +229,7 @@ open class MeshLogRepositoryImpl(
 
     /** The single most recent [MeshLog] per distinct sender, across every port. */
     override fun getLatestLogPerNode(): Flow<List<MeshLog>> = dbManager
-        .observeCurrentDb("MeshLogRepository.getLatestLogPerNode") { it.meshLogDao().getLatestLogPerNode() }
+        .observeCurrentDb("MeshLogRepository.getLatestLogPerNode") { it.meshLogDao().getLatestLogPerNode().pacedByLogWrites() }
         .map { list -> list.map { it.asExternalModel() } }
         .flowOn(dispatchers.io)
 
