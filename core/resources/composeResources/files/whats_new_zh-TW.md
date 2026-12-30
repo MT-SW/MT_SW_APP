@@ -9,6 +9,7 @@
 - **電腦版：** startup.log 檔案會記錄每次啟動；若錯誤導致應用程式停止，訊息會說明原因並指出該檔案。
 - **電視版：** FOSS 版本的地圖可以使用遙控器操作。
 ## better | 改進
+- T-Connect Pro, Feather DIY, WisMesh Dongle 現在有了自己的圖片。
 - Raspberry Pi Pico 2 與 Wio-E5 mini 現在有了自己的圖片，放大後顯示腳位名稱。
 - RadioMaster Bandit 與 Bandit Micro、RAK3172、Raspberry Pi Pico 2 W 現在有了自己的圖片（最後一個在無線電連接時顯示）；放大後 RAK3172 和 Pico 2 W 顯示腳位名稱。
 - Hackaday Communicator、M5Stack CoreInk、ThinkNode G3、LILYGO T-Lora V2.1 1.6 TCXO、CircuitMess Chatter 2、LILYGO T-ETH Elite、Heltec Sensor Hub、Elecrow Meshstick 1262、Heltec Capsule Sensor V3、Heltec HRU-3601、M5Stack CoreBasic、Core2 和 CoreS3 現在有了自己的圖片。

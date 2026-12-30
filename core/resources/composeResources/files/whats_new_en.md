@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- T-Connect Pro, Feather DIY, WisMesh Dongle now have their own pictures.
 - Raspberry Pi Pico 2 and Wio-E5 mini now have their own picture, with labelled pins when enlarged.
 - RadioMaster Bandit and Bandit Micro, RAK3172 and Raspberry Pi Pico 2 W now have their own picture (the last one shows while the radio is connected); enlarged, RAK3172 and Pico 2 W show labelled pins.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 and CoreS3 now have their own pictures.

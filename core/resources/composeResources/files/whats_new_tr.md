@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- T-Connect Pro, Feather DIY, WisMesh Dongle artık kendi çizimine sahip.
 - Raspberry Pi Pico 2 ve Wio-E5 mini artık kendi çizimine sahip; büyütüldüğünde pin adları görünür.
 - RadioMaster Bandit ve Bandit Micro, RAK3172 ve Raspberry Pi Pico 2 W artık kendi çizimine sahip (sonuncusu telsiz bağlıyken görünür); büyütüldüğünde RAK3172 ve Pico 2 W pin adlarını gösterir.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ve CoreS3 artık kendi çizimlerine sahip.

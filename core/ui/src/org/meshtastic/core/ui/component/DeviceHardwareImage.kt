@@ -55,7 +55,7 @@ private const val UNKNOWN_DEVICE_IMAGE = "unknown"
 private val OWN_DRAWING_BY_MODEL = mapOf(HardwareModel.MESHSTICK_1262.value to "meshstick-1262")
 
 /** MT_SW: boards that keep the list entry of another one; the target the radio reports picks their own drawing. */
-private val OWN_DRAWING_TARGETS = setOf("tlora-v3-3-0-tcxo")
+private val OWN_DRAWING_TARGETS = setOf("tlora-v3-3-0-tcxo", "t-connect-pro", "feather_diy", "rak_wismesh_dongle")
 
 /**
  * MT_SW: the name of our bundled picture of [deviceHardware]: the one its image list names, else the one named after

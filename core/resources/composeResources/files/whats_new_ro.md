@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- T-Connect Pro, Feather DIY, WisMesh Dongle au acum desen propriu.
 - Raspberry Pi Pico 2 și Wio-E5 mini au acum desen propriu, cu pinii etichetați la mărire.
 - RadioMaster Bandit și Bandit Micro, RAK3172 și Raspberry Pi Pico 2 W au acum desen propriu (ultimul se vede când radioul este conectat); mărite, RAK3172 și Pico 2 W arată pinii etichetați.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 și CoreS3 au acum propriile desene.

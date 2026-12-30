@@ -9,6 +9,7 @@
 - **Компютър:** файлът startup.log записва всяко стартиране; ако грешка спре приложението, съобщението посочва причината и този файл.
 - **ТВ:** картата във версията FOSS работи с дистанционното.
 ## better | Подобрения
+- T-Connect Pro, Feather DIY, WisMesh Dongle вече имат собствени картинки.
 - Raspberry Pi Pico 2 и Wio-E5 mini вече имат собствена картинка с означени изводи при уголемяване.
 - RadioMaster Bandit и Bandit Micro, RAK3172 и Raspberry Pi Pico 2 W вече имат собствена картинка (последната се вижда при свързано радио); при уголемяване RAK3172 и Pico 2 W показват означени изводи.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 и CoreS3 вече имат свои картинки.

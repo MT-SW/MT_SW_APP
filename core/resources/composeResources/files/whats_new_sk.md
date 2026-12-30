@@ -9,6 +9,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- Vlastný obrázok majú po novom aj T-Connect Pro, Feather DIY, WisMesh Dongle.
 - Vlastný obrázok s popísanými pinmi po zväčšení majú po novom aj Raspberry Pi Pico 2 a Wio-E5 mini.
 - Vlastný obrázok majú po novom RadioMaster Bandit a Bandit Micro, RAK3172 a Raspberry Pi Pico 2 W (ten posledný vidno pri pripojenom rádiu); po zväčšení majú RAK3172 a Pico 2 W popísané piny.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 a CoreS3 majú teraz vlastné obrázky.

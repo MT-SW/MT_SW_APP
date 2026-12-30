@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- T-Connect Pro, Feather DIY, WisMesh Dongle sada imaju vlastitu sliku.
 - Raspberry Pi Pico 2 i Wio-E5 mini sada imaju vlastitu sliku, s označenim pinovima pri uvećanju.
 - RadioMaster Bandit i Bandit Micro, RAK3172 i Raspberry Pi Pico 2 W sada imaju vlastitu sliku (posljednja se vidi dok je radio spojen); uvećani RAK3172 i Pico 2 W imaju označene pinove.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 i CoreS3 sada imaju vlastite crteže.
