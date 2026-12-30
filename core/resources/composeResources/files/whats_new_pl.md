@@ -11,7 +11,7 @@
 - Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła.
 - Usunięty ekran „Linki urządzenia” w Ustawieniach.
 - „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
-- Bramki cudzej wiadomości w kanale pokażesz też dotknięciem linijki z sygnałem lub liczbą skoków pod dymkiem; wynik pojawia się w tym miejscu.
+- Bramki cudzej wiadomości w kanale pokażesz też dotknięciem linijki z sygnałem lub liczbą skoków pod dymkiem.
 - Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 - Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 - Usunięte modele 3D urządzeń razem z bananem do porównania wielkości (prawa do modeli są zastrzeżone). Podgląd ekranu urządzenia bez własnej palety kolorów jest teraz biało-czarny.

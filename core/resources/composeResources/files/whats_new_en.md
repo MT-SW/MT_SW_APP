@@ -11,7 +11,7 @@
 - The “I want one” section with shop links is removed from node details.
 - The “Device Links” screen is removed from Settings.
 - “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
-- The gateways of someone else’s channel message also show on a tap of the signal or hops line under the bubble; the answer appears right there.
+- The gateways of someone else’s channel message also show on a tap of the signal or hops line under the bubble.
 - The message field is less see-through while you are writing.
 - Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
 - The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.

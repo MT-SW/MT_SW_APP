@@ -61,7 +61,6 @@ import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -196,9 +195,7 @@ import org.meshtastic.core.ui.util.HikeImporter
 import org.meshtastic.core.ui.util.HikeLinks
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.createClipEntry
-import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardDialog
-import org.meshtastic.feature.messaging.InternetHeardSection
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.downloadImageBytes
 import org.meshtastic.feature.messaging.isOwnImageHost
@@ -305,12 +302,10 @@ fun MessageItem(
         graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs
     }
     var checkInternet by remember { mutableStateOf(false) }
-    // MT_SW: a tap on the signal and hops line of a received channel message shows the gateways right under it.
+    // MT_SW: a tap on the signal and hops line of a received channel message opens the window with the gateways.
     val historySources by
         remember { historyPrefs?.sources ?: MutableStateFlow(emptyList()) }.collectAsState()
     val tellsHeard = !isDirectMessage && historySources.any { it.type.tellsGateways }
-    var heardOpen by remember(message.uuid) { mutableStateOf(false) }
-    var heardAsks by remember(message.uuid) { mutableIntStateOf(0) }
     if (checkInternet) {
         InternetHeardDialog(packetId = message.packetId, onDismiss = { checkInternet = false })
     }
@@ -834,7 +829,7 @@ fun MessageItem(
                                             if (quickReactionsOpen) {
                                                 onQuickReactionsOpenChange(false)
                                             } else {
-                                                heardOpen = !heardOpen
+                                                checkInternet = true
                                             }
                                         },
                                         onLongClick = {
@@ -842,7 +837,7 @@ fun MessageItem(
                                             onQuickReactionsOpenChange(true)
                                         },
                                     )
-                                        .padding(vertical = 2.dp)
+                                        .padding(horizontal = 4.dp, vertical = 4.dp)
                                 } else {
                                     Modifier
                                 },
@@ -949,14 +944,6 @@ fun MessageItem(
                                 isDirectMessage = isDirectMessage,
                                 onStatusClick = onStatusClick,
                             )
-                        }
-                    }
-
-                    if (heardOpen && tellsHeard && !message.fromLocal) {
-                        InternetHeardSection(message.packetId, heardAsks)
-                        // The same cloud and "i" as in the status window of a sent message.
-                        Row(modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                            InternetHeardButton(onClick = { heardAsks++ })
                         }
                     }
                 }
