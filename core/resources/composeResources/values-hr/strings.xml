@@ -279,4 +279,25 @@
     <string name="save_qr_image">Spremi QR kod</string>
     <string name="qr_code_saved">QR kod spremljen</string>
     <string name="qr_code_save_failed">QR kod nije moguće spremiti</string>
+    <string name="a11y_node_muted">utišano</string>
+    <string name="chart_series_summary">%1$s: zadnja %2$s, najniža %3$s, najviša %4$s</string>
+    <string name="connection_phase_handshake_channels">Učitavanje kanala</string>
+    <string name="connection_phase_handshake_module_config">Učitavanje konfiguracije modula</string>
+    <string name="connection_phase_handshake_nodes_of">Učitavanje popisa čvorova (%1$d od %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Učitavanje popisa čvorova (%1$d)</string>
+    <string name="debug_log_connected">Povezano %1$s</string>
+    <string name="debug_log_replay">Ponovno poslao radio</string>
+    <string name="debug_logcat_status_empty">Za ovaj proces nisu zabilježeni zapisi aplikacije. Možda je ponovno pokrenut ili su njegovi zapisi rotirani.</string>
+    <string name="debug_logcat_status_failed">Bilježenje zapisa nije uspjelo (izlazni kod %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Bilježenje zapisa završilo je prije nego što je izlaz u potpunosti pročitan. Dolje navedeni unosi mogu biti skraćeni.</string>
+    <string name="debug_logcat_status_timed_out">Bilježenje zapisa zaustavljeno je prije nego što je logcat završio. Dolje navedeni unosi mogu biti nepotpuni.</string>
+    <string name="debug_logcat_status_unstartable">Bilježenje zapisa nije se moglo pokrenuti na ovom uređaju.</string>
+    <string name="discovery_export_failed">Izvoz izvješća nije uspio</string>
+    <string name="log_retention_off">Ne spremaj</string>
+    <string name="log_retention_off_confirm">Ovo trajno briše spremljene zapise paketa svih vaših radija i zaustavlja spremanje novih paketa. Grafikoni čvorova, tragovi položaja i traceroute-ovi izrađuju se iz ovih zapisa.</string>
+    <string name="metrics_export_failed">Izvoz nije uspio</string>
+    <string name="metrics_export_failed_detail">Datoteka nije mogla biti zapisana.</string>
+    <string name="mqtt_server_not_mqtt">Poslužitelj nije odgovorio putem MQTT-a. Provjerite adresu brokera, port i TLS postavku.</string>
+    <string name="telemetry_history_cut">Prikazano je najnovijih %1$d očitanja. Zapis paketa može sadržavati starija.</string>
+    <string name="traceroute_round_trip_description">Vrijeme u sekundama između slanja zahtjeva traceroute i primanja odgovora.</string>
 </resources>

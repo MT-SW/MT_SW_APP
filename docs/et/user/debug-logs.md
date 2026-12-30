@@ -2,7 +2,7 @@
 title: Silumislogid
 parent: Kasutusjuhend
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Ava **Silumispaneel** menüüst **Seaded → Täpsemad → Silumispaneel**.
 
 Kui esitad probleemiteate, ekspordi oma logid (vt [Eksportimine](#eksportimine)) ja lisa `.txt`-fail oma teatele: MT_SW vigadest teata läbi **Seaded → Teata veast või ideest** (meie Discordi, gruppide ja mesh-i kaudu); Meshtastic-Android probleemide jälgijale [Meshtastic-Android probleemide jälgija](https://github.com/meshtastic/Meshtastic-Android/issues) saab teatada ainult siis, kui viga esineb ka algses rakenduses. Logi, mis katab hetke, mil probleem tekkis, muudab "ei tööta" millekski, mida arendaja tegelikult jälgida saab.
 
-## Kaks vahelehte
+## Kolm vahelehte
 
 Silumispaneelil on neli vahelehte (**Seadme logid** on MT_SW lisand):
 
@@ -32,12 +32,14 @@ Vahelehtedel **Paketid** ja **Rakenduse logid** on igaühel oma **ekspordi** nup
 
 ## Pakettide vaatamine
 
-Vahelehel **Paketid** on loetletud iga logitud pakett; puuduta ühte, et see laieneks, sealhulgas dekodeeritud sisu, kui seda on.
+Vahekaart **Paketid** loetleb iga logitud paketi; puudutage ühte, et seda laiendada, sealhulgas selle dekodeeritud sisu, kui seda on. Tüübi all näitab kirje, kuidas raadio oli ühendatud (**Bluetooth**, **Network**, **Serial** või **Demo Mode**) ja millal see ühendus algas, ning paketil, mille raadio kuulis enne rakenduse ühendumist, **Raadio esitas uuesti**. Versiooniga enne 2.8.7 logitud kirjed neid ei näita.
 
 - **Otsing** — kirjuta **Otsi logidest…**, et vasted esile tõsta, ja liigu nende vahel nooltega.
 - **Filtrid** — lisa oma tekstifiltrid või vali **Valmisfiltrid**: oma sõlme ID, üldkasutatava aadressi `!ffffffff`, `decoded`, tänane kuupäev ja iga pordi nimi. Vastavuse lüliti vahetab filtrite vahel "vastab mõnele" ja "vastab kõigile".
-- **Seaded** — hammasrattaikoon näitab **Salvesta mesh-logid**, mis lülitab paketi kirjutamise logisse sisse või välja, ning **MeshLogi säilitusaeg** ühest tunnist aastani või **Ära kunagi kustuta logisid**.
-- **Tühjenda logid** — prügikastiikoon kustutab kõik salvestatud paketid pärast kinnitamist.
+- **Seaded** — hammasratta ikoon näitab **Paketilogi**: ühest tunnist kuni aastani, **Hoia igavesti** või **Ära salvesta**, mis pärast kinnitamist kustutab kõigi raadiote salvestatud paketid ega salvesta uusi. Perioodi uuesti valimine lülitab logi uuesti sisse. Sõlmede graafikud, asukohajäljed ja traceroute’id koostatakse sellest logist.
+- **Tühjenda logid** — prügikasti ikoon eemaldab pärast kinnitamist kõigi raadiote salvestatud paketid. Uued paketid salvestatakse ikka.
+
+Android- ja töölauarakendustes on igal raadiol oma paketilogi. **Tühjenda logid** ja **Ära salvesta** tühjendavad kõik. Lühem periood kehtib kohe raadio kohta, mida kasutate, ning teise raadio logi kohta umbes tunni jooksul pärast sellele lülitumist.
 
 ## Rakenduse logide vaatamine
 
@@ -64,6 +66,8 @@ Peegeldamiseks on vaja BaseUI-ga sõlmes püsivara uuemat kui 2.8.2. InkHUD-sõl
 ## Eksportimine
 
 Puuduta **allalaadimise** ikooni, et salvestada praegused logid faili. Rakendus näitab enne hoiatust, mida fail sisaldab — kinnita see ning vali süsteemse failivalija kaudu, kuhu fail läheb. Failile pannakse ajatempli järgi nimi (näiteks `meshtastic_logcat_20260701_143312.txt`), nii et korduvad eksportid ei kirjuta üksteist üle. Sama hoiatus kaitseb ka vahelehe **Paketid** eksporti. Pärast hoiatust küsib rakendus vormingut: tekst või JSON (samad andmed, ilma võtmete ja paroolideta, struktureeritud kujul) paketilogide, seadme logide ja logcat'i jaoks.
+
+Suur paketilogi salvestub veidi aega. Kui **Pakettide** eksport peatub poolel teel, lõpeb fail reaga **Eksport peatus enneaegselt: vanemad kirjed puuduvad**. Ekspordige uuesti, et saada terve logi.
 
 Lisa see fail oma teatele (vt ülalt, kuhu see saata).
 

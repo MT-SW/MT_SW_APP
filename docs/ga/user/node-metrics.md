@@ -2,7 +2,7 @@
 title: Meadracha Nóid
 parent: Treoir Úsáideora
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Faisnéis oibriúcháin bhunúsach a thuairiscíonn gach nód:
 
 Níl cárta ag Meadracha gléis ar scáileán mionsonraí an nóid. Úsáid an cnaipe cairte ar a líne chun scáileán Mheadracha gléis a oscailt, áit a bhfuil leibhéal na cadhnra, an voltas, ChUtil agus AirUtil plotáilte thar am agus áit a liostaítear gach léamh — an t-am ar lí san áireamh — lena stampa ama faoi. Roghnaigh frámaí ama ag barr an scáileáin, agus úsáid an deilbhín sábhála sa bharra aipe chun stair infheicthe a easpórtáil mar CSV.
 
-> 💡 **Leid:** Sa chás go dtaispeánann catagóir cártaí — Timpeallacht, Cáilíocht Aeir agus Cumhacht — coinnigh a gcárta a thapáil chun a luach a chóipeáil chuig an ngearrthaisce. Ar scáileán cairte, brúigh le dhá mhéar chun ais an ama a zúmáil.
+Clúdaíonn cairteacha, liostaí agus easpórtálacha telemetry na 10,000 léamh is nuaí a choinníonn log na bpaicéad do nód. Thar sin, deir **Gach** sin faoi na tréimhsí ama.
+
+> 💡 **Leid:** Nuair a thaispeánann catagóir cártaí — Timpeallacht, Cáilíocht Aeir agus Cumhacht — coinnigh cárta ar ghlac fada chun a luach a chóipeáil chuig an ngearrthaisce. Ar scáileán cairte, bain pinseáil chun an t-ais ama a zúmáil. Ciallaíonn briseadh i líne go raibh an nód ciúin níos faide ná mar is gnách, agus is léamh é ponc a bhfuil briseadh air ar an dá thaobh.
 
 ## Meadracha timpeallachta
 
@@ -58,7 +60,7 @@ Sonraí braiteora timpeallachta (teastaíonn crua-earraí comhoiriúnacha uait):
 | Friotaíocht gáis | BME680 |
 | IAQ (Cáilíocht Aeir) | BME680 |
 
-Déantar meadracha timpeallachta a chairtiú thar am, cairt amháin in aghaidh an aonaid, i gcarn: teocht, taise, brú, agus gach léamh eile a thuairiscíonn an nód faigheann sé cairt dó féin, leis an aonad ar an ais Y. Ritheann taise agus taise ithreach ó 0 go 100%. Ní fhaigheann aonad gan sonraí cairt.
+Déantar cairteacha de mhéadracha timpeallachta thar am, cairt amháin in aghaidh aonaid, ceann ar bharr an chéile: teocht, taise, brú, agus gach léamh eile a thuairiscíonn an nód, tugann siad a gcairt féin, leis an aonad ar an ais Y. Ritheann taise agus taise ithreach ó 0 go 100%. Ní fhaigheann aonad gan sonraí cairt. Tá friotaíocht gáis in kΩ, agus bíonn sé as ar siúl agus an nód ag tuairisciú IAQ, ar a bhfuil sé bunaithe. Cliceáil ar a sliseog chun é a thaispeáint.
 
 Is luach aonair 0–500+ é innéacs **IAQ (Cáilíocht Aeir Istigh)** BME680, a eascraítear ó fhriotaíocht gháis, agus taispeántar é i gcoinne scála seacht mbanda. Tá dath agus lipéad ag gach banda:
 
@@ -71,6 +73,8 @@ Is luach aonair 0–500+ é innéacs **IAQ (Cáilíocht Aeir Istigh)** BME680, a
 | 201–250 | Truaillithe go trom |
 | 251–350 | Truaillithe go dona |
 | 351 agus os a cionn | Truaillithe go hiomlán |
+
+Cuireann cairt IAQ scáth ar na bandaí seo taobh thiar den líne.
 
 Ar scáileán mionsonraí nóid tagann an tíl **IAQ** chun tosaigh ar léamha na timpeallachta. Taispeánann sé an luach lena lipéad banda, mar shampla **120 (Truaillithe beagán)**, i ndath an bhanda, le barra grádáin a mharcálann cá dtiteann an luach ar an scála. Tapáil é chun an míniú a oscailt.
 
@@ -96,7 +100,7 @@ Tagann na hinnéacsanna ar dtús, ansin CO₂, agus ansin na léamha amha mhais:
 | Teocht CO₂ | °C / °F | Teocht a thuairisctear ag braiteoir CO₂ féin (m.sh. SCD4x) |
 | Taise CO₂ | % | Taise choibhneasta a thuairisctear ag braiteoir CO₂ |
 
-Tá dath ag léamha CO₂ de réir tromchúise ionas gur féidir leat cáilíocht an aeir a léamh ar an bpointe:
+Tá léamha CO₂ dathchódaithe de réir tromchúise ionas gur féidir cáilíocht an aeir a léamh ar an toirt. Úsáideann an modh dorcha tonacha níos éadroime de na datha céanna:
 
 | Banda | Raon CO₂ (ppm) | Dath |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Tá dath ag léamha CO₂ de réir tromchúise ionas gur féidir leat cáilíoch
 Liostaítear an líne **Meadracha cáilíochta aeir** i gcónaí ar scáileán mionsonraí an nóid; tagann a chnaipe cairte le feiceáil nuair a thuairiscigh an nód telemetry cáilíochta aeir. Ón radharc Cáilíocht Aeir is féidir leat:
 
 - **Frám ama** a roghnú do na cairteacha. Roinneann léamha mais cháithníneach ais amháin a scálaítear ionas go bhfanann léamha nialasacha le feiceáil, agus tá ais ar leith ag CO₂ ar dheis ionas nach ngreamaíonn sé iad.
-- Scagadh le **sceana méadrachta** — ní thaispeántar ach méadrachtaí a bhfuil sonraí acu. Fad a bhfuil AQI sa logáil, tosaíonn an chairt ar na hinnéacsanna agus CO₂, agus fanann léamha mais cháithníneach as an gcairt agus as iontrálacha logála a bhfuil AQI acu. Fanann sceana a chasann tú air nó as mar sin an chéad uair eile a osclaíonn tú an radharc; oibríonn sceana finscéal na cairte Timpeallachta sa chaoi chéanna.
+- Scag le **sliseogaméadrachta** — ní thaispeántar ach méadracha a bhfuil sonraí acu. Nuair a bhíonn AQI sa log, tosaíonn an chairt ar na táscairí agus CO₂, agus fanann léamha mín-ábhair as an gcairt agus as iontrálacha an logá a bhfuil AQI acu. Nuair a bhíonn AQI, VOC, NOx nó CO₂ ar an gcairt leo féin, scáthaíonn a mbandaí tromchúise an cúlra. Fanann sliseog a chas tú air nó as mar sin an chéad uair eile a osclaíonn tú an radharc; oibríonn sliseoga finscéal chairt na Timpeallachta mar an gcéanna.
 - Tapáil an tíl **AQI**, **Innéacs VOC** nó **Innéacs NOx** ar scáileán mionsonraí an nóid chun a finscéal a oscailt.
 - **Athnuaigh / iarr** an telemetry cáilíochta aeir is déanaí.
 - **Easpórtáil go CSV** le haghaidh anailíse i scarbhileog.
@@ -141,7 +145,7 @@ Meastar cáilíocht an chomhartha ó **SNR i gcoibhneas le urlár díchódaithe 
 
 Féach [Ag tuiscint an Mhéadair Comhartha](signal-meter) le haghaidh an mhíniú iomláin.
 
-Taispeántar Staitisticí Áitiúla ó do nód nasctha i Cáilíocht Comhartha freisin nuair a bhíonn siad ar fáil. Cuimsíonn na logaí seo urlár an torainn, cuntóirí tráchta, cuntóirí athsheachadáin, líon na nód ar líne, agus am ar lí. Úsáideann cairt urlár an torainn líne tagartha bhriste ag −85 dBm chun timpeallacht RF gnóthach a aithint.
+Taispeántar Staitisticí Áitiúla ó do nód nasctha i Cáilíocht Comhartha freisin nuair is féidir. Áirítear leis na loganna seo urlár torainn, cuntair trafaic, cuntair athsheachadáin, líon na nód ar líne, agus am ar bun. Úsáideann cairt an urlair torainn líne thagartha briste ag −85 dBm chun timpeallacht RF gnóthach a shainaithint. Nuair a bhíonn SNR á léiriú, marcálann línte lipéadaithe cá dtosaíonn graiding Maith, Meán agus Olc do do réamhshocrú LoRa.
 
 - **Iarr** — iarr tuairisc úr telemetry Staitisticí Áitiúla ón nód nasctha
 - **Glan** — bain logaí Staitisticí Áitiúla don nód sin
@@ -198,7 +202,7 @@ Taispeánann sé na nóid ar féidir le nód áirithe a chloisteáil go díreach
 
 ## Meadracha Óstach
 
-Reáchtálann nóid a rithe MT_SW ar óstach Linux, cosúil le Raspberry Pi, tuairisc ar shláinte an óstaigh féin — cuimhne saor, spás diosca saor, meáin ualaigh aon-nóiméad, cúig-nóiméad agus cúig-bhliain déag, agus cé chomh fada agus atá an t-óstach ar lí. Liostaítear an líne **Meadracha Óstach** i gcónaí; tagann a cnaipe cairte le feiceáil nuair a thuairiscigh nód iad.
+Tuairiscíonn nóid a ritheann MT_SW ar óstach Linux, mar Raspberry Pi, sláinte an óstaigh féin: cuimhne shaor, spás diosca saor, meánluchtanna ar feadh aon, cúig agus cúig déag nóiméad, agus cé chomh fada is atá an t-óstach ar bun. Tá barra luchta lán ag luchtú 1.00. Liostaítear an ró **Méadracha Óstaigh** i gcónaí; feictear a chnaipe cairte nuair a thuairisc nód iad.
 
 ## Meadracha PAX
 

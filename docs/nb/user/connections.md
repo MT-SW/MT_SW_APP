@@ -2,7 +2,7 @@
 title: Tilkoblinger
 parent: Brukerveiledning
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Koble telefonen, datamaskinen eller nettleseren til en mesh-node over Bluetooth, USB, TCP/IP eller WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Noen noder leveres med en tilkoblingskode, skrevet på en etikett eller vist på
 
 En skannet kode som ikke er en mesh-tilkoblingskode, eller en kode med en adresse appen ikke kan bruke, viser «Den koden er ikke en mesh-tilkoblingskode.» og kobler til ingenting. En nettverksadresse må ha en vert, og en USB-adresse må ha et portnavn. En PIN-kode i koden som ikke er seks siffer fra 100000 til 999999 (så ingen ledende null), ignoreres, og paringen spør om den som vanlig.
 
-For å lage en tilkoblingskode for noden du er tilkoblet, trykk på **Skriv ut etikett** på tilkoblingskortet. Den skriver ut en tilkoblingsetikett på en Niimbot D110- eller B1-etikettskriver, på samme måte som [en kontakt skrives ut som et navneskilt](nodes#skrive-ut-en-navnelapp), med nodens navn ved siden av koden under et bånd med SKANN FOR Å KOBLE TIL på alle etikettlengder. Bunnlinjen forteller hvordan skanning kobler til (Bluetooth, Wi-Fi eller Ethernet, med «PIN» når koden har en), og legger til node-ID der det passer; et B1-kort har node-ID på en egen linje. Knappen vises på en Android-telefon med Bluetooth, for en node tilkoblet over Bluetooth eller nettverket; en USB-tilkobling har ingen kode å dele.
+For å lage en tilkoblingskode for noden du er koblet til, trykk **Print label** (Skriv ut etikett) på tilkoblingskortet. Den skriver ut en tilkoblingsetikett på en Niimbot D110 eller B1 etikettskriver, på samme måte som [en kontakt skrives ut som navneskilt](nodes#printing-a-name-tag), med nodens navn ved siden av koden under et SCAN TO CONNECT-bånd på alle etikettlengder. Nederste linje viser hvordan skanning kobler til (Bluetooth, Wi-Fi eller Ethernet, med «PIN» når koden har en), og legger til node-ID der det får plass. Kortet til en B1 har node-ID på en egen linje, og 70 mm-etiketten viser hvordan skanning kobler til under kortnavnet, med node-ID i stripen nederst. Knappen vises på en Android-telefon med Bluetooth, for en node tilkoblet via Bluetooth eller nettverket; en USB-tilkobling har ingen kode å dele.
 
 > 🔒 **Sikkerhet:** Når noden er tilkoblet over Bluetooth og parer med en fast PIN fra 100000 til 999999, bærer koden den PIN-koden, og alle som skanner etiketten kan pare med noden. Slå av **Ta med paringskoden** i utskriftsarket for å skrive ut bare adressen. PIN-koden skrives aldri ut som tekst, og appen setter eller endrer den aldri. En node tilkoblet over nettverket, eller en som parer med en tilfeldig PIN eller ingen PIN, får en kode uten PIN.
 
@@ -198,6 +198,8 @@ Når du kobler til en node som har transparent modus på, viser appen et varsel 
 Mens transparent modus er på, erstattes meldingsskriveren av en linje om at sending er av, og et nytt sendeforsøk eller en reaksjon avvises med samme begrunnelse. Et svar skrevet i et meldingsvarsel avvises også, og et varsel sier hvorfor.
 
 Du kan også endre innstillingen under **Innstillinger → LoRa**, i kortet **Avansert**, for noden du er tilkoblet. Å slå den av der bekreftes på samme måte: varselet leser innstillingen tilbake og melder resultatet. Å slå den på bekreftes også: lagringen er ferdig når noden melder transparent modus på. Fastvare som ikke støtter transparent modus ignorerer innstillingen, og lagringen sier det.
+
+Når du erstatter kanalene dine fra en lenke eller QR-kode, eller importerer en konfigurasjonsfil, forblir transparentmodus som den er på noden.
 
 ## Adaptive varsler
 

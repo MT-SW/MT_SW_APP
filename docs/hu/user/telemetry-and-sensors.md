@@ -136,7 +136,7 @@ A levegőminőségi adatok információs kártyaként tekinthetők meg a csomóp
 
 1. Nyisd meg a **Csomópontok** képernyőt, és válassz ki egy csomópontot.
 2. A **Telemetria** rész minden mérőtípushoz sort mutat — Eszköz, Környezeti, Levegőminőség, Teljesítmény, Gazdagép, PAX és a többi —, függetlenül attól, hogy ez a csomópont jelentette-e már. A sor értékekkel töltődik fel, és diagram-gombot kap, amint a csomópont elküldte az adott típusú telemetriát. Az üres sor azt jelenti, hogy még semmi nem érkezett, nem azt, hogy hiányzik az érzékelő. A **Talaj és víz** kivétel: sora csak akkor jelenik meg, amikor a csomópont talaj- vagy vízértéket jelentett.
-3. A sor diagram-gombjával nyisd meg az adott mérőszám előzményeit, ahol kiválaszthatod az időkeretet. Az Eszköz-, Környezeti-, Levegőminőségi-, Teljesítmény-, Jelminőség- és Pozíció-képernyők az értékeiket CSV-be is exportálják.
+3. A sor grafikon gombjával nyissa meg az adott mérés előzményeit, ahol időszakot választhat. Ezek a képernyők az előzményeiket CSV-ként is exportálják.
 
 ![Csomópont-részletező képernyő a telemetriai diagram-műveletek menüjével](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

@@ -314,4 +314,25 @@
     <string name="save_qr_image">Ruaj kodin QR</string>
     <string name="qr_code_saved">Kodi QR u ruajt</string>
     <string name="qr_code_save_failed">Kodi QR nuk mund të ruhet</string>
+    <string name="a11y_node_muted">i heshtur</string>
+    <string name="chart_series_summary">%1$s: e fundit %2$s, më e ulëta %3$s, më e larta %4$s</string>
+    <string name="connection_phase_handshake_channels">Po ngarkohen kanalet</string>
+    <string name="connection_phase_handshake_module_config">Po ngarkohet konfigurimi i modulit</string>
+    <string name="connection_phase_handshake_nodes_of">Po ngarkohet lista e nyjeve (%1$d nga %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Po ngarkohet lista e nyjeve (%1$d)</string>
+    <string name="debug_log_connected">U lidh %1$s</string>
+    <string name="debug_log_replay">Ri-dërguar nga radioja</string>
+    <string name="debug_logcat_status_empty">Për këtë proces nuk u regjistruan regjistra aplikacioni. Mund të jetë rinisur, ose regjistrat e tij mund të jenë rrotulluar.</string>
+    <string name="debug_logcat_status_failed">Regjistrimi i regjistrave dështoi (kodi i daljes %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Regjistrimi i regjistrave përfundoi përpara se rezultati të lexohej plotësisht. Hyrjet më poshtë mund të jenë të shkurtuara.</string>
+    <string name="debug_logcat_status_timed_out">Regjistrimi i regjistrave u ndal përpara se logcat të përfundonte. Hyrjet më poshtë mund të jenë të paplota.</string>
+    <string name="debug_logcat_status_unstartable">Regjistrimi i regjistrave nuk mund të nisej në këtë pajisje.</string>
+    <string name="discovery_export_failed">Raporti nuk mund të eksportohej</string>
+    <string name="log_retention_off">Mos ruaj</string>
+    <string name="log_retention_off_confirm">Kjo fshin përgjithmonë regjistrat e ruajtur të paketave të të gjitha radiove tuaja dhe ndalon ruajtjen e paketave të reja. Grafikët e nyjeve, gjurmët e pozicionit dhe traceroute ndërtohen nga këta regjistra.</string>
+    <string name="metrics_export_failed">Eksportimi dështoi</string>
+    <string name="metrics_export_failed_detail">Skedari nuk mund të shkruhej.</string>
+    <string name="mqtt_server_not_mqtt">Serveri nuk u përgjigj me MQTT. Kontrolloni adresën e brokerit, portin dhe cilësimin TLS.</string>
+    <string name="telemetry_history_cut">Po shfaqen %1$d leximet më të reja. Regjistri i paketave mund të mbajë të vjetrat.</string>
+    <string name="traceroute_round_trip_description">Koha në sekonda midis dërgimit të kërkesës traceroute dhe marrjes së përgjigjes së saj.</string>
 </resources>

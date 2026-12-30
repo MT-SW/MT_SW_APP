@@ -2,7 +2,7 @@
 title: Metriky uzla
 parent: Používateľská príručka
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Základné prevádzkové informácie, ktoré posiela každý uzol:
 
 Metriky zariadenia nemajú karty na obrazovke podrobností uzla. Na otvorenie obrazovky Metriky zariadenia použite tlačidlo grafu na jeho riadku. Tam sa úroveň batérie, napätie, ChUtil a AirUtil vykresľujú v čase a pod nimi je s časovou značkou uvedené každé meranie — vrátane doby behu. Hore na obrazovke vyberte časový rozsah a ikonou uloženia na lište aplikácie exportujte zobrazenú históriu ako CSV.
 
-> 💡 **Tip:** Tam, kde kategória karty zobrazuje — Prostredie, Kvalita vzduchu a Napájanie — podržte kartu, aby sa jej hodnota skopírovala do schránky. Na obrazovke grafu priblížte časovú os stiahnutím dvoch prstov.
+Grafy, zoznamy a exporty telemetrie pokrývajú najnovších 10 000 meraní, ktoré záznam paketov drží pre uzol. Nad tento počet **All** (Všetko) to uvedie pod časovými obdobiami.
+
+> 💡 **Tip:** Tam, kde kategória zobrazuje karty — Environment, Air Quality a Power — podržte kartu, aby sa jej hodnota skopírovala do schránky. Na obrazovke grafu priblížte štipnutím časovú os. Prerušenie čiary znamená, že uzol bol ticho dlhšie než obvykle, a bodka je meranie s prerušením z oboch strán.
 
 ## Metriky prostredia
 
@@ -58,7 +60,7 @@ Metriky zariadenia nemajú karty na obrazovke podrobností uzla. Na otvorenie ob
 | Odpor plynu | BME680 |
 | IAQ (kvalita vzduchu) | BME680 |
 
-Metriky prostredia sa zobrazujú v grafoch v čase, jeden graf na jednotku, pod sebou: teplota, vlhkosť, tlak a každé ďalšie meranie, ktoré uzol odosiela, má vlastný graf s jednotkou na osi Y. Vlhkosť vzduchu a vlhkosť pôdy sú v rozsahu 0 až 100 %. Jednotka bez údajov nemá graf.
+Environmentálne merania sa zobrazujú v čase, jeden graf na jednotku, pod sebou: teplota, vlhkosť, tlak a každý ďalší údaj, ktorý uzol hlási, má vlastný graf s jednotkou na osi Y. Vlhkosť a vlhkosť pôdy idú od 0 do 100 %. Jednotka bez údajov graf nemá. Odpor plynu je v kΩ a je vypnutý, kým uzol hlási IAQ, ktorý sa z neho počíta. Klepnutím na jeho čip ho zobrazíte.
 
 Index **IAQ (kvalita vzduchu v interiéri)** senzora BME680 je jediná hodnota 0–500+ odvodená z odporu plynu, zobrazená na sedemstupňovej stupnici. Každý stupeň má farbu a popis:
 
@@ -71,6 +73,8 @@ Index **IAQ (kvalita vzduchu v interiéri)** senzora BME680 je jediná hodnota 0
 | 201–250 | Silno znečistená |
 | 251–350 | Veľmi silno znečistená |
 | 351 a viac | Extrémne znečistená |
+
+Graf IAQ tieni tieto pásma za čiarou.
 
 Na obrazovke podrobností uzla dlaždica **IAQ** vedie medzi údajmi prostredia. Zobrazuje hodnotu s popisom stupňa, napríklad **120 (Mierne znečistená)**, vo farbe stupňa, s farebným pruhom, ktorý ukazuje, kde hodnota leží na stupnici. Klepnutím na ňu otvoríte legendu.
 
@@ -96,7 +100,7 @@ Indexy sú na prvom mieste, potom CO₂ a na záver surové údaje o prachových
 | Teplota CO₂ | °C / °F | Teplota, ktorú odosiela samotný senzor CO₂ (napr. SCD4x) |
 | Vlhkosť CO₂ | % | Relatívna vlhkosť, ktorú odosiela senzor CO₂ |
 
-Údaje CO₂ sú farebne označené podľa závažnosti, aby ste kvalitu vzduchu vedeli odčítať na prvý pohľad:
+Merania CO₂ sú farebne odlíšené podľa závažnosti, aby ste mohli kvalitu vzduchu čítať na prvý pohľad. Tmavý režim používa svetlejšie odtiene tých istých farieb:
 
 | Stupeň | Rozsah CO₂ (ppm) | Farba |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Indexy sú na prvom mieste, potom CO₂ a na záver surové údaje o prachových
 Riadok **Metriky kvality vzduchu** je na obrazovke podrobností uzla vždy uvedený; jeho tlačidlo grafu sa zobrazí, keď uzol odošle telemetriu kvality vzduchu. V prehľade Kvalita vzduchu môžete:
 
 - Vyberte **časový rozsah** pre grafy. Údaje o prachových časticiach zdieľajú jednu os upravenú tak, aby nulové hodnoty zostali viditeľné, a CO₂ má vlastnú os vpravo, aby ich nemohla zploštiť.
-- Filtrujte pomocou **štítkov metrík** — zobrazia sa iba metriky, ktoré majú údaje. Kým má záznam AQI, graf začína indexmi a CO₂ a údaje o prachových časticiach zostávajú mimo grafu a mimo záznamov, ktoré majú AQI. Štítok, ktorý zapnete alebo vypnete, zostane taký aj pri ďalšom otvorení prehľadu; štítky v legende grafu Prostredie fungujú rovnako.
+- Filtrujte pomocou **čipov metrík** — zobrazujú sa iba metriky, ktoré majú údaje. Kým má záznam AQI, graf začína indexmi a CO₂, a údaje o časticiach zostávajú mimo grafu a mimo záznamov, ktoré majú AQI. Keď je v grafe samotné AQI, VOC, NOx alebo CO₂, ich pásma závažnosti tieňujú pozadie. Čip, ktorý zapnete alebo vypnete, ostane taký aj pri ďalšom otvorení zobrazenia; čipy v legende grafu Environment fungujú rovnako.
 - Klepnutím na dlaždicu **AQI**, **VOC Index** alebo **NOx Index** na obrazovke podrobností uzla otvoríte jej legendu.
 - **Obnoviť / vyžiadať** najnovšiu telemetriu kvality vzduchu.
 - **Export do CSV** na analýzu v tabuľkovom editore.
@@ -141,7 +145,7 @@ Kvalita signálu sa hodnotí podľa **SNR vzhľadom na dolnú hranicu demodulác
 
 Úplné vysvetlenie nájdete v časti [Merač signálu](signal-meter).
 
-Lokálne štatistiky z pripojeného uzla sa tiež zobrazujú v Kvalite signálu, ak sú k dispozícii. Tieto záznamy obsahujú hladinu šumu, počítadlá prevádzky, počítadlá preposielania, počet online uzlov a dobu behu. Graf hladiny šumu používa prerušovanú referenčnú čiaru pri −85 dBm, ktorá pomáha rozpoznať rušné rádiové prostredie.
+Lokálne štatistiky z pripojeného uzla sa zobrazia aj v Signal Quality, ak sú k dispozícii. Tieto záznamy zahŕňajú úroveň šumu, počítadlá prenosu, počítadlá relé, počet online uzlov a čas od spustenia. Graf úrovne šumu používa prerušovanú referenčnú čiaru pri −85 dBm, ktorá pomáha určiť zaťažené RF prostredie. Tam, kde sa kreslí SNR, označené čiary ukazujú, kde pre váš LoRa preset začínajú hodnotenia Good, Fair a Bad.
 
 - **Vyžiadať** — požiadajte pripojený uzol o nový telemetrický záznam Lokálnych štatistík
 - **Vymazať** — odstráni záznamy Lokálnych štatistík pre daný uzol
@@ -198,7 +202,7 @@ Ukazuje, ktoré uzly môže daný uzol priamo počuť, čo pomáha pochopiť top
 
 ## Metriky hostiteľa
 
-Uzly, ktoré spúšťajú MT_SW na hostiteľovi s Linuxom, napríklad na Raspberry Pi, odosielajú vlastný stav hostiteľa — voľnú pamäť, voľné miesto na disku, priemerné zaťaženie za jednu, päť a pätnásť minút a to, ako dlho hostiteľ beží. Riadok **Metriky hostiteľa** je vždy uvedený; jeho tlačidlo grafu sa zobrazí, keď uzol tieto údaje odošle.
+Uzly, ktoré na hostiteľovi Linux, napríklad na Raspberry Pi, spúšťajú MT_SW, hlásia stav samotného hostiteľa — voľnú pamäť, voľné miesto na disku, priemerné zaťaženie za jednu, päť a pätnásť minút a ako dlho hostiteľ beží. Pruh zaťaženia je plný pri zaťažení 1,00. Riadok **Host Metrics** je vždy v zozname; jeho tlačidlo grafu sa objaví, keď uzol tieto údaje nahlási.
 
 ## Metriky PAX
 

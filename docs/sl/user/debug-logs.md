@@ -2,7 +2,7 @@
 title: Dnevniki za odpravljanje napak
 parent: Uporabniški priročnik
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Odprite **Podatkovno ploščo** prek **Nastavitve → Napredno → Podatkovna pl
 
 Če prijavljate težavo, izvozite dnevnike (glejte [Izvoz](#izvoz)) in datoteko `.txt` priložite poročilu: napake MT_SW prijavite prek **Nastavitve → Prijavi napako ali idejo** (naš Discord, skupine in mesh); napako prijavite v [sledilniku težav Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) samo, kadar se napaka pojavi tudi v izvirni aplikaciji. Zajem dnevnika, ki zajame trenutek, ko je težava nastala, spremeni „ne deluje“ v nekaj, kar razvijalec lahko dejansko sledi.
 
-## Dva zavihka
+## Trije zavihki
 
 Podatkovna plošča ima štiri zavihke (**Dnevniki naprave** je dodatek MT_SW):
 
@@ -32,12 +32,14 @@ Zavihka **Paketi** in **Dnevniki aplikacije** imata vsak svoj gumb **izvozi** in
 
 ## Ogled paketov
 
-Zavihek **Paketi** prikaže vsak zabeležen paket; tapnite ga, da se razširi, vključno z dekodirano vsebino, kjer ta obstaja.
+Zavihek **Packets** (Paketi) prikazuje vsak zabeleženi paket; tapnite ga, da se razširi, vključno z dekodirano vsebino, če jo ima. Pod njegovo vrsto vnos pokaže, kako je bil radio povezan (**Bluetooth**, **Network**, **Serial** ali **Demo Mode**) in kdaj se je povezava začela, pri paketu, ki ga je radio slišal, preden se je aplikacija povezala, pa **Replayed by the radio**. Vnosi, zabeleženi z različico pred 2.8.7, teh podatkov ne prikazujejo.
 
 - **Iskanje** — vpišite v **Iskanje v dnevnikih…**, da označite zadetke, in se med njimi premikate s puščicami.
 - **Filtri** — dodajte lastne besedilne filtre ali izberite iz **Prednastavljenih filtrov**: ID vašega vozlišča, oddajni naslov `!ffffffff`, `decoded`, današnji datum in vsako ime vrat. Stikalo za ujemanje preklaplja med ujemanjem katerega koli filtra in ujemanjem vseh.
-- **Nastavitve** — ikona zobnika prikaže **Shranjuj dnevnike mesh**, ki vklopi ali izklopi zapisovanje paketov v dnevnik, in **Obdobje hranjenja dnevnika MeshLog**, od ene ure do enega leta, ali **Nikoli ne briši dnevnikov**.
-- **Počisti dnevnike** — ikona za brisanje odstrani vse shranjene pakete, potem ko potrdite.
+- **Settings** (Nastavitve) — ikona zobnika prikaže **Packet log** (Dnevnik paketov): od ene ure do enega leta, **Keep forever** (Hrani za vedno) ali **Don't store** (Ne shranjuj). Slednja po potrditvi izbriše shranjene pakete vseh radijev in ne shranjuje novih. Ponovna izbira obdobja dnevnik znova vklopi. Iz tega dnevnika nastajajo grafi vozlišč, sledi položaja in traceroute.
+- **Clear Logs** (Počisti dnevnike) — ikona koša po potrditvi izbriše shranjene pakete vseh radijev. Novi paketi se še vedno shranjujejo.
+
+V aplikacijah za Android in namizje ima vsak radio svoj dnevnik paketov. **Clear Logs** in **Don't store** jih izbrišeta vse. Krajše obdobje se takoj uporabi za radio, ki ga uporabljate, za dnevnik drugega radia pa v približno eni uri po preklopu nanj.
 
 ## Ogled dnevnikov aplikacije
 
@@ -64,6 +66,8 @@ Zrcaljenje zahteva firmware novejši od 2.8.2 na vozlišču, ki poganja BaseUI. 
 ## Izvoz
 
 Tapnite ikono **prenos**, da shranite trenutne dnevnike v datoteko. Aplikacija najprej prikaže opozorilo o tem, kaj datoteka vsebuje — potrdite ga, nato izberite, kam datoteka gre, prek sistemskega izbirnika datotek. Datoteka je poimenovana s časovno oznako (na primer `meshtastic_logcat_20260701_143312.txt`), zato se ponovljeni izvozi nikoli ne prepišejo. Isto opozorilo varuje tudi izvoz zavihka **Paketi**. Po opozorilu aplikacija vpraša za obliko: besedilo ali JSON (isti podatki, brez ključev in gesel, v strukturirani obliki), za dnevnike paketov, dnevnike naprave in logcat.
+
+Velik dnevnik paketov se shranjuje nekaj časa. Če se izvoz **Packets** ustavi na pol poti, se datoteka konča z **Export stopped early: older entries are missing** (Izvoz se je prezgodaj ustavil: manjkajo starejši vnosi). Izvozite znova, da dobite celoten dnevnik.
 
 Datoteko priložite poročilu (glejte zgoraj, kam jo poslati).
 

@@ -2,7 +2,7 @@
 title: Knoten
 parent: Benutzerhandbuch
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Mesh-Knoten durchsuchen, filtern und sortieren — Details, Signalqualität, Rollen und Schnellaktionen ansehen.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Wenn du deinen eigenen Kontakt auf diese Weise teilst, wird er als persönlich v
 
 Auf einem Android-Telefon mit Bluetooth druckt **Etikett drucken** im selben Dialog den Kontakt als Namensschild auf einem Niimbot-D110-Etikettendrucker mit 12-mm-Stanzetiketten oder auf einem Niimbot B1 mit 50 mm breiten Stanzetiketten. Das Schild trägt den QR-Code des Kontakts, seinen Kurz- und Langnamen und seine Knoten-ID. Bei einem D110 steht ein Kurzname, der aus einem einzigen Emoji besteht, rechts wie eine Nadel, und der Langname wird zur großen Zeile.
 
-Das Druckblatt zeigt das Etikett so, wie es gedruckt wird. Wähle **Etikettenlänge** passend zur Rolle: 30 mm oder 40 mm auf einem D110, wobei ein 40-mm-Etikett einen Kopfbereich hinzufügt, und 30 mm, 50 mm rund oder 80 mm auf einem B1. Ein B1 druckt eine Karte mit einem Kopfbereich oben, die Namen und die Knoten-ID links und den QR-Code rechts; die 80-mm-Karte ist dieselbe, nur größer. Ein rundes Etikett hat den Kopfbereich oben, den Kurznamen über dem QR-Code und darunter den Langnamen und die Knoten-ID. Das Blatt richtet das Etikett für den D110 ein, bis ein B1 verbunden wurde, und danach für den zuletzt benutzten Drucker. Schalte den Drucker ein, schließe die Niimbot-App, falls sie offen ist, und tippe auf den Drucker, sobald er unter **Drucker** erscheint, dann auf **Drucken**. Die App merkt sich Länge und Drucker und verbindet sich beim nächsten Mal wieder mit diesem Drucker, wenn er eingeschaltet ist und das Blatt offen ist. Der Drucker hat seine eigene Bluetooth-Verbindung, daher bleibt dein Knoten verbunden.
+Das Druckblatt zeigt das Etikett so, wie es gedruckt wird. Wähle **Etikettenlänge**, passend zur Rolle: 30 mm oder 40 mm auf einem D110, wobei ein 40-mm-Etikett ein Kopfband hinzufügt, und 30 mm, 50 mm rund, 70 mm oder 80 mm auf einer B1. Eine B1 druckt eine Karte mit einem Kopfband oben, den Namen und der Knoten-ID links und dem QR-Code rechts; die 80-mm-Karte ist dieselbe, nur größer. Ein rundes Etikett hat das Band oben, den Kurznamen über dem QR-Code und darunter den langen Namen und die Knoten-ID. Ein 70-mm-Etikett wird wie ein Aufkleber-Namensschild gedruckt: die Wörter des Bandes groß oben, darunter der lange Name, der Kurzname groß neben dem QR-Code und die Knoten-ID in einem Streifen am unteren Rand. Das Blatt gestaltet das Etikett für den D110, bis eine B1 verbunden wurde, und ab dann für den zuletzt verwendeten Drucker. Schalte den Drucker ein, schließe die Niimbot-App, falls sie offen ist, und tippe auf den Drucker, sobald er unter **Drucker** erscheint, und dann auf **Drucken**. Die App merkt sich die Länge und den Drucker und verbindet sich beim nächsten Mal, wenn er eingeschaltet ist und das Blatt geöffnet ist, wieder mit diesem Drucker. Der Drucker hat eine eigene Bluetooth-Verbindung, daher bleibt dein Knoten verbunden.
 
 Ein langer Name, der den QR-Code zu dicht zum Scannen machen würde, wird nur im Code gekürzt, nicht auf dem Etikett. Ein Name, der nicht auf das Etikett passt, wird mit Auslassungszeichen (…) abgeschnitten. Wenn der Drucker anhält, nennt das Blatt den Grund, etwa eine offene Abdeckung oder keine Etiketten.
 

@@ -2,7 +2,7 @@
 title: Stillingar — Einingar og stjórnun
 parent: Notendahandbók
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -265,7 +265,7 @@ Fjarstjórnun breytir stillingum annars hnúts yfir mesh-netið. Markhnúturinn 
 
 ### Aðgerðir tækis
 
-**Stillingar → Administration** geymir einskiptisaðgerðir, sem hver um sig er á bak við staðfestingarglugga:
+**Stillingar → Stjórnun** geymir aðgerðir sem eru gerðar einu sinni, hver á bak við staðfestingarglugga sem nefnir hnútinn sem þær ná til:
 
 | Aðgerð | Hvað hún gerir |
 |---|---|
@@ -301,7 +301,8 @@ Snyrtir hnúta úr gagnagrunni hnúta — bæði úr afriti appsins *og* úr gag
 
 - **Clean up nodes last seen older than N days** — alltaf beitt. Sleðinn nær frá 7 dögum upp í 365 og byrjar í 30; ef **Clean up only unknown nodes** er kveikt lækkar neðri mörkin í 0.
 - **Clean up only unknown nodes** — þrengir sömu hreinsun við hnúta sem hafa aldrei sent notandaupplýsingar sínar. Aldurstakmarkið gildir enn ofan á það.
-
+  staðfestingu. Hann tekur við óskemmdu afriti úr þessari útgáfu forritsins eða eldri, en ekki
+  úr útgáfu með nýrri gagnagrunni.
 Skjárinn listar hnútana sem bíða eyðingar þegar þú breytir síunum. **Clean Now** framkvæmir hreinsunina, eftir eina staðfestingu enn, og ekki er hægt að afturkalla hana. Uppáhaldshnútar, hunsaðir hnútar og hnútar með almennan lykil sem heyrst hefur í síðustu sjö daga eru aldrei fjarlægðir, hvað sem síurnar segja — þess vegna getur listinn yfir biðraðar hnúta verið styttri en þú býst við.
 
 #### Debug Panel
@@ -320,8 +321,8 @@ Kaflinn **App** á skjánum **Stillingar** stillir appið frekar en hnútinn, og
 - **Language**, **Theme** og **Units**. Auk ljóss, dökks og kvikra þema hefur **Theme** tvö **black and white**-þemu (ljóst: hvítur bakgrunnur og dökkur texti, dökkt: svartur bakgrunnur og ljós texti). Í þeim er allt innra byrði appsins í gráum tónum, þar með talin merki, línurit, litir hnúta og kortið. Gluggar og valmyndir geta enn sýnt nokkra liti. **Units** er metrakerfi, breskt/bandarískt eða fylgir kerfinu, og er
   færslan sem [Mælieiningar og staðstilling](units-and-locale) vísar þér á.
 - **Show full message timestamps**.
-- **Device DB cache limit**, sem stillir hversu mikil saga er geymd.
-- **Export rangetest packets**, **Export all packets** og **Export node database**.
+- **Takmörk skyndiminnis tækjagagnagrunns**, sem ákveður hve margir gagnagrunnar útvarpa haldast á þessu tæki. Umfram takmörkin er gagnagrunni þess útvarps sem var síðast notað eytt, þar með töldum skilaboðum.
+- **Flytja út rangetest-pakka**, **Flytja út alla pakka** og **Flytja út hnútagagnagrunn**. Pakkaskrárnar tvær enda á dálkunum **link**, **connected** og **replay**: hvernig útvarpið var tengt, hvenær sú tenging hófst og hvort útvarpið heyrði pakkann áður en forritið tengdist. Þeir eru tómir í línum sem skráðar voru í útgáfu fyrir 2.8.7.
 - **Node Layout** — hversu mikil smáatriði hver röð á hnútalistanum sýnir.
 - **Wi-Fi Provisioning for mPWRD-OS** — sjá [Tengingar](connections).
 - **Message Filter** — felur innkomin skilaboð sem innihalda orð sem þú skráir. Án skráðra orða gerir hún ekkert.

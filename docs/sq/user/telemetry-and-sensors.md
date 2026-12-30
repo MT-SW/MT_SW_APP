@@ -136,7 +136,7 @@ Të dhënat e cilësisë së ajrit mund të shikohen si kartela informacioni te 
 
 1. Shkoni te **Nyjat** dhe zgjidhni një nyjë.
 2. Seksioni **Telemetria** liston një rresht për çdo lloj metrike — Pajisja, Mjedisi, Cilësia e ajrit, Energjia, Hosti, PAX, dhe të tjerat — qoftë se kjo nyjë e ka raportuar apo jo. Një rresht plotësohet me lexime dhe merr një buton grafiku, sapo ajo nyjë të ketë dërguar atë lloj telemetrie. Një rresht bosh do të thotë që nuk ka mbërritur asgjë, jo që sensori mungon. **Toka dhe uji** është përjashtimi: rreshti i tij shfaqet vetëm pasi nyja të raportojë lexime të tokës ose të ujit.
-3. Përdorni butonin e grafikut në një rresht për të hapur historikun e asaj metrike, ku mund të zgjidhni një periudhë kohore. Ekranet e Pajisjes, Mjedisit, Cilësisë së ajrit, Energjisë, Cilësisë së sinjalit dhe Pozicionit eksportojnë gjithashtu leximet e tyre si CSV.
+3. Përdorni butonin e grafikut në një rresht për të hapur historikun e asaj metrike, ku mund të zgjidhni një periudhë kohore. Secili nga këta ekrane eksporton gjithashtu historikun e vet si CSV.
 
 ![Ekrani i detajeve të nyjës me menunë e veprimeve të grafikut të telemetrisë të hapur](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

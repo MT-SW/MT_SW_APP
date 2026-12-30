@@ -17,18 +17,26 @@
 package org.meshtastic.feature.node.domain.usecase
 
 import kotlinx.coroutines.flow.Flow
+import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.feature.node.detail.NodeDetailUiState
 
 /** Use case for retrieving comprehensive details for a specific node. */
 interface GetNodeDetailsUseCase {
-    /** The full history of the node. Used by the statistics screens; it arrives only when everything is read. */
-    operator fun invoke(nodeId: Int): Flow<NodeDetailUiState>
+    /**
+     * The full history of the node. Used by the statistics screens; it arrives only when everything is read.
+     * [maxTelemetry] is how many of the node's newest telemetry readings the metrics lists reach back.
+     */
+    operator fun invoke(nodeId: Int, maxTelemetry: Int = MeshLogRepository.DEFAULT_MAX_LOGS): Flow<NodeDetailUiState>
 
     /**
      * Like [invoke], but reads the full history only of the [sources] a screen shows; the other kinds are read as the
      * newest few entries only.
      */
-    fun forSources(nodeId: Int, sources: Set<NodeLogSource>): Flow<NodeDetailUiState> = invoke(nodeId)
+    fun forSources(
+        nodeId: Int,
+        sources: Set<NodeLogSource>,
+        maxTelemetry: Int = MeshLogRepository.DEFAULT_MAX_LOGS,
+    ): Flow<NodeDetailUiState> = invoke(nodeId, maxTelemetry)
 
     /** Only the newest entries: enough to know which statistics exist, and ready at once. For the detail screen. */
     fun summary(nodeId: Int): Flow<NodeDetailUiState>

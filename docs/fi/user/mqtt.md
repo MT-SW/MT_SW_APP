@@ -2,7 +2,7 @@
 title: MQTT
 parent: Käyttöopas
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Hakija vain tilaa eikä julkaise mitään. Aiheen valitseminen täyttää juuria
 Jos solmullasi ei ole omaa internet-yhteyttä, se voi käyttää sovellusta MQTT-yhdyskäytävänään. Kytke **MQTT käytössä** ja **MQTT-asiakaspalvelin** päälle moduulikokoonpanossa. Sovellus välittää sitten MQTT-liikennettä solmun ja välittäjän välillä puhelimesi tai tietokoneesi internet-yhteyden kautta.
 
 MQTT-asetusnäytön yläosan **MQTT-välitys tässä sovelluksessa** -kytkin näyttää, onko tämä välitys käynnissä, ja sen avulla voit katkaista sen (tai käynnistää uudelleen) heti muokkaamatta ja tallentamatta solmun MQTT-kokoonpanoa uudelleen. Juuriaihe, jossa on `+` tai `#`, pysäyttää välityksen viestillä **MQTT pysäytetty: juuriaihe sisältää + tai #. Poista se MQTT-asetuksista.** Poista merkki, tallenna MQTT-asetukset ja kytke välitys takaisin päälle, kun solmu on yhdistynyt uudelleen.
+
+Androidilla sovellus pitää puhelimen hereillä, kun releu on yhdistetty välittäjään, joten viestit välittyvät edelleen näytön ollessa pois päältä. Tämä kuluttaa enemmän akkua. Kytke kytkin pois, kun et tarvitse relettä.
 
 ### Oletusarvoinen julkinen välittäjä
 

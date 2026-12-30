@@ -2,7 +2,7 @@
 title: Uzly
 parent: Průvodce uživatele
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Procházejte, filtrujte a řaďte uzly mesh — zobrazte podrobnosti, kvalitu signálu, role a rychlé akce.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Sdílení vlastního kontaktu tímto způsobem ho označí jako ověřený osobn
 
 V telefonu s Androidem a Bluetooth vytiskne **Tisk štítku** ve stejném dialogu kontakt jako jmenovku na štítkové tiskárně Niimbot D110 s 12mm vykrajovanými štítky nebo na Niimbot B1 s 50mm širokými vykrajovanými štítky. Jmenovka nese QR kód kontaktu, jeho krátký a dlouhý název a jeho ID uzlu. Na D110 sedí krátký název, který je jediným emoji, vpravo jako špendlík a dlouhý název se stane velkým řádkem.
 
-Náhled tisku ukazuje štítek tak, jak se vytiskne. Zvolte **Délka štítku**, aby odpovídala roli: 30 mm nebo 40 mm na D110, kde 40mm štítek přidá záhlaví, a 30 mm, 50 mm kulatý nebo 80 mm na B1. B1 tiskne kartu s pásem záhlaví nahoře, vlevo jména a ID uzlu, vpravo QR kód; 80mm karta je stejná, jen větší. Kulatý štítek má pás nahoře, krátký název nad QR kódem a dlouhý název a ID uzlu pod ním. Náhled rozloží štítek pro D110, dokud není připojena B1, a od té doby pro tiskárnu použitou naposledy. Zapněte tiskárnu, zavřete aplikaci Niimbot, pokud je otevřená, a klepněte na tiskárnu, až se objeví pod **Tiskárna**, pak klepněte na **Tisk**. Aplikace si pamatuje délku a tiskárnu a při příštím zapnutí tiskárny a otevřeném náhledu se k ní znovu připojí. Tiskárna má vlastní Bluetooth spojení, takže váš uzel zůstane připojen.
+Tiskový list zobrazuje štítek tak, jak bude vytištěn. Zvolte **Délku štítku** podle role: 30 mm nebo 40 mm na D110, kde štítek o 40 mm přidává záhlavní pruh, a 30 mm, kulatý 50 mm, 70 mm nebo 80 mm na B1. B1 tiskne kartu s pruhem záhlaví nahoře, názvy a ID uzlu vlevo a QR kód vpravo; karta o 80 mm je stejná, jen větší. Kulatý štítek má pruh nahoře, krátký název nad QR kódem a dlouhý název a ID uzlu pod ním. Štítek o 70 mm se tiskne jako samolepicí jmenovka: slova v pruhu velkými písmeny nahoře, pod nimi dlouhý název, krátký název velký vedle QR kódu a ID uzlu v pruhu při spodním okraji. List rozloží štítek pro D110, dokud se nepřipojí B1, a od té doby pro tiskárnu použitou naposledy. Zapněte tiskárnu, zavřete aplikaci Niimbot, pokud je otevřená, a klepněte na tiskárnu, až se objeví pod **Tiskárna**, pak klepněte na **Tisk**. Aplikace si zapamatuje délku a tiskárnu a příště, až bude tiskárna zapnutá a list otevřený, se k ní znovu připojí. Tiskárna má vlastní připojení Bluetooth, takže váš uzel zůstane připojen.
 
 Dlouhý název, který by QR kód udělal příliš hustý na to, aby šel naskenovat, se zkrátí jen uvnitř kódu, ne na štítku. Název, který se na štítek nevejde, se ukončí třemi tečkami (…). Když tiskárna přestane, náhled řekne proč, například otevřený kryt nebo žádné štítky.
 

@@ -288,4 +288,25 @@
     <string name="save_qr_image">حفظ رمز QR</string>
     <string name="qr_code_saved">تم حفظ رمز QR</string>
     <string name="qr_code_save_failed">تعذر حفظ رمز QR</string>
+    <string name="a11y_node_muted">مكتوم</string>
+    <string name="chart_series_summary">%1$s: آخر قيمة %2$s، الأدنى %3$s، الأعلى %4$s</string>
+    <string name="connection_phase_handshake_channels">جارٍ تحميل القنوات</string>
+    <string name="connection_phase_handshake_module_config">جارٍ تحميل إعدادات الوحدة</string>
+    <string name="connection_phase_handshake_nodes_of">جارٍ تحميل قائمة العقد (%1$d من %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">جارٍ تحميل قائمة العقد (%1$d)</string>
+    <string name="debug_log_connected">متصل %1$s</string>
+    <string name="debug_log_replay">أعاد الراديو إرسالها</string>
+    <string name="debug_logcat_status_empty">لم يتم تسجيل أي سجلات للتطبيق في هذه العملية. ربما أُعيد تشغيلها، أو دُوّرت سجلاتها.</string>
+    <string name="debug_logcat_status_failed">فشل تسجيل السجلات (رمز الخروج %1$d).</string>
+    <string name="debug_logcat_status_incomplete">انتهى تسجيل السجلات قبل قراءة مخرجاته كاملة. قد تكون الإدخالات أدناه مقطوعة.</string>
+    <string name="debug_logcat_status_timed_out">توقف تسجيل السجلات قبل أن ينتهي logcat. قد تكون الإدخالات أدناه غير مكتملة.</string>
+    <string name="debug_logcat_status_unstartable">تعذّر بدء تسجيل السجلات على هذا الجهاز.</string>
+    <string name="discovery_export_failed">تعذّر تصدير التقرير</string>
+    <string name="log_retention_off">عدم التخزين</string>
+    <string name="log_retention_off_confirm">هذا يحذف نهائياً سجلات الحزم المخزّنة لجميع أجهزة الراديو لديك ويوقف حفظ الحزم الجديدة. تُبنى مخططات العقد ومسارات المواقع وتتبّع المسار من هذه السجلات.</string>
+    <string name="metrics_export_failed">فشل التصدير</string>
+    <string name="metrics_export_failed_detail">تعذّرت كتابة الملف.</string>
+    <string name="mqtt_server_not_mqtt">الخادم لم يرد ببروتوكول MQTT. تحقّق من عنوان الوسيط والمنفذ وإعداد TLS.</string>
+    <string name="telemetry_history_cut">عرض أحدث %1$d قراءة. قد يحتفظ سجل الحزم بقراءات أقدم.</string>
+    <string name="traceroute_round_trip_description">الزمن بالثواني بين إرسال طلب تتبع المسار واستلام رده.</string>
 </resources>

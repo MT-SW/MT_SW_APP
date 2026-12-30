@@ -308,8 +308,6 @@
     <string name="debug_search_clear">Limpar pesquisa</string>
     <string name="debug_search_next">Próxima correspondência</string>
     <string name="debug_search_prev">Correspondência anterior</string>
-    <string name="debug_store_logs_summary">Desative para não guardar os registos da rede mesh em disco</string>
-    <string name="debug_store_logs_title">Guardar registos da rede mesh</string>
     <string name="debug_tab_app_logs">Registos da aplicação</string>
     <string name="debug_tab_packets">Pacotes</string>
     <!-- DEEP -->
@@ -944,4 +942,25 @@
     <string name="save_qr_image">Guardar código QR</string>
     <string name="qr_code_saved">Código QR guardado</string>
     <string name="qr_code_save_failed">Não foi possível guardar o código QR</string>
+    <string name="a11y_node_muted">silenciado</string>
+    <string name="chart_series_summary">%1$s: último %2$s, mínimo %3$s, máximo %4$s</string>
+    <string name="connection_phase_handshake_channels">A carregar canais</string>
+    <string name="connection_phase_handshake_module_config">A carregar configuração do módulo</string>
+    <string name="connection_phase_handshake_nodes_of">A carregar lista de nós (%1$d de %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">A carregar lista de nós (%1$d)</string>
+    <string name="debug_log_connected">Ligado %1$s</string>
+    <string name="debug_log_replay">Reenviado pelo rádio</string>
+    <string name="debug_logcat_status_empty">Não foram capturados registos da aplicação para este processo. Pode ter reiniciado ou os registos podem ter sido rodados.</string>
+    <string name="debug_logcat_status_failed">A captura de registos falhou (código de saída %1$d).</string>
+    <string name="debug_logcat_status_incomplete">A captura de registos terminou antes de o resultado ser lido por completo. As entradas abaixo podem estar truncadas.</string>
+    <string name="debug_logcat_status_timed_out">A captura de registos parou antes de o logcat terminar. As entradas abaixo podem estar incompletas.</string>
+    <string name="debug_logcat_status_unstartable">Não foi possível iniciar a captura de registos neste dispositivo.</string>
+    <string name="discovery_export_failed">Não foi possível exportar o relatório</string>
+    <string name="log_retention_off">Não armazenar</string>
+    <string name="log_retention_off_confirm">Isto apaga permanentemente os registos de pacotes guardados de todos os seus rádios e deixa de guardar novos pacotes. Os gráficos dos nós, os percursos de posição e os traceroutes são criados a partir destes registos.</string>
+    <string name="metrics_export_failed">Falha na exportação</string>
+    <string name="metrics_export_failed_detail">Não foi possível escrever o ficheiro.</string>
+    <string name="mqtt_server_not_mqtt">O servidor não respondeu com MQTT. Verifique o endereço do broker, a porta e a definição de TLS.</string>
+    <string name="telemetry_history_cut">A mostrar as %1$d leituras mais recentes. O registo de pacotes pode conter leituras mais antigas.</string>
+    <string name="traceroute_round_trip_description">O tempo, em segundos, entre o envio do pedido de traceroute e a receção da resposta.</string>
 </resources>

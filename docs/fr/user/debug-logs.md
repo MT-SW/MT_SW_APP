@@ -2,7 +2,7 @@
 title: Journaux de débogage
 parent: Guide de l'utilisateur
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Consulter et exporter les journaux de débogage de l'application depuis l'application elle-même, et joindre une capture à un rapport de bogue pour aider à diagnostiquer les problèmes — sans adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Ouvrez le **Panneau de débogage** depuis **Réglages → Avancé → Panneau de
 
 Si vous signalez un problème, exportez vos journaux (voir [Exporter](#exporter)) et joignez le fichier `.txt` à votre rapport : signalez les bogues de MT_SW via **Réglages → Signaler un bogue ou une idée** (notre Discord, les groupes et le mesh) ; ce n'est que si le bogue se produit aussi dans l'application d'origine que vous pouvez le signaler sur le [gestionnaire de tickets de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Une capture de journal qui couvre le moment du problème transforme « ça ne marche pas » en quelque chose qu'un développeur peut vraiment suivre.
 
-## Les deux onglets
+## Les trois onglets
 
 Le Panneau de débogage comporte quatre onglets (**Journaux de l'appareil** est un ajout de MT_SW) :
 
@@ -32,12 +32,14 @@ Les onglets **Paquets** et **Journaux de l'application** ont chacun leur propre 
 
 ## Consulter les paquets
 
-L'onglet **Paquets** liste chaque paquet journalisé ; appuyez sur l'un d'eux pour le déployer, y compris sa charge utile décodée lorsqu'il y en a une.
+L'onglet **Paquets** liste chaque paquet enregistré ; touchez-en un pour le développer, y compris sa charge utile décodée lorsqu'il en a une. Sous son type, une entrée indique comment la radio était connectée (**Bluetooth**, **Réseau**, **Série** ou **Mode démo**) et quand cette connexion a commencé, ainsi que **Rejoué par la radio** pour un paquet que la radio a reçu avant que l'application ne se connecte. Les entrées enregistrées par une version antérieure à 2.8.7 n'affichent pas ces éléments.
 
 - **Recherche** — tapez dans **Rechercher dans les journaux…** pour surligner les correspondances, et passez de l'une à l'autre avec les flèches.
 - **Filtres** — ajoutez vos propres filtres de texte, ou choisissez dans les **Filtres prédéfinis** : l'identifiant de votre propre nœud, l'adresse de diffusion `!ffffffff`, `decoded`, la date du jour, et chaque nom de port. L'interrupteur de correspondance permet de choisir entre une correspondance avec n'importe quel filtre ou avec tous.
-- **Réglages** — l'icône en forme d'engrenage affiche **Enregistrer les journaux du mesh**, qui active ou désactive l'écriture des paquets dans le journal, et **Durée de conservation du journal MeshLog**, d'une heure à un an, ou **Ne jamais supprimer les journaux**.
-- **Effacer les journaux** — l'icône de suppression efface tous les paquets enregistrés, après confirmation.
+- **Paramètres** — l'icône en forme d'engrenage affiche **Journal des paquets** : d'une heure à un an, **Garder indéfiniment** ou **Ne pas stocker**, qui supprime, après confirmation, les paquets enregistrés de toutes les radios et n'en enregistre plus aucun. Choisir de nouveau une durée réactive le journal. Les graphiques des nœuds, les trajets de position et les traceroutes sont construits à partir de ce journal.
+- **Effacer les journaux** — l'icône de suppression efface, après confirmation, les paquets enregistrés de toutes les radios. Les nouveaux paquets continuent d'être enregistrés.
+
+Dans les applications Android et de bureau, chaque radio a son propre journal des paquets. **Effacer les journaux** et **Ne pas stocker** les vident tous. Une durée plus courte s'applique immédiatement à la radio que vous utilisez, et au journal d'une autre radio dans l'heure environ qui suit son passage à celle-ci.
 
 ## Consulter les journaux de l'application
 
@@ -64,6 +66,8 @@ Le miroir nécessite un firmware plus récent que 2.8.2 sur un nœud qui exécut
 ## Exporter
 
 Appuyez sur l'icône **télécharger** pour enregistrer les journaux actuels dans un fichier. L'application affiche d'abord un avertissement sur le contenu du fichier — confirmez-le, puis choisissez l'emplacement du fichier avec le sélecteur de fichiers du système. Le fichier porte un horodatage (par exemple `meshtastic_logcat_20260701_143312.txt`), pour que des exports répétés ne s'écrasent jamais. Le même avertissement protège l'export de l'onglet **Paquets**. Après l'avertissement, l'application demande le format : texte ou JSON (les mêmes données, sans les clés ni les mots de passe, sous une forme structurée), pour les journaux de paquets, les journaux de l'appareil et le logcat.
+
+Un grand journal des paquets met un certain temps à s'enregistrer. Si une exportation **Paquets** s'arrête en cours de route, le fichier se termine par **Export arrêté prématurément : des entrées plus anciennes manquent**. Exportez à nouveau pour obtenir le journal complet.
 
 Joignez ce fichier à votre rapport (voir plus haut où l'envoyer).
 

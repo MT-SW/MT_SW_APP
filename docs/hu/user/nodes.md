@@ -2,7 +2,7 @@
 title: Csomópontok
 parent: Felhasználói útmutató
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ A saját kapcsolatodat így megosztva személyesen ellenőrzöttnek jelölöd, �
 
 Bluetooth-os Android telefonon ugyanebben a párbeszédablakban a **Címke nyomtatása** a kapcsolatot névkártyaként nyomtatja ki egy 12 mm-es vágott címkékkel töltött Niimbot D110 címkenyomtatón, vagy egy 50 mm széles vágott címkékkel töltött Niimbot B1-en. A kártya tartalmazza a kapcsolat QR-kódját, a rövid és hosszú nevét, valamint a csomópontazonosítóját. D110-en az egyetlen emotikonból álló rövid név tűként a jobb oldalon ül, a hosszú név pedig a nagy sor lesz.
 
-A nyomtatási lap azt mutatja, hogyan fog kinyomtatódni a címke. Válaszd ki a **Címke hossza** értéket a tekercshez: D110-en 30 mm vagy 40 mm (a 40 mm címke fejléc-sávot ad hozzá), B1-en 30 mm, 50 mm kerek vagy 80 mm. A B1 a fejléc-sávval a teteje mentén nyomtat kártyát, a nevek és a csomópontazonosító balra, a QR-kód jobbra kerül; az 80 mm-es kártya ugyanez, csak nagyobb. A kerek címkén a sáv a teteje mentén fut, a rövid név a QR-kód fölött, a hosszú név és a csomópontazonosító alatta. A lap a D110-re rendezi el a címkét, amíg nincs csatlakoztatva B1, utána pedig az utoljára használt nyomtatóra. Kapcsold be a nyomtatót, zárd be a Niimbot alkalmazást, ha nyitva van, és koppints a nyomtatóra, amikor megjelenik a **Nyomtató** alatt, majd koppints a **Nyomtatás** gombra. Az alkalmazás megjegyzi a hosszt és a nyomtatót, és legközelebb, amikor a nyomtató be van kapcsolva és a lap nyitva van, újra csatlakozik hozzá. A nyomtatónak saját Bluetooth-kapcsolata van, így a csomópontod kapcsolata megmarad.
+A nyomtatási lap a címkét úgy mutatja, ahogy nyomtatódik. Válassza a **Címkehossz** beállítást a tekercshez: D110-en 30 mm vagy 40 mm, ahol a 40 mm-es címke fejlécsíkot ad hozzá, B1-en pedig 30 mm, 50 mm-es kör, 70 mm vagy 80 mm. A B1 a fejlécsávot felül, a neveket és a csomópont azonosítóját balra, a QR-kódot jobbra tartalmazó kártyát nyomtat; a 80 mm-es kártya ugyanaz, csak nagyobb. A kör alakú címkén a sáv a tetején van, a rövid név a QR-kód fölött, a hosszú név és a csomópont azonosítója alatta. A 70 mm-es címke öntapadós névcédulaként nyomtatódik: a sáv szavai nagyban felül, alattuk a hosszú név, a QR-kód mellett nagyban a rövid név, az alsó sávban pedig a csomópont azonosítója. A lap a D110-hez rendezi el a címkét, amíg B1 nincs csatlakoztatva, azóta pedig az utoljára használt nyomtatóhoz. Kapcsolja be a nyomtatót, zárja be a Niimbot alkalmazást, ha nyitva van, koppintson a nyomtatóra, amikor megjelenik a **Nyomtató** alatt, majd koppintson a **Nyomtatás** gombra. Az alkalmazás megjegyzi a hosszt és a nyomtatót, és legközelebb, amikor be van kapcsolva és a lap nyitva van, újra csatlakozik ahhoz a nyomtatóhoz. A nyomtatónak saját Bluetooth-kapcsolata van, így a csomópontja csatlakoztatva marad.
 
 A hosszú név, amely túl sűrűvé tenné a QR-kódot az olvasáshoz, csak a kódon belül rövidül, a címkén nem. A címkére nem férő nevet három ponttal vágja le (…). Ha a nyomtató leáll, a lap megmondja az okát, például nyitott fedél vagy elfogyott címke.
 

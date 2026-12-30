@@ -140,7 +140,7 @@ Luftkvalitetsdata kan visas som informationskort på nodens detaljskärm, ritas 
 
 1. Gå till **Noder** och välj en nod.
 2. Avsnittet **Telemetri** listar en rad för varje mätvärdestyp — Enhet, Miljö, Luftkvalitet, Effekt, Värd, PAX och de övriga — oavsett om noden har rapporterat den eller inte. En rad fylls med avläsningar och får en diagramknapp när noden har skickat den sortens telemetri. En tom rad betyder att ingenting har kommit, inte att sensorn saknas. **Mark & vatten** är undantaget: dess rad visas först när noden rapporterar mark- eller vattenvärden.
-3. Använd diagramknappen på en rad för att öppna den mätvärdets historik, där du kan välja en tidsram. Skärmarna för Enhet, Miljö, Luftkvalitet, Effekt, Signalkvalitet och Position exporterar också sina avläsningar som CSV.
+3. Använd diagramknappen på en rad för att öppna den mätvärdets historik, där du kan välja en tidsperiod. Var och en av dessa skärmar exporterar också sin historik som CSV.
 
 ![Nodens detaljskärm med menyn för telemetridiagram öppen](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

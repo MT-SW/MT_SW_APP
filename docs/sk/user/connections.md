@@ -2,7 +2,7 @@
 title: Pripojenia
 parent: Používateľská príručka
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Niektoré uzly prichádzajú s pripojovacím kódom, vytlačeným na štítku al
 
 Naskenovaný kód, ktorý nie je pripojovacím kódom mesh, alebo kód s adresou, ktorú aplikácia nevie použiť, zobrazí hlásenie „Tento kód nie je pripojovací kód mesh.“ a nikam sa nepripojí. Sieťová adresa potrebuje hostiteľa a adresa USB potrebuje názov portu. PIN v kóde, ktorý nie je šesťmiestne číslo od 100000 do 999999 (teda bez úvodnej nuly), sa ignoruje a párovanie si ho vyžiada ako obvykle.
 
-Ak chcete vytvoriť pripojovací kód pre uzol, ku ktorému ste pripojení, ťuknite na **Vytlačiť štítok** na karte pripojenia. Vytlačí pripojovací štítok na tlačiarni štítkov Niimbot D110 alebo B1, rovnako ako [kontakt sa tlačí ako menovka](nodes#tlač-menovky), s menami uzla vedľa kódu pod pásom SCAN TO CONNECT na každej dĺžke štítku. Spodný riadok hovorí, ako sa pripojí skenovanie (Bluetooth, Wi-Fi alebo Ethernet, s „PIN“, ak kód obsahuje PIN) a pridá ID uzla, kde sa zmestí; na karte B1 je ID uzla na vlastnom riadku. Tlačidlo sa zobrazí na telefóne s Androidom s Bluetooth, pri uzle pripojenom cez Bluetooth alebo sieť; pri pripojení cez USB nie je žiadny kód na zdieľanie.
+Ak chcete vytvoriť kód pripojenia pre uzol, ku ktorému ste pripojení, klepnite na **Print label** (Tlačiť štítok) na karte pripojenia. Tlačí sa štítok pripojenia na tlačiarni štítkov Niimbot D110 alebo B1, rovnako ako [kontakt sa tlačí ako menovka](nodes#printing-a-name-tag), s menami uzla vedľa kódu pod pásom SCAN TO CONNECT pri každej dĺžke štítka. Spodný riadok ukazuje, ako skenovanie pripája (Bluetooth, Wi-Fi alebo Ethernet, s "PIN", ak ho kód obsahuje), a pridáva ID uzla tam, kde sa zmestí; karta B1 má ID uzla na vlastnom riadku a štítok 70 mm ukazuje, ako skenovanie pripája pod krátkym názvom, s ID uzla v páse pri spodnom okraji. Tlačidlo sa zobrazí na telefóne Android s Bluetooth pre uzol pripojený cez Bluetooth alebo sieť; pripojenie USB nemá kód na zdieľanie.
 
 > 🔒 **Bezpečnosť:** Ak je uzol pripojený cez Bluetooth a páruje sa pevným PIN od 100000 do 999999, kód obsahuje tento PIN a ktokoľvek, kto štítok naskenuje, sa môže s uzlom spárovať. Vypnite **Zahrnúť PIN na párovanie** v náhľade tlače, ak chcete vytlačiť iba adresu. PIN sa nikdy netlačí ako text a aplikácia ho nikdy nenastaví ani nezmení. Uzol pripojený cez sieť, alebo uzol, ktorý sa páruje náhodným PIN alebo bez PIN, dostane kód bez PIN.
 
@@ -198,6 +198,8 @@ Keď sa pripojíte k uzlu, na ktorom je transparentný režim zapnutý, aplikác
 Kým je transparentný režim zapnutý, editor správ je nahradený riadkom, ktorý hovorí, že odosielanie je vypnuté, a opätovné odoslanie alebo reakcia sa odmietnu s rovnakým dôvodom. Odpoveď napísaná do upozornenia na správu sa tiež odmietne a upozornenie povie prečo.
 
 Nastavenie môžete zmeniť aj v **Nastavenia → LoRa**, v karte **Rozšírené**, pre uzol, ku ktorému ste pripojení. Vypnutie tam sa potvrdí rovnako: upozornenie nastavenie znova načíta a oznámi výsledok. Zapnutie sa tiež potvrdí: uloženie sa dokončí, keď uzol nahlási transparentný režim zapnutý. Firmvér, ktorý transparentný režim nepodporuje, nastavenie ignoruje a uloženie to potom oznámi.
+
+Nahradenie kanálov z odkazu alebo QR kódu či import konfiguračného súboru ponechá transparentný režim na uzle tak, ako je.
 
 ## Adaptívne upozornenia
 

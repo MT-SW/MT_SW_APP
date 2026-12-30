@@ -2,7 +2,7 @@
 title: Felsökningsloggar
 parent: Användarguide
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Visa och exportera appens egna felsökningsloggar inifrån appen, och bifoga en inspelning till en felrapport för att diagnostisera fel — utan adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ När något beter sig fel är appens felsökningsloggar det enskilt mest använd
 
 Om du skapar ett ärende, exportera dina loggar (se [Exportera](#exportera)) och bifoga `.txt`-filen till din rapport: rapportera MT_SW-fel via **Inställningar → Rapportera fel eller idé** (vår Discord, grupper och meshet); bara när felet även uppstår i den ursprungliga appen kan du rapportera det i [Meshtastic-Androids ärendelista](https://github.com/meshtastic/Meshtastic-Android/issues). En loggfångst som täcker ögonblicket då problemet uppstod gör att "det fungerar inte" blir något en utvecklare faktiskt kan spåra.
 
-## De två flikarna
+## De tre flikarna
 
 Felsökningspanelen har fyra flikar (**Enhetsloggar** är ett tillägg från MT_SW):
 
@@ -32,12 +32,14 @@ Flikarna **Paket** och **Applogg** har var sin exportknapp och skapar var sin fi
 
 ## Visa paket
 
-Fliken **Paket** listar varje loggat paket; tryck på ett för att expandera det, inklusive dess avkodade innehåll där det finns något.
+Fliken **Packets** listar varje loggat paket; tryck på ett för att expandera det, inklusive dess avkodade innehåll där sådant finns. Under dess typ visar en post hur radion var ansluten (**Bluetooth**, **Network**, **Serial** eller **Demo Mode**) och när den anslutningen startade, och **Replayed by the radio** på ett paket som radion hörde innan appen anslöt. Poster som loggats av en version före 2.8.7 visar inte dessa.
 
 - **Sök** — skriv i **Sök i loggar…** för att markera träffar, och bläddra mellan dem med pilarna.
 - **Filter** — lägg till egna textfilter, eller välj bland **Förinställda filter**: ditt eget nod-ID, sändningsadressen `!ffffffff`, `decoded`, dagens datum och varje portnamn. Matchningsväxeln byter mellan att matcha något av filtren och att matcha alla.
-- **Inställningar** — kugghjulsikonen visar **Spara meshloggar**, som slår på eller av skrivningen av paket till loggen, och **Lagringstid för MeshLog**, från en timme till ett år, eller **Radera aldrig loggar**.
-- **Rensa loggar** — papperskorgsikonen tar bort alla lagrade paket, efter att du bekräftat.
+- **Settings** — kugghjulsikonen visar **Packet log**: från en timme till ett år, **Keep forever** eller **Don't store**, som tar bort de sparade paketen för alla radioer, efter att du bekräftat, och inte sparar några nya. Om du väljer en period igen slås loggen på igen. Nodgrafer, positionsspår och traceroute byggs från den här loggen.
+- **Clear Logs** — papperskorgsikonen tar bort de sparade paketen för alla radioer, efter att du bekräftat. Nya paket sparas fortfarande.
+
+I Android- och skrivbordsappen har varje radio sin egen paketlogg. **Clear Logs** och **Don't store** rensar alla. En kortare period gäller direkt för radion du använder, och för en annan radios logg inom ungefär en timme efter att du bytt till den.
 
 ## Visa applogg
 
@@ -64,6 +66,8 @@ Spegling kräver firmware nyare än 2.8.2 på en nod som kör BaseUI. InkHUD-nod
 ## Exportera
 
 Tryck på **nedladdnings**-ikonen för att spara de aktuella loggarna till en fil. Appen visar först en varning om vad filen innehåller — bekräfta den, och välj sedan var filen ska sparas med systemets filväljare. Filen namnges med en tidsstämpel (till exempel `meshtastic_logcat_20260701_143312.txt`) så att upprepade exporter aldrig skriver över varandra. Samma varning skyddar exporten på fliken **Paket**. Efter varningen frågar appen efter formatet: text eller JSON (samma data, utan nycklar och lösenord, i strukturerad form), för paketloggarna, enhetsloggarna och logcat.
+
+En stor paketlogg tar en stund att spara. Om en export av **Packets** stannar halvvägs slutar filen med **Export stopped early: older entries are missing**. Exportera igen för att få hela loggen.
 
 Bifoga filen till din rapport (se ovan var du skickar den).
 

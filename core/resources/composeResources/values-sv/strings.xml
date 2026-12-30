@@ -227,8 +227,6 @@
     <string name="debug_search_clear">Rensa sökning</string>
     <string name="debug_search_next">Nästa träff</string>
     <string name="debug_search_prev">Föregående träff</string>
-    <string name="debug_store_logs_summary">Inaktivera för att inte spara nätloggar till disk</string>
-    <string name="debug_store_logs_title">Spara meshnätsloggar</string>
     <string name="debug_tab_app_logs">Applikationsloggar</string>
     <string name="debug_tab_packets">Paket</string>
     <!-- DEEP -->
@@ -1238,4 +1236,25 @@
     <string name="save_qr_image">Spara QR-kod</string>
     <string name="qr_code_saved">QR-kod sparad</string>
     <string name="qr_code_save_failed">Det gick inte att spara QR-koden</string>
+    <string name="a11y_node_muted">tystad</string>
+    <string name="chart_series_summary">%1$s: senaste %2$s, lägst %3$s, högst %4$s</string>
+    <string name="connection_phase_handshake_channels">Läser in kanaler</string>
+    <string name="connection_phase_handshake_module_config">Läser in modulkonfiguration</string>
+    <string name="connection_phase_handshake_nodes_of">Läser in nodlistan (%1$d av %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Läser in nodlistan (%1$d)</string>
+    <string name="debug_log_connected">Ansluten %1$s</string>
+    <string name="debug_log_replay">Omspelat av radion</string>
+    <string name="debug_logcat_status_empty">Inga apploggar fångades för den här processen. Den kan ha startats om, eller så kan dess loggar ha roterats.</string>
+    <string name="debug_logcat_status_failed">Loggfångsten misslyckades (avslutskod %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Loggfångsten avslutades innan utdatan lästes helt. Posterna nedan kan vara avkortade.</string>
+    <string name="debug_logcat_status_timed_out">Loggfångsten stoppades innan logcat var klar. Posterna nedan kan vara ofullständiga.</string>
+    <string name="debug_logcat_status_unstartable">Loggfångsten kunde inte starta på den här enheten.</string>
+    <string name="discovery_export_failed">Rapporten kunde inte exporteras</string>
+    <string name="log_retention_off">Spara inte</string>
+    <string name="log_retention_off_confirm">Detta raderar permanent de sparade paketloggarna för alla dina radior och slutar spara nya paket. Nodgrafer, positionsspår och traceroute byggs från dessa loggar.</string>
+    <string name="metrics_export_failed">Exporten misslyckades</string>
+    <string name="metrics_export_failed_detail">Filen kunde inte skrivas.</string>
+    <string name="mqtt_server_not_mqtt">Servern svarade inte med MQTT. Kontrollera brokerns adress, port och TLS-inställning.</string>
+    <string name="telemetry_history_cut">Visar de %1$d senaste mätvärdena. Paketloggen kan innehålla äldre.</string>
+    <string name="traceroute_round_trip_description">Tiden i sekunder mellan att traceroute-begäran skickas och svaret tas emot.</string>
 </resources>

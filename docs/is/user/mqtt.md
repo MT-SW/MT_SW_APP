@@ -2,7 +2,7 @@
 title: MQTT
 parent: Notendahandbók
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ staðsetningar, eða á skjáborði, listar það samt svæðið og allar rætur
 Ef hnúturinn þinn hefur ekki eigin aðgang að internetinu getur hann notað appið sem MQTT-gátt sína. Kveiktu á **MQTT Enabled** og **MQTT Client Proxy** í einingastillingunum. Appið endurvarpar þá MQTT-umferð milli hnútsins og miðlarans í gegnum internettenginguna í símanum eða tölvunni þinni.
 
 Rofinn **MQTT proxy in this app** efst á MQTT-stillingaskjánum sýnir hvort þessi endurvarpi keyrir og leyfir þér að slökkva á honum (eða endurræsa hann) strax, án þess að breyta og vista MQTT-stillingar hnútsins aftur. Rótarefni sem inniheldur `+` eða `#` stöðvar endurvarpann með skilaboðunum **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Fjarlægðu stafinn, vistaðu MQTT-stillingarnar og kveiktu aftur á endurvarpanum þegar hnúturinn hefur tengst aftur.
+
+Á Android heldur forritið símanum vakandi meðan endurvarpinn er tengdur við miðlarann, svo skilaboð halda áfram að berast með skjáinn slökktan. Þetta notar meiri rafhlöðu. Slökktu á rofanum þegar þú þarft ekki endurvarpann.
 
 ### Sjálfgefinn opinn miðlari
 

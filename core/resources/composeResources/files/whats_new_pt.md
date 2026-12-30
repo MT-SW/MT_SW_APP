@@ -1,7 +1,12 @@
-# 7 | Versão v7 (2.8.6)
+# 7 | Versão v7 (2.8.7)
 ## new | Novas funcionalidades
 - **Imagens próprias dos dispositivos.** A aplicação tem os nossos desenhos dos dispositivos incorporados e já não transfere imagens da Internet. Um toque na imagem nos detalhes do nó mostra-a em ecrã inteiro (em alguns dispositivos, frente e verso).
 - **Palavra-passe para Multiplexer TCP/BT (desligada por predefinição).** Funcionalidades MT_SW → Centro de ligações → Multiplexer TCP/BT → «Palavra-passe de acesso». As apps MT_SW, as apps oficiais e a página oficial na web pedem-na por si mesmas; outros programas podem não o conseguir e, então, não se ligarão.
+- **O registo de pacotes mostra a ligação.** Cada entrada indica se o pacote chegou por Bluetooth, rede ou cabo, quando essa ligação começou e se o rádio ouviu o pacote antes de a aplicação se ligar.
+- **Gráficos (todas as versões):** uma falha onde um nó ficou em silêncio, faixas de classificação coloridas nos gráficos com limites, descrições dos gráficos para leitores de ecrã e exportação em todos os ecrãs de métricas.
+- **Etiqueta de nome de 70 mm** na impressora Niimbot B1.
+- **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
+- **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
 - A secção «Quero um» com ligações para lojas foi retirada dos detalhes do nó.
 - O ecrã «Ligações do dispositivo» foi retirado das definições.
@@ -10,6 +15,12 @@
 - O campo de mensagem fica menos transparente enquanto escreve.
 - Cartão do nó: «Só ícones (sem legendas)» agora também cobre saltos e canal, e quando falta espaço as legendas somem e o canal fica na linha de saltos. A pré-visualização do layout do nó mostra por qual dispositivo o nó chega.
 - Os modelos 3D dos dispositivos foram removidos juntamente com a banana para comparação de tamanho (todos os direitos sobre os modelos são reservados). A pré-visualização do ecrã do dispositivo sem paleta de cores própria é agora a preto e branco.
+- «Não guardar» na lista de retenção desliga o registo de pacotes; «Limpar registos» apaga os registos de todos os rádios.
+- Os gráficos de telemetria e as exportações abrangem as 10 000 leituras mais recentes em vez de 5000, e os ecrãs de métricas abrem mais leves.
+- Ao ligar, vê o que está a carregar e quantos nós já chegaram.
+- A resistência de gás é apresentada em kΩ.
+- O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
+- As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
 - Conversa (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, juntamente com as suas enviadas pelo meio; as já lidas não voltam a mover-se.
 - O sinal é avaliado em todo o lado como na lista de nós, pelo preset e pelas definições do rádio (também as manuais), em vez de limites fixos: em Saúde da rede e no seu relatório, no percurso de SNR do mapa, no ficheiro KML e na vista do horizonte.
@@ -20,6 +31,13 @@
 - Computador: após um erro de janela, a aplicação recria-a em vez de mostrar «Unknown error» e deixá-la sem atualizar.
 - Navegador: as imagens dos dispositivos não saem mais pretas.
 - Computador: mudar a resolução, desligar um ecrã ou alternar janelas já não bloqueia a aplicação, a janela já não abre minúscula e muitos dados já não encravam o arranque.
+- O proxy MQTT deixa de se desligar com o ecrã desligado (Android).
+- Pode restaurar-se uma cópia de segurança dos dados da aplicação feita por uma versão anterior.
+- Importar definições e canais deixa de alterar o modo transparente no dispositivo.
+- O mapa de traceroute deixa de bloquear numa malha grande, e a barra de escala deixa de ficar escondida sob a barra de ferramentas do mapa.
+- Exportar registos deixa de consumir memória, e uma exportação ou relatório falhado mostra uma mensagem.
+- A janela de ações de mensagens mantém-se aberta quando chega uma nova mensagem.
+- O ecrã do nó volta a atualizar em tempo real após voltar a ligar.
 # 6 | Versão v6 (2.8.6)
 ## new | Novas funcionalidades
 - **Janela separada para um dispositivo (computador e navegador).** Sob o cartão de um dispositivo em „Ligar“ existe „Abrir numa janela separada“ (no navegador „num novo separador“): a aplicação inteira com esse dispositivo, com definições e histórico próprios, que pode começar como cópia da janela principal. Um dispositivo funciona numa janela de cada vez. Não testado num dispositivo. Enquanto estiver aberto à parte, não pode ser escolhido nem ligado em mais nenhum lado (no seu lugar lê-se „Aberto numa janela separada”). Volta sozinho quando a janela é fechada. No cartão de um dispositivo aberto à parte há dois botões: um „Fechar janela” vermelho (no navegador „Fechar separador”) e „Desligar”, que desliga o dispositivo e fecha sozinha essa janela. Os modelos de IA com os respetivos motores, e o terreno e os edifícios transferidos, são partilhados por todas as janelas, por isso não são transferidos duas vezes; numa janela separada, eliminá-los exige confirmação. Um modelo transferido numa janela aparece nas outras, e um modelo que outra janela está a usar não pode ser eliminado. „Limpar todos os dados da aplicação” na janela principal avisa sobre as janelas separadas abertas e fecha-as antes de eliminar. Depois de fechar essa janela ou separador, o dispositivo pode voltar a ser escolhido na janela principal (depois de „Desligar” continua desligado). A janela separada mostra os mesmos três lugares que a principal (apenas para ver), e as mensagens não lidas de um dispositivo aberto à parte não são contadas na janela principal. A janela separada não tem lista de dispositivos e não acrescenta nada: o seu dispositivo tem só „Fechar janela” e „Desligar”, e a janela principal gere tudo. „Desligar” na janela separada também a fecha; uma ligação perdida não. O dispositivo mostrado agora na janela não tem o botão „Abrir numa janela separada”. Para os outros dispositivos, cada janela mostra onde estão neste momento: mostrados na janela principal ou noutra janela, a funcionar em segundo plano, ou desligados. A janela principal mantém sempre a ligação ao dispositivo e a janela separada usa-a através dela, por isso abrir ou fechar uma janela nunca desliga o dispositivo. A janela principal tem de ficar aberta, e o firmware do rádio é atualizado a partir da principal.

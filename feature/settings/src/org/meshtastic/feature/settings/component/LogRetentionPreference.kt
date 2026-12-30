@@ -28,7 +28,11 @@ import org.meshtastic.core.resources.log_retention_days_quantity
 import org.meshtastic.core.resources.log_retention_days_summary
 import org.meshtastic.core.resources.log_retention_hours
 import org.meshtastic.core.resources.log_retention_never
+import org.meshtastic.core.resources.log_retention_off
 import org.meshtastic.core.ui.component.DropDownPreference
+
+/** The list's "Don't store" entry. Outside the Int range, so no stored day count equals it. */
+private const val LOGGING_OFF = Long.MIN_VALUE
 
 private val RETENTION_DAYS_CHOICES = listOf(1, 2, 3, 7, 14, 30, 60)
 
@@ -38,7 +42,12 @@ private val RETENTION_DAYS_CHOICES = listOf(1, 2, 3, 7, 14, 30, 60)
  * user picks one of the choices.
  */
 @Composable
-fun LogRetentionPreference(retentionDays: Int, enabled: Boolean = true, onSelected: (Int) -> Unit) {
+fun LogRetentionPreference(
+    retentionDays: Int,
+    loggingEnabled: Boolean = true,
+    onOff: (() -> Unit)? = null,
+    onSelected: (Int) -> Unit,
+) {
     val choices = RETENTION_DAYS_CHOICES.map { days ->
         days.toLong() to pluralStringResource(Res.plurals.log_retention_days_quantity, days, days)
     }
@@ -60,10 +69,16 @@ fun LogRetentionPreference(retentionDays: Int, enabled: Boolean = true, onSelect
         }
     DropDownPreference(
         title = stringResource(Res.string.log_retention_days),
-        enabled = enabled,
-        items = choices + extra,
-        selectedItem = retentionDays.toLong(),
-        onItemSelected = { selected: Long -> onSelected(selected.toInt()) },
+        items =
+        if (onOff == null) {
+            choices + extra
+        } else {
+            listOf(LOGGING_OFF to stringResource(Res.string.log_retention_off)) + choices + extra
+        },
+        selectedItem = if (loggingEnabled) retentionDays.toLong() else LOGGING_OFF,
+        onItemSelected = { selected: Long ->
+            if (selected == LOGGING_OFF) onOff?.invoke() else onSelected(selected.toInt())
+        },
         summary = stringResource(Res.string.log_retention_days_summary),
     )
 }

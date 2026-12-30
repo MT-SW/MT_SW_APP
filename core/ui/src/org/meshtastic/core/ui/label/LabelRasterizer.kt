@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.ui.label
 
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -132,6 +133,7 @@ class LabelRasterizer(
                         when (op) {
                             is LabelOp.Qr -> Unit
                             is LabelOp.Band -> drawBand(op)
+                            is LabelOp.Block -> drawBlock(op)
                             is LabelOp.Text -> drawRuns(op)
                         }
                     }
@@ -166,8 +168,9 @@ class LabelRasterizer(
     /** Runs drawn one after another, each with its vertical middle on the line, as PIL's "lm" anchor does. */
     private fun DrawScope.drawRuns(op: LabelOp.Text) {
         var x = op.x.toFloat()
+        val color = if (op.white) Color.White else Color.Black
         for (run in labelRuns(op.text)) {
-            val measured = measure(run.text, op.size, run.emoji, Color.Black)
+            val measured = measure(run.text, op.size, run.emoji, color)
             drawText(measured, topLeft = Offset(x, op.yCenter - measured.size.height / 2f))
             x += measured.getLineRight(0) - measured.getLineLeft(0)
         }
@@ -221,4 +224,13 @@ class LabelRasterizer(
         }
         return image
     }
+}
+
+private fun DrawScope.drawBlock(op: LabelOp.Block) {
+    drawRoundRect(
+        color = Color.Black,
+        topLeft = Offset(op.x.toFloat(), op.y.toFloat()),
+        size = Size(op.width.toFloat(), op.height.toFloat()),
+        cornerRadius = CornerRadius(op.radius.toFloat()),
+    )
 }

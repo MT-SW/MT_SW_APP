@@ -2,7 +2,7 @@
 title: Jounal debug
 parent: Gid Itilizatè
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Gade ak ekspòte pwòp jounal debug aplikasyon an andedan aplikasyon an, epi mete yon kaptire nan yon rapò erè pou ede dyagnostik erè yo — pa bezwen adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Louvri **Panno debug** nan **Paramèt → Avanse → Panno debug**.
 
 Si ou ap voye yon pwoblèm, ekspòte jounal ou yo (gade [Ekspòte](#ekspòte)) epi mete fichye `.txt` la nan rapò ou: rapòte erè MT_SW yo nan **Paramèt → Rapòte yon erè oswa lide** (Discord nou an, gwoup yo ak mesh la); sèlman lè erè a rive tou nan aplikasyon orijinal la ou ka rapòte l sou [lis pwoblèm Meshtastic-Android la](https://github.com/meshtastic/Meshtastic-Android/issues). Yon kaptire jounal ki kouvri moman pwoblèm nan rive fè "li pa mache" vin yon bagay yon devlopè ka vrèman swiv.
 
-## De onglè yo
+## Twa onglet yo
 
 Panno debug a gen kat onglè (**Jounal aparèy** se yon ajout MT_SW):
 
@@ -32,12 +32,14 @@ Onglè **Pakè** ak **Jounal aplikasyon** chak gen pwòp bouton **ekspòte** yo 
 
 ## Gade pakè yo
 
-Onglet **Pakè** a fè lis chak pakè ki anrejistre; tape youn pou ouvri l, ansanm ak kontni dekode li si li gen youn.
+Onglet **Pakè** a fè lis chak pakè ki anrejistre; tape youn pou louvri l, ansanm ak chaj util dekode li si li genen youn. Anba tip li, yon antre montre kijan radyo a te konekte (**Bluetooth**, **Rezo**, **Seri** oswa **Mòd demo**) ak ki lè koneksyon an te kòmanse, ak **Re-voye pa radyo a** sou yon pakè radyo a te tande anvan aplikasyon an te konekte. Antre ki anrejistre pa yon vèsyon anvan 2.8.7 pa montre sa yo.
 
 - **Chèche** — tape nan **Chèche nan jounal yo…** pou mete antre ki matche an evidans, epi pase ant yo ak flèch yo.
 - **Filtre** — ajoute pwòp filtre tèks ou yo, oswa chwazi nan **Filtre preset**: ID nœud pa ou, adrès difizyon an `!ffffffff`, `decoded`, dat jodi a, ak chak non pò. Bouton matche a chanje ant matche nenpòt filtre ak matche tout yo.
-- **Paramèt** — ikòn zoban an montre **Sove jounal mesh yo**, ki limen oswa etenn ekri pakè yo nan jounal la, ak **Peryòd konsèvasyon MeshLog**, soti yon èdtan rive yon ane, oswa **Pa janm efase jounal yo**.
-- **Efase jounal yo** — ikòn efase a retire tout pakè ki sove, apre ou konfime.
+- **Paramèt** — ikòn ekipman an montre **Jounal pakè**: soti yon è rive yon ane, **Kenbe pou tout tan**, oswa **Pa sere**, ki efase, apre konfimasyon, pakè ki sere nan tout radyo yo, e ki pa sere okenn nouvo. Si ou chwazi yon peryòd ankò, jounal la retounen aktif. Graf nœud yo, tras pozisyon yo ak traceroute yo fèt ak jounal sa a.
+- **Efase jounal yo** — ikòn efase a retire, apre konfimasyon, pakè ki sere nan tout radyo yo. Nouvo pakè yo kontinye sere.
+
+Nan aplikasyon Android ak òdinatè, chak radyo gen pwòp jounal pakè li. **Efase jounal yo** ak **Pa sere** efase yo tout. Yon peryòd pi kout aplike touswit sou radyo ou itilize a, ak sou jounal yon lòt radyo nan yon è apre w fin chanje pou li.
 
 ## Gade jounal aplikasyon yo
 
@@ -64,6 +66,8 @@ Miwa mande yon firmware ki pi resan pase 2.8.2 sou yon nœud ki mache ak BaseUI.
 ## Ekspòte
 
 Tape ikòn **telechaje** a pou sove jounal aktyèl yo nan yon fichye. Aplikasyon an montre dabord yon avètisman sou sa fichye a genyen — konfime l, epi chwazi kote fichye a ale ak chwazè fichye sistèm nan. Fichye a gen yon non ak yon dat ak lè (pa egzanp `meshtastic_logcat_20260701_143312.txt`), kidonk ekspòtasyon ki repete pa janm ranplase youn ak lòt. Menm avètisman an pwoteje ekspòtasyon onglet **Pakè** a. Apre avètisman an, aplikasyon an mande format: tèks oswa JSON (menm done a, san kle ak modpas, nan yon fòm estriktire), pou jounal pakè yo, jounal aparèy yo ak logcat la.
+
+Yon gwo jounal pakè pran tan pou sere. Si yon ekspòtasyon **Pakè** kanpe nan mitan, fichye a fini ak **Ekspòtasyon kanpe byen bonè: antre pi ansyen yo manke**. Ekspòte ankò pou jwenn tout jounal la.
 
 Mete fichye sa a nan rapò ou (gade pi wo a kote pou voye l).
 

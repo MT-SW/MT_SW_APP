@@ -2,7 +2,7 @@
 title: MQTT
 parent: Guía de usuario
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ LoRa. Sen localización, ou no escritorio, lista igualmente a rexión e todas as
 Se o teu nodo non ten acceso propio a internet, pode usar a aplicación como pasarela MQTT. Activa **MQTT activado** e **Proxy de cliente MQTT** na configuración do módulo. A aplicación retransmite entón o tráfico MQTT entre o nodo e o broker pola conexión a internet do teu teléfono ou computador.
 
 O interruptor **Proxy MQTT nesta aplicación**, na parte superior da pantalla de axustes de MQTT, mostra se esta retransmisión está en marcha e permíteche cortala (ou reiniciala) de inmediato, sen editar e volver gardar a configuración MQTT do nodo. Un tema raíz que conteña `+` ou `#` para a retransmisión con **MQTT parado: o tema raíz contén + ou #. Elimínao nos axustes de MQTT.** Quita o carácter, garda os axustes de MQTT e volve activar a retransmisión cando o nodo se reconecte.
+
+En Android, a aplicación mantén o teléfono espertar mentres o relé está conectado ao broker, así as mensaxes seguen pasando coa pantalla apagada. Isto consume máis batería. Desactiva o interruptor cando non precises o relé.
 
 ### Broker público predeterminado
 

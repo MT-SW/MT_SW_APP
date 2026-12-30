@@ -21,6 +21,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -30,7 +31,9 @@ import kotlinx.coroutines.test.setMain
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.domain.usecase.settings.SetMeshLogSettingsUseCase
+import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MeshLog
+import org.meshtastic.core.model.ReceiveSession
 import org.meshtastic.core.repository.MeshLogRetention
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.debug_clear
@@ -40,11 +43,14 @@ import org.meshtastic.core.testing.packet.FakeMeshLogRepository
 import org.meshtastic.core.testing.platform.FakeApplicationCoroutineScope
 import org.meshtastic.core.testing.prefs.FakeMeshLogPrefs
 import org.meshtastic.core.ui.util.AlertManager
+import org.meshtastic.proto.FromRadio
+import org.meshtastic.proto.MeshPacket
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -154,13 +160,68 @@ class DebugViewModelTest {
     }
 
     @Test
-    fun `setLoggingEnabled false deletes all logs`() = runTest {
-        meshLogRepository.insert(org.meshtastic.core.model.MeshLog("123", "type", 1L, "raw"))
-        viewModel.setLoggingEnabled(false)
+    fun `turning logging off deletes the log only once confirmed`() = runTest {
+        meshLogRepository.insert(MeshLog("123", "type", 1L, "raw"))
+
+        viewModel.requestLoggingOff()
+
+        assertEquals(true, meshLogPrefs.loggingEnabled.value)
+        assertEquals(1, meshLogRepository.currentLogs.size)
+
+        assertNotNull(alertManager.currentAlert.value?.onConfirm).invoke()
 
         assertEquals(false, meshLogPrefs.loggingEnabled.value)
         assertEquals(emptyList(), meshLogRepository.currentLogs)
         assertEquals(false, viewModel.loggingEnabled.value)
+    }
+
+    @Test
+    fun `choosing a retention period turns logging back on`() = runTest {
+        meshLogPrefs.setLoggingEnabled(false)
+        val offViewModel = newViewModel(dispatchers)
+
+        offViewModel.setRetentionDays(14)
+
+        assertEquals(true, meshLogPrefs.loggingEnabled.value)
+        assertEquals(true, offViewModel.loggingEnabled.value)
+        assertEquals(14, meshLogPrefs.retentionDays.value)
+    }
+
+    @Test
+    fun `an entry names its link and marks a replay only when the radio delivered the packet`() = runTest {
+        fun packetLog(uuid: String, rssi: Int?) = MeshLog(
+            uuid = uuid,
+            message_type = "Packet",
+            received_date = uuid.toLong(),
+            raw_message = "",
+            fromRadio =
+            FromRadio.Builder()
+                .also { radio ->
+                    radio.packet =
+                        MeshPacket.Builder()
+                            .also {
+                                it.transport_mechanism = MeshPacket.TransportMechanism.TRANSPORT_LORA
+                                it.rx_rssi = rssi
+                            }
+                            .build()
+                }
+                .build(),
+        )
+        val session = ReceiveSession(1_000_000_000L, InterfaceId.BLUETOOTH, 1, null, "test")
+        meshLogRepository.setLogs(
+            listOf(
+                packetLog("3", rssi = null).copy(session = session, sequence = 1),
+                packetLog("2", rssi = -70).copy(session = session, sequence = 2),
+                // From before 2.8.7: no signal reading either, but nothing says the radio delivered it.
+                packetLog("1", rssi = null),
+            ),
+        )
+
+        val entries = viewModel.logsForExport().toList().sortedByDescending { it.uuid }
+
+        assertEquals(listOf(true, false, false), entries.map { it.isReplay })
+        assertEquals(listOf(InterfaceId.BLUETOOTH, InterfaceId.BLUETOOTH, null), entries.map { it.link })
+        assertEquals(listOf(true, true, false), entries.map { it.formattedConnectedDate != null })
     }
 
     @Test
@@ -336,6 +397,17 @@ class DebugViewModelTest {
         assertEquals(Res.string.debug_clear_logs_confirm, alertManager.currentAlert.value?.messageRes)
     }
 
+    @Test
+    fun `Clear Logs clears every radio once confirmed and keeps logging on`() {
+        viewModel.requestDeleteAllLogs()
+        assertEquals(false, meshLogRepository.deleteAllOfEveryRadioCalled)
+
+        assertNotNull(alertManager.currentAlert.value?.onConfirm).invoke()
+
+        assertEquals(true, meshLogRepository.deleteAllOfEveryRadioCalled)
+        assertEquals(true, meshLogPrefs.loggingEnabled.value)
+    }
+
     // Regression tests for #6520: Wire's toString prints int fields SIGNED and `=`-delimited
     // (`from=-559038737,`), which the annotation regexes — written for protobuf-java's
     // unsigned, whitespace-bounded text format — silently stopped matching. These go through
@@ -355,7 +427,7 @@ class DebugViewModelTest {
             ),
         )
 
-        val logs = viewModel.loadLogsForExport()
+        val logs = viewModel.logsForExport().toList()
 
         assertEquals(1, logs.size)
         assertContains(logs[0].logMessage, "(!deadbeef)")
@@ -386,7 +458,7 @@ class DebugViewModelTest {
             ),
         )
 
-        val logs = viewModel.loadLogsForExport()
+        val logs = viewModel.logsForExport().toList()
 
         assertContains(logs[0].logMessage, "relay_node=Relay Node (!000001aa)")
     }
@@ -405,7 +477,7 @@ class DebugViewModelTest {
             ),
         )
 
-        val logs = viewModel.loadLogsForExport()
+        val logs = viewModel.logsForExport().toList()
 
         assertContains(logs[0].logMessage, "(!000000f5)")
     }
@@ -430,7 +502,7 @@ class DebugViewModelTest {
             ),
         )
 
-        val logs = viewModel.loadLogsForExport()
+        val logs = viewModel.logsForExport().toList()
 
         assertContains(logs[0].logMessage, "num: 3735928559 (!deadbeef)")
     }

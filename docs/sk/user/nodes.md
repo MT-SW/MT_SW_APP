@@ -2,7 +2,7 @@
 title: Uzly
 parent: Používateľská príručka
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Prechádzajte, filtrujte a radte mesh uzly — zobrazte podrobnosti, kvalitu signálu, roly a rýchle akcie.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Zdieľanie vlastného kontaktu týmto spôsobom ho označí ako osobne overený,
 
 Na telefóne s Androidom a Bluetooth **Tlačiť štítok** v tom istom dialógu vytlačí kontakt ako menovku na štítkovej tlačiarni Niimbot D110 naplnenej 12 mm vyrezanými štítkami alebo na Niimbot B1 naplnenej 50 mm širokými vyrezanými štítkami. Menovka nesie QR kód kontaktu, jeho krátky a dlhý názov a jeho ID uzla. Na D110 krátky názov, ktorý je jediným emotikonom, sedí vpravo ako špendlík a dlhý názov sa stáva veľkým riadkom.
 
-Náhľad tlače ukazuje štítok tak, ako sa vytlačí. Zvoľte **Dĺžka štítku** podľa role: 30 mm alebo 40 mm na D110, pričom 40 mm štítok pridá hlavičku, a 30 mm, 50 mm kruhový alebo 80 mm na B1. B1 tlačí kartu s hlavičkou cez horný okraj, mená a ID uzla vľavo a QR kód vpravo; 80 mm karta je rovnaká, len väčšia. Kruhový štítok má pásik cez hornú časť, krátky názov nad QR kódom a dlhý názov a ID uzla pod ním. Náhľad rozloží štítok pre D110, kým sa nepripojí B1, a odvtedy pre naposledy použitú tlačiareň. Zapnite tlačiareň, zatvorte aplikáciu Niimbot, ak je otvorená, a ťuknite na tlačiareň, keď sa objaví pod **Tlačiareň**, potom ťuknite na **Tlačiť**. Aplikácia si pamätá dĺžku a tlačiareň a pri ďalšom zapnutí tlačiarne a otvorení náhľadu sa k nej znova pripojí. Tlačiareň má vlastné Bluetooth spojenie, takže váš uzol zostane pripojený.
+Tlačová stránka zobrazuje štítok tak, ako sa vytlačí. Vyberte **Label length** (Dĺžka štítka) podľa role: 30 mm alebo 40 mm na D110, kde 40 mm štítok pridá hlavičkový pás, a 30 mm, 50 mm okrúhly, 70 mm alebo 80 mm na B1. B1 tlačí kartu s hlavičkovým pásom navrchu, mená a ID uzla vľavo a QR kód vpravo; karta 80 mm je rovnaká, len väčšia. Okrúhly štítok má pás navrchu, krátky názov nad QR kódom a dlhý názov a ID uzla pod ním. Štítok 70 mm sa tlačí ako nalepovacia menovka: slová v páse veľké navrchu, dlhý názov pod nimi, krátky názov veľký vedľa QR kódu a ID uzla v páse pri spodnom okraji. Stránka rozloží štítok pre D110, kým nie je pripojená B1, a odvtedy pre naposledy použitú tlačiareň. Zapnite tlačiareň, zatvorte aplikáciu Niimbot, ak je otvorená, a keď sa tlačiareň objaví pod **Printer** (Tlačiareň), klepnite na ňu a potom na **Print** (Tlačiť). Aplikácia si pamätá dĺžku a tlačiareň a pri ďalšom zapnutí tlačiarne, keď je stránka otvorená, sa k nej znova pripojí. Tlačiareň má vlastné pripojenie Bluetooth, takže váš uzol zostáva pripojený.
 
 Dlhý názov, ktorý by QR kód urobil príliš hustým na skenovanie, sa skráti len vnútri kódu, nie na štítku. Názov, ktorý sa na štítok nezmestí, sa orezáva trojbodkou (…). Keď sa tlačiareň zastaví, náhľad napíše dôvod, napríklad otvorený kryt alebo žiadne štítky.
 

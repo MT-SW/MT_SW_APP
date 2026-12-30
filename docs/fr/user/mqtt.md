@@ -2,7 +2,7 @@
 title: MQTT
 parent: User Guide
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Relier votre mesh à Internet — configuration du courtier MQTT, couches de chiffrement et signalement sur la carte.
 aliases:
   - mqtt
@@ -79,6 +79,8 @@ Le module de recherche ne fait que s'abonner et ne publie rien. Choisir un sujet
 Si votre nœud n'a pas d'accès Internet propre, il peut utiliser l'application comme passerelle MQTT. Activez **MQTT activé** et **Proxy client MQTT** dans la configuration du module. L'application relaie alors le trafic MQTT entre le nœud et le courtier, via la connexion Internet de votre téléphone ou de votre ordinateur.
 
 L'interrupteur **Proxy MQTT dans cette application**, en haut de l'écran des réglages MQTT, indique si ce relais fonctionne et permet de le couper (ou de le relancer) immédiatement, sans modifier ni réenregistrer la configuration MQTT du nœud. Une racine de sujet contenant `+` ou `#` arrête le relais avec le message **MQTT arrêté : la racine du sujet contient + ou #. Retirez-le dans les réglages MQTT.** Retirez le caractère, enregistrez les réglages MQTT, puis réactivez le relais une fois que le nœud s'est reconnecté.
+
+Sur Android, l'application empêche le téléphone de se mettre en veille tant que le relais est connecté au broker, afin que les messages continuent d'être transmis écran éteint. Cela consomme davantage de batterie. Désactivez l'interrupteur lorsque vous n'avez pas besoin du relais.
 
 ### Courtier public par défaut
 

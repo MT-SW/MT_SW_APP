@@ -81,6 +81,7 @@ import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.LocalMonospaceFontFamily
+import org.meshtastic.core.ui.theme.primaryText
 import org.meshtastic.core.ui.util.LocalMeasurementSystem
 
 private const val MAX_CHANNELS_SHOWN = 3
@@ -132,7 +133,11 @@ internal fun TopicRow(
                 text = if (activity?.truncated == true) "$count+" else "$count",
                 style = MaterialTheme.typography.titleMediumEmphasized,
                 color =
-                if (count > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                if (count > 0) {
+                    MaterialTheme.colorScheme.primaryText
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
             )
             Text(
                 stringResource(Res.string.mqtt_topic_finder_nodes),
@@ -197,7 +202,7 @@ internal fun SectionHeader(text: StringResource, padded: Boolean = true) {
     Text(
         text = stringResource(text),
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.primaryText,
         modifier = if (padded) Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp) else Modifier,
     )
 }

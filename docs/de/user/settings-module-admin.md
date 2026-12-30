@@ -2,7 +2,7 @@
 title: Einstellungen — Module & Administration
 parent: Benutzerhandbuch
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Optionale Funktionsmodule (MQTT, Telemetrie, Textvorlagen, TAK und mehr) konfigurieren und das Gerät verwalten.
 aliases:
   - modules
@@ -277,7 +277,7 @@ Die Fernadministration ändert die Einstellungen eines anderen Knotens über das
 
 ### Geräteaktionen
 
-Unter **Einstellungen → Administration** findest du einmalige Aktionen, jede hinter einem Bestätigungsdialog:
+**Einstellungen → Verwaltung** enthält einmalige Aktionen, jede hinter einem Bestätigungsdialog, der den Knoten nennt, den sie erreichen werden:
 
 | Aktion | Was sie tut |
 |---|---|
@@ -303,7 +303,8 @@ nicht die Einstellungen des Knotens.
 
 - **App-Daten sichern** speichert diese Daten in einer Datei, die nach dem Knoten und dem Datum benannt ist. Sie enthält außerdem die Wanderungen mit Fotos, die gemerkten Planer-Ergebnisse, den Geräteverlauf, die gespeicherten Ausbreitungsgebiete, die importierten Kartenebenen sowie die Gespräche und das Gedächtnis des Assistenten. Beim Wiederherstellen kommen sie hinzu, andere werden nicht gelöscht (die Liste der Planer-Ergebnisse und der Verlauf desselben Geräts werden aus der Sicherung übernommen). Heruntergeladene Karten, Gelände, Gebäude und Modelle gehören nicht dazu.
 - **App-Daten wiederherstellen** ersetzt die Nachrichten und Knoten der App für diesen Knoten durch eine Sicherung, nach einer Bestätigung.
-  Es werden nur eine unbeschädigte Sicherung akzeptiert, die von einer App mit derselben Datenbankversion erstellt wurde.
+  Bestätigung. Es akzeptiert ein unbeschädigtes Backup aus dieser oder einer älteren App-Version, aber nicht
+  aus einer Version mit einer neueren Datenbank.
   Die Wiederherstellung wirkt, nachdem du die App neu gestartet und dich mit diesem Knoten erneut verbunden hast.
 
 Beide trennen zuerst den Knoten, nachdem sie gefragt haben, und wirken auf die Daten des verbundenen Knotens.
@@ -350,8 +351,8 @@ erscheint nur, wenn dein eigener Knoten ausgewählt ist. Er enthält der Reihe n
 - **Sprache**, **Design** und **Einheiten**. Neben Hell, Dunkel und Dynamisch bietet **Design** zwei **Schwarz-Weiß-Designs** (hell: weißer Hintergrund und dunkler Text, dunkel: schwarzer Hintergrund und heller Text). In ihnen ist das Innere der App in Grautönen gehalten, einschließlich Signal, Diagrammen, Knotenfarben und Karte. Dialoge und Menüs können noch einige Farben zeigen. **Einheiten** ist metrisch, imperial oder folgt dem System und
   ist der Eintrag, zu dem [Einheiten & Region](units-and-locale) führt.
 - **Vollständige Zeitstempel der Nachrichten anzeigen**.
-- **Limit des Gerätedatenbank-Cache**, das bestimmt, wie viel Verlauf aufbewahrt wird.
-- **Reichweitentest-Pakete exportieren**, **Alle Pakete exportieren** und **Knotendatenbank exportieren**.
+- **Limit des Gerätedatenbank-Caches**, der festlegt, wie viele Datenbanken von Funkgeräten auf diesem Gerät bleiben. Über dem Limit wird die Datenbank des zuletzt genutzten Funkgeräts gelöscht, einschließlich der Nachrichten.
+- **Reichweitentest-Pakete exportieren**, **Alle Pakete exportieren** und **Knotendatenbank exportieren**. Die beiden Paketdateien enden mit den Spalten **link**, **connected** und **replay**: wie das Funkgerät verbunden war, wann diese Verbindung begann und ob das Funkgerät das Paket empfangen hat, bevor die App verbunden war. Sie sind bei Zeilen leer, die von einer Version vor 2.8.7 protokolliert wurden.
 - **Knotenlayout** — wie viele Details jede Zeile der Knotenliste zeigt.
 - **Wi-Fi-Einrichtung für mPWRD-OS** — siehe [Verbindungen](connections).
 - **Nachrichtenfilter** — blendet eingehende Nachrichten aus, die Wörter enthalten, die du auflistest.

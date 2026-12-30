@@ -2,7 +2,7 @@
 title: Ustawienia — Moduły i administracja
 parent: Przewodnik użytkownika
 nav_order: 8
-last_updated: 2026-11-26
+last_updated: 2026-12-27
 description: Konfiguracja opcjonalnych modułów funkcji (MQTT, telemetria, wiadomości predefiniowane, TAK i inne) oraz administrowanie urządzeniem.
 aliases:
   - modules
@@ -259,7 +259,7 @@ Zdalne zarządzanie zmienia ustawienia innego węzła przez sieć mesh. Węzeł 
 
 ### Akcje urządzenia
 
-**Ustawienia → Zarządzanie** zawiera jednorazowe akcje, z których każda wymaga potwierdzenia w oknie dialogowym:
+**Ustawienia → Zarządzanie** zawiera jednorazowe akcje, z których każda wymaga potwierdzenia w oknie dialogowym, które podaje nazwę węzła, którego dotyczy:
 
 | Akcja | Co robi |
 |---|---|
@@ -279,7 +279,7 @@ Zdalne zarządzanie zmienia ustawienia innego węzła przez sieć mesh. Węzeł 
 Ta sama sekcja tworzy też kopię danych samej aplikacji dla węzła: jego wiadomości i węzłów zapisanych w aplikacji, a nie ustawień węzła.
 
 - **Kopia danych aplikacji** zapisuje te dane do pliku nazwanego od węzła i daty. Są w nim także wędrówki ze zdjęciami, zapamiętane wyniki planera, historię urządzeń, zapisane obszary propagacji, zaimportowane warstwy mapy oraz rozmowy i pamięć asystenta. Przywrócenie je dodaje i nie usuwa pozostałych (lista wyników planera i historia tego samego urządzenia są brane z kopii). Pobrane mapy, teren, budynki i modele zostają poza kopią.
-- **Przywróć dane aplikacji** po potwierdzeniu zastępuje wiadomości i węzły aplikacji dla tego węzła kopią zapasową. Przyjmuje tylko nieuszkodzoną kopię wykonaną przez aplikację z taką samą wersją bazy danych. Przywrócenie zadziała po ponownym uruchomieniu aplikacji i ponownym połączeniu z tym węzłem.
+- **Przywróć dane aplikacji** po potwierdzeniu zastępuje wiadomości i węzły aplikacji dla tego węzła kopią zapasową. Przyjmuje tylko nieuszkodzoną kopię wykonaną przez aplikację z tej lub starszej wersji aplikacji, ale nie z wersji z nowszą bazą danych. Przywrócenie zadziała po ponownym uruchomieniu aplikacji i ponownym połączeniu z tym węzłem.
 
 Obie akcje najpierw (po zapytaniu) rozłączają węzeł i działają na danych węzła, który był połączony. Gdy żaden węzeł nie jest połączony, działają na ostatnio połączonym węźle. Pozostają wyłączone, z napisem *Connect to a radio first. There is no app data to back up or restore yet.*, dopóki aplikacja nie zapisze danych jakiegoś węzła.
 
@@ -322,8 +322,8 @@ Sekcja **Aplikacja** na ekranie **Ustawienia** konfiguruje aplikację, a nie wę
 - **Kompaktowe kodowanie cyrylicy** — jak traktowane są podobnie wyglądające znaki w nazwach.
 - **Język**, **Motyw** i **Jednostki**. **Motyw** poza jasnym, ciemnym i dynamicznym ma dwa motywy **czarno-białe** (jasny: białe tło i ciemne napisy, ciemny: czarne tło i jasne napisy). W nich całe wnętrze aplikacji jest w odcieniach szarości, także sygnał, wykresy, kolory węzłów i mapa. Okienka i menu mogą pokazać pojedyncze kolory. **Jednostki** to metryczne, imperialne lub zgodne z systemem; to pozycja, do której odsyła [Jednostki i lokalizacja](units-and-locale).
 - **Wyświetlaj pełne znaczniki czasu**.
-- **Limit pamięci podręcznej bazy urządzenia**, który określa, ile historii jest przechowywane.
-- **Eksportuj pakiety zasięgu**, **Eksportuj wszystkie pakiety** i **Eksportuj bazę danych węzłów**.
+- **Limit pamięci podręcznej bazy urządzenia**, który określa, ile baz urządzeń zostaje na tym sprzęcie. Po przekroczeniu limitu baza najdawniej używanego urządzenia jest usuwana razem z wiadomościami.
+- **Eksportuj pakiety zasięgu**, **Eksportuj wszystkie pakiety** i **Eksportuj bazę danych węzłów**. Dwa pliki pakietów kończą się kolumnami **link**, **connected** i **replay**: jak było połączone urządzenie, kiedy to połączenie się zaczęło i czy usłyszało pakiet, zanim aplikacja się połączyła. W wierszach z wersji starszej niż 2.8.7 są puste.
 - **Układ węzła** — ile szczegółów pokazuje każdy wiersz listy węzłów.
 - **Konfiguracja Wi-Fi dla mPWRD-OS** — zobacz [Połączenia](connections).
 - **Filtry wiadomości** — ukrywa przychodzące wiadomości zawierające wymienione przez Ciebie słowa. Bez skonfigurowanych słów nic nie robi.

@@ -803,4 +803,25 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="save_qr_image">Guardar código QR</string>
     <string name="qr_code_saved">Código QR guardado</string>
     <string name="qr_code_save_failed">No se pudo guardar el código QR</string>
+    <string name="a11y_node_muted">silenciado</string>
+    <string name="chart_series_summary">%1$s: último %2$s, mínimo %3$s, máximo %4$s</string>
+    <string name="connection_phase_handshake_channels">Cargando canales</string>
+    <string name="connection_phase_handshake_module_config">Cargando configuración del módulo</string>
+    <string name="connection_phase_handshake_nodes_of">Cargando lista de nodos (%1$d de %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Cargando lista de nodos (%1$d)</string>
+    <string name="debug_log_connected">Conectado %1$s</string>
+    <string name="debug_log_replay">Reproducido por la radio</string>
+    <string name="debug_logcat_status_empty">No se capturaron registros de la aplicación para este proceso. Puede que se haya reiniciado o que sus registros se hayan rotado.</string>
+    <string name="debug_logcat_status_failed">Falló la captura de registros (código de salida %1$d).</string>
+    <string name="debug_logcat_status_incomplete">La captura de registros terminó antes de leer toda la salida. Es posible que las entradas siguientes estén truncadas.</string>
+    <string name="debug_logcat_status_timed_out">La captura de registros se detuvo antes de que terminara logcat. Es posible que las entradas siguientes estén incompletas.</string>
+    <string name="debug_logcat_status_unstartable">La captura de registros no pudo iniciarse en este dispositivo.</string>
+    <string name="discovery_export_failed">No se pudo exportar el informe</string>
+    <string name="log_retention_off">No guardar</string>
+    <string name="log_retention_off_confirm">Esto elimina de forma permanente los registros de paquetes guardados de todas tus radios y deja de guardar paquetes nuevos. Los gráficos de nodos, los recorridos de posición y las trazas de ruta se generan a partir de estos registros.</string>
+    <string name="metrics_export_failed">Error al exportar</string>
+    <string name="metrics_export_failed_detail">No se pudo escribir el archivo.</string>
+    <string name="mqtt_server_not_mqtt">El servidor no respondió con MQTT. Revisa la dirección del broker, el puerto y la configuración de TLS.</string>
+    <string name="telemetry_history_cut">Se muestran las %1$d lecturas más recientes. El registro de paquetes puede guardar otras más antiguas.</string>
+    <string name="traceroute_round_trip_description">Tiempo en segundos entre el envío de la solicitud de traceroute y la recepción de su respuesta.</string>
 </resources>

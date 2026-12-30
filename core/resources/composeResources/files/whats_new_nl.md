@@ -1,7 +1,12 @@
-# 7 | Versie v7 (2.8.6)
+# 7 | Versie v7 (2.8.7)
 ## new | Nieuwe functies
 - **Eigen apparaatafbeeldingen.** De app heeft onze tekeningen van de apparaten ingebouwd en downloadt geen afbeeldingen meer van internet. Tikken op de afbeelding in de nodedetails toont die op het hele scherm (bij sommige apparaten voor- en achterkant).
 - **Wachtwoord voor Multiplexer TCP/BT (standaard uit).** Functies van MT_SW → Verbindingscentrum → Multiplexer TCP/BT → „Toegangswachtwoord“. De apps van MT_SW, de officiële apps en de officiële webpagina vragen er zelf om; andere programma’s kunnen dat misschien niet en maken dan geen verbinding.
+- **Het pakketlogboek toont de verbinding.** Elke regel laat zien of het pakket via Bluetooth, netwerk of kabel kwam, wanneer die verbinding begon en of de radio het pakket hoorde voordat de app verbond.
+- **Grafieken (alle versies):** een gat waar een node stil viel, gekleurde beoordelingsbanden in grafieken met grenzen, grafiekbeschrijvingen voor schermlezers en export op elk meetscherm.
+- **Naamlabel van 70 mm** voor de Niimbot B1-printer.
+- **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
+- **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
 - Het onderdeel „Ik wil er een” met winkellinks is uit de nodedetails verwijderd.
 - Het scherm „Device links” is uit de instellingen verwijderd.
@@ -10,6 +15,12 @@
 - Het berichtveld is minder doorzichtig terwijl je schrijft.
 - Knoopkaart: „Alleen pictogrammen (zonder labels)“ omvat nu ook sprongen en kanaal, en als de ruimte op is, verdwijnen de labels en blijft het kanaal op de sprongenregel staan. De voorbeeldweergave van de knoopindeling toont via welk apparaat de knoop binnenkomt.
 - De 3D-modellen van apparaten zijn verwijderd samen met de banaan voor de groottevergelijking (alle rechten op de modellen zijn voorbehouden). De voorvertoning van het apparaatscherm zonder eigen kleurenpalet is nu zwart-wit.
+- “Niet bewaren” in de bewaarlijst zet het pakketlogboek uit; “Logboeken wissen” wist de logboeken van alle radio's.
+- Telemetriegrafieken en exports omvatten de nieuwste 10.000 metingen in plaats van 5.000, en meetschermen openen lichter.
+- Tijdens het verbinden zie je wat er wordt geladen en hoeveel nodes zijn binnengekomen.
+- Gasweerstand wordt getoond in kΩ.
+- Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
+- De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
 - Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.
 - Het signaal wordt overal beoordeeld zoals in de knooplijst, volgens de preset en instellingen van de radio (ook de handmatige), in plaats van vaste grenzen: in Netwerkgezondheid en het rapport ervan, op het SNR-spoor op de kaart, in het KML-bestand en in de horizonweergave.
@@ -20,6 +31,13 @@
 - Computer: na een vensterfout bouwt de app het venster zelf opnieuw op in plaats van ‘Unknown error’ te tonen en het niet meer te hertekenen.
 - Browser: apparaatafbeeldingen worden niet meer zwart weergegeven.
 - Computer: de resolutie wijzigen, een scherm loskoppelen of van venster wisselen laat de app niet meer vastlopen, het venster opent niet meer piepklein en veel gegevens vertragen de start niet meer.
+- De MQTT-proxy verbreekt de verbinding niet meer als het scherm uit is (Android).
+- Een back-up van appgegevens die met een oudere versie is gemaakt, kan worden hersteld.
+- Importeren van instellingen en kanalen wijzigt de transparante modus op het apparaat niet meer.
+- De traceroutekaart loopt niet meer vast op een groot mesh, en de schaalbalk wordt niet meer verborgen onder de kaartwerkbalk.
+- Exporteren van logboeken gebruikt niet meer het geheugen op, en een mislukte export of rapportage toont een melding.
+- Het venster met berichtacties blijft open wanneer een nieuw bericht binnenkomt.
+- Het nodescherm wordt na opnieuw verbinden weer live bijgewerkt.
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
 - **Apart venster voor een apparaat (computer en browser).** Onder de kaart van een apparaat in „Verbinding maken” staat „Openen in apart venster” (in de browser „in nieuw tabblad”): de hele app met dat apparaat, met eigen instellingen en geschiedenis, die kan starten als kopie van die van het hoofdvenster. Eén apparaat werkt tegelijk in één venster. Niet getest op een apparaat. Zolang het apart geopend is, kan het nergens anders gekozen of verbonden worden (op die plek staat „Geopend in een apart venster”). Als het venster gesloten wordt, komt het vanzelf terug. Op de kaart van een apart geopend apparaat staan twee knoppen: een rode „Venster sluiten” (in de browser „Tabblad sluiten”) en „Verbinding verbreken”, die het apparaat loskoppelt en dat venster zelf sluit. De AI-modellen met hun engines, en het gedownloade terrein en de gebouwen, worden gedeeld door alle vensters, dus ze worden niet twee keer gedownload; in een apart venster vraagt het verwijderen ervan om een bevestiging. Een model dat in het ene venster is gedownload, verschijnt in de andere, en een model dat een ander venster gebruikt, kan niet worden verwijderd. „Alle gegevens van de app wissen” in het hoofdvenster waarschuwt voor open aparte vensters en sluit ze voordat het wist. Nadat dat venster of tabblad is gesloten, kan het apparaat weer in het hoofdvenster worden gekozen (na „Verbreken” blijft het verbroken). Het aparte venster toont dezelfde drie plekken als het hoofdvenster (alleen bekijken), en ongelezen berichten van een apart geopend apparaat worden niet geteld in het hoofdvenster. Het aparte venster heeft geen apparatenlijst en voegt niets toe: het eigen apparaat heeft alleen „Venster sluiten” en „Verbreken”, en het hoofdvenster beheert alles. „Verbreken” in het aparte venster sluit het ook; een verloren verbinding doet dat niet. Het apparaat dat nu in het venster wordt getoond, heeft geen knop „Openen in apart venster”. Bij de andere apparaten toont elk venster waar ze nu zijn: getoond in het hoofdvenster of een ander venster, werkend op de achtergrond, of verbroken. Het hoofdvenster houdt altijd de verbinding met het apparaat vast en het aparte venster gebruikt die daarlangs, dus het openen of sluiten van een venster verbreekt het apparaat nooit. Het hoofdvenster moet open blijven, en de firmware van de radio wordt vanuit het hoofdvenster bijgewerkt.

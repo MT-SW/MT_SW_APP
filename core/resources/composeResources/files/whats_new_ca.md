@@ -1,7 +1,12 @@
-# 7 | Versió v7 (2.8.6)
+# 7 | Versió v7 (2.8.7)
 ## new | Funcions noves
 - **Imatges pròpies dels dispositius.** L’aplicació inclou els nostres dibuixos dels dispositius i ja no baixa imatges d’internet. Tocar la imatge als detalls del node la mostra a pantalla completa (en alguns dispositius, davant i darrere).
 - **Contrasenya per a Multiplexer TCP/BT (desactivada per defecte).** Funcions MT_SW → Centre de connexions → Multiplexer TCP/BT → «Contrasenya d’accés». Les aplicacions MT_SW, les aplicacions oficials i la pàgina web oficial la demanen per si mateixes; altres programes potser no ho poden fer i aleshores no es connectaran.
+- **El registre de paquets mostra la connexió.** Cada entrada indica si ha arribat per Bluetooth, xarxa o cable, quan va començar aquella connexió i si la ràdio va sentir el paquet abans que l'aplicació es connectés.
+- **Gràfics (totes les versions):** un buit quan un node es va quedar en silenci, franges de valoració de colors als gràfics amb límits, descripcions dels gràfics per a lectors de pantalla i exportació a totes les pantalles de mètriques.
+- **Etiqueta de nom de 70 mm** per a la impressora Niimbot B1.
+- **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
+- **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
 - S’ha eliminat la secció «En vull un» amb enllaços a botigues dels detalls del node.
 - S’ha eliminat la pantalla «Device links» de la configuració.
@@ -10,6 +15,12 @@
 - El camp de missatge és menys transparent mentre escriviu.
 - Targeta del node: «Només icones (sense etiquetes)» ara inclou també salts i canal, i quan no hi ha prou espai desapareixen les etiquetes i el canal es queda a la línia dels salts. La vista prèvia de la disposició del node mostra per quin dispositiu arriba el node.
 - S’han suprimit els models 3D dels dispositius juntament amb la banana per comparar la mida (tots els drets sobre els models estan reservats). La vista prèvia de la pantalla del dispositiu sense paleta de colors pròpia ara és en blanc i negre.
+- «No desar» a la llista de conservació desactiva el registre de paquets; «Esborra els registres» esborra els registres de totes les ràdios.
+- Els gràfics i les exportacions de telemetria cobreixen les 10.000 lectures més recents en lloc de 5.000, i les pantalles de mètriques s'obren més lleugeres.
+- Mentre et connectes veus què es carrega i quants nodes han arribat.
+- La resistència del gas es mostra en kΩ.
+- El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
+- Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
 - Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.
 - El senyal s'avalua a tot arreu com a la llista de nodes, segons el preset i la configuració de la ràdio (també les manuals), en lloc de límits fixos: a Salut de la xarxa i al seu informe, a la traça del SNR del mapa, al fitxer KML i a la vista de l'horitzó.
@@ -20,6 +31,13 @@
 - Ordinador: després d’un error de finestra, l’aplicació la torna a crear en lloc de mostrar «Unknown error» i deixar-la sense refrescar.
 - Navegador: les imatges dels dispositius ja no surten negres.
 - Ordinador: canviar la resolució, desconnectar una pantalla o canviar de finestra ja no penja l’aplicació, la finestra ja no s’obre diminuta i moltes dades ja no encallen l’inici.
+- El proxy MQTT ja no es desconnecta amb la pantalla apagada (Android).
+- Es pot restaurar una còpia de les dades de l'aplicació feta amb una versió anterior.
+- Importar configuracions i canals ja no canvia el mode transparent del dispositiu.
+- El mapa de traceroute ja no es bloqueja en una mesh gran, i la barra d'escala ja no queda amagada sota la barra d'eines del mapa.
+- Exportar registres ja no consumeix memòria, i una exportació o un informe fallits mostren un missatge.
+- La finestra d'accions del missatge es manté oberta quan arriba un missatge nou.
+- La pantalla del node torna a actualitzar-se en directe després de reconnectar-se.
 # 6 | Versió v6 (2.8.6)
 ## new | Funcions noves
 - **Finestra separada per a un dispositiu (ordinador i navegador).** Sota la targeta d'un dispositiu desat a «Connectar» hi ha «Obre en una finestra separada» (al navegador «Obre en una pestanya nova»): tota l'aplicació amb aquest dispositiu, amb la seva pròpia configuració i historial, que es poden iniciar amb una còpia de la finestra principal. Un dispositiu funciona en una sola finestra alhora. No provat en un dispositiu. Mentre és obert així, no es pot triar ni connectar enlloc més (al seu lloc hi diu «Oberta en una finestra separada»). Després de tancar aquella finestra o pestanya es pot tornar a triar a la finestra principal (després de «Desconnecta» es queda desconnectat). A la targeta d'un dispositiu així hi ha dos botons: el vermell «Tanca la finestra» i «Desconnecta», que desconnecta i tanca aquella finestra. Els models d'IA amb els seus motors, i el terreny i els edificis baixats, són compartits per totes les finestres, així que no es baixen dues vegades; en una finestra separada, esborrar-los demana confirmació primer. Un model baixat en una finestra es veu de seguida a les altres, i un model que fa servir una altra finestra no es pot esborrar. «Esborra totes les dades de l'aplicació» a la finestra principal avisa de les finestres separades obertes i les tanca abans d'esborrar. La finestra separada mostra els mateixos tres llocs que la principal (només per veure), i els missatges no llegits d'un dispositiu obert per separat no es compten a la finestra principal. La finestra separada no té llista de dispositius i no hi afegeix res: el seu dispositiu només té «Tanca la finestra» i «Desconnecta», i la finestra principal ho gestiona tot. «Desconnecta» a la finestra separada també la tanca; un enllaç perdut, no. El dispositiu que es mostra ara a la finestra no té el botó «Obre en una finestra separada». Per als altres dispositius, cada finestra mostra on són ara: mostrats a la finestra principal o en una altra finestra, treballant en segon pla, o desconnectats. La finestra principal sempre manté la connexió amb el dispositiu, i la separada la fa servir a través d'ella, així que obrir o tancar una finestra mai no desconnecta el dispositiu. La finestra principal ha d'estar oberta, i el firmware de la ràdio s'actualitza des de la principal.

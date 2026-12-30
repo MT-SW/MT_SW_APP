@@ -1,7 +1,12 @@
-# 7 | Version v7 (2.8.6)
+# 7 | Version v7 (2.8.7)
 ## new | Nouvelles fonctionnalités
 - **Nos propres images d’appareils.** L’application intègre nos dessins des appareils et ne télécharge plus d’images depuis internet. Un appui sur l’image dans les détails du nœud l’affiche en plein écran (pour certains appareils, avant et arrière).
 - **Mot de passe pour Multiplexer TCP/BT (désactivé par défaut).** Fonctionnalités MT_SW → Centre de connexions → Multiplexer TCP/BT → « Mot de passe d’accès ». Les applications MT_SW, les applications officielles et la page web officielle le demandent d’elles-mêmes ; d’autres programmes ne le peuvent peut-être pas et alors ne se connecteront pas.
+- **Le journal des paquets montre la connexion.** Chaque entrée indique si le paquet est arrivé par Bluetooth, réseau ou câble, à quel moment cette connexion a commencé et si la radio a entendu le paquet avant que l'application ne se connecte.
+- **Graphiques (toutes les versions) :** un écart lorsqu'un nœud s'est tu, des zones d'évaluation colorées sur les graphiques avec limites, des descriptions de graphiques pour les lecteurs d'écran et l'export sur chaque écran de mesures.
+- **Étiquette de nom de 70 mm** pour l'imprimante Niimbot B1.
+- **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
+- **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
 - La section « J’en veux un » avec les liens vers des boutiques est retirée des détails du nœud.
 - L’écran « Liens de l'appareil » est retiré des réglages.
@@ -10,6 +15,12 @@
 - Le champ de message est moins transparent pendant la saisie.
 - Carte du nœud : « Icônes seules (sans libellés) » couvre désormais aussi les sauts et le canal, et quand la place manque, les libellés disparaissent et le canal reste sur la ligne des sauts. L’aperçu de la disposition du nœud montre par quel appareil le nœud arrive.
 - Les modèles 3D des appareils ont été supprimés avec la banane de comparaison de taille (tous les droits sur les modèles sont réservés). L’aperçu de l’écran de l’appareil sans palette de couleurs propre est maintenant en noir et blanc.
+- « Ne pas enregistrer » dans la liste de conservation désactive le journal des paquets ; « Effacer les journaux » efface les journaux de toutes les radios.
+- Les graphiques et exports de télémétrie couvrent les 10 000 dernières valeurs au lieu de 5 000, et les écrans de mesures s'ouvrent plus légèrement.
+- Pendant la connexion, vous voyez ce qui se charge et combien de nœuds sont arrivés.
+- La résistance du gaz est affichée en kΩ.
+- Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
+- Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
 - Discussion (toutes les versions) : à l’ouverture d’une conversation, seuls les nouveaux messages arrivent un à un, avec les vôtres envoyés entre eux ; les messages déjà lus ne bougent plus.
 - Le signal est évalué partout comme dans la liste des nœuds, selon le preset et les réglages de la radio (y compris les réglages manuels), au lieu de seuils fixes : dans Santé du réseau et son rapport, sur la trace SNR de la carte, dans le fichier KML et dans la vue de l'horizon.
@@ -20,6 +31,13 @@
 - Ordinateur : après une erreur de fenêtre, l’application la recrée au lieu d’afficher « Unknown error » et de la laisser sans rafraîchissement.
 - Navigateur : les images des appareils ne sortent plus en noir.
 - Ordinateur : changer la résolution, débrancher un écran ou changer de fenêtre ne bloque plus l’application, la fenêtre ne s’ouvre plus minuscule et beaucoup de données ne figent plus le démarrage.
+- Le proxy MQTT ne se déconnecte plus lorsque l'écran est éteint (Android).
+- Une sauvegarde des données de l'application faite avec une version plus ancienne peut être restaurée.
+- L'importation des réglages et des canaux ne modifie plus le mode transparent de l'appareil.
+- La carte traceroute ne se fige plus sur un grand maillage, et la barre d'échelle n'est plus cachée sous la barre d'outils de la carte.
+- L'export des journaux ne consomme plus de mémoire, et un export ou un rapport en échec affiche un message.
+- La fenêtre d'actions du message reste ouverte lorsqu'un nouveau message arrive.
+- L'écran du nœud se met à nouveau à jour en direct après une reconnexion.
 # 6 | Version v6 (2.8.6)
 ## new | Nouvelles fonctionnalités
 - **Fenêtre séparée pour un appareil (ordinateur et navigateur).** Sous la carte d'un appareil dans « Connecter », il y a « Ouvrir dans une fenêtre séparée » (dans le navigateur « Ouvrir dans un nouvel onglet ») : toute l'application avec cet appareil, avec ses propres réglages et son historique, qui peuvent démarrer avec une copie de la fenêtre principale. Un appareil ne fonctionne que dans une fenêtre à la fois. Non testé sur un appareil. Tant qu'il est ouvert ainsi, il ne peut être choisi ni connecté nulle part ailleurs (à sa place, on lit « Ouvert dans une fenêtre séparée »). Une fois cette fenêtre ou cet onglet fermé, l'appareil peut de nouveau être choisi dans la fenêtre principale (après « Déconnecter », il reste déconnecté). Sur la carte d'un tel appareil, il y a deux boutons : le rouge « Fermer la fenêtre » et « Déconnecter », qui déconnecte et ferme cette fenêtre. Les modèles d'IA avec leurs moteurs, ainsi que le relief et les bâtiments téléchargés, sont partagés par toutes les fenêtres, donc rien n'est téléchargé deux fois ; dans une fenêtre séparée, leur suppression demande d'abord une confirmation. Un modèle téléchargé dans une fenêtre apparaît tout de suite dans les autres, et un modèle qu'utilise une autre fenêtre ne peut pas être supprimé. « Effacer toutes les données de l’application » dans la fenêtre principale prévient des fenêtres séparées ouvertes et les ferme avant la suppression. La fenêtre séparée affiche les mêmes trois emplacements que la principale (en lecture seule), et les messages non lus d'un appareil ouvert séparément ne sont pas comptés dans la fenêtre principale. La fenêtre séparée n'a pas de liste d'appareils et n'ajoute rien : son appareil n'a que « Fermer la fenêtre » et « Déconnecter », et la fenêtre principale gère tout. « Déconnecter » dans la fenêtre séparée la ferme aussi ; une liaison perdue, non. L'appareil affiché actuellement dans la fenêtre n'a pas le bouton « Ouvrir dans une fenêtre séparée ». Pour les autres appareils, chaque fenêtre montre où ils se trouvent en ce moment : affichés dans la fenêtre principale ou une autre fenêtre, actifs en arrière-plan, ou déconnectés. La fenêtre principale garde toujours la liaison avec l'appareil, et la fenêtre séparée s'en sert par son intermédiaire, donc ouvrir ou fermer une fenêtre ne déconnecte jamais l'appareil. La fenêtre principale doit rester ouverte, et le micrologiciel de la radio se met à jour depuis la principale.

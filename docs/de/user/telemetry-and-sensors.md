@@ -140,7 +140,7 @@ Luftqualitätsdaten kannst du als Infokarten auf der Detailseite des Knotens seh
 
 1. Navigiere zu **Knoten** und wähle einen Knoten aus.
 2. Der Bereich **Telemetrie** listet eine Zeile für jede Messart — Gerät, Umwelt, Luftqualität, Leistung, Host, PAX und weitere —, unabhängig davon, ob dieser Knoten sie gemeldet hat. Eine Zeile füllt sich mit Messwerten und bekommt eine Diagrammtaste, sobald dieser Knoten diese Art Telemetrie gesendet hat. Eine leere Zeile bedeutet, dass noch nichts angekommen ist, nicht dass der Sensor fehlt. **Boden & Wasser** ist die Ausnahme: Seine Zeile erscheint erst, wenn der Knoten Boden- oder Wasserwerte meldet.
-3. Nutze die Diagrammtaste einer Zeile, um den Verlauf dieser Messart zu öffnen, wo du einen Zeitraum wählen kannst. Die Bildschirme Gerät, Umwelt, Luftqualität, Leistung, Signalqualität und Position exportieren ihre Werte außerdem als CSV.
+3. Benutze die Diagrammschaltfläche in einer Zeile, um den Verlauf dieser Messgröße zu öffnen, wo du einen Zeitraum wählen kannst. Jeder dieser Bildschirme exportiert seinen Verlauf außerdem als CSV.
 
 ![Detailseite des Knotens mit geöffnetem Menü der Telemetrie-Diagramme](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

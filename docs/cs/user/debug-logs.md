@@ -2,7 +2,7 @@
 title: Ladicí logy
 parent: Průvodce uživatele
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Zobrazte a exportujte vlastní ladicí logy aplikace přímo v ní a připojte záznam k hlášení chyby, které pomůže najít příčinu — bez adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Otevřete **Panel ladění** v **Nastavení → Pokročilé → Panel ladění**
 
 Pokud zakládáte hlášení problému, exportujte své logy (viz [Export](#export)) a soubor `.txt` připojte ke svému hlášení: chyby MT_SW hlaste přes **Nastavení → Nahlásit chybu nebo nápad** (náš Discord, skupiny a mesh); na [sledovači problémů Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) můžete nahlásit jen případy, kdy se chyba vyskytuje i v původní aplikaci. Záznam logu, který pokrývá okamžik, kdy problém nastal, změní „nefunguje to“ na něco, co vývojář může skutečně dohledat.
 
-## Dvě záložky
+## Tři záložky
 
 Panel ladění má čtyři záložky (**Logy zařízení** je přídavek MT_SW):
 
@@ -32,12 +32,14 @@ Záložky **Pakety** a **Logy aplikace** mají každá vlastní tlačítko **exp
 
 ## Zobrazení paketů
 
-Záložka **Pakety** vypisuje každý zaznamenaný paket; klepnutím na něj ho rozbalíte, včetně dekódovaného obsahu, pokud nějaký je.
+Záložka **Pakety** vypisuje každý zaznamenaný paket; klepnutím na něj ho rozbalíte, včetně jeho dekódovaného obsahu, je-li k dispozici. Pod jeho typem záznam ukazuje, jak bylo rádio připojeno (**Bluetooth**, **Network**, **Serial** nebo **Demo Mode**) a kdy to připojení začalo, a u paketu, který rádio zachytilo dříve, než se k němu aplikace připojila, **Přehráno rádiem**. Záznamy zapsané verzí před 2.8.7 tyto údaje nezobrazují.
 
 - **Hledání** — napište do **Hledat v logech…** a zvýrazní se shody; mezi nimi přecházejte šipkami.
 - **Filtry** — přidejte vlastní textové filtry, nebo vyberte z **Předvolených filtrů**: ID vašeho uzlu, vysílací adresu `!ffffffff`, `decoded`, dnešní datum a každý název portu. Přepínač shody přepíná mezi shodou s libovolným filtrem a shodou se všemi.
-- **Nastavení** — ikona ozubeného kola zobrazuje **Ukládat mesh logy**, což zapíná nebo vypíná zápis paketů do logu, a **Doba uchování MeshLogu**, od jedné hodiny po jeden rok, nebo **Nikdy nemazat logy**.
-- **Vymazat logy** — ikona smazání odstraní všechny uložené pakety po potvrzení.
+- **Nastavení** — ikona ozubeného kola ukazuje **Záznam paketů**: od jedné hodiny po rok, **Uchovat navždy**, nebo **Neukládat**, což po potvrzení smaže uložené pakety všech rádií a žádné nové neukládá. Opětovné zvolení období log znovu zapne. Podle tohoto záznamu se sestavují grafy uzlů, trasy poloh a traceroute.
+- **Vymazat záznamy** — ikona koše po potvrzení odstraní uložené pakety všech rádií. Nové pakety se nadále ukládají.
+
+V aplikacích pro Android a počítač má každé rádio vlastní záznam paketů. **Vymazat záznamy** a **Neukládat** je vymažou všechny. Kratší období se okamžitě použije na rádio, které právě používáte, a na záznam jiného rádia zhruba do hodiny po přepnutí na něj.
 
 ## Zobrazení logů aplikace
 
@@ -64,6 +66,8 @@ Zrcadlení vyžaduje firmware novější než 2.8.2 na uzlu s BaseUI. Uzly InkHU
 ## Export
 
 Klepnutím na ikonu **stažení** uložíte aktuální logy do souboru. Aplikace nejdřív ukáže varování o tom, co soubor obsahuje — potvrďte ho a potom vyberte, kam soubor půjde, v systémovém výběru souborů. Soubor je pojmenován časovým razítkem (například `meshtastic_logcat_20260701_143312.txt`), takže se opakované exporty nikdy nepřepíšou. Stejné varování chrání i export záložky **Pakety**. Po varování aplikace požádá o formát: text nebo JSON (stejná data, bez klíčů a hesel, ve strukturované podobě) pro logy paketů, logy zařízení a logcat.
+
+Velký záznam paketů se ukládá chvíli. Pokud se export **Paketů** zastaví uprostřed, soubor končí řádkem **Export byl předčasně zastaven: starší záznamy chybí**. Exportujte znovu, abyste získali celý záznam.
 
 Připojte ten soubor ke svému hlášení (viz výše, kam ho poslat).
 

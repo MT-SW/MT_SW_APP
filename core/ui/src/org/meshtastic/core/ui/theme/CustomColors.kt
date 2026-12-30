@@ -122,6 +122,13 @@ object SemanticColors {
 val ColorScheme.link: Color
     get() = if (background.luminance() < DARK_SURFACE_LUMINANCE) BluePalette.B300 else BluePalette.B800
 
+/**
+ * [ColorScheme.primary] as a text color. MT_SW keeps its own primary (our gold) here: the original swaps its light green
+ * for a darker one, which would replace our highlight color.
+ */
+val ColorScheme.primaryText: Color
+    get() = primary
+
 /** Midpoint luminance separating a light surface from a dark one; both static schemes sit near the extremes. */
 private const val DARK_SURFACE_LUMINANCE = 0.5f
 
@@ -210,15 +217,9 @@ object StatusColors {
     val ColorScheme.StatusReceive: Color
         @Composable get() = Color(0xFF2979FF) // Vivid blue — receiving
 
+    /** Green 600 is under 3:1 on a light surface, so text and icons take Green 800 there. */
     val ColorScheme.StatusGreen: Color
-        @Composable
-        @ReadOnlyComposable
-        get() =
-            if (isEffectivelyDark) {
-                Color(0xFF3FB86D) // Green 600
-            } else {
-                Color(0xFF3FB86D) // Green 600 (Success)
-            }
+        get() = if (surface.luminance() < DARK_SURFACE_LUMINANCE) GreenPalette.G600 else GreenPalette.G800
 
     val ColorScheme.StatusOnline: Color
         @Composable
@@ -248,6 +249,16 @@ object StatusColors {
             } else {
                 Color(0xFFFF8800)
             }
+
+    /**
+     * [StatusYellow] as a text color: under 3:1 on every light surface, so text is darker there. Icons keep the hue.
+     */
+    val ColorScheme.StatusYellowText: Color
+        get() = if (surface.luminance() < DARK_SURFACE_LUMINANCE) Color(0xFFE8A33E) else Color(0xFF4E3C00)
+
+    /** [StatusOrange] as a text color, darker on a light surface for the same reason. */
+    val ColorScheme.StatusOrangeText: Color
+        get() = if (surface.luminance() < DARK_SURFACE_LUMINANCE) Color(0xFFE07000) else Color(0xFF6B2800)
 
     val ColorScheme.StatusRed: Color
         @Composable

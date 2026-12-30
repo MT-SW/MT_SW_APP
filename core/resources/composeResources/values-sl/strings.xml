@@ -330,4 +330,25 @@
     <string name="save_qr_image">Shrani kodo QR</string>
     <string name="qr_code_saved">Koda QR shranjena</string>
     <string name="qr_code_save_failed">Kode QR ni bilo mogoče shraniti</string>
+    <string name="a11y_node_muted">utišano</string>
+    <string name="chart_series_summary">%1$s: zadnja %2$s, najnižja %3$s, najvišja %4$s</string>
+    <string name="connection_phase_handshake_channels">Nalaganje kanalov</string>
+    <string name="connection_phase_handshake_module_config">Nalaganje nastavitev modula</string>
+    <string name="connection_phase_handshake_nodes_of">Nalaganje seznama vozlišč (%1$d od %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Nalaganje seznama vozlišč (%1$d)</string>
+    <string name="debug_log_connected">Povezano %1$s</string>
+    <string name="debug_log_replay">Ponovno poslal radio</string>
+    <string name="debug_logcat_status_empty">Za ta proces ni bilo zajetih dnevnikov aplikacije. Morda se je znova zagnal ali pa so se njegovi dnevniki zavrteli.</string>
+    <string name="debug_logcat_status_failed">Zajem dnevnika ni uspel (koda izhoda %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Zajem dnevnika se je končal, preden je bil izpis v celoti prebran. Spodnji vnosi so lahko skrajšani.</string>
+    <string name="debug_logcat_status_timed_out">Zajem dnevnika se je ustavil, preden je logcat končal. Spodnji vnosi so lahko nepopolni.</string>
+    <string name="debug_logcat_status_unstartable">Zajem dnevnika se na tej napravi ni mogel zagnati.</string>
+    <string name="discovery_export_failed">Poročila ni bilo mogoče izvoziti</string>
+    <string name="log_retention_off">Ne shranjuj</string>
+    <string name="log_retention_off_confirm">S tem trajno izbrišete shranjene dnevnike paketov vseh vaših radijskih postaj in prenehate shranjevati nove pakete. Grafi vozlišč, sledi položaja in traceroute se gradijo iz teh dnevnikov.</string>
+    <string name="metrics_export_failed">Izvoz ni uspel</string>
+    <string name="metrics_export_failed_detail">Datoteke ni bilo mogoče zapisati.</string>
+    <string name="mqtt_server_not_mqtt">Strežnik ni odgovoril z MQTT. Preverite naslov posrednika, vrata in nastavitev TLS.</string>
+    <string name="telemetry_history_cut">Prikazujem zadnjih %1$d meritev. Dnevnik paketov lahko hrani starejše.</string>
+    <string name="traceroute_round_trip_description">Čas v sekundah med pošiljanjem zahteve traceroute in prejemom odgovora.</string>
 </resources>

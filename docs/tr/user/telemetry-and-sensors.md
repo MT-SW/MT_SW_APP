@@ -136,7 +136,7 @@ Hava kalitesi verisi düğüm ayrıntı ekranında bilgi kartları olarak görü
 
 1. **Düğümler** bölümüne gidin ve bir düğüm seçin.
 2. **Telemetri** bölümü her ölçüm türü için bir satır listeler — Cihaz, Ortam, Hava kalitesi, Güç, Ana bilgisayar, PAX ve diğerleri — bu düğüm bunu bildirmiş olsun ya da olmasın. Satır okumalarla dolar ve bu düğüm o türden telemetri gönderdikten sonra bir grafik düğmesi kazanır. Boş bir satır, hiçbir şeyin ulaşmadığı anlamına gelir; sensörün eksik olduğu anlamına gelmez. **Toprak ve su** istisnadır: satırı yalnızca düğüm toprak ya da su okumaları bildirdikten sonra görünür.
-3. Bir satırdaki grafik düğmesini kullanarak o ölçümün geçmişini açın ve bir zaman aralığı seçin. Cihaz, Ortam, Hava kalitesi, Güç, Sinyal kalitesi ve Konum ekranları okumalarını CSV olarak da dışa aktarır.
+3. Bir satırdaki grafik düğmesini kullanarak o ölçümün geçmişini açın; burada bir zaman aralığı seçebilirsiniz. Bu ekranların her biri geçmişini ayrıca CSV olarak da dışa aktarır.
 
 ![Grafik eylem menüsü açık düğüm ayrıntı ekranı](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

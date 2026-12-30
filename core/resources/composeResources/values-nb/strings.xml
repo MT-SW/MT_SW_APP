@@ -326,4 +326,25 @@
     <string name="save_qr_image">Lagre QR-kode</string>
     <string name="qr_code_saved">QR-kode lagret</string>
     <string name="qr_code_save_failed">Kunne ikke lagre QR-koden</string>
+    <string name="a11y_node_muted">dempet</string>
+    <string name="chart_series_summary">%1$s: siste %2$s, laveste %3$s, høyeste %4$s</string>
+    <string name="connection_phase_handshake_channels">Laster kanaler</string>
+    <string name="connection_phase_handshake_module_config">Laster modulkonfigurasjon</string>
+    <string name="connection_phase_handshake_nodes_of">Laster nodeliste (%1$d av %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Laster nodeliste (%1$d)</string>
+    <string name="debug_log_connected">Tilkoblet %1$s</string>
+    <string name="debug_log_replay">Spilt av på nytt av radioen</string>
+    <string name="debug_logcat_status_empty">Ingen apploggføringer ble registrert for denne prosessen. Den kan ha startet på nytt, eller loggene kan ha blitt rotert.</string>
+    <string name="debug_logcat_status_failed">Logginnsamlingen mislyktes (avslutningskode %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Logginnsamlingen ble avsluttet før utdataene ble lest ferdig. Oppføringene under kan være kuttet av.</string>
+    <string name="debug_logcat_status_timed_out">Logginnsamlingen ble stoppet før logcat var ferdig. Oppføringene under kan være ufullstendige.</string>
+    <string name="debug_logcat_status_unstartable">Logginnsamlingen kunne ikke starte på denne enheten.</string>
+    <string name="discovery_export_failed">Rapporten kunne ikke eksporteres</string>
+    <string name="log_retention_off">Ikke lagre</string>
+    <string name="log_retention_off_confirm">Dette sletter permanent de lagrede pakkeloggene for alle radioene dine og slutter å lagre nye pakker. Nodediagrammer, posisjonsspor og traceruter lages av disse loggene.</string>
+    <string name="metrics_export_failed">Eksport mislyktes</string>
+    <string name="metrics_export_failed_detail">Filen kunne ikke skrives.</string>
+    <string name="mqtt_server_not_mqtt">Serveren svarte ikke med MQTT. Sjekk brokeradressen, porten og TLS-innstillingen.</string>
+    <string name="telemetry_history_cut">Viser de %1$d nyeste målingene. Pakkeloggen kan inneholde eldre.</string>
+    <string name="traceroute_round_trip_description">Tiden i sekunder mellom sending av traceroute-forespørselen og mottak av svaret.</string>
 </resources>

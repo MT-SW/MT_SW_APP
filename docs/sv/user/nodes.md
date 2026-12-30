@@ -2,7 +2,7 @@
 title: Noder
 parent: Användarguide
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Bläddra, filtrera och sortera mesh-noder — visa detaljer, signalkvalitet, roller och snabbåtgärder.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Om du delar din egen kontakt på detta sätt markeras den som personligen verifi
 
 På en Android-telefon med Bluetooth skriver **Skriv ut etikett** i samma dialog ut kontakten som ett namnskylt på en Niimbot D110-etikettskrivare laddad med 12 mm stansade etiketter, eller på en Niimbot B1 laddad med 50 mm breda stansade etiketter. Skylten bär kontaktens QR-kod, dess korta och långa namn och dess nod-ID. På en D110 sitter ett kortnamn som är en enda emoji till höger som en nål, och det långa namnet blir den stora raden.
 
-Utskriftsbladet visar etiketten så som den kommer att skrivas ut. Välj **Etikettlängd** för att matcha rullen: 30 mm eller 40 mm på en D110, där en 40 mm-etikett lägger till ett rubrikband, och 30 mm, 50 mm rund eller 80 mm på en B1. En B1 skriver ut ett kort med ett rubrikband över toppen, namnen och nod-ID till vänster och QR-koden till höger; 80 mm-kortet är samma, bara större. En rund etikett har bandet över toppen, kortnamnet över QR-koden och det långa namnet och nod-ID under den. Bladet lägger ut etiketten för D110 tills en B1 har anslutits, och från då på för den skrivare som användes senast. Slå på skrivaren, stäng Niimbot-appen om den är öppen, och tryck på skrivaren när den dyker upp under **Skrivare**, tryck sedan på **Skriv ut**. Appen minns längden och skrivaren, och ansluter till den skrivaren igen nästa gång den är på och bladet är öppet. Skrivaren har sin egen Bluetooth-anslutning, så din nod förblir ansluten.
+Utskriftsbladet visar etiketten så som den skrivs ut. Välj **Label length** så att den passar rullen: 30 mm eller 40 mm på en D110, där en 40 mm-etikett lägger till ett rubrikband, och 30 mm, 50 mm rund, 70 mm eller 80 mm på en B1. En B1 skriver ut ett kort med ett rubrikband över toppen, namnen och nod-ID till vänster och QR-koden till höger; 80 mm-kortet är samma, bara större. En rund etikett har bandet över toppen, det korta namnet över QR-koden och det långa namnet och nod-ID under den. En 70 mm-etikett skrivs ut som en ihopklistrad namnskylt: bandets ord stora överst, det långa namnet under dem, det korta namnet stort bredvid QR-koden och nod-ID i en remsa längs botten. Bladet lägger ut etiketten för D110 tills en B1 har anslutits, och från och med då för den senast använda skrivaren. Slå på skrivaren, stäng Niimbot-appen om den är öppen, och tryck på skrivaren när den visas under **Printer**, tryck sedan på **Print**. Appen kommer ihåg längden och skrivaren, och ansluter till den skrivaren igen nästa gång den är påslagen och bladet är öppet. Skrivaren har sin egen Bluetooth-anslutning, så din nod förblir ansluten.
 
 Ett långt namn som gör QR-koden för tät för att skannas förkortas bara inne i koden, inte på etiketten. Ett namn som är för långt för att få plats på etiketten kapas med en ellips (…). När skrivaren stannar säger bladet varför, till exempel öppet lock eller slut på etiketter.
 

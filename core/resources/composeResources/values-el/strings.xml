@@ -314,4 +314,25 @@
     <string name="save_qr_image">Αποθήκευση κωδικού QR</string>
     <string name="qr_code_saved">Ο κωδικός QR αποθηκεύτηκε</string>
     <string name="qr_code_save_failed">Δεν ήταν δυνατή η αποθήκευση του κωδικού QR</string>
+    <string name="a11y_node_muted">σίγαση</string>
+    <string name="chart_series_summary">%1$s: τελευταία %2$s, χαμηλότερη %3$s, υψηλότερη %4$s</string>
+    <string name="connection_phase_handshake_channels">Φόρτωση καναλιών</string>
+    <string name="connection_phase_handshake_module_config">Φόρτωση ρυθμίσεων ενότητας</string>
+    <string name="connection_phase_handshake_nodes_of">Φόρτωση λίστας κόμβων (%1$d από %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Φόρτωση λίστας κόμβων (%1$d)</string>
+    <string name="debug_log_connected">Συνδέθηκε %1$s</string>
+    <string name="debug_log_replay">Επανάληψη από τον πομποδέκτη</string>
+    <string name="debug_logcat_status_empty">Δεν καταγράφηκαν αρχεία καταγραφής της εφαρμογής για αυτή τη διεργασία. Ίσως επανεκκινήθηκε ή τα αρχεία της περιστράφηκαν.</string>
+    <string name="debug_logcat_status_failed">Η καταγραφή αρχείων καταγραφής απέτυχε (κωδικός εξόδου %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Η καταγραφή τελείωσε προτού διαβαστεί πλήρως η έξοδος. Οι καταχωρίσεις παρακάτω ενδέχεται να είναι κομμένες.</string>
+    <string name="debug_logcat_status_timed_out">Η καταγραφή σταμάτησε πριν ολοκληρωθεί το logcat. Οι καταχωρίσεις παρακάτω ενδέχεται να είναι ελλιπείς.</string>
+    <string name="debug_logcat_status_unstartable">Η καταγραφή αρχείων καταγραφής δεν μπόρεσε να ξεκινήσει σε αυτή τη συσκευή.</string>
+    <string name="discovery_export_failed">Δεν ήταν δυνατή η εξαγωγή της αναφοράς</string>
+    <string name="log_retention_off">Να μην αποθηκεύεται</string>
+    <string name="log_retention_off_confirm">Αυτό διαγράφει οριστικά τα αποθηκευμένα αρχεία πακέτων όλων των ραδιοσταθμών σας και σταματά την αποθήκευση νέων πακέτων. Τα γραφήματα κόμβων, οι διαδρομές θέσης και τα traceroute δημιουργούνται από αυτά τα αρχεία.</string>
+    <string name="metrics_export_failed">Η εξαγωγή απέτυχε</string>
+    <string name="metrics_export_failed_detail">Το αρχείο δεν μπόρεσε να γραφτεί.</string>
+    <string name="mqtt_server_not_mqtt">Ο διακομιστής δεν απάντησε με MQTT. Ελέγξτε τη διεύθυνση του broker, τη θύρα και τη ρύθμιση TLS.</string>
+    <string name="telemetry_history_cut">Εμφανίζονται οι %1$d πιο πρόσφατες μετρήσεις. Το αρχείο πακέτων μπορεί να περιέχει παλαιότερες.</string>
+    <string name="traceroute_round_trip_description">Ο χρόνος σε δευτερόλεπτα ανάμεσα στην αποστολή του αιτήματος traceroute και τη λήψη της απάντησης.</string>
 </resources>

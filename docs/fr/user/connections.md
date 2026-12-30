@@ -2,7 +2,7 @@
 title: Connexions
 parent: Guide de l'utilisateur
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connectez votre téléphone, votre ordinateur ou votre navigateur à un nœud du mesh par Bluetooth, USB, TCP/IP ou WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Certains nœuds sont livrés avec un code de connexion, imprimé sur une étique
 
 Un code scanné qui n'est pas un code de connexion mesh, ou dont l'adresse n'est pas utilisable par l'application, affiche « Ce code n'est pas un code de connexion mesh. » et ne connecte à rien. Une adresse réseau doit avoir un hôte, et une adresse USB doit avoir un nom de port. Un code PIN présent dans le code qui n'est pas composé de six chiffres entre 100000 et 999999 (donc sans zéro en tête) est ignoré, et l'appairage le demande normalement.
 
-Pour créer un code de connexion pour le nœud auquel vous êtes connecté, touchez **Imprimer l'étiquette** sur la carte de connexion. Elle imprime une étiquette de connexion sur une imprimante d'étiquettes Niimbot D110 ou B1, de la même façon qu'un [contact s'imprime comme badge](nodes#imprimer-une-étiquette-de-nom), avec les noms du nœud à côté du code, sous une bande SCAN TO CONNECT (scanner pour se connecter) sur toutes les longueurs d'étiquette. La ligne du bas indique comment le scan connecte (Bluetooth, Wi-Fi ou Ethernet, avec « PIN » lorsque le code en contient un) et ajoute l'identifiant du nœud lorsque cela tient ; sur une carte B1, l'identifiant du nœud occupe une ligne à part. Le bouton apparaît sur un téléphone Android disposant du Bluetooth, pour un nœud connecté en Bluetooth ou au réseau ; une connexion USB n'a pas de code à partager.
+Pour créer un code de connexion pour le nœud auquel vous êtes connecté, appuyez sur **Imprimer l'étiquette** sur la carte de connexion. Cela imprime une étiquette de connexion sur une imprimante d'étiquettes Niimbot D110 ou B1, de la même façon qu'un [contact s'imprime en badge](nodes#printing-a-name-tag), avec les noms du nœud à côté du code, sous une bande SCAN TO CONNECT, sur toutes les longueurs d'étiquette. La ligne du bas indique comment la lecture établit la connexion (Bluetooth, Wi-Fi ou Ethernet, avec « PIN » lorsque le code en contient un) et ajoute l'ID du nœud lorsque la place le permet ; la carte d'une B1 affiche l'ID du nœud sur une ligne à part, et son étiquette de 70 mm indique comment la lecture établit la connexion sous le nom court, avec l'ID du nœud dans la bande en bas. Le bouton apparaît sur un téléphone Android avec Bluetooth, pour un nœud connecté en Bluetooth ou par le réseau ; une connexion USB n'a pas de code à partager.
 
 > 🔒 **Sécurité :** Lorsque le nœud est connecté en Bluetooth et s'appaire avec un code PIN fixe entre 100000 et 999999, le code contient ce PIN, et quiconque scanne l'étiquette peut s'appairer avec le nœud. Désactivez **Inclure le code PIN d'appairage** dans la feuille d'impression pour n'imprimer que l'adresse. Le PIN n'est jamais imprimé en clair, et l'application ne le définit ni ne le modifie jamais. Un nœud connecté par le réseau, ou qui s'appaire avec un PIN aléatoire ou sans PIN, reçoit un code sans PIN.
 
@@ -198,6 +198,8 @@ Lorsque vous vous connectez à un nœud dont le mode transparent est activé, l'
 Tant que le mode transparent est activé, la zone de rédaction des messages est remplacée par une ligne indiquant que l'envoi est désactivé, et un renvoi ou une réaction est refusé pour la même raison. Une réponse saisie dans une notification de message est elle aussi refusée, et une notification indique la raison.
 
 Vous pouvez aussi modifier ce réglage dans **Paramètres → LoRa**, sur la carte **Avancé**, pour le nœud auquel vous êtes connecté. Le désactiver là-bas se confirme de la même façon : l'avis relit le réglage et indique le résultat. L'activer se confirme aussi : l'enregistrement se termine lorsque le nœud signale le mode transparent activé. Un firmware qui ne prend pas en charge le mode transparent ignore le réglage, et l'enregistrement l'indique.
+
+Remplacer vos canaux à partir d'un lien ou d'un code QR, ou importer un fichier de configuration, laisse le mode transparent tel qu'il est sur le nœud.
 
 ## Notifications adaptatives
 

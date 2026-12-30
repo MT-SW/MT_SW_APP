@@ -4,21 +4,30 @@ name: Play Store Listing
 # feature graphic, icon and screenshots - to the Google Play listing from the
 # committed tree. Every promotion does this from the tag (promote.yml), so this
 # is the hand path for a listing change between releases. A listing commit is a
-# Play submission, and a submission sent for review cancels and restarts any
-# release review in flight. Nothing here touches a build or a track.
+# Play submission, and Play sends it for review at once, which cancels and
+# restarts any release review in flight. Nothing here touches a build or a track.
 #
 # The default is a dry run. Play validates the whole edit (unknown locales,
 # overlength text, bad image dimensions) and discards it; tick `publish` to
-# commit the edit instead. Even then it is held as "changes not sent for
-# review" - send it from the Play Console when no release review is running.
+# commit the edit instead, when no release review is running. Play holds the
+# edit as "changes not sent for review" only when it requires a manual send, as
+# after a rejection; it then waits under Publishing overview in the Play Console.
+#
+# Name a release in `release_tag` to resend that release's listing: its text
+# for every locale and the google-flavor screenshots attached to it. Without
+# one the committed tree goes up, whose screenshots are the foss-flavor set.
 
 on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Commit the listing to Play (unticked = validate only, nothing changes)"
+        description: "Commit the listing to Play, which sends it for review and cancels a review in flight (unticked = validate only, nothing changes)"
         type: boolean
         default: false
+      release_tag:
+        description: "Release tag whose listing text and attached google screenshots to upload (empty = the committed tree)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -36,6 +45,28 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The lane and the checks stay this ref's; only the listing comes from the tag.
+      - name: Take the listing from the release tag
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          git fetch --depth 1 origin "refs/tags/${TAG}:refs/tags/${TAG}"
+          git rm -rq fastlane/metadata/android
+          git checkout "refs/tags/$TAG" -- fastlane/metadata/android
+          # A tag cut while Crowdin still translated the app name can carry a translated one.
+          for dir in fastlane/metadata/android/*/; do
+            [[ "$dir" == */en-US/ ]] || cp fastlane/metadata/android/en-US/title.txt "$dir"
+          done
+          ASSET=$(gh release view "$TAG" --json assets --jq '.assets[].name | select(startswith("store-listing-screenshots-google-"))' | head -1)
+          if [[ -z "$ASSET" ]]; then
+            echo "::warning::No rendered screenshots attached to $TAG; the listing keeps the tag's committed set."
+            exit 0
+          fi
+          gh release download "$TAG" --pattern "$ASSET" --dir "$RUNNER_TEMP/shots"
+          unzip -qo "$RUNNER_TEMP/shots/$ASSET" -d fastlane/metadata/android/en-US/images
 
       # Fails before any credential is written: a bad locale directory is
       # rejected by the Play API mid-upload, after earlier locales have already

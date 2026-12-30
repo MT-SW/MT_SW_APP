@@ -136,7 +136,7 @@ Is féidir sonraí cáilíochta aeir a fheiceáil mar chártaí faisnéise ar sc
 
 1. Téigh go **Nóid** agus roghnaigh nód.
 2. Liostaíonn an rannóg **Telemetry** líne do gach cineál méadrachta — Gléas, Timpeallacht, Cáilíocht Aeir, Cumhacht, Óstach, PAX, agus an chuid eile — cibé an dtuairiscigh an nód seo é nó nach dtuairiscigh. Líonann líne le léamha, agus fásann cnaipe cairte uirthi, nuair a sheol an nód an cineál telemetry sin. Ciallaíonn líne folamh nach bhfuil aon rud tagtha, ní go bhfuil an braiteoir ar iarraidh. Is eisceacht í **Ithir & Uisce**: ní thaispeántar a líne ach nuair a thuairiscíonn an nód léamha ithreach nó uisce.
-3. Úsáid an cnaipe cairte ar líne chun stair na méadrachta sin a oscailt, áit ar féidir leat frámaí ama a roghnú. Easpórtálann scáileáin Gléis, Timpeallachta, Cáilíochta Aeir, Cumhachta, Cáilíochta Comhartha agus Suímh a léamha freisin mar CSV.
+3. Úsáid cnaipe na cairte ar ró chun stair na méadrachta sin a oscailt, áit a bhfuil tréimhse ama le roghnú. Easpórtálann gach ceann de na scáileáin seo a stair freisin mar CSV.
 
 ![Scáileán mionsonraí nóid leis an roghchlár gníomhartha cairte telemetry oscailte](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

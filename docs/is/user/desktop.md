@@ -2,7 +2,7 @@
 title: Skjáforritið
 parent: Notendahandbók
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Settu upp og notaðu MT_SW-skjáforritið á Linux, macOS og Windows — tengingar, jöfn virkni og flýtilyklar.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ aliases:
 ### Linux
 
 - Sæktu `.deb`-, `.rpm`- eða `.AppImage`-pakkann af [útgáfusíðunni](https://github.com/meshtastic/Meshtastic-Android/releases). Hver kemur í x86_64- og arm64 (aarch64)-útgáfu.
-- `.deb`-pakkinn mælir með pakkanum `fonts-noto-color-emoji`. Emoji eru teiknuð með letri kerfisins, svo á lágmarksskjáborði án litaletursins fyrir emoji, eins og Raspberry Pi OS, settu hann upp eða emoji birtast sem kassar. `.rpm` og `.AppImage` bera enga slíka tillögu.
+- `.deb` mælir með pakkanum `fonts-noto-color-emoji`. Emoji eru teiknuð með leturgerðum kerfisins, svo á lágmarks skjáborði án litaleturs fyrir emoji, eins og Raspberry Pi OS, settu hana upp, annars birtast emoji sem reitir. Einnig er mælt með `libnotify4`, sem skjáborðstilkynningar þurfa. `.rpm` og `.AppImage` hafa engar slíkar tillögur.
 - Eða settu upp af Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Eða byggðu úr frumkóða með `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Kröfur:
 - Sumir eiginleikar sem eru aðeins fyrir Android (græjur, sérstakar tilkynningarrásir) eru ekki í boði
 - Afköst geta verið mismunandi á vélbúnaði með lágar forskriftir sem keyrir Compose Desktop. Forritið getur notað allt að 90% af vinnsluminni vélarinnar fyrir haugminni sinn (líkan aðstoðarmannsins og kortin þurfa pláss); JVM tekur aðeins það sem það notar í raun
 - BLE-bindingar eru ekki studdar á tölvu (pörun virkar án bindingar)
+
+## Ef forritið ræsist ekki
+
+Hver ræsing skrifar nýja skrá `startup.log` í gagnamöppu MT_SW (þá sem forritið geymir gögn sín í). Hún skráir útgáfu forritsins, stýrikerfið og ræsiskrefin sem forritið náði. Ef villa stöðvar forritið nefnir skilaboð orsökina og skrána.
+
+Hengdu `startup.log` við tilkynninguna þína á [vandamálaskránni](https://github.com/MT-SW/MT_SW_APP/issues). Afritaðu hana áður en þú ræsir forritið aftur, því næsta ræsing skrifar yfir hana.
 
 ## Tengd efni
 

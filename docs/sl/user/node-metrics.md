@@ -2,7 +2,7 @@
 title: Meritve vozlišč
 parent: Uporabniški priročnik
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Osnovni podatki o delovanju, ki jih poroča vsako vozlišče:
 
 Meritve naprave nimajo kartic na zaslonu s podrobnostmi vozlišča. Za odprtje zaslona Meritve naprave uporabite gumb z grafikonom v njihovi vrstici; tam so stopnja baterije, napetost, ChUtil in AirUtil narisani skozi čas, vsak odčitek — tudi čas delovanja — pa je naveden z oznako časa pod njim. Na vrhu zaslona izberite časovno obdobje, v orodni vrstici pa ikona shranjevanja izvozi vidno zgodovino kot CSV.
 
-> 💡 **Nasvet:** Kjer kategorija prikazuje kartice — Okolje, Kakovost zraka in Moč —, se dotaknite kartice in jo držite, da kopirate njeno vrednost v odložišče. Na zaslonu z grafikonom z dvema prstoma povečate časovno os.
+Grafi, seznami in izvozi telemetrije zajemajo najnovejših 10.000 meritev, ki jih dnevnik paketov hrani za vozlišče. Preko tega **All** (Vse) to pove pod časovnimi obdobji.
+
+> 💡 **Nasvet:** kjer kategorija prikazuje kartice — Environment, Air Quality in Power — kartico pridržite, da njeno vrednost kopirate v odložišče. Na zaslonu z grafom s stisom približajte časovno os. Prekinitev črte pomeni, da je bilo vozlišče tiho dlje kot ponavadi, pika pa je meritev s prekinitvijo na obeh straneh.
 
 ## Meritve okolja
 
@@ -58,7 +60,7 @@ Podatki okoljskih senzorjev (potrebna je združljiva strojna oprema):
 | Uporovnost plina | BME680 |
 | IAQ (kakovost notranjega zraka) | BME680 |
 
-Meritve okolja so prikazane na grafikonu skozi čas, po en grafikon za enoto, zloženo: temperatura, vlažnost, tlak in vsak drug odčitek, ki ga vozlišče poroča, dobi svoj grafikon z enoto na osi Y. Vlažnost in vlažnost tal tečeta od 0 do 100 %. Enota brez podatkov nima grafikona.
+Okoljske meritve so prikazane v času, po en graf za vsako enoto, zloženi: temperatura, vlažnost, tlak in vsak drug podatek, ki ga vozlišče poroča, dobi svoj graf z enoto na osi Y. Vlažnost in vlažnost tal segata od 0 do 100 %. Enota brez podatkov nima grafa. Uporovnost plina je v kΩ in je izklopljena, medtem ko vozlišče poroča IAQ, ki se iz nje izračuna. Tapnite njen čip, da jo prikažete.
 
 Indeks **IAQ (kakovost notranjega zraka)** senzorja BME680 je ena vrednost od 0 do 500+, izpeljana iz uporovnosti plina, prikazana na lestvici s sedmimi pasovi. Vsak pas ima barvo in oznako:
 
@@ -71,6 +73,8 @@ Indeks **IAQ (kakovost notranjega zraka)** senzorja BME680 je ena vrednost od 0 
 | 201–250 | Močno onesnaženo |
 | 251–350 | Zelo onesnaženo |
 | 351 in več | Izredno onesnaženo |
+
+Graf IAQ za črto zasenči ta pasova.
 
 Na zaslonu s podrobnostmi vozlišča ploščica **IAQ** vodi odčitke okolja. Prikazuje vrednost z oznako pasu, npr. **120 (Rahlo onesnaženo)**, v barvi pasu, z gradientno vrstico, ki kaže, kje vrednost leži na lestvici. Tapnite jo, da odprete legendo.
 
@@ -96,7 +100,7 @@ Najprej so indeksi, nato CO₂, nato surovi odčitki delcev: AQI, VOC indeks, NO
 | Temperatura CO₂ | °C / °F | Temperatura, ki jo poroča sam senzor CO₂ (npr. SCD4x) |
 | Vlažnost CO₂ | % | Relativna vlažnost, ki jo poroča senzor CO₂ |
 
-Odčitki CO₂ so barvno označeni glede na resnost, da lahko kakovost zraka preberete na prvi pogled:
+Meritve CO₂ so obarvane po resnosti, da lahko kakovost zraka preberete na prvi pogled. Temni način uporablja svetlejše odtenke istih barv:
 
 | Pas | Območje CO₂ (ppm) | Barva |
 |-----|-------------------|-------|
@@ -111,7 +115,7 @@ Odčitki CO₂ so barvno označeni glede na resnost, da lahko kakovost zraka pre
 Vrstica **Meritve kakovosti zraka** je vedno navedena na zaslonu s podrobnostmi vozlišča; njen gumb z grafikonom se prikaže, ko vozlišče pošlje telemetrijo kakovosti zraka. Iz pogleda Air Quality lahko:
 
 - Izberete **časovno obdobje** za grafikone. Odčitki delcev delijo eno os, skalirano tako, da ostanejo ničelni odčitki vidni, CO₂ pa ima svojo os na desni, da ne zgladi drugih.
-- Filtrirate s **čipi meritev** — prikazane so samo meritve, ki imajo podatke. Medtem ko ima dnevnik AQI, se grafikon začne z indeksi in CO₂, odčitki delcev pa ostanejo izven grafikona in iz vnosov dnevnika, ki imajo AQI. Čip, ki ga vklopite ali izklopite, ostane tak tudi ob naslednjem odpiranju pogleda; čipi legende grafikona okolja delujejo enako.
+- Filtrirajte s **čipi meritev** — prikazane so samo meritve, ki imajo podatke. Dokler ima dnevnik AQI, se graf začne pri indeksih in CO₂, meritve delcev pa ostanejo zunaj grafa in iz vnosov dnevnika, ki imajo AQI. Ko je v grafu samo AQI, VOC, NOx ali CO₂, njihovi pasovi resnosti zasenčijo ozadje. Čip, ki ga vklopite ali izklopite, ostane tak tudi ob naslednjem odprtju prikaza; čipi v legendi grafa Environment delujejo enako.
 - Tapnite ploščico **AQI**, **VOC indeks** ali **NOx indeks** na zaslonu s podrobnostmi vozlišča, da odprete njeno legendo.
 - **Osvežite / zahtevajte** zadnjo telemetrijo kakovosti zraka.
 - **Izvozite v CSV** za analizo v preglednici.
@@ -141,7 +145,7 @@ Kakovost signala je ocenjena glede na **SNR v primerjavi s pragom demodulacije a
 
 Za celotno razlago glejte [Razumevanje merilnika signala](signal-meter).
 
-Lokalne statistike z vašega povezanega vozlišča so prikazane v Kakovosti signala, kadar so na voljo. Ti dnevniki vsebujejo raven šuma, števce prometa, števce posredovanja, števila vozlišč na povezavi in čas delovanja. Grafikon ravni šuma ima črtkano referenčno črto pri −85 dBm, ki pomaga prepoznati zaseden RF prostor.
+Lokalna statistika s povezanega vozlišča se prikaže tudi v Signal Quality, kadar je na voljo. Ti dnevniki vključujejo raven šuma, števce prometa, števce relejev, število vozlišč na spletu in čas delovanja. Graf ravni šuma uporablja črtkano referenčno črto pri −85 dBm, ki pomaga prepoznati zaseden RF prostor. Kjer je prikazan SNR, označene črte kažejo, kje se za vašo predpostavko LoRa začnejo ocene Good, Fair in Bad.
 
 - **Zahtevaj** — zaprosite povezano vozlišče za svežo telemetrijsko poročilo Lokalne statistike
 - **Počisti** — odstranite dnevnike Lokalne statistike za to vozlišče
@@ -198,7 +202,7 @@ Prikaže, katera vozlišča lahko dano vozlišče neposredno sliši, kar je upor
 
 ## Meritve gostitelja
 
-Vozlišča, ki poganjajo MT_SW na gostiteljskem sistemu Linux, kot je Raspberry Pi, poročajo o zdravju gostitelja — prostem pomnilniku, prostem prostoru na disku, povprečni obremenitvi v eni, petih in petnajstih minutah ter o tem, kako dolgo gostitelj deluje. Vrstica **Meritve gostitelja** je vedno navedena; njen gumb z grafikonom se prikaže, ko vozlišče poroča te podatke.
+Vozlišča, ki na gostitelju Linux, na primer Raspberry Pi, poganjajo MT_SW, poročajo o stanju gostitelja — prostem pomnilniku, prostem prostoru na disku, povprečni obremenitvi v eni, petih in petnajstih minutah ter o tem, kako dolgo gostitelj že deluje. Vrstica obremenitve je polna pri obremenitvi 1,00. Vrstica **Host Metrics** je vedno na seznamu; njen gumb za graf se pojavi, ko vozlišče te podatke poroči.
 
 ## PAX meritve
 

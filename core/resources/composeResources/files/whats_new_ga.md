@@ -1,7 +1,12 @@
-# 7 | Leagan v7 (2.8.6)
+# 7 | Leagan v7 (2.8.7)
 ## new | Gnéithe nua
 - **Pictiúirí dár ngléasanna féin.** Tá ár líníochtaí de na gléasanna ionsuite san aip agus ní íoslódálann sí pictiúirí ón idirlíon a thuilleadh. Má bhrúitear ar an bpictiúr i sonraí an nóid, taispeánfar é ar an scáileán iomlán (do roinnt gléasanna, tosaigh agus cúl).
 - **Pasfhocal do Multiplexer TCP/BT (as ar dtús).** Gnéithe MT_SW → Lárionad nasc → Multiplexer TCP/BT → „Pasfhocal rochtana”. Iarrann aipeanna MT_SW, na haipeanna oifigiúla agus an leathanach gréasáin oifigiúil an pasfhocal leo féin; is féidir nach mbeidh clár eile in ann é sin a dhéanamh, agus ansin ní nascfar é.
+- **Taispeánann logchomhad na bpaicéad an nasc.** Taispeánann gach iontráil an tháinig sé trí Bluetooth, trí líonra nó trí chábla, cathain a thosaigh an nasc sin agus an chuala an raidió an paicéad sula ndearna an aip nasc.
+- **Graif (gach leagan):** bearna nuair a tháinig nód ina thost, banda measúnaithe daite ar ghraif le teorainneacha, tuairiscí graif do léitheoirí scáileáin agus easpórtáil ar gach scáileán miotaisí.
+- **Clib ainm 70 mm** don phrintéir Niimbot B1.
+- **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
+- **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
 - Baineadh an rannán „Ba mhaith liom ceann“ le naisc siopaí ó shonraí an nóid.
 - Baineadh an scáileán „Device links“ ó na socruithe.
@@ -10,6 +15,12 @@
 - Tá réimse na teachtaireachta níos lú trédhearcach agus tú ag scríobh.
 - Cárta an nóid: clúdaíonn „Deilbhíní amháin (gan lipéid)“ anois na hop agus an cainéal freisin, agus nuair a bhíonn spás teoranta imíonn na lipéid agus fanann an cainéal ar líne na n-hop. Taispeánann réamhamharc leagan amach an nóid cén gléas a shroicheann an nód tríd.
 - Baineadh na samhlacha 3D de na gléasanna mar aon leis an mbanana le méid a chur i gcomparáid (tá gach ceart ar na samhlacha ar cosaint). Tá réamhamharc scáileáin an ghléis gan phailéad dathanna féin dubh agus bán anois.
+- Cuireann “Ná stóráil” sa liosta coinneála an logchomhad paicéad as; glanann “Glan na loganna” loganna gach raidió.
+- Clúdaíonn graif agus easpórtálacha teileamaithris na 10,000 léamh is nuaí in ionad 5,000, agus osclaíonn scáileáin mhiotaisí níos éadroime.
+- Le linn an nasctha feiceann tú cad atá á luchtú agus cé mhéad nód atá tagtha.
+- Taispeántar friotaíocht gáis i kΩ.
+- Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
+- Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
 - Comhrá (gach leagan): nuair a osclaíonn tú comhrá, ní shleamhnaíonn isteach ach na teachtaireachtaí nua, ceann ar cheann, mar aon le do chuid féin a seoladh eatarthu; ní ghluaiseann na cinn léite arís.
 - Déantar an comhartha a mheas ar fud na háite mar atá ar liosta na nód, de réir réamhshocraithe agus socruithe an raidió (na lámhsocruithe freisin), in ionad teorainneacha seasta: i Sláinte an líonra agus ina thuairisc, ar rian an SNR ar an léarscáil, sa chomhad KML agus san amharc ar an léaslíne.
@@ -20,6 +31,13 @@
 - Ríomhaire: tar éis earráid fuinneoige atógann an aip an fhuinneog í féin in ionad „Unknown error” a thaispeáint agus í a fhágáil gan athnuachan.
 - Brabhsálaí: ní thagann pictiúirí feiste dubh a thuilleadh.
 - Ríomhaire: ní chrochann athrú taifigh, dícheangal scáileáin ná malartú fuinneog an aip a thuilleadh, ní osclaítear an fhuinneog bídeach, agus ní mhoillíonn mórán sonraí an tosú.
+- Ní dhínascann an seachfhreastalaí MQTT níos mó nuair atá an scáileán as (Android).
+- Is féidir cúltaca sonraí aipe a rinneadh le leagan níos sine a athchóiriú.
+- Ní athraíonn socruithe agus cainéil a iompórtáil an modh trédhearcach ar an ngléas níos mó.
+- Ní reoitear an léarscáil traceroute níos mó ar mhreasán mór mesh, agus níl an barra scála i bhfolach faoi bharra uirlisí na léarscáile níos mó.
+- Ní úsáideann easpórtáil logaí cuimhne níos mó, agus taispeánann easpórtáil nó tuarascáil theip teachtaireacht.
+- Fanann fuinneog gníomhartha na teachtaireachta oscailte nuair a thagann teachtaireacht nua.
+- Nuashonraítear scáileán an nóid go beo arís tar éis athnasctha.
 # 6 | Leagan v6 (2.8.6)
 ## new | Gnéithe nua
 - **Fuinneog ar leith do ghléas (ríomhaire agus brabhsálaí).** Faoi chárta gléis shábháilte i „Ceangail“ tá „Oscail i bhfuinneog ar leith“ (sa bhrabhsálaí „Oscail i gcluaisín nua“): an t-iarratas iomlán leis an ngléas sin, le socruithe agus stair féin, a fhéadfaidh tosú le cóip ón bpríomhfhuinneog. Oibríonn gléas amháin i bhfuinneog amháin ag an am. Níor tástáladh ar ghléas é. Fad atá sé oscailte mar sin, ní féidir é a roghnú ná a nascadh áit ar bith eile (tá «Oscailte i bhfuinneog ar leith» ina áit). Tar éis na fuinneoige nó an chluaisín sin a dhúnadh, is féidir an gléas a roghnú arís sa phríomhfhuinneog (tar éis „Dínasc“ fanann sé dínasctha). Ar chárta gléis den sórt sin tá dhá chnaipe: an dearg „Dún an fhuinneog“ agus „Dínasc“, a dhínascann agus a dhúnann an fhuinneog sin. Tá na samhlacha AI lena n-innill, agus an tír-raon agus na foirgnimh íoslódáilte, roinnte ag gach fuinneog, mar sin ní íoslódáiltear faoi dhó iad; i bhfuinneog ar leith iarrtar deimhniú ar dtús ar scriosadh. Feictear samhail a íoslódáladh i bhfuinneog amháin láithreach sna cinn eile, agus ní féidir samhail atá in úsáid ag fuinneog eile a scriosadh. Tugann „Scrios sonraí uile na haipe“ sa phríomhfhuinneog rabhadh faoi fhuinneoga ar leith atá oscailte agus dúnann sé iad sula scriostar. Taispeánann an fhuinneog ar leith na trí áit chéanna is atá sa phríomhfhuinneog (le féachaint amháin), agus ní chuirtear na teachtaireachtaí neamhléite de ghléas a oscailtear ar leith san áireamh sa phríomhfhuinneog. Níl liosta gléas ag an bhfuinneog ar leith agus ní chuireann sí aon rud leis: níl ag a gléas ach „Dún an fhuinneog“ agus „Dínasc“, agus bainistíonn an phríomhfhuinneog gach rud. Dúnann „Dínasc“ sa fhuinneog ar leith é freisin; nasc caillte, ní dhúnann. Níl cnaipe „Oscail i bhfuinneog ar leith“ ag an ngléas atá le feiceáil sa fhuinneog faoi láthair. Do na gléasanna eile taispeánann gach fuinneog cá bhfuil siad anois: taispeánta sa phríomhfhuinneog nó i bhfuinneog eile, ag obair sa chúlra, nó dínasctha. Coinníonn an phríomhfhuinneog an nasc leis an ngléas i gcónaí, agus úsáideann an fhuinneog ar leith é tríd, mar sin ní dhínascann fuinneog a oscailt nó a dhúnadh an gléas riamh. Caithfidh an phríomhfhuinneog a bheith oscailte, agus déantar firmware an raidió a nuashonrú ón bpríomhfhuinneog.

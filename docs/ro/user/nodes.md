@@ -2,7 +2,7 @@
 title: Noduri
 parent: Ghidul utilizatorului
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Trimiterea propriului contact în acest fel îl marchează ca verificat față �
 
 Pe un telefon Android cu Bluetooth, **Tipărește eticheta** din aceeași fereastră tipărește contactul ca etichetă cu numele pe o imprimantă de etichete Niimbot D110, încărcată cu etichete decupate de 12 mm, sau pe un Niimbot B1, încărcat cu etichete decupate de 50 mm lățime. Eticheta conține codul QR al contactului, numele său scurt și lung și ID-ul nodului. Pe un D110, un nume scurt care este un singur emoji stă în dreapta ca un ac, iar numele lung devine linia mare.
 
-Foaia de tipărire arată eticheta așa cum va fi tipărită. Alegeți **Lungime etichetă** ca să se potrivească rolei: 30 mm sau 40 mm pe un D110, unde o etichetă de 40 mm adaugă o bandă de antet, iar 30 mm, rotund de 50 mm sau 80 mm pe un B1. Un B1 tipărește un card cu o bandă de antet în partea de sus, numele și ID-ul nodului în stânga și codul QR în dreapta; cardul de 80 mm este același, doar mai mare. O etichetă rotundă are banda în partea de sus, numele scurt deasupra codului QR, iar numele lung și ID-ul nodului sub el. Foaia așază eticheta pentru D110 până când este conectată o imprimantă B1, iar de atunci pentru imprimanta folosită ultima dată. Porniți imprimanta, închideți aplicația Niimbot dacă este deschisă și atingeți imprimanta când apare sub **Imprimantă**, apoi atingeți **Tipărește**. Aplicația ține minte lungimea și imprimanta și se reconectează la acea imprimantă data următoare, când aceasta este pornită și foaia este deschisă. Imprimanta are propria conexiune Bluetooth, deci nodul dvs. rămâne conectat.
+Foaia de tipărire arată eticheta așa cum se va tipări. Alegeți **Label length** (Lungimea etichetei) potrivit rolei: 30 mm sau 40 mm pe un D110, unde o etichetă de 40 mm adaugă o bandă de antet, și 30 mm, 50 mm rotundă, 70 mm sau 80 mm pe un B1. Un B1 tipărește un card cu o bandă de antet sus, numele și ID-ul nodului în stânga și codul QR în dreapta; cardul de 80 mm este același, mai mare. O etichetă rotundă are banda sus, numele scurt deasupra codului QR, iar numele lung și ID-ul nodului sub ea. O etichetă de 70 mm se tipărește ca un ecuson autocolant: cuvintele din bandă mari sus, numele lung sub ele, numele scurt mare lângă codul QR, iar ID-ul nodului într-o fâșie de-a lungul bazei. Foaia așează eticheta pentru D110 până când un B1 a fost conectat, iar de atunci pentru imprimanta folosită ultima dată. Porniți imprimanta, închideți aplicația Niimbot dacă este deschisă, atingeți imprimanta când apare sub **Printer** (Imprimantă), apoi atingeți **Print** (Tipărire). Aplicația reține lungimea și imprimanta și se reconectează la acea imprimantă data următoare când este pornită și foaia este deschisă. Imprimanta are propria conexiune Bluetooth, deci nodul dvs. rămâne conectat.
 
 Un nume lung care ar face codul QR prea dens ca să fie scanat este scurtat doar în interiorul codului, nu pe etichetă. Un nume prea lung ca să încapă pe etichetă este tăiat cu puncte de suspensie (…). Când imprimanta se oprește, foaia spune de ce, de exemplu un capac deschis sau lipsa etichetelor.
 

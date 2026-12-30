@@ -136,7 +136,7 @@ Datele despre calitatea aerului pot fi vizualizate ca cartonașe de informații 
 
 1. Accesați **Noduri** și selectați un nod.
 2. Secțiunea **Telemetrie** listează un rând pentru fiecare tip de metrică — Dispozitiv, Mediu, Calitatea aerului, Alimentare, Host, PAX și celelalte — indiferent dacă acest nod le-a raportat sau nu. Un rând se completează cu citiri și primește un buton de grafic, odată ce nodul a trimis acel tip de telemetrie. Un rând gol înseamnă că nu a sosit nimic, nu că senzorul lipsește. **Sol și apă** este excepția: rândul său apare doar după ce nodul raportează citiri de sol sau de apă.
-3. Folosiți butonul de grafic de pe un rând pentru a deschide istoricul acelei metrici, unde puteți alege un interval de timp. Ecranele Dispozitiv, Mediu, Calitatea aerului, Alimentare, Calitatea semnalului și Poziție își exportă și ele citirile în CSV.
+3. Folosiți butonul de grafic de pe un rând ca să deschideți istoricul acelui indicator, unde puteți alege un interval de timp. Fiecare dintre aceste ecrane își exportă istoricul și ca CSV.
 
 ![Ecranul de detalii al nodului cu meniul de acțiuni al graficului de telemetrie deschis](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

@@ -2,7 +2,7 @@
 title: Node Metrics
 parent: User Guide
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Basic operating information reported by each node:
 
 Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+Charts, lists and exports of telemetry cover the newest 10,000 readings the packet log holds for a node. Past that, **All** says so under the time frames.
+
+> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis. A break in a line means the node went quiet for longer than usual, and a dot is a reading with a break on both sides.
 
 ## Environment Metrics
 
@@ -58,7 +60,7 @@ Environmental sensor data (requires compatible hardware):
 | Gas Resistance | BME680 |
 | IAQ (Air Quality) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart. Gas resistance is in kΩ, and starts off while the node reports IAQ, which is derived from it. Tap its chip to show it.
 
 The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
 
@@ -71,6 +73,8 @@ The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived
 | 201–250 | Heavily Polluted |
 | 251–350 | Severely Polluted |
 | 351 and up | Extremely Polluted |
+
+The IAQ chart shades these bands behind the line.
 
 On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
 
@@ -96,7 +100,7 @@ The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC 
 | CO₂ temperature | °C / °F | Temperature reported by the CO₂ sensor itself (e.g. SCD4x) |
 | CO₂ humidity | % | Relative humidity reported by the CO₂ sensor |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+CO₂ readings are color-coded by severity so you can read air quality at a glance. Dark mode uses lighter shades of the same colors:
 
 | Band | CO₂ Range (ppm) | Color |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂ readings are color-coded by severity so you can read air quality at a glan
 The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
 
 - Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
+- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. With AQI, VOC, NOx, or CO₂ charted alone, its severity bands shade the background. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
 - Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
 - **Refresh / request** the latest air-quality telemetry.
 - **Export to CSV** for analysis in a spreadsheet.
@@ -141,7 +145,7 @@ Signal quality is rated from **SNR relative to the active LoRa modem preset's de
 
 See [Understanding the Signal Meter](signal-meter) for the full explanation.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment. Where SNR is charted, labeled lines mark where the Good, Fair, and Bad ratings start for your LoRa preset.
 
 - **Request** — ask the connected node for a fresh Local Stats telemetry report
 - **Clear** — remove Local Stats logs for that node
@@ -198,7 +202,7 @@ Shows which nodes a given node can directly hear, useful for understanding mesh 
 
 ## Host Metrics
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. A load bar is full at a load of 1.00. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
 
 ## PAX Metrics
 

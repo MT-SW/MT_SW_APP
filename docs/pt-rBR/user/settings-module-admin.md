@@ -2,7 +2,7 @@
 title: Configurações — Módulos e administração
 parent: Guia do usuário
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configure os módulos opcionais de recursos (MQTT, telemetria, mensagens predefinidas, TAK e outros) e faça a administração do dispositivo.
 aliases:
   - modules
@@ -277,7 +277,7 @@ A administração remota altera as configurações de outro nó pela malha. O n�
 
 ### Ações do dispositivo
 
-**Configurações → Administração** reúne ações pontuais, cada uma atrás de uma caixa de confirmação:
+**Configurações → Administração** reúne ações pontuais, cada uma atrás de uma caixa de confirmação que informa o nó que será afetado:
 
 | Ação | O que faz |
 |---|---|
@@ -303,7 +303,8 @@ armazenados no aplicativo, e não as configurações do nó.
 
 - **Fazer backup dos dados do aplicativo** salva esses dados em um arquivo com o nome do nó e a data. Ele também inclui as caminhadas com as fotos, os resultados lembrados do planejador, o histórico de dispositivos, as áreas de propagação salvas, as camadas de mapa importadas e as conversas e a memória do assistente. A restauração os adiciona de volta e não apaga os outros (a lista de resultados do planejador e o histórico do mesmo dispositivo vêm do backup). Mapas baixados, terreno, prédios e modelos ficam fora dele.
 - **Restaurar dados do aplicativo** substitui as mensagens e nós do aplicativo, para aquele nó, por um backup,
-  depois de uma confirmação. Aceita somente um backup íntegro feito por um aplicativo com a mesma versão do banco de dados.
+  confirmação. Ele aceita uma cópia de segurança íntegra desta versão do app ou de uma anterior, mas não
+  de uma versão com um banco de dados mais novo.
   A restauração tem efeito depois que você reinicia o aplicativo e reconecta a esse nó.
 
 Ambas desconectam o nó primeiro, depois de perguntar, e agem sobre os dados do nó que estava conectado.
@@ -350,8 +351,8 @@ seu próprio nó está selecionado. Ela reúne, nesta ordem:
 - **Idioma**, **Tema** e **Unidades**. Além de claro, escuro e dinâmico, o **Tema** tem dois temas **preto e branco** (claro: fundo branco e texto escuro; escuro: fundo preto e texto claro). Neles, todo o interior do aplicativo fica em tons de cinza, incluindo sinal, gráficos, cores dos nós e o mapa. Caixas de diálogo e menus ainda podem mostrar algumas cores. **Unidades** é métrico, imperial ou segue o sistema, e
   é o item para onde o [Unidades e região](units-and-locale) encaminha você.
 - **Mostrar data e hora completas nas mensagens**.
-- **Limite do cache do banco de dados do dispositivo**, que define quanto histórico é mantido.
-- **Exportar pacotes de teste de alcance**, **Exportar todos os pacotes** e **Exportar banco de dados de nós**.
+- **Device DB cache limit** (Limite de cache do banco de dados do dispositivo), que define quantos bancos de dados de rádios ficam neste dispositivo. Acima do limite, apaga-se o banco de dados do rádio menos usado recentemente, incluindo as mensagens.
+- **Export rangetest packets** (Exportar pacotes de teste de alcance), **Export all packets** (Exportar todos os pacotes) e **Export node database** (Exportar banco de dados de nós). Os dois arquivos de pacotes terminam nas colunas **link**, **connected** e **replay**: como o rádio estava conectado, quando essa conexão começou e se o rádio ouviu o pacote antes de o app se conectar. Ficam vazias nas linhas registradas por uma versão anterior à 2.8.7.
 - **Layout dos nós** — quanto detalhe cada linha da lista de nós mostra.
 - **Provisionamento Wi-Fi para mPWRD-OS** — veja [Conexões](connections).
 - **Filtro de mensagens** — oculta as mensagens recebidas que contêm palavras que você listar. Sem palavras configuradas,

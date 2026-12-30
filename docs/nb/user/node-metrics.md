@@ -2,7 +2,7 @@
 title: Nodemålinger
 parent: Brukerveiledning
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetri-paneler for hver mesh-node — enhetshelse, miljøsensorer, luftkvalitet, signalkvalitet, strøm, rutesporing og posisjonshistorikk.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Grunnleggende driftsinformasjon rapportert av hver node:
 
 Enhetsmålinger har ingen kort på nodedetaljskjermen. Bruk diagramknappen på raden for å åpne skjermen Enhetsmålinger, der batterinivå, spenning, ChUtil og AirUtil tegnes over tid, og hver avlesning — oppetid inkludert — vises i en liste med tidsstempel under. Velg et tidsrom øverst på skjermen, og bruk lagreikonet i topplinjen for å eksportere den synlige historikken som CSV.
 
-> 💡 **Tips:** Der en kategori viser kort — Miljø, Luftkvalitet og Strøm — trykk og hold på et kort for å kopiere verdien til utklippstavlen. På en diagramskjerm kan du klype for å zoome tidsaksen.
+Diagrammer, lister og eksporter av telemetri omfatter de nyeste 10 000 målingene pakkeloggen har for en node. Utover det sier **All** (Alle) fra om det under tidsrammene.
+
+> 💡 **Tips:** Der en kategori viser kort — Environment, Air Quality og Power — trykk og hold på et kort for å kopiere verdien til utklippstavlen. På et diagramskjerm kan du klype for å zoome tidsaksen. Et brudd i en linje betyr at noden var stille lenger enn vanlig, og en prikk er en måling med brudd på begge sider.
 
 ## Miljømålinger
 
@@ -58,7 +60,7 @@ Data fra miljøsensorer (krever kompatibel maskinvare):
 | Gassmotstand | BME680 |
 | IAQ (luftkvalitet) | BME680 |
 
-Miljømålinger tegnes over tid, ett diagram per enhet, stablet: temperatur, luftfuktighet, trykk, og hver annen avlesning noden rapporterer får sitt eget diagram med enheten på Y-aksen. Luftfuktighet og jordfuktighet går fra 0 til 100 %. En enhet uten data får ikke noe diagram.
+Miljømålinger vises over tid, ett diagram per enhet, stablet: temperatur, luftfuktighet, trykk, og hver annen måling noden rapporterer, får sitt eget diagram med enheten på Y-aksen. Luftfuktighet og jordfuktighet går fra 0 til 100 %. En enhet uten data får ikke diagram. Gassmotstand er i kΩ og er av mens noden rapporterer IAQ, som beregnes av den. Trykk på brikken for å vise den.
 
 BME680-indeksen **IAQ (innendørs luftkvalitet)** er en enkelt verdi på 0–500+ utledet fra gassmotstand, vist mot en skala med sju bånd. Hvert bånd har en farge og en etikett:
 
@@ -71,6 +73,8 @@ BME680-indeksen **IAQ (innendørs luftkvalitet)** er en enkelt verdi på 0–500
 | 201–250 | Sterkt forurenset |
 | 251–350 | Svært forurenset |
 | 351 og over | Ekstremt forurenset |
+
+IAQ-diagrammet skraverer disse båndene bak linjen.
 
 På en nodes detaljskjerm går flisen **IAQ** foran miljøavlesningene. Den viser verdien med båndetiketten, for eksempel **120 (Lett forurenset)**, i båndets farge, med en gradientlinje som viser hvor verdien ligger på skalaen. Trykk på den for å åpne forklaringen.
 
@@ -96,7 +100,7 @@ Indeksene kommer først, deretter CO₂, deretter de rå partikkelavlesningene: 
 | CO₂-temperatur | °C / °F | Temperatur rapportert av CO₂-sensoren selv (f.eks. SCD4x) |
 | CO₂-luftfuktighet | % | Relativ luftfuktighet rapportert av CO₂-sensoren |
 
-CO₂-avlesninger er fargekodet etter alvorlighet, så du kan lese luftkvaliteten med et blikk:
+CO₂-målinger er fargekodet etter alvorlighetsgrad, slik at du kan lese luftkvaliteten med et blikk. Mørk modus bruker lysere nyanser av de samme fargene:
 
 | Bånd | CO₂-område (ppm) | Farge |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂-avlesninger er fargekodet etter alvorlighet, så du kan lese luftkvalitete
 Raden **Luftkvalitetsmålinger** står alltid på nodedetaljskjermen; diagramknappen vises når noden har rapportert luftkvalitetstelemetri. Fra visningen Luftkvalitet kan du:
 
 - Velge et **tidsrom** for diagrammene. Partikkelavlesninger deler én akse skalert slik at nullavlesninger forblir synlige, og CO₂ har sin egen akse til høyre, så den ikke flater ut de andre.
-- Filtrere med **målebrikker** — bare målinger som har data vises. Mens loggen har en AQI, starter diagrammet på indeksene og CO₂, og partikkelavlesningene holdes utenfor diagrammet og utenfor loggoppføringene som har en AQI. En brikke du slår av eller på, forblir slik neste gang du åpner visningen; brikkene i miljødiagrammets forklaring fungerer på samme måte.
+- Filtrer med **målebrikker** — bare mål som har data vises. Når loggen har en AQI, starter diagrammet med indeksene og CO₂, og partikkelmålingene holdes utenfor diagrammet og utenfor loggoppføringene som har en AQI. Med AQI, VOC, NOx eller CO₂ alene i diagrammet skraverer alvorlighetsbåndene bakgrunnen. En brikke du slår på eller av, forblir slik neste gang du åpner visningen; brikkene i Environment-diagrammets forklaring fungerer på samme måte.
 - Trykke på flisen **AQI**, **VOC-indeks** eller **NOx-indeks** på nodens detaljskjerm for å åpne forklaringen.
 - **Oppdater / be om** den nyeste luftkvalitetstelemetrien.
 - **Eksporter til CSV** for analyse i et regneark.
@@ -141,7 +145,7 @@ Signalkvaliteten vurderes ut fra **SNR i forhold til den aktive LoRa-modemforhå
 
 Se [Forstå signalmåleren](signal-meter) for den fullstendige forklaringen.
 
-Lokal statistikk fra din tilkoblede node vises også under Signalkvalitet når den er tilgjengelig. Disse loggene inkluderer støygulv, trafikktellere, videresendingstellere, antall noder på nett og oppetid. Støygulvdiagrammet bruker en stiplet referanselinje på −85 dBm for å identifisere et travelt RF-miljø.
+Lokal statistikk fra den tilkoblede noden vises også i Signal Quality når den finnes. Disse loggene inkluderer støygulv, trafikkteller, relételler, antall noder på nett og oppetid. Støygulvdiagrammet bruker en stiplet referanselinje ved −85 dBm for å avgjøre om RF-miljøet er travelt. Der SNR vises i diagram, markerer merkede linjer hvor vurderingene Good, Fair og Bad starter for din LoRa-forhåndsinnstilling.
 
 - **Be om** — be den tilkoblede noden om en fersk telemetrirapport for lokal statistikk
 - **Tøm** — fjern loggene for lokal statistikk for den noden
@@ -198,7 +202,7 @@ Viser hvilke noder en gitt node kan høre direkte, nyttig for å forstå meshtop
 
 ## Vertsmålinger
 
-Noder som kjører MT_SW på en Linux-vert, for eksempel en Raspberry Pi, rapporterer vertens egen helse — ledig minne, ledig diskplass, belastningsgjennomsnitt for ett, fem og femten minutter, og hvor lenge verten har vært oppe. Raden **Vertsmålinger** står alltid oppført; diagramknappen vises når en node har rapportert dem.
+Noder som kjører MT_SW på en Linux-vert, for eksempel en Raspberry Pi, rapporterer vertens egen helse — ledig minne, ledig diskplass, belastningsgjennomsnitt for ett, fem og femten minutter, og hvor lenge verten har vært oppe. En belastningsstolpe er full ved en belastning på 1,00. Raden **Host Metrics** står alltid i listen; diagramknappen vises når noden har rapportert dem.
 
 ## PAX-målinger
 

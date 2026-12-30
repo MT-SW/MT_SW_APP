@@ -2,7 +2,7 @@
 title: App desktop
 parent: Guida utente
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Installa e usa l'app desktop MT_SW su Linux, macOS e Windows: connessioni, parità di funzioni e scorciatoie da tastiera.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Questa pagina spiega come installare l'app desktop MT_SW, collegare un nodo e in
 ### Linux
 
 - Scarica il pacchetto `.deb`, `.rpm` o `.AppImage` dalla [pagina delle versioni](https://github.com/meshtastic/Meshtastic-Android/releases). Ognuno è disponibile nella versione x86_64 e in quella arm64 (aarch64).
-- Il `.deb` consiglia il pacchetto `fonts-noto-color-emoji`. Le emoji vengono disegnate con i font del sistema, quindi su un desktop minimale senza un font emoji a colori, come Raspberry Pi OS, installalo oppure le emoji appariranno come quadratini. Il `.rpm` e l'`.AppImage` non hanno questo consiglio.
+- Il `.deb` consiglia il pacchetto `fonts-noto-color-emoji`. Le emoji vengono disegnate con i font del sistema, quindi su un desktop minimale senza un font emoji a colori, come Raspberry Pi OS, installalo o le emoji appariranno come quadratini. Consiglia anche `libnotify4`, necessario per le notifiche desktop. `.rpm` e `.AppImage` non includono questi consigli.
 - Oppure installa da Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Oppure compila dal codice sorgente con `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Requisiti:
 - Alcune funzioni specifiche di Android (widget, alcuni canali di notifica) non sono disponibili
 - Le prestazioni possono variare su hardware poco potente con Compose Desktop. L'app può usare fino al 90% della RAM della macchina per la sua memoria (il modello dell'assistente e le mappe ne hanno bisogno); la JVM prende solo quello che usa davvero
 - Il bonding BLE non è supportato su desktop (l'accoppiamento funziona senza bonding)
+
+## Se l'app non si avvia
+
+Ogni avvio scrive un nuovo `startup.log` nella cartella dati di MT_SW (quella in cui l'app conserva i propri dati). Riporta la versione dell'app, il sistema operativo e i passaggi di avvio raggiunti. Se un errore blocca l'app, un messaggio indica la causa e il file.
+
+Allega `startup.log` alla tua segnalazione nel [tracker dei problemi](https://github.com/MT-SW/MT_SW_APP/issues). Copialo prima di riavviare l'app, perché il prossimo avvio lo sostituisce.
 
 ## Argomenti correlati
 

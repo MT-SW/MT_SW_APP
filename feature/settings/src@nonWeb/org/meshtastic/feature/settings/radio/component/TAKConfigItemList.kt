@@ -108,6 +108,12 @@ import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.icon.Warning
+import org.meshtastic.core.ui.theme.primaryText
+import org.meshtastic.feature.settings.navigation.ModuleRoute
+import org.meshtastic.feature.settings.radio.RadioConfigViewModel
+import org.meshtastic.feature.settings.radio.RebootBehavior
+import org.meshtastic.feature.settings.radio.ResponseState
+import org.meshtastic.feature.settings.search.SettingsSearchCatalog
 import org.meshtastic.feature.settings.tak.TakPermissionHandler
 import org.meshtastic.feature.settings.tak.TakServerViewModel
 import org.meshtastic.feature.settings.tak.rememberDataPackageExporter
@@ -607,7 +613,7 @@ private fun TakProtocolResultsSection(titleRes: StringResource, results: List<Ta
                     style = MaterialTheme.typography.bodySmall,
                     color =
                     when {
-                        result.passed -> MaterialTheme.colorScheme.primary
+                        result.passed -> MaterialTheme.colorScheme.primaryText
                         result.expectedDrop -> MaterialTheme.colorScheme.onSurfaceVariant
                         else -> MaterialTheme.colorScheme.error
                     },

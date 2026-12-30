@@ -2,7 +2,7 @@
 title: Nodi
 parent: Guida utente
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Sfoglia, filtra e ordina i nodi della mesh — visualizza i dettagli, la qualità del segnale, i ruoli e le azioni rapide.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Condividere così il tuo contatto lo segna come verificato di persona, quindi ch
 
 Su un telefono Android con Bluetooth, **Stampa etichetta** nella stessa finestra stampa il contatto come cartellino con il nome su una stampante per etichette Niimbot D110 caricata con etichette fustellate da 12 mm, oppure su una Niimbot B1 caricata con etichette fustellate larghe 50 mm. Il cartellino riporta il codice QR del contatto, il suo nome breve e lungo e il suo ID nodo. Sulla D110, un nome breve che è una sola emoji sta a destra come una spilla, e il nome lungo diventa la riga grande.
 
-Il foglio di stampa mostra l'etichetta come verrà stampata. Scegli **Lunghezza etichetta** in base al rotolo: 30 mm o 40 mm sulla D110, dove un'etichetta da 40 mm aggiunge una fascia d'intestazione, e 30 mm, 50 mm tonda o 80 mm sulla B1. La B1 stampa un cartellino con una fascia d'intestazione in alto, i nomi e l'ID nodo a sinistra e il codice QR a destra; il cartellino da 80 mm è lo stesso, più grande. Un'etichetta tonda ha la fascia in alto, il nome breve sopra il codice QR, e il nome lungo e l'ID nodo sotto. Il foglio dispone l'etichetta per la D110 finché non viene collegata una B1, e da quel momento per la stampante usata per ultima. Accendi la stampante, chiudi l'app Niimbot se è aperta, tocca la stampante quando compare sotto **Stampante**, poi tocca **Stampa**. L'app ricorda la lunghezza e la stampante, e si ricollega a quella stampante la volta successiva che è accesa e il foglio è aperto. La stampante ha una propria connessione Bluetooth, quindi il tuo nodo resta collegato.
+La scheda di stampa mostra l'etichetta come verrà stampata. Scegli **Lunghezza etichetta** in base al rotolo: 30 mm o 40 mm su un D110, dove un'etichetta da 40 mm aggiunge una fascia di intestazione, e 30 mm, 50 mm rotonda, 70 mm o 80 mm su una B1. Una B1 stampa una scheda con una fascia di intestazione in alto, i nomi e l'ID del nodo a sinistra e il codice QR a destra; la scheda da 80 mm è la stessa, più grande. Un'etichetta rotonda ha la fascia in alto, il nome breve sopra il codice QR, e il nome lungo e l'ID del nodo sotto. Un'etichetta da 70 mm si stampa come un cartellino adesivo: le parole della fascia grandi in alto, il nome lungo sotto, il nome breve grande accanto al codice QR, e l'ID del nodo in una striscia lungo il fondo. La scheda predispone l'etichetta per il D110 finché non viene collegata una B1, e da quel momento per la stampante usata per ultima. Accendi la stampante, chiudi l'app Niimbot se è aperta, tocca la stampante quando compare sotto **Stampante**, quindi tocca **Stampa**. L'app ricorda la lunghezza e la stampante, e si ricollega a quella stampante la prossima volta che è accesa e la scheda è aperta. La stampante ha una propria connessione Bluetooth, quindi il tuo nodo resta connesso.
 
 Un nome lungo che renderebbe il codice QR troppo fitto per essere scansionato viene accorciato solo dentro il codice, non sull'etichetta. Un nome troppo lungo per stare sull'etichetta viene tagliato con puntini di sospensione (…). Quando la stampante si ferma, il foglio dice il motivo, per esempio coperchio aperto o nessuna etichetta.
 

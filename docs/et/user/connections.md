@@ -2,7 +2,7 @@
 title: Ühendus
 parent: Kasutusjuhend
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Mõnel sõlmel on ühendamiskood, mis on trükitud sildile või kuvatud sõlme e
 
 Skaneeritud kood, mis ei ole mesh-i ühendamiskood, või kood, mille aadressi rakendus ei saa kasutada, näitab teadet "See kood ei ole mesh-i ühendamiskood." ega ühenda kuhugi. Võrguaadress vajab hosti ja USB-aadress vajab pordi nime. PIN-kood koodis, mis ei ole kuus numbrit vahemikus 100000 kuni 999999 (seega ilma alguse nullita), jäetakse arvestamata ja sidumine küsib seda nagu tavaliselt.
 
-Et teha ühendamiskood sõlmele, millega oled ühendatud, puuduta ühenduse kaardil **Prindi silt**. See prindib Niimbot D110 või B1 sildiprinteril ühendamissildi samamoodi, nagu [kontakt prinditakse nimesildina](nodes#nimesildi-printimine), koos sõlme nimedega koodi kõrval rea SKANNI ÜHENDAMISEKS all igal sildi pikkusel. Alumine rida ütleb, kuidas skaneerimine ühendab (Bluetooth, Wi-Fi või Ethernet, koos "PIN-iga", kui kood seda sisaldab), ja lisab sõlme ID sinna, kus see mahub; B1 kaardil on sõlme ID omal real. Nupp ilmub Bluetoothiga Androidi telefonis, Bluetoothi või võrgu kaudu ühendatud sõlme puhul; USB-ühendusel pole jagatavat koodi.
+Et luua sidumiskoodi sõlmele, millega olete ühendatud, puudutage ühenduskaardil **Prindi silt**. See prindib sidumissildi Niimbot D110 või B1 sildiprinteril samamoodi nagu [kontakt prinditakse nimesildina](nodes#printing-a-name-tag), koodi kõrval on sõlme nimed SCAN TO CONNECT riba all igas sildi pikkuses. Alumisel real öeldakse, kuidas skannimine ühendab (Bluetooth, Wi-Fi või Ethernet, koos sõnaga "PIN", kui kood seda sisaldab), ning lisatakse sõlme ID sinna, kus ruumi on; B1 kaardil on sõlme ID eraldi real ning B1 70 mm silt ütleb lühinime all, kuidas skannimine ühendab, sõlme ID on all ääres olevas ribas. Nupp ilmub Bluetoothiga Android-telefonile Bluetoothi või võrgu kaudu ühendatud sõlme jaoks; USB-ühendusel pole jagamiseks koodi.
 
 > 🔒 **Turvalisus:** Kui sõlm on ühendatud Bluetoothi kaudu ja siduda püsiva PIN-iga vahemikus 100000 kuni 999999, sisaldab kood seda PIN-i ning igaüks, kes sildi skaneerib, saab sõlmega siduda. Lülita prinditavas lehes välja **Lisa sidumise PIN**, et printida ainult aadress. PIN-i ei prindita kunagi tekstina ning rakendus ei sea ega muuda seda kunagi. Võrgu kaudu ühendatud sõlm või sõlm, mis seob juhusliku PIN-iga või ilma PIN-ita, saab koodi ilma PIN-ita.
 
@@ -198,6 +198,8 @@ Kui ühendud sõlmega, millel läbipaistev režiim on sisse lülitatud, näitab 
 Kui läbipaistev režiim on sisse lülitatud, asendatakse sõnumikoostaja reaga, mis ütleb, et saatmine on väljas, ja uuesti saatmine või reaktsioon lükatakse tagasi sama põhjusega. Ka sõnumi teavitusse kirjutatud vastus lükatakse tagasi ning teavitus ütleb, miks.
 
 Seda seadet saad muuta ka jaotises **Seaded → LoRa**, kaardil **Täpsemad**, sinuga ühendatud sõlme jaoks. Selle väljalülitamist kinnitatakse samamoodi: teade loeb seadet tagasi ja teatab tulemusest. Sisselülitamist kinnitatakse ka: salvestamine lõpeb, kui sõlm teatab, et läbipaistev režiim on sees. Püsivara, mis ei toeta läbipaistvat režiimi, ignoreerib seadet ja salvestamine seda ütleb.
+
+Kanalite asendamine lingi või QR-koodi kaudu või konfiguratsioonifaili importimine jätab sõlmes läbipaistva režiimi samaks.
 
 ## Kohanduvad teavitused
 

@@ -1,7 +1,12 @@
-# 7 | Različica v7 (2.8.6)
+# 7 | Različica v7 (2.8.7)
 ## new | Nove funkcije
 - **Lastne slike naprav.** Aplikacija ima vgrajene naše risbe naprav in ne prenaša več slik iz interneta. Dotik slike v podrobnostih vozlišča jo prikaže čez cel zaslon (pri nekaterih napravah sprednja in zadnja stran).
 - **Geslo za Multiplexer TCP/BT (privzeto izklopljeno).** Funkcije MT_SW → Središče povezav → Multiplexer TCP/BT → „Geslo za dostop“. Aplikacije MT_SW, uradne aplikacije in uradna spletna stran ga zahtevajo same; drugi programi tega morda ne znajo, potem se ne povežejo.
+- **Dnevnik paketov prikazuje povezavo.** Vsak vnos pokaže, ali je paket prišel prek Bluetootha, omrežja ali kabla, kdaj se je ta povezava začela in ali je radijska postaja paket slišala, preden se je aplikacija povezala.
+- **Grafikoni (vse različice):** vrzel, ko je vozlišče utihnilo, barvni ocenjevalni pasovi na grafikonih z mejami, opisi grafikonov za bralnike zaslona in izvoz na vsakem zaslonu z meritvami.
+- **70 mm ime na oznaki** za tiskalnik Niimbot B1.
+- **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
+- **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
 - Iz podrobnosti vozlišča je odstranjen razdelek »Želim enega« s povezavami do trgovin.
 - Iz nastavitev je odstranjen zaslon »Device links«.
@@ -10,6 +15,12 @@
 - Polje za sporočilo je med pisanjem manj prosojno.
 - Kartica vozlišča: »Samo ikone (brez napisov)« zdaj zajema tudi skoke in kanal, ko pa zmanjka prostora, napisi izginejo in kanal ostane v vrstici skokov. Predogled postavitve vozlišča prikaže, prek katere naprave vozlišče prihaja.
 - 3D-modeli naprav so odstranjeni skupaj z banano za primerjavo velikosti (vse pravice do modelov so pridržane). Predogled zaslona naprave brez lastne barvne palete je zdaj črno-bel.
+- »Ne shranjuj« v seznamu hrambe izklopi dnevnik paketov; »Počisti dnevnike« počisti dnevnike vseh radijskih postaj.
+- Grafikoni telemetrije in izvozi zajemajo najnovejših 10.000 meritev namesto 5.000, zasloni z meritvami pa se odprejo hitreje.
+- Med povezovanjem vidite, kaj se nalaga, in koliko vozlišč je že prispelo.
+- Uporovnost plina je prikazana v kΩ.
+- Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
+- Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
 - Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.
 - Signal se povsod ocenjuje kot na seznamu vozlišč, po prednastavitvi in nastavitvah radia (tudi ročnih), namesto fiksnih mej: v Stanju omrežja in njegovem poročilu, na sledi SNR na zemljevidu, v datoteki KML in v pogledu na obzorje.
@@ -20,6 +31,13 @@
 - Računalnik: po napaki okna ga aplikacija sama znova zgradi, namesto da prikaže »Unknown error« in ga pusti neosveženega.
 - Brskalnik: slike naprav niso več črne.
 - Računalnik: sprememba ločljivosti, odklop zaslona ali preklop oken aplikacije ne ustavijo več, okno se ne odpre drobno in veliko podatkov ne zavira zagona.
+- Posredniški strežnik MQTT se ob ugasnjenem zaslonu več ne odklopi (Android).
+- Varnostno kopijo podatkov aplikacije, narejeno s starejšo različico, je mogoče obnoviti.
+- Uvoz nastavitev in kanalov ne spremeni več transparentnega načina na napravi.
+- Zemljevid traceroute se na velikem omrežju ne zatakne več, merilo pa ni več skrito pod orodno vrstico zemljevida.
+- Izvoz dnevnikov ne porablja več pomnilnika, neuspešen izvoz ali poročilo pa prikaže sporočilo.
+- Okno z dejanji sporočila ostane odprto, ko pride novo sporočilo.
+- Zaslon vozlišča se po ponovni povezavi spet posodablja v živo.
 # 6 | Različica v6 (2.8.6)
 ## new | Nove funkcije
 - **Ločeno okno za napravo (računalnik in brskalnik).** Pod kartico naprave v »Poveži« je »Odpri v ločenem oknu« (v brskalniku »v novem zavihku«): cela aplikacija z to napravo, z lastnimi nastavitvami in zgodovino, ki se lahko začne kot kopija glavnega okna. Ena naprava deluje v enem oknu naenkrat. Na napravi ni preizkušeno. Dokler je odprta ločeno, je ni mogoče izbrati ali povezati nikjer drugje (tam piše »Odprto v ločenem oknu«). Ko se okno zapre, se vrne samo. Na kartici naprave, odprte ločeno, sta dva gumba: rdeči »Zapri okno« (v brskalniku »Zapri zavihek«) in »Odklopi«, ki napravo odklopi in samo zapre to okno. Modeli UI z motorji ter preneseni teren in stavbe so skupni vsem oknom, zato se ne prenašajo dvakrat; v ločenem oknu je za njihovo brisanje potrebna potrditev. Model, prenesen v enem oknu, se prikaže v drugih, model, ki ga uporablja drugo okno, pa ni mogoče izbrisati. »Izbriši vse podatke aplikacije« v glavnem oknu opozori na odprta ločena okna in jih pred brisanjem zapre. Ko se to okno ali zavihek zapre, ga je v glavnem oknu spet mogoče izbrati (po »Prekini povezavo« ostane prekinjeno). Ločeno okno prikazuje ista tri mesta kot glavno (samo za ogled), neprebrana sporočila naprave, odprte ločeno, pa se v glavnem oknu ne štejejo. Ločeno okno nima seznama naprav in ničesar ne dodaja: njegova naprava ima le »Zapri okno« in »Prekini povezavo«, vse pa upravlja glavno okno. »Prekini povezavo« v ločenem oknu ga tudi zapre; izgubljena povezava ne. Naprava, ki je zdaj prikazana v oknu, nima gumba »Odpri v ločenem oknu«. Pri drugih napravah vsako okno prikazuje, kje so trenutno: prikazane v glavnem ali drugem oknu, delujejo v ozadju ali pa so prekinjene. Glavno okno vedno drži povezavo z napravo, ločeno okno pa jo uporablja prek njega, zato odpiranje ali zapiranje okna naprave nikoli ne odklopi. Glavno okno mora ostati odprto, vdelana programska oprema radia pa se posodablja iz glavnega okna.

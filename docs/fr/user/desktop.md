@@ -2,7 +2,7 @@
 title: Application bureau
 parent: Guide de l'utilisateur
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Installer et utiliser l'application bureau MT_SW sous Linux, macOS et Windows : connexions, parité des fonctions et raccourcis clavier.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Cette page explique comment installer l'application bureau MT_SW, connecter un n
 ### Linux
 
 - Téléchargez le paquet `.deb`, `.rpm` ou `.AppImage` depuis la [page des versions](https://github.com/meshtastic/Meshtastic-Android/releases). Chacun existe en version x86_64 et arm64 (aarch64).
-- Le `.deb` recommande le paquet `fonts-noto-color-emoji`. Les emojis sont dessinés avec les polices du système : sur un bureau minimal sans police d'emojis en couleur, comme Raspberry Pi OS, installez-la, sinon les emojis s'affichent sous forme de carrés. Le `.rpm` et le `.AppImage` ne contiennent pas cette recommandation.
+- Le `.deb` recommande le paquet `fonts-noto-color-emoji`. Les emoji sont dessinés avec les polices du système ; sur un bureau minimal sans police d'emoji en couleur, comme Raspberry Pi OS, installez-la, sinon les emoji s'affichent sous forme de carrés. Il recommande aussi `libnotify4`, dont les notifications de bureau ont besoin. Les `.rpm` et `.AppImage` ne comportent pas ces recommandations.
 - Ou installez-la depuis Flathub : `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ou compilez-la depuis les sources avec `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Prérequis :
 - Certaines fonctions propres à Android (widgets, canaux de notification spécifiques) ne sont pas disponibles.
 - Les performances peuvent varier sur du matériel peu puissant avec Compose Desktop. L'application peut utiliser jusqu'à 90 % de la RAM de la machine pour son tas (le modèle de l'assistant et les cartes ont besoin de place) ; la JVM ne prend que ce qu'elle utilise réellement.
 - Le bonding BLE n'est pas pris en charge sur bureau (l'appairage fonctionne sans bonding).
+
+## Si l'application ne démarre pas
+
+Chaque démarrage écrit un nouveau `startup.log` dans le dossier de données MT_SW (celui où l'application conserve ses données). Il indique la version de l'application, le système d'exploitation et les étapes de démarrage atteintes. Si une erreur arrête l'application, un message indique la cause et le fichier.
+
+Joignez `startup.log` à votre signalement sur le [gestionnaire de tickets](https://github.com/MT-SW/MT_SW_APP/issues). Copiez-le avant de relancer l'application, car le démarrage suivant le remplacera.
 
 ## Sujets associés
 

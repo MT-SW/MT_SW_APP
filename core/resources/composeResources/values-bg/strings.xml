@@ -266,8 +266,6 @@
     <string name="debug_search_clear">Изчистване на търсенето</string>
     <string name="debug_search_next">Следващо съответствие</string>
     <string name="debug_search_prev">Предишно съответствие</string>
-    <string name="debug_store_logs_summary">Деактивирайте, за да пропуснете записването на журналите на mesh мрежата на диска</string>
-    <string name="debug_store_logs_title">Съхраняване на mesh мрежови журнали</string>
     <string name="debug_tab_mirror">Огледало</string>
     <string name="debug_tab_packets">Пакети</string>
     <!-- DEEP -->
@@ -1437,4 +1435,25 @@
     <string name="save_qr_image">Запази QR кода</string>
     <string name="qr_code_saved">QR кодът е запазен</string>
     <string name="qr_code_save_failed">QR кодът не можа да бъде запазен</string>
+    <string name="a11y_node_muted">без звук</string>
+    <string name="chart_series_summary">%1$s: последна %2$s, най-ниска %3$s, най-висока %4$s</string>
+    <string name="connection_phase_handshake_channels">Зареждане на канали</string>
+    <string name="connection_phase_handshake_module_config">Зареждане на конфигурацията на модула</string>
+    <string name="connection_phase_handshake_nodes_of">Зареждане на списъка с възли (%1$d от %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Зареждане на списъка с възли (%1$d)</string>
+    <string name="debug_log_connected">Свързан %1$s</string>
+    <string name="debug_log_replay">Повторно изпратено от радиото</string>
+    <string name="debug_logcat_status_empty">За този процес не са записани регистрационни записи на приложението. Възможно е да е бил рестартиран или записите му да са изтрити.</string>
+    <string name="debug_logcat_status_failed">Записването на регистрационните записи се провали (код на изход %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Записването приключи, преди изходът да бъде прочетен напълно. Записите по-долу може да са съкратени.</string>
+    <string name="debug_logcat_status_timed_out">Записването спря, преди logcat да приключи. Записите по-долу може да са непълни.</string>
+    <string name="debug_logcat_status_unstartable">Записването на регистрационните записи не можа да стартира на това устройство.</string>
+    <string name="discovery_export_failed">Отчетът не можа да бъде експортиран</string>
+    <string name="log_retention_off">Да не се съхраняват</string>
+    <string name="log_retention_off_confirm">Това необратимо изтрива запазените регистри на пакетите за всичките ви радиа и спира запазването на нови пакети. Графиките на възлите, следите на позициите и проследяването на маршрута се изграждат от тези регистри.</string>
+    <string name="metrics_export_failed">Експортирането се провали</string>
+    <string name="metrics_export_failed_detail">Файлът не можа да бъде записан.</string>
+    <string name="mqtt_server_not_mqtt">Сървърът не отговори с MQTT. Проверете адреса на брокера, порта и настройката за TLS.</string>
+    <string name="telemetry_history_cut">Показват се най-новите %1$d показания. В регистъра на пакетите могат да има по-стари.</string>
+    <string name="traceroute_round_trip_description">Времето в секунди между изпращането на заявката за проследяване на маршрута и получаването на отговора.</string>
 </resources>

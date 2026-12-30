@@ -2,7 +2,7 @@
 title: Villuskrár
 parent: Notendahandbók
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Skoðaðu og fluttu út villuskrár forritsins sjálfs úr forritinu, og festu upptöku við villutilkynningu til að greina villur — án adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Opnaðu **Villuspjaldið** úr **Stillingar → Ítarlegt → Villuspjald**.
 
 Ef þú ert að skrá mál, fluttu út skrárnar þínar (sjá [Útflutningur](#útflutningur)) og festu `.txt`-skrána við tilkynninguna: tilkynntu MT_SW-villur í gegnum **Stillingar → Tilkynna villu eða hugmynd** (Discord okkar, hópar og mesh); aðeins þegar villan kemur líka fram í upprunalega forritinu má tilkynna hana í [Meshtastic-Android málaskránni](https://github.com/meshtastic/Meshtastic-Android/issues). Skráning sem nær yfir augnablikið þegar vandamálið kom upp breytir „virkar ekki“ í eitthvað sem forritari getur raunverulega rakið.
 
-## Flipana tvo
+## Flipar þrír
 
 Villuspjaldið hefur fjóra flipa (**Skrár tækis** er viðbót frá MT_SW):
 
@@ -32,12 +32,14 @@ Flipinn **Pakkar** og **Forritsskrár** hafa hvor sinn hnapp **útflutningur** o
 
 ## Skoða pakka
 
-Flipinn **Pakkar** listar hvern skráðan pakka; ýttu á einn til að opna hann, þar með talið afkóðaða innihaldið þar sem það er til.
+Flipinn **Pakkar** sýnir hvern skráðan pakka; pikkaðu á einn til að opna hann, þar með talið afkóðað innihald ef það er til staðar. Undir gerð hans sýnir færsla hvernig útvarpið var tengt (**Bluetooth**, **Net**, **Raðtenging** eða **Kynningarhamur**) og hvenær sú tenging hófst, og **Endurspilað af útvarpinu** á pakka sem útvarpið heyrði áður en forritið tengdist. Færslur skráðar í útgáfu fyrir 2.8.7 sýna ekki þetta.
 
 - **Leit** — skrifaðu í **Leita í skrám…** til að draga fram samsvaranir, og farðu á milli þeirra með örvunum.
 - **Síur** — bættu við þínum eigin textasíum, eða veldu úr **Forstilltum síum**: þitt eigið hnútaauðkenni, útsendingarvistfangið `!ffffffff`, `decoded`, dagsetning dagsins og hvert heiti gáttar. Samsvörunarrofinn skiptir á milli þess að samsvara einhverri síu og þess að samsvara öllum.
-- **Stillingar** — tannhjólstáknið sýnir **Geyma mesh-skrár**, sem kveikir eða slekkur á því að skrifa pakka í skrána, og **Varðveislutími MeshLog**, frá einni klukkustund til eins árs, eða **Eyða aldrei skrám**.
-- **Hreinsa skrár** — ruslatáknið eyðir öllum geymdum pökkum, eftir staðfestingu.
+- **Stillingar** — tannhjólstáknið sýnir **Pakkaskrá**: frá einni klukkustund upp í eitt ár, **Geyma að eilífu**, eða **Ekki geyma**, sem eyðir, eftir staðfestingu, geymdum pökkum allra útvarpa og vistar enga nýja. Ef þú velur tímabil aftur kveikir það á skránni aftur. Hnútatöflur, staðsetningarslóðir og traceroute eru byggðar á þessari skrá.
+- **Hreinsa skrár** — eyðingartáknið fjarlægir, eftir staðfestingu, geymda pakka allra útvarpa. Nýir pakkar eru áfram vistaðir.
+
+Í Android- og skjáborðsforritunum hefur hvert útvarp sína eigin pakkaskrá. **Hreinsa skrár** og **Ekki geyma** hreinsa þær allar. Styttra tímabil gildir strax um útvarpið sem þú notar og um skrá annars útvarps innan u.þ.b. klukkustundar frá því að þú skiptir yfir í það.
 
 ## Skoða forritsskrár
 
@@ -64,6 +66,8 @@ Speglun þarf fastbúnað nýrri en 2.8.2 á hnúti sem keyrir BaseUI. InkHUD-hn
 ## Útflutningur
 
 Ýttu á **niðurhal**-táknið til að vista núverandi skrár í skrá. Forritið sýnir fyrst aðvörun um hvað skráin inniheldur — staðfestu hana, og veldu síðan hvar skráin á að vera í gegnum skráarval kerfisins. Skráin fær nafn með tímastimpli (til dæmis `meshtastic_logcat_20260701_143312.txt`) svo endurteknir útflutningar skrifi aldrei hver yfir annan. Sama aðvörun gætir útflutnings af flipanum **Pakkar**. Eftir aðvörunina spyr forritið um sniðið: texta eða JSON (sömu gögn, án lykla og lykilorða, á skipulögðu formi), fyrir pakkaskrárnar, skrár tækisins og logcat.
+
+Stór pakkaskrá tekur tíma að vista. Ef útflutningur á **Pakkar** stöðvast á miðri leið endar skráin á **Útflutningi hætt of snemma: eldri færslur vantar**. Fluttu út aftur til að fá alla skrána.
 
 Festu þá skrá við tilkynninguna þína (sjá hér fyrir ofan hvert á að senda hana).
 

@@ -136,7 +136,7 @@ CO₂ näit on raskusastme järgi värvikoodiga (Hea → Umbne → Halb → Ohtl
 
 1. Ava **Sõlmed** ja vali sõlm.
 2. Jaotis **Telemeetria** loetleb rea iga mõõdikutüübi kohta — Seade, Keskkond, Õhukvaliteet, Toide, Host, PAX ja ülejäänud — olenemata sellest, kas see sõlm on seda edastanud. Rida täitub näitudega ja saab graafikunupu, kui sõlm on seda tüüpi telemeetria saatnud. Tühi rida tähendab, et midagi pole saabunud, mitte et andur puudub. **Pinnas ja vesi** on erand: selle rida ilmub ainult siis, kui sõlm edastab pinnase- või veenäitusid.
-3. Kasuta rea graafikunuppu, et avada selle mõõdiku ajalugu ja valida ajavahemik. Seadme, keskkonna, õhukvaliteedi, toite, signaali kvaliteedi ja asukoha ekraanid eksportivad oma näidud samuti CSV-na.
+3. Kasutage rea graafikunuppu, et avada selle näitaja ajalugu, kus saate valida ajavahemiku. Iga nende ekraanide ajaloo saab eksportida ka CSV-failina.
 
 ![Sõlme üksikasjade ekraan telemeetria graafikute tegevusmenüüga](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

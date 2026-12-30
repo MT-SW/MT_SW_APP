@@ -2,7 +2,7 @@
 title: MQTT
 parent: Používateľská príručka
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Prepojenie siete s internetom – nastavenie brokera MQTT, vrstvy šifrovania a hlásenie na mapu.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Hľadač iba odoberá a nič nezverejňuje. Výber témy vyplní pole koreňovej
 Ak váš uzol nemá vlastný prístup na internet, môže ako svoju bránu MQTT použiť aplikáciu. Zapnite **MQTT zapnuté** a **Proxy klienta MQTT** v konfigurácii modulu. Aplikácia potom preposiela premávku MQTT medzi uzlom a brokerom cez internetové pripojenie vášho telefónu alebo počítača.
 
 Prepínač **Proxy MQTT v tejto aplikácii** na vrchu obrazovky nastavení MQTT ukazuje, či toto relé beží, a umožňuje ho okamžite vypnúť alebo znovu spustiť bez úprav a opätovného uloženia konfigurácie MQTT uzla. Koreňová téma obsahujúca `+` alebo `#` zastaví relé s hlásením **MQTT zastavené: koreňová téma obsahuje + alebo #. Odstráňte ju v nastaveniach MQTT.** Odstráňte znak, uložte nastavenia MQTT a relé znovu zapnite, keď sa uzol opäť pripojí.
+
+Na Androide aplikácia drží telefón v činnosti, kým je relé pripojené k brokeru, takže správy sa ďalej prenášajú so zhasnutým displejom. Spotrebuje to viac batérie. Vypnite prepínač, keď relé nepotrebujete.
 
 ### Verejný broker
 

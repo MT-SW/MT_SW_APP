@@ -190,6 +190,26 @@ mscapi=$("$jdk/bin/java" --list-modules | grep -o '^jdk.crypto.mscapi' || true)
 modules=$(printf '%s,%s,%s' "$pinned" "$found" "$mscapi" | tr ',' '\n' | grep -E '^[a-z][a-z0-9.]*$' | sort -u | paste -sd, -)
 "$jdk/bin/jlink" --add-modules "$modules" --strip-debug --no-header-files --no-man-pages --output "$work/runtime"
 
+# Skiko and SQLite load from the runtime's bin directory before they unpack a DLL into the user's profile, where a Windows
+# application control policy can refuse to load it. The app does not start without either.
+if [ "$id" = windows-x64 ]; then
+  python3 -I - "$work/in/app.jar" "$work/runtime/bin" <<'PY'
+import io, os, sys, zipfile
+jar, bin_dir = sys.argv[1:]
+wanted = {"skiko-windows-x64.dll", "icudtl.dat", "natives/windows_x64/sqliteJni.dll"}
+with zipfile.ZipFile(jar) as app:
+    for entry in app.namelist():
+        if os.path.basename(entry).startswith(("skiko-awt-runtime-", "sqlite-bundled-jvm-")):
+            with zipfile.ZipFile(io.BytesIO(app.read(entry))) as library:
+                for name in wanted & set(library.namelist()):
+                    with open(os.path.join(bin_dir, os.path.basename(name)), "wb") as out:
+                        out.write(library.read(name))
+                    wanted.remove(name)
+if wanted:
+    sys.exit(f"no {', '.join(sorted(wanted))} in {jar}")
+PY
+fi
+
 # The JVM arguments the Gradle build set; the bundle id keeps the macOS menu and notifications under one identity.
 jvm_args=(--enable-native-access=ALL-UNNAMED
   -XX:MaxRAMPercentage=90
@@ -320,12 +340,31 @@ build_dmg() {
   echo "packaged $out/MT_SW_APP-macos_$release.dmg"
 }
 
+# jpackage sees no library packed in the jar and writes no Recommends, so finish its control file here.
+finish_deb() {
+  local deb=$1 dir=$work/deb control dep needed=(libfontconfig1 libgcc-s1 libgl1 'libstdc++6')
+  rm -rf "$dir"
+  dpkg-deb -R "$deb" "$dir"
+  control=$dir/DEBIAN/control
+  # What Skiko and Filament link from inside the jar; only the arm64 Skiko links EGL.
+  if grep -q '^Architecture: arm64$' "$control"; then needed+=(libegl1); fi
+  for dep in "${needed[@]}"; do
+    grep -qxF "$dep" <(sed -n 's/^Depends: //p' "$control" | tr ',|' '\n' | awk '{print $1}') ||
+      sed -i "/^Depends:/ s/\$/, $dep/" "$control"
+  done
+  # Emoji come from the system fonts, and Raspberry Pi OS ships no color emoji font. Notifications load libnotify at
+  # run time, and the app runs without it.
+  grep -q '^Recommends:' "$control" || sed -i '/^Depends:/a Recommends: fonts-noto-color-emoji, libnotify4' "$control"
+  dpkg-deb -b --root-owner-group "$dir" "$deb"
+}
+
 case $id in
   linux-*)
     "$jdk/bin/jpackage" --type deb "${common[@]}" --linux-package-name mt-sw-app --linux-shortcut \
       --linux-menu-group Network --linux-app-category Network --linux-deb-maintainer developers@meshtastic.org
     "$jdk/bin/jpackage" --type rpm "${common[@]}" --linux-package-name mt-sw-app --linux-shortcut \
       --linux-menu-group Network --linux-app-category Network --linux-rpm-license-type GPL-3.0-or-later
+    for deb in "$work"/dist/*.deb; do finish_deb "$deb"; done
     cp "$work"/dist/*.deb "$out/MT_SW_APP-linux_$release.deb"
     cp "$work"/dist/*.rpm "$out/MT_SW_APP-linux_$release.rpm"
     build_appimage

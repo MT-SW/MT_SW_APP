@@ -2,7 +2,7 @@
 title: Verbindingen
 parent: Gebruikershandleiding
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Verbind je telefoon, desktop of browser met een mesh-node via Bluetooth, USB, TCP/IP of WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Sommige nodes worden geleverd met een verbindingscode, gedrukt op een label of g
 
 Een gescande code die geen mesh-verbindingscode is, of een code met een adres dat de app niet kan gebruiken, toont "Die code is geen mesh-verbindingscode." en verbindt met niets. Een netwerkadres heeft een host nodig, en een USB-adres een poortnaam. Een pincode in de code die niet uit zes cijfers van 100000 tot 999999 bestaat (dus zonder voorloopnul), wordt genegeerd, en het koppelen vraagt er gewoon om zoals gebruikelijk.
 
-Om een verbindingscode te maken voor de node waarmee je bent verbonden, tik op **Label afdrukken** op de verbindingskaart. Het drukt een verbindingslabel af op een Niimbot D110- of B1-labelprinter, net zoals een [contact als naamkaartje wordt afgedrukt](nodes#een-naamlabel-afdrukken), met de namen van de node naast de code onder een band SCAN OM TE VERBINDEN op elke labelgrootte. De onderste regel zegt hoe scannen verbindt (Bluetooth, Wi-Fi of Ethernet, met "PIN" wanneer de code er een bevat) en voegt het node-ID toe waar het past; de kaart van een B1 heeft het node-ID op een eigen regel. De knop verschijnt op een Android-telefoon met Bluetooth, voor een node die via Bluetooth of het netwerk is verbonden; een USB-verbinding heeft geen code om te delen.
+Om een verbindingscode voor de node waarmee je verbonden bent te maken, tik je op **Print label** (Label afdrukken) op de verbindingskaart. Er wordt een verbindingslabel afgedrukt op een Niimbot D110- of B1-labelprinter, net als [een contact als naamkaartje wordt afgedrukt](nodes#printing-a-name-tag), met de namen van de node naast de code onder een SCAN TO CONNECT-band op elke labellengte. De onderste regel laat zien hoe scannen verbindt (Bluetooth, Wi-Fi of Ethernet, met "PIN" als de code er een bevat) en voegt het node-ID toe waar het past; de kaart van een B1 heeft het node-ID op een eigen regel, en het 70 mm-label toont onder de korte naam hoe scannen verbindt, met het node-ID in de strook onderaan. De knop verschijnt op een Android-telefoon met Bluetooth, voor een node die via Bluetooth of het netwerk is verbonden; een USB-verbinding heeft geen code om te delen.
 
 > 🔒 **Beveiliging:** Wanneer de node via Bluetooth is verbonden en koppelt met een vaste pincode van 100000 tot 999999, bevat de code die PIN, en wie het label scant, kan met de node koppelen. Zet **Koppelpincode meenemen** in het afdrukvenster uit om alleen het adres af te drukken. De PIN wordt nooit als tekst afgedrukt, en de app stelt de PIN nooit in of wijzigt hem. Een node die via het netwerk is verbonden, of een node die met een willekeurige PIN of zonder PIN koppelt, krijgt een code zonder PIN.
 
@@ -198,6 +198,8 @@ Wanneer je verbinding maakt met een node waarop transparante modus aanstaat, too
 Zolang de transparante modus aan staat, wordt het berichtenveld vervangen door een regel die zegt dat verzenden uit staat, en wordt een opnieuw verzenden of een reactie geweigerd met dezelfde reden. Een antwoord dat je typt in een berichtmelding wordt ook geweigerd, en een melding zegt waarom.
 
 Je kunt de instelling ook wijzigen op **Instellingen → LoRa**, op de kaart **Geavanceerd**, voor de node waarmee je bent verbonden. Uitzetten daar wordt op dezelfde manier bevestigd: de melding leest de instelling terug en meldt het resultaat. Aanzetten wordt ook bevestigd: het opslaan is klaar zodra de node meldt dat de transparante modus aan staat. Firmware die de transparante modus niet ondersteunt, negeert de instelling, en het opslaan meldt dat.
+
+Als je kanalen vervangt via een link of QR-code, of een configuratiebestand importeert, blijft de transparante modus op de node zoals die is.
 
 ## Adaptieve meldingen
 

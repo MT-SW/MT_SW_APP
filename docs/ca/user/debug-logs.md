@@ -2,7 +2,7 @@
 title: Registres de depuració
 parent: Guia d'usuari
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Obriu el **Tauler de depuració** des de **Configuració → Avançat → Tauler
 
 Si esteu obrint una incidència, exporteu els registres (vegeu [Exportació](#exportació)) i adjunteu el fitxer `.txt` a l'informe: els errors de MT_SW els informeu des de **Configuració → Informa d'un error o una idea** (el nostre Discord, grups i la malla); només quan l'error també passa a l'aplicació original el podeu informar al [seguidor d'incidències de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una captura de registres que cobreix el moment del problema fa que «no funciona» es converteixi en quelcom que un desenvolupador pugui seguir de debò.
 
-## Les dues pestanyes
+## Les tres pestanyes
 
 El Tauler de depuració té quatre pestanyes (**Registres del dispositiu** és una addició de MT_SW):
 
@@ -32,12 +32,14 @@ Les pestanyes **Paquets** i **Registres de l'aplicació** tenen cadascuna el seu
 
 ## Veure paquets
 
-La pestanya **Paquets** llista cada paquet registrat; toqueu-ne un per desplegar-lo, incloent-hi la seva càrrega descodificada quan n'hi ha.
+La pestanya **Paquets** mostra cada paquet registrat; toqueu-ne un per desplegar-lo, inclosa la seva càrrega descodificada quan n’hi ha. Sota el seu tipus, una entrada mostra com s’ha connectat la ràdio (**Bluetooth**, **Network**, **Serial** o **Demo Mode**) i quan va començar aquella connexió, i **Reproduït per la ràdio** en un paquet que la ràdio va sentir abans que l’aplicació es connectés. Les entrades registrades per una versió anterior a la 2.8.7 no ho mostren.
 
 - **Cerca** — escriviu a **Cerca als registres…** per ressaltar les coincidències, i passeu-hi amb les fletxes.
 - **Filtres** — afegiu-hi els vostres propis filtres de text, o trieu dels **Filtres predefinits**: el vostre identificador de node, l'adreça de difusió `!ffffffff`, `decoded`, la data d'avui i cada nom de port. L'interruptor de coincidència alterna entre coincidir amb qualsevol filtre o amb tots.
-- **Ajustos** — la icona de roda dentada mostra **Desa els registres de la malla**, que activa o desactiva l'escriptura de paquets al registre, i **Període de conservació del registre de la malla**, d'una hora a un any, o **No esborris mai els registres**.
-- **Esborra els registres** — la icona d'esborrar elimina tots els paquets desats, després de confirmar-ho.
+- **Configuració** — la icona d’engranatge mostra **Registre de paquets**: d’una hora a un any, **Guarda-ho sempre** o **No guardis res**, que esborra els paquets guardats de totes les ràdios després de confirmar-ho i no en desa de nous. Triar un període de nou torna a activar el registre. Els gràfics dels nodes, els recorreguts de posició i els traceroutes es construeixen a partir d’aquest registre.
+- **Esborra els registres** — la icona d’esborrar elimina els paquets guardats de totes les ràdios després de confirmar-ho. Els paquets nous es continuen desant.
+
+A les aplicacions d’Android i d’escriptori, cada ràdio té el seu propi registre de paquets. **Esborra els registres** i **No guardis res** els esborren tots. Un període més curt s’aplica de seguida a la ràdio que feu servir, i al registre d’una altra ràdio en una hora aproximadament després de canviar-hi.
 
 ## Veure registres de l'aplicació
 
@@ -64,6 +66,8 @@ El mirall necessita un firmware més nou que 2.8.2 en un node que fa servir Base
 ## Exportació
 
 Toqueu la icona de **descàrrega** per desar els registres actuals en un fitxer. L'aplicació mostra primer un avís sobre el que conté el fitxer — confirmeu-lo, i després trieu on va el fitxer amb el selector de fitxers del sistema. El fitxer porta com a nom una marca de temps (per exemple `meshtastic_logcat_20260701_143312.txt`), perquè les exportacions repetides mai no se sobreescriguin entre elles. El mateix avís protegeix l'exportació de la pestanya **Paquets**. Després de l'avís, l'aplicació demana el format: text o JSON (les mateixes dades, sense claus ni contrasenyes, en forma estructurada), per als registres de paquets, els registres del dispositiu i el logcat.
+
+Un registre de paquets gran triga una mica a desar-se. Si una exportació de **Paquets** s’atura a mitges, el fitxer acaba amb **Exportació aturada abans d’hora: falten les entrades més antigues**. Torneu a exportar per obtenir el registre complet.
 
 Adjunteu aquest fitxer a l'informe (vegeu més amunt on enviar-lo).
 

@@ -327,4 +327,25 @@
     <string name="save_qr_image">Įrašyti QR kodą</string>
     <string name="qr_code_saved">QR kodas įrašytas</string>
     <string name="qr_code_save_failed">Nepavyko įrašyti QR kodo</string>
+    <string name="a11y_node_muted">nutildyta</string>
+    <string name="chart_series_summary">%1$s: naujausia %2$s, mažiausia %3$s, didžiausia %4$s</string>
+    <string name="connection_phase_handshake_channels">Kraunami kanalai</string>
+    <string name="connection_phase_handshake_module_config">Kraunama modulio konfigūracija</string>
+    <string name="connection_phase_handshake_nodes_of">Kraunamas mazgų sąrašas (%1$d iš %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Kraunamas mazgų sąrašas (%1$d)</string>
+    <string name="debug_log_connected">Prisijungta %1$s</string>
+    <string name="debug_log_replay">Radijo siųsta pakartotinai</string>
+    <string name="debug_logcat_status_empty">Šiam procesui programos žurnalų neužfiksuota. Gali būti, kad procesas buvo paleistas iš naujo arba žurnalai buvo perrašyti.</string>
+    <string name="debug_logcat_status_failed">Žurnalų fiksavimas nepavyko (išėjimo kodas %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Žurnalų fiksavimas baigėsi, kol jo išvestis buvo perskaityta iki galo. Žemiau esantys įrašai gali būti apkirpti.</string>
+    <string name="debug_logcat_status_timed_out">Žurnalų fiksavimas sustabdytas, kol logcat baigė darbą. Žemiau esantys įrašai gali būti neišsamūs.</string>
+    <string name="debug_logcat_status_unstartable">Šiame įrenginyje nepavyko pradėti žurnalų fiksavimo.</string>
+    <string name="discovery_export_failed">Nepavyko eksportuoti ataskaitos</string>
+    <string name="log_retention_off">Nesaugoti</string>
+    <string name="log_retention_off_confirm">Tai visam laikui ištrina visų jūsų radijo įrenginių išsaugotus paketų žurnalus ir sustabdo naujų paketų saugojimą. Mazgų grafikai, pozicijų takai ir maršruto sekimai sudaromi pagal šiuos žurnalus.</string>
+    <string name="metrics_export_failed">Eksportuoti nepavyko</string>
+    <string name="metrics_export_failed_detail">Nepavyko įrašyti failo.</string>
+    <string name="mqtt_server_not_mqtt">Serveris neatsakė MQTT protokolu. Patikrinkite brokerio adresą, prievadą ir TLS nustatymą.</string>
+    <string name="telemetry_history_cut">Rodomi naujausi %1$d rodmenys. Paketų žurnale gali būti senesnių.</string>
+    <string name="traceroute_round_trip_description">Laikas sekundėmis nuo maršruto sekimo užklausos išsiuntimo iki atsakymo gavimo.</string>
 </resources>

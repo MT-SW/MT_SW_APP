@@ -2,7 +2,7 @@
 title: MQTT
 parent: Benutzerhandbuch
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Dein Mesh mit dem Internet verbinden — Einrichtung des MQTT-Brokers, Verschlüsselungsebenen und Kartenmeldung.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ sein. Ohne Standort oder auf dem Desktop listet er trotzdem die Region und jedes
 Hat dein Knoten keinen eigenen Internetzugang, kann er die App als MQTT-Gateway nutzen. Schalte **MQTT aktiviert** und **MQTT-Client-Proxy** in der Modulkonfiguration ein. Die App leitet dann den MQTT-Verkehr zwischen Knoten und Broker über die Internetverbindung deines Telefons oder Computers weiter.
 
 Der Schalter **MQTT-Proxy in dieser App** oben im MQTT-Einstellungsbildschirm zeigt, ob dieses Relais läuft, und lässt dich es sofort abschalten oder neu starten, ohne die MQTT-Konfiguration des Knotens zu bearbeiten und erneut zu speichern. Enthält ein Root-Thema `+` oder `#`, stoppt das Relais mit **MQTT gestoppt: Das Root-Thema enthält + oder #. Entferne es in den MQTT-Einstellungen.** Entferne das Zeichen, speichere die MQTT-Einstellungen und schalte das Relais wieder ein, sobald der Knoten sich neu verbunden hat.
+
+Unter Android hält die App das Telefon wach, solange der Relay mit dem Broker verbunden ist, damit Nachrichten auch bei ausgeschaltetem Bildschirm weitergeleitet werden. Das verbraucht mehr Akku. Schalte den Schalter aus, wenn du den Relay nicht brauchst.
 
 ### Öffentlicher Standard-Broker
 

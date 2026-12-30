@@ -2,7 +2,7 @@
 title: Sõlmed
 parent: Kasutusjuhend
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Oma kontakti sel viisil jagades märgitakse see isiklikult kontrollituks, nii et
 
 Androidi telefonil Bluetoothiga prindib **Prindi silt** samas dialoogis kontakti nimesildina Niimbot D110 märgistusprinteril, mis on laetud 12 mm lõikelabelitega, või Niimbot B1-l, mis on laetud 50 mm laiuste lõikelabelitega. Silt sisaldab kontakti QR-koodi, lühi- ja pikka nime ning sõlme ID-d. D110 puhul asub üksainus emoji lühinimena paremal nagu nõel ja pikast nimest saab suur rida.
 
-Printimislehel on silt kujul, nagu see prinditakse. Vali **Sildi pikkus**, et sobitada see rulliga: D110 puhul 30 mm või 40 mm (40 mm silt lisab päisepanni), B1 puhul 30 mm, 50 mm ümmargune või 80 mm. B1 prindib kaardi, mille ülaosas on päisepann, nimed ja sõlme ID vasakul ning QR-kood paremal; 80 mm kaart on sama, suurem. Ümmargusel sildil on päisepann ülaosas, lühinimi QR-koodi kohal ning pikk nimi ja sõlme ID selle all. Leht paigutab sildi D110 jaoks, kuni B1 on ühendatud, ja sellest alates viimati kasutatud printeri jaoks. Lülita printer sisse, sulge Niimboti rakendus, kui see on avatud, ja puuduta printerit, kui see ilmub jaotisse **Printer**, seejärel puuduta **Prindi**. Rakendus mäletab pikkust ja printerit ning ühendub sellega uuesti järgmisel korral, kui see on sisse lülitatud ja leht avatud. Printeril on oma Bluetooth-ühendus, seega sinu sõlm jääb ühendatuks.
+Prindileht näitab silti sellisena, nagu see trükitakse. Valige **Sildi pikkus** vastavalt rullile: D110-l 30 mm või 40 mm, kus 40 mm silt lisab päisepiiba, ja B1-l 30 mm, 50 mm ümmargune, 70 mm või 80 mm. B1 prindib kaardi, mille üleval on päisepiip, vasakul nimed ja sõlme ID ning paremal QR-kood; 80 mm kaart on sama, ainult suurem. Ümmargusel sildil on riba üleval, lühinimi QR-koodi kohal ning pikk nimi ja sõlme ID all. 70 mm silt prinditakse nagu kleepuv nimesilt: riba sõnad suurelt üleval, pikk nimi nende all, lühinimi suur QR-koodi kõrval ja sõlme ID all ääres olevas ribas. Leht paigutab sildi D110 jaoks, kuni B1 on ühendatud, ja sellest ajast alates viimati kasutatud printeri jaoks. Lülitage printer sisse, sulgege Niimboti rakendus, kui see on avatud, ja puudutage printerit, kui see ilmub jaotisesse **Printer**, seejärel puudutage **Prindi**. Rakendus mäletab pikkust ja printerit ning ühendub järgmisel korral, kui printer on sees ja leht avatud, selle printeriga uuesti. Printeril on oma Bluetooth-ühendus, nii et teie sõlm jääb ühendatuks.
 
 Liiga pikk nimi, mis muudaks QR-koodi skannimiseks liiga tihedaks, lühendatakse ainult koodi sees, mitte sildil. Sildile mahtumatu nimi lõigatakse kolmikpunktiga (…). Kui printer seiskub, ütleb leht, miks, näiteks avatud kaas või puuduvad sildid.
 

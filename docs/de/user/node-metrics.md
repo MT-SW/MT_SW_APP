@@ -2,7 +2,7 @@
 title: Knotenmesswerte
 parent: Benutzerhandbuch
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetrie-Dashboards für jeden Mesh-Knoten — Gerätezustand, Umgebungssensoren, Luftqualität, Signalqualität, Strom, Traceroute und Positionsverlauf.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Grundlegende Betriebsinformationen, die jeder Knoten meldet:
 
 Die Gerätemesswerte haben keine Karten auf dem Knotendetails-Bildschirm. Nutze die Diagramm-Schaltfläche in ihrer Zeile, um den Bildschirm Gerätemesswerte zu öffnen. Dort werden Akkustand, Spannung, ChUtil und AirUtil über die Zeit aufgetragen, und jede Messung — inklusive Betriebszeit — ist darunter mit ihrem Zeitstempel aufgelistet. Wähle oben im Bildschirm einen Zeitraum, und nutze das Speichern-Symbol in der oberen Leiste, um den sichtbaren Verlauf als CSV zu exportieren.
 
-> 💡 **Tipp:** Wo eine Kategorie Karten zeigt — Umgebung, Luftqualität und Strom —, tippe und halte eine Karte, um ihren Wert in die Zwischenablage zu kopieren. Auf einem Diagrammbildschirm zoomst du mit zwei Fingern die Zeitachse.
+Diagramme, Listen und Exporte der Telemetrie umfassen die neuesten 10.000 Messwerte, die das Paketprotokoll für einen Knoten speichert. Darüber hinaus weist **Alle** unter den Zeiträumen darauf hin.
+
+> 💡 **Tipp:** Wo eine Kategorie Karten zeigt — Umgebung, Luftqualität und Strom —, tippe und halte eine Karte, um ihren Wert in die Zwischenablage zu kopieren. Auf einem Diagrammbildschirm zoomst du mit zwei Fingern die Zeitachse. Eine Unterbrechung in einer Linie bedeutet, dass der Knoten länger als üblich still war, und ein Punkt ist ein Messwert, der auf beiden Seiten von einer Unterbrechung begrenzt ist.
 
 ## Umgebungsmesswerte
 
@@ -58,7 +60,7 @@ Daten von Umgebungssensoren (erfordert kompatible Hardware):
 | Gaswiderstand | BME680 |
 | IAQ (Luftqualität) | BME680 |
 
-Umgebungsmesswerte werden über die Zeit aufgetragen, ein Diagramm pro Einheit, übereinander gestapelt: Temperatur, Luftfeuchtigkeit, Luftdruck und jeder weitere Messwert, den der Knoten meldet, bekommen jeweils ein eigenes Diagramm mit der Einheit auf der Y-Achse. Luftfeuchtigkeit und Bodenfeuchte laufen von 0 bis 100 %. Eine Einheit ohne Daten bekommt kein Diagramm.
+Umgebungsmesswerte werden über die Zeit gezeichnet, ein Diagramm pro Einheit, übereinander gestapelt: Temperatur, Luftfeuchtigkeit, Luftdruck und jeder weitere Messwert, den der Knoten meldet, bekommen ein eigenes Diagramm mit der Einheit auf der Y-Achse. Luftfeuchtigkeit und Bodenfeuchtigkeit laufen von 0 bis 100 %. Eine Einheit ohne Daten bekommt kein Diagramm. Der Gaswiderstand ist in kΩ und startet ausgeschaltet, solange der Knoten den daraus abgeleiteten IAQ meldet. Tippe auf seinen Chip, um ihn anzuzeigen.
 
 Der **IAQ-Index (Innenraumluftqualität)** des BME680 ist ein einzelner Wert von 0 bis 500+, der aus dem Gaswiderstand berechnet und auf einer siebenstufigen Skala angezeigt wird. Jede Stufe hat eine Farbe und ein Label:
 
@@ -71,6 +73,8 @@ Der **IAQ-Index (Innenraumluftqualität)** des BME680 ist ein einzelner Wert von
 | 201–250 | Stark belastet |
 | 251–350 | Sehr stark belastet |
 | 351 und mehr | Extrem belastet |
+
+Das IAQ-Diagramm hinterlegt diese Bereiche hinter der Linie.
 
 Auf der Detailseite eines Knotens führt die Kachel **IAQ** die Umgebungswerte an. Sie zeigt den Wert mit seinem Stufen-Label, etwa **120 (Leicht belastet)**, in der Farbe der Stufe, mit einem Verlaufsbalken, der zeigt, wo der Wert auf der Skala liegt. Tippe darauf, um die Legende zu öffnen.
 
@@ -96,7 +100,7 @@ Die Indizes kommen zuerst, dann CO₂, dann die rohen Partikelwerte: AQI, VOC-In
 | CO₂-Temperatur | °C / °F | Temperatur, die der CO₂-Sensor selbst meldet (z. B. SCD4x) |
 | CO₂-Luftfeuchtigkeit | % | Relative Luftfeuchtigkeit, die der CO₂-Sensor meldet |
 
-CO₂-Werte sind nach Schwere farblich markiert, damit du die Luftqualität auf einen Blick liest:
+CO₂-Messwerte sind nach Schweregrad farblich markiert, damit du die Luftqualität auf einen Blick erkennst. Der Dunkelmodus verwendet hellere Töne derselben Farben:
 
 | Stufe | CO₂-Bereich (ppm) | Farbe |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂-Werte sind nach Schwere farblich markiert, damit du die Luftqualität auf 
 Die Zeile **Luftqualitätsmesswerte** steht immer auf dem Knotendetails-Bildschirm; ihre Diagramm-Schaltfläche erscheint, sobald der Knoten Luftqualitäts-Telemetrie gemeldet hat. Aus der Ansicht Luftqualität kannst du:
 
 - einen **Zeitraum** für die Diagramme wählen. Partikelwerte teilen sich eine Achse, die so skaliert ist, dass Nullwerte sichtbar bleiben, und CO₂ hat eine eigene Achse rechts, damit es die anderen nicht flachdrückt.
-- mit **Messwert-Chips** filtern — nur Messwerte mit Daten werden angezeigt. Solange das Protokoll einen AQI hat, startet das Diagramm bei den Indizes und CO₂; die Partikelwerte bleiben aus dem Diagramm und aus den Protokolleinträgen mit AQI heraus. Ein Chip, den du ein- oder ausschaltest, bleibt beim nächsten Öffnen der Ansicht so; die Legenden-Chips des Umgebungsdiagramms funktionieren genauso.
+- Filtere mit **Messwert-Chips** — nur Messwerte mit Daten werden angezeigt. Solange das Protokoll einen AQI enthält, startet das Diagramm mit den Indizes und CO₂, und die Feinstaubwerte bleiben außerhalb des Diagramms und der Protokolleinträge, die einen AQI haben. Wenn nur AQI, VOC, NOx oder CO₂ im Diagramm sind, färben ihre Schweregrad-Bereiche den Hintergrund. Ein Chip, den du ein- oder ausschaltest, bleibt beim nächsten Öffnen der Ansicht so; die Legenden-Chips des Umgebungsdiagramms funktionieren genauso.
 - Tippe auf die Kachel **AQI**, **VOC-Index** oder **NOx-Index** auf dem Detailbildschirm des Knotens, um ihre Legende zu öffnen.
 - Die neuesten Luftqualitätsmesswerte **aktualisieren / anfordern**.
 - Nach **CSV exportieren** für die Analyse in einer Tabellenkalkulation.
@@ -141,7 +145,7 @@ Die Signalqualität wird aus dem **SNR relativ zur Demodulationsschwelle der akt
 
 Siehe [Den Signalmesser verstehen](signal-meter) für die vollständige Erklärung.
 
-Lokale Statistiken deines verbundenen Knotens werden, wenn verfügbar, ebenfalls unter Signalqualität angezeigt. Diese Protokolle enthalten Grundrauschen, Verkehrszähler, Relais-Zähler, die Anzahl online befindlicher Knoten und die Betriebszeit. Das Diagramm des Grundrauschens hat eine gestrichelte Referenzlinie bei −85 dBm, um einen belegten Funkbereich zu erkennen.
+Lokale Statistiken deines verbundenen Knotens werden auch in der Signalqualität angezeigt, wenn verfügbar. Diese Protokolle umfassen den Rauschpegel, Verkehrszähler, Relay-Zähler, die Anzahl der Online-Knoten und die Betriebszeit. Das Rauschpegel-Diagramm nutzt eine gestrichelte Referenzlinie bei −85 dBm, die hilft, eine stark belegte Funkumgebung zu erkennen. Wo SNR dargestellt wird, markieren beschriftete Linien, wo die Bewertungen Gut, Mittel und Schlecht für dein LoRa-Preset beginnen.
 
 - **Anfordern** — einen frischen Telemetriebericht mit lokalen Statistiken vom verbundenen Knoten holen
 - **Leeren** — die lokalen Statistik-Protokolle für diesen Knoten entfernen
@@ -198,7 +202,7 @@ Zeigt, welche Knoten ein bestimmter Knoten direkt hören kann, nützlich um die 
 
 ## Host-Messwerte
 
-Knoten, die MT_SW auf einem Linux-Host betreiben, etwa einem Raspberry Pi, melden den Zustand des Hosts selbst: freien Arbeitsspeicher, freien Festplattenplatz, die Systemlast über ein, fünf und fünfzehn Minuten sowie wie lange der Host schon läuft. Die Zeile **Host-Messwerte** steht immer in der Liste; ihre Diagramm-Schaltfläche erscheint, sobald ein Knoten sie gemeldet hat.
+Knoten, die MT_SW auf einem Linux-Host wie einem Raspberry Pi betreiben, melden den Zustand des Hosts selbst: freien Speicher, freien Speicherplatz, Auslastungsmittel für eine, fünf und fünfzehn Minuten sowie wie lange der Host schon läuft. Ein Auslastungsbalken ist bei einer Auslastung von 1,00 voll. Die Zeile **Host-Messwerte** steht immer in der Liste; ihre Diagrammschaltfläche erscheint, sobald ein Knoten sie gemeldet hat.
 
 ## PAX-Messwerte
 

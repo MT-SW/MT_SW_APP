@@ -2,7 +2,7 @@
 title: Tengingar
 parent: Notendahandbók
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Tengdu símanum, tölvunni eða vafranum við mesh-hnút um Bluetooth, USB, TCP/IP eða WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Sumir hnútar fylgja með tengikóða, prentuðum á miða eða sýndum á skjá
 
 Kóði sem er ekki tengikóði fyrir MT_SW, eða með vistfang sem forritið getur ekki notað, sýnir „Þessi kóði er ekki tengikóði fyrir MT_SW.“ og tengist ekki neinu. Netvistfang þarf hýsil og USB-vistfang þarf heiti tengis. PIN-númer í kóðanum sem eru ekki sex tölustafir á bilinu 100000 til 999999 (þannig að ekkert núll er fremst) er hunsað og paringin spyr um það eins og venjulega.
 
-Til að búa til tengikóða fyrir hnútinn sem þú ert tengd/ur við, ýttu á **Prenta miða** á tengingarkortinu. Það prentar tengimiða á Niimbot D110 eða B1 merkjaprentara, á sama hátt og [tengiliður er prentaður sem nafnspjald](nodes#prentun-nafnmiða), með nöfnum hnútsins við hlið kóðans undir SCAN TO CONNECT-borða á öllum lengdum miða. Neðsta línan segir hvernig skönnun tengir (Bluetooth, Wi-Fi eða Ethernet, með „PIN“ þegar kóðinn geymir það) og bætir hnútakenninu við þar sem það passar; kort á B1 hefur hnútakennið á sinni eigin línu. Hnappurinn birtist á Android-síma með Bluetooth, fyrir hnút sem er tengdur með Bluetooth eða neti; USB-tenging hefur engan kóða til að deila.
+Til að búa til tengikóða fyrir hnútinn sem þú ert tengdur við, pikkaðu á **Prenta merki** á tengikortinu. Það prentar tengimerki á Niimbot D110 eða B1 merkjaprentara, á sama hátt og [tengiliður er prentaður sem nafnmiði](nodes#printing-a-name-tag), með nöfnum hnútsins við hliðina á kóðanum undir SCAN TO CONNECT-borða á öllum lengdum merkja. Neðsta línan segir hvernig skönnun kemur á tengingu (Bluetooth, Wi-Fi eða Ethernet, með „PIN“ þegar kóðinn inniheldur það) og bætir við auðkenni hnútsins þar sem það passar; kort B1 er með auðkenni hnútsins á sér línu og 70 mm merkið segir hvernig skönnun kemur á tengingu undir stutta heitinu, með auðkenni hnútsins í ræmunni neðst. Hnappurinn birtist í Android síma með Bluetooth, fyrir hnút tengdan um Bluetooth eða net; USB-tenging hefur engan kóða til að deila.
 
 > 🔒 **Öryggi:** Þegar hnúturinn er tengdur með Bluetooth og parar með föstu PIN-númeri á bilinu 100000 til 999999, geymir kóðinn það PIN-númer, og hver sem skannar miðann getur parað við hnútinn. Slökktu á **Hafa með paringar-PIN** í prentglugganum til að prenta eingöngu vistfangið. PIN-númerið er aldrei prentað sem texti og forritið setur það aldrei og breytir því aldrei. Hnútur sem er tengdur í gegnum net, eða parar með slembnu PIN-númeri eða engu, fær kóða án PIN-númers.
 
@@ -198,6 +198,8 @@ Hnútur í gegnsærri stillingu er tækið fyrir annað forrit, eins og meshtast
 Meðan gegnsæ stilling er kveikt kemur í stað skrifgluggans skilaboð um að sending sé óvirk, og endursending eða viðbrögð eru hafnað með sömu ástæðu. Svar sem er skrifað í skilaboðatilkynningu er líka hafnað, og tilkynning segir hvers vegna.
 
 Þú getur líka breytt stillingunni á **Stillingar → LoRa**, á kortinu **Ítarlegt**, fyrir hnútinn sem þú ert tengd/ur við. Að slökkva þar er staðfest á sama hátt: tilkynningin les stillinguna til baka og tilkynnir niðurstöðuna. Að kveikja er líka staðfest: vistun klárast þegar hnúturinn tilkynnir að gegnsæ stilling sé kveikt. Fastbúnaður sem styður ekki gegnsæja stillingu hunsar stillinguna, og vistunin segir það þá.
+
+Ef þú skiptir um rásir með tengli eða QR-kóða, eða flytur inn stillingarskrá, helst gegnsæi hamurinn óbreyttur á hnútnum.
 
 ## Aðlagandi tilkynningar
 

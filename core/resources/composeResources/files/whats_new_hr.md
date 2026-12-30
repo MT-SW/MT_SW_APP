@@ -1,7 +1,12 @@
-# 7 | Verzija v7 (2.8.6)
+# 7 | Verzija v7 (2.8.7)
 ## new | Nove funkcije
 - **Vlastite slike uređaja.** Aplikacija ima ugrađene naše crteže uređaja i više ne preuzima slike s interneta. Dodir na sliku u pojedinostima čvora prikazuje je na cijelom zaslonu (kod nekih uređaja prednja i stražnja strana).
 - **Lozinka za Multiplexer TCP/BT (zadano isključeno).** MT_SW funkcije → Centar za povezivanje → Multiplexer TCP/BT → „Pristupna lozinka“. Aplikacije MT_SW, službene aplikacije i službena web-stranica traže je same; drugi programi to možda ne znaju i tada se neće povezati.
+- **Zapisnik paketa prikazuje vezu.** Svaki unos pokazuje je li paket stigao putem Bluetootha, mreže ili kabela, kada je ta veza počela i je li radio čuo paket prije nego što se aplikacija povezala.
+- **Grafikoni (sve verzije):** prekid kada je čvor utihnuo, obojene zone ocjene na grafikonima s granicama, opisi grafikona za čitače zaslona i izvoz na svakom zaslonu s mjerenjima.
+- **Oznaka s imenom od 70 mm** za pisač Niimbot B1.
+- **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
+- **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
 - Iz pojedinosti čvora uklonjen je odjeljak „Želim jedan“ s poveznicama na trgovine.
 - Zaslon „Device links“ uklonjen je iz postavki.
@@ -10,6 +15,12 @@
 - Polje za poruku manje je prozirno dok pišete.
 - Kartica čvora: „Samo ikone (bez oznaka)“ sada obuhvaća i skokove i kanal, a kad nema mjesta, oznake nestaju i kanal ostaje u retku skokova. Pregled rasporeda čvora prikazuje preko kojeg uređaja čvor dolazi.
 - Uklonjeni su 3D modeli uređaja zajedno s bananom za usporedbu veličine (sva prava na modele su pridržana). Pregled zaslona uređaja bez vlastite palete boja sada je crno-bijel.
+- „Ne spremaj“ u popisu zadržavanja isključuje zapisnik paketa; „Obriši zapisnike“ briše zapisnike svih radija.
+- Grafikoni telemetrije i izvozi obuhvaćaju najnovijih 10.000 očitanja umjesto 5.000, a zasloni s mjerenjima otvaraju se lakše.
+- Tijekom povezivanja vidite što se učitava i koliko je čvorova već stiglo.
+- Otpor plina prikazuje se u kΩ.
+- Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
+- Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
 - Razgovor (sve verzije): pri otvaranju razgovora jedna po jedna ulaze samo nove poruke, zajedno s vašima poslanima između njih; pročitane se više ne pomiču ponovno.
 - Signal se svuda ocjenjuje kao na popisu čvorova, prema presetu i postavkama radija (i ručnim), umjesto fiksnih granica: u Zdravlju mreže i njezinu izvješću, na tragu SNR-a na karti, u datoteci KML i u prikazu horizonta.
@@ -20,6 +31,13 @@
 - Računalo: nakon pogreške prozora aplikacija ga sama ponovno izrađuje umjesto da prikaže „Unknown error” i ostavi ga neosvježenim.
 - Preglednik: slike uređaja više ne izlaze crne.
 - Računalo: promjena razlučivosti, odspajanje zaslona ili prebacivanje prozora više ne blokiraju aplikaciju, prozor se ne otvara sićušan, a puno podataka ne koči pokretanje.
+- MQTT posrednik više se ne odspaja kada je zaslon isključen (Android).
+- Sigurnosna kopija podataka aplikacije napravljena starijom verzijom može se vratiti.
+- Uvoz postavki i kanala više ne mijenja prozirni način rada na uređaju.
+- Karta traceroute više se ne zamrzava na velikoj mesh mreži, a ljestvica više nije skrivena ispod alatne trake karte.
+- Izvoz zapisnika više ne troši memoriju, a neuspjeli izvoz ili izvješće prikazuje poruku.
+- Prozor radnji za poruku ostaje otvoren kada stigne nova poruka.
+- Zaslon čvora ponovno se uživo ažurira nakon ponovnog povezivanja.
 # 6 | Verzija v6 (2.8.6)
 ## new | Nove funkcije
 - **Zasebni prozor za uređaj (računalo i preglednik).** Ispod kartice spremljenog uređaja u „Poveži“ nalazi se „Otvori u zasebnom prozoru“ (u pregledniku „Otvori u novoj kartici“): cijela aplikacija s tim uređajem, s vlastitim postavkama i poviješću, koje mogu započeti s kopijom glavnog prozora. Jedan uređaj radi u jednom prozoru odjednom. Nije provjereno na uređaju. Dok je otvoren tako, ne može se odabrati ni povezati nigdje drugdje (na njegovom mjestu piše „Otvoreno u zasebnom prozoru“). Nakon zatvaranja tog prozora ili kartice uređaj se može ponovno odabrati u glavnom prozoru (nakon „Odspoji“ ostaje odspojeno). Na kartici takvog uređaja su dva gumba: crveni „Zatvori prozor“ i „Odspoji“, koji odspaja i zatvara taj prozor. AI modeli s motorima te preuzeti teren i zgrade zajednički su svim prozorima, pa se ništa ne preuzima dvaput; u zasebnom prozoru brisanje ih najprije traži potvrdu. Model preuzet u jednom prozoru odmah se vidi u ostalima, a model koji koristi drugi prozor ne može se izbrisati. „Obriši sve podatke aplikacije“ u glavnom prozoru upozorava na otvorene zasebne prozore i zatvara ih prije brisanja. Zasebni prozor prikazuje ista tri mjesta kao glavni (samo za pregled), a nepročitane poruke uređaja otvorenog zasebno ne broje se u glavnom prozoru. Zasebni prozor nema popis uređaja i ništa ne dodaje: njegov uređaj ima samo „Zatvori prozor“ i „Odspoji“, a glavni prozor upravlja svime. „Odspoji“ u zasebnom prozoru ga također zatvara; izgubljena veza ne. Uređaj koji je trenutno prikazan u prozoru nema gumb „Otvori u zasebnom prozoru“. Za ostale uređaje svaki prozor pokazuje gdje su upravo sada: prikazani u glavnom ili drugom prozoru, rade u pozadini ili su odspojeni. Glavni prozor uvijek drži vezu s uređajem, a zasebni je koristi preko njega, pa otvaranje ili zatvaranje prozora nikad ne odspaja uređaj. Glavni prozor mora ostati otvoren, a firmver radija ažurira se iz glavnog prozora.

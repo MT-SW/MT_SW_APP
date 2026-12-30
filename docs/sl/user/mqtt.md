@@ -2,7 +2,7 @@
 title: MQTT
 parent: Uporabniški priročnik
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Iskalnik samo naroča in ničesar ne objavlja. Izbrana tema napolni polje korens
 Če vaše vozlišče nima lastnega dostopa do interneta, lahko kot prehod MQTT uporabi to aplikacijo. Vklopite **MQTT omogočen** in **Posrednik MQTT odjemalca** v konfiguraciji modula. Aplikacija nato posreduje promet MQTT med vozliščem in posrednikom prek internetne povezave vašega telefona ali računalnika.
 
 Stikalo **MQTT posrednik v tej aplikaciji** na vrhu zaslona z nastavitvami MQTT pokaže, ali ta posrednik teče, in ga lahko takoj izklopite (ali znova zaženete), brez urejanja in ponovnega shranjevanja nastavitev MQTT vozlišča. Korenska tema, ki vsebuje `+` ali `#`, ustavi posrednika s sporočilom **MQTT ustavljen: korenska tema vsebuje + ali #. Odstranite jo v nastavitvah MQTT.** Odstranite znak, shranite nastavitve MQTT in posrednika znova vklopite, ko se vozlišče ponovno poveže.
+
+Na Androidu aplikacija drži telefon budnega, dokler je rele povezan z brokerjem, zato sporočila še naprej prenašajo tudi pri ugasnjenem zaslonu. To porabi več baterije. Izklopite stikalo, kadar rele ne potrebujete.
 
 ### Privzeti javni posrednik
 

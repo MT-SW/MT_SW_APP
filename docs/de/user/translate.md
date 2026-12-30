@@ -2,7 +2,7 @@
 title: Die App übersetzen
 parent: Benutzerhandbuch
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Wie die App und ihre Dokumentation über Crowdin übersetzt werden und welche Richtlinien für Übersetzungsbeiträge gelten.
 aliases:
   - translate

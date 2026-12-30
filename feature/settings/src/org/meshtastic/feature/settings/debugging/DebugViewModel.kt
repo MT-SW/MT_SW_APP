@@ -29,27 +29,38 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.common.util.nowInstant
 import org.meshtastic.core.domain.usecase.settings.SetMeshLogSettingsUseCase
+import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.model.getTracerouteResponse
+import org.meshtastic.core.model.util.decodeOrNull
+import org.meshtastic.core.model.util.isNodeDbReplay
+import org.meshtastic.core.model.util.toReadableString
 import org.meshtastic.core.repository.MeshLogPrefs
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.debug_clear
 import org.meshtastic.core.resources.debug_clear_logs_confirm
+import org.meshtastic.core.resources.log_retention_days
+import org.meshtastic.core.resources.log_retention_off_confirm
 import org.meshtastic.core.ui.util.AlertManager
 import org.meshtastic.core.ui.viewmodel.safeLaunch
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
@@ -267,21 +278,32 @@ class DebugViewModel(
         filterManager.updateFilteredLogs(logs)
     }
 
+    /** Keeps logs for [days], turning logging back on when it was off. */
     fun setRetentionDays(days: Int) {
         setMeshLogSettingsUseCase.setRetentionDays(days)
         _retentionDays.value = days.coerceIn(MeshLogPrefs.MIN_RETENTION_DAYS, MeshLogPrefs.MAX_RETENTION_DAYS)
+        _loggingEnabled.value = true
     }
 
-    fun setLoggingEnabled(enabled: Boolean) {
-        setMeshLogSettingsUseCase.setLoggingEnabled(enabled)
-        _loggingEnabled.value = enabled
+    /** Asks before turning logging off, because that deletes the stored log. */
+    fun requestLoggingOff() {
+        if (!_loggingEnabled.value) return
+        alertManager.showAlert(
+            titleRes = Res.string.log_retention_days,
+            messageRes = Res.string.log_retention_off_confirm,
+            onConfirm = {
+                setMeshLogSettingsUseCase.turnLoggingOff()
+                _loggingEnabled.value = false
+            },
+        )
     }
 
-    suspend fun loadLogsForExport(): ImmutableList<UiMeshLog> = withContext(ioDispatcher) {
-        val unbounded = meshLogRepository.getAllLogsUnbounded().first()
-        val logs = if (unbounded.isEmpty()) meshLogRepository.getAllLogs().first() else unbounded
-        toUiState(logs)
+    /** Every stored log, newest first, read and rendered a page at a time so the export never holds them all. */
+    fun logsForExport(): Flow<UiMeshLog> = flow {
+        val toUi = uiMeshLogMapper()
+        emitAll(meshLogRepository.readAllLogsNewestFirst().map(toUi))
     }
+        .flowOn(ioDispatcher)
 
     init {
         Logger.d { "DebugViewModel created" }
@@ -300,7 +322,10 @@ class DebugViewModel(
         Logger.d { "DebugViewModel cleared" }
     }
 
-    private fun toUiState(databaseLogs: List<MeshLog>): ImmutableList<UiMeshLog> {
+    private fun toUiState(databaseLogs: List<MeshLog>): ImmutableList<UiMeshLog> =
+        databaseLogs.map(uiMeshLogMapper()).toImmutableList()
+
+    private fun uiMeshLogMapper(): (MeshLog) -> UiMeshLog {
         // Snapshot the node DB once per decode pass, not once per row. With up to
         // DEFAULT_MAX_LOGS (5000) rows and meshes that can carry hundreds/thousands of nodes
         // (see push_fake_nodedb), re-materializing `nodeDBbyNum.values.toList()` inside the
@@ -308,18 +333,20 @@ class DebugViewModel(
         // re-decode thrash described above.
         val nodeList = nodeRepository.nodeDBbyNum.value.values.toList()
         val myNodeNum = nodeRepository.myNodeInfo.value?.myNodeNum
-        return databaseLogs
-            .map {
-                UiMeshLog(
-                    uuid = it.uuid,
-                    messageType = it.message_type,
-                    formattedReceivedDate = DateFormatter.formatDateTime(it.received_date),
-                    logMessage = annotateMeshLogMessage(it, nodeList, myNodeNum),
-                    decodedPayload = decodePayloadFromMeshLog(it, nodeRepository),
-                    deviceLogLine = deviceLogLine(it),
-                )
-            }
-            .toImmutableList()
+        return {
+            UiMeshLog(
+                uuid = it.uuid,
+                messageType = it.message_type,
+                formattedReceivedDate = DateFormatter.formatDateTime(it.received_date),
+                logMessage = annotateMeshLogMessage(it, nodeList, myNodeNum),
+                decodedPayload = decodePayloadFromMeshLog(it, nodeRepository),
+                deviceLogLine = deviceLogLine(it),
+                link = it.session?.link,
+                formattedConnectedDate = it.session?.let { session -> DateFormatter.formatDateTime(session.startedAt) },
+                // Only a packet the radio delivered has a sequence; older entries do not say which they were.
+                isReplay = it.sequence != null && it.meshPacket?.isNodeDbReplay() == true,
+            )
+        }
     }
 
     /** Serial-console style line for a firmware [LogRecord] entry, or null for any other log type. */
@@ -426,11 +453,9 @@ class DebugViewModel(
         alertManager.showAlert(
             titleRes = Res.string.debug_clear,
             messageRes = Res.string.debug_clear_logs_confirm,
-            onConfirm = { deleteAllLogs() },
+            onConfirm = setMeshLogSettingsUseCase::clearLogs,
         )
     }
-
-    fun deleteAllLogs() = safeLaunch(context = ioDispatcher, tag = "deleteAllLogs") { meshLogRepository.deleteAll() }
 
     @Immutable
     data class UiMeshLog(
@@ -441,6 +466,12 @@ class DebugViewModel(
         val decodedPayload: String? = null,
         /** For device log records: "L/source: message" like the radio's serial console; null for other types. */
         val deviceLogLine: String? = null,
+        /** How the radio that delivered or sent this entry was connected, or null when the entry does not say. */
+        val link: InterfaceId? = null,
+        /** When that connection started. */
+        val formattedConnectedDate: String? = null,
+        /** The radio heard this packet before the app connected and passed it on from its node database. */
+        val isReplay: Boolean = false,
     )
 
     val presetFilters: List<String>

@@ -2,7 +2,7 @@
 title: Solmun mittarit
 parent: Käyttöopas
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Jokaisen solmun raportoima perustieto käyttötilasta:
 
 Laitemittareilla ei ole kortteja solmun tietonäytöllä. Käytä sen rivin kaaviopainiketta avataksesi Laitemittarit-näytön, jossa akun varaustaso, jännite, ChUtil ja AirUtil on piirretty ajan yli ja jokainen lukema — käyttöaika mukaan lukien — on listattu aikaleimoineen alapuolella. Valitse aikaväli näytön yläosasta ja käytä sovelluspalkin tallennuskuvaketta viedäksesi näkyvän historian CSV-muodossa.
 
-> 💡 **Vinkki:** Missä ryhmä näyttää kortteja — Ympäristö, Ilmanlaatu ja Teho — paina korttia pitkään kopioidaksesi sen arvon leikepöydälle. Kaavionäytöllä nipistä zoomataksesi aikaakselia.
+Telemetrian kaaviot, luettelot ja viennit kattavat solmun viimeiset 10 000 mittausta, jotka pakettiloki säilyttää. Sitä vanhemmista **Kaikki** kertoo tämän aikavälien alla.
+
+> 💡 **Vinkki:** Missä luokka näyttää kortteja — Ympäristö, Ilmanlaatu ja Virta —, kosketa korttia pitkään kopioidaksesi sen arvon leikepöydälle. Kaavionäkymässä nipistä zoomataksesi aikaakselia. Viivan katko tarkoittaa, että solmu oli hiljaa tavallista pidempään, ja piste on mittaus, jolla on katko molemmilla puolilla.
 
 ## Ympäristömittarit
 
@@ -58,7 +60,7 @@ Ympäristöanturidata (vaatii yhteensopivan laitteiston):
 | Kaasuvastus | BME680 |
 | IAQ (ilmanlaatu) | BME680 |
 
-Ympäristömittareista piirretään aikakaaviot, yksi kaavio yksikköä kohti, pinottuina: lämpötila, kosteus, paine, ja jokainen muu solmun raportoima lukema saa oman kaavionsa, jossa yksikkö on Y-akselilla. Kosteus ja maaperän kosteus kulkevat 0–100 %:n välillä. Yksikkö ilman dataa ei saa kaaviota.
+Ympäristömittauksia piirretään ajan suhteen, yksi kaavio yksikköä kohden, pinottuina: lämpötila, kosteus, paine ja jokainen muu solmun raportoima lukema saavat oman kaavionsa, jossa yksikkö on Y-akselilla. Kosteus ja maaperän kosteus kulkevat 0–100 %. Yksikölle ilman dataa ei tule kaaviota. Kaasuvastus on kΩ:ssa ja se on pois päältä, kunnes solmu raportoi siitä johdetun IAQ:n. Napauta sen sirua näyttääksesi sen.
 
 BME680:n **IAQ (sisäilman laatu)** -indeksi on yksi 0–500+ arvo, joka lasketaan kaasuvastuksesta, ja se näytetään seitsemän kaistan asteikolla. Jokaisella kaistalla on väri ja nimi:
 
@@ -71,6 +73,8 @@ BME680:n **IAQ (sisäilman laatu)** -indeksi on yksi 0–500+ arvo, joka lasketa
 | 201–250 | Voimakkaasti saastunut |
 | 251–350 | Erittäin saastunut |
 | 351 ja yli | Äärimmäisen saastunut |
+
+IAQ-kaavio varjostaa nämä vyöhykkeet viivan takana.
 
 Solmun tietonäytöllä **IAQ**-laatta johtaa ympäristölukemia. Se näyttää arvon kaistan nimen kanssa, kuten **120 (Hieman saastunut)**, kaistan värillä, ja gradienttipalkki merkitsee arvon kohdan asteikolla. Napauta sitä avataksesi selitteen.
 
@@ -96,7 +100,7 @@ Indeksit tulevat ensin, sitten CO₂ ja sen jälkeen raakahiukkaslukemat: AQI, V
 | CO₂-lämpötila | °C / °F | CO₂-anturin itsensä raportoima lämpötila (esim. SCD4x) |
 | CO₂-kosteus | % | CO₂-anturin raportoima suhteellinen kosteus |
 
-CO₂-lukemat on värikoodattu vakavuuden mukaan, jotta ilmanlaadun voi lukea yhdellä silmäyksellä:
+CO₂-lukemat on väritetty vakavuuden mukaan, jotta ilmanlaadun voi lukea yhdellä silmäyksellä. Tumma tila käyttää samojen värien vaaleampia sävyjä:
 
 | Kaista | CO₂-alue (ppm) | Väri |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂-lukemat on värikoodattu vakavuuden mukaan, jotta ilmanlaadun voi lukea yh
 **Ilmanlaatumittarit**-rivi on aina listattu solmun tietonäytöllä; sen kaaviopainike näkyy, kun solmu on raportoinut ilmanlaatutelemetriaa. Ilmanlaatu-näkymästä voit:
 
 - Valita **aikavälin** kaavioille. Hiukkaslukemat jakavat yhden akselin, joka on skaalattu niin, että nollalukemat pysyvät näkyvissä, ja CO₂:lla on oma akselinsa oikealla, jotta se ei tasoita niitä.
-- Suodattaa **mittarivalinnoilla** — näkyviin tulevat vain mittarit, joissa on dataa. Kun lokissa on AQI, kaavio alkaa indekseistä ja CO₂:sta, ja hiukkaslukemat pysyvät pois kaaviosta ja niiden lokimerkinnöistä, joissa on AQI. Valinnan, jonka kytket päälle tai pois, tila säilyy, kun avaat näkymän seuraavan kerran; Ympäristö-kaavion selitteen valinnat toimivat samoin.
+- Suodata **mittaritsipeillä** — näkyviin tulevat vain mittarit, joilla on dataa. Kun lokissa on AQI, kaavio alkaa indekseistä ja CO₂:sta, ja hiukkaslukemat jäävät kaavion ulkopuolelle sekä AQI:n sisältävien lokimerkintöjen ulkopuolelle. Kun kaaviossa on vain AQI, VOC, NOx tai CO₂, sen vakavuusvyöhykkeet varjostavat taustan. Sirun, jonka kytket päälle tai pois, tila säilyy seuraavalla näkymän avauskerralla; Ympäristö-kaavion selitesirut toimivat samalla tavalla.
 - Napauttaa solmun tietonäytöllä **AQI**-, **VOC-indeksi**- tai **NOx-indeksi**-laattaa avataksesi sen selitteen.
 - **Päivitä / pyydä** viimeisin ilmanlaatutelemetria.
 - **Vie CSV-muotoon** analysoitavaksi taulukkolaskennassa.
@@ -141,7 +145,7 @@ Signaalin laatu arvioidaan **SNR:stä suhteessa aktiivisen LoRa-modeemin esiaset
 
 Katso [Signaalimittarin ymmärtäminen](signal-meter) täydestä selityksestä.
 
-Yhdistetyn solmusi paikalliset tilastot näkyvät myös Signaalin laatu -osiossa, kun ne ovat saatavilla. Nämä lokit sisältävät kohinatason, liikennelaskurit, välityslaskurit, verkossa olevien solmujen määrät ja käyttöajan. Kohinatason kaaviossa on katkoviiva −85 dBm:n kohdalla, joka auttaa tunnistamaan vilkkaan RF-ympäristön.
+Yhdistetyn solmun paikalliset tilastot näkyvät myös Signaalin laadussa, kun niitä on. Nämä lokit sisältävät kohinatason, liikennelaskurit, releen laskurit, verkossa olevien solmujen määrän ja käyntiajan. Kohinatason kaaviossa on katkoviivainen vertailuviiva kohdassa −85 dBm, joka auttaa tunnistamaan vilkkaan radioympäristön. Kun SNR on kaaviossa, nimetyt viivat näyttävät, mistä LoRa-esiasetuksesi arviot Hyvä, Tyydyttävä ja Huono alkavat.
 
 - **Pyydä** — pyydä yhdistetyltä solmulta tuore Paikalliset tilastot -telemetriaraportti
 - **Tyhjennä** — poista kyseisen solmun Paikalliset tilastot -lokit
@@ -198,7 +202,7 @@ Näyttää, mitkä solmut tietty solmu voi suoraan kuulla, mikä on hyödyllist�
 
 ## Isäntämittarit
 
-Solmut, jotka käyttävät MT_SW:tä Linux-isännällä, kuten Raspberry Pi:llä, raportoivat isännän oman kunnon — vapaan muistin, vapaan levytilan, yhden, viiden ja viidentoista minuutin kuormituskeskiarvot sekä sen, kuinka kauan isäntä on ollut käynnissä. **Isäntämittarit**-rivi on aina listattu; sen kaaviopainike näkyy, kun solmu on raportoinut ne.
+Solmut, joilla MT_SW toimii Linux-isännällä, kuten Raspberry Pi:llä, raportoivat isännän oman kunnon: vapaan muistin, vapaan levytilan, yhden, viiden ja viidentoista minuutin kuormien keskiarvot sekä sen, kuinka kauan isäntä on ollut päällä. Kuormapalkki on täynnä kuormalla 1,00. **Isännän mittarit** -rivi on aina luettelossa; sen kaaviopainike ilmestyy, kun solmu on raportoinut ne.
 
 ## PAX-mittarit
 

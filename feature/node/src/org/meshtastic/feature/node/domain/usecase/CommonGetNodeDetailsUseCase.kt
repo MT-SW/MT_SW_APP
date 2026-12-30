@@ -90,15 +90,15 @@ class CommonGetNodeDetailsUseCase(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Suppress("LongMethod", "CyclomaticComplexMethod")
-    override operator fun invoke(nodeId: Int): Flow<NodeDetailUiState> =
+    override operator fun invoke(nodeId: Int, maxTelemetry: Int): Flow<NodeDetailUiState> =
         nodeRepository.effectiveLogNodeId(nodeId).flatMapLatest { effectiveNodeId ->
-            buildFlow(nodeId, effectiveNodeId, fullHistory = true, sources = NodeLogSource.ALL)
+            buildFlow(nodeId, effectiveNodeId, fullHistory = true, sources = NodeLogSource.ALL, maxTelemetry)
         }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    override fun forSources(nodeId: Int, sources: Set<NodeLogSource>): Flow<NodeDetailUiState> =
+    override fun forSources(nodeId: Int, sources: Set<NodeLogSource>, maxTelemetry: Int): Flow<NodeDetailUiState> =
         nodeRepository.effectiveLogNodeId(nodeId).flatMapLatest { effectiveNodeId ->
-            buildFlow(nodeId, effectiveNodeId, fullHistory = true, sources = sources)
+            buildFlow(nodeId, effectiveNodeId, fullHistory = true, sources = sources, maxTelemetry)
         }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -141,6 +141,7 @@ class CommonGetNodeDetailsUseCase(
         effectiveNodeId: Int,
         fullHistory: Boolean,
         sources: Set<NodeLogSource>,
+        maxTelemetry: Int,
     ): Flow<NodeDetailUiState> {
         val nodeFlow =
             nodeRepository.nodeDBbyNum.map { it[nodeId] ?: Node.createFallback(nodeId, "") }.distinctUntilChanged()
@@ -153,7 +154,7 @@ class CommonGetNodeDetailsUseCase(
                 logSource(
                     fullHistory,
                     meshLogRepository.getTelemetryFromLimited(effectiveNodeId, TELEMETRY_ITEMS),
-                    meshLogRepository.getTelemetryFrom(effectiveNodeId),
+                    meshLogRepository.getTelemetryFrom(effectiveNodeId, maxTelemetry),
                     needed = NodeLogSource.TELEMETRY in sources,
                 ),
                 logSource(
@@ -355,6 +356,7 @@ class CommonGetNodeDetailsUseCase(
                     canRequestNeighborInfo = identity.profile.module_config?.neighbor_info?.enabled == true,
                     isFahrenheit = temperatureUnit == TemperatureUnit.FAHRENHEIT,
                     displayUnits = displayUnits,
+                    isTelemetryCut = logs.telemetry.size >= maxTelemetry,
                     deviceMetrics = logs.telemetry.filter { it.device_metrics != null },
                     localStats = logs.telemetry.filter { it.local_stats != null },
                     powerMetrics = logs.telemetry.filter { it.power_metrics != null },

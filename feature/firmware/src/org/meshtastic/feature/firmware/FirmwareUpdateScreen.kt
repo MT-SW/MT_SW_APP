@@ -323,6 +323,7 @@ import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.icon.Wifi
 import org.meshtastic.core.ui.theme.LocalMonospaceFontFamily
 import org.meshtastic.core.ui.util.KeepScreenOn
+import org.meshtastic.core.ui.theme.primaryText
 import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
@@ -3034,7 +3035,7 @@ internal fun ProgressContent(
             Text(
                 text = hint.asString(),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.primaryText,
                 textAlign = TextAlign.Center,
             )
         }
@@ -3251,7 +3252,7 @@ internal fun SuccessState(wasLowSpeedTransfer: Boolean = false, deviceWasWiped: 
         Spacer(Modifier.height(24.dp))
         Text(
             FirmwareUpdateStage.Done.title().asString(),
-            color = MaterialTheme.colorScheme.primary,
+            color = MaterialTheme.colorScheme.primaryText,
             style = MaterialTheme.typography.headlineLarge,
             textAlign = TextAlign.Center,
         )

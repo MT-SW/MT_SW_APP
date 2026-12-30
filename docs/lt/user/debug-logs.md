@@ -2,7 +2,7 @@
 title: Derinimo žurnalai
 parent: Naudotojo vadovas
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Derinimo skydelį atverkite per **Nustatymai → Išplėstiniai → Derinimo sky
 
 Jei teikiate pranešimą, eksportuokite žurnalus (žr. [Eksportavimas](#eksportavimas)) ir pridėkite `.txt` failą prie pranešimo: MT_SW klaidas praneškite per **Nustatymai → Pranešti apie klaidą ar idėją** (mūsų Discord, grupės ir mesh); tik tada, kai klaida pasireiškia ir originalioje programoje, galite ją pranešti [Meshtastic-Android problemų sekimo sistemoje](https://github.com/meshtastic/Meshtastic-Android/issues). Žurnalo įrašas, apimantis problemos momentą, paverčia „neveikia“ į kažką, ką kūrėjas iš tikrųjų gali atsekti.
 
-## Dvi skiltys
+## Trys skirtukai
 
 Derinimo skydelyje yra keturios skirtukai (**Įrenginio žurnalai** – MT_SW papildymas):
 
@@ -32,12 +32,14 @@ Skirtukuose **Paketai** ir **Programos žurnalai** yra po savo mygtuką **ekspor
 
 ## Paketų peržiūra
 
-Skirtuke **Paketai** išvardyti kiekvienas įrašytas paketas; palieskite jį, kad išskleistumėte, įskaitant iššifruotą turinį, jei jis yra.
+Skirtuke **Packets** rodomas kiekvienas įrašytas paketas; paspauskite jį, kad išsiskleistų, įskaitant iššifruotą turinį, jei jis yra. Po jo tipu nurodoma, kaip prisijungė radijo modulis (**Bluetooth**, **Network**, **Serial** arba **Demo Mode**) ir kada prasidėjo ryšys, o paketui, kurį radijo modulis girdėjo prieš programai prisijungiant, rodoma **Replayed by the radio**. Įrašai, padaryti versija iki 2.8.7, šios informacijos neturi.
 
 - **Paieška** – įrašykite **Ieškoti žurnaluose…**, kad paryškintumėte atitikmenis, ir juos peršokite rodyklėmis.
 - **Filtrai** – pridėkite savo teksto filtrus arba pasirinkite iš **Parengtų filtrų**: savo mazgo ID, transliacijos adresą `!ffffffff`, `decoded`, šiandienos datą ir kiekvieno prievado pavadinimą. Atitikties jungiklis perjungia tarp atitikties bet kuriam filtrui ir atitikties visiems.
-- **Nustatymai** – krumpliaračio piktograma rodo **Saugoti mesh žurnalus**, kuris įjungia arba išjungia paketų įrašymą į žurnalą, ir **MeshLog saugojimo laikotarpis** – nuo vienos valandos iki metų arba **Niekada neištrinti žurnalų**.
-- **Išvalyti žurnalus** – šiukšliadėžės piktograma pašalina visus išsaugotus paketus po patvirtinimo.
+- **Settings** (Nustatymai) — krumpliaračio piktograma rodo **Packet log** (Paketų žurnalas): nuo vienos valandos iki metų, **Keep forever** (Laikyti visada) arba **Don't store** (Nesaugoti). Pasirinkus nesaugoti ir patvirtinus, ištrinami visų radijo modulių įrašyti paketai ir nauji nebeįrašomi. Pakartotinai pasirinkus laikotarpį žurnalas vėl įjungiamas. Mazgų grafikai, pozicijų takai ir traceroute sudaromi iš šio žurnalo.
+- **Clear Logs** (Išvalyti žurnalus) — šiukšlinės piktograma pašalina visų radijo modulių įrašytus paketus, patvirtinus. Nauji paketai vis tiek įrašomi.
+
+Android ir darbalaukio programose kiekvienas radijo modulis turi savo paketų žurnalą. **Clear Logs** ir **Don't store** išvalo visus. Trumpesnis laikotarpis iš karto taikomas radijo moduliui, kurį naudojate, o kito radijo modulio žurnalui – maždaug per valandą po perjungimo į jį.
 
 ## Programos žurnalų peržiūra
 
@@ -64,6 +66,8 @@ Veidrodžiui reikia programinės įrangos, naujesnės nei 2.8.2, mazge, kuriame 
 ## Eksportavimas
 
 Palieskite **atsisiuntimo** piktogramą, kad išsaugotumėte dabartinius žurnalus į failą. Programa pirmiausia parodo įspėjimą apie failo turinį – patvirtinkite jį, tada sistemos failų naršyklėje pasirinkite, kur failas bus išsaugotas. Failas pavadinamas laiko žyma (pavyzdžiui, `meshtastic_logcat_20260701_143312.txt`), todėl pakartotiniai eksportai niekada neperrašo vienas kito. Tas pats įspėjimas taikomas ir skirtuko **Paketai** eksportui. Po įspėjimo programa paklausia formato: tekstinio arba JSON (tie patys duomenys, be raktų ir slaptažodžių, struktūrizuota forma) paketų žurnalams, įrenginio žurnalams ir logcat.
+
+Didelis paketų žurnalas įrašomas ilgokai. Jei **Packets** eksportas sustoja per vidurį, failas baigiasi eilute **Export stopped early: older entries are missing** (Eksportas nutrauktas anksti: trūksta senesnių įrašų). Eksportuokite dar kartą, kad gautumėte visą žurnalą.
 
 Pridėkite tą failą prie pranešimo (žr. aukščiau, kur jį siųsti).
 

@@ -2,7 +2,7 @@
 title: Čvorovi
 parent: Korisnički priručnik
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Dijeljenje vlastitog kontakta na ovaj način označava ga kao osobno provjeren, 
 
 Na Android telefonu s Bluetoothom, **Ispiši naljepnicu** u istom okviru ispisuje kontakt kao oznaku s imenom na pisaču naljepnica Niimbot D110 punjenom 12 mm izrezanim naljepnicama ili na Niimbot B1 punjenom izrezanim naljepnicama širine 50 mm. Oznaka nosi QR kod kontakta, kratki i dugi naziv te ID čvora. Na D110 kratki naziv koji je jedan emoji stoji desno kao pribadača, a dugi naziv postaje veliki redak.
 
-List za ispis prikazuje naljepnicu kako će se ispisati. Odaberite **Duljina naljepnice** prema roli: 30 mm ili 40 mm na D110, gdje 40 mm naljepnica dodaje zaglavlje, te 30 mm, 50 mm okruglu ili 80 mm na B1. B1 ispisuje karticu sa zaglavljem preko vrha, nazivima i ID-om čvora lijevo i QR kodom desno; kartica od 80 mm je ista, samo veća. Okrugla naljepnica ima traku preko vrha, kratki naziv iznad QR koda, a dugi naziv i ID čvora ispod. List raspoređuje naljepnicu za D110 sve dok se B1 ne poveže, a od tada za pisač koji je zadnji korišten. Uključite pisač, zatvorite aplikaciju Niimbot ako je otvorena, i dodirnite pisač kad se pojavi pod **Pisač**, zatim dodirnite **Ispiši**. Aplikacija pamti duljinu i pisač i ponovno se spaja na taj pisač sljedeći put kad je on uključen i list otvoren. Pisač ima vlastitu Bluetooth vezu, pa Vaš čvor ostaje povezan.
+Pregled ispisa prikazuje naljepnicu kakva će se ispisati. Odaberite **Duljina naljepnice** prema roli: 30 mm ili 40 mm na D110, gdje naljepnica od 40 mm dodaje traku zaglavlja, te 30 mm, okrugla 50 mm, 70 mm ili 80 mm na B1. B1 ispisuje karticu s trakom zaglavlja na vrhu, nazivima i ID-om čvora lijevo i QR kodom desno; kartica od 80 mm ista je, samo veća. Okrugla naljepnica ima traku na vrhu, kratki naziv iznad QR koda, a dugi naziv i ID čvora ispod. Naljepnica od 70 mm ispisuje se kao samoljepljiva značka: riječi trake velike na vrhu, dugi naziv ispod njih, kratki naziv velik uz QR kod, a ID čvora u traci uz dno. Pregled raspoređuje naljepnicu za D110 dok se ne poveže B1, a od tada za pisač koji je zadnji korišten. Uključite pisač, zatvorite aplikaciju Niimbot ako je otvorena, dodirnite pisač kad se pojavi pod **Pisač**, pa dodirnite **Ispiši**. Aplikacija pamti duljinu i pisač te se ponovno povezuje s tim pisačem sljedeći put kad je uključen i kad je pregled otvoren. Pisač ima vlastitu Bluetooth vezu, pa vaš čvor ostaje povezan.
 
 Dugi naziv koji bi QR kod učinio pregustim za skeniranje skraćuje se samo unutar koda, ne na naljepnici. Naziv predug za naljepnicu reže se s tri točkice (…). Kad pisač stane, list kaže zašto, npr. otvoren poklopac ili nema naljepnica.
 

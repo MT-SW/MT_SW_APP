@@ -24,14 +24,19 @@ import org.meshtastic.core.resources.connection_failure_bluetooth_or_location_un
 import org.meshtastic.core.resources.connection_failure_bluetooth_unavailable
 import org.meshtastic.core.resources.connection_failure_out_of_range
 import org.meshtastic.core.resources.connection_failure_unreachable
+import org.meshtastic.core.resources.connection_phase_handshake_channels
 import org.meshtastic.core.resources.connection_phase_handshake_config
+import org.meshtastic.core.resources.connection_phase_handshake_module_config
 import org.meshtastic.core.resources.connection_phase_handshake_nodes
 import org.meshtastic.core.resources.node_restarting
+import org.meshtastic.core.resources.not_connected
 import org.meshtastic.core.resources.reconnecting
+import org.meshtastic.feature.connections.ui.components.NodeListProgress
 import org.meshtastic.feature.connections.ui.components.RetryCountdown
 import org.meshtastic.feature.connections.ui.components.toConnectionStatusDetail
 import org.meshtastic.sdk.ConfigPhase
 import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.sdk.HandshakeProgress
 import org.meshtastic.sdk.MeshtasticException
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -98,6 +103,35 @@ class ConnectionStatusDetailTest {
     }
 
     @Test
+    fun `the config step follows what the radio has sent so far`() {
+        // Firmware's order: channels, config, module config (PhoneAPI.cpp).
+        fun step(configs: Int = 0, moduleConfigs: Int = 0, channels: Int = 0) =
+            ConnectionState.Configuring(ConfigPhase.Stage1, 0f)
+                .toConnectionStatusDetail(now, HandshakeProgress(configs, moduleConfigs, channels, 1, 120))
+                .status
+
+        assertEquals(Res.string.connection_phase_handshake_config, step())
+        assertEquals(Res.string.connection_phase_handshake_channels, step(channels = 3))
+        assertEquals(Res.string.connection_phase_handshake_config, step(channels = 8, configs = 2))
+        assertEquals(
+            Res.string.connection_phase_handshake_module_config,
+            step(channels = 8, configs = 10, moduleConfigs = 1),
+        )
+    }
+
+    @Test
+    fun `the node count drops a total the radio has already passed`() {
+        fun nodes(received: Int, expected: Int?) = ConnectionState.Configuring(ConfigPhase.Stage2, 0.5f)
+            .toConnectionStatusDetail(now, HandshakeProgress(10, 17, 8, received, expected))
+            .nodes
+
+        assertEquals(NodeListProgress(47, 120), nodes(received = 47, expected = 120))
+        assertEquals(NodeListProgress(120, 120), nodes(received = 120, expected = 120))
+        assertEquals(NodeListProgress(121, null), nodes(received = 121, expected = 120))
+        assertEquals(NodeListProgress(47, null), nodes(received = 47, expected = null))
+    }
+
+    @Test
     fun `a drop during an expected restart reads as the restart with no failure`() {
         val state = ConnectionState.Reconnecting(outOfRange, attempt = 1)
 
@@ -114,6 +148,24 @@ class ConnectionStatusDetailTest {
         assertEquals(Res.string.connection_failed, detail.status)
         assertEquals(Res.string.connection_failure_out_of_range, detail.failure)
         assertTrue(detail.canConnect)
+    }
+
+    @Test
+    fun `a disconnected selected device is stopped and offers to connect`() {
+        val detail = ConnectionState.Disconnected.toConnectionStatusDetail(now)
+
+        assertEquals(Res.string.not_connected, detail.status)
+        assertNull(detail.retry)
+        assertNull(detail.failure)
+        assertTrue(detail.canConnect)
+    }
+
+    @Test
+    fun `a disconnect during an expected restart stays in progress`() {
+        val detail = ConnectionState.Disconnected.toConnectionStatusDetail(now, restartExpected = true)
+
+        assertEquals(Res.string.node_restarting, detail.status)
+        assertFalse(detail.canConnect)
     }
 
     @Test

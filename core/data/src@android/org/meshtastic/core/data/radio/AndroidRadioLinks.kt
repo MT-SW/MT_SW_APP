@@ -127,6 +127,7 @@ class AndroidRadioLinks(
         scope,
         ble = true,
         prepare = { awaitBluetooth() },
+        failureReason = ::bleFailureReason,
         // Nothing to schedule after a firmware update: every connect already refreshes the service table.
         gattCache = {
             Logger.i { "Bluetooth service table will be refreshed on the next connect, as on every one" }

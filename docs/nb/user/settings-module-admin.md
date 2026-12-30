@@ -2,7 +2,7 @@
 title: Innstillinger — moduler og admin
 parent: User Guide
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Konfigurer valgfrie funksjonsmoduler (MQTT, telemetri, hurtigmeldinger, TAK og mer) og utfør administrasjon av enheten.
 aliases:
   - modules
@@ -277,7 +277,7 @@ Fjernadministrasjon endrer en annen nodes innstillinger over mesh-nettet. Målno
 
 ### Enhetshandlinger
 
-**Settings → Administration** inneholder engangshandlinger, der hver krever bekreftelse i en dialog:
+**Innstillinger → Administrasjon** har engangshandlinger, hver bak en bekreftelsesdialog som navngir noden den skal nå:
 
 | Handling | Hva den gjør |
 |---|---|
@@ -303,7 +303,8 @@ ikke nodens innstillinger.
 
 - **Back up app data** lagrer disse dataene i en fil som er oppkalt etter noden og datoen. Den inneholder også turer med bilder, lagrede resultater fra planleggeren, enhetshistorikken, lagrede utbredelsesområder, importerte kartlag og assistentens samtaler og minne. Gjenoppretting legger dem til og sletter ikke de andre (listen over resultater fra planleggeren og historikken til samme enhet hentes fra kopien). Nedlastede kart, terreng, bygninger og modeller er ikke med i kopien.
 - **Restore app data** erstatter appens meldinger og noder for den noden med en sikkerhetskopi, etter en bekreftelse. Den godtar bare
-  en uskadet sikkerhetskopi laget av en app med samme databaseversjon. Gjenopprettingen trer i kraft
+  bekreftelse. Den godtar en uskadet sikkerhetskopi fra denne versjonen av appen eller en eldre, men ikke
+  fra en versjon med en nyere database.
   etter at du har startet appen på nytt og koblet til den noden igjen.
 
 Begge kobler først fra noden, etter å ha spurt, og virker på dataene til noden som var tilkoblet.
@@ -350,8 +351,8 @@ bare når din egen node er valgt. Den inneholder, i rekkefølge:
 - **Language**, **Theme** og **Units**. Foruten lys, mørk og dynamisk har **Theme** to **black and white**-temaer (lys: hvit bakgrunn og mørk tekst, mørk: svart bakgrunn og lys tekst). I dem er hele appen i gråtoner, inkludert signal, diagrammer, nodefarger og kartet. Dialoger og menyer kan fortsatt vise noen farger. **Units** er metrisk, imperisk eller følger systemet, og er
   innstillingen [Units & Locale](units-and-locale) sender deg til.
 - **Show full message timestamps**.
-- **Device DB cache limit**, som bestemmer hvor mye historikk som beholdes.
-- **Export rangetest packets**, **Export all packets** og **Export node database**.
+- **Device DB cache limit** (Grense for enhetens DB-mellomlager), som setter hvor mange radioers databaser som blir liggende på denne enheten. Over grensen slettes databasen til radioen som er brukt sist, meldinger inkludert.
+- **Export rangetest packets** (Eksporter rekkeviddetestpakker), **Export all packets** (Eksporter alle pakker) og **Export node database** (Eksporter nodedatabase). De to pakkefilene slutter med kolonnene **link**, **connected** og **replay**: hvordan radioen var tilkoblet, når tilkoblingen startet, og om radioen hørte pakken før appen koblet til. De er tomme på rader loggført av en versjon før 2.8.7.
 - **Node Layout** — hvor mye detalj hver rad i nodelisten viser.
 - **Wi-Fi Provisioning for mPWRD-OS** — se [Connections](connections).
 - **Message Filter** — skjuler innkommende meldinger som inneholder ord du lister opp. Uten konfigurerte ord

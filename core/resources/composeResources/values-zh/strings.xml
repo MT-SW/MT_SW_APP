@@ -294,8 +294,6 @@
     <string name="debug_search_clear">清除搜索</string>
     <string name="debug_search_next">下一匹配</string>
     <string name="debug_search_prev">上一匹配</string>
-    <string name="debug_store_logs_summary">禁用以跳过将msh日志写入磁盘。</string>
-    <string name="debug_store_logs_title">储存mesh日志</string>
     <string name="debug_tab_app_logs">应用日志</string>
     <string name="debug_tab_packets">数据包</string>
     <!-- DEEP -->
@@ -1634,4 +1632,25 @@
     <string name="save_qr_image">保存二维码</string>
     <string name="qr_code_saved">二维码已保存</string>
     <string name="qr_code_save_failed">无法保存二维码</string>
+    <string name="a11y_node_muted">已静音</string>
+    <string name="chart_series_summary">%1$s：最新 %2$s，最低 %3$s，最高 %4$s</string>
+    <string name="connection_phase_handshake_channels">正在加载频道</string>
+    <string name="connection_phase_handshake_module_config">正在加载模块配置</string>
+    <string name="connection_phase_handshake_nodes_of">正在加载节点列表（%1$d / %2$d）</string>
+    <string name="connection_phase_handshake_nodes_received">正在加载节点列表（%1$d）</string>
+    <string name="debug_log_connected">已连接 %1$s</string>
+    <string name="debug_log_replay">由电台重放</string>
+    <string name="debug_logcat_status_empty">未捕获到此进程的应用日志。进程可能已重启，或日志已轮转。</string>
+    <string name="debug_logcat_status_failed">日志捕获失败（退出代码 %1$d）。</string>
+    <string name="debug_logcat_status_incomplete">日志捕获在输出被完全读取前结束。下方条目可能被截断。</string>
+    <string name="debug_logcat_status_timed_out">日志捕获在 logcat 完成前停止。下方条目可能不完整。</string>
+    <string name="debug_logcat_status_unstartable">此设备上无法启动日志捕获。</string>
+    <string name="discovery_export_failed">无法导出报告</string>
+    <string name="log_retention_off">不保存</string>
+    <string name="log_retention_off_confirm">这将永久删除所有电台已保存的数据包日志，并停止保存新数据包。节点图表、位置轨迹和路由追踪均基于这些日志生成。</string>
+    <string name="metrics_export_failed">导出失败</string>
+    <string name="metrics_export_failed_detail">无法写入文件。</string>
+    <string name="mqtt_server_not_mqtt">服务器未以 MQTT 协议响应。请检查代理地址、端口和 TLS 设置。</string>
+    <string name="telemetry_history_cut">仅显示最新的 %1$d 条读数。数据包日志中可能保存了更早的读数。</string>
+    <string name="traceroute_round_trip_description">从发送路由追踪请求到收到响应之间的时间（秒）。</string>
 </resources>

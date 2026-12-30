@@ -1,7 +1,12 @@
-# 7 | Version v7 (2.8.6)
+# 7 | Version v7 (2.8.7)
 ## new | New features
 - **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
 - **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
+- **The packet log shows the connection.** Each entry shows whether it came over Bluetooth, network or cable, when that connection started, and whether the radio heard the packet before the app connected.
+- **Charts (all versions):** a gap where a node went quiet, colored rating bands on charts with limits, chart descriptions for screen readers, and export on every metrics screen.
+- **70 mm name tag** on the Niimbot B1 printer.
+- **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
+- **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
 - The “I want one” section with shop links is removed from node details.
 - The “Device Links” screen is removed from Settings.
@@ -10,6 +15,12 @@
 - The message field is less see-through while you are writing.
 - Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
 - The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.
+- “Don’t store” in the retention list turns the packet log off; “Clear logs” clears the logs of all radios.
+- Telemetry charts and exports cover the newest 10,000 readings instead of 5,000, and metrics screens open lighter.
+- While connecting you see what is loading and how many nodes have arrived.
+- Gas resistance is shown in kΩ.
+- The packet log takes less space, and connecting writes fewer entries.
+- The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
 - Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.
 - The signal is rated everywhere as on the node list, by the radio's preset and settings (manual ones too) instead of fixed limits: in Network health and its report, on the SNR track on the map, in the KML file and in the horizon view.
@@ -20,6 +31,13 @@
 - Desktop: after a window error the app rebuilds the window itself instead of showing “Unknown error” and leaving it not redrawn.
 - Browser: device pictures no longer come out black.
 - Desktop: changing the resolution, unplugging a screen or switching windows no longer hangs the app, the window no longer opens tiny, and a lot of data no longer stalls the start.
+- The MQTT proxy no longer disconnects with the screen off (Android).
+- An app data backup made by an older version can be restored.
+- Importing settings and channels no longer changes transparent mode on the device.
+- The traceroute map no longer freezes on a large mesh, and the scale bar is no longer hidden under the map toolbar.
+- Exporting logs no longer uses up memory, and a failed export or report shows a message.
+- The message actions window stays open when a new message arrives.
+- The node screen updates live again after reconnecting.
 # 6 | Version v6 (2.8.6)
 ## new | New features
 - **A separate window for a device (computer and browser).** Under a device's card in “Connect” there is “Open in a separate window” (in the browser “in a new tab”): the whole app with that device, with its own settings and history, which can start as a copy of the main window's. One device works in one window at a time. While it is open like that, it cannot be chosen or connected anywhere else (its place says “Opened in a separate window”); after the window is closed it can be chosen in the main one again (after “Disconnect” it stays disconnected). The separate window shows the same three places as the main one (view only), and unread messages of a device opened separately are not counted in the main window. The separate window has no device list and adds nothing: its own device has only “Close window” and “Disconnect”, and the main window manages everything. “Disconnect” in the separate window also closes it; a lost link does not. The device shown in the window has no such button. For the other devices every window shows where they are right now: shown in the main or another window, working in the background, or disconnected. The main window always holds the link to the device and the separate one uses it through it, so opening or closing a window never disconnects the device. The main window has to stay open, and radio firmware is updated from the main one. The card of such a device has two buttons: a red “Close window”, and “Disconnect”, which disconnects and closes that window. AI models with their engines and the downloaded terrain and buildings are shared by all windows, so nothing is downloaded twice; in a separate window, deleting them asks first. A model downloaded in one window shows up in the others, and a model another window is using cannot be deleted. “Erase all app data” in the main window warns about open separate windows and closes them before deleting. Not tested on a device.

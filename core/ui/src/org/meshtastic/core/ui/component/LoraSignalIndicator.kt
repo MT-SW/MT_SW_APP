@@ -125,6 +125,10 @@ enum class Quality(
     GOOD(Res.string.good, Res.drawable.ic_signal_cellular_4_bar, { colorScheme.StatusOnline }),
 }
 
+/** [Quality.color] for text. MT_SW keeps the icon colours: they are our palette, not the original's yellow and orange. */
+val Quality.textColor: Color
+    @Composable get() = color()
+
 private const val SIZE_ICON_DP = 16
 private const val SIGNAL_ICON_FADE_MS = 300
 
@@ -236,5 +240,16 @@ fun determineSignalQuality(snr: Float, modemPreset: ModemPreset?, rssi: Int? = n
         effective > bands.fair -> Quality.FAIR
         effective >= bands.bad -> Quality.BAD
         else -> Quality.NONE
+    }
+}
+
+/** The lowest SNR rated this quality on [modemPreset], or null for [Quality.NONE]. */
+fun Quality.minSnr(modemPreset: ModemPreset?): Float? {
+    val bands = modemPreset.snrBands()
+    return when (this) {
+        Quality.GOOD -> bands.good
+        Quality.FAIR -> bands.fair
+        Quality.BAD -> bands.bad
+        Quality.NONE -> null
     }
 }

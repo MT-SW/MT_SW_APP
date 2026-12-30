@@ -462,4 +462,25 @@
     <string name="save_qr_image">QR-code opslaan</string>
     <string name="qr_code_saved">QR-code opgeslagen</string>
     <string name="qr_code_save_failed">QR-code kon niet worden opgeslagen</string>
+    <string name="a11y_node_muted">gedempt</string>
+    <string name="chart_series_summary">%1$s: laatste %2$s, laagste %3$s, hoogste %4$s</string>
+    <string name="connection_phase_handshake_channels">Kanalen laden</string>
+    <string name="connection_phase_handshake_module_config">Moduleconfiguratie laden</string>
+    <string name="connection_phase_handshake_nodes_of">Nodelijst laden (%1$d van %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Nodelijst laden (%1$d)</string>
+    <string name="debug_log_connected">Verbonden %1$s</string>
+    <string name="debug_log_replay">Opnieuw verstuurd door de radio</string>
+    <string name="debug_logcat_status_empty">Er zijn geen applicatielogs vastgelegd voor dit proces. Het is mogelijk opnieuw gestart of de logs zijn geroteerd.</string>
+    <string name="debug_logcat_status_failed">Logboekregistratie mislukt (afsluitcode %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Logboekregistratie is beëindigd voordat de uitvoer volledig was gelezen. De onderstaande items kunnen zijn afgekapt.</string>
+    <string name="debug_logcat_status_timed_out">Logboekregistratie is gestopt voordat logcat klaar was. De onderstaande items kunnen onvolledig zijn.</string>
+    <string name="debug_logcat_status_unstartable">Logboekregistratie kon op dit apparaat niet starten.</string>
+    <string name="discovery_export_failed">Het rapport kon niet worden geëxporteerd</string>
+    <string name="log_retention_off">Niet opslaan</string>
+    <string name="log_retention_off_confirm">Dit verwijdert permanent de opgeslagen pakketlogs van alle radioapparaten en stopt met het opslaan van nieuwe pakketten. Nodegrafieken, positiesporen en traceroutes worden uit deze logs opgebouwd.</string>
+    <string name="metrics_export_failed">Exporteren mislukt</string>
+    <string name="metrics_export_failed_detail">Het bestand kon niet worden geschreven.</string>
+    <string name="mqtt_server_not_mqtt">De server antwoordde niet met MQTT. Controleer het brokeradres, de poort en de TLS-instelling.</string>
+    <string name="telemetry_history_cut">De nieuwste %1$d metingen worden getoond. In het pakketlog kunnen oudere metingen staan.</string>
+    <string name="traceroute_round_trip_description">De tijd in seconden tussen het verzenden van het traceroute-verzoek en het ontvangen van het antwoord.</string>
 </resources>

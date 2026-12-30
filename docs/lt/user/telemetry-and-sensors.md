@@ -136,7 +136,7 @@ Oro kokybės duomenis galima peržiūrėti kaip informacijos korteles mazgo info
 
 1. Eikite į **Mazgai** ir pasirinkite mazgą.
 2. Skiltyje **Telemetrija** kiekvienam rodiklio tipui rodoma eilutė — Įrenginys, Aplinka, Oro kokybė, Galia, Pagrindinis kompiuteris, PAX ir kitos — nepriklausomai nuo to, ar šis mazgas tai pranešė. Eilutė užsipildo rodmenimis ir įgauna diagramos mygtuką, kai mazgas tokio tipo telemetriją atsiuntė. Tuščia eilutė reiškia, kad nieko neatėjo, o ne tai, kad jutiklio nėra. **Dirva ir vanduo** yra išimtis: jos eilutė atsiranda tik tada, kai mazgas pateikia dirvos ar vandens rodmenis.
-3. Eilutės diagramos mygtuku atverkite to rodiklio istoriją, kur galite pasirinkti laiko intervalą. Įrenginio, Aplinkos, Oro kokybės, Galios, Signalo kokybės ir Pozicijos ekranai taip pat savo rodmenis gali eksportuoti kaip CSV.
+3. Norėdami atidaryti to rodiklio istoriją, kurioje galite pasirinkti laiko intervalą, spauskite eilutės grafiko mygtuką. Kiekvienas iš šių ekranų taip pat eksportuoja savo istoriją į CSV.
 
 ![Mazgo informacijos ekranas su atidarytu telemetrijos diagramos veiksmų meniu](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

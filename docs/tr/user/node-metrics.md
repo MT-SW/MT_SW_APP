@@ -2,7 +2,7 @@
 title: Düğüm ölçümleri
 parent: Kullanım Kılavuzu
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Her düğümün bildirdiği temel çalışma bilgileri:
 
 Cihaz ölçümlerinin düğüm ayrıntı ekranında kartı yoktur. Satırındaki grafik düğmesini kullanarak Cihaz ölçümleri ekranını açın; burada pil seviyesi, gerilim, ChUtil ve AirUtil zaman içinde çizilir ve her okuma — çalışma süresi dahil — altında zaman damgasıyla listelenir. Ekranın üstünden bir zaman aralığı seçin ve görünür geçmişi CSV olarak dışa aktarmak için uygulama çubuğundaki kaydet simgesini kullanın.
 
-> 💡 **İpucu:** Ortam, Hava kalitesi ve Güç gibi kartların gösterildiği kategorilerde, bir kartın değerini panoya kopyalamak için kartı basılı tutun. Bir grafik ekranında zaman eksenini yakınlaştırmak için iki parmakla çimdikleyin.
+Telemetrinin grafikleri, listeleri ve dışa aktarımları, paket kaydının bir nod için tuttuğu en yeni 10.000 ölçümü kapsar. Bunun ötesinde **All** bu durumu zaman aralıklarının altında belirtir.
+
+> 💡 **Tip:** Bir kategori kart gösterdiğinde — Environment, Air Quality ve Power — bir karta dokunup basılı tutarak değerini panoya kopyalayabilirsiniz. Bir grafik ekranında zaman eksenini yakınlaştırmak için iki parmakla çimdikleyin. Bir çizgideki kesinti, nodun olağandan uzun süre sustuğu anlamına gelir; nokta ise iki tarafında da kesinti olan bir ölçümdür.
 
 ## Ortam ölçümleri
 
@@ -58,7 +60,7 @@ Cihaz ölçümlerinin düğüm ayrıntı ekranında kartı yoktur. Satırındaki
 | Gaz direnci | BME680 |
 | IAQ (Hava kalitesi) | BME680 |
 
-Ortam ölçümleri zaman içinde grafiğe dökülür; birim başına bir grafik, üst üste yığılmış olarak: sıcaklık, nem, basınç ve düğümün bildirdiği her diğer okuma kendi grafiğini alır ve Y ekseninde birimi gösterir. Nem ve toprak nemi 0 ile 100% arasında çalışır. Verisi olmayan bir birim için grafik oluşturulmaz.
+Ortam ölçümleri zamana göre grafiklenir; birim başına bir grafik, üst üste yerleşik olarak. Sıcaklık, nem, basınç ve nodun bildirdiği diğer her ölçüm kendi grafiğini alır; birim Y ekseninde gösterilir. Nem ve toprak nemi 0 ile %100 arasında değişir. Verisi olmayan bir birim grafik almaz. Gaz direnci kΩ cinsindendir; nod, ondan hesaplanan IAQ değerini bildirirken kapalı başlar. Göstermek için çipine dokunun.
 
 BME680 **IAQ (İç Hava Kalitesi)** indeksi, gaz direncinden türetilen tek bir 0–500+ değeridir ve yedi bantlık bir ölçekte gösterilir. Her bandın bir rengi ve bir etiketi vardır:
 
@@ -71,6 +73,8 @@ BME680 **IAQ (İç Hava Kalitesi)** indeksi, gaz direncinden türetilen tek bir 
 | 201–250 | Yoğun kirli |
 | 251–350 | Ciddi derecede kirli |
 | 351 ve üzeri | Aşırı derecede kirli |
+
+IAQ grafiği, çizginin arkasında bu bantları gölgeler.
 
 Düğümün ayrıntı ekranında **IAQ** kutucuğu, ortam okumalarının başında yer alır. Değeri bandının etiketiyle birlikte gösterir, örneğin **120 (Hafif kirli)**, bandın renginde; değerin ölçekte nerede durduğunu gösteren bir gradyan çubuğuyla birlikte. Açıklamayı görmek için dokunun.
 
@@ -96,7 +100,7 @@ Hava kalitesi, partikül maddesi, gaz indeksi ya da CO₂ sensörü takılı dü
 | CO₂ sıcaklığı | °C / °F | CO₂ sensörünün kendisinin bildirdiği sıcaklık (ör. SCD4x) |
 | CO₂ nemi | % | CO₂ sensörünün bildirdiği bağıl nem |
 
-CO₂ okumaları, hava kalitesini bir bakışta okuyabilmeniz için önem derecesine göre renklendirilir:
+CO₂ ölçümleri, havanın kalitesini bir bakışta okuyabilmeniz için önem derecesine göre renklendirilir. Koyu mod aynı renklerin daha açık tonlarını kullanır:
 
 | Bant | CO₂ aralığı (ppm) | Renk |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂ okumaları, hava kalitesini bir bakışta okuyabilmeniz için önem derece
 **Hava kalitesi ölçümleri** satırı, düğüm ayrıntı ekranında her zaman listelenir; grafik düğmesi, düğüm hava kalitesi telemetrisi bildirdikten sonra görünür. Hava kalitesi görünümünden şunları yapabilirsiniz:
 
 - Grafikler için bir **zaman aralığı** seçin. Partikül okumaları, sıfır değerlerin görünür kalması için ölçeklenmiş tek bir eksen paylaşır; CO₂ ise onları düzleştirmemesi için sağdaki kendi ekseninde yer alır.
-- **Metrik çiplerle** filtreleyin — yalnızca verisi olan metrikler gösterilir. Günlükte bir AQI olduğunda grafik indekslerle ve CO₂ ile başlar; partikül okumaları grafikte ve AQI içeren günlük girişlerinin dışında kalır. Açtığınız ya da kapattığınız bir çip, bir sonraki açışınızda da aynı şekilde kalır; Ortam grafiğinin açıklama çipleri de aynı şekilde çalışır.
+- **metric chips** ile filtreleyin — yalnızca verisi olan ölçümler gösterilir. Kayıtta bir AQI varsa grafik indekslerle ve CO₂ ile başlar; partikül ölçümleri grafiğin dışında ve AQI olan kayıt girdilerinin dışında kalır. Yalnızca AQI, VOC, NOx veya CO₂ grafiğe alındığında, önem bantları arka planı gölgeler. Açıp kapattığınız bir çip, görünümü bir sonraki açışınızda da aynı kalır; Environment grafiğinin açıklama çipleri de aynı şekilde çalışır.
 - Düğüm ayrıntı ekranındaki **AQI**, **VOC İndeksi** ya da **NOx İndeksi** kutucuğuna dokunarak açıklamasını açın.
 - En son hava kalitesi telemetrisini **yenileyin / isteyin**.
 - Bir elektronik tabloda analiz için **CSV olarak dışa aktarın**.
@@ -141,7 +145,7 @@ Sinyal kalitesi, sabit eşiklere göre değil, **etkin LoRa modem ön ayarının
 
 Tüm açıklama için [Sinyal ölçerin anlaşılması](signal-meter) sayfasına bakın.
 
-Bağlı düğümünüzden gelen Yerel İstatistikler de mevcut olduğunda Sinyal kalitesi bölümünde gösterilir. Bu günlükler gürültü tabanını, trafik sayaçlarını, aktarma sayaçlarını, çevrimiçi düğüm sayılarını ve çalışma süresini içerir. Gürültü tabanı grafiği, yoğun bir RF ortamını belirlemeye yardımcı olmak için −85 dBm'de kesik çizgili bir referans çizgisi kullanır.
+Bağlı nodunuzdan gelen yerel istatistikler, varsa Signal Quality içinde de gösterilir. Bu kayıtlarda gürültü tabanı, trafik sayaçları, röle sayaçları, çevrimiçi nod sayıları ve çalışma süresi bulunur. Gürültü tabanı grafiği, meşgul bir RF ortamını belirlemeye yardımcı olmak için −85 dBm'de kesikli bir referans çizgisi kullanır. SNR grafiklendiğinde, etiketli çizgiler LoRa ön ayarınız için Good, Fair ve Bad derecelendirmelerinin nerede başladığını gösterir.
 
 - **İste** — bağlı düğümden taze bir Yerel İstatistikler telemetri raporu isteyin
 - **Temizle** — o düğüm için Yerel İstatistikler günlüklerini kaldırın
@@ -198,7 +202,7 @@ Belirli bir düğümün doğrudan neleri duyabildiğini gösterir; mesh topoloji
 
 ## Ana bilgisayar ölçümleri
 
-Linux ana bilgisayarında, örneğin bir Raspberry Pi'de MT_SW çalıştıran düğümler, ana bilgisayarın kendi sağlığını bildirir — boş bellek, boş disk alanı, bir, beş ve on beş dakikalık yük ortalamaları ve ana bilgisayarın ne kadardır açık olduğu. **Ana bilgisayar ölçümleri** satırı her zaman listelenir; grafik düğmesi, bir düğüm bunları bildirdikten sonra görünür.
+Raspberry Pi gibi bir Linux sunucusunda MT_SW çalıştıran nodlar, sunucunun kendi durumunu bildirir: boş bellek, boş disk alanı, bir, beş ve on beş dakikalık yük ortalamaları ve sunucunun ne kadar süredir açık olduğu. Yük çubuğu 1.00 yükte dolu olur. **Host Metrics** satırı her zaman listelenir; grafik düğmesi ise bir nod bunları bildirdiğinde görünür.
 
 ## PAX ölçümleri
 

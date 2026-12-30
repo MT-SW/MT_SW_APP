@@ -2,7 +2,7 @@
 title: Métriques des nœuds
 parent: Guide de l'utilisateur
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Tableaux de bord de télémétrie pour chaque nœud du mesh — santé de l'appareil, capteurs d'environnement, qualité de l'air, qualité du signal, énergie, traceroute et historique de position.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Informations de fonctionnement de base transmises par chaque nœud :
 
 Les métriques de l'appareil n'ont pas de cartes sur l'écran de détails du nœud. Utilisez le bouton graphique de sa ligne pour ouvrir l'écran des métriques de l'appareil, où le niveau de batterie, la tension, ChUtil et AirUtil sont tracés dans le temps, et chaque mesure — durée de fonctionnement incluse — est listée avec son horodatage en dessous. Choisissez une période en haut de l'écran, et utilisez l'icône d'enregistrement dans la barre d'application pour exporter l'historique visible au format CSV.
 
-> 💡 **Astuce :** Lorsqu'une catégorie affiche des cartes — Environnement, Qualité de l'air et Énergie — restez appuyé sur une carte pour copier sa valeur dans le presse-papiers. Sur un écran de graphique, pincez pour zoomer sur l'axe du temps.
+Les graphiques, listes et exports de télémétrie couvrent les 10 000 dernières mesures que le journal des paquets conserve pour un nœud. Au-delà, **Tout** l'indique sous les intervalles de temps.
+
+> 💡 **Astuce :** Lorsqu'une catégorie affiche des cartes (Environnement, Qualité de l'air et Énergie), maintenez une carte appuyée pour copier sa valeur dans le presse-papiers. Sur un écran de graphique, pincez pour zoomer sur l'axe du temps. Une coupure dans une ligne signifie que le nœud est resté silencieux plus longtemps que d'habitude, et un point est une mesure isolée entre deux coupures.
 
 ## Métriques d'environnement
 
@@ -58,7 +60,7 @@ Données des capteurs d'environnement (nécessite un matériel compatible) :
 | Résistance au gaz | BME680 |
 | IAQ (qualité de l'air) | BME680 |
 
-Les métriques d'environnement sont tracées dans le temps, un graphique par unité, empilés : la température, l'humidité, la pression, et chaque autre mesure transmise par le nœud ont leur propre graphique avec l'unité sur l'axe Y. L'humidité et l'humidité du sol vont de 0 à 100 %. Une unité sans données n'a pas de graphique.
+Les mesures environnementales sont représentées dans le temps, un graphique par unité, empilés : la température, l'humidité, la pression et chaque autre valeur transmise par le nœud ont chacune leur graphique, avec l'unité sur l'axe Y. L'humidité et l'humidité du sol vont de 0 à 100 %. Une unité sans données n'a pas de graphique. La résistance au gaz est exprimée en kΩ et est désactivée tant que le nœud transmet l'IAQ, qui en est dérivé. Touchez sa puce pour l'afficher.
 
 L'indice **IAQ (qualité de l'air intérieur)** du BME680 est une valeur unique de 0 à 500+ dérivée de la résistance au gaz, affichée sur une échelle de sept niveaux. Chaque niveau a une couleur et un libellé :
 
@@ -71,6 +73,8 @@ L'indice **IAQ (qualité de l'air intérieur)** du BME680 est une valeur unique 
 | 201–250 | Fortement pollué |
 | 251–350 | Gravement pollué |
 | 351 et plus | Extrêmement pollué |
+
+Le graphique IAQ colore ces bandes derrière la courbe.
 
 Sur l'écran de détails d'un nœud, la tuile **IAQ** est en tête des mesures d'environnement. Elle affiche la valeur avec son libellé de niveau, par exemple **120 (Légèrement pollué)**, dans la couleur du niveau, avec une barre dégradée qui indique où la valeur se situe sur l'échelle. Appuyez dessus pour ouvrir la légende.
 
@@ -96,7 +100,7 @@ Les indices viennent en premier, puis le CO₂, puis les mesures brutes de parti
 | Température CO₂ | °C / °F | Température transmise par le capteur de CO₂ lui-même (par exemple SCD4x) |
 | Humidité CO₂ | % | Humidité relative transmise par le capteur de CO₂ |
 
-Les mesures de CO₂ sont colorées selon leur gravité pour lire la qualité de l'air d'un coup d'œil :
+Les mesures de CO₂ sont colorées selon leur gravité, pour lire la qualité de l'air d'un coup d'œil. Le mode sombre utilise des teintes plus claires des mêmes couleurs :
 
 | Niveau | Plage de CO₂ (ppm) | Couleur |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Les mesures de CO₂ sont colorées selon leur gravité pour lire la qualité de
 La ligne **Métriques de qualité de l'air** est toujours listée sur l'écran de détails du nœud ; son bouton graphique apparaît dès que le nœud a transmis de la télémétrie de qualité de l'air. Depuis la vue Qualité de l'air, vous pouvez :
 
 - Choisir une **période** pour les graphiques. Les mesures de particules partagent un axe commun, mis à l'échelle pour que les valeurs nulles restent visibles, et le CO₂ a son propre axe à droite pour ne pas aplatir les autres.
-- Filtrer avec les **puces de métriques** — seules les métriques ayant des données sont affichées. Lorsque le journal contient un AQI, le graphique démarre sur les indices et le CO₂, et les mesures de particules restent hors du graphique et hors des entrées de journal qui ont un AQI. Une puce que vous activez ou désactivez le reste lorsque vous rouvrez la vue ; les puces de légende du graphique Environnement fonctionnent de la même façon.
+- Filtrez avec les **puces de mesures** : seules les mesures ayant des données sont affichées. Lorsque le journal contient un AQI, le graphique commence sur les indices et le CO₂, et les mesures de particules restent hors du graphique et des entrées du journal qui ont un AQI. Lorsque l'AQI, le COV, les NOx ou le CO₂ sont seuls sur le graphique, leurs bandes de gravité colorent l'arrière-plan. Une puce activée ou désactivée le reste à la prochaine ouverture de la vue ; les puces de légende du graphique Environnement fonctionnent de la même façon.
 - Appuyer sur la tuile **AQI**, **Indice COV** ou **Indice NOx** de l'écran de détails du nœud pour ouvrir sa légende.
 - **Actualiser / demander** la dernière télémétrie de qualité de l'air.
 - **Exporter en CSV** pour une analyse dans un tableur.
@@ -141,7 +145,7 @@ La qualité du signal est notée à partir du **SNR par rapport au seuil de dém
 
 Voir [Comprendre le mesureur de signal](signal-meter) pour l'explication complète.
 
-Les statistiques locales de votre nœud connecté sont aussi affichées dans la qualité du signal lorsqu'elles sont disponibles. Ces journaux comprennent le bruit de fond, les compteurs de trafic, les compteurs de relais, le nombre de nœuds en ligne et la durée de fonctionnement. Le graphique du bruit de fond utilise une ligne de référence en pointillés à −85 dBm pour repérer un environnement RF chargé.
+Les statistiques locales de votre nœud connecté sont aussi affichées dans la Qualité du signal lorsqu'elles sont disponibles. Ces journaux comprennent le bruit de fond, les compteurs de trafic, les compteurs de relais, le nombre de nœuds en ligne et la durée de fonctionnement. Le graphique du bruit de fond utilise une ligne de référence en tirets à −85 dBm pour repérer un environnement RF encombré. Lorsque le SNR est représenté, des lignes annotées indiquent où commencent les notes Bon, Moyen et Mauvais pour votre préréglage LoRa.
 
 - **Demander** — demander au nœud connecté un nouveau rapport de télémétrie de statistiques locales
 - **Effacer** — supprimer les journaux de statistiques locales de ce nœud
@@ -198,7 +202,7 @@ Indique quels nœuds un nœud donné peut entendre directement, utile pour compr
 
 ## Métriques de l'hôte
 
-Les nœuds qui exécutent MT_SW sur un hôte Linux, comme un Raspberry Pi, transmettent l'état de santé de l'hôte : mémoire libre, espace disque libre, charges moyennes sur une, cinq et quinze minutes, et depuis combien de temps l'hôte fonctionne. La ligne **Métriques de l'hôte** est toujours listée ; son bouton graphique apparaît dès qu'un nœud les a transmises.
+Les nœuds qui exécutent MT_SW sur un hôte Linux, comme un Raspberry Pi, transmettent l'état de santé de l'hôte : mémoire libre, espace disque libre, charges moyennes sur une, cinq et quinze minutes, et durée de fonctionnement. Une barre de charge est pleine à une charge de 1,00. La ligne **Métriques de l'hôte** est toujours listée ; son bouton de graphique apparaît dès qu'un nœud les a transmises.
 
 ## Métriques PAX
 

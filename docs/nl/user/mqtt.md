@@ -2,7 +2,7 @@
 title: MQTT
 parent: Gebruikershandleiding
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Verbind je mesh met internet — MQTT-brokerinstelling, versleutelingslagen en kaartrapportage.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ Hiervoor moet de LoRa-regio zijn ingesteld. Zonder locatie, of op desktop, toont
 Heeft je node geen eigen internettoegang, dan kan hij de app als MQTT-gateway gebruiken. Zet **MQTT ingeschakeld** en **MQTT-clientproxy** aan in de moduleconfiguratie. De app stuurt dan het MQTT-verkeer tussen de node en de broker door via de internetverbinding van je telefoon of computer.
 
 De schakelaar **MQTT-proxy in deze app** bovenaan het MQTT-instellingenscherm laat zien of deze relay draait, en hiermee kun je hem direct uitzetten (of opnieuw starten) zonder de MQTT-configuratie van de node te bewerken en opnieuw op te slaan. Een hoofdonderwerp dat `+` of `#` bevat, stopt de relay met **MQTT gestopt: het hoofdonderwerp bevat + of #. Verwijder het in de MQTT-instellingen.** Verwijder het teken, sla de MQTT-instellingen op, en zet de relay weer aan zodra de node opnieuw verbinding heeft.
+
+Op Android houdt de app de telefoon wakker zolang het relais met de broker verbonden is, zodat berichten ook met het scherm uit doorgegeven worden. Dit gebruikt meer batterij. Zet de schakelaar uit als je het relais niet nodig hebt.
 
 ### Standaard openbare broker
 

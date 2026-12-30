@@ -54,7 +54,6 @@ import com.patrykandpatrick.vico.compose.cartesian.VicoScrollState
 import com.patrykandpatrick.vico.compose.cartesian.axis.Axis
 import com.patrykandpatrick.vico.compose.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
-import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.DateFormatter
@@ -204,6 +203,7 @@ fun PowerMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
                     selectedTimeFrame = timeFrame,
                     availableTimeFrames = availableTimeFrames,
                     onTimeFrameSelected = viewModel::setTimeFrame,
+                    isTelemetryCut = state.isTelemetryCut,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -326,9 +326,6 @@ private fun PowerMetricsChart(
     )
 }
 
-private fun runsOf(data: List<Telemetry>, breakAtGaps: Boolean): List<List<Telemetry>> =
-    if (breakAtGaps) splitAtGaps(data) { it.time } else listOf(data)
-
 /**
  * The current (left axis) and voltage (right axis) line chart of the power metrics log. [currentOf] and [voltageOf]
  * pick the readings out of a telemetry (NaN when absent), so the same chart also draws the voltage and current an
@@ -383,15 +380,19 @@ internal fun PowerLineChart(
             modelProducer.runTransaction {
                 if (currentData.isNotEmpty()) {
                     lineModel {
-                        runsOf(currentData, breakAtGaps).forEach { run ->
-                            series(x = run.map { it.time }, y = run.map { currentOf(it) })
+                        if (breakAtGaps) {
+                            gapSeries(currentData, { it.time }) { currentOf(it) }
+                        } else {
+                            series(x = currentData.map { it.time }, y = currentData.map { currentOf(it) })
                         }
                     }
                 }
                 if (voltageData.isNotEmpty()) {
                     lineModel {
-                        runsOf(voltageData, breakAtGaps).forEach { run ->
-                            series(x = run.map { it.time }, y = run.map { voltageOf(it) })
+                        if (breakAtGaps) {
+                            gapSeries(voltageData, { it.time }) { voltageOf(it) }
+                        } else {
+                            series(x = voltageData.map { it.time }, y = voltageData.map { voltageOf(it) })
                         }
                     }
                 }
@@ -401,14 +402,14 @@ internal fun PowerLineChart(
         val currentLayer =
             rememberConditionalLayer(
                 hasData = currentData.isNotEmpty(),
-                lineProvider = LineCartesianLayer.LineProvider.series(ChartStyling.createBoldLine(currentColor)),
+                lineProvider = gapLineProvider(ChartStyling.createBoldLine(currentColor)),
                 verticalAxisPosition = Axis.Position.Vertical.Start,
             )
 
         val voltageLayer =
             rememberConditionalLayer(
                 hasData = voltageData.isNotEmpty(),
-                lineProvider = LineCartesianLayer.LineProvider.series(ChartStyling.createGradientLine(voltageColor)),
+                lineProvider = gapLineProvider(ChartStyling.createGradientLine(voltageColor)),
                 verticalAxisPosition = Axis.Position.Vertical.End,
             )
 
@@ -419,6 +420,27 @@ internal fun PowerLineChart(
                 modelProducer = modelProducer,
                 modifier = chartModifier,
                 layers = layers,
+                summary =
+                listOfNotNull(
+                    rememberSeriesSummary(
+                        currentLabel,
+                        currentData,
+                        { it.time },
+                        { retrieveCurrent(selectedChannel, it) },
+                        selectedChannel,
+                    ) {
+                        MetricFormatter.current(it.toFloat(), 1)
+                    },
+                    rememberSeriesSummary(
+                        voltageLabel,
+                        voltageData,
+                        { it.time },
+                        { retrieveVoltage(selectedChannel, it) },
+                        selectedChannel,
+                    ) {
+                        MetricFormatter.voltage(it.toFloat(), 2)
+                    },
+                ),
                 startAxis =
                 if (currentData.isNotEmpty()) {
                     VerticalAxis.rememberStart(

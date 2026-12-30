@@ -322,8 +322,6 @@
     <string name="debug_search_clear">Puhasta otsing</string>
     <string name="debug_search_next">Järgmine</string>
     <string name="debug_search_prev">Eelmine</string>
-    <string name="debug_store_logs_summary">Keela võrgusõlme logide kettale kirjutamise vahele jätmine</string>
-    <string name="debug_store_logs_title">Salvesta võrgusõlme logiid</string>
     <string name="debug_tab_app_logs">Rakenduse logi</string>
     <string name="debug_tab_packets">Paketid</string>
     <!-- DEEP -->
@@ -1786,4 +1784,25 @@
     <string name="save_qr_image">Salvesta QR-kood</string>
     <string name="qr_code_saved">QR-kood salvestatud</string>
     <string name="qr_code_save_failed">QR-koodi ei õnnestunud salvestada</string>
+    <string name="a11y_node_muted">vaigistatud</string>
+    <string name="chart_series_summary">%1$s: viimane %2$s, madalaim %3$s, kõrgeim %4$s</string>
+    <string name="connection_phase_handshake_channels">Kanalite laadimine</string>
+    <string name="connection_phase_handshake_module_config">Mooduli seadistuse laadimine</string>
+    <string name="connection_phase_handshake_nodes_of">Sõlmede loendi laadimine (%1$d / %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Sõlmede loendi laadimine (%1$d)</string>
+    <string name="debug_log_connected">Ühendatud %1$s</string>
+    <string name="debug_log_replay">Raadio saatis uuesti</string>
+    <string name="debug_logcat_status_empty">Selle protsessi kohta ei jäädvustatud rakenduse logisid. Protsess on ehk taaskäivitunud või selle logid on ümber rullitud.</string>
+    <string name="debug_logcat_status_failed">Logide jäädvustamine ebaõnnestus (väljumiskood %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Logide jäädvustamine lõppes enne, kui väljund oli täielikult loetud. Allpool olevad kirjed võivad olla lõigatud.</string>
+    <string name="debug_logcat_status_timed_out">Logide jäädvustamine peatus enne, kui logcat lõppes. Allpool olevad kirjed võivad olla puudulikud.</string>
+    <string name="debug_logcat_status_unstartable">Logide jäädvustamist ei saanud selles seadmes käivitada.</string>
+    <string name="discovery_export_failed">Aruannet ei õnnestunud eksportida</string>
+    <string name="log_retention_off">Ära salvesta</string>
+    <string name="log_retention_off_confirm">See kustutab jäädavalt kõigi sinu raadiote salvestatud pakettlogid ja lõpetab uute pakettide salvestamise. Sõlmede graafikud, asukohateed ja marsruudi jälgimised koostatakse nende logide põhjal.</string>
+    <string name="metrics_export_failed">Eksport ebaõnnestus</string>
+    <string name="metrics_export_failed_detail">Faili ei õnnestunud kirjutada.</string>
+    <string name="mqtt_server_not_mqtt">Server ei vastanud MQTT-protokollis. Kontrolli brokeri aadressi, porti ja TLS-i seadistust.</string>
+    <string name="telemetry_history_cut">Näidatakse uusimaid %1$d näitu. Pakettlogi võib sisaldada vanemaid.</string>
+    <string name="traceroute_round_trip_description">Sekundites aeg marsruudi jälgimise päringu saatmise ja vastuse saamise vahel.</string>
 </resources>

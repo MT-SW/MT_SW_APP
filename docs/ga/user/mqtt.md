@@ -2,7 +2,7 @@
 title: MQTT
 parent: Treoir Úsáideora
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Ní dhéanann an cuardaitheoir ach liostáil agus ní fhoilsíonn sé aon rud. N
 Mura bhfuil rochtain idirlín ag do nód féin, is féidir leis an aip a úsáid mar gheata MQTT. Cas air **MQTT Cumasaithe** agus **Seachfhreastalaí MQTT** sa chumraíocht modúil. Ansin athsheolann an aip trácht MQTT idir an nód agus an bróicéir tríd an nasc idirlín atá ag fón nó ríomhaire.
 
 Taispeánann an scoránaí **Seachfhreastalaí MQTT san aip seo** ag barr scáileán socruithe MQTT an bhfuil an t-athsheolta seo ag rith, agus ligeann sé duit é a dhúnadh (nó a atosú) láithreach, gan cumraíocht MQTT an nóid a chur in eagar agus a shábháil arís. Stopann fréamh ábhair ina bhfuil `+` nó `#` an t-athsheolta le **MQTT stoptha: tá + nó # sa fhréamh ábhair. Bain as socruithe MQTT é.** Bain an carachtar, sábháil socruithe MQTT, agus cas ar an athsheolta arís nuair a atnascann an nód.
+
+Ar Android, coinníonn an aip an fón i ndúiseacht fad is atá an athsheachadán nasctha leis an mbróicéir, ionas go leanann teachtaireachtaí ar aghaidh ag cur tríd agus an scáileán as. Caitheann sé níos mó ceallraí. Cas as an athsheachadán nuair nach dteastaíonn sé uait.
 
 ### Bróicéir Poiblí Réamhshocraithe
 

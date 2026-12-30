@@ -2,7 +2,7 @@
 title: 桌面应用
 parent: 使用文档
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ aliases:
 ### Linux
 
 - 从[发布页面](https://github.com/meshtastic/Meshtastic-Android/releases)下载 `.deb`、`.rpm` 或 `.AppImage` 安装包。每种格式都提供 x86_64 和 arm64（aarch64）两个版本。
-- `.deb` 推荐安装 `fonts-noto-color-emoji` 软件包。表情符号由系统字体绘制，因此在没有彩色表情字体的精简桌面系统（例如 Raspberry Pi OS）上，请安装该软件包，否则表情符号会显示为方框。`.rpm` 和 `.AppImage` 没有此推荐。
+- `.deb` 推荐安装 `fonts-noto-color-emoji` 软件包。表情符号使用系统字体绘制，因此在没有彩色表情字体的精简桌面系统（例如 Raspberry Pi OS）上，请安装该包，否则表情符号会显示为方框。它还推荐安装桌面通知所需的 `libnotify4`。`.rpm` 和 `.AppImage` 不包含这些推荐项。
 - 或者从 Flathub 安装：`flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - 或者使用 `./kotlin run -m desktopApp` 从源代码构建。
 
@@ -151,6 +151,12 @@ cd Meshtastic-Android
 - 部分 Android 专属功能（小组件、特定通知渠道）不可用
 - 在配置较低的硬件上运行 Compose Desktop 时，性能可能有所差异。应用的堆内存最多可使用计算机内存的 90%（助手的模型和地图需要空间）；JVM 只占用其实际使用的部分
 - 桌面端不支持 BLE 绑定（配对可以进行，但不绑定）
+
+## 如果应用无法启动
+
+每次启动都会在 MT_SW 数据文件夹（应用保存数据的位置）中写入一个新的 `startup.log`。它列出应用版本、操作系统以及应用已完成的启动步骤。如果某个错误导致应用停止，消息会说明原因和该文件。
+
+请将 `startup.log` 附加到您在[问题跟踪器](https://github.com/MT-SW/MT_SW_APP/issues)上提交的报告中。在再次启动应用之前先复制它，因为下一次启动会替换该文件。
 
 ## 相关主题
 

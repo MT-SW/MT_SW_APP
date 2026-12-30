@@ -2,7 +2,7 @@
 title: Desktop-app
 parent: Gebruikershandleiding
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Installeer en gebruik de MT_SW-desktop-app op Linux, macOS en Windows — verbindingen, functiegelijkheid en sneltoetsen.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Deze pagina beschrijft het installeren van de MT_SW-desktop-app, het verbinden v
 ### Linux
 
 - Download het `.deb`-, `.rpm`- of `.AppImage`-pakket van de [releasepagina](https://github.com/meshtastic/Meshtastic-Android/releases). Elk komt in een x86_64- en een arm64 (aarch64)-versie.
-- Het `.deb`-pakket raadt het pakket `fonts-noto-color-emoji` aan. Emoji worden getekend met de lettertypen van het systeem, dus op een minimaal bureaublad zonder kleuren-emojilettertype, zoals Raspberry Pi OS, installeer je dat of zien emoji eruit als vakjes. Het `.rpm`- en `.AppImage`-pakket bevatten zo'n aanbeveling niet.
+- Het `.deb`-pakket beveelt het pakket `fonts-noto-color-emoji` aan. Emoji worden met de lettertypen van het systeem getekend, dus op een minimaal bureaublad zonder kleuren-emojilettertype, zoals Raspberry Pi OS, installeer je het, anders verschijnen emoji als vierkantjes. Het beveelt ook `libnotify4` aan, dat bureaubladmeldingen nodig hebben. `.rpm` en `.AppImage` hebben zulke aanbevelingen niet.
 - Of installeer via Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Of bouw vanuit de broncode met `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ specifieke meldingskanalen) zijn niet beschikbaar - De prestaties kunnen verschi
 Compose Desktop draait. De app mag tot 90% van het RAM van de machine voor zijn heap
 gebruiken (het model van de assistent en de kaarten hebben ruimte nodig); de JVM neemt alleen
 wat hij werkelijk gebruikt - BLE-koppelingsbinding wordt op de desktop niet ondersteund (koppelen werkt zonder binding)
+
+## Als de app niet start
+
+Bij elke start wordt een nieuw `startup.log` geschreven in de MT_SW-datamap (de map waarin de app haar gegevens bewaart). Het bevat de appversie, het besturingssysteem en de opstartstappen die de app heeft bereikt. Als een fout de app stopt, noemt een melding de oorzaak en het bestand.
+
+Voeg `startup.log` toe aan je melding op de [issuetracker](https://github.com/MT-SW/MT_SW_APP/issues). Kopieer het voordat je de app opnieuw start, omdat de volgende start het vervangt.
 
 ## Gerelateerde onderwerpen
 

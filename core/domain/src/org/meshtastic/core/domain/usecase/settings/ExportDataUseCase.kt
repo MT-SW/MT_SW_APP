@@ -26,12 +26,14 @@ import org.meshtastic.core.common.util.csvCell
 import org.meshtastic.core.common.util.csvTextCell
 import org.meshtastic.core.model.Position
 import org.meshtastic.core.model.util.RANGE_TEST_PORT
+import org.meshtastic.core.model.util.isNodeDbReplay
 import org.meshtastic.core.model.util.positionToMeter
 import org.meshtastic.core.model.util.snrOrNull
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.proto.PortNum
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
 import org.meshtastic.proto.Position as ProtoPosition
 
@@ -57,13 +59,19 @@ open class ExportDataUseCase(
         }
 
         val nodePositions = mutableMapOf<Int, ProtoPosition?>()
+        // Until the log has a position for a node, its stored one stands in, but not on rows older than that position.
+        val positionAt: (Int, Long) -> ProtoPosition? = { nodeNum, receivedDate ->
+            nodePositions[nodeNum]
+                ?: nodes[nodeNum]?.position?.takeIf { it.time <= receivedDate.milliseconds.inWholeSeconds }
+        }
 
         @Suppress("MaxLineLength")
         sink.writeUtf8(
-            "\"date\",\"time\",\"from\",\"sender name\",\"sender lat\",\"sender long\",\"rx lat\",\"rx long\",\"rx elevation\",\"rx snr\",\"distance(m)\",\"hop limit\",\"hop start\",\"relay node\",\"payload\"\n",
+            "\"date\",\"time\",\"from\",\"sender name\",\"sender lat\",\"sender long\",\"rx lat\",\"rx long\",\"rx elevation\",\"rx snr\",\"distance(m)\",\"hop limit\",\"hop start\",\"relay node\",\"payload\",\"link\",\"connected\",\"replay\"\n",
         )
 
         meshLogRepository.readAllLogsInReceiveOrder().collect { packet ->
+            // Logged on every connect by earlier versions.
             packet.nodeInfo?.let { nodeInfo ->
                 positionToPos.invoke(nodeInfo.position)?.let { nodePositions[nodeInfo.num] = nodeInfo.position }
             }
@@ -83,18 +91,17 @@ open class ExportDataUseCase(
                     rxSnrOrNull != null
                 ) {
                     val timeZone = TimeZone.currentSystemDefault()
-                    val rxDateTimeObj = Instant.fromEpochMilliseconds(packet.received_date).toLocalDateTime(timeZone)
-                    val timeString = rxDateTimeObj.time.toString().substringBefore('.')
-                    val rxDateTime = "${csvCell(rxDateTimeObj.date)},${csvCell(timeString)}"
+                    val rxDateTime =
+                        localDateTime(packet.received_date, timeZone).split(' ').joinToString(",") { csvCell(it) }
                     val rxFrom = proto.from.toUInt()
                     val senderName = nodes[proto.from]?.user?.long_name ?: ""
 
-                    val senderPosition = nodePositions[proto.from]
+                    val senderPosition = positionAt(proto.from, packet.received_date)
                     val senderPos = positionToPos.invoke(senderPosition)
                     val senderLat = senderPos?.latitude ?: ""
                     val senderLong = senderPos?.longitude ?: ""
 
-                    val rxPosition = nodePositions[myNodeNum]
+                    val rxPosition = positionAt(myNodeNum, packet.received_date)
                     val rxPos = positionToPos.invoke(rxPosition)
                     val rxLat = rxPos?.latitude ?: ""
                     val rxLong = rxPos?.longitude ?: ""
@@ -143,6 +150,10 @@ open class ExportDataUseCase(
                             csvCell(hopStart),
                             csvCell(relayNode),
                             csvTextCell(payload),
+                            // Blank on rows from before 2.8.7, which do not say how they arrived.
+                            csvCell(packet.session?.link?.name.orEmpty()),
+                            csvCell(packet.session?.let { localDateTime(it.startedAt, timeZone) }.orEmpty()),
+                            csvCell(packet.sequence?.let { proto.isNodeDbReplay() }?.toString().orEmpty()),
                         )
                     sink.writeUtf8(cells.joinToString(",", postfix = "\n"))
                 }
@@ -150,6 +161,12 @@ open class ExportDataUseCase(
         }
         sink.flush()
     }
+}
+
+/** The date and the time to the second, separated by a space. */
+private fun localDateTime(epochMillis: Long, timeZone: TimeZone): String {
+    val dateTime = Instant.fromEpochMilliseconds(epochMillis).toLocalDateTime(timeZone)
+    return "${dateTime.date} ${dateTime.time.toString().substringBefore('.')}"
 }
 
 private val TEXT_PAYLOAD_PORTS = setOf(PortNum.TEXT_MESSAGE_APP.value, RANGE_TEST_PORT.value)

@@ -2,7 +2,7 @@
 title: MQTT
 parent: Ghidul utilizatorului
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -79,6 +79,8 @@ Căutătorul doar se abonează și nu publică nimic. Alegerea unui subiect comp
 Dacă nodul dvs. nu are acces propriu la internet, poate folosi aplicația ca gateway MQTT. Activați **MQTT activat** și **Proxy client MQTT** în configurația modulului. Aplicația retransmite apoi traficul MQTT între nod și broker, prin conexiunea de internet a telefonului sau calculatorului dvs.
 
 Comutatorul **Proxy MQTT în această aplicație** din partea de sus a ecranului de setări MQTT arată dacă acest releu rulează și vă lasă să-l opriți (sau să-l reporniți) imediat, fără să editați și să salvați din nou configurația MQTT a nodului. Un subiect rădăcină care conține `+` sau `#` oprește releul cu **MQTT oprit: subiectul rădăcină conține + sau #. Scoateți-l din setările MQTT.** Scoateți caracterul, salvați setările MQTT și porniți din nou releul după ce nodul se reconectează.
+
+Pe Android, aplicația ține telefonul treaz cât timp releul este conectat la broker, astfel încât mesajele continuă să fie transmise cu ecranul stins. Aceasta consumă mai multă baterie. Opriți comutatorul când nu aveți nevoie de releu.
 
 ### Brokerul public implicit
 

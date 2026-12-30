@@ -2,7 +2,7 @@
 title: Ligações
 parent: User Guide
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Ligue o seu telemóvel, computador ou navegador a um nó da mesh por Bluetooth, USB, TCP/IP ou WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Alguns nós vêm com um código de ligação, impresso numa etiqueta ou mostrado
 
 Um código lido que não seja um código de ligação da mesh, ou que tenha um endereço que a aplicação não consegue usar, mostra "Este código não é um código de ligação da mesh." e não liga a nada. Um endereço de rede precisa de um anfitrião, e um endereço USB precisa de um nome de porta. Um PIN no código que não tenha seis dígitos entre 100000 e 999999 (sem zero à esquerda) é ignorado, e o emparelhamento pede-o como de costume.
 
-Para criar um código de ligação para o nó a que está ligado, toque em **Imprimir etiqueta** no cartão de ligação. Imprime uma etiqueta de ligação numa impressora de etiquetas Niimbot D110 ou B1, da mesma forma que um [contacto é impresso como crachá](nodes#imprimir-uma-etiqueta-de-nome), com os nomes do nó ao lado do código, sob uma faixa LER PARA LIGAR, em todos os tamanhos de etiqueta. A linha inferior indica como a leitura liga (Bluetooth, Wi-Fi ou Ethernet, com "PIN" quando o código o contém) e acrescenta o ID do nó onde couber; o cartão da B1 tem o ID do nó numa linha própria. O botão aparece num telemóvel Android com Bluetooth, para um nó ligado por Bluetooth ou pela rede; uma ligação USB não tem código para partilhar.
+Para criar um código de ligação para o nó a que está ligado, toque em **Print label** (Imprimir etiqueta) no cartão de ligação. Imprime uma etiqueta de ligação numa impressora de etiquetas Niimbot D110 ou B1, da mesma forma que [um contacto é impresso como cartão de identificação](nodes#printing-a-name-tag), com os nomes do nó ao lado do código, por baixo de uma faixa SCAN TO CONNECT, em todos os comprimentos de etiqueta. A linha inferior indica como a leitura estabelece a ligação (Bluetooth, Wi-Fi ou Ethernet, com "PIN" quando o código o inclui) e acrescenta o ID do nó quando couber; o cartão de uma B1 tem o ID do nó numa linha própria, e a etiqueta de 70 mm indica como a leitura liga por baixo do nome curto, com o ID do nó na faixa ao fundo. O botão aparece num telemóvel Android com Bluetooth, para um nó ligado por Bluetooth ou pela rede; uma ligação USB não tem código para partilhar.
 
 > 🔒 **Segurança:** Quando o nó está ligado por Bluetooth e emparelha com um PIN fixo entre 100000 e 999999, o código contém esse PIN, e quem ler a etiqueta pode emparelhar com o nó. Desligue **Incluir o PIN de emparelhamento** na folha de impressão para imprimir apenas o endereço. O PIN nunca é impresso como texto, e a aplicação nunca define nem altera o PIN. Um nó ligado pela rede, ou um que emparelhe com um PIN aleatório ou sem PIN, recebe um código sem PIN.
 
@@ -198,6 +198,8 @@ Quando liga a um nó com o modo transparente ativo, a aplicação mostra um avis
 Enquanto o modo transparente estiver ativo, o editor de mensagens é substituído por uma linha a dizer que o envio está desativado, e um reenvio ou uma reação são recusados com o mesmo motivo. Uma resposta escrita numa notificação de mensagem também é recusada, e a notificação indica o motivo.
 
 Pode também alterar a definição em **Definições → LoRa**, no cartão **Avançadas**, para o nó a que está ligado. Desligá-la aí é confirmado da mesma forma: o aviso lê a definição de volta e indica o resultado. Ligá-la também é confirmado: a gravação termina quando o nó indica que o modo transparente está ativo. O firmware que não suporta o modo transparente ignora a definição, e a gravação indica-o.
+
+Substituir os canais a partir de uma ligação ou código QR, ou importar um ficheiro de configuração, deixa o modo transparente como está no nó.
 
 ## Notificações adaptativas
 

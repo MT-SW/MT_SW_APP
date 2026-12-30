@@ -2,7 +2,7 @@
 title: Tradui aplikasyon an
 parent: Gid Itilizatè
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Kijan aplikasyon an ak dokimantasyon li tradui atravè Crowdin, ak regleman pou kontribye tradiksyon.
 aliases:
   - translate

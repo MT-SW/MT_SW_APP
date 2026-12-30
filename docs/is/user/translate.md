@@ -2,7 +2,7 @@
 title: Þýddu forritið
 parent: Notendahandbók
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Hvernig forritið og skjölin þess eru þýdd á Crowdin, og leiðbeiningar um að leggja til þýðingar.
 aliases:
   - translate

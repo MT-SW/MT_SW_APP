@@ -64,12 +64,6 @@ fun ModuleConfig.toOneLineString(): String = toString().redactOneLine(MODULE_CON
 /** Redacts the hardware unique identifier. */
 fun MyNodeInfo.toOneLineString(): String = toString().redactOneLine(MY_NODE_INFO_SECRETS)
 
-fun Any.toPIIString() = if (!IS_DEBUG) {
-    "<PII?>"
-} else {
-    this.toOneLineString()
-}
-
 private val loraTransports =
     setOf(
         MeshPacket.TransportMechanism.TRANSPORT_LORA.value,
@@ -141,18 +135,36 @@ fun MeshPacket.isMeasuredDirect(): Boolean = hop_start > 0 &&
     transport_mechanism != MeshPacket.TransportMechanism.TRANSPORT_MULTICAST_UDP &&
     transport_mechanism != MeshPacket.TransportMechanism.TRANSPORT_API
 
-/**
- * Returns true if this telemetry packet carries environment metrics worth listing: a temperature and humidity pair, or
- * a lightning reading, or a voltage/current reading. An AS3935 on its own reports only lightning, and an INA sensor
- * only voltage and current, so both are admitted without the climate pair.
- */
+/** Whether this carries any reading the environment log shows. An absent one is null, NaN or [Int.MIN_VALUE]. */
 fun Telemetry.hasValidEnvironmentMetrics(): Boolean {
     val metrics = this.environment_metrics ?: return false
-    val hasClimate = metrics.relative_humidity != null && metrics.temperature?.isNaN() == false
-    val hasLightning = metrics.lightning_strike_count_1h != null || metrics.lightning_distance_km?.isNaN() == false
-    // A node that reports only voltage and current (e.g. an INA sensor) still has frames worth opening.
-    val hasPower = metrics.voltage?.isNaN() == false || metrics.current?.isNaN() == false
-    return hasClimate || hasLightning || hasPower
+    val scalars =
+        with(metrics) {
+            listOf(
+                temperature,
+                relative_humidity,
+                barometric_pressure?.takeIf { it > 0 },
+                soil_temperature,
+                gas_resistance,
+                lux,
+                uv_lux,
+                voltage,
+                current,
+                radiation,
+                wind_speed,
+                wind_gust,
+                wind_lull,
+                rainfall_1h,
+                rainfall_24h,
+                lightning_distance_km,
+            )
+        }
+    val counts = listOf(metrics.soil_moisture, metrics.iaq, metrics.lightning_strike_count_1h)
+    return scalars.any { it?.isNaN() == false } ||
+        counts.any { it != null && it != Int.MIN_VALUE } ||
+        (0 until TELEMETRY_CHANNEL_COUNT).any {
+            metrics.oneWireTemperature(it)?.isNaN() == false || metrics.adcVoltage(it)?.isNaN() == false
+        }
 }
 
 /**

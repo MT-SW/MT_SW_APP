@@ -62,6 +62,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.toList
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.debug_clear
@@ -71,13 +74,12 @@ import org.meshtastic.core.resources.debug_info_title
 import org.meshtastic.core.resources.debug_logs_export
 import org.meshtastic.core.resources.debug_logs_export_warning
 import org.meshtastic.core.resources.debug_panel
-import org.meshtastic.core.resources.debug_store_logs_summary
-import org.meshtastic.core.resources.debug_store_logs_title
 import org.meshtastic.core.resources.debug_tab_app_logs
 import org.meshtastic.core.resources.debug_tab_device_logs
 import org.meshtastic.core.resources.debug_tab_mirror
 import org.meshtastic.core.resources.debug_tab_packets
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.resources.log_retention_off
 import org.meshtastic.core.ui.component.CopyIconButton
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
@@ -86,7 +88,6 @@ import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
-import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -136,11 +137,13 @@ fun DebugScreen(onNavigateUp: () -> Unit, viewModel: DebugViewModel) {
         }
     }
     // Prepare a document creator for exporting logs
-    val exportLogsLauncher =
-        rememberLogExporters(
-            text = { buildString { formatLogsTo(this, viewModel.loadLogsForExport()) } },
-            json = { logsToJson(viewModel.loadLogsForExport()) },
-        )
+    val exportTextLauncher = rememberLogStreamExporter {
+        val logs = viewModel.logsForExport()
+        if (logs.firstOrNull() == null) null else { sink -> sink.writeLogs(logs) }
+    }
+    val exportJsonLauncher =
+        rememberLogExporters(text = { "" }, json = { logsToJson(viewModel.logsForExport().toList()) }).json
+    val exportLogsLauncher = LogExporters(exportTextLauncher, exportJsonLauncher)
     var showExportFormat by rememberSaveable { mutableStateOf(false) }
     // The export exists so users can attach it to a public issue, so state what it contains before writing it.
     var showExportWarning by rememberSaveable { mutableStateOf(false) }
@@ -302,16 +305,9 @@ private fun DebugLogSettings(viewModel: DebugViewModel) {
     ) {
         LogRetentionPreference(
             retentionDays = retentionDays,
-            enabled = loggingEnabled,
+            loggingEnabled = loggingEnabled,
+            onOff = { viewModel.requestLoggingOff() },
             onSelected = { viewModel.setRetentionDays(it) },
-        )
-
-        SwitchPreference(
-            title = stringResource(Res.string.debug_store_logs_title),
-            enabled = true,
-            checked = loggingEnabled,
-            onCheckedChange = { viewModel.setLoggingEnabled(it) },
-            summary = stringResource(Res.string.debug_store_logs_summary),
         )
     }
 }
@@ -348,6 +344,7 @@ internal fun DebugItem(
         SelectionContainer {
             Column(modifier = Modifier.padding(if (isSelected) 12.dp else 8.dp).fillMaxWidth()) {
                 DebugItemHeader(log = log, searchTerms = searchTerms, isSelected = isSelected, theme = colorScheme)
+                DebugItemConnection(log = log, isSelected = isSelected)
                 val messageAnnotatedString = rememberAnnotatedLogMessage(log, searchTerms)
                 Text(
                     text = messageAnnotatedString,
@@ -482,7 +479,7 @@ private fun DecodedPayloadBlock(
                 8.sp
             },
             fontWeight = FontWeight.Bold,
-            color = colorScheme.primary,
+            color = colorScheme.primaryText,
         )
 
     Column(modifier = modifier) {

@@ -107,4 +107,10 @@ class EnvironmentChartUnitsTest {
         assertEquals("", unitSuffix(Environment.IAQ, isFahrenheit = true, isImperial = true))
         assertEquals("", unitSuffix(Environment.LUX, isFahrenheit = true, isImperial = true))
     }
+
+    /** Firmware sends the BME680's ohms divided by 1000 (`BME680Sensor.cpp`), whatever the proto comment says. */
+    @Test
+    fun gasResistanceSuffixIsKiloohms() {
+        assertEquals(" kΩ", unitSuffix(Environment.GAS_RESISTANCE, isFahrenheit = false, isImperial = false))
+    }
 }

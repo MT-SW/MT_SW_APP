@@ -1,7 +1,12 @@
-# 7 | Versiunea v7 (2.8.6)
+# 7 | Versiunea v7 (2.8.7)
 ## new | Funcții noi
 - **Imagini proprii ale dispozitivelor.** Aplicația are încorporate desenele noastre ale dispozitivelor și nu mai descarcă imagini de pe internet. Atingerea imaginii din detaliile nodului o afișează pe tot ecranul (la unele dispozitive, față și spate).
 - **Parolă pentru Multiplexer TCP/BT (dezactivată implicit).** Funcții MT_SW → Centrul de conexiuni → Multiplexer TCP/BT → „Parolă de acces”. Aplicațiile MT_SW, aplicațiile oficiale și pagina web oficială o cer singure; alte programe s-ar putea să nu poată și atunci nu se vor conecta.
+- **Jurnalul de pachete arată conexiunea.** Fiecare intrare arată dacă pachetul a venit prin Bluetooth, rețea sau cablu, când a început acea conexiune și dacă radioul a auzit pachetul înainte ca aplicația să se conecteze.
+- **Grafice (toate versiunile):** un spațiu acolo unde un nod a tăcut, benzi colorate de evaluare la graficele cu limite, descrieri ale graficelor pentru cititoarele de ecran și export pe fiecare ecran de măsurători.
+- **Etichetă de nume de 70 mm** pentru imprimanta Niimbot B1.
+- **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
+- **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
 - Secțiunea „Vreau unul” cu linkuri spre magazine a fost eliminată din detaliile nodului.
 - Ecranul „Device links” a fost eliminat din setări.
@@ -10,6 +15,12 @@
 - Câmpul de mesaj este mai puțin transparent în timp ce scrii.
 - Cardul nodului: „Doar pictograme (fără etichete)” acoperă acum și sărturile și canalul, iar când nu mai e loc, etichetele dispar și canalul rămâne pe linia sărturilor. Previzualizarea aspectului nodului arată prin ce dispozitiv ajunge nodul.
 - Modelele 3D ale dispozitivelor au fost eliminate împreună cu banana pentru compararea dimensiunilor (toate drepturile asupra modelelor sunt rezervate). Previzualizarea ecranului dispozitivului fără propria paletă de culori este acum alb-negru.
+- „Nu stoca” din lista de păstrare oprește jurnalul de pachete; „Șterge jurnalele” șterge jurnalele tuturor radiourilor.
+- Graficele de telemetrie și exporturile acoperă ultimele 10.000 de citiri, în loc de 5.000, iar ecranele de măsurători se deschid mai ușor.
+- În timpul conectării vezi ce se încarcă și câte noduri au sosit.
+- Rezistența la gaz se afișează în kΩ.
+- Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
+- Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
 - Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.
 - Semnalul este evaluat peste tot ca în lista nodurilor, după presetul și setările radioului (și cele manuale), nu după limite fixe: în Sănătatea rețelei și raportul ei, pe traseul SNR de pe hartă, în fișierul KML și în vederea orizontului.
@@ -20,6 +31,13 @@
 - Computer: după o eroare de fereastră, aplicația o reconstruiește singură în loc să afișeze „Unknown error” și să o lase neactualizată.
 - Browser: imaginile dispozitivelor nu mai ies negre.
 - Computer: schimbarea rezoluției, deconectarea unui ecran sau comutarea ferestrelor nu mai blochează aplicația, fereastra nu se mai deschide minusculă, iar multe date nu mai încetinesc pornirea.
+- Proxy-ul MQTT nu se mai deconectează cu ecranul stins (Android).
+- O copie de rezervă a datelor aplicației făcută de o versiune mai veche poate fi restaurată.
+- Importul setărilor și canalelor nu mai schimbă modul transparent de pe dispozitiv.
+- Harta traceroute nu mai îngheață pe o rețea mare, iar bara de scară nu mai este ascunsă sub bara de instrumente a hărții.
+- Exportul jurnalelor nu mai consumă memorie, iar un export sau raport eșuat afișează un mesaj.
+- Fereastra de acțiuni pentru mesaje rămâne deschisă când sosește un mesaj nou.
+- Ecranul nodului se actualizează din nou în timp real după reconectare.
 # 6 | Versiunea v6 (2.8.6)
 ## new | Funcții noi
 - **Fereastră separată pentru un dispozitiv (calculator și browser).** Sub cardul unui dispozitiv din „Conectare” există „Deschide într-o fereastră separată” (în browser „într-un tab nou”): toată aplicația cu acel dispozitiv, cu setări și istoric proprii, care poate porni ca o copie a ferestrei principale. Un dispozitiv funcționează într-o singură fereastră o dată. Netestat pe un dispozitiv. Cât timp este deschis separat, nu poate fi ales sau conectat în niciun alt loc (acolo scrie „Deschis într-o fereastră separată”). Revine singur când fereastra se închide. Pe cardul unui dispozitiv deschis separat sunt două butoane: un „Închide fereastra” roșu (în browser „Închide tabul”) și „Deconectați”, care deconectează dispozitivul și închide singură fereastra aceea. Modelele AI cu motoarele lor, precum și terenul și clădirile descărcate, sunt comune pentru toate ferestrele, deci nu se descarcă de două ori; într-o fereastră separată, ștergerea lor cere confirmare. Un model descărcat într-o fereastră apare în celelalte, iar un model pe care o altă fereastră îl folosește nu poate fi șters. „Șterge toate datele aplicației” din fereastra principală avertizează despre ferestrele separate deschise și le închide înainte de ștergere. După ce se închide acea fereastră sau tab, dispozitivul poate fi ales din nou în fereastra principală (după „Deconectare” rămâne deconectat). Fereastra separată arată aceleași trei locuri ca cea principală (doar vizualizare), iar mesajele necitite ale unui dispozitiv deschis separat nu se numără în fereastra principală. Fereastra separată nu are listă de dispozitive și nu adaugă nimic: dispozitivul ei are doar „Închide fereastra” și „Deconectare”, iar fereastra principală gestionează totul. „Deconectare” în fereastra separată o închide și pe ea; o legătură pierdută nu. Dispozitivul afișat acum în fereastră nu are butonul „Deschide într-o fereastră separată”. Pentru celelalte dispozitive, fiecare fereastră arată unde se află acum: afișate în fereastra principală sau în altă fereastră, funcționând în fundal sau deconectate. Fereastra principală ține mereu legătura cu dispozitivul, iar cea separată o folosește prin ea, așa că deschiderea sau închiderea unei ferestre nu deconectează niciodată dispozitivul. Fereastra principală trebuie să rămână deschisă, iar firmware-ul radioului se actualizează din cea principală.

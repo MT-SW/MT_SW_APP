@@ -136,7 +136,7 @@ Les dades de qualitat de l'aire es poden veure com a targetes d'informació a la
 
 1. Aneu a **Nodes** i seleccioneu un node.
 2. La secció **Telemetria** llista una fila per a cada tipus de mètrica — Dispositiu, Entorn, Qualitat de l'aire, Energia, Amfitrió, PAX, i la resta — hagi informat o no aquest node d'aquella mètrica. Una fila s'omple amb lectures, i afegeix un botó de gràfic, quan aquell node ha enviat aquell tipus de telemetria. Una fila buida vol dir que no ha arribat res, no que el sensor falti. **Sòl i aigua** n'és l'excepció: la seva fila només apareix quan el node informa de lectures de sòl o d'aigua.
-3. Useu el botó de gràfic d'una fila per obrir l'historial d'aquella mètrica, on podeu triar un interval de temps. Les pantalles de Dispositiu, Entorn, Qualitat de l'aire, Energia, Qualitat del senyal i Posició també exporten les seves lectures en CSV.
+3. Useu el botó del gràfic d’una fila per obrir l’historial d’aquesta mètrica, on podeu triar un interval de temps. Cadascuna d’aquestes pantalles també exporta el seu historial en CSV.
 
 ![Pantalla de detall del node amb el menú d'accions dels gràfics de telemetria obert](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

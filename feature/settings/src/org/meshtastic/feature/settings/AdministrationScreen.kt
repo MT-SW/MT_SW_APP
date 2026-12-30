@@ -58,6 +58,7 @@ import org.meshtastic.feature.settings.radio.AdminRoute
 import org.meshtastic.feature.settings.radio.RadioConfigState
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
 import org.meshtastic.feature.settings.radio.ResponseState
+import org.meshtastic.feature.settings.radio.component.AdminTargetName
 import org.meshtastic.feature.settings.radio.component.LoadingOverlay
 import org.meshtastic.feature.settings.radio.component.PacketResponseStateDialog
 import org.meshtastic.feature.settings.radio.component.ShutdownConfirmationDialog
@@ -196,36 +197,50 @@ internal fun AdminActionDialog(
         WarningDialog(
             title = "${stringResource(route.title)}?",
             text = {
-                if (route == AdminRoute.NODEDB_RESET) {
-                    SidedRow(
-                        control = {
-                            Switch(
-                                modifier =
-                                Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                                    .minimumInteractiveComponentSize(),
-                                enabled = enabled,
-                                checked = state.nodeDbResetPreserveFavorites,
-                                onCheckedChange = null,
-                            )
-                        },
-                        modifier =
-                        Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                            .fillMaxWidth()
-                            .toggleable(
-                                value = state.nodeDbResetPreserveFavorites,
-                                enabled = enabled,
-                                role = Role.Switch,
-                                onValueChange = onPreserveFavoritesChange,
-                            ),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(text = stringResource(Res.string.preserve_favorites))
+                Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    AdminTargetName(destNode)
+                    if (route == AdminRoute.NODEDB_RESET) {
+                        PreserveFavoritesRow(
+                            preserveFavorites = state.nodeDbResetPreserveFavorites,
+                            enabled = enabled,
+                            onPreserveFavoritesChange = onPreserveFavoritesChange,
+                        )
                     }
                 }
             },
             onDismiss = onDismiss,
             onConfirm = onConfirm,
         )
+    }
+}
+
+@Composable
+private fun PreserveFavoritesRow(
+    preserveFavorites: Boolean,
+    enabled: Boolean,
+    onPreserveFavoritesChange: (Boolean) -> Unit,
+) {
+    SidedRow(
+        control = {
+            Switch(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).minimumInteractiveComponentSize(),
+                enabled = enabled,
+                checked = preserveFavorites,
+                onCheckedChange = null,
+            )
+        },
+        modifier =
+        Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            .fillMaxWidth()
+            .toggleable(
+                value = preserveFavorites,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = onPreserveFavoritesChange,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(text = stringResource(Res.string.preserve_favorites))
     }
 }

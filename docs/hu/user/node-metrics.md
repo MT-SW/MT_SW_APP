@@ -2,7 +2,7 @@
 title: Csomóponti mérőszámok
 parent: Felhasználói útmutató
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetriai műszerfalak minden mesh-csomóponthoz — eszköz állapota, környezeti érzékelők, levegőminőség, jelminőség, teljesítmény, traceroute és pozícióelőzmények.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Minden csomópont által jelentett alapvető működési adatok:
 
 Az eszközmérések a csomópont-részletező képernyőn nem jelennek meg kártyaként. A sorában lévő diagram-gombbal nyisd meg az Eszközmérések képernyőt: itt az akkumulátor szintje, a feszültség, a ChUtil és az AirUtil időbeli grafikonon látszik, az összes érték — beleértve az üzemidőt is — pedig az időbélyegével együtt alatta listázva. A képernyő tetején válassz időkeretet, a címsor mentés ikonjával pedig a látható előzményeket CSV-fájlba exportálhatod.
 
-> 💡 **Tipp:** Ahol a kategória kártyákat mutat — Környezeti, Levegőminőségi és Teljesítmény —, tartsd lenyomva a kártyát, hogy az értéket a vágólapra másold. Diagram-képernyőn csippentéssel nagyíthatod az időtengelyt.
+A telemetria grafikonjai, listái és exportjai egy csomóponthoz a csomagnapló által tárolt legfrissebb 10 000 mérést fedik le. Ezen túl az **Összes** ezt jelzi az idősávok alatt.
+
+> 💡 **Tipp:** Ahol egy kategória kártyákat mutat (Környezet, Levegőminőség és Energia), tartsa lenyomva a kártyát az értéke vágólapra másolásához. Egy grafikon képernyőn csippentéssel nagyíthatja az időtengelyt. A vonal megszakadása azt jelenti, hogy a csomópont szokásosnál hosszabb ideig volt csendben, a pont pedig olyan mérés, amelynek mindkét oldalán megszakadás van.
 
 ## Környezeti mérések
 
@@ -58,7 +60,7 @@ Környezeti érzékelők adatai (kompatibilis hardver szükséges):
 | Gázellenállás | BME680 |
 | IAQ (levegőminőség) | BME680 |
 
-A környezeti mérések időben, mértékegységenként egy-egy grafikonon, egymás alatt jelennek meg: a hőmérséklet, a páratartalom, a nyomás, és minden más olvasat, amelyet a csomópont jelent, saját grafikont kap, a Y tengelyen a mértékegységgel. A páratartalom és a talajnedvesség 0 és 100% között fut. Ha egy mértékegységhez nincs adat, nem kap grafikont.
+A környezeti mérések időben, mértékegységenként külön, egymásra helyezett grafikonon jelennek meg: a hőmérséklet, a páratartalom, a nyomás és a csomópont által jelentett minden más érték saját grafikont kap, a mértékegységgel az Y tengelyen. A páratartalom és a talajnedvesség 0 és 100% között van. Adat nélküli mértékegységnek nincs grafikonja. A gázellenállás kΩ-ban mérhető, és ki van kapcsolva, amíg a csomópont az ebből számított IAQ-t jelenti. Koppintson a chipjére a megjelenítéséhez.
 
 A BME680 **IAQ (beltéri levegőminőség)** index egyetlen, 0–500+ közötti érték, amelyet a gázellenállásból számolnak, és hétsávos skálán mutatnak. Minden sávnak van színe és felirata:
 
@@ -71,6 +73,8 @@ A BME680 **IAQ (beltéri levegőminőség)** index egyetlen, 0–500+ közötti 
 | 201–250 | Erősen szennyezett |
 | 251–350 | Súlyosan szennyezett |
 | 351 és felette | Rendkívül szennyezett |
+
+Az IAQ-grafikon ezeket a sávokat árnyékolja a vonal mögött.
 
 A csomópont-részletező képernyőn az **IAQ** csempe vezeti a környezeti értékeket. Megmutatja az értéket a sávjának feliratával, például **120 (Enyhén szennyezett)** formában, a sáv színében, és egy színátmenetes sáv jelöli, hol helyezkedik el az érték a skálán. Koppints rá a jelmagyarázat megnyitásához.
 
@@ -96,7 +100,7 @@ Az indexek jönnek először, utána a CO₂, majd a nyers részecskeértékek: 
 | CO₂ hőmérséklete | °C / °F | A CO₂-érzékelő saját hőmérséklete (pl. SCD4x) |
 | CO₂ páratartalma | % | A CO₂-érzékelő által jelentett relatív páratartalom |
 
-A CO₂-értékek súlyosság szerint színezettek, hogy egy pillantással olvashasd a levegőminőséget:
+A CO₂-értékek súlyosság szerint színezettek, így a levegőminőség egy pillantással leolvasható. A sötét mód ugyanezeknek a színeknek a világosabb árnyalatait használja:
 
 | Sáv | CO₂-tartomány (ppm) | Szín |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ A CO₂-értékek súlyosság szerint színezettek, hogy egy pillantással olvas
 A **Levegőminőségi mérések** sor mindig szerepel a csomópont-részletező képernyőn; diagram-gombja akkor jelenik meg, amint a csomópont levegőminőségi telemetriát jelentett. A levegőminőségi nézetből a következőket teheted:
 
 - Válassz **időkeretet** a grafikonokhoz. A részecske-értékek közös tengelyen vannak, amelyet úgy skálázunk, hogy a nulla értékek látszanak maradjanak, a CO₂-nak pedig saját tengelye van jobbra, hogy ne lapítsa le őket.
-- Szűrj a **mérőszám-chipekkel** — csak azok a mérőszámok látszanak, amelyekhez van adat. Amíg a naplóban van AQI, a grafikon az indexekkel és a CO₂-val indul, a részecske-értékek pedig nem kerülnek a grafikonra, és kiesnek azokból a naplóbejegyzésekből, amelyekhez tartozik AQI. Egy chip be- vagy kikapcsolt állapota megmarad, amikor legközelebb megnyitod a nézetet; a Környezeti grafikon jelmagyarázat-chipjei ugyanígy működnek.
+- Szűrés a **mérőchipekkel** — csak az adattal rendelkező mérések jelennek meg. Amíg a naplóban van AQI, a grafikon az indexekkel és a CO₂-val indul, a részecskeértékek pedig kimaradnak a grafikonból és az AQI-val rendelkező naplóbejegyzésekből. Ha csak az AQI, a VOC, a NOx vagy a CO₂ van a grafikonon, a súlyossági sávjai árnyékolják a hátteret. A be- vagy kikapcsolt chip a nézet következő megnyitásakor is megmarad; a Környezet grafikon jelmagyarázó chipjei ugyanígy működnek.
 - Koppints a csomópont részletező képernyőjén lévő **AQI**, **VOC-index** vagy **NOx-index** csempére a jelmagyarázat megnyitásához.
 - **Frissítés / kérés** a legfrissebb levegőminőségi telemetriáért.
 - **Exportálás CSV-be** táblázatkezelőben való elemzéshez.
@@ -141,7 +145,7 @@ A jelminőséget az **SNR az aktív LoRa-modem-előbeállítás demodulációs k
 
 A teljes magyarázatért lásd a [Jelerősségmérő megértése](signal-meter) oldalt.
 
-A csatlakoztatott csomópontodról származó helyi statisztikák is megjelennek a Jelminőség alatt, ha elérhetők. Ezek a naplók tartalmazzák a zajszintet, a forgalmi számlálókat, a továbbítási számlálókat, az online csomópontok számát és az üzemidőt. A zajszint-diagram szaggatott referencia-vonala −85 dBm-nél van, hogy segítsen azonosítani a zsúfolt RF-környezetet.
+A csatlakoztatott csomópont helyi statisztikái a Jelminőségben is megjelennek, ha elérhetők. Ezek a naplók tartalmazzák a zajszintet, a forgalmi számlálókat, a továbbítási számlálókat, az online csomópontok számát és az üzemidőt. A zajszint-grafikon szaggatott referenciavonalat használ −85 dBm-nél, hogy segítsen azonosítani a zsúfolt RF-környezetet. Ahol az SNR-t ábrázolják, a feliratozott vonalak jelzik, hol kezdődnek a Jó, Közepes és Gyenge minősítések az Ön LoRa-beállításához.
 
 - **Kérés** — friss Helyi statisztika telemetriai jelentés kérése a csatlakoztatott csomóponttól
 - **Törlés** — az adott csomóponthoz tartozó Helyi statisztika-naplók eltávolítása
@@ -198,7 +202,7 @@ Megmutatja, mely csomópontokat hallhatja közvetlenül egy adott csomópont, am
 
 ## Gazdagép-mérések
 
-Linuxos gazdagépen, például Raspberry Pi-n futó MT_SW-t használó csomópontok jelentik a gazdagép saját állapotát: a szabad memóriát, a szabad lemezterületet, az egy, öt és tizenöt perces terhelési átlagot, és azt, hogy mióta fut a gazdagép. A **Gazdagép-mérések** sor mindig szerepel; diagram-gombja akkor jelenik meg, amikor a csomópont jelentette ezeket.
+A Raspberry Pi-hez hasonló Linux-gépen MT_SW-t futtató csomópontok a gép saját állapotát jelentik: szabad memória, szabad lemezterület, az egy, öt és tizenöt perces terhelési átlagok, valamint a gép üzemideje. A terhelési sáv 1,00-s terhelésnél telik meg. Az **Gépmutatók** sor mindig szerepel a listában; grafikon gombja akkor jelenik meg, amint a csomópont jelentette őket.
 
 ## PAX-mérések
 

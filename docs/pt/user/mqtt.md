@@ -2,7 +2,7 @@
 title: MQTT
 parent: Manual do Utilizador
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Ligue a sua rede à Internet — configuração do broker MQTT, camadas de encriptação e envio para o mapa.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ O localizador só subscreve e não publica nada. Escolher um tópico preenche o 
 Se o seu nó não tiver acesso à Internet, pode usar a aplicação como ligação MQTT. Ligue **MQTT ativado** e **Proxy de cliente MQTT** na configuração do módulo. A aplicação passa então o tráfego MQTT entre o nó e o broker, através da ligação à Internet do seu telemóvel ou computador.
 
 O interruptor **Proxy MQTT nesta aplicação**, no topo do ecrã de definições do MQTT, mostra se este retransmissor está em execução e permite cortá-lo (ou reiniciá-lo) de imediato, sem editar e voltar a guardar a configuração MQTT do nó. Um tópico raiz com `+` ou `#` para o retransmissor com **MQTT parado: o tópico raiz contém + ou #. Remova-o nas definições do MQTT.** Remova o carácter, guarde as definições do MQTT e volte a ligar o retransmissor quando o nó se religar.
+
+No Android, a app mantém o telemóvel acordado enquanto o retransmissor está ligado ao broker, para que as mensagens continuem a ser reencaminhadas com o ecrã desligado. Isto gasta mais bateria. Desative o interruptor quando não precisar do retransmissor.
 
 ### Broker público predefinido
 

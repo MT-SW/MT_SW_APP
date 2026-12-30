@@ -2,7 +2,7 @@
 title: Koneksyon
 parent: Gid Itilizatè
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Konekte telefòn, òdinatè oswa navigatè ou ak yon nœud mesh pa Bluetooth, USB, TCP/IP oswa WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Gen kèk nœud ki vini ak yon kòd koneksyon, enprime sou yon etikèt oswa montr
 
 Yon kòd eskane ki pa yon kòd koneksyon mesh, oswa ki gen yon adrès aplikasyon an pa ka itilize, montre "Kod sa a pa yon kòd koneksyon mesh." epi li pa konekte ak anyen. Yon adrès rezo bezwen yon host, e yon adrès USB bezwen yon non pò. Yon PIN nan kòd la ki pa sis chif soti 100000 rive 999999 (kidonk pa gen zewo devan) inyore, epi jimelaj mande l jan li konn fè.
 
-Pou fè yon kòd koneksyon pou nœud ou konekte ak li, tape **Enprime etikèt** sou kat koneksyon an. Li enprime yon etikèt koneksyon sou enprimant etikèt Niimbot D110 oswa B1, menm jan ak [yon kontak ki enprime kòm badj non](nodes#enprime-yon-etikèt-non), ak non nœud la bò kòd la anba yon bann SCAN TO CONNECT sou chak longè etikèt. Liy anba a di ki jan eskanaj konekte (Bluetooth, Wi-Fi oswa Ethernet, ak "PIN" lè kòd la pote youn) e ajoute ID nœud la kote li kapab; kat B1 la gen ID nœud la sou yon liy pa l. Bouton an parèt sou telefòn Android ki gen Bluetooth, pou yon nœud konekte pa Bluetooth oswa rezo; yon koneksyon USB pa gen kòd pou pataje.
+Pou kreye yon kòd koneksyon pou nœud ou konekte a, tape **Enprime etikèt** sou kat koneksyon an. Li enprime yon etikèt koneksyon sou yon enprimant etikèt Niimbot D110 oswa B1, menm jan yon [kontak enprime kòm yon badj non](nodes#printing-a-name-tag), ak non nœud la akote kòd la anba yon bann SCAN TO CONNECT sou tout longè etikèt. Liy anba a di kijan eskanaj la etabli koneksyon an (Bluetooth, Wi-Fi oswa Ethernet, ak « PIN » lè kòd la gen yon PIN) e li ajoute ID nœud la kote li ka antre; kat B1 la gen ID nœud la sou yon liy pa li, e etikèt 70 mm li a di kijan eskanaj la etabli koneksyon anba non kout la, ak ID nœud la nan bann ki nan fon an. Bouton an parèt sou yon telefòn Android ki gen Bluetooth, pou yon nœud konekte sou Bluetooth oswa rezo; yon koneksyon USB pa gen kòd pou pataje.
 
 > 🔒 **Sekirite:** Lè nœud la konekte pa Bluetooth epi li jimele ak yon PIN fiks soti 100000 rive 999999, kòd la pote PIN sa a, epi nenpòt moun ki eskane etikèt la ka jimele ak nœud la. Etenn **Mete PIN jimelaj la** nan fèy enprime a pou enprime adrès sèlman. PIN an pa janm enprime kòm tèks, e aplikasyon an pa janm mete l oswa chanje l. Yon nœud ki konekte sou rezo, oswa ki jimele ak yon PIN o aza oswa pa gen PIN, jwenn yon kòd san PIN.
 
@@ -198,6 +198,8 @@ Lè ou konekte ak yon nœud ki gen mòd transparan limen, aplikasyon an montre y
 Pandan mòd transparan limen, zòn kreyasyon mesaj la ranplase ak yon liy ki di ke voye a etenn, epi yon re-voye oswa yon reyaksyon refize ak menm rezon an. Yon repons ki tape nan yon notifikasyon mesaj refize tou, epi yon notifikasyon di poukisa.
 
 Ou ka chanje paramèt sa a tou nan **Paramèt → LoRa**, nan kat **Avanse**, pou nœud ou konekte a. Etenn li la konfime menm jan an: avi a li paramèt la epi rapòte rezilta a. Limen l tou konfime: anrejistreman an fini lè nœud la rapòte mòd transparan limen. Firmware ki pa sipòte mòd transparan inyore paramèt la, epi anrejistreman an di sa.
+
+Ranplase kanal ou yo ak yon lyen oswa kòd QR, oswa enpòte yon fichye konfigirasyon, kite mòd transparan an jan li ye sou nœud la.
 
 ## Notifikasyon adaptatif
 

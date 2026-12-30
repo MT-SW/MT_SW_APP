@@ -2,7 +2,7 @@
 title: Metrik Node
 parent: Gid Itilizatè
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Enfòmasyon debaz sou fonksyonman ki rapòte pa chak node:
 
 Metrik Aparèy pa gen kat sou ekran detay node a. Itilize bouton tablo sou liy li a pou louvri ekran Metrik Aparèy la, kote nivo batri, vòltaj, ChUtil, ak AirUtil trase sou tan epi chak lekti — tan ki ap mache tou — parèt ak tanpon dat li anba. Chwazi yon peryòd tan anlè ekran an, epi itilize ikòn sove nan bar aplikasyon an pou ekspòte istorik ki wè a kòm CSV.
 
-> 💡 **Konsèy:** Kote yon kategori montre kat — Anviwònman, Kalite Lè, ak Pouvwa — tape epi kenbe yon kat pou kopye valè li nan presipitasyon an. Sou yon ekran graf, pinse pou zoum sou aks tan an.
+Graf, lis ak ekspòtasyon telemetri yo kouvri 10 000 dènye lekti jounal pakè a sere pou yon nœud. Pase sa, **Tout** di sa anba peryòd yo.
+
+> 💡 **Konsèy:** Kote yon kategori montre kat (Anviwònman, Kalite lè ak Pouvwa), kenbe yon kat piske w tape l pou kopye valè li nan prese-papye a. Sou yon ekran graf, pensé pou zoom sou aks tan an. Yon kase nan yon liy vle di nœud la te rete trankil pi lontan pase dabitid, e yon pwen se yon lekti ki gen kase de bò.
 
 ## Metrik Anviwònman
 
@@ -58,7 +60,7 @@ Done kapteur anviwònman (mande materyèl konpatib):
 | Rezistans gaz | BME680 |
 | IAQ (Kalite Lè) | BME680 |
 
-Metrik anviwònman yo trase sou tan, yon graf pou chak inite, anpile: tanperati, imidite, presyon, ak chak lòt lekti node a rapòte yo jwenn pwòp graf yo ak inite a sou aks Y la. Imidite ak imidite tè kouri soti 0 a 100%. Yon inite ki pa gen done pa jwenn okenn graf.
+Mezi anviwònman yo grafike nan tan, yon graf pou chak inite, anpile: tanperati, imidite, presyon, ak chak lòt lekti nœud la rapòte yo jwenn pwòp graf yo, ak inite a sou aks Y la. Imidite ak imidite tè a varye de 0 a 100 %. Yon inite ki pa gen done pa gen graf. Rezistans gaz la mezire nan kΩ, e li rete etenn pandan nœud la rapòte IAQ, ki soti nan li. Tape chip li a pou montre l.
 
 Endèks **IAQ (Kalite Lè Anndan)** BME680 a se yon sèl valè 0–500+ ki soti nan rezistans gaz, epi li montre kont yon echèl sèt bann. Chak bann gen yon koulè ak yon etikèt:
 
@@ -71,6 +73,8 @@ Endèks **IAQ (Kalite Lè Anndan)** BME680 a se yon sèl valè 0–500+ ki soti 
 | 201–250 | Gwo polisyon |
 | 251–350 | Polisyon grav |
 | 351 e pi wo | Polisyon ekstrèm |
+
+Graf IAQ la koloré bann sa yo dèyè liy lan.
 
 Sou ekran detay node a, kat **IAQ** a dirije lekti anviwònman yo. Li montre valè a ak etikèt bann li, tankou **120 (Yon ti polisyon)**, nan koulè bann lan, ak yon bar degradé ki make kote valè a tonbe sou echèl la. Tape li pou louvri lejann lan.
 
@@ -96,7 +100,7 @@ Endèks yo parèt premye, apre sa CO₂, epi apre lekti patikil brit yo: AQI, En
 | Tanperati CO₂ | °C / °F | Tanperati kapteur CO₂ a menm rapòte (pou egzanp SCD4x) |
 | Imidite CO₂ | % | Imidite relatif kapteur CO₂ a rapòte |
 
-Lekti CO₂ yo gen koulè selon gravite yo, pou ou ka li kalite lè a dapre yon sèl gade:
+Lekti CO₂ yo gen koulè selon gravite yo, pou ou ka li kalite lè a dapre yon sèl gade. Mòd nwa a itilize nyans ki pi klè nan menm koulè yo:
 
 | Bann | Echèl CO₂ (ppm) | Koulè |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Lekti CO₂ yo gen koulè selon gravite yo, pou ou ka li kalite lè a dapre yon 
 Liy **Metrik Kalite Lè** a toujou lis sou ekran detay node a; bouton tablo li parèt yon fwa node a fin rapòte telemetri kalite lè. Soti nan vi Kalite Lè a ou ka:
 
 - Chwazi yon **peryòd tan** pou graf yo. Lekti patikil yo pataje yon sèl aks ki ajiste pou lekti zewo rete vizib, epi CO₂ gen pwòp aks li sou bò dwat pou li pa ka aplati yo.
-- Filtre ak **pastiy metrik** — sèlman metrik ki gen done parèt. Pandan jounal la gen yon AQI, graf la kòmanse ak endèks yo ak CO₂, epi lekti patikil yo rete deyò graf la ak deyò antre jounal ki gen yon AQI. Yon pastiy ou limen oswa etenn rete konsa lè ou louvri vi a ankò; pastiy lejann graf Anviwònman an fonksyone menm jan an.
+- Filtre ak **chip mezi yo** — se sèlman mezi ki gen done ki parèt. Pandan jounal la gen yon AQI, graf la kòmanse ak endèks yo ak CO₂, e lekti patikil yo rete andeyò graf la ak andeyò antre jounal ki gen AQI. Lè AQI, VOC, NOx oswa CO₂ sèl sou graf la, bann gravite yo koloré background lan. Yon chip ou mete sou oswa etenn rete konsa pwochen fwa ou louvri vi a; chip légend graf Anviwònman an fonksyone menm jan an.
 - Tape kat **AQI**, **Endèks VOC** oswa **Endèks NOx** sou ekran detay node a pou louvri lejann li.
 - **Rafrechi / mande** telemetri kalite lè ki pi resan an.
 - **Ekspòte nan CSV** pou analiz nan yon fèy kalkil.
@@ -141,7 +145,7 @@ Kalite siyal evalye apati **SNR kont plansè demodilasyon preset modem LoRa akti
 
 Gade [Konprann Mèt Siyal la](signal-meter) pou eksplikasyon konplè a.
 
-Statistik lokal soti nan node ou konekte a parèt tou nan Kalite Siyal lè yo disponib. Jounal sa yo gen plansè bri, konteur trafik, konteur relè, kantite node an liy, ak tan ki ap mache. Graf plansè bri a gen yon liy referans tirete nan −85 dBm pou ede idantifye yon anviwònman RF ki okipe anpil.
+Estatistik lokal soti nan nœud ki konekte ou a parèt tou nan Kalite siyal la lè yo disponib. Jounal sa yo gen nivo bri, konte trafik, konte relè, kantite nœud ki en liy, ak tan ki pase depi li limen. Graf nivo bri a itilize yon liy referans an pwentiyé nan −85 dBm pou ede idantifye yon anviwònman RF ki okipe. Lè yo grafike SNR, liy etikèt yo make kote evalyasyon Bon, Pasab ak Move yo kòmanse pou preset LoRa ou a.
 
 - **Mande** — mande node konekte a yon nouvo rapò telemetri Statistik Lokal
 - **Efase** — retire jounal Statistik Lokal yo pou node sa a
@@ -198,7 +202,7 @@ Montre ki node yon node bay ka tande dirèkteman, sa ki itil pou konprann topolo
 
 ## Metrik Lame
 
-Node ki fè mache MT_SW sou yon lame Linux, tankou yon Raspberry Pi, rapòte pwòp sante lame a — memwa lib, espas disk lib, mwayèn chaj yon minit, senk minit, ak kenz minit, ak konbyen tan lame a ap mache. Liy **Metrik Lame** a toujou lis; bouton tablo li parèt yon fwa yon node fin rapòte yo.
+Nœud ki kouri MT_SW sou yon lame Linux, tankou yon Raspberry Pi, rapòte sante lame a pwòp tèt li: memwa lib, espas disk lib, mwayèn chaj pou yon, senk ak kenz minit, ak konbyen tan lame a ap mache. Yon bann chaj plen a yon chaj 1.00. Liy **Metrik lame** a toujou la; bouton graf li a parèt apre yon nœud rapòte yo.
 
 ## Metrik PAX
 

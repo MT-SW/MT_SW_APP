@@ -140,7 +140,7 @@ Luftkvalitetsdata kan vises som infokort på nodedetaljskjermen, tegnes over tid
 
 1. Gå til **Nodes** og velg en node.
 2. Seksjonen **Telemetry** viser en rad for hver måletype — Device, Environment, Air Quality, Power, Host, PAX og resten — enten noden har rapportert den eller ikke. En rad fylles med avlesninger og får en diagramknapp når noden har sendt den typen telemetri. En tom rad betyr at ingenting har kommet, ikke at sensoren mangler. **Soil & Water** er unntaket: raden vises bare etter at noden har rapportert jord- eller vannavlesninger.
-3. Bruk diagramknappen på en rad for å åpne historikken for den måletypen, der du kan velge tidsramme. Skjermene Device, Environment, Air Quality, Power, Signal Quality og Position eksporterer også avlesningene sine til CSV.
+3. Bruk diagramknappen på en rad for å åpne historikken for den målingen, der du kan velge en tidsramme. Hver av disse skjermene eksporterer også historikken sin som CSV.
 
 ![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

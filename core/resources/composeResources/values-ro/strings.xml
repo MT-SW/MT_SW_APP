@@ -196,8 +196,6 @@
     <string name="debug_search_clear">Ștergeți căutarea</string>
     <string name="debug_search_next">Următoarea potrivire</string>
     <string name="debug_search_prev">Potrivirea anterioară</string>
-    <string name="debug_store_logs_summary">Dezactivați pentru a omite scrierea jurnalelor din retea pe disc</string>
-    <string name="debug_store_logs_title">Salvează jurnalele din retea</string>
     <!-- DEEP -->
     <string name="default_">Prestabilit</string>
     <!-- DELETE -->
@@ -1024,4 +1022,25 @@
     <string name="save_qr_image">Salvează codul QR</string>
     <string name="qr_code_saved">Codul QR a fost salvat</string>
     <string name="qr_code_save_failed">Codul QR nu a putut fi salvat</string>
+    <string name="a11y_node_muted">silențios</string>
+    <string name="chart_series_summary">%1$s: ultima %2$s, cea mai mică %3$s, cea mai mare %4$s</string>
+    <string name="connection_phase_handshake_channels">Se încarcă canalele</string>
+    <string name="connection_phase_handshake_module_config">Se încarcă configurarea modulului</string>
+    <string name="connection_phase_handshake_nodes_of">Se încarcă lista de noduri (%1$d din %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Se încarcă lista de noduri (%1$d)</string>
+    <string name="debug_log_connected">Conectat %1$s</string>
+    <string name="debug_log_replay">Redat de radio</string>
+    <string name="debug_logcat_status_empty">Nu s-au capturat jurnale ale aplicației pentru acest proces. Este posibil să fi repornit sau ca jurnalele să fi fost rotite.</string>
+    <string name="debug_logcat_status_failed">Captura jurnalelor a eșuat (cod de ieșire %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Captura jurnalelor s-a încheiat înainte ca rezultatul să fie citit complet. Intrările de mai jos pot fi trunchiate.</string>
+    <string name="debug_logcat_status_timed_out">Captura jurnalelor s-a oprit înainte ca logcat să se termine. Intrările de mai jos pot fi incomplete.</string>
+    <string name="debug_logcat_status_unstartable">Captura jurnalelor nu a putut porni pe acest dispozitiv.</string>
+    <string name="discovery_export_failed">Raportul nu a putut fi exportat</string>
+    <string name="log_retention_off">Nu stoca</string>
+    <string name="log_retention_off_confirm">Aceasta șterge definitiv jurnalele de pachete stocate pentru toate radiourile tale și oprește salvarea pachetelor noi. Graficele nodurilor, traseele de poziție și traceroute-urile sunt construite din aceste jurnale.</string>
+    <string name="metrics_export_failed">Exportul a eșuat</string>
+    <string name="metrics_export_failed_detail">Fișierul nu a putut fi scris.</string>
+    <string name="mqtt_server_not_mqtt">Serverul nu a răspuns cu MQTT. Verificați adresa brokerului, portul și setarea TLS.</string>
+    <string name="telemetry_history_cut">Se afișează cele mai noi %1$d citiri. Jurnalul de pachete poate conține citiri mai vechi.</string>
+    <string name="traceroute_round_trip_description">Timpul în secunde dintre trimiterea cererii traceroute și primirea răspunsului.</string>
 </resources>

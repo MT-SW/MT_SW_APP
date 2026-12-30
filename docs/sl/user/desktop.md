@@ -2,7 +2,7 @@
 title: Namizna aplikacija
 parent: Uporabniški priročnik
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Ta stran opisuje namestitev namizne aplikacije MT_SW, povezavo vozlišča in raz
 ### Linux
 
 - Prenesite paket `.deb`, `.rpm` ali `.AppImage` s [strani izdaj](https://github.com/meshtastic/Meshtastic-Android/releases). Vsak je na voljo v gradnji za x86_64 in za arm64 (aarch64).
-- Paket `.deb` priporoča paket `fonts-noto-color-emoji`. Emotikone riše pisava sistema, zato na minimalnem namizju brez barvne pisave za emotikone, na primer Raspberry Pi OS, paket namestite, sicer so emotikoni prikazani kot kvadratki. Paketa `.rpm` in `.AppImage` takšnega priporočila nimata.
+- Paket `.deb` priporoča paket `fonts-noto-color-emoji`. Emoji se rišejo s sistemskimi pisavami, zato ga na minimalnem namizju brez barvne pisave za emoji, kot je Raspberry Pi OS, namestite, sicer se emoji prikažejo kot kvadratki. Priporoča tudi `libnotify4`, ki ga potrebujejo namizna obvestila. `.rpm` in `.AppImage` takšnih priporočil nimata.
 - Ali namestite iz Flathuba: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ali zgradite iz izvorne kode z ukazom `./kotlin run -m desktopApp`
 
@@ -150,6 +150,12 @@ Zahteve:
 - Nekatere funkcije, značilne za Android (pripomočki, posebni kanali obvestil), niso na voljo
 - Zmogljivost je lahko na šibkejši strojni opremi s Compose Desktop drugačna. Aplikacija lahko za svoj heap porabi do 90 % pomnilnika RAM računalnika (model pomočnika in zemljevidi potrebujejo prostor); JVM vzame samo tisto, kar dejansko uporablja
 - Povezovanje BLE z vezavo (bonding) na namizju ni podprto (seznanjanje deluje brez vezave)
+
+## Če se aplikacija ne zažene
+
+Ob vsakem zagonu se v podatkovno mapo MT_SW (kjer aplikacija hrani svoje podatke) zapiše nova datoteka `startup.log`. Vsebuje različico aplikacije, operacijski sistem in zagonske korake, ki jih je aplikacija dosegla. Če napaka aplikacijo ustavi, sporočilo navede vzrok in datoteko.
+
+Datoteko `startup.log` priložite svojemu poročilu v [sledilniku težav](https://github.com/MT-SW/MT_SW_APP/issues). Kopirajte jo, preden aplikacijo znova zaženete, ker jo naslednji zagon nadomesti.
 
 ## Sorodne teme
 

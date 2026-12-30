@@ -2,7 +2,7 @@
 title: Yhteydet
 parent: Käyttöopas
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Osassa solmuista on yhdistyskoodi, joka on painettu tarraan tai näkyy solmun n�
 
 Skannattu koodi, joka ei ole mesh-yhdistyskoodi, tai jonka osoitetta sovellus ei voi käyttää, näyttää viestin „Tämä koodi ei ole mesh-yhdistyskoodi.” eikä yhdistä mihinkään. Verkko-osoite tarvitsee isäntänimen ja USB-osoite portin nimen. Koodin PIN-koodi, joka ei ole kuusinumeroinen luku väliltä 100000–999999 (eli ei alussa nollaa), jätetään huomiotta, ja parilliuksessa se kysytään tavalliseen tapaan.
 
-Jos haluat tehdä yhdistyskoodin solmulle, johon olet yhdistetty, napauta yhteyskortissa **Tulosta tarra**. Se tulostaa yhdistystarran Niimbot D110- tai B1-tarratulostimella samalla tavalla kuin [yhteystieto tulostetaan nimikylttinä](nodes#nimikyltin-tulostaminen). Solmun nimet ovat koodin vieressä otsikon SCAN TO CONNECT alla kaikilla tarranpituuksilla. Alarivi kertoo, miten skannaus yhdistää (Bluetooth, Wi-Fi tai Ethernet, ja „PIN”, jos koodissa on PIN-koodi), ja lisää solmun tunnuksen, jos se mahtuu. B1-kortissa solmun tunnus on omalla rivillään. Painike näkyy Android-puhelimella, jossa on Bluetooth, ja solmulle, joka on yhdistetty Bluetoothilla tai verkon kautta. USB-yhteydessä ei ole koodia jaettavaksi.
+Luodaksesi yhteyskoodin yhdistämäsi solmun puolesta, napauta yhteyskortissa **Tulosta tarra**. Se tulostaa yhteystarran Niimbot D110- tai B1-tarrakirjoittimella samalla tavalla kuin [kontakti tulostetaan nimilappuna](nodes#printing-a-name-tag). Koodin vieressä näkyvät solmun nimet SCAN TO CONNECT -nauhan alla jokaisessa tarran pituudessa. Alarivi kertoo, miten skannaus yhdistää (Bluetooth, Wi-Fi tai Ethernet, ja jos koodissa on PIN, myös "PIN"), ja lisää solmun tunnuksen sinne, mihin se mahtuu. B1-kortissa solmun tunnus on omalla rivillään, ja B1:n 70 mm:n tarrassa lyhyen nimen alla kerrotaan, miten skannaus yhdistää, solmun tunnus on alareunan nauhassa. Painike näkyy Android-puhelimessa, jossa on Bluetooth, Bluetoothin tai verkon kautta yhdistetylle solmulle; USB-yhteydessä ei ole koodia jaettavaksi.
 
 > 🔒 **Turvallisuus:** Kun solmu on yhdistetty Bluetoothilla ja parittuu kiinteällä PIN-koodilla väliltä 100000–999999, koodi sisältää tämän PIN-koodin, ja kuka tahansa, joka skannaa tarran, voi parittua solmun kanssa. Poista **Sisällytä parilliskoodi** tulostuslomakkeesta, jos haluat tulostaa pelkän osoitteen. PIN-koodia ei koskaan tulosteta tekstinä, eikä sovellus aseta tai muuta sitä. Verkon kautta yhdistetty solmu tai solmu, joka parittuu satunnaisella PIN-koodilla tai ilman sitä, saa koodin ilman PIN-koodia.
 
@@ -198,6 +198,8 @@ Kun yhdistät solmuun, jossa läpinäkyvä tila on päällä, sovellus näyttä�
 Kun läpinäkyvä tila on päällä, viestikenttä korvataan rivillä, joka kertoo, että lähetys on pois käytöstä, ja uudelleenlähetys tai reaktio evätään samalla syyllä. Ilmoitukseen kirjoitettu vastaus evätään myös, ja ilmoitus kertoo syyn.
 
 Voit muuttaa asetusta myös kohdassa **Asetukset → LoRa**, kortilla **Lisäasetukset**, sille solmulle, johon olet yhdistetty. Sen kytkeminen pois päältä vahvistetaan samalla tavalla: ilmoitus lukee asetuksen takaisin ja kertoo tuloksen. Päälle kytkeminen vahvistetaan myös: tallennus valmistuu, kun solmu ilmoittaa läpinäkyvän tilan päälle. Laiteohjelmisto, joka ei tue läpinäkyvää tilaa, jättää asetuksen huomiotta, ja tallennus kertoo siitä.
+
+Kanavien korvaaminen linkistä tai QR-koodista tai kokoonpanotiedoston tuominen jättää läpinäkyvän tilan solmussa ennalleen.
 
 ## Mukautuvat ilmoitukset
 

@@ -2,7 +2,7 @@
 title: Node yo
 parent: Gid Itilizatè
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Pataje kontak pa ou konsa make li kòm verifye an pèsòn, kidonk moun ki enpòt
 
 Sou yon telefòn Android ak Bluetooth, **Enprime etikèt** nan menm fenèt la enprime kontak la kòm yon etikèt non sou yon enprimant etikèt Niimbot D110 ki chaje ak etikèt koupe 12 mm, oswa sou yon Niimbot B1 ki chaje ak etikèt koupe 50 mm. Etikèt la pote kòd QR kontak la, kout non ak long non li, ak ID node li. Sou D110, yon kout non ki se yon sèl emoji chita sou bò dwat tankou yon epenn, epi long non an vin liy gwo a.
 
-Fèy enpresyon an montre etikèt la jan li pral enprime. Chwazi **Longè etikèt** pou matche woulo a: 30 mm oswa 40 mm sou D110, kote yon etikèt 40 mm ajoute yon bann antèt, ak 30 mm, 50 mm won oswa 80 mm sou B1. Yon B1 enprime yon kat ak yon bann antèt anlè, non yo ak ID node a sou bò goch, ak kòd QR a sou bò dwat; kat 80 mm lan se menm bagay la, pi gwo. Yon etikèt won gen bann lan anlè, kout non an sou kòd QR la, epi long non ak ID node a anba. Fèy la aranje etikèt la pou D110 jouk yon B1 konekte, epi apre sa pou enprimant ki te itilize dènyèman. Limen enprimant lan, fèmen aplikasyon Niimbot la si li louvri, epi tape enprimant lan lè li parèt anba **Enprimant**, epi tape **Enprime**. Aplikasyon an sonje longè a ak enprimant lan, epi li konekte ankò ak enprimant sa a pwochen fwa li limen epi fèy la louvri. Enprimant lan gen pwòp koneksyon Bluetooth li, kidonk node ou a rete konekte.
+Fèy enpresyon an montre etikèt la jan li pral enprime. Chwazi **Longè etikèt** pou matche woulo a: 30 mm oswa 40 mm sou yon D110, kote yon etikèt 40 mm ajoute yon bann antèt, ak 30 mm, 50 mm won, 70 mm oswa 80 mm sou yon B1. Yon B1 enprime yon kat ak yon bann antèt anwo a, non yo ak ID nœud la agoch ak kòd QR la adwat; kat 80 mm lan se menm bagay la, pi gwo. Yon etikèt won gen bann lan nan tèt li, non kout la sou kòd QR la, ak non long lan ak ID nœud la anba l. Yon etikèt 70 mm enprime tankou yon badj non ki kole: mo bann lan gwo nan tèt, non long lan anba yo, non kout la gwo akote kòd QR la, ak ID nœud la nan yon bann anba a. Fèy la òganize etikèt la pou D110 jiskaske yon B1 konekte, e apre sa pou enprimant ki te itilize dènyèman an. Limen enprimant lan, fèmen aplikasyon Niimbot la si l louvri, tape enprimant lan lè li parèt anba **Enprimant**, epi tape **Enprime**. Aplikasyon an sonje longè a ak enprimant lan, e li rekonekte ak enprimant sa a pwochen fwa li limen epi fèy la louvri. Enprimant lan gen pwòp koneksyon Bluetooth li, kidonk nœud ou a rete konekte.
 
 Yon long non ki ta fè kòd QR la twò dans pou eskane yo kout andedan kòd la sèlman, pa sou etikèt la. Yon non ki twò long pou etikèt la koupe ak twa pwen (…). Lè enprimant lan sispann, fèy la di poukisa, tankou kouvèti louvri oswa pa gen etikèt.
 

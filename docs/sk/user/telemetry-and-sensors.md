@@ -137,7 +137,7 @@ Senzory CO₂ ako SCD4x hlásia aj vlastnú teplotu a vlhkosť, ktoré sa zobraz
 
 1. Prejdite na **Uzly** a vyberte uzol.
 2. Sekcia **Telemetria** obsahuje riadok pre každý typ metrík — Zariadenie, Prostredie, Kvalita vzduchu, Napájanie, Hostiteľ, PAX a ďalšie — bez ohľadu na to, či tento uzol daný údaj nahlásil. Riadok sa naplní údajmi a získa tlačidlo grafu, akonáhle uzol pošle daný druh telemetrie. Prázdny riadok znamená, že nič neprišlo, nie že senzor chýba. **Pôda a voda** je výnimka: jej riadok sa zobrazí, až keď uzol nahlási údaje o pôde alebo vode.
-3. Tlačidlo grafu na riadku otvorí históriu danej metriky, kde môžete vybrať časový rámec. Obrazovky Zariadenie, Prostredie, Kvalita vzduchu, Napájanie, Kvalita signálu a Poloha tiež exportujú svoje údaje do CSV.
+3. Tlačidlom grafu na riadku otvorte históriu danej metriky, kde môžete vybrať časové obdobie. Každá z týchto obrazoviek exportuje históriu aj ako CSV.
 
 ![Obrazovka detailu uzla s otvoreným ponukou akcií grafu telemetrie](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

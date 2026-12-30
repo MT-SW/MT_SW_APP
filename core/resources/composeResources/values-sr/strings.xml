@@ -518,4 +518,25 @@
     <string name="save_qr_image">Сачувај QR код</string>
     <string name="qr_code_saved">QR код је сачуван</string>
     <string name="qr_code_save_failed">QR код није могуће сачувати</string>
+    <string name="a11y_node_muted">искључено</string>
+    <string name="chart_series_summary">%1$s: последње %2$s, најнижа %3$s, највиша %4$s</string>
+    <string name="connection_phase_handshake_channels">Учитавање канала</string>
+    <string name="connection_phase_handshake_module_config">Учитавање конфигурације модула</string>
+    <string name="connection_phase_handshake_nodes_of">Учитавање листе чворова (%1$d од %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Учитавање листе чворова (%1$d)</string>
+    <string name="debug_log_connected">Повезано %1$s</string>
+    <string name="debug_log_replay">Радио је поново послао</string>
+    <string name="debug_logcat_status_empty">За овај процес нису снимљени дневници апликације. Можда је поново покренут или су његови дневници ротирани.</string>
+    <string name="debug_logcat_status_failed">Снимање дневника није успело (излазни код %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Снимање дневника завршено је пре него што је излаз у потпуности прочитан. Уноси испод можда су скраћени.</string>
+    <string name="debug_logcat_status_timed_out">Снимање дневника заустављено је пре него што је logcat завршио. Уноси испод можда су некомплетни.</string>
+    <string name="debug_logcat_status_unstartable">Снимање дневника није могло да почне на овом уређају.</string>
+    <string name="discovery_export_failed">Извештај није могуће извезти</string>
+    <string name="log_retention_off">Не чувај</string>
+    <string name="log_retention_off_confirm">Ово трајно брише сачуване дневнике пакета свих ваших радија и зауставља чување нових пакета. Графикони чворова, трагови положаја и traceroute настају из ових дневника.</string>
+    <string name="metrics_export_failed">Извоз није успео</string>
+    <string name="metrics_export_failed_detail">Датотека није могла да се упише.</string>
+    <string name="mqtt_server_not_mqtt">Сервер није одговорио преко MQTT-а. Проверите адресу брокера, порт и TLS подешавање.</string>
+    <string name="telemetry_history_cut">Приказују се најновијих %1$d очитавања. Дневник пакета може да чува старија.</string>
+    <string name="traceroute_round_trip_description">Време у секундама између слања traceroute захтева и примања одговора.</string>
 </resources>

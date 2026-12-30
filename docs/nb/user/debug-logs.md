@@ -2,7 +2,7 @@
 title: Feilsøkingslogger
 parent: Brukerveiledning
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Vis og eksporter appens egne feilsøkingslogger fra inne i appen, og legg en opptak til en feilrapport for å hjelpe med å finne feil — uten adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Når noe oppfører seg feil, er appens feilsøkingslogger det mest nyttige du ka
 
 Hvis du sender inn en sak, eksporter loggene dine (se [Eksportere](#eksportere)) og legg den vedlagte `.txt`-filen til rapporten din: rapporter MT_SW-feil via **Innstillinger → Rapporter feil eller idé** (vår Discord, grupper og meshnettet); bare når feilen også skjer i den opprinnelige appen, kan du rapportere den i [Meshtastic-Android-feilsporeren](https://github.com/meshtastic/Meshtastic-Android/issues). En loggopptak som dekker øyeblikket problemet oppstod, gjør «det fungerer ikke» om til noe en utvikler faktisk kan spore.
 
-## De to fanene
+## De tre fanene
 
 Feilsøkingspanelet har fire faner (**Enhetslogger** er et tillegg fra MT_SW):
 
@@ -32,12 +32,14 @@ Fanene **Pakker** og **Applogger** har hver sin egen **eksportknapp** og lager s
 
 ## Vise pakker
 
-Fanen **Pakker** lister hver loggført pakke; trykk på en for å utvide den, inkludert den dekodede innholdet der det finnes.
+Fanen **Packets** viser hver loggført pakke; trykk på en for å utvide den, inkludert den dekodede innholdet der det finnes. Under typen viser en oppføring hvordan radioen var tilkoblet (**Bluetooth**, **Network**, **Serial** eller **Demo Mode**) og når tilkoblingen startet, og **Replayed by the radio** på en pakke radioen hørte før appen koblet til. Oppføringer loggført av en versjon før 2.8.7 viser ikke disse.
 
 - **Søk** — skriv i **Søk i logger…** for å markere treff, og gå mellom dem med pilene.
 - **Filtre** — legg til dine egne tekstfiltre, eller velg fra **Forhåndsvalgte filtre**: din egen nodeID, kringkastingsadressen `!ffffffff`, `decoded`, dagens dato, og hvert portnavn. Treffbryteren veksler mellom å matche noen av filtrene og å matche alle.
-- **Innstillinger** — tannhjulikonet viser **Lagre mesh-logger**, som slår på eller av skriving av pakker til loggen, og **Oppbevaringstid for MeshLog**, fra én time til ett år, eller **Slett aldri logger**.
-- **Tøm logger** — søppelbøtteikonet fjerner alle lagrede pakker, etter at du har bekreftet.
+- **Settings** (Innstillinger) — tannhjulikonet viser **Packet log** (Pakkelogg): fra én time til ett år, **Keep forever** (Behold for alltid) eller **Don't store** (Ikke lagre). Det sletter de lagrede pakkene for alle radioer, etter at du har bekreftet, og lagrer ingen nye. Å velge en periode på nytt slår loggen på igjen. Nodediagrammer, posisjonsspor og traceroute lages fra denne loggen.
+- **Clear Logs** (Tøm logger) — søppelikonet fjerner de lagrede pakkene for alle radioer, etter at du har bekreftet. Nye pakker lagres fortsatt.
+
+I Android- og skrivebordsappene har hver radio sin egen pakkelogg. **Clear Logs** og **Don't store** tømmer dem alle. En kortere periode gjelder med en gang for radioen du bruker, og for en annen radios logg innen omtrent én time etter at du har byttet til den.
 
 ## Vise applogger
 
@@ -64,6 +66,8 @@ Speiling krever fastvare nyere enn 2.8.2 på en node som kjører BaseUI. InkHUD-
 ## Eksportere
 
 Trykk på **nedlastings**-ikonet for å lagre de gjeldende loggene til en fil. Appen viser først en advarsel om hva filen inneholder — bekreft den, og velg deretter hvor filen skal, gjennom systemets filvelger. Filen får et tidsstempel i navnet (for eksempel `meshtastic_logcat_20260701_143312.txt`), så gjentatte eksporter aldri overskriver hverandre. Den samme advarselen beskytter eksporten fra fanen **Pakker**. Etter advarselen spør appen om format: tekst eller JSON (de samme dataene, uten nøkler og passord, i en strukturert form), for pakkeloggene, enhetsloggene og logcat.
+
+En stor pakkelogg tar litt tid å lagre. Hvis en eksport av **Packets** stopper underveis, slutter filen med **Export stopped early: older entries are missing** (Eksport stoppet tidlig: eldre oppføringer mangler). Eksporter på nytt for å få hele loggen.
 
 Legg den filen ved rapporten din (se ovenfor for hvor den skal sendes).
 

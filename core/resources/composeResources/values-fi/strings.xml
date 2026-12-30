@@ -338,8 +338,6 @@
     <string name="debug_search_clear">Tyhjennä haku</string>
     <string name="debug_search_next">Seuraava osuma</string>
     <string name="debug_search_prev">Edellinen osuma</string>
-    <string name="debug_store_logs_summary">Poista käytöstä, jos et halua kirjoittaa mesh-lokitietoja levylle</string>
-    <string name="debug_store_logs_title">Tallenna mesh-verkon lokitiedot</string>
     <string name="debug_tab_app_logs">Sovelluslokitiedot</string>
     <string name="debug_tab_packets">Paketit</string>
     <!-- DEEP -->
@@ -1860,4 +1858,25 @@
     <string name="save_qr_image">Tallenna QR-koodi</string>
     <string name="qr_code_saved">QR-koodi tallennettu</string>
     <string name="qr_code_save_failed">QR-koodin tallentaminen epäonnistui</string>
+    <string name="a11y_node_muted">mykistetty</string>
+    <string name="chart_series_summary">%1$s: viimeisin %2$s, pienin %3$s, suurin %4$s</string>
+    <string name="connection_phase_handshake_channels">Ladataan kanavia</string>
+    <string name="connection_phase_handshake_module_config">Ladataan moduulin asetuksia</string>
+    <string name="connection_phase_handshake_nodes_of">Ladataan solmuluetteloa (%1$d / %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Ladataan solmuluetteloa (%1$d)</string>
+    <string name="debug_log_connected">Yhdistetty %1$s</string>
+    <string name="debug_log_replay">Radio toisti</string>
+    <string name="debug_logcat_status_empty">Tälle prosessille ei tallennettu sovelluksen lokeja. Se on ehkä käynnistynyt uudelleen tai lokit on kierrätetty.</string>
+    <string name="debug_logcat_status_failed">Lokien tallennus epäonnistui (paluukoodi %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Lokien tallennus päättyi ennen kuin tuloste oli luettu kokonaan. Alla olevat merkinnät voivat olla katkaistuja.</string>
+    <string name="debug_logcat_status_timed_out">Lokien tallennus pysähtyi ennen kuin logcat valmistui. Alla olevat merkinnät voivat olla puutteellisia.</string>
+    <string name="debug_logcat_status_unstartable">Lokien tallennusta ei voitu käynnistää tällä laitteella.</string>
+    <string name="discovery_export_failed">Raporttia ei voitu viedä</string>
+    <string name="log_retention_off">Älä tallenna</string>
+    <string name="log_retention_off_confirm">Tämä poistaa pysyvästi kaikkien radioidesi tallennetut pakettilokit ja lopettaa uusien pakettien tallentamisen. Solmukaaviot, sijaintireitit ja reittijäljitykset luodaan näistä lokeista.</string>
+    <string name="metrics_export_failed">Vienti epäonnistui</string>
+    <string name="metrics_export_failed_detail">Tiedostoa ei voitu kirjoittaa.</string>
+    <string name="mqtt_server_not_mqtt">Palvelin ei vastannut MQTT-protokollalla. Tarkista välittäjän osoite, portti ja TLS-asetus.</string>
+    <string name="telemetry_history_cut">Näytetään uusimmat %1$d lukemaa. Pakettiloki voi sisältää vanhempia.</string>
+    <string name="traceroute_round_trip_description">Aika sekunneissa reittijäljityspyynnön lähettämisen ja vastauksen vastaanottamisen välillä.</string>
 </resources>

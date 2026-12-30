@@ -1,7 +1,12 @@
-# 7 | Versioni v7 (2.8.6)
+# 7 | Versioni v7 (2.8.7)
 ## new | Veçori të reja
 - **Imazhet tona të pajisjeve.** Aplikacioni i ka të integruara vizatimet tona të pajisjeve dhe nuk shkarkon më imazhe nga interneti. Prekja e imazhit te hollësitë e nyjës e shfaq në ekran të plotë (për disa pajisje, përpara dhe prapa).
 - **Fjalëkalim për Multiplexer TCP/BT (çaktivizuar si parazgjedhje).** Veçoritë MT_SW → Qendra e lidhjeve → Multiplexer TCP/BT → „Fjalëkalim qasjeje”. Aplikacionet MT_SW, aplikacionet zyrtare dhe faqja zyrtare në internet e kërkojnë vetë; programet e tjera mund të mos e bëjnë dot këtë, dhe atëherë nuk do të lidhen.
+- **Regjistri i paketave tregon lidhjen.** Çdo hyrje tregon nëse paketa erdhi përmes Bluetooth, rrjetit apo kabllit, kur filloi ajo lidhje dhe nëse radioja e dëgjoi paketën përpara se aplikacioni të lidhej.
+- **Grafikët (të gjitha versionet):** një boshllëk kur një nyje heshti, brez vlerësimi me ngjyra te grafikët me kufij, përshkrime të grafikëve për lexuesit e ekranit dhe eksportim në çdo ekran matjesh.
+- **Etiketë emri 70 mm** për printerin Niimbot B1.
+- **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
+- **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
 - Seksioni «Dua një» me lidhje dyqanesh u hoq nga hollësitë e nyjës.
 - Ekrani «Device links» u hoq nga cilësimet.
@@ -10,6 +15,12 @@
 - Fusha e mesazhit është më pak e tejdukshme ndërsa shkruani.
 - Kartela e nyjës: „Vetëm ikona (pa etiketa)“ tani përfshin edhe kërcimet dhe kanalin, dhe kur mbaron hapësira, etiketat zhduken dhe kanali mbetet në rreshtin e kërcimeve. Pamja paraprake e paraqitjes së nyjës tregon përmes cilës pajisje arrin nyja.
 - Modelet 3D të pajisjeve u hoqën bashkë me bananen për krahasimin e madhësisë (të gjitha të drejtat mbi modelet janë të rezervuara). Pamja paraprake e ekranit të pajisjes pa paletën e vet të ngjyrave është tani e zezë e bardhë.
+- “Mos ruaj” në listën e mbajtjes e çaktivizon regjistrin e paketave; “Pastro regjistrat” pastron regjistrat e të gjitha radiove.
+- Grafikët e telemetrisë dhe eksportet mbulojnë 10.000 leximet më të reja në vend të 5.000, dhe ekranet e matjeve hapen më lehtë.
+- Gjatë lidhjes shihni çfarë po ngarkohet dhe sa nyje kanë mbërritur.
+- Rezistenca e gazit shfaqet në kΩ.
+- Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
+- Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
 - Biseda (të gjitha versionet): kur hapni një bisedë, hyjnë një nga një vetëm mesazhet e reja, bashkë me tuajat të dërguara mes tyre; të lexuarat nuk lëvizin më.
 - Sinjali vlerësohet kudo si në listën e nyjeve, sipas preset-it dhe cilësimeve të radios (edhe ato manuale), në vend të kufijve të fiksuar: te Shëndeti i rrjetit dhe raporti i tij, te gjurma e SNR në hartë, në skedarin KML dhe te pamja e horizontit.
@@ -20,6 +31,13 @@
 - Kompjuter: pas një gabimi të dritares, aplikacioni e rindërton vetë në vend që të shfaqë “Unknown error” dhe ta lërë pa rifreskim.
 - Shfletuesi: imazhet e pajisjeve nuk dalin më të zeza.
 - Kompjuter: ndryshimi i rezolucionit, shkëputja e një ekrani ose kalimi mes dritareve nuk e ngrin më aplikacionin, dritarja nuk hapet më e vockël dhe shumë të dhëna nuk e ngadalësojnë nisjen.
+- Proxy-i MQTT nuk shkëputet më kur ekrani është i fikur (Android).
+- Një kopje rezervë e të dhënave të aplikacionit e bërë nga një version më i vjetër mund të rikthehet.
+- Importimi i cilësimeve dhe kanaleve nuk e ndryshon më modalitetin transparent në pajisje.
+- Harta e traceroute nuk ngrin më në një rrjet të madh, dhe shiriti i shkallës nuk fshihet më nën shiritin e veglave të hartës.
+- Eksportimi i regjistrave nuk harxhon më memorie, dhe një eksport ose raport i dështuar shfaq një mesazh.
+- Dritarja e veprimeve të mesazhit mbetet e hapur kur vjen një mesazh i ri.
+- Ekrani i nyjes përditësohet sërish drejtpërdrejt pas rilidhjes.
 # 6 | Versioni v6 (2.8.6)
 ## new | Veçori të reja
 - **Dritare e veçantë për një pajisje (kompjuter dhe shfletues).** Nën kartën e një pajisjeje te „Lidh“ ka „Hap në dritare të veçantë“ (në shfletues „në skedë të re“): i gjithë aplikacioni me atë pajisje, me cilësimet dhe historikun e vet, që mund të fillojë si kopje e dritares kryesore. Një pajisje punon në një dritare në të njëjtën kohë. Nuk është testuar në pajisje. Ndërsa është e hapur veçmas, nuk mund të zgjidhet ose të lidhet në asnjë vend tjetër (aty shkruhet „Hapur në dritare të veçantë“). Kur dritarja mbyllet, kthehet vetvetiu. Në kartën e një pajisjeje të hapur veçmas ka dy butona: një „Mbyll dritaren” të kuq (në shfletues „Mbyll skedën”) dhe „Shkëput”, që shkëput pajisjen dhe mbyll vetë atë dritare. Modelet e AI me motorët e tyre, si dhe terreni dhe ndërtesat e shkarkuara, janë të përbashkëta për të gjitha dritaret, prandaj nuk shkarkohen dy herë; në një dritare të veçantë, fshirja e tyre kërkon konfirmim. Një model i shkarkuar në një dritare shfaqet në të tjerat, ndërsa një model që po e përdor një dritare tjetër nuk mund të fshihet. „Pastro të gjitha të dhënat e aplikacionit“ në dritaren kryesore paralajmëron për dritare të veçanta të hapura dhe i mbyll ato para fshirjes. Pasi mbyllet ajo dritare ose skedë, pajisja mund të zgjidhet përsëri në dritaren kryesore (pas „Shkëput” mbetet i shkëputur). Dritarja e veçantë tregon të njëjtat tre vende si ajo kryesore (vetëm për shikim), dhe mesazhet e palexuara të një pajisjeje të hapur veçmas nuk numërohen në dritaren kryesore. Dritarja e veçantë nuk ka listë pajisjesh dhe nuk shton asgjë: pajisja e saj ka vetëm „Mbyll dritaren” dhe „Shkëput”, ndërsa dritarja kryesore menaxhon gjithçka. „Shkëput” në dritaren e veçantë e mbyll edhe atë; një lidhje e humbur jo. Pajisja që shfaqet tani në dritare nuk ka butonin „Hap në dritare të veçantë”. Për pajisjet e tjera, çdo dritare tregon se ku janë tani: të shfaqura në dritaren kryesore ose në një tjetër dritare, duke punuar në sfond, ose të shkëputura. Dritarja kryesore mban gjithmonë lidhjen me pajisjen, ndërsa ajo e veçantë e përdor atë përmes saj, prandaj hapja ose mbyllja e një dritareje nuk e shkëput kurrë pajisjen. Dritarja kryesore duhet të mbetet e hapur, dhe firmware-i i radios përditësohet nga ajo kryesore.

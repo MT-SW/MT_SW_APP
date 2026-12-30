@@ -70,6 +70,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.theme.GraphColors.Orange
 import org.meshtastic.core.ui.theme.GraphColors.Purple
 import org.meshtastic.feature.node.domain.usecase.NodeLogSource
+import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.proto.Paxcount as ProtoPaxcount
 
 private enum class PaxSeries(val color: Color, val legendRes: StringResource) {
@@ -103,13 +104,16 @@ private fun PaxMetricsChart(
         val paxColor = PaxSeries.PAX.color
         val bleColor = PaxSeries.BLE.color
         val wifiColor = PaxSeries.WIFI.color
+        val paxLabel = stringResource(PaxSeries.PAX.legendRes)
+        val bleLabel = stringResource(PaxSeries.BLE.legendRes)
+        val wifiLabel = stringResource(PaxSeries.WIFI.legendRes)
 
         LaunchedEffect(totalSeries, bleSeries, wifiSeries) {
             modelProducer.runTransaction {
                 lineModel {
-                    series(x = bleSeries.map { it.first }, y = bleSeries.map { it.second })
-                    series(x = wifiSeries.map { it.first }, y = wifiSeries.map { it.second })
-                    series(x = totalSeries.map { it.first }, y = totalSeries.map { it.second })
+                    gapSeries(bleSeries, { it.first }, line = 0) { it.second }
+                    gapSeries(wifiSeries, { it.first }, line = 1) { it.second }
+                    gapSeries(totalSeries, { it.first }, line = 2) { it.second }
                 }
             }
         }
@@ -135,11 +139,23 @@ private fun PaxMetricsChart(
         GenericMetricChart(
             modelProducer = modelProducer,
             modifier = chartModifier,
+            summary =
+            listOfNotNull(
+                rememberSeriesSummary(paxLabel, totalSeries, { it.first }, { it.second }) {
+                    formatString("%.0f", it)
+                },
+                rememberSeriesSummary(bleLabel, bleSeries, { it.first }, { it.second }) {
+                    formatString("%.0f", it)
+                },
+                rememberSeriesSummary(wifiLabel, wifiSeries, { it.first }, { it.second }) {
+                    formatString("%.0f", it)
+                },
+            ),
             layers =
             listOf(
                 rememberLineCartesianLayer(
                     lineProvider =
-                    LineCartesianLayer.LineProvider.series(
+                    gapLineProvider(
                         ChartStyling.createGradientLine(
                             lineColor = bleColor,
                             interpolator = LineCartesianLayer.Interpolator.Sharp,
@@ -177,6 +193,8 @@ fun PaxMetricsScreen(metricsViewModel: MetricsViewModel, onNavigateUp: () -> Uni
     val timeFrame by metricsViewModel.timeFrame.collectAsStateWithLifecycle()
     val availableTimeFrames by metricsViewModel.availableTimeFrames.collectAsStateWithLifecycle()
 
+    val exportLauncher = rememberSaveFileLauncher { uri -> metricsViewModel.savePaxMetricsCSV(uri, paxMetrics) }
+
     // Prepare data for graph
     val graphData =
         remember(paxMetrics) {
@@ -200,6 +218,7 @@ fun PaxMetricsScreen(metricsViewModel: MetricsViewModel, onNavigateUp: () -> Uni
         data = paxMetrics,
         timeProvider = { (it.first.received_date / MS_PER_SEC).toDouble() },
         onRequestTelemetry = { metricsViewModel.requestTelemetry(TelemetryType.PAX) },
+        onExportCsv = { exportLauncher("pax_metrics.csv", "text/csv") },
         controlPart = {
             TimeFrameSelector(
                 selectedTimeFrame = timeFrame,

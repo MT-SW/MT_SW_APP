@@ -2,7 +2,7 @@
 title: Foutopsporingslogboeken
 parent: Gebruikershandleiding
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Bekijk en exporteer de eigen foutopsporingslogboeken van de app binnen de app, en voeg een opname toe aan een foutmelding om fouten te onderzoeken — zonder adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Open het **Foutopsporingspaneel** via **Instellingen → Geavanceerd → Foutops
 
 Meld je een probleem, exporteer dan je logboeken (zie [Exporteren](#exporteren)) en voeg het `.txt`-bestand toe aan je melding: meld MT_SW-fouten via **Instellingen → Fout of idee melden** (onze Discord, groepen en het mesh); alleen als de fout ook in de originele app voorkomt, kun je hem melden op de [issuetracker van Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Een logopname die het moment van het probleem omvat, maakt van "het werkt niet" iets waarmee een ontwikkelaar echt aan de slag kan.
 
-## De twee tabbladen
+## De drie tabbladen
 
 Het foutopsporingspaneel heeft vier tabbladen (**Apparaatlogboeken** is een MT_SW-toevoeging):
 
@@ -32,12 +32,14 @@ De tabbladen **Pakketten** en **App-logboeken** hebben elk hun eigen exportknop 
 
 ## Pakketten bekijken
 
-Het tabblad **Pakketten** toont elk vastgelegd pakket; tik er één aan om hem uit te klappen, inclusief de gedecodeerde inhoud als die er is.
+Het tabblad **Packets** toont elk gelogd pakket; tik erop om het uit te klappen, inclusief de gedecodeerde inhoud als die er is. Onder het type toont een item hoe de radio verbonden was (**Bluetooth**, **Network**, **Serial** of **Demo Mode**) en wanneer die verbinding begon, en **Replayed by the radio** bij een pakket dat de radio hoorde voordat de app verbond. Items die door een versie vóór 2.8.7 zijn gelogd, tonen dit niet.
 
 - **Zoeken** — typ in **Zoeken in logboeken…** om treffers te markeren, en wissel ertussen met de pijltjes.
 - **Filters** — voeg je eigen tekstfilters toe, of kies uit **Vooraf ingestelde filters**: je eigen node-ID, het broadcastadres `!ffffffff`, `decoded`, de datum van vandaag, en elke poortnaam. De schakelaar voor overeenkomst wisselt tussen treffers op elk filter of op alle filters.
-- **Instellingen** — het tandwielpictogram toont **Meshlogboeken opslaan**, waarmee het schrijven van pakketten naar het logboek aan of uit gaat, en **Bewaarperiode meshlogboeken**, van één uur tot een jaar, of **Logboeken nooit verwijderen**.
-- **Logboeken wissen** — het verwijderpictogram verwijdert elk opgeslagen pakket, na bevestiging.
+- **Settings** (Instellingen) — het tandwielpictogram toont **Packet log** (Pakketlogboek): van één uur tot een jaar, **Keep forever** (Altijd bewaren) of **Don't store** (Niet opslaan). Dat verwijdert, na bevestiging, de opgeslagen pakketten van elke radio en slaat geen nieuwe op. Een periode opnieuw kiezen zet het logboek weer aan. Nodegrafieken, positiesporen en traceroutes worden uit dit logboek gemaakt.
+- **Clear Logs** (Logs wissen) — het prullenbakpictogram verwijdert, na bevestiging, de opgeslagen pakketten van elke radio. Nieuwe pakketten worden nog steeds opgeslagen.
+
+In de Android- en desktopapp heeft elke radio een eigen pakketlogboek. **Clear Logs** en **Don't store** wissen ze allemaal. Een kortere periode geldt meteen voor de radio die je gebruikt, en voor het logboek van een andere radio binnen ongeveer een uur na het overschakelen ernaar.
 
 ## App-logboeken bekijken
 
@@ -64,6 +66,8 @@ Spiegelen vereist firmware nieuwer dan 2.8.2 op een node die BaseUI draait. InkH
 ## Exporteren
 
 Tik op het pictogram **downloaden** om de huidige logboeken naar een bestand op te slaan. De app toont eerst een waarschuwing over wat het bestand bevat — bevestig die, en kies daarna via de systeembestandskiezer waar het bestand heen gaat. Het bestand krijgt een tijdstempel in de naam (bijvoorbeeld `meshtastic_logcat_20260701_143312.txt`), zodat herhaalde exports elkaar nooit overschrijven. Dezelfde waarschuwing geldt voor de export van het tabblad **Pakketten**. Na de waarschuwing vraagt de app naar het formaat: tekst of JSON (dezelfde gegevens, zonder sleutels en wachtwoorden, in een gestructureerde vorm), voor de pakketlogboeken, de apparaatlogboeken en de logcat.
+
+Een groot pakketlogboek duurt even om op te slaan. Als een export van **Packets** halverwege stopt, eindigt het bestand met **Export stopped early: older entries are missing** (Export vroeg gestopt: oudere items ontbreken). Exporteer opnieuw om het hele logboek te krijgen.
 
 Voeg dat bestand toe aan je melding (zie hierboven waar je hem naartoe stuurt).
 

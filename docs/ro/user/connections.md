@@ -2,7 +2,7 @@
 title: Conexiuni
 parent: Ghidul utilizatorului
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Unele noduri vin cu un cod de conectare, tipărit pe o etichetă sau afișat pe 
 
 Un cod scanat care nu este un cod de conectare MT_SW sau care are o adresă pe care aplicația nu o poate folosi afișează mesajul „Acest cod nu este un cod de conectare mesh.” și nu conectează la nimic. O adresă de rețea are nevoie de un nume de gazdă, iar o adresă USB are nevoie de un nume de port. Un PIN din cod care nu are șase cifre între 100000 și 999999 (deci fără zero în față) este ignorat, iar asocierea îl va cere ca de obicei.
 
-Pentru a crea un cod de conectare pentru nodul la care sunteți conectat, atingeți **Imprimați eticheta** pe cardul conexiunii. Se tipărește o etichetă de conectare pe o imprimantă de etichete Niimbot D110 sau B1, la fel cum [un contact se tipărește ca insignă cu nume](nodes#tipărirea-unei-etichete-cu-numele), cu numele nodului lângă cod, sub o bandă SCAN TO CONNECT, pe fiecare lungime de etichetă. Ultimul rând arată cum se conectează prin scanare (Bluetooth, Wi-Fi sau Ethernet, cu „PIN” când codul îl conține) și adaugă ID-ul nodului acolo unde încape; cardul pentru B1 are ID-ul nodului pe un rând separat. Butonul apare pe un telefon Android cu Bluetooth, pentru un nod conectat prin Bluetooth sau prin rețea; o conexiune USB nu are cod de distribuit.
+Pentru a crea un cod de conectare pentru nodul la care sunteți conectat, atingeți **Print label** (Tipărire etichetă) pe cardul de conexiune. Se tipărește o etichetă de conectare pe o imprimantă de etichete Niimbot D110 sau B1, la fel ca [un contact tipărit ca ecuson](nodes#printing-a-name-tag), cu numele nodului lângă cod, sub o bandă SCAN TO CONNECT, la orice lungime de etichetă. Linia de jos arată cum se conectează scanarea (Bluetooth, Wi-Fi sau Ethernet, cu „PIN” dacă codul îl conține) și adaugă ID-ul nodului acolo unde încape; cardul unui B1 are ID-ul nodului pe un rând separat, iar eticheta de 70 mm arată cum se conectează scanarea sub numele scurt, cu ID-ul nodului în banda de jos. Butonul apare pe un telefon Android cu Bluetooth, pentru un nod conectat prin Bluetooth sau rețea; o conexiune USB nu are cod de partajat.
 
 > 🔒 **Securitate:** Când nodul este conectat prin Bluetooth și se asociază cu un PIN fix de la 100000 la 999999, codul conține acest PIN, iar oricine scanează eticheta se poate asocia cu nodul. Dezactivați **Includeți PIN-ul de asociere** în fișa de tipărire pentru a tipări doar adresa. PIN-ul nu se tipărește niciodată ca text, iar aplicația nu îl setează și nu îl schimbă niciodată. Un nod conectat prin rețea sau unul care se asociază cu un PIN aleatoriu ori fără PIN primește un cod fără PIN.
 
@@ -198,6 +198,8 @@ Când vă conectați la un nod cu modul transparent activat, aplicația afișeaz
 Cât timp modul transparent este activat, editorul de mesaje este înlocuit cu o linie care spune că trimiterea este dezactivată, iar o retrimitere sau o reacție este refuzată din același motiv. Un răspuns scris într-o notificare de mesaj este refuzat și el, iar notificarea spune de ce.
 
 Puteți schimba setarea și în **Setări → LoRa**, pe cardul **Avansate**, pentru nodul la care sunteți conectat. Dezactivarea de acolo se confirmă în același mod: notificarea citește setarea înapoi și raportează rezultatul. Activarea se confirmă și ea: salvarea se încheie după ce nodul raportează modul transparent activat. Firmware-ul care nu acceptă modul transparent ignoră setarea, iar salvarea o spune.
+
+Înlocuirea canalelor dintr-un link sau cod QR, sau importul unui fișier de configurare, lasă modul transparent neschimbat pe nod.
 
 ## Notificări adaptive
 

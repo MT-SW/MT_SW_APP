@@ -16,6 +16,9 @@
  */
 package org.meshtastic.feature.node.metrics
 
+import com.patrykandpatrick.vico.compose.cartesian.data.LineCartesianLayerModel
+import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
+import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import kotlin.time.Duration.Companion.minutes
 
 private const val GAP_MEDIAN_MULTIPLIER = 3
@@ -40,4 +43,54 @@ internal fun <T> splitAtGaps(items: List<T>, timeSeconds: (T) -> Int): List<List
         if (deltas[index] > threshold) runs.add(mutableListOf(next)) else runs.last().add(next)
     }
     return runs
+}
+
+/**
+ * The key of one run of a line cut at outages. [line] is its index in the layer; [isLone] marks a run of one reading.
+ */
+internal data class GapRun(val line: Int, val run: Int, val isLone: Boolean)
+
+/**
+ * Adds [items] as line number [line] of the layer, cut at outages and at readings whose [value] is null. Draw the layer
+ * with [gapLineProvider].
+ */
+internal fun <T> LineCartesianLayerModel.BuilderScope.gapSeries(
+    items: List<T>,
+    timeSeconds: (T) -> Int,
+    line: Int = 0,
+    value: (T) -> Number?,
+) {
+    splitAtGaps(items.sortedBy(timeSeconds), timeSeconds)
+        .flatMap { readings -> readings.map { timeSeconds(it) to value(it) }.splitAtMissing() }
+        .forEachIndexed { run, points ->
+            series(x = points.map { it.first }, y = points.map { it.second }, key = GapRun(line, run, points.size == 1))
+        }
+}
+
+private fun List<Pair<Int, Number?>>.splitAtMissing(): List<List<Pair<Int, Number>>> {
+    val runs = mutableListOf(mutableListOf<Pair<Int, Number>>())
+    forEach { (time, value) ->
+        if (value != null) runs.last().add(time to value) else runs.add(mutableListOf())
+    }
+    return runs.filter { it.isNotEmpty() }
+}
+
+/** Styles every run a [gapSeries] added with the line it belongs to. */
+internal fun gapLineProvider(vararg lines: LineCartesianLayer.Line): LineCartesianLayer.LineProvider =
+    GapLineProvider(lines.toList())
+
+private data class GapLineProvider(val lines: List<LineCartesianLayer.Line>) : LineCartesianLayer.LineProvider {
+    // The model updates after the layers do, so for a frame a layer can be asked about another layer's series.
+    override fun getLine(seriesKey: Any, seriesIndex: Int, extraStore: ExtraStore): LineCartesianLayer.Line =
+        lines.getOrNull((seriesKey as? GapRun)?.line ?: 0) ?: lines.first()
+}
+
+/** Draws [dot] on a reading with an outage on both sides, which no line reaches. */
+internal data class LoneReadingPointProvider(val dot: LineCartesianLayer.Point) : LineCartesianLayer.PointProvider {
+    override fun getPoint(entry: LineCartesianLayerModel.Entry, extraStore: ExtraStore): LineCartesianLayer.Point? =
+        dot.takeIf {
+            (entry.seriesKey as? GapRun)?.isLone == true
+        }
+
+    override fun getLargestPoint(extraStore: ExtraStore): LineCartesianLayer.Point = dot
 }

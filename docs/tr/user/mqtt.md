@@ -2,7 +2,7 @@
 title: MQTT
 parent: Kullanım Kılavuzu
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ gerektirir. Konum olmadan ya da masaüstünde, yine de bölgeyi ve duyduğu her 
 Düğümünüzün kendi internet erişimi yoksa, bu uygulamayı MQTT ağ geçidi olarak kullanabilir. Modül yapılandırmasında **MQTT etkin** ve **MQTT istemci vekili** seçeneklerini açın. Uygulama, düğümle sunucu arasındaki MQTT trafiğini telefonunuzun ya da bilgisayarınızın internet bağlantısı üzerinden aktarır.
 
 MQTT ayarlar ekranının üstündeki **Bu uygulamadaki MQTT vekili** anahtarı, bu aktarıcının çalışıp çalışmadığını gösterir ve düğümün MQTT yapılandırmasını düzenleyip yeniden kaydetmeden hemen kapatmanıza (ya da yeniden başlatmanıza) izin verir. `+` ya da `#` içeren bir kök konu aktarıcıyı **MQTT durduruldu: kök konu + ya da # içeriyor. MQTT ayarlarında kaldırın.** mesajıyla durdurur. Karakteri kaldırın, MQTT ayarlarını kaydedin ve düğüm yeniden bağlandığında aktarıcıyı tekrar açın.
+
+Android'de, röle broker'a bağlı olduğu sürece uygulama telefonu uyanık tutar; böylece ekran kapalıyken de mesajlar aktarılmaya devam eder. Bu daha fazla pil harcar. Röleye ihtiyacınız olmadığında anahtarı kapatın.
 
 ### Varsayılan genel sunucu
 

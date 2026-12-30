@@ -647,6 +647,53 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     private val _currentAddress = MutableStateFlow<String?>(null)
     val currentAddress: StateFlow<String?> = _currentAddress
 
+    private val _readyAddress = MutableStateFlow<String?>(null)
+    override val readyAddress: StateFlow<String?> = _readyAddress
+
+    /**
+     * Ready-address ownership, guarded by [writerTrackerMutex]. Every switch registers its generation under the switch
+     * mutex, so generation order is the order switches execute in and the last-executed switch owns readiness: while a
+     * registered switch has not retired, the published address stays null, and a retired generation never names a
+     * database other than the active one. A caller cancelled while waiting for the switch mutex never registers, which
+     * withdraws it without erasing the last completed result; one failing after registration clears readiness to null.
+     * Close supersedes all completion because the published value requires an OPEN lifecycle.
+     */
+    private var nextSwitchGeneration = 0L
+    private val pendingSwitchGenerations = mutableSetOf<Long>()
+    private var latestReadyCompletion: Pair<Long, String?>? = null
+
+    private fun beginReadySwitchLocked(): Long {
+        val generation = ++nextSwitchGeneration
+        pendingSwitchGenerations += generation
+        publishReadyAddressLocked()
+        return generation
+    }
+
+    private fun completeReadySwitchLocked(generation: Long, address: String?) {
+        pendingSwitchGenerations -= generation
+        if (generation > (latestReadyCompletion?.first ?: Long.MIN_VALUE)) {
+            latestReadyCompletion = generation to address
+        }
+        publishReadyAddressLocked()
+    }
+
+    private fun failReadySwitchLocked(generation: Long, started: Boolean) {
+        pendingSwitchGenerations -= generation
+        if (started && generation > (latestReadyCompletion?.first ?: Long.MIN_VALUE)) {
+            latestReadyCompletion = generation to null
+        }
+        publishReadyAddressLocked()
+    }
+
+    private fun publishReadyAddressLocked() {
+        _readyAddress.value =
+            if (lifecycleState == LifecycleState.OPEN && pendingSwitchGenerations.isEmpty()) {
+                latestReadyCompletion?.second
+            } else {
+                null
+            }
+    }
+
     /**
      * Name of the currently active database. Tracked explicitly rather than recomputed from the address, because
      * cross-transport aliasing ([associateDevice]) decouples the two: a secondary transport's address maps to the DB
@@ -978,48 +1025,70 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     }
 
     private suspend fun switchActiveDatabaseLocked(address: String?) = withManagerOperation {
-        mutex.withLock {
-            checkOpen()
-            cleanupPersistedRetirementsAtStartup()
-            val dbName = resolveDbName(address, canReclaimRecoveredSource = !hasOpenedDeviceDatabase)
+        var enteredMutex = false
+        var readyFinished = false
+        var switchGeneration = 0L
+        try {
+            mutex.withLock {
+                enteredMutex = true
+                // Registered under the switch mutex, so generation order is execution order: the last-executed
+                // switch owns readiness and a published ready address always names the active database. A caller
+                // cancelled while waiting here never registers, withdrawing without erasing the last completion.
+                switchGeneration = writerTrackerMutex.withLock { beginReadySwitchLocked() }
+                checkOpen()
+                cleanupPersistedRetirementsAtStartup()
+                val dbName = resolveDbName(address, canReclaimRecoveredSource = !hasOpenedDeviceDatabase)
 
-            // Remember the previously active DB name (any) so we can record its last-used time as well.
-            val previousDbName = currentDbName
+                // Remember the previously active DB name (any) so we can record its last-used time as well.
+                val previousDbName = currentDbName
 
-            // Fast path: no-op only when both the selected address and its resolved database are already active.
-            // resolveDbName() may repair a committed pending route to a different destination for the same address.
-            if (_currentAddress.value == address && currentDbName == dbName) {
+                // Fast path: no-op only when both the selected address and its resolved database are already active.
+                // resolveDbName() may repair a committed pending route to a different destination for the same address.
+                if (_currentAddress.value == address && currentDbName == dbName) {
+                    markLastUsed(dbName)
+                    writerTrackerMutex.withLock {
+                        completeReadySwitchLocked(switchGeneration, address)
+                        readyFinished = true
+                    }
+                    return@withLock
+                }
+
+                // Build/open Room DB off the main thread
+                val db = openVerifiedDatabase(dbName)
+                if (dbName != DatabaseConstants.DEFAULT_DB_NAME) hasOpenedDeviceDatabase = true
+
+                // Emit the new DB BEFORE closing the old ones. flatMapLatest collectors on
+                // currentDb will cancel their in-flight queries on the previous database once
+                // the new value is emitted. Closing the old pool first would race with those
+                // collectors, causing "Connection pool is closed" crashes.
+                writerTrackerMutex.withLock {
+                    _currentDb.value = db
+                    currentDbName = dbName
+                    completeReadySwitchLocked(switchGeneration, address)
+                    readyFinished = true
+                }
+                _currentAddress.value = address
                 markLastUsed(dbName)
-                return@withLock
+                // Also mark the previous DB as used "just now" so LRU has an accurate, recent timestamp
+                markLastUsed(previousDbName)
+
+                // Do NOT close the previous DB synchronously here. Even though _currentDb has been
+                // updated, in-flight `withDb` calls may still hold a reference to the old database
+                // (captured before the emission). Closing the connection pool while those queries are
+                // executing causes "Connection pool is closed" crashes. Instead, let LRU eviction
+                // (enforceCacheLimit) handle cleanup — it only runs on databases that are not the
+                // active target and have not been used recently.
+
+                schedulePostSwitchMaintenance(dbName = dbName, db = db)
+
+                Logger.i { "Switched active DB to ${anonymizeDbName(dbName)} for address ${anonymizeAddress(address)}" }
             }
-
-            // Build/open Room DB off the main thread
-            val db = openVerifiedDatabase(dbName)
-            if (dbName != DatabaseConstants.DEFAULT_DB_NAME) hasOpenedDeviceDatabase = true
-
-            // Emit the new DB BEFORE closing the old ones. flatMapLatest collectors on
-            // currentDb will cancel their in-flight queries on the previous database once
-            // the new value is emitted. Closing the old pool first would race with those
-            // collectors, causing "Connection pool is closed" crashes.
-            writerTrackerMutex.withLock {
-                _currentDb.value = db
-                currentDbName = dbName
+        } finally {
+            if (!readyFinished) {
+                withContext(NonCancellable) {
+                    writerTrackerMutex.withLock { failReadySwitchLocked(switchGeneration, started = enteredMutex) }
+                }
             }
-            _currentAddress.value = address
-            markLastUsed(dbName)
-            // Also mark the previous DB as used "just now" so LRU has an accurate, recent timestamp
-            markLastUsed(previousDbName)
-
-            // Do NOT close the previous DB synchronously here. Even though _currentDb has been
-            // updated, in-flight `withDb` calls may still hold a reference to the old database
-            // (captured before the emission). Closing the connection pool while those queries are
-            // executing causes "Connection pool is closed" crashes. Instead, let LRU eviction
-            // (enforceCacheLimit) handle cleanup — it only runs on databases that are not the
-            // active target and have not been used recently.
-
-            schedulePostSwitchMaintenance(dbName = dbName, db = db)
-
-            Logger.i { "Switched active DB to ${anonymizeDbName(dbName)} for address ${anonymizeAddress(address)}" }
         }
     }
 
@@ -2038,6 +2107,20 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     /** Test-only visibility for deterministic shutdown assertions. */
     internal fun debugAcceptingWrites(): Boolean = lifecycleState == LifecycleState.OPEN
 
+    /** Test-only seam: begins a ready-address switch generation without scheduling a database switch. */
+    internal suspend fun debugBeginReadySwitch(): Long = writerTrackerMutex.withLock { beginReadySwitchLocked() }
+
+    /** Test-only seam: records a ready-address switch completion or failure independently of switch scheduling. */
+    internal suspend fun debugFinishReadySwitch(generation: Long, address: String?, failed: Boolean) {
+        writerTrackerMutex.withLock {
+            if (failed) {
+                failReadySwitchLocked(generation, started = true)
+            } else {
+                completeReadySwitchLocked(generation, address)
+            }
+        }
+    }
+
     /**
      * Suspends until every writer that captured [db] before this call has finished, so a merge never snapshots [db]
      * while a write is still in flight (and then loses it when [db] is retired). Bounded by [WRITER_DRAIN_TIMEOUT_MS]
@@ -2153,7 +2236,6 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
                 ("closed" in msg && hasDbContext) || SQLITE_BUSY_PHRASE in msg || "sqlite_busy" in msg
             }
 
-        private val SQLITE_ERROR_CODE = Regex("""error code: (\d+)\b""")
         private const val SQLITE_CORRUPT = 11
         private const val SQLITE_NOTADB = 26
         private const val SQLITE_CORRUPT_SEQUENCE = 523
@@ -2165,22 +2247,18 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         private const val CORRUPT_PENDING_SUFFIX = "${CORRUPT_ASIDE_MARKER}pending"
 
         /**
-         * A main database file in the database directory, so each database appears once: not a Room sidecar
-         * (`-wal`/`-shm`/`-journal`), a lock file, or a corrupt file moved aside.
+         * A main database file in the database directory, so each database appears once. Everything kept beside one
+         * adds a `-` or `.` suffix to its name: Room's sidecars, a lock file, a staged restore, a file moved aside.
          */
-        fun isDatabaseFileName(name: String): Boolean = name.startsWith(DatabaseConstants.DB_PREFIX) &&
-            listOf("-wal", "-shm", "-journal", ".lck").none { name.endsWith(it) } &&
-            CORRUPT_ASIDE_MARKER !in name
+        fun isDatabaseFileName(name: String): Boolean =
+            name.startsWith(DatabaseConstants.DB_PREFIX) && name.removeSuffix(".db").none { it == '.' || it == '-' }
 
         /**
          * A damaged or non-SQLite file. Matches codes exactly, so `SQLITE_CORRUPT_VTAB` (267) and
          * `SQLITE_CORRUPT_INDEX` (779), which an FTS rebuild or `REINDEX` heals, never count.
          */
-        fun isDbCorruptException(e: Throwable): Boolean = generateSequence(e) { it.cause }
-            .any { throwable ->
-                val code = throwable.message?.lowercase()?.let { SQLITE_ERROR_CODE.find(it) }?.groupValues?.get(1)
-                code?.toIntOrNull() in setOf(SQLITE_CORRUPT, SQLITE_NOTADB, SQLITE_CORRUPT_SEQUENCE)
-            }
+        fun isDbCorruptException(e: Throwable): Boolean =
+            sqliteErrorCodes(e).any { it in setOf(SQLITE_CORRUPT, SQLITE_NOTADB, SQLITE_CORRUPT_SEQUENCE) }
 
         private fun isDbLockedException(e: Throwable): Boolean =
             e.message?.contains(SQLITE_BUSY_PHRASE, ignoreCase = true) == true
@@ -2258,6 +2336,66 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
 
     override suspend fun cachedDeviceDbCount(): Int = withManagerOperation {
         withContext(dispatchers.io) { mutex.withLock { deviceDbNamesLocked().size } }
+    }
+
+    /**
+     * Holds [mutex] for one database at a time, so a switch, merge or eviction never meets a file opened here. Each of
+     * those waits meanwhile, for as long as that database takes to open, migrate and run [block].
+     */
+    override suspend fun withEachOtherDb(block: suspend (MeshtasticDatabase) -> Unit): Boolean =
+        withContext(dispatchers.io) {
+            val names = withManagerOperation { mutex.withLock { otherDbNamesLocked() } }
+            names
+                .map { name ->
+                    withManagerOperation {
+                        mutex.withLock {
+                            // The database can have been selected or evicted since it was listed.
+                            when {
+                                name !in otherDbNamesLocked() -> name !in listExistingDbNames()
+                                name !in dbCache && detachedDatabases.any { it.dbName == name } -> false
+                                else -> useOtherDatabase(name, block)
+                            }
+                        }
+                    }
+                }
+                .all { it }
+        }
+
+    /**
+     * Stored databases [withEachOtherDb] is for. A retired one is deleted at the next start, and a corrupt one is moved
+     * aside when next selected.
+     */
+    private fun otherDbNamesLocked(): List<String> = listExistingDbNames().filterNot { name ->
+        name == currentDbName ||
+            name == DatabaseConstants.LEGACY_DB_NAME ||
+            name in logicallyRetired ||
+            isMarkedCorrupt(name)
+    }
+
+    /**
+     * Runs [block] on [dbName], closing it afterwards when nothing else had it open, and returns whether it finished.
+     * Caller holds [mutex]. A detached pool without a replacement still holds its file open, so it is never passed
+     * here.
+     */
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun useOtherDatabase(dbName: String, block: suspend (MeshtasticDatabase) -> Unit): Boolean = try {
+        val isOpen = dbName in dbCache || dbName == DatabaseConstants.DEFAULT_DB_NAME
+        val database = if (isOpen) getOrOpenDatabase(dbName) else newDatabase(dbName)
+        try {
+            val timeoutMillis = withDbTimeoutMillis
+            val finished =
+                if (timeoutMillis <= 0) block(database) else withTimeoutOrNull(timeoutMillis) { block(database) }
+            if (finished == null) Logger.w { "Timed out working on ${anonymizeDbName(dbName)}" }
+            finished != null
+        } finally {
+            if (!isOpen) withContext(NonCancellable) { closeUnpublishedDatabase(dbName, database) }
+        }
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        Logger.w(failure) { "Skipped ${anonymizeDbName(dbName)}" }
+        // No later try reads a damaged file either; it is moved aside when next selected.
+        isDbCorruptException(failure)
     }
 
     private suspend fun enforceCacheLimit() = withManagerOperation {
@@ -2404,10 +2542,18 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     /** Platform file removal seam used by orderly retirement and test fixtures. */
     protected open fun deleteDatabaseFiles(dbName: String) = deleteDatabase(dbName)
 
-    /** A marker left beside deleted files would move the next fresh database on this name aside. */
+    /**
+     * A marker left beside deleted files would move the next fresh database on this name aside, and a staged restore
+     * would replace what that database has collected by the next start. The restore stays while its database does:
+     * platforms do not report a file they could not delete.
+     */
     private fun deleteDatabaseFilesAndMark(dbName: String) {
         deleteDatabaseFiles(dbName)
         forgetCorruption(dbName)
+        val dbFile = databaseFileFor(dbName)
+        if (!getFileSystem().exists(dbFile)) {
+            getFileSystem().delete(DatabaseBackup.stagedPath(dbFile), mustExist = false)
+        }
     }
 
     /**
@@ -2434,6 +2580,7 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
                     LifecycleState.CLOSING,
                     -> {
                         lifecycleState = LifecycleState.CLOSING
+                        _readyAddress.value = null
                         operationsDrain =
                             if (activeManagerOperations.isNotEmpty()) {
                                 CompletableDeferred<Unit>().also { managerOperationDrain = it }

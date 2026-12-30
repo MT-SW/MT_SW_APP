@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -130,7 +131,8 @@ private fun rememberLineLook(color: Color, forceArea: Boolean = false): LineLook
  * charts.
  *
  * **Design principles** (per [design#53](https://github.com/meshtastic/design/issues/53)):
- * - Default to thin lines **without** point markers to avoid clutter on dense timeseries.
+ * - Default to thin lines **without** point markers to avoid clutter on dense timeseries, except on a reading with an
+ *   outage on both sides, which would otherwise not show.
  * - Show a single dot only at the marker/cursor position (handled by [rememberMarker]).
  * - Use `Interpolator.cubic()` for smooth monotone curves that won't overshoot between sparse points.
  * - Reserve bold lines for the single most-important series; use subtle/gradient fills for secondary data.
@@ -141,6 +143,14 @@ object ChartStyling {
     const val THIN_LINE_WIDTH_DP = 1.5f
     const val MEDIUM_LINE_WIDTH_DP = 2f
     const val THICK_LINE_WIDTH_DP = 2.5f
+
+    private val LONE_READING_DOT_SIZE = 5.dp
+
+    @Composable
+    private fun rememberLoneReadingPoints(color: Color): LineCartesianLayer.PointProvider = remember(color) {
+        val dot = ShapeComponent(fill = Fill(color), shape = CircleShape)
+        LoneReadingPointProvider(LineCartesianLayer.Point(dot, LONE_READING_DOT_SIZE))
+    }
 
     /**
      * Creates a clean timeseries line — thin, smooth, with **no** point markers. This is the default style recommended
@@ -165,7 +175,7 @@ object ChartStyling {
             fill = LineCartesianLayer.LineFill.single(look.fill),
             areaFill = look.areaFill,
             stroke = LineCartesianLayer.LineStroke.Continuous((lineWidth + look.extraWidthDp).dp),
-            pointProvider = pointProvider ?: look.points,
+            pointProvider = pointProvider ?: look.points ?: rememberLoneReadingPoints(lineColor),
             interpolator = interpolator,
         )
     }
@@ -189,7 +199,7 @@ object ChartStyling {
             fill = LineCartesianLayer.LineFill.single(look.fill),
             areaFill = look.areaFill,
             stroke = LineCartesianLayer.LineStroke.Continuous((lineWidth + look.extraWidthDp).dp),
-            pointProvider = look.points,
+            pointProvider = look.points ?: rememberLoneReadingPoints(lineColor),
             interpolator = interpolator,
         )
     }
@@ -239,7 +249,7 @@ object ChartStyling {
                 dashLength = 6.dp,
                 gapLength = 3.dp,
             ),
-            pointProvider = pointProvider ?: look.points,
+            pointProvider = pointProvider ?: look.points ?: rememberLoneReadingPoints(lineColor),
             interpolator = interpolator,
         )
     }
@@ -371,19 +381,24 @@ object ChartStyling {
     fun createColoredMarkerValueFormatter(
         format: (value: Double, color: Color) -> String,
     ): DefaultCartesianMarker.ValueFormatter = DefaultCartesianMarker.ValueFormatter { _, targets ->
-        buildAnnotatedString {
-            targets.forEachIndexed { index, target ->
-                if (index > 0) append(", ")
-                if (target is LineCartesianLayerMarkerTarget) {
-                    target.points.forEachIndexed { pointIndex, point ->
-                        if (pointIndex > 0) append(", ")
-                        // Pass the opaque color to the format lambda so callers can match without alpha gymnastics.
-                        // Apply 0.8 alpha only on the rendered text for readability.
-                        val opaqueColor = point.color.copy(alpha = 1f)
-                        val text = format(point.entry.y, opaqueColor)
-                        withStyle(SpanStyle(color = opaqueColor.copy(alpha = .8f), fontWeight = FontWeight.Bold)) {
-                            append(text)
-                        }
+        coloredMarkerText(targets, format)
+    }
+
+    internal fun coloredMarkerText(
+        targets: List<CartesianMarker.Target>,
+        format: (value: Double, color: Color) -> String,
+    ): AnnotatedString = buildAnnotatedString {
+        targets.forEachIndexed { index, target ->
+            if (index > 0) append(", ")
+            if (target is LineCartesianLayerMarkerTarget) {
+                target.points.forEachIndexed { pointIndex, point ->
+                    if (pointIndex > 0) append(", ")
+                    // Pass the opaque color to the format lambda so callers can match without alpha gymnastics.
+                    // Apply 0.8 alpha only on the rendered text for readability.
+                    val opaqueColor = point.color.copy(alpha = 1f)
+                    val text = format(point.entry.y, opaqueColor)
+                    withStyle(SpanStyle(color = opaqueColor.copy(alpha = .8f), fontWeight = FontWeight.Bold)) {
+                        append(text)
                     }
                 }
             }

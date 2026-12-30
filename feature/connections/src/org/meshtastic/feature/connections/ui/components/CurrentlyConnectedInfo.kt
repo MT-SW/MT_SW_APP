@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,10 +49,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.ble.BleConnectionState
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
+import org.meshtastic.core.model.schemaLabelRes
+import org.meshtastic.core.model.shortFirmwareVersion
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.disconnect
-import org.meshtastic.core.resources.rssi
-import org.meshtastic.core.resources.unknown
+import org.meshtastic.core.resources.firmware_version
+import org.meshtastic.core.resources.lora_preset_custom
 import org.meshtastic.core.ui.component.AppearMotion
 import org.meshtastic.core.ui.component.MaterialBatteryInfo
 import org.meshtastic.core.ui.component.NodeChip
@@ -75,21 +75,6 @@ private const val RSSI_DELAY = 3
 private const val RSSI_TIMEOUT = 1
 private const val LORA_LINES = 2
 
-/**
- * Plain text resolved outside the animated connected-device subtree.
- *
- * TODO(CMP-6615): Remove this bundle and the caller-provided component labels after upgrading from Compose
- *   Multiplatform 1.11.1 to a release containing the Android resource-loading fix.
- */
-@Immutable
-data class CurrentlyConnectedText(
-    val unknownLabel: String,
-    val rssiLabel: String,
-    val disconnectLabel: String,
-    val firmwareVersion: String?,
-    val loraSummary: LoraSummary? = null,
-)
-
 /** Preset and region labels for the connected card; [region] is null while the region is unset. */
 data class LoraSummary(val preset: String, val region: String?)
 
@@ -110,11 +95,11 @@ fun loraSummary(
 @Composable
 fun CurrentlyConnectedInfo(
     node: Node,
-    text: CurrentlyConnectedText,
     onNavigateToNodeDetails: (Int) -> Unit,
     onClickDisconnect: () -> Unit,
     modifier: Modifier = Modifier,
     bleDevice: DeviceListEntry.Ble? = null,
+    lora: Config.LoRaConfig? = null,
     onClickLora: () -> Unit = {},
     onPrintLabel: (() -> Unit)? = null,
     /** MT_SW: the yellow "i" in the top corner of the card. */
@@ -158,10 +143,9 @@ fun CurrentlyConnectedInfo(
             MaterialBatteryInfo(
                 level = LocalLnaCorrection.current.batteryLevel(node.num, node.batteryLevel, node.voltage),
                 voltage = node.voltage,
-                unknownLabel = text.unknownLabel,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                AppearMotion(value = rssi.takeIf { bleDevice != null }) { Rssi(rssi = it, label = text.rssiLabel) }
+                AppearMotion(value = rssi.takeIf { bleDevice != null }) { Rssi(rssi = it) }
                 AppearMotion(value = corner) { CardCorner(it) }
             }
         }
@@ -173,9 +157,10 @@ fun CurrentlyConnectedInfo(
                     Text(text = it, style = MaterialTheme.typography.titleMediumEmphasized)
                 }
 
-                AppearMotion(value = text.firmwareVersion) { firmwareVersion ->
+                val firmwareVersion = node.metadata?.firmware_version?.takeIf { it.isNotBlank() }
+                AppearMotion(value = firmwareVersion) { version ->
                     Text(
-                        text = firmwareVersion,
+                        text = stringResource(Res.string.firmware_version, version.shortFirmwareVersion()),
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -184,19 +169,27 @@ fun CurrentlyConnectedInfo(
             }
         }
 
-        AppearMotion(value = text.loraSummary) { summary ->
+        AppearMotion(value = loraSummaryText(lora)) { summary ->
             SwapMotion(summary) { LoraRow(summary = it, onClick = onClickLora) }
         }
 
         AppearMotion(value = onPrintLabel) { ConnectLabelButton(onClick = it) }
 
         SwapMotion(ownButtons, contentKey = { it != null }) { own ->
-            own?.invoke() ?: DisconnectButton(onClick = onClickDisconnect, label = text.disconnectLabel)
+            own?.invoke() ?: DisconnectButton(onClick = onClickDisconnect)
         }
     }
 }
 
 /** Preset on the first line, region under it, so long names fit and wrap instead of being cut off. */
+@Composable
+private fun loraSummaryText(lora: Config.LoRaConfig?): LoraSummary? = loraSummary(
+    lora = lora,
+    presetLabel = lora?.modem_preset?.schemaLabelRes()?.let { stringResource(it) },
+    regionLabel = lora?.region?.schemaLabelRes()?.let { stringResource(it) },
+    customLabel = stringResource(Res.string.lora_preset_custom),
+)
+
 @Composable
 private fun LoraRow(summary: LoraSummary, onClick: () -> Unit) {
     Row(
@@ -255,13 +248,6 @@ private fun CurrentlyConnectedInfoPreview() {
                         wb.relative_humidity = 60f
                     }
                     .build(),
-            ),
-            text =
-            CurrentlyConnectedText(
-                unknownLabel = stringResource(Res.string.unknown),
-                rssiLabel = stringResource(Res.string.rssi),
-                disconnectLabel = stringResource(Res.string.disconnect),
-                firmwareVersion = null,
             ),
             onNavigateToNodeDetails = {},
             onClickDisconnect = {},

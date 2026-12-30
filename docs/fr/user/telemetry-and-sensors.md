@@ -140,7 +140,7 @@ Les données de qualité de l'air peuvent être consultées sous forme de cartes
 
 1. Allez dans **Nœuds** et sélectionnez un nœud.
 2. La section **Télémétrie** affiche une ligne pour chaque type de mesure — Appareil, Environnement, Qualité de l'air, Puissance, Hôte, PAX et les autres — que ce nœud ait ou non transmis cette mesure. Une ligne se remplit de relevés et affiche un bouton graphique une fois que ce nœud a envoyé ce type de télémétrie. Une ligne vide signifie que rien n'est arrivé, et non que le capteur est absent. **Sol et eau** fait exception : sa ligne n'apparaît qu'après que le nœud a signalé des relevés de sol ou d'eau.
-3. Utilisez le bouton graphique d'une ligne pour ouvrir l'historique de cette mesure, où vous pouvez choisir une période. Les écrans Appareil, Environnement, Qualité de l'air, Puissance, Qualité du signal et Position exportent aussi leurs relevés en CSV.
+3. Utilisez le bouton de graphique d'une ligne pour ouvrir l'historique de cette mesure, où vous pouvez choisir une période. Chacun de ces écrans exporte aussi son historique au format CSV.
 
 ![Écran de détail du nœud avec le menu d'actions du graphique de télémétrie ouvert](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

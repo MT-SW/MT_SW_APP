@@ -43,6 +43,7 @@ class FakeMeshLogRepository :
         private set
 
     var deleteAllCalled = false
+    var deleteAllOfEveryRadioCalled = false
         private set
 
     var lastDeletedLocalStatsNodeNum: Int? = null
@@ -58,6 +59,7 @@ class FakeMeshLogRepository :
         super.reset()
         lastDeletedOlderThan = null
         deleteAllCalled = false
+        deleteAllOfEveryRadioCalled = false
         lastDeletedLocalStatsNodeNum = null
         deletedTelemetryLogs.clear()
         deleteLogsOlderThanCalls = 0
@@ -70,7 +72,9 @@ class FakeMeshLogRepository :
         logsFlow.value.sortedBy { it.received_date }.forEach { emit(it) }
     }
 
-    override fun getAllLogsUnbounded(): Flow<List<MeshLog>> = logsFlow
+    override fun readAllLogsNewestFirst(): Flow<MeshLog> = flow {
+        logsFlow.value.sortedBy { it.received_date }.asReversed().forEach { emit(it) }
+    }
 
     override fun getLogsFrom(nodeNum: Int, portNum: Int): Flow<List<MeshLog>> = logsFlow.map {
         it.filter { log -> log.fromNum == nodeNum && log.portNum == portNum }
@@ -98,7 +102,7 @@ class FakeMeshLogRepository :
 
     override fun getMeshPacketsFrom(nodeNum: Int, portNum: Int): Flow<List<MeshPacket>> = MutableStateFlow(emptyList())
 
-    override fun getTelemetryFrom(nodeNum: Int): Flow<List<Telemetry>> = MutableStateFlow(emptyList())
+    override fun getTelemetryFrom(nodeNum: Int, maxItem: Int): Flow<List<Telemetry>> = MutableStateFlow(emptyList())
 
     override fun getRequestLogs(targetNodeNum: Int, portNum: PortNum): Flow<List<MeshLog>> = logsFlow.map {
         it.filter { log ->
@@ -127,6 +131,15 @@ class FakeMeshLogRepository :
     override suspend fun deleteAll() {
         logsFlow.value = emptyList()
         deleteAllCalled = true
+    }
+
+    override suspend fun deleteAllOfEveryRadio() {
+        deleteAll()
+        deleteAllOfEveryRadioCalled = true
+    }
+
+    override suspend fun finishClear(upTo: Long) {
+        logsFlow.value = logsFlow.value.filter { it.received_date > upTo }
     }
 
     override suspend fun deleteLog(uuid: String) {

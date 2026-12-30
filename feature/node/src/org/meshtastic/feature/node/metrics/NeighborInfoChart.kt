@@ -25,7 +25,7 @@ import com.patrykandpatrick.vico.compose.cartesian.axis.Axis
 import com.patrykandpatrick.vico.compose.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvider
 import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
-import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.formatString
 import org.meshtastic.core.model.neighborInfo
@@ -93,15 +93,17 @@ internal fun NeighborInfoChart(
             chartModifier,
         ->
         val snrPoints = remember(points) { points.filter { it.meanSnr != null } }
+        val countLabel = stringResource(Res.string.neighbor_count)
+        val snrLabel = stringResource(Res.string.neighbor_mean_snr)
 
         LaunchedEffect(points) {
             modelProducer.runTransaction {
                 lineModel {
-                    series(x = points.map { it.timeSeconds }, y = points.map { it.neighborCount })
+                    gapSeries(points, { it.timeSeconds.toInt() }) { it.neighborCount }
                 }
                 if (snrPoints.isNotEmpty()) {
                     lineModel {
-                        series(x = snrPoints.map { it.timeSeconds }, y = snrPoints.map { it.meanSnr ?: 0.0 })
+                        gapSeries(snrPoints, { it.timeSeconds.toInt() }) { it.meanSnr ?: 0.0 }
                     }
                 }
             }
@@ -121,16 +123,14 @@ internal fun NeighborInfoChart(
         val countLayer =
             rememberConditionalLayer(
                 hasData = points.isNotEmpty(),
-                lineProvider =
-                LineCartesianLayer.LineProvider.series(ChartStyling.createStyledLine(NEIGHBOR_COUNT_COLOR)),
+                lineProvider = gapLineProvider(ChartStyling.createStyledLine(NEIGHBOR_COUNT_COLOR)),
                 verticalAxisPosition = Axis.Position.Vertical.Start,
                 rangeProvider = CartesianLayerRangeProvider.fixed(minY = 0.0),
             )
         val snrLayer =
             rememberConditionalLayer(
                 hasData = snrPoints.isNotEmpty(),
-                lineProvider =
-                LineCartesianLayer.LineProvider.series(ChartStyling.createDashedLine(NEIGHBOR_SNR_COLOR)),
+                lineProvider = gapLineProvider(ChartStyling.createDashedLine(NEIGHBOR_SNR_COLOR)),
                 verticalAxisPosition = Axis.Position.Vertical.End,
             )
         val layers = remember(countLayer, snrLayer) { listOfNotNull(countLayer, snrLayer) }
@@ -140,6 +140,15 @@ internal fun NeighborInfoChart(
                 modelProducer = modelProducer,
                 modifier = chartModifier,
                 layers = layers,
+                summary =
+                listOfNotNull(
+                    rememberSeriesSummary(countLabel, points, { it.timeSeconds }, { it.neighborCount }) {
+                        formatString("%.0f", it)
+                    },
+                    rememberSeriesSummary(snrLabel, snrPoints, { it.timeSeconds }, { it.meanSnr ?: 0.0 }) {
+                        MetricFormatter.snr(it.toFloat())
+                    },
+                ),
                 startAxis =
                 VerticalAxis.rememberStart(
                     label = ChartStyling.rememberAxisLabel(color = NEIGHBOR_COUNT_COLOR),

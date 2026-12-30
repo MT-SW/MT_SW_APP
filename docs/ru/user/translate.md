@@ -2,7 +2,7 @@
 title: Перевод приложения
 parent: Руководство пользователя
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Как приложение и его документация переводятся через Crowdin и рекомендации по внесению переводов.
 aliases:
   - translate

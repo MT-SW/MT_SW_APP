@@ -65,6 +65,7 @@ import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MeshActivity
 import org.meshtastic.core.model.util.anonymize
+import org.meshtastic.core.repository.LinkAdmissionState
 import org.meshtastic.core.repository.PlatformAnalytics
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioLinks
@@ -73,12 +74,14 @@ import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.RadioSessionHost
 import org.meshtastic.core.repository.ServiceStateWriter
 import org.meshtastic.core.repository.TransportDisconnectReason
+import org.meshtastic.core.repository.isReadyFor
 import org.meshtastic.proto.LockdownAuth
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.MqttClientProxyMessage
 import org.meshtastic.sdk.AdminSessionStatus
 import org.meshtastic.sdk.ConfigPhase
 import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.sdk.HandshakeProgress
 import org.meshtastic.sdk.MeshtasticException
 import org.meshtastic.sdk.NodeId
 import org.meshtastic.sdk.PacedMessageHandle
@@ -141,6 +144,11 @@ class SharedRadioInterfaceService(
 
     private val activeLink = MutableStateFlow<ActiveLink?>(null)
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    override val handshakeProgress: Flow<HandshakeProgress?> = activeLink.flatMapLatest {
+        it?.link?.handshakeProgress ?: flowOf(null)
+    }
+
     /** Shown when no link is open: Disconnected, or Failed for a selected radio whose link could not open. */
     private val idleState = MutableStateFlow<ConnectionState>(ConnectionState.Disconnected)
 
@@ -157,6 +165,11 @@ class SharedRadioInterfaceService(
     private val gattRefreshPending = atomic(false)
 
     private val linkMutex = Mutex()
+
+    private val admissionLock = SynchronizedObject()
+
+    private val _linkAdmission = MutableStateFlow<LinkAdmissionState>(LinkAdmissionState.Pending(null))
+    override val linkAdmission: StateFlow<LinkAdmissionState> = _linkAdmission
 
     override val meshActivity: Flow<MeshActivity>
         field: MutableSharedFlow<MeshActivity> =
@@ -338,6 +351,7 @@ class SharedRadioInterfaceService(
             activeLink.value != null -> Unit
             radioOperationLock.suppressesTransport -> Logger.d { "No link while an operation holds the port" }
             address == null -> Logger.d { "No valid address to connect to" }
+            !linkAdmission.value.isReadyFor(address) -> Logger.d { "No link while link admission is not ready" }
             else -> openLink(address)
         }
     }
@@ -410,29 +424,122 @@ class SharedRadioInterfaceService(
         }
     }
 
+    /**
+     * Connects or hurries the selected radio's client; a client that failed or stopped is replaced. Must be called
+     * under [linkMutex].
+     */
+    private suspend fun connectLocked() {
+        if (!linkAdmission.value.isReadyFor(getDeviceAddress())) {
+            Logger.d { "No link while link admission is not ready" }
+            return
+        }
+        connectionRequested = true
+        val active = activeLink.value
+        val state = active?.link?.connection?.value
+        val stopped =
+            state is ConnectionState.Failed ||
+                (state is ConnectionState.Disconnected && active.connect?.isCompleted == true)
+        when {
+            active == null -> openLinkLocked()
+
+            // A client that failed or stopped gets replaced: its session stream ended with it.
+            stopped -> {
+                ignoreExceptionSuspend { closeLinkLocked() }
+                openLinkLocked()
+            }
+
+            else -> active.link.retryNow()
+        }
+    }
+
     override fun connect() {
         processLifecycle.coroutineScope.launch {
-            linkMutex.withLock {
-                connectionRequested = true
-                val active = activeLink.value
-                val state = active?.link?.connection?.value
-                val stopped =
-                    state is ConnectionState.Failed ||
-                        (state is ConnectionState.Disconnected && active.connect?.isCompleted == true)
-                when {
-                    active == null -> openLinkLocked()
-
-                    // A client that failed or stopped gets replaced: its session stream ended with it.
-                    stopped -> {
-                        ignoreExceptionSuspend { closeLinkLocked() }
-                        openLinkLocked()
-                    }
-
-                    else -> active.link.retryNow()
-                }
-            }
+            linkMutex.withLock { connectLocked() }
         }
         initStateListeners()
+    }
+
+    override suspend fun connectSelected(expectedDeviceAddress: String) {
+        linkMutex.withLock {
+            // The tap may have been overtaken by a switch or a deselection, or link admission may still be pending
+            // or failed: only a ready matching radio admits, and a stale request returns with no side effects at all.
+            if (getDeviceAddress() != expectedDeviceAddress) return
+            if (!linkAdmission.value.isReadyFor(expectedDeviceAddress)) return
+            connectLocked()
+        }
+        initStateListeners()
+    }
+
+    /** The one startup scope whose admission claim may take ownership; guarded by [admissionLock]. */
+    private var startupScope: CoroutineScope? = null
+
+    override fun stopLinkAdmission() {
+        synchronized(admissionLock) {
+            startupScope = null
+            _linkAdmission.value = LinkAdmissionState.Stopped
+        }
+    }
+
+    override fun installStartupScope(scope: CoroutineScope, isCurrentStartupScope: () -> Boolean): Boolean =
+        synchronized(admissionLock) {
+            if (!isCurrentStartupScope()) {
+                false
+            } else {
+                startupScope = scope
+                if (_linkAdmission.value == LinkAdmissionState.Stopped) {
+                    _linkAdmission.value = LinkAdmissionState.Pending(null)
+                }
+                true
+            }
+        }
+
+    override fun beginLinkAdmission(address: String?) {
+        synchronized(admissionLock) { _linkAdmission.value = LinkAdmissionState.Pending(address) }
+    }
+
+    override fun completeLinkAdmission(address: String) {
+        synchronized(admissionLock) { _linkAdmission.value = LinkAdmissionState.Ready(address) }
+    }
+
+    override fun failLinkAdmission(address: String?) {
+        synchronized(admissionLock) { _linkAdmission.value = LinkAdmissionState.Failed(address) }
+    }
+
+    override fun transitionLinkAdmission(expectedCurrent: LinkAdmissionState, next: LinkAdmissionState): Boolean =
+        synchronized(admissionLock) {
+            if (_linkAdmission.value != expectedCurrent) return false
+            _linkAdmission.value = next
+            true
+        }
+
+    override fun claimLinkAdmission(next: LinkAdmissionState): LinkAdmissionState? = synchronized(admissionLock) {
+        val current = _linkAdmission.value
+        if (current == LinkAdmissionState.Stopped) {
+            null
+        } else {
+            _linkAdmission.value = next
+            current
+        }
+    }
+
+    override fun claimStartupAdmission(
+        address: String,
+        startupGeneration: Long,
+        startupScope: CoroutineScope?,
+    ): Boolean = synchronized(admissionLock) {
+        val current = _linkAdmission.value
+        val readyForAnotherRadio = current is LinkAdmissionState.Ready && current.address != address
+        if (
+            this.startupScope !== startupScope ||
+            current == LinkAdmissionState.Stopped ||
+            readyForAnotherRadio ||
+            currentDeviceAddressFlow.value != address
+        ) {
+            false
+        } else {
+            _linkAdmission.value = LinkAdmissionState.Pending(address, startupGeneration)
+            true
+        }
     }
 
     override suspend fun disconnect() {
@@ -503,11 +610,19 @@ class SharedRadioInterfaceService(
             currentDeviceAddressFlow.value = sanitized
         }
 
+        if (sanitized == null) {
+            synchronized(admissionLock) {
+                if (_linkAdmission.value != LinkAdmissionState.Stopped) {
+                    _linkAdmission.value = LinkAdmissionState.Pending(null)
+                }
+            }
+        }
         processLifecycle.coroutineScope.launch {
             linkMutex.withLock {
-                // A real address arms the connection, so environment observers cannot race the switch into a down
-                // state; a deselect clears it, so nothing can bring back a radio the user put away.
-                connectionRequested = sanitized != null
+                // A real address arms the connection once admission is ready for it, so environment observers cannot
+                // race the switch into a down state; a deselect clears admission and the request so nothing can bring
+                // back a radio the user put away.
+                connectionRequested = sanitized != null && linkAdmission.value.isReadyFor(sanitized)
                 if (sanitized != null && previousAddress != null && sanitized != previousAddress) {
                     gattRefreshPending.value = false
                 }

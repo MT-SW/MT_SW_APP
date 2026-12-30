@@ -2,7 +2,7 @@
 title: Axustes — Módulos e administración
 parent: Guía de usuario
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -277,7 +277,7 @@ A administración remota cambia os axustes doutro nodo pola malla. O nodo de des
 
 ### Accións do dispositivo
 
-**Axustes → Administración** reúne accións puntuais, cada unha tras un diálogo de confirmación:
+**Axustes → Administración** contén accións dunha soa vez, cada unha tras un diálogo de confirmación que indica o nodo ao que chegará:
 
 | Acción | Que fai |
 |---|---|
@@ -303,7 +303,8 @@ as súas mensaxes e nodos tal como os garda a aplicación, non os axustes do nod
 
 - **Facer copia de seguridade dos datos da aplicación** garda eses datos nun ficheiro co nome do nodo e a data. Tamén inclúe as excursións coas súas fotos, os resultados gardados do planificador, o historial dos dispositivos, as zonas de propagación gardadas, as capas de mapa importadas e as conversas e a memoria do asistente. Ao restaurar engádense e non se borran as demais (a lista de resultados do planificador e o historial do mesmo dispositivo tómanse da copia). Os mapas descargados, o terreo, os edificios e os modelos quedan fóra da copia.
 - **Restaurar os datos da aplicación** substitúe as mensaxes e os nodos da aplicación para ese nodo por unha
-  copia de seguridade, despois dunha confirmación. Só acepta unha copia de seguridade intacta feita por unha aplicación coa mesma
+  confirmación. Acepta unha copia de seguridade non danada desta versión da aplicación ou dunha anterior, pero non
+  dunha versión cunha base de datos máis nova.
   versión da base de datos. A restauración faise efectiva despois de reiniciar a aplicación e reconectar ese nodo.
 
 Ambas accións desconectan antes o nodo, despois de preguntar, e actúan sobre os datos
@@ -350,8 +351,8 @@ aparece só cando o teu propio nodo está seleccionado. Contén, por orde:
 - **Idioma**, **Tema** e **Unidades**. Ademais do tema claro, escuro e dinámico, **Tema** ten dous temas de **branco e negro** (claro: fondo branco e texto escuro; escuro: fondo negro e texto claro). Neles, todo o interior da aplicación está en tons de gris,
   incluídos a sinal, os gráficos, as cores dos nodos e o mapa. Os diálogos e os menús poden seguir mostrando algunhas cores. **Unidades** é métrico, imperial ou seguir o sistema, e é a entrada á que te leva [Unidades e configuración rexional](units-and-locale).
 - **Mostrar as marcas de tempo completas das mensaxes**.
-- **Límite da caché da base de datos do dispositivo**, que fixa canto historial se conserva.
-- **Exportar paquetes de proba de alcance**, **Exportar todos os paquetes** e **Exportar base de datos de nodos**.
+- **Límite da caché da base de datos de dispositivos**, que fixa cantas bases de datos de radios se conservan neste dispositivo. Ao superar o límite, elimínase a base de datos da radio usada menos recentemente, coas mensaxes incluídas.
+- **Exportar paquetes de proba de alcance**, **Exportar todos os paquetes** e **Exportar a base de datos de nodos**. Os dous ficheiros de paquetes rematan coas columnas **link**, **connected** e **replay**: como estaba conectada a radio, cando comezou esa conexión e se a radio escoitou o paquete antes de que a aplicación se conectase. Están baleiras nas filas rexistradas por unha versión anterior á 2.8.7.
 - **Disposición de nodos** — canto detalle mostra cada fila da lista de nodos.
 - **Configuración Wi-Fi para mPWRD-OS** — ver [Conexións](connections).
 - **Filtro de mensaxes** — oculta as mensaxes entrantes que conteñen

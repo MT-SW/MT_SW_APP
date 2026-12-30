@@ -2,7 +2,7 @@
 title: Logs de depuração
 parent: Guia do usuário
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Veja e exporte os logs de depuração do próprio aplicativo de dentro dele, e anexe uma captura a um relatório de erro para ajudar a diagnosticar problemas — sem precisar de adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Abra o **Painel de depuração** em **Configurações → Avançado → Painel d
 
 Se você estiver abrindo um relatório, exporte os seus logs (veja [Exportando](#exportando)) e anexe o arquivo `.txt` ao seu relatório: relate os erros do MT_SW por **Configurações → Relatar um erro ou ideia** (o nosso Discord, os grupos e a mesh); somente quando o erro também acontece no aplicativo original você pode relatá-lo no [rastreador de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de log que cubra o momento do problema transforma "não funciona" em algo que um desenvolvedor realmente consegue rastrear.
 
-## As duas abas
+## As três abas
 
 O Painel de depuração tem quatro abas (**Logs do dispositivo** é uma adição do MT_SW):
 
@@ -32,12 +32,14 @@ As abas **Pacotes** e **Logs do app** têm cada uma o próprio botão de **expor
 
 ## Vendo os pacotes
 
-A aba **Pacotes** lista cada pacote registrado; toque em um para expandi-lo, incluindo o conteúdo decodificado quando houver.
+A aba **Packets** lista cada pacote registrado; toque em um para expandi-lo, incluindo seu conteúdo decodificado quando houver. Abaixo do tipo, uma entrada mostra como o rádio estava conectado (**Bluetooth**, **Network**, **Serial** ou **Demo Mode**) e quando essa conexão começou, e **Replayed by the radio** em um pacote que o rádio ouviu antes de o app se conectar. Entradas registradas por uma versão anterior à 2.8.7 não mostram isso.
 
 - **Busca** — digite em **Pesquisar nos logs…** para destacar as ocorrências, e avance entre elas com as setas.
 - **Filtros** — adicione os seus próprios filtros de texto, ou escolha entre **Filtros predefinidos**: o ID do seu nó, o endereço de transmissão `!ffffffff`, `decoded`, a data de hoje e cada nome de porta. A opção de correspondência alterna entre corresponder a qualquer filtro ou a todos eles.
-- **Configurações** — o ícone de engrenagem mostra **Guardar logs da mesh**, que liga ou desliga a gravação de pacotes no log, e **Período de retenção do MeshLog**, de uma hora a um ano, ou **Nunca apagar logs**.
-- **Limpar logs** — o ícone de lixeira remove todos os pacotes guardados, depois de você confirmar.
+- **Settings** (Configurações) — o ícone de engrenagem mostra **Packet log** (Log de pacotes): de uma hora a um ano, **Keep forever** (Manter para sempre) ou **Don't store** (Não armazenar). Esta última apaga, depois de confirmar, os pacotes salvos de todos os rádios e não salva nenhum novo. Escolher um período de novo liga o log outra vez. Gráficos de nós, trilhas de posição e traceroutes são feitos a partir deste log.
+- **Clear Logs** (Limpar logs) — o ícone de lixeira apaga, depois de confirmar, os pacotes salvos de todos os rádios. Novos pacotes continuam sendo salvos.
+
+Nos apps para Android e desktop, cada rádio tem seu próprio log de pacotes. **Clear Logs** e **Don't store** limpam todos. Um período menor se aplica de imediato ao rádio que você está usando, e ao log de outro rádio em cerca de uma hora depois de trocar para ele.
 
 ## Vendo os logs do app
 
@@ -64,6 +66,8 @@ O espelhamento exige firmware mais novo que 2.8.2 em um nó que roda o BaseUI. N
 ## Exportando
 
 Toque no ícone de **download** para salvar os logs atuais em um arquivo. O aplicativo mostra primeiro um aviso sobre o que o arquivo contém — confirme e depois escolha onde o arquivo vai pelo seletor de arquivos do sistema. O arquivo recebe um nome com data e hora (por exemplo `meshtastic_logcat_20260701_143312.txt`), para que exportações repetidas nunca se sobrescrevam. O mesmo aviso protege a exportação da aba **Pacotes**. Depois do aviso, o aplicativo pede o formato: texto ou JSON (os mesmos dados, sem chaves e senhas, em forma estruturada), para os logs de pacotes, os logs do dispositivo e o logcat.
+
+Um log de pacotes grande demora para salvar. Se uma exportação de **Packets** parar no meio, o arquivo termina com **Export stopped early: older entries are missing** (Exportação interrompida cedo: faltam entradas antigas). Exporte de novo para obter o log inteiro.
 
 Anexe esse arquivo ao seu relatório (veja acima para onde enviá-lo).
 

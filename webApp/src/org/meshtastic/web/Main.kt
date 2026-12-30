@@ -64,6 +64,7 @@ import org.meshtastic.core.ui.util.DiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalEventBranding
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
+import org.meshtastic.core.ui.util.LocalEmojiFontReady
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.feature.intro.AppIntroGate
 import org.meshtastic.feature.map.layers.restoreSavedMapData
@@ -89,10 +90,10 @@ import org.meshtastic.web.ui.DiagnosticsQuestion
 import org.meshtastic.web.ui.FirmwareDevicePickDialog
 import org.meshtastic.web.ui.FirstRunLanguage
 import org.meshtastic.web.ui.MovedToAnotherTab
-import org.meshtastic.web.ui.PreloadEmojiFont
 import org.meshtastic.web.ui.WebLoading
 import org.meshtastic.web.ui.WebMainScreen
 import org.meshtastic.web.ui.browserLanguage
+import org.meshtastic.web.ui.rememberEmojiFontReady
 
 /**
  * A DOMException the browser rejects a promise with from its own callback, as Web Bluetooth's `gatt.connect()` does,
@@ -308,13 +309,14 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
 
     val multiBackstack = rememberMultiBackstack(startDestination(uiViewModel.currentDeviceAddressFlow.value))
 
-    PreloadEmojiFont()
+    val emojiFontReady = rememberEmojiFontReady()
 
     // Compose reads the language when it resolves a resource, not as state, so a new language recomposes from here.
     // The back stack is kept above it.
     key(languagePref) {
         CompositionLocalProvider(
             *webMapProviders(),
+            LocalEmojiFontReady provides emojiFontReady,
             LocalEventBranding provides eventEdition,
             LocalWipeApplicationData provides ::wipeSiteData,
             LocalDiagnosticsConsent provides DiagnosticsConsent(diagnosticsAnswer == true, WebDiagnostics::choose),

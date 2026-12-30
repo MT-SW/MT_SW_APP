@@ -140,7 +140,7 @@ Los datos de calidad del aire se pueden ver como tarjetas de información en la 
 
 1. Ve a **Nodos** y selecciona un nodo.
 2. La sección **Telemetría** muestra una fila para cada tipo de métrica —Dispositivo, Ambiente, Calidad del aire, Energía, Host, PAX y las demás—, lo haya informado o no este nodo. Una fila se rellena con lecturas, y aparece un botón de gráfico, en cuanto ese nodo ha enviado ese tipo de telemetría. Una fila vacía significa que no ha llegado nada, no que falte el sensor. **Suelo y agua** es la excepción: su fila aparece solo después de que el nodo informe de lecturas de suelo o agua.
-3. Usa el botón de gráfico de una fila para abrir el historial de esa métrica, donde puedes elegir un periodo de tiempo. Las pantallas de Dispositivo, Ambiente, Calidad del aire, Energía, Calidad de señal y Posición también exportan sus lecturas a CSV.
+3. Usa el botón de gráfico de una fila para abrir el historial de esa métrica, donde puedes elegir un intervalo de tiempo. Cada una de estas pantallas también exporta su historial en CSV.
 
 ![Pantalla de detalles del nodo con el menú de acciones del gráfico de telemetría abierto](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

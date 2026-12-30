@@ -136,7 +136,7 @@ Hægt er að skoða loftgæðagögn sem upplýsingakort á upplýsingaskjá hnú
 
 1. Farðu í **Hnútar** og veldu hnút.
 2. Hlutinn **Telemetry** sýnir línu fyrir hverja tegund mælinga — Device, Environment, Air Quality, Power, Host, PAX og hinar — hvort sem þessi hnútur hefur skilað þeim eða ekki. Lína fyllist af mælingum og fær línuritshnapp þegar hnúturinn hefur sent þá tegund telemetry. Tóm lína þýðir að ekkert hefur borist, ekki að skynjarinn vanti. **Soil & Water** er undantekningin: línan þess birtist aðeins eftir að hnúturinn skilar jarðvegs- eða vatnsmælingum.
-3. Notaðu línuritshnappinn á línu til að opna sögu þess mælikvarða, þar sem þú getur valið tímabil. Skjáir Device, Environment, Air Quality, Power, Signal Quality og Position flytja einnig út mælingar sínar sem CSV.
+3. Notaðu línuritshnappinn á línu til að opna sögu þeirrar mælingar, þar sem þú getur valið tímabil. Hver þessara skjáa flytur líka út sögu sína sem CSV.
 
 ![Upplýsingaskjár hnúts með valmynd aðgerða fyrir telemetry-línurit opna](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

@@ -140,7 +140,7 @@ Luchtkwaliteitsgegevens kunnen als infokaarten op het knooppuntdetailscherm word
 
 1. Ga naar **Knooppunten** en selecteer een knooppunt.
 2. De sectie **Telemetrie** toont een rij voor elk meettype — Apparaat, Omgeving, Luchtkwaliteit, Vermogen, Host, PAX en de rest — of het knooppunt dat nu al heeft gemeld of niet. Een rij vult zich met waarden en krijgt een grafiekknop zodra dat knooppunt dat soort telemetrie heeft verzonden. Een lege rij betekent dat er niets is aangekomen, niet dat de sensor ontbreekt. **Bodem & water** is de uitzondering: die rij verschijnt pas nadat het knooppunt bodem- of waterwaarden heeft gemeld.
-3. Gebruik de grafiekknop op een rij om de geschiedenis van die meting te openen, waar je een tijdsbereik kunt kiezen. De schermen Apparaat, Omgeving, Luchtkwaliteit, Vermogen, Signaalkwaliteit en Positie exporteren hun waarden ook als CSV.
+3. Gebruik de grafiekknop op een rij om de geschiedenis van die meting te openen, waar je een tijdsperiode kiest. Elk van deze schermen exporteert zijn geschiedenis ook als CSV.
 
 ![Knooppuntdetailscherm met het actiemenu van de telemetriegrafiek geopend](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

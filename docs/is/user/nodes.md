@@ -2,7 +2,7 @@
 title: Hnútar
 parent: Notendahandbók
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Ef þú deilir þínum eigin tengilið á þennan hátt er hann merktur sem pers
 
 Á Android-síma með Bluetooth prentar **Prenta merkimiða** í sama glugga tengiliðinn sem nafnmiða á Niimbot D110 merkimiðaprentara með 12 mm sniðmerkimiðum, eða á Niimbot B1 með 50 mm breiðum sniðmerkimiðum. Miðinn ber QR-kóða tengiliðarins, stutt og langt nafn hans og hnútaauðkenni hans. Á D110 situr stutt nafn sem er eitt emoji hægra megin eins og nál, og langa nafnið verður stóra línan.
 
-Prentarkið sýnir merkimiðann eins og hann verður prentaður. Veldu **Lengd merkimiða** til að passa við rúlluna: 30 mm eða 40 mm á D110, þar sem 40 mm merkimiði bætir við hausbandi, og 30 mm, 50 mm hringlaga eða 80 mm á B1. B1 prentar kort með hausbandi efst, nöfnin og hnútaauðkennið vinstra megin og QR-kóðann hægra megin; 80 mm kortið er það sama, bara stærra. Hringlaga merkimiði er með bandið efst, stutta nafnið fyrir ofan QR-kóðann og langa nafnið og hnútaauðkennið undir honum. Prentarkið raðar merkimiðanum fyrir D110 þar til B1 hefur verið tengdur, og frá þeim tíma fyrir síðast notaða prentarann. Kveiktu á prentaranum, lokaðu Niimbot appinu ef það er opið, og ýttu á prentarann þegar hann birtist undir **Prentari**, og síðan á **Prenta**. Appið man lengdina og prentarann, og tengist aftur við þann prentara næst þegar hann er kveiktur og prentarkið er opið. Prentarinn er með sína eigin Bluetooth-tengingu, þannig að hnúturinn þinn helst tengdur.
+Prentblaðið sýnir merkið eins og það verður prentað. Veldu **Lengd merkis** eftir rúllunni: 30 mm eða 40 mm á D110, þar sem 40 mm merki bætir við hausborða, og 30 mm, 50 mm hringlaga, 70 mm eða 80 mm á B1. B1 prentar kort með hausborða efst, nöfnin og auðkenni hnútsins vinstra megin og QR-kóðann hægra megin; 80 mm kortið er það sama, bara stærra. Hringlaga merki er með borðann efst, stutta heitið yfir QR-kóðanum og langa heitið og auðkenni hnútsins undir. 70 mm merki prentast eins og límmiði með nafni: orðin á borðanum stór efst, langa heitið undir þeim, stutta heitið stórt við hliðina á QR-kóðanum og auðkenni hnútsins í ræmu meðfram neðri brún. Blaðið setur merkið út fyrir D110 þar til B1 hefur verið tengdur, og upp frá því fyrir síðast notaða prentarann. Kveiktu á prentaranum, lokaðu Niimbot forritinu ef það er opið, pikkaðu á prentarann þegar hann birtist undir **Prentari**, og pikkaðu síðan á **Prenta**. Forritið man lengdina og prentarann og tengist honum aftur næst þegar hann er kveiktur og blaðið opið. Prentarinn er með sína eigin Bluetooth-tengingu, svo hnúturinn helst tengdur.
 
 Langt nafn sem myndi gera QR-kóðann of þéttan til að hægt sé að skanna hann er stytt inni í kóðanum einum, ekki á merkimiðanum sjálfum. Nafn sem er of langt til að passa á merkimiðann er skorið með þremur punktum (…). Þegar prentarinn stöðvast segir prentarkið ástæðuna, til dæmis opið lok eða engir merkimiðar.
 

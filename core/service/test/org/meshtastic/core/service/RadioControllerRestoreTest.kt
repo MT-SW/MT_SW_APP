@@ -105,6 +105,7 @@ class RadioControllerRestoreTest {
                 ),
                 scope = scope.asServiceScope(),
                 deviceAddressChangeHook = {},
+                deviceSwitchLock = DeviceSwitchMutex(),
             )
         }
 

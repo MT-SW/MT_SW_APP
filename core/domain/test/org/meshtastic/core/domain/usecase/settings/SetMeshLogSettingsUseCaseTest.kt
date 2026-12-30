@@ -20,6 +20,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -27,6 +28,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.MeshLog
+import org.meshtastic.core.repository.MeshLogPrefs
 import org.meshtastic.core.repository.MeshLogRetention
 import org.meshtastic.core.testing.packet.FakeMeshLogRepository
 import org.meshtastic.core.testing.platform.FakeApplicationCoroutineScope
@@ -34,6 +36,7 @@ import org.meshtastic.core.testing.prefs.FakeMeshLogPrefs
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -127,33 +130,42 @@ class SetMeshLogSettingsUseCaseTest {
     }
 
     @Test
-    fun `setLoggingEnabled true trims to the one hour sentinel`() = runTest {
-        val now = nowMillis
-        meshLogPrefs.setRetentionDays(MeshLogRetention.ONE_HOUR)
-        meshLogRepository.setLogs(
-            listOf(
-                MeshLog("recent", "TEXT", now - 30.minutes.inWholeMilliseconds, ""),
-                MeshLog("stale", "TEXT", now - 2.hours.inWholeMilliseconds, ""),
-            ),
-        )
+    fun `Clear Logs stores its request so that a clear the app dies in is finished later`() = runTest {
+        useCase.clearLogs()
 
-        useCase.setLoggingEnabled(true)
-
-        assertEquals(listOf("recent"), meshLogRepository.currentLogs.map { it.uuid })
+        assertEquals(true, meshLogRepository.deleteAllOfEveryRadioCalled)
+        assertNotNull(meshLogPrefs.awaitCleanupPolicy().unfinishedClearUpTo)
     }
 
     @Test
-    fun `setLoggingEnabled false deletes all logs`() = runTest {
-        useCase.setLoggingEnabled(false)
+    fun `turnLoggingOff deletes all logs`() = runTest {
+        useCase.turnLoggingOff()
         assertEquals(false, meshLogPrefs.loggingEnabled.value)
         assertEquals(true, meshLogRepository.deleteAllCalled)
     }
 
     @Test
-    fun `setLoggingEnabled true deletes logs older than retention`() = runTest {
-        meshLogPrefs.setRetentionDays(15)
-        useCase.setLoggingEnabled(true)
-        assertEquals(true, meshLogPrefs.loggingEnabled.value)
-        assertEquals(15, meshLogRepository.lastDeletedOlderThan)
+    fun `a packet logged before the preference reads disabled is cleared too`() = runTest {
+        val storedEnabled = MutableStateFlow(true)
+        val slowPrefs =
+            object : MeshLogPrefs by meshLogPrefs {
+                override val loggingEnabled = storedEnabled
+
+                override fun setLoggingEnabled(enabled: Boolean) = Unit
+            }
+        val slowPrefsUseCase =
+            SetMeshLogSettingsUseCase(
+                meshLogRepository,
+                slowPrefs,
+                FakeApplicationCoroutineScope(StandardTestDispatcher(testScheduler)),
+            )
+
+        slowPrefsUseCase.turnLoggingOff()
+        runCurrent()
+        meshLogRepository.insert(MeshLog("late", "Packet", nowMillis, ""))
+        storedEnabled.value = false
+        runCurrent()
+
+        assertEquals(emptyList(), meshLogRepository.currentLogs.map { it.uuid })
     }
 }

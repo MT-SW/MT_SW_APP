@@ -2,7 +2,7 @@
 title: Työpöytäsovellus
 parent: Käyttöopas
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Tämä sivu kertoo, miten MT_SW-työpöytäsovellus asennetaan, miten solmu yhdi
 ### Linux
 
 - Lataa `.deb`-, `.rpm`- tai `.AppImage`-paketti [julkaisusivulta](https://github.com/meshtastic/Meshtastic-Android/releases). Kukin on saatavilla x86_64- ja arm64 (aarch64) -versiona.
-- `.deb` suosittelee pakettia `fonts-noto-color-emoji`. Emojit piirretään järjestelmän fonteilla, joten minimaalisessa työpöytäympäristössä ilman värillistä emojifonttia, kuten Raspberry Pi OS:ssä, asenna se tai emojit näkyvät ruutuina. `.rpm` ja `.AppImage` eivät sisällä tällaista suositusta.
+- `.deb` suosittelee pakettia `fonts-noto-color-emoji`. Emojit piirretään järjestelmän fonteilla, joten minimaalisessa työpöytäympäristössä ilman värillistä emoji-fonttia, kuten Raspberry Pi OS:ssä, asenna se, muuten emojit näkyvät laatikoina. Se suosittelee myös `libnotify4`:ää, jota työpöytäilmoitukset tarvitsevat. `.rpm`- ja `.AppImage`-tiedostoissa ei ole näitä suosituksia.
 - Tai asenna Flathubista: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Tai käännä lähdekoodista komennolla `./kotlin run -m desktopApp`
 
@@ -148,6 +148,12 @@ Vaatimukset:
 - Jotkin Androidille ominaiset toiminnot (widgetit, tietyt ilmoituskanavat) eivät ole käytettävissä
 - Suorituskyky voi vaihdella heikkotehoisilla laitteilla, joissa Compose Desktop ajetaan. Sovellus voi käyttää jopa 90 prosenttia koneen RAM-muistista kasaansa varten (avustajan malli ja kartat tarvitsevat tilaa); JVM ottaa vain sen, mitä se oikeasti käyttää
 - BLE-parinmuodostus (bonding) ei ole tuettu työpöydällä (pariliitos toimii ilman bondausta)
+
+## Jos sovellus ei käynnisty
+
+Jokainen käynnistys kirjoittaa uuden `startup.log`-tiedoston MT_SW:n datakansioon (kansioon, johon sovellus tallentaa tietonsa). Siinä on sovelluksen versio, käyttöjärjestelmä ja ne käynnistysvaiheet, joihin sovellus pääsi. Jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tiedoston.
+
+Liitä `startup.log` ilmoitukseesi [ongelmaseurantaan](https://github.com/MT-SW/MT_SW_APP/issues). Kopioi se ennen sovelluksen uudelleenkäynnistämistä, sillä seuraava käynnistys korvaa sen.
 
 ## Aiheeseen liittyvää
 

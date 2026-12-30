@@ -2,7 +2,7 @@
 title: Traduci l'app
 parent: Guida utente
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Come l'app e la sua documentazione vengono tradotte tramite Crowdin, e linee guida per contribuire con le traduzioni.
 aliases:
   - translate

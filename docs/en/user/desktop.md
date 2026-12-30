@@ -2,7 +2,7 @@
 title: Desktop App
 parent: User Guide
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ This page covers installing the MT_SW desktop app, connecting a node, and how it
 ### Linux
 
 - Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
+- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. It also recommends `libnotify4`, which desktop notifications need. The `.rpm` and `.AppImage` carry no such recommendations.
 - Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Or build from source using `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Requirements:
 - Some Android-specific features (widgets, specific notification channels) are unavailable
 - Performance may vary on low-spec hardware running Compose Desktop. The app may use up to 90% of the machine's RAM for its heap (the assistant's model and the maps need room); the JVM only takes what it actually uses
 - BLE bonding is not supported on desktop (pairing works without bonding)
+
+## If the app doesn't start
+
+Each launch writes a new `startup.log` to the MT_SW data folder (the one the app keeps its data in). It lists the app version, the operating system, and the startup steps the app reached. If an error stops the app, a message names the cause and the file.
+
+Attach `startup.log` to your report on the [issue tracker](https://github.com/MT-SW/MT_SW_APP/issues). Copy it before you start the app again, because the next launch replaces it.
 
 ## Related Topics
 

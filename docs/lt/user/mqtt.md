@@ -2,7 +2,7 @@
 title: MQTT
 parent: Naudotojo vadovas
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Ieškiklis tik prenumeruoja ir nieko neskelbia. Pasirinkus temą, užpildomas š
 Jei jūsų mazgas neturi savo prieigos prie interneto, jis gali naudoti programą kaip savo MQTT šliuzą. Modulio konfigūracijoje įjunkite **MQTT įjungtas** ir **MQTT kliento tarpinis serveris**. Tada programa perduoda MQTT srautą tarp mazgo ir brokerio per jūsų telefono ar kompiuterio interneto ryšį.
 
 Perjungiklis **MQTT tarpinis serveris šioje programoje** viršuje MQTT nustatymų ekrane rodo, ar šis tarpinis serveris veikia, ir leidžia jį iš karto išjungti (ar vėl paleisti), nekeičiant ir neįrašant iš naujo mazgo MQTT konfigūracijos. Šakninė tema, kurioje yra `+` ar `#`, sustabdo tarpinį serverį su pranešimu **MQTT sustabdytas: šakninėje temoje yra + arba #. Pašalinkite jį MQTT nustatymuose.** Pašalinkite simbolį, įrašykite MQTT nustatymus ir, kai mazgas vėl prisijungs, vėl įjunkite tarpinį serverį.
+
+Android sistemoje programa neleidžia telefonui užmigti, kol retransliatorius prijungtas prie brokerio, todėl žinutės toliau perduodamos išjungus ekraną. Tai naudoja daugiau baterijos. Išjunkite jungiklį, kai retransliatoriaus nereikia.
 
 ### Numatytasis viešasis brokeris
 

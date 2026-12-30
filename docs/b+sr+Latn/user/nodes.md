@@ -2,7 +2,7 @@
 title: Čvorovi
 parent: Uputstvo za korisnika
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Deljenje vašeg sopstvenog kontakta na ovaj način ga označava kao lično prove
 
 Na Android telefonu sa Bluetooth-om, **Štampaj nalepnicu** u istom prozoru štampa kontakt kao oznaku sa imenom na štampaču nalepnica Niimbot D110 sa nalepnicama od 12 mm izrezanim po obliku, ili na Niimbot B1 sa nalepnicama širine 50 mm izrezanim po obliku. Oznaka sadrži QR kod kontakta, njegovo kratko i dugo ime i ID čvora. Na D110, kratko ime koje je jedan emodži nalazi se s desne strane kao igla, a dugo ime postaje veliki red.
 
-List za štampu prikazuje nalepnicu onako kako će biti odštampana. Izaberite **Dužina nalepnice** da odgovara rolni: 30 mm ili 40 mm na D110, gde nalepnica od 40 mm dodaje traku zaglavlja, a 30 mm, 50 mm okrugla ili 80 mm na B1. B1 štampa karticu sa trakom zaglavlja preko vrha, imena i ID čvora s leve strane i QR kodom s desne; kartica od 80 mm je ista, samo veća. Okrugla nalepnica ima traku preko vrha, kratko ime iznad QR koda, a dugo ime i ID čvora ispod njega. List raspoređuje nalepnicu za D110 dok se ne poveže B1, a od tada za štampač koji je poslednji korišćen. Uključite štampač, zatvorite aplikaciju Niimbot ako je otvorena, i dodirnite štampač kada se pojavi pod **Štampač**, pa dodirnite **Štampaj**. Aplikacija pamti dužinu i štampač i ponovo se povezuje sa tim štampačem pri sledećem uključivanju, dok je list otvoren. Štampač ima svoju Bluetooth vezu, pa vaš čvor ostaje povezan.
+List za štampu prikazuje nalepnicu onakvom kakva će se štampati. Izaberite **Label length** da odgovara rolni: 30 mm ili 40 mm na D110, gde nalepnica od 40 mm dodaje traku zaglavlja, a na B1 30 mm, 50 mm okrugla, 70 mm ili 80 mm. B1 štampa karticu sa trakom zaglavlja po vrhu, imena i ID čvora s leve strane i QR kod s desne; kartica od 80 mm je ista, samo veća. Okrugla nalepnica ima traku na vrhu, kratko ime iznad QR koda, a dugo ime i ID čvora ispod njega. Nalepnica od 70 mm štampa se kao nalepljiva značka: reči trake velikim slovima na vrhu, dugo ime ispod njih, kratko ime veliko pored QR koda, a ID čvora u traci pri dnu. List raspoređuje nalepnicu za D110 dok se ne poveže B1, a od tada za poslednje korišćeni štampač. Uključite štampač, zatvorite aplikaciju Niimbot ako je otvorena, dodirnite štampač kad se pojavi pod **Printer**, pa dodirnite **Print**. Aplikacija pamti dužinu i štampač i ponovo se povezuje sa njim sledeći put kad je štampač uključen a list otvoren. Štampač ima sopstvenu Bluetooth vezu, pa vaš čvor ostaje povezan.
 
 Predugo dugo ime koje bi QR kod učinilo previše gustim za skeniranje skraćuje se samo unutar koda, ne i na nalepnici. Ime predugo za nalepnicu seče se tačkama (…). Kada štampač stane, list kaže zašto, na primer otvoren poklopac ili bez nalepnica.
 

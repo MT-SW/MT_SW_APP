@@ -164,6 +164,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.SelectAll
 import org.meshtastic.core.ui.icon.VolumeMute
 import org.meshtastic.core.ui.icon.VolumeUp
+import org.meshtastic.core.ui.theme.primaryText
 import org.meshtastic.core.ui.util.parseDeepLinkOrInvalid
 import org.meshtastic.core.ui.util.rememberShowToastResource
 import org.meshtastic.core.ui.util.rememberTvListEntryFocus
@@ -919,7 +920,7 @@ private fun ContactSectionHeader(title: String, count: Int, collapsed: Boolean, 
         Text(
             text = "$title ($count)",
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
+            color = MaterialTheme.colorScheme.primaryText,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
         Icon(

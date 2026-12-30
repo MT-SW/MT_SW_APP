@@ -136,7 +136,7 @@ Podaci o kvalitetu vazduha mogu se videti kao informativne kartice na ekranu det
 
 1. Idite na **Čvorovi** i izaberite čvor.
 2. Odeljak **Telemetrija** prikazuje red za svaku vrstu metrike — Uređaj, Okolina, Kvalitet vazduha, Snaga, Domaćin, PAX i ostale — bez obzira na to da li ga je ovaj čvor javio. Red se popunjava očitavanjima i dobija dugme grafikona čim taj čvor pošalje taj tip telemetrije. Prazan red znači da ništa nije stiglo, a ne da senzor nedostaje. **Zemljište i voda** je izuzetak: njegov red se pojavljuje tek kad čvor javi očitavanja zemljišta ili vode.
-3. Koristite dugme grafikona u redu da otvorite istoriju te metrike, gde možete izabrati vremenski okvir. Ekrani Uređaj, Okolina, Kvalitet vazduha, Snaga, Kvalitet signala i Položaj takođe izvoze svoja očitavanja u CSV.
+3. Dugmetom grafikona u redu otvorite istoriju tog merenja, gde možete izabrati vremenski opseg. Svaki od ovih ekrana takođe izvozi svoju istoriju kao CSV.
 
 ![Ekran detalja čvora sa otvorenim menijem radnji grafikona telemetrije](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

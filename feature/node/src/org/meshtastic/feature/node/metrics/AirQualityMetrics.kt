@@ -47,7 +47,6 @@ import com.patrykandpatrick.vico.compose.cartesian.axis.Axis
 import com.patrykandpatrick.vico.compose.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvider
 import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
-import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -244,6 +243,7 @@ fun AirQualityMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Uni
                     selectedTimeFrame = timeFrame,
                     availableTimeFrames = availableTimeFrames,
                     onTimeFrameSelected = viewModel::setTimeFrame,
+                    isTelemetryCut = state.isTelemetryCut,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -346,10 +346,7 @@ private fun AirQualityChart(
                     val metricData = metricDataSets[index]
                     if (metricData.isNotEmpty()) {
                         lineModel {
-                            series(
-                                x = metricData.map { it.telemetry.time },
-                                y = metricData.map { metric.getValue(it) ?: 0f },
-                            )
+                            gapSeries(metricData, { it.telemetry.time }) { metric.getValue(it) ?: 0f }
                         }
                     }
                 }
@@ -371,7 +368,7 @@ private fun AirQualityChart(
             rememberConditionalLayer(
                 hasData = true,
                 lineProvider =
-                LineCartesianLayer.LineProvider.series(
+                gapLineProvider(
                     ChartStyling.createStyledLine(metric.color, ChartStyling.THIN_LINE_WIDTH_DP),
                 ),
                 verticalAxisPosition = metric.axisPosition,
@@ -384,11 +381,25 @@ private fun AirQualityChart(
         val hasCo2Axis = layers.any { (metric, _) -> metric == AirQuality.CO2 }
         val startAxisUnit = startAxisUnit(layers.map { (metric, _) -> metric })
 
+        // The indexes have different limits and share an axis, so bands show only for a metric charted alone.
+        val decorations =
+            layers.singleOrNull()?.let { (metric, _) ->
+                val bands = airQualityBands(metric)
+                if (bands.isEmpty()) null else listOf(rememberSeverityBands(bands, metric.axisPosition))
+            }
+
         if (nonNullLayers.isNotEmpty()) {
             GenericMetricChart(
                 modelProducer = modelProducer,
                 modifier = chartModifier,
                 layers = nonNullLayers,
+                summary =
+                layers.mapNotNull { (metric, data) ->
+                    val label = metricLabels[metric].orEmpty()
+                    rememberSeriesSummary(label, data, { it.telemetry.time }, { metric.getValue(it) ?: 0f }) {
+                        "${NumberFormatter.format(it.toFloat(), 0)} ${metric.unit}".trimEnd()
+                    }
+                },
                 startAxis =
                 if (hasParticulateAxis) {
                     VerticalAxis.rememberStart(
@@ -413,6 +424,7 @@ private fun AirQualityChart(
                 },
                 bottomAxis = CommonCharts.rememberBottomTimeAxis(),
                 marker = marker,
+                decorations = decorations.orEmpty(),
                 selectedX = selectedX,
                 onPointSelected = onSelectPoint,
                 vicoScrollState = vicoScrollState,
@@ -516,7 +528,7 @@ private fun AirQualityMetricsCard(
                             Text(
                                 text = "${stringResource(Res.string.co2)}: $co2 $ppmUnit",
                                 style = MaterialTheme.typography.bodySmallEmphasized,
-                                color = severity?.color ?: MaterialTheme.colorScheme.onSurface,
+                                color = severity?.textColor() ?: MaterialTheme.colorScheme.onSurface,
                             )
                         }
                 }

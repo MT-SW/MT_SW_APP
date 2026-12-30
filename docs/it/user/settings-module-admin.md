@@ -2,7 +2,7 @@
 title: Impostazioni — Moduli e amministrazione
 parent: Guida utente
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configura i moduli facoltativi (MQTT, telemetria, messaggi predefiniti, TAK e altri) ed esegui l'amministrazione del dispositivo.
 aliases:
   - modules
@@ -277,7 +277,7 @@ L'amministrazione remota modifica le impostazioni di un altro nodo attraverso la
 
 ### Azioni sul dispositivo
 
-**Impostazioni → Amministrazione** raccoglie le azioni una tantum, ciascuna dietro una finestra di conferma:
+**Impostazioni → Amministrazione** contiene azioni una tantum, ciascuna dietro una finestra di conferma che indica il nodo che raggiungerà:
 
 | Azione | Che cosa fa |
 |---|---|
@@ -303,7 +303,8 @@ nell'app, non le impostazioni del nodo.
 
 - **Backup dei dati dell'app** salva quei dati in un file con il nome del nodo e la data. Contiene anche le escursioni con le foto, i risultati salvati del pianificatore, la cronologia dei dispositivi, le aree di propagazione salvate, i livelli di mappa importati e le conversazioni e la memoria dell'assistente. Il ripristino le aggiunge e non elimina le altre (l'elenco dei risultati del pianificatore e la cronologia dello stesso dispositivo vengono presi dal backup). Mappe scaricate, terreno, edifici e modelli restano fuori dal backup.
 - **Ripristina dati dell'app** sostituisce i messaggi e i nodi dell'app per quel nodo con un backup, dopo una conferma.
-  Accetta solo un backup integro creato da un'app con la stessa versione del database.
+  conferma. Accetta un backup integro di questa versione dell'app o di una precedente, ma non
+  di una versione con un database più recente.
   Il ripristino ha effetto dopo che riavvii l'app e ti riconnetti a quel nodo.
 
 Entrambi disconnettono prima il nodo, dopo aver chiesto conferma, e agiscono sui dati del nodo che era collegato.
@@ -350,8 +351,8 @@ compare solo quando è selezionato il tuo nodo. Contiene, in ordine:
 - **Lingua**, **Tema** e **Unità**. Oltre a chiaro, scuro e dinamico, **Tema** ha due temi **bianco e nero** (chiaro: sfondo bianco e testo scuro, scuro: sfondo nero e testo chiaro). In essi tutto l'interno dell'app è in sfumature di grigio, compresi segnale, grafici, colori dei nodi e mappa. Le finestre e i menu possono mostrare ancora alcuni colori. **Unità** è metrico, imperiale o segue il sistema, ed è
   la voce a cui ti indirizza [Unità e impostazioni regionali](units-and-locale).
 - **Mostra data e ora complete dei messaggi**.
-- **Limite della cache del database del dispositivo**, che stabilisce quanta cronologia viene conservata.
-- **Esporta pacchetti del test di portata**, **Esporta tutti i pacchetti** ed **Esporta database dei nodi**.
+- **Limite cache database dispositivi**, che stabilisce quanti database di radio restano su questo dispositivo. Oltre il limite, viene eliminato il database della radio usata meno di recente, messaggi compresi.
+- **Esporta pacchetti rangetest**, **Esporta tutti i pacchetti** ed **Esporta database nodi**. I due file di pacchetti terminano con le colonne **link**, **connected** e **replay**: come era collegata la radio, quando è iniziata quella connessione e se la radio ha ricevuto il pacchetto prima che l'app si connettesse. Sono vuote nelle righe registrate da una versione precedente alla 2.8.7.
 - **Layout dei nodi** — quanti dettagli mostra ogni riga dell'elenco dei nodi.
 - **Configurazione Wi-Fi per mPWRD-OS** — vedi [Connessioni](connections).
 - **Filtro messaggi** — nasconde i messaggi in arrivo che contengono le parole che elenchi.

@@ -1,7 +1,12 @@
-# 7 | Versione v7 (2.8.6)
+# 7 | Versione v7 (2.8.7)
 ## new | Nuove funzioni
 - **Immagini proprie dei dispositivi.** L’app contiene i nostri disegni dei dispositivi e non scarica più immagini da internet. Toccando l’immagine nei dettagli del nodo la si mostra a schermo intero (per alcuni dispositivi, fronte e retro).
 - **Password per Multiplexer TCP/BT (disattivata per impostazione predefinita).** Funzioni MT_SW → Centro connessioni → Multiplexer TCP/BT → «Password di accesso». Le app MT_SW, le app ufficiali e la pagina web ufficiale la chiedono da sole; altri programmi potrebbero non riuscirci e allora non si collegheranno.
+- **Il registro dei pacchetti mostra la connessione.** Ogni voce indica se il pacchetto è arrivato via Bluetooth, rete o cavo, quando è iniziata quella connessione e se la radio ha ascoltato il pacchetto prima che l'app si collegasse.
+- **Grafici (tutte le versioni):** una lacuna quando un nodo è rimasto silenzioso, fasce di valutazione colorate sui grafici con limiti, descrizioni dei grafici per gli screen reader ed esportazione in ogni schermata delle metriche.
+- **Targhetta da 70 mm** per la stampante Niimbot B1.
+- **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
+- **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
 - La sezione «Ne voglio uno» con i link ai negozi è stata rimossa dai dettagli del nodo.
 - La schermata «Link dispositivi» è stata rimossa dalle impostazioni.
@@ -10,6 +15,12 @@
 - Il campo del messaggio è meno trasparente mentre scrivi.
 - Scheda del nodo: «Solo icone (senza etichette)» ora copre anche salti e canale, e quando lo spazio finisce le etichette spariscono e il canale resta sulla riga dei salti. L’anteprima del layout del nodo mostra da quale dispositivo arriva il nodo.
 - Sono stati rimossi i modelli 3D dei dispositivi insieme alla banana per il confronto delle dimensioni (tutti i diritti sui modelli sono riservati). L’anteprima dello schermo del dispositivo senza una tavolozza di colori propria ora è in bianco e nero.
+- «Non memorizzare» nell'elenco di conservazione disattiva il registro dei pacchetti; «Cancella log» cancella i log di tutte le radio.
+- I grafici e le esportazioni della telemetria coprono le ultime 10.000 letture invece di 5.000, e le schermate delle metriche si aprono più leggere.
+- Durante la connessione vedi cosa si sta caricando e quanti nodi sono arrivati.
+- La resistenza del gas è mostrata in kΩ.
+- Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
+- Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
 - Chat (tutte le versioni): aprendo una conversazione entrano uno alla volta solo i messaggi nuovi, insieme ai tuoi inviati nel frattempo; quelli già letti non si muovono più.
 - Il segnale viene valutato ovunque come nell'elenco dei nodi, in base al preset e alle impostazioni della radio (anche quelle manuali), invece che con limiti fissi: in Stato della rete e nel suo rapporto, sul tracciato SNR della mappa, nel file KML e nella vista dell'orizzonte.
@@ -20,6 +31,13 @@
 - Computer: dopo un errore della finestra l’app la ricrea invece di mostrare «Unknown error» e lasciarla senza ridisegno.
 - Browser: le immagini dei dispositivi non escono più nere.
 - Computer: cambiare risoluzione, scollegare uno schermo o cambiare finestra non blocca più l’app, la finestra non si apre più minuscola e tanti dati non rallentano più l’avvio.
+- Il proxy MQTT non si disconnette più con lo schermo spento (Android).
+- Un backup dei dati dell'app creato con una versione precedente può essere ripristinato.
+- Importare impostazioni e canali non cambia più la modalità trasparente sul dispositivo.
+- La mappa traceroute non si blocca più su una mesh grande e la barra della scala non è più nascosta sotto la barra degli strumenti della mappa.
+- Esportare i log non consuma più memoria, e un'esportazione o un rapporto non riusciti mostrano un messaggio.
+- La finestra delle azioni del messaggio resta aperta quando arriva un nuovo messaggio.
+- La schermata del nodo si aggiorna di nuovo in tempo reale dopo la riconnessione.
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
 - **Finestra separata per un dispositivo (computer e browser).** Sotto la scheda di un dispositivo salvato in “Connetti” si trova “Apri in una finestra separata” (nel browser “in una nuova scheda”): tutto il programma con quel dispositivo, con impostazioni e cronologia proprie, che può partire come copia di quelle della finestra principale. Un dispositivo funziona in una sola finestra alla volta. Non provato su un dispositivo. Finché è aperto così, non si può scegliere né collegare in nessun altro posto (al suo posto si legge “Aperto in una finestra separata”); torna da solo quando la finestra viene chiusa. Sulla scheda di un dispositivo aperto separatamente ci sono due pulsanti: un “Chiudi finestra” rosso (nel browser “Chiudi scheda”) e “Disconnetti”, che disconnette il dispositivo e chiude da solo quella finestra. I modelli AI con i motori e il terreno e gli edifici scaricati sono condivisi da tutte le finestre, quindi non vengono scaricati due volte; in una finestra separata la loro eliminazione richiede una conferma. Un modello scaricato in una finestra compare nelle altre, e un modello usato da altra finestra non si può eliminare. “Cancella tutti i dati dell'app” nella finestra principale avvisa delle finestre separate aperte e le chiude prima di eliminare. Dopo la chiusura di quella finestra o scheda si può di nuovo scegliere nella finestra principale (dopo “Disconnetti” resta disconnesso). La finestra separata mostra gli stessi tre posti della principale (solo in lettura), e i messaggi non letti di un dispositivo aperto separatamente non vengono contati nella finestra principale. La finestra separata non ha un elenco dei dispositivi e non aggiunge nulla: il suo dispositivo ha solo “Chiudi finestra” e “Disconnetti”, e la finestra principale gestisce tutto. “Disconnetti” nella finestra separata la chiude anche; un collegamento perso no. Il dispositivo mostrato ora nella finestra non ha il pulsante “Apri in una finestra separata”. Per gli altri dispositivi ogni finestra mostra dove si trovano in questo momento: mostrati nella finestra principale o in altra finestra, in funzione in background, oppure disconnessi. La finestra principale tiene sempre il collegamento con il dispositivo e quella separata lo usa tramite essa, quindi aprire o chiudere una finestra non disconnette mai il dispositivo. La finestra principale deve restare aperta, e il firmware della radio si aggiorna da quella principale.

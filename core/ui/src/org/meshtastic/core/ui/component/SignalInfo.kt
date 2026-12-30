@@ -81,7 +81,7 @@ fun SignalInfo(
                 imageVector = vectorResource(quality.icon),
                 contentDescription = stringResource(Res.string.signal_quality),
                 modifier = Modifier.size(16.dp),
-                tint = signalColor,
+                tint = quality.color(),
             )
             val correctedRssi = rssi?.let { lna.rssi(it) }
             val snrColor = determineSignalQuality(snr, LocalModemPreset.current).color.invoke()

@@ -40,6 +40,8 @@ data class MetricsState(
     val isFahrenheit: Boolean = false,
     val displayUnits: MeasurementSystem = MeasurementSystem.METRIC,
     val node: Node? = null,
+    /** Older telemetry than the lists below hold is stored too. */
+    val isTelemetryCut: Boolean = false,
     val deviceMetrics: List<Telemetry> = emptyList(),
     val localStats: List<Telemetry> = emptyList(),
     val signalMetrics: List<MeshPacket> = emptyList(),
@@ -97,8 +99,9 @@ data class MetricsState(
             (deviceMetrics + localStats + powerMetrics + hostMetrics + airQualityMetrics).map { it.time.toLong() }
         // Unstamped packets carry no timestamp to compare — dropping them beats letting the epoch win the min.
         val signalTimes = signalMetrics.mapNotNull { it.rxTimeOrNull()?.toLong() }
+        val tracerouteLogs = tracerouteRequests + tracerouteResults + tracerouteObserved + tracerouteTracedBy
         val logTimes =
-            (tracerouteRequests + tracerouteResults + neighborInfoRequests + neighborInfoResults + paxMetrics).map {
+            (tracerouteLogs + neighborInfoRequests + neighborInfoResults + paxMetrics).map {
                 it.received_date / 1000L
             }
         val positionTimes = positionLogs.map { it.time.toLong() }

@@ -2,7 +2,7 @@
 title: Métricas do nó
 parent: Guia do utilizador
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Painéis de telemetria para cada nó da mesh — saúde do dispositivo, sensores ambientais, qualidade do ar, qualidade do sinal, energia, traceroute e histórico de posições.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Informação básica de funcionamento reportada por cada nó:
 
 As Métricas do dispositivo não têm cartões no ecrã de detalhes do nó. Use o botão de gráfico na sua linha para abrir o ecrã de Métricas do dispositivo, onde o nível da bateria, a tensão, o ChUtil e o AirUtil são representados ao longo do tempo, e cada leitura — incluindo o tempo ligado — aparece listada com a sua data e hora por baixo. Escolha um período no topo do ecrã, e use o ícone de guardar na barra superior para exportar o histórico visível como CSV.
 
-> 💡 **Dica:** Nas categorias que mostram cartões — Ambiente, Qualidade do ar e Energia — toque e mantenha um cartão para copiar o seu valor para a área de transferência. Num ecrã de gráfico, faça pinça para ampliar o eixo do tempo.
+Gráficos, listas e exportações de telemetria abrangem as 10 000 leituras mais recentes que o registo de pacotes guarda para um nó. Além disso, **All** (Todas) indica-o por baixo dos intervalos de tempo.
+
+> 💡 **Sugestão:** onde uma categoria mostra cartões — Environment, Air Quality e Power — toque sem soltar num cartão para copiar o seu valor para a área de transferência. Num ecrã de gráfico, faça pinça para ampliar o eixo do tempo. Uma interrupção numa linha significa que o nó esteve sem sinal mais tempo do que o habitual, e um ponto é uma leitura com interrupção dos dois lados.
 
 ## Métricas do ambiente
 
@@ -58,7 +60,7 @@ Dados de sensores ambientais (requer hardware compatível):
 | Resistência ao gás | BME680 |
 | IAQ (qualidade do ar interior) | BME680 |
 
-As métricas do ambiente são representadas ao longo do tempo, um gráfico por unidade, empilhados: temperatura, humidade, pressão, e cada outra leitura que o nó reporte tem o seu próprio gráfico com a unidade no eixo Y. A humidade e a humidade do solo vão de 0 a 100%. Uma unidade sem dados não tem gráfico.
+As métricas ambientais são representadas em gráficos ao longo do tempo, um gráfico por unidade, empilhados: temperatura, humidade, pressão, e cada outra leitura que o nó reporta tem o seu próprio gráfico, com a unidade no eixo Y. A humidade e a humidade do solo vão de 0 a 100%. Uma unidade sem dados não tem gráfico. A resistência ao gás está em kΩ e começa desativada enquanto o nó reporta o IAQ, que é derivado dela. Toque no seu chip para o mostrar.
 
 O índice **IAQ (Qualidade do ar interior)** do BME680 é um único valor de 0–500+ derivado da resistência ao gás, mostrado numa escala de sete faixas. Cada faixa tem uma cor e um rótulo:
 
@@ -71,6 +73,8 @@ O índice **IAQ (Qualidade do ar interior)** do BME680 é um único valor de 0�
 | 201–250 | Muito poluído |
 | 251–350 | Gravemente poluído |
 | 351 e acima | Extremamente poluído |
+
+O gráfico do IAQ sombreia estas faixas por trás da linha.
 
 No ecrã de detalhes de um nó, o bloco **IAQ** encabeça as leituras do ambiente. Mostra o valor com o rótulo da faixa, como **120 (Ligeiramente poluído)**, na cor da faixa, com uma barra de gradiente a marcar onde o valor cai na escala. Toque nele para abrir a legenda.
 
@@ -96,7 +100,7 @@ Os índices vêm primeiro, depois o CO₂, depois as leituras brutas de partícu
 | Temperatura do CO₂ | °C / °F | Temperatura reportada pelo próprio sensor de CO₂ (por exemplo, SCD4x) |
 | Humidade do CO₂ | % | Humidade relativa reportada pelo sensor de CO₂ |
 
-As leituras de CO₂ são codificadas por cor conforme a gravidade, para ler a qualidade do ar de relance:
+As leituras de CO₂ têm cores conforme a gravidade, para que possa ler a qualidade do ar de relance. O modo escuro usa tons mais claros das mesmas cores:
 
 | Faixa | Intervalo de CO₂ (ppm) | Cor |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ As leituras de CO₂ são codificadas por cor conforme a gravidade, para ler a q
 A linha **Métricas da qualidade do ar** aparece sempre no ecrã de detalhes do nó; o seu botão de gráfico surge assim que o nó tiver reportado telemetria da qualidade do ar. A partir da vista da Qualidade do ar pode:
 
 - Escolher um **período** para os gráficos. As leituras de partículas partilham um eixo com escala que mantém visíveis os valores zero, e o CO₂ tem o seu próprio eixo à direita para não achatar as outras.
-- Filtrar com **chips de métrica** — só são mostradas as métricas com dados. Enquanto o registo tiver um AQI, o gráfico começa pelos índices e pelo CO₂, e as leituras de partículas ficam fora do gráfico e fora das entradas do registo que têm um AQI. Um chip que ligar ou desligar mantém-se assim da próxima vez que abrir a vista; os chips de legenda do gráfico do Ambiente funcionam da mesma forma.
+- Filtre com **chips de métricas** — só são mostradas as métricas que têm dados. Enquanto o registo tiver um AQI, o gráfico começa nos índices e no CO₂, e as leituras de partículas ficam fora do gráfico e das entradas do registo que têm AQI. Com só o AQI, o VOC, o NOx ou o CO₂ no gráfico, as suas faixas de gravidade sombreiam o fundo. Um chip que ligue ou desligue mantém esse estado na próxima vez que abrir a vista; os chips da legenda do gráfico Environment funcionam da mesma forma.
 - Tocar no bloco **AQI**, **Índice de VOC** ou **Índice de NOx** no ecrã de detalhes do nó para abrir a sua legenda.
 - **Atualizar / pedir** a telemetria mais recente da qualidade do ar.
 - **Exportar para CSV** para análise numa folha de cálculo.
@@ -141,7 +145,7 @@ A qualidade do sinal é classificada a partir do **SNR relativo ao limiar de des
 
 Ver [Compreender o medidor de sinal](signal-meter) para a explicação completa.
 
-As estatísticas locais do seu nó ligado também são mostradas na Qualidade do sinal, quando disponíveis. Estes registos incluem o nível de ruído, contadores de tráfego, contadores de repetição, contagens de nós online e o tempo ligado. O gráfico do nível de ruído usa uma linha de referência tracejada a −85 dBm para ajudar a identificar um ambiente de RF ocupado.
+As estatísticas locais do nó ligado também são mostradas em Signal Quality, quando disponíveis. Estes registos incluem o nível de ruído, contadores de tráfego, contadores de retransmissão, número de nós online e tempo de atividade. O gráfico do nível de ruído usa uma linha de referência tracejada em −85 dBm para ajudar a identificar um ambiente de RF congestionado. Onde o SNR está representado, linhas com etiqueta marcam onde começam as classificações Good, Fair e Bad para a sua predefinição LoRa.
 
 - **Pedir** — pedir ao nó ligado um relatório novo de telemetria das Estatísticas locais
 - **Limpar** — remover os registos de Estatísticas locais desse nó
@@ -198,7 +202,7 @@ Mostra quais os nós que um determinado nó consegue ouvir diretamente, útil pa
 
 ## Métricas do anfitrião
 
-Os nós que executam o MT_SW num anfitrião Linux, como um Raspberry Pi, reportam a saúde do próprio anfitrião — memória livre, espaço livre em disco, médias de carga de um, cinco e quinze minutos, e há quanto tempo o anfitrião está ligado. A linha **Métricas do anfitrião** aparece sempre; o seu botão de gráfico surge assim que um nó as tiver reportado.
+Os nós que executam o MT_SW num anfitrião Linux, como um Raspberry Pi, reportam o estado do próprio anfitrião — memória livre, espaço livre em disco, médias de carga a um, cinco e quinze minutos, e há quanto tempo o anfitrião está ligado. Uma barra de carga fica cheia com uma carga de 1,00. A linha **Host Metrics** aparece sempre na lista; o botão do gráfico surge quando o nó as tiver reportado.
 
 ## Métricas PAX
 

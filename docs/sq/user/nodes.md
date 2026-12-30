@@ -2,7 +2,7 @@
 title: Nyjat
 parent: Udhëzuesi i përdoruesit
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Shfletoni, filtroni dhe renditni nyjat e rrjetit — shihni detajet, cilësinë e sinjalit, rolet dhe veprimet e shpejta.
 aliases:
   - node-list
@@ -183,7 +183,7 @@ Ndarja e kontaktit tuaj në këtë mënyrë e shënon si të verifikuar personal
 
 Në një telefon Android me Bluetooth, **Shtyp etiketën** në të njëjtën dritare e shtyp kontaktin si etiketë emri në një printer etiketash Niimbot D110 me etiketa të prera me kallëp 12 mm, ose në një Niimbot B1 me etiketa të prera me kallëp 50 mm të gjera. Etiketa mban kodin QR të kontaktit, emrin e shkurtër dhe të gjatë dhe ID-në e nyjës. Në D110, një emër i shkurtër që është një emotikon i vetëm qëndron në të djathtë si një pin, dhe emri i gjatë bëhet rreshti i madh.
 
-Fleta e shtypjes tregon etiketën ashtu si do të shtypet. Zgjidhni **Gjatësia e etiketës** për t'u përshtatur me rrotullën: 30 mm ose 40 mm në D110, ku një etiketë 40 mm shton një brez kokë, dhe 30 mm, 50 mm të rrumbullakët ose 80 mm në B1. Një B1 shtyp një kartelë me një brez kokë përgjatë krye, emrat dhe ID-në e nyjës në të majtë dhe kodin QR në të djathtë; kartela 80 mm është e njëjta, më e madhe. Një etiketë e rrumbullakët ka brezin përgjatë krye, emrin e shkurtër mbi kodin QR, dhe emrin e gjatë dhe ID-në e nyjës nën të. Fleta e vendos etiketën për D110 derisa të lidhet një B1, dhe që atëherë për printerin e përdorur së fundmi. Ndizni printerin, mbyllni aplikacionin Niimbot nëse është i hapur, dhe prekni printerin kur shfaqet nën **Printeri**, pastaj prekni **Shtyp**. Aplikacioni mban mend gjatësinë dhe printerin, dhe lidhet përsëri me atë printer herën tjetër kur është i ndezur dhe fleta është e hapur. Printeri ka lidhjen e vet Bluetooth, kështu që nyja juaj mbetet e lidhur.
+Fleta e shtypjes tregon etiketën ashtu siç do të shtypet. Zgjidhni **Label length** për t'u përshtatur me rrotullën: 30 mm ose 40 mm në D110, ku një etiketë 40 mm shton një brez koke, dhe 30 mm, 50 mm rrethore, 70 mm ose 80 mm në B1. Një B1 shtyp një kartë me brez koke përgjatë krye, emrat dhe ID-në e nyjes në të majtë dhe kodin QR në të djathtë; karta 80 mm është e njëjta, më e madhe. Një etiketë rrethore ka brezin përgjatë krye, emrin e shkurtër mbi kodin QR, dhe emrin e gjatë dhe ID-në e nyjes nën të. Një etiketë 70 mm shtypet si një etiketë emri ngjitëse: fjalët e brezit të mëdha përgjatë krye, emri i gjatë nën to, emri i shkurtër i madh pranë kodit QR, dhe ID-ja e nyjes në një shirit përgjatë fundit. Fleta e vendos etiketën për D110 derisa të lidhet një B1, dhe që atëherë për printerin e përdorur më herët. Ndizni printerin, mbyllni aplikacionin Niimbot nëse është i hapur, dhe prekni printerin kur shfaqet nën **Printer**, pastaj prekni **Print**. Aplikacioni mban mend gjatësinë dhe printerin, dhe lidhet përsëri me atë printer herën tjetër kur printeri është i ndezur dhe fleta është e hapur. Printeri ka lidhjen e vet Bluetooth, kështu që nyja juaj mbetet e lidhur.
 
 Një emër i gjatë që do ta bënte kodin QR shumë të dendur për t'u skanuar shkurtohet vetëm brenda kodit, jo në etiketë. Një emër shumë i gjatë për t'u futur në etiketë këputet me elips (…). Kur printeri ndalet, fleta thotë arsyen, si kapaku i hapur ose mungesa e etiketave.
 

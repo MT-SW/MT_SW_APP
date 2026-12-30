@@ -2,7 +2,7 @@
 title: Povezivanje
 parent: Uputstvo za korisnika
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Neki čvorovi dolaze sa kodom za povezivanje, odštampanim na nalepnici ili prik
 
 Skenirani kod koji nije kod za povezivanje mreže, ili kod sa adresom koju aplikacija ne može da koristi, prikazuje poruku „Taj kod nije kod za povezivanje mreže.“ i ni na šta se ne povezuje. Mrežna adresa mora imati domaćina, a USB adresa mora imati naziv porta. PIN u kodu koji nije šestocifren broj od 100000 do 999999 (dakle bez nule na početku) se zanemaruje, a uparivanje ga traži kao i obično.
 
-Da napravite kod za povezivanje za čvor sa kojim ste povezani, dodirnite **Štampaj nalepnicu** na kartici veze. Štampa nalepnicu za povezivanje na štampaču nalepnica Niimbot D110 ili B1, na isti način na koji se [kontakt štampa kao značka sa imenom](nodes#štampanje-oznake-sa-imenom), sa nazivima čvora pored koda ispod trake SKENIRAJTE ZA POVEZIVANJE na svakoj dužini nalepnice. Poslednji red govori kako se skeniranjem povezuje (Bluetooth, Wi-Fi ili Ethernet, sa „PIN“ kada kod sadrži PIN) i po potrebi dodaje ID čvora; kartica B1 štampača ima ID čvora u posebnom redu. Dugme se pojavljuje na Android telefonu sa Bluetooth-om, za čvor povezan preko Bluetooth-a ili mreže; USB veza nema kod za deljenje.
+Da biste napravili kod za povezivanje za čvor sa kojim ste povezani, dodirnite **Print label** na kartici veze. Štampa se nalepnica za vezu na štampaču nalepnica Niimbot D110 ili B1, na isti način kao što se [kontakt štampa kao značka](nodes#printing-a-name-tag), sa imenima čvora pored koda ispod trake SCAN TO CONNECT na svakoj dužini nalepnice. Poslednji red pokazuje kako skeniranje povezuje (Bluetooth, Wi-Fi ili Ethernet, sa „PIN” kad kod sadrži PIN) i dodaje ID čvora tamo gde staje; kartica B1 ima ID čvora u posebnom redu, a njena nalepnica od 70 mm pokazuje kako skeniranje povezuje ispod kratkog imena, sa ID-jem čvora u traci pri dnu. Dugme se pojavljuje na Android telefonu sa Bluetooth-om, za čvor povezan preko Bluetooth-a ili mreže; USB veza nema kod za deljenje.
 
 > 🔒 **Bezbednost:** Kada je čvor povezan preko Bluetooth-a i uparuje se fiksnim PIN-om od 100000 do 999999, kod sadrži taj PIN i svako ko skenira nalepnicu može da se upari sa čvorom. Isključite **Uključi PIN za uparivanje** u listu za štampanje da biste odštampali samo adresu. PIN se nikad ne štampa kao tekst, a aplikacija ga nikad ne postavlja niti menja. Čvor povezan preko mreže, ili onaj koji se uparuje nasumičnim PIN-om ili bez PIN-a, dobija kod bez PIN-a.
 
@@ -198,6 +198,8 @@ Kada se povežete sa čvorom na kojem je transparentni režim uključen, aplikac
 Dok je transparentni režim uključen, pisanje poruke zamenjuje red koji kaže da je slanje isključeno, a ponovno slanje ili reakcija se odbijaju iz istog razloga. Odgovor ukucan u obaveštenju o poruci takođe se odbija, a obaveštenje kaže zašto.
 
 Podešavanje možete promeniti i u **Podešavanja → LoRa**, na kartici **Napredno**, za čvor sa kojim ste povezani. Isključivanje tamo se potvrđuje na isti način: obaveštenje čita podešavanje nazad i javlja rezultat. Uključivanje se takođe potvrđuje: čuvanje se završava tek kada čvor javi da je transparentni režim uključen. Firmver koji transparentni režim ne podržava zanemaruje podešavanje, a čuvanje to tada kaže.
+
+Zamena kanala iz veze ili QR koda, ili uvoz fajla konfiguracije, ostavlja transparentni režim onakvim kakav jeste na čvoru.
 
 ## Adaptivna obaveštenja
 

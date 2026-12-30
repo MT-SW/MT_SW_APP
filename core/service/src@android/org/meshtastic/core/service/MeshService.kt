@@ -110,6 +110,15 @@ class MeshService : Service() {
     /** Keeps the CPU up for exactly as long as a long radio operation is in flight. See [OperationWakeLock]. */
     private val operationWakeLock by lazy { OperationWakeLock(this, serviceScope) }
 
+    /**
+     * Keeps the CPU up while the MQTT proxy holds a broker connection. Once the CPU suspends the client's keepalive
+     * timer stops with it, and the broker drops a client it has not heard from. Released per
+     * [proxyWakeLockReleaseDelayMs].
+     */
+    private val mqttProxyWakeLock by lazy {
+        OperationWakeLock(this, serviceScope, tag = "Meshtastic::MeshServiceMqttProxy", purpose = "the MQTT proxy")
+    }
+
     companion object {
         fun createIntent(context: Context) = Intent(context, MeshService::class.java)
 
@@ -148,6 +157,22 @@ class MeshService : Service() {
         serviceScope.launch {
             radioOperationLock.holders.collect { holders ->
                 if (holders.isEmpty()) operationWakeLock.stop() else operationWakeLock.start()
+            }
+        }
+        serviceScope.launch {
+            accessors.mqttManager.mqttConnectionState.driveProxyWakeLock(
+                start = mqttProxyWakeLock::start,
+                stop = mqttProxyWakeLock::stop,
+            )
+        }
+
+        serviceScope.launch {
+            accessors.backgroundLocationUse.active.collect { inUse ->
+                val changed = inUse != locationInUse
+                locationInUse = inUse
+                if (changed) {
+                    startForegroundSafely(androidNotifications.getServiceNotification(), currentServiceType())
+                }
             }
         }
     }
@@ -266,6 +291,7 @@ class MeshService : Service() {
     private fun stopServiceCleanly() {
         releaseWakeLock()
         operationWakeLock.stop()
+        mqttProxyWakeLock.stop()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -318,6 +344,7 @@ class MeshService : Service() {
         serviceScope.cancel()
         releaseWakeLock()
         operationWakeLock.stop()
+        mqttProxyWakeLock.stop()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         if (isServiceInitialized) {
             orchestrator.stop()

@@ -35,6 +35,7 @@
 
 
 
+
     <string name="about">About</string>
 
 
@@ -933,7 +934,12 @@
 
 
 
+
     <string name="clean_node_database_title">Clean Node Database</string>
+
+
+
+
 
 
 
@@ -1385,9 +1391,14 @@
 
 
 
+
+
+
+
+
+
+
     <string name="debug_panel">Debug Panel</string>
-
-
 
 
 
@@ -1488,6 +1499,7 @@
     <string name="dictation_enabled_title">Dictation</string>
     <string name="dictation_external_mic_summary">When a headset is connected (Bluetooth, wired or USB), dictation everywhere in the app records from its microphone instead of the phone's or computer's own.</string>
     <string name="dictation_external_mic_title">Headset microphone for dictation</string>
+
 
 
 
@@ -2836,6 +2848,8 @@
 
 
 
+
+
     <string name="lora">LoRa</string>
 
 
@@ -3186,7 +3200,10 @@
 
 
 
+
+
     <string name="mqtt">MQTT</string>
+
 
 
 
@@ -5017,7 +5034,9 @@
 
 
 
+
     <string name="theme">Theme</string>
+
 
 
 

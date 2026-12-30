@@ -30,6 +30,7 @@ import org.meshtastic.core.testing.node.FakeNodeRepository
 import org.meshtastic.core.testing.packet.FakeMeshDataHandler
 import org.meshtastic.core.testing.packet.FakeMeshLogRepository
 import org.meshtastic.core.testing.prefs.FakeUiPrefs
+import org.meshtastic.core.testing.platform.FakeBuildConfigProvider
 import org.meshtastic.core.testing.radio.FakeDisplayMirrorManager
 import org.meshtastic.core.testing.radio.FakeServiceRepository
 
@@ -57,6 +58,7 @@ internal fun radioSessionProjection(
     eventHandler = eventHandler,
     displayMirrorManager = lazy { displayMirrorManager },
     radioInterfaceService = radio,
+    buildConfig = FakeBuildConfigProvider(),
     scope = scope.asServiceScope(),
     uiPrefs = uiPrefs,
 )

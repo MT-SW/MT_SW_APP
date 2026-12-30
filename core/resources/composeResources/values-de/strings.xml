@@ -295,8 +295,6 @@
     <string name="debug_search_clear">Neue Suche</string>
     <string name="debug_search_next">Nächste Übereinstimmung</string>
     <string name="debug_search_prev">Vorherige Übereinstimmung</string>
-    <string name="debug_store_logs_summary">Deaktivieren, um das Schreiben von Netzprotokollen auf die Festplatte zu überspringen</string>
-    <string name="debug_store_logs_title">Netzprotokolle speichern</string>
     <string name="debug_tab_packets">Pakete</string>
     <!-- DEEP -->
     <string name="deep_link_connect_title">Mit diesem Gerät verbinden?</string>
@@ -1512,4 +1510,25 @@
     <string name="save_qr_image">QR-Code speichern</string>
     <string name="qr_code_saved">QR-Code gespeichert</string>
     <string name="qr_code_save_failed">QR-Code konnte nicht gespeichert werden</string>
+    <string name="a11y_node_muted">stummgeschaltet</string>
+    <string name="chart_series_summary">%1$s: letzter Wert %2$s, niedrigster %3$s, höchster %4$s</string>
+    <string name="connection_phase_handshake_channels">Kanäle werden geladen</string>
+    <string name="connection_phase_handshake_module_config">Modulkonfiguration wird geladen</string>
+    <string name="connection_phase_handshake_nodes_of">Knotenliste wird geladen (%1$d von %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Knotenliste wird geladen (%1$d)</string>
+    <string name="debug_log_connected">Verbunden %1$s</string>
+    <string name="debug_log_replay">Vom Funkgerät erneut gesendet</string>
+    <string name="debug_logcat_status_empty">Für diesen Prozess wurden keine App-Protokolle erfasst. Er wurde möglicherweise neu gestartet oder seine Protokolle wurden rotiert.</string>
+    <string name="debug_logcat_status_failed">Protokollerfassung fehlgeschlagen (Exit-Code %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Die Protokollerfassung endete, bevor die Ausgabe vollständig gelesen wurde. Die Einträge unten sind möglicherweise abgeschnitten.</string>
+    <string name="debug_logcat_status_timed_out">Die Protokollerfassung wurde beendet, bevor logcat fertig war. Die Einträge unten sind möglicherweise unvollständig.</string>
+    <string name="debug_logcat_status_unstartable">Die Protokollerfassung konnte auf diesem Gerät nicht gestartet werden.</string>
+    <string name="discovery_export_failed">Bericht konnte nicht exportiert werden</string>
+    <string name="log_retention_off">Nicht speichern</string>
+    <string name="log_retention_off_confirm">Dies löscht dauerhaft die gespeicherten Paketprotokolle aller Ihrer Funkgeräte und beendet das Speichern neuer Pakete. Knotendiagramme, Positionsverläufe und Traceroutes werden aus diesen Protokollen erstellt.</string>
+    <string name="metrics_export_failed">Export fehlgeschlagen</string>
+    <string name="metrics_export_failed_detail">Die Datei konnte nicht geschrieben werden.</string>
+    <string name="mqtt_server_not_mqtt">Der Server hat nicht mit MQTT geantwortet. Prüfen Sie die Broker-Adresse, den Port und die TLS-Einstellung.</string>
+    <string name="telemetry_history_cut">Es werden die neuesten %1$d Messwerte angezeigt. Das Paketprotokoll kann ältere enthalten.</string>
+    <string name="traceroute_round_trip_description">Die Zeit in Sekunden zwischen dem Senden der Traceroute-Anfrage und dem Empfang der Antwort.</string>
 </resources>

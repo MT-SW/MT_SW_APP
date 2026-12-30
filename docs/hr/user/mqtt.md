@@ -2,7 +2,7 @@
 title: MQTT
 parent: Korisnički priručnik
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ računalu, i dalje navodi regiju i svaki korijen koji čuje.
 Ako Vaš čvor nema vlastiti pristup internetu, može koristiti aplikaciju kao svoj MQTT pristupnik. Uključite **MQTT omogućen** i **MQTT proxy klijent** u konfiguraciji modula. Aplikacija tada prosljeđuje MQTT promet između čvora i posrednika preko internetske veze Vašeg telefona ili računala.
 
 Prekidač **MQTT proxy u ovoj aplikaciji** na vrhu zaslona MQTT postavki pokazuje radi li ovo prosljeđivanje i omogućuje Vam da ga odmah isključite (ili ponovno pokrenete), bez uređivanja i ponovnog spremanja MQTT konfiguracije čvora. Korijenska tema koja sadrži `+` ili `#` zaustavlja prosljeđivanje s porukom **MQTT zaustavljen: korijenska tema sadrži + ili #. Uklonite ga u MQTT postavkama.** Uklonite znak, spremite MQTT postavke i ponovno uključite prosljeđivanje kad se čvor ponovno poveže.
+
+Na Androidu aplikacija drži telefon budnim dok je relej povezan s brokerom, pa poruke i dalje prosljeđuju s isključenim zaslonom. Ovo troši više baterije. Isključite prekidač kad vam relej nije potreban.
 
 ### Zadani javni posrednik
 

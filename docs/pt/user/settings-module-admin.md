@@ -2,7 +2,7 @@
 title: Definições — Módulos e administração
 parent: Guia do utilizador
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configure os módulos de funcionalidades opcionais (MQTT, telemetria, mensagens predefinidas, TAK e outros) e faça a administração do dispositivo.
 aliases:
   - modules
@@ -275,7 +275,7 @@ A administração remota altera as definições de outro nó através da mesh. O
 
 ### Ações do dispositivo
 
-**Definições → Administração** reúne ações pontuais, cada uma atrás de uma janela de confirmação:
+**Definições → Administração** contém ações pontuais, cada uma atrás de uma janela de confirmação que indica o nó que vai atingir:
 
 | Ação | O que faz |
 |---|---|
@@ -301,7 +301,8 @@ guardados na aplicação, não as definições do nó.
 
 - **Fazer cópia de segurança dos dados da aplicação** guarda esses dados num ficheiro com o nome do nó e a data. Inclui também as caminhadas com as fotos, os resultados memorizados do planeador, o histórico de dispositivos, as áreas de propagação guardadas, as camadas de mapa importadas e as conversas e a memória do assistente. O restauro adiciona-as de volta e não apaga as outras (a lista de resultados do planeador e o histórico do mesmo dispositivo são retirados da cópia). Mapas transferidos, terreno, edifícios e modelos ficam fora dela.
 - **Restaurar dados da aplicação** substitui as mensagens e os nós da aplicação, para esse nó, por uma cópia de segurança,
-  depois de uma confirmação. Aceita apenas uma cópia de segurança íntegra, feita por uma aplicação com a mesma versão de base de dados.
+  confirmação. Aceita uma cópia de segurança íntegra desta versão da app ou de uma anterior, mas não
+  de uma versão com uma base de dados mais recente.
   O restauro tem efeito depois de reiniciar a aplicação e voltar a ligar-se a esse nó.
 
 Ambas as ações desligam primeiro o nó, depois de perguntar, e atuam sobre os dados do nó que estava ligado.
@@ -351,8 +352,8 @@ A secção **Aplicação** do ecrã **Definições** configura a aplicação e n
 - **Mostrar data e hora completas nas mensagens**.
 - **Limite da cache da base de dados do dispositivo**, que define quanto histórico se mantém.
 - **Exportar pacotes de teste de alcance**, **Exportar todos os pacotes** e **Exportar base de dados de nós**.
-- **Disposição dos nós** — quanto detalhe mostra cada linha da lista de nós.
-- **Configuração Wi-Fi para mPWRD-OS** — veja [Ligações](connections).
+- **Device DB cache limit** (Limite da cache da BD do dispositivo), que define quantas bases de dados de rádios ficam neste dispositivo. Acima do limite, apaga-se a base de dados do rádio usado há mais tempo, incluindo as mensagens.
+- **Export rangetest packets** (Exportar pacotes de teste de alcance), **Export all packets** (Exportar todos os pacotes) e **Export node database** (Exportar base de dados de nós). Os dois ficheiros de pacotes terminam nas colunas **link**, **connected** e **replay**: como o rádio estava ligado, quando essa ligação começou e se o rádio ouviu o pacote antes de a app ligar. Ficam vazias nas linhas registadas por uma versão anterior à 2.8.7.
 - **Filtro de mensagens** — oculta as mensagens recebidas que contenham palavras que indicar. Sem palavras configuradas, não faz nada.
 - **IA do sistema** — aparece apenas onde as funções da aplicação estão disponíveis; veja [Funções da aplicação](app-functions).
 

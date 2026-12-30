@@ -140,7 +140,7 @@ Os dados de qualidade do ar podem ser vistos como cartões de informação na te
 
 1. Vá para **Nós** e selecione um nó.
 2. A seção **Telemetria** lista uma linha para cada tipo de métrica — Dispositivo, Ambiente, Qualidade do ar, Energia, Host, PAX e as demais — tendo ou não esse nó informado. Uma linha se preenche com leituras e ganha um botão de gráfico assim que esse nó enviar aquele tipo de telemetria. Uma linha vazia significa que nada chegou, e não que o sensor está ausente. **Solo e água** é a exceção: sua linha só aparece depois que o nó informa leituras de solo ou água.
-3. Use o botão de gráfico de uma linha para abrir o histórico daquela métrica, onde você pode escolher um período. As telas de Dispositivo, Ambiente, Qualidade do ar, Energia, Qualidade do sinal e Posição também exportam suas leituras em CSV.
+3. Use o botão de gráfico em uma linha para abrir o histórico daquela métrica, onde você escolhe um período de tempo. Cada uma dessas telas também exporta o histórico em CSV.
 
 ![Tela de detalhes do nó com o menu de ações do gráfico de telemetria aberto](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

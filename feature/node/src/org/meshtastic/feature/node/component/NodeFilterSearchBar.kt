@@ -77,6 +77,7 @@ import org.meshtastic.core.ui.icon.Lock
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Sort
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
+import org.meshtastic.core.ui.theme.primaryText
 
 /**
  * The node list's search field: an inline [MeshtasticSearchBar] that filters the node list in place, with the sort and
@@ -229,7 +230,7 @@ private fun NodeSortButton(
                     {
                         Text(
                             text = " (${toggles.ignoredNodeCount})",
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.primaryText,
                             modifier = Modifier.padding(start = 4.dp),
                         )
                     }

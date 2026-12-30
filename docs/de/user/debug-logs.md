@@ -2,7 +2,7 @@
 title: Debug-Protokolle
 parent: Benutzerhandbuch
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Die eigenen Debug-Protokolle der App in der App ansehen und exportieren und einen Mitschnitt an einen Fehlerbericht anhängen, um Fehler zu finden — ganz ohne adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Wenn etwas nicht richtig funktioniert, sind die Debug-Protokolle der App das Nü
 
 Wenn du ein Problem meldest, exportiere deine Protokolle (siehe [Exportieren](#exportieren)) und hänge die `.txt`-Datei an deinen Bericht an: MT_SW-Fehler meldest du über **Einstellungen → Fehler oder Idee melden** (unser Discord, Gruppen und das Mesh). Nur wenn der Fehler auch in der Originalapp auftritt, kannst du ihn im [Problem-Tracker von Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) melden. Ein Mitschnitt, der den Moment des Problems abdeckt, macht aus „es funktioniert nicht" etwas, dem ein Entwickler tatsächlich nachgehen kann.
 
-## Die zwei Reiter
+## Die drei Reiter
 
 Das Debug-Panel hat vier Reiter (**Gerätelogs** ist eine Ergänzung von MT_SW):
 
@@ -32,12 +32,14 @@ Die Reiter **Pakete** und **App-Logs** haben jeweils eine eigene **Export**-Scha
 
 ## Pakete ansehen
 
-Der Reiter **Pakete** listet jedes protokollierte Paket auf; tippe auf eines, um es aufzuklappen, einschließlich seiner dekodierten Nutzlast, falls vorhanden.
+Der Reiter **Pakete** listet jedes protokollierte Paket auf; tippe auf eines, um es aufzuklappen, einschließlich seiner dekodierten Nutzdaten, falls vorhanden. Unter seinem Typ zeigt ein Eintrag, wie das Funkgerät verbunden war (**Bluetooth**, **Network**, **Serial** oder **Demo Mode**) und wann diese Verbindung begann, und bei einem Paket, das das Funkgerät empfangen hat, bevor die App verbunden war, **Vom Funkgerät erneut gesendet**. Einträge, die von einer Version vor 2.8.7 protokolliert wurden, zeigen diese Angaben nicht.
 
 - **Suche** — tippe in **In Protokollen suchen…**, um Treffer hervorzuheben, und blättere mit den Pfeilen zwischen ihnen.
 - **Filter** — füge eigene Textfilter hinzu oder wähle unter **Voreinstellungsfilter**: deine eigene Knoten-ID, die Broadcast-Adresse `!ffffffff`, `decoded`, das heutige Datum und jeden Portnamen. Der Schalter für die Übereinstimmung wechselt zwischen „einer der Filter" und „alle Filter".
-- **Einstellungen** — das Zahnrad zeigt **Mesh-Logs speichern**, womit das Schreiben der Pakete ins Protokoll ein- und ausgeschaltet wird, und **Aufbewahrungsdauer der MeshLogs**, von einer Stunde bis zu einem Jahr, oder **Logs nie löschen**.
-- **Logs leeren** — das Löschsymbol entfernt nach deiner Bestätigung jedes gespeicherte Paket.
+- **Einstellungen** — das Zahnradsymbol zeigt **Paketprotokoll**: von einer Stunde bis zu einem Jahr, **Immer behalten** oder **Nicht speichern**, was nach deiner Bestätigung die gespeicherten Pakete aller Funkgeräte löscht und keine neuen speichert. Wenn du wieder einen Zeitraum wählst, wird das Protokoll wieder eingeschaltet. Knotendiagramme, Positionsspuren und Traceroutes werden aus diesem Protokoll erstellt.
+- **Protokolle löschen** — das Löschsymbol entfernt nach deiner Bestätigung die gespeicherten Pakete aller Funkgeräte. Neue Pakete werden weiterhin gespeichert.
+
+In den Apps für Android und Desktop hat jedes Funkgerät sein eigenes Paketprotokoll. **Protokolle löschen** und **Nicht speichern** leeren alle. Ein kürzerer Zeitraum gilt sofort für das gerade verwendete Funkgerät und für das Protokoll eines anderen Funkgeräts innerhalb von etwa einer Stunde nach dem Wechsel dorthin.
 
 ## App-Logs ansehen
 
@@ -64,6 +66,8 @@ Spiegelung braucht Firmware neuer als 2.8.2 auf einem Knoten mit BaseUI. InkHUD-
 ## Exportieren
 
 Tippe auf das **Download**-Symbol, um die aktuellen Protokolle in einer Datei zu speichern. Die App zeigt zuerst eine Warnung, was die Datei enthält — bestätige sie und wähle dann über den Systemdateiauswahl-Dialog, wohin die Datei soll. Die Datei trägt einen Zeitstempel im Namen (zum Beispiel `meshtastic_logcat_20260701_143312.txt`), damit sich wiederholte Exporte nie überschreiben. Dieselbe Warnung gilt für den Export im Reiter **Pakete**. Nach der Warnung fragt die App nach dem Format: Text oder JSON (dieselben Daten, ohne Schlüssel und Passwörter, in strukturierter Form) — für die Paketprotokolle, die Gerätelogs und das Logcat.
+
+Ein großes Paketprotokoll braucht eine Weile zum Speichern. Bricht ein Export der **Pakete** auf halbem Weg ab, endet die Datei mit **Export vorzeitig beendet: ältere Einträge fehlen**. Exportiere erneut, um das ganze Protokoll zu erhalten.
 
 Hänge diese Datei an deinen Bericht an (siehe oben, wohin er geht).
 

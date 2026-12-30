@@ -140,7 +140,7 @@ Data o kvalitě vzduchu lze zobrazit jako informační karty na obrazovce detail
 
 1. Přejděte na **Uzly** a vyberte uzel.
 2. Sekce **Telemetrie** vypisuje řádek pro každý typ metriky — Zařízení, Prostředí, Kvalita vzduchu, Napájení, Host, PAX a další — ať už tento uzel nahlásil cokoli, nebo ne. Řádek se naplní údaji a získá tlačítko grafu, jakmile uzel odešle daný druh telemetrie. Prázdný řádek znamená, že nic nedorazilo, ne že senzor chybí. Výjimkou je **Půda a voda**: jeho řádek se objeví, až uzel nahlásí údaje o půdě nebo vodě.
-3. Tlačítkem grafu na řádku otevřete historii dané metriky, kde můžete zvolit časové období. Obrazovky Zařízení, Prostředí, Kvalita vzduchu, Napájení, Kvalita signálu a Poloha také exportují své údaje do CSV.
+3. Tlačítkem s grafem na řádku otevřete historii dané metriky, kde si můžete zvolit časové období. Každá z těchto obrazovek také exportuje svou historii jako CSV.
 
 ![Obrazovka detailu uzlu s otevřenou nabídkou akcí telemetrického grafu](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

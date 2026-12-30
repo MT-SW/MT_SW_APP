@@ -95,6 +95,7 @@ internal fun buildNodeDescription(
     lastHeardIsRelative: Boolean = true,
     modemPreset: ModemPreset? = null,
     isUnknownUser: Boolean = false,
+    badges: List<String> = emptyList(),
 ): String = buildString {
     append(name)
     if (isUnknownUser) {
@@ -106,6 +107,10 @@ internal fun buildNodeDescription(
     if (isFavorite) {
         append(", ")
         append(strings.favorite)
+    }
+    badges.forEach { badge ->
+        append(", ")
+        append(badge)
     }
     if (lastHeard > 0) {
         val timeText =

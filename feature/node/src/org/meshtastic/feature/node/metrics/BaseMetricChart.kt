@@ -47,6 +47,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.patrykandpatrick.vico.compose.cartesian.AutoScrollCondition
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
@@ -124,13 +127,14 @@ private const val STACKED_CHART_FRACTION = 0.45f
  * selection synchronization.
  *
  * Uses [FadingEdges] to indicate scrollable content beyond the visible area, and accepts optional [Decoration]s for
- * reference threshold lines/bands.
+ * reference threshold lines/bands. The chart is one canvas, so [summary] is all a screen reader gets from it.
  */
 @Composable
 fun GenericMetricChart(
     modelProducer: CartesianChartModelProducer,
     layers: List<LineCartesianLayer>,
     modifier: Modifier = Modifier,
+    summary: List<ChartSeriesSummary> = emptyList(),
     startAxis: VerticalAxis<Axis.Position.Vertical.Start>? = null,
     endAxis: VerticalAxis<Axis.Position.Vertical.End>? = null,
     bottomAxis: HorizontalAxis<Axis.Position.Horizontal.Bottom>? = null,
@@ -140,6 +144,7 @@ fun GenericMetricChart(
     onPointSelected: ((Double) -> Unit)? = null,
     vicoScrollState: VicoScrollState = rememberVicoScrollState(),
 ) {
+    val description = chartDescription(summary)
     // Key on layer count so Compose rebuilds the entire subtree when legend chip toggles
     // add/remove layers. rememberCartesianChart uses vararg internally, so changing the
     // argument count without a key corrupts the slot table.
@@ -193,6 +198,7 @@ fun GenericMetricChart(
                 modelProducer = modelProducer,
                 modifier =
                 Modifier.fillMaxSize()
+                    .semantics { contentDescription = description }
                     .then(if (glassCard) Modifier.padding(CARD_PADDING) else Modifier)
                     .then(reveal),
                 scrollState = vicoScrollState,

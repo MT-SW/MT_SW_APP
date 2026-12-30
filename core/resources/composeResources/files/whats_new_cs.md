@@ -1,7 +1,12 @@
-# 7 | Verze v7 (2.8.6)
+# 7 | Verze v7 (2.8.7)
 ## new | Nové funkce
 - **Vlastní obrázky zařízení.** Aplikace má zabudované naše kresby zařízení a už nestahuje obrázky z internetu. Klepnutí na obrázek v podrobnostech uzlu ho zobrazí na celou obrazovku (u některých zařízení přední a zadní strana).
 - **Heslo pro Multiplexer TCP/BT (ve výchozím nastavení vypnuto).** Funkce MT_SW → Centrum připojení → Multiplexer TCP/BT → „Přístupové heslo“. Aplikace MT_SW, oficiální aplikace a oficiální webová stránka si ho vyžádají samy; jiné programy to nemusí umět a pak se nepřipojí.
+- **Záznam paketů ukazuje spojení.** U každého zápisu je vidět, zda přišel přes Bluetooth, síť nebo kabel, kdy toto spojení začalo a zda rádio paket slyšelo dříve, než se aplikace připojila.
+- **Grafy (všechny verze):** mezera tam, kde uzel přestal vysílat, barevná hodnotící pásma u grafů s limity, popisy grafů pro čtečky obrazovky a export na každé obrazovce metrik.
+- **Jmenovka 70 mm** pro tiskárnu Niimbot B1.
+- **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
+- **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
 - Z podrobností uzlu byla odstraněna sekce „Chci takový“ s odkazy na obchody.
 - Z nastavení byla odstraněna obrazovka „Odkazy na zařízení“.
@@ -10,6 +15,12 @@
 - Pole pro psaní zprávy je při psaní méně průhledné.
 - Karta uzlu: „Jen ikony (bez popisků)“ nyní zahrnují i skoky a kanál, a když není místo, popisky zmizí a kanál zůstane na řádku se skoky. Náhled rozložení uzlu ukazuje, přes které zařízení uzel dorazí.
 - Odstraněny 3D modely zařízení spolu s banánem pro porovnání velikosti (všechna práva k modelům jsou vyhrazena). Náhled obrazovky zařízení bez vlastní barevné palety je nyní černobílý.
+- „Neukládat“ v seznamu uchovávání vypne záznam paketů; „Vymazat logy“ vymaže logy všech rádií.
+- Grafy telemetrie a exporty pokrývají nejnovějších 10 000 hodnot místo 5 000 a obrazovky metrik se otevírají lehčeji.
+- Během připojování vidíte, co se načítá, a kolik uzlů už dorazilo.
+- Odpor plynu se zobrazuje v kΩ.
+- Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
+- Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
 - Chat (všechny verze): po otevření konverzace postupně přijíždějí jen nové zprávy i s vašimi odeslanými mezi nimi; přečtené se už znovu nepohybují.
 - Signál se všude hodnotí stejně jako na seznamu uzlů, podle presetu a nastavení rádia (i ručních), a ne pevnými hranicemi: v Zdraví sítě a jejím přehledu, ve stopě SNR na mapě, v souboru KML a v pohledu na horizont.
@@ -20,6 +31,13 @@
 - Počítač: po chybě okna ho aplikace sama znovu vytvoří, místo aby ukázala „Unknown error“ a nechala okno nepřekreslené.
 - Prohlížeč: obrázky zařízení už nevycházejí černé.
 - Počítač: změna rozlišení, odpojení obrazovky ani přepnutí oken už aplikaci nezaseknou, okno se neotevírá maličké a velké množství dat nezdržuje start.
+- Proxy MQTT se už při vypnuté obrazovce neodpojuje (Android).
+- Zálohu dat aplikace vytvořenou starší verzí lze obnovit.
+- Import nastavení a kanálů už nemění transparentní režim v zařízení.
+- Mapa traceroute už na velké mesh síti nezamrzá a měřítko už není skryté pod panelem mapy.
+- Export logů už nevyčerpává paměť a neúspěšný export nebo hlášení zobrazí zprávu.
+- Okno akcí zprávy zůstane otevřené, když přijde nová zpráva.
+- Obrazovka uzlu se po znovupřipojení opět aktualizuje živě.
 # 6 | Verze v6 (2.8.6)
 ## new | Nové funkce
 - **Samostatné okno pro zařízení (počítač a prohlížeč).** Pod kartou uloženého zařízení v „Připojit“ je „Otevřít v samostatném okně“ (v prohlížeči „Otevřít v nové kartě“): celá aplikace s tímto zařízením, s vlastním nastavením a historií, které mohou začít s kopií z hlavního okna. Jedno zařízení funguje naráz jen v jednom okně. Nebylo ověřeno na zařízení. Dokud je takto otevřené, nelze jej vybrat ani připojit nikde jinde (na jeho místě je vidět „Otevřeno v samostatném okně“). Po zavření toho okna nebo karty jej lze znovu vybrat v hlavním okně (po „Odpojit“ zůstane odpojeno). Na kartě takového zařízení jsou dvě tlačítka: červené „Zavřít okno“ a „Odpojit“, které odpojí a zavře to okno. Modely AI s jejich enginy a stažený terén a budovy sdílejí všechna okna, takže se nestahují dvakrát; v samostatném okně se jejich smazání nejdřív potvrzuje. Model stažený v jednom okně je hned vidět v ostatních a model, který používá jiné okno, nelze smazat. „Vymazat všechna data aplikace“ v hlavním okně upozorní na otevřená samostatná okna a před smazáním je zavře. Samostatné okno ukazuje stejná tři místa jako hlavní (jen k prohlížení) a nepřečtené zprávy zařízení otevřeného samostatně se v hlavním okně nepočítají. Samostatné okno nemá seznam zařízení a nic nepřidává: jeho zařízení má jen „Zavřít okno“ a „Odpojit“ a hlavní okno spravuje všechno. „Odpojit“ v samostatném okně jej také zavře; ztracené spojení ne. Zařízení zobrazené v okně nemá tlačítko „Otevřít v samostatném okně“. Pro ostatní zařízení každé okno ukazuje, kde právě jsou: zobrazená v hlavním nebo jiném okně, pracující na pozadí, nebo odpojená. Hlavní okno vždy drží spojení se zařízením a samostatné ho používá prostřednictvím něj, takže otevření nebo zavření okna zařízení nikdy neodpojí. Hlavní okno musí zůstat otevřené a firmware rádia se aktualizuje z hlavního okna.

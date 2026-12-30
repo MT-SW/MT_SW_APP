@@ -140,7 +140,7 @@ I dati sulla qualità dell'aria possono essere visti come schede informative nel
 
 1. Vai su **Nodi** e seleziona un nodo.
 2. La sezione **Telemetria** elenca una riga per ogni tipo di metrica — Dispositivo, Ambiente, Qualità dell'aria, Potenza, Host, PAX e le altre — che questo nodo abbia riportato o meno. Una riga si riempie di letture, e mostra un pulsante grafico, appena il nodo ha inviato quel tipo di telemetria. Una riga vuota significa che non è arrivato nulla, non che il sensore manchi. **Suolo e acqua** fa eccezione: la sua riga compare solo dopo che il nodo ha riportato letture del suolo o dell'acqua.
-3. Usa il pulsante grafico di una riga per aprire la cronologia di quella metrica, dove puoi scegliere un intervallo di tempo. Le schermate Dispositivo, Ambiente, Qualità dell'aria, Potenza, Qualità del segnale e Posizione esportano anche le loro letture in CSV.
+3. Usa il pulsante grafico di una riga per aprire la cronologia di quella metrica, dove puoi scegliere un intervallo di tempo. Ciascuna di queste schermate esporta anche la sua cronologia in CSV.
 
 ![Schermata dei dettagli del nodo con il menu delle azioni del grafico della telemetria aperto](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

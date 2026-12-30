@@ -2,7 +2,7 @@
 title: Metryki węzła
 parent: Przewodnik użytkownika
 nav_order: 5
-last_updated: 2026-11-21
+last_updated: 2026-12-26
 description: Panele telemetrii każdego węzła sieci mesh — stan urządzenia, czujniki środowiskowe, jakość powietrza, jakość sygnału, zasilanie, traceroute i historia pozycji.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Podstawowe informacje o pracy zgłaszane przez każdy węzeł:
 
 Metryka urządzenia nie ma kart na ekranie szczegółów węzła. Użyj przycisku wykresu w jej wierszu, aby otworzyć ekran Metryki urządzenia, na którym poziom baterii, napięcie, ChUtil i AirUtil są wykreślone w czasie, a każdy odczyt — łącznie z czasem pracy — jest wypisany poniżej wraz ze znacznikiem czasu. Wybierz przedział czasu u góry ekranu i użyj ikony zapisu na pasku aplikacji, aby wyeksportować widoczną historię do CSV.
 
-> 💡 **Wskazówka:** Tam, gdzie kategoria pokazuje karty — Środowisko, Jakość powietrza i Zasilanie — dotknij i przytrzymaj kartę, aby skopiować jej wartość do schowka. Na ekranie wykresu szczypnij dwoma palcami, aby powiększyć oś czasu.
+Wykresy, listy i eksporty telemetrii obejmują najnowsze 10 000 odczytów węzła z logu pakietów. Gdy jest ich więcej, widok **Wszystko** pisze o tym pod wyborem przedziału czasu.
+
+> 💡 **Wskazówka:** Tam, gdzie kategoria pokazuje karty — Środowisko, Jakość powietrza i Zasilanie — dotknij i przytrzymaj kartę, aby skopiować jej wartość do schowka. Na ekranie wykresu szczypnij dwoma palcami, aby powiększyć oś czasu. Przerwa w linii oznacza, że węzeł milczał dłużej niż zwykle, a kropka to odczyt z przerwą po obu stronach.
 
 ## Metryki środowiskowe
 
@@ -58,7 +60,7 @@ Dane z czujników środowiskowych (wymagają zgodnego sprzętu):
 | Rezystancja gazu | BME680 |
 | IAQ (jakość powietrza) | BME680 |
 
-Metryki środowiskowe są wykreślane w czasie, jeden wykres na jednostkę, jeden pod drugim: temperatura, wilgotność, ciśnienie i każdy inny odczyt, który zgłasza węzeł, mają własny wykres z jednostką na osi Y. Wilgotność i wilgotność gleby biegną od 0 do 100%. Jednostka bez danych nie dostaje wykresu.
+Metryki środowiskowe są wykreślane w czasie, jeden wykres na jednostkę, jeden pod drugim: temperatura, wilgotność, ciśnienie i każdy inny odczyt, który zgłasza węzeł, mają własny wykres z jednostką na osi Y. Wilgotność i wilgotność gleby biegną od 0 do 100%. Jednostka bez danych nie dostaje wykresu. Rezystancja gazu jest w kΩ i jest wyłączona na starcie, gdy węzeł podaje IAQ, które z niej wynika. Dotknij jej przycisku, żeby ją pokazać.
 
 Indeks **IAQ (Indoor Air Quality — jakość powietrza w pomieszczeniach)** z BME680 to pojedyncza wartość 0–500+ wyliczana z rezystancji gazu, pokazana na siedmiostopniowej skali. Każdy stopień ma kolor i etykietę:
 
@@ -109,7 +111,7 @@ Odczyty CO₂ są oznaczone kolorami według dotkliwości, aby jakość powietrz
 Wiersz **Metryki jakości powietrza** jest zawsze widoczny na ekranie szczegółów węzła; jego przycisk wykresu pojawia się, gdy węzeł zgłosi telemetrię jakości powietrza. W widoku Jakości powietrza możesz:
 
 - Wybrać **przedział czasu** dla wykresów. Odczyty pyłów mają jedną wspólną oś, skalowaną tak, aby zerowe odczyty pozostały widoczne, a CO₂ ma własną oś po prawej, żeby ich nie spłaszczała.
-- Filtrować za pomocą **chipów metryk** — pokazywane są tylko metryki, które mają dane.
+- Filtrować za pomocą **chipów metryk** — pokazywane są tylko metryki, które mają dane. Gdy na wykresie jest tylko AQI, VOC, NOx albo CO₂, tło cieniują pasy ocen.
 - **Odświeżyć / zażądać** najnowszej telemetrii jakości powietrza.
 - **Wyeksportować do CSV** do analizy w arkuszu kalkulacyjnym.
 
@@ -138,7 +140,7 @@ Jakość sygnału jest oceniana na podstawie **SNR względem progu demodulacji a
 
 Pełne wyjaśnienie znajdziesz w [Jak działa miernik sygnału](signal-meter).
 
-Statystyki lokalne z połączonego węzła są również pokazywane w Jakości sygnału, gdy są dostępne. Te logi zawierają poziom szumu, liczniki ruchu, liczniki przekazań, liczbę węzłów online i czas pracy. Wykres poziomu szumu używa przerywanej linii odniesienia przy −85 dBm, aby pomóc rozpoznać zajęte środowisko RF.
+Statystyki lokalne z połączonego węzła są również pokazywane w Jakości sygnału, gdy są dostępne. Te logi zawierają poziom szumu, liczniki ruchu, liczniki przekazań, liczbę węzłów online i czas pracy. Wykres poziomu szumu używa przerywanej linii odniesienia przy −85 dBm, aby pomóc rozpoznać zajęte środowisko RF. Na wykresie z SNR podpisane linie pokazują, gdzie dla twojego presetu LoRa zaczynają się oceny Dobry, Średni i Słaby.
 
 - **Zażądaj** — poproś połączony węzeł o świeży raport telemetrii Statystyk lokalnych
 - **Wyczyść** — usuń logi Statystyk lokalnych tego węzła
@@ -195,7 +197,7 @@ Pokazuje, które węzły dany węzeł słyszy bezpośrednio — przydatne do zro
 
 ## Statystyki hosta
 
-Węzły, które działają na hoście z Linuksem, takim jak Raspberry Pi, zgłaszają stan samego hosta — wolną pamięć, wolne miejsce na dysku, średnie obciążenie z jednej, pięciu i piętnastu minut oraz czas pracy hosta. Wiersz **Statystyki hosta** jest zawsze widoczny; jego przycisk wykresu pojawia się, gdy węzeł je zgłosi.
+Węzły, które działają na hoście z Linuksem, takim jak Raspberry Pi, zgłaszają stan samego hosta — wolną pamięć, wolne miejsce na dysku, średnie obciążenie z jednej, pięciu i piętnastu minut oraz czas pracy hosta. Pasek obciążenia jest pełny przy wartości 1,00. Wiersz **Statystyki hosta** jest zawsze widoczny; jego przycisk wykresu pojawia się, gdy węzeł je zgłosi.
 
 ## Metryki PAX
 

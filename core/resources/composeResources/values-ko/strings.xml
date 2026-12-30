@@ -555,4 +555,25 @@
     <string name="save_qr_image">QR 코드 저장</string>
     <string name="qr_code_saved">QR 코드가 저장됨</string>
     <string name="qr_code_save_failed">QR 코드를 저장하지 못했습니다</string>
+    <string name="a11y_node_muted">음소거됨</string>
+    <string name="chart_series_summary">%1$s: 최근 %2$s, 최저 %3$s, 최고 %4$s</string>
+    <string name="connection_phase_handshake_channels">채널 불러오는 중</string>
+    <string name="connection_phase_handshake_module_config">모듈 설정 불러오는 중</string>
+    <string name="connection_phase_handshake_nodes_of">노드 목록 불러오는 중 (%1$d / %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">노드 목록 불러오는 중 (%1$d)</string>
+    <string name="debug_log_connected">%1$s 연결됨</string>
+    <string name="debug_log_replay">라디오가 다시 전송함</string>
+    <string name="debug_logcat_status_empty">이 프로세스의 앱 로그가 수집되지 않았습니다. 프로세스가 다시 시작되었거나 로그가 순환되었을 수 있습니다.</string>
+    <string name="debug_logcat_status_failed">로그 수집에 실패했습니다 (종료 코드 %1$d).</string>
+    <string name="debug_logcat_status_incomplete">로그 수집이 출력을 모두 읽기 전에 끝났습니다. 아래 항목이 잘렸을 수 있습니다.</string>
+    <string name="debug_logcat_status_timed_out">logcat이 끝나기 전에 로그 수집이 중단되었습니다. 아래 항목이 불완전할 수 있습니다.</string>
+    <string name="debug_logcat_status_unstartable">이 기기에서 로그 수집을 시작할 수 없습니다.</string>
+    <string name="discovery_export_failed">보고서를 내보낼 수 없습니다</string>
+    <string name="log_retention_off">저장하지 않음</string>
+    <string name="log_retention_off_confirm">모든 라디오의 저장된 패킷 로그가 영구적으로 삭제되고 새 패킷 저장이 중단됩니다. 노드 차트, 위치 경로, 트레이스라우트는 이 로그로 만들어집니다.</string>
+    <string name="metrics_export_failed">내보내기 실패</string>
+    <string name="metrics_export_failed_detail">파일을 쓸 수 없습니다.</string>
+    <string name="mqtt_server_not_mqtt">서버가 MQTT로 응답하지 않았습니다. 브로커 주소, 포트, TLS 설정을 확인하세요.</string>
+    <string name="telemetry_history_cut">최신 %1$d개 측정값을 표시합니다. 패킷 로그에는 더 오래된 값도 있을 수 있습니다.</string>
+    <string name="traceroute_round_trip_description">트레이스라우트 요청을 보낸 시점부터 응답을 받을 때까지 걸린 시간(초)입니다.</string>
 </resources>

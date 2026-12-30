@@ -136,7 +136,7 @@ Done kalite lè ka wè kou kat enfòmasyon sou ekran detay node a, trase sou tan
 
 1. Ale nan **Node yo** epi chwazi yon node.
 2. Seksyon **Telemetri** a lis yon liy pou chak kalite metrik — Aparèy, Anviwònman, Kalite Lè, Pouvwa, Lame, PAX, ak rès yo — kèlkeswa si node sa a rapòte li oswa non. Yon liy ranpli ak lekti, epi li grandi yon bouton tablo, yon fwa node sa a voye kalite telemetri sa a. Yon liy vid vle di pa gen anyen ki rive, pa sèlman kapteur la manke. **Tè & Dlo** se eksepsyon an: liy li parèt sèlman apre node a rapòte lekti tè oswa dlo.
-3. Itilize bouton tablo sou yon liy pou louvri istorik metrik sa a, kote ou ka chwazi yon peryòd tan. Ekran Aparèy, Anviwònman, Kalite Lè, Pouvwa, Kalite Siyal, ak Pozisyon yo ekspòte tou lekti yo kòm CSV.
+3. Itilize bouton graf sou yon liy pou louvri istwa metrik sa a, kote ou ka chwazi yon peryòd tan. Chak nan ekran sa yo ekspòte istwa li tou nan CSV.
 
 ![Ekran detay node ak meni aksyon tablo telemetri ouvè](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

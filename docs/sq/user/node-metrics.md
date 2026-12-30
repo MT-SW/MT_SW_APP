@@ -2,7 +2,7 @@
 title: Metrikat e nyjës
 parent: Udhëzuesi i përdoruesit
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Panele telemetrie për çdo nyjë mesh — shëndeti i pajisjes, sensorët e mjedisit, cilësia e ajrit, cilësia e sinjalit, energjia, traceroute dhe historiku i pozicionit.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Informacion bazë operacional i raportuar nga çdo nyjë:
 
 Metrikat e pajisjes nuk kanë kartela te ekrani i detajeve të nyjës. Përdorni butonin e grafikut në rreshtin e tyre për të hapur ekranin e Metrikave të pajisjes, ku niveli i baterisë, tensioni, ChUtil dhe AirUtil vizatohen në kohë dhe çdo lexim — përfshirë kohën e punës — listohet me vulën e tij kohore poshtë. Zgjidhni një periudhë kohore në krye të ekranit, dhe përdorni ikonën e ruajtjes në shiritin e sipërm për të eksportuar historikun e dukshëm si CSV.
 
-> 💡 **Këshillë:** Aty ku një kategori shfaq kartela — Mjedisi, Cilësia e ajrit dhe Energjia — mbajeni shtypur një kartelë për të kopjuar vlerën e saj në kujtesën e fragmenteve. Në një ekran grafiku, ngjeshni për të zmadhuar boshtin kohor.
+Grafikët, listat dhe eksportet e telemetrisë mbulojnë 10,000 leximet më të reja që regjistri i paketave mban për një nyjë. Përtej kësaj, **All** e thotë këtë nën periudhat kohore.
+
+> 💡 **Tip:** Aty ku një kategori shfaq karta — Environment, Air Quality dhe Power — prekni dhe mbani një kartë për të kopjuar vlerën e saj në clipboard. Në një ekran grafiku, shtrëngoni me dy gishta për të zmadhuar boshtin kohor. Një ndërprerje në një vijë do të thotë që nyja heshti më gjatë se zakonisht, dhe një pikë është një lexim me ndërprerje nga të dyja anët.
 
 ## Metrikat e mjedisit
 
@@ -58,7 +60,7 @@ Të dhëna nga sensorët mjedisorë (kërkon harduer të përshtatshëm):
 | Rezistenca e gazit | BME680 |
 | IAQ (Cilësia e ajrit) | BME680 |
 
-Metrikat e mjedisit vizatohen në kohë, një grafik për çdo njësi, të vendosur njëri mbi tjetrin: temperatura, lagështia, presioni dhe çdo lexim tjetër që raporton nyja merr grafikun e vet me njësinë në boshtin Y. Lagështia dhe lagështia e tokës shkojnë nga 0 deri në 100%. Një njësi pa të dhëna nuk merr grafik.
+Metrikat e mjedisit paraqiten në grafik me kalimin e kohës, një grafik për njësi, të vendosura njëra mbi tjetrën: temperatura, lagështia, presioni dhe çdo lexim tjetër që nyja raporton marrin grafikun e tyre, me njësinë në boshtin Y. Lagështia dhe lagështia e tokës shkojnë nga 0 deri në 100%. Një njësi pa të dhëna nuk ka grafik. Rezistenca e gazit është në kΩ dhe fillon e fikur, ndërsa nyja raporton IAQ, i cili llogaritet prej saj. Prekni çipin e saj për ta shfaqur.
 
 Indeksi **IAQ (Cilësia e ajrit në ambiente)** i BME680 është një vlerë e vetme 0–500+, e nxjerrë nga rezistenca e gazit, e shfaqur mbi një shkallë me shtatë brez. Çdo brez ka një ngjyrë dhe një etiketë:
 
@@ -71,6 +73,8 @@ Indeksi **IAQ (Cilësia e ajrit në ambiente)** i BME680 është një vlerë e v
 | 201–250 | Shumë i ndotur |
 | 251–350 | Rëndë i ndotur |
 | 351 e lart | Jashtëzakonisht i ndotur |
+
+Grafiku i IAQ i hijezon këto brez prapa vijës.
 
 Te ekrani i detajeve të nyjës, pllakëza **IAQ** udhëheq leximet e mjedisit. Ajo shfaq vlerën me etiketën e brezit, si **120 (Pak i ndotur)**, në ngjyrën e brezit, me një shirit gradient që tregon ku bie vlera në shkallë. Prekeni për të hapur legjendën.
 
@@ -96,7 +100,7 @@ Indekset vijnë të parat, pastaj CO₂, pastaj leximet e papërpunuara të grim
 | Temperatura e CO₂ | °C / °F | Temperatura e raportuar nga vetë sensori i CO₂ (p.sh. SCD4x) |
 | Lagështia e CO₂ | % | Lagështia relative e raportuar nga sensori i CO₂ |
 
-Leximet e CO₂ kanë ngjyra sipas ashpërsisë, që të lexoni cilësinë e ajrit me një shikim:
+Leximet e CO₂ kanë ngjyra sipas shkallës së rrezikut, që të lexoni cilësinë e ajrit me një vështrim. Modaliteti i errët përdor nuanca më të hapura të të njëjtave ngjyra:
 
 | Brezi | Diapazoni i CO₂ (ppm) | Ngjyra |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Leximet e CO₂ kanë ngjyra sipas ashpërsisë, që të lexoni cilësinë e ajr
 Rreshti **Metrikat e cilësisë së ajrit** listohet gjithmonë te ekrani i detajeve të nyjës; butoni i grafikut të tij shfaqet pasi nyja të ketë raportuar telemetri të cilësisë së ajrit. Nga pamja e Cilësisë së ajrit mund të:
 
 - Zgjidhni një **periudhë kohore** për grafikët. Leximet e grimcave ndajnë një bosht të vetëm të shkallëzuar që leximet zero të mbeten të dukshme, dhe CO₂ ka boshtin e vet në të djathtë që të mos i shtypë ato.
-- Filtroni me **çipa metrikash** — shfaqen vetëm metrikat që kanë të dhëna. Ndërsa regjistri ka një AQI, grafiku nis me indekset dhe CO₂, dhe leximet e grimcave mbeten jashtë grafikut dhe jashtë hyrjeve të regjistrit që kanë një AQI. Një çip që e ndezni ose e fikni mbetet ashtu herën tjetër që hapni pamjen; çipat e legjendës së grafikut të Mjedisit funksionojnë në të njëjtën mënyrë.
+- Filtroni me **metric chips** — shfaqen vetëm metrikat që kanë të dhëna. Kur regjistri ka një AQI, grafiku fillon me indekset dhe CO₂, ndërsa leximet e grimcave mbeten jashtë grafikut dhe jashtë hyrjeve të regjistrit që kanë AQI. Kur AQI, VOC, NOx ose CO₂ jepen vetëm në grafik, brezat e shkallës së tyre hijezojnë sfondin. Një çip që ndezni ose fikni mbetet kështu kur hapni përsëri pamjen; çipet e legjendës së grafikut Environment funksionojnë në të njëjtën mënyrë.
 - Prekni pllakëzën **AQI**, **Indeksi VOC** ose **Indeksi NOx** në ekranin e detajeve të nyjës për të hapur legjendën e saj.
 - **Rifreskoni / kërkoni** telemetrinë më të fundit të cilësisë së ajrit.
 - **Eksportoni në CSV** për analizë në një fletëllogaritëse.
@@ -141,7 +145,7 @@ Cilësia e sinjalit vlerësohet nga **SNR në raport me pragun e demodulimit të
 
 Shih [Si funksionon matësi i sinjalit](signal-meter) për shpjegimin e plotë.
 
-Statistikat lokale nga nyja juaj e lidhur shfaqen gjithashtu te Cilësia e sinjalit, kur janë të disponueshme. Këta regjistra përfshijnë nivelin e zhurmës, numëruesit e trafikut, numëruesit e përcjelljes, numrin e nyjave në linjë dhe kohën e punës. Grafiku i nivelit të zhurmës ka një vijë referimi me pika në −85 dBm për të ndihmuar në identifikimin e një mjedisi RF të zënë.
+Statistikat lokale nga nyja juaj e lidhur shfaqen gjithashtu te Signal Quality, kur janë të disponueshme. Këto regjistra përfshijnë noise floor, numëruesit e trafikut, numëruesit e relesë, numrin e nyjeve në linjë dhe kohën e punës. Grafiku i noise floor përdor një vijë referimi me pika në −85 dBm për të dalluar një mjedis RF të ngarkuar. Aty ku paraqitet SNR, vijat e etiketuara shënojnë ku fillojnë vlerësimet Good, Fair dhe Bad për presetin tuaj LoRa.
 
 - **Kërko** — kërko nga nyja e lidhur një raport të ri telemetrie të Statistikave lokale
 - **Pastro** — hiq regjistrat e Statistikave lokale për atë nyjë
@@ -198,7 +202,7 @@ Tregon cilat nyje mund t'i dëgjojë drejtpërdrejt një nyjë e caktuar, gjë q
 
 ## Metrikat e hostit
 
-Nyjat që ekzekutojnë MT_SW në një host Linux, si një Raspberry Pi, raportojnë shëndetin e vetë hostit — memorien e lirë, hapësirën e lirë në disk, mesataret e ngarkesës për një, pesë dhe pesëmbëdhjetë minuta, dhe sa kohë ka që host është ndezur. Rreshti **Metrikat e hostit** listohet gjithmonë; butoni i grafikut të tij shfaqet pasi një nyjë t'i ketë raportuar.
+Nyjet që e nxisin MT_SW në një host Linux, si Raspberry Pi, raportojnë gjendjen e vetë hostit — memorien e lirë, hapësirën e lirë në disk, mesataret e ngarkesës për një, pesë dhe pesëmbëdhjetë minuta, dhe sa kohë është ndezur hosti. Shiriti i ngarkesës është plot kur ngarkesa është 1.00. Rreshti **Host Metrics** shfaqet gjithmonë; butoni i grafikut të tij shfaqet pasi nyja t'i ketë raportuar.
 
 ## Metrikat PAX
 

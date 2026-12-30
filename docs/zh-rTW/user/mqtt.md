@@ -2,7 +2,7 @@
 title: MQTT
 parent: 使用者指南
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -79,6 +79,8 @@ MQTT 設定畫面頂部顯示此 App 所執行之轉送的狀態：**已連線**
 若您的節點本身沒有網際網路連線，它可以把此 App 當作其 MQTT 閘道。在模組組態中開啟 **MQTT 已啟用** 與 **MQTT 用戶端代理**。App 接著會透過手機或電腦的網際網路連線，在節點與代理伺服器之間轉送 MQTT 流量。
 
 MQTT 設定畫面頂部的 **此 App 中的 MQTT 代理** 開關會顯示此轉送是否正在執行，並讓您立即切斷（或重新啟動）它，而不必編輯並重新儲存節點的 MQTT 組態。根主題含有 `+` 或 `#` 會使轉送停止，並顯示 **MQTT 已停止：根主題含有 + 或 #。請在 MQTT 設定中移除。** 移除該字元、儲存 MQTT 設定，並在節點重新連線後把轉送重新開啟。
+
+在 Android 上，中繼連線到代理伺服器期間，應用程式會讓手機保持喚醒，因此即使螢幕關閉，訊息也能持續轉送。這會耗費更多電量。不需要中繼時，請關閉此開關。
 
 ### 預設公開代理伺服器
 

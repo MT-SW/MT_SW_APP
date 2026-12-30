@@ -2,7 +2,7 @@
 title: Solmut
 parent: Käyttöopas
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Oman yhteystietosi jakaminen näin merkitsee sen henkilökohtaisesti vahvistetuk
 
 Android-puhelimessa, jossa on Bluetooth, **Tulosta tarra** samassa ikkunassa tulostaa yhteystiedon nimikylttinä Niimbot D110 -tarrakirjoittimelle, jossa on 12 mm leikattuja tarroja, tai Niimbot B1 -kirjoittimelle, jossa on 50 mm leveitä leikattuja tarroja. Kyltissä on yhteystiedon QR-koodi, lyhyt ja pitkä nimi sekä solmutunnus. D110:llä yksi emoji lyhyenä nimenä istuu oikealla kuin neula, ja pitkä nimi tulee suureksi riviksi.
 
-Tulostusnäkymä näyttää tarran juuri siinä muodossa, jossa se tulostuu. Valitse **Tarran pituus** rullan mukaan: D110:llä 30 mm tai 40 mm, jolloin 40 mm tarrassa on otsikkokaista, ja B1:llä 30 mm, 50 mm pyöreä tai 80 mm. B1 tulostaa kortin, jonka yläreunassa on otsikkokaista, nimet ja solmutunnus vasemmalla ja QR-koodi oikealla; 80 mm kortti on sama, mutta suurempi. Pyöreässä tarrassa kaistale on yläreunassa, lyhyt nimi QR-koodin yllä ja pitkä nimi sekä solmutunnus sen alla. Näkymä asettelee tarran D110:lle, kunnes B1 on yhdistetty, ja siitä lähtien viimeksi käytetylle kirjoittimelle. Kytke kirjoitin päälle, sulje Niimbot-sovellus, jos se on auki, ja napauta kirjoitinta, kun se ilmestyy kohtaan **Kirjoitin**, ja napauta sitten **Tulosta**. Sovellus muistaa pituuden ja kirjoittimen ja yhdistää siihen uudelleen seuraavan kerran, kun se on päällä ja näkymä auki. Kirjoittimella on oma Bluetooth-yhteys, joten solmusi pysyy yhdistettynä.
+Tulostuslomake näyttää tarran sellaisena kuin se tulostetaan. Valitse **Tarran pituus** rullan mukaan: D110:ssä 30 mm tai 40 mm, missä 40 mm:n tarraan tulee otsikkonauha, ja B1:ssä 30 mm, 50 mm pyöreä, 70 mm tai 80 mm. B1 tulostaa kortin, jonka yläreunassa on otsikkonauha, nimet ja solmun tunnus vasemmalla ja QR-koodi oikealla; 80 mm:n kortti on sama, vain suurempi. Pyöreässä tarrassa nauha on yläreunassa, lyhyt nimi QR-koodin yläpuolella ja pitkä nimi sekä solmun tunnus sen alla. 70 mm:n tarra tulostuu kuin tarranimilappu: nauhan sanat isoina ylhäällä, pitkä nimi niiden alla, lyhyt nimi isona QR-koodin vieressä ja solmun tunnus alareunan nauhassa. Lomake asettelee tarran D110:lle, kunnes B1 on yhdistetty, ja sen jälkeen viimeksi käytetylle kirjoittimelle. Kytke kirjoitin päälle, sulje Niimbot-sovellus, jos se on auki, ja napauta kirjoitinta, kun se ilmestyy kohtaan **Kirjoitin**, ja napauta sitten **Tulosta**. Sovellus muistaa pituuden ja kirjoittimen ja yhdistää siihen uudelleen seuraavalla kerralla, kun se on päällä ja lomake auki. Kirjoittimella on oma Bluetooth-yhteys, joten solmusi pysyy yhdistettynä.
 
 Liian pitkä pitkä nimi, joka tekisi QR-koodista liian tiheän skannattavaksi, lyhennetään vain koodin sisällä, ei tarrassa. Liian pitkä nimi, joka ei mahdu tarraan, katkaistaan pisteillä (…). Kun kirjoitin pysähtyy, näkymä kertoo syyn, esimerkiksi auki olevan kannen tai loppuneet tarrat.
 

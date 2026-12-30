@@ -2,7 +2,7 @@
 title: MQTT
 parent: Guida utente
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Collega la tua mesh a internet — configurazione del broker MQTT, livelli di cifratura e segnalazione sulla mappa.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Il sistema di ricerca si iscrive soltanto e non pubblica nulla. Scegliere un top
 Se il tuo nodo non ha un accesso diretto a internet, può usare l'app come gateway MQTT. Attiva **MQTT abilitato** e **Proxy client MQTT** nella configurazione del modulo. L'app inoltra poi il traffico MQTT tra il nodo e il broker tramite la connessione internet del tuo telefono o computer.
 
 L'interruttore **Proxy MQTT in questa app** in cima alla schermata delle impostazioni MQTT mostra se questo relay è in funzione e ti permette di disattivarlo (o riavviarlo) subito, senza modificare e risalvare la configurazione MQTT del nodo. Un topic radice che contiene `+` o `#` ferma il relay con **MQTT fermato: il topic radice contiene + o #. Rimuovilo nelle impostazioni MQTT.** Rimuovi il carattere, salva le impostazioni MQTT e riattiva il relay quando il nodo si riconnette.
+
+Su Android, l'app tiene sveglio il telefono mentre il relay è connesso al broker, così i messaggi continuano a essere inoltrati con lo schermo spento. Questo consuma più batteria. Disattiva l'interruttore quando non ti serve il relay.
 
 ### Broker pubblico predefinito
 

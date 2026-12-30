@@ -19,12 +19,8 @@ package org.meshtastic.core.ui.component
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,9 +34,7 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.favorite
 import org.meshtastic.core.resources.mute_always
-import org.meshtastic.core.resources.node_incomplete
 import org.meshtastic.core.resources.node_incomplete_description
-import org.meshtastic.core.resources.unmessageable
 import org.meshtastic.core.resources.unmonitored_or_infrastructure
 import org.meshtastic.core.ui.icon.Favorite
 import org.meshtastic.core.ui.icon.Icon
@@ -54,6 +48,7 @@ import org.meshtastic.core.ui.util.LocalMeshActivity
 import org.meshtastic.core.ui.util.label
 import org.meshtastic.sdk.ConnectionState
 
+/** The badges say nothing to accessibility services themselves: the row that shows them describes the node. */
 @Composable
 fun NodeStatusIcons(
     isThisNode: Boolean,
@@ -77,7 +72,6 @@ fun NodeStatusIcons(
         if (isUnknownUser) {
             StatusBadge(
                 imageVector = MeshtasticIcons.PersonQuestion,
-                contentDescription = Res.string.node_incomplete,
                 tooltipText = Res.string.node_incomplete_description,
                 tint = contentColor,
             )
@@ -85,7 +79,6 @@ fun NodeStatusIcons(
         if (isUnmessageable && replace != UiOptions.PRESENCE_REPLACE_UNMESSAGEABLE) {
             StatusBadge(
                 imageVector = MeshtasticIcons.Unmessageable,
-                contentDescription = Res.string.unmessageable,
                 tooltipText = Res.string.unmonitored_or_infrastructure,
                 tint = contentColor,
             )
@@ -93,7 +86,6 @@ fun NodeStatusIcons(
         if (isMuted && !isThisNode && replace != UiOptions.PRESENCE_REPLACE_MUTED) {
             StatusBadge(
                 imageVector = MeshtasticIcons.VolumeOff,
-                contentDescription = Res.string.mute_always,
                 tooltipText = Res.string.mute_always,
                 tint = contentColor,
             )
@@ -101,7 +93,6 @@ fun NodeStatusIcons(
         if (isFavorite && !isThisNode && replace != UiOptions.PRESENCE_REPLACE_FAVORITE) {
             StatusBadge(
                 imageVector = MeshtasticIcons.Favorite,
-                contentDescription = Res.string.favorite,
                 tooltipText = Res.string.favorite,
                 tint = MaterialTheme.colorScheme.StatusYellow,
             )
@@ -112,7 +103,6 @@ fun NodeStatusIcons(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThisNodeStatusBadge(connectionState: ConnectionState, deviceType: DeviceType?) {
     androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -120,16 +110,9 @@ private fun ThisNodeStatusBadge(connectionState: ConnectionState, deviceType: De
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThisNodeConnectionIcon(connectionState: ConnectionState, deviceType: DeviceType?) {
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = {
-            HintBubble(stringResource(connectionState.label))
-        },
-        state = rememberTooltipState(),
-    ) {
+    LabelTooltipBox(text = stringResource(connectionState.label)) {
         // Mirror the nav-bar connection icon, blinking on mesh activity. Only this local-node badge collects the flow
         // (at the leaf, in the draw phase) — see LocalMeshActivity. Falls back to the static icon in previews/tests.
         val meshActivity = LocalMeshActivity.current
@@ -150,22 +133,16 @@ private fun ThisNodeConnectionIcon(connectionState: ConnectionState, deviceType:
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StatusBadge(
     imageVector: ImageVector,
-    contentDescription: StringResource,
     tooltipText: StringResource,
     tint: Color = LocalContentColor.current,
 ) {
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { HintBubble(stringResource(tooltipText)) },
-        state = rememberTooltipState(),
-    ) {
+    LabelTooltipBox(text = stringResource(tooltipText)) {
         Icon(
             imageVector = imageVector,
-            contentDescription = stringResource(contentDescription),
+            contentDescription = null,
             modifier = Modifier.size(20.dp),
             tint = tint,
         )

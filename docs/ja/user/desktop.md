@@ -2,7 +2,7 @@
 title: デスクトップアプリ
 parent: User Guide
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Linux、macOS、Windows で MT_SW デスクトップアプリをインストールして使う方法。接続、機能の対応状況、キーボードショートカットを説明します。
 aliases:
   - desktop
@@ -21,7 +21,7 @@ aliases:
 ### Linux
 
 - [リリースページ](https://github.com/meshtastic/Meshtastic-Android/releases)から、`.deb`、`.rpm`、`.AppImage` のいずれかのパッケージをダウンロードします。それぞれ、x86_64 と arm64（aarch64）のビルドがあります。
-- `.deb` は、`fonts-noto-color-emoji` パッケージを推奨パッケージにしています。絵文字はシステムのフォントで描かれるため、Raspberry Pi OS のようなカラー絵文字のフォントがない最小構成のデスクトップでは、これをインストールしないと絵文字が四角で表示されます。 `.rpm` と `.AppImage` には、このような推奨はありません。
+- `.deb` は `fonts-noto-color-emoji` パッケージを推奨しています。絵文字はシステムのフォントで描画されるため、Raspberry Pi OS のようなカラー絵文字フォントのない最小構成のデスクトップでは、インストールしてください。インストールしないと絵文字が四角で表示されます。また、デスクトップ通知に必要な `libnotify4` も推奨しています。`.rpm` と `.AppImage` にはこれらの推奨はありません。
 - または、Flathub からインストールします：`flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Or build from source using `./kotlin run -m desktopApp`
 
@@ -149,6 +149,12 @@ cd Meshtastic-Android
 - 一部の Android 固有の機能（ウィジェット、特定の通知チャンネル）は利用できません
 - Compose Desktop を実行する性能の低いハードウェアでは、パフォーマンスが異なることがあります。 JVM はヒープのサイズを自分で決め、上限はマシンの RAM の 4 分の 1 です。そのため、小さなボードではヒープも小さくなり、大きなメッシュでは動作が遅くなります
 - デスクトップでは BLE のボンディングに対応していません（ボンディングなしでペアリングは使えます）
+
+## アプリが起動しない場合
+
+起動するたびに、MT_SW のデータフォルダー（アプリがデータを保存する場所）に新しい `startup.log` が書き込まれます。アプリのバージョン、OS、そしてアプリが到達した起動の段階が記録されます。エラーでアプリが止まった場合は、原因とファイルがメッセージに表示されます。
+
+[問題の報告先](https://github.com/MT-SW/MT_SW_APP/issues) に報告するときは `startup.log` を添付してください。次回の起動で上書きされるため、アプリを再起動する前にコピーしてください。
 
 ## 関連トピック
 

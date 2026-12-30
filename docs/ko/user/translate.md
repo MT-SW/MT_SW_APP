@@ -2,7 +2,7 @@
 title: 앱 번역하기
 parent: 사용자 가이드
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
 aliases:
   - translate

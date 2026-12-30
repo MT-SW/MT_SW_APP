@@ -2,7 +2,7 @@
 title: MQTT
 parent: Przewodnik użytkownika
 nav_order: 11
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Połącz swoją sieć mesh z internetem — konfiguracja brokera MQTT, warstwy szyfrowania i raportowanie na mapę.
 aliases:
   - mqtt
@@ -81,6 +81,8 @@ Wyszukiwarka tylko subskrybuje i niczego nie publikuje. Wybranie tematu wypełni
 Jeśli radio nie ma własnego dostępu do internetu, może użyć aplikacji jako bramy MQTT: włącz **MQTT włączone** i **Proxy do klienta włączone** w konfiguracji modułu. Aplikacja będzie przekazywać ruch MQTT między radiem a brokerem przez internet Twojego telefonu lub komputera.
 
 Przełącznik **Proxy MQTT w tej aplikacji** na górze ekranu ustawień MQTT pokazuje, czy to przekazywanie działa, i pozwala je natychmiast odciąć (lub uruchomić ponownie), bez edytowania i ponownego zapisywania konfiguracji MQTT radia. Temat główny zawierający `+` lub `#` zatrzymuje przekazywanie z komunikatem **MQTT zatrzymane: temat główny zawiera + lub #. Usuń go w ustawieniach MQTT.** Usuń ten znak, zapisz ustawienia MQTT i włącz przekazywanie ponownie, gdy węzeł połączy się ponownie.
+
+Na Androidzie aplikacja nie pozwala telefonowi zasnąć, gdy przekaźnik jest połączony z brokerem, więc wiadomości przechodzą także przy wygaszonym ekranie. Zużywa to więcej baterii. Wyłącz przełącznik, gdy przekaźnik nie jest potrzebny.
 
 ### Domyślny publiczny broker
 

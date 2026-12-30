@@ -2,7 +2,7 @@
 title: Asztali alkalmazás
 parent: Felhasználói útmutató
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Ez a lap az MT_SW asztali alkalmazás telepítését, egy csomópont csatlakozta
 ### Linux
 
 - Töltsd le a `.deb`, `.rpm` vagy `.AppImage` csomagot a [kiadások oldaláról](https://github.com/meshtastic/Meshtastic-Android/releases). Mindegyik x86_64 és arm64 (aarch64) változatban érhető el.
-- A `.deb` ajánlja a `fonts-noto-color-emoji` csomagot. Az emodzsikat a rendszer betűtípusaiból rajzolják, így minimális asztalon, színes emodzsi-betűtípus nélkül — például Raspberry Pi OS-en — telepítsd, különben az emodzsik helyett négyzetek jelennek meg. A `.rpm` és az `.AppImage` nem tartalmaz ilyen ajánlást.
+- A `.deb` a `fonts-noto-color-emoji` csomagot ajánlja. Az emodzsikat a rendszer betűkészletei rajzolják ki, ezért minimális asztalon, színes emodzsi-betűkészlet nélkül, például Raspberry Pi OS-en telepítse, különben az emodzsik dobozokként jelennek meg. Ajánlja a `libnotify4` csomagot is, amelyre az asztali értesítések szükségesek. A `.rpm` és az `.AppImage` nem tartalmaz ilyen ajánlásokat.
 - Vagy telepítsd a Flathubról: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Vagy építsd forrásból a `./kotlin run -m desktopApp` paranccsal
 
@@ -150,6 +150,12 @@ Követelmények:
 - Néhány Android-specifikus funkció (widgetek, bizonyos értesítési csatornák) nem érhető el
 - A teljesítmény gyengébb hardveren eltérő lehet a Compose Desktopon. Az alkalmazás a gép RAM-jának akár 90%-át használhatja a memóriahalmához (az asszisztens modelljének és a térképeknek hely kell); a JVM csak azt veszi igénybe, amit ténylegesen használ
 - A BLE-kötés (bonding) nem támogatott asztali gépen (a párosítás kötés nélkül működik)
+
+## Ha az alkalmazás nem indul el
+
+Minden indításkor új `startup.log` fájl íródik az MT_SW adatmappájába (abba, ahol az alkalmazás az adatait tárolja). Tartalmazza az alkalmazás verzióját, az operációs rendszert és az indítási lépéseket, amelyeket az alkalmazás elért. Ha egy hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és a fájlt.
+
+Csatolja a `startup.log` fájlt a [hibakövetőben](https://github.com/MT-SW/MT_SW_APP/issues) küldött jelentéséhez. Másolja ki, mielőtt újraindítja az alkalmazást, mert a következő indítás felülírja.
 
 ## Kapcsolódó témák
 

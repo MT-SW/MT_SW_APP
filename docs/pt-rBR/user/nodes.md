@@ -2,7 +2,7 @@
 title: Nós
 parent: Guia do usuário
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Navegue, filtre e ordene os nós da mesh — veja detalhes, qualidade do sinal, funções e ações rápidas.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Compartilhar o seu próprio contato dessa forma o marca como verificado pessoalm
 
 Em um telefone Android com Bluetooth, **Imprimir etiqueta** na mesma janela imprime o contato como etiqueta de nome em uma impressora de etiquetas Niimbot D110 carregada com etiquetas recortadas de 12 mm, ou em uma Niimbot B1 carregada com etiquetas recortadas de 50 mm de largura. A etiqueta traz o código QR do contato, o nome curto e longo e o ID do nó. Na D110, um nome curto que seja um único emoji fica à direita, como um alfinete, e o nome longo vira a linha grande.
 
-A folha de impressão mostra a etiqueta como ela será impressa. Escolha **Comprimento da etiqueta** para combinar com o rolo: 30 mm ou 40 mm na D110, onde uma etiqueta de 40 mm acrescenta uma faixa de cabeçalho, e 30 mm, 50 mm redonda ou 80 mm na B1. A B1 imprime um cartão com uma faixa de cabeçalho no topo, os nomes e o ID do nó à esquerda e o código QR à direita; o cartão de 80 mm é o mesmo, só que maior. Uma etiqueta redonda tem a faixa no topo, o nome curto sobre o código QR, e o nome longo e o ID do nó embaixo. A folha monta a etiqueta para a D110 até que uma B1 tenha sido conectada, e daí em diante para a impressora usada por último. Ligue a impressora, feche o aplicativo Niimbot se ele estiver aberto, toque na impressora quando ela aparecer em **Impressora** e depois toque em **Imprimir**. O aplicativo lembra o comprimento e a impressora, e conecta-se de novo a ela na próxima vez que estiver ligada e a folha estiver aberta. A impressora tem a sua própria conexão Bluetooth, então o seu nó continua conectado.
+A folha de impressão mostra a etiqueta como ela será impressa. Escolha **Label length** (Comprimento da etiqueta) de acordo com o rolo: 30 mm ou 40 mm em uma D110, onde uma etiqueta de 40 mm acrescenta uma faixa de cabeçalho, e 30 mm, 50 mm redonda, 70 mm ou 80 mm em uma B1. Uma B1 imprime um cartão com uma faixa de cabeçalho no topo, os nomes e o ID do nó à esquerda e o QR code à direita; o cartão de 80 mm é o mesmo, maior. Uma etiqueta redonda tem a faixa no topo, o nome curto sobre o QR code, e o nome longo e o ID do nó embaixo. Uma etiqueta de 70 mm é impressa como um crachá adesivo: as palavras da faixa em destaque no topo, o nome longo abaixo delas, o nome curto grande ao lado do QR code, e o ID do nó em uma faixa ao longo da parte inferior. A folha monta a etiqueta para a D110 até que uma B1 tenha sido conectada, e a partir daí para a impressora usada por último. Ligue a impressora, feche o app Niimbot se ele estiver aberto, toque na impressora quando ela aparecer em **Printer** (Impressora) e depois toque em **Print** (Imprimir). O app lembra o comprimento e a impressora, e se conecta de novo a essa impressora na próxima vez que ela estiver ligada e a folha estiver aberta. A impressora tem sua própria conexão Bluetooth, então seu nó continua conectado.
 
 Um nome longo que deixaria o código QR denso demais para escanear é encurtado somente dentro do código, não na etiqueta. Um nome longo demais para caber na etiqueta é cortado com reticências (…). Quando a impressora para, a folha informa o motivo, como tampa aberta ou falta de etiquetas.
 

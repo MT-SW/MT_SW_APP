@@ -136,7 +136,7 @@ Podaci o kvaliteti zraka mogu se pregledavati kao informativne kartice na zaslon
 
 1. Idite na **Čvorovi** i odaberite čvor.
 2. Odjeljak **Telemetrija** navodi redak za svaku vrstu mjerenja — Uređaj, Okolina, Kvaliteta zraka, Snaga, Domaćin, PAX i ostale — bez obzira je li ih ovaj čvor javio. Redak se popunjava očitanjima i dobiva gumb s grafikonom čim taj čvor pošalje tu vrstu telemetrije. Prazan redak znači da ništa nije stiglo, a ne da senzor nedostaje. **Tlo i voda** je iznimka: njezin se redak pojavljuje tek nakon što čvor javi očitanja tla ili vode.
-3. Gumbom s grafikonom na retku otvorite povijest tog mjerenja, gdje možete odabrati vremenski okvir. Zasloni Uređaj, Okolina, Kvaliteta zraka, Snaga, Kvaliteta signala i Položaj također izvoze svoja očitanja u CSV.
+3. Gumbom za graf na retku otvorite povijest te mjere, gdje možete odabrati vremensko razdoblje. Svaki od ovih zaslona također izvozi svoju povijest kao CSV.
 
 ![Zaslon pojedinosti čvora s otvorenim izbornikom radnji grafikona telemetrije](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

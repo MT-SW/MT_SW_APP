@@ -320,4 +320,25 @@
     <string name="save_qr_image">Sábháil cód QR</string>
     <string name="qr_code_saved">Sábháladh an cód QR</string>
     <string name="qr_code_save_failed">Níorbh fhéidir an cód QR a shábháil</string>
+    <string name="a11y_node_muted">balbh</string>
+    <string name="chart_series_summary">%1$s: is déanaí %2$s, is ísle %3$s, is airde %4$s</string>
+    <string name="connection_phase_handshake_channels">Cainéil á lódáil</string>
+    <string name="connection_phase_handshake_module_config">Cumraíocht modúil á lódáil</string>
+    <string name="connection_phase_handshake_nodes_of">Liosta nód á lódáil (%1$d as %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Liosta nód á lódáil (%1$d)</string>
+    <string name="debug_log_connected">Ceangailte %1$s</string>
+    <string name="debug_log_replay">Athsheinnte ag an raidió</string>
+    <string name="debug_logcat_status_empty">Níor gabhadh loganna feidhmchláir don phróiseas seo. B’fhéidir gur atosaíodh é, nó gur athraíodh a loganna.</string>
+    <string name="debug_logcat_status_failed">Theip ar ghabháil an loga (cód scortha %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Chríochnaigh gabháil an loga sula léadh an t-aschur go hiomlán. Féadfaidh na hiontrálacha thíos a bheith gearrtha.</string>
+    <string name="debug_logcat_status_timed_out">Stop gabháil an loga sula raibh logcat críochnaithe. Féadfaidh na hiontrálacha thíos a bheith neamhiomlán.</string>
+    <string name="debug_logcat_status_unstartable">Ní raibh gabháil an loga in ann tosú ar an bhfeiste seo.</string>
+    <string name="discovery_export_failed">Níorbh fhéidir an tuairisc a onnmhairiú</string>
+    <string name="log_retention_off">Gan stóráil</string>
+    <string name="log_retention_off_confirm">Scriosfar go buan loganna pacáistí stóráilte do do raidiónna go léir agus stopfar pacáistí nua a shábháil. Tógtar graf na nód, rianta suímh agus traceroutes ó na loganna seo.</string>
+    <string name="metrics_export_failed">Theip ar an onnmhairiú</string>
+    <string name="metrics_export_failed_detail">Níorbh fhéidir an comhad a scríobh.</string>
+    <string name="mqtt_server_not_mqtt">Níor fhreagair an freastalaí le MQTT. Seiceáil seoladh an bhróicéara, an port agus an socrú TLS.</string>
+    <string name="telemetry_history_cut">Na %1$d léamh is nuaí á dtaispeáint. Is féidir leis an logáil pacáistí cinn níos sine a choinneáil.</string>
+    <string name="traceroute_round_trip_description">An t-am i soicindí idir an iarratas traceroute a sheoladh agus a fhreagra a fháil.</string>
 </resources>

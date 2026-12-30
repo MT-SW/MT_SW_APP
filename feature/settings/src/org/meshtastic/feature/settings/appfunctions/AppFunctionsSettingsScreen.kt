@@ -56,6 +56,7 @@ import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.SettingsRemote
 import org.meshtastic.core.ui.theme.AppTheme
+import org.meshtastic.core.ui.theme.primaryText
 
 @Composable
 fun AppFunctionsSettingsScreen(
@@ -149,7 +150,7 @@ private fun WriteFunctionsSection(masterEnabled: Boolean, sendMessage: Boolean, 
     Text(
         text = stringResource(Res.string.app_functions_write_section),
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.primaryText,
         modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
     )
     SwitchListItem(
@@ -184,7 +185,7 @@ private fun ReadFunctionsSection(
     Text(
         text = stringResource(Res.string.app_functions_read_section),
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.primaryText,
         modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
     )
     SwitchListItem(

@@ -2,7 +2,7 @@
 title: Configuració — Mòduls i administració
 parent: Guia d'usuari
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configureu els mòduls de funcions opcionals (MQTT, telemetria, missatges predefinits, TAK i més) i feu l'administració del dispositiu.
 aliases:
   - modules
@@ -274,7 +274,7 @@ L'administració remota canvia la configuració d'un altre node per la xarxa mes
 
 ### Accions del dispositiu
 
-**Configuració → Administració** conté accions d'una sola execució, cadascuna darrere d'un diàleg de confirmació:
+**Configuració → Administració** conté accions puntuals, cadascuna darrere d’un diàleg de confirmació que indica el node que hi arribarà:
 
 | Acció | Què fa |
 |---|---|
@@ -300,7 +300,8 @@ es guarden a l'aplicació, no la configuració del node.
 
 - **Fes una còpia de seguretat de les dades** desa aquestes dades en un fitxer amb el nom del node i la data. També inclou les excursions amb fotos, els resultats recordats del planificador, l'historial de dispositius, les àrees de propagació desades, les capes del mapa importades i les converses i la memòria de l'assistent. La restauració les afegeix i no esborra les altres (la llista de resultats del planificador i l'historial del mateix dispositiu es prenen de la còpia). Els mapes descarregats, el terreny, els edificis i els models no hi entren.
 - **Restaura les dades** substitueix els missatges i nodes de l'aplicació d'aquell node per una còpia de seguretat, després d'una confirmació. Només accepta una còpia de seguretat íntegra feta per una aplicació amb la mateixa versió de la base de dades. La restauració té efecte quan reinicieu l'aplicació i torneu a connectar-vos a aquell node.
-
+  confirmació. Accepta una còpia de seguretat sense danys d’aquesta versió de l’aplicació o d’una d’anterior, però no
+  d’una versió amb una base de dades més nova.
 Totes dues desconnecten primer el node, després de preguntar, i actuen sobre les dades del node que estava connectat. Sense cap node connectat, actuen sobre el node connectat més recentment. Queden desactivades, amb la línia *Primer connecteu un dispositiu. Encara no hi ha dades de l'aplicació per fer còpia de seguretat ni per restaurar.*, fins que l'aplicació hagi desat dades d'algun node.
 
 ### Avançat
@@ -329,8 +330,8 @@ La secció **Aplicació** de la pantalla **Configuració** configura l'aplicaci�
   Necessita ubicació precisa: si la ubicació aproximada està permesa, activar-ho demana la precisa.
   Mentre el telèfon està quiet, el seu GPS descansa: després de tres posicions seguides a la mateixa zona, amb la precisió amb què el vostre node comparteix la seva posició, l'aplicació deixa de demanar la ubicació fins que el telèfon es mou, i el node continua emetent l'última posició. El GPS es manté encès quan cap canal comparteix una posició, amb precisió total, al rol Perdut i trobat, o en un telèfon sense sensor de moviment.
 - **Codificació compacta per al ciríl·lic** — com es tracten els caràcters semblants als noms.
-- **Idioma**, **Tema** i **Unitats**. A més de clar, fosc i dinàmic, **Tema** té dos temes **en blanc i negre** (clar: fons blanc i text fosc, fosc: fons negre i text clar). En ells tot l'interior de l'aplicació és en tons de gris, inclosos el senyal, els gràfics, els colors dels nodes i el mapa. Els diàlegs i els menús encara poden mostrar alguns colors. **Unitats** és mètric, imperial, o segueix el sistema, i és l'entrada on us envia [Unitats i configuració regional](units-and-locale).
-- **Mostra les marques de temps completes dels missatges**.
+- **Límit de la memòria cau de la base de dades del dispositiu**, que fixa quantes bases de dades de ràdios es mantenen en aquest dispositiu. Un cop superat el límit, s’esborra la base de dades de la ràdio menys utilitzada recentment, inclosos els missatges.
+- **Exporta els paquets de prova de rang**, **Exporta tots els paquets** i **Exporta la base de dades de nodes**. Els dos fitxers de paquets acaben amb les columnes **link**, **connected** i **replay**: com s’ha connectat la ràdio, quan va començar aquella connexió i si la ràdio va sentir el paquet abans que l’aplicació es connectés. Són buits a les files registrades per una versió anterior a la 2.8.7.
 - **Límit de la memòria cau de la base de dades del dispositiu**, que fixa quant historial es conserva.
 - **Exporta els paquets de prova d'abast**, **Exporta tots els paquets** i **Exporta la base de dades de nodes**.
 - **Disposició del node** — quant detall mostra cada fila de la llista de nodes.

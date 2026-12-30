@@ -2,7 +2,7 @@
 title: Log di debug
 parent: Guida utente
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Visualizza ed esporta i log di debug dell'app dall'interno dell'app, e allega una registrazione a una segnalazione di errore per aiutare a diagnosticare i bug — senza bisogno di adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Apri il **Pannello di debug** da **Impostazioni → Avanzate → Pannello di deb
 
 Se stai inviando una segnalazione, esporta i tuoi log (vedi [Esportazione](#esportazione)) e allega il file `.txt` alla segnalazione: segnala i bug di MT_SW tramite **Impostazioni → Segnala un errore o un'idea** (il nostro Discord, i gruppi e la mesh); solo quando il bug accade anche nell'app originale puoi segnalarlo sul [tracker dei problemi di Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una registrazione dei log che copre il momento in cui è successo il problema trasforma "non funziona" in qualcosa che uno sviluppatore può davvero rintracciare.
 
-## Le due schede
+## Le tre schede
 
 Il Pannello di debug ha quattro schede (**Log del dispositivo** è un'aggiunta di MT_SW):
 
@@ -32,12 +32,14 @@ Le schede **Pacchetti** e **Log dell'app** hanno ciascuna il proprio pulsante **
 
 ## Visualizzare i pacchetti
 
-La scheda **Pacchetti** elenca ogni pacchetto registrato; tocca uno per espanderlo, compreso il suo contenuto decodificato quando c'è.
+La scheda **Pacchetti** elenca ogni pacchetto registrato; tocca un pacchetto per espanderlo, incluso il suo payload decodificato quando presente. Sotto il tipo, una voce mostra come era collegata la radio (**Bluetooth**, **Rete**, **Seriale** o **Modalità demo**) e quando è iniziata quella connessione, e **Riprodotto dalla radio** su un pacchetto che la radio ha ricevuto prima che l'app si connettesse. Le voci registrate da una versione precedente alla 2.8.7 non mostrano queste informazioni.
 
 - **Cerca** — scrivi in **Cerca nei log…** per evidenziare le corrispondenze, e spostati tra di esse con le frecce.
 - **Filtri** — aggiungi i tuoi filtri di testo, oppure scegli tra i **Filtri predefiniti**: l'ID del tuo nodo, l'indirizzo di trasmissione `!ffffffff`, `decoded`, la data di oggi e ciascun nome di porta. L'interruttore di corrispondenza passa tra "corrisponde a uno qualsiasi dei filtri" e "corrisponde a tutti".
-- **Impostazioni** — l'icona dell'ingranaggio mostra **Salva log della mesh**, che attiva o disattiva la scrittura dei pacchetti nel log, e **Periodo di conservazione del log MeshLog**, da un'ora a un anno, oppure **Non eliminare mai i log**.
-- **Cancella log** — l'icona di eliminazione rimuove tutti i pacchetti memorizzati, dopo la tua conferma.
+- **Impostazioni** — l'icona a ingranaggio mostra **Registro pacchetti**: da un'ora a un anno, **Conserva per sempre** o **Non memorizzare**, che, dopo la conferma, elimina i pacchetti memorizzati di tutte le radio e non ne salva di nuovi. Scegliere di nuovo un periodo riattiva il registro. Grafici dei nodi, tracciati di posizione e traceroute sono costruiti da questo registro.
+- **Cancella registri** — l'icona di eliminazione rimuove, dopo la conferma, i pacchetti memorizzati di tutte le radio. I nuovi pacchetti continuano a essere salvati.
+
+Nelle app Android e desktop, ogni radio ha il proprio registro pacchetti. **Cancella registri** e **Non memorizzare** li svuotano tutti. Un periodo più breve si applica subito alla radio in uso, e al registro di un'altra radio entro circa un'ora dal passaggio a essa.
 
 ## Visualizzare i log dell'app
 
@@ -64,6 +66,8 @@ Lo specchio richiede un firmware più recente della 2.8.2 su un nodo che esegue 
 ## Esportazione
 
 Tocca l'icona **scarica** per salvare i log attuali in un file. L'app mostra prima un avviso su cosa contiene il file — confermalo, poi scegli dove salvare il file con il selettore di file di sistema. Il file ha un nome con data e ora (per esempio `meshtastic_logcat_20260701_143312.txt`), così esportazioni ripetute non si sovrascrivono mai. Lo stesso avviso protegge l'esportazione della scheda **Pacchetti**. Dopo l'avviso l'app chiede il formato: testo o JSON (gli stessi dati, senza chiavi e password, in forma strutturata), per i log dei pacchetti, i log del dispositivo e il logcat.
+
+Un registro pacchetti grande impiega un po' a salvarsi. Se un'esportazione di **Pacchetti** si interrompe a metà, il file termina con **Esportazione interrotta in anticipo: mancano le voci più vecchie**. Esporta di nuovo per ottenere l'intero registro.
 
 Allega quel file alla tua segnalazione (vedi sopra dove inviarla).
 

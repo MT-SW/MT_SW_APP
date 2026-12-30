@@ -2,7 +2,7 @@
 title: Aplicación de escritorio
 parent: Guía de usuario
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Esta páxina explica como instalar a aplicación de escritorio de MT_SW, como co
 ### Linux
 
 - Descarga o paquete `.deb`, `.rpm` ou `.AppImage` desde a [páxina de versións](https://github.com/meshtastic/Meshtastic-Android/releases). Cada un vén en versión x86_64 e en versión arm64 (aarch64).
-- O `.deb` recomenda o paquete `fonts-noto-color-emoji`. Os emoji dibúxanse coas fontes do sistema, así que nun escritorio mínimo sen unha fonte de emoji en cor, como Raspberry Pi OS, instálao ou os emoji aparecerán como caixas. O `.rpm` e o `.AppImage` non levan esa recomendación.
+- O `.deb` recomenda o paquete `fonts-noto-color-emoji`. Os emoji debúxanse coas tipografías do sistema, así que nun escritorio mínimo sen tipografía de emoji en cor, como Raspberry Pi OS, instálaa ou os emoji aparecerán como caixas. Tamén recomenda `libnotify4`, que necesitan as notificacións de escritorio. O `.rpm` e o `.AppImage` non levan estas recomendacións.
 - Ou instala desde Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ou compílao desde o código fonte con `./kotlin run -m desktopApp`
 
@@ -148,6 +148,12 @@ Requisitos:
 - Algunhas funcións específicas de Android (widgets, canles de notificación concretas) non están dispoñibles
 - O rendemento pode variar en hardware de baixas prestacións que execute Compose Desktop. A aplicación pode usar ata o 90 % da RAM da máquina para o seu montón (o modelo do asistente e os mapas precisan espazo); a JVM só toma o que realmente usa
 - A vinculación BLE non se admite no escritorio (a vinculación funciona sen vinculación persistente)
+
+## Se a aplicación non arranca
+
+Cada arranque escribe un novo `startup.log` na cartafol de datos de MT_SW (onde a aplicación garda os seus datos). Lista a versión da aplicación, o sistema operativo e os pasos de arranque que alcanzou. Se un erro para a aplicación, unha mensaxe indica a causa e o ficheiro.
+
+Adxunta `startup.log` ao teu informe no [seguidor de incidencias](https://github.com/MT-SW/MT_SW_APP/issues). Cópiao antes de volver arrancar a aplicación, porque o seguinte arranque o substitúe.
 
 ## Temas relacionados
 

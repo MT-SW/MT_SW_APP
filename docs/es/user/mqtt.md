@@ -2,7 +2,7 @@
 title: MQTT
 parent: Guía del usuario
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Conecta tu malla a internet: configuración del broker MQTT, capas de cifrado e informes para el mapa.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ enumerando la región y todas las raíces que escucha.
 Si tu nodo no tiene acceso a internet propio, puede usar la aplicación como su puerta de enlace MQTT. Activa **MQTT activado** y **Proxy de cliente MQTT** en la configuración del módulo. La aplicación retransmite entonces el tráfico MQTT entre el nodo y el broker a través de la conexión a internet de tu teléfono u ordenador.
 
 El interruptor **Proxy MQTT en esta aplicación**, en la parte superior de la pantalla de ajustes de MQTT, indica si este relé está en marcha y permite cortarlo (o reiniciarlo) de inmediato, sin editar ni volver a guardar la configuración MQTT del nodo. Un tema raíz que contenga `+` o `#` detiene el relé con **MQTT detenido: el tema raíz contiene + o #. Elimínalo en los ajustes de MQTT.** Quita el carácter, guarda los ajustes de MQTT y vuelve a activar el relé cuando el nodo se reconecte.
+
+En Android, la app mantiene el teléfono despierto mientras el relé está conectado al broker, así los mensajes siguen puenteándose con la pantalla apagada. Esto consume más batería. Desactiva el interruptor cuando no necesites el relé.
 
 ### Broker público predeterminado
 

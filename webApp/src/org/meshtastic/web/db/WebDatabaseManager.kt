@@ -55,6 +55,9 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider, private v
     // Every radio's database is kept; nothing is evicted.
     override val cacheLimit: StateFlow<Int> = MutableStateFlow(DatabaseConstants.MAX_CACHE_LIMIT)
 
+    private val readyAddressState = MutableStateFlow<String?>(null)
+    override val readyAddress: StateFlow<String?> = readyAddressState
+
     override fun getCurrentCacheLimit(): Int = DatabaseConstants.MAX_CACHE_LIMIT
 
     override fun setCacheLimit(limit: Int) = Unit
@@ -69,9 +72,10 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider, private v
 
     override suspend fun switchActiveDatabase(address: String?) {
         val key = buildDbName(address)
+        readyAddressState.value = null
         // Disconnecting keeps the last radio's data on screen.
-        if (key == DatabaseConstants.DEFAULT_DB_NAME) return
-        provider.switchTo(claimName(key))
+        if (key != DatabaseConstants.DEFAULT_DB_NAME) provider.switchTo(claimName(key))
+        readyAddressState.value = address
     }
 
     override suspend fun databaseNameFor(address: String): String {

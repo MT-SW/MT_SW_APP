@@ -2,7 +2,7 @@
 title: Loganna Dífhabhtaithe
 parent: Treoir Úsáideora
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Oscail an **Painéal Dífhabhtaithe** ó **Socruithe → Casta ar leith → Pain
 
 Má tá tú ag cur eagrán isteach, easpórtáil do loganna (féach [Easpórtáil](#easpórtáil)) agus cuir an comhad `.txt` leis an tuairisc: tuairiscigh fabhtaí MT_SW trí **Socruithe → Tuairisc fabhtaí nó smaointe** (ár Discord, grúpaí agus an mesh); ní féidir leat é a thuairisciú ar [rianaitheoir saincheisteanna Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) ach amháin nuair a tharlaíonn an fabhta freisin san aip bhunaidh. Déanann gabháil logála a chlúdaíonn an nóiméad a tharla an fhadhb "nach n-oibríonn sé" a athrú go rud is féidir le forbróir a rianú i ndáiríre.
 
-## An dá chluaisín
+## Na trí chluaisín
 
 Tá ceithre chluaisín ag an Painéal Dífhabhtaithe (is breiseán de MT_SW é **Loganna gléis**):
 
@@ -32,12 +32,14 @@ Tá **easpórtáil** ag cluaisíní **Paicéid** agus **Loganna aipe** agus crut
 
 ## Paicéid a fheiceáil
 
-Liostaíonn cluaisín **Paicéid** gach paicéad logáilte; tapáil ceann chun é a leathnú, lena n-áirítear a lódáil dhíchódaithe nuair a bhíonn ceann ann.
+Liostaíonn an cluaisín **Paicéid** gach paicéad logáilte; tapáil ceann chun é a leathnú, lena luchtchuid díchódaithe san áireamh nuair a bhíonn sí ann. Faoi chineál an phaicéid, taispeánann iontráil conas a bhí an raidió nasctha (**Bluetooth**, **Líonra**, **Sreafa** nó **Mód Taispeána**) agus cathain a thosaigh an nasc sin, agus **Athchluchtaithe ag an raidió** ar phaicéad a chuala an raidió sular nasc an aip. Ní thaispeánann iontrálacha a logáladh le leagan roimh 2.8.7 na sonraí seo.
 
 - **Cuardach** — clóscríobh i **Cuardaigh sna loganna…** chun na meaitseálacha a aibhsiú, agus bog eatarthu leis na saigheada.
 - **Scagairí** — cuir do scagairí téacs féin leis, nó roghnaigh ó **Scagairí réamhshocraithe**: ID do nóid féin, an seoladh craolta `!ffffffff`, `decoded`, dáta inniu, agus gach ainm calafoirt. Athraíonn an lasc meaitseála idir meaitseáil le haon scagaire amháin nó meaitseáil leo go léir.
-- **Socruithe** — taispeánann an deilbhín rotha **Stóráil loganna mesh**, a chasann ar nó as scríobh paicéad sa log, agus **Tréimhse choinneála MeshLog**, ó uair an chloig go bliain, nó **Ná scrios loganna choiche**.
-- **Glan Loganna** — baintear gach paicéad stóráilte leis an deilbhín scriosta, tar éis duit a dhearbhú.
+- **Socruithe** — taispeánann an fhíneáil **Log paicéad**: ó uair go bliain, **Coinnigh go deo**, nó **Ná stóráil**, a scriosann, tar éis dearbhaithe, na paicéid stóráilte de gach raidió agus nach sábhálann aon cheann nua. Má roghnaítear tréimhse arís, cuirtear an log ar ais ar siúl. Tógtar cairteacha nóid, rianta suímh agus traceroutes ón log seo.
+- **Glan loganna** — baintear na paicéid stóráilte de gach raidió tar éis dearbhaithe, leis an íocon scriosta. Sábhálfar paicéid nua fós.
+
+San aip Android agus deisce, tá log paicéad ag gach raidió. Glanann **Glan loganna** agus **Ná stóráil** iad go léir. Feidhmíonn tréimhse níos giorra láithreach don raidió atá in úsáid agat, agus do log raidió eile laistigh de thart ar uair an chloig tar éis dó a athrú.
 
 ## Loganna aipe a fheiceáil
 
@@ -64,6 +66,8 @@ Teastaíonn firmware níos nuaí ná 2.8.2 ar nód a rithfidh BaseUI chun scáth
 ## Easpórtáil
 
 Tapáil deilbhín an **íoslódála** chun na loganna reatha a shábháil go comhad. Taispeánann an aip rabhadh ar dtús faoi cad atá sa chomhad — dearbhaigh é, ansin roghnaigh cá rachaidh an comhad trí roghnóir comhad an chórais. Ainmnítear an comhad le stampa ama (mar shampla `meshtastic_logcat_20260701_143312.txt`) ionas nach scríobhann easpórtálacha arís agus arís eile thar a chéile. Cosnaíonn an rabhadh céanna easpórtáil an chluaisín **Paicéid**. Tar éis an rabhaidh iarrann an aip ar an bhformáid: téacs nó JSON (na sonraí céanna, gan eochracha agus pasfhocail, i bhfoirm struchtúrtha), do loganna paicéad, loganna gléis agus an logcat.
+
+Tógann log paicéad mór am chun é a shábháil. Má stopann easpórtáil **Paicéid** go leath bealaigh, críochnaíonn an comhad le **Easpórtáil stoptha go luath: tá iontrálacha níos sine ar iarraidh**. Easpórtáil arís chun an log iomlán a fháil.
 
 Cuir an comhad sin leis an tuairisc (féach thuas cá seoltar é).
 

@@ -257,4 +257,25 @@
     <string name="save_qr_image">שמור קוד QR</string>
     <string name="qr_code_saved">קוד ה-QR נשמר</string>
     <string name="qr_code_save_failed">לא ניתן היה לשמור את קוד ה-QR</string>
+    <string name="a11y_node_muted">מושתק</string>
+    <string name="chart_series_summary">%1$s: האחרון %2$s, הנמוך %3$s, הגבוה %4$s</string>
+    <string name="connection_phase_handshake_channels">טוען ערוצים</string>
+    <string name="connection_phase_handshake_module_config">טוען הגדרות מודול</string>
+    <string name="connection_phase_handshake_nodes_of">טוען רשימת צמתים (%1$d מתוך %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">טוען רשימת צמתים (%1$d)</string>
+    <string name="debug_log_connected">מחובר %1$s</string>
+    <string name="debug_log_replay">הושמע מחדש על ידי הרדיו</string>
+    <string name="debug_logcat_status_empty">לא נלכדו יומני אפליקציה לתהליך הזה. ייתכן שהוא הופעל מחדש, או שהיומנים שלו הוחלפו.</string>
+    <string name="debug_logcat_status_failed">לכידת היומן נכשלה (קוד יציאה %1$d).</string>
+    <string name="debug_logcat_status_incomplete">לכידת היומן הסתיימה לפני שהפלט נקרא במלואו. הרשומות שלהלן עשויות להיות חתוכות.</string>
+    <string name="debug_logcat_status_timed_out">לכידת היומן נעצרה לפני שסיים logcat. הרשומות שלהלן עשויות להיות חסרות.</string>
+    <string name="debug_logcat_status_unstartable">לא ניתן היה להתחיל לכידת יומן במכשיר הזה.</string>
+    <string name="discovery_export_failed">לא ניתן לייצא את הדוח</string>
+    <string name="log_retention_off">לא לשמור</string>
+    <string name="log_retention_off_confirm">פעולה זו מוחקת לצמיתות את יומני החבילות השמורים של כל הרדיואים שלך ומפסיקה לשמור חבילות חדשות. גרפי הצמתים, מסלולי המיקום וה-traceroute נבנים מהיומנים האלה.</string>
+    <string name="metrics_export_failed">הייצוא נכשל</string>
+    <string name="metrics_export_failed_detail">לא ניתן היה לכתוב את הקובץ.</string>
+    <string name="mqtt_server_not_mqtt">השרת לא ענה ב-MQTT. בדקו את כתובת שרת ה-broker, את הפורט ואת הגדרת ה-TLS.</string>
+    <string name="telemetry_history_cut">מוצגות %1$d המדידות האחרונות. יומן החבילות יכול להכיל מדידות ישנות יותר.</string>
+    <string name="traceroute_round_trip_description">הזמן בשניות בין שליחת בקשת ה-traceroute לקבלת התשובה שלה.</string>
 </resources>

@@ -337,8 +337,6 @@
     <string name="debug_logs_exported">Protokoly byly exportovány</string>
     <string name="debug_panel">Panel pro ladění</string>
     <string name="debug_search_clear">Vymazat hledání</string>
-    <string name="debug_store_logs_summary">Vypněte, pokud nechcete ukládat mesh logy na disk</string>
-    <string name="debug_store_logs_title">Uložit protokoly sítě</string>
     <string name="debug_tab_app_logs">Protokoly aplikace</string>
     <string name="debug_tab_packets">Pakety</string>
     <!-- DEEP -->
@@ -1877,4 +1875,25 @@
     <string name="save_qr_image">Uložit QR kód</string>
     <string name="qr_code_saved">QR kód uložen</string>
     <string name="qr_code_save_failed">QR kód se nepodařilo uložit</string>
+    <string name="a11y_node_muted">ztlumeno</string>
+    <string name="chart_series_summary">%1$s: poslední %2$s, nejnižší %3$s, nejvyšší %4$s</string>
+    <string name="connection_phase_handshake_channels">Načítání kanálů</string>
+    <string name="connection_phase_handshake_module_config">Načítání konfigurace modulu</string>
+    <string name="connection_phase_handshake_nodes_of">Načítání seznamu uzlů (%1$d z %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Načítání seznamu uzlů (%1$d)</string>
+    <string name="debug_log_connected">Připojeno %1$s</string>
+    <string name="debug_log_replay">Přehráno rádiem</string>
+    <string name="debug_logcat_status_empty">Pro tento proces nebyly zachyceny žádné záznamy aplikace. Mohl se restartovat nebo se jeho záznamy mohly otočit.</string>
+    <string name="debug_logcat_status_failed">Zachycení záznamů selhalo (návratový kód %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Zachycení záznamů skončilo dříve, než se celý výstup načetl. Níže uvedené položky mohou být zkrácené.</string>
+    <string name="debug_logcat_status_timed_out">Zachycení záznamů se zastavilo dříve, než logcat skončil. Níže uvedené položky mohou být neúplné.</string>
+    <string name="debug_logcat_status_unstartable">Zachycení záznamů se na tomto zařízení nepodařilo spustit.</string>
+    <string name="discovery_export_failed">Zprávu se nepodařilo exportovat</string>
+    <string name="log_retention_off">Neukládat</string>
+    <string name="log_retention_off_confirm">Tato akce trvale smaže uložené záznamy paketů všech vašich rádií a zastaví ukládání nových paketů. Grafy uzlů, trasy pozic a trasování se sestavují z těchto záznamů.</string>
+    <string name="metrics_export_failed">Export selhal</string>
+    <string name="metrics_export_failed_detail">Soubor se nepodařilo zapsat.</string>
+    <string name="mqtt_server_not_mqtt">Server neodpověděl protokolem MQTT. Zkontrolujte adresu brokera, port a nastavení TLS.</string>
+    <string name="telemetry_history_cut">Zobrazeno nejnovějších %1$d hodnot. Starší hodnoty může obsahovat záznam paketů.</string>
+    <string name="traceroute_round_trip_description">Čas v sekundách mezi odesláním žádosti o trasování a přijetím její odpovědi.</string>
 </resources>

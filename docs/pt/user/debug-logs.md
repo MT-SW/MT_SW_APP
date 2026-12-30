@@ -2,7 +2,7 @@
 title: Registos de depuração
 parent: Guia do utilizador
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Ver e exportar os registos de depuração da própria aplicação a partir da aplicação, e anexar uma captura a um relatório de erro para ajudar a diagnosticar problemas — sem adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Abra o **Painel de depuração** em **Definições → Avançado → Painel de d
 
 Se estiver a abrir um pedido, exporte os seus registos (ver [Exportar](#exportar)) e anexe o ficheiro `.txt` ao seu relatório: os erros do MT_SW reportam-se em **Definições → Reportar um erro ou ideia** (o nosso Discord, os grupos e a mesh); só quando o erro também acontece na aplicação original pode ser reportado no [registo de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de registos que cubra o momento em que o problema aconteceu transforma "não funciona" numa coisa que um programador consegue de facto seguir.
 
-## Os dois separadores
+## Os três separadores
 
 O Painel de depuração tem quatro separadores (**Registos do dispositivo** é um acrescento do MT_SW):
 
@@ -32,12 +32,14 @@ Os separadores **Pacotes** e **Registos da aplicação** têm cada um o seu pró
 
 ## Ver os pacotes
 
-O separador **Pacotes** lista cada pacote registado; toque num para o expandir, incluindo o seu conteúdo descodificado quando existe.
+O separador **Packets** lista cada pacote registado; toque num para o expandir, incluindo o conteúdo descodificado quando existir. Sob o tipo, uma entrada mostra como o rádio estava ligado (**Bluetooth**, **Network**, **Serial** ou **Demo Mode**) e quando essa ligação começou, e **Replayed by the radio** num pacote que o rádio ouviu antes de a app ligar. As entradas registadas por uma versão anterior à 2.8.7 não mostram estes dados.
 
 - **Pesquisa** — escreva em **Pesquisar nos registos…** para destacar as correspondências, e avance entre elas com as setas.
 - **Filtros** — acrescente os seus próprios filtros de texto, ou escolha entre **Filtros predefinidos**: o ID do seu próprio nó, o endereço de difusão `!ffffffff`, `decoded`, a data de hoje e cada nome de porta. O interruptor de correspondência alterna entre corresponder a qualquer filtro ou a todos.
-- **Definições** — o ícone de engrenagem mostra **Guardar registos da mesh**, que liga ou desliga a escrita dos pacotes no registo, e **Período de retenção do registo da mesh**, de uma hora a um ano, ou **Nunca apagar registos**.
-- **Limpar registos** — o ícone de apagar remove todos os pacotes guardados, depois de confirmar.
+- **Settings** (Definições) — o ícone de engrenagem mostra **Packet log** (Registo de pacotes): de uma hora a um ano, **Keep forever** (Manter para sempre) ou **Don't store** (Não guardar). Esta última opção apaga, depois de confirmar, os pacotes guardados de todos os rádios e deixa de guardar novos. Escolher um período outra vez volta a ativar o registo. Os gráficos dos nós, os trajetos de posição e os traceroutes são criados a partir deste registo.
+- **Clear Logs** (Limpar registos) — o ícone do caixote apaga, depois de confirmar, os pacotes guardados de todos os rádios. Os novos pacotes continuam a ser guardados.
+
+Nas apps para Android e computador, cada rádio tem o seu próprio registo de pacotes. **Clear Logs** e **Don't store** limpam todos. Um período mais curto aplica-se de imediato ao rádio que está a usar, e ao registo de outro rádio cerca de uma hora depois de mudar para ele.
 
 ## Ver os registos da aplicação
 
@@ -64,6 +66,8 @@ O espelhamento exige firmware mais recente do que 2.8.2 num nó com BaseUI. Os n
 ## Exportar
 
 Toque no ícone de **transferir** para guardar os registos atuais num ficheiro. A aplicação mostra primeiro um aviso sobre o que o ficheiro contém — confirme-o e depois escolha onde o ficheiro fica através do seletor de ficheiros do sistema. O ficheiro tem um nome com data e hora (por exemplo `meshtastic_logcat_20260701_143312.txt`), para que exportações repetidas nunca se sobreponham. O mesmo aviso protege a exportação do separador **Pacotes**. Depois do aviso, a aplicação pergunta o formato: texto ou JSON (os mesmos dados, sem chaves nem palavras-passe, numa forma estruturada), para os registos de pacotes, os registos do dispositivo e o logcat.
+
+Um registo de pacotes grande demora algum tempo a guardar. Se uma exportação de **Packets** parar a meio, o ficheiro termina com **Export stopped early: older entries are missing** (Exportação interrompida cedo: faltam entradas antigas). Exporte de novo para obter o registo completo.
 
 Anexe esse ficheiro ao seu relatório (ver acima para onde o enviar).
 

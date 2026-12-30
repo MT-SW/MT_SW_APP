@@ -2,7 +2,7 @@
 title: Vozlišča
 parent: Uporabniški priročnik
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Na zaslonu s podrobnostmi vozlišča tapnite **Deli stik**, da ustvarite povezav
 
 Na Android telefonu z Bluetoothom **Natisni nalepko** v istem oknu natisne stik kot imensko značko na tiskalniku nalepk Niimbot D110 z 12 mm izrezanimi nalepkami ali na Niimbot B1 z 50 mm široko izrezanimi nalepkami. Značka vsebuje QR kodo stika, njegovo kratko in dolgo ime ter ID vozlišča. Pri D110 je kratko ime, ki je en sam emoji, postavljeno na desno kot pripenjalka, dolgo ime pa postane velika vrstica.
 
-Tiskalni list prikaže nalepko tako, kot bo natisnjena. Izberite **Dolžina nalepke**, da se ujema z ruljo: 30 mm ali 40 mm na D110, kjer 40 mm nalepka doda glavo, ter 30 mm, 50 mm okroglo ali 80 mm na B1. B1 natisne kartico z glavo čez vrh, imeni in ID vozlišča na levi ter QR kodo na desni; kartica 80 mm je enaka, le večja. Okrogla nalepka ima glavo čez vrh, kratko ime nad QR kodo ter dolgo ime in ID vozlišča pod njo. List razporedi nalepko za D110, dokler ni povezan B1, potem pa za tiskalnik, ki je bil uporabljen nazadnje. Vklopite tiskalnik, zaprite aplikacijo Niimbot, če je odprta, in tapnite tiskalnik, ko se prikaže pod **Tiskalnik**, nato tapnite **Natisni**. Aplikacija si zapomni dolžino in tiskalnik ter se ob naslednjem vklopu tiskalnika in odprtju lista ponovno poveže z njim. Tiskalnik ima lastno povezavo Bluetooth, zato vaše vozlišče ostane povezano.
+Tiskalni list prikaže nalepko tako, kot bo natisnjena. Izberite **Label length** (Dolžina nalepke), da se ujema z zvitkom: 30 mm ali 40 mm na D110, kjer 40 mm nalepka doda glavo s trakom, ter 30 mm, 50 mm okroglo, 70 mm ali 80 mm na B1. B1 natisne kartico z glavnim trakom na vrhu, imena in ID vozlišča levo ter QR kodo desno; kartica 80 mm je ista, le večja. Okrogla nalepka ima trak na vrhu, kratko ime nad QR kodo, dolgo ime in ID vozlišča pa pod njo. Nalepka 70 mm se natisne kot nalepljiva značka z imenom: besede na traku velike na vrhu, dolgo ime pod njimi, kratko ime veliko ob QR kodi, ID vozlišča pa v traku ob spodnjem robu. List razporedi nalepko za D110, dokler ni povezan B1, od takrat naprej pa za tiskalnik, ki se je nazadnje uporabljal. Vklopite tiskalnik, zaprite aplikacijo Niimbot, če je odprta, in ko se tiskalnik prikaže pod **Printer** (Tiskalnik), ga tapnite, nato tapnite **Print** (Natisni). Aplikacija si zapomni dolžino in tiskalnik ter se ob naslednjem vklopu tiskalnika, ko je list odprt, znova poveže z njim. Tiskalnik ima svojo povezavo Bluetooth, zato vaše vozlišče ostane povezano.
 
 Dolgo ime, ki bi naredilo QR kodo pregosto za skeniranje, se skrajša samo v kodi, ne na nalepki. Ime, predolgo za nalepko, se odreže z izpustnico (…). Ko se tiskalnik ustavi, list pove razlog, na primer odprt pokrov ali ni nalepk.
 

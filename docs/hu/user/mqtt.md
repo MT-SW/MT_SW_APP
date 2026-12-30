@@ -2,7 +2,7 @@
 title: MQTT
 parent: Felhasználói útmutató
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -79,6 +79,8 @@ A kereső csak feliratkozik, és semmit nem küld. Témára kattintva kitöltőd
 Ha a csomópontodnak nincs saját internet-hozzáférése, az alkalmazást használhatja MQTT-átjáróként. Kapcsold be az **MQTT engedélyezve** és az **MQTT-kliens proxy** kapcsolót a modulkonfigurációban. Az alkalmazás ezután az MQTT-forgalmat a csomópont és a bróker között továbbítja a telefonod vagy számítógéped internetkapcsolatán keresztül.
 
 Az MQTT-beállítások képernyő tetején lévő **MQTT-proxy ebben az alkalmazásban** kapcsoló mutatja, hogy fut-e ez az átjátszás, és azonnal leállíthatod (vagy újraindíthatod), anélkül hogy a csomópont MQTT-konfigurációját szerkesztenéd és újra mentenéd. Ha a gyökértéma `+` vagy `#` jelet tartalmaz, az átjátszás ezzel az üzenettel áll le: **MQTT leállítva: a gyökértéma + vagy # jelet tartalmaz. Távolítsd el az MQTT-beállításokban.** Távolítsd el a karaktert, mentsd az MQTT-beállításokat, és amikor a csomópont újracsatlakozik, kapcsold vissza az átjátszást.
+
+Androidon az alkalmazás ébren tartja a telefont, amíg a továbbító csatlakozik a brókerhez, így az üzenetek a kijelző kikapcsolt állapotában is tovább közvetítődnek. Ez több akkumulátort használ. Kapcsolja ki a kapcsolót, ha nincs szüksége a továbbítóra.
 
 ### Alapértelmezett nyilvános bróker
 

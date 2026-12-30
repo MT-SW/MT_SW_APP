@@ -30,7 +30,6 @@ import com.patrykandpatrick.vico.compose.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvider
 import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
-import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
 import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import org.meshtastic.core.common.util.MeasureUnitKind
@@ -41,6 +40,7 @@ import org.meshtastic.core.model.util.UnitConversions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.adc_voltage
 import org.meshtastic.core.resources.baro_pressure
+import org.meshtastic.core.resources.gas_resistance
 import org.meshtastic.core.resources.humidity
 import org.meshtastic.core.resources.iaq
 import org.meshtastic.core.resources.lux
@@ -72,6 +72,12 @@ private val LEGEND_DATA_1 =
 private val LEGEND_DATA_2 =
     listOf(
         LegendData(nameRes = Res.string.iaq, color = Environment.IAQ.color, isLine = true, metricKey = Environment.IAQ),
+        LegendData(
+            nameRes = Res.string.gas_resistance,
+            color = Environment.GAS_RESISTANCE.color,
+            isLine = true,
+            metricKey = Environment.GAS_RESISTANCE,
+        ),
         LegendData(
             nameRes = Res.string.baro_pressure,
             color = Environment.BAROMETRIC_PRESSURE.color,
@@ -218,11 +224,14 @@ fun EnvironmentMetricsChart(
                 graphData.shouldPlot[(it.metricKey as? Environment)?.ordinal ?: 0]
             }
 
-        // Every series shows unless the user hid it; tracked by key, not index, so a choice survives legend changes.
+        // Gas resistance starts off beside IAQ, which is derived from it; every other series starts on. Tracked by key,
+        // not index, so a choice survives legend changes.
         val legendMetrics = allLegendData.mapNotNull { it.metricKey as? Environment }
         val hiddenMetrics =
             remember(legendMetrics, seriesChoices) {
-                legendMetrics.toSet() - shownSeries(legendMetrics, legendMetrics.toSet(), seriesChoices) { it.name }
+                val all = legendMetrics.toSet()
+                val defaults = if (Environment.IAQ in all) all - Environment.GAS_RESISTANCE else all
+                all - shownSeries(legendMetrics, defaults, seriesChoices) { it.name }
             }
         val hiddenIndices =
             remember(hiddenMetrics, allLegendData) {
@@ -230,6 +239,12 @@ fun EnvironmentMetricsChart(
             }
 
         val colorToLabel = allLegendData.associate { it.color to legendLabel(it) }
+        val legendLabels =
+            allLegendData.mapNotNull { legend ->
+                (legend.metricKey as? Environment)?.let { it to colorToLabel[legend.color].orEmpty() }
+            }
+                .toMap()
+        val metricToLabel = legendMetrics.associateWith { colorToLabel[it.color].orEmpty() }
         val colorToUnit = allLegendData.associate { legend ->
             val metric = legend.metricKey as? Environment
             legend.color to (metric?.let { unitSuffix(it, isFahrenheit, isImperial) } ?: "")
@@ -274,10 +289,7 @@ fun EnvironmentMetricsChart(
                 /* Pressure on its own layer/axis */
                 if (showPressure && pressureData.isNotEmpty()) {
                     lineModel {
-                        series(
-                            x = pressureData.map { it.time },
-                            y = pressureData.mapNotNull { Environment.BAROMETRIC_PRESSURE.getValue(it) },
-                        )
+                        gapSeries(pressureData, { it.time }) { Environment.BAROMETRIC_PRESSURE.getValue(it) }
                     }
                 }
                 /* Everything else on the default axis */
@@ -285,10 +297,7 @@ fun EnvironmentMetricsChart(
                     val metricData = otherMetricsData[metric] ?: emptyList()
                     if (metricData.isNotEmpty()) {
                         lineModel {
-                            series(
-                                x = metricData.map { it.time },
-                                y = metricData.mapNotNull { chartValue(metric, it, isImperial) },
-                            )
+                            gapSeries(metricData, { it.time }) { chartValue(metric, it, isImperial) }
                         }
                     }
                 }
@@ -320,9 +329,7 @@ fun EnvironmentMetricsChart(
             layers.add(
                 rememberLineCartesianLayer(
                     lineProvider =
-                    LineCartesianLayer.LineProvider.series(
-                        ChartStyling.createGradientLine(Environment.BAROMETRIC_PRESSURE.color),
-                    ),
+                    gapLineProvider(ChartStyling.createGradientLine(Environment.BAROMETRIC_PRESSURE.color)),
                     verticalAxisPosition = Axis.Position.Vertical.Start,
                     // Fixed range per Oscar's UX guidance: barometric pressure should NOT autoscale,
                     // otherwise trends (storms) are invisible.
@@ -348,7 +355,7 @@ fun EnvironmentMetricsChart(
                 }
             layers.add(
                 rememberLineCartesianLayer(
-                    lineProvider = LineCartesianLayer.LineProvider.series(lineStyle),
+                    lineProvider = gapLineProvider(lineStyle),
                     verticalAxisPosition = Axis.Position.Vertical.End,
                     rangeProvider = rangeProvider ?: CartesianLayerRangeProvider.auto(),
                 ),
@@ -362,6 +369,15 @@ fun EnvironmentMetricsChart(
                 modelProducer = modelProducer,
                 modifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp),
                 layers = layers,
+                summary =
+                environmentSummary(
+                    metrics = allLegendData.mapNotNull { it.metricKey as? Environment } - hiddenMetrics,
+                    metricData =
+                    otherMetricsData + (Environment.BAROMETRIC_PRESSURE to pressureData),
+                    labels = legendLabels,
+                    isFahrenheit = isFahrenheit,
+                    isImperial = isImperial,
+                ),
                 startAxis =
                 if (showPressure && pressureData.isNotEmpty()) {
                     VerticalAxis.rememberStart(
@@ -402,5 +418,24 @@ fun EnvironmentMetricsChart(
                 onSeriesChoice(metric, metric in hiddenMetrics)
             },
         )
+    }
+}
+
+@Composable
+private fun environmentSummary(
+    metrics: List<Environment>,
+    metricData: Map<Environment, List<Telemetry>>,
+    labels: Map<Environment, String>,
+    isFahrenheit: Boolean,
+    isImperial: Boolean,
+): List<ChartSeriesSummary> = metrics.mapNotNull { metric ->
+    rememberSeriesSummary(
+        labels[metric].orEmpty(),
+        metricData[metric].orEmpty(),
+        { it.time },
+        { chartValue(metric, it, isImperial) ?: 0f },
+        key = isFahrenheit to isImperial,
+    ) {
+        NumberFormatter.format(it, 1) + unitSuffix(metric, isFahrenheit, isImperial)
     }
 }

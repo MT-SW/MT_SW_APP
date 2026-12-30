@@ -274,4 +274,25 @@
     <string name="save_qr_image">Gardar código QR</string>
     <string name="qr_code_saved">Código QR gardado</string>
     <string name="qr_code_save_failed">Non se puido gardar o código QR</string>
+    <string name="a11y_node_muted">silenciado</string>
+    <string name="chart_series_summary">%1$s: último %2$s, mínimo %3$s, máximo %4$s</string>
+    <string name="connection_phase_handshake_channels">Cargando canles</string>
+    <string name="connection_phase_handshake_module_config">Cargando a configuración do módulo</string>
+    <string name="connection_phase_handshake_nodes_of">Cargando a lista de nodos (%1$d de %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Cargando a lista de nodos (%1$d)</string>
+    <string name="debug_log_connected">Conectado %1$s</string>
+    <string name="debug_log_replay">Reproducido polo radio</string>
+    <string name="debug_logcat_status_empty">Non se capturaron rexistros da aplicación para este proceso. Pode que se reiniciase ou que os seus rexistros se rotasen.</string>
+    <string name="debug_logcat_status_failed">A captura de rexistros fallou (código de saída %1$d).</string>
+    <string name="debug_logcat_status_incomplete">A captura de rexistros terminou antes de ler toda a saída. As entradas de abaixo poden estar cortadas.</string>
+    <string name="debug_logcat_status_timed_out">A captura de rexistros detívose antes de que logcat rematase. As entradas de abaixo poden estar incompletas.</string>
+    <string name="debug_logcat_status_unstartable">A captura de rexistros non se puido iniciar neste dispositivo.</string>
+    <string name="discovery_export_failed">Non se puido exportar o informe</string>
+    <string name="log_retention_off">Non gardar</string>
+    <string name="log_retention_off_confirm">Isto elimina de forma permanente os rexistros de paquetes gardados de todos os seus radios e deixa de gardar novos paquetes. Os gráficos dos nodos, as trazas de posición e os traceroutes constrúense a partir destes rexistros.</string>
+    <string name="metrics_export_failed">Erro na exportación</string>
+    <string name="metrics_export_failed_detail">Non se puido escribir o ficheiro.</string>
+    <string name="mqtt_server_not_mqtt">O servidor non respondeu con MQTT. Comprobe o enderezo do broker, o porto e o axuste de TLS.</string>
+    <string name="telemetry_history_cut">Amósanse as %1$d lecturas máis recentes. O rexistro de paquetes pode gardar as máis antigas.</string>
+    <string name="traceroute_round_trip_description">O tempo en segundos entre o envío da petición de traceroute e a recepción da súa resposta.</string>
 </resources>

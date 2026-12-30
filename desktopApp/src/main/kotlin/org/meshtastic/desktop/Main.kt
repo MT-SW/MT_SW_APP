@@ -34,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.graphics.painter.Painter
@@ -249,8 +250,9 @@ fun main(args: Array<String>) {
     AppProfiles.windows = DesktopProfileWindows
     // Before anything is opened: a requested move of the data folder is made now (with a progress window).
     prepareDataFolder()
-    // Resolving the data directory restricts the default location before any store writes into it.
-    desktopDataDir()
+    // Only now: the profile and a move of the data folder decide where the startup log goes. Resolving the data
+    // directory also restricts the default location before any store writes into it.
+    runWithStartupLog { startupLog ->
     installQuitHandler()
     val forcedWindowSize = if (DesktopBuildConfig.IS_DEBUG) windowSizeArg(args) else null
     DesktopWheelTail.install()
@@ -269,7 +271,10 @@ fun main(args: Array<String>) {
             RoomPoolTimeoutLog.install()
             Logger.i { "MT_SW_APP — Starting" }
             DesktopUiWatchdog.start()
-            createGraph<DesktopAppGraph>().also { AppGraphHolder.graph = it }
+            createGraph<DesktopAppGraph>().also {
+                AppGraphHolder.graph = it
+                startupLog.step("services created")
+            }
         }
         val accessors = remember {
             graphAccessor<DesktopAppAccessors>().also { graph ->
@@ -278,19 +283,26 @@ fun main(args: Array<String>) {
                     if (SKIP_ONBOARDING_ARG in args) graph.launchOptions.skipOnboarding = true
                 }
             }
-        }
-        LaunchedEffect(Unit) { publishExitApplication(::exitApplication) }
+            val accessors = remember {
+                graphAccessor<DesktopAppAccessors>().also { graph ->
+                    if (DesktopBuildConfig.IS_DEBUG) {
+                        if (SKIP_CONNECT_CONFIRM_ARG in args) graph.launchOptions.skipDeepLinkConfirmation = true
+                        if (SKIP_ONBOARDING_ARG in args) graph.launchOptions.skipOnboarding = true
+                    }
+                }
+            }
+            LaunchedEffect(Unit) { publishExitApplication(::exitApplication) }
 
-        // Windows each own a ViewModelStore; app-wide ViewModels outlive them, so they get a root store cleared
-        // when application() leaves the composition.
-        val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
-        DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
-        CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
-            MeshtasticDiRoot(appGraph.metroViewModelFactory) {
-                DesktopShell(args, forcedWindowSize, accessors)
+            // Windows each own a ViewModelStore; app-wide ViewModels outlive them, so they get a root store cleared
+            // when application() leaves the composition.
+            val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
+            DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
+            CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
+                MeshtasticDiRoot(appGraph.metroViewModelFactory) {
+                    DesktopShell(args, forcedWindowSize, accessors, startupLog)
+                }
             }
         }
-    }
 
     // Runs on the main thread with the UI already gone. The native sender must be closed before the graph is released,
     // because it owns libnotify's process-wide handle on Linux. Both guarded: a teardown failure must not turn a
@@ -300,6 +312,7 @@ fun main(args: Array<String>) {
     runCatching { AppGraphHolder.graph = null }
         .onFailure { Logger.w(it) { "Releasing the app graph failed during shutdown" } }
     Logger.i { "MT_SW_APP — Stopped" }
+    }
 
     // Restores the exit application() no longer performs. Not optional: lingering non-daemon threads (coroutine
     // dispatchers, ktor pools, AWT stragglers) would otherwise keep the JVM alive after the last window closes,
@@ -319,6 +332,7 @@ private fun ApplicationScope.DesktopShell(
     args: Array<String>,
     forcedWindowSize: DpSize?,
     accessors: DesktopAppAccessors,
+    startupLog: StartupLog,
     uiViewModel: UIViewModel = metroViewModel(),
 ) {
     // MT_SW: an extra profile first takes what the main window left for it, before any service reads its data.
@@ -352,7 +366,7 @@ private fun ApplicationScope.DesktopShell(
         AppUpdateLifecycle()
         DesktopMcpLifecycle()
     }
-    ThemeAndLocaleProvider(uiViewModel, forcedWindowSize, accessors)
+    ThemeAndLocaleProvider(uiViewModel, forcedWindowSize, accessors, startupLog)
 }
 
 // ----- Deep link handling -----
@@ -469,6 +483,7 @@ private fun ApplicationScope.ThemeAndLocaleProvider(
     uiViewModel: UIViewModel,
     forcedWindowSize: DpSize?,
     accessors: DesktopAppAccessors,
+    startupLog: StartupLog,
 ) {
     val systemLocale = remember { Locale.getDefault() }
     val uiPrefs = remember { graphAccessor<DesktopAppAccessors>().uiPrefs }
@@ -496,6 +511,7 @@ private fun ApplicationScope.ThemeAndLocaleProvider(
         saturation = saturationFor(themePref),
         forcedWindowSize = forcedWindowSize,
         accessors = accessors,
+        startupLog = startupLog,
     )
 }
 
@@ -512,6 +528,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
     saturation: Int,
     forcedWindowSize: DpSize?,
     accessors: DesktopAppAccessors,
+    startupLog: StartupLog,
 ) {
     var isAppVisible by remember { mutableStateOf(!startedMinimized) }
     var isWindowReady by remember { mutableStateOf(false) }
@@ -616,6 +633,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             windowState,
             visible = isAppVisible,
             accessors = accessors,
+            startupLog = startupLog,
         ) {
             // Minimize to the tray on close — but only where the tray icon can actually be clicked
             // back. Where it cannot, there is nowhere to minimize to, so quit instead; otherwise the
@@ -735,6 +753,7 @@ private fun ApplicationScope.MeshtasticWindow(
     windowState: WindowState,
     visible: Boolean,
     accessors: DesktopAppAccessors,
+    startupLog: StartupLog,
     onCloseRequest: () -> Unit,
 ) {
     val multiBackstack = rememberMultiBackstack(startDestination(uiViewModel.currentDeviceAddressFlow.value))
@@ -753,6 +772,12 @@ private fun ApplicationScope.MeshtasticWindow(
                 visible = visible,
                 onPreviewKeyEvent = { event -> handleKeyboardShortcut(event, multiBackstack, ::exitApplication) },
             ) {
+                LaunchedEffect(Unit) {
+                    startupLog.step("window open, renderer ${window.renderApi}")
+                    // The graphics driver is first used by a drawn frame: the second callback means one has been.
+                    repeat(2) { withFrameNanos {} }
+                    startupLog.step("window drawn, renderer ${window.renderApi}")
+                }
                 WindowMenu()
                 // Which way the window is drawn: needed to trace stutter on somebody else's computer.
                 LaunchedEffect(Unit) {

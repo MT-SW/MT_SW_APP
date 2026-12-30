@@ -562,4 +562,25 @@
     <string name="save_qr_image">QR kodunu kaydet</string>
     <string name="qr_code_saved">QR kodu kaydedildi</string>
     <string name="qr_code_save_failed">QR kodu kaydedilemedi</string>
+    <string name="a11y_node_muted">sessize alındı</string>
+    <string name="chart_series_summary">%1$s: son %2$s, en düşük %3$s, en yüksek %4$s</string>
+    <string name="connection_phase_handshake_channels">Kanallar yükleniyor</string>
+    <string name="connection_phase_handshake_module_config">Modül yapılandırması yükleniyor</string>
+    <string name="connection_phase_handshake_nodes_of">Düğüm listesi yükleniyor (%1$d / %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Düğüm listesi yükleniyor (%1$d)</string>
+    <string name="debug_log_connected">Bağlandı %1$s</string>
+    <string name="debug_log_replay">Radyo tarafından yeniden oynatıldı</string>
+    <string name="debug_logcat_status_empty">Bu işlem için uygulama günlüğü kaydedilmedi. Yeniden başlatılmış olabilir veya günlükleri döndürülmüş olabilir.</string>
+    <string name="debug_logcat_status_failed">Günlük kaydı başarısız oldu (çıkış kodu %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Günlük kaydı, çıktı tamamen okunmadan bitti. Aşağıdaki kayıtlar kesik olabilir.</string>
+    <string name="debug_logcat_status_timed_out">Günlük kaydı, logcat bitmeden durduruldu. Aşağıdaki kayıtlar eksik olabilir.</string>
+    <string name="debug_logcat_status_unstartable">Bu cihazda günlük kaydı başlatılamadı.</string>
+    <string name="discovery_export_failed">Rapor dışa aktarılamadı</string>
+    <string name="log_retention_off">Saklamayın</string>
+    <string name="log_retention_off_confirm">Bu işlem, tüm radyolarınızın kayıtlı paket günlüklerini kalıcı olarak siler ve yeni paketlerin kaydedilmesini durdurur. Düğüm grafikleri, konum izleri ve traceroute bu günlüklerden oluşturulur.</string>
+    <string name="metrics_export_failed">Dışa aktarma başarısız</string>
+    <string name="metrics_export_failed_detail">Dosya yazılamadı.</string>
+    <string name="mqtt_server_not_mqtt">Sunucu MQTT ile yanıt vermedi. Broker adresini, bağlantı noktasını ve TLS ayarını kontrol edin.</string>
+    <string name="telemetry_history_cut">En yeni %1$d ölçüm gösteriliyor. Paket günlüğü daha eskilerini tutabilir.</string>
+    <string name="traceroute_round_trip_description">Traceroute isteği gönderilip yanıtı alınana kadar geçen süre (saniye).</string>
 </resources>

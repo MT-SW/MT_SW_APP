@@ -1,7 +1,12 @@
-# 7 | Vèsyon v7 (2.8.6)
+# 7 | Vèsyon v7 (2.8.7)
 ## new | Nouvo fonksyon
 - **Pwòp imaj aparèy nou yo.** Aplikasyon an gen desen aparèy nou yo ladan l epi li pa telechaje imaj sou entènèt ankò. Yon tap sou imaj la nan detay nœud la montre l sou tout ekran an (pou kèk aparèy, devan ak dèyè).
 - **Modpas pou Multiplexer TCP/BT (etenn pa defo).** Fonksyon MT_SW → Sant koneksyon → Multiplexer TCP/BT → „Modpas aksè”. Aplikasyon MT_SW yo, aplikasyon ofisyèl yo ak paj entènèt ofisyèl la mande li pou tèt yo; lòt pwogram ka pa kapab fè sa, epi konsa yo p ap konekte.
+- **Jounal pakè a montre koneksyon an.** Chak antre montre si pakè a te vini pa Bluetooth, rezo oswa kab, ki lè koneksyon sa a te kòmanse, epi si radyo a te tande pakè a anvan aplikasyon an te konekte.
+- **Graf yo (tout vèsyon yo):** yon twou lè yon nœud te fè silans, zòn evalyasyon ki gen koulè sou graf ki gen limit, deskripsyon graf pou lektè ekran ak ekspòtasyon sou chak ekran mezi.
+- **Etikèt non 70 mm** pou enprimant Niimbot B1 la.
+- **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
+- **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
 - Yo retire seksyon « Mwen ta vle youn » ak lyen magazen yo nan detay nœud la.
 - Yo retire ekran « Device links » nan paramèt yo.
@@ -10,6 +15,12 @@
 - Chan mesaj la mwens transparan pandan w ap ekri.
 - Kat nœud la: „Ikòn sèlman (san etikèt)“ kounye a kouvri tou sote yo ak chanèl la, e lè plas la rive sere, etikèt yo disparèt epi chanèl la rete sou liy sote yo. Apèsi disposisyon nœud la montre ki aparèy nœud la rive pase pa li.
 - Yo retire modèl 3D aparèy yo ansanm ak banàn pou konpare gwosè a (tout dwa sou modèl yo rezève). Apèsi ekran aparèy la san pwòp palèt koulè li a se nwa ak blan kounye a.
+- “Pa sove” nan lis rete a etenn jounal pakè a; “Efase jounal yo” efase jounal tout radyo yo.
+- Graf telemetri yo ak ekspòtasyon yo kouvri 10,000 dènye lekti yo olye de 5,000, epi ekran mezi yo louvri pi lejè.
+- Pandan koneksyon an, ou wè sa k ap chaje ak konbyen nœud ki fin rive.
+- Rezistans gaz la montre nan kΩ.
+- Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
+- Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
 - Chat (tout vèsyon): lè ou louvri yon konvèsasyon, se sèlman nouvo mesaj yo ki glise antre youn apre lòt, ansanm ak pa w yo voye ant yo; mesaj ou li deja yo pa deplase ankò.
 - Yo evalye siyal la pafwa tankou nan lis nod yo, dapre preset ak paramèt radyo a (menm sa ki manyèl yo), olye limit fiks: nan Sante rezo a ak rapò li, sou tras SNR sou kat la, nan fichye KML la ak nan vi orizon an.
@@ -20,6 +31,13 @@
 - Òdinatè: apre yon erè fenèt, aplikasyon an rebati fenèt la poukont li olye li montre “Unknown error” epi kite l san rafrechi.
 - Navigatè: imaj aparèy yo pa parèt nwa ankò.
 - Òdinatè: chanje rezolisyon, debranche yon ekran oswa chanje fenèt pa bloke aplikasyon an ankò, fenèt la pa louvri tou piti ankò, epi anpil done pa ralanti demaraj la.
+- Pwoksi MQTT la pa dekonekte ankò ak ekran an etenn (Android).
+- Yo ka restore yon sovgad done aplikasyon ki te fè ak yon vèsyon pi ansyen.
+- Enpòte paramèt ak kanal pa chanje mòd transparan sou aparèy la ankò.
+- Kat traceroute a pa jele ankò sou yon gwo rezo mesh, epi bann echèl la pa kache ankò anba barik zouti kat la.
+- Ekspòte jounal yo pa konsome memwa ankò, epi yon ekspòtasyon oswa yon rapò ki echwe montre yon mesaj.
+- Fenèt aksyon mesaj la rete louvri lè yon nouvo mesaj rive.
+- Ekran nœud la ankò mete ajou an dirèk apre rekonèksyon.
 # 6 | Vèsyon v6 (2.8.6)
 ## new | Nouvo fonksyon
 - **Fenèt separe pou yon aparèy (òdinatè ak navigatè).** Anba kat yon aparèy sove nan «Konekte» gen «Louvri nan yon fenèt separe» (nan navigatè a «Louvri nan yon nouvo onglè»): tout aplikasyon an ak aparèy la, ak pwòp paramèt ak istwa li yo, ki ka kòmanse ak yon kopi fenèt prensipal la. Yon aparèy travay nan yon sèl fenèt a la fwa. Pa teste sou yon aparèy. Pandan l louvri konsa, yo pa ka chwazi l oswa konekte l nan yon lòt kote (nan plas li gen «Louvri nan yon fenèt separe»). Apre w fèmen fenèt oswa onglè sa a, ou ka chwazi aparèy la ankò nan fenèt prensipal la (apre «Dekonekte» li rete dekonekte). Sou kat yon aparèy konsa gen de bouton: wouj la «Fèmen fenèt la» ak «Dekonekte», ki dekonekte epi ki fèmen fenèt sa a. Modèl AI yo ak motè yo, ansanm ak teren ak bilding yo telechaje yo, pataje pa tout fenèt yo, kidonk anyen pa telechaje de fwa; nan yon fenèt separe, efase yo mande konfimasyon an premye. Yon modèl telechaje nan yon fenèt parèt imedyatman nan lòt yo, e yon modèl yon lòt fenèt ap itilize pa ka efase. «Efase tout done aplikasyon an» nan fenèt prensipal la avèti sou fenèt separe ki louvri yo epi fèmen yo anvan efasman. Fenèt separe a montre menm twa kote ak prensipal la (sèlman pou gade), e mesaj ki pa li yo nan yon aparèy ki louvri separeman pa konte nan fenèt prensipal la. Fenèt separe a pa gen lis aparèy e li pa ajoute anyen: aparèy li a gen sèlman «Fèmen fenèt la» ak «Dekonekte», epi fenèt prensipal la jere tout bagay. «Dekonekte» nan fenèt separe a fèmen li tou; yon koneksyon ki pèdi, non. Aparèy ki montre nan fenèt la kounye a pa gen bouton «Louvri nan yon fenèt separe». Pou lòt aparèy yo, chak fenèt montre kote yo ye kounye a: yo montre nan fenèt prensipal la oswa nan yon lòt fenèt, yo ap travay nan background, oswa yo dekonekte. Fenèt prensipal la toujou kenbe koneksyon ak aparèy la, e fenèt separe a itilize l atravè li, kidonk louvri oswa fèmen yon fenèt pa janm dekonekte aparèy la. Fenèt prensipal la dwe rete louvri, e yo mete firmware radyo a ajou depi fenèt prensipal la.

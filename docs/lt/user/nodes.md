@@ -2,7 +2,7 @@
 title: Mazgai
 parent: Naudotojo vadovas
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Taip bendrinant savo kontaktą jis pažymimas kaip asmeniškai patikrintas, tod�
 
 Android telefone su Bluetooth tame pačiame lange **Spausdinti etiketę** spausdina kontaktą kaip vardo lipduką ant Niimbot D110 etikečių spausdintuvo, įdėjus 12 mm iškertamų etikečių, arba ant Niimbot B1, įdėjus 50 mm pločio iškertamų etikečių. Lipduke yra kontakto QR kodas, trumpas ir ilgas pavadinimai bei mazgo ID. D110 atveju, jei trumpas pavadinimas yra vienas emodži, jis dešinėje kaip smeigtukas, o ilgas pavadinimas tampa dideliu tekstu.
 
-Spausdinimo lange matote etiketę tokią, kokia ji bus atspausdinta. Pasirinkite **Etiketės ilgis** pagal ritinį: 30 mm ar 40 mm D110 atveju, kur 40 mm etiketė prideda antraštės juostą, o B1 atveju — 30 mm, 50 mm apvalią ar 80 mm. B1 spausdina kortelę su antraštės juosta viršuje, vardus ir mazgo ID kairėje, o QR kodą dešinėje; 80 mm kortelė yra ta pati, tik didesnė. Apvali etiketė turi juostą viršuje, trumpą pavadinimą virš QR kodo, o ilgą pavadinimą ir mazgo ID po juo. Kol nebus prijungtas B1, lange etiketė išdėstoma D110 spausdintuvui, o vėliau — paskutiniam naudotam spausdintuvui. Įjunkite spausdintuvą, uždarykite Niimbot programėlę, jei ji atidaryta, ir palieskite spausdintuvą, kai jis pasirodys po **Spausdintuvas**, tada palieskite **Spausdinti**. Programa įsimena ilgį ir spausdintuvą, o kitą kartą, kai jis įjungtas ir langas atidarytas, vėl prisijungia prie to paties spausdintuvo. Spausdintuvas turi savo Bluetooth ryšį, todėl jūsų mazgas lieka prisijungęs.
+Spausdinimo lape rodoma etiketė taip, kaip ji bus atspausdinta. Pasirinkite **Label length** (Etiketės ilgis), kad atitiktų ritinį: D110 – 30 mm arba 40 mm (40 mm etiketė prideda antraštės juostą), B1 – 30 mm, 50 mm apvali, 70 mm arba 80 mm. B1 spausdina kortelę su antraštės juosta viršuje, vardus ir mazgo ID kairėje, QR kodą dešinėje; 80 mm kortelė ta pati, tik didesnė. Apvali etiketė turi juostą viršuje, trumpą vardą virš QR kodo, o po juo ilgą vardą ir mazgo ID. 70 mm etiketė spausdinama kaip lipnus vardo lipdukas: juostos žodžiai dideli viršuje, po jais ilgas vardas, trumpas vardas didelis šalia QR kodo, o mazgo ID – juostoje apačioje. Lape etiketė išdėliojama D110 spausdintuvui, kol prijungtas B1, o vėliau – paskutinio naudoto spausdintuvo. Įjunkite spausdintuvą, uždarykite Niimbot programą, jei ji atidaryta, ir kai spausdintuvas pasirodys skiltyje **Printer** (Spausdintuvas), paspauskite jį, tada **Print** (Spausdinti). Programa prisimena ilgį ir spausdintuvą ir kitą kartą, kai spausdintuvas įjungtas ir lapas atidarytas, prisijungia prie jo iš naujo. Spausdintuvas turi savo Bluetooth ryšį, todėl mazgas lieka prijungtas.
 
 Ilgas pavadinimas, dėl kurio QR kodas taptų per tankus nuskaitymui, sutrumpinamas tik kode, o ne etiketėje. Pavadinimas, per ilgas etiketei, nukertamas daugtaškiu (…). Kai spausdintuvas sustoja, lange nurodoma priežastis, pavyzdžiui, atidarytas dangtelis ar nėra etikečių.
 

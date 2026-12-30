@@ -2,7 +2,7 @@
 title: MQTT
 parent: Gid Itilizatè
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -86,6 +86,8 @@ Jwenn lan sèlman abònen epi pa pibliye anyen. Chwazi yon sijè ranpli chan sij
 Si node ou pa gen aksè entènèt pa pwòp li, li ka itilize aplikasyon an kòm pòtay MQTT li. Limen **MQTT Aktive** ak **Pwoksi kliyan MQTT** nan konfigirasyon modil la. Aplikasyon an apre sa relè trafik MQTT ant node a ak kourtye a atravè koneksyon entènèt telefòn oswa òdinatè ou a.
 
 Bouton **Pwoksi MQTT nan aplikasyon sa a** anlè ekran paramèt MQTT la montre si relè sa a ap mache epi li ba ou pouvwa pou koupe l (oswa rekòmanse l) touswit, san modifye ak resovgade konfigirasyon MQTT node a. Yon sijè rasin ki gen `+` oswa `#` kanpe relè a ak **MQTT kanpe: sijè rasin lan gen + oswa #. Retire l nan paramèt MQTT.** Retire karaktè a, sove paramèt MQTT yo, epi limen relè a ankò lè node a rekonekte.
+
+Sou Android, aplikasyon an kenbe telefòn nan reveye pandan relè a konekte ak broker la, kidonk mesaj yo kontinye pase menm lè ekran an etenn. Sa konsome plis batri. Etenn bouton an lè w pa bezwen relè a.
 
 ### Kourtye piblik pa defo
 

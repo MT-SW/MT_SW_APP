@@ -239,4 +239,25 @@
     <string name="save_qr_image">Vista QR kóða</string>
     <string name="qr_code_saved">QR kóði vistaður</string>
     <string name="qr_code_save_failed">Ekki tókst að vista QR kóðann</string>
+    <string name="a11y_node_muted">þagað</string>
+    <string name="chart_series_summary">%1$s: síðasta %2$s, lægsta %3$s, hæsta %4$s</string>
+    <string name="connection_phase_handshake_channels">Hleður rásum</string>
+    <string name="connection_phase_handshake_module_config">Hleður stillingum eininga</string>
+    <string name="connection_phase_handshake_nodes_of">Hleður lista yfir hnúta (%1$d af %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Hleður lista yfir hnúta (%1$d)</string>
+    <string name="debug_log_connected">Tengt %1$s</string>
+    <string name="debug_log_replay">Endurspilað af talstöðinni</string>
+    <string name="debug_logcat_status_empty">Engar forritsskrár voru skráðar fyrir þetta ferli. Það gæti hafa endurræst sig, eða skrárnar þess hafa verið færðar til.</string>
+    <string name="debug_logcat_status_failed">Skráning mistókst (skilakóði %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Skráningu lauk áður en úttakið var lesið að fullu. Færslurnar hér að neðan gætu verið styttar.</string>
+    <string name="debug_logcat_status_timed_out">Skráningu var hætt áður en logcat lauk. Færslurnar hér að neðan gætu verið ófullkomnar.</string>
+    <string name="debug_logcat_status_unstartable">Ekki tókst að hefja skráningu á þessu tæki.</string>
+    <string name="discovery_export_failed">Ekki tókst að flytja út skýrsluna</string>
+    <string name="log_retention_off">Ekki geyma</string>
+    <string name="log_retention_off_confirm">Þetta eyðir varanlega vistuðum pakkaskrám allra talstöðva þinna og hættir að vista nýja pakka. Línurit hnúta, staðsetningarslóðir og traceroute eru búin til úr þessum skrám.</string>
+    <string name="metrics_export_failed">Útflutningur mistókst</string>
+    <string name="metrics_export_failed_detail">Ekki tókst að skrifa skrána.</string>
+    <string name="mqtt_server_not_mqtt">Netþjónninn svaraði ekki með MQTT. Athugaðu vistfang milliþjónsins, gáttina og TLS-stillinguna.</string>
+    <string name="telemetry_history_cut">Sýnir nýjustu %1$d mælingarnar. Pakkaskráin getur geymt eldri mælingar.</string>
+    <string name="traceroute_round_trip_description">Tíminn í sekúndum milli þess að traceroute-beiðni er send og svar berst.</string>
 </resources>

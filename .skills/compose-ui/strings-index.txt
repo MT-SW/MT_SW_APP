@@ -8,6 +8,7 @@ a11y_node_distance_away
 a11y_node_favorite
 a11y_node_hops_count
 a11y_node_last_heard
+a11y_node_muted
 a11y_node_offline
 a11y_node_online
 a11y_node_role
@@ -839,6 +840,7 @@ chart_motion_style_fade
 chart_motion_style_left
 chart_motion_style_right
 chart_motion_style_steps
+chart_series_summary
 chart_style
 chart_style_flat
 chart_style_glass
@@ -1017,8 +1019,12 @@ connection_failure_pairing_required
 connection_failure_unknown
 connection_failure_unreachable
 connection_phase_connecting
+connection_phase_handshake_channels
 connection_phase_handshake_config
+connection_phase_handshake_module_config
 connection_phase_handshake_nodes
+connection_phase_handshake_nodes_of
+connection_phase_handshake_nodes_received
 connection_phase_pairing
 connection_phase_subscribing
 connection_progress_channels
@@ -1334,9 +1340,16 @@ debug_filter_preset_title
 debug_filters
 debug_info_body
 debug_info_title
+debug_log_connected
+debug_log_replay
 debug_log_settings
 debug_logcat_empty
 debug_logcat_refresh
+debug_logcat_status_empty
+debug_logcat_status_failed
+debug_logcat_status_incomplete
+debug_logcat_status_timed_out
+debug_logcat_status_unstartable
 debug_logs_export
 debug_logs_export_warning
 debug_logs_exported
@@ -1346,8 +1359,6 @@ debug_search_next
 debug_search_prev
 debug_sniffer_summary
 debug_sniffer_title
-debug_store_logs_summary
-debug_store_logs_title
 debug_tab_app_logs
 debug_tab_device_logs
 debug_tab_mirror
@@ -1461,6 +1472,7 @@ discovery_dwell_time
 discovery_dwell_time_description
 discovery_empty_history
 discovery_empty_history_hint
+discovery_export_failed
 discovery_export_report
 discovery_history
 discovery_interrupted_scan_restored
@@ -2744,6 +2756,8 @@ log_retention_days_quantity
 log_retention_days_summary
 log_retention_hours
 log_retention_never
+log_retention_off
+log_retention_off_confirm
 logs
 long_name
 longitude
@@ -3091,6 +3105,8 @@ messages_translate_visible
 messages_translated_done
 messages_translating
 metric_channel_label
+metrics_export_failed
+metrics_export_failed_detail
 micrograms_per_cubic_meter
 min
 ### MIRROR ###
@@ -3149,6 +3165,7 @@ mqtt_root_problem_too_long
 mqtt_root_problem_trailing_slash
 mqtt_root_problem_whitespace
 mqtt_root_problem_wildcard
+mqtt_server_not_mqtt
 mqtt_sniffer_enabled_summary
 mqtt_sniffer_enabled_title
 mqtt_sniffer_log_empty
@@ -4849,6 +4866,7 @@ tak_server_test_running
 tak_server_v1_fallback_notice
 telemetry
 telemetry_config
+telemetry_history_cut
 temperature
 terminate_app
 terminate_app_message
@@ -4962,6 +4980,7 @@ traceroute_requested_manually
 traceroute_return_hops
 traceroute_return_route
 traceroute_round_trip
+traceroute_round_trip_description
 traceroute_route_back_to_us
 traceroute_route_towards_dest
 traceroute_showing_nodes

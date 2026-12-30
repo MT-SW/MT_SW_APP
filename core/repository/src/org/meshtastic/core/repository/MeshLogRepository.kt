@@ -43,8 +43,8 @@ interface MeshLogRepository {
      */
     fun readAllLogsInReceiveOrder(): Flow<MeshLog>
 
-    /** Retrieves all [MeshLog]s in the database without any limit. */
-    fun getAllLogsUnbounded(): Flow<List<MeshLog>>
+    /** [readAllLogsInReceiveOrder] in the opposite order, newest first. */
+    fun readAllLogsNewestFirst(): Flow<MeshLog>
 
     /** Retrieves all [MeshLog]s for a given [portNum], across every sender — used for cross-node summaries. */
     fun getLogsByPortNum(portNum: Int, maxItem: Int = DEFAULT_MAX_LOGS): Flow<List<MeshLog>>
@@ -95,8 +95,8 @@ interface MeshLogRepository {
     /** Retrieves all [MeshLog]s containing [MeshPacket]s for a specific [nodeNum]. */
     fun getMeshPacketsFrom(nodeNum: Int, portNum: Int = -1): Flow<List<MeshPacket>>
 
-    /** Retrieves telemetry history for a specific node, automatically handling local node redirection. */
-    fun getTelemetryFrom(nodeNum: Int): Flow<List<Telemetry>>
+    /** The newest [maxItem] telemetry readings of [nodeNum], newest first. Once loaded, only added rows are read. */
+    fun getTelemetryFrom(nodeNum: Int, maxItem: Int = DEFAULT_MAX_LOGS): Flow<List<Telemetry>>
 
     /** Like [getTelemetryFrom], but reads only the newest [maxItem] entries. */
     fun getTelemetryFromLimited(nodeNum: Int, maxItem: Int): Flow<List<Telemetry>> = getTelemetryFrom(nodeNum)
@@ -128,6 +128,15 @@ interface MeshLogRepository {
     /** Clears all logs from the database. */
     suspend fun deleteAll()
 
+    /** Clears the logs of every radio, not only the one whose database is open. */
+    suspend fun deleteAllOfEveryRadio()
+
+    /**
+     * Finishes a clear [deleteAllOfEveryRadio] did not: deletes what every radio logged up to [upTo], in epoch millis,
+     * and keeps what was logged since.
+     */
+    suspend fun finishClear(upTo: Long)
+
     /** Deletes a specific log entry by its [uuid]. */
     suspend fun deleteLog(uuid: String)
 
@@ -148,5 +157,8 @@ interface MeshLogRepository {
 
     companion object {
         const val DEFAULT_MAX_LOGS = 5000
+
+        /** The most telemetry readings a history screen holds in memory. */
+        const val MAX_TELEMETRY_HISTORY = 10_000
     }
 }

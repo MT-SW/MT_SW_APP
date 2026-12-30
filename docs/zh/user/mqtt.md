@@ -2,7 +2,7 @@
 title: MQTT
 parent: 使用文档
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ MQTT 设置屏幕顶部显示本应用所运行中继的状态：
 如果您的节点自身没有互联网访问，它可以将本应用用作其 MQTT 网关。在模块配置中开启 **启用 MQTT** 和 **MQTT 客户端代理**。随后应用会通过您手机或电脑的互联网连接，在节点与代理之间中继 MQTT 流量。
 
 MQTT 设置屏幕顶部的 **本应用中的 MQTT 代理** 开关会显示此中继是否正在运行，并允许您立即将其切断（或重新启动），无需编辑并重新保存节点的 MQTT 配置。包含 `+` 或 `#` 的根主题会使中继停止，并显示 **MQTT 已停止：根主题包含 + 或 #。请在 MQTT 设置中将其移除。** 删除该字符，保存 MQTT 设置，并在节点重新连接后再次开启中继。
+
+在 Android 上，中继连接到代理服务器期间，应用会保持手机唤醒，因此即使屏幕关闭，消息也能继续转发。这会耗费更多电量。不需要中继时，请关闭此开关。
 
 ### 默认公共代理
 

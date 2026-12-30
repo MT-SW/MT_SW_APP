@@ -189,7 +189,9 @@ class SdkTcpRoomTest {
         }
         try {
             withTimeout(10.seconds) {
+                radio.beginLinkAdmission(address)
                 databases.switchActiveDatabase(address)
+                radio.completeLinkAdmission(address)
                 radio.connect()
                 val session = radio.activeSession.filterNotNull().first()
                 if (!autoUnlock) {
@@ -267,7 +269,9 @@ class SdkTcpRoomTest {
         val radio = createRadio(lifecycle, dispatchers, address, ServiceRepositoryImpl()) { SessionOnlyLink() }
         try {
             withTimeout(30.seconds) {
+                radio.beginLinkAdmission(address)
                 databases.switchActiveDatabase(address)
+                radio.completeLinkAdmission(address)
                 radio.connect()
                 val session = radio.activeSession.filterNotNull().first()
                 assertEquals(address, session.address)
@@ -298,6 +302,7 @@ class SdkTcpRoomTest {
                 radio.disconnect()
                 val replacementAddress = "t192.0.2.2"
                 databases.switchActiveDatabase(replacementAddress)
+                radio.completeLinkAdmission(replacementAddress)
                 assertTrue(radio.setDeviceAddress(replacementAddress))
                 val replacement = radio.activeSession.filterNotNull().first { it.address == replacementAddress }
                 assertTrue(replacement.generation > session.generation)

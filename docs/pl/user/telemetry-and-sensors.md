@@ -140,7 +140,7 @@ Dane o jakości powietrza można oglądać jako karty informacyjne na ekranie sz
 
 1. Przejdź do **Węzły** i wybierz węzeł.
 2. Sekcja **Telemetria** pokazuje wiersz dla każdego rodzaju wartości — urządzenie, środowisko, jakość powietrza, zasilanie, host, PAX i pozostałe — niezależnie od tego, czy węzeł już je zgłosił. Wiersz wypełnia się odczytami i zyskuje przycisk wykresu, gdy węzeł wyśle ten rodzaj telemetrii. Pusty wiersz oznacza, że nic nie dotarło, a nie że brakuje czujnika. Wyjątkiem jest **Gleba i woda**: jej wiersz pojawia się dopiero, gdy węzeł zgłosi odczyty gleby lub wody.
-3. Przyciskiem wykresu w wierszu otwierasz historię danej wartości, gdzie możesz wybrać przedział czasu. Ekrany Urządzenie, Środowisko, Jakość powietrza, Zasilanie, Jakość sygnału i Pozycja pozwalają też wyeksportować odczyty do CSV.
+3. Przyciskiem wykresu w wierszu otwierasz historię danej wartości, gdzie możesz wybrać przedział czasu. Każdy z tych ekranów pozwala też wyeksportować historię do CSV.
 
 ![Ekran szczegółów węzła z otwartym menu działań wykresu telemetrii](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

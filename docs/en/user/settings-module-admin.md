@@ -2,7 +2,7 @@
 title: Settings — Modules & Admin
 parent: User Guide
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -277,7 +277,7 @@ Remote administration changes another node's settings over the mesh. The target 
 
 ### Device Actions
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Settings → Administration** holds one-shot actions, each behind a confirmation dialog that names the node it will reach:
 
 | Action | What it does |
 |---|---|
@@ -303,7 +303,8 @@ app, not the node's settings.
 
 - **Back up app data** saves that data to a file named after the node and the date. It also holds the hikes with their photos, the remembered planner results, the device history, the saved propagation areas, the imported map layers and the assistant's conversations and memory. Restoring adds them back and does not delete the others (the planner result list and the history of the same device are taken from the backup). Downloaded maps, terrain, buildings and models stay out of it.
 - **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
+  confirmation. It accepts an undamaged backup from this version of the app or an older one, but not
+  from a version with a newer database.
   The restore takes effect after you restart the app and reconnect to that node.
 
 Both disconnect the node first, after asking, and act on the data of the node that was connected.
@@ -350,8 +351,8 @@ appears only when your own node is selected. It holds, in order:
 - **Language**, **Theme**, and **Units**. Besides light, dark and dynamic, **Theme** has two **black and white** themes (light: white background and dark text, dark: black background and light text). In them the whole inside of the app is in shades of grey, including signal, charts, node colours and the map. Dialogs and menus may still show a few colours. **Units** is metric, imperial, or follow the system, and
   is the entry [Units & Locale](units-and-locale) sends you to.
 - **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
+- **Device DB cache limit**, which sets how many radios' databases stay on this device. Past the limit, the least recently used radio's database is deleted, messages included.
+- **Export rangetest packets**, **Export all packets** and **Export node database**. The two packet files end with the columns **link**, **connected** and **replay**: how the radio was connected, when that connection started, and whether the radio heard the packet before the app connected. They are empty on rows logged by a version before 2.8.7.
 - **Node Layout** — how much detail each row of the node list shows.
 - **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
 - **Message Filter** — hides incoming messages that contain words you list. With no words

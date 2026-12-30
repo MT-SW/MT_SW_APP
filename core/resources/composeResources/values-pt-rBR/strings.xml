@@ -705,4 +705,25 @@
     <string name="save_qr_image">Salvar código QR</string>
     <string name="qr_code_saved">Código QR salvo</string>
     <string name="qr_code_save_failed">Não foi possível salvar o código QR</string>
+    <string name="a11y_node_muted">silenciado</string>
+    <string name="chart_series_summary">%1$s: último %2$s, menor %3$s, maior %4$s</string>
+    <string name="connection_phase_handshake_channels">Carregando canais</string>
+    <string name="connection_phase_handshake_module_config">Carregando configuração do módulo</string>
+    <string name="connection_phase_handshake_nodes_of">Carregando lista de nós (%1$d de %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Carregando lista de nós (%1$d)</string>
+    <string name="debug_log_connected">Conectado %1$s</string>
+    <string name="debug_log_replay">Reenviado pelo rádio</string>
+    <string name="debug_logcat_status_empty">Nenhum log do aplicativo foi capturado para este processo. Ele pode ter reiniciado ou os logs podem ter sido rotacionados.</string>
+    <string name="debug_logcat_status_failed">Falha na captura de logs (código de saída %1$d).</string>
+    <string name="debug_logcat_status_incomplete">A captura de logs terminou antes de a saída ser lida por completo. As entradas abaixo podem estar truncadas.</string>
+    <string name="debug_logcat_status_timed_out">A captura de logs foi interrompida antes de o logcat terminar. As entradas abaixo podem estar incompletas.</string>
+    <string name="debug_logcat_status_unstartable">Não foi possível iniciar a captura de logs neste dispositivo.</string>
+    <string name="discovery_export_failed">Não foi possível exportar o relatório</string>
+    <string name="log_retention_off">Não armazenar</string>
+    <string name="log_retention_off_confirm">Isso apaga permanentemente os logs de pacotes armazenados de todos os seus rádios e interrompe o salvamento de novos pacotes. Os gráficos dos nós, os trajetos de posição e os traceroutes são gerados a partir desses logs.</string>
+    <string name="metrics_export_failed">Falha na exportação</string>
+    <string name="metrics_export_failed_detail">Não foi possível gravar o arquivo.</string>
+    <string name="mqtt_server_not_mqtt">O servidor não respondeu com MQTT. Verifique o endereço do broker, a porta e a configuração de TLS.</string>
+    <string name="telemetry_history_cut">Mostrando as %1$d leituras mais recentes. O log de pacotes pode conter leituras mais antigas.</string>
+    <string name="traceroute_round_trip_description">O tempo em segundos entre o envio da solicitação de traceroute e o recebimento da resposta.</string>
 </resources>

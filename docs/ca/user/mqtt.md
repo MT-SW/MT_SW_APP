@@ -2,7 +2,7 @@
 title: MQTT
 parent: Guia d'usuari
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Connecteu la vostra xarxa mesh a internet — configuració del servidor MQTT, capes de xifratge i informes al mapa.
 aliases:
   - mqtt
@@ -111,6 +111,8 @@ Si el vostre node no té accés propi a internet, pot usar l'aplicació com a pa
 **MQTT activat** i **Intermediari client MQTT** a la configuració del mòdul. Aleshores l'aplicació
 retransmet el trànsit MQTT entre el node i el servidor per la connexió a internet del vostre telèfon o
 ordinador.
+A Android, l’aplicació manté el telèfon despert mentre el repetidor està connectat al broker, de manera que els missatges continuen fent de pont amb la pantalla apagada. Això gasta més bateria. Desactiveu l’interruptor quan no necessiteu el repetidor.
+
 
 L'interruptor **Intermediari MQTT en aquesta aplicació**, a la part de dalt de la pantalla de configuració
 de MQTT, mostra si aquesta retransmissió funciona i us permet aturar-la (o reiniciar-la) de seguida, sense

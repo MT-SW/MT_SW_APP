@@ -36,6 +36,7 @@ import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.compose.common.Fill
 import com.patrykandpatrick.vico.compose.common.component.ShapeComponent
 import com.patrykandpatrick.vico.compose.common.data.ExtraStore
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.formatString
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.NodeAddress
@@ -43,12 +44,12 @@ import org.meshtastic.core.model.fullRouteDiscovery
 import org.meshtastic.core.model.inboundRouteDiscovery
 import org.meshtastic.core.model.util.TimeConstants.MS_PER_SEC
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.traceroute_duration
 import org.meshtastic.core.resources.traceroute_forward_hops
 import org.meshtastic.core.resources.traceroute_outgoing_route
 import org.meshtastic.core.resources.traceroute_return_hops
 import org.meshtastic.core.resources.traceroute_return_route
 import org.meshtastic.core.resources.traceroute_round_trip
+import org.meshtastic.core.resources.traceroute_round_trip_description
 import org.meshtastic.core.ui.theme.GraphColors
 import org.meshtastic.core.ui.theme.TracerouteColors
 import org.meshtastic.proto.RouteDiscovery
@@ -123,10 +124,10 @@ internal fun tracerouteRequestState(
 }
 
 /**
- * Chart series colours for the three traceroute metrics. Forward and return use the same colours as the routes on the
- * traceroute map, and the round trip is purple so it isn't mistaken for either direction.
+ * Colours of the three traceroute metrics, in the chart and on the cards. Forward and return use the same colours as
+ * the routes on the traceroute map, and the round trip is purple so it isn't mistaken for either direction.
  */
-private enum class TracerouteMetric(val color: Color) {
+internal enum class TracerouteMetric(val color: Color) {
     FORWARD_HOPS(TracerouteColors.OutgoingRoute),
     RETURN_HOPS(TracerouteColors.ReturnRoute),
     ROUND_TRIP(GraphColors.Purple),
@@ -167,7 +168,7 @@ internal val TRACEROUTE_INFO_DATA =
         ),
         InfoDialogData(
             titleRes = Res.string.traceroute_round_trip,
-            definitionRes = Res.string.traceroute_duration,
+            definitionRes = Res.string.traceroute_round_trip_description,
             color = TracerouteMetric.ROUND_TRIP.color,
         ),
     )
@@ -250,6 +251,13 @@ private fun responsePoint(
     )
 }
 
+/** [color] is a line's color made opaque, as [ChartStyling.createColoredMarkerValueFormatter] passes it. */
+internal fun tracerouteMarkerText(value: Double, color: Color): String = when (color) {
+    TracerouteMetric.FORWARD_HOPS.color.copy(alpha = 1f) -> formatString("Fwd: %.0f hops", value)
+    TracerouteMetric.RETURN_HOPS.color.copy(alpha = 1f) -> formatString("Ret: %.0f hops", value)
+    else -> formatString("RTT: %.1f s", value)
+}
+
 /**
  * Vico chart composable that renders forward hops, return hops, and round-trip duration as separate line series with
  * dual Y-axes: hops on the start axis (fixed min 0) and RTT seconds on the end axis.
@@ -270,6 +278,9 @@ internal fun TracerouteMetricsChart(
         val forwardData = remember(points) { points.filter { it.forwardHops != null } }
         val returnData = remember(points) { points.filter { it.returnHops != null } }
         val rttData = remember(points) { points.filter { it.roundTripSeconds != null } }
+        val forwardLabel = stringResource(Res.string.traceroute_forward_hops)
+        val returnLabel = stringResource(Res.string.traceroute_return_hops)
+        val roundTripLabel = stringResource(Res.string.traceroute_round_trip)
 
         LaunchedEffect(forwardData, returnData, rttData) {
             modelProducer.runTransaction {
@@ -305,14 +316,7 @@ internal fun TracerouteMetricsChart(
 
         val marker =
             ChartStyling.rememberMarker(
-                valueFormatter =
-                ChartStyling.createColoredMarkerValueFormatter { value, color ->
-                    when (color) {
-                        forwardColor -> formatString("Fwd: %.0f hops", value)
-                        returnColor -> formatString("Ret: %.0f hops", value)
-                        else -> formatString("RTT: %.1f s", value)
-                    }
-                },
+                valueFormatter = ChartStyling.createColoredMarkerValueFormatter(::tracerouteMarkerText),
             )
 
         val forwardLayer =
@@ -360,6 +364,23 @@ internal fun TracerouteMetricsChart(
                 modelProducer = modelProducer,
                 modifier = chartModifier,
                 layers = layers,
+                summary =
+                listOfNotNull(
+                    rememberSeriesSummary(forwardLabel, forwardData, { it.timeSeconds }, { it.forwardHops ?: 0 }) {
+                        formatString("%.0f", it)
+                    },
+                    rememberSeriesSummary(returnLabel, returnData, { it.timeSeconds }, { it.returnHops ?: 0 }) {
+                        formatString("%.0f", it)
+                    },
+                    rememberSeriesSummary(
+                        roundTripLabel,
+                        rttData,
+                        { it.timeSeconds },
+                        { it.roundTripSeconds ?: 0.0 },
+                    ) {
+                        formatString("%.1f s", it)
+                    },
+                ),
                 startAxis =
                 if (forwardData.isNotEmpty() || returnData.isNotEmpty()) {
                     VerticalAxis.rememberStart(

@@ -17,6 +17,10 @@ Dokumentacja korzystania z aplikacji MT_SW_APP na Androida i komputery stacjonar
 Keep the last 5–8 entries and archive older ones by removing them.
 -->
 
+**Grudzień 2026** — [Dzienniki diagnostyczne](user/debug-logs) — Po wyłączeniu logu pakietów pakiety zapisane wcześniej przy innym urządzeniu są usuwane, gdy znów go użyjesz. **Nie zapisuj** na liście **Log pakietów** zastępuje przełącznik zapisywania logów, a **Wyczyść logi** czyści logi wszystkich urządzeń.
+
+**Grudzień 2026** — [Metryki węzła](user/node-metrics) — Wykresy mają przerwę tam, gdzie węzeł milczał, i cieniują pasy ocen, rezystancja gazu jest w kΩ, a wykresy telemetrii sięgają 10 000 odczytów zamiast 5000.
+
 **Grudzień 2026** — [Aplikacja na komputer](user/desktop) — Mapa, rozmowa lub węzeł otwierają się w osobnym oknie, a tablice można przypiąć na wierzchu.
 
 **Grudzień 2026** — [Powiadomienia](user/notifications) — Nowe węzły mają jedno wspólne powiadomienie, z sygnałem najwyżej raz na 15 minut.

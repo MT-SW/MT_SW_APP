@@ -25,6 +25,10 @@ import kotlinx.coroutines.flow.Flow
 import org.meshtastic.core.database.DatabaseConstants.SQLITE_MAX_BIND_PARAMETERS
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.database.entity.MeshLogRow
+import org.meshtastic.core.database.entity.RxSessionEntity
+
+/** See [MeshLogDao.observeExtent]. */
+data class LogExtent(val count: Int, val newest: Long?)
 
 @Dao
 @Suppress("TooManyFunctions")
@@ -141,6 +145,17 @@ interface MeshLogDao {
     )
     suspend fun getLogsInReceiveOrderAfter(afterReceivedDate: Long, afterRowId: Long, pageSize: Int): List<MeshLogRow>
 
+    /** [getLogsInReceiveOrderAfter] walked backwards, newest first. Start from [Long.MAX_VALUE] for both cursors. */
+    @Query(
+        """
+        SELECT rowid AS log_rowid, * FROM log
+        WHERE (received_date, rowid) < (:beforeReceivedDate, :beforeRowId)
+        ORDER BY received_date DESC, rowid DESC
+        LIMIT :pageSize
+        """,
+    )
+    suspend fun getLogsNewestFirstBefore(beforeReceivedDate: Long, beforeRowId: Long, pageSize: Int): List<MeshLogRow>
+
     /**
      * Retrieves [MeshLog]s matching 'from_num' (nodeNum) and 'port_num' (PortNum).
      *
@@ -175,6 +190,42 @@ interface MeshLogDao {
     )
     fun getLatestLogPerNode(): Flow<List<MeshLog>>
 
+    /** How many logs a node has on a port and when the newest arrived; both come from the index alone. */
+    @Query(
+        """
+        SELECT COUNT(*) AS count, MAX(received_date) AS newest FROM log
+        WHERE from_num = :fromNum AND port_num = :portNum
+        """,
+    )
+    fun observeExtent(fromNum: Int, portNum: Int): Flow<LogExtent>
+
+    /** One page of a node's logs on a port, newest first and in index order, so no page sorts the history. */
+    @Query(
+        """
+        SELECT rowid AS log_rowid, * FROM log
+        WHERE from_num = :fromNum AND port_num = :portNum
+            AND (received_date, rowid) < (:beforeReceivedDate, :beforeRowId)
+        ORDER BY received_date DESC, rowid DESC LIMIT :pageSize
+        """,
+    )
+    suspend fun getPortLogsBefore(
+        fromNum: Int,
+        portNum: Int,
+        beforeReceivedDate: Long,
+        beforeRowId: Long,
+        pageSize: Int,
+    ): List<MeshLogRow>
+
+    /** The page after [last], or the first one. */
+    suspend fun getPortLogsBefore(fromNum: Int, portNum: Int, last: MeshLogRow?, pageSize: Int): List<MeshLogRow> =
+        getPortLogsBefore(
+            fromNum,
+            portNum,
+            last?.log?.received_date ?: Long.MAX_VALUE,
+            last?.rowId ?: Long.MAX_VALUE,
+            pageSize,
+        )
+
     /** The newest log of [type], or null. Re-runs on every log write, so it reads one row through its index. */
     @Query("SELECT * FROM log WHERE type = :type ORDER BY received_date DESC LIMIT 1")
     fun getLatestOfType(type: String): Flow<MeshLog?>
@@ -191,6 +242,8 @@ interface MeshLogDao {
 
     @Insert suspend fun insert(log: MeshLog)
 
+    @Insert suspend fun insertAll(logs: List<MeshLog>)
+
     /**
      * Snapshot + IGNORE-insert used by DatabaseMerger to carry telemetry/position/traceroute history across transports.
      * uuid is a unique string per row, so IGNORE is just belt-and-suspenders against a rare clash.
@@ -205,11 +258,40 @@ interface MeshLogDao {
     @Query("SELECT * FROM log WHERE from_num IN (:nodeNums) AND port_num IN (:portNums)")
     suspend fun getLogsFromNodesOnPorts(nodeNums: List<Int>, portNums: List<Int>): List<MeshLog>
 
-    @Query("DELETE FROM log")
-    suspend fun deleteAll()
+    /** Clears the log and the sessions its rows named. */
+    @Transaction
+    suspend fun deleteAll() {
+        deleteAllLogs()
+        deleteAllSessions()
+    }
 
-    @Query("DELETE FROM log WHERE uuid = :uuid")
-    suspend fun deleteLog(uuid: String)
+    @Query("DELETE FROM log")
+    suspend fun deleteAllLogs()
+
+    @Query("DELETE FROM rx_session")
+    suspend fun deleteAllSessions()
+
+    @Insert suspend fun insertSession(session: RxSessionEntity): Long
+
+    /** The stored row of a session. A clear or a retention pass may have deleted it mid-connection. */
+    @Query(
+        """
+        SELECT id FROM rx_session
+        WHERE started_at = :startedAt AND my_node_num = :myNodeNum AND link IS :link LIMIT 1
+        """,
+    )
+    suspend fun findSession(startedAt: Long, myNodeNum: Int, link: String?): Long?
+
+    /** The id [session] has in this database, storing it first when it is not here. Its own id is ignored. */
+    suspend fun sessionIdOf(session: RxSessionEntity): Long =
+        findSession(session.startedAt, session.myNodeNum, session.link) ?: insertSession(session.copy(id = 0))
+
+    @Query("SELECT * FROM rx_session ORDER BY id")
+    suspend fun getSessions(): List<RxSessionEntity>
+
+    /** Deletes the sessions no log names. `log` has no index on its session, so this reads the whole table once. */
+    @Query("DELETE FROM rx_session WHERE id NOT IN (SELECT session_id FROM log WHERE session_id IS NOT NULL)")
+    suspend fun deleteUnusedSessions()
 
     @Query("DELETE FROM log WHERE uuid IN (:uuids)")
     suspend fun deleteLogsByUuid(uuids: List<String>)

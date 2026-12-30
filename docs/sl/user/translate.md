@@ -2,7 +2,7 @@
 title: Prevod aplikacije
 parent: Uporabniški priročnik
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Kako se aplikacija in njena dokumentacija prevajata prek Crowdina ter smernice za prispevanje prevodov.
 aliases:
   - translate

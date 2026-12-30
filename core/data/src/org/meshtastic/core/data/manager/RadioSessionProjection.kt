@@ -23,13 +23,16 @@ import dev.zacsweers.metro.SingleIn
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.Job
 import okio.ByteString.Companion.toByteString
+import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.common.util.safeCatching
+import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.model.ReceiveSession
 import org.meshtastic.core.model.util.RANGE_TEST_PORT
 import org.meshtastic.core.model.util.decodeOrNull
 import org.meshtastic.core.model.util.effectivePortNum
@@ -38,7 +41,6 @@ import org.meshtastic.core.model.util.isNodeDbReplay
 import org.meshtastic.core.model.util.rxTimeOrNull
 import org.meshtastic.core.model.util.snrOrNull
 import org.meshtastic.core.model.util.toOneLineString
-import org.meshtastic.core.model.util.toPIIString
 import org.meshtastic.core.repository.DisplayMirrorManager
 import org.meshtastic.core.repository.HeardSignal
 import org.meshtastic.core.repository.HeardSignals
@@ -56,7 +58,6 @@ import org.meshtastic.proto.DisplayPalette
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.LogRecord
 import org.meshtastic.proto.MeshPacket
-import org.meshtastic.proto.NodeInfo
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.Telemetry
 import org.meshtastic.sdk.ConfigBundle
@@ -85,9 +86,15 @@ class RadioSessionProjection(
     private val eventHandler: Lazy<RadioSessionEventHandler>,
     private val displayMirrorManager: Lazy<DisplayMirrorManager>,
     private val radioInterfaceService: RadioInterfaceService,
+    private val buildConfig: BuildConfigProvider,
     private val scope: ServiceScope,
     private val uiPrefs: UiPrefs,
 ) {
+    /** The handshake [sessionId] of app session [generation], as the log stores it. */
+    private data class LoggedSession(val generation: Long, val sessionId: Long, val session: ReceiveSession)
+
+    private val loggedSession = atomic<LoggedSession?>(null)
+
     private data class LocalRefresh(val generation: Long, val atMillis: Long)
 
     private val lastLocalRefresh = atomic<LocalRefresh?>(null)
@@ -108,11 +115,22 @@ class RadioSessionProjection(
         val config = event.configBundle
         val installed = configFlowManager.value.installRadioSnapshot(session, event)
         if (installed) {
+            loggedSession.value =
+                LoggedSession(
+                    session.generation,
+                    event.sessionId,
+                    ReceiveSession(
+                        startedAt = nowMillis,
+                        link = session.address.firstOrNull()?.let(InterfaceId::forIdChar),
+                        myNodeNum = myInfo.my_node_num,
+                        firmwareVersion = config?.metadata?.firmware_version?.ifEmpty { null },
+                        appVersion = "${buildConfig.versionName} (${buildConfig.versionCode})",
+                    ),
+                )
             logFromRadio(session, MeshLog.TYPE_MY_INFO, myInfo.toOneLineString()) { it.my_info = myInfo }
             loggedConfig.value = null
             config?.let { logConfigChanges(session, it) }
             logChannels(session, event.channels.orEmpty())
-            logNodes(session, event.nodes.values)
         }
         return installed
     }
@@ -148,10 +166,8 @@ class RadioSessionProjection(
                 logChannels(session, event.channels)
             }
 
-            is RadioSessionEvent.NodeDbRefreshed -> {
+            is RadioSessionEvent.NodeDbRefreshed ->
                 configFlowManager.value.installRefreshedNodes(session, event.nodes.values.toList())
-                logNodes(session, event.nodes.values)
-            }
 
             is RadioSessionEvent.Event ->
                 runForSession(session, "event") {
@@ -188,7 +204,7 @@ class RadioSessionProjection(
                 uuid = Uuid.random().toString(),
                 message_type = TYPE_PACKET,
                 received_date = nowMillis,
-                raw_message = loggedPacket.toString(),
+                raw_message = NO_TEXT_COPY,
                 fromNum = MeshLog.NODE_NUM_LOCAL,
                 portNum = decoded.effectivePortNum(),
                 fromRadio = FromRadio.Builder().also { wb -> wb.packet = loggedPacket }.build(),
@@ -296,13 +312,20 @@ class RadioSessionProjection(
                 uuid = Uuid.random().toString(),
                 message_type = TYPE_PACKET,
                 received_date = nowMillis,
-                raw_message = loggedPacket.toString(),
+                raw_message = NO_TEXT_COPY,
                 fromNum = if (packet.from == myNodeNum) MeshLog.NODE_NUM_LOCAL else packet.from,
                 portNum = decoded.effectivePortNum(),
                 fromRadio = FromRadio.Builder().also { wb -> wb.packet = loggedPacket }.build(),
+                sequence = event.sequence,
+                // The radio's own value: the packet passed on below has the phone's time where the radio had none.
+                rxTime = event.packet.rxTimeOrNull(),
             )
         val logJob =
-            if (isOwnTelemetryTooSoon(packet, myNodeNum)) Job().apply { complete() } else insertMeshLog(log, session)
+            if (isOwnTelemetryTooSoon(packet, myNodeNum)) {
+                Job().apply { complete() }
+            } else {
+                insertMeshLog(log, session, event.sessionId)
+            }
         radioInterfaceService.launchSessionWork(scope, session) { serviceStateWriter.emitMeshPacket(packet) }
 
         if (packet.from != myNodeNum) refreshLocalNodeLastHeard(session, myNodeNum)
@@ -427,10 +450,6 @@ class RadioSessionProjection(
             }
     }
 
-    private fun logNodes(session: RadioSessionContext, nodes: Collection<NodeInfo>) {
-        nodes.forEach { node -> logFromRadio(session, TYPE_NODE_INFO, node.toPIIString()) { it.node_info = node } }
-    }
-
     /**
      * MeshLog rows keep their persisted [FromRadio] shape, which the debug view and history queries read. A
      * credential-bearing message arrives as its `redacted` copy, in both [message] and the frame.
@@ -496,8 +515,18 @@ class RadioSessionProjection(
         return false
     }
 
-    private fun insertMeshLog(log: MeshLog, session: RadioSessionContext): Job =
-        radioInterfaceService.launchSessionWork(scope, session) { meshLogRepository.value.insert(log) }
+    /**
+     * Files [log] under the connection that wrote it. [sdkSessionId] is the handshake a received packet came in on: one
+     * from before the installed handshake is logged without a session, never under a later one.
+     */
+    private fun insertMeshLog(log: MeshLog, session: RadioSessionContext, sdkSessionId: Long? = null): Job {
+        val logged =
+            loggedSession.value?.takeIf {
+                it.generation == session.generation && (sdkSessionId == null || it.sessionId == sdkSessionId)
+            }
+        val row = log.copy(session = logged?.session, sequence = log.sequence.takeIf { logged != null })
+        return radioInterfaceService.launchSessionWork(scope, session) { meshLogRepository.value.insert(row) }
+    }
 
     private companion object {
         /** One local-node write per SDK heartbeat interval keeps the node fresh without database churn. */
@@ -508,12 +537,14 @@ class RadioSessionProjection(
         /** Readings arrive a little early or late; without this every other one would miss its turn. */
         const val INTERVAL_SLACK_MS = 10_000L
 
+        /** Readers render a packet from its [FromRadio] blob; a text copy averaged nine times the blob's size. */
+        const val NO_TEXT_COPY = ""
+
         const val TYPE_PACKET = "Packet"
         const val TYPE_LOG_RECORD = "LogRecord"
         const val TYPE_CONFIG = "Config"
         const val TYPE_MODULE_CONFIG = "ModuleConfig"
         const val TYPE_CHANNEL = "Channel"
-        const val TYPE_NODE_INFO = "NodeInfo"
         const val TYPE_CLIENT_NOTIFICATION = "ClientNotification"
         const val TYPE_FILE_INFO = "FileInfo"
         const val TYPE_REBOOTED = "Rebooted"

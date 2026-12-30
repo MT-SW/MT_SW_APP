@@ -802,4 +802,25 @@
     <string name="save_qr_image">QR-kód mentése</string>
     <string name="qr_code_saved">QR-kód elmentve</string>
     <string name="qr_code_save_failed">A QR-kódot nem sikerült menteni</string>
+    <string name="a11y_node_muted">némítva</string>
+    <string name="chart_series_summary">%1$s: legutóbbi %2$s, legalacsonyabb %3$s, legmagasabb %4$s</string>
+    <string name="connection_phase_handshake_channels">Csatornák betöltése</string>
+    <string name="connection_phase_handshake_module_config">Modulkonfiguráció betöltése</string>
+    <string name="connection_phase_handshake_nodes_of">Csomólista betöltése (%1$d / %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Csomólista betöltése (%1$d)</string>
+    <string name="debug_log_connected">Csatlakozva: %1$s</string>
+    <string name="debug_log_replay">A rádió újra lejátszotta</string>
+    <string name="debug_logcat_status_empty">Ehhez a folyamathoz nem rögzítettek alkalmazásnaplót. Lehet, hogy újraindult, vagy a naplói forgatásra kerültek.</string>
+    <string name="debug_logcat_status_failed">A naplórögzítés sikertelen volt (kilépési kód: %1$d).</string>
+    <string name="debug_logcat_status_incomplete">A naplórögzítés azelőtt ért véget, hogy a kimenetet teljesen beolvasták volna. Az alábbi bejegyzések csonkolva lehetnek.</string>
+    <string name="debug_logcat_status_timed_out">A naplórögzítés a logcat befejezése előtt leállt. Az alábbi bejegyzések hiányosak lehetnek.</string>
+    <string name="debug_logcat_status_unstartable">A naplórögzítés nem tudott elindulni ezen az eszközön.</string>
+    <string name="discovery_export_failed">A jelentést nem sikerült exportálni</string>
+    <string name="log_retention_off">Ne tárolja</string>
+    <string name="log_retention_off_confirm">Ez véglegesen törli az összes rádiójának tárolt csomagnaplóját, és leállítja az új csomagok mentését. A csomópont-grafikonok, a pozíciós útvonalak és a traceroute-ok ezekből a naplókból készülnek.</string>
+    <string name="metrics_export_failed">Az exportálás sikertelen</string>
+    <string name="metrics_export_failed_detail">A fájl nem írható ki.</string>
+    <string name="mqtt_server_not_mqtt">A szerver nem MQTT-vel válaszolt. Ellenőrizze a broker címét, a portot és a TLS-beállítást.</string>
+    <string name="telemetry_history_cut">A legújabb %1$d mérés látható. A csomagnapló régebbieket is tartalmazhat.</string>
+    <string name="traceroute_round_trip_description">A traceroute-kérés elküldése és a válasz megérkezése közötti idő másodpercben.</string>
 </resources>

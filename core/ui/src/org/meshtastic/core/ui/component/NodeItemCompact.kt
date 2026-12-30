@@ -437,7 +437,7 @@ private fun CompactHealthRow(
                     IconInfo(
                         icon = vectorResource(quality.icon),
                         contentDescription = stringResource(quality.nameRes),
-                        contentColor = quality.color.invoke(),
+                        contentColor = quality.textColor,
                         text = stringResource(quality.nameRes),
                     )
                 },

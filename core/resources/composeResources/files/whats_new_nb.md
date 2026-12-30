@@ -1,7 +1,12 @@
-# 7 | Versjon v7 (2.8.6)
+# 7 | Versjon v7 (2.8.7)
 ## new | Nye funksjoner
 - **Egne enhetsbilder.** Appen har våre tegninger av enhetene innebygd og laster ikke lenger ned bilder fra internett. Et trykk på bildet i nodedetaljene viser det på hele skjermen (for noen enheter med forside og bakside).
 - **Passord for Multiplexer TCP/BT (av som standard).** MT_SW-funksjoner → Tilkoblingssenter → Multiplexer TCP/BT → «Tilgangspassord». MT_SW-appene, de offisielle appene og den offisielle nettsiden ber om det selv; andre programmer klarer kanskje ikke det, og da kobler de seg ikke til.
+- **Pakkeloggen viser tilkoblingen.** Hver oppføring viser om pakken kom via Bluetooth, nettverk eller kabel, når tilkoblingen startet, og om radioen hørte pakken før appen koblet til.
+- **Diagrammer (alle versjoner):** et hull der en node ble stille, fargede vurderingsbånd i diagrammer med grenser, diagrambeskrivelser for skjermlesere og eksport på alle målingsskjermer.
+- **70 mm navneskilt** på Niimbot B1-skriveren.
+- **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
+- **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
 - Delen «Jeg vil ha en» med butikklenker er fjernet fra nodedetaljene.
 - Skjermen «Device links» er fjernet fra innstillingene.
@@ -10,6 +15,12 @@
 - Meldingsfeltet er mindre gjennomsiktig mens du skriver.
 - Nodekort: «Bare ikoner (uten tekst)» omfatter nå også hopp og kanal, og når plassen er knapp, forsvinner tekstene og kanalen blir værende på hopplinjen. Forhåndsvisningen av nodelayouten viser hvilken enhet noden kommer via.
 - 3D-modellene av enhetene er fjernet sammen med bananen for størrelsessammenligning (alle rettigheter til modellene er forbeholdt). Forhåndsvisningen av enhetsskjermen uten egen fargepalett er nå svart-hvit.
+- «Ikke lagre» i oppbevaringslisten slår av pakkeloggen; «Tøm logger» tømmer loggene for alle radioer.
+- Telemetridiagrammer og eksport omfatter de nyeste 10 000 målingene i stedet for 5 000, og målingsskjermene åpnes lettere.
+- Under tilkobling ser du hva som lastes, og hvor mange noder som har kommet.
+- Gassmotstand vises i kΩ.
+- Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
+- Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
 - Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.
 - Signalet vurderes overalt som på nodelisten, etter radioens preset og innstillinger (også manuelle), i stedet for faste grenser: i Nettverkshelse og rapporten, på SNR-sporet på kartet, i KML-filen og i horisontvisningen.
@@ -20,6 +31,13 @@
 - Datamaskin: etter en vindusfeil bygger appen vinduet på nytt i stedet for å vise «Unknown error» og la det stå uoppdatert.
 - Nettleser: enhetsbilder blir ikke lenger svarte.
 - Datamaskin: å endre oppløsning, koble fra en skjerm eller bytte vindu får ikke lenger appen til å henge, vinduet åpnes ikke lenger bitte lite, og mye data bremser ikke oppstarten.
+- MQTT-proxyen kobler ikke lenger fra når skjermen er av (Android).
+- En sikkerhetskopi av appdata laget av en eldre versjon kan gjenopprettes.
+- Import av innstillinger og kanaler endrer ikke lenger transparent modus på enheten.
+- Traceroute-kartet fryser ikke lenger på et stort mesh, og skalalinjen skjules ikke lenger under kartverktøylinjen.
+- Eksport av logger bruker ikke lenger opp minnet, og en mislykket eksport eller rapport viser en melding.
+- Vinduet med meldingshandlinger forblir åpent når en ny melding kommer.
+- Nodeskjermen oppdateres live igjen etter ny tilkobling.
 # 6 | Versjon v6 (2.8.6)
 ## new | Nye funksjoner
 - **Eget vindu for en enhet (datamaskin og nettleser).** Under kortet til en enhet i «Koble til» finnes «Åpne i eget vindu» (i nettleseren «i ny fane»): hele appen med den enheten, med egne innstillinger og historikk, som kan starte som en kopi av hovedvinduets. Én enhet fungerer i ett vindu om gangen. Ikke testet på en enhet. Mens den er åpnet separat, kan den ikke velges eller kobles til noe annet sted (der står «Åpnet i et eget vindu»). Den kommer tilbake av seg selv når vinduet lukkes. På kortet til en enhet som er åpnet separat finnes to knapper: en rød «Lukk vindu» (i nettleseren «Lukk fane») og «Koble fra», som kobler fra enheten og lukker det vinduet av seg selv. AI-modellene med motorene, og det nedlastede terrenget og bygningene, deles av alle vinduene, så de lastes ikke ned to ganger; i et eget vindu krever sletting av dem bekreftelse. En modell lastet ned i ett vindu vises i de andre, og en modell som et annet vindu bruker, kan ikke slettes. «Slett alle appdata» i hovedvinduet advarer om åpne egne vinduer og lukker dem før sletting. Etter at det vinduet eller fanen er lukket, kan enheten velges igjen i hovedvinduet (etter «Koble fra» er den frakoblet). Det egne vinduet viser de samme tre stedene som hovedvinduet (bare visning), og uleste meldinger fra en enhet som er åpnet separat, telles ikke i hovedvinduet. Det egne vinduet har ingen enhetsliste og legger ikke til noe: enheten i det har bare «Lukk vindu» og «Koble fra», og hovedvinduet administrerer alt. «Koble fra» i det egne vinduet lukker også det; et tapt samband gjør ikke det. Enheten som vises i vinduet nå, har ingen knapp «Åpne i eget vindu». For de andre enhetene viser hvert vindu hvor de er akkurat nå: vist i hovedvinduet eller et annet vindu, kjører i bakgrunnen, eller frakoblet. Hovedvinduet holder alltid forbindelsen til enheten, og det separate vinduet bruker den gjennom den, så å åpne eller lukke et vindu kobler aldri fra enheten. Hovedvinduet må være åpent, og fastvaren i radioen oppdateres fra hovedvinduet.

@@ -2,7 +2,7 @@
 title: Nodemetingen
 parent: Gebruikershandleiding
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetriedashboards voor elke mesh-node — apparaatgezondheid, omgevingssensoren, luchtkwaliteit, signaalkwaliteit, stroom, traceroute en positiegeschiedenis.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Basisgegevens over de werking die elke node meldt:
 
 Apparaatmetingen heeft geen kaarten op het detailscherm van de node. Gebruik de grafiekknop op de rij om het scherm Apparaatmetingen te openen, waar batterijniveau, spanning, ChUtil en AirUtil in de tijd worden getekend en elke meting — inclusief uptime — met tijdstempel eronder wordt vermeld. Kies bovenaan het scherm een tijdsbestek en gebruik het opslagpictogram in de app-balk om de zichtbare geschiedenis als CSV te exporteren.
 
-> 💡 **Tip:** Waar een categorie wel kaarten toont — Omgeving, Luchtkwaliteit en Stroom — houd je een kaart ingedrukt om de waarde naar het klembord te kopiëren. Op een grafiekscherm kun je met knijpen de tijdas in- en uitzoomen.
+Grafieken, lijsten en exports van telemetrie omvatten de nieuwste 10.000 metingen die het pakketlogboek voor een node bewaart. Daarboven vermeldt **All** (Alles) dat onder de tijdsperiodes.
+
+> 💡 **Tip:** Waar een categorie kaarten toont — Environment, Air Quality en Power — houd een kaart ingedrukt om de waarde naar het klembord te kopiëren. Op een grafiekscherm knijp je om de tijdas te zoomen. Een onderbreking in een lijn betekent dat de node langer dan gewoonlijk stil was, en een stip is een meting met een onderbreking aan beide kanten.
 
 ## Omgevingsmetingen
 
@@ -58,7 +60,7 @@ Gegevens van omgevingssensoren (vereist compatibele hardware):
 | Gasweerstand | BME680 |
 | IAQ (luchtkwaliteit binnen) | BME680 |
 
-Omgevingsmetingen worden in de tijd gegrafiekt, één grafiek per eenheid, onder elkaar: temperatuur, luchtvochtigheid, luchtdruk, en elke andere meting die de node meldt, krijgt een eigen grafiek met de eenheid op de Y-as. Luchtvochtigheid en bodemvochtigheid lopen van 0 tot 100%. Een eenheid zonder gegevens krijgt geen grafiek.
+Omgevingsmetingen worden in de tijd uitgezet, één grafiek per eenheid, onder elkaar: temperatuur, luchtvochtigheid, luchtdruk en elke andere meting die de node rapporteert krijgt een eigen grafiek met de eenheid op de Y-as. Luchtvochtigheid en bodemvocht lopen van 0 tot 100%. Een eenheid zonder gegevens krijgt geen grafiek. Gasweerstand staat in kΩ en is uit terwijl de node IAQ rapporteert, dat ervan wordt afgeleid. Tik op de chip om hem te tonen.
 
 De **IAQ (Indoor Air Quality)**-index van de BME680 is één waarde van 0–500+, afgeleid van de gasweerstand, en wordt getoond op een schaal van zeven banden. Elke band heeft een kleur en een label:
 
@@ -71,6 +73,8 @@ De **IAQ (Indoor Air Quality)**-index van de BME680 is één waarde van 0–500+
 | 201–250 | Sterk vervuild |
 | 251–350 | Zeer sterk vervuild |
 | 351 en hoger | Extreem vervuild |
+
+De IAQ-grafiek arceert deze banden achter de lijn.
 
 Op het detailscherm van een node staat de tegel **IAQ** bovenaan de omgevingswaarden. Hij toont de waarde met zijn bandlabel, zoals **120 (Licht vervuild)**, in de kleur van de band, met een verloopbalk die aangeeft waar de waarde op de schaal valt. Tik erop om de legenda te openen.
 
@@ -96,7 +100,7 @@ De indexen komen eerst, dan CO₂, dan de ruwe fijnstofwaarden: AQI, VOC-index, 
 | CO₂-temperatuur | °C / °F | Temperatuur die de CO₂-sensor zelf meldt (bijv. SCD4x) |
 | CO₂-luchtvochtigheid | % | Relatieve luchtvochtigheid die de CO₂-sensor meldt |
 
-CO₂-metingen zijn op ernst gekleurd, zodat je de luchtkwaliteit in één oogopslag kunt aflezen:
+CO₂-metingen zijn op ernst gekleurd, zodat je de luchtkwaliteit in één oogopslag kunt aflezen. De donkere modus gebruikt lichtere tinten van dezelfde kleuren:
 
 | Band | CO₂-bereik (ppm) | Kleur |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂-metingen zijn op ernst gekleurd, zodat je de luchtkwaliteit in één oogop
 De rij **Luchtkwaliteitsmetingen** staat altijd op het detailscherm van de node; de grafiekknop verschijnt zodra de node luchtkwaliteitstelemetrie heeft gemeld. In de weergave Luchtkwaliteit kun je:
 
 - Een **tijdsbestek** voor de grafieken kiezen. Fijnstofwaarden delen één as die zo is geschaald dat nulwaarden zichtbaar blijven, en CO₂ heeft een eigen as rechts, zodat die de andere waarden niet platdrukt.
-- Filteren met **metriekchips** — alleen metingen met gegevens worden getoond. Zolang het logboek een AQI heeft, begint de grafiek bij de indexen en CO₂, en blijven de fijnstofwaarden uit de grafiek en uit de logregels die een AQI hebben. Een chip die je aan- of uitzet, blijft zo staan de volgende keer dat je de weergave opent; de legendachips van de omgevingsgrafiek werken op dezelfde manier.
+- Filter met **meetchips** — alleen metingen met gegevens worden getoond. Zolang het logboek een AQI heeft, begint de grafiek bij de indexen en CO₂, en blijven de fijnstofmetingen uit de grafiek en uit de logregels met een AQI. Als alleen AQI, VOC, NOx of CO₂ in de grafiek staat, arceren de ernstbanden de achtergrond. Een chip die je aan of uit zet, blijft zo de volgende keer dat je de weergave opent; de legenda-chips van de Environment-grafiek werken op dezelfde manier.
 - Tik op de tegel **AQI**, **VOC-index** of **NOx-index** op het detailscherm van de node om de legenda te openen.
 - **Vernieuwen / opvragen** van de nieuwste luchtkwaliteitstelemetrie.
 - **Exporteren naar CSV** voor analyse in een spreadsheet.
@@ -141,7 +145,7 @@ Signaalkwaliteit wordt beoordeeld op basis van de **SNR ten opzichte van de demo
 
 Zie [De signaalmeter begrijpen](signal-meter) voor de volledige uitleg.
 
-Lokale statistieken van je verbonden node worden ook in Signaalkwaliteit getoond wanneer ze beschikbaar zijn. Deze logboeken bevatten de ruisvloer, verkeerstellers, relaytellers, aantallen online nodes en uptime. De ruisvloergrafiek gebruikt een gestippelde referentielijn op −85 dBm om een drukke RF-omgeving te herkennen.
+Lokale statistieken van je verbonden node worden ook in Signal Quality getoond, als die beschikbaar zijn. Deze logboeken bevatten ruisvloer, verkeerstellers, relaistellers, aantallen online nodes en uptime. De grafiek van de ruisvloer gebruikt een gestreepte referentielijn bij −85 dBm om een drukke RF-omgeving te herkennen. Waar SNR in de grafiek staat, markeren gelabelde lijnen waar de beoordelingen Good, Fair en Bad beginnen voor je LoRa-preset.
 
 - **Opvragen** — vraag de verbonden node om een nieuw rapport met lokale statistieken
 - **Wissen** — verwijder de logboeken met lokale statistieken van die node
@@ -198,7 +202,7 @@ Toont welke nodes een bepaalde node rechtstreeks kan horen, handig om de topolog
 
 ## Hostmetingen
 
-Nodes die MT_SW op een Linux-host draaien, zoals een Raspberry Pi, melden de gezondheid van de host zelf — vrij geheugen, vrije schijfruimte, belasting over één, vijf en vijftien minuten, en hoe lang de host al aan staat. De rij **Hostmetingen** staat altijd vermeld; de grafiekknop verschijnt zodra een node ze heeft gemeld.
+Nodes die MT_SW op een Linux-host draaien, zoals een Raspberry Pi, melden de eigen gezondheid van de host — vrij geheugen, vrije schijfruimte, belastingsgemiddelden over één, vijf en vijftien minuten, en hoe lang de host al draait. Een belastingsbalk is vol bij een belasting van 1,00. De rij **Host Metrics** staat altijd in de lijst; de grafiekknop verschijnt zodra een node ze heeft gemeld.
 
 ## PAX-metingen
 

@@ -534,8 +534,6 @@
     <string name="sniffer_warning_accept">Włącz</string>
     <string name="sniffer_warning_cancel">Anuluj</string>
     <string name="sniffer_warning_compatibility">UWAGA: Wymaga brandowanej aplikacji i firmware MT_SW. Inne kombinacje mogą zawiesić węzeł.</string>
-    <string name="debug_store_logs_summary">Wyłącz, aby pominąć zapisywanie logów na dysku</string>
-    <string name="debug_store_logs_title">Przechowuj logi sieci</string>
     <string name="debug_info_title">O tym ekranie</string>
     <string name="debug_info_body">Pakiety\nKażdy pakiet, który radio przekazało do aplikacji. Zębatka służy do filtrowania, a kosz do usunięcia listy.\n\nLogi aplikacji\nKomunikaty zapisywane przez samą aplikację. Przydają się, gdy coś w aplikacji nie działa.\n\nLogi urządzenia\nTekst, który radio wypisuje na swoim porcie szeregowym. Najpierw włącz „Debug Logs” w ustawieniach bezpieczeństwa urządzenia. Przez Bluetooth działa to z każdym firmware; przez Wi-Fi i USB tylko z firmware MT_SW.</string>
     <string name="show_node_links_summary">Rysuje linie między węzłami, które wymieniają pakiety: raporty sąsiadów, wyznaczanie trasy i bezpośrednie odbiory.</string>
@@ -5628,4 +5626,25 @@
     <string name="desktop_tray_status_battery">Bateria %1$d%</string>
     <string name="desktop_tray_status_unread">Nieprzeczytane: %1$d</string>
     <string name="xr_panel_open">Otwórz w panelu</string>
+    <string name="a11y_node_muted">wyciszony</string>
+    <string name="chart_series_summary">%1$s: ostatnio %2$s, najmniej %3$s, najwięcej %4$s</string>
+    <string name="connection_phase_handshake_channels">Wczytywanie kanałów</string>
+    <string name="connection_phase_handshake_module_config">Wczytywanie ustawień modułów</string>
+    <string name="connection_phase_handshake_nodes_of">Wczytywanie listy węzłów (%1$d z %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Wczytywanie listy węzłów (%1$d)</string>
+    <string name="debug_log_connected">Połączono %1$s</string>
+    <string name="debug_log_replay">Ponownie przesłane przez urządzenie</string>
+    <string name="debug_logcat_status_empty">Nie zebrano logów aplikacji dla tego procesu. Mógł zostać uruchomiony ponownie albo jego logi zostały już nadpisane.</string>
+    <string name="debug_logcat_status_failed">Nie udało się zebrać logów (kod błędu %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Zbieranie logów skończyło się, zanim odczytano całość. Poniższe wpisy mogą być obcięte.</string>
+    <string name="debug_logcat_status_timed_out">Zbieranie logów przerwano przed końcem. Poniższe wpisy mogą być niepełne.</string>
+    <string name="debug_logcat_status_unstartable">Na tym urządzeniu nie można uruchomić zbierania logów.</string>
+    <string name="discovery_export_failed">Nie udało się zapisać raportu</string>
+    <string name="log_retention_off">Nie zapisuj</string>
+    <string name="log_retention_off_confirm">To trwale usunie zapisane logi ramek wszystkich twoich urządzeń i przestanie zapisywać nowe. Z tych logów powstają wykresy węzłów, ślady pozycji i trasy.</string>
+    <string name="metrics_export_failed">Eksport się nie udał</string>
+    <string name="metrics_export_failed_detail">Nie udało się zapisać pliku.</string>
+    <string name="mqtt_server_not_mqtt">Serwer nie odpowiedział jako MQTT. Sprawdź adres brokera, port i ustawienie TLS.</string>
+    <string name="telemetry_history_cut">Pokazano %1$d najnowszych odczytów. W logu ramek mogą być starsze.</string>
+    <string name="traceroute_round_trip_description">Czas w sekundach od wysłania zapytania o trasę do otrzymania odpowiedzi.</string>
 </resources>

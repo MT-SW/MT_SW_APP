@@ -581,8 +581,6 @@
 
 
 
-
-
     <string name="device">Urządzenie</string>
 
 
@@ -5443,6 +5441,27 @@
     <string name="ai_desc_18">Mały model od Microsoftu. Ciekawostka do własnych testów: szybki, ale słaby po polsku.</string>
     <string name="ai_desc_19">Duży model od Mistral AI. Ciekawostka do własnych testów: wymaga dużo pamięci.</string>
     <string name="ai_desc_20">Model od Allen AI, który w trakcie pracy używa tylko części siebie (1 mld z 7 mld parametrów). Ciekawostka do własnych testów: sprawdzony na NPU Snapdragona, słaby po polsku.</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

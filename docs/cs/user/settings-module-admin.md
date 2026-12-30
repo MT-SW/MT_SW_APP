@@ -2,7 +2,7 @@
 title: Nastavení — Moduly a správa
 parent: Průvodce uživatele
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Nastavte volitelné moduly funkcí (MQTT, telemetrie, předpřipravené zprávy, TAK a další) a provádějte správu zařízení.
 aliases:
   - modules
@@ -277,7 +277,7 @@ Vzdálená správa mění nastavení jiného uzlu přes mesh. Cílový uzel mus�
 
 ### Akce zařízení
 
-**Nastavení → Správa** obsahuje jednorázové akce, každou za potvrzovacím dialogem:
+**Nastavení → Správa** obsahuje jednorázové akce, každou za potvrzovacím dialogem, který uvádí uzel, na který bude působit:
 
 | Akce | Co dělá |
 |---|---|
@@ -303,7 +303,8 @@ ne nastavení uzlu.
 
 - **Zálohovat data aplikace** uloží tato data do souboru pojmenovaného podle uzlu a data. Obsahuje také výlety s fotkami, zapamatované výsledky plánovače, historii zařízení, uložené oblasti šíření, importované vrstvy mapy a konverzace a paměť asistenta. Obnovení je přidá zpět a ostatní nesmaže (seznam výsledků plánovače a historie stejného zařízení se berou ze zálohy). Stažené mapy, terén, budovy a modely do ní nepatří.
 - **Obnovit data aplikace** nahradí zprávy a uzly aplikace pro daný uzel zálohou, po potvrzení.
-  Přijme jen nepoškozenou zálohu vytvořenou aplikací se stejnou verzí databáze.
+  potvrzení. Přijme nepoškozenou zálohu z této verze aplikace nebo starší, ale ne
+  z verze s novější databází.
   Obnovení se projeví, až aplikaci restartujete a znovu se připojíte k danému uzlu.
 
 Obě akce nejdříve po dotazu odpojí uzel a pracují s daty uzlu, ke kterému bylo připojeno.
@@ -350,8 +351,8 @@ Obsahuje v tomto pořadí:
 - **Jazyk**, **Motiv** a **Jednotky**. Kromě světlého, tmavého a dynamického má **Motiv** dva **černobílé motivy** (světlý: bílé pozadí a tmavý text, tmavý: černé pozadí a světlý text). V nich je celé vnitřní rozhraní aplikace ve stupních šedé, včetně síly signálu, grafů, barev uzlů a mapy. Dialogy a nabídky mohou stále zobrazovat několik barev. **Jednotky** jsou metrické, imperiální, nebo podle systému, a
   je to položka, na kterou vás odkazuje [Jednotky a místní nastavení](units-and-locale).
 - **Zobrazit úplná časová razítka zpráv**.
-- **Limit mezipaměti databáze zařízení**, který určuje, kolik historie se uchovává.
-- **Exportovat pakety dosahu**, **Exportovat všechny pakety** a **Exportovat databázi uzlů**.
+- **Limit mezipaměti databáze zařízení**, který určuje, kolik databází rádií zůstane na tomto zařízení. Po překročení limitu se smaže databáze rádia, které se nejdéle nepoužívalo, včetně zpráv.
+- **Exportovat pakety testu dosahu**, **Exportovat všechny pakety** a **Exportovat databázi uzlů**. Oba soubory paketů končí sloupci **link**, **connected** a **replay**: jak bylo rádio připojeno, kdy to připojení začalo a zda rádio paket zachytilo dříve, než se k němu aplikace připojila. U řádků zapsaných verzí před 2.8.7 jsou prázdné.
 - **Rozložení uzlů** — kolik podrobností ukazuje každý řádek seznamu uzlů.
 - **Zřízení Wi-Fi pro mPWRD-OS** — viz [Připojení](connections).
 - **Filtr zpráv** — skryje příchozí zprávy, které obsahují slova, jež zadáte.

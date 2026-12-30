@@ -1,7 +1,12 @@
-# 7 | Versio v7 (2.8.6)
+# 7 | Versio v7 (2.8.7)
 ## new | Uudet toiminnot
 - **Omat laitekuvat.** Sovellukseen on sisäänrakennettu omat laitepiirroksemme, eikä se enää lataa kuvia internetistä. Kuvan napauttaminen solmun tiedoissa näyttää sen koko näytön kokoisena (joillakin laitteilla etu- ja takapuoli).
 - **Salasana Multiplexer TCP/BT:lle (oletuksena pois).** MT_SW-toiminnot → Yhteyskeskus → Multiplexer TCP/BT → „Käyttösalasana“. MT_SW-sovellukset, viralliset sovellukset ja virallinen verkkosivu pyytävät sitä itse; muut ohjelmat eivät ehkä osaa tätä, jolloin ne eivät yhdistä.
+- **Pakettiloki näyttää yhteyden.** Jokainen merkintä kertoo, tuliko paketti Bluetoothin, verkon vai kaapelin kautta, milloin yhteys alkoi ja kuuliko radio paketin ennen kuin sovellus yhdistyi.
+- **Kaaviot (kaikki versiot):** aukko, kun solmu oli hiljaa, väreillä merkityt arviointialueet kaavioissa, joissa on rajoja, kaavioiden kuvaukset ruudunlukijoille ja vienti jokaisella mittausnäytöllä.
+- **70 mm nimilaatta** Niimbot B1 -tulostimelle.
+- **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
+- **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
 - Solmun tiedoista on poistettu kauppalinkkejä sisältänyt ”Haluan tällaisen” -osio.
 - Näkymä ”Laitteen linkit” on poistettu asetuksista.
@@ -10,6 +15,12 @@
 - Viestikenttä on kirjoittaessa vähemmän läpinäkyvä.
 - Solmukortti: „Vain kuvakkeet (ilman tekstejä)“ kattaa nyt myös hypyt ja kanavan, ja kun tila loppuu, tekstit poistuvat ja kanava jää hyppyjen riville. Solmun asettelun esikatselu näyttää, mitä laitteen kautta solmu saavuttaa.
 - Laitteiden 3D-mallit poistettiin yhdessä koon vertailuun käytetyn banaanin kanssa (kaikki mallien oikeudet pidätetään). Laitenäytön esikatselu ilman omaa väripalettia on nyt mustavalkoinen.
+- Säilytysluettelon ”Älä tallenna” sammuttaa pakettilokin; ”Tyhjennä lokit” tyhjentää kaikkien radioiden lokit.
+- Telemetriakaaviot ja viennit kattavat uusimmat 10 000 lukemaa 5 000:n sijaan, ja mittausnäytöt avautuvat kevyemmin.
+- Yhdistäessä näet, mitä ladataan ja kuinka monta solmua on jo saapunut.
+- Kaasuvastus näytetään yksikössä kΩ.
+- Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
+- Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
 - Keskustelu (kaikki versiot): kun avaat keskustelun, vain uudet viestit liukuvat esiin yksi kerrallaan omien väliin lähetettyjen viestien kanssa; jo luetut eivät enää liiku uudelleen.
 - Signaali arvioidaan kaikkialla kuten solmulistassa, radion presetin ja asetusten mukaan (myös manuaalisten), kiinteiden rajojen sijaan: verkon kunnossa ja sen raportissa, kartan SNR-reitillä, KML-tiedostossa ja horisonttinäkymässä.
@@ -20,6 +31,13 @@
 - Tietokone: ikkunavirheen jälkeen sovellus rakentaa ikkunan uudelleen eikä näytä ”Unknown error” -ilmoitusta ja jätä ikkunaa päivittämättä.
 - Selain: laitekuvat eivät enää tule mustina.
 - Tietokone: tarkkuuden muuttaminen, näytön irrottaminen tai ikkunan vaihtaminen ei enää jumita sovellusta, ikkuna ei avaudu pikkuruisena eikä suuri tietomäärä hidasta käynnistystä.
+- MQTT-välityspalvelin ei enää katkea näytön ollessa pois päältä (Android).
+- Vanhemmalla versiolla tehty sovelluksen tietojen varmuuskopio voidaan palauttaa.
+- Asetusten ja kanavien tuonti ei enää muuta laitteen läpinäkyvää tilaa.
+- Traceroute-kartta ei enää jäädy suuressa mesh-verkossa, eikä mittakaavapalkki ole enää piilossa kartan työkalurivin alla.
+- Lokien vienti ei enää kuluta muistia, ja epäonnistunut vienti tai raportti näyttää viestin.
+- Viestin toimintoikkuna pysyy auki, kun uusi viesti saapuu.
+- Solmun näyttö päivittyy jälleen reaaliajassa yhdistämisen jälkeen.
 # 6 | Versio v6 (2.8.6)
 ## new | Uudet toiminnot
 - **Erillinen ikkuna laitteelle (tietokone ja selain).** Tallennetun laitteen kortin alla kohdassa „Yhdistä“ on „Avaa erillisessä ikkunassa“ (selaimessa „Avaa uudessa välilehdessä“): koko sovellus laitteen kanssa, omilla asetuksilla ja historialla, jotka voivat alkaa päänäkymän kopiolla. Yksi laite toimii kerrallaan vain yhdessä ikkunassa. Ei testattu laitteella. Niin kauan kuin se on auki näin, sitä ei voi valita eikä yhdistää mihinkään muualle (sen kohdalla lukee „Avoinna erillisessä ikkunassa“). Kun tuo ikkuna tai välilehti on suljettu, laitteen voi valita päänäkymässä uudelleen (kun „Katkaise yhteys“ on painettu, pysyy irrotettuna). Tällaisen laitteen kortissa on kaksi painiketta: punainen „Sulje ikkuna“ ja „Katkaise yhteys“, joka katkaisee yhteyden ja sulkee tuon ikkunan. Tekoälymallit moottoreineen sekä ladattu maasto ja rakennukset ovat kaikkien ikkunoiden yhteisiä, joten mitään ei ladata kahdesti; erillisessä ikkunassa poistaminen kysyy ensin vahvistusta. Yhdessä ikkunassa ladattu malli näkyy heti muissa, ja mallia, jota toinen ikkuna käyttää, ei voi poistaa. Päänäkymän „Tyhjennä kaikki sovelluksen tiedot“ varoittaa auki olevista erillisistä ikkunoista ja sulkee ne ennen poistamista. Erillinen ikkuna näyttää samat kolme paikkaa kuin päänäkymä (vain katseluun), eikä erikseen avatun laitteen lukemattomia viestejä lasketa päänäkymässä. Erillisessä ikkunassa ei ole laitelistaa eikä se lisää mitään: sen laitteella on vain „Sulje ikkuna“ ja „Katkaise yhteys“, ja päänäkymä hallitsee kaikkea. „Katkaise yhteys“ erillisessä ikkunassa sulkee sen myös; katkennut yhteys ei. Ikkunassa parhaillaan näkyvällä laitteella ei ole painiketta „Avaa erillisessä ikkunassa“. Muiden laitteiden kohdalla jokainen ikkuna näyttää, missä ne ovat juuri nyt: näytetään päänäkymässä tai toisessa ikkunassa, toimivat taustalla tai ovat irrotettuina. Päänäkymä pitää yhteyden laitteeseen aina, ja erillinen ikkuna käyttää sitä sen kautta, joten ikkunan avaaminen tai sulkeminen ei irrota laitetta koskaan. Päänäkymän on pysyttävä auki, ja radion laiteohjelmisto päivitetään päänäkymästä.

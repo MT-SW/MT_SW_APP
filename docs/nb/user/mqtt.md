@@ -2,7 +2,7 @@
 title: MQTT
 parent: Brukerveiledning
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bro mesh-nettet ditt til internett — oppsett av MQTT-megler, krypteringslag og kartrapportering.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ lagrer. Den krever at LoRa-regionen er satt. Uten posisjon, eller på skrivebord
 Hvis noden din ikke har internett selv, kan den bruke appen som sin MQTT-gateway. Slå på **MQTT aktivert** og **MQTT-klientproxy** i modulkonfigurasjonen. Appen videreformidler da MQTT-trafikk mellom noden og megleren over telefonens eller datamaskinens internettforbindelse.
 
 Bryteren **MQTT-proxy i denne appen** øverst på MQTT-innstillingsskjermen viser om denne videreformidleren kjører, og lar deg stanse den (eller starte den på nytt) med en gang, uten å redigere og lagre MQTT-konfigurasjonen til noden på nytt. Et rotemne som inneholder `+` eller `#`, stopper videreformidleren med **MQTT stoppet: rotemnet inneholder + eller #. Fjern det i MQTT-innstillingene.** Fjern tegnet, lagre MQTT-innstillingene, og slå videreformidleren på igjen når noden har koblet til på nytt.
+
+På Android holder appen telefonen våken mens reléet er koblet til brokeren, slik at meldinger fortsatt videreformidles med skjermen av. Dette bruker mer batteri. Slå av bryteren når du ikke trenger reléet.
 
 ### Standard offentlig megler
 

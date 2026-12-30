@@ -29,7 +29,7 @@
     <string name="a11y_node_signal">信号 %1$s</string>
     <string name="a11y_nodes_at_hop">ホップ %1$d：%2$d ノード</string>
     <string name="a11y_temperature">温度</string>
-    <string name="about">概要</string>
+    <string name="about">アプリについて</string>
     <string name="accept">同意</string>
     <string name="acknowledgements">謝辞</string>
     <!-- ACTION -->
@@ -44,14 +44,14 @@
     <string name="action_toggle_translation">原文と翻訳を切り替え</string>
     <string name="action_translate_message">メッセージを翻訳</string>
     <string name="actions">アクション</string>
-    <string name="adc_multiplier_override">ADC倍率のオーバーライド</string>
+    <string name="adc_multiplier_override">ADC 倍率の上書き</string>
     <!-- ADD -->
     <string name="add">追加</string>
     <string name="add_a_note">プライベートメモを追加…</string>
     <string name="add_custom_tile_source">ネットワークタイルのソースを追加</string>
     <string name="add_favorite">お気に入りに追加</string>
     <string name="add_layer">レイヤーを追加</string>
-    <string name="add_local_mbtiles_file">ローカル MBTiles ファイルを追加する</string>
+    <string name="add_local_mbtiles_file">ローカル MBTiles ファイルを追加</string>
     <string name="add_network_device">追加</string>
     <string name="add_network_device_manually">手動でデバイスを追加…</string>
     <string name="add_network_layer">ネットワークレイヤーを追加</string>
@@ -62,23 +62,23 @@
     <string name="advanced_device_gps">高度なデバイス GPS</string>
     <string name="advanced_title">詳細設定</string>
     <!-- AIR -->
-    <string name="air_quality">空気質</string>
-    <string name="air_quality_icon">空気品質アイコン</string>
-    <string name="air_quality_metrics_log">空気品質メトリクスのログ</string>
-    <string name="air_util_definition">過去1時間以内に送信に使用された通信時間の割合。</string>
+    <string name="air_quality">大気質</string>
+    <string name="air_quality_icon">大気質アイコン</string>
+    <string name="air_quality_metrics_log">大気質メトリクスのログ</string>
+    <string name="air_util_definition">過去 1 時間に送信で使った電波利用時間の割合。</string>
     <string name="air_utilization">AirUtil</string>
     <string name="alert_bell_text">アラートベル！</string>
-    <string name="all_time">すべて</string>
+    <string name="all_time">全期間</string>
     <string name="allow_input_source">入力ソースを許可</string>
     <string name="allow_undefined_pin_access">未定義のピンへのアクセスを許可</string>
     <string name="alt">高度</string>
-    <string name="altitude">標高</string>
+    <string name="altitude">高度</string>
     <string name="ambient_lighting">環境照明</string>
     <string name="ambient_lighting_config">環境照明設定</string>
-    <string name="analytics_notice">Android アプリの改善に役立てるため、分析データを収集します（ご協力ありがとうございます）。ユーザー行動に関する匿名化された情報を受け取ります。これにはクラッシュレポートやアプリ内で使用された画面などが含まれます。</string>
+    <string name="analytics_notice">Android アプリの改善に役立てるため、分析データを収集します（ご協力ありがとうございます）。受け取るのは、クラッシュレポートやアプリで使用した画面など、利用状況に関する匿名化された情報です。</string>
     <string name="analytics_okay">分析とクラッシュレポートを許可する。</string>
     <string name="analytics_platforms">分析プラットフォーム：</string>
-    <string name="any">すべて</string>
+    <string name="any">指定なし</string>
     <!-- APP -->
     <string name="app_functions_get_channel_info">チャンネル情報を取得</string>
     <string name="app_functions_get_device_status">デバイスの状態を取得</string>
@@ -89,7 +89,7 @@
     <string name="app_functions_get_recent_messages">最近のメッセージを取得</string>
     <string name="app_functions_get_unread_summary">未読の概要を取得</string>
     <string name="app_functions_master_summary">システムの AI アシスタント（例：Gemini）がメッシュ機能を検出して使用できるようにします</string>
-    <string name="app_functions_master_toggle">AI へのアクセスを許可</string>
+    <string name="app_functions_master_toggle">AI からのアクセスを許可</string>
     <string name="app_functions_read_section">読み取り機能</string>
     <string name="app_functions_send_message">メッセージを送信</string>
     <string name="app_functions_settings">システム AI</string>
@@ -97,7 +97,7 @@
     <string name="app_functions_write_section">書き込み機能</string>
     <string name="app_notifications">アプリ通知</string>
     <string name="app_settings">アプリ</string>
-    <string name="app_too_old">アプリを更新して下さい。</string>
+    <string name="app_too_old">アプリの更新が必要です</string>
     <string name="app_version">バージョン</string>
     <string name="apply">適用</string>
     <!-- AQI -->
@@ -112,8 +112,8 @@
     <string name="are_you_sure">よろしいですか？</string>
     <string name="are_you_sure_change_default">デフォルトチャンネルに変更しますか？</string>
     <string name="audio">オーディオ</string>
-    <string name="audio_config">音声設定</string>
-    <string name="available_pins">使用可能な端子</string>
+    <string name="audio_config">オーディオ設定</string>
+    <string name="available_pins">使用可能なピン</string>
     <string name="back">戻る</string>
     <string name="backup_keys">鍵をバックアップ</string>
     <string name="backup_keys_confirmation">公開鍵と秘密鍵を、このデバイスの安全な暗号化ストレージに保存します。</string>
@@ -133,12 +133,12 @@
     <string name="bluetooth_feature_discovery_description">近くにあるMT互換デバイスを探して識別します。</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_scan_location_services_disabled">位置情報サービスがオフです。近くのデバイスをスキャンするには、オンにしてください。</string>
-    <string name="bluetooth_scan_missing_permission">Bluetooth のスキャンには権限が必要です。「近くのデバイス」（または位置情報）の権限を許可してください。</string>
+    <string name="bluetooth_scan_missing_permission">Bluetooth のスキャンには権限が必要です。デバイスを見つけるには、「付近のデバイス」（または位置情報）の権限を許可してください。</string>
     <string name="bluetooth_scan_start_failed">Bluetooth スキャンを開始できませんでした。もう一度お試しください。問題が続く場合は Bluetooth をオフ/オンしてください。</string>
     <string name="bonding_failed_permissions">ペアリングに失敗しました。付近のデバイスの権限を許可して、もう一度お試しください。</string>
     <string name="bonding_failed_retry">ペアリングが完了しませんでした。もう一度ペアリングしてください。</string>
     <string name="bottom_nav_settings">設定</string>
-    <string name="busy_noise_floor">ビジーフロア</string>
+    <string name="busy_noise_floor">混雑の目安</string>
     <string name="calculating">計算中…</string>
     <string name="call_sign">コールサイン</string>
     <string name="camera_permission">カメラの権限</string>
@@ -149,10 +149,10 @@
     <string name="canned_message">定型メッセージ</string>
     <string name="canned_message_config">定型メッセージ設定</string>
     <string name="canned_message_enabled">定型メッセージを有効化</string>
-    <string name="cant_change_no_radio">デバイスが未接続のため、チャンネルが変更できませんでした。もう一度やり直してください。</string>
+    <string name="cant_change_no_radio">無線機がまだ接続されていないため、チャンネルを変更できませんでした。もう一度お試しください。</string>
     <string name="cant_shutdown">このデバイスでシャットダウンはサポートされていません</string>
     <!-- CARDINAL -->
-    <string name="ch_util_definition">現在のチャンネルの使用率。正常な送信（TX）、正常な受信（RX）、および不正な受信 (ノイズ)を含みます。</string>
+    <string name="ch_util_definition">現在のチャンネルの使用率。正常な送信（TX）、正常な受信（RX）、不正な受信（ノイズ）を含みます。</string>
     <!-- CHANNEL -->
     <string name="channel">Ch</string>
     <string name="channel_1">チャンネル 1</string>
@@ -164,7 +164,7 @@
     <string name="channel_7">チャンネル 7</string>
     <string name="channel_8">チャンネル 8</string>
     <string name="channel_features">チャンネル機能</string>
-    <string name="channel_invalid">このチャンネルURLは無効なため使用できません</string>
+    <string name="channel_invalid">このチャンネル URL は無効なため使用できません</string>
     <string name="channel_name">チャンネル名</string>
     <string name="channel_url">チャンネル URL</string>
     <string name="channel_utilization">ChUtil</string>
@@ -179,7 +179,7 @@
     <string name="chirpy_error_model_unavailable">バッテリーを充電中か、ファームウェアをまだダウンロード中です！🔋 同期して起動するまで少し待ってください！</string>
     <string name="chirpy_error_token_budget_exceeded">そのペイロードは送信容量に対して大きすぎます！📱 メッセージを短くして、スムーズにルーティングできるようにしてみてください。</string>
     <string name="chirpy_error_unknown">おっと！ひどいパケット損失か信号干渉が発生しました！📡 そのクエリを再送信して、通るか試してみましょう。</string>
-    <string name="chirpy_error_unsupported_flavor">このアプリのフレーバーでは限られた周波数で動作しています！🔌 AI Core が完全に統合されたバージョンをお試しください。</string>
+    <string name="chirpy_error_unsupported_flavor">このバージョンのアプリでは、使える周波数が限られています！🔌 AI Core に完全対応したバージョンをお試しください。</string>
     <string name="chirpy_error_unsupported_platform">しまった！このプラットフォームではアンテナが接続を確立できないようです。📡 ハードウェアの互換性を再確認してください！</string>
     <string name="chirpy_intro">こんにちは！📡 Chirpy です。デバイス上で動く MT_SW_APP アシスタントです！セットアップ、設定、トラブルシューティング、メッシュネットワークのヒントについてお手伝いできます。何をお手伝いしましょうか？</string>
     <string name="chirpy_ready">Chirpy に質問</string>
@@ -189,17 +189,17 @@
     <string name="choose_contrast">コントラストレベル</string>
     <string name="choose_theme">テーマを選択</string>
     <!-- CLEAN -->
-    <string name="clean_node_database_confirmation">データベースから %1$d 個のノードを削除します。この操作は取り消せません。</string>
+    <string name="clean_node_database_confirmation">データベースから %1$d 台のノードを削除します。この操作は取り消せません。</string>
     <string name="clean_node_database_description">注意：アプリ内およびデバイス上のデータベースからノードを削除します。\n選択は累積されます。</string>
     <string name="clean_node_database_title">ノードデータベースをクリーンアップ</string>
-    <string name="clean_nodes_older_than">最終確認が %1$d 日より前のノードをクリーンアップ</string>
+    <string name="clean_nodes_older_than">最終受信から %1$d 日を超えたノードをクリーンアップ</string>
     <string name="clean_now">今すぐクリーンアップ</string>
     <string name="clean_unknown_nodes">不明なノードのみをクリーンアップ</string>
     <!-- CLEAR -->
-    <string name="clear">削除</string>
+    <string name="clear">クリア</string>
     <string name="clear_selection">選択を解除</string>
     <string name="clear_time_zone">タイムゾーンをクリア</string>
-    <string name="client_notification">クライアント通知</string>
+    <string name="client_notification">お知らせ</string>
     <string name="close">閉じる</string>
     <string name="close_selection">選択を閉じる</string>
     <!-- CO2 -->
@@ -226,19 +226,19 @@
     <string name="compass_title">コンパス</string>
     <string name="compass_uncertainty">推定範囲：\u00b1%1$s（\u00b1%2$s）</string>
     <string name="compass_uncertainty_unknown">推定範囲：精度不明</string>
-    <string name="compromised_keys">危殆化した鍵が検出されました。再生成するには OK を選択してください。</string>
+    <string name="compromised_keys">安全でない鍵が見つかりました。OK を選択すると再生成します。</string>
     <!-- CONFIG -->
-    <string name="config_device_ledHeartbeatEnabled_summary">デバイスの点滅するLEDを制御します。ほとんどのデバイスでは、最大4つあるLEDのうちの1つを制御します。充電用LEDとGPS用LEDは制御できません。</string>
+    <string name="config_device_ledHeartbeatEnabled_summary">デバイスの点滅する LED を制御します。ほとんどのデバイスでは、最大4つある LED のうちの1つを制御します。充電用 LED と GPS 用 LED は制御できません。</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">ユーザーボタンをトリプルクリックすると、プライマリチャンネルに位置情報を送信します。</string>
     <string name="config_device_tzdef_summary">デバイスの画面とログ上の日付のタイムゾーン。</string>
     <string name="config_device_use_phone_tz">スマートフォンのタイムゾーンを使用</string>
-    <string name="config_lora_modem_preset_licensed_summary">このリージョンのプリセットは、免許を持つ（アマチュア無線）運用者専用です。選択するには、ユーザー設定で「免許制アマチュア無線（Ham）」を有効にしてください。</string>
+    <string name="config_lora_modem_preset_licensed_summary">このリージョンのプリセットは、免許を持つ（アマチュア無線）運用者専用です。選択するには、ユーザー設定で「アマチュア無線従事者（ハム／HAM）」を有効にしてください。</string>
     <string name="config_lora_modem_preset_summary">使用できるモデムのプリセットです。MT_SW_FIRMWARE の初期設定のプリセットは Narrow Fast（ナロー・ファスト）です。</string>
-    <string name="config_lora_region_summary">無線デバイスを使用される地域を指定してくだい。</string>
-    <string name="config_network_udp_enabled_summary">UDP 経由でローカルネットワーク上のパケットのブロードキャスト通信を有効にする。</string>
+    <string name="config_lora_region_summary">無線機を使用する地域。</string>
+    <string name="config_network_udp_enabled_summary">UDP によるローカルネットワークでのパケットのブロードキャストを有効にします。</string>
     <string name="config_saved_restarting">ノードが再起動しており、しばらく接続できなくなります。</string>
     <string name="config_security_private_key">リモートデバイスとの共有鍵を作成するために使用されます。</string>
-    <string name="config_security_public_key">秘密鍵から生成され、メッシュ上の他のノードに送信されて、共有秘密鍵を計算できるようにします。</string>
+    <string name="config_security_public_key">秘密鍵から生成されます。メッシュ上の他のノードに送信され、相手が共有秘密鍵を計算できるようにします。</string>
     <string name="configuration">設定</string>
     <string name="configure_bluetooth_permissions">Bluetooth の権限を設定</string>
     <string name="configure_critical_alerts">重要なアラートを設定</string>
@@ -246,10 +246,10 @@
     <string name="configure_notification_permissions">通知の権限を設定</string>
     <string name="connect">接続</string>
     <string name="connect_radio_for_remote_admin">リモートノードを管理するには、無線機に接続してください。</string>
-    <string name="connected">接続済</string>
+    <string name="connected">接続済み</string>
     <string name="connected_device">接続中のデバイス</string>
     <string name="connected_sleeping">デバイスに接続していますが、スリープ状態です。</string>
-    <string name="connecting">接続中</string>
+    <string name="connecting">接続しています</string>
     <!-- CONNECTION -->
     <string name="connection_failed">接続に失敗しました</string>
     <string name="connection_status">現在の接続：</string>
@@ -261,38 +261,36 @@
     <string name="conversations">会話</string>
     <string name="copy">コピー</string>
     <string name="create_your_own_networks">独自のネットワークを作成</string>
-    <string name="critical_alert">緊急アラート！</string>
+    <string name="critical_alert">重要なアラート！</string>
     <string name="critical_alerts">重要なアラート</string>
-    <string name="critical_alerts_dnd_request_text">「サイレント」モードのときでも SOS メッセージなどの重要なアラートを確実に受け取るには、特別な権限を許可する必要があります。通知設定で有効にしてください</string>
+    <string name="critical_alerts_dnd_request_text">「サイレント」モードのときでも SOS メッセージなどの重要なアラートを確実に受け取るには、特別な権限を許可する必要があります。通知設定で有効にしてください。</string>
     <string name="current">電流</string>
     <string name="currently">現在：</string>
     <string name="date">日付</string>
     <string name="dbm_value">%1$d dBm</string>
     <!-- DEBUG -->
     <string name="debug">デバッグ</string>
-    <string name="debug_active_filters">適用中のフィルタ</string>
+    <string name="debug_active_filters">適用中のフィルター</string>
     <string name="debug_clear">ログをクリア</string>
-    <string name="debug_clear_logs_confirm">デバイスからすべてのログパケットとデータベースのエントリを削除します。これは完全なリセットであり、元に戻せません。</string>
+    <string name="debug_clear_logs_confirm">すべての無線機について、保存済みのパケットログを完全に削除します。ノードのグラフ、位置の軌跡、ルート追跡は、このログから作られています。</string>
     <string name="debug_decoded_payload">デコードされたペイロード：</string>
     <string name="debug_default_search">ログ内で検索…</string>
     <string name="debug_export_failed">ログファイルの書き込みに失敗しました：%1$s</string>
-    <string name="debug_export_success">%1$d ログをエクスポートしました</string>
-    <string name="debug_filter_add">フィルタ追加</string>
-    <string name="debug_filter_add_custom">カスタムフィルタを追加</string>
-    <string name="debug_filter_clear">すべてのフィルタをクリア</string>
-    <string name="debug_filter_preset_title">プリセットフィルタ</string>
-    <string name="debug_filters">フィルタ</string>
+    <string name="debug_export_success">%1$d 件のログをエクスポートしました</string>
+    <string name="debug_filter_add">フィルターを追加</string>
+    <string name="debug_filter_add_custom">カスタムフィルターを追加</string>
+    <string name="debug_filter_clear">すべてのフィルターをクリア</string>
+    <string name="debug_filter_preset_title">プリセットフィルター</string>
+    <string name="debug_filters">フィルター</string>
     <string name="debug_logcat_empty">表示するアプリログがありません</string>
     <string name="debug_logcat_refresh">更新</string>
     <string name="debug_logs_export">ログのエクスポート</string>
     <string name="debug_logs_export_warning">このファイルには、メッセージの本文、正確な位置、ノードの詳細が含まれることがあります。公開して共有する前に内容を確認してください。</string>
     <string name="debug_logs_exported">ログをエクスポートしました</string>
-    <string name="debug_panel">デバッグ</string>
+    <string name="debug_panel">デバッグパネル</string>
     <string name="debug_search_clear">検索をクリア</string>
     <string name="debug_search_next">次の一致</string>
     <string name="debug_search_prev">前の一致</string>
-    <string name="debug_store_logs_summary">無効にすると、メッシュログをファイルに保存することがスキップされます</string>
-    <string name="debug_store_logs_title">メッシュログを保存</string>
     <string name="debug_tab_app_logs">アプリログ</string>
     <string name="debug_tab_packets">パケット</string>
     <!-- DEEP -->
@@ -310,7 +308,7 @@
     <string name="delete_key_backup_confirmation">このデバイスに保存されている暗号化された鍵のバックアップを削除します。この操作は取り消せません。</string>
     <string name="delete_messages_title">メッセージを削除しますか？</string>
     <string name="delete_selection">選択項目を削除</string>
-    <string name="delivery_confirmed">受信を確認しました</string>
+    <string name="delivery_confirmed">配信を確認しました</string>
     <string name="delivery_confirmed_reboot_warning">設定の適用中に、デバイスが切断されて再起動する場合があります。</string>
     <string name="demo_mode">デモモード</string>
     <string name="demo_mode_replay">デモモード（リプレイ）</string>
@@ -326,7 +324,7 @@
     <string name="desktop_update_download">更新 %1$s をダウンロード</string>
     <string name="details">詳細</string>
     <string name="detection_sensor">検出センサー</string>
-    <string name="detection_sensor_config">検出センサ設定</string>
+    <string name="detection_sensor_config">検出センサー設定</string>
     <!-- DEVICE -->
     <string name="device">デバイス</string>
     <string name="device_configuration">デバイス設定</string>
@@ -352,7 +350,7 @@
     <string name="disabled">無効</string>
     <string name="discard_changes">破棄</string>
     <string name="disconnect">切断</string>
-    <string name="disconnected">切断</string>
+    <string name="disconnected">未接続</string>
     <string name="discovered_network_devices">検出されたネットワークデバイス</string>
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">結果を分析しています</string>
@@ -361,7 +359,7 @@
     <string name="discovery_delete_session">セッションを削除</string>
     <string name="discovery_delete_session_confirm">この探索セッションを削除してもよろしいですか？この操作は取り消せません。</string>
     <string name="discovery_dwell_minutes">%1$d 分</string>
-    <string name="discovery_dwell_progress">%1$s で滞在中、残り %2$s</string>
+    <string name="discovery_dwell_progress">%1$s を受信中、残り %2$s</string>
     <string name="discovery_dwell_time">滞在時間</string>
     <string name="discovery_dwell_time_description">各プリセットで受信する時間</string>
     <string name="discovery_empty_history">探索セッションはまだありません</string>
@@ -371,8 +369,8 @@
     <string name="discovery_keep_screen_awake">画面をオンのままにする</string>
     <string name="discovery_keep_screen_awake_description">長時間のスキャン中に Android の Doze モードで無線パケットが破棄されるのを防ぎます。推奨。</string>
     <string name="discovery_local_mesh">ローカルメッシュ探索</string>
-    <string name="discovery_lora_presets">LoRaプリセット</string>
-    <string name="discovery_lora_presets_description">スキャンするプリセットを1つ以上選択してください</string>
+    <string name="discovery_lora_presets">LoRa プリセット</string>
+    <string name="discovery_lora_presets_description">スキャンするプリセットを 1 つ以上選択してください</string>
     <string name="discovery_map">探索マップ</string>
     <string name="discovery_not_connected">未接続</string>
     <string name="discovery_not_connected_description">スキャンを開始するには mt 互換デバイスに接続してください。</string>
@@ -394,14 +392,14 @@
     <string name="discovery_start_scan_reason_no_presets">プリセットが選択されていません</string>
     <string name="discovery_start_scan_reason_not_connected">デバイスが接続されていません</string>
     <string name="discovery_stat_analysis">分析</string>
-    <string name="discovery_stat_avg_airtime_rate">平均エアタイム率</string>
+    <string name="discovery_stat_avg_airtime_rate">平均電波利用率</string>
     <string name="discovery_stat_avg_channel_utilization">平均チャンネル使用率</string>
     <string name="discovery_stat_bad_packets">不良パケット</string>
     <string name="discovery_stat_channel_utilization">チャンネル使用率</string>
     <string name="discovery_stat_date">日付</string>
     <string name="discovery_stat_direct">直接</string>
     <string name="discovery_stat_duplicate_packets">重複パケット</string>
-    <string name="discovery_stat_dwelling_on">%1$s で滞在中</string>
+    <string name="discovery_stat_dwelling_on">%1$s を受信中</string>
     <string name="discovery_stat_failure_rate">失敗率</string>
     <string name="discovery_stat_home_preset">ホームプリセット</string>
     <string name="discovery_stat_mesh">メッシュ</string>
@@ -424,7 +422,7 @@
     <string name="discovery_summary_not_available">AI 分析は利用できません</string>
     <string name="discovery_time_remaining">残り %1$s</string>
     <string name="discovery_view_map">マップを表示</string>
-    <string name="disk_free_indexed">空きディスク %1$d</string>
+    <string name="disk_free_indexed">ディスクの空き %1$d</string>
     <string name="display">表示</string>
     <string name="display_config">デバイスの表示</string>
     <!-- DISTANCE -->
@@ -447,7 +445,7 @@
     <string name="doc_keywords_measurement">書式,単位,数値,ロケール,温度,変換,formatter,metric,number,locale,temperature,conversion,api</string>
     <string name="doc_keywords_messages">メッセージ,チャンネル,暗号化,ダイレクト,ブロードキャスト,クイックチャット,message,channel,encryption,direct,broadcast,quick-chat</string>
     <string name="doc_keywords_mqtt">MQTT,サーバー,インターネット,ブリッジ,アップリンク,ダウンリンク,mqtt,broker,internet,bridge,uplink,downlink</string>
-    <string name="doc_keywords_node_metrics">メトリクス,テレメトリ,信号,SNR,RSSI,バッテリー,トレースルート,metrics,telemetry,signal,snr,rssi,battery,traceroute</string>
+    <string name="doc_keywords_node_metrics">メトリクス,テレメトリ,信号,SNR,RSSI,バッテリー,ルート追跡,トレースルート,metrics,telemetry,signal,snr,rssi,battery,traceroute</string>
     <string name="doc_keywords_onboarding">セットアップ,ようこそ,権限,初回起動,setup,welcome,permissions,first-launch</string>
     <string name="doc_keywords_settings_module">モジュール,シリアル,テレメトリ,定型文,ストアアンドフォワード,管理,module,serial,telemetry,canned,store-forward,administration</string>
     <string name="doc_keywords_settings_radio">設定,無線,LoRa,リージョン,モデム,デバイス,電源,セキュリティ,settings,radio,lora,region,modem,device,power,security</string>
@@ -475,7 +473,7 @@
     <string name="doc_title_notifications">通知</string>
     <string name="doc_title_onboarding">はじめに</string>
     <string name="doc_title_settings_module">設定：モジュールと管理</string>
-    <string name="doc_title_settings_radio">設定：無線とユーザー</string>
+    <string name="doc_title_settings_radio">設定：無線機とユーザー</string>
     <string name="doc_title_signal_meter">信号メーター</string>
     <string name="doc_title_tak">TAK 連携</string>
     <string name="doc_title_telemetry">テレメトリとセンサー</string>
@@ -489,7 +487,7 @@
     <string name="duplicated_public_key_title">公開鍵の重複を検出</string>
     <!-- DURATION -->
     <string name="dynamic">動的</string>
-    <string name="easily_set_up_private_mesh_networks">遠隔地での安全で信頼性の高い通信のために、プライベートメッシュネットワークを簡単にセットアップできます。</string>
+    <string name="easily_set_up_private_mesh_networks">遠隔地でも安全で確実に通信できるプライベートメッシュネットワークを、簡単に作れます。</string>
     <string name="edit">編集</string>
     <string name="edit_custom_tile_source">ネットワークタイルソースを編集</string>
     <string name="eight_hours">8時間</string>
@@ -507,7 +505,7 @@
     <string name="ethernet_config">イーサネットオプション</string>
     <string name="ethernet_ip">イーサネット IP：</string>
     <string name="event_use_event_theme">イベントテーマを使用</string>
-    <string name="exchange_position">位置交換</string>
+    <string name="exchange_position">位置情報を交換</string>
     <string name="expand_chart">チャートを展開</string>
     <string name="expanded">展開済み</string>
     <string name="expires">有効期限</string>
@@ -518,12 +516,12 @@
     <string name="export_tak_data_package">TAK データパッケージをエクスポート</string>
     <string name="external_notification">外部通知</string>
     <string name="external_notification_config">外部通知設定</string>
-    <string name="factory_reset">出荷時にリセット</string>
+    <string name="factory_reset">工場出荷時の状態にリセット</string>
     <string name="fair">普通</string>
     <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">お気に入り</string>
-    <string name="favorite_add">お気に入りのノードとして「%1$s」を追加しますか？</string>
-    <string name="favorite_remove">お気に入りのノードとして「%1$s」を削除しますか？</string>
+    <string name="favorite_add">「%1$s」をお気に入りに追加しますか？</string>
+    <string name="favorite_remove">「%1$s」をお気に入りから削除しますか？</string>
     <string name="file_entry">- %1$s（%2$d バイト）</string>
     <string name="files_available">利用可能なファイル（%1$d）：</string>
     <!-- FILTER -->
@@ -568,7 +566,7 @@
     <string name="firmware_update_enabling_dfu">DFU モードを有効にしています…</string>
     <string name="firmware_update_erasing">消去しています…</string>
     <string name="firmware_update_extracting">ファームウェアを展開しています…</string>
-    <string name="firmware_update_failed">更新失敗</string>
+    <string name="firmware_update_failed">更新に失敗しました</string>
     <string name="firmware_update_filename_unavailable">選択したファイル名を読み取れませんでした。ファイル名が表示されるローカルのファームウェアファイルを選んでください。</string>
     <string name="firmware_update_hash_rejected">ファームウェアのハッシュが拒否されました。デバイスにハッシュのプロビジョニングまたはブートローダーの更新が必要な可能性があります。</string>
     <string name="firmware_update_invalid_local_file_detail">選択したファイル「%1$s」は %2$s（%3$s）と一致しません。このターゲット用のファームウェアファイルを選んでください。</string>
@@ -621,7 +619,7 @@
     <string name="freq">周波数</string>
     <!-- GAS -->
     <string name="gas_resistance">ガス抵抗</string>
-    <string name="generate_qr_code">QRコード生成</string>
+    <string name="generate_qr_code">QR コード生成</string>
     <!-- GEOFENCE -->
     <string name="geofence">ジオフェンス</string>
     <string name="geofence_alerts_opt_in">通過を通知する</string>
@@ -645,11 +643,11 @@
     <string name="get_started">開始する</string>
     <string name="good">良</string>
     <string name="gpio">GPIO</string>
-    <string name="gpio_pin">GPIO端子</string>
+    <string name="gpio_pin">GPIO ピン</string>
     <string name="grant_permission">権限を許可</string>
     <string name="hardware">ハードウェア</string>
     <string name="hardware_model">ハードウェアのモデル</string>
-    <string name="heading">方角</string>
+    <string name="heading">方位</string>
     <string name="help_and_documentation">ヘルプとドキュメント</string>
     <string name="hide_layer">レイヤーを非表示</string>
     <string name="hide_password">パスワードを非表示</string>
@@ -660,25 +658,25 @@
     <string name="host_metrics_log">ホストのメトリクス</string>
     <string name="humidity">湿度</string>
     <string name="i_agree">同意します。</string>
-    <string name="i_agree_to_share_my_location">上記を読んで理解しています。MQTTを通じて自分のノードデータの暗号化されていない送信に自発的に同意します</string>
-    <string name="i_know_what_i_m_doing">はい、了承します。</string>
+    <string name="i_agree_to_share_my_location">上記を読み、理解しました。MQTT 経由で自分のノードデータが暗号化されずに送信されることに、自らの意思で同意します。</string>
+    <string name="i_know_what_i_m_doing">内容を理解しています。</string>
     <!-- IAQ -->
     <string name="iaq">IAQ</string>
-    <string name="iaq_definition">(屋内空気品質) 相対スケールIAQ値は、ボッシュBME680によって測定されます。 値の範囲は 0-500。</string>
+    <string name="iaq_definition">（室内空気質）Bosch BME680 で測定した IAQ の相対値。範囲は 0〜500。</string>
     <string name="iaq_level_good">良</string>
     <string name="icon_meanings">アイコンの意味</string>
     <string name="ignore">無視</string>
-    <string name="ignore_add">'%1$s'を無視リストに追加しますか？</string>
-    <string name="ignore_incoming">無視リスト (ノード番号を登録)</string>
-    <string name="ignore_remove">'%1$s'を無視リストから削除しますか？</string>
+    <string name="ignore_add">「%1$s」を無視リストに追加しますか？</string>
+    <string name="ignore_incoming">受信を無視</string>
+    <string name="ignore_remove">「%1$s」を無視リストから削除しますか？</string>
     <!-- IMPORT -->
     <string name="import_configuration">設定をインポート</string>
     <string name="import_export_label">インポート／エクスポート</string>
-    <string name="import_known_shared_contact_text">警告: この連絡先は登録済です。インポートすると以前の連絡先情報が上書きされます。</string>
+    <string name="import_known_shared_contact_text">警告：この連絡先はすでに登録されています。インポートすると、以前の連絡先情報が上書きされます。</string>
     <string name="import_label">インポート</string>
     <string name="import_shared_contact">連絡先をインポートしますか？</string>
     <string name="incoming_messages">受信メッセージ</string>
-    <string name="indoor_air_quality_iaq">屋内空気品質 (IAQ)</string>
+    <string name="indoor_air_quality_iaq">室内空気質（IAQ）</string>
     <string name="info">情報</string>
     <string name="input_channel_url">共有チャンネルの URL を入力</string>
     <string name="input_shared_contact_url">共有連絡先の URL を入力</string>
@@ -686,14 +684,14 @@
     <string name="insert_link_message">選択したテキストの URL を入力してください</string>
     <string name="insert_link_title">リンクを挿入</string>
     <string name="insert_link_url_hint">https://</string>
-    <string name="installed_firmware_version">現在インストール済み</string>
+    <string name="installed_firmware_version">現在のバージョン</string>
     <string name="internal">内部</string>
     <string name="interval_always_on">常時オン</string>
     <string name="interval_unset">未設定</string>
     <string name="intro_show">導入ガイドを表示</string>
     <string name="intro_welcome">ようこそ</string>
     <string name="ip">IP</string>
-    <string name="ip_address">IPアドレス：</string>
+    <string name="ip_address">IP アドレス：</string>
     <string name="ip_port">ポート：</string>
     <string name="jump_to_latest_from">%1$s</string>
     <!-- KEY -->
@@ -702,12 +700,12 @@
     <string name="key_backup_restore_failed">バックアップからの鍵の復元に失敗しました</string>
     <string name="key_backup_restored">鍵を復元しました。デバイスに保存しています</string>
     <string name="key_backup_saved">鍵を安全にバックアップしました</string>
-    <string name="key_verification_final_title">鍵の検証が完了しました</string>
-    <string name="key_verification_request_title">鍵の検証リクエスト</string>
-    <string name="key_verification_title">鍵の検証</string>
+    <string name="key_verification_final_title">鍵の確認が完了しました</string>
+    <string name="key_verification_request_title">鍵の確認要求</string>
+    <string name="key_verification_title">鍵の確認</string>
     <!-- LABEL -->
-    <string name="last_heard_filter_label">最後に受信した時間でフィルター: %1$s</string>
-    <string name="last_position_update">最終位置更新</string>
+    <string name="last_heard_filter_label">最終受信時刻で絞り込み：%1$s</string>
+    <string name="last_position_update">位置の最終更新</string>
     <string name="latest_alpha_firmware">最新のアルファ版</string>
     <string name="latest_stable_firmware">最新の安定版</string>
     <string name="latitude">緯度</string>
@@ -716,7 +714,7 @@
     <string name="legacy_admin_channel">レガシー管理チャンネル</string>
     <string name="library_count">%1$d 個のライブラリ</string>
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio">アマチュア無線従事者 (ハム/HAM)</string>
+    <string name="licensed_amateur_radio">アマチュア無線従事者（ハム／HAM）</string>
     <string name="licensed_amateur_radio_text">このオプションを有効にすると暗号化が無効になり、デフォルトのメッシュネットワークとは互換性がありません。</string>
     <!-- LIVE -->
     <string name="live_update_direct">直接</string>
@@ -734,19 +732,19 @@
     <!-- LOCAL -->
     <string name="local_mbtiles_file">ローカル MBTiles ファイル</string>
     <string name="local_stats_bad">不良 %1$d</string>
-    <string name="local_stats_diagnostics_prefix">診断： %1$s</string>
-    <string name="local_stats_dropped">ドロップされた %1$d</string>
+    <string name="local_stats_diagnostics_prefix">診断：%1$s</string>
+    <string name="local_stats_dropped">破棄 %1$d</string>
     <string name="local_stats_heap">RAM</string>
     <string name="local_stats_heap_value">%1$d / %2$d</string>
     <string name="local_stats_nodes">ノード：%1$d オンライン / %2$d 合計</string>
     <string name="local_stats_noise">ノイズ %1$d dBm</string>
-    <string name="local_stats_relays">リレー： %1$d (キャンセル済み: %2$d)</string>
-    <string name="local_stats_traffic">トラフィック: TX %1$d / RX %2$d (D: %3$d)</string>
+    <string name="local_stats_relays">中継：%1$d（キャンセル：%2$d）</string>
+    <string name="local_stats_traffic">トラフィック：TX %1$d / RX %2$d (D: %3$d)</string>
     <string name="local_stats_updated_at">%1$s</string>
-    <string name="local_stats_uptime">稼働時間： %1$s</string>
+    <string name="local_stats_uptime">連続稼働時間：%1$s</string>
     <string name="local_stats_utilization">ChUtil: %1$s% | AirTX: %2$s%</string>
     <!-- LOCATION -->
-    <string name="location_disabled">位置情報が無効なため、メッシュネットワークに位置情報を提供できません。</string>
+    <string name="location_disabled">位置情報が無効なため、メッシュに位置を提供できません。</string>
     <string name="location_sharing">位置情報の共有</string>
     <!-- LOCKDOWN -->
     <string name="lockdown_backoff">%1$d 秒後にもう一度お試しください。</string>
@@ -776,12 +774,12 @@
     <string name="lockdown_session_no_time_limit">時間制限なし</string>
     <string name="lockdown_set_passphrase">パスフレーズを設定</string>
     <string name="lockdown_show_passphrase">表示</string>
-    <string name="lockdown_submit">送信</string>
-    <string name="locked">ロック済み</string>
+    <string name="lockdown_submit">確定</string>
+    <string name="locked">ロック</string>
     <!-- LOG -->
     <string name="log_retention_days">受信パケットを保存する期間</string>
     <string name="log_retention_days_summary">統計やグラフの元になる受信パケットを何日間保存するかを設定します。それより古いものは削除されます。</string>
-    <string name="log_retention_never">ログを削除しない</string>
+    <string name="log_retention_never">無期限に保存</string>
     <string name="logs">ログ</string>
     <string name="long_name">正式名称</string>
     <string name="longitude">経度</string>
@@ -792,12 +790,12 @@
     <string name="lora_field_modem_preset">モデムプリセット</string>
     <string name="lora_value_none">なし</string>
     <string name="low_battery">バッテリー残量低下</string>
-    <string name="low_battery_title">バッテリー低残量: %1$s</string>
+    <string name="low_battery_title">バッテリー残量低下：%1$s</string>
     <string name="low_entropy_key_title">脆弱な暗号鍵を検出</string>
     <string name="lux">ルクス</string>
     <string name="manage_custom_tile_sources">カスタムタイルソースを管理</string>
     <string name="manage_map_layers">マップレイヤーを管理</string>
-    <string name="manual_position_request">手動での位置情報のリクエストが必要</string>
+    <string name="manual_position_request">手動での位置の要求が必要</string>
     <!-- MAP -->
     <string name="map">メッシュマップ</string>
     <string name="map_cache_manager">キャッシュの管理</string>
@@ -805,8 +803,8 @@
     <string name="map_cache_tiles">%1$d タイル</string>
     <string name="map_clear_tiles">ダウンロード済みの地図タイルを消去</string>
     <string name="map_download_complete">ダウンロード完了！</string>
-    <string name="map_download_errors">ダウンロード完了、%1$dのエラーがあります。</string>
-    <string name="map_download_region">エリアをダウンロードする</string>
+    <string name="map_download_errors">ダウンロードが完了しました（エラー %1$d 件）</string>
+    <string name="map_download_region">エリアをダウンロード</string>
     <string name="map_download_status_complete">完了</string>
     <string name="map_filter">マップフィルター\n</string>
     <string name="map_filter_all_roles">すべて</string>
@@ -816,13 +814,13 @@
     <string name="map_node_popup_details">%1$s&lt;br&gt;最終受信：%2$s&lt;br&gt;最終位置：%3$s&lt;br&gt;バッテリー：%4$s</string>
     <string name="map_offline_manager">オフライン地図の管理</string>
     <string name="map_purge_fail">SQL キャッシュの削除に失敗しました。詳細は logcat を参照してください。</string>
-    <string name="map_purge_success">%1$sがSQLキャッシュから削除されました。</string>
-    <string name="map_reporting_consent_header">MQTT 経由で暗号化されていないノードデータの共有に同意する</string>
-    <string name="map_reporting_consent_text">この機能を有効にすると、デバイスのリアルタイムの位置情報が暗号化されていないMQTTプロトコルで送信されることに同意したと見なされます。この位置データは、ライブマップへの表示、デバイスの追跡、および関連するテレメトリ機能といった目的で利用される可能性があります。</string>
-    <string name="map_select_download_region">指定範囲の地図タイルをダウンロード</string>
+    <string name="map_purge_success">%1$s の SQL キャッシュを削除しました</string>
+    <string name="map_reporting_consent_header">MQTT 経由で暗号化されていないノードデータを共有することへの同意</string>
+    <string name="map_reporting_consent_text">この機能を有効にすると、デバイスのリアルタイムの位置情報が、MQTT プロトコルで暗号化されずに送信されることを理解し、明示的に同意したことになります。この位置データは、ライブマップへの表示、デバイスの追跡、関連するテレメトリ機能などの目的で利用される可能性があります。</string>
+    <string name="map_select_download_region">ダウンロードするエリアを選択</string>
     <string name="map_start_download">ダウンロード開始</string>
     <string name="map_style_selection">マップスタイルの選択</string>
-    <string name="map_subDescription">方位: %1$d° 距離: %2$s</string>
+    <string name="map_subDescription">方位：%1$d° 距離：%2$s</string>
     <string name="map_tile_download_estimate">ダウンロードする地図タイルの予測数：</string>
     <string name="map_tile_source">地図タイルのソース</string>
     <string name="map_type_hybrid">ハイブリッド</string>
@@ -874,7 +872,7 @@
     <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">ブロードキャストメッセージの通知</string>
     <string name="meshtastic_low_battery_notifications">バッテリー残量低下通知</string>
-    <string name="meshtastic_low_battery_temporary_remote_notifications">バッテリー残量低下通知 (お気に入りノード)</string>
+    <string name="meshtastic_low_battery_temporary_remote_notifications">バッテリー残量低下の通知（お気に入りのノード）</string>
     <string name="meshtastic_mesh_beacon_notifications">メッシュ招待の通知</string>
     <string name="meshtastic_messages_notifications">ダイレクトメッセージの通知</string>
     <string name="meshtastic_new_nodes_notifications">新しいノードの通知</string>
@@ -906,13 +904,13 @@
     <string name="mirror_back">戻る</string>
     <string name="mirror_key_ok">OK</string>
     <string name="modem_preset">プリセット</string>
-    <string name="module_settings">追加機能の設定</string>
+    <string name="module_settings">モジュール設定</string>
     <string name="modules_already_unlocked">モジュールはすでにロック解除されています</string>
     <string name="modules_unlocked">モジュールのロックを解除しました</string>
     <string name="more_reactions">その他のリアクション</string>
     <!-- MQTT -->
     <string name="mqtt">MQTT</string>
-    <string name="mqtt_config">MQTT設定</string>
+    <string name="mqtt_config">MQTT 設定</string>
     <string name="mqtt_error_connection_lost">MQTT：接続が失われました</string>
     <string name="mqtt_error_credentials_rejected">MQTT：接続が拒否されました（認証情報を確認してください）</string>
     <string name="mqtt_error_proxy_failed">MQTT プロキシに失敗しました：%1$s</string>
@@ -926,9 +924,9 @@
     <string name="mqtt_probe_tcp_failure">サーバーに到達できません（TCP）</string>
     <string name="mqtt_probe_timeout">%1$d ms 後にタイムアウトしました</string>
     <string name="mqtt_probe_tls_failure">TLS ハンドシェイクに失敗しました：%1$s</string>
-    <string name="mqtt_status_connected">接続済</string>
+    <string name="mqtt_status_connected">接続済み</string>
     <string name="mqtt_status_connecting">接続しています…</string>
-    <string name="mqtt_status_disconnected">切断</string>
+    <string name="mqtt_status_disconnected">未接続</string>
     <string name="mqtt_status_disconnected_with_reason">切断されました：%1$s</string>
     <string name="mqtt_status_inactive">非アクティブ</string>
     <string name="mqtt_status_reconnecting">再接続しています…</string>
@@ -936,13 +934,13 @@
     <string name="mqtt_test_connection">接続をテスト</string>
     <string name="mqtt_topic_finder_connecting">接続しています…</string>
     <string name="mqtt_topic_finder_level_region">リージョン</string>
-    <string name="must_set_region">リージョンを指定する必要があります。</string>
+    <string name="must_set_region">リージョンを設定してください。</string>
     <string name="must_update">このアプリは、アプリストア（またはGithub）で更新してください。このデバイスのファームウェアと通信するには古すぎます。こちらの&lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;ドキュメント&lt;/a&gt;をお読みください。</string>
     <!-- MUTE -->
     <string name="mute_1_week">1週間</string>
     <string name="mute_8_hours">8時間</string>
     <string name="mute_add">「%1$s」の通知をミュートしますか？</string>
-    <string name="mute_always">常時</string>
+    <string name="mute_always">常にミュート</string>
     <string name="mute_notifications">通知をミュート</string>
     <string name="mute_remove">「%1$s」の通知のミュートを解除しますか？</string>
     <string name="mute_selected">選択項目をミュート</string>
@@ -953,10 +951,10 @@
     <string name="name">名前</string>
     <string name="name_cannot_be_empty">名前を空にすることはできません。</string>
     <string name="navigate_back">前に戻る</string>
-    <string name="navigate_into_label">ナビゲートする</string>
+    <string name="navigate_into_label">開く</string>
     <!-- NEIGHBOR -->
     <string name="neighbor_info">隣接ノード情報</string>
-    <string name="neighbor_info_config">近隣ノード情報  (Neighbor Info) の設定</string>
+    <string name="neighbor_info_config">隣接ノード情報設定</string>
     <string name="network">ネットワーク</string>
     <string name="new_messages_below">下に新着メッセージ</string>
     <string name="new_node_seen">新しいノードを検出：%1$s</string>
@@ -985,12 +983,12 @@
     <string name="node_count_total">合計 %1$d 台</string>
     <string name="node_filter_exclude_infrastructure">インフラを除外</string>
     <string name="node_filter_exclude_mqtt">MQTT を除外</string>
-    <string name="node_filter_ignored">無視されたノードを表示しています。\nノード一覧に戻るにはここを押してください。</string>
+    <string name="node_filter_ignored">無視したノードを表示しています。\nここを押すとノードリストに戻ります。</string>
     <string name="node_filter_include_unknown">不明なものを含める</string>
-    <string name="node_filter_only_direct">ダイレクトノードのみ表示</string>
+    <string name="node_filter_only_direct">直接受信したノードのみ表示</string>
     <string name="node_filter_only_online">オフラインノードを非表示</string>
     <string name="node_filter_placeholder">絞り込み</string>
-    <string name="node_filter_show_ignored">無視されたノードのみ表示</string>
+    <string name="node_filter_show_ignored">無視したノードのみ表示</string>
     <string name="node_filter_title">絞り込み</string>
     <string name="node_id">ノード ID</string>
     <string name="node_layout_channel">チャンネル</string>
@@ -1004,9 +1002,9 @@
     <string name="node_layout_last_heard_time">最終受信時刻</string>
     <string name="node_layout_log_icons">環境メトリクス</string>
     <string name="node_layout_no_preview_available">プレビューできるノードがありません。</string>
-    <string name="node_layout_power">電力</string>
+    <string name="node_layout_power">電源</string>
     <string name="node_layout_preview">プレビュー</string>
-    <string name="node_layout_relative_last_heard">相対的な最終受信時刻</string>
+    <string name="node_layout_relative_last_heard">最終受信からの経過時間</string>
     <string name="node_layout_section_title">ノードレイアウト</string>
     <string name="node_layout_signal_direct_only">信号（直接受信のみ）</string>
     <string name="node_layout_signal_quality_indicator">信号品質インジケーター</string>
@@ -1021,11 +1019,11 @@
     <string name="node_sort_channel">チャンネル</string>
     <string name="node_sort_distance">距離</string>
     <string name="node_sort_hops_away">ホップ数</string>
-    <string name="node_sort_last_heard">最後の通信</string>
+    <string name="node_sort_last_heard">最終受信</string>
     <string name="node_sort_title">並べ替え</string>
-    <string name="node_sort_via_favorite">お気に入り経由</string>
-    <string name="node_sort_via_mqtt">MQTT経由</string>
-    <string name="nodedb_reset">NodeDBをリセット</string>
+    <string name="node_sort_via_favorite">お気に入り順</string>
+    <string name="node_sort_via_mqtt">MQTT 経由</string>
+    <string name="nodedb_reset">NodeDB をリセット</string>
     <!-- NODES -->
     <string name="nodes">ノード</string>
     <string name="nodes_at_this_location">この場所のノード</string>
@@ -1033,7 +1031,7 @@
     <string name="nodes_empty_disconnected_title">デバイスが接続されていません</string>
     <string name="nodes_empty_searching_hint">近くのノードは、検出され次第ここに表示されます。</string>
     <string name="nodes_empty_searching_title">ノードを検索中</string>
-    <string name="nodes_queued_for_deletion">%1$d 件のノードが削除待ちです：</string>
+    <string name="nodes_queued_for_deletion">%1$d 台のノードが削除待ちです：</string>
     <string name="nodes_unheard_remove">削除</string>
     <string name="noise_floor_definition">無線受信機が測定する背景の無線ノイズです。値が低いほど、受信機の周囲は静かです。-90 dBm は混雑時の目安であり、故障の判定基準ではありません。</string>
     <string name="noise_floor_no_reading">ノイズフロア：測定値なし</string>
@@ -1078,8 +1076,8 @@
     <string name="packet_authenticity_compatible">互換：署名なしを許可</string>
     <string name="packet_authenticity_level">保護レベル</string>
     <string name="packet_authenticity_strict">厳格：認証を必須にする</string>
-    <string name="packet_authenticity_strict_confirm">厳格を有効にする</string>
-    <string name="packet_authenticity_strict_confirmation">厳格では、暗号的に認証されていないリモートのメッシュパケットをすべて無視します。古いファームウェア、PKI 鍵を持たない免許局やアマチュア無線のノード、大きすぎるパケットは表示されなくなることがあります。PKI で認証されたダイレクトメッセージは引き続き利用できます。</string>
+    <string name="packet_authenticity_strict_confirm">「厳格」を有効にする</string>
+    <string name="packet_authenticity_strict_confirmation">「厳格」にすると、暗号で認証されていないリモートのメッシュパケットをすべて無視します。古いファームウェア、PKI 鍵を持たない免許局やアマチュア無線のノード、大きすぎるパケットは表示されなくなることがあります。PKI で認証されたダイレクトメッセージは引き続き利用できます。</string>
     <string name="packet_authenticity_strict_summary">暗号的に認証されたメッシュパケットのみを表示・処理します。古いノードや大きすぎるパケットは表示されなくなることがあります。</string>
     <string name="packet_authenticity_strict_title">厳格な認証を有効にしますか？</string>
     <string name="packet_authenticity_unsupported">この接続中のデバイスは、パケット署名の検証に対応していません。</string>
@@ -1118,15 +1116,15 @@
     <string name="position_packet">位置情報パケット</string>
     <string name="power">電源</string>
     <string name="power_config">電源設定</string>
-    <string name="power_metrics_log">電源メトリクス</string>
-    <string name="powered">給電</string>
+    <string name="power_metrics_log">電力メトリクス</string>
+    <string name="powered">外部電源</string>
     <string name="ppm">ppm</string>
     <string name="precise_location">正確な位置情報</string>
     <string name="precise_location_insecure_channel">安全に暗号化されていないチャンネルでは利用できません</string>
-    <string name="preferences_language">言語設定</string>
+    <string name="preferences_language">言語</string>
     <string name="preferences_system_default">システムのデフォルト</string>
     <string name="preserve_favorites">お気に入りを保持しますか？</string>
-    <string name="press_and_drag">長押ししてドラッグで並び替え</string>
+    <string name="press_and_drag">長押ししてドラッグすると並べ替えられます</string>
     <string name="pressure">気圧</string>
     <string name="pressure_high">高</string>
     <!-- PREVIEW -->
@@ -1146,7 +1144,7 @@
     <string name="psk">PSK</string>
     <string name="public_key">公開鍵</string>
     <string name="public_key_changed">公開鍵が変更されました</string>
-    <string name="qr_code">QRコード</string>
+    <string name="qr_code">QR コード</string>
     <!-- QUICK -->
     <string name="quick_chat">クイックチャット設定</string>
     <string name="quick_chat_append">メッセージに追加</string>
@@ -1157,7 +1155,7 @@
     <string name="quick_chat_show">クイックチャットメニューを表示</string>
     <string name="radiation">放射線</string>
     <!-- RADIO -->
-    <string name="radio_configuration">デバイスの設定</string>
+    <string name="radio_configuration">無線機の設定</string>
     <string name="radio_setup_name_headline">名前</string>
     <string name="rainfall_1h">降水量（1時間）</string>
     <string name="rainfall_24h">降水量（24時間）</string>
@@ -1179,7 +1177,7 @@
     <string name="remote_contacts">連絡先とお気に入り</string>
     <string name="remote_contacts_add_needs_key">あなたの無線機には、このノードの信頼できる公開鍵がないため、連絡先として送信できません。</string>
     <string name="remote_contacts_explainer">メッシュ経由で、あなたの無線機ではなく %1$s のノードデータベースを変更します。</string>
-    <string name="remote_contacts_explainer_client_base">メッシュ経由で、あなたの無線機ではなく %1$s のノードデータベースを変更します。%1$s はクライアント・ベースのため、お気に入りによって再ブロードキャストする内容が変わります。</string>
+    <string name="remote_contacts_explainer_client_base">メッシュ経由で、あなたの無線機ではなく %1$s のノードデータベースを変更します。%1$s は Client Base のため、お気に入りによって再ブロードキャストする内容が変わります。</string>
     <string name="remote_contacts_failed">%1$s から確認応答がありません。変更が届いている可能性もありますが、もう一度送信しても問題ありません。</string>
     <string name="remote_contacts_ignore">無視</string>
     <string name="remote_contacts_ignore_confirm">%2$s で %1$s を無視しますか？ %2$s はそのパケットを破棄し、保存していたメッセージとテレメトリを削除します。無視を解除するとブロックは解けますが、削除したデータは戻りません。</string>
@@ -1190,7 +1188,7 @@
     <string name="remote_contacts_remove">削除</string>
     <string name="remote_contacts_remove_confirm">%2$s のノードデータベースから %1$s を削除しますか？ %2$s は、再び %1$s を受信するまで、その公開鍵とお気に入りを忘れます。</string>
     <string name="remote_contacts_self">その連絡先は %1$s 自身です。</string>
-    <string name="remote_contacts_send_contact">連絡先とお気に入りを送信</string>
+    <string name="remote_contacts_send_contact">連絡先を送信してお気に入りに登録</string>
     <string name="remote_contacts_sending">%1$s に送信しています…</string>
     <string name="remote_contacts_sent">%1$s が確認しました</string>
     <string name="remote_contacts_target">送信先：%1$s</string>
@@ -1219,17 +1217,17 @@
     <string name="replying_to">%1$s に返信中</string>
     <string name="report">報告</string>
     <!-- REQUEST -->
-    <string name="request">リクエスト</string>
-    <string name="request_air_quality_metrics">空気品質メトリクス</string>
+    <string name="request">要求</string>
+    <string name="request_air_quality_metrics">大気質メトリクス</string>
     <string name="request_device_metrics">デバイスメトリクス</string>
     <string name="request_environment_metrics">環境メトリクス</string>
     <string name="request_host_metrics">ホストのメトリクス</string>
     <string name="request_local_stats">ローカル統計</string>
     <string name="request_metadata">メタデータ</string>
     <string name="request_pax_metrics">PAX メトリクス</string>
-    <string name="request_power_metrics">電源メトリクス</string>
-    <string name="request_telemetry">テレメトリをリクエスト</string>
-    <string name="requesting_from">%2$s に %1$s をリクエスト中</string>
+    <string name="request_power_metrics">電力メトリクス</string>
+    <string name="request_telemetry">テレメトリを要求</string>
+    <string name="requesting_from">%2$s に %1$s を要求中</string>
     <string name="resend">再送信</string>
     <string name="reset">リセット</string>
     <string name="reset_to_defaults">デフォルトにリセット</string>
@@ -1258,7 +1256,7 @@
     <string name="role_tracker">トラッカー</string>
     <string name="router_role_confirmation_text">&lt;a href="https://meshtastic.org/docs/configuration/radio/device/#roles"&gt;デバイスの役割に関するドキュメント&lt;/a&gt;と、&lt;a href="http://meshtastic.org/blog/choosing-the-right-device-role"&gt;適切なデバイスの役割の選び方&lt;/a&gt;に関するブログ記事を読みました。</string>
     <!-- ROUTING -->
-    <string name="routing_error_got_nak">相手が正常に受信できませんでした</string>
+    <string name="routing_error_got_nak">否定応答（NAK）を受信しました</string>
     <string name="routing_error_max_retransmit">メッシュへの配信に失敗しました</string>
     <string name="routing_error_no_route">ルートがありません</string>
     <string name="routing_error_none">受信者に配信済み</string>
@@ -1268,8 +1266,8 @@
     <string name="routing_error_timeout">タイムアウト</string>
     <string name="routing_error_too_large">メッセージが大きすぎて送信できません</string>
     <string name="rssi">RSSI</string>
-    <string name="rssi_definition">受信信号強度インジケーター（RSSI）は、アンテナで受信している電力レベルを測定するための指標です。一般的にRSSI値が高いほど、より強力で安定した接続を示します。</string>
-    <string name="sats">GPS衛星</string>
+    <string name="rssi_definition">受信信号強度インジケーター（RSSI）は、アンテナで受信している電力レベルを測定するための指標です。一般的に RSSI 値が高いほど、より強力で安定した接続を示します。</string>
+    <string name="sats">衛星数</string>
     <string name="save">保存</string>
     <string name="save_and_restart">保存して再起動</string>
     <string name="save_changes">保存</string>
@@ -1280,8 +1278,8 @@
     <string name="scan_channels_nfc">共有チャンネルの NFC をスキャン</string>
     <string name="scan_channels_qr">共有チャンネルの QR コードをスキャン</string>
     <string name="scan_network_devices">ネットワークデバイスをスキャン</string>
-    <string name="scan_nfc">NFCをスキャンする</string>
-    <string name="scan_nfc_text">NFCタグにデバイスを近づけてスキャンしてください。</string>
+    <string name="scan_nfc">NFC をスキャン</string>
+    <string name="scan_nfc_text">NFC タグにデバイスを近づけてスキャンしてください。</string>
     <string name="scan_shared_contact_nfc">共有連絡先の NFC をスキャン</string>
     <string name="scan_shared_contact_qr">共有連絡先の QR コードをスキャン</string>
     <string name="scanning_bluetooth">スキャンしています…</string>
@@ -1289,7 +1287,7 @@
     <string name="scroll_to_bottom">一番下までスクロール</string>
     <string name="search_messages">メッセージを検索…</string>
     <string name="secondary">セカンダリ</string>
-    <string name="secondary_channel_position_feature">プライマリーチャンネルで位置情報を無効にすると、位置情報が有効な最初のセカンダリーチャンネルで定期的な位置情報ブロードキャストが可能になります。無効にしない場合は、手動での位置情報リクエストが必要です。</string>
+    <string name="secondary_channel_position_feature">プライマリチャンネルで位置情報を無効にすると、位置情報が有効な最初のセカンダリチャンネルで定期的に位置がブロードキャストされます。そのようなチャンネルがない場合は、位置を手動で要求する必要があります。</string>
     <string name="secondary_no_telemetry">定期的なテレメトリブロードキャストなし</string>
     <!-- SECURITY -->
     <string name="security">セキュリティ</string>
@@ -1326,18 +1324,18 @@
     <string name="set_your_region">リージョンを設定</string>
     <string name="settings">設定</string>
     <!-- SHARE -->
-    <string name="share">シェア</string>
+    <string name="share">共有</string>
     <string name="share_connected_node">接続中のノードを共有</string>
     <string name="share_contact">連絡先を共有</string>
     <string name="share_location">位置情報を共有</string>
     <string name="share_location_description">ノードのハードウェア GPS を使う代わりに、スマートフォンの GPS を使って位置をノードに送信します。</string>
     <string name="intro_share_location_description">ノードのハードウェア GPS を使う代わりに、スマートフォンの GPS を使って位置をノードに送信します。</string>
     <string name="share_to">共有…</string>
-    <string name="share_your_location_in_real_time">統合された GPS 機能で位置情報をリアルタイムに共有し、グループの連携を保ちます。</string>
+    <string name="share_your_location_in_real_time">GPS 機能で位置情報をリアルタイムに共有し、グループで連携できます。</string>
     <string name="short_name">短縮名</string>
     <!-- SHOW -->
     <string name="show_all_key_title">暗号鍵の意味</string>
-    <string name="show_iaq_legend">空気品質の凡例を表示</string>
+    <string name="show_iaq_legend">大気質の凡例を表示</string>
     <string name="show_layer">レイヤーを表示</string>
     <string name="show_original">原文を表示</string>
     <string name="show_password">パスワードを表示</string>
@@ -1380,7 +1378,7 @@
     <string name="site_planner_use_node_location">現在のノードの位置を使用</string>
     <string name="skip">スキップ</string>
     <string name="slot">スロット</string>
-    <string name="snr">SN比</string>
+    <string name="snr">SNR</string>
     <string name="snr_definition">信号対ノイズ比（SN比）は、通信において、目的の信号のレベルを背景ノイズのレベルに対して定量化するために使用される尺度です。MT_SWや他の無線システムでは、SN比が高いほど信号が鮮明であることを示し、データ伝送の信頼性と品質を向上させることができます。</string>
     <string name="soil_moisture">土壌水分</string>
     <string name="soil_temperature">土壌温度</string>
@@ -1393,7 +1391,7 @@
     <string name="store_forward">ストアアンドフォワード</string>
     <string name="store_forward_config">ストアアンドフォワード設定</string>
     <string name="success">成功</string>
-    <string name="supported">対応済み</string>
+    <string name="supported">サポート対象</string>
     <string name="supported_by_community">コミュニティによるサポート</string>
     <string name="swipe_action_delete">削除</string>
     <string name="swipe_action_mute">ミュート</string>
@@ -1428,7 +1426,7 @@
     <string name="trace_route">ルート追跡</string>
     <!-- TRACEROUTE -->
     <string name="traceroute">ルート追跡</string>
-    <string name="traceroute_diff">ホップ数 行き %1$d 帰り %2$d</string>
+    <string name="traceroute_diff">ホップ数：往路 %1$d、復路 %2$d</string>
     <string name="traceroute_direct">直接</string>
     <string name="traceroute_duration">経路時間: %1$s 秒</string>
     <string name="traceroute_endpoint_missing">開始ノードまたは宛先ノードに位置情報がないため、ルート追跡のマップを表示できません。</string>
@@ -1440,25 +1438,25 @@
     <string name="traceroute_return_hops">復路のホップ</string>
     <string name="traceroute_return_route">復路</string>
     <string name="traceroute_round_trip">往復</string>
-    <string name="traceroute_route_back_to_us">こちらへ戻る経路をトレースしました：\n\n</string>
-    <string name="traceroute_route_towards_dest">宛先へ向かう経路をトレースしました：\n\n</string>
-    <string name="traceroute_showing_nodes">%1$d/%2$d 個のノードを表示中</string>
+    <string name="traceroute_route_back_to_us">こちらへ戻る経路を追跡しました：\n\n</string>
+    <string name="traceroute_route_towards_dest">宛先へ向かう経路を追跡しました：\n\n</string>
+    <string name="traceroute_showing_nodes">%2$d 台中 %1$d 台のノードを表示中</string>
     <string name="track_and_share_locations">位置情報を追跡して共有</string>
     <string name="track_point">トラックポイント</string>
     <!-- TRAFFIC -->
     <string name="traffic_management">トラフィック管理</string>
     <string name="traffic_management_config">トラフィック管理設定</string>
     <string name="traffic_management_drop_unknown_enabled">不明なパケットを破棄</string>
-    <string name="traffic_management_enabled">モジュール有効</string>
+    <string name="traffic_management_enabled">モジュールを有効化</string>
     <string name="traffic_management_exhaust_hop_position">ローカルのみの位置情報（中継）</string>
     <string name="traffic_management_exhaust_hop_telemetry">ローカルのみのテレメトリ（中継）</string>
     <string name="traffic_management_nodeinfo_direct_response">NodeInfo の直接応答</string>
     <string name="traffic_management_nodeinfo_direct_response_max_hops">直接応答の最大ホップ数</string>
     <string name="traffic_management_position_dedup">位置情報の重複排除</string>
     <string name="traffic_management_position_min_interval">位置情報の最小間隔（秒）</string>
-    <string name="traffic_management_rate_limit_enabled">レート制限</string>
-    <string name="traffic_management_rate_limit_max_packets">ウィンドウ内の最大パケット数</string>
-    <string name="traffic_management_rate_limit_window">レート制限のウィンドウ（秒）</string>
+    <string name="traffic_management_rate_limit_enabled">送信回数の制限</string>
+    <string name="traffic_management_rate_limit_max_packets">期間内の最大パケット数</string>
+    <string name="traffic_management_rate_limit_window">送信回数制限の期間（秒）</string>
     <string name="traffic_management_router_preserve_hops">ルーターのホップを保持</string>
     <string name="traffic_management_unknown_packet_threshold">不明なパケットのしきい値</string>
     <string name="translate">翻訳</string>
@@ -1471,7 +1469,7 @@
     <string name="translation_not_required">メッセージはすでにあなたの言語です</string>
     <!-- TRANSPARENT -->
     <!-- TRANSPORT -->
-    <string name="transport">接続方式</string>
+    <string name="transport">受信経路</string>
     <string name="transport_api">API</string>
     <string name="transport_ble">BLE</string>
     <string name="transport_lora">LoRa</string>
@@ -1491,18 +1489,18 @@
     <string name="units_metric">メートル法</string>
     <!-- UNKNOWN -->
     <string name="unknown">不明</string>
-    <string name="unknown_age">年齢不明</string>
+    <string name="unknown_age">経過時間不明</string>
     <string name="unknown_channel">不明なチャンネル</string>
     <string name="unknown_device">不明なデバイス</string>
     <string name="unknown_error">不明なエラー</string>
     <string name="unknown_username">ユーザー名不明</string>
     <string name="unmessageable">メッセージ不可</string>
-    <string name="unmonitored_or_infrastructure">監視対象外、またはインフラストラクチャ</string>
+    <string name="unmonitored_or_infrastructure">無人またはインフラ用</string>
     <string name="unmute">ミュート解除</string>
     <string name="unmute_selected">選択項目のミュートを解除</string>
     <string name="unrecognized">不明</string>
     <string name="unset">未設定 - 0</string>
-    <string name="updated">更新済み</string>
+    <string name="updated">最終更新</string>
     <string name="uplink_feature_description">メッシュからのメッセージは、いずれかのノードに設定されたゲートウェイを通じてパブリックなインターネットに送信されます。</string>
     <string name="uptime">連続稼働時間</string>
     <!-- URL -->
@@ -1516,13 +1514,13 @@
     <!-- USER -->
     <string name="user">ユーザー</string>
     <string name="user_config">ユーザー設定</string>
-    <string name="user_id">ユーザーID</string>
+    <string name="user_id">ユーザー ID</string>
     <string name="user_info">ユーザー情報</string>
     <string name="user_string">ユーザー文字列</string>
     <string name="userinfo">ユーザー情報</string>
     <string name="uv_lux">UV ルクス</string>
     <string name="via_api">API 経由</string>
-    <string name="via_mqtt">MQTT経由</string>
+    <string name="via_mqtt">MQTT 経由</string>
     <string name="via_udp">UDP 経由</string>
     <string name="view_on_map">マップで表示</string>
     <string name="view_release">リリースを表示</string>
@@ -1531,7 +1529,7 @@
     <string name="waypoint_delete">ウェイポイントを削除しますか？</string>
     <string name="waypoint_edit">ウェイポイントを編集</string>
     <string name="waypoint_new">新規ウェイポイント</string>
-    <string name="waypoint_received">受信したウェイポイント: %1$s</string>
+    <string name="waypoint_received">受信したウェイポイント：%1$s</string>
     <!-- WEB -->
     <!-- WEBSOCKET -->
     <string name="weight">重さ</string>
@@ -1567,10 +1565,10 @@
     <string name="wifi_provisioning">mPWRD-OS の Wi-Fi プロビジョニング</string>
     <string name="wifi_unavailable">Wi-Fi に接続されていません。ネットワークスキャンで近くのデバイスが見つからない場合があります。</string>
     <!-- WIND -->
-    <string name="wind">風力</string>
+    <string name="wind">風</string>
     <string name="wind_direction">風向</string>
-    <string name="wind_gust">突風</string>
-    <string name="wind_lull">風の弱まり</string>
+    <string name="wind_gust">最大瞬間風速</string>
+    <string name="wind_lull">最小風速</string>
     <string name="wind_speed">風速</string>
     <!-- WRITE -->
     <string name="write_nfc">NFC タグに書き込む</string>
@@ -1578,7 +1576,7 @@
     <string name="write_nfc_success">タグに書き込みました</string>
     <string name="write_nfc_text">書き込み可能な NFC タグをスマートフォンの背面に近づけてください。</string>
     <!-- XR -->
-    <string name="xr_link_clear">削除</string>
+    <string name="xr_link_clear">見通し良好</string>
     <string name="you">あなた</string>
     <string name="translation_notice_body">この言語版の多くは機械翻訳されたもので、誤りが含まれる場合があります。一部の文章は英語のままのことがあります。翻訳で困る場合は、信頼できる英語またはポーランド語に切り替えられます。誤りに気づいたら報告してください。どの文が誤りで、どうあるべきかを教えていただければ修正します。</string>
     <string name="translation_notice_report">誤りを報告</string>
@@ -1589,4 +1587,68 @@
     <string name="save_qr_image">QRコードを保存</string>
     <string name="qr_code_saved">QRコードを保存しました</string>
     <string name="qr_code_save_failed">QRコードを保存できませんでした</string>
+    <string name="a11y_node_muted">ミュート中</string>
+    <string name="bluetooth_permission_ungated">MT_SW は、Bluetooth、USB、またはネットワークで無線機に接続します。いま許可が必要な項目はありません。</string>
+    <string name="chart_series_summary">%1$s：最新 %2$s、最低 %3$s、最高 %4$s</string>
+    <string name="chirpy_hop_controls_any_input">タップかクリックでジャンプ、下にスワイプでしゃがむ</string>
+    <string name="config_device_use_device_tz">このデバイスのタイムゾーンを使用</string>
+    <string name="connection_phase_handshake_channels">チャンネルを読み込んでいます</string>
+    <string name="connection_phase_handshake_module_config">モジュール設定を読み込んでいます</string>
+    <string name="connection_phase_handshake_nodes_of">ノードリストを読み込んでいます（%1$d / %2$d）</string>
+    <string name="connection_phase_handshake_nodes_received">ノードリストを読み込んでいます（%1$d）</string>
+    <string name="connection_stopped_retrying_select">再試行を停止しました。もう一度試すには「接続」を選択してください。</string>
+    <string name="debug_log_connected">接続：%1$s</string>
+    <string name="debug_log_replay">無線機に保存されていたデータ</string>
+    <string name="debug_logcat_status_empty">このプロセスのアプリログは取得されませんでした。プロセスが再起動したか、ログがローテーションされた可能性があります。</string>
+    <string name="debug_logcat_status_failed">ログの取得に失敗しました（終了コード %1$d）。</string>
+    <string name="debug_logcat_status_incomplete">出力をすべて読み取る前に、ログの取得が終了しました。以下の内容は途中で切れている可能性があります。</string>
+    <string name="debug_logcat_status_timed_out">logcat が完了する前に、ログの取得が停止しました。以下の内容は不完全な可能性があります。</string>
+    <string name="debug_logcat_status_unstartable">このデバイスではログの取得を開始できませんでした。</string>
+    <string name="desktop_menu_open_map">新しいウィンドウでマップを開く</string>
+    <string name="desktop_menu_window">ウィンドウ</string>
+    <string name="desktop_tray_status_battery">バッテリー %1$d%</string>
+    <string name="discovery_export_failed">レポートをエクスポートできませんでした</string>
+    <string name="discovery_keep_awake_description">長いスキャンの間に無線パケットを取りこぼさないよう、このデバイスがスリープしないようにします。オンにすることをおすすめします。</string>
+    <string name="firmware_update_checklist_ble_nearby">このデバイスを無線機の近くに置いておく</string>
+    <string name="firmware_update_checklist_wifi_network">このデバイスと無線機を同じネットワークに接続したままにする</string>
+    <string name="firmware_update_version_older">バージョン %1$s は、このファームウェアより古いバージョンです</string>
+    <string name="firmware_usb_step_install_bootloader_body">「ブートローダーをインストール」を選択するまで、何も書き込まれません。「スキップ」を選択すると、ブートローダーは変えずにファームウェアだけを再インストールします。</string>
+    <string name="geofence_box_corners_hint">2 つの角を選んでエリアを指定します</string>
+    <string name="log_retention_off">保存しない</string>
+    <string name="log_retention_off_confirm">すべての無線機について、保存済みのパケットログを完全に削除し、新しいパケットの保存を停止します。ノードのグラフ、位置の軌跡、ルート追跡は、このログから作られています。</string>
+    <string name="mesh_hud_location_rationale">あなたの位置をもとに、周囲にノードを表示します。</string>
+    <string name="mesh_hud_open">周囲を見渡す</string>
+    <string name="message_send_error_connection_lost">接続が切れました</string>
+    <string name="message_send_error_connection_lost_detail">無線機がこのメッセージを確認する前に、無線機との接続が切れました。再接続してからもう一度お試しください。</string>
+    <string name="message_send_error_not_sent">未送信</string>
+    <string name="message_send_error_not_sent_detail">このメッセージは無線機に届きませんでした。もう一度お試しください。</string>
+    <string name="message_send_error_radio_rejected">無線機がメッセージを受け付けませんでした</string>
+    <string name="message_send_error_radio_rejected_detail">無線機がこのメッセージを送信待ちに追加しなかったため、送信されませんでした。もう一度お試しください。</string>
+    <string name="metrics_export_failed">エクスポートに失敗しました</string>
+    <string name="metrics_export_failed_detail">ファイルを書き込めませんでした。</string>
+    <string name="mirror_hint_select_touch">画面をタップまたはクリックするとデバイスにタッチできます。スワイプで画面を移動します</string>
+    <string name="mirror_no_frame_yet">まだ画面を受信していません。ミラーリングをオンにするか、「更新」を選択してください。</string>
+    <string name="mqtt_topic_finder_footer_local">%1$s を 1 分間受信するだけで、何も送信しません。サーバーに伝わるのは IP アドレスとランダムなクライアント ID で、ノードの情報は伝わりません。位置情報がサーバーに届くこともありません。一覧に表示される地名はこのデバイスのジオコーダーによるもので、オンラインで検索されることがあります。トピックを選ぶと「ルートトピック」欄に入力されますが、保存するまで無線機には何も送られません。</string>
+    <string name="mute_on_radio">無線機でミュート</string>
+    <string name="mute_on_radio_description">このチャンネルについて、無線機のブザー、LED、画面での通知と、無線機に接続しているすべてのアプリの通知を止めます</string>
+    <string name="muted_on_radio">無線機でミュート中</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="other">新しいノードを %1$d 台検出</item>
+    </plurals>
+    <string name="open_link_on_phone">スキャンしてスマートフォンで開く</string>
+    <string name="open_source_libraries_intro">MT_SW は、次のオープンソースライブラリを使って作られています。ライブラリを選択すると、ライセンスを表示できます。</string>
+    <string name="permission_state_blocked_settings">ブロック中：選択してシステム設定を開く</string>
+    <string name="permission_state_denied_allow">拒否：選択して許可</string>
+    <string name="permission_state_not_required">このデバイスでは不要です</string>
+    <string name="permission_state_unavailable">ここでは利用できません</string>
+    <string name="position_config_set_fixed_from_device">このデバイスの位置から設定</string>
+    <string name="provide_device_location_to_mesh">このデバイスの位置情報をメッシュに提供</string>
+    <string name="radio_setup_region_suggested_locale">言語と地域の設定をもとにした候補です。このまま確定するか、別の地域を選んでください。</string>
+    <string name="signal_survey_summary">受信のみを行います。無線機が受信した各パケットの信号をこのデバイスの位置とともに記録し、マップに描画します。何も送信されず、記録はこのデバイスにのみ残ります。</string>
+    <string name="telemetry_history_cut">最新の測定値 %1$d 件を表示しています。パケットログには、さらに古い測定値が残っている場合があります。</string>
+    <string name="transparent_mode_banner_details">メッセージとノードの更新は機能しません。選択すると詳細を表示します。</string>
+    <string name="xr_panel_open">パネルで開く</string>
+    <string name="xr_terrain_on_desk">テーブルの上に表示</string>
+    <string name="mqtt_server_not_mqtt">サーバーがMQTTで応答しませんでした。ブローカーのアドレス、ポート、TLS設定を確認してください。</string>
+    <string name="traceroute_round_trip_description">traceroute要求を送信してから応答を受信するまでの時間（秒）です。</string>
 </resources>

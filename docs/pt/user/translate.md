@@ -2,7 +2,7 @@
 title: Traduzir a aplicação
 parent: User Guide
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Como a aplicação e a sua documentação são traduzidas através do Crowdin, e orientações para contribuir com traduções.
 aliases:
   - translate

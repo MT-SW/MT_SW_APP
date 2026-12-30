@@ -308,8 +308,6 @@
     <string name="debug_search_clear">Effacer la recherche</string>
     <string name="debug_search_next">Occurrence suivante</string>
     <string name="debug_search_prev">Occurrence précédente</string>
-    <string name="debug_store_logs_summary">Désactiver pour passer l'écriture des journaux de maillage sur le disque</string>
-    <string name="debug_store_logs_title">Stocker les journaux de maillage</string>
     <string name="debug_tab_app_logs">Journal de l'application</string>
     <string name="debug_tab_packets">Paquets</string>
     <!-- DEEP -->
@@ -1379,4 +1377,25 @@
     <string name="save_qr_image">Enregistrer le code QR</string>
     <string name="qr_code_saved">Code QR enregistré</string>
     <string name="qr_code_save_failed">Enregistrement du code QR impossible</string>
+    <string name="a11y_node_muted">en sourdine</string>
+    <string name="chart_series_summary">%1$s : dernière valeur %2$s, minimum %3$s, maximum %4$s</string>
+    <string name="connection_phase_handshake_channels">Chargement des canaux</string>
+    <string name="connection_phase_handshake_module_config">Chargement de la configuration des modules</string>
+    <string name="connection_phase_handshake_nodes_of">Chargement de la liste des nœuds (%1$d sur %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Chargement de la liste des nœuds (%1$d)</string>
+    <string name="debug_log_connected">Connecté %1$s</string>
+    <string name="debug_log_replay">Rejoué par la radio</string>
+    <string name="debug_logcat_status_empty">Aucun journal de l’application n’a été capturé pour ce processus. Il a peut-être redémarré, ou ses journaux ont peut-être été renouvelés.</string>
+    <string name="debug_logcat_status_failed">La capture du journal a échoué (code de sortie %1$d).</string>
+    <string name="debug_logcat_status_incomplete">La capture du journal s’est terminée avant la lecture complète de sa sortie. Les entrées ci-dessous peuvent être tronquées.</string>
+    <string name="debug_logcat_status_timed_out">La capture du journal s’est arrêtée avant la fin de logcat. Les entrées ci-dessous peuvent être incomplètes.</string>
+    <string name="debug_logcat_status_unstartable">La capture du journal n’a pas pu démarrer sur cet appareil.</string>
+    <string name="discovery_export_failed">Impossible d’exporter le rapport</string>
+    <string name="log_retention_off">Ne pas enregistrer</string>
+    <string name="log_retention_off_confirm">Cela supprime définitivement les journaux de paquets enregistrés de toutes vos radios et arrête l’enregistrement des nouveaux paquets. Les graphiques des nœuds, les tracés de position et les traceroutes sont construits à partir de ces journaux.</string>
+    <string name="metrics_export_failed">Échec de l’exportation</string>
+    <string name="metrics_export_failed_detail">Le fichier n’a pas pu être écrit.</string>
+    <string name="mqtt_server_not_mqtt">Le serveur n’a pas répondu en MQTT. Vérifiez l’adresse du courtier, le port et le réglage TLS.</string>
+    <string name="telemetry_history_cut">Affichage des %1$d dernières mesures. Le journal de paquets peut en contenir de plus anciennes.</string>
+    <string name="traceroute_round_trip_description">Le temps en secondes entre l’envoi de la demande de traceroute et la réception de sa réponse.</string>
 </resources>

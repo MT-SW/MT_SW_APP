@@ -71,6 +71,7 @@ import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.isUnmessageableRole
 import org.meshtastic.core.model.util.toDistanceString
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.a11y_node_muted
 import org.meshtastic.core.resources.air_utilization
 import org.meshtastic.core.resources.channel_utilization
 import org.meshtastic.core.resources.current
@@ -82,6 +83,7 @@ import org.meshtastic.core.resources.node_not_heard_on_current_lora
 import org.meshtastic.core.resources.node_relay_via
 import org.meshtastic.core.resources.signal_quality
 import org.meshtastic.core.resources.unknown_username
+import org.meshtastic.core.resources.unmessageable
 import org.meshtastic.core.resources.voltage
 import org.meshtastic.core.ui.icon.AirUtilization
 import org.meshtastic.core.ui.icon.ChannelUtilization
@@ -95,6 +97,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.LocalModemPreset
+import org.meshtastic.core.ui.util.label
 import org.meshtastic.sdk.ConnectionState
 
 private const val GRID_COLUMNS = 3
@@ -196,8 +199,14 @@ fun NodeItem(
     val a11yStrings = rememberNodeDescriptionStrings(hopsAway = thatNode.hopsAway)
     val modemPreset = LocalModemPreset.current
     val shownBattery = LocalLnaCorrection.current.batteryLevel(thatNode.num, thatNode.batteryLevel, thatNode.voltage)
+    val badges =
+        listOfNotNull(
+            stringResource(Res.string.unmessageable).takeIf { unmessageable },
+            stringResource(Res.string.a11y_node_muted).takeIf { isMuted && !isThisNode },
+            stringResource(connectionState.label).takeIf { isThisNode },
+        )
     val nodeDescription =
-        remember(thatNode, distance, a11yStrings, modemPreset, roleLabel, shownBattery) {
+        remember(thatNode, distance, a11yStrings, modemPreset, roleLabel, shownBattery, badges) {
             buildNodeDescription(
                 name = originalLongName,
                 isOnline = thatNode.isOnline,
@@ -212,6 +221,7 @@ fun NodeItem(
                 strings = a11yStrings,
                 modemPreset = modemPreset,
                 isUnknownUser = thatNode.isUnknownUser,
+                badges = badges,
             )
         }
 
@@ -416,7 +426,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
                                     IconInfo(
                                         icon = vectorResource(quality.icon),
                                         contentDescription = stringResource(Res.string.signal_quality),
-                                        contentColor = quality.color.invoke(),
+                                        contentColor = quality.textColor,
                                         text = stringResource(quality.nameRes),
                                     )
                                 }
@@ -664,7 +674,7 @@ internal fun StatusAwareLastHeard(
                 lastHeard = lastHeard,
                 showLabel = false,
                 relative = relative,
-                contentColor = MaterialTheme.colorScheme.StatusOrange,
+                contentColor = MaterialTheme.colorScheme.StatusOrangeText,
             )
         }
         return

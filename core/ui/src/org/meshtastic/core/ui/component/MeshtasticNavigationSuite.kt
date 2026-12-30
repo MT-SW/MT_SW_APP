@@ -52,7 +52,6 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldLayout
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScope
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -65,6 +64,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -74,6 +76,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.window.core.layout.WindowSizeClass
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.Flow
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.model.DeviceType
@@ -85,6 +88,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.ai_tab_ai
 import org.meshtastic.core.resources.ai_tab_assistant
 import org.meshtastic.core.resources.ic_auto_awesome
+import org.meshtastic.core.resources.live_update_unread
 import org.meshtastic.core.resources.node_restarting
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.navigation.icon
@@ -155,14 +159,19 @@ fun MeshtasticNavigationSuite(
     val showLabels = layoutType == NavigationSuiteType.NavigationRail
     val entries = shownDestinations.map { destination ->
         val isSelected = destination == topLevelDestination
-        val labelText =
-            stringResource(
-                when {
-                    destination != TopLevelDestination.Translator -> destination.label
-                    translatorEnabled && assistantEnabled -> Res.string.ai_tab_ai
-                    assistantEnabled -> Res.string.ai_tab_assistant
-                    else -> destination.label
-                },
+        val labelRes =
+            when {
+                destination != TopLevelDestination.Translator -> destination.label
+                translatorEnabled && assistantEnabled -> Res.string.ai_tab_ai
+                assistantEnabled -> Res.string.ai_tab_assistant
+                else -> destination.label
+            }
+        val labelText = stringResource(labelRes)
+        // For screen readers: the tab's name (a visible label already says it) and what is going on in it.
+        val tabSemantics =
+            Modifier.navigationTabSemantics(
+                name = labelRes.takeUnless { showLabels },
+                state = navigationTabState(destination, connectionState, nodeRestartExpected, unreadMessageCount),
             )
         val restarting = nodeRestartExpected && connectionState != ConnectionState.Connected
         val hint =
@@ -178,7 +187,7 @@ fun MeshtasticNavigationSuite(
                 handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel)
             },
             icon = {
-                Box(modifier = Modifier.monochromeLayer()) {
+                Box(modifier = tabSemantics.monochromeLayer()) {
                     NavigationIconContent(
                         destination = destination,
                         isSelected = isSelected,
@@ -368,17 +377,46 @@ private fun handleNavigation(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** What a tab's icon shows beyond its name: the connection on Connect, the unread count on Messages. */
 @Composable
-private fun NavigationIconContent(
+internal fun navigationTabState(
     destination: TopLevelDestination,
-    isSelected: Boolean,
+    connectionState: ConnectionState,
+    nodeRestartExpected: Boolean,
+    unreadMessageCount: Int,
+): String? = when {
+    destination == TopLevelDestination.Connect ->
+        connectionTooltipLabel(
+            restarting = nodeRestartExpected && connectionState != ConnectionState.Connected,
+            connectionState = connectionState,
+        )
+
+    destination == TopLevelDestination.Messages && unreadMessageCount > 0 ->
+        stringResource(Res.string.live_update_unread, unreadMessageCount)
+
+    else -> null
+}
+
+@Composable
+internal fun Modifier.navigationTabSemantics(name: StringResource?, state: String?): Modifier {
+    val description = name?.let { stringResource(it) }
+    return semantics {
+        description?.let { contentDescription = it }
+        state?.let { stateDescription = it }
+    }
+}
+
+/** The icon alone is silent to accessibility services: [navigationTabSemantics] on the tab speaks for it. */
+@Composable
+internal fun NavigationIconContent(
+    destination: TopLevelDestination,
     connectionState: ConnectionState,
     unreadMessageCount: Int,
     selectedDevice: String?,
     meshActivityFlow: Flow<MeshActivity>,
     nodeRestartExpected: Boolean = false,
     useAiIcon: Boolean = false,
+    isSelected: Boolean = false,
 ) {
     val isConnectionsRoute = destination == TopLevelDestination.Connect
     // An expected node restart (reboot-applying config save) presents as an in-progress state, not a scary
@@ -431,7 +469,7 @@ private fun NavigationIconContent(
                             else -> destination.icon
                         },
                     ),
-                    contentDescription = stringResource(destination.label),
+                    contentDescription = null,
                     tint = if (isSelectedState) colorScheme.primary else LocalContentColor.current,
                 )
             }

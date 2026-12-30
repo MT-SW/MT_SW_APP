@@ -2,7 +2,7 @@
 title: Desktop-App
 parent: Benutzerhandbuch
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Installation und Nutzung der MT_SW-Desktop-App unter Linux, macOS und Windows – Verbindungen, Funktionsgleichheit und Tastenkürzel.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Diese Seite beschreibt, wie du die MT_SW-Desktop-App installierst, einen Knoten 
 ### Linux
 
 - Lade das Paket `.deb`, `.rpm` oder `.AppImage` von der [Seite der Veröffentlichungen](https://github.com/meshtastic/Meshtastic-Android/releases) herunter. Jedes gibt es als x86_64- und als arm64-(aarch64-)Build.
-- Das `.deb` empfiehlt das Paket `fonts-noto-color-emoji`. Emojis werden aus den Schriften des Systems gezeichnet. Auf einem minimalen Desktop ohne farbige Emoji-Schrift, etwa bei Raspberry Pi OS, installiere es, sonst erscheinen Emojis als Kästchen. Das `.rpm` und das `.AppImage` enthalten diese Empfehlung nicht.
+- Die `.deb`-Datei empfiehlt das Paket `fonts-noto-color-emoji`. Emojis werden mit den Systemschriften gezeichnet, deshalb installiere es auf einem minimalen Desktop ohne farbige Emoji-Schrift, wie Raspberry Pi OS, sonst werden Emojis als Kästchen angezeigt. Außerdem empfiehlt sie `libnotify4`, das Desktop-Benachrichtigungen brauchen. Die `.rpm`- und `.AppImage`-Dateien enthalten diese Empfehlungen nicht.
 - Oder installiere es von Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Oder baue es aus dem Quellcode mit `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Voraussetzungen:
 - Einige Android-spezifische Funktionen (Widgets, bestimmte Benachrichtigungskanäle) sind nicht verfügbar
 - Die Leistung kann auf schwacher Hardware mit Compose Desktop variieren. Die App darf bis zu 90 % des Arbeitsspeichers des Rechners für ihren Heap nutzen (das Modell des Assistenten und die Karten brauchen Platz). Die JVM beansprucht nur, was sie tatsächlich braucht
 - BLE-Bonding wird am Desktop nicht unterstützt (das Koppeln funktioniert ohne Bonding)
+
+## Wenn die App nicht startet
+
+Bei jedem Start wird eine neue `startup.log` im MT_SW-Datenordner geschrieben (dem Ordner, in dem die App ihre Daten ablegt). Sie enthält die App-Version, das Betriebssystem und die Startschritte, die die App erreicht hat. Wenn ein Fehler die App stoppt, nennt eine Meldung die Ursache und die Datei.
+
+Hänge die `startup.log` an deinen Bericht im [Problem-Tracker](https://github.com/MT-SW/MT_SW_APP/issues) an. Kopiere sie, bevor du die App erneut startest, denn der nächste Start ersetzt sie.
 
 ## Verwandte Themen
 

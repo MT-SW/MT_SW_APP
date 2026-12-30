@@ -2,7 +2,7 @@
 title: Aplicația pentru desktop
 parent: Ghidul utilizatorului
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Această pagină acoperă instalarea aplicației MT_SW pentru desktop, conectare
 ### Linux
 
 - Descărcați pachetul `.deb`, `.rpm` sau `.AppImage` de pe [pagina cu versiuni](https://github.com/meshtastic/Meshtastic-Android/releases). Fiecare vine în versiune x86_64 și arm64 (aarch64).
-- Pachetul `.deb` recomandă pachetul `fonts-noto-color-emoji`. Emoji-urile sunt desenate din fonturile sistemului, deci pe un desktop minimal fără font color emoji, de exemplu Raspberry Pi OS, instalați-l, altfel emoji-urile apar ca pătrățele. Pachetele `.rpm` și `.AppImage` nu au această recomandare.
+- Pachetul `.deb` recomandă pachetul `fonts-noto-color-emoji`. Emoji-urile se desenează cu fonturile sistemului, deci pe un desktop minimal fără font emoji color, cum este Raspberry Pi OS, instalați-l, altfel emoji-urile apar ca pătrățele. Recomandă și `libnotify4`, necesar notificărilor de pe desktop. `.rpm` și `.AppImage` nu au aceste recomandări.
 - Sau instalați din Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Sau compilați din sursă folosind `./kotlin run -m desktopApp`
 
@@ -148,6 +148,12 @@ Cerințe:
 - Unele funcții specifice Android (widget-uri, anumite canale de notificare) nu sunt disponibile
 - Performanța poate varia pe hardware slab, cu Compose Desktop. Aplicația poate folosi până la 90% din memoria RAM a mașinii pentru heap (modelul asistentului și hărțile au nevoie de spațiu); JVM ia doar ce folosește efectiv
 - Asocierea BLE nu este acceptată pe desktop (asocierea funcționează fără asociere permanentă)
+
+## Dacă aplicația nu pornește
+
+La fiecare pornire se scrie un nou `startup.log` în dosarul de date MT_SW (cel în care aplicația își păstrează datele). Conține versiunea aplicației, sistemul de operare și pașii de pornire atinși de aplicație. Dacă o eroare oprește aplicația, un mesaj indică motivul și fișierul.
+
+Atașați `startup.log` la raportul dvs. de pe [sistemul de urmărire a problemelor](https://github.com/MT-SW/MT_SW_APP/issues). Copiați-l înainte de a porni din nou aplicația, pentru că următoarea pornire îl înlocuiește.
 
 ## Teme conexe
 

@@ -2,7 +2,7 @@
 title: Aip Deisce
 parent: Treoir Úsáideora
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Clúdaíonn an leathanach seo suiteáil aip deisce MT_SW, nód a nascadh, agus c
 ### Linux
 
 - Íoslódáil an pacáiste `.deb`, `.rpm` nó `.AppImage` ón [leathanach scaoileadh](https://github.com/meshtastic/Meshtastic-Android/releases). Tagann gach ceann i dtógáil x86_64 agus arm64 (aarch64).
-- Molann an `.deb` an pacáiste `fonts-noto-color-emoji`. Tarraingítear emoji ó chlónna an chórais, mar sin ar dheasc íosta gan clónna emoji datha, mar Raspberry Pi OS, suiteáil é nó taispeánfar emoji mar bhoscaí. Níl an moladh sin ag an `.rpm` ná ag an `.AppImage`.
+- Molann an `.deb` an pacáiste `fonts-noto-color-emoji`. Tarraingítear emoji ó chlónna an chórais, mar sin ar dheasc íosta gan clónna emoji datha, mar Raspberry Pi OS, suiteáil é nó taispeánfar emoji mar bhosca. Molann sé `libnotify4` freisin, a theastaíonn ó fhógraí deisce. Níl na moltaí sin ag an `.rpm` ná ag an `.AppImage`.
 - Nó suiteáil ó Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Nó tóg ón mbunchód le `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Riachtanais:
 - Níl roinnt gnéithe ar leith d'Android ar fáil (giuirléidí, cainéil fógraí áirithe)
 - Féadfaidh feidhmíocht athrú ar chrua-earraí ar ghearrshonraí a ritheann Compose Desktop. Féadfaidh an aip suas le 90% de RAM an ríomhaire a úsáid mar a heap (teastaíonn spás ó mhodheil an chúntóra agus ó na léarscáileanna); ní thógann an JVM ach an méid a úsáideann sé i ndáiríre
 - Ní thacaítear le ceangal BLE ar dheasc (oibríonn péireáil gan ceangal)
+
+## Mura dtosaíonn an aip
+
+Scríobhtar `startup.log` nua i bhfolder sonraí MT_SW (an ceann a choinníonn an aip a cuid sonraí ann) ag gach tosú. Liostaítear leagan na haipe, an córas oibriúcháin, agus na céimeanna tosaithe a bhain an aip amach. Má stopann earráid an aip, ainmníonn teachtaireacht an chúis agus an comhad.
+
+Ceangail `startup.log` le do thuairisc ar an [rianaire saincheisteanna](https://github.com/MT-SW/MT_SW_APP/issues). Cóipeáil é sula dtosaíonn tú an aip arís, mar cuireann an chéad tosú eile ina áit é.
 
 ## Ábhair Ghaolmhara
 

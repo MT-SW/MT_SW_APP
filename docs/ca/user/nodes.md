@@ -2,7 +2,7 @@
 title: Nodes
 parent: Guia d'usuari
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Consulteu, filtreu i ordeneu els nodes de la xarxa — vegeu els detalls, la qualitat del senyal, els rols i les accions ràpides.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Compartir així el vostre propi contacte el marca com a verificat en persona, de
 
 En un telèfon Android amb Bluetooth, **Imprimeix l'etiqueta** en el mateix diàleg imprimeix el contacte com a etiqueta amb el nom en una impressora d'etiquetes Niimbot D110 amb etiquetes troquelades de 12 mm, o en una Niimbot B1 amb etiquetes troquelades de 50 mm d'ample. L'etiqueta porta el codi QR del contacte, el seu nom curt i llarg, i el seu ID de node. En una D110, un nom curt que sigui un únic emoji es col·loca a la dreta com un pin, i el nom llarg passa a ser la línia gran.
 
-La fulla d'impressió mostra l'etiqueta tal com s'imprimirà. Trieu **Longitud de l'etiqueta** per adaptar-la al rotlle: 30 mm o 40 mm en una D110, on una etiqueta de 40 mm afegeix una franja de capçalera, i 30 mm, 50 mm rodona o 80 mm en una B1. Una B1 imprimeix una targeta amb una franja de capçalera a dalt, els noms i l'ID del node a l'esquerra i el codi QR a la dreta; la targeta de 80 mm és la mateixa, més gran. Una etiqueta rodona té la franja a dalt, el nom curt sobre el codi QR, i el nom llarg i l'ID del node a sota. La fulla disposa l'etiqueta per a la D110 fins que es connecta una B1, i a partir d'aquí per a la impressora usada per últim cop. Engegueu la impressora, tanqueu l'aplicació Niimbot si és oberta, i toqueu la impressora quan aparegui a **Impressora**, i després toqueu **Imprimeix**. L'aplicació recorda la longitud i la impressora, i es torna a connectar a aquella impressora la pròxima vegada que estigui encesa i la fulla oberta. La impressora té la seva pròpia connexió Bluetooth, així que el vostre node es manté connectat.
+La fulla d’impressió mostra l’etiqueta tal com s’imprimirà. Trieu **Longitud de l’etiqueta** per coincidir amb el rotlle: 30 mm o 40 mm en una D110, on una etiqueta de 40 mm afegeix una banda de capçalera, i 30 mm, 50 mm rodona, 70 mm o 80 mm en una B1. Una B1 imprimeix una targeta amb una banda de capçalera a dalt, els noms i l’ID del node a l’esquerra i el codi QR a la dreta; la targeta de 80 mm és la mateixa, però més gran. Una etiqueta rodona té la banda a dalt, el nom curt sobre el codi QR, i el nom llarg i l’ID del node a sota. Una etiqueta de 70 mm s’imprimeix com una etiqueta de nom adhesiva: les paraules de la banda en lletra gran a dalt, el nom llarg sota, el nom curt gran al costat del codi QR i l’ID del node en una franja a la part inferior. La fulla disposa l’etiqueta per a la D110 fins que s’hagi connectat una B1, i a partir d’aquí per a la impressora usada per últim. Engegueu la impressora, tanqueu l’aplicació Niimbot si és oberta i toqueu la impressora quan aparegui sota **Impressora**, i després toqueu **Imprimeix**. L’aplicació recorda la longitud i la impressora, i es torna a connectar a aquesta impressora la propera vegada que estigui encesa i la fulla oberta. La impressora té la seva pròpia connexió Bluetooth, de manera que el node es manté connectat.
 
 Un nom llarg que faria el codi QR massa dens per escanejar-se s'escurça només dins del codi, no a l'etiqueta. Un nom massa llarg per cabre a l'etiqueta es talla amb punts suspensius (…). Quan la impressora s'atura, la fulla indica el motiu, com una tapa oberta o que no hi ha etiquetes.
 

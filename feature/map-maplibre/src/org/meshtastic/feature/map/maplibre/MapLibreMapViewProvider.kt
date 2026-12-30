@@ -53,6 +53,7 @@ import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.ui.component.BottomBarMotion
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.MapViewProvider
 import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.feature.map.MapLinksViewModel
@@ -83,6 +84,7 @@ import org.meshtastic.feature.map.maplibre.component.mapCorner
 import org.meshtastic.feature.map.maplibre.component.mapPadding
 import org.meshtastic.feature.map.maplibre.component.onOpenMap
 import org.meshtastic.feature.map.maplibre.component.rememberBasemapSelection
+import org.meshtastic.feature.map.maplibre.component.rememberMapDpadControl
 import org.meshtastic.feature.map.maplibre.component.rememberWaypointEditing
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
 import org.meshtastic.feature.map.maplibre.layers.CustomLayer
@@ -193,14 +195,14 @@ class MapLibreMapViewProvider(
 
         val plannerBridge = rememberPlannerBridge(mapState)
         val scope = rememberCoroutineScope()
-
+        val dpad = rememberMapDpadControl(mapState, basemaps.current)
         // Following the user means the screen is the thing being watched — the Google flavor holds it awake for the
         // same reason, and a map that sleeps mid-walk is the one complaint a location-follow feature always draws.
         // The map, its credit and every button on this box fade in as one.
-        MapStage(mapState, modifier.fillMaxSize().keepScreenOnWhile(location.following)) {
+        MapStage(mapState, modifier.fillMaxSize().then(dpad.map).keepScreenOnWhile(location.following)) {
             MeshMap(
                 mapState = mapState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().then(dpad.surface),
                 basemap = basemaps.current,
                 onMapLongClick = waypoints.onLongPress,
                 onNodeClick = navigateToNodeDetails,
@@ -216,16 +218,17 @@ class MapLibreMapViewProvider(
                 },
             )
 
-            MapZoom(mapState = mapState, basemap = basemaps.current, tiltSwitch = true)
+            // A remote zooms with Select, and focus cannot reach these.
+            if (!LocalTvMode.current) MapZoom(mapState = mapState, basemap = basemaps.current, tiltSwitch = true)
 
             OfflineIndicator(viewModel)
 
             MapToolbar(
+                modifier = dpad.toolbar,
                 basemaps = basemaps,
                 location = location,
                 mapState = mapState,
-                overlays = screen.overlays,
-                onOverlaysChange = { screen.overlays = it },
+                screen = screen,
                 basemapMenuExtra = basemapMenuExtra,
                 layersSheetExtra = layersSheetExtra,
                 offlineMapsSupported = offlineMapsSupported,
@@ -497,12 +500,12 @@ private fun BoxScope.MapToolbar(
     basemaps: BasemapSelection,
     location: LocationControls,
     mapState: MapState,
-    overlays: List<MapOverlay>,
-    onOverlaysChange: (List<MapOverlay>) -> Unit,
+    screen: MapScreenState,
     basemapMenuExtra: @Composable () -> Unit,
     layersSheetExtra: (@Composable () -> Unit)?,
     offlineMapsSupported: Boolean,
     onPlannerClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
     filterViewModel: SharedMapViewModel = metroViewModel(),
 ) {
     var filterMenuExpanded by remember { mutableStateOf(false) }
@@ -515,7 +518,7 @@ private fun BoxScope.MapToolbar(
     val bearing by remember(mapState) { derivedStateOf { mapState.cameraPosition.bearing.toFloat() } }
 
     MapControlsOverlay(
-        modifier = Modifier.align(Alignment.TopCenter).padding(top = TOOLBAR_INSET.dp),
+        modifier = modifier.align(Alignment.TopCenter).padding(top = TOOLBAR_INSET.dp),
         onToggleFilterMenu = { filterMenuExpanded = !filterMenuExpanded },
         filtersActive = filterState.isNarrowing,
         bearing = bearing,
@@ -542,8 +545,8 @@ private fun BoxScope.MapToolbar(
         mapTypeContent = { BasemapButton(selection = basemaps, extra = basemapMenuExtra) },
         layersContent = {
             MapLayersButton(
-                overlays = overlays,
-                onOverlaysChange = onOverlaysChange,
+                overlays = screen.overlays,
+                onOverlaysChange = { screen.overlays = it },
                 offlineTarget =
                 OfflineMapTarget(
                     styleUrl = (basemaps.current as? Basemap.Vector)?.styleUri,

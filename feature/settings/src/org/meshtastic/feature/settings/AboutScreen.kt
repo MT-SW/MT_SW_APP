@@ -370,7 +370,7 @@ private fun NeedHardwareRow(onOpenHardwareLink: () -> Unit, modifier: Modifier =
             Text(
                 text = stringResource(Res.string.need_hardware),
                 style = MaterialTheme.typography.titleMediumEmphasized,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.primaryText,
             )
             Text(
                 text = stringResource(Res.string.need_hardware_description),

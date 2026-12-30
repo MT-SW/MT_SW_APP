@@ -2,7 +2,7 @@
 title: Aplikacioni për kompjuter
 parent: Udhëzuesi i përdoruesit
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Kjo faqe mbulon instalimin e aplikacionit MT_SW për kompjuter, lidhjen e një n
 ### Linux
 
 - Shkarkoni paketën `.deb`, `.rpm` ose `.AppImage` nga [faqja e publikimeve](https://github.com/meshtastic/Meshtastic-Android/releases). Secila vjen në një version x86_64 dhe një version arm64 (aarch64).
-- `.deb` rekomandon paketën `fonts-noto-color-emoji`. Emoji-t vizatohen nga fontet e sistemit, prandaj në një kompjuter minimal pa font emoji me ngjyra, si Raspberry Pi OS, instalojeni atë ose emoji-t shfaqen si kutiza. `.rpm` dhe `.AppImage` nuk kanë një rekomandim të tillë.
+- `.deb` rekomandon paketën `fonts-noto-color-emoji`. Emoji vizatohen nga shkronjat e sistemit, prandaj në një desktop minimal pa shkronja emoji me ngjyra, si Raspberry Pi OS, instaloni paketën ose emoji do të dalin si kutiza. Rekomandon edhe `libnotify4`, të cilën e kërkojnë njoftimet e desktopit. `.rpm` dhe `.AppImage` nuk kanë asnjë rekomandim të tillë.
 - Ose instaloni nga Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ose ndërtoni nga burimi me `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Kërkesat:
 - Disa veçori të Android-it (miniaplikacionet, kanale të caktuara njoftimesh) nuk janë të disponueshme
 - Performanca mund të ndryshojë në harduer me specifikime të ulëta që punon me Compose Desktop. Aplikacioni mund të përdorë deri në 90% të RAM-it të makinës për heap-in e vet (modeli i asistentit dhe hartat kanë nevojë për hapësirë); JVM merr vetëm atë që përdor realisht
 - Lidhja BLE (bonding) nuk mbështetet në kompjuter (çiftimi punon pa bonding)
+
+## Nëse aplikacioni nuk niset
+
+Çdo nisje shkruan një `startup.log` të ri në dosjen e të dhënave MT_SW (ajo ku aplikacioni mban të dhënat e veta). Ai liston versionin e aplikacionit, sistemin operativ dhe hapat e nisjes që aplikacioni arriti. Nëse një gabim e ndal aplikacionin, një mesazh tregon shkakun dhe skedarin.
+
+Bashkëngjitni `startup.log` te raporti juaj në [gjurmuesin e problemeve](https://github.com/MT-SW/MT_SW_APP/issues). Kopjojeni përpara se ta nisni përsëri aplikacionin, sepse nisja e radhës e zëvendëson.
 
 ## Tema të lidhura
 

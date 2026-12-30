@@ -1,7 +1,12 @@
-# 7 | Versioon v7 (2.8.6)
+# 7 | Versioon v7 (2.8.7)
 ## new | Uued funktsioonid
 - **Meie enda seadmepildid.** Rakendusse on sisse ehitatud meie seadmejoonised ning see ei laadi enam pilte internetist. Pildi puudutamine sõlme üksikasjades näitab seda kogu ekraanil (mõnel seadmel esi- ja tagakülg).
 - **Parool Multiplexer TCP/BT jaoks (vaikimisi väljas).** MT_SW features → Ühenduste keskus → Multiplexer TCP/BT → „Juurdepääsuparool“. MT_SW rakendused, ametlikud rakendused ja ametlik veebileht küsivad seda ise; teised programmid ei pruugi seda osata ja siis nad ei ühendu.
+- **Paketilogi näitab ühendust.** Iga kirje näitab, kas pakett tuli Bluetoothi, võrgu või kaabli kaudu, millal see ühendus algas ja kas raadio kuulis paketti enne, kui rakendus ühendati.
+- **Diagrammid (kõik versioonid):** tühimik, kui sõlm vaikis, värvilised hindamisvööndid piirangutega diagrammidel, diagrammide kirjeldused ekraanilugejatele ja eksport igal mõõdikute ekraanil.
+- **70 mm nimesilt** Niimbot B1 printerile.
+- **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
+- **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
 - Sõlme üksikasjadest eemaldati jaotis „Tahan ühte“ poodide linkidega.
 - Seadetest eemaldati kuva „Seadme lingid“.
@@ -10,6 +15,12 @@
 - Sõnumi väli on kirjutamise ajal vähem läbipaistev.
 - Sõlmekaart: „Ainult ikoonid (ilma siltideta)“ hõlmab nüüd ka hüppeid ja kanalit ning ruumi nappides silte ei kuvata ja kanal jääb hüpete reale. Sõlme paigutuse eelvaade näitab, millise seadme kaudu sõlm jõuab.
 - Seadmete 3D-mudelid eemaldati koos banaaniga suuruse võrdlemiseks (kõik mudelite õigused on kaitstud). Seadme ekraani eelvaade ilma oma värvipaletita on nüüd mustvalge.
+- Säilitusloendis „Ära salvesta“ lülitab paketilogi välja; „Tühjenda logid“ tühjendab kõigi raadiote logid.
+- Telemeetria diagrammid ja eksport hõlmavad viimaseid 10 000 näitu 5000 asemel ning mõõdikute ekraanid avanevad kergemana.
+- Ühendamise ajal näed, mida laaditakse ja mitu sõlme on juba saabunud.
+- Gaasitakistus kuvatakse kΩ-des.
+- Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
+- Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
 - Vestlus (kõik versioonid): vestluse avamisel libisevad ükshaaval sisse ainult uued sõnumid koos nende vahel saadetud enda omadega; loetud sõnumid enam uuesti ei liigu.
 - Signaali hinnatakse kõikjal nagu sõlmede loendis, raadio presetti ja seadistuste järgi (ka käsitsi määratud), mitte kindlate piiride järgi: võrgu tervises ja selle aruandes, kaardi SNR-jäljel, KML-failis ja horisondivaates.
@@ -20,6 +31,13 @@
 - Arvuti: akna vea järel loob rakendus akna ise uuesti, mitte ei näita teadet „Unknown error“ ega jäta akent värskendamata.
 - Brauser: seadmete pildid ei tule enam mustana.
 - Arvuti: eraldusvõime muutmine, ekraani eemaldamine või akende vahetamine ei hanguta enam rakendust, aken ei avane enam pisikesena ja suur andmehulk ei pidurda käivitust.
+- MQTT puhverserver ei katke enam ekraani ollessa väljas ühendust (Android).
+- Vanema versiooniga tehtud rakenduse andmete varukoopia saab taastada.
+- Seadistuste ja kanalite importimine ei muuda enam seadme läbipaistvat režiimi.
+- Traceroute kaart ei külmu enam suures mesh-võrgus ning skaalariba ei ole enam kaardi tööriistariba all peidus.
+- Logide eksportimine ei kasuta enam mälu ning ebaõnnestunud eksport või aruanne näitab teadet.
+- Sõnumi toimingute aken jääb lahti, kui saabub uus sõnum.
+- Sõlme ekraan uueneb pärast uuesti ühendamist taas reaalajas.
 # 6 | Versioon v6 (2.8.6)
 ## new | Uued funktsioonid
 - **Seadme eraldi aken (arvuti ja brauser).** Salvestatud seadme kaardi all jaotises „Ühenda“ on „Ava eraldi aknas“ (brauseris „Ava uuel vahelehel“): kogu rakendus selle seadmega, oma seadete ja ajalooga, mis võivad alata peamise akna koopiaga. Üks seade töötab korraga ainult ühes aknas. Pole seadmel katsetatud. Kuni see on nii avatud, ei saa seda kusagil mujal valida ega ühendada (selle kohal on «Avatud eraldi aknas»). Pärast selle akna või vahelehe sulgemist saab seadme peaaknas uuesti valida (pärast „Katkesta ühendus“ jääb lahti ühendatuks). Sellise seadme kaardil on kaks nuppu: punane „Sulge aken“ ja „Katkesta ühendus“, mis katkestab ühenduse ja sulgeb selle akna. AI mudelid koos mootoritega ning allalaaditud maastik ja hooned on kõigi akende ühised, nii et midagi ei laadita kaks korda; eraldi aknas küsitakse kustutamisel enne kinnitust. Ühes aknas allalaaditud mudel ilmub kohe teistesse ja mudelit, mida kasutab teine aken, ei saa kustutada. Peaaknas „Kustuta kõik rakenduse andmed“ hoiatab avatud eraldi akende eest ja sulgeb need enne kustutamist. Eraldi aken näitab samu kolme kohta mis peaaken (ainult vaatamiseks) ning eraldi avatud seadme lugemata sõnumeid peaaknas ei arvestata. Eraldi aknal pole seadmete loendit ega see midagi juurde ei too: selle seadmel on ainult „Sulge aken“ ja „Katkesta ühendus“ ning peaaken haldab kõike. „Katkesta ühendus“ eraldi aknas sulgeb selle samuti; katkenud ühendus ei sulge. Aknas praegu kuvatud seadmel pole nuppu „Ava eraldi aknas“. Teiste seadmete puhul näitab iga aken, kus need praegu on: kuvatud peaaknas või teises aknas, töötavad taustal või on lahti ühendatud. Peaaken hoiab seadmega ühendust alati ja eraldi aken kasutab seda selle kaudu, seega akna avamine või sulgemine seadet kunagi lahti ei ühenda. Peaaken peab jääma lahti ning raadio püsivara uuendatakse peaaknast.

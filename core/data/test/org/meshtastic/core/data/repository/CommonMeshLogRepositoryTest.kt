@@ -16,13 +16,20 @@
  */
 package org.meshtastic.core.data.repository
 
+import androidx.room3.executeSQL
+import androidx.room3.useWriterConnection
+import androidx.sqlite.SQLiteException
+import app.cash.turbine.test
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import okio.ByteString.Companion.toByteString
@@ -32,13 +39,18 @@ import org.meshtastic.core.data.datasource.FakeNodeInfoReadDataSource
 import org.meshtastic.core.database.DatabaseProvider
 import org.meshtastic.core.database.MeshtasticDatabase
 import org.meshtastic.core.database.entity.MyNodeEntity
+import org.meshtastic.core.database.entity.TracerouteNodePositionEntity
 import org.meshtastic.core.database.entity.asEntity
+import org.meshtastic.core.database.isCorruptIndexException
 import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MeshLog
+import org.meshtastic.core.model.ReceiveSession
 import org.meshtastic.core.model.util.TELEMETRY_CHANNEL_COUNT
 import org.meshtastic.core.model.util.TimeConstants
 import org.meshtastic.core.model.util.adcVoltage
 import org.meshtastic.core.model.util.oneWireTemperature
+import org.meshtastic.core.repository.MeshLogRepository.Companion.DEFAULT_MAX_LOGS
 import org.meshtastic.core.repository.MeshLogRetention
 import org.meshtastic.core.testing.database.FakeDatabaseProvider
 import org.meshtastic.core.testing.prefs.FakeMeshLogPrefs
@@ -50,11 +62,13 @@ import org.meshtastic.proto.HostMetrics
 import org.meshtastic.proto.LocalStats
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.PortNum
+import org.meshtastic.proto.Position
 import org.meshtastic.proto.Telemetry
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
@@ -177,11 +191,11 @@ abstract class CommonMeshLogRepositoryTest {
         repository.insert(log)
 
         // Verify it's there
-        assertEquals(1, repository.getAllLogsUnbounded().first().size)
+        assertEquals(1, repository.getAllLogs().first().size)
 
         repository.deleteLogs(localNodeNum, port)
 
-        val logs = repository.getAllLogsUnbounded().first()
+        val logs = repository.getAllLogs().first()
         assertTrue(logs.isEmpty())
     }
 
@@ -206,7 +220,51 @@ abstract class CommonMeshLogRepositoryTest {
 
         repository.deleteTelemetryLog(localNodeNum, shown)
 
-        assertEquals(listOf("newer"), repository.getAllLogsUnbounded().first().map { it.uuid })
+        assertEquals(listOf("newer"), repository.getAllLogs().first().map { it.uuid })
+    }
+
+    @Test
+    fun `a telemetry history longer than the default limit can be read and deleted to its oldest reading`() =
+        runTest(testDispatcher) {
+            val count = DEFAULT_MAX_LOGS + 1
+            val logs = (1..count).map { hostLog("log-$it", 7, uptime = it, secondsAgo = it) }
+            dbProvider.currentDb.value.meshLogDao().insertAll(logs.map { it.asEntity() })
+
+            val all = repository.getTelemetryFrom(7, maxItem = 2 * count).first { it.size == count }
+            assertEquals((1..count).toList(), all.map { it.host_metrics?.uptime_seconds })
+
+            repository.deleteTelemetryLog(7, all.last())
+            assertEquals(count - 1, repository.getAllLogs(2 * count).first().size)
+        }
+
+    /** An open history adds new rows to what it holds, and has to notice when that is not all that changed. */
+    @Test
+    fun `an open telemetry history matches a fresh read after every kind of change`() = runTest(testDispatcher) {
+        fun log(id: Int, secondsAgo: Int) = hostLog("log-$id", 7, uptime = id, secondsAgo = secondsAgo)
+        (1..4).forEach { repository.insert(log(it, secondsAgo = 100 - it)) }
+        suspend fun fresh() = repository.getTelemetryFrom(7, maxItem = 5).first()
+        val changes: List<suspend () -> Unit> =
+            listOf(
+                { repository.insert(log(7, secondsAgo = 200)) },
+                { repository.insert(log(5, secondsAgo = 50)) },
+                { repository.insert(log(6, secondsAgo = 50)) },
+                { repository.deleteLog("log-6") },
+                { repository.deleteLog("log-3") },
+                { repository.insert(log(8, secondsAgo = 10)) },
+                { repository.deleteLogs(7, PortNum.TELEMETRY_APP.value) },
+                { repository.insert(log(9, secondsAgo = 5)) },
+            )
+
+        repository.getTelemetryFrom(7, maxItem = 5).test {
+            assertEquals(fresh(), awaitItem())
+            changes.forEachIndexed { index, change ->
+                val before = fresh()
+                change()
+                val after = fresh()
+                if (after != before) assertEquals(after, awaitItem(), "after change $index")
+            }
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 
     @Test
@@ -222,10 +280,10 @@ abstract class CommonMeshLogRepositoryTest {
         val unstored = shown.newBuilder().also { wb -> wb.time = shown.time - 1 }.build()
 
         repository.deleteTelemetryLog(remoteNodeNum, unstored)
-        assertEquals(setOf("target", "other"), repository.getAllLogsUnbounded().first().map { it.uuid }.toSet())
+        assertEquals(setOf("target", "other"), repository.getAllLogs().first().map { it.uuid }.toSet())
 
         repository.deleteTelemetryLog(remoteNodeNum, shown)
-        assertEquals(listOf("other"), repository.getAllLogsUnbounded().first().map { it.uuid })
+        assertEquals(listOf("other"), repository.getAllLogs().first().map { it.uuid })
     }
 
     private fun hostLog(uuid: String, nodeNum: Int, uptime: Int, secondsAgo: Int) = telemetryLog(
@@ -295,7 +353,7 @@ abstract class CommonMeshLogRepositoryTest {
 
         repository.deleteLocalStatsLogs(nodeNum)
 
-        val remainingIds = repository.getAllLogsUnbounded().first().map { it.uuid }.toSet()
+        val remainingIds = repository.getAllLogs().first().map { it.uuid }.toSet()
         assertEquals(setOf("device", "environment", "local-stats-request"), remainingIds)
     }
 
@@ -308,7 +366,7 @@ abstract class CommonMeshLogRepositoryTest {
 
             repository.deleteLogsOlderThan(MeshLogRetention.ONE_HOUR)
 
-            assertEquals(setOf("recent"), repository.getAllLogsUnbounded().first().map { it.uuid }.toSet())
+            assertEquals(setOf("recent"), repository.getAllLogs().first().map { it.uuid }.toSet())
         }
 
     @Test
@@ -319,7 +377,7 @@ abstract class CommonMeshLogRepositoryTest {
 
         repository.deleteLogsOlderThan(MeshLogRetention.KEEP_FOREVER)
 
-        assertEquals(setOf("ancient", "recent"), repository.getAllLogsUnbounded().first().map { it.uuid }.toSet())
+        assertEquals(setOf("ancient", "recent"), repository.getAllLogs().first().map { it.uuid }.toSet())
     }
 
     @Test
@@ -330,7 +388,7 @@ abstract class CommonMeshLogRepositoryTest {
 
         repository.deleteLogsOlderThan(7)
 
-        assertEquals(setOf("within"), repository.getAllLogsUnbounded().first().map { it.uuid }.toSet())
+        assertEquals(setOf("within"), repository.getAllLogs().first().map { it.uuid }.toSet())
     }
 
     @Test
@@ -350,7 +408,7 @@ abstract class CommonMeshLogRepositoryTest {
 
         val deletedPerWrite = (rowsBeforeEachWrite + dao.getAllLogsSnapshot().size).zipWithNext { a, b -> a - b }
         assertEquals(listOf(batch, batch, batch / 2), deletedPerWrite)
-        assertEquals(recent, repository.getAllLogsUnbounded().first().map { it.uuid }.toSet())
+        assertEquals(recent, repository.getAllLogs().first().map { it.uuid }.toSet())
     }
 
     @Test
@@ -383,30 +441,233 @@ abstract class CommonMeshLogRepositoryTest {
             assertEquals(batch * 2, dao.getAllLogsSnapshot().size)
         }
 
+    @Test
+    fun `an entry that cannot be stored fails alone and the rest of its batch is stored`() = runTest(testDispatcher) {
+        dbProvider.currentDb.value.useWriterConnection {
+            it.executeSQL(
+                "CREATE TRIGGER refuse BEFORE INSERT ON log WHEN NEW.uuid = 'bad' " +
+                    "BEGIN SELECT RAISE(ABORT, 'no'); END",
+            )
+        }
+        // Holds the first write open, so the others share the next batch.
+        val gate = CompletableDeferred<Unit>()
+        dbProvider.beforeWithDb = { gate.await() }
+        val writes =
+            listOf("open", "before", "bad", "after").map { uuid ->
+                async { runCatching { repository.insert(retentionLog(uuid, nowMillis)) } }
+            }
+        runCurrent()
+        gate.complete(Unit)
+
+        assertEquals(listOf(true, true, false, true), writes.map { it.await().isSuccess })
+        assertEquals(setOf("open", "before", "after"), repository.getAllLogs().first().map { it.uuid }.toSet())
+    }
+
+    /** A delete cannot remove a row an index has no entry for, so every retention pass failed and nothing aged out. */
+    @Test
+    fun `deleteLogsOlderThan rebuilds a log index missing entries and then trims`() = runTest(testDispatcher) {
+        val now = realNowMillis
+        val db = dbProvider.currentDb.value
+        val dao = db.meshLogDao()
+        db.writeBehindIndex("index_log_port_num") {
+            dao.insertIgnore(listOf(retentionLog("outside", now - 8.days.inWholeMilliseconds).asEntity()))
+            dao.insertIgnore(listOf(retentionLog("within", now - 6.days.inWholeMilliseconds).asEntity()))
+        }
+        val unrepaired = assertFailsWith<SQLiteException> { dao.deleteOlderThan(now, limit = 1) }
+        assertTrue(isCorruptIndexException(unrepaired), "expected a corrupt index, got ${unrepaired.message}")
+
+        repository.deleteLogsOlderThan(7)
+
+        assertEquals(setOf("within"), repository.getAllLogs().first().map { it.uuid }.toSet())
+    }
+
+    /** Deleting a traceroute log also deletes its node positions, so their indices can fail the pass the same way. */
+    @Test
+    fun `deleteLogsOlderThan rebuilds an index of the positions a deleted log cascades into`() =
+        runTest(testDispatcher) {
+            val now = realNowMillis
+            val db = dbProvider.currentDb.value
+            val dao = db.meshLogDao()
+            dao.insertIgnore(listOf(retentionLog("outside", now - 8.days.inWholeMilliseconds).asEntity()))
+            db.writeBehindIndex("index_traceroute_node_position_request_id") {
+                db.tracerouteNodePositionDao()
+                    .insertAll(
+                        listOf(
+                            TracerouteNodePositionEntity(
+                                logUuid = "outside",
+                                requestId = 1,
+                                nodeNum = 7,
+                                position = Position.Builder().build(),
+                            ),
+                        ),
+                    )
+            }
+            val unrepaired = assertFailsWith<SQLiteException> { dao.deleteOlderThan(now, limit = 1) }
+            assertTrue(isCorruptIndexException(unrepaired), "expected a corrupt index, got ${unrepaired.message}")
+
+            repository.deleteLogsOlderThan(7)
+
+            assertEquals(emptyList(), dao.getAllLogsSnapshot().map { it.uuid })
+            assertEquals(emptyList(), db.tracerouteNodePositionDao().getAllSnapshot())
+        }
+
+    /** A rebuild that outlasts the write timeout fails its caller, and the damaged index may be a later one. */
+    @Test
+    fun `deleteLogsOlderThan rebuilds the remaining indices when one rebuild fails`() = runTest(testDispatcher) {
+        val now = realNowMillis
+        val db = dbProvider.currentDb.value
+        val dao = db.meshLogDao()
+        db.writeBehindIndex("index_log_port_num") {
+            dao.insertIgnore(listOf(retentionLog("outside", now - 8.days.inWholeMilliseconds).asEntity()))
+        }
+        var writes = 0
+        // The first write is the delete that finds the damage; the second is the first index rebuild.
+        dbProvider.beforeWithDb = { if (++writes == 2) error("rebuild timed out") }
+
+        val failure = assertFailsWith<IllegalStateException> { repository.deleteLogsOlderThan(7) }
+        dbProvider.beforeWithDb = {}
+
+        assertEquals("rebuild timed out", failure.message)
+        assertEquals(1, dao.deleteOlderThan(now, limit = 1))
+    }
+
+    /**
+     * Runs [write] with [index] detached from the schema, then reattaches it, leaving the index without entries for the
+     * rows written: the state a damaged file presents.
+     */
+    private suspend fun MeshtasticDatabase.writeBehindIndex(index: String, write: suspend () -> Unit) {
+        useWriterConnection { connection ->
+            connection.executeSQL("CREATE TEMP TABLE detached AS SELECT * FROM sqlite_master WHERE name = '$index'")
+        }
+        editSchema("DELETE FROM sqlite_master WHERE name = '$index'")
+        write()
+        editSchema("INSERT INTO sqlite_master SELECT * FROM temp.detached")
+        useWriterConnection { connection -> connection.executeSQL("DROP TABLE temp.detached") }
+    }
+
+    private suspend fun MeshtasticDatabase.editSchema(sql: String) = useWriterConnection { connection ->
+        connection.executeSQL("PRAGMA writable_schema = ON")
+        connection.executeSQL(sql)
+        connection.executeSQL("PRAGMA writable_schema = RESET")
+    }
+
     /** Retention is measured against the real clock, so these rows are stamped relative to it. */
     private fun retentionLog(uuid: String, receivedDate: Long) =
         MeshLog(uuid = uuid, message_type = "TEXT", received_date = receivedDate, raw_message = "")
 
+    private fun connection(startedAt: Long) = ReceiveSession(startedAt, InterfaceId.TCP, 42, "2.7.0", "test")
+
+    /** When the session each log names started, or null for a log that names none or one that is not stored. */
+    private suspend fun sessionStartOfLogs(): Map<String, Long?> {
+        val dao = dbProvider.currentDb.value.meshLogDao()
+        val startedAt = dao.getSessions().associate { it.id to it.startedAt }
+        return dao.getAllLogsSnapshot().associate { it.uuid to startedAt[it.sessionId] }
+    }
+
+    private suspend fun storedSessionStarts() =
+        dbProvider.currentDb.value.meshLogDao().getSessions().map { it.startedAt }
+
     @Test
-    fun `readAllLogsInReceiveOrder returns every log across pages oldest first and ties in insertion order`() =
+    fun `the logs of one connection share one stored session and another connection has its own`() =
         runTest(testDispatcher) {
-            val count = MeshLogRepositoryImpl.RECEIVE_ORDER_PAGE_SIZE * 5 / 2
-            // Seven logs share most received dates, so tie groups straddle both page boundaries, and uuids run
-            // against insertion order so ordering ties by uuid would reverse every group.
-            val logs =
-                List(count) { i ->
-                    MeshLog(
-                        uuid = (count - i).toString().padStart(5, '0'),
-                        message_type = "TEXT",
-                        received_date = (i % 179).toLong(),
-                        raw_message = "",
-                    )
-                }
-            dbProvider.currentDb.value.meshLogDao().insertIgnore(logs.map { it.asEntity() })
+            repository.insert(retentionLog("first", nowMillis).copy(session = connection(startedAt = 100)))
+            repository.insert(retentionLog("second", nowMillis).copy(session = connection(startedAt = 100)))
+            repository.insert(retentionLog("later", nowMillis).copy(session = connection(startedAt = 200)))
+            repository.insert(retentionLog("none", nowMillis))
 
-            val read = repository.readAllLogsInReceiveOrder().toList()
+            assertEquals(listOf(100L, 200L), storedSessionStarts())
+            assertEquals(
+                mapOf("first" to 100L, "second" to 100L, "later" to 200L, "none" to null),
+                sessionStartOfLogs(),
+            )
+        }
 
-            assertEquals(logs.sortedBy { it.received_date }.map { it.uuid }, read.map { it.uuid })
+    @Test
+    fun `a log written after Clear Logs in the same connection names a stored session`() = runTest(testDispatcher) {
+        repository.insert(retentionLog("before", nowMillis).copy(session = connection(startedAt = 100)))
+        repository.deleteAll()
+        assertEquals(emptyList(), storedSessionStarts())
+
+        repository.insert(retentionLog("after", nowMillis).copy(session = connection(startedAt = 100)))
+
+        assertEquals(mapOf("after" to 100L), sessionStartOfLogs())
+    }
+
+    @Test
+    fun `a log read back names the connection that wrote it and a log from before names none`() =
+        runTest(testDispatcher) {
+            repository.insert(retentionLog("new", nowMillis).copy(session = connection(startedAt = 100)))
+            dbProvider.currentDb.value.meshLogDao().insertIgnore(listOf(retentionLog("old", nowMillis - 1).asEntity()))
+            val expected = mapOf("old" to null, "new" to connection(startedAt = 100))
+
+            assertEquals(expected, repository.getAllLogs().first().associate { it.uuid to it.session })
+            assertEquals(expected, repository.readAllLogsInReceiveOrder().toList().associate { it.uuid to it.session })
+        }
+
+    @Test
+    fun `retention drops every session no log is left of whenever it started`() = runTest(testDispatcher) {
+        val now = realNowMillis
+        fun daysAgo(days: Double) = now - (days * 1.days.inWholeMilliseconds).toLong()
+        val ended = connection(daysAgo(10.0))
+        // Its last log arrived after the next connection started, so no window of time says which session is in
+        // use.
+        val overlapping = connection(daysAgo(9.0))
+        val live = connection(daysAgo(8.0))
+        repository.insert(retentionLog("ended", daysAgo(9.5)).copy(session = ended))
+        repository.insert(retentionLog("early", daysAgo(8.5)).copy(session = overlapping))
+        repository.insert(retentionLog("live", daysAgo(7.5)).copy(session = live))
+        repository.insert(retentionLog("late", daysAgo(1.0)).copy(session = overlapping))
+        // The phone clock moved back after this one connected.
+        repository.insert(retentionLog("clock", daysAgo(8.0)).copy(session = connection(daysAgo(2.0))))
+
+        repository.deleteLogsOlderThan(7)
+
+        assertEquals(mapOf("late" to overlapping.startedAt), sessionStartOfLogs())
+        assertEquals(listOf(overlapping.startedAt), storedSessionStarts())
+    }
+
+    @Test
+    fun `paged reads return every log across pages in receive order and in its reverse`() = runTest(testDispatcher) {
+        val count = MeshLogRepositoryImpl.RECEIVE_ORDER_PAGE_SIZE * 5 / 2
+        // Seven logs share most received dates, so tie groups straddle both page boundaries, and uuids run
+        // against insertion order so ordering ties by uuid would reverse every group.
+        val logs =
+            List(count) { i ->
+                MeshLog(
+                    uuid = (count - i).toString().padStart(5, '0'),
+                    message_type = "TEXT",
+                    received_date = (i % 179).toLong(),
+                    raw_message = "",
+                )
+            }
+        dbProvider.currentDb.value.meshLogDao().insertIgnore(logs.map { it.asEntity() })
+
+        val read = repository.readAllLogsInReceiveOrder().toList()
+
+        assertEquals(logs.sortedBy { it.received_date }.map { it.uuid }, read.map { it.uuid })
+
+        val newestFirst = repository.readAllLogsNewestFirst().toList()
+
+        assertEquals(read.map { it.uuid }.asReversed(), newestFirst.map { it.uuid })
+    }
+
+    @Test
+    fun `an insert waiting on the database when logging is turned off leaves no row or session behind the clear`() =
+        runTest(testDispatcher) {
+            val db = dbProvider.currentDb.value
+            lateinit var insert: Job
+            db.useWriterConnection {
+                insert =
+                    this@runTest.launch(start = CoroutineStart.UNDISPATCHED) {
+                        repository.insert(retentionLog("late", nowMillis).copy(session = connection(startedAt = 100)))
+                    }
+                meshLogPrefs.setLoggingEnabled(false)
+                db.meshLogDao().deleteAll()
+            }
+            insert.join()
+
+            assertEquals(emptyList(), db.meshLogDao().getAllLogsSnapshot().map { it.uuid })
+            assertEquals(emptyList(), storedSessionStarts())
         }
 
     @Test

@@ -16,6 +16,11 @@
  */
 package org.meshtastic.core.data.repository
 
+import androidx.room3.executeSQL
+import androidx.room3.immediateTransaction
+import androidx.room3.useWriterConnection
+import androidx.sqlite.SQLiteException
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -33,13 +38,20 @@ import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.common.util.validSecondsOrNull
 import org.meshtastic.core.data.datasource.NodeInfoReadDataSource
 import org.meshtastic.core.database.DatabaseProvider
+import org.meshtastic.core.database.MeshtasticDatabase
+import org.meshtastic.core.database.dao.MeshLogDao
+import org.meshtastic.core.database.entity.MeshLogRow
 import org.meshtastic.core.database.entity.asEntity
 import org.meshtastic.core.database.entity.asExternalModel
+import org.meshtastic.core.database.indexNames
+import org.meshtastic.core.database.isCorruptIndexException
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.MeshLog
+import org.meshtastic.core.model.ReceiveSession
 import org.meshtastic.core.model.util.TELEMETRY_CHANNEL_COUNT
 import org.meshtastic.core.model.util.TimeConstants
 import org.meshtastic.core.model.util.adcVoltage
@@ -57,6 +69,7 @@ import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.MyNodeInfo
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.Telemetry
+import org.meshtastic.core.database.entity.MeshLog as MeshLogEntity
 
 /**
  * Repository implementation for managing and retrieving logs from the local database.
@@ -86,30 +99,59 @@ open class MeshLogRepositoryImpl(
 
     /** Retrieves all [MeshLog]s in the database, up to [maxItem]. */
     override fun getAllLogs(maxItem: Int): Flow<List<MeshLog>> = dbManager
-        .observeCurrentDb("MeshLogRepository.getAllLogs") { it.meshLogDao().getAllLogs(maxItem) }
-        .map { list -> list.map { it.asExternalModel() } }
+        .observeCurrentDb("MeshLogRepository.getAllLogs") { db ->
+            val sessions = SessionReader(db.meshLogDao())
+            db.meshLogDao().getAllLogs(maxItem).map { list -> sessions.withSessions(list) }
+        }
         .flowOn(dispatchers.io)
 
-    /** Pages through one database under a single read lease, so the logs all come from the same device. */
-    override fun readAllLogsInReceiveOrder(): Flow<MeshLog> = channelFlow {
+    /**
+     * Names the session of each log read. There is one session per connection, so they are all read at once, and again
+     * only when a log names one not read yet.
+     */
+    private class SessionReader(private val dao: MeshLogDao) {
+        private var sessions = emptyMap<Long, ReceiveSession>()
+
+        suspend fun withSessions(logs: List<MeshLogEntity>): List<MeshLog> {
+            if (logs.any { it.sessionId != null && it.sessionId !in sessions }) {
+                sessions = dao.getSessions().associate { it.id to it.asExternalModel() }
+            }
+            return logs.map { it.asExternalModel(it.sessionId?.let(sessions::get)) }
+        }
+    }
+
+    override fun readAllLogsInReceiveOrder(): Flow<MeshLog> = pagedLogs(start = Long.MIN_VALUE) { date, rowId ->
+        getLogsInReceiveOrderAfter(date, rowId, RECEIVE_ORDER_PAGE_SIZE)
+    }
+
+    override fun readAllLogsNewestFirst(): Flow<MeshLog> = pagedLogs(start = Long.MAX_VALUE) { date, rowId ->
+        getLogsNewestFirstBefore(date, rowId, RECEIVE_ORDER_PAGE_SIZE)
+    }
+
+    /**
+     * Pages through one database under a single read lease, so the logs all come from the same device. [readPage] takes
+     * the received date and rowid of the last log read, both [start] for the first page.
+     */
+    private fun pagedLogs(
+        start: Long,
+        readPage: suspend MeshLogDao.(receivedDate: Long, rowId: Long) -> List<MeshLogRow>,
+    ): Flow<MeshLog> = channelFlow {
         dbManager.withReadDb { db ->
             val dao = db.meshLogDao()
-            var afterReceivedDate = Long.MIN_VALUE
-            var afterRowId = Long.MIN_VALUE
+            val sessions = SessionReader(dao)
+            var receivedDate = start
+            var rowId = start
             do {
-                val page = dao.getLogsInReceiveOrderAfter(afterReceivedDate, afterRowId, RECEIVE_ORDER_PAGE_SIZE)
-                page.forEach { send(it.log.asExternalModel()) }
+                val page = dao.readPage(receivedDate, rowId)
+                sessions.withSessions(page.map { it.log }).forEach { send(it) }
                 page.lastOrNull()?.let { last ->
-                    afterReceivedDate = last.log.received_date
-                    afterRowId = last.rowId
+                    receivedDate = last.log.received_date
+                    rowId = last.rowId
                 }
             } while (page.size == RECEIVE_ORDER_PAGE_SIZE)
         }
     }
         .flowOn(dispatchers.io)
-
-    /** Retrieves all [MeshLog]s in the database without any limit. */
-    override fun getAllLogsUnbounded(): Flow<List<MeshLog>> = getAllLogs(Int.MAX_VALUE)
 
     /** Retrieves all [MeshLog]s for a given [portNum], across every sender. */
     override fun getLogsByPortNum(portNum: Int, maxItem: Int): Flow<List<MeshLog>> = dbManager.currentDb
@@ -200,21 +242,21 @@ open class MeshLogRepositoryImpl(
             .map { list -> list.mapNotNull { it.fromRadio.packet } }
             .flowOn(dispatchers.io)
 
-    /** Retrieves telemetry history for a specific node, automatically handling local node redirection. */
-    override fun getTelemetryFrom(nodeNum: Int): Flow<List<Telemetry>> =
-        getTelemetryFromLimited(nodeNum, DEFAULT_MAX_LOGS)
+    override fun getTelemetryFromLimited(nodeNum: Int, maxItem: Int): Flow<List<Telemetry>> =
+        getTelemetryFrom(nodeNum, maxItem)
 
-    override fun getTelemetryFromLimited(nodeNum: Int, maxItem: Int): Flow<List<Telemetry>> = effectiveLogId(nodeNum)
+    override fun getTelemetryFrom(nodeNum: Int, maxItem: Int): Flow<List<Telemetry>> = effectiveLogId(nodeNum)
         .flatMapLatest { logId ->
-            dbManager
-                .observeCurrentDb("MeshLogRepository.getTelemetryFrom") {
-                    it.meshLogDao().getLogsFromPort(logId, PortNum.TELEMETRY_APP.value, maxItem)
-                }
-                .distinctUntilChanged()
-                .mapLatest { list ->
-                    list.map { it.asExternalModel() }.mapNotNull(::parseTelemetryLog).sortedByDescending { it.time }
-                }
+            dbManager.observeCurrentDb("MeshLogRepository.getTelemetryFrom") { db ->
+                val history = TelemetryHistory(db.meshLogDao(), logId, maxItem, ::parseTelemetryLog)
+                db.meshLogDao()
+                    .observeExtent(logId, PortNum.TELEMETRY_APP.value)
+                    .distinctUntilChanged()
+                    .conflate()
+                    .map(history::follow)
+            }
         }
+        .distinctUntilChanged()
         .flowOn(dispatchers.io)
 
     /**
@@ -292,11 +334,60 @@ open class MeshLogRepositoryImpl(
 
     // Writes go through withDb so they register with the cross-transport merge drain barrier (see DatabaseProvider).
 
+    private class LogEntry(val log: MeshLog) {
+        /** Why this entry was not stored when others of its batch may have been. */
+        var failure: SQLiteException? = null
+    }
+
+    private val writer = GroupCommit(LOG_INSERT_BATCH_SIZE, ::commit)
+
     /** Persists a new log entry to the database if logging is enabled in preferences. */
-    override suspend fun insert(log: MeshLog) = withContext(dispatchers.io) {
-        if (!meshLogPrefs.loggingEnabled.value) return@withContext
-        dbManager.withDb { it.meshLogDao().insert(log.asEntity()) }
-        Unit
+    override suspend fun insert(log: MeshLog) {
+        val entry = LogEntry(log)
+        withContext(dispatchers.io) { if (meshLogPrefs.loggingEnabled.value) writer.write(entry) }
+        entry.failure?.let { throw it }
+    }
+
+    /**
+     * After an SQLite error the entries are stored one by one, so one that cannot be stored costs no other. All tries
+     * belong to one [DatabaseProvider.withDb] call, so a switch to another radio cannot come between them. A timeout of
+     * that call is not retried: its write may still land, and a second one would fail on its rows.
+     */
+    private suspend fun commit(entries: List<LogEntry>) {
+        dbManager.withDb { db ->
+            try {
+                db.insertLogs(entries)
+            } catch (e: SQLiteException) {
+                Logger.w(e) { "Writing ${entries.size} log entries one by one" }
+                entries.forEach { db.insertAlone(it) }
+            }
+        }
+    }
+
+    private suspend fun MeshtasticDatabase.insertAlone(entry: LogEntry) {
+        try {
+            insertLogs(listOf(entry))
+        } catch (e: SQLiteException) {
+            entry.failure = e
+        }
+    }
+
+    /**
+     * Writes the batch in one transaction. The preference is read while holding it: read any earlier, an insert could
+     * land after the clear that follows turning logging off. Each session is looked up here too, once per batch, so a
+     * clear or a retention pass between two batches of one connection costs the later rows nothing: their session is
+     * stored again.
+     */
+    private suspend fun MeshtasticDatabase.insertLogs(entries: List<LogEntry>) {
+        useWriterConnection { connection ->
+            connection.immediateTransaction { if (meshLogPrefs.loggingEnabled.value) storeWithSessions(entries) }
+        }
+    }
+
+    private suspend fun MeshtasticDatabase.storeWithSessions(entries: List<LogEntry>) {
+        val dao = meshLogDao()
+        val ids = entries.mapNotNull { it.log.session }.distinct().associateWith { dao.sessionIdOf(it.asEntity()) }
+        dao.insertAll(entries.map { entry -> entry.log.asEntity(entry.log.session?.let(ids::get)) })
     }
 
     /** Clears all logs from the database. */
@@ -304,9 +395,52 @@ open class MeshLogRepositoryImpl(
         withContext(dispatchers.io) { dbManager.withDb { it.meshLogDao().deleteAll() } }
     }
 
+    override suspend fun deleteAllOfEveryRadio() {
+        val upTo = safeCatching {
+            meshLogPrefs.awaitCleanupPolicy().unfinishedClearUpTo
+        }
+            .onFailure { Logger.w(it) { "Clearing the logs without reading the stored request" } }
+            .getOrNull()
+        clearEveryRadio(upTo, clearOpen = { deleteAll() }, clearOther = { it.meshLogDao().deleteAll() })
+    }
+
+    /** Deletes in batches, so a log too large for one pass still shrinks with each. */
+    override suspend fun finishClear(upTo: Long) = withContext(dispatchers.io) {
+        val cutoffTime = upTo + 1
+        clearEveryRadio(
+            upTo,
+            clearOpen = { deleteOlderThanRepairingIndices(cutoffTime) },
+            clearOther = { db ->
+                do {
+                    val deleted = db.meshLogDao().deleteOlderThan(cutoffTime, RETENTION_DELETE_BATCH_SIZE)
+                    yield()
+                } while (deleted == RETENTION_DELETE_BATCH_SIZE)
+                db.meshLogDao().deleteUnusedSessions()
+            },
+        )
+    }
+
+    private suspend fun clearEveryRadio(
+        upTo: Long?,
+        clearOpen: suspend () -> Unit,
+        clearOther: suspend (MeshtasticDatabase) -> Unit,
+    ) {
+        val open = dbManager.currentDb.value
+        var switched = false
+        clearOpen()
+        val reachedOthers = dbManager.withEachOtherDb { db ->
+            if (db === open) switched = true
+            clearOther(db)
+        }
+        // A radio selected meanwhile is in neither step, even when the first one is selected again by now.
+        if (upTo != null && reachedOthers && !switched && dbManager.currentDb.value === open) {
+            meshLogPrefs.setClearFinished(upTo)
+        }
+    }
+
     /** Deletes a specific log entry by its [uuid]. */
     override suspend fun deleteLog(uuid: String) {
-        withContext(dispatchers.io) { dbManager.withDb { it.meshLogDao().deleteLog(uuid) } }
+        withContext(dispatchers.io) { dbManager.withDb { it.meshLogDao().deleteLogsByUuid(listOf(uuid)) } }
     }
 
     /** Deletes all logs associated with a specific [nodeNum] and [portNum]. */
@@ -322,10 +456,16 @@ open class MeshLogRepositoryImpl(
         val myNodeNum = nodeInfoReadDataSource.myNodeInfoFlow().firstOrNull()?.myNodeNum
         val logId = if (nodeNum == myNodeNum) MeshLog.NODE_NUM_LOCAL else nodeNum
         dbManager.withDb { selectedDb ->
-            val dao = selectedDb.meshLogDao()
-            dao.getLogsSnapshot(logId, PortNum.TELEMETRY_APP.value, DEFAULT_MAX_LOGS)
-                .firstOrNull { parseTelemetryLog(it.asExternalModel()) == telemetry }
-                ?.let { dao.deleteLog(it.uuid) }
+            var last: MeshLogRow? = null
+            do {
+                val page =
+                    selectedDb
+                        .meshLogDao()
+                        .getPortLogsBefore(logId, PortNum.TELEMETRY_APP.value, last, TELEMETRY_SNAPSHOT_PAGE_SIZE)
+                val match = page.firstOrNull { parseTelemetryLog(it.log.asExternalModel()) == telemetry }
+                match?.let { selectedDb.meshLogDao().deleteLogsByUuid(listOf(it.log.uuid)) }
+                last = page.lastOrNull()
+            } while (match == null && page.size == TELEMETRY_SNAPSHOT_PAGE_SIZE)
         }
         Unit
     }
@@ -384,15 +524,50 @@ open class MeshLogRepositoryImpl(
      */
     override suspend fun deleteLogsOlderThan(retentionDays: Int) = withContext(dispatchers.io) {
         val window = MeshLogRetention.windowOrNull(retentionDays) ?: return@withContext
-        val cutoffTime = nowMillis - window.inWholeMilliseconds
+        deleteOlderThanRepairingIndices(nowMillis - window.inWholeMilliseconds)
+    }
+
+    private suspend fun deleteOlderThanRepairingIndices(cutoffTime: Long) {
+        try {
+            deleteOlderThan(cutoffTime)
+        } catch (e: SQLiteException) {
+            if (!isCorruptIndexException(e)) throw e
+            Logger.w(e) { "Rebuilding the log indices after a retention delete found one corrupt" }
+            reindexRetentionTables()
+            deleteOlderThan(cutoffTime)
+        }
+    }
+
+    /**
+     * Rebuilds every index a retention delete writes: those of `log`, of the table its rows cascade into and of its
+     * sessions. Each index is its own write, so no single rebuild holds the database for the whole pass, and one that
+     * fails does not keep the rest from being rebuilt.
+     */
+    private suspend fun reindexRetentionTables() {
+        val indices = dbManager.withReadDb { it.indexNames(LOG_TABLE, TRACEROUTE_POSITION_TABLE, SESSION_TABLE) }
+        val failures = indices.mapNotNull { index ->
+            safeCatching { dbManager.withDb { db -> db.useWriterConnection { it.executeSQL("REINDEX `$index`") } } }
+                .exceptionOrNull()
+        }
+        failures.firstOrNull()?.let { throw it }
+    }
+
+    private suspend fun deleteOlderThan(cutoffTime: Long) {
         do {
             val deleted =
-                dbManager.withDb { it.meshLogDao().deleteOlderThan(cutoffTime, RETENTION_DELETE_BATCH_SIZE) } ?: 0
+                dbManager.withDb { db ->
+                    db.meshLogDao().deleteOlderThan(cutoffTime, RETENTION_DELETE_BATCH_SIZE).also {
+                        if (it < RETENTION_DELETE_BATCH_SIZE) db.meshLogDao().deleteUnusedSessions()
+                    }
+                } ?: 0
             yield()
         } while (deleted == RETENTION_DELETE_BATCH_SIZE)
     }
 
     companion object {
+        /** Log rows per insert transaction, which bounds how long a node list or a replay holds the write lock. */
+        internal const val LOG_INSERT_BATCH_SIZE = 100
+
         private const val TELEMETRY_SNAPSHOT_PAGE_SIZE = 512
 
         /** The `portNum` that asks for a node's logs on every port. */
@@ -404,6 +579,10 @@ open class MeshLogRepositoryImpl(
          * auto-checkpoint.
          */
         internal const val RETENTION_DELETE_BATCH_SIZE = 500
+
+        private const val LOG_TABLE = "log"
+        private const val TRACEROUTE_POSITION_TABLE = "traceroute_node_position"
+        private const val SESSION_TABLE = "rx_session"
 
         internal const val RECEIVE_ORDER_PAGE_SIZE = 500
 

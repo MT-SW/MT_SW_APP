@@ -1,7 +1,12 @@
-# 7 | Versão v7 (2.8.6)
+# 7 | Versão v7 (2.8.7)
 ## new | Novos recursos
 - **Imagens próprias dos dispositivos.** O aplicativo tem nossos desenhos dos dispositivos embutidos e não baixa mais imagens da internet. Um toque na imagem nos detalhes do nó a mostra em tela cheia (em alguns dispositivos, frente e verso).
 - **Senha para Multiplexer TCP/BT (desativada por padrão).** Funções MT_SW → Central de conexões → Multiplexer TCP/BT → «Senha de acesso». Os aplicativos MT_SW, os aplicativos oficiais e a página oficial na web a pedem por conta própria; outros programas talvez não consigam e, nesse caso, não se conectarão.
+- **O log de pacotes mostra a conexão.** Cada entrada indica se o pacote chegou por Bluetooth, rede ou cabo, quando essa conexão começou e se o rádio ouviu o pacote antes de o app se conectar.
+- **Gráficos (todas as versões):** uma lacuna quando um nó ficou sem sinal, faixas coloridas de avaliação nos gráficos com limites, descrições dos gráficos para leitores de tela e exportação em todas as telas de métricas.
+- **Etiqueta de nome de 70 mm** para a impressora Niimbot B1.
+- **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
+- **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
 - A seção “Quero um” com links de lojas foi removida dos detalhes do nó.
 - A tela “Device links” foi removida das configurações.
@@ -10,6 +15,12 @@
 - O campo de mensagem fica menos transparente enquanto você escreve.
 - Cartão do nó: «Somente ícones (sem legendas)» agora também cobre saltos e canal, e quando falta espaço as legendas somem e o canal fica na linha de saltos. A prévia do layout do nó mostra por qual dispositivo o nó chega.
 - Os modelos 3D dos dispositivos foram removidos junto com a banana para comparação de tamanho (todos os direitos sobre os modelos são reservados). A prévia da tela do dispositivo sem paleta de cores própria agora é em preto e branco.
+- “Não armazenar” na lista de retenção desliga o log de pacotes; “Limpar logs” apaga os logs de todos os rádios.
+- Os gráficos de telemetria e as exportações abrangem as 10.000 leituras mais recentes em vez de 5.000, e as telas de métricas abrem mais leves.
+- Ao conectar, você vê o que está sendo carregado e quantos nós já chegaram.
+- A resistência de gás é mostrada em kΩ.
+- O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
+- As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
 - Chat (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, junto com as suas enviadas entre elas; as já lidas não se movem de novo.
 - O sinal é avaliado em todo lugar como na lista de nós, pelo preset e pelas configurações do rádio (também as manuais), em vez de limites fixos: em Saúde da rede e no seu relatório, na trilha de SNR do mapa, no arquivo KML e na visão do horizonte.
@@ -20,6 +31,13 @@
 - Computador: depois de um erro de janela, o aplicativo a recria em vez de mostrar “Unknown error” e deixá-la sem atualizar.
 - Navegador: as imagens dos dispositivos não saem mais pretas.
 - Computador: mudar a resolução, desconectar uma tela ou alternar janelas não trava mais o aplicativo, a janela não abre mais minúscula e muitos dados não emperram mais a inicialização.
+- O proxy MQTT não desconecta mais com a tela desligada (Android).
+- Um backup dos dados do app feito por uma versão anterior pode ser restaurado.
+- Importar configurações e canais não altera mais o modo transparente no dispositivo.
+- O mapa de traceroute não trava mais em uma malha grande, e a barra de escala não fica mais escondida sob a barra de ferramentas do mapa.
+- Exportar logs não consome mais memória, e uma exportação ou relatório com falha mostra uma mensagem.
+- A janela de ações da mensagem continua aberta quando chega uma nova mensagem.
+- A tela do nó volta a atualizar ao vivo após reconectar.
 # 6 | Versão v6 (2.8.6)
 ## new | Novos recursos
 - **Janela separada para um dispositivo (computador e navegador).** Embaixo do cartão de um dispositivo em „Conectar“ fica „Abrir em janela separada“ (no navegador „em nova aba“): o aplicativo inteiro com esse dispositivo, com configurações e histórico próprios, que pode começar como cópia da janela principal. Um dispositivo funciona em uma janela por vez. Não testado em um dispositivo. Enquanto estiver aberto separadamente, não pode ser escolhido nem conectado em nenhum outro lugar (no lugar dele aparece „Aberto em janela separada”). Ele volta sozinho quando a janela é fechada. No cartão de um dispositivo aberto separadamente há dois botões: um „Fechar janela” vermelho (no navegador „Fechar aba”) e „Desconectar”, que desconecta o dispositivo e fecha sozinha essa janela. Os modelos de IA com seus motores, e o terreno e os prédios baixados, são compartilhados por todas as janelas, então não são baixados duas vezes; em uma janela separada, excluí-los exige confirmação. Um modelo baixado em uma janela aparece nas outras, e um modelo que outra janela está usando não pode ser excluído. “Apagar todos os dados do aplicativo” na janela principal avisa sobre as janelas separadas abertas e as fecha antes de excluir. Depois que essa janela ou aba for fechada, o dispositivo pode ser escolhido de novo na janela principal (depois de „Desconectar” continua desconectado). A janela separada mostra os mesmos três lugares da principal (só para visualizar), e as mensagens não lidas de um dispositivo aberto separadamente não são contadas na janela principal. A janela separada não tem lista de dispositivos e não acrescenta nada: o dispositivo dela tem só „Fechar janela” e „Desconectar”, e a janela principal gerencia tudo. „Desconectar” na janela separada também a fecha; uma conexão perdida não. O dispositivo mostrado agora na janela não tem o botão „Abrir em janela separada”. Para os outros dispositivos, cada janela mostra onde eles estão agora: mostrados na janela principal ou em outra janela, funcionando em segundo plano, ou desconectados. A janela principal sempre mantém a conexão com o dispositivo e a janela separada a usa por meio dela, então abrir ou fechar uma janela nunca desconecta o dispositivo. A janela principal precisa ficar aberta, e o firmware do rádio é atualizado a partir da principal.

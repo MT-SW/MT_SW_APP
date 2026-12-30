@@ -2,7 +2,7 @@
 title: Regjistrat e debugimit
 parent: Udhëzuesi i përdoruesit
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Hapni **Panelin e debugimit** nga **Cilësimet → Të avancuara → Paneli i de
 
 Nëse po dërgoni një problem, eksportoni regjistrat tuaj (shihni [Eksportimi](#eksportimi)) dhe bashkëngjitni skedarin `.txt` te raporti juaj: raportoni gabimet e MT_SW përmes **Cilësimet → Raporto një gabim ose ide** (Discord-i ynë, grupet dhe mesh-i); vetëm kur gabimi ndodh edhe në aplikacionin origjinal, mund ta raportoni te [gjurmuesi i problemeve të Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Një regjistrim që mbulon momentin kur ndodhi problemi e kthen "nuk punon" në diçka që një zhvillues realisht mund ta gjurmojë.
 
-## Dy skedat
+## Tre skedat
 
 Paneli i debugimit ka katër skeda (**Regjistrat e pajisjes** është shtesë e MT_SW):
 
@@ -32,12 +32,14 @@ Skedat **Paketat** dhe **Regjistrat e aplikacionit** kanë secila butonin e vet 
 
 ## Shikimi i paketave
 
-Skeda **Paketat** liston çdo paketë të regjistruar; prekeni një për ta zgjeruar, përfshirë ngarkesën e dekoduar kur ka një.
+Skeda **Packets** liston çdo paketë të regjistruar; prekni një për ta zgjeruar, duke përfshirë ngarkesën e dekoduar kur ka një të tillë. Nën llojin e saj, një hyrje tregon si ishte lidhur radioja (**Bluetooth**, **Network**, **Serial** ose **Demo Mode**) dhe kur filloi ajo lidhje, dhe **Replayed by the radio** te një paketë që radioja e dëgjoi para se aplikacioni të lidhej. Hyrjet e regjistruara nga një version para 2.8.7 nuk i shfaqin këto.
 
 - **Kërkimi** — shkruani te **Kërko në regjistra…** për të theksuar përputhjet, dhe kaloni mes tyre me shigjetat.
 - **Filtrat** — shtoni filtrat tuaj me tekst, ose zgjidhni nga **Filtrat e gatshëm**: ID-në e nyjes tuaj, adresën e transmetimit `!ffffffff`, `decoded`, datën e sotme, dhe çdo emër porte. Ndërrimi i përputhjes kalon nga përputhja me çdo filtër te përputhja me të gjithë.
-- **Cilësimet** — ikona e ingranazhit shfaq **Ruaj regjistrat e mesh-it**, që e ndez ose e fik shkrimin e paketave në regjistër, dhe **Periudha e mbajtjes së MeshLog**, nga një orë deri në një vit, ose **Mos fshi kurrë regjistrat**.
-- **Pastro regjistrat** — ikona e fshirjes heq çdo paketë të ruajtur, pasi të konfirmoni.
+- **Settings** — ikona e ingranazhit tregon **Packet log**: nga një orë deri në një vit, **Keep forever** ose **Don't store**, që fshin paketat e ruajtura të çdo radioje, pasi ta konfirmoni, dhe nuk ruan asnjë të re. Zgjedhja e një periudhe përsëri e ndez regjistrin. Grafikët e nyjeve, gjurmët e pozicionit dhe traceroute-et ndërtohen nga ky regjistër.
+- **Clear Logs** — ikona e fshirjes heq paketat e ruajtura të çdo radioje, pasi ta konfirmoni. Paketat e reja ruhen akoma.
+
+Në aplikacionet Android dhe desktop, çdo radio ka regjistrin e vet të paketave. **Clear Logs** dhe **Don't store** i pastrojnë të gjitha. Një periudhë më e shkurtër zbatohet menjëherë për radion që po përdorni, dhe për regjistrin e një radioje tjetër brenda rreth një ore pasi ndërroni te ajo.
 
 ## Shikimi i regjistrave të aplikacionit
 
@@ -64,6 +66,8 @@ Pasqyrimi kërkon firmware më të ri se 2.8.2 në një nyje që punon me BaseUI
 ## Eksportimi
 
 Prekni ikonën **shkarko** për të ruajtur regjistrat aktualë në një skedar. Aplikacioni së pari shfaq një paralajmërim për atë që përmban skedari — konfirmojeni, pastaj zgjidhni ku shkon skedari përmes zgjedhësit të skedarëve të sistemit. Skedari emërohet me një vulë kohore (për shembull `meshtastic_logcat_20260701_143312.txt`), kështu që eksportimet e përsëritura nuk e mbishkruajnë njëri-tjetrin. I njëjti paralajmërim mbron edhe eksportin e skedës **Paketat**. Pas paralajmërimit aplikacioni pyet për formatin: tekst ose JSON (të njëjtat të dhëna, pa çelësa dhe fjalëkalime, në formë të strukturuar), për regjistrat e paketave, regjistrat e pajisjes dhe logcat.
+
+Një regjistër i madh paketash ruhet për një kohë. Nëse një eksportim **Packets** ndalon në mes, skedari mbaron me **Export stopped early: older entries are missing**. Eksportojeni përsëri për të marrë regjistrin e plotë.
 
 Bashkëngjitni atë skedar te raporti juaj (shihni më lart ku ta dërgoni).
 

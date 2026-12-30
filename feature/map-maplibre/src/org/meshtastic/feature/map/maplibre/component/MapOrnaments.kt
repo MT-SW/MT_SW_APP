@@ -175,6 +175,9 @@ internal val CollapsedAttributionOrnaments: MaplibreOverlay = MaplibreOverlay {
     }
 }
 
+/** Lifts the scale bar over the 23dp MapLibre logo in the same corner. */
+private val SCALE_BAR_BOTTOM_INSET = 32.dp
+
 /**
  * How much of the map's width the expanded credit may take, the rest going to the toggle. Under half, so the strip
  * still reads as a strip on a thumbnail rather than a banner, and the map beside it stays usable.

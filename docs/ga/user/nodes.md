@@ -2,7 +2,7 @@
 title: Nóid
 parent: Treoir Úsáideora
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -182,7 +182,7 @@ Má roinneann tú do theagmháil féin ar an mbealach seo, marcálann sé mar fh
 
 Ar fhón Android a bhfuil Bluetooth aige, priontálann **Priontáil lipéad** sa bhosca céanna an teagmháil mar chlib ainm ar phriontóir lipéad Niimbot D110 a bhfuil lipéid 12 mm gearrtha bháis air, nó ar Niimbot B1 a bhfuil lipéid gearrtha bháis 50 mm air. Tá cód QR an teagmhála, a gearrainm agus a hainm fada, agus a ID nóid ar an gclib. Ar D110, suíonn gearrainm atá ina emoji amháin ar dheis mar phionna, agus is é an t-ainm fada an líne mhór.
 
-Taispeánann an leathanach priontála an lipéad mar a phriontálfar é. Roghnaigh **Fad an lipéid** chun oiriúnú don rolla: 30 mm nó 40 mm ar D110, áit a gcuireann lipéad 40 mm banda ceannlíne leis, agus 30 mm, 50 mm cruinn nó 80 mm ar B1. Priontálann B1 cárta le banda ceannlíne trasna na barr, na hainmneacha agus ID an nóid ar chlé agus cód QR ar dheis; is é an cárta 80 mm an chéanna, ach níos mó. Tá an banda ar bharr lipéid chruinn, an gearrainm os cionn an chóid QR, agus an t-ainm fada agus ID an nóid faoi. Leagann an leathanach amach an lipéad don D110 go dtí go ndéanfar B1 a nascadh, agus ón am sin i leith don phriontóir a úsáideadh go deireanach. Cas ar an bpriontóir, dún aip Niimbot má tá sí oscailte, agus tapáil an priontóir nuair a thaispeántar é faoi **Priontóir**, ansin tapáil **Priontáil**. Cuimhníonn an aip ar an bhfad agus ar an bpriontóir, agus nascann sí leis an bpriontóir sin arís an chéad uair eile a bheidh sé ar siúl agus an leathanach oscailte. Tá nasc Bluetooth ar leith ag an bpriontóir, mar sin fanann do nód nasctha.
+Taispeánann an leathanach priontála an lipéad mar a phriontálfar é. Roghnaigh **Fad an lipéid** de réir an rolla: 30 mm nó 40 mm ar D110, áit a gcuireann lipéad 40 mm banda ceanntáisc leis, agus 30 mm, 50 mm cruinn, 70 mm nó 80 mm ar B1. Priontálann B1 cárta le banda ceanntáisc ar barr, na hainmneacha agus ID an nóid ar chlé agus an cód QR ar dheis; is é an cárta 80 mm an ceann céanna, níos mó. Tá an banda ar bharr lipéid chruinn, an t-ainm gearr os cionn an chóid QR, agus an t-ainm fada agus ID an nóid faoi. Priontálann lipéad 70 mm mar chlib ainm greamaitheach: focail an bhanda go mór ar barr, an t-ainm fada faoi, an t-ainm gearr mór in aice leis an gcód QR, agus ID an nóid i stiall ar bhun. Leagann an leathanach amach an lipéad don D110 go dtí go nascfar B1, agus ó shin i leith don phriontóir a úsáideadh go deireanach. Cas ar an bpriontóir, dún aip Niimbot má tá sí oscailte, tapáil an priontóir nuair a thagann sé chun cinn faoi **Priontóir**, agus ansin tapáil **Priontáil**. Cuimhníonn an aip ar an bhfad agus ar an bpriontóir, agus nascann sí leis an bpriontóir sin arís an chéad uair eile a bheidh sé ar siúl agus an leathanach ar oscailte. Tá nasc Bluetooth ar leith ag an bpriontóir, mar sin fanann do nód nasctha.
 
 Ciorraítear ainm fada a dhéanfadh an cód QR ró-dhlúth le scanadh, ach laistigh den chód amháin, ní ar an lipéad. Gearrtar ainm atá ró-fhada don lipéad le ellipsis (…). Nuair a stopann an priontóir, deir an leathanach cén fáth, mar shampla clúdach oscailte nó gan lipéid.
 

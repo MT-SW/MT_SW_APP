@@ -31,9 +31,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,7 +76,7 @@ import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.label.LabelPrintSheet
 import org.meshtastic.core.ui.label.LabelSpec
 import org.meshtastic.core.ui.label.isLabelPrintSupported
-import org.meshtastic.core.ui.theme.SemanticColors
+import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
 import org.meshtastic.core.ui.util.LocalNfcEmulationSupported
 import org.meshtastic.core.ui.util.LocalNfcEmulatorProvider
 import org.meshtastic.core.ui.util.LocalNfcScannerSupported
@@ -94,7 +91,6 @@ import org.meshtastic.core.ui.util.shareSavesImage
 
 private const val QR_DISPLAY_SIZE = 320
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QrDialog(
     title: String,
@@ -165,7 +161,7 @@ fun QrDialog(
             onDismiss = { writeSucceeded = null },
             titleRes = Res.string.write_nfc,
             messageRes = if (success) Res.string.write_nfc_success else Res.string.write_nfc_failed,
-            messageColor = if (success) SemanticColors.Success else MaterialTheme.colorScheme.error,
+            messageColor = if (success) MaterialTheme.colorScheme.StatusGreen else MaterialTheme.colorScheme.error,
             onConfirm = { writeSucceeded = null },
             confirmTextRes = Res.string.okay,
         )
@@ -223,24 +219,15 @@ fun QrDialog(
                     )
                     // Copy stays an icon: it is the secondary of the three, and a tooltip carries the
                     // label on desktop, where standards section 4 asks for one on an icon-only control.
-                    TooltipBox(
-                        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                        tooltip = { HintBubble(stringResource(Res.string.copy)) },
-                        state = rememberTooltipState(),
+                    IconButton(
+                        onClick = {
+                            // The channel URL embeds channel PSKs, so mark the clip as sensitive.
+                            coroutineScope.launch {
+                                clipboardManager.setClipEntry(createClipEntry(uriString, sensitive = true))
+                            }
+                        },
                     ) {
-                        IconButton(
-                            onClick = {
-                                // The channel URL embeds channel PSKs, so mark the clip as sensitive.
-                                coroutineScope.launch {
-                                    clipboardManager.setClipEntry(createClipEntry(uriString, sensitive = true))
-                                }
-                            },
-                        ) {
-                            Icon(
-                                imageVector = MeshtasticIcons.Copy,
-                                contentDescription = stringResource(Res.string.copy),
-                            )
-                        }
+                        LabelTooltipIcon(imageVector = MeshtasticIcons.Copy, text = stringResource(Res.string.copy))
                     }
                 }
 

@@ -95,6 +95,7 @@ import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.determineRssiQuality
 import org.meshtastic.core.ui.component.determineSignalQuality
 import org.meshtastic.core.ui.component.label
+import org.meshtastic.core.ui.component.textColor
 import org.meshtastic.core.ui.component.title
 import org.meshtastic.core.ui.component.transportInfo
 import org.meshtastic.core.ui.icon.ArrowCircleUp

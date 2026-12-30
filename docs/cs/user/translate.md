@@ -2,7 +2,7 @@
 title: Překlad aplikace
 parent: Uživatelská příručka
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Jak se aplikace a její dokumentace překládají pomocí Crowdin a jak přispívat k překladům.
 aliases:
   - translate

@@ -2,7 +2,7 @@
 title: Metrike čvora
 parent: Uputstvo za korisnika
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Osnovne operativne informacije koje javlja svaki čvor:
 
 Metrike uređaja nemaju kartice na ekranu detalja čvora. Koristite dugme grafikona u njihovom redu da otvorite ekran Metrike uređaja, gde se nivo baterije, napon, ChUtil i AirUtil iscrtavaju tokom vremena, a svako očitavanje — uključujući vreme rada — navedeno je sa svojim vremenskim žigom ispod. Izaberite vremenski okvir na vrhu ekrana, a ikonicom za čuvanje u gornjoj traci izvezite vidljivu istoriju kao CSV.
 
-> 💡 **Savet:** Tamo gde kategorija ipak prikazuje kartice — Okolina, Kvalitet vazduha i Snaga — dodirnite i zadržite karticu da biste kopirali njenu vrednost u privremenu memoriju. Na ekranu grafikona povucite dva prsta da biste zumirali vremensku osu.
+Grafikoni, spisak i izvoz telemetrije pokrivaju najnovijih 10.000 očitavanja koje dnevnik paketa čuva za čvor. Preko toga, **All** to navodi ispod vremenskih opsega.
+
+> 💡 **Tip:** Gde kategorija pokazuje kartice — Environment, Air Quality i Power — dodirnite i zadržite karticu da kopirate njenu vrednost u klipbord. Na ekranu grafikona priđite prstima da biste zumirali vremensku osu. Prekid u liniji znači da je čvor ćutao duže nego obično, a tačka je očitavanje sa prekidom sa obe strane.
 
 ## Metrike okoline
 
@@ -58,7 +60,7 @@ Podaci senzora okoline (potreban je kompatibilan hardver):
 | Otpor gasa | BME680 |
 | IAQ (kvalitet vazduha) | BME680 |
 
-Metrike okoline se prikazuju na grafikonima tokom vremena, po jedan grafik za svaku jedinicu, slagan jedan ispod drugog: temperatura, vlažnost, pritisak, a svako drugo očitavanje koje čvor javi dobija svoj grafik sa jedinicom na Y osi. Vlažnost i vlaga zemljišta idu od 0 do 100%. Jedinica bez podataka nema grafik.
+Merenja okoline se prikazuju na grafikonu tokom vremena, po jedan grafikon za jedinicu, poređani jedan iznad drugog: temperatura, vlažnost, pritisak i svako drugo očitavanje koje čvor prijavljuje dobija svoj grafikon sa jedinicom na Y osi. Vlažnost i vlažnost zemljišta idu od 0 do 100%. Jedinica bez podataka nema grafikon. Otpor gasa je u kΩ i počinje isključen dok čvor prijavljuje IAQ, koji se iz njega izračunava. Dodirnite njegov čip da ga prikažete.
 
 Indeks **IAQ (kvalitet vazduha u zatvorenom)** na BME680 je jedna vrednost od 0 do 500+ izvedena iz otpora gasa, prikazana na skali od sedam opsega. Svaki opseg ima boju i oznaku:
 
@@ -71,6 +73,8 @@ Indeks **IAQ (kvalitet vazduha u zatvorenom)** na BME680 je jedna vrednost od 0 
 | 201–250 | Jako zagađen |
 | 251–350 | Vrlo jako zagađen |
 | 351 i više | Izuzetno zagađen |
+
+Grafikon IAQ zasenčuje ove opsege iza linije.
 
 Na ekranu detalja čvora pločica **IAQ** prednjači među očitavanjima okoline. Prikazuje vrednost sa oznakom opsega, na primer **120 (Blago zagađen)**, u boji tog opsega, sa trakom prelaska koja pokazuje gde vrednost pada na skali. Dodirnite je da biste otvorili legendu.
 
@@ -96,7 +100,7 @@ Indeksi idu prvi, zatim CO₂, pa sirova očitavanja čestica: AQI, VOC indeks, 
 | Temperatura CO₂ | °C / °F | Temperatura koju javlja sam CO₂ senzor (npr. SCD4x) |
 | Vlažnost CO₂ | % | Relativna vlažnost koju javlja CO₂ senzor |
 
-Očitavanja CO₂ su obojena prema ozbiljnosti, pa možete odmah da pročitate kvalitet vazduha:
+Očitavanja CO₂ su obojena prema ozbiljnosti da biste kvalitet vazduha mogli da vidite odmah. Tamni režim koristi svetlije nijanse istih boja:
 
 | Opseg | Opseg CO₂ (ppm) | Boja |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Očitavanja CO₂ su obojena prema ozbiljnosti, pa možete odmah da pročitate k
 Red **Metrike kvaliteta vazduha** je uvek naveden na ekranu detalja čvora; njegovo dugme grafikona se pojavljuje kad čvor javi telemetriju kvaliteta vazduha. Sa prikaza Kvalitet vazduha možete:
 
 - Izabrati **vremenski okvir** za grafikone. Očitavanja čestica dele jednu osu podešenu tako da nulta očitavanja ostanu vidljiva, a CO₂ ima svoju osu s desne strane da ne bi spljoštio ostale.
-- Filtrirati pomoću **čipova metrika** — prikazuju se samo metrike koje imaju podatke. Dok dnevnik ima AQI, grafik počinje od indeksa i CO₂, a očitavanja čestica ostaju van grafika i van unosa dnevnika koji imaju AQI. Čip koji uključite ili isključite tako ostaje i sledeći put kad otvorite prikaz; čipovi legende na grafiku Okoline rade na isti način.
+- Filtrirajte pomoću **metric chips** — prikazuju se samo merenja koja imaju podatke. Dok dnevnik ima AQI, grafikon počinje sa indeksima i CO₂, a očitavanja čestica ostaju van grafikona i van unosa dnevnika koji imaju AQI. Kada se samo AQI, VOC, NOx ili CO₂ crtaju, njihovi opsezi ozbiljnosti zasenčuju pozadinu. Čip koji uključite ili isključite ostaje takav i sledeći put kad otvorite prikaz; čipovi legende grafikona Environment rade na isti način.
 - Dodirnuti pločicu **AQI**, **VOC indeks** ili **NOx indeks** na ekranu detalja čvora da biste otvorili njenu legendu.
 - **Osveži / zatraži** najnoviju telemetriju kvaliteta vazduha.
 - **Izvezi u CSV** za analizu u tabelarnom programu.
@@ -141,7 +145,7 @@ Kvalitet signala ocenjuje se prema **SNR-u u odnosu na podlogu za demodulaciju a
 
 Vidite [Kako merač signala radi](signal-meter) za potpuno objašnjenje.
 
-Lokalne statistike sa vašeg povezanog čvora takođe se prikazuju u Kvalitetu signala kad su dostupne. Ti dnevnici sadrže nivo šuma, brojače saobraćaja, brojače prosleđivanja, broj onlajn čvorova i vreme rada. Grafik nivoa šuma koristi isprekidanu referentnu liniju na −85 dBm da bi pomogao u prepoznavanju zauzetog RF okruženja.
+Lokalne statistike sa povezanog čvora prikazuju se i u Signal Quality, kada su dostupne. Ovi dnevnici sadrže noise floor, brojače saobraćaja, brojače releja, broj čvorova na mreži i vreme rada. Grafikon noise floor-a koristi isprekidanu referentnu liniju na −85 dBm da bi pomogao da se prepozna zauzet RF prostor. Tamo gde se crta SNR, označene linije pokazuju gde počinju ocene Good, Fair i Bad za vaš LoRa preset.
 
 - **Zatraži** — zatražite od povezanog čvora svež izveštaj o lokalnim statistikama
 - **Obriši** — uklonite dnevnike lokalnih statistika za taj čvor
@@ -198,7 +202,7 @@ Prikazuje koje čvorove dati čvor može direktno da čuje, što je korisno za r
 
 ## Metrike domaćina
 
-Čvorovi koji pokreću MT_SW na Linux domaćinu, kao što je Raspberry Pi, javljaju sopstveno stanje domaćina — slobodnu memoriju, slobodan prostor na disku, prosečno opterećenje za jedan, pet i petnaest minuta, i koliko dugo je domaćin uključen. Red **Metrike domaćina** je uvek naveden; njegovo dugme grafikona se pojavljuje kad čvor javi te podatke.
+Čvorovi koji pokreću MT_SW na Linux domaćinu, kao što je Raspberry Pi, prijavljuju sopstveno stanje domaćina — slobodnu memoriju, slobodan prostor na disku, prosečna opterećenja za jedan, pet i petnaest minuta i koliko dugo domaćin radi. Traka opterećenja je puna pri opterećenju 1.00. Red **Host Metrics** je uvek na spisku; njegovo dugme za grafikon se pojavljuje čim čvor prvi put prijavi te podatke.
 
 ## PAX metrike
 

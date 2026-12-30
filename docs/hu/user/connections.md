@@ -2,7 +2,7 @@
 title: Csatlakozások
 parent: Felhasználói útmutató
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Egyes csomópontok csatlakozási kóddal érkeznek, amely egy címkén van nyomt
 
 A beolvasott kód, ha nem mesh csatlakozási kód, vagy olyan címet tartalmaz, amelyet az alkalmazás nem tud használni, ezt írja ki: „Ez a kód nem mesh csatlakozási kód.”, és nem csatlakozik semmihez. Hálózati címhez kell a gazdagép, USB-címhez pedig a portnév. Az a PIN-kód a kódban, amely nem hatjegyű szám 100000 és 999999 között (így nem kezdődhet nullával), figyelmen kívül marad, és a párosítás a szokásos módon kéri majd.
 
-Ha csatlakozási kódot szeretnél készíteni a csatlakoztatott csomóponthoz, koppints a kapcsolatkártyán a **Címke nyomtatása** gombra. Niimbot D110 vagy B1 címkenyomtatón csatlakozási címkét nyomtat, ugyanúgy, ahogy a [kontakt névcímkeként nyomtatódik](nodes#névkártya-nyomtatása), a kód mellett a csomópont neveivel, minden címkehosszon a SCAN TO CONNECT (olvasd be a csatlakozáshoz) sávban. Az alsó sor megmondja, hogyan csatlakozik a beolvasás (Bluetooth, Wi-Fi vagy Ethernet, és ha a kód tartalmaz PIN-kódot, a „PIN” szóval), és ahol elfér, hozzáadja a csomópont azonosítóját; a B1 kártyáján a csomópont azonosítója külön sorban áll. A gomb Bluetooth-os Android telefonon jelenik meg, Bluetoothon vagy hálózaton csatlakoztatott csomóponthoz; USB-kapcsolathoz nincs megosztható kód.
+A csatlakozott csomóponthoz tartozó kapcsolódási kód létrehozásához koppintson a kapcsolati kártyán a **Címke nyomtatása** gombra. A Niimbot D110 vagy B1 címkenyomtatón kapcsolódási címkét nyomtat, ugyanúgy, ahogy egy [kapcsolat névkártyaként nyomtatódik](nodes#printing-a-name-tag), a csomópont nevei a kód mellett, a SCAN TO CONNECT sáv alatt, minden címkehosszon. Az alsó sor megmutatja, hogyan jön létre a kapcsolat beolvasással (Bluetooth, Wi-Fi vagy Ethernet, ha a kód tartalmaz PIN-t, a „PIN” jelzéssel), és ahol elfér, hozzáadja a csomópont azonosítóját; a B1 kártyáján a csomópont azonosítója külön sorban áll, 70 mm-es címkéje pedig a rövid név alatt mutatja, hogyan jön létre a kapcsolat beolvasással, a csomópont azonosítója pedig az alsó sávban van. A gomb Bluetooth-os Android telefonon jelenik meg, Bluetooth-on vagy hálózaton csatlakozott csomóponthoz; az USB-kapcsolathoz nincs megosztható kód.
 
 > 🔒 **Biztonság:** Ha a csomópont Bluetoothon van csatlakoztatva, és rögzített, 100000 és 999999 közötti PIN-kóddal párosít, a kód tartalmazza ezt a PIN-kódot, és bárki, aki beolvassa a címkét, párosíthat a csomóponttal. A nyomtatási lapon kapcsold ki az **PIN-kód nyomtatása** lehetőséget, ha csak a címet akarod kinyomtatni. A PIN-kódot sosem nyomtatjuk ki szövegként, és az alkalmazás sosem állítja be és nem változtatja meg. Hálózaton csatlakoztatott csomóponthoz, vagy olyanhoz, amely véletlen PIN-kóddal vagy PIN-kód nélkül párosít, PIN-kód nélküli kód készül.
 
@@ -198,6 +198,8 @@ Ha olyan csomóponthoz csatlakozol, amelyen az átlátszó mód be van kapcsolva
 Amíg az átlátszó mód be van kapcsolva, az üzenetszerkesztő helyén egy sor áll, amely szerint a küldés ki van kapcsolva, és az újraküldés vagy reakció ugyanezzel az indokkal el van utasítva. Az értesítésben beírt válasz is el van utasítva, és az értesítés megmondja az okát.
 
 A beállítást a **Beállítások → LoRa** képernyőn is megváltoztathatod, a **Haladó** kártyán, a csatlakoztatott csomópontnál. Ott is ugyanúgy megerősítődik a kikapcsolás: az értesítés visszaolvassa a beállítást, és jelzi az eredményt. A bekapcsolás is megerősítődik: a mentés akkor fejeződik be, amikor a csomópont jelzi, hogy az átlátszó mód be van kapcsolva. Az átlátszó módot nem támogató firmware figyelmen kívül hagyja a beállítást, és a mentés ezt megmondja.
+
+A csatornák cseréje hivatkozásból vagy QR-kódból, illetve konfigurációs fájl importálása a csomóponton hagyja az átlátszó módot úgy, ahogy van.
 
 ## Adaptív értesítések
 

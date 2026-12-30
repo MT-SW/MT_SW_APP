@@ -1,7 +1,12 @@
-# 7 | Version v7 (2.8.6)
+# 7 | Version v7 (2.8.7)
 ## new | Neue Funktionen
 - **Eigene Gerätebilder.** Die App enthält unsere Zeichnungen der Geräte und lädt keine Bilder mehr aus dem Internet. Ein Tippen auf das Bild in den Knotendetails zeigt es auf dem ganzen Bildschirm (bei einigen Geräten mit Vorder- und Rückseite).
 - **Passwort für Multiplexer TCP/BT (standardmäßig aus).** MT_SW-Funktionen → Verbindungszentrale → Multiplexer TCP/BT → „Zugangspasswort“. Die Apps von MT_SW, die offiziellen Apps und die offizielle Webseite fragen selbst danach; andere Programme können das vielleicht nicht, dann verbinden sie sich nicht.
+- **Das Paketprotokoll zeigt die Verbindung.** Jeder Eintrag zeigt, ob das Paket über Bluetooth, Netzwerk oder Kabel kam, wann diese Verbindung begann und ob das Funkgerät das Paket schon gehört hat, bevor die App verbunden war.
+- **Diagramme (alle Versionen):** eine Lücke, wenn ein Knoten verstummt ist, farbige Bewertungsbereiche bei Diagrammen mit Grenzwerten, Diagrammbeschreibungen für Screenreader und Export auf jedem Messwert-Bildschirm.
+- **70-mm-Namensschild** für den Drucker Niimbot B1.
+- **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
+- **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
 - Der Abschnitt „Ich will eins“ mit Shop-Links wurde aus den Knotendetails entfernt.
 - Der Bildschirm „Device links“ wurde aus den Einstellungen entfernt.
@@ -10,6 +15,12 @@
 - Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.
 - Knotenkarte: „Nur Symbole (ohne Beschriftung)“ umfasst jetzt auch Sprünge und Kanal, und wenn der Platz knapp wird, verschwinden die Beschriftungen und der Kanal bleibt in der Sprungzeile. Die Vorschau des Knotenlayouts zeigt, über welches Gerät der Knoten ankommt.
 - Die 3D-Gerätemodelle wurden zusammen mit der Banane zum Größenvergleich entfernt (alle Rechte an den Modellen sind vorbehalten). Die Vorschau des Gerätebildschirms ohne eigene Farbpalette ist jetzt schwarz-weiß.
+- „Nicht speichern“ in der Aufbewahrungsliste schaltet das Paketprotokoll aus; „Protokolle löschen“ leert die Protokolle aller Funkgeräte.
+- Telemetrie-Diagramme und Exporte umfassen die neuesten 10.000 Messwerte statt 5.000, und die Messwert-Bildschirme öffnen sich schlanker.
+- Beim Verbinden siehst du, was geladen wird, und wie viele Knoten schon angekommen sind.
+- Der Gaswiderstand wird in kΩ angezeigt.
+- Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
+- Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
 - Chat (alle Versionen): Beim Öffnen einer Unterhaltung gleiten nur die neuen Nachrichten nacheinander herein, samt den eigenen, die dazwischen gesendet wurden; Gelesenes bewegt sich nicht erneut.
 - Das Signal wird überall wie in der Knotenliste bewertet, nach der Voreinstellung und den Einstellungen des Funkgeräts (auch den manuellen) statt nach festen Grenzen: in Netzwerkzustand und dessen Bericht, auf der SNR-Spur der Karte, in der KML-Datei und in der Horizontansicht.
@@ -20,6 +31,13 @@
 - Computer: Nach einem Fensterfehler baut die App das Fenster selbst neu auf, statt „Unknown error“ zu zeigen und es nicht mehr neu zu zeichnen.
 - Browser: Gerätebilder werden nicht mehr schwarz angezeigt.
 - Computer: Auflösung ändern, Bildschirm abziehen oder Fenster wechseln lässt die App nicht mehr hängen, das Fenster öffnet sich nicht mehr winzig, und viele Daten bremsen den Start nicht mehr.
+- Der MQTT-Proxy trennt sich bei ausgeschaltetem Bildschirm nicht mehr (Android).
+- Eine App-Datensicherung, die mit einer älteren Version erstellt wurde, lässt sich wiederherstellen.
+- Das Importieren von Einstellungen und Kanälen ändert den transparenten Modus am Gerät nicht mehr.
+- Die Traceroute-Karte friert in einem großen Mesh nicht mehr ein, und die Maßstabsleiste ist nicht mehr unter der Kartenleiste verborgen.
+- Das Exportieren von Protokollen verbraucht keinen Speicher mehr, und ein fehlgeschlagener Export oder Bericht zeigt eine Meldung.
+- Das Fenster mit Nachrichtenaktionen bleibt offen, wenn eine neue Nachricht eintrifft.
+- Der Knoten-Bildschirm aktualisiert sich nach dem erneuten Verbinden wieder live.
 # 6 | Version v6 (2.8.6)
 ## new | Neue Funktionen
 - **Eigenes Fenster für ein Gerät (Computer und Browser).** Unter der Karte eines Geräts in „Verbindung herstellen“ gibt es „In einem eigenen Fenster öffnen“ (im Browser „In einem neuen Tab öffnen“): die ganze App mit diesem Gerät, mit eigenen Einstellungen und eigenem Verlauf, die mit einer Kopie aus dem Hauptfenster starten können. Ein Gerät arbeitet immer nur in einem Fenster gleichzeitig. Nicht am Gerät getestet. Solange es so geöffnet ist, kann es nirgendwo sonst ausgewählt oder verbunden werden (an seiner Stelle steht „In einem eigenen Fenster geöffnet“). Nach dem Schließen dieses Fensters oder Tabs kann es im Hauptfenster wieder ausgewählt werden (nach „Trennen“ bleibt es getrennt). Auf der Karte eines solchen Geräts gibt es zwei Tasten: das rote „Fenster schließen“ und „Verbindung trennen“, das trennt und dieses Fenster schließt. KI-Modelle mit ihren Engines sowie das heruntergeladene Gelände und die Gebäude werden von allen Fenstern gemeinsam genutzt, sodass nichts zweimal geladen wird; in einem eigenen Fenster fragt das Löschen zuerst nach. Ein in einem Fenster heruntergeladenes Modell erscheint sofort in den anderen, und ein Modell, das ein anderes Fenster verwendet, kann nicht gelöscht werden. „Alle Daten der App löschen“ im Hauptfenster warnt vor offenen eigenen Fenstern und schließt sie vor dem Löschen. Das eigene Fenster zeigt dieselben drei Orte wie das Hauptfenster (nur zum Ansehen), und ungelesene Nachrichten eines separat geöffneten Geräts werden im Hauptfenster nicht mitgezählt. Das eigene Fenster hat keine Geräteliste und fügt nichts hinzu: sein Gerät hat nur „Fenster schließen“ und „Trennen“, und das Hauptfenster verwaltet alles. „Trennen“ im eigenen Fenster schließt es ebenfalls; eine verlorene Verbindung nicht. Das gerade im Fenster angezeigte Gerät hat keine Schaltfläche „In einem eigenen Fenster öffnen“. Bei den anderen Geräten zeigt jedes Fenster, wo sie gerade sind: im Hauptfenster oder einem anderen Fenster angezeigt, im Hintergrund aktiv oder getrennt. Das Hauptfenster hält immer die Verbindung zum Gerät, und das eigene Fenster nutzt sie darüber, daher trennt das Öffnen oder Schließen eines Fensters das Gerät nie. Das Hauptfenster muss geöffnet bleiben, und die Firmware des Funkgeräts wird über das Hauptfenster aktualisiert.

@@ -153,7 +153,7 @@ internal fun EnvironmentMetrics(node: Node, displayUnits: MeasurementSystem, isF
                 add(
                     VectorMetricInfo(
                         label = Res.string.gas_resistance,
-                        value = "${NumberFormatter.format(gr, 2)} MΩ",
+                        value = "${NumberFormatter.format(gr, 2)} kΩ",
                         icon = MeshtasticIcons.Particulate,
                     )
                         .asGroup(),

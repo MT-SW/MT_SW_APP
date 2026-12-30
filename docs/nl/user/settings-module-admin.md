@@ -2,7 +2,7 @@
 title: Instellingen — Modules & beheer
 parent: Gebruikershandleiding
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configureer optionele functiemodules (MQTT, telemetrie, vooraf opgestelde berichten, TAK en meer) en voer apparaatbeheer uit.
 aliases:
   - modules
@@ -277,7 +277,7 @@ Beheer op afstand wijzigt de instellingen van een ander knooppunt via het mesh. 
 
 ### Apparaatacties
 
-**Instellingen → Beheer** bevat eenmalige acties, die elk achter een bevestigingsvenster staan:
+**Instellingen → Beheer** bevat eenmalige acties, elk achter een bevestigingsvenster dat de node noemt die het zal bereiken:
 
 | Actie | Wat het doet |
 |---|---|
@@ -303,7 +303,8 @@ zoals ze in de app zijn opgeslagen, niet de instellingen van het knooppunt.
 
 - **App-gegevens back-uppen** slaat die gegevens op in een bestand met de naam van het knooppunt en de datum. Ook de wandelingen met foto's, de onthouden plannerresultaten, de apparaatgeschiedenis, de opgeslagen propagatiegebieden, de geïmporteerde kaartlagen en de gesprekken en het geheugen van de assistent zitten erin. Herstellen voegt ze toe en wist de andere niet (de lijst met plannerresultaten en de geschiedenis van hetzelfde apparaat komen uit de back-up). Gedownloade kaarten, terrein, gebouwen en modellen blijven buiten de back-up.
 - **App-gegevens herstellen** vervangt de berichten en knooppunten van de app voor dat knooppunt door een back-up, na een bevestiging.
-  Het accepteert alleen een onbeschadigde back-up die is gemaakt door een app met dezelfde databaseversie.
+  bevestiging. Het accepteert een onbeschadigde back-up van deze versie van de app of een oudere, maar niet
+  van een versie met een nieuwere database.
   Het herstel werkt pas nadat je de app opnieuw hebt gestart en opnieuw verbinding hebt gemaakt met dat knooppunt.
 
 Beide verbreken eerst de verbinding met het knooppunt, na een vraag, en werken op de gegevens van het knooppunt dat verbonden was.
@@ -350,8 +351,8 @@ Het bevat, in volgorde:
 - **Taal**, **Thema** en **Eenheden**. Naast licht, donker en dynamisch heeft **Thema** twee **zwart-wit**-thema's
   (licht: witte achtergrond en donkere tekst, donker: zwarte achtergrond en lichte tekst). Daarin is het hele binnenste van de app in grijstinten, inclusief signaal, grafieken, knooppuntkleuren en de kaart. Dialoogvensters en menu's kunnen nog enkele kleuren tonen. **Eenheden** is metrisch, imperiaal, of volgt het systeem, en is het item waarnaar [Eenheden & landinstelling](units-and-locale) verwijst.
 - **Volledige tijdstempels van berichten tonen**.
-- **Limiet voor de cache van de apparaatdatabase**, die bepaalt hoeveel geschiedenis wordt bewaard.
-- **Bereiktestpakketten exporteren**, **Alle pakketten exporteren** en **Knooppuntdatabase exporteren**.
+- **Device DB cache limit** (Limiet voor de cache van de apparaat-DB), die instelt hoeveel databases van radio's op dit apparaat blijven. Boven de limiet wordt de database van de minst recent gebruikte radio verwijderd, inclusief berichten.
+- **Export rangetest packets** (Bereiktest-pakketten exporteren), **Export all packets** (Alle pakketten exporteren) en **Export node database** (Nodedatabase exporteren). De twee pakketbestanden eindigen met de kolommen **link**, **connected** en **replay**: hoe de radio verbonden was, wanneer die verbinding begon, en of de radio het pakket hoorde voordat de app verbond. Ze zijn leeg bij rijen die door een versie vóór 2.8.7 zijn gelogd.
 - **Knooppuntweergave** — hoeveel detail elke rij van de knooppuntlijst toont.
 - **Wi-Fi-instelling voor mPWRD-OS** — zie [Verbindingen](connections).
 - **Berichtenfilter** — verbergt binnenkomende berichten die woorden bevatten die je opgeeft.

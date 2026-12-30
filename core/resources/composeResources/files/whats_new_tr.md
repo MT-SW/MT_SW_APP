@@ -1,7 +1,12 @@
-# 7 | v7 sürümü (2.8.6)
+# 7 | v7 sürümü (2.8.7)
 ## new | Yeni özellikler
 - **Kendi cihaz görsellerimiz.** Uygulamaya cihazların kendi çizimlerimiz yerleşik geliyor ve artık internetten görsel indirmiyor. Düğüm ayrıntılarında görsele dokunmak onu tam ekranda gösterir (bazı cihazlarda ön ve arka yüz).
 - **Multiplexer TCP/BT için parola (varsayılan olarak kapalı).** MT_SW özellikleri → Bağlantı merkezi → Multiplexer TCP/BT → „Erişim parolası“. MT_SW uygulamaları, resmi uygulamalar ve resmi web sayfası parolayı kendiliğinden ister; diğer programlar bunu yapamayabilir ve o durumda bağlanamazlar.
+- **Paket günlüğü bağlantıyı gösterir.** Her kayıt, paketin Bluetooth, ağ veya kablo üzerinden gelip gelmediğini, bu bağlantının ne zaman başladığını ve uygulama bağlanmadan önce telsizin paketi duyup duymadığını gösterir.
+- **Grafikler (tüm sürümler):** bir düğümün sustuğu yerde boşluk, sınırları olan grafiklerde renkli değerlendirme bantları, ekran okuyucular için grafik açıklamaları ve her ölçüm ekranında dışa aktarma.
+- **Niimbot B1 yazıcısı için 70 mm isim etiketi.**
+- **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
+- **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
 - Düğüm ayrıntılarından mağaza bağlantılı “Bundan istiyorum” bölümü kaldırıldı.
 - “Device links” ekranı ayarlardan kaldırıldı.
@@ -10,6 +15,12 @@
 - Mesaj alanı yazarken daha az saydamdır.
 - Düğüm kartı: „Yalnızca simgeler (etiketsiz)“ artık atlamaları ve kanalı da kapsıyor; yer kalmadığında etiketler kayboluyor ve kanal atlama satırında kalıyor. Düğüm düzeni önizlemesi, düğümün hangi cihaz üzerinden ulaştığını gösterir.
 - Cihazların 3B modelleri, boyut karşılaştırması için kullanılan muzla birlikte kaldırıldı (modellerin tüm hakları saklıdır). Kendi renk paleti olmayan cihaz ekranı önizlemesi artık siyah beyaz.
+- Saklama listesindeki “Saklama” seçeneği paket günlüğünü kapatır; “Günlükleri temizle” tüm telsizlerin günlüklerini temizler.
+- Telemetri grafikleri ve dışa aktarmalar 5.000 yerine en yeni 10.000 ölçümü kapsar, ölçüm ekranları da daha hafif açılır.
+- Bağlanırken neyin yüklendiğini ve kaç düğümün geldiğini görürsünüz.
+- Gaz direnci kΩ cinsinden gösterilir.
+- Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
+- Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
 - Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.
 - Sinyal, sabit sınırlar yerine her yerde düğüm listesindeki gibi, radyonun preset'ine ve ayarlarına (elle yapılanlar dahil) göre değerlendirilir: Ağ sağlığı ve raporunda, haritadaki SNR izinde, KML dosyasında ve ufuk görünümünde.
@@ -20,6 +31,13 @@
 - Bilgisayar: pencere hatasından sonra uygulama “Unknown error” gösterip pencereyi yenilenmeden bırakmak yerine onu kendisi yeniden oluşturur.
 - Tarayıcı: cihaz resimleri artık siyah çıkmıyor.
 - Bilgisayar: çözünürlüğü değiştirmek, ekranı çıkarmak veya pencere değiştirmek artık uygulamayı kilitlemiyor, pencere minicik açılmıyor ve çok veri açılışı takmıyor.
+- MQTT vekili ekran kapalıyken artık bağlantıyı kesmez (Android).
+- Eski bir sürümle alınmış uygulama verisi yedeği geri yüklenebilir.
+- Ayarları ve kanalları içe aktarmak artık cihazdaki şeffaf modu değiştirmez.
+- Traceroute haritası büyük bir ağda artık donmaz ve ölçek çubuğu artık harita araç çubuğunun altında kalmaz.
+- Günlükleri dışa aktarmak artık bellek tüketmez; başarısız bir dışa aktarma veya rapor bir mesaj gösterir.
+- Yeni bir mesaj geldiğinde mesaj işlemleri penceresi açık kalır.
+- Yeniden bağlandıktan sonra düğüm ekranı yeniden canlı güncellenir.
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
 - **Bir cihaz için ayrı pencere (bilgisayar ve tarayıcı).** „Bağlan“ bölümündeki kayıtlı cihazın kartının altında „Ayrı pencerede aç“ (tarayıcıda „yeni sekmede“) vardır: o cihazla birlikte tüm uygulama, kendi ayarları ve geçmişiyle; ana pencerenin bir kopyası olarak da başlayabilir. Bir cihaz aynı anda tek pencerede çalışır. Bir cihazda test edilmedi. Ayrı olarak açıkken başka hiçbir yerden seçilemez ya da bağlanamaz (orada „Ayrı pencerede açık“ yazar). Pencere kapandığında kendiliğinden geri gelir. Ayrı açılmış bir cihazın kartında iki düğme vardır: kırmızı „Pencereyi kapat” (tarayıcıda „Sekmeyi kapat”) ve „Bağlantıyı Kes”; bu, cihazın bağlantısını keser ve o pencereyi kendiliğinden kapatır. Motorlarıyla birlikte yapay zekâ modelleri ile indirilmiş arazi ve binalar tüm pencereler için ortaktır, bu yüzden iki kez indirilmezler; ayrı bir pencerede bunları silmek onay gerektirir. Bir pencerede indirilen model diğerlerinde görünür; başka bir pencerenin kullandığı model ise silinemez. Ana pencerede „Tüm uygulama verilerini sil”, açık ayrı pencereler konusunda uyarır ve silmeden önce onları kapatır. Bu pencere veya sekme kapatıldıktan sonra cihaz ana pencerede yeniden seçilebilir („Bağlantıyı kes“ sonrasında bağlantısı kesik kalır). Ayrı pencere, ana pencereyle aynı üç yeri gösterir (yalnızca görüntüleme); ayrı açılmış bir cihazın okunmamış mesajları ana pencerede sayılmaz. Ayrı pencerede cihaz listesi yoktur ve bir şey eklemez: kendi cihazında yalnızca „Pencereyi kapat” ve „Bağlantıyı kes” bulunur, her şeyi ana pencere yönetir. Ayrı pencerede „Bağlantıyı kes”, o pencereyi de kapatır; kopan bağlantı kapatmaz. Pencerede şu an gösterilen cihazda „Ayrı pencerede aç” düğmesi yoktur. Diğer cihazlar için her pencere, şu an nerede olduklarını gösterir: ana pencerede veya başka bir pencerede gösteriliyor, arka planda çalışıyor ya da bağlantısı kesik. Ana pencere cihazla bağlantıyı her zaman tutar ve ayrı pencere bunu onun üzerinden kullanır; bu yüzden bir pencereyi açmak veya kapatmak cihazın bağlantısını asla kesmez. Ana pencere açık kalmalıdır ve radyo yazılımı ana pencereden güncellenir.

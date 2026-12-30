@@ -2,7 +2,7 @@
 title: Ladiace protokoly
 parent: Používateľská príručka
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Otvorte **Ladiaci panel** cez **Nastavenia → Rozšírené → Ladiaci panel**.
 
 Ak zakladáte hlásenie, exportujte si protokoly (pozri [Export](#export)) a priložte súbor `.txt` k hláseniu: chyby MT_SW hláste cez **Nastavenia → Nahlásiť chybu alebo nápad** (náš Discord, skupiny a mesh); iba keď sa chyba vyskytne aj v pôvodnej aplikácii, môžete ju nahlásiť v [zozname problémov Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Zachytený záznam, ktorý pokrýva moment, keď problém nastal, premení „nefunguje to“ na niečo, čo vývojár naozaj dokáže vysledovať.
 
-## Dve záložky
+## Tri karty
 
 Ladiaci panel má štyri záložky (**Protokoly zariadenia** je doplnok MT_SW):
 
@@ -32,12 +32,14 @@ Záložky **Pakety** a **Protokoly aplikácie** majú každá vlastné tlačidlo
 
 ## Prezeranie paketov
 
-Záložka **Pakety** vypíše každý zaznamenaný paket; ťuknutím ho rozbalíte, vrátane dekódovaného obsahu, ak nejaký je.
+Karta **Packets** (Pakety) zobrazuje každý zaznamenaný paket; klepnutím ho rozbalíte, vrátane dekódovaného obsahu, ak nejaký je. Pod jeho typom záznam ukazuje, ako bolo rádio pripojené (**Bluetooth**, **Network**, **Serial** alebo **Demo Mode**) a kedy sa spojenie začalo, a pri pakete, ktorý rádio prijalo skôr, než sa aplikácia pripojila, aj **Replayed by the radio**. Záznamy zaznamenané verziou pred 2.8.7 tieto údaje nezobrazujú.
 
 - **Hľadanie** — napíšte do **Hľadať v protokoloch…** a zvýraznia sa zhody; šípkami medzi nimi prechádzate.
 - **Filtre** — pridajte vlastné textové filtre, alebo vyberte z **Predvolených filtrov**: vaše vlastné ID uzla, všesmerovú adresu `!ffffffff`, `decoded`, dnešný dátum a názov každého portu. Prepínač zhody určuje, či sa zhoduje ktorýkoľvek filter, alebo všetky.
-- **Nastavenia** — ikona ozubeného kolieska zobrazí **Ukladať mesh protokoly**, ktoré zapína alebo vypína zapisovanie paketov do protokolu, a **Doba uchovania protokolu MeshLog**, od jednej hodiny do roka, alebo **Nikdy nemazať protokoly**.
-- **Vymazať protokoly** — ikona mazania odstráni každý uložený paket po potvrdení.
+- **Settings** (Nastavenia) — ikona ozubeného kolieska zobrazuje **Packet log** (Záznam paketov): od jednej hodiny do roka, **Keep forever** (Uchovávať navždy) alebo **Don't store** (Neukladať). Posledná možnosť po potvrdení vymaže uložené pakety všetkých rádií a nové neukladá. Opätovný výber obdobia záznam znovu zapne. Z tohto záznamu sa tvoria grafy uzlov, trasy pozície a traceroute.
+- **Clear Logs** (Vymazať záznamy) — ikona koša po potvrdení vymaže uložené pakety všetkých rádií. Nové pakety sa stále ukladajú.
+
+V aplikáciách pre Android a počítač má každé rádio vlastný záznam paketov. **Clear Logs** a **Don't store** vymažú všetky. Kratšie obdobie sa okamžite uplatní na rádio, ktoré používate, a na záznam iného rádia do asi jednej hodiny od prepnutia naň.
 
 ## Prezeranie protokolov aplikácie
 
@@ -64,6 +66,8 @@ Zrkadlenie vyžaduje firmvér novší ako 2.8.2 na uzle s BaseUI. Uzly InkHUD sa
 ## Export
 
 Ťuknutím na ikonu **sťahovania** uložíte aktuálne protokoly do súboru. Aplikácia najprv zobrazí varovanie o tom, čo súbor obsahuje — potvrďte ho a potom vyberte, kam súbor pôjde, cez systémový výber súborov. Súbor je pomenovaný časovou pečiatkou (napríklad `meshtastic_logcat_20260701_143312.txt`), takže opakované exporty si nikdy neprepíšu. Rovnaké varovanie chráni aj export záložky **Pakety**. Po varovaní aplikácia pýta formát: text alebo JSON (rovnaké údaje, bez kľúčov a hesiel, v štruktúrovanej podobe) pre protokoly paketov, protokoly zariadenia a logcat.
+
+Veľký záznam paketov sa ukladá chvíľu. Ak sa export **Packets** zastaví uprostred, súbor končí riadkom **Export stopped early: older entries are missing** (Export zastavený predčasne: chýbajú staršie záznamy). Exportujte znova, aby ste získali celý záznam.
 
 Priložte ten súbor k hláseniu (pozri vyššie, kam ho poslať).
 

@@ -2,7 +2,7 @@
 title: Aplicació d'escriptori
 parent: Guia d'usuari
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Aquesta pàgina explica com instal·lar l'aplicació d'escriptori de MT_SW, com 
 ### Linux
 
 - Descarregueu el paquet `.deb`, `.rpm` o `.AppImage` de la [pàgina de publicacions](https://github.com/meshtastic/Meshtastic-Android/releases). Cadascun arriba en una versió x86_64 i una versió arm64 (aarch64).
-- El `.deb` recomana el paquet `fonts-noto-color-emoji`. Els emojis es dibuixen amb les tipografies del sistema, així que en un escriptori mínim sense cap tipografia d'emojis en color, com Raspberry Pi OS, instal·leu-la o els emojis es veuran com a caselles. El `.rpm` i el `.AppImage` no porten aquesta recomanació.
+- El `.deb` recomana el paquet `fonts-noto-color-emoji`. Els emojis es dibuixen amb les tipografies del sistema, així que en un escriptori mínim sense tipografia d’emojis en color, com Raspberry Pi OS, instal·leu-la o els emojis es veuran com a caixes. També recomana `libnotify4`, que necessiten les notificacions d’escriptori. El `.rpm` i el `.AppImage` no porten aquestes recomanacions.
 - O instal·leu-la des de Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - O compileu-la des del codi font amb `./kotlin run -m desktopApp`
 
@@ -150,6 +150,12 @@ Requisits:
 - Algunes funcions específiques d'Android (ginys, canals de notificació concrets) no estan disponibles
 - El rendiment pot variar en maquinari de baixes prestacions que executi Compose Desktop. L'aplicació pot fer servir fins al 90 % de la RAM de la màquina per a la seva memòria dinàmica (el model de l'assistent i els mapes necessiten espai); la JVM només agafa el que realment fa servir
 - El vincle BLE no és compatible a l'escriptori (la vinculació funciona sense vincle)
+
+## Si l’aplicació no s’inicia
+
+Cada inici escriu un `startup.log` nou a la carpeta de dades de MT_SW (la que l’aplicació fa servir per guardar les seves dades). Enumera la versió de l’aplicació, el sistema operatiu i els passos d’inici que ha assolit l’aplicació. Si un error atura l’aplicació, un missatge n’indica la causa i el fitxer.
+
+Adjunteu `startup.log` a l’informe que feu al [registre de problemes](https://github.com/MT-SW/MT_SW_APP/issues). Copieu-lo abans d’iniciar l’aplicació de nou, perquè el següent inici el substituirà.
 
 ## Temes relacionats
 

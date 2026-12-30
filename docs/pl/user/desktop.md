@@ -2,7 +2,7 @@
 title: Aplikacja na komputer
 parent: Przewodnik użytkownika
 nav_order: 14
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Instalacja i obsługa aplikacji MT_SW_APP na komputerze z Linuxem, macOS i Windows — połączenia, zgodność funkcji i skróty klawiszowe.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Ta strona opisuje instalację aplikacji na komputer, podłączanie radia i róż
 ### Linux
 
 - Pobierz pakiet `.deb`, `.rpm` lub `.AppImage` ze [strony wydań](https://github.com/meshtastic/Meshtastic-Android/releases). Każdy jest w wersji x86_64 i arm64 (aarch64).
-- Pakiet `.deb` zaleca pakiet `fonts-noto-color-emoji`. Emoji są rysowane z czcionek systemu, więc na minimalnym pulpicie bez kolorowej czcionki emoji, na przykład w Raspberry Pi OS, zainstaluj go, bo inaczej emoji pokażą się jako kwadraty. Pakiety `.rpm` i `.AppImage` nie mają takiego zalecenia.
+- Pakiet `.deb` zaleca pakiet `fonts-noto-color-emoji`. Emoji są rysowane z czcionek systemu, więc na minimalnym pulpicie bez kolorowej czcionki emoji, na przykład w Raspberry Pi OS, zainstaluj go, bo inaczej emoji pokażą się jako kwadraty. Zaleca też `libnotify4`, potrzebny do powiadomień na pulpicie. Pakiety `.rpm` i `.AppImage` nie mają takich zaleceń.
 - Albo zainstaluj z Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Albo zbuduj ze źródeł poleceniem `./gradlew :desktopApp:run`
 
@@ -58,6 +58,12 @@ Bluetooth Low Energy jest obsługiwany na komputerze przez bibliotekę [Kable](h
 
 1. Upewnij się, że komputer ma adapter Bluetooth, i wybierz **Bluetooth** w selektorze transportu.
 2. Kliknij **Skanuj w poszukiwaniu urządzeń Bluetooth**, a potem wybierz swoje radio z listy.
+
+## Gdy aplikacja się nie uruchamia
+
+Każde uruchomienie zapisuje od nowa plik `startup.log` w folderze danych MT_SW. Jest w nim wersja aplikacji, system i kolejne kroki uruchamiania. Gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
+
+Dołącz `startup.log` do [zgłoszenia](https://github.com/MT-SW/MT_SW_APP/issues). Skopiuj go przed ponownym uruchomieniem, bo następne uruchomienie go zastąpi.
 
 ## Zgodność funkcji
 

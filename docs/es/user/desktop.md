@@ -2,7 +2,7 @@
 title: App de escritorio
 parent: Guía de usuario
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Instala y usa la app de escritorio de MT_SW en Linux, macOS y Windows — conexiones, paridad de funciones y atajos de teclado.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Esta página explica cómo instalar la app de escritorio de MT_SW, cómo conecta
 ### Linux
 
 - Descarga el paquete `.deb`, `.rpm` o `.AppImage` desde la [página de versiones](https://github.com/meshtastic/Meshtastic-Android/releases). Cada uno viene en versión x86_64 y arm64 (aarch64).
-- El `.deb` recomienda el paquete `fonts-noto-color-emoji`. Los emoji se dibujan con las fuentes del sistema, así que en un escritorio mínimo sin fuente de emoji en color, como Raspberry Pi OS, instálala o los emoji se verán como cuadros. El `.rpm` y el `.AppImage` no incluyen esa recomendación.
+- El `.deb` recomienda el paquete `fonts-noto-color-emoji`. Los emojis se dibujan con las fuentes del sistema, así que en un escritorio mínimo sin fuente de emojis en color, como Raspberry Pi OS, instálala o los emojis aparecerán como cuadros. También recomienda `libnotify4`, que necesitan las notificaciones de escritorio. Los `.rpm` y `.AppImage` no incluyen estas recomendaciones.
 - O instálala desde Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - O compílala desde el código fuente con `./kotlin run -m desktopApp`
 
@@ -148,6 +148,12 @@ Requisitos:
 - Algunas funciones específicas de Android (widgets, ciertos canales de notificación) no están disponibles
 - El rendimiento puede variar en hardware de gama baja que ejecute Compose Desktop. La app puede usar hasta el 90% de la RAM de la máquina para su montón (el modelo del asistente y los mapas necesitan espacio); la JVM solo toma lo que realmente usa
 - El emparejamiento BLE (bonding) no es compatible en escritorio (el emparejamiento funciona sin bonding)
+
+## Si la app no arranca
+
+Cada inicio escribe un nuevo `startup.log` en la carpeta de datos de MT_SW (la que la app usa para sus datos). Indica la versión de la app, el sistema operativo y los pasos de arranque que alcanzó la app. Si un error detiene la app, un mensaje indica la causa y el archivo.
+
+Adjunta `startup.log` a tu informe en el [gestor de incidencias](https://github.com/MT-SW/MT_SW_APP/issues). Cópialo antes de volver a abrir la app, porque el siguiente inicio lo reemplaza.
 
 ## Temas relacionados
 

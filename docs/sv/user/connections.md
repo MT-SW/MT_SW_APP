@@ -2,7 +2,7 @@
 title: Anslutningar
 parent: User Guide
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Anslut din telefon, dator eller webbläsare till en mesh-nod via Bluetooth, USB, TCP/IP eller WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Vissa noder levereras med en anslutningskod, tryckt på en etikett eller visad p
 
 En skannad kod som inte är en mesh-anslutningskod, eller som har en adress appen inte kan använda, visar "Den koden är inte en mesh-anslutningskod." och ansluter ingenstans. En nätverksadress behöver ett värdnamn, och en USB-adress behöver ett portnamn. En PIN-kod i koden som inte är sex siffror från 100000 till 999999 (alltså utan inledande nolla) ignoreras, och parkopplingen frågar efter den som vanligt.
 
-För att skapa en anslutningskod för noden du är ansluten till trycker du på **Skriv ut etikett** på anslutningskortet. Den skriver ut en anslutningsetikett på en Niimbot D110- eller B1-etikettskrivare, på samma sätt som [en kontakt skrivs ut som namnskylt](nodes#skriva-ut-ett-namnskylt). Nodens namn visas bredvid koden, under ett band med texten SKANNA FÖR ANSLUTNING på alla etikettlängder. Nedersta raden säger hur skanningen ansluter (Bluetooth, Wi-Fi eller Ethernet, med "PIN" när koden bär en) och lägger till nod-ID där det får plats. En B1-etikett har nod-ID på en egen rad. Knappen visas på en Android-telefon med Bluetooth, för en nod som är ansluten via Bluetooth eller nätverket. En USB-anslutning har ingen kod att dela.
+För att skapa en anslutningskod för noden du är ansluten till, tryck på **Print label** på anslutningskortet. Det skriver ut en anslutningsetikett på en Niimbot D110- eller B1-etikettskrivare, på samma sätt som en [kontakt skrivs ut som namnskylt](nodes#printing-a-name-tag), med nodens namn bredvid koden under ett SCAN TO CONNECT-band på alla etikettlängder. Den nedersta raden säger hur skanning ansluter (Bluetooth, Wi-Fi eller Ethernet, med "PIN" när koden innehåller en) och lägger till nod-ID där det får plats; ett B1-kort har nod-ID på en egen rad, och dess 70 mm-etikett säger hur skanning ansluter under det korta namnet, med nod-ID i remsan längs botten. Knappen visas på en Android-telefon med Bluetooth, för en nod ansluten via Bluetooth eller nätverk; en USB-anslutning har ingen kod att dela.
 
 > 🔒 **Säkerhet:** När noden är ansluten via Bluetooth och parkopplas med en fast PIN-kod från 100000 till 999999, bär koden den PIN-koden, och vem som helst som skannar etiketten kan para ihop sig med noden. Stäng av **Inkludera parkopplings-PIN-kod** i utskriftsbladet för att skriva ut enbart adressen. PIN-koden skrivs aldrig ut som text, och appen ställer aldrig in eller ändrar den. En nod som är ansluten via nätverket, eller som parkopplas med en slumpad PIN-kod eller ingen alls, får en kod utan PIN-kod.
 
@@ -198,6 +198,8 @@ När du ansluter till en nod där transparent läge är på visar appen ett medd
 Medan transparent läge är på ersätts meddelandefältet av en rad som säger att sändning är av, och ett försök att skicka om eller en reaktion avvisas med samma skäl. Ett svar som skrivs i en meddelandenotis avvisas också, och en notis säger varför.
 
 Du kan också ändra inställningen under **Inställningar → LoRa**, på kortet **Avancerat**, för noden du är ansluten till. Att stänga av den där bekräftas på samma sätt: meddelandet läser av inställningen och rapporterar resultatet. Att slå på den bekräftas också: sparandet är klart när noden rapporterar transparent läge på. Firmware som inte stöder transparent läge ignorerar inställningen, och sparandet säger då det.
+
+Om du ersätter dina kanaler från en länk eller QR-kod, eller importerar en konfigurationsfil, lämnas transparent läge kvar som det är på noden.
 
 ## Adaptiva aviseringar
 

@@ -2,7 +2,7 @@
 title: Rexistros de depuración
 parent: Guía de usuario
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Abre o **Panel de depuración** desde **Axustes → Avanzado → Panel de depura
 
 Se vas abrir unha incidencia, exporta os teus rexistros (consulta [Exportación](#exportación)) e adxunta o ficheiro `.txt` ao informe: comunica os erros de MT_SW a través de **Axustes → Informar dun erro ou idea** (o noso Discord, grupos e a malla); só cando o erro tamén ocorre na aplicación orixinal podes comunicalo no [rastrexador de incidencias de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Unha captura de rexistro que cubra o momento do problema fai que «non funciona» se converta en algo que un desenvolvedor pode seguir de verdade.
 
-## As dúas pestanas
+## As tres lapelas
 
 O Panel de depuración ten catro pestanas (**Rexistros do dispositivo** é unha adición de MT_SW):
 
@@ -32,12 +32,14 @@ As pestanas **Paquetes** e **Rexistros da aplicación** teñen cada unha o seu p
 
 ## Ver os paquetes
 
-A pestana **Paquetes** lista cada paquete rexistrado; toca un para despregalo, incluído o seu contido decodificado cando o hai.
+A lapela **Paquetes** lista cada paquete rexistrado; toca un para expandilo, incluída a súa carga descodificada cando a ten. Baixo o seu tipo, unha entrada mostra como estaba conectada a radio (**Bluetooth**, **Rede**, **Serie** ou **Modo demo**) e cando comezou esa conexión, e **Reproducido pola radio** nun paquete que a radio escoitou antes de que a aplicación se conectase. As entradas rexistradas por unha versión anterior á 2.8.7 non mostran estes datos.
 
 - **Buscar** — escribe en **Buscar nos rexistros…** para resaltar as coincidencias, e muévete entre elas coas frechas.
 - **Filtros** — engade os teus propios filtros de texto, ou elixe entre **Filtros predefinidos**: o teu ID de nodo, o enderezo de difusión `!ffffffff`, `decoded`, a data de hoxe e cada nome de porto. O interruptor de coincidencia alterna entre coincidir con calquera filtro ou con todos.
-- **Axustes** — a icona da roda dentada mostra **Gardar rexistros da malla**, que activa ou desactiva a escritura de paquetes no rexistro, e **Período de retención do rexistro MeshLog**, de unha hora a un ano, ou **Non borrar nunca os rexistros**.
-- **Borrar rexistros** — a icona de borrar elimina todos os paquetes gardados, despois de que confirmes.
+- **Axustes** — a icona de engrenaxe mostra **Rexistro de paquetes**: dunha hora a un ano, **Gardar sempre**, ou **Non gardar**, que, tras confirmar, elimina os paquetes gardados de todas as radios e non garda ningún novo. Escoller de novo un período volve activar o rexistro. Os gráficos dos nodos, as trazas de posición e os traceroutes constrúense a partir deste rexistro.
+- **Borrar rexistros** — a icona de borrado elimina, tras confirmar, os paquetes gardados de todas as radios. Os paquetes novos seguen gardándose.
+
+Nas aplicacións Android e de escritorio, cada radio ten o seu propio rexistro de paquetes. **Borrar rexistros** e **Non gardar** bórranos todos. Un período máis curto aplícase de inmediato á radio que usas, e ao rexistro doutra radio nunha hora aproximadamente desde que cambias a ela.
 
 ## Ver os rexistros da aplicación
 
@@ -64,6 +66,8 @@ O espello necesita un firmware máis novo que 2.8.2 nun nodo que usa BaseUI. Os 
 ## Exportación
 
 Toca a icona de **descargar** para gardar os rexistros actuais nun ficheiro. A aplicación mostra primeiro un aviso sobre o que contén o ficheiro: confírmao, despois elixe onde se garda o ficheiro co selector de ficheiros do sistema. O ficheiro lévalle un selo de data e hora (por exemplo `meshtastic_logcat_20260701_143312.txt`), para que as exportacións repetidas nunca se sobrescriban entre si. O mesmo aviso protexe a exportación da pestana **Paquetes**. Despois do aviso, a aplicación pregunta o formato: texto ou JSON (os mesmos datos, sen claves nin contrasinais, en forma estruturada), para os rexistros de paquetes, os rexistros do dispositivo e o logcat.
+
+Un rexistro de paquetes grande tarda un pouco en gardarse. Se unha exportación de **Paquetes** se detén a medio, o ficheiro remata con **Exportación detida antes de tempo: faltan entradas antigas**. Exporta de novo para obter o rexistro completo.
 
 Adxunta ese ficheiro ao teu informe (consulta arriba onde enviarlo).
 

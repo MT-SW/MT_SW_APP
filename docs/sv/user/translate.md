@@ -2,7 +2,7 @@
 title: Översätt appen
 parent: User Guide
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Hur appen och dess dokumentation översätts via Crowdin, och riktlinjer för att bidra med översättningar.
 aliases:
   - translate

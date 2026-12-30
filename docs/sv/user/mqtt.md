@@ -2,7 +2,7 @@
 title: MQTT
 parent: Användarguide
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bygg en brygga från din mesh till internet – MQTT-mäklarinstallation, krypteringslager och kartrapportering.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Sökaren prenumererar bara och publicerar ingenting. Att välja ett ämne fyller
 Om din nod inte har någon egen internetanslutning kan den använda appen som sin MQTT-gateway. Slå på **MQTT aktiverat** och **MQTT-klientproxy** i modulkonfigurationen. Appen vidarebefordrar då MQTT-trafik mellan noden och mäklaren över din telefons eller datorns internetanslutning.
 
 Omkopplaren **MQTT-proxy i den här appen** överst på MQTT-inställningsskärmen visar om reläet körs och låter dig stänga av det (eller starta om det) direkt, utan att redigera och spara om nodens MQTT-konfiguration. Ett rotämne som innehåller `+` eller `#` stoppar reläet med **MQTT stoppat: rotämnet innehåller + eller #. Ta bort det i MQTT-inställningarna.** Ta bort tecknet, spara MQTT-inställningarna och slå på reläet igen när noden har anslutit igen.
+
+På Android håller appen telefonen vaken medan reläet är anslutet till brokern, så att meddelanden fortsätter att överföras med skärmen av. Detta använder mer batteri. Stäng av reglaget när du inte behöver reläet.
 
 ### Standardmäklare för allmänt bruk
 

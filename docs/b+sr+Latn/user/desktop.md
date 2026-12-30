@@ -2,7 +2,7 @@
 title: Aplikacija za računar
 parent: Uputstvo za korisnika
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Ova stranica opisuje instalaciju MT_SW aplikacije za računar, povezivanje čvor
 ### Linux
 
 - Preuzmite `.deb`, `.rpm` ili `.AppImage` paket sa [stranice izdanja](https://github.com/meshtastic/Meshtastic-Android/releases). Svaki dolazi kao x86_64 i arm64 (aarch64) verzija.
-- `.deb` preporučuje paket `fonts-noto-color-emoji`. Emotikoni se crtaju fontovima sistema, pa na minimalnoj radnoj površini bez fonta za emotikone u boji, kao što je Raspberry Pi OS, instalirajte ga ili će se emotikoni prikazivati kao kvadratići. `.rpm` i `.AppImage` nemaju takvu preporuku.
+- `.deb` preporučuje paket `fonts-noto-color-emoji`. Emodžiji se crtaju sistemskim fontovima, pa na minimalnoj radnoj površini bez fonta za boje, kao što je Raspberry Pi OS, instalirajte ga ili će emodžiji biti prikazani kao kvadrati. Preporučuje i `libnotify4`, koji su potrebni obaveštenjima na radnoj površini. `.rpm` i `.AppImage` nemaju te preporuke.
 - Ili instalirajte preko Flathub-a: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ili napravite iz izvornog koda pomoću `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Zahtevi:
 - Neke funkcije specifične za Android (vidžeti, određeni kanali obaveštenja) nisu dostupne
 - Performanse mogu varirati na slabom hardveru sa Compose Desktop-om. Aplikacija može koristiti do 90% RAM-a mašine za svoju memoriju (model asistenta i mape treba da imaju prostora); JVM uzima samo ono što stvarno koristi
 - BLE vezivanje nije podržano na računaru (uparivanje radi bez vezivanja)
+
+## Ako aplikacija ne počinje
+
+Svako pokretanje piše novi `startup.log` u fascikli podataka MT_SW (u kojoj aplikacija čuva svoje podatke). On navodi verziju aplikacije, operativni sistem i korake pokretanja koje je aplikacija stigla da izvrši. Ako greška zaustavi aplikaciju, poruka navodi uzrok i fajl.
+
+Priložite `startup.log` uz svoj izveštaj na [pratiocu problema](https://github.com/MT-SW/MT_SW_APP/issues). Kopirajte ga pre nego što ponovo pokrenete aplikaciju, jer sledeće pokretanje ga zamenjuje.
 
 ## Povezane teme
 

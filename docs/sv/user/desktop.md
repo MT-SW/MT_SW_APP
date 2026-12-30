@@ -2,7 +2,7 @@
 title: Skrivbordsapp
 parent: User Guide
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Installera och använd MT_SW-skrivbordsappen på Linux, macOS och Windows — anslutningar, funktionslikhet och kortkommandon.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Den här sidan beskriver hur du installerar MT_SW-skrivbordsappen, ansluter en n
 ### Linux
 
 - Ladda ner paketet `.deb`, `.rpm` eller `.AppImage` från [sidan med versioner](https://github.com/meshtastic/Meshtastic-Android/releases). Varje finns i en version för x86_64 och en för arm64 (aarch64).
-- `.deb`-paketet rekommenderar paketet `fonts-noto-color-emoji`. Emojis ritas med systemets teckensnitt, så på ett minimalt skrivbord utan färgteckensnitt för emojis, till exempel Raspberry Pi OS, visas emojis som rutor om du inte installerar det. `.rpm` och `.AppImage` har ingen sådan rekommendation.
+- `.deb` rekommenderar paketet `fonts-noto-color-emoji`. Emojis ritas med systemets typsnitt, så på ett minimalt skrivbord utan färgtypsnitt för emojis, till exempel Raspberry Pi OS, installera det, annars visas emojis som rutor. Den rekommenderar också `libnotify4`, som skrivbordsnotiser behöver. `.rpm` och `.AppImage` har inga sådana rekommendationer.
 - Eller installera från Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Eller bygg från källkoden med `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Krav:
 - Vissa Android-specifika funktioner (widgetar, vissa aviseringskanaler) finns inte
 - Prestandan kan variera på svag hårdvara som kör Compose Desktop. Appen kan använda upp till 90 % av datorns RAM för sitt minne (assistentens modell och kartorna behöver utrymme); JVM tar bara det den faktiskt använder
 - BLE-bindning stöds inte på skrivbordet (parkoppling fungerar utan bindning)
+
+## Om appen inte startar
+
+Varje start skriver en ny `startup.log` i MT_SW:s datamapp (den där appen sparar sina data). Den listar appens version, operativsystemet och de startsteg appen hann med. Om ett fel stoppar appen anger ett meddelande orsaken och filen.
+
+Bifoga `startup.log` till din rapport i [ärendeloggen](https://github.com/MT-SW/MT_SW_APP/issues). Kopiera den innan du startar appen igen, eftersom nästa start ersätter den.
 
 ## Relaterade ämnen
 

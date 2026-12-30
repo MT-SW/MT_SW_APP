@@ -2,7 +2,7 @@
 title: Mètriques del node
 parent: Guia d'usuari
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Taulers de telemetria per a cada node de la malla — salut del dispositiu, sensors d'entorn, qualitat de l'aire, qualitat del senyal, energia, traça de ruta i historial de posicions.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Informació bàsica de funcionament que informa cada node:
 
 Les mètriques del dispositiu no tenen targetes a la pantalla de detall del node. Useu el botó del gràfic de la seva fila per obrir la pantalla de Mètriques del dispositiu, on el nivell de bateria, la tensió, ChUtil i AirUtil es dibuixen al llarg del temps i cada lectura — inclòs el temps en funcionament — es llista amb la seva marca de temps a sota. Trieu un interval de temps a la part de dalt de la pantalla, i useu la icona de desar de la barra de l'aplicació per exportar l'historial visible en CSV.
 
-> 💡 **Consell:** quan una categoria sí que mostra targetes — Entorn, Qualitat de l'aire i Energia — manteniu premuda una targeta per copiar el seu valor al porta-retalls. A una pantalla de gràfics, pinça per fer zoom a l'eix de temps.
+Els gràfics, les llistes i les exportacions de la telemetria cobreixen les 10.000 lectures més recents que el registre de paquets guarda per a un node. Més enllà d’això, **Tot** ho indica sota els intervals de temps.
+
+> 💡 **Consell:** Quan una categoria mostra targetes —Entorn, Qualitat de l’aire i Energia—, manteniu premuda una targeta per copiar-ne el valor al porta-retalls. A la pantalla d’un gràfic, feu un pessic per ampliar l’eix del temps. Un tall en una línia vol dir que el node ha estat en silenci més temps del normal, i un punt és una lectura amb un tall a ambdós costats.
 
 ## Mètriques de l'entorn
 
@@ -58,7 +60,7 @@ Dades dels sensors ambientals (cal maquinari compatible):
 | Resistència del gas | BME680 |
 | IAQ (qualitat de l'aire) | BME680 |
 
-Les mètriques de l'entorn es representen al llarg del temps, un gràfic per unitat, apilats: la temperatura, la humitat, la pressió i cada altra lectura que informa el node tenen el seu propi gràfic amb la unitat a l'eix Y. La humitat i la humitat del sòl van de 0 a 100 %. Una unitat sense dades no té gràfic.
+Les mètriques d’entorn es representen al llarg del temps, un gràfic per unitat, apilats: la temperatura, la humitat, la pressió i cada altra lectura que informa el node tenen el seu propi gràfic, amb la unitat a l’eix Y. La humitat i la humitat del sòl van de 0 a 100%. Una unitat sense dades no té gràfic. La resistència del gas és en kΩ i està desactivada mentre el node informa de l’IAQ, que se’n deriva. Toqueu-ne el xip per mostrar-la.
 
 L'índex **IAQ (qualitat de l'aire interior)** del BME680 és un sol valor de 0–500+ derivat de la resistència del gas, que es mostra sobre una escala de set bandes. Cada banda té un color i una etiqueta:
 
@@ -71,6 +73,8 @@ L'índex **IAQ (qualitat de l'aire interior)** del BME680 és un sol valor de 0�
 | 201–250 | Molt contaminat |
 | 251–350 | Greument contaminat |
 | 351 i més | Extremadament contaminat |
+
+El gràfic de l’IAQ ombreja aquestes bandes darrere de la línia.
 
 A la pantalla de detall d'un node, el bloc **IAQ** encapçala les lectures d'entorn. Mostra el valor amb l'etiqueta de la banda, com **120 (Lleugerament contaminat)**, en el color de la banda, amb una barra degradada que marca on cau el valor a l'escala. Toqueu-lo per obrir la llegenda.
 
@@ -96,7 +100,7 @@ Els índexs apareixen primer, després el CO₂, després les lectures de partí
 | Temperatura del CO₂ | °C / °F | Temperatura que informa el propi sensor de CO₂ (p. ex. SCD4x) |
 | Humitat del CO₂ | % | Humitat relativa que informa el sensor de CO₂ |
 
-Les lectures de CO₂ tenen un codi de colors segons la gravetat, de manera que podeu llegir la qualitat de l'aire d'un cop d'ull:
+Les lectures de CO₂ estan codificades per colors segons la gravetat, perquè pugueu llegir la qualitat de l’aire d’una ullada. El mode fosc usa tons més clars dels mateixos colors:
 
 | Banda | Rang de CO₂ (ppm) | Color |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Les lectures de CO₂ tenen un codi de colors segons la gravetat, de manera que 
 La fila **Mètriques de qualitat de l'aire** sempre apareix a la pantalla de detall del node; el seu botó de gràfic apareix quan el node ha informat de telemetria de qualitat de l'aire. Des de la vista de Qualitat de l'aire podeu:
 
 - Seleccionar un **interval de temps** per als gràfics. Les lectures de partícules comparteixen un eix escalat de manera que les lectures de zero es continuen veient, i el CO₂ té el seu propi eix a la dreta perquè no les aplani.
-- Filtrar amb els **xips de mètriques** — només es mostren les mètriques que tenen dades. Mentre el registre té un AQI, el gràfic comença pels índexs i el CO₂, i les lectures de partícules queden fora del gràfic i dels registres que tenen un AQI. Un xip que activeu o desactiveu es manté així la pròxima vegada que obriu la vista; els xips de llegenda del gràfic d'Entorn funcionen de la mateixa manera.
+- Filtreu amb **xips de mètriques**: només es mostren les mètriques que tenen dades. Mentre el registre té un AQI, el gràfic comença amb els índexs i el CO₂, i les lectures de partícules queden fora del gràfic i de les entrades del registre que tenen un AQI. Amb AQI, VOC, NOx o CO₂ representats sols, les seves bandes de gravetat ombregen el fons. Un xip que activeu o desactiveu es queda així la propera vegada que obriu la vista; els xips de llegenda del gràfic d’Entorn funcionen de la mateixa manera.
 - Tocar el bloc **AQI**, **Índex VOC** o **Índex NOx** de la pantalla de detall del node per obrir-ne la llegenda.
 - **Actualitza / demana** la telemetria de qualitat de l'aire més recent.
 - **Exporta a CSV** per analitzar-la en un full de càlcul.
@@ -141,7 +145,7 @@ La qualitat del senyal es valora a partir del **SNR en relació amb el llindar d
 
 Vegeu [Com s'entén el mesurador de senyal](signal-meter) per a l'explicació completa.
 
-Les estadístiques locals del vostre node connectat també es mostren a la Qualitat del senyal quan hi són disponibles. Aquests registres inclouen el nivell de soroll, els comptadors de trànsit, els comptadors de retransmissió, el nombre de nodes en línia i el temps en funcionament. El gràfic del nivell de soroll usa una línia de referència discontínua a −85 dBm per ajudar a identificar un entorn de RF ocupat.
+Les estadístiques locals del node connectat també es mostren a Qualitat del senyal quan hi són. Aquests registres inclouen el nivell de soroll de fons, els comptadors de trànsit, els comptadors de repetició, el nombre de nodes en línia i el temps d’activitat. El gràfic del nivell de soroll usa una línia de referència discontínua a −85 dBm per ajudar a identificar un entorn de RF saturat. Quan es representa el SNR, les línies etiquetades marquen on comencen les valoracions Bona, Acceptable i Dolenta per al vostre preajust de LoRa.
 
 - **Sol·licita** — demana al node connectat un informe nou de telemetria d'Estadístiques locals
 - **Esborra** — elimina els registres d'Estadístiques locals d'aquell node
@@ -198,7 +202,7 @@ Mostra quins nodes pot escoltar directament un node determinat, cosa útil per e
 
 ## Mètriques de l'amfitrió
 
-Els nodes que executen MT_SW en un amfitrió Linux, com una Raspberry Pi, informen de la salut del propi amfitrió — memòria lliure, espai de disc lliure, mitjanes de càrrega d'un, cinc i quinze minuts, i quant de temps fa que l'amfitrió està en marxa. La fila **Mètriques de l'amfitrió** sempre apareix; el seu botó de gràfic apareix quan un node les ha informat.
+Els nodes que executen MT_SW en un host Linux, com una Raspberry Pi, informen de la salut del propi host: memòria lliure, espai de disc lliure, mitjanes de càrrega d’un, cinc i quinze minuts, i quant de temps fa que el host està en marxa. La barra de càrrega és plena a una càrrega de 1,00. La fila **Mètriques del host** sempre apareix a la llista; el seu botó de gràfic apareix quan un node les ha informat.
 
 ## Mètriques PAX
 

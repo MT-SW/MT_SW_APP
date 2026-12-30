@@ -2,7 +2,7 @@
 title: Veze
 parent: Korisnički priručnik
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Neki čvorovi dolaze s kodom za povezivanje, otisnutim na naljepnici ili prikaza
 
 Skenirani kod koji nije kod za povezivanje mesh čvora, ili kod s adresom koju aplikacija ne može koristiti, prikazuje poruku "Taj kod nije kod za povezivanje mesh mreže." i ni na što se ne povezuje. Mrežna adresa treba računalo, a USB adresa treba naziv priključka. PIN u kodu koji nije šesteroznamenkasti broj od 100000 do 999999 (dakle bez vodeće nule) se zanemaruje, a uparivanje ga traži kao i obično.
 
-Za izradu koda za povezivanje za čvor s kojim ste povezani dodirnite **Ispiši naljepnicu** na kartici veze. Ispisuje naljepnicu za povezivanje na pisaču naljepnica Niimbot D110 ili B1, na isti način na koji se [kontakt ispisuje kao oznaka za ime](nodes#ispis-oznake-s-imenom), s imenima čvora pored koda pod trakom SCAN TO CONNECT na svakoj veličini naljepnice. Donji redak kaže kako se skeniranjem povezuje (Bluetooth, Wi-Fi ili Ethernet, uz "PIN" kad kod ima PIN) i dodaje ID čvora gdje stane; kartica na B1 ima ID čvora u vlastitom retku. Gumb se prikazuje na Android telefonu s Bluetoothom, za čvor povezan putem Bluetootha ili mreže; USB veza nema kod za dijeljenje.
+Da biste napravili kôd za povezivanje čvora s kojim ste spojeni, dodirnite **Ispiši naljepnicu** na kartici veze. Ispisuje naljepnicu za povezivanje na pisaču naljepnica Niimbot D110 ili B1, na isti način kao što se [kontakt ispisuje kao značka](nodes#printing-a-name-tag), s nazivima čvora pored koda ispod trake SCAN TO CONNECT na svakoj duljini naljepnice. Donji redak kaže kako skeniranje uspostavlja vezu (Bluetooth, Wi-Fi ili Ethernet, uz „PIN“ kad kôd sadrži PIN) i dodaje ID čvora gdje stane; kartica B1 ima ID čvora u zasebnom retku, a njegova naljepnica od 70 mm kaže kako skeniranje uspostavlja vezu ispod kratkog naziva, s ID-om čvora u traci uz dno. Gumb se pojavljuje na Android telefonu s Bluetoothom, za čvor povezan preko Bluetootha ili mreže; USB veza nema kôd za dijeljenje.
 
 > 🔒 **Sigurnost:** Kad je čvor povezan putem Bluetootha i uparuje se fiksnim PIN-om od 100000 do 999999, kod sadrži taj PIN, pa svatko tko skenira naljepnicu može se upariti s čvorom. Isključite **Uključi PIN za uparivanje** u listu za ispis da ispišete samo adresu. PIN se nikad ne ispisuje kao tekst, a aplikacija ga nikad ne postavlja niti mijenja. Čvor povezan preko mreže, ili onaj koji se upari nasumičnim PIN-om ili nikakvim, dobiva kod bez PIN-a.
 
@@ -198,6 +198,8 @@ Kad se povežete s čvorom koji ima uključen transparentni način, aplikacija p
 Dok je transparentni način uključen, sastavljač poruka zamijenjen je redom koji kaže da je slanje isključeno, a ponovno slanje ili reakcija odbijaju se istim razlogom. Odgovor upisan u obavijest o poruci također se odbija, a obavijest kaže zašto.
 
 Postavku možete promijeniti i u **Postavke → LoRa**, na kartici **Napredno**, za čvor s kojim ste povezani. Isključivanje tamo potvrđuje se na isti način: obavijest čita postavku i javlja rezultat. Uključivanje se također potvrđuje: spremanje završava kad čvor javi da je transparentni način uključen. Firmver koji ne podržava transparentni način ignorira postavku, a spremanje to tada javlja.
+
+Zamjena vaših kanala iz poveznice ili QR koda, ili uvoz datoteke konfiguracije, ostavlja prozirni način rada onakvim kakav jest na čvoru.
 
 ## Prilagodljive obavijesti
 

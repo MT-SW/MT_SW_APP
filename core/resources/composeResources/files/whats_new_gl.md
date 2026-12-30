@@ -1,7 +1,12 @@
-# 7 | Versión v7 (2.8.6)
+# 7 | Versión v7 (2.8.7)
 ## new | Novas funcións
 - **Imaxes propias dos dispositivos.** A aplicación inclúe os nosos debuxos dos dispositivos e xa non descarga imaxes da internet. Tocar a imaxe nos detalles do nodo móstrana en pantalla completa (en algúns dispositivos, dianteira e traseira).
 - **Contrasinal para Multiplexer TCP/BT (desactivado por defecto).** Funcións MT_SW → Centro de conexións → Multiplexer TCP/BT → «Contrasinal de acceso». As aplicacións MT_SW, as aplicacións oficiais e a páxina web oficial pídenno por si mesmas; outros programas poden non conseguilo e, entón, non se conectarán.
+- **O rexistro de paquetes mostra a conexión.** Cada entrada indica se o paquete chegou por Bluetooth, rede ou cable, cando comezou esa conexión e se a radio escoitou o paquete antes de que a aplicación se conectase.
+- **Gráficos (todas as versións):** un oco cando un nodo se calou, franxas de valoración de cores nos gráficos con límites, descricións dos gráficos para lectores de pantalla e exportación en cada pantalla de métricas.
+- **Etiqueta de nome de 70 mm** para a impresora Niimbot B1.
+- **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
+- **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
 - Retirouse dos detalles do nodo a sección «Quero un» con ligazóns a tendas.
 - Retirouse dos axustes a pantalla «Device links».
@@ -10,6 +15,12 @@
 - O campo da mensaxe é menos transparente mentres escribes.
 - Tarxeta do nodo: «Só iconas (sen etiquetas)» inclúe agora tamén os saltos e o canal, e cando non hai espazo as etiquetas desaparecen e o canal queda na liña dos saltos. A vista previa da disposición do nodo mostra por que dispositivo chega o nodo.
 - Retiráronse os modelos 3D dos dispositivos xunto co plátano para comparar o tamaño (recóllense todos os dereitos sobre os modelos). A vista previa da pantalla do dispositivo sen paleta de cores propia é agora en branco e negro.
+- «Non gardar» na lista de conservación desactiva o rexistro de paquetes; «Borrar rexistros» borra os rexistros de todas as radios.
+- Os gráficos e as exportacións de telemetría abarcan as 10.000 lecturas máis recentes en lugar de 5.000, e as pantallas de métricas ábrense máis lixeiras.
+- Mentres se conecta, ves o que se carga e cantos nodos xa chegaron.
+- A resistencia do gas móstrase en kΩ.
+- O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
+- Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
 - Chat (todas as versións): ao abrir unha conversa só entran, unha a unha, as mensaxes novas, xunto coas túas enviadas entre elas; as xa lidas non se volven mover.
 - O sinal avalíase en todas partes como na lista de nodos, segundo o preset e os axustes da radio (tamén os manuais), en lugar de límites fixos: en Estado da rede e o seu informe, na traza do SNR do mapa, no ficheiro KML e na vista do horizonte.
@@ -20,6 +31,13 @@
 - Ordenador: tras un erro de xanela, a aplicación volve creala en vez de amosar «Unknown error» e deixala sen redebuxar.
 - Navegador: as imaxes dos dispositivos xa non saen en negro.
 - Ordenador: cambiar a resolución, desenchufar unha pantalla ou cambiar de xanela xa non bloquea a aplicación, a xanela xa non se abre diminuta e moitos datos xa non atascan o inicio.
+- O proxy MQTT xa non se desconecta coa pantalla apagada (Android).
+- Pódese restaurar unha copia dos datos da aplicación feita cunha versión anterior.
+- Importar axustes e canais xa non cambia o modo transparente do dispositivo.
+- O mapa de traceroute xa non se conxela nunha mesh grande, e a barra de escala xa non queda oculta baixo a barra do mapa.
+- Exportar rexistros xa non consome memoria, e unha exportación ou un informe fallido mostra unha mensaxe.
+- A xanela de accións da mensaxe mantense aberta cando chega unha mensaxe nova.
+- A pantalla do nodo volve actualizarse en directo despois de reconectar.
 # 6 | Versión v6 (2.8.6)
 ## new | Novas funcións
 - **Xanela separada para un dispositivo (ordenador e navegador).** Baixo a tarxeta dun dispositivo gardado en «Conectar» está «Abrir nunha xanela separada» (no navegador «Abrir nunha lapela nova»): a aplicación completa con ese dispositivo, con axustes e historial propios, que poden comezar cunha copia da xanela principal. Un dispositivo funciona nunha soa xanela de cada vez. Non probado nun dispositivo. Mentres está aberto así, non se pode escoller nin conectar en ningún outro sitio (no seu lugar aparece «Aberta nunha xanela separada»). Despois de pechar esa xanela ou lapela pódese volver escoller na xanela principal (despois de «Desconectar» queda desconectado). Na tarxeta dun dispositivo así hai dous botóns: o vermello «Pechar a xanela» e «Desconectar», que desconecta e pecha esa xanela. Os modelos de IA cos seus motores, e o terreo e os edificios descargados, son compartidos por todas as xanelas, así que non se descargan dúas veces; nunha xanela separada, borralos pide confirmación primeiro. Un modelo descargado nunha xanela vese de seguida nas demais, e un modelo que usa outra xanela non se pode borrar. «Borrar todos os datos da aplicación» na xanela principal avisa das xanelas separadas abertas e pécheas antes de borrar. A xanela separada amosa os mesmos tres lugares que a principal (só para ver), e as mensaxes non lidas dun dispositivo aberto por separado non se contan na xanela principal. A xanela separada non ten lista de dispositivos e non engade nada: o seu dispositivo só ten «Pechar a xanela» e «Desconectar», e a xanela principal xestiona todo. «Desconectar» na xanela separada tamén a pecha; unha conexión perdida, non. O dispositivo que se amosa agora na xanela non ten o botón «Abrir nunha xanela separada». Para os outros dispositivos, cada xanela amosa onde están agora: amosados na xanela principal ou noutra xanela, traballando en segundo plano ou desconectados. A xanela principal mantén sempre a conexión co dispositivo, e a xanela separada úsaa a través dela, así que abrir ou pechar unha xanela nunca desconecta o dispositivo. A xanela principal ten que quedar aberta, e o firmware da radio actualízase desde a principal.

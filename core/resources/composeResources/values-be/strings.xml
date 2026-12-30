@@ -335,4 +335,25 @@
     <string name="save_qr_image">Захаваць QR-код</string>
     <string name="qr_code_saved">QR-код захаваны</string>
     <string name="qr_code_save_failed">Не атрымалася захаваць QR-код</string>
+    <string name="a11y_node_muted">без гуку</string>
+    <string name="chart_series_summary">%1$s: апошняе %2$s, мінімум %3$s, максімум %4$s</string>
+    <string name="connection_phase_handshake_channels">Загрузка каналаў</string>
+    <string name="connection_phase_handshake_module_config">Загрузка конфігурацыі модуля</string>
+    <string name="connection_phase_handshake_nodes_of">Загрузка спісу вузлоў (%1$d з %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Загрузка спісу вузлоў (%1$d)</string>
+    <string name="debug_log_connected">Падключана %1$s</string>
+    <string name="debug_log_replay">Паўторна адпраўлена радыё</string>
+    <string name="debug_logcat_status_empty">Для гэтага працэсу логі праграмы не зафіксаваны. Ён мог перазапусціцца або яго логі маглі быць перапісаны новымі.</string>
+    <string name="debug_logcat_status_failed">Запіс логаў не ўдаўся (код выхаду %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Запіс логаў скончыўся раней, чым быў цалкам прачытаны вынік. Запісы ніжэй могуць быць абрэзаны.</string>
+    <string name="debug_logcat_status_timed_out">Запіс логаў спыніўся раней, чым завяршыўся logcat. Запісы ніжэй могуць быць няпоўнымі.</string>
+    <string name="debug_logcat_status_unstartable">Запіс логаў не ўдалося запусціць на гэтай прыладзе.</string>
+    <string name="discovery_export_failed">Не ўдалося экспартаваць справаздачу</string>
+    <string name="log_retention_off">Не захоўваць</string>
+    <string name="log_retention_off_confirm">Гэта назаўсёды выдаляе захаваныя логі пакетаў усіх вашых радыёпрылад і спыняе захаванне новых пакетаў. Графікі вузлоў, трэкі пазіцый і трасіроўкі будуюцца па гэтых логах.</string>
+    <string name="metrics_export_failed">Экспарт не ўдаўся</string>
+    <string name="metrics_export_failed_detail">Не ўдалося запісаць файл.</string>
+    <string name="mqtt_server_not_mqtt">Сервер не адказаў па MQTT. Праверце адрас брокера, порт і налады TLS.</string>
+    <string name="telemetry_history_cut">Паказаны апошнія %1$d паказанні. У логах пакетаў могуць быць старэйшыя.</string>
+    <string name="traceroute_round_trip_description">Час у секундах паміж адпраўкай запыту трасіроўкі і атрыманнем адказу.</string>
 </resources>

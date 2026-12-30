@@ -2,7 +2,7 @@
 title: Ryšiai
 parent: Naudotojo vadovas
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Kai kurie mazgai turi prijungimo kodą, atspausdintą ant etiketės arba rodomą
 
 Nuskaitytas kodas, kuris nėra mesh prijungimo kodas, arba turi adresą, kurio programa negali naudoti, parodo „Tai nėra mesh prijungimo kodas.“ ir su niekuo nesijungia. Tinklo adresui reikia pagrindinio kompiuterio, o USB adresui – prievado pavadinimo. PIN kodas, kuris kode nėra šeši skaitmenys nuo 100000 iki 999999 (todėl be pirmojo nulio), ignoruojamas, o susiejimas jo prašo įprastai.
 
-Norėdami sukurti prijungimo kodą mazgui, prie kurio esate prisijungę, palieskite **Spausdinti etiketę** ryšio kortelėje. Tai atspausdina prijungimo etiketę ant Niimbot D110 arba B1 etikečių spausdintuvo – taip pat, kaip [kontaktas spausdinamas kaip vardo ženklelis](nodes#vardo-lipduko-spausdinimas), o mazgo vardai rodomi šalia kodo po juosta SCAN TO CONNECT visų ilgių etiketėse. Apatinėje eilutėje nurodoma, kaip nuskaitymas prisijungia (Bluetooth, Wi-Fi arba Ethernet, o jei kode yra PIN kodas – su žodžiu „PIN“), ir prideda mazgo ID, kur tinka; B1 kortelėje mazgo ID yra atskiroje eilutėje. Mygtukas rodomas Android telefone su Bluetooth, mazgui, prijungtam per Bluetooth arba tinklą; USB ryšys bendrinti kodo neturi.
+Norėdami sukurti ryšio kodą mazgui, prie kurio esate prisijungę, ryšio kortelėje paspauskite **Print label** (Spausdinti etiketę). Etiketė spausdinama etikečių spausdintuvu Niimbot D110 arba B1 taip pat, kaip [kontaktas spausdinamas kaip vardo lipdukas](nodes#printing-a-name-tag), o šalia kodo po juosta SCAN TO CONNECT rodomi mazgo vardai, visų ilgių etiketėse. Apatinėje eilutėje nurodoma, kaip nuskaitymas prisijungia (Bluetooth, Wi-Fi arba Ethernet, su „PIN“, jei kode jis yra), ir, kur telpa, pridedamas mazgo ID; B1 kortelėje mazgo ID rašomas atskiroje eilutėje, o 70 mm etiketėje trumpo vardo apačioje nurodomas nuskaitymo prisijungimo būdas, o mazgo ID – apatinėje juostoje. Mygtukas rodomas Android telefone su Bluetooth, mazgui prijungtam per Bluetooth ar tinklą; USB ryšys kodo neturi.
 
 > 🔒 **Saugumas:** Kai mazgas prijungtas per Bluetooth ir susiejasi su fiksuotu PIN kodu nuo 100000 iki 999999, kode yra tas PIN kodas, todėl bet kas, nuskaitęs etiketę, gali susieti su mazgu. Išjunkite **Įtraukti susiejimo PIN kodą** spausdinimo lape, kad atspausdintumėte tik adresą. PIN kodas niekada nespausdinamas tekstu, o programa jo niekada nenustato ir nekeičia. Mazgas, prijungtas per tinklą, arba mazgas, kuris susiejasi su atsitiktiniu PIN kodu arba be jo, gauna kodą be PIN kodo.
 
@@ -198,6 +198,8 @@ Kai prisijungiate prie mazgo, kuriame įjungtas skaidrusis režimas, programa pa
 Kol skaidrusis režimas įjungtas, žinučių rašymo laukas pakeičiamas eilute, kad siuntimas išjungtas, o pakartotinis siuntimas ar reakcija atmetami su ta pačia priežastimi. Atsakymas, įrašytas į žinutės pranešimą, taip pat atmetamas, ir pranešimas nurodo kodėl.
 
 Nustatymą galite pakeisti ir **Nustatymai → LoRa** skiltyje **Išplėstiniai**, mazgui, prie kurio esate prisijungę. Išjungimas ten patvirtinamas taip pat: pranešimas perskaito nustatymą ir praneša rezultatą. Įjungimas taip pat patvirtinamas: įrašymas baigiasi, kai mazgas praneša, kad skaidrusis režimas įjungtas. Programinė įranga, kuri skaidraus režimo nepalaiko, nustatymą ignoruoja, ir įrašymas tai pasako.
+
+Pakeitus kanalus iš nuorodos ar QR kodo arba importavus konfigūracijos failą, skaidrusis režimas mazge lieka toks pat.
 
 ## Adaptyvūs pranešimai
 

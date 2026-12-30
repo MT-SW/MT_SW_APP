@@ -2,7 +2,7 @@
 title: Aplicativo para computador
 parent: Guia do usuário
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Instale e use o aplicativo MT_SW para computador no Linux, macOS e Windows — conexões, paridade de recursos e atalhos de teclado.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Esta página explica como instalar o aplicativo MT_SW para computador, conectar 
 ### Linux
 
 - Baixe o pacote `.deb`, `.rpm` ou `.AppImage` na [página de versões](https://github.com/meshtastic/Meshtastic-Android/releases). Cada um vem em uma versão x86_64 e em uma versão arm64 (aarch64).
-- O `.deb` recomenda o pacote `fonts-noto-color-emoji`. Os emojis são desenhados com as fontes do sistema; então, em um computador básico sem fonte de emoji colorido, como o Raspberry Pi OS, instale esse pacote ou os emojis aparecerão como quadrados. O `.rpm` e o `.AppImage` não trazem essa recomendação.
+- O `.deb` recomenda o pacote `fonts-noto-color-emoji`. Os emojis são desenhados com as fontes do sistema, então, em um desktop mínimo sem fonte de emoji colorida, como o Raspberry Pi OS, instale-a, ou os emojis aparecem como quadrados. Ele também recomenda `libnotify4`, necessário para as notificações da área de trabalho. `.rpm` e `.AppImage` não trazem essas recomendações.
 - Ou instale pelo Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Ou compile a partir do código-fonte usando `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Requisitos:
 - Alguns recursos exclusivos do Android (widgets, canais de notificação específicos) não estão disponíveis
 - O desempenho pode variar em hardware de baixa especificação rodando o Compose Desktop. O aplicativo pode usar até 90% da RAM da máquina para a sua memória (o modelo do assistente e os mapas precisam de espaço); a JVM só usa o que de fato precisa
 - O bonding BLE não é compatível no computador (o pareamento funciona sem bonding)
+
+## Se o app não iniciar
+
+Cada inicialização grava um novo `startup.log` na pasta de dados do MT_SW (onde o app guarda seus dados). Ele lista a versão do app, o sistema operacional e as etapas de inicialização que o app alcançou. Se um erro parar o app, uma mensagem informa a causa e o arquivo.
+
+Anexe o `startup.log` ao seu relato no [rastreador de problemas](https://github.com/MT-SW/MT_SW_APP/issues). Copie-o antes de iniciar o app de novo, porque a próxima inicialização o substitui.
 
 ## Tópicos relacionados
 

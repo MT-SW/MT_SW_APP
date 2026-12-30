@@ -2,7 +2,7 @@
 title: Conexións
 parent: Guía de usuario
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Algúns nodos traen un código de conexión, impreso nunha etiqueta ou mostrado 
 
 Un código escaneado que non sexa un código de conexión de malla, ou cun enderezo que a aplicación non pode usar, mostra «Ese código non é un código de conexión de malla.» e non conecta con nada. Un enderezo de rede precisa un servidor, e un enderezo USB precisa un nome de porto. Un PIN do código que non sexa de seis díxitos entre 100000 e 999999 (sen cero á esquerda) ignórase, e a vinculación pídeo como de costume.
 
-Para facer un código de conexión para o nodo ao que estás conectado, toca **Imprimir etiqueta** na tarxeta de conexión. Imprime unha etiqueta de conexión nunha impresora de etiquetas Niimbot D110 ou B1, do mesmo xeito que [un contacto se imprime como cartel co nome](nodes#imprimir-unha-etiqueta-de-nome), cos nomes do nodo xunto ao código baixo unha franxa ESCANEAR PARA CONECTAR en todos os tamaños de etiqueta. A liña inferior di como se conecta ao escanear (Bluetooth, Wi-Fi ou Ethernet, con «PIN» cando o código o inclúe) e engade o ID do nodo onde cabe; a tarxeta da B1 ten o ID do nodo nunha liña propia. O botón aparece nun teléfono Android con Bluetooth, para un nodo conectado por Bluetooth ou pola rede; unha conexión USB non ten código que compartir.
+Para crear un código de conexión para o nodo ao que estás conectado, toca **Imprimir etiqueta** na tarxeta de conexión. Imprime unha etiqueta de conexión nunha impresora de etiquetas Niimbot D110 ou B1, do mesmo xeito que [un contacto se imprime como crachá](nodes#printing-a-name-tag), cos nomes do nodo xunto ao código baixo unha banda SCAN TO CONNECT en todas as lonxitudes de etiqueta. A liña inferior indica como a lectura establece a conexión (Bluetooth, Wi-Fi ou Ethernet, con «PIN» cando o código o inclúe) e engade o ID do nodo cando cabe; a tarxeta da B1 ten o ID do nodo nunha liña propia, e a súa etiqueta de 70 mm indica como a lectura establece a conexión baixo o nome curto, co ID do nodo na franxa inferior. O botón aparece nun teléfono Android con Bluetooth, para un nodo conectado por Bluetooth ou pola rede; unha conexión USB non ten código que compartir.
 
 > 🔒 **Seguridade:** Cando o nodo está conectado por Bluetooth e vincula cun PIN fixo de 100000 a 999999, o código leva ese PIN, e calquera que escanee a etiqueta pode vincularse co nodo. Desactiva **Incluír o PIN de vinculación** na folla de impresión para imprimir só o enderezo. O PIN non se imprime nunca como texto, e a aplicación nunca o establece nin o cambia. Un nodo conectado pola rede, ou un que vincula cun PIN aleatorio ou sen PIN, recibe un código sen PIN.
 
@@ -198,6 +198,8 @@ Ao conectar cun nodo que ten o modo transparente activado, a aplicación mostra 
 Mentres o modo transparente está activado, o editor de mensaxes cambia por unha liña que di que o envío está desactivado, e reenviar ou reaccionar recházase co mesmo motivo. Tamén se rexeita unha resposta escrita nunha notificación de mensaxe, e a notificación di por que.
 
 Tamén podes cambiar o axuste en **Axustes → LoRa**, na tarxeta **Avanzado**, para o nodo ao que estás conectado. Desactivalo alí confírmase igual: o aviso lee o axuste e informa do resultado. Activalo tamén se confirma: o gardado termina cando o nodo informa de que o modo transparente está activado. O firmware que non admite o modo transparente ignora o axuste, e o gardado así o indica.
+
+Substituír os canles a partir dunha ligazón ou código QR, ou importar un ficheiro de configuración, deixa o modo transparente tal e como está no nodo.
 
 ## Notificacións adaptativas
 

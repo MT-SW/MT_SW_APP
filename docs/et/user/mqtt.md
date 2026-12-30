@@ -2,7 +2,7 @@
 title: MQTT
 parent: Kasutusjuhend
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
@@ -80,6 +80,8 @@ Leidja ainult tellib ja ei avalda midagi. Teema valimine täidab juurteema välj
 Kui sinu sõlmel pole oma internetiühendust, saab ta kasutada MQTT lüüsina rakendust. Lülita mooduli seadistuses sisse **MQTT lubatud** ja **MQTT kliendi puhverserver**. Rakendus edastab siis MQTT-liikluse sõlme ja vahendaja vahel üle sinu telefoni või arvuti internetiühenduse.
 
 Lüliti **MQTT puhverserver selles rakenduses** MQTT seadete ekraani ülaosas näitab, kas see edastus töötab, ning võimaldab selle kohe välja lülitada (või taaskäivitada), ilma sõlme MQTT-seadistust muutmata ja uuesti salvestamata. Juurteema, mis sisaldab `+` või `#`, peatab edastuse teatega **MQTT peatatud: juurteema sisaldab + või #. Eemalda see MQTT seadetes.** Eemalda märk, salvesta MQTT seaded ja lülita edastus uuesti sisse, kui sõlm on taas ühendatud.
+
+Androidis hoiab rakendus telefoni ärkvel, kuni releed on ühendatud vahendajaga, nii et sõnumid liiguvad edasi ka ekraani väljalülitamisel. See kulutab rohkem akut. Lülitage lüliti välja, kui releed ei vaja.
 
 ### Vaikimisi avalik vahendaja
 

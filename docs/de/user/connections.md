@@ -2,7 +2,7 @@
 title: Verbindungen
 parent: Benutzerhandbuch
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Verbinde dein Telefon, deinen Desktop oder Browser über Bluetooth, USB, TCP/IP oder WebSocket mit einem Mesh-Knoten.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Manche Knoten werden mit einem Verbindungscode geliefert, der auf einem Etikett 
 
 Ein gescannter Code, der kein Verbindungscode für ein Mesh ist, oder einer mit einer Adresse, die die App nicht verwenden kann, zeigt „Dieser Code ist kein Mesh-Verbindungscode.“ und verbindet mit nichts. Eine Netzwerkadresse braucht einen Host, eine USB-Adresse braucht einen Portnamen. Eine PIN im Code, die keine sechsstellige Zahl von 100000 bis 999999 ist (also ohne führende Null), wird ignoriert, und die Kopplung fragt wie üblich danach.
 
-Um einen Verbindungscode für den verbundenen Knoten zu erstellen, tippe auf der Verbindungskarte auf **Etikett drucken**. Das druckt ein Verbindungsetikett auf einem Niimbot-D110- oder B1-Etikettendrucker, genauso wie [ein Kontakt als Namensschild gedruckt wird](nodes#namensschild-drucken). Auf jedem Etikettenformat stehen die Namen des Knotens neben dem Code, unter einem Band mit SCAN TO CONNECT. Die unterste Zeile sagt, wie das Scannen verbindet (Bluetooth, WLAN oder Ethernet, mit „PIN“, wenn der Code eine enthält), und ergänzt die Knoten-ID, wo sie passt. Die Karte eines B1 hat die Knoten-ID in einer eigenen Zeile. Die Schaltfläche erscheint auf einem Android-Telefon mit Bluetooth, bei einem Knoten, der über Bluetooth oder das Netzwerk verbunden ist. Eine USB-Verbindung hat keinen Code zum Teilen.
+Um einen Verbindungscode für den Knoten zu erstellen, mit dem du verbunden bist, tippe auf der Verbindungskarte auf **Etikett drucken**. Es druckt ein Verbindungsetikett auf einem Niimbot D110 oder B1 Etikettendrucker, genauso wie [ein Kontakt als Namensschild gedruckt wird](nodes#printing-a-name-tag). Neben dem Code stehen die Namen des Knotens unter einem Band SCAN TO CONNECT, auf jeder Etikettenlänge. Die unterste Zeile sagt, wie das Scannen verbindet (Bluetooth, WLAN oder Ethernet, mit "PIN", wenn der Code eine enthält), und ergänzt die Knoten-ID, wo Platz ist; die Karte einer B1 hat die Knoten-ID in einer eigenen Zeile, und das 70-mm-Etikett einer B1 sagt unter dem Kurznamen, wie das Scannen verbindet, mit der Knoten-ID im Streifen am unteren Rand. Die Schaltfläche erscheint auf einem Android-Telefon mit Bluetooth, für einen Knoten, der per Bluetooth oder Netzwerk verbunden ist; eine USB-Verbindung hat keinen Code zum Teilen.
 
 > 🔒 **Sicherheit:** Ist der Knoten über Bluetooth verbunden und koppelt er mit einer festen PIN von 100000 bis 999999, enthält der Code diese PIN. Dann kann jeder, der das Etikett scannt, den Knoten koppeln. Deaktiviere **Kopplungs-PIN einschließen** im Druckblatt, um nur die Adresse zu drucken. Die PIN wird nie als Text gedruckt, und die App setzt oder ändert sie nie. Ein Knoten, der über das Netzwerk verbunden ist oder mit einer Zufalls-PIN oder ganz ohne PIN koppelt, bekommt einen Code ohne PIN.
 
@@ -198,6 +198,8 @@ Verbindest du dich mit einem Knoten, auf dem der transparente Modus eingeschalte
 Solange der transparente Modus aktiv ist, wird das Nachrichtenfeld durch eine Zeile ersetzt, die sagt, dass Senden ausgeschaltet ist. Ein erneutes Senden oder eine Reaktion wird mit demselben Grund abgelehnt. Eine Antwort, die du in einer Nachrichtenbenachrichtigung eintippst, wird ebenfalls abgelehnt, und die Benachrichtigung sagt, warum.
 
 Du kannst die Einstellung auch unter **Einstellungen → LoRa** in der Karte **Erweitert** für den verbundenen Knoten ändern. Das Ausschalten dort wird genauso bestätigt: Der Hinweis liest die Einstellung zurück und meldet das Ergebnis. Auch das Einschalten wird bestätigt. Das Speichern endet, sobald der Knoten den transparenten Modus als eingeschaltet meldet. Firmware, die den transparenten Modus nicht unterstützt, ignoriert die Einstellung, und das Speichern sagt es dir.
+
+Das Ersetzen deiner Kanäle über einen Link oder QR-Code oder das Importieren einer Konfigurationsdatei lässt den transparenten Modus auf dem Knoten, wie er ist.
 
 ## Adaptive Benachrichtigungen
 

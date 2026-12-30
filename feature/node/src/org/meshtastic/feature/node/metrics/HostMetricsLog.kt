@@ -77,6 +77,7 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.theme.GraphColors
 import org.meshtastic.feature.node.domain.usecase.NodeLogSource
+import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.proto.Telemetry
 
 /**
@@ -96,6 +97,7 @@ fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, 
     val threshold = timeFrame.timeThreshold()
     val filteredData =
         remember(state.hostMetrics, threshold) { state.hostMetrics.filter { it.time.toLong() >= threshold } }
+    val exportLauncher = rememberSaveFileLauncher { uri -> viewModel.saveHostMetricsCSV(uri, filteredData) }
 
     BaseMetricScreen(
         isLoading = isLoading,
@@ -108,11 +110,13 @@ fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, 
         timeProvider = { it.time.toDouble() },
         infoData = HOST_METRICS_INFO_DATA,
         onRequestTelemetry = { viewModel.requestTelemetry(TelemetryType.HOST) },
+        onExportCsv = { exportLauncher("host_metrics.csv", "text/csv") },
         controlPart = {
             TimeFrameSelector(
                 selectedTimeFrame = timeFrame,
                 availableTimeFrames = availableTimeFrames,
                 onTimeFrameSelected = viewModel::setTimeFrame,
+                isTelemetryCut = state.isTelemetryCut,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
         },
@@ -299,20 +303,23 @@ internal fun HostMetricsCardContent(
     }
 }
 
-/** A load average row with coloured metric indicator, value text, and progress bar. */
+/** Loads arrive in 1/100ths. */
+private const val LOAD_SCALE = 100f
+
+/** A load average row. Hosts don't report how many cores they have, so the bar is full at 1.00 on any of them. */
 @Composable
 private fun LoadRow(label: String, value: Int, color: androidx.compose.ui.graphics.Color) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         MetricIndicator(color)
         Spacer(modifier = Modifier.width(4.dp))
         Text(
-            text = formatString("%s: %.2f", label, value / 100.0),
+            text = formatString("%s: %.2f", label, value / LOAD_SCALE),
             style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.weight(1f),
         )
     }
     ProgressLine(
-        progress = (value / 10000.0f).coerceIn(0f, 1f),
+        progress = (value / LOAD_SCALE).coerceIn(0f, 1f),
         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
         color = color,
     )

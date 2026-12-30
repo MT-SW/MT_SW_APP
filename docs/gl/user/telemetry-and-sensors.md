@@ -140,7 +140,7 @@ Os datos da calidade do aire pódense ver como tarxetas de información na panta
 
 1. Vai a **Nodos** e selecciona un nodo.
 2. A sección **Telemetría** lista unha fila por cada tipo de métrica — Dispositivo, Ambiente, Calidade do aire, Enerxía, Host, PAX, e as demais — informe ou non deles este nodo. Unha fila énchese de lecturas, e gaña un botón de gráfico, en canto ese nodo envía ese tipo de telemetría. Unha fila baleira significa que aínda non chegou nada, non que falte o sensor. **Chan e auga** é a excepción: a súa fila aparece só cando o nodo informa de lecturas do chan ou da auga.
-3. Usa o botón do gráfico dunha fila para abrir o historial desa métrica, onde podes escoller un período. As pantallas de Dispositivo, Ambiente, Calidade do aire, Enerxía, Calidade do sinal e Posición tamén exportan as súas lecturas a CSV.
+3. Usa o botón de gráfico dunha fila para abrir o historial desa métrica, onde podes escoller un intervalo de tempo. Cada unha destas pantallas tamén exporta o seu historial como CSV.
 
 ![Pantalla de detalles do nodo co menú de accións do gráfico de telemetría aberto](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

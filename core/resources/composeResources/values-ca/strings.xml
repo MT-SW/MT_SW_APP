@@ -283,4 +283,25 @@
     <string name="save_qr_image">Desa el codi QR</string>
     <string name="qr_code_saved">Codi QR desat</string>
     <string name="qr_code_save_failed">No es pot desar el codi QR</string>
+    <string name="a11y_node_muted">silenciat</string>
+    <string name="chart_series_summary">%1$s: última %2$s, mínim %3$s, màxim %4$s</string>
+    <string name="connection_phase_handshake_channels">Carregant els canals</string>
+    <string name="connection_phase_handshake_module_config">Carregant la configuració del mòdul</string>
+    <string name="connection_phase_handshake_nodes_of">Carregant la llista de nodes (%1$d de %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Carregant la llista de nodes (%1$d)</string>
+    <string name="debug_log_connected">Connectat %1$s</string>
+    <string name="debug_log_replay">Reproduït pel ràdio</string>
+    <string name="debug_logcat_status_empty">Per a aquest procés no hi ha cap registre capturat. Pot haver-se reiniciat, o els seus registres poden haver-se rotat.</string>
+    <string name="debug_logcat_status_failed">La captura de registres ha fallat (codi de sortida %1$d).</string>
+    <string name="debug_logcat_status_incomplete">La captura de registres ha acabat abans de llegir tota la sortida. Les entrades següents es poden haver tallat.</string>
+    <string name="debug_logcat_status_timed_out">La captura de registres ha parat abans que logcat acabés. Les entrades següents poden estar incompletes.</string>
+    <string name="debug_logcat_status_unstartable">La captura de registres no es pot iniciar en aquest dispositiu.</string>
+    <string name="discovery_export_failed">Error en exportar la informació</string>
+    <string name="log_retention_off">No desar</string>
+    <string name="log_retention_off_confirm">Això elimina per sempre els registres de paquets desats de totes les ràdios i atura el desament de paquets nous. Els gràfics dels nodes, les rutes de posició i els traçats de ruta es creen amb aquests registres.</string>
+    <string name="metrics_export_failed">Exportació fallida</string>
+    <string name="metrics_export_failed_detail">No ha estat possible desar el fitxer.</string>
+    <string name="mqtt_server_not_mqtt">El servidor no ha respost amb MQTT. Revisi la configuració del broker (adreça i port) i la de TLS.</string>
+    <string name="telemetry_history_cut">Es mostren les %1$d lectures més recents. El registre de paquets pot guardar-ne de més antigues.</string>
+    <string name="traceroute_round_trip_description">Temps en segons entre la sol·licitud de traçat de ruta i la seva resposta.</string>
 </resources>

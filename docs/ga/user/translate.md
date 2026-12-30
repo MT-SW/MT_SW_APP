@@ -2,7 +2,7 @@
 title: Aistrigh an Aip
 parent: Treoir Úsáideora
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
 aliases:
   - translate

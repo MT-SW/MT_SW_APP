@@ -2,7 +2,7 @@
 title: Mazgo rodikliai
 parent: Naudotojo vadovas
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Pagrindinė kiekvieno mazgo pranešama veikimo informacija:
 
 Įrenginio rodikliai mazgo informacijos ekrane kortelių neturi. Naudokite diagramos mygtuką jų eilutėje, kad atvertumėte Įrenginio rodiklių ekraną, kur baterijos lygis, įtampa, ChUtil ir AirUtil pavaizduoti laike, o kiekvienas rodmuo — įskaitant veikimo laiką — išvardytas su laiko žyma po jais. Ekrano viršuje pasirinkite laiko intervalą, o programos juostoje esančia įrašymo piktograma matomą istoriją eksportuokite kaip CSV.
 
-> 💡 **Patarimas:** kur kategorija vis dėlto rodo korteles — Aplinkos, Oro kokybės ir Galios — palieskite ir laikykite kortelę, kad nukopijuotumėte jos vertę į iškarpinę. Diagramų ekrane spauskite dviem pirštais, kad priartintumėte laiko ašį.
+Telemetrijos grafikai, sąrašai ir eksportai apima naujausius 10 000 rodmenų, kuriuos paketų žurnalas saugo mazgui. Daugiau nei tiek – **All** (Visi) apie tai praneša po laiko intervalais.
+
+> 💡 **Patarimas:** kur kategorija rodo korteles (Environment, Air Quality ir Power), palaikykite kortelę, kad nukopijuotumėte jos reikšmę į iškarpinę. Grafiko ekrane spauskite dviem pirštais, kad priartintumėte laiko ašį. Linijos pertrauka reiškia, kad mazgas tylėjo ilgiau nei įprastai, o taškas – rodmuo, kurio abiejose pusėse yra pertrauka.
 
 ## Aplinkos rodikliai
 
@@ -58,7 +60,7 @@ Aplinkos jutiklių duomenys (reikia suderinamos aparatinės įrangos):
 | Dujų varža | BME680 |
 | IAQ (oro kokybė) | BME680 |
 
-Aplinkos rodikliai braižomi laike, po vieną diagramą kiekvienam vienetui, sudėtą viena ant kitos: temperatūra, drėgmė, slėgis, o kiekvienas kitas mazgo pranešamas rodmuo gauna savo diagramą su vienetu Y ašyje. Drėgmė ir dirvos drėgmė eina nuo 0 iki 100%. Vienetas be duomenų diagramos negauna.
+Aplinkos matavimai braižomi laike, po vieną grafiką kiekvienam vienetui, vienas ant kito: temperatūra, drėgmė, slėgis ir kiekvienas kitas mazgo pateikiamas rodmuo gauna savo grafiką su vienetu Y ašyje. Drėgmė ir dirvos drėgnis eina nuo 0 iki 100%. Vienetas be duomenų grafiko neturi. Dujų varža matuojama kΩ ir išjungta, kol mazgas pateikia IAQ, kuris skaičiuojamas iš jos. Norėdami ją rodyti, paspauskite jos žymę.
 
 BME680 **IAQ (oro kokybės patalpose)** indeksas yra viena 0–500+ vertė, apskaičiuota pagal dujų varžą, rodoma septynių juostų skalėje. Kiekviena juosta turi spalvą ir etiketę:
 
@@ -71,6 +73,8 @@ BME680 **IAQ (oro kokybės patalpose)** indeksas yra viena 0–500+ vertė, apsk
 | 201–250 | Stipriai užterštas |
 | 251–350 | Labai stipriai užterštas |
 | 351 ir daugiau | Ypač stipriai užterštas |
+
+IAQ grafike šios juostos užtamsintos už linijos.
 
 Mazgo informacijos ekrane **IAQ** plytelė pirmauja tarp aplinkos rodmenų. Ji rodo vertę su juostos etikete, pavyzdžiui, **120 (Šiek tiek užterštas)**, juostos spalva, o gradiento juosta parodo, kur vertė patenka skalėje. Palieskite ją, kad atvertumėte legendą.
 
@@ -96,7 +100,7 @@ Pirmiausia rodomi indeksai, po jų CO₂, o tada neapdoroti kietųjų dalelių r
 | CO₂ temperatūra | °C / °F | CO₂ jutiklio pačio pranešama temperatūra (pvz., SCD4x) |
 | CO₂ drėgmė | % | CO₂ jutiklio pranešama santykinė drėgmė |
 
-CO₂ rodmenys nuspalvinti pagal rimtumą, kad oro kokybę galėtumėte įvertinti vienu žvilgsniu:
+CO₂ rodmenys nuspalvinti pagal pavojingumą, kad oro kokybę būtų galima įvertinti iš karto. Tamsus režimas naudoja šviesesnius tų pačių spalvų atspalvius:
 
 | Juosta | CO₂ intervalas (ppm) | Spalva |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂ rodmenys nuspalvinti pagal rimtumą, kad oro kokybę galėtumėte įvertin
 Eilutė **Oro kokybės rodikliai** visada rodoma mazgo informacijos ekrane; jos diagramos mygtukas pasirodo, kai mazgas pranešė oro kokybės telemetriją. Iš Oro kokybės rodinio galite:
 
 - Pasirinkti diagramų **laiko intervalą**. Kietųjų dalelių rodmenys dalijasi viena ašimi, mastelis parenkamas taip, kad nuliniai rodmenys liktų matomi, o CO₂ turi savo ašį dešinėje, todėl jos nesuplokština kitų.
-- Filtruoti **rodiklių žymas** — rodomi tik rodikliai, turintys duomenų. Kol žurnale yra AQI, diagrama prasideda nuo indeksų ir CO₂, o kietųjų dalelių rodmenys lieka nuo diagramos ir nuo tų žurnalo įrašų, kurie turi AQI. Žymė, kurią įjungiate ar išjungiate, išlieka tokia ir kitą kartą atidarius rodinį; Aplinkos diagramos legendos žymos veikia taip pat.
+- Filtruokite **rodiklių žymėmis** — rodomi tik tie rodikliai, kuriems yra duomenų. Kai žurnale yra AQI, grafikas prasideda nuo indeksų ir CO₂, o dalelių rodmenys nerodomi grafike ir AQI turinčių įrašų žurnale. Kai grafike rodomi tik AQI, VOC, NOx ar CO₂, jų pavojingumo juostos užtamsina foną. Žymė, kurią įjungiate ar išjungiate, išlieka tokia kitą kartą atidarius rodinį; Environment grafiko legendos žymės veikia taip pat.
 - Palieskite plytelę **AQI**, **LOJ indeksas** ar **NOx indeksas** mazgo informacijos ekrane, kad atvertumėte jos legendą.
 - **Atnaujinti / paprašyti** naujausios oro kokybės telemetrijos.
 - **Eksportuoti į CSV**, kad analizuotumėte skaičiuoklėje.
@@ -141,7 +145,7 @@ Signalo kokybė įvertinama pagal **SNR, palyginus su aktyvaus LoRa modemo profi
 
 Visą paaiškinimą žr. [Signalo matuoklio veikimas](signal-meter).
 
-Jūsų prijungto mazgo vietinė statistika taip pat rodoma Signalo kokybėje, kai ji prieinama. Šiuose žurnaluose yra triukšmo lygis, srauto skaitikliai, perdavimo skaitikliai, prisijungusių mazgų skaičiai ir veikimo laikas. Triukšmo lygio diagramoje brūkšnine linija pažymėta −85 dBm atskaitos linija, padedanti atpažinti užimtą RF aplinką.
+Prijungto mazgo vietinė statistika taip pat rodoma Signal Quality, jei yra. Šiuose žurnaluose yra triukšmo lygis, srauto skaitikliai, retransliavimo skaitikliai, prisijungusių mazgų skaičius ir veikimo laikas. Triukšmo lygio grafike punktyrinė linija prie −85 dBm padeda nustatyti užimtą RF aplinką. Ten, kur braižomas SNR, pažymėtose linijose matyti, kur jūsų LoRa nustatymui prasideda Good, Fair ir Bad įvertinimai.
 
 - **Paprašyti** — paprašyti prijungto mazgo naujos vietinės statistikos telemetrijos ataskaitos
 - **Išvalyti** — pašalinti to mazgo vietinės statistikos žurnalus
@@ -198,7 +202,7 @@ Rodo, kuriuos mazgus konkretus mazgas gali tiesiogiai girdėti — naudinga supr
 
 ## Pagrindinio kompiuterio rodikliai
 
-Mazgai, veikiantys su MT_SW Linux pagrindiniame kompiuteryje, pavyzdžiui, Raspberry Pi, pateikia paties pagrindinio kompiuterio būklę — laisvą atmintį, laisvą diską, vienos, penkių ir penkiolikos minučių apkrovos vidurkius ir tai, kiek laiko pagrindinis kompiuteris veikia. Eilutė **Pagrindinio kompiuterio rodikliai** visada rodoma; jos diagramos mygtukas atsiranda, kai mazgas juos pranešė.
+Mazgai, veikiantys su MT_SW Linux sistemoje, pavyzdžiui Raspberry Pi, praneša apie pačios sistemos būklę – laisvą atmintį, laisvą diskų vietą, vienos, penkių ir penkiolikos minučių vidutinę apkrovą ir kiek laiko sistema veikia. Apkrovos juosta pilna esant 1,00 apkrovai. Eilutė **Host Metrics** visada rodoma sąraše; jos grafiko mygtukas atsiranda, kai mazgas tokius duomenis pateikia.
 
 ## PAX rodikliai
 

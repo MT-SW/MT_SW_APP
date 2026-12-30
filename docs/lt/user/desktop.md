@@ -2,7 +2,7 @@
 title: Darbalaukio programa
 parent: Naudotojo vadovas
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ aliases:
 ### Linux
 
 - Atsisiųskite `.deb`, `.rpm` arba `.AppImage` paketą iš [leidimų puslapio](https://github.com/meshtastic/Meshtastic-Android/releases). Kiekvienas pateikiamas x86_64 ir arm64 (aarch64) versijoms.
-- `.deb` paketas rekomenduoja `fonts-noto-color-emoji` paketą. Emodzi piešiami sistemos šriftais, todėl minimalioje darbalaukio sistemoje be spalvoto emodzi šrifto, pavyzdžiui, Raspberry Pi OS, įdiekite jį, kitaip emodzi bus rodomi kaip kvadratėliai. `.rpm` ir `.AppImage` tokios rekomendacijos neturi.
+- `.deb` rekomenduoja paketą `fonts-noto-color-emoji`. Emoji piešiami sistemos šriftais, todėl minimaliame darbalaukyje be spalvoto emoji šrifto, pavyzdžiui Raspberry Pi OS, įdiekite jį, kitaip emoji rodomi kvadratėliais. Taip pat rekomenduojamas `libnotify4`, reikalingas darbalaukio pranešimams. `.rpm` ir `.AppImage` tokių rekomendacijų neturi.
 - Arba įdiekite iš Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Arba sukurkite iš šaltinio naudodami `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Reikalavimai:
 - Kai kurios tik Android funkcijos (valdikliai, konkretūs pranešimų kanalai) nepasiekiamos
 - Našumas gali skirtis silpnesnės įrangos kompiuteriuose, kuriuose veikia Compose Desktop. Programa gali naudoti iki 90 % kompiuterio RAM atminties krūvai (asistento modeliui ir žemėlapiams reikia vietos); JVM paima tik tiek, kiek iš tikrųjų naudoja
 - BLE susiejimas (bonding) darbalaukyje nepalaikomas (susiejimas veikia be jo)
+
+## Jei programa nesipaleidžia
+
+Kiekvieno paleidimo metu MT_SW duomenų aplanke (kuriame programa laiko savo duomenis) įrašomas naujas `startup.log`. Jame nurodoma programos versija, operacinė sistema ir paleidimo etapai, iki kurių programa nusigavo. Jei klaida sustabdo programą, pranešime nurodoma priežastis ir failas.
+
+Pridėkite `startup.log` prie pranešimo [klaidų sekimo sistemoje](https://github.com/MT-SW/MT_SW_APP/issues). Nukopijuokite jį prieš paleisdami programą dar kartą, nes kitas paleidimas jį pakeis.
 
 ## Susijusios temos
 

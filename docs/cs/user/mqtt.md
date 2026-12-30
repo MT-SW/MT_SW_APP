@@ -2,7 +2,7 @@
 title: MQTT
 parent: Uživatelská příručka
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Propojte svou mesh síť s internetem — nastavení MQTT brokeru, vrstvy šifrování a hlášení na mapu.
 aliases:
   - mqtt
@@ -105,6 +105,8 @@ Bez polohy nebo na počítači vypíše region a každý kořen, který slyší.
 Pokud váš uzel nemá vlastní přístup k internetu, může jako svou bránu MQTT použít aplikaci. Zapněte v nastavení modulu **MQTT povoleno** a **Proxy klienta MQTT**. Aplikace pak přeposílá provoz MQTT mezi uzlem a brokerem přes internetové připojení vašeho telefonu nebo počítače.
 
 Přepínač **Proxy MQTT v této aplikaci** nahoře na obrazovce nastavení MQTT ukazuje, zda relé běží, a umožňuje je okamžitě vypnout (nebo znovu spustit), aniž byste upravovali a znovu ukládali nastavení MQTT uzlu. Kořenové téma obsahující `+` nebo `#` relé zastaví s hlášením **MQTT zastaveno: kořenové téma obsahuje + nebo #. Odeberte jej v nastavení MQTT.** Odeberte znak, uložte nastavení MQTT a jakmile se uzel znovu připojí, relé zapněte.
+
+Na Androidu aplikace udržuje telefon vzhůru, dokud je převaděč připojen k brokeru, takže zprávy se předávají dál i s vypnutou obrazovkou. To spotřebovává více baterie. Když převaděč nepotřebujete, přepínač vypněte.
 
 ### Výchozí veřejný broker
 

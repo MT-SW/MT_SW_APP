@@ -64,6 +64,7 @@ import org.meshtastic.core.database.entity.Packet
 import org.meshtastic.core.database.entity.PacketFts
 import org.meshtastic.core.database.entity.QuickChatAction
 import org.meshtastic.core.database.entity.ReactionEntity
+import org.meshtastic.core.database.entity.RxSessionEntity
 import org.meshtastic.core.database.entity.SignalSampleEntity
 import org.meshtastic.core.database.entity.SignalSurveySessionEntity
 import org.meshtastic.core.database.entity.TracerouteNodePositionEntity
@@ -95,6 +96,7 @@ import org.meshtastic.core.database.entity.TracerouteNodePositionEntity
         MqttRootsCacheEntity::class,
         SignalSurveySessionEntity::class,
         SignalSampleEntity::class,
+        RxSessionEntity::class,
     ],
     autoMigrations =
     [
@@ -170,7 +172,8 @@ import org.meshtastic.core.database.entity.TracerouteNodePositionEntity
         // 71 -> 72 moves each board's SoftDevice onto its hardware row (upstream did it as its own 71).
         AutoMigration(from = 71, to = 72, spec = AutoMigration71to72::class),
     ],
-    version = 72,
+    // 72 -> 73 is the manual MIGRATION_72_73: the log gains the session that wrote each row.
+    version = 73,
     exportSchema = true,
 )
 @androidx.room3.ConstructedBy(MeshtasticDatabaseConstructor::class)
@@ -370,6 +373,28 @@ abstract class MeshtasticDatabase : RoomDatabase() {
             }
 
         /**
+         * Adds which connection wrote a log row. Written by hand because `log` must only gain columns: it is the largest
+         * table, and a copy of it would take minutes. The fork's 72 is the soft device move, so unlike the original
+         * there are no pre-release tables to drop.
+         */
+        internal val MIGRATION_72_73: Migration =
+            object : Migration(72, 73) {
+                override suspend fun migrate(connection: SQLiteConnection) = connection.addLogSessions()
+            }
+
+        private suspend fun SQLiteConnection.addLogSessions() {
+            executeSQL(
+                "CREATE TABLE IF NOT EXISTS `rx_session` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`started_at` INTEGER NOT NULL, `link` TEXT, `my_node_num` INTEGER NOT NULL, " +
+                    "`firmware_version` TEXT, `app_version` TEXT NOT NULL)",
+            )
+            executeSQL("CREATE INDEX IF NOT EXISTS `index_rx_session_started_at` ON `rx_session` (`started_at`)")
+            executeSQL("ALTER TABLE `log` ADD COLUMN `session_id` INTEGER")
+            executeSQL("ALTER TABLE `log` ADD COLUMN `sequence` INTEGER")
+            executeSQL("ALTER TABLE `log` ADD COLUMN `rx_time` INTEGER")
+        }
+
+        /**
          * Configures a [RoomDatabase.Builder] with standard settings for this project.
          *
          * A file database keeps Room's default pool: one writer and several readers in WAL, so the query every observed
@@ -380,6 +405,7 @@ abstract class MeshtasticDatabase : RoomDatabase() {
         fun <T : RoomDatabase> RoomDatabase.Builder<T>.configureCommon(): RoomDatabase.Builder<T> =
             this.fallbackToDestructiveMigration(dropAllTables = false)
                 .addMigrations(MIGRATION_52_53, MIGRATION_63_64, MIGRATION_66_67, MIGRATION_67_68, MIGRATION_68_69)
+                .addMigrations(MIGRATION_72_73)
                 .setConnectionPoolTimeout(ROOM_POOL_ACQUIRE_TIMEOUT)
                 .setQueryCoroutineContext(ioDispatcher)
     }

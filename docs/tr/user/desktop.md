@@ -2,7 +2,7 @@
 title: Masaüstü Uygulaması
 parent: Kullanım Kılavuzu
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Bu sayfa MT_SW masaüstü uygulamasının kurulumunu, bir düğüme bağlanmayı
 ### Linux
 
 - `.deb`, `.rpm` veya `.AppImage` paketini [sürüm sayfasından](https://github.com/meshtastic/Meshtastic-Android/releases) indirin. Her biri x86_64 ve arm64 (aarch64) sürümleriyle gelir.
-- `.deb` paketi `fonts-noto-color-emoji` paketini önerir. Emoji'ler sistemin yazı tiplerinden çizilir; bu yüzden renkli emoji yazı tipi olmayan sade bir masaüstünde (ör. Raspberry Pi OS) onu kurun, yoksa emoji'ler kutu olarak görünür. `.rpm` ve `.AppImage` böyle bir öneri taşımaz.
+- `.deb` paketi `fonts-noto-color-emoji` paketini önerir. Emojiler sistemin yazı tiplerinden çizilir; bu yüzden Raspberry Pi OS gibi renkli emoji yazı tipi olmayan minimal bir masaüstünde bu paketi kurun, aksi halde emojiler kutu olarak görünür. Ayrıca masaüstü bildirimleri için gereken `libnotify4` paketini de önerir. `.rpm` ve `.AppImage` bu önerileri içermez.
 - Veya Flathub'dan kurun: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Veya kaynak kodundan derleyin: `./kotlin run -m desktopApp`
 
@@ -150,6 +150,12 @@ Gereksinimler:
 - Bazı Android'e özgü özellikler (pencere öğeleri, belirli bildirim kanalları) kullanılamaz
 - Düşük donanımlı makinelerde Compose Desktop'ta performans değişebilir. Uygulama, makinenin RAM'inin %90'ına kadar yığın belleği kullanabilir (asistanın modeli ve haritalar yer ister); JVM yalnızca gerçekten kullandığını alır
 - Masaüstünde BLE eşleştirmesi (bağlama) desteklenmez (eşleştirme bağlama olmadan çalışır)
+
+## Uygulama başlamazsa
+
+Her başlatmada MT_SW veri klasörüne (uygulamanın verilerini tuttuğu klasör) yeni bir `startup.log` yazılır. Uygulama sürümünü, işletim sistemini ve uygulamanın ulaştığı başlangıç adımlarını listeler. Bir hata uygulamayı durdurursa bir mesaj nedeni ve dosyayı belirtir.
+
+`startup.log` dosyasını [sorun takip sistemine](https://github.com/MT-SW/MT_SW_APP/issues) gönderdiğiniz rapora ekleyin. Uygulamayı yeniden başlatmadan önce kopyalayın, çünkü bir sonraki başlatma bu dosyanın yerini alır.
 
 ## İlgili konular
 

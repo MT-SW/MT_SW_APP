@@ -1,7 +1,12 @@
-# 7 | Versión v7 (2.8.6)
+# 7 | Versión v7 (2.8.7)
 ## new | Nuevas funciones
 - **Imágenes propias de los dispositivos.** La aplicación lleva incorporados nuestros dibujos de los dispositivos y ya no descarga imágenes de internet. Tocar la imagen en los detalles del nodo la muestra a pantalla completa (en algunos dispositivos, delante y detrás).
 - **Contraseña para Multiplexer TCP/BT (desactivada por defecto).** Funciones MT_SW → Centro de conexiones → Multiplexer TCP/BT → «Contraseña de acceso». Las aplicaciones de MT_SW, las oficiales y la página web oficial la piden por sí mismas; otros programas quizá no puedan y entonces no se conectarán.
+- **El registro de paquetes muestra la conexión.** Cada entrada indica si llegó por Bluetooth, red o cable, cuándo empezó esa conexión y si la radio escuchó el paquete antes de que la app se conectara.
+- **Gráficas (todas las versiones):** un hueco cuando un nodo dejó de transmitir, franjas de valoración de colores en las gráficas con límites, descripciones de las gráficas para lectores de pantalla y exportación en cada pantalla de métricas.
+- **Etiqueta con nombre de 70 mm** para la impresora Niimbot B1.
+- **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
+- **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
 - Se ha quitado de los detalles del nodo la sección «Quiero uno» con enlaces a tiendas.
 - Se ha quitado de Ajustes la pantalla «Device links».
@@ -10,6 +15,12 @@
 - El campo de mensaje es menos transparente mientras escribes.
 - Tarjeta del nodo: «Solo iconos (sin etiquetas)» ahora incluye también los saltos y el canal, y cuando no hay espacio se quitan las etiquetas y el canal se queda en la línea de saltos. La vista previa del diseño del nodo muestra por qué dispositivo llega el nodo.
 - Se eliminaron los modelos 3D de los dispositivos junto con el plátano de comparación de tamaño (todos los derechos sobre los modelos están reservados). La vista previa de la pantalla del dispositivo sin paleta de colores propia ahora es en blanco y negro.
+- «No guardar» en la lista de retención desactiva el registro de paquetes; «Borrar registros» borra los registros de todas las radios.
+- Las gráficas y exportaciones de telemetría incluyen las 10.000 lecturas más recientes en lugar de 5.000, y las pantallas de métricas se abren más ligeras.
+- Mientras se conecta, ves qué se está cargando y cuántos nodos han llegado.
+- La resistencia del gas se muestra en kΩ.
+- El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
+- Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
 - Chat (todas las versiones): al abrir una conversación solo entran, uno a uno, los mensajes nuevos, junto con los tuyos enviados entre ellos; los ya leídos no vuelven a moverse.
 - La señal se valora en todas partes como en la lista de nodos, según el preset y los ajustes de la radio (también los manuales), en lugar de límites fijos: en Estado de la red y su informe, en la traza del SNR del mapa, en el archivo KML y en la vista del horizonte.
@@ -20,6 +31,13 @@
 - Ordenador: tras un error de ventana, la aplicación la vuelve a crear en lugar de mostrar «Unknown error» y dejarla sin redibujar.
 - Navegador: las imágenes de los dispositivos ya no salen en negro.
 - Ordenador: cambiar la resolución, desenchufar una pantalla o cambiar de ventana ya no bloquea la aplicación, la ventana ya no se abre diminuta y muchos datos ya no atascan el arranque.
+- El proxy MQTT ya no se desconecta con la pantalla apagada (Android).
+- Se puede restaurar una copia de los datos de la app hecha con una versión anterior.
+- Importar ajustes y canales ya no cambia el modo transparente del dispositivo.
+- El mapa de traceroute ya no se congela en una mesh grande, y la barra de escala ya no queda oculta bajo la barra del mapa.
+- Exportar registros ya no agota la memoria, y una exportación o informe fallido muestra un mensaje.
+- La ventana de acciones del mensaje se mantiene abierta cuando llega un mensaje nuevo.
+- La pantalla del nodo vuelve a actualizarse en directo después de reconectar.
 # 6 | Versión v6 (2.8.6)
 ## new | Nuevas funciones
 - **Ventana aparte para un dispositivo (ordenador y navegador).** Debajo de la tarjeta de un dispositivo guardado en «Conectar» está «Abrir en una ventana aparte» (en el navegador «Abrir en una pestaña nueva»): toda la aplicación con ese dispositivo, con sus propios ajustes e historial, que pueden empezar con una copia de la ventana principal. Un dispositivo funciona en una sola ventana a la vez. No probado en un dispositivo. Mientras esté abierto así, no se puede elegir ni conectar en ningún otro sitio (en su lugar aparece «Abierto en una ventana aparte»). Tras cerrar esa ventana o pestaña se puede volver a elegir en la ventana principal (tras «Desconectar» se queda desconectado). En la tarjeta de un dispositivo así hay dos botones: el rojo «Cerrar ventana» y «Desconectar», que desconecta y cierra esa ventana. Los modelos de IA con sus motores, y el terreno y los edificios descargados, los comparten todas las ventanas, así que no se descargan dos veces; en una ventana aparte, borrarlos pide confirmación primero. Un modelo descargado en una ventana aparece enseguida en las demás, y un modelo que usa otra ventana no se puede borrar. «Borrar todos los datos de la aplicación» en la ventana principal avisa de las ventanas aparte abiertas y las cierra antes de borrar. La ventana aparte muestra los mismos tres lugares que la principal (solo para ver), y los mensajes no leídos de un dispositivo abierto aparte no se cuentan en la ventana principal. La ventana aparte no tiene lista de dispositivos y no añade nada: su dispositivo solo tiene «Cerrar ventana» y «Desconectar», y la ventana principal lo gestiona todo. «Desconectar» en la ventana aparte también la cierra; una conexión perdida, no. El dispositivo que se muestra ahora en la ventana no tiene el botón «Abrir en una ventana aparte». Para los demás dispositivos, cada ventana muestra dónde están ahora: mostrados en la ventana principal u otra ventana, funcionando en segundo plano o desconectados. La ventana principal siempre mantiene la conexión con el dispositivo y la ventana aparte la usa a través de ella, así que abrir o cerrar una ventana nunca desconecta el dispositivo. La ventana principal tiene que quedar abierta, y el firmware de la radio se actualiza desde la principal.

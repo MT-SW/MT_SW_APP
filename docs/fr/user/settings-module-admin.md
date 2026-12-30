@@ -2,7 +2,7 @@
 title: Paramètres — Modules et administration
 parent: Guide de l'utilisateur
 nav_order: 8
-last_updated: 2026-11-20
+last_updated: 2026-12-27
 description: Configurez les modules de fonctions facultatifs (MQTT, télémétrie, messages préenregistrés, TAK et d'autres) et administrez l'appareil.
 aliases:
   - modules
@@ -277,7 +277,7 @@ L'administration à distance modifie les réglages d'un autre nœud par le mesh.
 
 ### Actions sur l'appareil
 
-**Paramètres → Administration** regroupe des actions ponctuelles, chacune derrière une boîte de dialogue de confirmation :
+**Paramètres → Administration** regroupe des actions ponctuelles, chacune derrière une boîte de confirmation qui indique le nœud visé :
 
 | Action | Ce qu'elle fait |
 |---|---|
@@ -303,7 +303,8 @@ l'application, et non les réglages du nœud.
 
 - **Sauvegarder les données de l'application** enregistre ces données dans un fichier nommé d'après le nœud et la date. Elle contient aussi les randonnées avec leurs photos, les résultats mémorisés du planificateur, l'historique des appareils, les zones de propagation enregistrées, les couches de carte importées ainsi que les conversations et la mémoire de l'assistant. La restauration les ajoute sans supprimer les autres (la liste des résultats du planificateur et l'historique du même appareil sont repris de la sauvegarde). Les cartes téléchargées, le relief, les bâtiments et les modèles n'y sont pas inclus.
 - **Restaurer les données de l'application** remplace les messages et les nœuds de l'application pour ce nœud par une sauvegarde, après confirmation.
-  Elle n'accepte qu'une sauvegarde intacte, créée par une application ayant la même version de base de données.
+  confirmation. Elle accepte une sauvegarde intacte de cette version de l'application ou d'une version plus ancienne, mais pas
+  d'une version dotée d'une base de données plus récente.
   La restauration prend effet après que vous avez redémarré l'application et reconnecté ce nœud.
 
 Les deux actions déconnectent d'abord le nœud, après demande, et agissent sur les données du nœud qui était connecté.
@@ -350,8 +351,8 @@ et n'apparaît que lorsque votre propre nœud est sélectionné. Elle contient, 
 - **Langue**, **Thème** et **Unités**. Outre clair, sombre et dynamique, **Thème** propose deux thèmes **noir et blanc** (clair : fond blanc et texte sombre, sombre : fond noir et texte clair).
   Dans ces thèmes, tout l'intérieur de l'application est en nuances de gris, y compris le signal, les graphiques, les couleurs des nœuds et la carte. Les boîtes de dialogue et les menus peuvent encore afficher quelques couleurs. **Unités** est métrique, impérial, ou suit le système, et est l'entrée vers laquelle [Unités et paramètres régionaux](units-and-locale) vous renvoie.
 - **Afficher les horodatages complets des messages**.
-- **Limite du cache de la base de l'appareil**, qui règle la quantité d'historique conservée.
-- **Exporter les paquets du test de portée**, **Exporter tous les paquets** et **Exporter la base de nœuds**.
+- **Limite du cache de la base de données des appareils**, qui fixe le nombre de bases de données de radios conservées sur cet appareil. Au-delà de la limite, la base de la radio la moins récemment utilisée est supprimée, messages compris.
+- **Exporter les paquets de test de portée**, **Exporter tous les paquets** et **Exporter la base de données des nœuds**. Les deux fichiers de paquets se terminent par les colonnes **link**, **connected** et **replay** : le mode de connexion de la radio, le début de cette connexion et si la radio a reçu le paquet avant que l'application ne se connecte. Elles sont vides pour les lignes enregistrées par une version antérieure à 2.8.7.
 - **Disposition des nœuds** — le niveau de détail de chaque ligne de la liste des nœuds.
 - **Configuration Wi-Fi pour mPWRD-OS** — voir [Connexions](connections).
 - **Filtre de messages** — masque les messages entrants qui contiennent les mots que vous indiquez.

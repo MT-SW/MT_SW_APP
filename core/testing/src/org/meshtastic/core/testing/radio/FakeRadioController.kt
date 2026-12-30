@@ -66,6 +66,15 @@ class FakeRadioController :
     override val clientNotification: StateFlow<ClientNotification?>
         field: MutableStateFlow<ClientNotification?> = mutableStateFlow(null)
 
+    /** The ready address the fake's database publishes; defaults to null, set per test. */
+    override val readyAddress: StateFlow<String?>
+        field: MutableStateFlow<String?> = mutableStateFlow(null)
+
+    /** Test hook: publishes the fake database's ready address without recording a switch. */
+    fun setReadyAddress(address: String?) {
+        readyAddress.value = address
+    }
+
     val sentPackets = mutableListOf<DataPacket>()
     val favoritedNodes = mutableListOf<Int>()
     val sentSharedContacts = mutableListOf<Int>()
@@ -207,6 +216,11 @@ class FakeRadioController :
      */
     var failChannelWriteAfter: Int? = null
     var lastSetDeviceAddress: String? = null
+
+    /** Address passed to the latest [connectSelected] call, or null before any call. */
+    var connectSelectedAddress: String? = null
+        private set
+
     var lastSetOwnerUser: User? = null
     var editSettingsCalled = false
     var startProvideLocationCalled = false
@@ -269,6 +283,7 @@ class FakeRadioController :
             removeByNodenumFailure = null
             failChannelWriteAfter = null
             lastSetDeviceAddress = null
+            connectSelectedAddress = null
             lastSetOwnerUser = null
             editSettingsCalled = false
             startProvideLocationCalled = false
@@ -609,6 +624,10 @@ class FakeRadioController :
 
     override fun stopProvideLocation() {
         stopProvideLocationCalled = true
+    }
+
+    override suspend fun connectSelected(expectedDeviceAddress: String) {
+        deviceSwitchMutex.withLock { connectSelectedAddress = expectedDeviceAddress }
     }
 
     override suspend fun setDeviceAddress(address: String) = deviceSwitchMutex.withLock {

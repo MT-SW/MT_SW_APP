@@ -2,7 +2,7 @@
 title: MQTT
 parent: Udhëzuesi i përdoruesit
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Lidhni rrjetin tuaj me internetin — konfigurimi i brokerit MQTT, shtresat e enkriptimit dhe raportimi në hartë.
 aliases:
   - mqtt
@@ -83,6 +83,8 @@ Gjetësi vetëm abonohet dhe nuk publikon asgjë. Zgjedhja e një teme e plotës
 Nëse nyja juaj nuk ka qasje të vetë në internet, mund ta përdorë aplikacionin si portën e saj MQTT. Ndizni **MQTT Enabled** dhe **Përfaqësuesi MQTT i klientit** te konfigurimi i modulit. Aplikacioni pastaj përcjell trafikun MQTT mes nyjës dhe brokerit, përmes lidhjes së internetit të telefonit ose kompjuterit tuaj.
 
 Ndërrimi **Përfaqësuesi MQTT në këtë aplikacion** në krye të ekranit të cilësimeve MQTT tregon nëse ky përcjellës po punon dhe ju lejon ta ndaloni (ose rinisni) menjëherë, pa ndryshuar dhe riruajtur konfigurimin MQTT të nyjës. Një temë rrënjë që përmban `+` ose `#` e ndalon përcjellësin me mesazhin **MQTT u ndal: tema rrënjë përmban + ose #. Hiqeni te cilësimet MQTT.** Hiqni karakterin, ruani cilësimet MQTT, dhe ndizeni përsëri përcjellësin kur nyja të rilidhet.
+
+Në Android, aplikacioni e mban telefonin zgjuar ndërsa releja është e lidhur me brokerin, kështu mesazhet vazhdojnë të kalojnë edhe me ekranin të fikur. Kjo përdor më shumë bateri. Fikeni çelësin kur nuk ju duhet releja.
 
 ### Broker publik i parazgjedhur
 

@@ -2,7 +2,7 @@
 title: אפליקציית שולחן עבודה
 parent: מדריך למשתמש
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ aliases:
 ### Linux
 
 - הורד את חבילת `.deb`, `.rpm` או `.AppImage` מ[דף השחרורים](https://github.com/meshtastic/Meshtastic-Android/releases). לכל אחת יש בניה ל-x86_64 ול-arm64 (aarch64).
-- חבילת `.deb` ממליצה על החבילה `fonts-noto-color-emoji`. אמוג'י מצוירים מהגופנים של המערכת, ולכן בשולחן עבודה מינימלי בלי גופן אמוג'י צבעוני, כמו Raspberry Pi OS, התקן אותה, אחרת האמוג'י יופיעו כריבועים. ל-`.rpm` ול-`.AppImage` אין המלצה כזו.
+- ה-`.deb` ממליץ על החבילה `fonts-noto-color-emoji`. אמוג'י מצוירים בגופני המערכת, ולכן בשולחן עבודה מינימלי ללא גופן אמוג'י צבעוני, כמו Raspberry Pi OS, התקינו אותה, אחרת אמוג'י יופיעו כריבועים. כמו כן ממליץ על `libnotify4`, הדרוש להתראות שולחן עבודה. ל-`.rpm` וה-`.AppImage` אין המלצות אלה.
 - או התקן מ-Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - או בנה מהקוד המקור באמצעות `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ cd Meshtastic-Android
 - חלק מהתכונות הייחודיות ל-Android (ווידג'טים, ערוצי התראות מסוימים) לא זמינות
 - הביצועים עשויים להשתנות בחומרה חלשה שמריצה Compose Desktop. האפליקציה עשויה להשתמש עד 90% מזיכרון ה-RAM של המחשב לערימה שלה (המודל של העוזר והמפות צריכים מקום); ה-JVM לוקח רק את מה שהוא באמת משתמש בו
 - קשירת BLE (bonding) לא נתמכת בשולחן העבודה (הצימוד עובד בלי קשירה)
+
+## אם האפליקציה אינה נפתחת
+
+בכל הפעלה נכתב קובץ `startup.log` חדש בתיקיית הנתונים של MT_SW (התיקייה שבה האפליקציה שומרת את נתוניה). הקובץ מפרט את גרסת האפליקציה, מערכת ההפעלה ושלבי ההפעלה שהאפליקציה הגיעה אליהם. אם שגיאה עוצרת את האפליקציה, הודעה מציינת את הסיבה ואת הקובץ.
+
+צרפו את `startup.log` לדיווח שלכם ב[מעקב הבעיות](https://github.com/MT-SW/MT_SW_APP/issues). העתיקו אותו לפני שתפעילו את האפליקציה שוב, כי ההפעלה הבאה תחליף אותו.
 
 ## נושאים קשורים
 

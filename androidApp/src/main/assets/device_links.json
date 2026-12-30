@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T17:19:33.000Z",
+  "generatedAt": "2026-12-28T16:20:41.000Z",
   "source": "https://msh.to/api/urls",
   "links": [
     {
@@ -4255,6 +4255,158 @@
       ],
       "marketplace": null,
       "regions": null
+    },
+    {
+      "shortCode": "nodara",
+      "url": "https://msh.to/nodara",
+      "description": "Radioddity Nodara",
+      "type": "vendor",
+      "targets": [
+        "nodara"
+      ],
+      "hwModels": [
+        151
+      ],
+      "marketplace": null,
+      "regions": null
+    },
+    {
+      "shortCode": "meshnology_w10",
+      "url": "https://msh.to/meshnology_w10",
+      "description": "W10",
+      "type": "vendor",
+      "targets": [
+        "meshnology_w10"
+      ],
+      "hwModels": [
+        140
+      ],
+      "marketplace": null,
+      "regions": null
+    },
+    {
+      "shortCode": "t-echo-lite",
+      "url": "https://msh.to/t-echo-lite",
+      "description": "T-Echo Lite",
+      "type": "vendor",
+      "targets": [
+        "t-echo-lite"
+      ],
+      "hwModels": [
+        109
+      ],
+      "marketplace": null,
+      "regions": null
+    },
+    {
+      "shortCode": "heltec-mesh-tower-v2",
+      "url": "https://msh.to/heltec-mesh-tower-v2",
+      "description": "Heltec MeshTower V2",
+      "type": "vendor",
+      "targets": [
+        "heltec-mesh-tower-v2"
+      ],
+      "hwModels": [
+        139
+      ],
+      "marketplace": null,
+      "regions": null
+    },
+    {
+      "shortCode": "rak_wismesh_repeater_mini",
+      "url": "https://msh.to/rak_wismesh_repeater_mini",
+      "description": "RAK WisMesh Repeater Mini V2",
+      "type": "vendor",
+      "targets": [
+        "rak_wismesh_repeater_mini"
+      ],
+      "hwModels": [
+        9
+      ],
+      "marketplace": null,
+      "regions": null
+    },
+    {
+      "shortCode": "rokland-wismesh-repeater-mini-v2",
+      "url": "https://msh.to/rokland-wismesh-repeater-mini-v2",
+      "description": "WisMesh Repeater Mini V2 (Rokland)",
+      "type": "marketplace",
+      "targets": [
+        "rak_wismesh_repeater_mini"
+      ],
+      "hwModels": [
+        9
+      ],
+      "marketplace": "rokland",
+      "regions": [
+        "AU",
+        "AT",
+        "BE",
+        "CA",
+        "DK",
+        "EC",
+        "FR",
+        "DE",
+        "IE",
+        "JP",
+        "NL",
+        "NZ",
+        "NO",
+        "PK",
+        "ES",
+        "SE",
+        "CH",
+        "GB",
+        "US"
+      ]
+    },
+    {
+      "shortCode": "rak_wismesh_repeater_mini_hp",
+      "url": "https://msh.to/rak_wismesh_repeater_mini_hp",
+      "description": "RAK WisMesh Repeater Mini V2 HP",
+      "type": "vendor",
+      "targets": [
+        "rak_wismesh_repeater_mini_hp"
+      ],
+      "hwModels": [
+        117
+      ],
+      "marketplace": null,
+      "regions": null
+    },
+    {
+      "shortCode": "rokland-wismesh-repeater-mini-v2-hp",
+      "url": "https://msh.to/rokland-wismesh-repeater-mini-v2-hp",
+      "description": "WisMesh Repeater Mini V2 HP (Rokland)",
+      "type": "marketplace",
+      "targets": [
+        "rak_wismesh_repeater_mini_hp"
+      ],
+      "hwModels": [
+        117
+      ],
+      "marketplace": "rokland",
+      "regions": [
+        "AU",
+        "AT",
+        "BE",
+        "CA",
+        "DK",
+        "EC",
+        "FR",
+        "DE",
+        "IE",
+        "JP",
+        "NL",
+        "NZ",
+        "NO",
+        "PK",
+        "ES",
+        "SE",
+        "CH",
+        "GB",
+        "US"
+      ]
     }
   ]
 }

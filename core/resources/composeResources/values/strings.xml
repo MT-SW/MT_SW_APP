@@ -29,6 +29,7 @@
         <item quantity="other">%1$d hops away</item>
     </plurals>
     <string name="a11y_node_last_heard">last heard %1$s</string>
+    <string name="a11y_node_muted">muted</string>
     <string name="a11y_node_offline">offline</string>
     <string name="a11y_node_online">online</string>
     <string name="a11y_node_role">role %1$s</string>
@@ -878,6 +879,7 @@
     <string name="chart_motion_style_left">Drawn from the left</string>
     <string name="chart_motion_style_right">From the newest data (right)</string>
     <string name="chart_motion_style_steps">In steps</string>
+    <string name="chart_series_summary">%1$s: latest %2$s, lowest %3$s, highest %4$s</string>
     <string name="chart_style">Chart style</string>
     <string name="chart_style_flat">Flat (as before)</string>
     <string name="chart_style_glass">3D glass (gradient and gloss)</string>
@@ -1056,8 +1058,12 @@
     <string name="connection_failure_unknown">Connection failed.</string>
     <string name="connection_failure_unreachable">Could not connect. Make sure the radio is on and reachable.</string>
     <string name="connection_phase_connecting">Connecting to the radio</string>
+    <string name="connection_phase_handshake_channels">Loading channels</string>
     <string name="connection_phase_handshake_config">Loading radio config</string>
+    <string name="connection_phase_handshake_module_config">Loading module config</string>
     <string name="connection_phase_handshake_nodes">Loading node list</string>
+    <string name="connection_phase_handshake_nodes_of">Loading node list (%1$d of %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Loading node list (%1$d)</string>
     <string name="connection_phase_pairing">Pairing</string>
     <string name="connection_phase_subscribing">Setting up the connection</string>
     <string name="connection_progress_channels">Channels (%1$d)</string>
@@ -1366,7 +1372,7 @@
     <string name="debug">Debug</string>
     <string name="debug_active_filters">Active filters</string>
     <string name="debug_clear">Clear Logs</string>
-    <string name="debug_clear_logs_confirm">This will remove all log packets and database entries from your device - It is a full reset, and is permanent.</string>
+    <string name="debug_clear_logs_confirm">This permanently deletes the stored packet logs of all your radios. Node charts, position tracks and traceroutes are built from these logs.</string>
     <string name="debug_decoded_payload">Decoded Payload:</string>
     <string name="debug_default_search">Search in logs…</string>
     <string name="debug_device_logs_empty">No device logs yet. Enable "Debug Logs" in the device security settings so the radio sends the same logs to the app that appear on its serial port. Over Bluetooth this works with any firmware; over Wi-Fi and USB only with MT_SW firmware.</string>
@@ -1379,9 +1385,16 @@
     <string name="debug_filters">Filters</string>
     <string name="debug_info_body">Packets\nEvery packet the radio passed to the app. Use the gear to filter and the bin to delete the list.\n\nApp logs\nMessages written by this app itself. Useful when something in the app does not work.\n\nDevice logs\nThe text the radio prints on its serial port. Turn on "Debug Logs" in the device security settings first. Over Bluetooth this works with any firmware; over Wi-Fi and USB only with MT_SW firmware.</string>
     <string name="debug_info_title">About this screen</string>
+    <string name="debug_log_connected">Connected %1$s</string>
+    <string name="debug_log_replay">Replayed by the radio</string>
     <string name="debug_log_settings">Log settings</string>
     <string name="debug_logcat_empty">No app logs to show</string>
     <string name="debug_logcat_refresh">Refresh</string>
+    <string name="debug_logcat_status_empty">No app logs were captured for this process. It may have restarted, or its logs may have rotated.</string>
+    <string name="debug_logcat_status_failed">Log capture failed (exit code %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Log capture ended before its output was fully read. The entries below may be truncated.</string>
+    <string name="debug_logcat_status_timed_out">Log capture stopped before logcat finished. The entries below may be incomplete.</string>
+    <string name="debug_logcat_status_unstartable">Log capture could not start on this device.</string>
     <string name="debug_logs_export">Export Logs</string>
     <string name="debug_logs_export_warning">This file can contain your message text, precise locations, and node details. Review it before sharing it publicly.</string>
     <string name="debug_logs_exported">Logs exported</string>
@@ -1391,8 +1404,6 @@
     <string name="debug_search_prev">Previous match</string>
     <string name="debug_sniffer_summary">Forward locally-heard packets not addressed to this node to this app for inspection</string>
     <string name="debug_sniffer_title">Sniffer mode</string>
-    <string name="debug_store_logs_summary">Disable to skip writing mesh logs to disk</string>
-    <string name="debug_store_logs_title">Store mesh logs</string>
     <string name="debug_tab_app_logs">App logs</string>
     <string name="debug_tab_device_logs">Device logs</string>
     <string name="debug_tab_mirror">Mirror</string>
@@ -1509,6 +1520,7 @@
     <string name="discovery_dwell_time_description">Time to listen on each preset</string>
     <string name="discovery_empty_history">No discovery sessions yet</string>
     <string name="discovery_empty_history_hint">Start a scan from Local Mesh Discovery to see its results here.</string>
+    <string name="discovery_export_failed">Could not export the report</string>
     <string name="discovery_export_report">Export report</string>
     <string name="discovery_history">Discovery History</string>
     <string name="discovery_interrupted_scan_restored">Restored radio to home config (%1$s) after an interrupted discovery scan</string>
@@ -2803,7 +2815,9 @@
         <item quantity="one">%1$d hour</item>
         <item quantity="other">%1$d hours</item>
     </plurals>
-    <string name="log_retention_never">Never delete logs</string>
+    <string name="log_retention_never">Keep forever</string>
+    <string name="log_retention_off">Don't store</string>
+    <string name="log_retention_off_confirm">This permanently deletes the stored packet logs of all your radios and stops saving new packets. Node charts, position tracks and traceroutes are built from these logs.</string>
     <string name="logs">Logs</string>
     <string name="long_name">Long Name</string>
     <string name="longitude">Longitude</string>
@@ -3154,6 +3168,8 @@
     <string name="messages_translated_done">Translation of messages finished</string>
     <string name="messages_translating">Translating messages…</string>
     <string name="metric_channel_label">%1$s %2$d</string>
+    <string name="metrics_export_failed">Export failed</string>
+    <string name="metrics_export_failed_detail">The file could not be written.</string>
     <string name="micrograms_per_cubic_meter">µg/m³</string>
     <string name="min">Min</string>
     <!-- MIRROR -->
@@ -3212,6 +3228,7 @@
     <string name="mqtt_root_problem_trailing_slash">Topics cannot end with a slash.</string>
     <string name="mqtt_root_problem_whitespace">Topics cannot contain spaces or control characters.</string>
     <string name="mqtt_root_problem_wildcard">Topics cannot contain + or #.</string>
+    <string name="mqtt_server_not_mqtt">The server did not answer with MQTT. Check the broker address, port and TLS setting.</string>
     <string name="mqtt_sniffer_enabled_summary">Watch mesh traffic seen on the broker this node is configured to use, using this phone's own MQTT connection -- not limited to what the connected node overhears over LoRa.</string>
     <string name="mqtt_sniffer_enabled_title">MQTT Sniffer</string>
     <string name="mqtt_sniffer_log_empty">No MQTT packets yet -- turn on MQTT Sniffer above to start watching broker traffic</string>
@@ -4948,6 +4965,7 @@
     <string name="tak_server_v1_fallback_notice">Connected node firmware doesn't support full TAK integration — only location and chat messages will bridge to ATAK. Markers and other event types need firmware 2.8.0 or newer.</string>
     <string name="telemetry">Telemetry</string>
     <string name="telemetry_config">Telemetry Config</string>
+    <string name="telemetry_history_cut">Showing the newest %1$d readings. The packet log can hold older ones.</string>
     <string name="temperature">Temp</string>
     <string name="terminate_app">Force stop the app</string>
     <string name="terminate_app_message">The app will disconnect from the device, stop its background service and end the whole process, like "Force stop" in the system settings. Start it again to resume.</string>
@@ -5064,6 +5082,7 @@
     <string name="traceroute_return_hops">Return Hops</string>
     <string name="traceroute_return_route">Return route</string>
     <string name="traceroute_round_trip">Round Trip</string>
+    <string name="traceroute_round_trip_description">The time in seconds between sending the traceroute request and receiving its response.</string>
     <string name="traceroute_route_back_to_us">Route traced back to us:\n\n</string>
     <string name="traceroute_route_towards_dest">Route traced toward destination:\n\n</string>
     <string name="traceroute_showing_nodes">Showing %1$d/%2$d nodes</string>

@@ -291,8 +291,6 @@
     <string name="debug_search_clear">Azzera ricerca</string>
     <string name="debug_search_next">Prossima occorrenza</string>
     <string name="debug_search_prev">Occorrenza precedente</string>
-    <string name="debug_store_logs_summary">Disabilita per saltare la scrittura dei log di mesh sul disco</string>
-    <string name="debug_store_logs_title">Memorizza i log della mesh</string>
     <string name="debug_tab_app_logs">Registri app</string>
     <string name="debug_tab_packets">Pacchetti</string>
     <!-- DEEP -->
@@ -1611,4 +1609,25 @@
     <string name="save_qr_image">Salva codice QR</string>
     <string name="qr_code_saved">Codice QR salvato</string>
     <string name="qr_code_save_failed">Impossibile salvare il codice QR</string>
+    <string name="a11y_node_muted">silenziato</string>
+    <string name="chart_series_summary">%1$s: ultimo %2$s, minimo %3$s, massimo %4$s</string>
+    <string name="connection_phase_handshake_channels">Caricamento dei canali</string>
+    <string name="connection_phase_handshake_module_config">Caricamento della configurazione del modulo</string>
+    <string name="connection_phase_handshake_nodes_of">Caricamento dell’elenco dei nodi (%1$d di %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Caricamento dell’elenco dei nodi (%1$d)</string>
+    <string name="debug_log_connected">Connesso %1$s</string>
+    <string name="debug_log_replay">Riprodotto dalla radio</string>
+    <string name="debug_logcat_status_empty">Per questo processo non sono stati acquisiti log dell’app. Potrebbe essere stato riavviato oppure i suoi log potrebbero essere stati ruotati.</string>
+    <string name="debug_logcat_status_failed">Acquisizione dei log non riuscita (codice di uscita %1$d).</string>
+    <string name="debug_logcat_status_incomplete">L’acquisizione dei log è terminata prima che l’output fosse letto per intero. Le voci sotto potrebbero essere troncate.</string>
+    <string name="debug_logcat_status_timed_out">L’acquisizione dei log si è interrotta prima che logcat terminasse. Le voci sotto potrebbero essere incomplete.</string>
+    <string name="debug_logcat_status_unstartable">Impossibile avviare l’acquisizione dei log su questo dispositivo.</string>
+    <string name="discovery_export_failed">Impossibile esportare il rapporto</string>
+    <string name="log_retention_off">Non salvare</string>
+    <string name="log_retention_off_confirm">Questo elimina in modo permanente i log dei pacchetti salvati di tutte le tue radio e interrompe il salvataggio di nuovi pacchetti. I grafici dei nodi, i tracciati di posizione e i traceroute vengono generati da questi log.</string>
+    <string name="metrics_export_failed">Esportazione non riuscita</string>
+    <string name="metrics_export_failed_detail">Impossibile scrivere il file.</string>
+    <string name="mqtt_server_not_mqtt">Il server non ha risposto con MQTT. Controlla l’indirizzo del broker, la porta e l’impostazione TLS.</string>
+    <string name="telemetry_history_cut">Vengono mostrate le ultime %1$d letture. Il log dei pacchetti può contenerne di più vecchie.</string>
+    <string name="traceroute_round_trip_description">Il tempo in secondi tra l’invio della richiesta di traceroute e la ricezione della sua risposta.</string>
 </resources>

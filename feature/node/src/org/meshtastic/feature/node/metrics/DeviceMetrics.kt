@@ -51,7 +51,6 @@ import com.patrykandpatrick.vico.compose.cartesian.axis.Axis
 import com.patrykandpatrick.vico.compose.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvider
 import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
-import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.rememberVicoScrollState
 import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import org.jetbrains.compose.resources.stringResource
@@ -118,6 +117,13 @@ private val LEGEND_DATA =
         LegendData(nameRes = Res.string.air_utilization, color = Device.AIR_UTIL.color, isLine = true),
     )
 
+/**
+ * The battery percentage this reading carries, or null when it carries none: firmware sends a level above 100 for
+ * external power, whose percentage is unknown, and 0 for no reading.
+ */
+internal val Telemetry.batteryPercent: Int?
+    get() = device_metrics?.battery_level?.takeIf { it in 1..100 }
+
 @Suppress("LongMethod")
 @Composable
 fun DeviceMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
@@ -132,7 +138,7 @@ fun DeviceMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
 
     val exportLauncher = rememberSaveFileLauncher { uri -> viewModel.saveDeviceMetricsCSV(uri, data) }
 
-    val hasBattery = remember(data) { data.any { it.device_metrics?.battery_level != null } }
+    val hasBattery = remember(data) { data.any { it.batteryPercent != null } }
     val hasVoltage = remember(data) { data.any { it.device_metrics?.voltage != null } }
     val hasChUtil = remember(data) { data.any { it.device_metrics?.channel_utilization != null } }
     val hasAirUtil = remember(data) { data.any { it.device_metrics?.air_util_tx != null } }
@@ -191,6 +197,7 @@ fun DeviceMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
                 selectedTimeFrame = timeFrame,
                 availableTimeFrames = availableTimeFrames,
                 onTimeFrameSelected = viewModel::setTimeFrame,
+                isTelemetryCut = state.isTelemetryCut,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
         },
@@ -271,65 +278,28 @@ private fun DeviceMetricsChart(
                 },
             )
 
-        val batteryData = remember(telemetries) { telemetries.filter { it.device_metrics?.battery_level != null } }
+        val batteryData = remember(telemetries) { telemetries.filter { it.batteryPercent != null } }
         val chUtilData = remember(telemetries) { telemetries.filter { it.device_metrics?.channel_utilization != null } }
         val airUtilData = remember(telemetries) { telemetries.filter { it.device_metrics?.air_util_tx != null } }
         val voltageData = remember(telemetries) { telemetries.filter { it.device_metrics?.voltage != null } }
 
-        val batteryStyle =
-            if (batteryData.isNotEmpty()) {
-                ChartStyling.createBoldLine(batteryColor)
-            } else {
-                null
-            }
-        val chUtilStyle =
-            if (chUtilData.isNotEmpty()) {
-                ChartStyling.createSubtleLine(chUtilColor)
-            } else {
-                null
-            }
-        val airUtilStyle =
-            if (airUtilData.isNotEmpty()) {
-                ChartStyling.createDashedLine(airUtilColor)
-            } else {
-                null
-            }
+        val hasPercentData = batteryData.isNotEmpty() || chUtilData.isNotEmpty() || airUtilData.isNotEmpty()
 
-        val leftLayerSeriesStyles =
-            remember(batteryStyle, chUtilStyle, airUtilStyle) { listOfNotNull(batteryStyle, chUtilStyle, airUtilStyle) }
-
-        LaunchedEffect(batteryData, chUtilData, airUtilData, voltageData, leftLayerSeriesStyles) {
+        LaunchedEffect(telemetries, chUtilData, airUtilData, voltageData) {
             modelProducer.runTransaction {
                 /* Series for Left Axis (0-100%) */
-                if (leftLayerSeriesStyles.isNotEmpty()) {
+                if (hasPercentData) {
                     lineModel {
-                        if (batteryData.isNotEmpty()) {
-                            series(
-                                x = batteryData.map { it.time },
-                                y = batteryData.map { (it.device_metrics?.battery_level ?: 0).toFloat() },
-                            )
-                        }
-                        if (chUtilData.isNotEmpty()) {
-                            series(
-                                x = chUtilData.map { it.time },
-                                y = chUtilData.map { it.device_metrics?.channel_utilization ?: 0f },
-                            )
-                        }
-                        if (airUtilData.isNotEmpty()) {
-                            series(
-                                x = airUtilData.map { it.time },
-                                y = airUtilData.map { it.device_metrics?.air_util_tx ?: 0f },
-                            )
-                        }
+                        // Every reading, so the line breaks where the node was on external power.
+                        gapSeries(telemetries, { it.time }, line = 0) { it.batteryPercent }
+                        gapSeries(chUtilData, { it.time }, line = 1) { it.device_metrics?.channel_utilization ?: 0f }
+                        gapSeries(airUtilData, { it.time }, line = 2) { it.device_metrics?.air_util_tx ?: 0f }
                     }
                 }
                 /* Series for Right Axis (Voltage) */
                 if (voltageData.isNotEmpty()) {
                     lineModel {
-                        series(
-                            x = voltageData.map { it.time },
-                            y = voltageData.map { it.device_metrics?.voltage ?: 0f },
-                        )
+                        gapSeries(voltageData, { it.time }) { it.device_metrics?.voltage ?: 0f }
                     }
                 }
             }
@@ -351,8 +321,13 @@ private fun DeviceMetricsChart(
         }
         val leftLayer =
             rememberConditionalLayer(
-                hasData = leftLayerSeriesStyles.isNotEmpty(),
-                lineProvider = LineCartesianLayer.LineProvider.series(leftLayerSeriesStyles),
+                hasData = hasPercentData,
+                lineProvider =
+                gapLineProvider(
+                    ChartStyling.createBoldLine(batteryColor),
+                    ChartStyling.createSubtleLine(chUtilColor),
+                    ChartStyling.createDashedLine(airUtilColor),
+                ),
                 verticalAxisPosition = Axis.Position.Vertical.Start,
                 rangeProvider = percentRangeProvider,
             )
@@ -360,8 +335,7 @@ private fun DeviceMetricsChart(
         val rightLayer =
             rememberConditionalLayer(
                 hasData = voltageData.isNotEmpty(),
-                lineProvider =
-                LineCartesianLayer.LineProvider.series(ChartStyling.createGradientLine(lineColor = voltageColor)),
+                lineProvider = gapLineProvider(ChartStyling.createGradientLine(lineColor = voltageColor)),
                 verticalAxisPosition = Axis.Position.Vertical.End,
                 rangeProvider = voltageRangeProvider,
             )
@@ -379,6 +353,41 @@ private fun DeviceMetricsChart(
                 modelProducer = modelProducer,
                 modifier = chartModifier,
                 layers = layers,
+                summary =
+                listOfNotNull(
+                    rememberSeriesSummary(
+                        batteryLabel,
+                        batteryData,
+                        { it.time },
+                        { it.batteryPercent ?: 0 },
+                    ) {
+                        MetricFormatter.percent(it.toFloat(), 1)
+                    },
+                    rememberSeriesSummary(
+                        channelUtilizationLabel,
+                        chUtilData,
+                        { it.time },
+                        { it.device_metrics?.channel_utilization ?: 0f },
+                    ) {
+                        MetricFormatter.percent(it.toFloat(), 1)
+                    },
+                    rememberSeriesSummary(
+                        airUtilizationLabel,
+                        airUtilData,
+                        { it.time },
+                        { it.device_metrics?.air_util_tx ?: 0f },
+                    ) {
+                        MetricFormatter.percent(it.toFloat(), 1)
+                    },
+                    rememberSeriesSummary(
+                        voltageLabel,
+                        voltageData,
+                        { it.time },
+                        { it.device_metrics?.voltage ?: 0f },
+                    ) {
+                        MetricFormatter.voltage(it.toFloat(), 2)
+                    },
+                ),
                 startAxis =
                 if (leftLayer != null) {
                     VerticalAxis.rememberStart(
@@ -469,7 +478,7 @@ private fun DeviceMetricsCard(
                 )
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (deviceMetrics?.battery_level != null) {
+                    if (telemetry.batteryPercent != null) {
                         MetricIndicator(Device.BATTERY.color)
                         Spacer(Modifier.width(4.dp))
                     }
@@ -478,7 +487,7 @@ private fun DeviceMetricsCard(
                         Spacer(Modifier.width(8.dp))
                     }
                     MaterialBatteryInfo(
-                        level = deviceMetrics?.battery_level ?: 0,
+                        level = deviceMetrics?.battery_level?.takeIf { it > 0 },
                         voltage = deviceMetrics?.voltage ?: 0f,
                     )
                 }

@@ -2,7 +2,7 @@
 title: Sõlme mõõdikud
 parent: Kasutusjuhend
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Iga sõlme edastatud põhiline tööteave:
 
 Seadme mõõdikutel ei ole kaarte sõlme üksikasjade ekraanil. Kasuta selle rea graafikunuppu, et avada seadme mõõdikute ekraan, kus akutase, pinge, ChUtil ja AirUtil on joonistatud ajas ning iga näit — sealhulgas tööaeg — on loetletud koos ajatempliga all. Vali ekraani ülaosas ajavahemik ja kasuta tegevusriba salvestamisikooni, et eksportida nähtav ajalugu CSV-na.
 
-> 💡 **Nipp:** Kus kategoorias on kaardid — Keskkond, Õhukvaliteet ja Toide —, puuduta kaarti ja hoia all, et kopeerida selle väärtus lõikelauale. Graafikute ekraanil suumi ajatelge näppudega.
+Telemeetria graafikud, loendid ja eksportimised hõlmavad 10 000 viimast näitu, mida paketilogi sõlme kohta hoiab. Sellest vanemad näidud märgib **Kõik** ajavahemike all.
+
+> 💡 **Nõuanne:** Kus kategooria näitab kaarte — Keskkond, Õhukvaliteet ja Toide —, vajutage kaarti ja hoidke, et kopeerida selle väärtus lõikelauale. Graafikuekraanil suumige ajateljel näppudega. Joone katkestus tähendab, et sõlm oli tavapärasest kauem vaikne, ja punkt on näit, mille mõlemal küljel on katkestus.
 
 ## Keskkonnamõõdikud
 
@@ -58,7 +60,7 @@ Keskkonnaandurite andmed (nõuab ühilduvat riistvara):
 | Gaasitakistus | BME680 |
 | IAQ (õhukvaliteet) | BME680 |
 
-Keskkonnamõõdikuid joonistatakse graafikutena ajas, üks graafik ühiku kohta, üksteise peal: temperatuur, õhuniiskus, rõhk ja iga muu näit, mida sõlm edastab, saavad oma graafiku, mille Y-teljel on ühik. Õhuniiskus ja pinnase niiskus ulatuvad 0 kuni 100%. Ühik, millel andmeid pole, graafikut ei saa.
+Keskkonnanäitajaid kuvatakse ajas graafikutena, üks graafik ühiku kohta, üksteise peal: temperatuur, niiskus, rõhk ja iga muu sõlme edastatud näit saavad oma graafiku, ühik on Y-teljel. Niiskus ja mulla niiskus käivad 0–100%. Ühikul ilma andmeteta graafikut ei ole. Gaasitakistus on kΩ-des ja see on välja lülitatud, kuni sõlm edastab sellest tuletatud IAQ-d. Kuvamiseks puudutage selle kiipi.
 
 BME680 **IAQ (siseõhu kvaliteet)** indeks on üks 0–500+ väärtus, mis tuletatakse gaasitakistusest ja mida näidatakse seitsmeastmelise skaala järgi. Igal astmel on oma värv ja silt:
 
@@ -71,6 +73,8 @@ BME680 **IAQ (siseõhu kvaliteet)** indeks on üks 0–500+ väärtus, mis tulet
 | 201–250 | Tugevalt saastunud |
 | 251–350 | Väga tugevalt saastunud |
 | 351 ja üle selle | Äärmiselt saastunud |
+
+IAQ-graafik varjutab need vööndid joone taga.
 
 Sõlme üksikasjade ekraanil juhib **IAQ** plaat keskkonnanäitude loetelu. See näitab väärtust koos astme sildiga, näiteks **120 (Kergelt saastunud)**, astme värvis, ning gradientriba näitab, kus väärtus skaalal asub. Puuduta seda, et avada legend.
 
@@ -96,7 +100,7 @@ Indeksid tulevad esimesena, seejärel CO₂ ja siis toorosakeste näidud: AQI, V
 | CO₂ temperatuur | °C / °F | CO₂ anduri enda edastatud temperatuur (nt SCD4x) |
 | CO₂ õhuniiskus | % | CO₂ anduri edastatud suhteline õhuniiskus |
 
-CO₂ näidud on raskusastme järgi värvikoodiga, et saaksid õhukvaliteedi ühe pilguga lugeda:
+CO₂ näidud on raskusastme järgi värvitud, et õhukvaliteeti saaks ühe vaatega lugeda. Tumeda režiimi puhul kasutatakse samade värvide heledamaid toone:
 
 | Aste | CO₂ vahemik (ppm) | Värv |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂ näidud on raskusastme järgi värvikoodiga, et saaksid õhukvaliteedi üh
 Rida **Õhukvaliteedi mõõdikud** on sõlme üksikasjade ekraanil alati loetletud; selle graafikunupp ilmub siis, kui sõlm on edastanud õhukvaliteedi telemeetriat. Õhukvaliteedi vaatest saad:
 
 - Valida graafikutele **ajavahemiku**. Tahkete osakeste näidud jagavad ühte telge, mis on skaleeritud nii, et nullnäidud jääksid nähtavaks, ja CO₂-l on oma telg paremal, nii et see ei lameda neid.
-- Filtreerida **mõõdikuvalikutega** — näidatakse ainult mõõdikuid, millel on andmeid. Kui logis on AQI, algab graafik indeksite ja CO₂-ga ning tahkete osakeste näidud jäävad graafikust ja nende logikirjetest välja, millel on AQI. Mõõdikuvalik, mille sisse või välja lülitad, jääb samaks järgmisel vaatamisel; keskkonnagraafiku legendi valikud töötavad samamoodi.
+- Filtreerige **näitajakiipidega** — kuvatakse ainult näitajad, millel on andmeid. Kuni logis on AQI, algab graafik indeksite ja CO₂-ga ning osakeste näidud jäävad graafikust ja AQI-ga logikirjetest välja. Kui graafikul on ainult AQI, VOC, NOx või CO₂, varjutavad selle raskusastme vööndid tausta. Kiip, mille sisse või välja lülitate, jääb nii ka järgmisel vaate avamisel; Keskkonna-graafiku legendikiibid töötavad samamoodi.
 - Puuduta sõlme üksikasjade ekraanil plaati **AQI**, **VOC indeks** või **NOx indeks**, et avada selle legend.
 - **Värskenda / küsi** viimast õhukvaliteedi telemeetriat.
 - **Ekspordi CSV-na** analüüsiks tabelarvutuses.
@@ -141,7 +145,7 @@ Signaali kvaliteet hinnatakse **SNR-i järgi võrreldes aktiivse LoRa modemi eel
 
 Täieliku selgituse leiad lehelt [Signaalimõõtja mõistmine](signal-meter).
 
-Ühendatud sõlme kohalikud statistikud kuvatakse signaali kvaliteedi all, kui need on saadaval. Need logid sisaldavad müratasemet, liiklusloendureid, edastusloendureid, võrgus olevate sõlmede arvu ja tööaega. Müratasemete graafikul on katkendjoon −85 dBm juures, et aidata tuvastada hõivatud RF-keskkonda.
+Ühendatud sõlme kohalikud statistikad kuvatakse ka signaalikvaliteedis, kui need on saadaval. Need logid sisaldavad müratasemet, liiklusloendureid, releeloendureid, võrgus olevate sõlmede arvu ja tööaega. Müratasemete graafik kasutab katkendlikku võrdlusjoont −85 dBm juures, mis aitab tuvastada hõivatud raadiokeskkonna. Kui SNR-i graafikul on, näitavad sildistatud jooned, kus teie LoRa eelseadistuse hinnangud Hea, Rahuldav ja Halb algavad.
 
 - **Küsi** — palu ühendatud sõlmelt värsket kohalike statistikute telemeetria aruannet
 - **Tühjenda** — eemalda selle sõlme kohalike statistikute logid
@@ -198,7 +202,7 @@ Näitab, milliseid sõlmi antud sõlm saab otse kuulda, mis aitab mõista kärgv
 
 ## Hosti mõõdikud
 
-Sõlmed, mis töötavad MT_SW-ga Linuxi hostil, näiteks Raspberry Pi, edastavad hosti enda tervise — vaba mälu, vaba kettaruumi, ühe, viie ja viieteistkümne minuti keskmise koormuse ning selle, kui kaua host on töötanud. Rida **Hosti mõõdikud** on alati loetletud; selle graafikunupp ilmub, kui sõlm on need edastanud.
+Sõlmed, mis käitavad MT_SW-d Linuxi hostil, näiteks Raspberry Pi-l, teatavad hosti enda seisundist: vaba mälu, vaba kettaruum, ühe, viie ja viieteistkümne minuti koormuse keskmised ning aja, kui kaua host on töötanud. Koormusriba on täis koormusel 1,00. Rida **Hosti näitajad** on loendis alati; selle graafikunupp ilmub, kui sõlm on need edastanud.
 
 ## PAX mõõdikud
 

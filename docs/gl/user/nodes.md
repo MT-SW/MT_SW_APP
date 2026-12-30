@@ -2,7 +2,7 @@
 title: Nodos
 parent: Guía de usuario
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Compartir así o teu propio contacto márcao como verificado en persoa, así que
 
 Nun teléfono Android con Bluetooth, **Imprimir etiqueta** no mesmo diálogo imprime o contacto como etiqueta de nome nunha impresora de etiquetas Niimbot D110 cargada con etiquetas troqueladas de 12 mm, ou nunha Niimbot B1 cargada con etiquetas troqueladas de 50 mm de ancho. A etiqueta leva o código QR do contacto, o seu nome curto e longo, e o seu ID de nodo. Na D110, un nome curto que é un único emoji vai á dereita como un alfiler, e o nome longo convértese na liña grande.
 
-A folla de impresión mostra a etiqueta tal como se imprimirá. Escolle **Lonxitude da etiqueta** para que coincida co rolo: 30 mm ou 40 mm na D110, onde unha etiqueta de 40 mm engade unha banda de cabeceira, e 30 mm, 50 mm redonda ou 80 mm na B1. A B1 imprime unha tarxeta cunha banda de cabeceira de lado a lado arriba, os nomes e o ID do nodo á esquerda e o código QR á dereita; a tarxeta de 80 mm é a mesma, máis grande. Unha etiqueta redonda ten a banda na parte superior, o nome curto sobre o código QR, e o nome longo e o ID do nodo debaixo. A folla distribúe a etiqueta para a D110 ata que se conecte unha B1, e desde entón para a impresora usada por última vez. Acende a impresora, pecha a aplicación Niimbot se está aberta, e toca a impresora cando aparezca en **Impresora**, despois toca **Imprimir**. A aplicación lembra a lonxitude e a impresora, e conéctase de novo a esa impresora a próxima vez que estea acesa e a folla estea aberta. A impresora ten a súa propia conexión Bluetooth, así que o teu nodo segue conectado.
+A folla de impresión mostra a etiqueta tal como se imprimirá. Escolle **Lonxitude da etiqueta** segundo o rolo: 30 mm ou 40 mm nunha D110, onde unha etiqueta de 40 mm engade unha franxa de cabeceira, e 30 mm, 50 mm redonda, 70 mm ou 80 mm nunha B1. Unha B1 imprime unha tarxeta cunha franxa de cabeceira arriba, os nomes e o ID do nodo á esquerda e o código QR á dereita; a tarxeta de 80 mm é a mesma, máis grande. Unha etiqueta redonda ten a franxa na parte superior, o nome curto sobre o código QR, e o nome longo e o ID do nodo debaixo. Unha etiqueta de 70 mm imprímese como unha etiqueta de nome adhesiva: as palabras da franxa en grande arriba, o nome longo debaixo, o nome curto en grande ao lado do código QR, e o ID do nodo nunha franxa inferior. A folla dispón a etiqueta para a D110 ata que se conecte unha B1, e desde entón para a impresora usada por última vez. Acende a impresora, pecha a aplicación Niimbot se está aberta, toca a impresora cando apareza en **Impresora** e logo toca **Imprimir**. A aplicación lembra a lonxitude e a impresora, e volve conectarse a esa impresora a próxima vez que estea acesa e a folla aberta. A impresora ten a súa propia conexión Bluetooth, polo que o teu nodo segue conectado.
 
 Un nome longo que fai o código QR demasiado denso para escanearse acórtase só dentro do código, non na etiqueta. Un nome demasiado longo para caber na etiqueta córtase con puntos suspensivos (…). Cando a impresora se detén, a folla di o motivo, por exemplo unha tapa aberta ou falta de etiquetas.
 

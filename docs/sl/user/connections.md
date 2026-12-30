@@ -2,7 +2,7 @@
 title: Povezave
 parent: Uporabniški priročnik
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Nekatera vozlišča imajo povezovalno kodo, natisnjeno na nalepki ali prikazano 
 
 Skenirana koda, ki ni povezovalna koda mesh, ali koda z naslovom, ki ga aplikacija ne more uporabiti, prikaže sporočilo „Ta koda ni povezovalna koda mesh.“ in ne poveže z ničemer. Omrežni naslov potrebuje gostitelja, naslov USB pa ime vrat. Koda PIN v kodi, ki ni šestmestna številka od 100000 do 999999 (torej brez vodilne ničle), se prezre, in seznanjanje jo zahteva kot običajno.
 
-Če želite ustvariti povezovalno kodo za vozlišče, s katerim ste povezani, tapnite **Natisni nalepko** na kartici povezave. Natisne se povezovalna nalepka na tiskalniku nalepk Niimbot D110 ali B1, na enak način kot [stik se natisne kot ime na znački](nodes#tiskanje-imenske-značke), z imeni vozlišča ob kodi pod pasom SKENIRAJ ZA POVEZAVO na vsaki dolžini nalepke. Spodnja vrstica pove, kako skeniranje povezuje (Bluetooth, Wi-Fi ali Ethernet, z oznako „PIN“, če koda vsebuje PIN), in tam, kjer se prilega, doda ID vozlišča; kartica B1 ima ID vozlišča v svoji vrstici. Gumb se prikaže na telefonu Android z Bluetoothom za vozlišče, povezano prek Bluetootha ali omrežja; povezava USB nima kode za deljenje.
+Če želite ustvariti povezovalno kodo za vozlišče, s katerim ste povezani, na kartici povezave tapnite **Print label** (Natisni nalepko). Natisne se nalepka za povezavo na tiskalniku nalepk Niimbot D110 ali B1, enako kot [stik, natisnjen kot ime na znački](nodes#printing-a-name-tag), z imeni vozlišča ob kodi pod trakom SCAN TO CONNECT pri vseh dolžinah nalepk. Spodnja vrstica pove, kako se pri skeniranju povežete (Bluetooth, Wi-Fi ali Ethernet, z »PIN«, če ga koda vsebuje), in tam, kjer se prostor najde, doda ID vozlišča; kartica B1 ima ID vozlišča v svoji vrstici, nalepka 70 mm pa pod kratkim imenom pove, kako se pri skeniranju povežete, ID vozlišča pa je v traku ob spodnjem robu. Gumb se prikaže na telefonu Android z Bluetoothom, za vozlišče, povezano prek Bluetootha ali omrežja; povezava USB nima kode za deljenje.
 
 > 🔒 **Varnost:** Kadar je vozlišče povezano prek Bluetootha in se seznani s fiksno kodo PIN od 100000 do 999999, koda vsebuje to kodo PIN in kdorkoli jo skenira z nalepke, se lahko seznani z vozliščem. Izklopite **Vključi kodo PIN za seznanjanje** v listu za tiskanje, da natisnete samo naslov. Koda PIN se nikoli ne natisne kot besedilo, aplikacija pa je nikoli ne nastavi ali spremeni. Vozlišče, povezano prek omrežja, ali vozlišče, ki se seznani z naključno kodo PIN ali brez nje, dobi kodo brez kode PIN.
 
@@ -198,6 +198,8 @@ Ko se povežete z vozliščem, na katerem je prosojni način vklopljen, aplikaci
 Dokler je prosojni način vklopljen, sestavljalnik sporočil nadomesti vrstica, ki pove, da je pošiljanje izklopljeno, ponovno pošiljanje ali odziv pa sta zavrnjena z istim razlogom. Odgovor, vpisan v obvestilo o sporočilu, je prav tako zavrnjen, obvestilo pa pove zakaj.
 
 Nastavitev lahko spremenite tudi v **Nastavitve → LoRa**, na kartici **Napredno**, za vozlišče, s katerim ste povezani. Izklop tam se potrdi enako: obvestilo nastavitev prebere in prijavi rezultat. Vklop se prav tako potrdi: shranjevanje se konča, ko vozlišče prijavi, da je prosojni način vklopljen. Firmware, ki prosojnega načina ne podpira, nastavitev prezre, shranjevanje pa to tudi sporoči.
+
+Zamenjava kanalov iz povezave ali QR kode ali uvoz konfiguracijske datoteke pusti prosojni način na vozlišču takšen, kot je.
 
 ## Prilagodljiva obvestila
 

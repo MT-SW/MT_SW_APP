@@ -1,7 +1,12 @@
-# 7 | Verzió v7 (2.8.6)
+# 7 | Verzió v7 (2.8.7)
 ## new | Új funkciók
 - **Saját eszközképek.** Az alkalmazásba beépítettük a saját eszközrajzainkat, és már nem tölt le képeket az internetről. Az eszköz képére koppintva a csomópont részleteiben az teljes képernyőn jelenik meg (egyes eszközöknél elöl és hátul is).
 - **Jelszó a Multiplexer TCP/BT-hez (alapértelmezés szerint ki).** MT_SW funkciók → Kapcsolatközpont → Multiplexer TCP/BT → „Hozzáférési jelszó“. Az MT_SW alkalmazások, a hivatalos alkalmazások és a hivatalos weboldal maguktól kérik; más programok ezt esetleg nem tudják, és akkor nem csatlakoznak.
+- **A csomagnapló mutatja a kapcsolatot.** Minden bejegyzés megmutatja, hogy a csomag Bluetoothon, hálózaton vagy kábelen érkezett-e, mikor kezdődött az adott kapcsolat, és hallotta-e a rádió a csomagot, mielőtt az alkalmazás csatlakozott.
+- **Diagramok (minden verzió):** hiány, ha egy csomópont elhallgatott, színes értékelési sávok a határértékes diagramokon, diagramleírások képernyőolvasóknak, és export minden mérőképernyőn.
+- **70 mm-es névcímke** a Niimbot B1 nyomtatóhoz.
+- **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
+- **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
 - A csomópont részleteiből eltávolítottuk a bolti hivatkozásokat tartalmazó „Kérek egyet” szakaszt.
 - A(z) „Device links” képernyőt eltávolítottuk a beállításokból.
@@ -10,6 +15,12 @@
 - Az üzenetmező írás közben kevésbé átlátszó.
 - Csomókártya: a „Csak ikonok (címke nélkül)” mostantól az ugrásokat és a csatornát is érinti, a hely szűkülésekor a címkék eltűnnek, a csatorna pedig az ugrások sorában marad. A csomóelrendezés előnézete mutatja, melyik eszközön keresztül érkezik a csomó.
 - Az eszközök 3D-modelljei eltávolításra kerültek a méretösszehasonlításhoz használt banánnal együtt (a modellek minden joga fenntartva). Az eszközképernyő előnézete saját színpaletta nélkül mostantól fekete-fehér.
+- A megőrzési listában a „Ne tárold” kikapcsolja a csomagnaplót; a „Naplók törlése” minden rádió naplóit törli.
+- A telemetriai diagramok és exportok az utolsó 10 000 mérést fedik le 5000 helyett, a mérőképernyők pedig könnyebben nyílnak meg.
+- Csatlakozás közben látod, mi töltődik be, és hány csomópont érkezett meg.
+- A gázellenállás kΩ-ban jelenik meg.
+- A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
+- Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
 - Csevegés (minden változat): a beszélgetés megnyitásakor csak az új üzenetek csúsznak be egymás után, a közben küldött sajátjaiddal együtt; az olvasottak nem mozdulnak újra.
 - A jelet mindenhol úgy értékeljük, mint a csomólistán, a rádió presetje és beállításai szerint (a kézzel megadottak is), rögzített határértékek helyett: a Hálózat állapotában és annak jelentésében, a térkép SNR-nyomvonalán, a KML-fájlban és a horizontnézetben.
@@ -20,6 +31,13 @@
 - Számítógép: ablakhiba után az alkalmazás maga építi újra az ablakot, ahelyett hogy „Unknown error” üzenetet mutatna és nem frissítené.
 - Böngésző: az eszközök képei már nem jelennek meg feketén.
 - Számítógép: a felbontás módosítása, egy kijelző leválasztása vagy az ablakváltás már nem fagyasztja le az alkalmazást, az ablak nem nyílik apróra, és a sok adat nem akasztja meg az indulást.
+- Az MQTT-proxy már nem bomlik le kikapcsolt képernyővel (Android).
+- A régebbi verzióval készített alkalmazásadat-mentés visszaállítható.
+- A beállítások és csatornák importálása már nem változtatja meg az eszköz átlátszó módját.
+- A traceroute térkép nagy mesh hálózaton már nem fagy le, és a léptékjelző már nincs elrejtve a térkép eszköztára alatt.
+- A naplók exportálása már nem emészti fel a memóriát, és a sikertelen export vagy jelentés üzenetet jelenít meg.
+- Az üzenetműveletek ablaka nyitva marad, amikor új üzenet érkezik.
+- A csomópont képernyője újracsatlakozás után ismét élőben frissül.
 # 6 | Verzió v6 (2.8.6)
 ## new | Új funkciók
 - **Külön ablak egy eszközhöz (számítógép és böngésző).** A „Csatlakozás” lapon a mentett eszköz kártyája alatt van a „Megnyitás külön ablakban” gomb (böngészőben „Megnyitás új lapon”): a teljes alkalmazás az eszközzel, saját beállításokkal és előzményekkel, amelyek indulhatnak a főablak másolatával. Egy eszköz egyszerre csak egy ablakban működik. Eszközön nincs tesztelve. Amíg így van megnyitva, sehol máshol nem választható ki és nem csatlakoztatható (a helyén a „Külön ablakban megnyitva” felirat látszik). A külön ablak vagy lap bezárása után a főablakban újra kiválasztható (a „Leválasztás” után leválasztva marad). Egy ilyen eszköz kártyáján két gomb van: a piros „Ablak bezárása” és a „Leválasztás”, amely leválasztja, és bezárja azt az ablakot. Az AI-modellek a motorjaikkal, valamint a letöltött terep és épületek minden ablak számára közösek, így semmi sem töltődik le kétszer; külön ablakban a törlés előbb megerősítést kér. Az egyik ablakban letöltött modell azonnal megjelenik a többiben, a másik ablak által használt modell pedig nem törölhető. A főablakban a „Az összes alkalmazásadat törlése” figyelmeztet a nyitva lévő külön ablakokra, és törlés előtt bezárja őket. A külön ablak ugyanazt a három helyet mutatja, mint a főablak (csak megtekintésre), a külön megnyitott eszköz olvasatlan üzenetei pedig nem számítódnak be a főablakba. A külön ablaknak nincs eszközlistája, és nem ad hozzá semmit: a saját eszköze csak a „Ablak bezárása” és a „Leválasztás” gombot kapja, a főablak pedig mindent kezel. A „Leválasztás” a külön ablakban szintén bezárja; az elveszett kapcsolat nem. Az ablakban jelenleg látható eszköznek nincs „Megnyitás külön ablakban” gombja. A többi eszköznél minden ablak megmutatja, hol vannak éppen: a főablakban vagy egy másik ablakban látszanak, háttérben működnek, vagy le vannak választva. A főablak mindig tartja a kapcsolatot az eszközzel, a külön ablak pedig ezen keresztül használja, így egy ablak megnyitása vagy bezárása sosem választja le az eszközt. A főablaknak nyitva kell maradnia, a rádió firmware-ét pedig a főablakból frissítik.

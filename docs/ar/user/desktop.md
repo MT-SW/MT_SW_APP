@@ -2,7 +2,7 @@
 title: تطبيق الحاسوب
 parent: دليل المستخدم
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ aliases:
 ### Linux
 
 - نزّل حزمة `.deb` أو `.rpm` أو `.AppImage` من [صفحة الإصدارات](https://github.com/meshtastic/Meshtastic-Android/releases). كل واحدة تأتي بنسخة x86_64 ونسخة arm64 (aarch64).
-- حزمة `.deb` توصي بالحزمة `fonts-noto-color-emoji`. الإيموجي يُرسم من خطوط النظام، لذلك على سطح مكتب بسيط بدون خط إيموجي ملوّن، مثل Raspberry Pi OS، ثبّتها وإلا ستظهر الإيموجي مربعات. حزمتا `.rpm` و`.AppImage` لا تحملان هذه التوصية.
+- ملف `.deb` يوصي بالحزمة `fonts-noto-color-emoji`. تُرسم الرموز التعبيرية من خطوط النظام، لذا على سطح مكتب بسيط دون خط رموز ملون، مثل Raspberry Pi OS، ثبّتها وإلا ستظهر الرموز مربعات. كما يوصي بالحزمة `libnotify4` التي تحتاجها إشعارات سطح المكتب. ملفا `.rpm` و`.AppImage` لا يحملان هذه التوصيات.
 - أو ثبّت من Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - أو ابنِ من المصدر باستخدام `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ cd Meshtastic-Android
 - بعض الميزات الخاصة بـ Android (الأدوات المصغّرة، قنوات إشعارات معينة) غير متاحة
 - الأداء قد يختلف على عتاد ضعيف يشغّل Compose Desktop. قد يستخدم التطبيق حتى 90% من ذاكرة الجهاز RAM لكومة الذاكرة (يحتاج نموذج المساعد والخرائط مساحة)؛ وJVM يأخذ فقط ما يستخدمه فعلاً
 - ربط BLE الدائم غير مدعوم على الحاسوب (الإقران يعمل بدون ربط)
+
+## إذا لم يبدأ التطبيق
+
+يكتب كل تشغيل ملف `startup.log` جديدًا في مجلد بيانات MT_SW (المجلد الذي يحتفظ فيه التطبيق ببياناته). يسرد الملف إصدار التطبيق ونظام التشغيل وخطوات البدء التي وصل إليها التطبيق. إذا أوقف خطأ التطبيق، تذكر رسالة السبب والملف.
+
+أرفق ملف `startup.log` ببلاغك في [متتبّع المشكلات](https://github.com/MT-SW/MT_SW_APP/issues). انسخه قبل تشغيل التطبيق مرة أخرى، لأن التشغيل التالي يستبدله.
 
 ## مواضيع ذات صلة
 

@@ -133,7 +133,7 @@ private fun AcknowledgementsHeader() {
         Text(
             text = stringResource(Res.string.open_source_libraries),
             style = MaterialTheme.typography.titleMediumEmphasized,
-            color = MaterialTheme.colorScheme.primary,
+            color = MaterialTheme.colorScheme.primaryText,
         )
         Text(
             text = stringResource(Res.string.open_source_libraries_intro),

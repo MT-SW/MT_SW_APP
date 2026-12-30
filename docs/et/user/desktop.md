@@ -2,7 +2,7 @@
 title: Töölaua rakendus
 parent: Kasutusjuhend
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ See leht käsitleb MT_SW töölaua rakenduse paigaldamist, sõlme ühendamist ja
 ### Linux
 
 - Laadi alla `.deb`-, `.rpm`- või `.AppImage`-pakett [väljalasete lehelt](https://github.com/meshtastic/Meshtastic-Android/releases). Igaüks on saadaval x86_64 ja arm64 (aarch64) versioonis.
-- `.deb` soovitab paketti `fonts-noto-color-emoji`. Emoji joonistatakse süsteemi fontidega, seega minimaalses töölauas ilma värviemoji fondita, näiteks Raspberry Pi OS-is, paigalda see või emoji kuvatakse ruutudena. `.rpm`-il ja `.AppImage`-il sellist soovitust pole.
+- `.deb` soovitab paketti `fonts-noto-color-emoji`. Emojid joonistatakse süsteemi fontidega, seega minimaalses töölauas ilma värvilise emoji-fondita, näiteks Raspberry Pi OS-is, installige see, muidu kuvatakse emojid kastidena. Samuti soovitab see `libnotify4`, mida töölaua teatised vajavad. `.rpm` ja `.AppImage` neid soovitusi ei sisalda.
 - Või paigalda Flathubist: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Või ehita lähtekoodist käsuga `./kotlin run -m desktopApp`
 
@@ -150,6 +150,12 @@ Nõuded:
 - Mõned Androidile omased funktsioonid (vidinad, teatud teavituskanalid) pole saadaval
 - Jõudlus võib erineda madala tasemega riistvaral, mis käitab Compose Desktopi. Rakendus võib kasutada kuni 90% masina RAM-ist oma mälu jaoks (assistendi mudelile ja kaartidele on vaja ruumi); JVM võtab ainult selle, mida tegelikult kasutab
 - BLE sidumine (bonding) ei ole töölaual toetatud (sidumine töötab ilma bonding'uta)
+
+## Kui rakendus ei käivitu
+
+Iga käivitus kirjutab MT_SW andmekausta (kausta, kuhu rakendus oma andmed hoiab) uue `startup.log`. See loetleb rakenduse versiooni, operatsioonisüsteemi ja käivitusetapid, mille rakendus läbis. Kui viga rakenduse peatab, nimetab teade põhjuse ja faili.
+
+Lisage `startup.log` oma teatele [probleemide jälgijas](https://github.com/MT-SW/MT_SW_APP/issues). Kopeerige see enne rakenduse uuesti käivitamist, sest järgmine käivitus asendab selle.
 
 ## Seotud teemad
 

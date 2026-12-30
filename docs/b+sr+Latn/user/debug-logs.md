@@ -2,7 +2,7 @@
 title: Dnevnici grešaka
 parent: Uputstvo za korisnika
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Otvorite **Panel za otklanjanje grešaka** iz **Podešavanja → Napredno → Pa
 
 Ako prijavljujete problem, izvezite svoje dnevnike (vidite [Izvoz](#izvoz)) i priložite `.txt` datoteku uz izveštaj: greške MT_SW-a prijavljujte preko **Podešavanja → Prijavi grešku ili ideju** (naš Discord, grupe i mesh); samo kada se greška javlja i u originalnoj aplikaciji možete je prijaviti na [spisku problema Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Snimak dnevnika koji obuhvata trenutak kada je problem nastao pretvara „ne radi“ u nešto što programer stvarno može da prati.
 
-## Dve kartice
+## Tri kartice
 
 Panel za otklanjanje grešaka ima četiri kartice (**Dnevnici uređaja** je dodatak MT_SW-a):
 
@@ -32,12 +32,14 @@ Kartice **Paketi** i **Dnevnici aplikacije** imaju svaki svoje dugme **izvezi** 
 
 ## Pregled paketa
 
-Kartica **Paketi** nabraja svaki zabeležen paket; dodirnite jedan da ga proširite, uključujući njegov dekodovani sadržaj gde ga ima.
+Kartica **Packets** nabraja svaki zabeleženi paket; dodirnite jedan da ga proširite, uključujući njegov dekodirani sadržaj gde ga ima. Ispod njegove vrste, unos pokazuje kako je radio bio povezan (**Bluetooth**, **Network**, **Serial** ili **Demo Mode**) i kada je ta veza počela, a **Replayed by the radio** stoji na paketu koji je radio čuo pre nego što se aplikacija povezala. Unosi zabeleženi verzijom pre 2.8.7 ovo ne pokazuju.
 
 - **Pretraga** — ukucajte u **Pretraži u dnevnicima…** da označite poklapanja, a između njih se krećete strelicama.
 - **Filtri** — dodajte svoje tekstualne filtere, ili izaberite iz **Unapred podešenih filtera**: svoj ID čvora, adresu za emitovanje `!ffffffff`, `decoded`, današnji datum i svaki naziv porta. Prekidač poklapanja prebacuje između poklapanja sa bilo kojim filterom i poklapanja sa svima.
-- **Podešavanja** — ikonica zupčanika prikazuje **Čuvaj dnevnike mreže**, što uključuje ili isključuje upis paketa u dnevnik, i **Period čuvanja MeshLog-a**, od jednog sata do godinu dana, ili **Nikad ne briši dnevnike**.
-- **Obriši dnevnike** — ikonica za brisanje uklanja sve sačuvane pakete, nakon potvrde.
+- **Settings** — zupčanik prikazuje **Packet log**: od jednog sata do godinu dana, **Keep forever** ili **Don't store**. Poslednja opcija, posle potvrde, briše sačuvane pakete svih radija i ne čuva nove. Ponovni izbor perioda uključuje dnevnik ponovo. Grafikoni čvorova, tragovi pozicija i traceroute se grade iz ovog dnevnika.
+- **Clear Logs** — ikona za brisanje uklanja sačuvane pakete svih radija, posle potvrde. Novi paketi se i dalje čuvaju.
+
+U aplikacijama za Android i računar svaki radio ima svoj dnevnik paketa. **Clear Logs** i **Don't store** brišu sve. Kraći period odmah važi za radio koji koristite, a za dnevnik drugog radija u roku od oko sat vremena posle prelaska na njega.
 
 ## Pregled dnevnika aplikacije
 
@@ -64,6 +66,8 @@ Ogledanje zahteva firmver noviji od 2.8.2 na čvoru koji radi sa BaseUI. Čvorov
 ## Izvoz
 
 Dodirnite ikonicu **preuzimanja** da sačuvate tekuće dnevnike u datoteku. Aplikacija prvo prikazuje upozorenje o tome šta datoteka sadrži — potvrdite ga, pa izaberite gde datoteka ide preko sistemskog birača datoteka. Datoteka nosi naziv s vremenskom oznakom (na primer `meshtastic_logcat_20260701_143312.txt`), pa se ponovni izvozi nikad ne prepisuju. Isto upozorenje štiti i izvoz sa kartice **Paketi**. Posle upozorenja aplikacija pita za format: tekst ili JSON (isti podaci, bez ključeva i lozinki, u strukturisanom obliku), za dnevnike paketa, dnevnike uređaja i logcat.
+
+Veliki dnevnik paketa treba vremena da se sačuva. Ako se izvoz **Packets** zaustavi na pola, fajl se završava sa **Export stopped early: older entries are missing**. Izvezite ponovo da biste dobili ceo dnevnik.
 
 Priložite tu datoteku uz izveštaj (vidite gore gde se šalje).
 

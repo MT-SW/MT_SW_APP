@@ -2,7 +2,7 @@
 title: Connessioni
 parent: Guida utente
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Collega il telefono, il computer o il browser a un nodo della mesh tramite Bluetooth, USB, TCP/IP o WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Alcuni nodi hanno un codice di connessione, stampato su un'etichetta o mostrato 
 
 Un codice letto che non è un codice di connessione della mesh, oppure che ha un indirizzo che l'app non può usare, mostra "Questo codice non è un codice di connessione della mesh." e non collega nulla. Un indirizzo di rete richiede un host, e un indirizzo USB richiede un nome di porta. Un PIN nel codice che non sia di sei cifre da 100000 a 999999 (quindi senza zero iniziale) viene ignorato, e l'abbinamento lo chiede come al solito.
 
-Per creare un codice di connessione per il nodo a cui sei collegato, tocca **Stampa etichetta** nella scheda della connessione. Stampa un'etichetta di connessione su una stampante di etichette Niimbot D110 o B1, nello stesso modo in cui un [contatto viene stampato come cartellino](nodes#stampa-di-un-cartellino-con-il-nome), con i nomi del nodo accanto al codice sotto una fascia SCAN TO CONNECT su ogni formato di etichetta. La riga in basso spiega come la scansione collega (Bluetooth, Wi-Fi o Ethernet, con "PIN" quando il codice lo contiene) e aggiunge l'ID del nodo dove ci sta; la scheda di una B1 ha l'ID del nodo su una riga propria. Il pulsante compare su un telefono Android con Bluetooth, per un nodo collegato via Bluetooth o rete; una connessione USB non ha alcun codice da condividere.
+Per creare un codice di connessione per il nodo a cui sei connesso, tocca **Stampa etichetta** sulla scheda di connessione. Stampa un'etichetta di connessione su una stampante di etichette Niimbot D110 o B1, nello stesso modo in cui un [contatto viene stampato come badge](nodes#printing-a-name-tag), con i nomi del nodo accanto al codice sotto una fascia SCAN TO CONNECT su tutte le lunghezze di etichetta. La riga in basso indica come la scansione stabilisce la connessione (Bluetooth, Wi-Fi o Ethernet, con «PIN» quando il codice ne contiene uno) e aggiunge l'ID del nodo dove c'è spazio; la scheda della B1 ha l'ID del nodo su una riga propria, e la sua etichetta da 70 mm indica come la scansione stabilisce la connessione sotto il nome breve, con l'ID del nodo nella striscia lungo il fondo. Il pulsante compare su un telefono Android con Bluetooth, per un nodo connesso via Bluetooth o rete; una connessione USB non ha codice da condividere.
 
 > 🔒 **Sicurezza:** Quando il nodo è collegato via Bluetooth e abbina con un PIN fisso da 100000 a 999999, il codice contiene quel PIN, e chiunque scansiona l'etichetta può abbinarsi al nodo. Disattiva **Includi il PIN di abbinamento** nel foglio di stampa per stampare solo l'indirizzo. Il PIN non viene mai stampato come testo, e l'app non lo imposta né lo cambia mai. Un nodo collegato via rete, oppure uno che abbina con un PIN casuale o senza PIN, riceve un codice senza PIN.
 
@@ -198,6 +198,8 @@ Quando ti colleghi a un nodo con la modalità trasparente attiva, l'app mostra u
 Mentre la modalità trasparente è attiva, la composizione dei messaggi viene sostituita da una riga che dice che l'invio è disattivato, e un reinvio o una reazione vengono rifiutati per lo stesso motivo. Anche una risposta scritta da una notifica di messaggio viene rifiutata, e una notifica spiega perché.
 
 Puoi cambiare l'impostazione anche in **Impostazioni → LoRa**, nella scheda **Avanzate**, per il nodo a cui sei collegato. Spegnerla lì viene confermato allo stesso modo: l'avviso rilegge l'impostazione e riporta il risultato. Accenderla viene confermato anche: il salvataggio termina quando il nodo riporta la modalità trasparente attiva. Il firmware che non supporta la modalità trasparente ignora l'impostazione, e il salvataggio lo dice.
+
+Sostituire i canali da un link o un codice QR, oppure importare un file di configurazione, lascia la modalità trasparente com'è sul nodo.
 
 ## Notifiche adattive
 

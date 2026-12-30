@@ -2,7 +2,7 @@
 title: Jurnalele de depanare
 parent: Ghidul utilizatorului
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Deschideți **Panoul de depanare** din **Setări → Avansate → Panoul de depa
 
 Dacă deschideți o sesizare, exportați jurnalele (consultați [Exportarea](#exportarea)) și atașați fișierul `.txt` la raport: raportați erorile MT_SW prin **Setări → Raportați o eroare sau o idee** (serverul nostru Discord, grupurile și rețeaua mesh); doar dacă eroarea apare și în aplicația originală o puteți raporta pe [lista de probleme Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). O captură de jurnal care acoperă momentul problemei transformă „nu funcționează” într-o problemă pe care un dezvoltator o poate urmări efectiv.
 
-## Cele două file
+## Cele trei file
 
 Panoul de depanare are patru file (**Jurnalele dispozitivului** este o adăugire MT_SW):
 
@@ -32,12 +32,14 @@ Filele **Pachete** și **Jurnalele aplicației** au fiecare propriul buton de **
 
 ## Vizualizarea pachetelor
 
-Fila **Pachete** listează fiecare pachet înregistrat; atingeți unul pentru a-l extinde, inclusiv conținutul său decodat, acolo unde există.
+Fila **Packets** listează fiecare pachet înregistrat; atingeți unul pentru a-l extinde, inclusiv conținutul decodat, dacă există. Sub tipul lui, o intrare arată cum a fost conectat radioul (**Bluetooth**, **Network**, **Serial** sau **Demo Mode**) și când a început conexiunea, iar pentru un pachet auzit de radio înainte de conectarea aplicației apare **Replayed by the radio**. Intrările înregistrate de o versiune anterioară 2.8.7 nu afișează aceste date.
 
 - **Căutare** — scrieți în **Căutați în jurnale…** pentru a evidenția potrivirile și treceți între ele cu săgețile.
 - **Filtre** — adăugați propriile filtre de text sau alegeți din **Filtre prestabilite**: ID-ul propriului nod, adresa de difuzare `!ffffffff`, `decoded`, data de azi și fiecare nume de port. Comutatorul de potrivire alternează între a se potrivi cu oricare filtru și a se potrivi cu toate.
-- **Setări** — pictograma roții dințate arată **Stocați jurnalele mesh**, care pornește sau oprește scrierea pachetelor în jurnal, și **Perioada de păstrare a jurnalului MeshLog**, de la o oră la un an, sau **Nu șterge niciodată jurnalele**.
-- **Ștergeți jurnalele** — pictograma de ștergere elimină toate pachetele stocate, după confirmare.
+- **Settings** (Setări) — pictograma roată arată **Packet log** (Jurnal pachete): de la o oră la un an, **Keep forever** (Păstrează mereu) sau **Don't store** (Nu stoca). Aceasta din urmă șterge, după confirmare, pachetele salvate ale tuturor radiourilor și nu mai salvează altele noi. Alegerea din nou a unei perioade reactivează jurnalul. Graficele nodurilor, traseele de poziție și traceroute-urile se construiesc din acest jurnal.
+- **Clear Logs** (Șterge jurnalele) — pictograma de gunoi șterge, după confirmare, pachetele salvate ale tuturor radiourilor. Pachetele noi se salvează în continuare.
+
+În aplicațiile Android și desktop, fiecare radio are propriul jurnal de pachete. **Clear Logs** și **Don't store** le șterg pe toate. O perioadă mai scurtă se aplică imediat radioului pe care îl folosiți și jurnalului altui radio, în aproximativ o oră de la trecerea la el.
 
 ## Vizualizarea jurnalelor aplicației
 
@@ -64,6 +66,8 @@ Oglindirea necesită un firmware mai nou de 2.8.2 pe un nod care rulează BaseUI
 ## Exportarea
 
 Atingeți pictograma **descărcare** pentru a salva jurnalele curente într-un fișier. Aplicația afișează mai întâi un avertisment despre conținutul fișierului — confirmați-l, apoi alegeți unde se salvează fișierul prin selectorul de fișiere al sistemului. Fișierul are un nume cu data și ora (de exemplu `meshtastic_logcat_20260701_143312.txt`), ca exporturile repetate să nu se suprascrie niciodată. Același avertisment protejează și exportul din fila **Pachete**. După avertisment, aplicația cere formatul: text sau JSON (aceleași date, fără chei și parole, într-o formă structurată), pentru jurnalele de pachete, jurnalele dispozitivului și logcat.
+
+Un jurnal mare de pachete durează ceva până se salvează. Dacă un export **Packets** se oprește la jumătate, fișierul se termină cu **Export stopped early: older entries are missing** (Export oprit devreme: lipsesc intrările mai vechi). Exportați din nou pentru a obține tot jurnalul.
 
 Atașați acel fișier la raport (vezi mai sus unde să-l trimiteți).
 

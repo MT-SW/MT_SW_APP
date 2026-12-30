@@ -2,7 +2,7 @@
 title: Aplikasyon òdinatè a
 parent: Gid Itilizatè
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Enstale epi itilize aplikasyon Òdinatè MT_SW la sou Linux, macOS ak Windows — koneksyon, menm fonksyon yo, ak rakourci klavye.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Paj sa a kouvri enstalasyon aplikasyon òdinatè MT_SW la, konekte yon nœud, ak
 ### Linux
 
 - Telechaje pakè `.deb`, `.rpm` oswa `.AppImage` la soti nan [paj lage yo](https://github.com/meshtastic/Meshtastic-Android/releases). Chak vini nan yon vèsyon x86_64 ak yon vèsyon arm64 (aarch64).
-- `.deb` la rekòmande pakè `fonts-noto-color-emoji`. Emoji yo desine ak polis sistèm nan, kidonk sou yon òdinatè minimal ki pa gen polis emoji koulè, tankou Raspberry Pi OS, enstale l oswa emoji yo parèt kòm bwat. `.rpm` ak `.AppImage` pa gen rekòmandasyon sa a.
+- `.deb` la rekòmande pakè `fonts-noto-color-emoji`. Emoji yo desine ak polis sistèm nan, kidonk sou yon bi-raso minimal san polis emoji koulè, tankou Raspberry Pi OS, enstale l, sinon emoji yo parèt kòm bwat. Li rekòmande tou `libnotify4`, ke notifikasyon bi-raso yo bezwen. `.rpm` ak `.AppImage` pa gen rekòmandasyon sa yo.
 - Oswa enstale soti nan Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Oswa konstwi soti nan sous kòd la ak `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Kondisyon:
 - Gen kèk fonksyon espesifik a Android (widget yo, kanal notifikasyon espesifik) ki pa disponib
 - Pèfòmans ka varye sou materyèl ki gen ti resous k ap mache ak Compose Desktop. Aplikasyon an ka itilize jiska 90% RAM machin nan pou tas memwa li (modèl asistan an ak kat yo bezwen plas); JVM pran sèlman sa li reyèlman itilize
 - Bonding BLE pa sipòte sou òdinatè (jimelaj mache san bonding)
+
+## Si aplikasyon an pa kòmanse
+
+Chak lansman ekri yon nouvo `startup.log` nan dosye done MT_SW la (dosye kote aplikasyon an kenbe done li yo). Li fè lis vèsyon aplikasyon an, sistèm eksplwatasyon an, ak etap demaraj aplikasyon an te rive. Si yon erè kanpe aplikasyon an, yon mesaj di kòz la ak fichye a.
+
+Mete `startup.log` nan rapò ou sou [trakè pwoblèm yo](https://github.com/MT-SW/MT_SW_APP/issues). Kopye l anvan ou lanse aplikasyon an ankò, paske pwochen lansman an ranplase l.
 
 ## Tèm ki gen rapò
 

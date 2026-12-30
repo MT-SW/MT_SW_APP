@@ -2,7 +2,7 @@
 title: Debug Logs
 parent: User Guide
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
 
 If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report: report MT_SW bugs through **Settings → Report a bug or idea** (our Discord, groups and the mesh); only when the bug also happens in the original app can you report it on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
 
-## The two tabs
+## The three tabs
 
 The Debug Panel has four tabs (**Device logs** is an MT_SW addition):
 
@@ -32,12 +32,14 @@ The **Packets** and **App logs** tabs each have their own **export** button and 
 
 ## Viewing packets
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one. Under its type, an entry shows how the radio was connected (**Bluetooth**, **Network**, **Serial** or **Demo Mode**) and when that connection started, and **Replayed by the radio** on a packet the radio heard before the app connected. Entries logged by a version before 2.8.7 do not show these.
 
 - **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
 - **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Settings** — the gear icon shows **Packet log**: from one hour to a year, **Keep forever**, or **Don't store**, which deletes the stored packets of every radio, after you confirm, and saves no new ones. Choosing a period again turns the log back on. Node charts, position tracks and traceroutes are built from this log.
+- **Clear Logs** — the delete icon removes the stored packets of every radio, after you confirm. New packets are still saved.
+
+In the Android and desktop apps, each radio has its own packet log. **Clear Logs** and **Don't store** clear them all. A shorter period applies to the radio you are using at once, and to another radio's log within about an hour of switching to it.
 
 ## Viewing app logs
 
@@ -64,6 +66,8 @@ Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes
 ## Exporting
 
 Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export. After the warning the app asks for the format: text or JSON (the same data, without keys and passwords, in a structured form), for the packet logs, the device logs and the logcat.
+
+A large packet log takes a while to save. If a **Packets** export stops partway, the file ends with **Export stopped early: older entries are missing**. Export again to get the whole log.
 
 Attach that file to your report (see above where to send it).
 

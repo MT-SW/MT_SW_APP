@@ -2,7 +2,7 @@
 title: Dzienniki debugowania
 parent: Przewodnik użytkownika
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Przeglądaj i eksportuj własne dzienniki debugowania aplikacji z wnętrza aplikacji oraz dołącz zrzut do zgłoszenia na GitHubie, aby pomóc w diagnozie błędów — bez adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Otwórz **Panel debugowania** w **Ustawienia → Zaawansowane → Panel debugowa
 
 Jeśli zgłaszasz problem, wyeksportuj dzienniki (zobacz [Eksportowanie](#exporting)) i dołącz plik `.txt` do zgłoszenia: błędy MT_SW zgłaszaj przez **Ustawienia → Zgłoś błąd lub pomysł** (nasz Discord, grupy i sieć mesh); tylko gdy błąd występuje także w oryginalnej aplikacji, możesz go zgłosić w [systemie zgłoszeń Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Zrzut dzienników obejmujący moment wystąpienia problemu zamienia „to nie działa” w coś, co programista faktycznie może wyśledzić.
 
-## Dwie zakładki
+## Trzy zakładki
 
 Panel debugowania ma cztery zakładki (**Logi urządzenia** to dodatek MT_SW):
 
@@ -32,12 +32,14 @@ Zakładki **Pakiety**, **Dzienniki aplikacji** i **Logi urządzenia** mają wła
 
 ## Przeglądanie pakietów
 
-Zakładka **Pakiety** pokazuje listę zapisanych pakietów; dotknij jednego, aby go rozwinąć — razem ze zdekodowaną zawartością, jeśli jest.
+Zakładka **Pakiety** pokazuje listę zapisanych pakietów; dotknij jednego, aby go rozwinąć — razem ze zdekodowaną zawartością, jeśli jest. Pod typem wpisu widać, jak było połączone urządzenie (**Bluetooth**, **Sieć**, **Port szeregowy** albo **Tryb demonstracyjny**) i kiedy to połączenie się zaczęło, a przy pakiecie odebranym przez urządzenie przed połączeniem aplikacji — **Ponownie przesłane przez urządzenie**. Wpisy zapisane przez wersję starszą niż 2.8.7 tego nie pokazują.
 
 - **Szukaj** — wpisz tekst w polu **Szukaj w logach…**, aby podświetlić trafienia, i przechodź między nimi strzałkami.
 - **Filtry** — dodaj własne filtry tekstowe albo wybierz z **Gotowych filtrów**: identyfikator Twojego węzła, adres rozgłoszeniowy `!ffffffff`, `decoded`, dzisiejsza data i nazwa każdego portu. Przełącznik dopasowania wybiera, czy pakiet ma pasować do dowolnego filtra, czy do wszystkich naraz.
-- **Ustawienia** — ikona koła zębatego pokazuje **Zapisuj logi sieci mesh**, który włącza lub wyłącza zapisywanie pakietów do dziennika, oraz **Czas przechowywania logów**, od jednej godziny do roku, albo **Nigdy nie usuwaj logów**.
-- **Wyczyść logi** — ikona kosza usuwa wszystkie zapisane pakiety, po Twoim potwierdzeniu.
+- **Ustawienia** — ikona koła zębatego pokazuje **Log pakietów**: od jednej godziny do roku, bez usuwania albo **Nie zapisuj**, które po potwierdzeniu usuwa zapisane pakiety wszystkich urządzeń i nie zapisuje nowych. Wybranie czasu przechowywania włącza log z powrotem. Z tego logu powstają wykresy węzłów, ślady pozycji i trasy.
+- **Wyczyść logi** — ikona kosza po potwierdzeniu usuwa zapisane pakiety wszystkich urządzeń. Nowe pakiety nadal są zapisywane.
+
+W aplikacji na Androida i na komputer każde urządzenie ma własny log pakietów. **Wyczyść logi** i **Nie zapisuj** czyszczą wszystkie. Krótszy czas przechowywania działa od razu dla używanego urządzenia, a dla logu innego urządzenia w ciągu około godziny od przełączenia się na nie.
 
 ## Przeglądanie dzienników aplikacji
 
@@ -64,6 +66,8 @@ Lustro wymaga firmware nowszego niż 2.8.2 na węźle z BaseUI. Węzłów z InkH
 ## Eksportowanie
 
 Dotknij ikony **pobierania**, aby zapisać bieżące dzienniki do pliku. Aplikacja najpierw pokazuje ostrzeżenie o zawartości pliku — potwierdź je, a następnie wybierz miejsce zapisu w systemowym selektorze plików. Plik ma w nazwie znacznik czasu (na przykład `meshtastic_logcat_20260701_143312.txt`), więc kolejne eksporty nigdy się nie nadpisują. To samo ostrzeżenie chroni eksport z zakładki **Pakiety**. Po ostrzeżeniu aplikacja pyta o format: tekst albo JSON (te same dane, bez kluczy i haseł, w uporządkowanej formie), dla logów pakietów, logów urządzenia i logcata.
+
+Zapisanie dużego logu pakietów chwilę trwa. Jeśli eksport z zakładki **Pakiety** przerwie się w połowie, na końcu pliku jest informacja, że starszych wpisów brakuje. Wyeksportuj jeszcze raz, żeby dostać cały log.
 
 Dołącz ten plik do zgłoszenia na GitHubie.
 

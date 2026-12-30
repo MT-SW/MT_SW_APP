@@ -2,7 +2,7 @@
 title: Nodes
 parent: Gebruikershandleiding
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Blader door, filter en sorteer mesh-nodes — bekijk details, signaalkwaliteit, rollen en snelle acties.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Je eigen contact op deze manier delen markeert het als persoonlijk geverifieerd,
 
 Op een Android-telefoon met Bluetooth drukt **Label afdrukken** in hetzelfde dialoogvenster het contact af als naamlabel op een Niimbot D110-labelprinter met 12 mm stanslabels, of op een Niimbot B1 met 50 mm brede stanslabels. Het label bevat de QR-code van het contact, de korte en lange naam, en het node-ID. Op een D110 staat een korte naam die uit één emoji bestaat rechts als een speldje, en wordt de lange naam de grote regel.
 
-Het afdrukvenster toont het label zoals het wordt afgedrukt. Kies **Labellengte** om bij de rol te passen: 30 mm of 40 mm op een D110, waarbij een label van 40 mm een kopband toevoegt, en 30 mm, 50 mm rond of 80 mm op een B1. Een B1 drukt een kaart af met een kopband bovenaan, de namen en het node-ID links en de QR-code rechts; de kaart van 80 mm is dezelfde, maar groter. Een rond label heeft de band bovenaan, de korte naam boven de QR-code, en de lange naam en het node-ID eronder. Het venster legt het label voor de D110 uit totdat een B1 is verbonden, en vanaf dat moment voor de laatst gebruikte printer. Zet de printer aan, sluit de Niimbot-app als die open staat, en tik op de printer wanneer die onder **Printer** verschijnt; tik daarna op **Afdrukken**. De app onthoudt de lengte en de printer, en verbindt de volgende keer weer met die printer als die aan staat en het venster open is. De printer heeft zijn eigen Bluetooth-verbinding, dus je node blijft verbonden.
+Het printvel toont het label zoals het wordt afgedrukt. Kies **Label length** (Labellengte) passend bij de rol: 30 mm of 40 mm op een D110, waarbij een 40 mm-label een kopband toevoegt, en 30 mm, 50 mm rond, 70 mm of 80 mm op een B1. Een B1 drukt een kaart met een kopband bovenaan af, de namen en het node-ID links en de QR-code rechts; de 80 mm-kaart is hetzelfde, maar groter. Een rond label heeft het kopband bovenaan, de korte naam boven de QR-code, en de lange naam en het node-ID eronder. Een 70 mm-label wordt afgedrukt als een plakbare naamsticker: de woorden in het kopband groot bovenaan, de lange naam eronder, de korte naam groot naast de QR-code, en het node-ID in een strook langs de onderkant. Het vel legt het label voor de D110 uit totdat een B1 is verbonden, en vanaf dan voor de laatst gebruikte printer. Zet de printer aan, sluit de Niimbot-app als die open is, en tik op de printer wanneer die onder **Printer** verschijnt, tik dan op **Print** (Afdrukken). De app onthoudt de lengte en de printer en verbindt de volgende keer dat die aan staat en het vel open is weer met die printer. De printer heeft een eigen Bluetooth-verbinding, dus je node blijft verbonden.
 
 Een lange naam die de QR-code te dicht zou maken om te scannen, wordt alleen binnen de code ingekort, niet op het label. Een naam die niet op het label past, wordt afgekapt met een beletselteken (…). Wanneer de printer stopt, zegt het venster waarom, zoals een open klep of geen labels.
 

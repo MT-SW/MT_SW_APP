@@ -2,7 +2,7 @@
 title: Переклад додатка
 parent: Посібник користувача
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Як додаток і його документація перекладаються через Crowdin, а також рекомендації щодо участі в перекладі.
 aliases:
   - translate

@@ -2,7 +2,7 @@
 title: Połączenia
 parent: Przewodnik użytkownika
 nav_order: 2
-last_updated: 2026-11-21
+last_updated: 2026-12-25
 description: Połącz telefon lub komputer z radiem przez Bluetooth, USB, TCP/IP lub WebSocket.
 aliases:
   - bluetooth
@@ -71,6 +71,8 @@ Po połączeniu z takim urządzeniem aplikacja pokazuje komunikat z dwoma przyci
 - **Zostaw włączony** zamyka komunikat. Na karcie **Połącz** zostaje informacja **Tryb przezroczysty jest włączony**; dotknij jej, aby otworzyć komunikat ponownie.
 
 Przy włączonym trybie nie można wysyłać wiadomości ani reakcji. Ustawienie można też zmienić w **Ustawienia → LoRa**, na karcie ustawień zaawansowanych.
+
+Zastąpienie kanałów z linku lub kodu QR albo import pliku konfiguracji nie zmienia trybu przezroczystego w urządzeniu.
 
 ### Stan połączenia
 

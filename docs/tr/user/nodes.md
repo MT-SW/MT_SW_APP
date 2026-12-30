@@ -2,7 +2,7 @@
 title: Düğümler
 parent: Kullanım Kılavuzu
 nav_order: 4
-last_updated: 2026-12-22
+last_updated: 2026-12-25
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -185,7 +185,7 @@ Kendi kişinizi bu şekilde paylaşmak, onu yüz yüze doğrulanmış olarak iş
 
 Bluetooth'lu bir Android telefonda aynı penceredeki **Etiket yazdır** seçeneği, kişiyi 12 mm kesim etiketleri yüklü bir Niimbot D110 etiket yazıcısında ya da 50 mm genişliğinde kesim etiketleri yüklü bir Niimbot B1'de ad etiketi olarak yazdırır. Etiket, kişinin QR kodunu, kısa ve uzun adını ve düğüm kimliğini taşır. D110'da tek emojiden oluşan kısa ad sağda bir iğne gibi durur ve uzun ad büyük satır olur.
 
-Yazdırma sayfası etiketin nasıl basılacağını gösterir. Rulonuza uyması için **Etiket uzunluğu** seçin: D110'da 30 mm ya da 40 mm (40 mm etikette bir başlık şeridi eklenir), B1'de 30 mm, 50 mm yuvarlak ya da 80 mm. B1, üst kenarında bir başlık şeridi bulunan bir kart basar; sol tarafta adlar ve düğüm kimliği, sağda QR kodu bulunur; 80 mm kart aynısıdır, yalnızca daha büyüktür. Yuvarlak etiketin üst kenarında şerit, şerit altında kısa ad ile QR kodu, onların altında da uzun ad ve düğüm kimliği bulunur. B1 bağlanana kadar sayfa etiketi D110 için düzenler; bundan sonra en son kullanılan yazıcıya göre düzenler. Yazıcıyı açın, açıksa Niimbot uygulamasını kapatın, ortaya çıktığında yazıcıya **Yazıcı** altında dokunun ve sonra **Yazdır**'a dokunun. Uygulama uzunluğu ve yazıcıyı hatırlar; sayfa açıkken yazıcı bir sonraki sefer açıldığında ona yeniden bağlanır. Yazıcının kendi Bluetooth bağlantısı vardır, bu yüzden düğümünüz bağlı kalır.
+Yazdırma sayfası etiketi basılacağı gibi gösterir. Rulonuza uyması için **Label length** seçin: D110'da 30 mm veya 40 mm (40 mm etiket bir başlık bandı ekler), B1'de 30 mm, 50 mm yuvarlak, 70 mm veya 80 mm. Bir B1, üstte başlık bandı, solda adlar ve nod kimliği, sağda QR kodu olan bir kart basar; 80 mm kart aynısının daha büyük halidir. Yuvarlak etiketin üstünde bant, QR kodunun üstünde kısa ad, altında ise uzun ad ve nod kimliği bulunur. 70 mm etiket, yapışkanlı bir isim etiketi gibi basılır: bandın sözcükleri üstte büyük, altlarında uzun ad, QR kodunun yanında büyük kısa ad ve alt kenarda bir şeritte nod kimliği. Bir B1 bağlanana kadar sayfa etiketi D110 için düzenler; bundan sonra en son kullanılan yazıcı için düzenler. Yazıcıyı açın, açıksa Niimbot uygulamasını kapatın, **Printer** altında göründüğünde yazıcıya dokunun, ardından **Print** düğmesine dokunun. Uygulama uzunluğu ve yazıcıyı hatırlar; sayfa açıkken yazıcı açıldığında o yazıcıya yeniden bağlanır. Yazıcının kendi Bluetooth bağlantısı vardır, bu yüzden nodunuz bağlı kalır.
 
 QR kodunu okunamayacak kadar yoğunlaştıracak uzun bir ad yalnızca kodun içinde kısaltılır, etikette değil. Etikete sığmayacak bir ad üç nokta (…) ile kesilir. Yazıcı durduğunda sayfa nedenini gösterir; örneğin kapak açık ya da etiket yok.
 

@@ -2,7 +2,7 @@
 title: MQTT
 parent: Guia do usuário
 nav_order: 11
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 description: Conecte sua malha à internet — configuração do broker MQTT, camadas de criptografia e relatórios de mapa.
 aliases:
   - mqtt
@@ -79,6 +79,8 @@ O localizador apenas se inscreve e não publica nada. Escolher um tópico preenc
 Se o seu nó não tem acesso próprio à internet, ele pode usar o aplicativo como gateway MQTT. Ative **MQTT ativado** e **Proxy de cliente MQTT** na configuração do módulo. O aplicativo então retransmite o tráfego MQTT entre o nó e o broker pela conexão de internet do seu celular ou computador.
 
 A chave **Proxy MQTT neste aplicativo**, no topo da tela de configurações do MQTT, mostra se este relay está em execução e permite cortá-lo (ou reiniciá-lo) imediatamente, sem editar e salvar de novo a configuração MQTT do nó. Um tópico raiz com `+` ou `#` interrompe o relay, com a mensagem **MQTT parado: o tópico raiz contém + ou #. Remova-o nas configurações de MQTT.** Remova o caractere, salve as configurações de MQTT e ligue o relay de novo quando o nó reconectar.
+
+No Android, o app mantém o celular acordado enquanto o relay está conectado ao broker, para que as mensagens continuem sendo repassadas com a tela desligada. Isso consome mais bateria. Desligue a chave quando não precisar do relay.
 
 ### Broker público padrão
 

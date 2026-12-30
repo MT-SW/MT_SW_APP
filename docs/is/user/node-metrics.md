@@ -2,7 +2,7 @@
 title: Mælikvarðar hnúta
 parent: Notendahandbók
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Grunnupplýsingar um rekstur sem hver hnútur skilar:
 
 Device Metrics hefur engin kort á upplýsingaskjá hnútsins. Notaðu línuritshnappinn á línu þess til að opna skjá Device Metrics, þar sem hleðslustig rafhlöðu, spenna, ChUtil og AirUtil eru teiknuð yfir tíma og hver mæling — þar á meðal keyrslutími — er skráð með tímastimpli undir. Veldu tímabil efst á skjánum, og notaðu vistunartáknið á efstu stikunni til að flytja út sýnilega sögu sem CSV.
 
-> 💡 **Ábending:** Þar sem flokkur sýnir kort — Environment, Air Quality og Power — skaltu halda inni korti til að afrita gildi þess á klippiborðið. Á línuritsskjá zoomar þú inn á tímaásinn með því að klípa.
+Töflur, listar og útflutningur á fjarmælingum ná yfir nýjustu 10.000 mælingarnar sem pakkaskráin geymir fyrir hnút. Umfram það segir **Allt** það undir tímabilunum.
+
+> 💡 **Ábending:** Þar sem flokkur sýnir spjöld (Umhverfi, Loftgæði og Orka) haltu inni spjaldi til að afrita gildið á klippiborðið. Á grafskjá, klíptu til að þysja tímaásinn. Brot í línu þýðir að hnúturinn var hljóður lengur en venjulega, og punktur er mæling með broti beggja vegna.
 
 ## Environment Metrics
 
@@ -58,7 +60,7 @@ Gögn frá umhverfisskynjurum (krefst samhæfðs vélbúnaðar):
 | Gas Resistance | BME680 |
 | IAQ (Air Quality) | BME680 |
 
-Umhverfismælingar eru settar á línurit yfir tíma, eitt línurit fyrir hverja einingu, staflað: hitastig, raki, þrýstingur, og hver önnur mæling sem hnúturinn skilar fær sitt eigið línurit með einingunni á Y-ásnum. Raki og jarðvegsraki fara frá 0 til 100%. Eining án gagna fær ekkert línurit.
+Umhverfismælingar eru sýndar á línuriti yfir tíma, eitt línurit fyrir hverja einingu, staflað: hitastig, raki, þrýstingur og hver önnur mæling sem hnúturinn skilar fær sitt eigið línurit með einingunni á Y-ásnum. Raki og jarðvegsraki eru á bilinu 0 til 100%. Eining án gagna fær ekkert línurit. Gasviðnám er í kΩ og er slökkt á meðan hnúturinn skilar IAQ, sem er reiknað út frá því. Pikkaðu á flöguna til að birta það.
 
 Vísitalan **IAQ (Indoor Air Quality)** frá BME680 er eitt gildi á bilinu 0–500+ reiknað út frá gasviðnámi, og birtist á sjö þrepa kvarða. Hvert þrep hefur lit og merkimiða:
 
@@ -71,6 +73,8 @@ Vísitalan **IAQ (Indoor Air Quality)** frá BME680 er eitt gildi á bilinu 0–
 | 201–250 | Heavily Polluted |
 | 251–350 | Severely Polluted |
 | 351 og hærra | Extremely Polluted |
+
+IAQ-línuritið skyggir þessi bil á bak við línuna.
 
 Á upplýsingaskjá hnúts er reiturinn **IAQ** fremstur umhverfismælinganna. Hann sýnir gildið með merkimiða þrepsins, til dæmis **120 (Lightly Polluted)**, í lit þrepsins, með stiku sem sýnir hvar gildið liggur á kvarðanum. Ýttu á hann til að opna skýringuna.
 
@@ -96,7 +100,7 @@ Vísitölurnar koma fyrst, síðan CO₂, og síðan hrá svifryksgildi: AQI, VO
 | CO₂ temperature | °C / °F | Hitastig sem CO₂-skynjarinn sjálfur skilar (t.d. SCD4x) |
 | CO₂ humidity | % | Afstæður raki sem CO₂-skynjarinn skilar |
 
-CO₂-mælingar eru litmerktar eftir alvarleika svo þú getir lesið loftgæði í fljótu bragði:
+CO₂-mælingar eru litakóðaðar eftir alvarleika svo þú getir lesið loftgæði í fljótu bragði. Dökki hamurinn notar ljósari tóna af sömu litum:
 
 | Þrep | CO₂-svið (ppm) | Litur |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ CO₂-mælingar eru litmerktar eftir alvarleika svo þú getir lesið loftgæði
 Línan **Air-Quality Metrics** er alltaf skráð á upplýsingaskjá hnútsins; línuritshnappur hennar birtist þegar hnúturinn hefur skilað loftgæða-telemetry. Af Air Quality-skjánum getur þú:
 
 - Valið **tímabil** fyrir línuritin. Svifrykmælingar deila einum ási sem er kvarðaður þannig að núllmælingar sjást alltaf, og CO₂ hefur sinn eigin ás hægra megin svo hann geti ekki flatt þær út.
-- Síað með **mælikvarðaflísum** — aðeins mælikvarðar sem hafa gögn eru sýndir. Meðan skráin hefur AQI byrjar línuritið á vísitölunum og CO₂, og svifrykmælingarnar halda sig utan línuritsins og utan skráarfærslna sem hafa AQI. Flís sem þú kveikir eða slekkur á helst þannig þegar þú opnar skjáinn næst; skýringarflísar línurits Environment virka eins.
+- Síaðu með **mæliflögum** — aðeins mælingar sem hafa gögn eru sýndar. Á meðan skráin hefur AQI byrjar línuritið á vísitölunum og CO₂, og svifryksmælingar haldast utan línuritsins og utan skráðra færslna sem hafa AQI. Þegar AQI, VOC, NOx eða CO₂ er eitt á línuriti, skyggja alvarleikabil þess bakgrunninn. Flaga sem þú kveikir eða slekkur á helst þannig næst þegar þú opnar yfirlitið; skýringarflögur umhverfislínuritsins virka eins.
 - Ýtt á flísarnar **AQI**, **VOC Index** eða **NOx Index** á upplýsingaskjá hnútsins til að opna skýringu þeirra.
 - **Endurnýjað / beðið um** nýjustu loftgæða-telemetry.
 - **Flutt út sem CSV** til greiningar í töflureikni.
@@ -141,7 +145,7 @@ Gæði merkis eru metin út frá **SNR miðað við afkóðunarmörk virku LoRa-
 
 Sjá [Hvernig merkismælirinn virkar](signal-meter) fyrir ítarlega skýringu.
 
-Staðbundin tölfræði frá tengda hnútnum þínum birtist einnig í Signal Quality þegar hún er tiltæk. Þessar skrár innihalda hávaðagólf, umferðarteljara, endurvarpateljara, fjölda hnúta á netinu og keyrslutíma. Línuritið fyrir hávaðagólf notar brotna viðmiðunarlínu við −85 dBm til að greina annasamt útvarpsumhverfi.
+Staðbundin tölfræði frá tengda hnútnum birtist einnig í Merkisgæði þegar hún er tiltæk. Þessar skrár innihalda suðmörk, umferðarteljara, endurvarpsteljara, fjölda hnúta á netinu og spennutíma. Suðmarksrit notar brotna viðmiðunarlínu við −85 dBm til að hjálpa við að greina annasamt RF-umhverfi. Þar sem SNR er sýnt merkja merktar línur hvar einkunnirnar Góð, Sæmileg og Slæm byrja fyrir LoRa-forstillinguna þína.
 
 - **Request** — biðja tengda hnútinn um nýja skýrslu Local Stats telemetry
 - **Clear** — fjarlægja Local Stats-skrár fyrir þann hnút
@@ -198,7 +202,7 @@ Sýnir hvaða hnútar tiltekinn hnútur getur heyrt beint, sem er gagnlegt til a
 
 ## Host Metrics
 
-Hnútar sem keyra MT_SW á Linux-hýsli, svo sem Raspberry Pi, skila heilsu hýsilsins — lausu minni, lausu diskplássi, álagsmeðaltölum fyrir eina, fimm og fimmtán mínútur, og hversu lengi hýsillinn hefur verið í gangi. Línan **Host Metrics** er alltaf skráð; línuritshnappur hennar birtist þegar hnútur hefur skilað þeim.
+Hnútar sem keyra MT_SW á Linux-hýsingu, eins og Raspberry Pi, skila eigin heilsufari hýsingarinnar: lausu minni, lausu diskplássi, meðalálagi yfir eina, fimm og fimmtán mínútur og hversu lengi hýsingin hefur verið í gangi. Álagsstika er full við álag 1,00. Línan **Hýsingarmælingar** er alltaf á listanum; línuritshnappurinn birtist þegar hnútur hefur skilað þeim.
 
 ## PAX Metrics
 

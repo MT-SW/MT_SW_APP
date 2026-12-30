@@ -2,7 +2,7 @@
 title: 데스크톱 앱
 parent: 사용자 가이드
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ aliases:
 ### Linux
 
 - [릴리스 페이지](https://github.com/meshtastic/Meshtastic-Android/releases)에서 `.deb`, `.rpm`, 또는 `.AppImage` 패키지를 내려받으세요. 각각 x86_64와 arm64(aarch64) 빌드가 있습니다.
-- `.deb`는 `fonts-noto-color-emoji` 패키지를 권장합니다. 이모지는 시스템 글꼴로 그려지므로, 컬러 이모지 글꼴이 없는 최소 데스크톱(예: Raspberry Pi OS)에서는 이 패키지를 설치하세요. 그렇지 않으면 이모지가 네모로 보입니다. `.rpm`과 `.AppImage`에는 이런 권장 사항이 없습니다.
+- `.deb`는 `fonts-noto-color-emoji` 패키지를 권장합니다. 이모지는 시스템 글꼴로 그려지므로, Raspberry Pi OS처럼 컬러 이모지 글꼴이 없는 최소 데스크톱에서는 설치하지 않으면 이모지가 네모로 보입니다. 또한 데스크톱 알림에 필요한 `libnotify4`도 권장합니다. `.rpm`과 `.AppImage`에는 이러한 권장 사항이 없습니다.
 - 또는 Flathub에서 설치하세요: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - 또는 `./kotlin run -m desktopApp`을 사용해 소스에서 빌드하세요
 
@@ -148,6 +148,12 @@ cd Meshtastic-Android
 - 위젯이나 특정 알림 채널과 같은 일부 Android 전용 기능은 사용할 수 없습니다
 - 사양이 낮은 하드웨어에서 Compose Desktop을 실행하면 성능이 달라질 수 있습니다. 앱은 힙 메모리로 컴퓨터 RAM의 최대 90%까지 쓸 수 있습니다(AI 도우미의 모델과 지도에 공간이 필요합니다). JVM은 실제로 쓰는 만큼만 가져갑니다
 - 데스크톱에서는 BLE 본딩을 지원하지 않습니다(본딩 없이 페어링은 가능합니다)
+
+## 앱이 시작되지 않을 때
+
+실행할 때마다 MT_SW 데이터 폴더(앱이 데이터를 보관하는 폴더)에 새 `startup.log`가 기록됩니다. 앱 버전, 운영체제, 앱이 도달한 시작 단계가 적혀 있습니다. 오류로 앱이 멈추면 메시지에 원인과 파일이 표시됩니다.
+
+[이슈 트래커](https://github.com/MT-SW/MT_SW_APP/issues)에 보고할 때 `startup.log`를 첨부하세요. 다음 실행 시 파일이 교체되므로 앱을 다시 시작하기 전에 복사해 두세요.
 
 ## 관련 주제
 

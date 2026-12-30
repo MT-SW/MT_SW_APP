@@ -2,7 +2,7 @@
 title: Registros de depuración
 parent: Guía del usuario
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: Consulta y exporta los registros de depuración de la propia app desde dentro de la app, y adjunta una captura a un informe de error para diagnosticar fallos, sin necesidad de adb.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Abre el **Panel de depuración** desde **Ajustes → Avanzado → Panel de depur
 
 Si vas a abrir una incidencia, exporta tus registros (consulta [Exportar](#exportar)) y adjunta el archivo `.txt` a tu informe: los errores de MT_SW se notifican desde **Ajustes → Informar de un error o una idea** (nuestro Discord, los grupos y la malla); solo cuando el error también ocurre en la app original puedes informarlo en el [registro de incidencias de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una captura de registros que cubra el momento en que ocurrió el problema convierte "no funciona" en algo que un desarrollador puede seguir y localizar.
 
-## Las dos pestañas
+## Las tres pestañas
 
 El Panel de depuración tiene cuatro pestañas (**Registros del dispositivo** es una adición de MT_SW):
 
@@ -32,12 +32,14 @@ Las pestañas **Paquetes** y **Registros de la app** tienen cada una su propio b
 
 ## Ver paquetes
 
-La pestaña **Paquetes** muestra cada paquete registrado; toca uno para desplegarlo, incluido su contenido decodificado cuando lo hay.
+La pestaña **Paquetes** muestra cada paquete registrado; toca uno para desplegarlo, incluida su carga decodificada cuando la tiene. Debajo de su tipo, una entrada muestra cómo se conectó la radio (**Bluetooth**, **Network**, **Serial** o **Demo Mode**) y cuándo empezó esa conexión, y **Reproducido por la radio** en un paquete que la radio captó antes de que la app se conectara. Las entradas registradas por una versión anterior a la 2.8.7 no muestran esto.
 
 - **Buscar**: escribe en **Buscar en los registros…** para resaltar coincidencias, y muévete entre ellas con las flechas.
 - **Filtros**: añade tus propios filtros de texto o elige entre **Filtros predefinidos**: tu ID de nodo, la dirección de difusión `!ffffffff`, `decoded`, la fecha de hoy y cada nombre de puerto. El interruptor de coincidencia cambia entre coincidir con cualquier filtro o con todos.
-- **Ajustes**: el icono de engranaje muestra **Guardar registros de malla**, que activa o desactiva la escritura de paquetes en el registro, y **Tiempo de conservación de registros MeshLog**, de una hora a un año, o **No borrar nunca los registros**.
-- **Borrar registros**: el icono de papelera elimina todos los paquetes guardados, tras confirmarlo.
+- **Ajustes**: el icono de engranaje muestra **Registro de paquetes**: de una hora a un año, **Guardar siempre** o **No guardar**, que borra los paquetes guardados de todas las radios tras confirmarlo y no guarda ninguno nuevo. Elegir de nuevo un periodo vuelve a activar el registro. Los gráficos de nodos, las rutas de posición y los traceroutes se generan a partir de este registro.
+- **Borrar registros**: el icono de papelera elimina los paquetes guardados de todas las radios tras confirmarlo. Los paquetes nuevos se siguen guardando.
+
+En las apps de Android y de escritorio, cada radio tiene su propio registro de paquetes. **Borrar registros** y **No guardar** los borran todos. Un periodo más corto se aplica de inmediato a la radio que estás usando, y al registro de otra radio en un plazo de una hora aproximadamente tras cambiar a ella.
 
 ## Ver registros de la app
 
@@ -64,6 +66,8 @@ El espejo necesita un firmware más nuevo que 2.8.2 en un nodo con BaseUI. Los n
 ## Exportar
 
 Toca el icono de **descargar** para guardar los registros actuales en un archivo. La app muestra primero una advertencia sobre lo que contiene el archivo; confírmala y elige después dónde se guarda el archivo con el selector de archivos del sistema. El archivo lleva una fecha y hora en el nombre (por ejemplo `meshtastic_logcat_20260701_143312.txt`), así que las exportaciones repetidas nunca se sobrescriben. La misma advertencia protege la exportación de la pestaña **Paquetes**. Tras la advertencia, la app pide el formato: texto o JSON (los mismos datos, sin claves ni contraseñas, en forma estructurada), para los registros de paquetes, los registros del dispositivo y logcat.
+
+Un registro de paquetes grande tarda un poco en guardarse. Si una exportación de **Paquetes** se detiene a mitad, el archivo termina con **Exportación detenida antes de tiempo: faltan entradas antiguas**. Vuelve a exportar para obtener el registro completo.
 
 Adjunta ese archivo a tu informe (consulta arriba a dónde enviarlo).
 

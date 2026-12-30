@@ -496,4 +496,25 @@
     <string name="save_qr_image">Uložiť QR kód</string>
     <string name="qr_code_saved">QR kód uložený</string>
     <string name="qr_code_save_failed">QR kód sa nepodarilo uložiť</string>
+    <string name="a11y_node_muted">stlmené</string>
+    <string name="chart_series_summary">%1$s: posledná %2$s, najnižšia %3$s, najvyššia %4$s</string>
+    <string name="connection_phase_handshake_channels">Načítavajú sa kanály</string>
+    <string name="connection_phase_handshake_module_config">Načítava sa konfigurácia modulu</string>
+    <string name="connection_phase_handshake_nodes_of">Načítava sa zoznam uzlov (%1$d z %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Načítava sa zoznam uzlov (%1$d)</string>
+    <string name="debug_log_connected">Pripojené %1$s</string>
+    <string name="debug_log_replay">Zopakované rádiom</string>
+    <string name="debug_logcat_status_empty">Pre tento proces neboli zachytené žiadne záznamy aplikácie. Mohol sa reštartovať alebo sa záznamy mohli rotovať.</string>
+    <string name="debug_logcat_status_failed">Zachytávanie záznamov zlyhalo (návratový kód %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Zachytávanie záznamov sa skončilo skôr, ako sa výstup úplne prečítal. Záznamy nižšie môžu byť skrátené.</string>
+    <string name="debug_logcat_status_timed_out">Zachytávanie záznamov sa zastavilo skôr, ako logcat skončil. Záznamy nižšie môžu byť neúplné.</string>
+    <string name="debug_logcat_status_unstartable">Zachytávanie záznamov sa na tomto zariadení nepodarilo spustiť.</string>
+    <string name="discovery_export_failed">Hlásenie sa nepodarilo exportovať</string>
+    <string name="log_retention_off">Neukladať</string>
+    <string name="log_retention_off_confirm">Týmto sa natrvalo vymažú uložené záznamy paketov všetkých vašich rádií a zastaví sa ukladanie nových paketov. Grafy uzlov, stopy polohy a traceroute sa vytvárajú z týchto záznamov.</string>
+    <string name="metrics_export_failed">Export zlyhal</string>
+    <string name="metrics_export_failed_detail">Súbor sa nepodarilo zapísať.</string>
+    <string name="mqtt_server_not_mqtt">Server neodpovedal cez MQTT. Skontrolujte adresu brokera, port a nastavenie TLS.</string>
+    <string name="telemetry_history_cut">Zobrazujú sa najnovšie %1$d merania. Záznam paketov môže obsahovať staršie.</string>
+    <string name="traceroute_round_trip_description">Čas v sekundách medzi odoslaním požiadavky traceroute a prijatím odpovede.</string>
 </resources>

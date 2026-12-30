@@ -2,7 +2,7 @@
 title: Metriche del nodo
 parent: Guida utente
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Cruscotti di telemetria per ogni nodo della mesh — stato del dispositivo, sensori ambientali, qualità dell'aria, qualità del segnale, alimentazione, traccia percorso e cronologia della posizione.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Informazioni di base sul funzionamento inviate da ogni nodo:
 
 Le Metriche del dispositivo non hanno schede nella schermata di dettaglio del nodo. Usa il pulsante del grafico sulla loro riga per aprire la schermata Metriche del dispositivo, dove livello della batteria, tensione, ChUtil e AirUtil sono tracciati nel tempo e ogni lettura — tempo di attività incluso — è elencata con il suo orario sotto. Scegli un intervallo di tempo in alto nella schermata, e usa l'icona di salvataggio nella barra in alto per esportare la cronologia visibile come CSV.
 
-> 💡 **Suggerimento:** Dove una categoria mostra le schede — Ambiente, Qualità dell'aria e Alimentazione — tieni premuta una scheda per copiarne il valore negli appunti. Su una schermata con grafico, pizzica per ingrandire l'asse del tempo.
+I grafici, gli elenchi e le esportazioni della telemetria coprono le ultime 10.000 letture che il registro pacchetti conserva per un nodo. Oltre, **Tutti** lo segnala sotto gli intervalli di tempo.
+
+> 💡 **Suggerimento:** Dove una categoria mostra schede (Ambiente, Qualità dell'aria e Alimentazione), tieni premuta una scheda per copiarne il valore negli appunti. In una schermata di grafico, pizzica per ingrandire l'asse del tempo. Un'interruzione in una linea significa che il nodo è stato silenzioso più a lungo del solito, e un punto è una lettura con un'interruzione su entrambi i lati.
 
 ## Metriche ambientali
 
@@ -58,7 +60,7 @@ Dati dei sensori ambientali (richiede hardware compatibile):
 | Resistenza al gas | BME680 |
 | IAQ (qualità dell'aria) | BME680 |
 
-Le metriche ambientali sono tracciate nel tempo, un grafico per unità, impilati: temperatura, umidità, pressione, e ogni altra lettura inviata dal nodo ha il suo grafico con l'unità sull'asse Y. Umidità e umidità del suolo vanno da 0 a 100%. Un'unità senza dati non ha grafico.
+Le metriche ambientali sono rappresentate nel tempo, un grafico per unità, impilati: temperatura, umidità, pressione e ogni altra lettura che il nodo riporta hanno un grafico proprio, con l'unità sull'asse Y. Umidità e umidità del suolo vanno da 0 a 100%. Un'unità senza dati non ha grafico. La resistenza al gas è in kΩ e resta disattivata mentre il nodo riporta l'IAQ, che ne deriva. Tocca il suo chip per mostrarla.
 
 L'indice **IAQ (qualità dell'aria interna)** del BME680 è un unico valore da 0 a 500+ ricavato dalla resistenza al gas, mostrato su una scala di sette fasce. Ogni fascia ha un colore e un'etichetta:
 
@@ -71,6 +73,8 @@ L'indice **IAQ (qualità dell'aria interna)** del BME680 è un unico valore da 0
 | 201–250 | Fortemente inquinata |
 | 251–350 | Gravemente inquinata |
 | 351 e oltre | Estremamente inquinata |
+
+Il grafico IAQ colora queste fasce dietro la linea.
 
 Nella schermata di dettaglio del nodo, la scheda **IAQ** apre la lista delle letture ambientali. Mostra il valore con l'etichetta della sua fascia, per esempio **120 (Leggermente inquinata)**, nel colore della fascia, con una barra sfumata che indica dove cade il valore sulla scala. Toccala per aprire la legenda.
 
@@ -96,7 +100,7 @@ Gli indici vengono per primi, poi la CO₂, poi le letture grezze del particolat
 | Temperatura CO₂ | °C / °F | Temperatura riportata dal sensore di CO₂ stesso (per es. SCD4x) |
 | Umidità CO₂ | % | Umidità relativa riportata dal sensore di CO₂ |
 
-Le letture della CO₂ sono colorate in base alla gravità, così puoi leggere la qualità dell'aria a colpo d'occhio:
+Le letture di CO₂ sono colorate per gravità, così puoi leggere la qualità dell'aria a colpo d'occhio. La modalità scura usa tonalità più chiare degli stessi colori:
 
 | Fascia | Intervallo di CO₂ (ppm) | Colore |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Le letture della CO₂ sono colorate in base alla gravità, così puoi leggere l
 La riga **Metriche della qualità dell'aria** è sempre elencata nella schermata di dettaglio del nodo; il suo pulsante del grafico compare appena il nodo ha inviato telemetria sulla qualità dell'aria. Dalla vista della qualità dell'aria puoi:
 
 - Selezionare un **intervallo di tempo** per i grafici. Le letture del particolato condividono un unico asse scalato in modo che gli zeri restino visibili, e la CO₂ ha un proprio asse a destra così da non appiattirle.
-- Filtrare con i **chip delle metriche** — vengono mostrate solo le metriche che hanno dati. Mentre il registro ha un AQI, il grafico parte dagli indici e dalla CO₂, e le letture del particolato restano fuori dal grafico e dalle voci del registro che hanno un AQI. Un chip che attivi o disattivi resta così la volta successiva che apri la vista; i chip della legenda del grafico Ambiente funzionano allo stesso modo.
+- Filtra con i **chip delle metriche** — vengono mostrate solo le metriche con dati. Mentre il registro ha un AQI, il grafico parte dagli indici e dalla CO₂, e le letture delle particelle restano fuori dal grafico e dalle voci del registro che hanno un AQI. Con AQI, VOC, NOx o CO₂ come unico dato nel grafico, le sue fasce di gravità colorano lo sfondo. Un chip attivato o disattivato resta tale la volta successiva che apri la vista; i chip della legenda del grafico Ambiente funzionano allo stesso modo.
 - Toccare la scheda **AQI**, **Indice VOC** o **Indice NOx** nella schermata di dettaglio del nodo per aprirne la legenda.
 - **Aggiornare / richiedere** la telemetria più recente sulla qualità dell'aria.
 - **Esportare in CSV** per analizzarla in un foglio di calcolo.
@@ -141,7 +145,7 @@ La qualità del segnale è valutata in base all'**SNR rispetto alla soglia di de
 
 Vedi [Capire il misuratore di segnale](signal-meter) per la spiegazione completa.
 
-Quando disponibili, nella Qualità del segnale vengono mostrate anche le Statistiche locali del tuo nodo collegato. Questi registri includono il rumore di fondo, i contatori di traffico, i contatori dei ripetitori, il numero dei nodi online e il tempo di attività. Il grafico del rumore di fondo usa una linea di riferimento tratteggiata a −85 dBm per aiutare a riconoscere un ambiente RF affollato.
+Le statistiche locali del nodo connesso sono mostrate anche in Qualità del segnale, quando disponibili. Questi registri includono il rumore di fondo, i contatori di traffico, i contatori dei relay, il numero di nodi online e il tempo di attività. Il grafico del rumore di fondo usa una linea di riferimento tratteggiata a −85 dBm per aiutare a riconoscere un ambiente RF congestionato. Dove viene riportato l'SNR, le linee con etichetta indicano dove iniziano le valutazioni Buono, Discreto e Scarso per il tuo preset LoRa.
 
 - **Richiedi** — chiedi al nodo collegato un nuovo rapporto di telemetria delle Statistiche locali
 - **Cancella** — rimuovi i registri delle Statistiche locali per quel nodo
@@ -198,7 +202,7 @@ Mostra quali nodi un dato nodo può sentire direttamente, utile per capire la to
 
 ## Metriche dell'host
 
-I nodi che eseguono MT_SW su un host Linux, come un Raspberry Pi, segnalano lo stato di salute dell'host stesso — memoria libera, spazio libero su disco, carico medio a uno, cinque e quindici minuti, e da quanto tempo l'host è acceso. La riga **Metriche dell'host** è sempre elencata; il suo pulsante del grafico compare appena un nodo le ha inviate.
+I nodi che eseguono MT_SW su un host Linux, come un Raspberry Pi, riportano lo stato di salute dell'host stesso: memoria libera, spazio libero su disco, carico medio a uno, cinque e quindici minuti, e da quanto tempo l'host è acceso. Una barra del carico è piena con un carico di 1,00. La riga **Metriche host** è sempre elencata; il suo pulsante del grafico compare quando un nodo le ha riportate.
 
 ## Metriche PAX
 

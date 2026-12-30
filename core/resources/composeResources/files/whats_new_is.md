@@ -1,7 +1,12 @@
-# 7 | Útgáfa v7 (2.8.6)
+# 7 | Útgáfa v7 (2.8.7)
 ## new | Nýir eiginleikar
 - **Eigin myndir af tækjum.** Forritið hefur innbyggðar okkar teikningar af tækjunum og sækir ekki lengur myndir af netinu. Ef ýtt er á myndina í upplýsingum hnúts birtist hún á öllum skjánum (fyrir sum tæki, framhlið og bakhlið).
 - **Lykilorð fyrir Multiplexer TCP/BT (slökkt sjálfgefið).** MT_SW eiginleikar → Tengimiðstöð → Multiplexer TCP/BT → „Aðgangslykilorð“. MT_SW-forritin, opinberu forritin og opinbera vefsíðan biðja sjálf um það; önnur forrit geta kannski ekki þetta og tengjast þá ekki.
+- **Pakkaskráin sýnir tenginguna.** Hver færsla sýnir hvort pakkinn kom um Bluetooth, net eða snúru, hvenær sú tenging hófst og hvort útvarpið heyrði pakkann áður en forritið tengdist.
+- **Línurit (allar útgáfur):** bil þegar hnútur þagnaði, litaðir matsreitir á línuritum með mörkum, lýsingar á línuritum fyrir skjálesara og útflutningur á hverjum mælaskjá.
+- **70 mm nafnspjald** fyrir Niimbot B1 prentarann.
+- **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
+- **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
 - Hlutinn „Mig langar í eitt“ með verslunartenglum var fjarlægður úr upplýsingum hnúts.
 - Skjárinn „Device links“ var fjarlægður úr stillingum.
@@ -10,6 +15,12 @@
 - Skilaboðareiturinn er minna gegnsær á meðan skrifað er.
 - Hnútakort: „Aðeins tákn (án skýringa)“ nær nú einnig til stökka og rásar, og þegar plássið þrýtur hverfa skýringarnar og rásin er áfram í stökkalínunni. Forskoðun á útliti hnútsins sýnir í gegnum hvaða tæki hnúturinn berst.
 - 3D-líkön af tækjum voru fjarlægð ásamt banananum til stærðarsamanburðar (allur réttur á líkönunum er áskilinn). Forskoðun á skjá tækisins án eigin litapallettu er nú svarthvít.
+- „Ekki geyma“ í geymslulistanum slekkur á pakkaskránni; „Hreinsa skrár“ hreinsar skrár allra útvarpa.
+- Fjarmælingalínurit og útflutningur ná yfir nýjustu 10.000 mælingarnar í stað 5.000, og mælaskjáir opnast léttar.
+- Meðan á tengingu stendur sérðu hvað er verið að hlaða og hversu margir hnútar eru komnir.
+- Gasviðnám er sýnt í kΩ.
+- Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
+- Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
 - Spjall (allar útgáfur): þegar samtal er opnað renna aðeins nýju skilaboðin inn eitt af öðru, ásamt þínum sem send voru á milli; lesin skilaboð hreyfast ekki aftur.
 - Merkið er metið alls staðar eins og á hnútalistanum, eftir forstillingu og stillingum útvarpsins (líka handvirkum), í stað fastra marka: í Ástandi netsins og skýrslu þess, á SNR-slóðinni á kortinu, í KML-skránni og í sjóndeildarhringssýninni.
@@ -20,6 +31,13 @@
 - Tölva: eftir villu í glugga endurbyggir forritið hann sjálft í stað þess að sýna „Unknown error“ og skilja hann eftir óuppfærðan.
 - Vafri: myndir af tækjum verða ekki lengur svartar.
 - Tölva: að breyta upplausn, taka skjá úr sambandi eða skipta um glugga frystir forritið ekki lengur, glugginn opnast ekki örsmár og mikið gagnamagn tefur ekki ræsingu.
+- MQTT-milliþjónninn aftengist ekki lengur þegar skjárinn er slökktur (Android).
+- Hægt er að endurheimta gagnaafrit forritsins sem var gert með eldri útgáfu.
+- Innflutningur stillinga og rása breytir ekki lengur gegnsæjum ham á tækinu.
+- Traceroute-kortið frýs ekki lengur á stóru mesh-neti og kvarðastikan er ekki lengur falin undir tækjastiku kortsins.
+- Útflutningur skráa notar ekki lengur minni og misheppnaður útflutningur eða skýrsla sýnir skilaboð.
+- Gluggi með aðgerðum skilaboðs helst opinn þegar ný skilaboð berast.
+- Hnútaskjárinn uppfærist aftur í rauntíma eftir endurtengingu.
 # 6 | Útgáfa v6 (2.8.6)
 ## new | Nýir eiginleikar
 - **Sérstakur gluggi fyrir tæki (tölva og vafri).** Undir spjaldi vistaðs tækis í „Tengjast“ er „Opna í sérstökum glugga“ (í vafranum „Opna í nýjum flipa“): allt forritið með þessu tæki, með eigin stillingum og feril, sem geta byrjað með afriti úr aðalglugganum. Eitt tæki virkar í einum glugga í einu. Ekki prófað á tæki. Meðan það er opið þannig er ekki hægt að velja það né tengja annars staðar (á þess stað stendur „Opið í sérstökum glugga“). Eftir að þeim glugga eða flipa er lokað er hægt að velja tækið aftur í aðalglugganum (eftir „Aftengja“ er það áfram aftengt). Á korti slíks tækis eru tveir hnappar: rauði „Loka glugganum“ og „Aftengja“, sem aftengir og lokar þeim glugga. AI-líkön ásamt vélum sínum og sótt landslag og byggingar eru sameiginleg öllum gluggum, þannig að ekkert er sótt tvisvar; í sérstökum glugga biður eyðing fyrst um staðfestingu. Líkan sem er sótt í einum glugga birtist strax í hinum, og líkan sem annar gluggi notar er ekki hægt að eyða. „Eyða öllum gögnum forritsins“ í aðalglugganum varar við opnum sérstökum gluggum og lokar þeim áður en eytt er. Sérstaki glugginn sýnir sömu þrjá staði og aðalglugginn (aðeins til áhorfs), og ólesin skilaboð tækis sem er opnað sérstaklega eru ekki talin í aðalglugganum. Sérstaki glugginn hefur engan tækjalista og bætir engu við: tækið hans hefur aðeins „Loka glugganum“ og „Aftengja“, og aðalglugginn stýrir öllu. „Aftengja“ í sérstakan glugga lokar honum líka; týnd tenging gerir það ekki. Tækið sem er sýnt í glugganum núna hefur ekki hnappinn „Opna í sérstökum glugga“. Fyrir hin tækin sýnir hver gluggi hvar þau eru núna: sýnd í aðalglugganum eða öðrum glugga, vinna í bakgrunni eða eru aftengd. Aðalglugginn heldur alltaf tengingunni við tækið og sérstaki glugginn notar hana í gegnum hann, þannig að opnun eða lokun glugga aftengir tækið aldrei. Aðalglugginn verður að vera opinn og fastbúnaður útvarpsins er uppfærður úr aðalglugganum.

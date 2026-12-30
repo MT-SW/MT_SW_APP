@@ -2,7 +2,7 @@
 title: Metrici ai nodului
 parent: Ghidul utilizatorului
 nav_order: 5
-last_updated: 2026-11-20
+last_updated: 2026-12-26
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -44,7 +44,9 @@ Informații de bază despre funcționare, raportate de fiecare nod:
 
 Metricile dispozitivului nu au carduri pe ecranul de detalii al nodului. Folosiți butonul de grafic de pe rândul lor pentru a deschide ecranul Metrici ai dispozitivului, unde nivelul bateriei, tensiunea, ChUtil și AirUtil sunt reprezentate grafic în timp, iar fiecare citire — inclusiv timpul de funcționare — este listată dedesubt cu marca de timp. Alegeți un interval de timp în partea de sus a ecranului și folosiți pictograma de salvare din bara aplicației pentru a exporta istoricul vizibil în CSV.
 
-> 💡 **Sfat:** Acolo unde o categorie afișează carduri — Mediu, Calitatea aerului și Alimentare — țineți apăsat pe un card pentru a copia valoarea în clipboard. Pe un ecran cu grafic, ciupiți pentru a mări axa timpului.
+Graficele, listele și exporturile de telemetrie acoperă cele mai noi 10 000 de citiri pe care jurnalul de pachete le păstrează pentru un nod. Peste această limită, **All** (Toate) o spune sub intervalele de timp.
+
+> 💡 **Sfat:** acolo unde o categorie afișează carduri — Environment, Air Quality și Power — țineți apăsat pe un card ca să copiați valoarea în clipboard. Pe un ecran cu grafic, ciupiți pentru a mări axa timpului. O întrerupere a unei linii înseamnă că nodul a fost tăcut mai mult decât de obicei, iar un punct este o citire cu întrerupere pe ambele părți.
 
 ## Metrici de mediu
 
@@ -58,7 +60,7 @@ Date de la senzorii de mediu (necesită hardware compatibil):
 | Rezistența la gaze | BME680 |
 | IAQ (calitatea aerului interior) | BME680 |
 
-Metricile de mediu sunt reprezentate grafic în timp, câte un grafic pentru fiecare unitate, unul sub altul: temperatura, umiditatea, presiunea și fiecare altă citire raportată de nod primesc fiecare propriul grafic, cu unitatea pe axa Y. Umiditatea și umiditatea solului variază de la 0 la 100%. O unitate fără date nu primește niciun grafic.
+Măsurătorile de mediu sunt reprezentate în timp, câte un grafic pe unitate, suprapuse: temperatura, umiditatea, presiunea, iar fiecare altă citire raportată de nod are graficul ei, cu unitatea pe axa Y. Umiditatea și umiditatea solului merg de la 0 la 100%. O unitate fără date nu are grafic. Rezistența la gaz este în kΩ și este oprită cât timp nodul raportează IAQ, care se calculează din ea. Atingeți cipul ei ca s-o afișați.
 
 Indicele IAQ (calitatea aerului interior) al BME680 este o singură valoare între 0 și 500+, derivată din rezistența la gaze, afișată pe o scală cu șapte nivele. Fiecare nivel are o culoare și o etichetă:
 
@@ -71,6 +73,8 @@ Indicele IAQ (calitatea aerului interior) al BME680 este o singură valoare înt
 | 201–250 | Puternic poluată |
 | 251–350 | Grav poluată |
 | 351 și peste | Extrem de poluată |
+
+Graficul IAQ umbrește aceste benzi în spatele liniei.
 
 Pe ecranul de detalii al nodului, cardul **IAQ** începe citirile de mediu. Afișează valoarea cu eticheta nivelului, de exemplu **120 (Ușor poluată)**, în culoarea nivelului, cu o bară de gradient care arată unde se află valoarea pe scală. Atingeți-l pentru a deschide legenda.
 
@@ -96,7 +100,7 @@ Indicii vin primii, apoi CO₂, apoi citirile brute de particule: AQI, Indicele 
 | Temperatura CO₂ | °C / °F | Temperatura raportată de senzorul de CO₂ (de exemplu SCD4x) |
 | Umiditatea CO₂ | % | Umiditatea relativă raportată de senzorul de CO₂ |
 
-Citirile CO₂ sunt colorate în funcție de gravitate, ca să puteți citi calitatea aerului dintr-o privire:
+Citirile CO₂ sunt colorate după gravitate, ca să puteți citi calitatea aerului dintr-o privire. Modul întunecat folosește nuanțe mai deschise ale acelorași culori:
 
 | Nivel | Interval CO₂ (ppm) | Culoare |
 |------|-----------------|-------|
@@ -111,7 +115,7 @@ Citirile CO₂ sunt colorate în funcție de gravitate, ca să puteți citi cali
 Rândul **Metrici ai calității aerului** este mereu listat pe ecranul de detalii al nodului; butonul său de grafic apare odată ce nodul a raportat telemetria calității aerului. Din vizualizarea calității aerului puteți:
 
 - Alege un **interval de timp** pentru grafice. Citirile de particule au o axă comună, scalată astfel încât valorile zero să rămână vizibile, iar CO₂ are propria axă, în dreapta, ca să nu le aplatizeze.
-- Filtra cu **cipuri de metrici** — se afișează doar metricile care au date. Cât timp jurnalul are un AQI, graficul începe cu indicii și CO₂, iar citirile de particule rămân în afara graficului și din înregistrările care au un AQI. Un cip pe care îl activați sau dezactivați rămâne așa și la următoarea deschidere a vizualizării; cipurile de legendă ale graficului de mediu funcționează la fel.
+- Filtrați cu **cipuri de indicatori** — se afișează doar indicatorii care au date. Cât timp jurnalul are un AQI, graficul pornește de la indici și CO₂, iar citirile de particule rămân în afara graficului și din intrările de jurnal care au AQI. Cu AQI, VOC, NOx sau CO₂ singure în grafic, benzile lor de gravitate umbresc fundalul. Un cip pe care îl activați sau dezactivați rămâne așa la următoarea deschidere a vizualizării; cipurile din legenda graficului Environment funcționează la fel.
 - Atinge cardul **AQI**, **Indicele VOC** sau **Indicele NOx** de pe ecranul de detalii al nodului pentru a deschide legenda sa.
 - **Reîmprospătați / solicitați** cea mai recentă telemetrie a calității aerului.
 - **Exportați în CSV** pentru analiză într-o foaie de calcul.
@@ -141,7 +145,7 @@ Calitatea semnalului este evaluată după **SNR față de pragul de demodulare a
 
 Consultați [Înțelegerea indicatorului de semnal](signal-meter) pentru explicația completă.
 
-Statisticile locale de la nodul conectat sunt afișate și în Calitatea semnalului, când sunt disponibile. Aceste jurnale includ nivelul zgomotului, contoarele de trafic, contoarele de releu, numărul nodurilor online și timpul de funcționare. Graficul nivelului zgomotului folosește o linie de referință punctată la −85 dBm, pentru a ajuta la identificarea unui mediu RF aglomerat.
+Statisticile locale ale nodului conectat se afișează și în Signal Quality, când sunt disponibile. Aceste jurnale includ nivelul de zgomot, contoare de trafic, contoare de releu, numărul nodurilor online și timpul de funcționare. Graficul nivelului de zgomot folosește o linie de referință punctată la −85 dBm, ca să ajute la identificarea unui mediu RF aglomerat. Acolo unde se reprezintă SNR, liniile etichetate marchează unde încep evaluările Good, Fair și Bad pentru presetarea dvs. LoRa.
 
 - **Solicitați** — cereți nodului conectat un raport nou de telemetrie cu statisticile locale
 - **Ștergeți** — eliminați jurnalele statisticilor locale pentru acel nod
@@ -198,7 +202,7 @@ Arată ce noduri poate auzi direct un anumit nod, util pentru înțelegerea topo
 
 ## Metrici ai gazdei
 
-Nodurile care rulează MT_SW pe o gazdă Linux, precum un Raspberry Pi, raportează starea gazdei — memoria liberă, spațiul liber pe disc, mediile încărcării pe unu, cinci și cincisprezece minute și cât timp a funcționat gazda. Rândul **Metrici ai gazdei** este mereu listat; butonul său de grafic apare odată ce un nod le-a raportat.
+Nodurile care rulează MT_SW pe o gazdă Linux, cum este un Raspberry Pi, raportează starea gazdei — memoria liberă, spațiul liber pe disc, mediile de încărcare pe unu, cinci și cincisprezece minute și de cât timp funcționează gazda. O bară de încărcare este plină la o încărcare de 1,00. Rândul **Host Metrics** este mereu listat; butonul lui de grafic apare după ce nodul le-a raportat.
 
 ## Metrici PAX
 

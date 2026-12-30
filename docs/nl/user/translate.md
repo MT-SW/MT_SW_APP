@@ -2,7 +2,7 @@
 title: De app vertalen
 parent: Gebruikershandleiding
 nav_order: 17
-last_updated: 2026-10-21
+last_updated: 2026-12-26
 description: Hoe de app en zijn documentatie via Crowdin worden vertaald, en richtlijnen voor het bijdragen aan vertalingen.
 aliases:
   - translate

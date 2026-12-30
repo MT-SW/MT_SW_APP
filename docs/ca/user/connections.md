@@ -2,7 +2,7 @@
 title: Connexions
 parent: Guia d'usuari
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Alguns nodes porten un codi de connexió, imprès en una etiqueta o mostrat a la
 
 Si el codi escanejat no és codi de connexió de la malla, o té una adreça que l'aplicació no pot fer servir, apareix el missatge «Aquest codi no és codi de connexió de la malla.» i no es connecta a res. L'adreça de xarxa necessita un servidor, i l'adreça USB necessita un nom de port. El PIN del codi que no té sis dígits entre 100000 i 999999 (és a dir, sense zero inicial) s'ignora, i la vinculació el demana com de costum.
 
-Per fer un codi de connexió per al node al qual esteu connectats, toqueu **Imprimeix l'etiqueta** a la targeta de connexió. Imprimeix una etiqueta de connexió en una impressora d'etiquetes Niimbot D110 o B1, de la mateixa manera com [un contacte s'imprimeix com a etiqueta amb nom](nodes#imprimir-una-etiqueta-amb-el-nom), amb els noms del node al costat del codi sota una franja ESCANEJA PER CONNECTAR en totes les mides d'etiqueta. La línia de sota diu com es connecta en escanejar (Bluetooth, Wi-Fi o Ethernet, amb «PIN» quan el codi en porta un) i, quan hi cap, afegeix l'identificador del node; a la targeta de la B1 l'identificador del node té una línia pròpia. El botó apareix a un telèfon Android amb Bluetooth, per a un node connectat per Bluetooth o per xarxa; una connexió USB no té codi per compartir.
+Per crear un codi de connexió per al node al qual esteu connectats, toqueu **Imprimeix l’etiqueta** a la targeta de connexió. Imprimeix una etiqueta de connexió en una impressora d’etiquetes Niimbot D110 o B1, de la mateixa manera que [un contacte s’imprimeix com una etiqueta amb el nom](nodes#printing-a-name-tag), amb els noms del node al costat del codi sota una banda SCAN TO CONNECT en totes les longituds d’etiqueta. La línia inferior indica com es connecta en escanejar (Bluetooth, Wi-Fi o Ethernet, amb "PIN" quan el codi en porta un) i afegeix l’ID del node on hi cap; la targeta d’una B1 té l’ID del node en una línia pròpia, i l’etiqueta de 70 mm de la B1 indica com es connecta en escanejar sota el nom curt, amb l’ID del node a la franja de sota. El botó apareix en un telèfon Android amb Bluetooth, per a un node connectat per Bluetooth o per la xarxa; una connexió USB no té codi per compartir.
 
 > 🔒 **Seguretat:** Quan el node està connectat per Bluetooth i es vincula amb un PIN fix entre 100000 i 999999, el codi porta aquest PIN, i qui escanegi l'etiqueta pot vincular-se amb el node. Desactiveu **Inclou el PIN de vinculació** a la fulla d'impressió per imprimir només l'adreça. El PIN mai no s'imprimeix com a text, i l'aplicació mai no el estableix ni no el canvia. Un node connectat per xarxa, o un que es vincula amb un PIN aleatori o sense PIN, té codi sense PIN.
 
@@ -198,6 +198,8 @@ Quan us connecteu a un node amb el mode transparent activat, l'aplicació mostra
 Mentre el mode transparent és activat, el redactor de missatges es substitueix per una línia que diu que l'enviament és desactivat, i un reenviament o una reacció es rebutja pel mateix motiu. També es rebutja una resposta escrita en una notificació de missatge, i una notificació diu per què.
 
 També podeu canviar el ajust a **Configuració → LoRa**, a la targeta **Avançat**, per al node al qual esteu connectats. Apagar-lo allà es confirma de la mateixa manera: l'avís llegeix el ajust i informa del resultat. Activar-lo també es confirma: el desament acaba quan el node informa que el mode transparent és activat. El firmware que no admet el mode transparent ignora el ajust, i el desament ho diu.
+
+Substituir els canals amb un enllaç o un codi QR, o importar un fitxer de configuració, deixa el mode transparent al node tal com està.
 
 ## Notificacions adaptatives
 

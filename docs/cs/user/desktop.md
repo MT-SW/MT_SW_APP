@@ -2,7 +2,7 @@
 title: Desktopová aplikace
 parent: Uživatelská příručka
 nav_order: 14
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 description: Instalace a použití desktopové aplikace MT_SW na Linuxu, macOS a Windows — připojení, shoda funkcí a klávesové zkratky.
 aliases:
   - desktop
@@ -21,7 +21,7 @@ Tato stránka popisuje instalaci desktopové aplikace MT_SW, připojení uzlu a 
 ### Linux
 
 - Stáhněte balíček `.deb`, `.rpm` nebo `.AppImage` ze [stránky vydání](https://github.com/meshtastic/Meshtastic-Android/releases). Každý existuje ve verzi x86_64 i arm64 (aarch64).
-- Balíček `.deb` doporučuje balíček `fonts-noto-color-emoji`. Emoji se kreslí z písem systému, takže na minimálním počítači bez barevného emoji písma, jako je Raspberry Pi OS, ho nainstalujte, jinak se emoji zobrazí jako čtverečky. Balíčky `.rpm` a `.AppImage` takové doporučení nemají.
+- Balíček `.deb` doporučuje balíček `fonts-noto-color-emoji`. Emoji se vykreslují ze systémových písem, takže na minimálním počítači bez barevného písma pro emoji, jako je Raspberry Pi OS, ho nainstalujte, jinak se emoji zobrazí jako čtverečky. Doporučuje také `libnotify4`, který potřebují oznámení na ploše. Balíčky `.rpm` a `.AppImage` tato doporučení nemají.
 - Nebo nainstalujte z Flathubu: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
 - Nebo sestavte ze zdrojů pomocí `./kotlin run -m desktopApp`
 
@@ -151,6 +151,12 @@ Požadavky:
 - Některé funkce specifické pro Android (widgety, konkrétní kanály oznámení) nejsou dostupné
 - Výkon na slabším hardwaru s Compose Desktop může kolísat. Aplikace může pro svou haldu použít až 90 % operační paměti počítače (model asistenta a mapy potřebují místo); JVM si bere jen to, co skutečně použije
 - Vázání BLE není na počítači podporováno (párování funguje bez vázání)
+
+## Pokud se aplikace nespustí
+
+Každé spuštění zapíše nový soubor `startup.log` do datové složky MT_SW (té, kde aplikace uchovává svá data). Uvádí verzi aplikace, operační systém a kroky spuštění, kterých aplikace dosáhla. Pokud chyba aplikaci zastaví, zpráva uvede příčinu a soubor.
+
+Připojte `startup.log` ke svému hlášení v [seznamu problémů](https://github.com/MT-SW/MT_SW_APP/issues). Zkopírujte si ho, než aplikaci znovu spustíte, protože další spuštění ho nahradí.
 
 ## Související témata
 

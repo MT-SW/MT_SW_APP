@@ -1,7 +1,12 @@
-# 7 | Wersja v7 (2.8.6)
+# 7 | Wersja v7 (2.8.7)
 ## new | Nowe funkcje
 - **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
 - **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
+- **Log pakietów pokazuje połączenie.** Przy każdym wpisie widać, czy przyszedł przez Bluetooth, sieć czy kabel, od kiedy trwało to połączenie i czy pakiet urządzenie odebrało jeszcze przed połączeniem.
+- **Wykresy (wszystkie wersje):** przerwa tam, gdzie węzeł milczał, kolorowe pasy ocen na wykresach z progami, opis wykresu dla czytnika ekranu i eksport na każdym ekranie pomiarów.
+- **Plakietka 70 mm** na drukarce Niimbot B1.
+- **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
+- **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
 - Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła.
 - Usunięty ekran „Linki urządzenia” w Ustawieniach.
@@ -10,6 +15,12 @@
 - Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 - Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
 - Usunięte modele 3D urządzeń razem z bananem do porównania wielkości (prawa do modeli są zastrzeżone). Podgląd ekranu urządzenia bez własnej palety kolorów jest teraz biało-czarny.
+- „Nie zapisuj” na liście czasu przechowywania wyłącza log pakietów; „Wyczyść logi” czyści logi wszystkich urządzeń.
+- Wykresy i eksporty telemetrii sięgają 10 000 najnowszych odczytów zamiast 5000, a ekrany pomiarów otwierają się lżej.
+- Podczas łączenia widać, co się wczytuje i ile węzłów już przyszło.
+- Rezystancja gazu jest w kΩ.
+- Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
+- Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
 - Czat (wszystkie wersje): po wejściu w rozmowę od dołu wjeżdżają po kolei tylko nowe wiadomości, razem z własnymi wysłanymi między nimi; przeczytane nie przesuwają się od nowa.
 - Sygnał jest wszędzie oceniany tak jak na liście węzłów, według presetu i ustawień radia (także ręcznych), a nie według stałych progów: w Zdrowiu sieci i jego raporcie, na śladzie SNR na mapie, w pliku KML i w widoku horyzontu.
@@ -20,6 +31,13 @@
 - Komputer: po błędzie okna aplikacja odbudowuje je sama, zamiast pokazywać „Unknown error” i zostawiać okno nieodświeżone.
 - Przeglądarka: obrazki urządzeń nie są już czarne.
 - Komputer: zmiana rozdzielczości, odpięcie ekranu czy przełączenie okna nie zawieszają już aplikacji, okno nie otwiera się maleńkie, a przy starcie nie zacina się przez dużo danych.
+- Proxy MQTT nie rozłącza się przy wygaszonym ekranie (Android).
+- Kopię danych aplikacji zrobioną starszą wersją można przywrócić.
+- Import pliku ustawień i kanałów nie zmienia trybu przezroczystego w urządzeniu.
+- Mapa trasy nie zawiesza się w dużej sieci, a podziałka nie chowa się pod paskiem mapy.
+- Eksport logów nie zabiera całej pamięci, a nieudany eksport lub raport pokazuje komunikat.
+- Okno z działaniami na wiadomości nie zamyka się, gdy przyjdzie nowa.
+- Po ponownym połączeniu ekran węzła odświeża się na żywo.
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
 - **Osobne okno dla urządzenia (komputer i przeglądarka).** Pod kartą urządzenia w „Połącz” jest „Otwórz w osobnym oknie” (w przeglądarce „w nowej karcie”): cała aplikacja z tym urządzeniem, z własnymi ustawieniami i historią, które można na start skopiować z głównego okna. Jedno urządzenie działa naraz tylko w jednym oknie. Dopóki jest tak otwarte, nie da się go wybrać ani połączyć nigdzie indziej (w tym miejscu widać „Otwarte w osobnym oknie”); po zamknięciu okna znów można je wybrać w głównym (po „Rozłącz” zostaje rozłączone). Osobne okno pokazuje te same trzy miejsca co główne (tylko do podglądu), a nieodczytane wiadomości urządzenia otwartego osobno nie są liczone w głównym. W osobnym oknie nie ma listy urządzeń ani dodawania: przy swoim urządzeniu są tylko „Zamknij okno” i „Rozłącz”, a wszystkim zarządza główne okno. „Rozłącz” w osobnym oknie także je zamyka; chwilowa utrata łączności go nie zamyka. Urządzenie wyświetlane w oknie nie ma tego przycisku. Przy pozostałych urządzeniach każde okno pokazuje na bieżąco, gdzie są: wyświetlane w głównym lub w innym oknie, pracujące w tle albo rozłączone. Łącze z urządzeniem zawsze trzyma główne okno, a osobne korzysta z niego przez nie, więc otwarcie i zamknięcie okna nigdy nie rozłącza urządzenia. Główne okno musi być przy tym otwarte, a aktualizację oprogramowania radia rób w głównym. Na karcie takiego urządzenia są dwa przyciski: czerwony „Zamknij okno” oraz „Rozłącz”, który rozłącza i zamyka tamto okno. Modele AI z silnikami oraz pobrany teren i budynki są wspólne dla wszystkich okien, więc nie pobierają się drugi raz; w osobnym oknie ich usunięcie wymaga potwierdzenia. Model pobrany w jednym oknie widać od razu w pozostałych, a modelu używanego przez inne okno nie da się usunąć. „Wyczyść wszystkie dane aplikacji” w głównym oknie ostrzega o otwartych osobnych oknach i zamyka je przed usunięciem. Niesprawdzone na urządzeniu.

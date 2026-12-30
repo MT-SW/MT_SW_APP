@@ -1,7 +1,12 @@
-# 7 | Version v7 (2.8.6)
+# 7 | Version v7 (2.8.7)
 ## new | Nya funktioner
 - **Egna enhetsbilder.** Appen har våra teckningar av enheterna inbyggda och laddar inte längre ned bilder från internet. Ett tryck på bilden i noddetaljerna visar den på hela skärmen (för vissa enheter framsida och baksida).
 - **Lösenord för Multiplexer TCP/BT (av som standard).** MT_SW-funktioner → Anslutningscenter → Multiplexer TCP/BT → ”Åtkomstlösenord”. MT_SW-apparna, de officiella apparna och den officiella webbsidan frågar själva efter det; andra program kanske inte kan det, och då ansluter de inte.
+- **Paketloggen visar anslutningen.** Varje post visar om paketet kom via Bluetooth, nätverk eller kabel, när anslutningen började och om radion hörde paketet innan appen anslöt.
+- **Diagram (alla versioner):** ett gap där en nod blev tyst, färgade betygsband i diagram med gränsvärden, diagrambeskrivningar för skärmläsare och export på varje mätskärm.
+- **70 mm namnskylt** för skrivaren Niimbot B1.
+- **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
+- **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
 - Avsnittet ”Jag vill ha en” med butikslänkar har tagits bort från noddetaljerna.
 - Skärmen ”Device links” har tagits bort från inställningarna.
@@ -10,6 +15,12 @@
 - Meddelandefältet är mindre genomskinligt medan du skriver.
 - Nodkort: ”Endast ikoner (inga etiketter)” omfattar nu även hopp och kanal, och när utrymmet tar slut försvinner etiketterna och kanalen ligger kvar på hopplinjen. Förhandsvisningen av nodlayouten visar via vilken enhet noden når fram.
 - 3D-modellerna av enheterna har tagits bort tillsammans med bananen för storleksjämförelse (alla rättigheter till modellerna är förbehållna). Förhandsvisningen av enhetens skärm utan egen färgpalett är nu svartvit.
+- ”Spara inte” i lagringslistan stänger av paketloggen; ”Rensa loggar” rensar loggarna för alla radioenheter.
+- Telemetridiagram och export omfattar de senaste 10 000 mätvärdena i stället för 5 000, och mätskärmarna öppnas lättare.
+- Under anslutningen ser du vad som läses in och hur många noder som har kommit.
+- Gasmotstånd visas i kΩ.
+- Paketloggen tar mindre plats, och anslutning skriver färre poster.
+- Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
 - Chatt (alla versioner): när du öppnar en konversation glider bara de nya meddelandena in ett i taget, tillsammans med dina egna som skickats emellan; lästa meddelanden rör sig inte igen.
 - Signalen bedöms överallt som i nodlistan, efter radions preset och inställningar (även de manuella), i stället för fasta gränser: i Nätverkshälsa och dess rapport, på SNR-spåret på kartan, i KML-filen och i horisontvyn.
@@ -20,6 +31,13 @@
 - Dator: efter ett fönsterfel bygger appen upp fönstret igen i stället för att visa ”Unknown error” och lämna det ouppdaterat.
 - Webbläsare: enhetsbilder blir inte längre svarta.
 - Dator: att byta upplösning, koppla ur en skärm eller växla fönster får inte längre appen att hänga sig, fönstret öppnas inte längre pyttelitet och mycket data bromsar inte starten.
+- MQTT-proxyn kopplar inte längre ner när skärmen är av (Android).
+- En säkerhetskopia av appdata från en äldre version kan återställas.
+- Import av inställningar och kanaler ändrar inte längre det transparenta läget på enheten.
+- Traceroute-kartan fryser inte längre i ett stort nät, och skalstapeln döljs inte längre under kartans verktygsfält.
+- Export av loggar använder inte längre upp minnet, och en misslyckad export eller rapport visar ett meddelande.
+- Fönstret med meddelandeåtgärder förblir öppet när ett nytt meddelande kommer.
+- Nodskärmen uppdateras direkt igen efter återanslutning.
 # 6 | Version v6 (2.8.6)
 ## new | Nya funktioner
 - **Eget fönster för en enhet (dator och webbläsare).** Under enhetens kort i „Anslut“ finns „Öppna i eget fönster“ (i webbläsaren „i ny flik“): hela appen med den enheten, med egna inställningar och historik, som kan börja som en kopia av huvudfönstret. En enhet fungerar i ett fönster i taget. Inte testad på en enhet. Medan den är öppen separat kan den inte väljas eller anslutas någon annanstans (där står „Öppnad i eget fönster”). När fönstret stängs kommer den tillbaka av sig själv. På kortet för en enhet som öppnats separat finns två knappar: en röd „Stäng fönster” (i webbläsaren „Stäng flik”) och „Koppla från”, som kopplar från enheten och stänger det fönstret av sig själv. AI-modellerna med sina motorer, och det nedladdade terrängen och byggnaderna, delas av alla fönster, så de laddas inte ner två gånger; i ett eget fönster krävs bekräftelse för att radera dem. En modell som laddats ner i ett fönster visas i de andra, och en modell som ett annat fönster använder går inte att radera. „Radera all appdata“ i huvudfönstret varnar för öppna egna fönster och stänger dem innan radering. När det fönstret eller fliken har stängts kan enheten väljas igen i huvudfönstret (efter „Koppla från“ förblir den frånkopplad). Det egna fönstret visar samma tre platser som huvudfönstret (bara visning), och olästa meddelanden från en enhet som öppnats separat räknas inte i huvudfönstret. Det egna fönstret har ingen enhetslista och lägger inte till något: dess enhet har bara „Stäng fönster” och „Koppla från”, och huvudfönstret hanterar allt. „Koppla från“ i det egna fönstret stänger också det; en förlorad anslutning gör inte det. Enheten som visas i fönstret just nu har ingen knapp „Öppna i eget fönster”. För de andra enheterna visar varje fönster var de finns just nu: visade i huvudfönstret eller ett annat fönster, körs i bakgrunden, eller frånkopplade. Huvudfönstret håller alltid anslutningen till enheten och det egna fönstret använder den genom den, så att öppna eller stänga ett fönster aldrig kopplar från enheten. Huvudfönstret måste vara öppet, och radions firmware uppdateras från huvudfönstret.

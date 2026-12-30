@@ -2,7 +2,7 @@
 title: Bağlantılar
 parent: Kullanım Kılavuzu
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Telefonunuzu, masaüstünüzü ya da tarayıcınızı Bluetooth, USB, TCP/IP veya WebSocket üzerinden bir düğüme bağlayın.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Bazı düğümler, etiket üzerinde basılı ya da düğümün ekranında göste
 
 Taranan kod bir ağ bağlantı kodu değilse ya da uygulamanın kullanamayacağı bir adres içeriyorsa, "Bu kod bir ağ bağlantı kodu değil." yazar ve hiçbir şeye bağlanmaz. Ağ adresi bir sunucu ister, USB adresi ise bir bağlantı noktası adı ister. Koddaki PIN altı haneli ve 100000 ile 999999 arasında değilse (baştaki sıfır olmadan) yok sayılır ve eşleştirme bunu her zamanki gibi ister.
 
-Bağlı olduğunuz düğüm için bir bağlantı kodu oluşturmak amacıyla bağlantı kartındaki **Etiket yazdır** öğesine dokunun. Bu, bir Niimbot D110 ya da B1 etiket yazıcısında bir bağlantı etiketi yazdırır; bir [kişinin isim etiketinin yazdırılma biçimi](nodes#ad-etiketi-yazdırma) ile aynıdır. Düğümün adları, her etiket uzunluğunda SCAN TO CONNECT (BAĞLANMAK İÇİN TARAYIN) bandının altında kodun yanında yer alır. En alt satır taramanın nasıl bağlandığını gösterir (Bluetooth, Wi-Fi ya da Ethernet; kodda PIN varsa "PIN" ile birlikte) ve uygun olduğu yerde düğüm kimliğini ekler; B1 kartında düğüm kimliği kendi satırındadır. Düğme, Bluetooth'lu bir Android telefonda, Bluetooth ya da ağ üzerinden bağlı bir düğüm için görünür; USB bağlantısının paylaşılacak bir kodu yoktur.
+Bağlı olduğunuz nod için bağlantı kodu oluşturmak amacıyla bağlantı kartındaki **Print label** düğmesine dokunun. Bu, bir Niimbot D110 veya B1 etiket yazıcısında bağlantı etiketi basar; tıpkı bir [kişinin isim etiketi olarak basılması](nodes#printing-a-name-tag) gibi, her etiket uzunluğunda SCAN TO CONNECT şeridinin altında kodun yanında nodun adlarıyla birlikte. En alt satır taramanın nasıl bağlandığını belirtir (Bluetooth, Wi-Fi veya Ethernet; kod bir PIN içeriyorsa "PIN" ile) ve uygun olduğu yere nod kimliğini ekler; bir B1 kartında nod kimliği kendi satırında yer alır, 70 mm etiketi ise kısa adın altında taramanın nasıl bağlandığını gösterir, nod kimliği ise alt kenardaki şeritte yer alır. Düğme, Bluetooth'lu bir Android telefonda, Bluetooth veya ağ üzerinden bağlı bir nod için görünür; USB bağlantısının paylaşılacak bir kodu yoktur.
 
 > 🔒 **Güvenlik:** Düğüm Bluetooth üzerinden bağlıysa ve 100000 ile 999999 arasında sabit bir PIN ile eşleşiyorsa, kod bu PIN'i taşır ve etiketi tarayan herkes düğümle eşleşebilir. Yalnızca adresi yazdırmak için yazdırma sayfasındaki **PIN'i ekle** seçeneğini kapatın. PIN hiçbir zaman metin olarak yazdırılmaz ve uygulama PIN'i asla ayarlamaz ya da değiştirmez. Ağ üzerinden bağlı bir düğüm ya da rastgele PIN ile ya da hiç PIN olmadan eşleşen bir düğüm PIN'siz bir kod alır.
 
@@ -198,6 +198,8 @@ Daha fazla bilgi için bkz. [Ayarlar — Cihaz ve kullanıcı](settings-radio-us
 Şeffaf mod açıkken mesaj yazma alanı, gönderimin kapalı olduğunu söyleyen bir satırla değiştirilir; yeniden gönderme ya da tepki aynı nedenle reddedilir. Bir bildirime yazdığınız yanıt da reddedilir ve bildirim nedenini gösterir.
 
 Ayarı **Ayarlar → LoRa** ekranında, bağlı olduğunuz düğüm için **Gelişmiş** kartından da değiştirebilirsiniz. Orada kapatmak da aynı şekilde onaylanır: bildirim ayarı geri okur ve sonucu bildirir. Açmak da onaylanır: kayıt, düğüm şeffaf modun açık olduğunu bildirdiğinde tamamlanır. Şeffaf modu desteklemeyen firmware ayarı yok sayar ve kayıt bunu söyler.
+
+Kanallarınızı bir bağlantı veya QR kodundan değiştirmek ya da bir yapılandırma dosyasını içe aktarmak, nod üzerindeki şeffaf modu olduğu gibi bırakır.
 
 ## Uyarlanabilir bildirimler
 

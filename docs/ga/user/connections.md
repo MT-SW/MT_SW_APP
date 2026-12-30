@@ -2,7 +2,7 @@
 title: Nascanna
 parent: Treoir Úsáideora
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Tagann roinnt nód le cód nasctha, clóite ar lipéad nó taispeánta ar scáil
 
 Ní oibríonn cód a scanadh nach cód nasctha MT_SW é, nó cód a bhfuil seoladh ann nach féidir leis an aip a úsáid, agus taispeánann sé "Ní cód nasctha MT_SW é an cód sin." agus ní nascann sé le haon rud. Teastaíonn óstach ó sheoladh líonra agus ainm calafoirt ó sheoladh USB. Déantar neamhaird de PIN sa chód nach sé dhigit é ó 100000 go 999999 (gan náid tosaigh), agus iarrann an péireáil air mar is gnách.
 
-Chun cód nasctha a dhéanamh don nód a bhfuil tú nasctha leis, tapáil **Priontáil lipéad** ar chárta an nasctha. Priontálann sé lipéad nasctha ar phriontóir lipéad Niimbot D110 nó B1, mar a phriontáiltear [teagmháil mar chlib ainm](nodes#clib-ainm-a-phriontáil), agus ainmneacha an nóid in aice leis an gcód faoi bhanda SCAN TO CONNECT ar gach fad lipéid. Deir an líne is ísle conas a nascann an scanadh (Bluetooth, Wi-Fi nó Eathernet, agus "PIN" nuair a bhíonn an cód ann) agus cuireann sí aitheantas an nóid leis san áit a oireann; tá aitheantas an nóid ar líne ar leith ar chárta B1. Taispeánann an cnaipe ar fhón Android le Bluetooth, do nód atá nasctha thar Bluetooth nó thar an líonra; níl cód le roinnt ag nasc USB.
+Chun cód nasctha a dhéanamh don nód a bhfuil tú nasctha leis, tapáil **Priontáil lipéad** ar chárta na nascadh. Priontálann sé lipéad nasctha ar phriontóir lipéad Niimbot D110 nó B1, ar an gcaoi chéanna a [bhfuil teagmhálaí priontáilte mar chlib ainm](nodes#printing-a-name-tag), agus ainmneacha an nóid in aice leis an gcód faoi bhanda SCAN TO CONNECT ar gach fad lipéid. Deir an líne is ísle conas a nascann scanadh (Bluetooth, Wi-Fi nó Ethernet, le « PIN » nuair a bhíonn ceann sa chód) agus cuireann sé ID an nóid leis nuair is féidir; tá ID an nóid ar líne ar leith ar chárta B1, agus deir a lipéad 70 mm conas a nascann scanadh faoin ainm ghearr, agus ID an nóid sa stiall ar bharr an bhoird. Feictear an cnaipe ar fhón Android le Bluetooth, le haghaidh nóid atá nasctha trí Bluetooth nó trí líonra; níl cód le roinnt ag nasc USB.
 
 > 🔒 **Slándáil:** Nuair a bhíonn an nód nasctha thar Bluetooth agus go mbaineann sé péireáil amach le PIN seasta idir 100000 agus 999999, tá an PIN sin sa chód, agus is féidir le duine ar bith a scanann an lipéad péireáil leis an nód. Cas as **Cuir PIN na péireála san áireamh** sa leathanach priontála chun an seoladh amháin a phriontáil. Ní phriontáiltear an PIN mar théacs riamh, agus ní shocraíonn an aip ná ní athraíonn sí é riamh. Faigheann nód atá nasctha thar an líonra, nó nód a bhaineann péireáil amach le PIN randamach nó gan PIN, cód gan PIN.
 
@@ -198,6 +198,8 @@ Nuair a cheanglaíonn tú le nód a bhfuil an mód trédhearcach air, taispeána
 Agus an mód trédhearcach ar siúl, cuirtear cumadóir na teachtaireachta in ionad líne a deir go bhfuil an seoladh as, agus diúltaítear athsheoladh nó imoibriú leis an gcúis chéanna. Diúltaítear freagra a chlóscríobhtar i bhfógra teachtaireachta freisin, agus deir fógra cén fáth.
 
 Is féidir leat an socrú a athrú freisin ar **Socruithe → LoRa**, ar an gcárta **Casta ar leith**, don nód a bhfuil tú nasctha leis. Deimhnítear go bhfuil sé as ansin ar an gcaoi chéanna: léann an fógra an socrú ar ais agus tuairiscíonn sé an toradh. Deimhnítear go bhfuil sé air freisin: críochnaíonn an sábháil nuair a thuairiscíonn an nód go bhfuil mód trédhearcach air. Déanann firmware nach dtacaíonn leis an mód trédhearcach neamhaird den socrú, agus deir an sábháil sin ansin.
+
+Má athchuireann tú do chainéil ó nasc nó cód QR, nó má iompórtálann tú comhad cumraíochta, fágtar an modh trédhearcach mar atá sé ar an nód.
 
 ## Fógraí oiriúnacha
 

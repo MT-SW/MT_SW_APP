@@ -2,7 +2,7 @@
 title: Lidhjet
 parent: Udhëzuesi i përdoruesit
 nav_order: 2
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -36,7 +36,7 @@ Disa nyje vijnë me një kod lidhjeje, të shtypur në etiketë ose të shfaqur 
 
 Një kod i skanuar që nuk është kod lidhjeje mesh, ose që ka një adresë që aplikacioni nuk mund ta përdorë, shfaq "Ai kod nuk është kod lidhjeje mesh." dhe nuk lidh me asgjë. Një adresë rrjeti kërkon një strehues, ndërsa një adresë USB kërkon emrin e portës. Një PIN në kod që nuk është gjashtë shifra nga 100000 deri në 999999 (pra pa zero në fillim) injorohet, dhe çiftimi e kërkon atë si zakonisht.
 
-Për të bërë një kod lidhjeje për nyjen me të cilën jeni lidhur, prekni **Shtyp etiketën** në kartelën e lidhjes. Ajo shtyp një etiketë lidhjeje në printerin e etiketave Niimbot D110 ose B1, në të njëjtën mënyrë si [kontakti shtypet si etiketë emri](nodes#shtypja-e-një-etikete-emri), me emrat e nyjes pranë kodit nën një shirit SCAN TO CONNECT në çdo gjatësi etikete. Rreshti i fundit tregon si lidhet skanimi (Bluetooth, Wi-Fi ose Ethernet, me "PIN" kur kodi e mban) dhe shton ID-në e nyjes aty ku përshtatet; kartela e B1 ka ID-në e nyjes në një rresht të veçantë. Butoni shfaqet në telefon Android me Bluetooth, për një nyje të lidhur përmes Bluetooth ose rrjetit; një lidhje USB nuk ka kod për të ndarë.
+Për të bërë një kod lidhjeje për nyjen me të cilën jeni të lidhur, prekni **Print label** te karta e lidhjes. Ai shtyp një etiketë lidhjeje në printerin e etiketave Niimbot D110 ose B1, në të njëjtën mënyrë si [kontakti shtypet si etiketë emri](nodes#printing-a-name-tag), me emrat e nyjes pranë kodit nën një brez SCAN TO CONNECT në çdo gjatësi etikete. Rreshti i fundit tregon si lidhet skanimi (Bluetooth, Wi-Fi ose Ethernet, me "PIN" kur kodi e mban) dhe shton ID-në e nyjes aty ku përshtatet; karta e një B1 ka ID-në e nyjes në një rresht të veçantë, dhe etiketa e saj 70 mm tregon si lidhet skanimi nën emrin e shkurtër, me ID-në e nyjes në shiritin përgjatë fundit. Butoni shfaqet në një telefon Android me Bluetooth, për një nyjë të lidhur me Bluetooth ose me rrjetin; një lidhje USB nuk ka kod për ta ndarë.
 
 > 🔒 **Siguria:** Kur nyja është e lidhur përmes Bluetooth dhe çiftohet me një PIN fiks nga 100000 deri në 999999, kodi e mban atë PIN, dhe kushdo që skanon etiketën mund të çiftohet me nyjen. Fikni **Përfshi PIN-in e çiftimit** në fletën e shtypjes për të shtypur vetëm adresën. PIN-i nuk shtypet kurrë si tekst, dhe aplikacioni nuk e cakton apo ndryshon kurrë atë. Një nyje e lidhur përmes rrjetit, ose një që çiftohet me PIN të rastësishëm ose pa PIN, merr kod pa PIN.
 
@@ -198,6 +198,8 @@ Kur lidheni me një nyje që ka modalitetin transparent të ndezur, aplikacioni 
 Ndërsa modaliteti transparent është i ndezur, redaktuesi i mesazheve zëvendësohet nga një rresht që thotë se dërgimi është i çaktivizuar, dhe ri-dërgimi ose një reagim refuzohet me të njëjtën arsye. Një përgjigje e shkruar në një njoftim mesazhi refuzohet gjithashtu, dhe një njoftim thotë pse.
 
 Mund ta ndryshoni cilësimin edhe te **Cilësimet → LoRa**, në kartelën **Të avancuara**, për nyjen me të cilën jeni lidhur. Fikja e tij atje konfirmohet në të njëjtën mënyrë: njoftimi e lexon cilësimin përsëri dhe raporton rezultatin. Ndezja gjithashtu konfirmohet: ruajtja përfundon kur nyja raporton se modaliteti transparent është i ndezur. Firmware-i që nuk e mbështet modalitetin transparent e injoron cilësimin, dhe ruajtja atëherë e thotë këtë.
+
+Zëvendësimi i kanaleve nga një lidhje ose kod QR, ose importimi i një skedari konfigurimi, e lë modalitetin transparent ashtu siç është në nyjë.
 
 ## Njoftimet adaptive
 

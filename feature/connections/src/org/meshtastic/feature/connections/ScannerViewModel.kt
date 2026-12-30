@@ -59,6 +59,7 @@ import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.util.anonymize
 import org.meshtastic.core.network.repository.NetworkRepository
+import org.meshtastic.core.repository.LinkAdmissionState
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioPrefs
@@ -79,6 +80,7 @@ import org.meshtastic.feature.connections.model.DeviceListEntry
 import org.meshtastic.feature.connections.model.DiscoveredDevices
 import org.meshtastic.feature.connections.model.GetDiscoveredDevicesUseCase
 import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.sdk.HandshakeProgress
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeMark
@@ -446,6 +448,16 @@ open class ScannerViewModel(
         selectedAddressFlow
             .map { it ?: NO_DEVICE_SELECTED }
             .stateInWhileSubscribed(initialValue = currentSelectedAddress() ?: NO_DEVICE_SELECTED)
+
+    /** Link admission state owned by the radio service; gates Connect until startup has prepared the selected radio. */
+    val linkAdmission: StateFlow<LinkAdmissionState> = radioInterfaceService.linkAdmission
+
+    /** What the selected radio has sent in its running handshake, null outside one. */
+    val handshakeProgress: StateFlow<HandshakeProgress?> =
+        radioInterfaceService.handshakeProgress.stateInWhileSubscribed(initialValue = null)
+
+    /** The active database's published ready address; a selection without it cannot admit a link. */
+    val readyAddress: StateFlow<String?> = radioController.readyAddress
 
     // ── Active transport pane ────────────────────────────────────────────────────────────────
 
@@ -951,9 +963,14 @@ open class ScannerViewModel(
     /** Platform hook for requesting USB permission before connecting; default is a no-op. */
     protected open fun requestPermission(entry: DeviceListEntry.Usb) = Unit
 
-    /** Connects the selected device again after its client stopped trying. */
-    fun connect() {
-        radioInterfaceService.connect()
+    /**
+     * Connects the radio again after its client stopped trying, expected to still be [expectedDeviceAddress].
+     *
+     * The key is captured at tap as the selection's full identity, not a display address or a re-read of the
+     * transport's selection or persisted preferences.
+     */
+    fun connect(expectedDeviceAddress: String) {
+        safeLaunch(tag = "connect") { radioController.connectSelected(expectedDeviceAddress) }
     }
 
     /** Clears the persisted device name and tells the radio controller to disconnect. */

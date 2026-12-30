@@ -2,7 +2,7 @@
 title: Hibakereső naplók
 parent: Felhasználói útmutató
 nav_order: 22
-last_updated: 2026-11-16
+last_updated: 2026-12-27
 description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
@@ -19,7 +19,7 @@ Nyisd meg a **Hibakereső panelt** a **Beállítások → Speciális → Hibaker
 
 Ha hibát jelentesz, exportáld a naplóidat (lásd [Exportálás](#exportálás)), és csatold a `.txt` fájlt a jelentésedhez: az MT_SW hibáit a **Beállítások → Hiba vagy ötlet jelentése** menüpontján keresztül jelezd (a Discordunkon, a csoportokban és a meshen); csak akkor jelentheted a [Meshtastic-Android hibakövetőjében](https://github.com/meshtastic/Meshtastic-Android/issues), ha a hiba az eredeti alkalmazásban is előfordul. Egy olyan naplórögzítés, amely lefedi a probléma pillanatát, a „nem működik” üzenetből olyan dolgot csinál, amit a fejlesztő valóban nyomon tud követni.
 
-## A két fül
+## A három fül
 
 A Hibakereső panelnek négy füle van (az **Eszközök naplói** az MT_SW saját kiegészítése):
 
@@ -32,12 +32,14 @@ A **Csomagok** és az **Alkalmazásnaplók** fülnek saját **exportáló** gomb
 
 ## Csomagok megtekintése
 
-A **Csomagok** fül minden rögzített csomagot listáz; koppints rá a kibontásához, beleértve a dekódolt tartalmat, ha van.
+A **Csomagok** fül minden naplózott csomagot listáz; koppintson egyre a kinyitáshoz, beleértve a dekódolt tartalmat, ha van. A típusa alatt egy bejegyzés megmutatja, hogyan volt csatlakoztatva a rádió (**Bluetooth**, **Hálózat**, **Soros** vagy **Demó mód**), és mikor kezdődött a kapcsolat, valamint a **Rádió újrajátszotta** jelzést arra a csomagra, amelyet a rádió az alkalmazás csatlakozása előtt hallott. A 2.8.7 előtti verzió által naplózott bejegyzések ezeket nem mutatják.
 
 - **Keresés** — írj a **Keresés a naplókban…** mezőbe a találatok kiemeléséhez, a nyilakkal pedig lépkedhetsz közöttük.
 - **Szűrők** — adj hozzá saját szöveges szűrőket, vagy válassz a **Előre beállított szűrők** közül: a saját csomópontazonosítódat, a szórási címet `!ffffffff`, a `decoded` szót, a mai dátumot, és minden portnevet. Az egyező kapcsoló váltja, hogy bármelyik szűrőnek vagy az összesnek kell-e megfelelnie.
-- **Beállítások** — a fogaskerék ikon mögött a **Mesh-naplók tárolása** áll, amely be- és kikapcsolja a csomagok naplóba írását, valamint a **MeshLog megőrzési ideje**, egytől egy évig, vagy a **Naplók soha ne törlődjenek** lehetőség.
-- **Naplók törlése** — a törlés ikon megerősítés után eltávolít minden tárolt csomagot.
+- **Beállítások** — a fogaskerék ikon a **Csomagnapló** beállítást mutatja: egy órától egy évig, **Örökké tárolja**, vagy **Ne tárolja**, ami a megerősítés után törli az összes rádió mentett csomagjait, és nem ment újakat. Az időszak újbóli kiválasztása visszakapcsolja a naplót. A csomópont-grafikonok, a pozícióútvonalak és a traceroute-ok ebből a naplóból készülnek.
+- **Naplók törlése** — a törlés ikon a megerősítés után eltávolítja az összes rádió mentett csomagjait. Az új csomagok továbbra is mentődnek.
+
+Az Android- és asztali alkalmazásban minden rádiónak saját csomagnaplója van. A **Naplók törlése** és a **Ne tárolja** mindet törli. A rövidebb időszak azonnal érvényes a használt rádióra, a másik rádió naplójára pedig a váltás után nagyjából egy órán belül.
 
 ## Alkalmazásnaplók megtekintése
 
@@ -64,6 +66,8 @@ A tükrözéshez a BaseUI-t futtató csomóponton 2.8.2-nél újabb firmware kel
 ## Exportálás
 
 Koppints a **letöltés** ikonra az aktuális naplók fájlba mentéséhez. Az alkalmazás először figyelmeztetést mutat arról, mit tartalmaz a fájl — erősítsd meg, majd a rendszer fájlválasztóján keresztül válaszd ki, hová kerüljön a fájl. A fájl neve időbélyeget kap (például `meshtastic_logcat_20260701_143312.txt`), így az ismételt exportok sosem írják felül egymást. Ugyanez a figyelmeztetés védi a **Csomagok** fül exportját is. A figyelmeztetés után az alkalmazás a formátumot kérdezi: szöveg vagy JSON (ugyanazok az adatok, kulcsok és jelszavak nélkül, strukturált formában), a csomagnaplókhoz, az eszköznaplókhoz és a logcathez.
+
+A nagy csomagnapló mentése eltarthat egy ideig. Ha a **Csomagok** exportálása félúton leáll, a fájl ezzel a sorral végződik: **Az export idő előtt leállt: a régebbi bejegyzések hiányoznak**. Exportálja újra, hogy a teljes napló megkapja.
 
 Csatold ezt a fájlt a jelentésedhez (lásd fent, hova küldd).
 

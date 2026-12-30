@@ -1,7 +1,12 @@
-# 7 | v7 versija (2.8.6)
+# 7 | v7 versija (2.8.7)
 ## new | Naujos funkcijos
 - **Savi įrenginių vaizdai.** Programėlėje įdėti mūsų įrenginių piešiniai, ir ji nebeatsisiunčia vaizdų iš interneto. Palietus vaizdą mazgo informacijoje, jis rodomas visame ekrane (kai kuriems įrenginiams – priekis ir galas).
 - **Slaptažodis Multiplexer TCP/BT (pagal numatytuosius išjungtas).** MT_SW funkcijos → Jungčių centras → Multiplexer TCP/BT → „Prieigos slaptažodis“. MT_SW programėlės, oficialios programėlės ir oficiali tinklalapis jo prašo patys; kitos programos to gali nemokėti ir tada neprisijungs.
+- **Paketų žurnale rodomas ryšys.** Kiekviename įraše matyti, ar paketas gautas per Bluetooth, tinklą ar kabeliu, kada prasidėjo tas ryšys ir ar radijo modulis paketą išgirdo, prieš programai prisijungiant.
+- **Grafikai (visos versijos):** tarpas, kai mazgas nutilo, spalvotos įvertinimo juostos grafikuose su ribomis, grafikų aprašymai ekrano skaitikliams ir eksportas kiekviename matavimų ekrane.
+- **70 mm vardinė etiketė** Niimbot B1 spausdintuvui.
+- **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
+- **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
 - Iš mazgo informacijos pašalintas skyrius „Noriu tokio“ su parduotuvių nuorodomis.
 - Iš nustatymų pašalintas ekranas „Device links“.
@@ -10,6 +15,12 @@
 - Rašant žinutės laukas yra mažiau permatomas.
 - Mazgo kortelė: „Tik piktogramos (be pavadinimų)“ dabar apima ir šuolius, ir kanalą; kai trūksta vietos, etiketės dingsta, o kanalas lieka šuolių eilutėje. Mazgo išdėstymo peržiūra rodo, per kurį įrenginį mazgas pasiekia.
 - Pašalinti įrenginių 3D modeliai kartu su banana dydžiui palyginti (visos teisės į modelius saugomos). Įrenginio ekrano peržiūra be savos spalvų paletės dabar yra juodai balta.
+- Saugojimo sąraše „Nesaugoti“ išjungia paketų žurnalą; „Išvalyti žurnalus“ išvalo visų radijo modulių žurnalus.
+- Telemetrijos grafikai ir eksportas apima naujausius 10 000 rodmenų vietoj 5 000, o matavimų ekranai atsidaro lengviau.
+- Jungiantis matote, kas kraunama ir kiek mazgų jau atsiųsta.
+- Dujų varža rodoma kΩ.
+- Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
+- Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
 - Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.
 - Signalas visur vertinamas kaip mazgų sąraše, pagal radijo preset'ą ir nustatymus (ir rankinius), o ne pagal fiksuotas ribas: Tinklo būklėje ir jos ataskaitoje, žemėlapio SNR take, KML faile ir horizonto rodinyje.
@@ -20,6 +31,13 @@
 - Kompiuteris: po lango klaidos programa pati jį sukuria iš naujo, užuot rodžiusi „Unknown error“ ir palikusi langą neatnaujintą.
 - Naršyklė: įrenginių paveikslėliai nebeatrodo juodi.
 - Kompiuteris: keičiant raišką, atjungiant ekraną ar perjungiant langus programa nebeužstringa, langas nebeatsidaro mažytis, o daug duomenų nebestabdo paleidimo.
+- MQTT tarpinis serveris nebeatsijungia, kai ekranas išjungtas (Android).
+- Galima atkurti senesne versija sukurtą programos duomenų atsarginę kopiją.
+- Nustatymų ir kanalų importavimas nebepakeičia įrenginio skaidraus režimo.
+- Maršruto (traceroute) žemėlapis nebesustingsta dideliame tinkle, o mastelio juosta nebeslepiama po žemėlapio įrankių juosta.
+- Žurnalų eksportas nebeeikvoja atminties, o nepavykęs eksportas ar ataskaita rodo pranešimą.
+- Pranešimų veiksmų langas lieka atidarytas, kai gaunama nauja žinutė.
+- Mazgo ekranas vėl atnaujinamas tiesiogiai po pakartotinio prisijungimo.
 # 6 | v6 versija (2.8.6)
 ## new | Naujos funkcijos
 - **Atskiras langas įrenginiui (kompiuteris ir naršyklė).** Įrenginio kortelėje skiltyje „Prisijungti“ yra „Atidaryti atskirame lange“ (naršyklėje „naujame skirtuke“): visa programėlė su tuo įrenginiu, su savo nustatymais ir istorija, kuri gali prasidėti kaip pagrindinio lango kopija. Vienas įrenginys veikia viename lange vienu metu. Įrenginyje neišbandyta. Kol jis atidarytas atskirai, jo negalima pasirinkti ar prijungti niekur kitur (toje vietoje rodoma „Atidarytas atskirame lange“). Uždarius langą, jis grįžta savaime. Atskirai atidaryto įrenginio kortelėje yra du mygtukai: raudonas „Uždaryti langą“ (naršyklėje „Uždaryti skirtuką“) ir „Atjungti“, kuris atjungia įrenginį ir pats uždaro tą langą. AI modeliai su varikliais, taip pat atsisiųstas reljefas ir pastatai yra bendri visiems langams, todėl jie neatsisiunčiami antrą kartą; atskirame lange jų ištrynimui reikia patvirtinimo. Viename lange atsisiųstas modelis rodomas ir kituose, o modelio, kurį naudoja kitas langas, ištrinti negalima. „Išvalyti visus programos duomenis“ pagrindiniame lange įspėja apie atidarytus atskirus langus ir prieš trynimą juos uždaro. Tą langą ar skirtuką uždarius, įrenginį vėl galima pasirinkti pagrindiniame lange (po „Atjungti“ lieka atjungtas). Atskirame lange rodomos tos pačios trys vietos kaip ir pagrindiniame (tik peržiūrai), o atskirai atidaryto įrenginio neskaitytos žinutės pagrindiniame lange neskaičiuojamos. Atskirame lange nėra įrenginių sąrašo ir nieko papildomai nėra: jo įrenginys turi tik „Uždaryti langą“ ir „Atjungti“, o viską tvarko pagrindinis langas. „Atjungti“ atskirame lange taip pat uždaro jį; prarastas ryšys – ne. Įrenginys, šiuo metu rodomas šiame lange, neturi mygtuko „Atidaryti atskirame lange“. Kitiems įrenginiams kiekvienas langas rodo, kur jie yra dabar: rodomi pagrindiniame ar kitame lange, veikia fone arba yra atjungti. Pagrindinis langas visada laiko ryšį su įrenginiu, o atskiras langas naudoja jį per jį, todėl langų atidarymas ar uždarymas įrenginio niekada neatjungia. Pagrindinis langas turi likti atidarytas, o radijo programinė įranga atnaujinama iš pagrindinio.

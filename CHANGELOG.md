@@ -20,12 +20,17 @@ Wpisy niżej opisują wyłącznie to, co ten fork dokłada do oryginału, od poc
 
 Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokazuje okno „Nowości w aplikacji”).
 
-#### Wersja v7 (2.8.6)
+#### Wersja v7 (2.8.7)
 
 ##### Nowe funkcje
 
 * **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
 * **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Bez hasła łączący się program nie dostaje nic i nic nie wyśle. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
+* **Log pakietów pokazuje połączenie.** Przy każdym wpisie widać, czy przyszedł przez Bluetooth, sieć czy kabel, od kiedy trwało to połączenie i czy pakiet urządzenie odebrało jeszcze przed połączeniem.
+* **Wykresy (wszystkie wersje):** przerwa tam, gdzie węzeł milczał, kolorowe pasy ocen na wykresach z progami, opis wykresu dla czytnika ekranu i eksport na każdym ekranie pomiarów.
+* **Plakietka 70 mm** na drukarce Niimbot B1.
+* **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
+* **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 
 ##### Ulepszenia
 
@@ -36,6 +41,12 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 * Pole pisania wiadomości jest podczas pisania mniej przezroczyste.
 * Karta węzła: „Same ikony” obejmują też skoki i kanał, a gdy brakuje miejsca, znikają podpisy i kanał zostaje w linii ze skokami. Podgląd układu węzła pokazuje, przez które urządzenie węzeł dolatuje.
+* „Nie zapisuj” na liście czasu przechowywania wyłącza log pakietów; „Wyczyść logi” czyści logi wszystkich urządzeń.
+* Wykresy i eksporty telemetrii sięgają 10 000 najnowszych odczytów zamiast 5000, a ekrany pomiarów otwierają się lżej.
+* Podczas łączenia widać, co się wczytuje i ile węzłów już przyszło.
+* Rezystancja gazu jest w kΩ.
+* Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
+* Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 
 ##### Poprawione błędy
 
@@ -48,6 +59,13 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * Komputer: po błędzie okna aplikacja odbudowuje je sama, zamiast pokazywać „Unknown error” i zostawiać okno nieodświeżone.
 * Komputer: zmiana rozdzielczości, odpięcie ekranu czy przełączenie okna nie zawieszają już aplikacji, okno nie otwiera się maleńkie, a przy starcie nie zacina się przez dużo danych.
 * Czat przy bardzo dużym interfejsie lub czcionce: nic na siebie nie nachodzi. Podpowiedź w polu pisania jest w jednej linii, a gdy jest bardzo ciasno, ramka odpowiedzi jest niższa i na ten czas zastępuje szybkie przyciski, nazwa rozmowy może zaś zająć dwie linie.
+* Proxy MQTT nie rozłącza się przy wygaszonym ekranie (Android).
+* Kopię danych aplikacji zrobioną starszą wersją można przywrócić.
+* Import pliku ustawień i kanałów nie zmienia trybu przezroczystego w urządzeniu.
+* Mapa trasy nie zawiesza się w dużej sieci, a podziałka nie chowa się pod paskiem mapy.
+* Eksport logów nie zabiera całej pamięci, a nieudany eksport lub raport pokazuje komunikat.
+* Okno z działaniami na wiadomości nie zamyka się, gdy przyjdzie nowa.
+* Po ponownym połączeniu ekran węzła odświeża się na żywo.
 
 #### Wersja v6 (2.8.6)
 
@@ -1373,12 +1391,17 @@ The entries below describe only what this fork adds on top of the original, from
 
 The main things of every version, split by kind of change (the "What's new in the app" window shows the same).
 
-#### Version v7 (2.8.6)
+#### Version v7 (2.8.7)
 
 ##### New features
 
 * **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
 * **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. Without it a connecting program gets nothing and can send nothing. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
+* **The packet log shows the connection.** Each entry shows whether it came over Bluetooth, network or cable, when that connection started, and whether the radio heard the packet before the app connected.
+* **Charts (all versions):** a gap where a node went quiet, colored rating bands on charts with limits, chart descriptions for screen readers, and export on every metrics screen.
+* **70 mm name tag** on the Niimbot B1 printer.
+* **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
+* **TV:** the map in the FOSS version works with the remote.
 
 ##### Improvements
 
@@ -1389,6 +1412,12 @@ The main things of every version, split by kind of change (the "What's new in th
 
 * The message field is less see-through while you are writing.
 * Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
+* “Don’t store” in the retention list turns the packet log off; “Clear logs” clears the logs of all radios.
+* Telemetry charts and exports cover the newest 10,000 readings instead of 5,000, and metrics screens open lighter.
+* While connecting you see what is loading and how many nodes have arrived.
+* Gas resistance is shown in kΩ.
+* The packet log takes less space, and connecting writes fewer entries.
+* The device reset dialogs name the node they apply to.
 
 ##### Fixed bugs
 
@@ -1401,6 +1430,13 @@ The main things of every version, split by kind of change (the "What's new in th
 * Desktop: after a window error the app rebuilds the window itself instead of showing “Unknown error” and leaving it not redrawn.
 * Desktop: changing the resolution, unplugging a screen or switching windows no longer hangs the app, the window no longer opens tiny, and a lot of data no longer stalls the start.
 * Chat with a very large interface or font: nothing lies on anything else. The hint in the message field stays on one line, and when space is very tight the reply card is lower and replaces the quick buttons while it is open, and the conversation name may take two lines.
+* The MQTT proxy no longer disconnects with the screen off (Android).
+* An app data backup made by an older version can be restored.
+* Importing settings and channels no longer changes transparent mode on the device.
+* The traceroute map no longer freezes on a large mesh, and the scale bar is no longer hidden under the map toolbar.
+* Exporting logs no longer uses up memory, and a failed export or report shows a message.
+* The message actions window stays open when a new message arrives.
+* The node screen updates live again after reconnecting.
 
 #### Version v6 (2.8.6)
 

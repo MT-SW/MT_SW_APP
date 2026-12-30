@@ -108,6 +108,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.annotateTraceroute
+import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.node.domain.usecase.NodeLogSource
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.RouteDiscovery
@@ -181,6 +182,8 @@ fun TracerouteLogScreen(
             )
         }
 
+    val exportLauncher = rememberSaveFileLauncher { uri -> viewModel.saveTracerouteCSV(uri, points) }
+
     BaseMetricScreen(
         isLoading = isLoading,
         onNavigateUp = onNavigateUp,
@@ -191,6 +194,7 @@ fun TracerouteLogScreen(
         data = points,
         timeProvider = { it.timeSeconds },
         infoData = TRACEROUTE_INFO_DATA,
+        onExportCsv = { exportLauncher("traceroute.csv", "text/csv") },
         extraActions = {
             if (!state.isLocal) {
                 RequestTracerouteButton(
@@ -369,7 +373,7 @@ private fun TracerouteCardContent(
             Icon(imageVector = icon, contentDescription = label, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         label?.let {
-            Text(text = it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text(text = it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primaryText)
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -395,7 +399,7 @@ private fun TracerouteCardMetrics(point: TraceroutePoint) {
     ) {
         point.forwardHops?.let { hops ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                MetricIndicator(GraphColors.Blue)
+                MetricIndicator(TracerouteMetric.FORWARD_HOPS.color)
                 Spacer(Modifier.width(4.dp))
                 Text(
                     text = formatString("%s: %d", stringResource(Res.string.traceroute_forward_hops), hops),
@@ -405,7 +409,7 @@ private fun TracerouteCardMetrics(point: TraceroutePoint) {
         }
         point.returnHops?.let { hops ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                MetricIndicator(GraphColors.Green)
+                MetricIndicator(TracerouteMetric.RETURN_HOPS.color)
                 Spacer(Modifier.width(4.dp))
                 Text(
                     text = formatString("%s: %d", stringResource(Res.string.traceroute_return_hops), hops),
@@ -415,7 +419,7 @@ private fun TracerouteCardMetrics(point: TraceroutePoint) {
         }
         point.roundTripSeconds?.let { rtt ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                MetricIndicator(GraphColors.Orange)
+                MetricIndicator(TracerouteMetric.ROUND_TRIP.color)
                 Spacer(Modifier.width(4.dp))
                 Text(
                     text = formatString("%s: %.1f s", stringResource(Res.string.traceroute_round_trip), rtt),

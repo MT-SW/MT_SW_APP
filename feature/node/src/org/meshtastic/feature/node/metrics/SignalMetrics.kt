@@ -507,10 +507,7 @@ private fun SignalMetricsChart(
             modelProducer.runTransaction {
                 if (noiseFloorData.isNotEmpty()) {
                     lineModel {
-                        series(
-                            x = noiseFloorData.map { it.time },
-                            y = noiseFloorData.map { (it.local_stats?.noise_floor ?: 0) - noiseGain },
-                        )
+                        gapSeries(noiseFloorData, { it.time }) { (it.local_stats?.noise_floor ?: 0) - noiseGain }
                     }
                 }
                 if (busyFloorData.isNotEmpty()) {
@@ -518,6 +515,7 @@ private fun SignalMetricsChart(
                         series(x = busyFloorData.map { it.time }, y = busyFloorData.map { BUSY_FLOOR_DBM - noiseGain })
                     }
                 }
+                // RSSI and SNR arrive with packets, not on a schedule, so silence there is not an outage.
                 if (rssiData.isNotEmpty()) {
                     lineModel {
                         series(
@@ -564,7 +562,7 @@ private fun SignalMetricsChart(
         val noiseFloorLayer =
             rememberConditionalLayer(
                 hasData = noiseFloorData.isNotEmpty(),
-                lineProvider = LineCartesianLayer.LineProvider.series(ChartStyling.createBoldLine(noiseFloorColor)),
+                lineProvider = gapLineProvider(ChartStyling.createBoldLine(noiseFloorColor)),
                 verticalAxisPosition = Axis.Position.Vertical.Start,
                 rangeProvider = dbmRangeProvider,
             )
@@ -613,6 +611,28 @@ private fun SignalMetricsChart(
                 modelProducer = modelProducer,
                 modifier = chartModifier,
                 layers = layers,
+                summary =
+                listOfNotNull(
+                    rememberSeriesSummary(
+                        noiseFloorLabel,
+                        noiseFloorData,
+                        { it.time },
+                        { (it.local_stats?.noise_floor ?: 0) - noiseGain },
+                    ) {
+                        MetricFormatter.rssi(it.toInt())
+                    },
+                    rememberSeriesSummary(
+                        rssiLabel,
+                        rssiData,
+                        { it.rxTimeOrNull() ?: 0 },
+                        { (it.rx_rssi ?: 0) - rssiGain },
+                    ) {
+                        MetricFormatter.rssi(it.toInt())
+                    },
+                    rememberSeriesSummary(snrLabel, snrData, { it.rxTimeOrNull() ?: 0 }, { it.snrOrNull() ?: 0f }) {
+                        MetricFormatter.snr(it.toFloat())
+                    },
+                ),
                 startAxis =
                 if (
                     noiseFloorData.isNotEmpty() ||
@@ -647,6 +667,13 @@ private fun SignalMetricsChart(
                 },
                 bottomAxis = CommonCharts.rememberBottomTimeAxis(),
                 marker = marker,
+                decorations =
+                if (snrData.isNotEmpty()) {
+                    val bands = snrBands(LocalModemPreset.current)
+                    listOf(rememberSeverityBands(bands, Axis.Position.Vertical.End, filled = false))
+                } else {
+                    emptyList()
+                },
                 selectedX = selectedX,
                 onPointSelected = onPointSelected,
                 vicoScrollState = vicoScrollState,

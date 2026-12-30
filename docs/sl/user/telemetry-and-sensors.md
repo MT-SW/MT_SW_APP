@@ -136,7 +136,7 @@ Podatke o kakovosti zraka si lahko ogledate kot informativne kartice na zaslonu 
 
 1. Pojdite na **Vozlišča** in izberite vozlišče.
 2. Razdelek **Telemetrija** prikaže vrstico za vsako vrsto meritev — Naprava, Okolje, Kakovost zraka, Moč, Gostitelj, PAX in ostale — ne glede na to, ali je vozlišče to meritev poslalo. Vrstica se napolni z odčitki in dobi gumb z grafikonom, ko je vozlišče poslalo to vrsto telemetrije. Prazna vrstica pomeni, da nič ni prispelo, ne pa da senzor manjka. **Tla in voda** je izjema: njena vrstica se prikaže samo, ko vozlišče poroča odčitke tal ali vode.
-3. Z gumbom z grafikonom na vrstici odprite zgodovino te meritve, kjer lahko izberete časovno obdobje. Zasloni Naprava, Okolje, Kakovost zraka, Moč, Kakovost signala in Položaj svoje odčitke izvozijo tudi v CSV.
+3. Gumb grafa v vrstici odpre zgodovino te meritve, kjer lahko izberete časovno obdobje. Vsak od teh zaslonov zgodovino izvozi tudi kot CSV.
 
 ![Zaslon s podrobnostmi vozlišča z odprtim menijem dejanj za telemetrijski grafikon](../../assets/screenshots/node-metrics_telemetric_actions.png)
 

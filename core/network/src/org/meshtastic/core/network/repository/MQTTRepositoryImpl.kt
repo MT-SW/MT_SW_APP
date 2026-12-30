@@ -70,7 +70,6 @@ import org.meshtastic.mqtt.MqttLogLevel
 import org.meshtastic.mqtt.MqttMessage
 import org.meshtastic.mqtt.MqttProtocolVersion
 import org.meshtastic.mqtt.QoS
-import org.meshtastic.mqtt.ReasonCode
 import org.meshtastic.mqtt.packet.Subscription
 import org.meshtastic.proto.ModuleConfig
 import org.meshtastic.proto.MqttClientProxyMessage
@@ -288,6 +287,13 @@ class MQTTRepositoryImpl(
 
                     failure is MqttException.ConnectionRejected && failure.isCredentialRejection() -> {
                         Logger.e(failure) { "MQTT connection rejected (unrecoverable), stopping" }
+                        close(failure)
+                        return@launch
+                    }
+
+                    // The address reaches a server that is not a broker, which only a new address fixes.
+                    failure.isNonMqttServer() -> {
+                        Logger.w(failure) { "MQTT address answered with something other than MQTT, stopping" }
                         close(failure)
                         return@launch
                     }
@@ -552,26 +558,6 @@ private class ActiveMqttSession(val client: MqttClientSession, val rootTopic: St
 }
 
 /**
- * `true` only for CONNACK reason codes where retrying can never help — the broker examined our credentials or client
- * identity and refused them.
- *
- * A [MqttException.ConnectionRejected] can still carry a *transient* broker verdict (`SERVER_BUSY`,
- * `SERVER_UNAVAILABLE`, `CONNECTION_RATE_EXCEEDED`), which must stay in the retry loop rather than stop the proxy with
- * a "check credentials" dialog. Public so `MqttManagerImpl` in `:core:data` can phrase its user-facing error from the
- * same classification.
- */
-fun MqttException.ConnectionRejected.isCredentialRejection(): Boolean = when (reasonCode) {
-    ReasonCode.BAD_USER_NAME_OR_PASSWORD,
-    ReasonCode.NOT_AUTHORIZED,
-    ReasonCode.BAD_AUTHENTICATION_METHOD,
-    ReasonCode.CLIENT_IDENTIFIER_NOT_VALID,
-    ReasonCode.BANNED,
-    -> true
-
-    else -> false
-}
-
-/**
  * `true` when an MQTT connect/subscribe failure is one the retry loop is designed to absorb, rather than a defect worth
  * reporting to Crashlytics/Datadog.
  *
@@ -648,7 +634,7 @@ internal fun defaultMqttClientFactory(setup: MqttClientSetup): MqttClientSession
         // hook so the grant stays scoped to this socket — see [mqttTlsConfig].
         val tls = mqttTlsConfig()
         transportFactory = mqttTransportFactory(tls)
-        keepAliveSeconds = MQTT_KEEPALIVE_SECONDS
+        keepAliveSeconds = MQTT_PROXY_KEEPALIVE_SECONDS
         // Some brokers send topic aliases even when the client allows none, a protocol error that drops the
         // connection; accepting a few keeps them working. A 3.1.1 fallback drops the offer.
         topicAliasMaximum = MQTT_TOPIC_ALIAS_MAXIMUM
@@ -666,10 +652,15 @@ internal fun defaultMqttClientFactory(setup: MqttClientSetup): MqttClientSession
 
 private const val MQTT_TOPIC_ALIAS_MAXIMUM = 32
 
-// Public (not internal/private) so MqttManagerImpl's probe in :core:data can mirror the live client —
-// some brokers reject a keepalive-0 CONNECT (misleadingly, as CLIENT_IDENTIFIER_NOT_VALID).
+// The keepalive of the short-lived clients (probe, topic sampler). Public so MqttManagerImpl's probe in
+// :core:data can set one — some brokers reject a keepalive-0 CONNECT (misleadingly, as
+// CLIENT_IDENTIFIER_NOT_VALID).
 const val MQTT_KEEPALIVE_SECONDS = 30
 private const val MQTT_CONNECT_TIMEOUT_MS = 15_000L
+
+// The proxy runs for hours behind a dark screen, where a late ping costs the connection: the broker drops a
+// client silent for 1.5x this.
+private const val MQTT_PROXY_KEEPALIVE_SECONDS = 300
 private const val MQTT_PORT_PLAIN = 1883
 private const val MQTT_PORT_TLS = 8883
 

@@ -250,8 +250,6 @@
     <string name="debug_search_clear">清除搜尋結果</string>
     <string name="debug_search_next">下一個符合的</string>
     <string name="debug_search_prev">上一個符合的</string>
-    <string name="debug_store_logs_summary">停用後將不會把網狀網路日誌寫入磁碟</string>
-    <string name="debug_store_logs_title">儲存網狀網路日誌</string>
     <!-- DEEP -->
     <string name="default_">默認</string>
     <!-- DELETE -->
@@ -1268,4 +1266,25 @@
     <string name="save_qr_image">儲存 QR 碼</string>
     <string name="qr_code_saved">QR 碼已儲存</string>
     <string name="qr_code_save_failed">無法儲存 QR 碼</string>
+    <string name="a11y_node_muted">已靜音</string>
+    <string name="chart_series_summary">%1$s：最新 %2$s，最低 %3$s，最高 %4$s</string>
+    <string name="connection_phase_handshake_channels">正在載入頻道</string>
+    <string name="connection_phase_handshake_module_config">正在載入模組設定</string>
+    <string name="connection_phase_handshake_nodes_of">正在載入節點清單（%1$d / %2$d）</string>
+    <string name="connection_phase_handshake_nodes_received">正在載入節點清單（%1$d）</string>
+    <string name="debug_log_connected">已連線 %1$s</string>
+    <string name="debug_log_replay">由電台重播</string>
+    <string name="debug_logcat_status_empty">未擷取到此程序的應用程式日誌。程序可能已重新啟動，或日誌已輪替。</string>
+    <string name="debug_logcat_status_failed">日誌擷取失敗（結束代碼 %1$d）。</string>
+    <string name="debug_logcat_status_incomplete">日誌擷取在輸出完整讀取前結束。下方項目可能被截斷。</string>
+    <string name="debug_logcat_status_timed_out">日誌擷取在 logcat 完成前停止。下方項目可能不完整。</string>
+    <string name="debug_logcat_status_unstartable">無法在此裝置上啟動日誌擷取。</string>
+    <string name="discovery_export_failed">無法匯出報告</string>
+    <string name="log_retention_off">不儲存</string>
+    <string name="log_retention_off_confirm">這會永久刪除所有電台已儲存的封包日誌，並停止儲存新封包。節點圖表、位置軌跡和路由追蹤都是根據這些日誌產生的。</string>
+    <string name="metrics_export_failed">匯出失敗</string>
+    <string name="metrics_export_failed_detail">無法寫入檔案。</string>
+    <string name="mqtt_server_not_mqtt">伺服器未以 MQTT 回應。請檢查代理位址、連接埠和 TLS 設定。</string>
+    <string name="telemetry_history_cut">僅顯示最新的 %1$d 筆讀數。封包日誌可能保存了更早的讀數。</string>
+    <string name="traceroute_round_trip_description">從傳送路由追蹤請求到收到回應之間的時間（秒）。</string>
 </resources>

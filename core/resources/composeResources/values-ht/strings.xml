@@ -307,4 +307,25 @@
     <string name="save_qr_image">Sove kòd QR la</string>
     <string name="qr_code_saved">Kòd QR la sove</string>
     <string name="qr_code_save_failed">Pa kapab sove kòd QR la</string>
+    <string name="a11y_node_muted">an silans</string>
+    <string name="chart_series_summary">%1$s: dènye %2$s, pi ba %3$s, pi wo %4$s</string>
+    <string name="connection_phase_handshake_channels">Ap chaje chèn yo</string>
+    <string name="connection_phase_handshake_module_config">Ap chaje konfigirasyon modil la</string>
+    <string name="connection_phase_handshake_nodes_of">Ap chaje lis nœud yo (%1$d sou %2$d)</string>
+    <string name="connection_phase_handshake_nodes_received">Ap chaje lis nœud yo (%1$d)</string>
+    <string name="debug_log_connected">Konekte %1$s</string>
+    <string name="debug_log_replay">Radyo a rejwe li</string>
+    <string name="debug_logcat_status_empty">Pa gen jounal aplikasyon ki te anrejistre pou pwosesis sa a. Li ka te redemare, oswa jounal li yo ka te chanje.</string>
+    <string name="debug_logcat_status_failed">Anrejistreman jounal la echwe (kòd sòti %1$d).</string>
+    <string name="debug_logcat_status_incomplete">Anrejistreman jounal la fini anvan yo te li tout sòti a. Ka gen kèk ranjman anba yo ki koupe.</string>
+    <string name="debug_logcat_status_timed_out">Anrejistreman jounal la sispann anvan logcat fini. Ranjman anba yo ka enkonplè.</string>
+    <string name="debug_logcat_status_unstartable">Anrejistreman jounal la pa t kapab kòmanse sou aparèy sa a.</string>
+    <string name="discovery_export_failed">Pa t kapab ekspòte rapò a</string>
+    <string name="log_retention_off">Pa sere</string>
+    <string name="log_retention_off_confirm">Sa a efase pou toujou jounal pakè ki sere pou tout radyo ou yo e sispann sere nouvo pakè yo. Graf nœud yo, tras pozisyon yo ak traceroute yo fèt ak jounal sa yo.</string>
+    <string name="metrics_export_failed">Ekspòtasyon an echwe</string>
+    <string name="metrics_export_failed_detail">Pa t kapab ekri fichye a.</string>
+    <string name="mqtt_server_not_mqtt">Sèvè a pa reponn ak MQTT. Verifye adrès broker la, pòt la ak paramèt TLS la.</string>
+    <string name="telemetry_history_cut">Ap montre %1$d dènye lekti yo. Jounal pakè a ka gen pi ansyen yo tou.</string>
+    <string name="traceroute_round_trip_description">Tan an an segonn ant moman ou voye demann traceroute a ak moman ou resevwa repons lan.</string>
 </resources>
