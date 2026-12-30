@@ -67,6 +67,8 @@ fun MeshtasticAppShell(
     radioChooser: RadioChooserViewModel = metroViewModel(),
     content: @Composable () -> Unit,
 ) {
+    HangWatch()
+
     // Buttons under the assistant's answers ask for a screen through [AssistantLinks]; it is opened like any link.
     LaunchedEffect(uiViewModel) {
         AssistantLinks.links.collect { uri -> uiViewModel.handleDeepLink(CommonUri.parse(uri)) }
