@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Własny obrazek mają teraz M5Stack CoreBasic, Core2 i CoreS3.
 - Aktualizacja oprogramowania sama pobiera plik także dla: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Lista węzłów mniej obciąża urządzenie przy dużej, długo zbieranej historii.
 - W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.

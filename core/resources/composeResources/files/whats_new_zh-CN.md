@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- M5Stack CoreBasic、Core2 和 CoreS3 现在有了自己的图片。
 - 固件更新现在也能为以下设备自动下载文件：CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3。
 - 历史记录很多时，节点列表对设备的负担更小。
 - 节点详情中，自制或未知硬件会显示未知设备图片。

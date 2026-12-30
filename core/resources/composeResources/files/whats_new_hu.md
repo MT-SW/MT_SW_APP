@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- A M5Stack CoreBasic, Core2 és CoreS3 saját rajzot kapott.
 - A firmware-frissítés mostantól ezekhez is magától letölti a fájlt: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - A csomópontlista kevésbé terheli az eszközt hosszú előzmények mellett.
 - A csomópont részleteiben a saját vagy ismeretlen hardver ismeretlen eszköz képét kapja.

@@ -9,6 +9,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- M5Stack CoreBasic, Core2 y CoreS3 ya tienen dibujo propio.
 - La actualización del firmware ahora descarga sola el archivo también para: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - La lista de nodos carga menos el dispositivo cuando hay un historial largo.
 - En los detalles del nodo, el hardware propio o desconocido muestra la imagen de un dispositivo desconocido.

@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- M5Stack CoreBasic, Core2 en CoreS3 hebben nu een eigen tekening.
 - De firmware-update haalt het bestand nu ook zelf op voor: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - De knooppuntlijst belast het apparaat minder bij een lange geschiedenis.
 - In de knooppuntdetails krijgt eigen of onbekende hardware een afbeelding van een onbekend apparaat.

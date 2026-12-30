@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- Tá a bpictiúir féin anois ag M5Stack CoreBasic, Core2 agus CoreS3.
 - Íoslódálann nuashonrú na dochtearraí an comhad leis féin anois freisin do: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Is lú an t-ualach a chuireann liosta na nóid ar an ngléas nuair atá stair fhada ann.
 - I sonraí an nóid, tá pictiúr gléis anaithnid ag crua-earraí príobháideacha nó anaithnide.

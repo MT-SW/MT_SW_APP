@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- M5Stack CoreBasic, Core2 ir CoreS3 dabar turi savo piešinius.
 - Programinės aparatinės įrangos naujinimas dabar pats atsisiunčia failą ir šiems: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3.
 - Mazgų sąrašas mažiau apkrauna įrenginį, kai sukaupta ilga istorija.
 - Mazgo informacijoje nuosava ar nežinoma įranga rodoma nežinomo įrenginio paveikslėliu.
