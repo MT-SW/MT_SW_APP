@@ -302,10 +302,9 @@ class NetworkHealthViewModel(
                     batteryLevel = shownBattery,
                     isPowered =
                     node.deviceMetrics.voltage != null && (shownBattery ?: 0) > BATTERY_POWERED_THRESHOLD,
-                    // Our own device and nodes heard through a relay have no SNR of their own: use the latest
-                    // direct reading from the last 24 hours instead.
-                    snr = node.snr.takeIf { it != Float.MAX_VALUE } ?: nodeHistory.latestSnr(),
-                    rssi = node.rssi.takeIf { it != Int.MAX_VALUE },
+                    // Only for nodes this radio hears itself: for the others the number is the last relay's link.
+                    snr = if (node.isHeardDirectly) node.directSnr ?: nodeHistory.latestSnr() else null,
+                    rssi = node.rssi.takeIf { node.isHeardDirectly && it != Int.MAX_VALUE },
                     channelUtilization = node.deviceMetrics.channel_utilization,
                     airUtilTx = node.deviceMetrics.air_util_tx,
                     temperature = node.environmentMetrics.temperature,

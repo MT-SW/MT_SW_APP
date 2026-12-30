@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.model.Node
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.network_health_info_ether
 import org.meshtastic.core.resources.network_health_info_neighbors
@@ -41,6 +42,14 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
+
+/** Heard by this radio itself: over LoRa, with no relay in between. */
+internal val Node.isHeardDirectly: Boolean
+    get() = hopsAway == 0 && !viaMqtt
+
+/** The SNR of this node's own signal, or null when it only arrives through relays or the internet. */
+internal val Node.directSnr: Float?
+    get() = snr.takeIf { isHeardDirectly && it != Float.MAX_VALUE }
 
 /**
  * How one node is doing in one metric tab. The order is from best to worst; [UNKNOWN] comes last and means "no verdict"

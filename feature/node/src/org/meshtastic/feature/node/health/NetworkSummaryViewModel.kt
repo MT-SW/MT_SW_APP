@@ -264,7 +264,7 @@ class NetworkSummaryViewModel(
             val lowBatteryNodes = nodes.filter { (shownBattery(it) ?: 100) < LOW_BATTERY_THRESHOLD }
             val mainsPowered = nodes.count { (shownBattery(it) ?: 0) > MAINS_POWERED_THRESHOLD }
 
-            val snrByNode = nodes.filter { it.snr != Float.MAX_VALUE }
+            val snrByNode = nodes.filter { it.directSnr != null }
             val topSignalNodes =
                 snrByNode
                     .sortedByDescending { it.snr }
@@ -417,7 +417,7 @@ class NetworkSummaryViewModel(
                     .map { node ->
                         NodeRow(
                             nodeName = nameByNum[node.num] ?: "?",
-                            snr = node.snr.takeIf { it != Float.MAX_VALUE },
+                            snr = node.directSnr,
                             batteryPercent = shownBattery(node),
                             lastHeardSeconds = node.lastHeard,
                             distanceMeters = myNode?.takeIf { it.num != node.num }?.distance(node),
