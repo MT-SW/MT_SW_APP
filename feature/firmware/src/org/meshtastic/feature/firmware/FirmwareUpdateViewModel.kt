@@ -1511,7 +1511,7 @@ class FirmwareUpdateViewModel(
             if (!standaloneUpdate) deviceBackup.beforeUpdate(mayRestore = false)
             launchUpdateJob(
                 mapError = currentState::withBootloaderAdvice,
-                onSuccess = { finishBleErase(currentState, withFirmware) },
+                onSuccess = { finishBleErase(currentState, withFirmware, it) },
             ) { authorization ->
                 tempFirmwareFile = ownFile
                 if (!standaloneUpdate) runPersistedRecord = maybeRecordRecovery(currentState, channel)
@@ -1531,7 +1531,11 @@ class FirmwareUpdateViewModel(
     }
 
     /** An erased device has a new pairing and no region, so there is no version to wait for. */
-    private suspend fun finishBleErase(before: FirmwareUpdateState.Ready, withFirmware: Boolean) {
+    private suspend fun finishBleErase(
+        before: FirmwareUpdateState.Ready,
+        withFirmware: Boolean,
+        authorization: FirmwareUpdateAuthorization?,
+    ) {
         Logger.i { "Erase over Bluetooth: done, firmware=$withFirmware" }
         tempFirmwareFile = cleanupTemporaryFiles(fileHandler, tempFirmwareFile)
         if (!withFirmware) {
@@ -1542,7 +1546,10 @@ class FirmwareUpdateViewModel(
         }
         if (!standaloneUpdate) {
             if (runPersistedRecord) retireRecoveryRecord()
-            originalDeviceAddress?.let { radioController.setDeviceAddress(it) }
+            // A radio the user chose meanwhile stays selected.
+            if (!restoreSelectionAfterFlash(originalDeviceAddress, authorization)) {
+                Logger.i { "Erase over Bluetooth: another radio is selected, it stays" }
+            }
         }
         state.value = FirmwareUpdateState.Success(deviceWasWiped = true, verified = true)
     }
@@ -1613,7 +1620,7 @@ class FirmwareUpdateViewModel(
         mapError: (FirmwareUpdateState.Error) -> FirmwareUpdateState.Error = { it },
         strandedBefore: Boolean = false,
         // Takes the place of the usual verification of a flashed device.
-        onSuccess: (suspend () -> Unit)? = null,
+        onSuccess: (suspend (FirmwareUpdateAuthorization?) -> Unit)? = null,
         runUpdate: suspend (FirmwareUpdateAuthorization?) -> FirmwareArtifact?,
     ) {
         updateJob?.cancel()
@@ -1641,7 +1648,7 @@ class FirmwareUpdateViewModel(
                 when (val finalState = state.value) {
                     is FirmwareUpdateState.Success ->
                         if (onSuccess != null) {
-                            onSuccess()
+                            onSuccess(authorization)
                         } else {
                             verifyUpdateResult(originalDeviceAddress, finalState.wasLowSpeedTransfer, authorization)
                         }

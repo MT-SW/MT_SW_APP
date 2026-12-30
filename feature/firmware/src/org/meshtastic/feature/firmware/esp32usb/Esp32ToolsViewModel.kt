@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.common.util.NO_DEVICE_SELECTED
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.UiPrefs
@@ -204,7 +205,13 @@ class Esp32ToolsViewModel(
                 state.value = state.value.copy(failed = true)
             } finally {
                 port?.close()
-                address?.let { radioController.setDeviceAddress(it) }
+                // Taken back only when nothing else was chosen meanwhile.
+                val selected = radioPrefs.devAddr.value
+                if (address != null && (selected == null || selected == NO_DEVICE_SELECTED || selected == address)) {
+                    radioController.setDeviceAddress(address)
+                } else if (address != null) {
+                    Logger.i { "ESP32 tools: another radio is selected, it stays" }
+                }
                 state.value = state.value.copy(busy = false)
             }
         }
