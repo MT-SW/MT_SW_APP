@@ -16,21 +16,20 @@
  */
 package org.meshtastic.feature.connections.ui.components
 
-import org.meshtastic.core.ui.theme.LocalUiOptions
-import org.meshtastic.core.model.UiOptions
-import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Composable
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.juul.kable.GattStatusException
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.LinkAdmissionState
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.connect
@@ -48,6 +47,7 @@ import org.meshtastic.core.resources.node_restarting
 import org.meshtastic.core.resources.not_connected
 import org.meshtastic.core.resources.reconnecting
 import org.meshtastic.core.resources.stop_connecting
+import org.meshtastic.core.ui.theme.LocalUiOptions
 import org.meshtastic.feature.connections.model.DeviceListEntry
 import org.meshtastic.sdk.ConfigPhase
 import org.meshtastic.sdk.ConnectionState
