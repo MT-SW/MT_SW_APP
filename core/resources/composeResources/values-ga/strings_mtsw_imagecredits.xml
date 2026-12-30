@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Pictiúir feistí: © Meshtastic LLC, gach ceart ar cosaint (níl siad faoi chumhdach cheadúnas GPL). Tagann siad ó thionscadal Meshtastic web-flasher; íoslódálann an aip iad ó flasher.meshtastic.org agus tá cuid acu sa phacáiste. Is le monaróirí na ngléasanna na hainmneacha, na lógónna agus an dearadh.</string>
+    <string name="feature_credits_images">• Pictiúirí gléasanna: ár ngrianghraif féin de MT_SW (GPL-3.0-or-later). Tá an SenseCAP Indicator bunaithe ar an tsamhail 3D de Seeed Studio (CC BY-SA 4.0, an líníocht seo faoin gcead céanna; athruithe: radharc, dathanna, litriú). Tá an Cardputer bunaithe ar an tsamhail 3D de M5Stack (ceadúnas MIT, Copyright (c) 2021 M5Stack). Is le déantóirí na ngléasanna na hainmneacha, na lógónna agus na dearaí.</string>
 </resources>

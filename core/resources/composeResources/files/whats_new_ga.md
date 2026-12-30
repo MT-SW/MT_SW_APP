@@ -1,5 +1,6 @@
 # 7 | Leagan v7 (2.8.6)
 ## new | Gnéithe nua
+- **Pictiúirí dár ngléasanna féin.** Tá ár líníochtaí de na gléasanna ionsuite san aip agus ní íoslódálann sí pictiúirí ón idirlíon a thuilleadh. Má bhrúitear ar an bpictiúr i sonraí an nóid, taispeánfar é ar an scáileán iomlán (do roinnt gléasanna, tosaigh agus cúl).
 - **Pasfhocal do Multiplexer TCP/BT (as ar dtús).** Gnéithe MT_SW → Lárionad nasc → Multiplexer TCP/BT → „Pasfhocal rochtana”. Iarrann aipeanna MT_SW, na haipeanna oifigiúla agus an leathanach gréasáin oifigiúil an pasfhocal leo féin; is féidir nach mbeidh clár eile in ann é sin a dhéanamh, agus ansin ní nascfar é.
 ## better | Feabhsuithe
 - Baineadh an rannán „Ba mhaith liom ceann“ le naisc siopaí ó shonraí an nóid.
@@ -8,7 +9,6 @@
 - Taispeántar geataí teachtaireachta cainéil duine eile freisin nuair a bhuailtear an líne comharthaí nó hops faoin bholgán; tá an freagra le feiceáil díreach ansin.
 - Tá réimse na teachtaireachta níos lú trédhearcach agus tú ag scríobh.
 - Cárta an nóid: clúdaíonn „Deilbhíní amháin (gan lipéid)“ anois na hop agus an cainéal freisin, agus nuair a bhíonn spás teoranta imíonn na lipéid agus fanann an cainéal ar líne na n-hop. Taispeánann réamhamharc leagan amach an nóid cén gléas a shroicheann an nód tríd.
-- «Maidir le» → «Creidiúintí gnéithe» luann anois freisin cé leis a bhaineann pictiúirí na ngléasanna.
 - Baineadh na samhlacha 3D de na gléasanna mar aon leis an mbanana le méid a chur i gcomparáid (tá gach ceart ar na samhlacha ar cosaint). Tá réamhamharc scáileáin an ghléis gan phailéad dathanna féin dubh agus bán anois.
 ## fix | Earráidí a ceartaíodh
 - Comhrá (gach leagan): nuair a osclaíonn tú comhrá, ní shleamhnaíonn isteach ach na teachtaireachtaí nua, ceann ar cheann, mar aon le do chuid féin a seoladh eatarthu; ní ghluaiseann na cinn léite arís.

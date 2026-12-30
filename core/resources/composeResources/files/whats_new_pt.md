@@ -1,5 +1,6 @@
 # 7 | Versão v7 (2.8.6)
 ## new | Novas funcionalidades
+- **Imagens próprias dos dispositivos.** A aplicação tem os nossos desenhos dos dispositivos incorporados e já não transfere imagens da Internet. Um toque na imagem nos detalhes do nó mostra-a em ecrã inteiro (em alguns dispositivos, frente e verso).
 - **Palavra-passe para Multiplexer TCP/BT (desligada por predefinição).** Funcionalidades MT_SW → Centro de ligações → Multiplexer TCP/BT → «Palavra-passe de acesso». As apps MT_SW, as apps oficiais e a página oficial na web pedem-na por si mesmas; outros programas podem não o conseguir e, então, não se ligarão.
 ## better | Melhorias
 - A secção «Quero um» com ligações para lojas foi retirada dos detalhes do nó.
@@ -8,7 +9,6 @@
 - Os gateways de uma mensagem de canal de outra pessoa também aparecem ao tocar na linha do sinal ou dos saltos por baixo do balão; a resposta surge nesse local.
 - O campo de mensagem fica menos transparente enquanto escreve.
 - Cartão do nó: «Só ícones (sem legendas)» agora também cobre saltos e canal, e quando falta espaço as legendas somem e o canal fica na linha de saltos. A pré-visualização do layout do nó mostra por qual dispositivo o nó chega.
-- «Sobre» → «Fontes das funcionalidades» indica agora também a quem pertencem as imagens dos dispositivos.
 - Os modelos 3D dos dispositivos foram removidos juntamente com a banana para comparação de tamanho (todos os direitos sobre os modelos são reservados). A pré-visualização do ecrã do dispositivo sem paleta de cores própria é agora a preto e branco.
 ## fix | Erros corrigidos
 - Conversa (todas as versões): ao abrir uma conversa, só as mensagens novas entram uma a uma, juntamente com as suas enviadas pelo meio; as já lidas não voltam a mover-se.

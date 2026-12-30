@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Seadmete pildid: © Meshtastic LLC, kõik õigused kaitstud (neid ei kata GPL-litsents). Need pärinevad projektist Meshtastic web-flasher; rakendus laadib need alla aadressilt flasher.meshtastic.org ja mõned on paketis kaasas. Seadmete nimed, logod ja kujundus kuuluvad nende tootjatele.</string>
+    <string name="feature_credits_images">• Seadmete pildid: MT_SW enda joonised (GPL-3.0-or-later). SenseCAP Indicator põhineb Seeed Studio 3D-mudelil (CC BY-SA 4.0, see joonis on sama litsentsi all; muudatused: vaade, värvid, kirjad). Cardputer põhineb M5Stacki 3D-mudelil (MIT-litsents, Copyright (c) 2021 M5Stack). Seadmete nimed, logod ja disain kuuluvad nende tootjatele.</string>
 </resources>

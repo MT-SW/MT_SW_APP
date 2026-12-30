@@ -1,5 +1,6 @@
 # 7 | v7 sürümü (2.8.6)
 ## new | Yeni özellikler
+- **Kendi cihaz görsellerimiz.** Uygulamaya cihazların kendi çizimlerimiz yerleşik geliyor ve artık internetten görsel indirmiyor. Düğüm ayrıntılarında görsele dokunmak onu tam ekranda gösterir (bazı cihazlarda ön ve arka yüz).
 - **Multiplexer TCP/BT için parola (varsayılan olarak kapalı).** MT_SW özellikleri → Bağlantı merkezi → Multiplexer TCP/BT → „Erişim parolası“. MT_SW uygulamaları, resmi uygulamalar ve resmi web sayfası parolayı kendiliğinden ister; diğer programlar bunu yapamayabilir ve o durumda bağlanamazlar.
 ## better | İyileştirmeler
 - Düğüm ayrıntılarından mağaza bağlantılı “Bundan istiyorum” bölümü kaldırıldı.
@@ -8,7 +9,6 @@
 - Başkasının kanal mesajının geçitleri, baloncuğun altındaki sinyal veya atlama satırına dokununca da gösterilir; sonuç aynı yerde çıkar.
 - Mesaj alanı yazarken daha az saydamdır.
 - Düğüm kartı: „Yalnızca simgeler (etiketsiz)“ artık atlamaları ve kanalı da kapsıyor; yer kalmadığında etiketler kayboluyor ve kanal atlama satırında kalıyor. Düğüm düzeni önizlemesi, düğümün hangi cihaz üzerinden ulaştığını gösterir.
-- „Hakkında“ → „Özellik kaynakları“ artık cihaz görsellerinin kime ait olduğunu da belirtiyor.
 - Cihazların 3B modelleri, boyut karşılaştırması için kullanılan muzla birlikte kaldırıldı (modellerin tüm hakları saklıdır). Kendi renk paleti olmayan cihaz ekranı önizlemesi artık siyah beyaz.
 ## fix | Düzeltilen hatalar
 - Sohbet (tüm sürümler): bir konuşma açıldığında yalnızca yeni mesajlar, arada gönderdiklerinizle birlikte tek tek kayarak gelir; okunmuş mesajlar yeniden hareket etmez.

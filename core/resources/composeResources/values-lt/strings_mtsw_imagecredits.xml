@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Įrenginių vaizdai: © Meshtastic LLC, visos teisės saugomos (į juos neapima GPL licencija). Jie kilę iš projekto Meshtastic web-flasher; programa atsisiunčia juos iš flasher.meshtastic.org, o kelis įtraukia į paketą. Įrenginių pavadinimus, logotipus ir dizainą valdo jų gamintojai.</string>
+    <string name="feature_credits_images">• Įrenginių vaizdai: MT_SW savo piešiniai (GPL-3.0-or-later). SenseCAP Indicator sukurtas remiantis Seeed Studio 3D modeliu (CC BY-SA 4.0, šis piešinys pagal tą pačią licenciją; pakeitimai: vaizdas, spalvos, užrašai). Cardputer sukurtas remiantis M5Stack 3D modeliu (MIT licencija, Copyright (c) 2021 M5Stack). Įrenginių pavadinimai, logotipai ir dizainas priklauso jų gamintojams.</string>
 </resources>

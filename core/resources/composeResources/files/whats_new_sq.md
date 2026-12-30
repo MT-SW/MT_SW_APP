@@ -1,5 +1,6 @@
 # 7 | Versioni v7 (2.8.6)
 ## new | Veçori të reja
+- **Imazhet tona të pajisjeve.** Aplikacioni i ka të integruara vizatimet tona të pajisjeve dhe nuk shkarkon më imazhe nga interneti. Prekja e imazhit te hollësitë e nyjës e shfaq në ekran të plotë (për disa pajisje, përpara dhe prapa).
 - **Fjalëkalim për Multiplexer TCP/BT (çaktivizuar si parazgjedhje).** Veçoritë MT_SW → Qendra e lidhjeve → Multiplexer TCP/BT → „Fjalëkalim qasjeje”. Aplikacionet MT_SW, aplikacionet zyrtare dhe faqja zyrtare në internet e kërkojnë vetë; programet e tjera mund të mos e bëjnë dot këtë, dhe atëherë nuk do të lidhen.
 ## better | Përmirësime
 - Seksioni «Dua një» me lidhje dyqanesh u hoq nga hollësitë e nyjës.
@@ -8,7 +9,6 @@
 - Portat e një mesazhi kanali të dikujt tjetër shfaqen edhe duke prekur rreshtin e sinjalit ose të kërcimeve nën flluskë; përgjigjja del aty.
 - Fusha e mesazhit është më pak e tejdukshme ndërsa shkruani.
 - Kartela e nyjës: „Vetëm ikona (pa etiketa)“ tani përfshin edhe kërcimet dhe kanalin, dhe kur mbaron hapësira, etiketat zhduken dhe kanali mbetet në rreshtin e kërcimeve. Pamja paraprake e paraqitjes së nyjës tregon përmes cilës pajisje arrin nyja.
-- „Rreth“ → „Burimet e veçorive“ tregon tani edhe se kujt i përkasin imazhet e pajisjeve.
 - Modelet 3D të pajisjeve u hoqën bashkë me bananen për krahasimin e madhësisë (të gjitha të drejtat mbi modelet janë të rezervuara). Pamja paraprake e ekranit të pajisjes pa paletën e vet të ngjyrave është tani e zezë e bardhë.
 ## fix | Gabimet e korrigjuara
 - Biseda (të gjitha versionet): kur hapni një bisedë, hyjnë një nga një vetëm mesazhet e reja, bashkë me tuajat të dërguara mes tyre; të lexuarat nuk lëvizin më.

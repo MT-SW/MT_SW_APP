@@ -1,5 +1,6 @@
 # 7 | Versiunea v7 (2.8.6)
 ## new | Funcții noi
+- **Imagini proprii ale dispozitivelor.** Aplicația are încorporate desenele noastre ale dispozitivelor și nu mai descarcă imagini de pe internet. Atingerea imaginii din detaliile nodului o afișează pe tot ecranul (la unele dispozitive, față și spate).
 - **Parolă pentru Multiplexer TCP/BT (dezactivată implicit).** Funcții MT_SW → Centrul de conexiuni → Multiplexer TCP/BT → „Parolă de acces”. Aplicațiile MT_SW, aplicațiile oficiale și pagina web oficială o cer singure; alte programe s-ar putea să nu poată și atunci nu se vor conecta.
 ## better | Îmbunătățiri
 - Secțiunea „Vreau unul” cu linkuri spre magazine a fost eliminată din detaliile nodului.
@@ -8,7 +9,6 @@
 - Gateway-urile unui mesaj de canal al altcuiva apar și la atingerea rândului cu semnalul sau salturile de sub balon; răspunsul apare chiar acolo.
 - Câmpul de mesaj este mai puțin transparent în timp ce scrii.
 - Cardul nodului: „Doar pictograme (fără etichete)” acoperă acum și sărturile și canalul, iar când nu mai e loc, etichetele dispar și canalul rămâne pe linia sărturilor. Previzualizarea aspectului nodului arată prin ce dispozitiv ajunge nodul.
-- „Despre” → „Sursele funcțiilor” indică acum și cui aparțin imaginile dispozitivelor.
 - Modelele 3D ale dispozitivelor au fost eliminate împreună cu banana pentru compararea dimensiunilor (toate drepturile asupra modelelor sunt rezervate). Previzualizarea ecranului dispozitivului fără propria paletă de culori este acum alb-negru.
 ## fix | Erori remediate
 - Chat (toate versiunile): la deschiderea unei conversații intră pe rând doar mesajele noi, împreună cu ale tale trimise între ele; cele deja citite nu se mai mișcă din nou.

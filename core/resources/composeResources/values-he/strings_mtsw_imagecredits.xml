@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• תמונות מכשירים: © Meshtastic LLC, כל הזכויות שמורות (אינן כפופות לרישיון GPL). הן מגיעות מפרויקט Meshtastic web-flasher; האפליקציה מורידה אותן מ-flasher.meshtastic.org וכוללת חלק מהן בחבילה. השמות, הלוגואים והעיצוב של המכשירים שייכים ליצרניהם.</string>
+    <string name="feature_credits_images">• תמונות מכשירים: ציורים משלנו של MT_SW (GPL-3.0-or-later). ה-SenseCAP Indicator מבוסס על מודל התלת-ממד של Seeed Studio (CC BY-SA 4.0, הציור הזה תחת אותו רישיון; שינויים: מבט, צבעים, כתובות). ה-Cardputer מבוסס על מודל התלת-ממד של M5Stack (רישיון MIT, Copyright (c) 2021 M5Stack). השמות, הלוגואים והעיצובים של המכשירים שייכים ליצרניהם.</string>
 </resources>

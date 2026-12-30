@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Obrázky zařízení: © Meshtastic LLC, všechna práva vyhrazena (licence GPL se na ně nevztahuje). Pocházejí z projektu Meshtastic web-flasher; aplikace je stahuje z flasher.meshtastic.org a několik jich přibalí přímo. Názvy, loga a vzhled zařízení patří jejich výrobcům.</string>
+    <string name="feature_credits_images">• Obrázky zařízení: vlastní kresby MT_SW (GPL-3.0-or-later). SenseCAP Indicator vychází z 3D modelu Seeed Studio (CC BY-SA 4.0, tato kresba pod stejnou licencí; úpravy: pohled, barvy, nápisy). Cardputer vychází z 3D modelu M5Stack (licence MIT, Copyright (c) 2021 M5Stack). Názvy, loga a vzhled zařízení patří jejich výrobcům.</string>
 </resources>

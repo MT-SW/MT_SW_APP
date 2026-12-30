@@ -1,5 +1,6 @@
 # 7 | Verzija v7 (2.8.6)
 ## new | Nove funkcije
+- **Vlastite slike uređaja.** Aplikacija ima ugrađene naše crteže uređaja i više ne preuzima slike s interneta. Dodir na sliku u pojedinostima čvora prikazuje je na cijelom zaslonu (kod nekih uređaja prednja i stražnja strana).
 - **Lozinka za Multiplexer TCP/BT (zadano isključeno).** MT_SW funkcije → Centar za povezivanje → Multiplexer TCP/BT → „Pristupna lozinka“. Aplikacije MT_SW, službene aplikacije i službena web-stranica traže je same; drugi programi to možda ne znaju i tada se neće povezati.
 ## better | Poboljšanja
 - Iz pojedinosti čvora uklonjen je odjeljak „Želim jedan“ s poveznicama na trgovine.
@@ -8,7 +9,6 @@
 - Pristupnici poruke iz kanala nekog drugog prikazuju se i dodirom retka signala ili skokova ispod oblačića; odgovor se odmah pojavljuje tu.
 - Polje za poruku manje je prozirno dok pišete.
 - Kartica čvora: „Samo ikone (bez oznaka)“ sada obuhvaća i skokove i kanal, a kad nema mjesta, oznake nestaju i kanal ostaje u retku skokova. Pregled rasporeda čvora prikazuje preko kojeg uređaja čvor dolazi.
-- „O programu“ → „Izvori funkcija“ sada navodi i kome pripadaju slike uređaja.
 - Uklonjeni su 3D modeli uređaja zajedno s bananom za usporedbu veličine (sva prava na modele su pridržana). Pregled zaslona uređaja bez vlastite palete boja sada je crno-bijel.
 ## fix | Ispravljene greške
 - Razgovor (sve verzije): pri otvaranju razgovora jedna po jedna ulaze samo nove poruke, zajedno s vašima poslanima između njih; pročitane se više ne pomiču ponovno.

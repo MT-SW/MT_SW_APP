@@ -1,5 +1,6 @@
 # 7 | Verze v7 (2.8.6)
 ## new | Nové funkce
+- **Vlastní obrázky zařízení.** Aplikace má zabudované naše kresby zařízení a už nestahuje obrázky z internetu. Klepnutí na obrázek v podrobnostech uzlu ho zobrazí na celou obrazovku (u některých zařízení přední a zadní strana).
 - **Heslo pro Multiplexer TCP/BT (ve výchozím nastavení vypnuto).** Funkce MT_SW → Centrum připojení → Multiplexer TCP/BT → „Přístupové heslo“. Aplikace MT_SW, oficiální aplikace a oficiální webová stránka si ho vyžádají samy; jiné programy to nemusí umět a pak se nepřipojí.
 ## better | Vylepšení
 - Z podrobností uzlu byla odstraněna sekce „Chci takový“ s odkazy na obchody.
@@ -8,7 +9,6 @@
 - Brány, které přijaly zprávu z kanálu od jiného člověka, se zobrazí také po klepnutí na řádek signálu nebo skoků pod bublinou; odpověď se objeví přímo tam.
 - Pole pro psaní zprávy je při psaní méně průhledné.
 - Karta uzlu: „Jen ikony (bez popisků)“ nyní zahrnují i skoky a kanál, a když není místo, popisky zmizí a kanál zůstane na řádku se skoky. Náhled rozložení uzlu ukazuje, přes které zařízení uzel dorazí.
-- „O aplikaci“ → „Zdroje funkcí“ nyní také uvádí, komu patří obrázky zařízení.
 - Odstraněny 3D modely zařízení spolu s banánem pro porovnání velikosti (všechna práva k modelům jsou vyhrazena). Náhled obrazovky zařízení bez vlastní barevné palety je nyní černobílý.
 ## fix | Opravené chyby
 - Chat (všechny verze): po otevření konverzace postupně přijíždějí jen nové zprávy i s vašimi odeslanými mezi nimi; přečtené se už znovu nepohybují.

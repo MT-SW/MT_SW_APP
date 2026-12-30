@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• 기기 이미지: © Meshtastic LLC, 모든 권리 보유(GPL 라이선스 적용 대상 아님). Meshtastic web-flasher 프로젝트에서 가져왔으며, 앱은 flasher.meshtastic.org에서 내려받고 일부는 패키지에 포함합니다. 기기 이름, 로고, 디자인은 각 제조사에 귀속됩니다.</string>
+    <string name="feature_credits_images">• 기기 이미지: MT_SW 자체 그림(GPL-3.0-or-later). SenseCAP Indicator는 Seeed Studio 3D 모델을 기반으로 합니다(CC BY-SA 4.0, 이 그림도 같은 라이선스; 변경: 보기, 색상, 글자). Cardputer는 M5Stack 3D 모델을 기반으로 합니다(MIT 라이선스, Copyright (c) 2021 M5Stack). 기기 이름, 로고와 디자인은 각 제조사에 속합니다.</string>
 </resources>

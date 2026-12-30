@@ -261,6 +261,7 @@ Lista, strażnik węzła, czyszczenie, etykiety.
 - Okna pomocy z opisem ról urządzeń, ikon bezpieczeństwa i połączenia; role mają polskie nazwy, nieaktualne są ukryte.
 - **Kolor węzła przy generowaniu klucza:** aplikacja szuka klucza, który da wybrany kolor (firmware 2.8 lub nowszy).
 - **Etykiety z kodem QR** na drukarkach Niimbot D110 i B1; zapis kodu QR do pliku.
+- **Własne obrazki urządzeń** wbudowane w aplikację (nic nie jest pobierane z internetu); dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie.
 - Sortowanie „Według aktywności” i filtr „Tylko aktywni”, zapytania o status (ręczne i automatyczne), powiadomienia o aktywności.
 - Dodatkowa linia na liście (pasmo, pakiety, napięcie, sprzęt), okno sąsiadów po dotknięciu ikony.
 - Czyszczenie: próg 1–90 dni, sprawdzanie co 1–30 dni (domyślnie wyłączone), także węzły z niezgodnym kluczem.
@@ -793,6 +794,7 @@ List, node watch, cleanup, labels.
 - Help sheets explaining device roles, security and connection icons; roles have localized names and outdated ones are hidden.
 - **Node colour when generating a key:** the app searches for a key that gives the chosen colour (firmware 2.8 or newer).
 - **QR code labels** on Niimbot D110 and B1 printers; saving a QR code to a file.
+- **Our own device pictures** built into the app (nothing is downloaded from the internet); a tap on the picture in node details shows it on the whole screen.
 - "By activity" sorting and an "Active only" filter, status queries (manual and automatic), activity notifications.
 - An extra line on the list (air, packets, voltage, hardware), the neighbour window on tapping the icon.
 - Cleanup: threshold 1–90 days, checked every 1–30 days (off by default), also nodes with a mismatched key.

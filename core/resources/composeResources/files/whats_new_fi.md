@@ -1,5 +1,6 @@
 # 7 | Versio v7 (2.8.6)
 ## new | Uudet toiminnot
+- **Omat laitekuvat.** Sovellukseen on sisäänrakennettu omat laitepiirroksemme, eikä se enää lataa kuvia internetistä. Kuvan napauttaminen solmun tiedoissa näyttää sen koko näytön kokoisena (joillakin laitteilla etu- ja takapuoli).
 - **Salasana Multiplexer TCP/BT:lle (oletuksena pois).** MT_SW-toiminnot → Yhteyskeskus → Multiplexer TCP/BT → „Käyttösalasana“. MT_SW-sovellukset, viralliset sovellukset ja virallinen verkkosivu pyytävät sitä itse; muut ohjelmat eivät ehkä osaa tätä, jolloin ne eivät yhdistä.
 ## better | Parannukset
 - Solmun tiedoista on poistettu kauppalinkkejä sisältänyt ”Haluan tällaisen” -osio.
@@ -8,7 +9,6 @@
 - Toisen henkilön kanavaviestin yhdyskäytävät näkyvät myös napauttamalla kuplan alla olevaa signaali- tai hyppyriviä; vastaus ilmestyy heti sinne.
 - Viestikenttä on kirjoittaessa vähemmän läpinäkyvä.
 - Solmukortti: „Vain kuvakkeet (ilman tekstejä)“ kattaa nyt myös hypyt ja kanavan, ja kun tila loppuu, tekstit poistuvat ja kanava jää hyppyjen riville. Solmun asettelun esikatselu näyttää, mitä laitteen kautta solmu saavuttaa.
-- „Tietoja“ → „Toimintojen lähteet“ kertoo nyt myös, kenelle laitekuvat kuuluvat.
 - Laitteiden 3D-mallit poistettiin yhdessä koon vertailuun käytetyn banaanin kanssa (kaikki mallien oikeudet pidätetään). Laitenäytön esikatselu ilman omaa väripalettia on nyt mustavalkoinen.
 ## fix | Korjatut virheet
 - Keskustelu (kaikki versiot): kun avaat keskustelun, vain uudet viestit liukuvat esiin yksi kerrallaan omien väliin lähetettyjen viestien kanssa; jo luetut eivät enää liiku uudelleen.

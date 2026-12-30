@@ -1,5 +1,6 @@
 # 7 | Različica v7 (2.8.6)
 ## new | Nove funkcije
+- **Lastne slike naprav.** Aplikacija ima vgrajene naše risbe naprav in ne prenaša več slik iz interneta. Dotik slike v podrobnostih vozlišča jo prikaže čez cel zaslon (pri nekaterih napravah sprednja in zadnja stran).
 - **Geslo za Multiplexer TCP/BT (privzeto izklopljeno).** Funkcije MT_SW → Središče povezav → Multiplexer TCP/BT → „Geslo za dostop“. Aplikacije MT_SW, uradne aplikacije in uradna spletna stran ga zahtevajo same; drugi programi tega morda ne znajo, potem se ne povežejo.
 ## better | Izboljšave
 - Iz podrobnosti vozlišča je odstranjen razdelek »Želim enega« s povezavami do trgovin.
@@ -8,7 +9,6 @@
 - Prehode tujega sporočila v kanalu pokaže tudi dotik vrstice s signalom ali skoki pod oblačkom; odgovor se prikaže prav tam.
 - Polje za sporočilo je med pisanjem manj prosojno.
 - Kartica vozlišča: »Samo ikone (brez napisov)« zdaj zajema tudi skoke in kanal, ko pa zmanjka prostora, napisi izginejo in kanal ostane v vrstici skokov. Predogled postavitve vozlišča prikaže, prek katere naprave vozlišče prihaja.
-- „O programu“ → „Viri funkcij“ zdaj navaja tudi, komu pripadajo slike naprav.
 - 3D-modeli naprav so odstranjeni skupaj z banano za primerjavo velikosti (vse pravice do modelov so pridržane). Predogled zaslona naprave brez lastne barvne palete je zdaj črno-bel.
 ## fix | Odpravljene napake
 - Klepet (vse različice): ob odprtju pogovora ena za drugo pridrsijo le nova sporočila skupaj z vašimi, poslanimi vmes; prebrana se ne premikajo več.

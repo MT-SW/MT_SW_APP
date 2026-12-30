@@ -1,5 +1,6 @@
 # 7 | Versioon v7 (2.8.6)
 ## new | Uued funktsioonid
+- **Meie enda seadmepildid.** Rakendusse on sisse ehitatud meie seadmejoonised ning see ei laadi enam pilte internetist. Pildi puudutamine sõlme üksikasjades näitab seda kogu ekraanil (mõnel seadmel esi- ja tagakülg).
 - **Parool Multiplexer TCP/BT jaoks (vaikimisi väljas).** MT_SW features → Ühenduste keskus → Multiplexer TCP/BT → „Juurdepääsuparool“. MT_SW rakendused, ametlikud rakendused ja ametlik veebileht küsivad seda ise; teised programmid ei pruugi seda osata ja siis nad ei ühendu.
 ## better | Täiustused
 - Sõlme üksikasjadest eemaldati jaotis „Tahan ühte“ poodide linkidega.
@@ -8,7 +9,6 @@
 - Teise inimese kanalisõnumi väravad kuvatakse ka sõnumimulli all oleva signaali- või hüpperea puudutamisel; vastus ilmub kohe sinna.
 - Sõnumi väli on kirjutamise ajal vähem läbipaistev.
 - Sõlmekaart: „Ainult ikoonid (ilma siltideta)“ hõlmab nüüd ka hüppeid ja kanalit ning ruumi nappides silte ei kuvata ja kanal jääb hüpete reale. Sõlme paigutuse eelvaade näitab, millise seadme kaudu sõlm jõuab.
-- „Teave“ → „Funktsioonide allikad“ ütleb nüüd ka, kellele seadmete pildid kuuluvad.
 - Seadmete 3D-mudelid eemaldati koos banaaniga suuruse võrdlemiseks (kõik mudelite õigused on kaitstud). Seadme ekraani eelvaade ilma oma värvipaletita on nüüd mustvalge.
 ## fix | Parandatud vead
 - Vestlus (kõik versioonid): vestluse avamisel libisevad ükshaaval sisse ainult uued sõnumid koos nende vahel saadetud enda omadega; loetud sõnumid enam uuesti ei liigu.

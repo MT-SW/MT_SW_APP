@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.6)
 ## new | Neue Funktionen
+- **Eigene Gerätebilder.** Die App enthält unsere Zeichnungen der Geräte und lädt keine Bilder mehr aus dem Internet. Ein Tippen auf das Bild in den Knotendetails zeigt es auf dem ganzen Bildschirm (bei einigen Geräten mit Vorder- und Rückseite).
 - **Passwort für Multiplexer TCP/BT (standardmäßig aus).** MT_SW-Funktionen → Verbindungszentrale → Multiplexer TCP/BT → „Zugangspasswort“. Die Apps von MT_SW, die offiziellen Apps und die offizielle Webseite fragen selbst danach; andere Programme können das vielleicht nicht, dann verbinden sie sich nicht.
 ## better | Verbesserungen
 - Der Abschnitt „Ich will eins“ mit Shop-Links wurde aus den Knotendetails entfernt.
@@ -8,7 +9,6 @@
 - Die Gateways einer Kanalnachricht eines anderen werden auch angezeigt, wenn Sie auf die Zeile mit Signal oder Hops unter der Blase tippen; die Antwort erscheint direkt dort.
 - Das Nachrichtenfeld ist beim Schreiben weniger durchsichtig.
 - Knotenkarte: „Nur Symbole (ohne Beschriftung)“ umfasst jetzt auch Sprünge und Kanal, und wenn der Platz knapp wird, verschwinden die Beschriftungen und der Kanal bleibt in der Sprungzeile. Die Vorschau des Knotenlayouts zeigt, über welches Gerät der Knoten ankommt.
-- „Über“ → „Funktionsquellen“ nennt jetzt auch, wem die Gerätebilder gehören.
 - Die 3D-Gerätemodelle wurden zusammen mit der Banane zum Größenvergleich entfernt (alle Rechte an den Modellen sind vorbehalten). Die Vorschau des Gerätebildschirms ohne eigene Farbpalette ist jetzt schwarz-weiß.
 ## fix | Behobene Fehler
 - Chat (alle Versionen): Beim Öffnen einer Unterhaltung gleiten nur die neuen Nachrichten nacheinander herein, samt den eigenen, die dazwischen gesendet wurden; Gelesenes bewegt sich nicht erneut.

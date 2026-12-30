@@ -1,5 +1,6 @@
 # 7 | Versjon v7 (2.8.6)
 ## new | Nye funksjoner
+- **Egne enhetsbilder.** Appen har våre tegninger av enhetene innebygd og laster ikke lenger ned bilder fra internett. Et trykk på bildet i nodedetaljene viser det på hele skjermen (for noen enheter med forside og bakside).
 - **Passord for Multiplexer TCP/BT (av som standard).** MT_SW-funksjoner → Tilkoblingssenter → Multiplexer TCP/BT → «Tilgangspassord». MT_SW-appene, de offisielle appene og den offisielle nettsiden ber om det selv; andre programmer klarer kanskje ikke det, og da kobler de seg ikke til.
 ## better | Forbedringer
 - Delen «Jeg vil ha en» med butikklenker er fjernet fra nodedetaljene.
@@ -8,7 +9,6 @@
 - Gatewayene for en annens kanalmelding vises også når du trykker på linjen med signal eller hopp under boblen; svaret kommer på samme sted.
 - Meldingsfeltet er mindre gjennomsiktig mens du skriver.
 - Nodekort: «Bare ikoner (uten tekst)» omfatter nå også hopp og kanal, og når plassen er knapp, forsvinner tekstene og kanalen blir værende på hopplinjen. Forhåndsvisningen av nodelayouten viser hvilken enhet noden kommer via.
-- «Om» → «Kilder til funksjoner» sier nå også hvem enhetsbildene tilhører.
 - 3D-modellene av enhetene er fjernet sammen med bananen for størrelsessammenligning (alle rettigheter til modellene er forbeholdt). Forhåndsvisningen av enhetsskjermen uten egen fargepalett er nå svart-hvit.
 ## fix | Rettede feil
 - Chat (alle versjoner): når du åpner en samtale, glir bare de nye meldingene inn én etter én, sammen med dine egne sendt innimellom; leste meldinger flytter seg ikke på nytt.

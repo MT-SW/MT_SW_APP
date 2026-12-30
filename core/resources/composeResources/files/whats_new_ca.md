@@ -1,5 +1,6 @@
 # 7 | Versió v7 (2.8.6)
 ## new | Funcions noves
+- **Imatges pròpies dels dispositius.** L’aplicació inclou els nostres dibuixos dels dispositius i ja no baixa imatges d’internet. Tocar la imatge als detalls del node la mostra a pantalla completa (en alguns dispositius, davant i darrere).
 - **Contrasenya per a Multiplexer TCP/BT (desactivada per defecte).** Funcions MT_SW → Centre de connexions → Multiplexer TCP/BT → «Contrasenya d’accés». Les aplicacions MT_SW, les aplicacions oficials i la pàgina web oficial la demanen per si mateixes; altres programes potser no ho poden fer i aleshores no es connectaran.
 ## better | Millores
 - S’ha eliminat la secció «En vull un» amb enllaços a botigues dels detalls del node.
@@ -8,7 +9,6 @@
 - Les passarel·les que han rebut el missatge d’un altre al canal també es mostren en tocar la línia del senyal o dels salts sota la bombolla; la resposta apareix allà mateix.
 - El camp de missatge és menys transparent mentre escriviu.
 - Targeta del node: «Només icones (sense etiquetes)» ara inclou també salts i canal, i quan no hi ha prou espai desapareixen les etiquetes i el canal es queda a la línia dels salts. La vista prèvia de la disposició del node mostra per quin dispositiu arriba el node.
-- «Sobre» → «Fonts de les funcions» també indica ara a qui pertanyen les imatges dels dispositius.
 - S’han suprimit els models 3D dels dispositius juntament amb la banana per comparar la mida (tots els drets sobre els models estan reservats). La vista prèvia de la pantalla del dispositiu sense paleta de colors pròpia ara és en blanc i negre.
 ## fix | Errors corregits
 - Xat (totes les versions): en obrir una conversa només entren, un per un, els missatges nous, juntament amb els vostres enviats entremig; els ja llegits no es tornen a moure.

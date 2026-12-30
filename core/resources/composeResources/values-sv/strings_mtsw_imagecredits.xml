@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Enhetsbilder: © Meshtastic LLC, alla rättigheter förbehållna (omfattas inte av GPL-licensen). De kommer från projektet Meshtastic web-flasher; appen laddar ner dem från flasher.meshtastic.org och några ingår i paketet. Enheternas namn, logotyper och design tillhör deras tillverkare.</string>
+    <string name="feature_credits_images">• Enhetsbilder: MT_SW:s egna teckningar (GPL-3.0-or-later). SenseCAP Indicator bygger på Seeed Studios 3D-modell (CC BY-SA 4.0, denna teckning under samma licens; ändringar: vy, färger, texter). Cardputer bygger på M5Stacks 3D-modell (MIT-licens, Copyright (c) 2021 M5Stack). Enheternas namn, logotyper och design tillhör deras tillverkare.</string>
 </resources>

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Slike uređaja: © Meshtastic LLC, sva prava pridržana (ne obuhvaća ih licenca GPL). Dolaze iz projekta Meshtastic web-flasher; aplikacija ih preuzima s flasher.meshtastic.org, a nekoliko ih je uključeno u paket. Nazive, logotipe i dizajn uređaja posjeduju njihovi proizvođači.</string>
+    <string name="feature_credits_images">• Slike uređaja: vlastiti crteži MT_SW-a (GPL-3.0-or-later). SenseCAP Indicator temelji se na 3D modelu tvrtke Seeed Studio (CC BY-SA 4.0, ovaj crtež pod istom licencijom; promjene: pogled, boje, natpisi). Cardputer se temelji na 3D modelu tvrtke M5Stack (MIT licencija, Copyright (c) 2021 M5Stack). Nazivi, logotipi i dizajni uređaja pripadaju njihovim proizvođačima.</string>
 </resources>

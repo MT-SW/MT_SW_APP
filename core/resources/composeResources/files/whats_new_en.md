@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.6)
 ## new | New features
+- **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
 - **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
 ## better | Improvements
 - The “I want one” section with shop links is removed from node details.
@@ -8,7 +9,6 @@
 - The gateways of someone else’s channel message also show on a tap of the signal or hops line under the bubble; the answer appears right there.
 - The message field is less see-through while you are writing.
 - Node card: “Icons only” now covers hops and channel too, and when space runs out the labels go and the channel stays on the hops line. The node layout preview shows which device the node arrives through.
-- "About" → "Feature sources" now also says who owns the device pictures.
 - The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.
 ## fix | Fixed bugs
 - Chat (all versions): on opening a conversation only the new messages slide in, one by one, together with your own sent in between; messages already read no longer move again.

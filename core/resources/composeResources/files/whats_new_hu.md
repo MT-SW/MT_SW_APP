@@ -1,5 +1,6 @@
 # 7 | Verzió v7 (2.8.6)
 ## new | Új funkciók
+- **Saját eszközképek.** Az alkalmazásba beépítettük a saját eszközrajzainkat, és már nem tölt le képeket az internetről. Az eszköz képére koppintva a csomópont részleteiben az teljes képernyőn jelenik meg (egyes eszközöknél elöl és hátul is).
 - **Jelszó a Multiplexer TCP/BT-hez (alapértelmezés szerint ki).** MT_SW funkciók → Kapcsolatközpont → Multiplexer TCP/BT → „Hozzáférési jelszó“. Az MT_SW alkalmazások, a hivatalos alkalmazások és a hivatalos weboldal maguktól kérik; más programok ezt esetleg nem tudják, és akkor nem csatlakoznak.
 ## better | Fejlesztések
 - A csomópont részleteiből eltávolítottuk a bolti hivatkozásokat tartalmazó „Kérek egyet” szakaszt.
@@ -8,7 +9,6 @@
 - Egy másik személy csatornaüzenetének átjátszói a buborék alatti jel- vagy ugrássor megérintésére is megjelennek; a válasz azonnal ott látszik.
 - Az üzenetmező írás közben kevésbé átlátszó.
 - Csomókártya: a „Csak ikonok (címke nélkül)” mostantól az ugrásokat és a csatornát is érinti, a hely szűkülésekor a címkék eltűnnek, a csatorna pedig az ugrások sorában marad. A csomóelrendezés előnézete mutatja, melyik eszközön keresztül érkezik a csomó.
-- Az „A programról” → „Funkciók forrásai” most azt is megadja, kié az eszközképek.
 - Az eszközök 3D-modelljei eltávolításra kerültek a méretösszehasonlításhoz használt banánnal együtt (a modellek minden joga fenntartva). Az eszközképernyő előnézete saját színpaletta nélkül mostantól fekete-fehér.
 ## fix | Javított hibák
 - Csevegés (minden változat): a beszélgetés megnyitásakor csak az új üzenetek csúsznak be egymás után, a közben küldött sajátjaiddal együtt; az olvasottak nem mozdulnak újra.

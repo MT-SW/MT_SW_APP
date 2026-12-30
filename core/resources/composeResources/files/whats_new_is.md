@@ -1,5 +1,6 @@
 # 7 | Útgáfa v7 (2.8.6)
 ## new | Nýir eiginleikar
+- **Eigin myndir af tækjum.** Forritið hefur innbyggðar okkar teikningar af tækjunum og sækir ekki lengur myndir af netinu. Ef ýtt er á myndina í upplýsingum hnúts birtist hún á öllum skjánum (fyrir sum tæki, framhlið og bakhlið).
 - **Lykilorð fyrir Multiplexer TCP/BT (slökkt sjálfgefið).** MT_SW eiginleikar → Tengimiðstöð → Multiplexer TCP/BT → „Aðgangslykilorð“. MT_SW-forritin, opinberu forritin og opinbera vefsíðan biðja sjálf um það; önnur forrit geta kannski ekki þetta og tengjast þá ekki.
 ## better | Endurbætur
 - Hlutinn „Mig langar í eitt“ með verslunartenglum var fjarlægður úr upplýsingum hnúts.
@@ -8,7 +9,6 @@
 - Gáttir skilaboða úr rás annars manns birtast einnig þegar ýtt er á línuna með merkinu eða stökkunum undir blöðrunni; svarið birtist strax þar.
 - Skilaboðareiturinn er minna gegnsær á meðan skrifað er.
 - Hnútakort: „Aðeins tákn (án skýringa)“ nær nú einnig til stökka og rásar, og þegar plássið þrýtur hverfa skýringarnar og rásin er áfram í stökkalínunni. Forskoðun á útliti hnútsins sýnir í gegnum hvaða tæki hnúturinn berst.
-- „Um smáforrit“ → „Heimildir eiginleika“ segir nú einnig hverjum myndir tækjanna tilheyra.
 - 3D-líkön af tækjum voru fjarlægð ásamt banananum til stærðarsamanburðar (allur réttur á líkönunum er áskilinn). Forskoðun á skjá tækisins án eigin litapallettu er nú svarthvít.
 ## fix | Lagfærðar villur
 - Spjall (allar útgáfur): þegar samtal er opnað renna aðeins nýju skilaboðin inn eitt af öðru, ásamt þínum sem send voru á milli; lesin skilaboð hreyfast ekki aftur.

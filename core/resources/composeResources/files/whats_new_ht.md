@@ -1,5 +1,6 @@
 # 7 | Vèsyon v7 (2.8.6)
 ## new | Nouvo fonksyon
+- **Pwòp imaj aparèy nou yo.** Aplikasyon an gen desen aparèy nou yo ladan l epi li pa telechaje imaj sou entènèt ankò. Yon tap sou imaj la nan detay nœud la montre l sou tout ekran an (pou kèk aparèy, devan ak dèyè).
 - **Modpas pou Multiplexer TCP/BT (etenn pa defo).** Fonksyon MT_SW → Sant koneksyon → Multiplexer TCP/BT → „Modpas aksè”. Aplikasyon MT_SW yo, aplikasyon ofisyèl yo ak paj entènèt ofisyèl la mande li pou tèt yo; lòt pwogram ka pa kapab fè sa, epi konsa yo p ap konekte.
 ## better | Amelyorasyon
 - Yo retire seksyon « Mwen ta vle youn » ak lyen magazen yo nan detay nœud la.
@@ -8,7 +9,6 @@
 - Gateway yo nan yon mesaj chanèl yon lòt moun parèt tou lè w tape sou liy siyal la oswa sou liy sote yo anba bil la; repons lan parèt jisteman la.
 - Chan mesaj la mwens transparan pandan w ap ekri.
 - Kat nœud la: „Ikòn sèlman (san etikèt)“ kounye a kouvri tou sote yo ak chanèl la, e lè plas la rive sere, etikèt yo disparèt epi chanèl la rete sou liy sote yo. Apèsi disposisyon nœud la montre ki aparèy nœud la rive pase pa li.
-- «Sou» → «Sous fonksyon yo» di kounye a tou kiyès ki pwopriyetè imaj aparèy yo.
 - Yo retire modèl 3D aparèy yo ansanm ak banàn pou konpare gwosè a (tout dwa sou modèl yo rezève). Apèsi ekran aparèy la san pwòp palèt koulè li a se nwa ak blan kounye a.
 ## fix | Bug ki fikse
 - Chat (tout vèsyon): lè ou louvri yon konvèsasyon, se sèlman nouvo mesaj yo ki glise antre youn apre lòt, ansanm ak pa w yo voye ant yo; mesaj ou li deja yo pa deplase ankò.

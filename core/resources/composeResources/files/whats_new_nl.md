@@ -1,5 +1,6 @@
 # 7 | Versie v7 (2.8.6)
 ## new | Nieuwe functies
+- **Eigen apparaatafbeeldingen.** De app heeft onze tekeningen van de apparaten ingebouwd en downloadt geen afbeeldingen meer van internet. Tikken op de afbeelding in de nodedetails toont die op het hele scherm (bij sommige apparaten voor- en achterkant).
 - **Wachtwoord voor Multiplexer TCP/BT (standaard uit).** Functies van MT_SW → Verbindingscentrum → Multiplexer TCP/BT → „Toegangswachtwoord“. De apps van MT_SW, de officiële apps en de officiële webpagina vragen er zelf om; andere programma’s kunnen dat misschien niet en maken dan geen verbinding.
 ## better | Verbeteringen
 - Het onderdeel „Ik wil er een” met winkellinks is uit de nodedetails verwijderd.
@@ -8,7 +9,6 @@
 - De gateways van een kanaalbericht van iemand anders zie je ook door op de regel met signaal of hops onder de ballon te tikken; het antwoord verschijnt op die plek.
 - Het berichtveld is minder doorzichtig terwijl je schrijft.
 - Knoopkaart: „Alleen pictogrammen (zonder labels)“ omvat nu ook sprongen en kanaal, en als de ruimte op is, verdwijnen de labels en blijft het kanaal op de sprongenregel staan. De voorbeeldweergave van de knoopindeling toont via welk apparaat de knoop binnenkomt.
-- «Over» → «Bronnen van functies» vermeldt nu ook aan wie de apparaatafbeeldingen toebehoren.
 - De 3D-modellen van apparaten zijn verwijderd samen met de banaan voor de groottevergelijking (alle rechten op de modellen zijn voorbehouden). De voorvertoning van het apparaatscherm zonder eigen kleurenpalet is nu zwart-wit.
 ## fix | Opgeloste fouten
 - Chat (alle versies): bij het openen van een gesprek schuiven alleen de nieuwe berichten een voor een binnen, samen met je eigen tussendoor verzonden berichten; gelezen berichten bewegen niet opnieuw.

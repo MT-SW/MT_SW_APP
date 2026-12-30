@@ -24,13 +24,13 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Nowe funkcje
 
+* **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
 * **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Bez hasła łączący się program nie dostaje nic i nic nie wyśle. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
 
 ##### Ulepszenia
 
 * Usunięta sekcja „Chcę taki” z linkami do sklepów w szczegółach węzła oraz ekran „Linki urządzenia” w Ustawieniach.
 * Usunięte modele 3D urządzeń razem z bananem do porównania wielkości (prawa do modeli są zastrzeżone). Podgląd ekranu urządzenia bez własnej palety kolorów jest teraz biało-czarny.
-* „O aplikacji” → „Źródła funkcji” podaje też, do kogo należą obrazki urządzeń.
 * „Sprawdź w sieci” przy cudzej wiadomości w kanale (menu po przytrzymaniu) ma tę samą ikonę chmurki co przy własnej.
 * Bramki cudzej wiadomości w kanale pokażesz też dotknięciem linijki z sygnałem lub liczbą skoków pod dymkiem; wynik pojawia się w tym miejscu.
 
@@ -1377,13 +1377,13 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### New features
 
+* **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
 * **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. Without it a connecting program gets nothing and can send nothing. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
 
 ##### Improvements
 
 * The “I want one” section with shop links is removed from node details, and so is the “Device links” screen in Settings.
 * The 3D device models are removed, together with the banana for scale (all rights to the models are reserved). The device screen preview without a colour palette of its own is now black and white.
-* "About" → "Feature sources" now also says who owns the device pictures.
 * “Check on the internet” for someone else’s channel message (the long-press menu) has the same cloud icon as for your own.
 * The gateways of someone else’s channel message also show on a tap of the signal or hops line under the bubble; the answer appears right there.
 

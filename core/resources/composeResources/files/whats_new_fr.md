@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.6)
 ## new | Nouvelles fonctionnalités
+- **Nos propres images d’appareils.** L’application intègre nos dessins des appareils et ne télécharge plus d’images depuis internet. Un appui sur l’image dans les détails du nœud l’affiche en plein écran (pour certains appareils, avant et arrière).
 - **Mot de passe pour Multiplexer TCP/BT (désactivé par défaut).** Fonctionnalités MT_SW → Centre de connexions → Multiplexer TCP/BT → « Mot de passe d’accès ». Les applications MT_SW, les applications officielles et la page web officielle le demandent d’elles-mêmes ; d’autres programmes ne le peuvent peut-être pas et alors ne se connecteront pas.
 ## better | Améliorations
 - La section « J’en veux un » avec les liens vers des boutiques est retirée des détails du nœud.
@@ -8,7 +9,6 @@
 - Les passerelles d’un message de canal d’une autre personne s’affichent aussi en appuyant sur la ligne du signal ou des sauts sous la bulle ; la réponse apparaît juste là.
 - Le champ de message est moins transparent pendant la saisie.
 - Carte du nœud : « Icônes seules (sans libellés) » couvre désormais aussi les sauts et le canal, et quand la place manque, les libellés disparaissent et le canal reste sur la ligne des sauts. L’aperçu de la disposition du nœud montre par quel appareil le nœud arrive.
-- « A propros » → « Crédits des fonctionnalités » indique désormais aussi à qui appartiennent les images des appareils.
 - Les modèles 3D des appareils ont été supprimés avec la banane de comparaison de taille (tous les droits sur les modèles sont réservés). L’aperçu de l’écran de l’appareil sans palette de couleurs propre est maintenant en noir et blanc.
 ## fix | Bogues corrigés
 - Discussion (toutes les versions) : à l’ouverture d’une conversation, seuls les nouveaux messages arrivent un à un, avec les vôtres envoyés entre eux ; les messages déjà lus ne bougent plus.

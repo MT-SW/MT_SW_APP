@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Imaj aparèy yo: © Meshtastic LLC, tout dwa rezève (lisans GPL pa kouvri yo). Yo soti nan pwojè Meshtastic web-flasher; aplikasyon an telechaje yo nan flasher.meshtastic.org epi gen kèk ladan yo ki nan pake a. Non, logo ak design aparèy yo se pwopriyete fabrikan yo.</string>
+    <string name="feature_credits_images">• Imaj aparèy yo: pwòp desen MT_SW yo (GPL-3.0-or-later). SenseCAP Indicator baze sou modèl 3D Seeed Studio a (CC BY-SA 4.0, desen sa a anba menm lisans lan; chanjman: vi, koulè, ekriti). Cardputer baze sou modèl 3D M5Stack la (lisans MIT, Copyright (c) 2021 M5Stack). Non aparèy yo, logo yo ak desen yo se pwopriyete fabrikan yo.</string>
 </resources>

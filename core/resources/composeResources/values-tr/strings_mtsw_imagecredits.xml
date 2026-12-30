@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• Cihaz görselleri: © Meshtastic LLC, tüm hakları saklıdır (GPL lisansı kapsamında değildir). Meshtastic web-flasher projesinden gelirler; uygulama bunları flasher.meshtastic.org adresinden indirir ve bir kısmını pakete ekler. Cihazların adları, logoları ve tasarımları üreticilerine aittir.</string>
+    <string name="feature_credits_images">• Cihaz görselleri: MT_SW’nin kendi çizimleri (GPL-3.0-or-later). SenseCAP Indicator, Seeed Studio’nun 3B modeline dayanır (CC BY-SA 4.0, bu çizim de aynı lisans altında; değişiklikler: görünüm, renkler, yazılar). Cardputer, M5Stack’in 3B modeline dayanır (MIT lisansı, Copyright (c) 2021 M5Stack). Cihazların adları, logoları ve tasarımları üreticilerine aittir.</string>
 </resources>

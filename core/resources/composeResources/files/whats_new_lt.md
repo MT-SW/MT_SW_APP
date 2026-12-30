@@ -1,5 +1,6 @@
 # 7 | v7 versija (2.8.6)
 ## new | Naujos funkcijos
+- **Savi įrenginių vaizdai.** Programėlėje įdėti mūsų įrenginių piešiniai, ir ji nebeatsisiunčia vaizdų iš interneto. Palietus vaizdą mazgo informacijoje, jis rodomas visame ekrane (kai kuriems įrenginiams – priekis ir galas).
 - **Slaptažodis Multiplexer TCP/BT (pagal numatytuosius išjungtas).** MT_SW funkcijos → Jungčių centras → Multiplexer TCP/BT → „Prieigos slaptažodis“. MT_SW programėlės, oficialios programėlės ir oficiali tinklalapis jo prašo patys; kitos programos to gali nemokėti ir tada neprisijungs.
 ## better | Patobulinimai
 - Iš mazgo informacijos pašalintas skyrius „Noriu tokio“ su parduotuvių nuorodomis.
@@ -8,7 +9,6 @@
 - Kito žmogaus kanalo žinutės vartus parodysite ir palietę po burbulu esančią signalo arba šuolių eilutę; atsakymas pasirodo toje pačioje vietoje.
 - Rašant žinutės laukas yra mažiau permatomas.
 - Mazgo kortelė: „Tik piktogramos (be pavadinimų)“ dabar apima ir šuolius, ir kanalą; kai trūksta vietos, etiketės dingsta, o kanalas lieka šuolių eilutėje. Mazgo išdėstymo peržiūra rodo, per kurį įrenginį mazgas pasiekia.
-- „Apie“ → „Funkcijų šaltiniai“ dabar taip pat nurodo, kam priklauso įrenginių vaizdai.
 - Pašalinti įrenginių 3D modeliai kartu su banana dydžiui palyginti (visos teisės į modelius saugomos). Įrenginio ekrano peržiūra be savos spalvų paletės dabar yra juodai balta.
 ## fix | Ištaisytos klaidos
 - Pokalbiai (visos versijos): atvėrus pokalbį po vieną įslenka tik naujos žinutės kartu su tarp jų išsiųstomis jūsų; perskaitytos iš naujo nebejuda.

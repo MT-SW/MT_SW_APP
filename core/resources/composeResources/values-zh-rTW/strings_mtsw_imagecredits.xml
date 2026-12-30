@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="feature_credits_images">• 裝置圖片：© Meshtastic LLC，保留所有權利（不適用 GPL 授權）。圖片來自 Meshtastic web-flasher 專案；應用程式會從 flasher.meshtastic.org 下載，部分圖片也隨安裝包附上。裝置的名稱、標誌與設計歸其製造商所有。</string>
+    <string name="feature_credits_images">• 裝置圖片：MT_SW 自繪的圖（GPL-3.0-or-later）。SenseCAP Indicator 基於 Seeed Studio 的 3D 模型（CC BY-SA 4.0，本圖同樣採用該授權；修改：視角、顏色、文字）。Cardputer 基於 M5Stack 的 3D 模型（MIT 授權，Copyright (c) 2021 M5Stack）。裝置名稱、標誌和外觀歸其製造商所有。</string>
 </resources>

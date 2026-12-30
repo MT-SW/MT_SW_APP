@@ -1,5 +1,6 @@
 # 7 | Versión v7 (2.8.6)
 ## new | Novas funcións
+- **Imaxes propias dos dispositivos.** A aplicación inclúe os nosos debuxos dos dispositivos e xa non descarga imaxes da internet. Tocar a imaxe nos detalles do nodo móstrana en pantalla completa (en algúns dispositivos, dianteira e traseira).
 - **Contrasinal para Multiplexer TCP/BT (desactivado por defecto).** Funcións MT_SW → Centro de conexións → Multiplexer TCP/BT → «Contrasinal de acceso». As aplicacións MT_SW, as aplicacións oficiais e a páxina web oficial pídenno por si mesmas; outros programas poden non conseguilo e, entón, non se conectarán.
 ## better | Melloras
 - Retirouse dos detalles do nodo a sección «Quero un» con ligazóns a tendas.
@@ -8,7 +9,6 @@
 - As pasarelas dunha mensaxe de canal doutra persoa amósanse tamén ao tocar a liña do sinal ou dos saltos baixo a burbulla; a resposta aparece alí mesmo.
 - O campo da mensaxe é menos transparente mentres escribes.
 - Tarxeta do nodo: «Só iconas (sen etiquetas)» inclúe agora tamén os saltos e o canal, e cando non hai espazo as etiquetas desaparecen e o canal queda na liña dos saltos. A vista previa da disposición do nodo mostra por que dispositivo chega o nodo.
-- «Acerca de» → «Fontes das funcións» indica agora tamén a quen pertencen as imaxes dos dispositivos.
 - Retiráronse os modelos 3D dos dispositivos xunto co plátano para comparar o tamaño (recóllense todos os dereitos sobre os modelos). A vista previa da pantalla do dispositivo sen paleta de cores propia é agora en branco e negro.
 ## fix | Erros corrixidos
 - Chat (todas as versións): ao abrir unha conversa só entran, unha a unha, as mensaxes novas, xunto coas túas enviadas entre elas; as xa lidas non se volven mover.
