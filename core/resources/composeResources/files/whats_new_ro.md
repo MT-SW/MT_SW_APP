@@ -9,7 +9,6 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
-- Încă peste douăsprezece dispozitive au desene (M5Stack, Heltec, LilyGO, Chatter și altele), inclusiv unele din afara listei.
 - Lista de noduri solicită mai puțin dispozitivul când istoricul este lung.
 - În detaliile nodului, hardware-ul propriu sau necunoscut are imaginea unui dispozitiv necunoscut.
 - Tema deschisă: auriul este mai închis, ca textul mic să se citească.

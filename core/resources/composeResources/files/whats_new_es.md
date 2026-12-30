@@ -9,7 +9,6 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
-- Más de una docena de dispositivos más tienen dibujo (M5Stack, Heltec, LilyGO, Chatter y otros), incluidos algunos fuera de la lista.
 - La lista de nodos carga menos el dispositivo cuando hay un historial largo.
 - En los detalles del nodo, el hardware propio o desconocido muestra la imagen de un dispositivo desconocido.
 - Tema claro: el dorado es más oscuro para que el texto pequeño se lea bien.

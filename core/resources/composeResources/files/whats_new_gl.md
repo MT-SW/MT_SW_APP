@@ -9,7 +9,6 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
-- Máis dunha ducia de dispositivos máis teñen debuxo (M5Stack, Heltec, LilyGO, Chatter e outros), tamén algúns fóra da lista.
 - A lista de nodos carga menos o dispositivo cando hai un historial longo.
 - Nos detalles do nodo, o hardware propio ou descoñecido mostra a imaxe dun dispositivo descoñecido.
 - Tema claro: o dourado é máis escuro para que o texto pequeno se lea ben.

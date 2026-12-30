@@ -9,7 +9,6 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
-- Über ein Dutzend weitere Geräte haben jetzt Bilder (M5Stack, Heltec, LilyGO, Chatter u. a.), auch Geräte außerhalb der Geräteliste.
 - Die Knotenliste belastet das Gerät bei langem Verlauf weniger.
 - In den Knotendetails hat eigene oder unbekannte Hardware das Bild eines unbekannten Geräts.
 - Helles Design: Das Gold ist dunkler, damit kleine Schrift lesbar ist.

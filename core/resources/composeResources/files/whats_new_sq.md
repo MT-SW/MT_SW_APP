@@ -9,7 +9,6 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
-- Mbi një duzinë pajisje të tjera kanë vizatime (M5Stack, Heltec, LilyGO, Chatter e të tjera), edhe jashtë listës së pajisjeve.
 - Lista e nyjave e rëndon më pak pajisjen kur ka histori të gjatë.
 - Te detajet e nyjës, pajisja e vetë ose e panjohur ka figurën e një pajisjeje të panjohur.
 - Tema e çelët: ari është më i errët që teksti i vogël të lexohet.

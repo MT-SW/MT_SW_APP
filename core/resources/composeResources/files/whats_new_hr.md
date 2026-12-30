@@ -9,7 +9,6 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
-- Još više od desetak uređaja ima crteže (M5Stack, Heltec, LilyGO, Chatter i drugi), uključujući one izvan popisa uređaja.
 - Popis čvorova manje opterećuje uređaj uz dugu prikupljenu povijest.
 - U detaljima čvora vlastiti ili nepoznati hardver ima sliku nepoznatog uređaja.
 - Svijetla tema: zlatna boja je tamnija da sitni tekst bude čitljiv.

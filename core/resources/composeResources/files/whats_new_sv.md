@@ -9,7 +9,6 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
-- Över ett dussin fler enheter har fått teckningar (M5Stack, Heltec, LilyGO, Chatter m.fl.), även enheter utanför enhetslistan.
 - Nodlistan belastar enheten mindre när en lång historik har samlats.
 - I noddetaljerna får egen eller okänd hårdvara en bild av en okänd enhet.
 - Ljust tema: guldfärgen är mörkare så att liten text går att läsa.

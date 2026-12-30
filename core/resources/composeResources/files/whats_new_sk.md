@@ -9,7 +9,6 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
-- Obrázok dostalo vyše tucta ďalších zariadení (M5Stack, Heltec, LilyGO, Chatter a ďalšie), aj tie mimo zoznamu zariadení.
 - Zoznam uzlov menej zaťažuje zariadenie pri dlhej nazbieranej histórii.
 - V detailoch uzla má vlastný alebo neznámy hardvér obrázok neznámeho zariadenia.
 - Svetlý motív: zlatá farba je tmavšia, aby bol drobný text čitateľný.

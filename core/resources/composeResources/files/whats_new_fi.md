@@ -9,7 +9,6 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
-- Yli tusina uutta laitetta sai kuvan (M5Stack, Heltec, LilyGO, Chatter ym.), myös laiteluettelon ulkopuolisia.
 - Solmuluettelo kuormittaa laitetta vähemmän, kun historiaa on kertynyt paljon.
 - Solmun tiedoissa omalla tai tuntemattomalla laitteistolla on tuntemattoman laitteen kuva.
 - Vaalea teema: kultaväri on tummempi, jotta pieni teksti on luettavaa.

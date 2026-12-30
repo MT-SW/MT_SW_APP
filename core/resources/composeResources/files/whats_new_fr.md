@@ -9,7 +9,6 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
-- Plus d’une douzaine d’appareils supplémentaires ont un dessin (M5Stack, Heltec, LilyGO, Chatter, etc.), y compris hors de la liste.
 - La liste des nœuds sollicite moins l’appareil avec un long historique.
 - Dans les détails du nœud, le matériel personnel ou inconnu affiche l’image d’un appareil inconnu.
 - Thème clair : le doré est plus foncé pour que les petits textes soient lisibles.

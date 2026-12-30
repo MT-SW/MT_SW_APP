@@ -9,7 +9,6 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
-- Mais de uma dúzia de dispositivos ganharam desenho (M5Stack, Heltec, LilyGO, Chatter e outros), inclusive fora da lista.
 - A lista de nós pesa menos no dispositivo com um histórico longo.
 - Nos detalhes do nó, o hardware próprio ou desconhecido mostra a imagem de um dispositivo desconhecido.
 - Tema claro: o dourado está mais escuro para o texto pequeno ficar legível.

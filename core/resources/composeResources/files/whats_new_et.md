@@ -9,7 +9,6 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
-- Veel üle tosina seadme sai pildi (M5Stack, Heltec, LilyGO, Chatter jt), ka need, mida seadmete loendis pole.
 - Sõlmede loend koormab pika ajaloo korral seadet vähem.
 - Sõlme üksikasjades on omatehtud või tundmatul riistvaral tundmatu seadme pilt.
 - Hele teema: kuldne värv on tumedam, et väike tekst oleks loetav.

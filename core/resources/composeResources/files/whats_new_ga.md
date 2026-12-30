@@ -9,7 +9,6 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
-- Tá pictiúir ag breis is dosaen gléas eile (M5Stack, Heltec, LilyGO, Chatter agus eile), fiú cinn nach bhfuil ar liosta na ngléasanna.
 - Is lú an t-ualach a chuireann liosta na nóid ar an ngléas nuair atá stair fhada ann.
 - I sonraí an nóid, tá pictiúr gléis anaithnid ag crua-earraí príobháideacha nó anaithnide.
 - Téama geal: tá an dath órga níos dorcha ionas go mbeidh téacs beag inléite.
