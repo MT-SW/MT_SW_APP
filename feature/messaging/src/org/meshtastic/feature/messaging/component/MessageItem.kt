@@ -302,12 +302,17 @@ fun MessageItem(
         graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs
     }
     var checkInternet by remember { mutableStateOf(false) }
+    var askAtOnce by remember { mutableStateOf(false) }
     // MT_SW: a tap on the signal and hops line of a received channel message opens the window with the gateways.
     val historySources by
         remember { historyPrefs?.sources ?: MutableStateFlow(emptyList()) }.collectAsState()
     val tellsHeard = !isDirectMessage && historySources.any { it.type.tellsGateways }
     if (checkInternet) {
-        InternetHeardDialog(packetId = message.packetId, onDismiss = { checkInternet = false })
+        InternetHeardDialog(
+            packetId = message.packetId,
+            askAtOnce = askAtOnce,
+            onDismiss = { checkInternet = false },
+        )
     }
     var fullScreenImageUrl by remember { mutableStateOf<String?>(null) }
     val clipboardManager = LocalClipboard.current
@@ -409,6 +414,7 @@ fun MessageItem(
                                 ) {
                                     {
                                         activeSheet = null
+                                        askAtOnce = true
                                         checkInternet = true
                                     }
                                 } else {
@@ -829,6 +835,7 @@ fun MessageItem(
                                             if (quickReactionsOpen) {
                                                 onQuickReactionsOpenChange(false)
                                             } else {
+                                                askAtOnce = false
                                                 checkInternet = true
                                             }
                                         },
