@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Raspberry Pi Pico 2 ir Wio-E5 mini dabar turi savo paveikslėlį, padidinus rodomi kontaktų pavadinimai.
 - RadioMaster Bandit ir Bandit Micro, RAK3172 ir Raspberry Pi Pico 2 W dabar turi savo paveikslėlį (pastarasis matomas, kai radijas prijungtas); padidinus RAK3172 ir Pico 2 W rodomi kontaktų pavadinimai.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ir CoreS3 dabar turi savo piešinius.
 - Mazgai, veikiantys Raspberry Pi ar kitame Linux kompiuteryje, vietoj klaustuko rodo Raspberry Pi 5 su LoRa plokšte paveikslėlį; mazgo informacijoje jį galima padidinti ir pamatyti plokštes, jungtis ir kontaktus.

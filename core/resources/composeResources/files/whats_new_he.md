@@ -9,6 +9,7 @@
 - **מחשב:** קובץ startup.log רושם כל הפעלה; אם שגיאה עוצרת את האפליקציה, הודעה מציינת את הסיבה ואת הקובץ הזה.
 - **טלוויזיה:** המפה בגרסת FOSS עובדת עם שלט הרחוק.
 ## better | שיפורים
+- ל-Raspberry Pi Pico 2 ול-Wio-E5 mini יש כעת תמונה משלהם, עם שמות הפינים בהגדלה.
 - ל-RadioMaster Bandit ול-Bandit Micro, ל-RAK3172 ול-Raspberry Pi Pico 2 W יש כעת תמונה משלהם (האחרונה מוצגת כשהרדיו מחובר); בהגדלה, ב-RAK3172 וב-Pico 2 W מסומנים שמות הפינים.
 - ל-Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 ו-CoreS3 יש כעת ציורים משלהם.
 - צמתים שפועלים על Raspberry Pi או מחשב Linux אחר מציגים כעת תמונה של Raspberry Pi 5 עם כרטיס LoRa במקום סימן שאלה; בפרטי הצומת אפשר להגדיל אותה ולראות את הכרטיסים, המחברים והפינים.

@@ -9,6 +9,7 @@
 - **Рачунар:** датотека startup.log бележи свако покретање; ако грешка заустави апликацију, порука наводи узрок и ову датотеку.
 - **ТВ:** мапа у FOSS верзији ради са даљинским управљачем.
 ## better | Побољшања
+- Raspberry Pi Pico 2 и Wio-E5 mini сада имају своју слику, са означеним пиновима при увећању.
 - RadioMaster Bandit и Bandit Micro, RAK3172 и Raspberry Pi Pico 2 W сада имају своју слику (последња се види док је радио повезан); увећани RAK3172 и Pico 2 W имају означене пинове.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 и CoreS3 сада имају сопствене цртеже.
 - Чворови на Raspberry Pi и другим Linux рачунарима уместо упитника приказују слику Raspberry Pi 5 са LoRa плочом; у детаљима чвора може се увећати да се виде плоче, конектори и пинови.

@@ -9,6 +9,7 @@
 - **Камп'ютар:** файл startup.log запісвае кожны запуск; калі памылка спыняе праграму, паведамленне называе прычыну і гэты файл.
 - **ТВ:** карта ў версіі FOSS працуе з пультом.
 ## better | Паляпшэнні
+- Raspberry Pi Pico 2 і Wio-E5 mini цяпер маюць уласны малюнак з подпісамі вывадаў пры павелічэнні.
 - Уласны малюнак цяпер маюць RadioMaster Bandit і Bandit Micro, RAK3172 і Raspberry Pi Pico 2 W (апошні відаць, калі радыё падключана); пры павелічэнні на RAK3172 і Pico 2 W падпісаны вывады.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 і CoreS3 цяпер маюць уласныя малюнкі.
 - Вузлы на Raspberry Pi і іншых камп’ютарах з Linux замест пытальніка паказваюць выяву Raspberry Pi 5 з LoRa-платай; у падрабязнасцях вузла яе можна павялічыць і ўбачыць платы, раздымы і кантакты.

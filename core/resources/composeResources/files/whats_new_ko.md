@@ -9,6 +9,7 @@
 - **컴퓨터:** 실행할 때마다 startup.log 파일에 기록됩니다. 오류로 앱이 멈추면 원인과 해당 파일을 알려주는 메시지가 나옵니다.
 - **TV:** FOSS 버전의 지도를 리모컨으로 조작할 수 있습니다.
 ## better | 개선
+- Raspberry Pi Pico 2와 Wio-E5 mini에 전용 그림이 생겼으며, 확대하면 핀 이름이 보입니다.
 - RadioMaster Bandit와 Bandit Micro, RAK3172, Raspberry Pi Pico 2 W에 전용 그림이 생겼습니다(마지막 것은 무전기가 연결되어 있을 때 표시). 확대하면 RAK3172와 Pico 2 W의 핀 이름이 보입니다.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2, CoreS3에 전용 그림이 생겼습니다.
 - Raspberry Pi나 다른 Linux 컴퓨터에서 동작하는 노드는 물음표 대신 LoRa 보드를 올린 Raspberry Pi 5 그림이 표시됩니다. 노드 상세 화면에서 확대하면 보드, 단자, 핀을 볼 수 있습니다.

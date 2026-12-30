@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Raspberry Pi Pico 2 et Wio-E5 mini ont désormais leur propre dessin, avec le nom des broches une fois agrandi.
 - RadioMaster Bandit et Bandit Micro, RAK3172 et Raspberry Pi Pico 2 W ont désormais leur propre dessin (le dernier s’affiche quand la radio est connectée) ; agrandis, RAK3172 et Pico 2 W montrent le nom des broches.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 et CoreS3 ont désormais leur propre dessin.
 - Les nœuds fonctionnant sur un Raspberry Pi ou un autre ordinateur Linux affichent, à la place d’un point d’interrogation, l’image d’un Raspberry Pi 5 avec une carte d’extension LoRa ; dans les détails du nœud, on peut l’agrandir pour voir les cartes, les connecteurs et les broches.

@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Własny obrazek z opisem pinów po powiększeniu mają też Raspberry Pi Pico 2 i Wio-E5 mini.
 - Własny obrazek mają też RadioMaster Bandit i Bandit Micro, RAK3172 i Raspberry Pi Pico 2 W (ten ostatni widać, gdy radio jest podłączone); po powiększeniu RAK3172 i Pico 2 W mają opisane piny.
 - Własny obrazek mają teraz Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 i CoreS3.
 - Węzły działające na Raspberry Pi i innych komputerach z Linuksem mają zamiast znaku zapytania obrazek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła można go powiększyć i zobaczyć płytki, złącza i piny.

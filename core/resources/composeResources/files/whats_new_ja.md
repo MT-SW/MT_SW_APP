@@ -9,6 +9,7 @@
 - **パソコン:** 起動のたびに startup.log ファイルに記録されます。エラーでアプリが停止すると、原因とそのファイルを示すメッセージが表示されます。
 - **テレビ:** FOSS 版の地図がリモコンで操作できます。
 ## better | 改善
+- Raspberry Pi Pico 2 と Wio-E5 mini に専用の画像が付き、拡大するとピン名が表示されます。
 - RadioMaster Bandit と Bandit Micro、RAK3172、Raspberry Pi Pico 2 W に専用の画像が付きました（最後のものは無線機の接続中に表示）。拡大すると RAK3172 と Pico 2 W のピン名が表示されます。
 - Hackaday Communicator、M5Stack CoreInk、ThinkNode G3、LILYGO T-Lora V2.1 1.6 TCXO、CircuitMess Chatter 2、LILYGO T-ETH Elite、Heltec Sensor Hub、Elecrow Meshstick 1262、Heltec Capsule Sensor V3、Heltec HRU-3601、M5Stack CoreBasic、Core2、CoreS3 に専用のイラストが付きました。
 - Raspberry Pi などの Linux コンピューターで動くノードは、疑問符の代わりに LoRa 拡張基板を載せた Raspberry Pi 5 の画像が表示されます。ノードの詳細で拡大すると、基板・端子・ピンを確認できます。

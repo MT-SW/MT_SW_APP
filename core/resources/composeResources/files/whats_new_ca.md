@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Raspberry Pi Pico 2 i Wio-E5 mini ja tenen dibuix propi, amb els pins etiquetats en ampliar-lo.
 - RadioMaster Bandit i Bandit Micro, RAK3172 i Raspberry Pi Pico 2 W ja tenen dibuix propi (l’últim es veu amb la ràdio connectada); ampliats, RAK3172 i Pico 2 W mostren els pins etiquetats.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 i CoreS3 ja tenen dibuix propi.
 - Els nodes que funcionen en una Raspberry Pi o un altre ordinador amb Linux mostren, en lloc d’un interrogant, la imatge d’una Raspberry Pi 5 amb una placa LoRa; als detalls del node es pot ampliar per veure les plaques, els connectors i els pins.

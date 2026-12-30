@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Raspberry Pi Pico 2 in Wio-E5 mini imata zdaj svojo sliko, povečana z označenimi nožicami.
 - RadioMaster Bandit in Bandit Micro, RAK3172 in Raspberry Pi Pico 2 W imajo zdaj svojo sliko (zadnja se vidi, ko je radio povezan); povečana RAK3172 in Pico 2 W imata označene nožice.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 in CoreS3 imajo zdaj svoje risbe.
 - Vozlišča na Raspberry Pi in drugih računalnikih z Linuxom namesto vprašaja prikazujejo sliko Raspberry Pi 5 z LoRa ploščo; v podrobnostih vozlišča jo lahko povečate in si ogledate plošče, priključke in nožice.

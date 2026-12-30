@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Raspberry Pi Pico 2 e Wio-E5 mini hanno ora un proprio disegno, con i pin etichettati quando ingrandito.
 - RadioMaster Bandit e Bandit Micro, RAK3172 e Raspberry Pi Pico 2 W hanno ora un proprio disegno (l’ultimo si vede con la radio collegata); ingranditi, RAK3172 e Pico 2 W mostrano i pin etichettati.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 e CoreS3 ora hanno un disegno proprio.
 - I nodi in esecuzione su un Raspberry Pi o un altro computer Linux mostrano, al posto del punto interrogativo, l’immagine di un Raspberry Pi 5 con scheda LoRa; nei dettagli del nodo si può ingrandire per vedere le schede, i connettori e i pin.

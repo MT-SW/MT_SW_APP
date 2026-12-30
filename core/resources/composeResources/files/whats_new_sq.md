@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Raspberry Pi Pico 2 dhe Wio-E5 mini tani kanë figurën e vet, me emrat e kunjave kur zmadhohet.
 - RadioMaster Bandit dhe Bandit Micro, RAK3172 dhe Raspberry Pi Pico 2 W tani kanë figurën e vet (e fundit shfaqet kur radioja është e lidhur); të zmadhuara, RAK3172 dhe Pico 2 W tregojnë emrat e kunjave.
 - Hackaday Communicator, M5Stack CoreInk, ThinkNode G3, LILYGO T-Lora V2.1 1.6 TCXO, CircuitMess Chatter 2, LILYGO T-ETH Elite, Heltec Sensor Hub, Elecrow Meshstick 1262, Heltec Capsule Sensor V3, Heltec HRU-3601, M5Stack CoreBasic, Core2 dhe CoreS3 tani kanë vizatimet e veta.
 - Nyjet që punojnë në Raspberry Pi ose kompjuter tjetër me Linux shfaqin, në vend të pikëpyetjes, figurën e një Raspberry Pi 5 me kartë LoRa; te detajet e nyjes mund të zmadhohet për të parë pllakat, lidhësit dhe pinat.
