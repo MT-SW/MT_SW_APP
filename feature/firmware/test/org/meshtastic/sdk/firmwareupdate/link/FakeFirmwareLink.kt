@@ -94,6 +94,9 @@ internal class FakeLinkConnection : LinkConnection {
 
     var disconnectCalls: Int = 0
 
+    /** The order of the calls on this connection: "connect", "profile", "invalidate", "disconnect". */
+    val calls = mutableListOf<String>()
+
     /** Number of times [connectAndAwait] has been invoked (including failures). */
     var connectAndAwaitCalls: Int = 0
 
@@ -130,6 +133,7 @@ internal class FakeLinkConnection : LinkConnection {
     var beforeConnect: (suspend (call: Int) -> Unit)? = null
 
     private suspend fun connect(peripheral: LinkPeripheral): LinkState {
+        calls += "connect"
         connectAndAwaitCalls++
         beforeConnect?.invoke(connectAndAwaitCalls)
         connectException?.let { throw it }
@@ -149,6 +153,7 @@ internal class FakeLinkConnection : LinkConnection {
     }
 
     override suspend fun disconnect() {
+        calls += "disconnect"
         disconnectCalls++
         state.value = LinkState.Disconnected()
         device = null
@@ -161,6 +166,7 @@ internal class FakeLinkConnection : LinkConnection {
         timeout: Duration,
         setup: suspend CoroutineScope.(LinkService) -> T,
     ): T {
+        calls += "profile"
         profileCalls++
         if (serviceUuid in missingServices) {
             throw NoSuchElementException("Service $serviceUuid not found")
@@ -173,6 +179,7 @@ internal class FakeLinkConnection : LinkConnection {
     override fun requestHighConnectionPriority(): Boolean = false
 
     override fun invalidateServiceCache(): Boolean {
+        calls += "invalidate"
         invalidateServiceCacheCalls++
         return invalidateServiceCacheResult
     }

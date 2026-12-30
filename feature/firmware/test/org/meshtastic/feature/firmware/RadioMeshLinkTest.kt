@@ -49,6 +49,11 @@ class RadioMeshLinkTest {
         radio.onRequestRebootOta = { destNum, _, _ -> requests += destNum }
     }
 
+    private fun meshLink(
+        nodes: FakeNodeRepository = FakeNodeRepository(),
+        status: FirmwareUpdateStatusRepository = FirmwareUpdateStatusRepository(),
+    ) = RadioMeshLink(radio, nodes, status, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+
     private fun otaEvent(mode: OTAMode, hash: ByteString = ByteString.EMPTY) = AdminMessage.OTAEvent.Builder()
         .also {
             it.reboot_ota_mode = mode
@@ -121,7 +126,7 @@ class RadioMeshLinkTest {
     fun `a stale release leaves a newer flash OTA preflight awaiting its status`() = runTest {
         val nodes = FakeNodeRepository().apply { setMyNodeInfo(TestDataFactory.createMyNodeInfo(myNodeNum = 42)) }
         val status = FirmwareUpdateStatusRepository()
-        val link = RadioMeshLink(radio, nodes, status)
+        val link = meshLink(nodes, status)
         val stale = FirmwareUpdateAuthorization(1)
         val fresh = FirmwareUpdateAuthorization(2)
 
@@ -137,7 +142,7 @@ class RadioMeshLinkTest {
     @Test
     fun `release deselects only the armed flash target and keeps its restore authorization`() = runTest {
         val target = "xAA:BB:CC:DD:EE:FF"
-        val link = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository())
+        val link = meshLink()
         radio.setDeviceAddress(target)
         val authorization = radio.beginFirmwareUpdate(target)
 
@@ -151,7 +156,7 @@ class RadioMeshLinkTest {
     @Test
     fun `a release with no armed flash leaves another radio selected`() = runTest {
         val other = "x11:22:33:44:55:66"
-        val link = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository())
+        val link = meshLink()
         radio.setDeviceAddress(other)
 
         link.forAuthorization(FirmwareUpdateAuthorization(1)).release()
@@ -163,7 +168,7 @@ class RadioMeshLinkTest {
     fun `a stale release never spends a newer flash authorization`() = runTest {
         val staleTarget = "xAA:BB:CC:DD:EE:FF"
         val selected = "x11:22:33:44:55:66"
-        val link = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository())
+        val link = meshLink()
         radio.setDeviceAddress(selected)
         val stale = radio.beginFirmwareUpdate(staleTarget)
         val fresh = radio.beginFirmwareUpdate(selected)

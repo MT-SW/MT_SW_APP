@@ -360,10 +360,10 @@ class LegacyDfuTransport(
      * (`BLE_DFU_RESP_VAL_NOT_SUPPORTED`) — hence the word-alignment floor.
      */
     private fun computeStreamPacketSize(): Int {
-        if (slowStream) return LEGACY_DFU_PACKET_SIZE
         val negotiated =
-            bleConnection.maximumWriteValueLength(LinkWriteType.WITHOUT_RESPONSE) ?: return LEGACY_DFU_PACKET_SIZE
-        val sized = negotiated.coerceIn(LEGACY_DFU_PACKET_SIZE, MAX_HIGH_MTU_PACKET_SIZE)
+            if (slowStream) null else bleConnection.maximumWriteValueLength(LinkWriteType.WITHOUT_RESPONSE)
+        val sized =
+            negotiated?.coerceIn(LEGACY_DFU_PACKET_SIZE, MAX_HIGH_MTU_PACKET_SIZE) ?: LEGACY_DFU_PACKET_SIZE
         return sized - (sized % DFU_PACKET_WORD_ALIGNMENT)
     }
 
