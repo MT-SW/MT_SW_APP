@@ -55,6 +55,7 @@ import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.theme.primaryText
 
 /**
  * Shared Acknowledgements screen listing the open-source libraries the app is built on, using the multiplatform

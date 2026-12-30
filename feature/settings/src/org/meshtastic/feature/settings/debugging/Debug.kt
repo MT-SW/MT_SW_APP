@@ -78,8 +78,8 @@ import org.meshtastic.core.resources.debug_tab_app_logs
 import org.meshtastic.core.resources.debug_tab_device_logs
 import org.meshtastic.core.resources.debug_tab_mirror
 import org.meshtastic.core.resources.debug_tab_packets
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.resources.log_retention_off
+import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.CopyIconButton
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
@@ -94,6 +94,7 @@ import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.AnnotationColor
 import org.meshtastic.core.ui.theme.LocalMonospaceFontFamily
+import org.meshtastic.core.ui.theme.primaryText
 import org.meshtastic.feature.settings.component.LogRetentionPreference
 import org.meshtastic.feature.settings.debugging.DebugViewModel.UiMeshLog
 

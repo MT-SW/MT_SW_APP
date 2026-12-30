@@ -16,6 +16,9 @@
  */
 package org.meshtastic.core.model.util
 
+import org.meshtastic.core.model.Channel
+import org.meshtastic.proto.ChannelSettings
+import org.meshtastic.proto.ModuleSettings
 import org.meshtastic.proto.Position
 import kotlin.math.pow
 import kotlin.math.sqrt

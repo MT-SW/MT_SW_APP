@@ -93,6 +93,7 @@ import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Notes
 import org.meshtastic.core.ui.theme.AppTheme
+import org.meshtastic.core.ui.theme.primaryText
 import org.meshtastic.feature.settings.component.AppVersionButton
 import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.component.SupportProjectSection
