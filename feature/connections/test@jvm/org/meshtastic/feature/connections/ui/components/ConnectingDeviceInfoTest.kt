@@ -16,6 +16,12 @@
  */
 package org.meshtastic.feature.connections.ui.components
 
+import org.meshtastic.core.ui.theme.LocalUiOptions
+import org.meshtastic.core.model.UiOptions
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Composable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +56,20 @@ import org.meshtastic.sdk.MeshtasticException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
+/** MT_SW: with our animations on, waiting for idle would run past the settle pause these tests look into. */
+@Composable
+private fun StillTheme(content: @Composable () -> Unit) {
+    val still =
+        UiOptions(
+            mapOf(
+                UiOptions.PAGE_MOTION_SCALE to 0,
+                UiOptions.POP_MOTION_SCALE to 0,
+                UiOptions.LIST_MOTION_SCALE to 0,
+            ),
+        )
+    CompositionLocalProvider(LocalUiOptions provides still) { MaterialTheme(content = content) }
+}
+
 /** The connection card distinguishes an in-progress attempt from a stopped one that needs Connect. */
 @OptIn(ExperimentalTestApi::class)
 class ConnectingDeviceInfoTest {
@@ -60,7 +80,7 @@ class ConnectingDeviceInfoTest {
     fun `a stopped disconnected device offers Connect instead of Stop Connecting`() = runComposeUiTest {
         var connects = 0
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -89,7 +109,7 @@ class ConnectingDeviceInfoTest {
     fun `the node list step counts the nodes as they arrive`() = runComposeUiTest {
         var progress by mutableStateOf(HandshakeProgress(10, 17, 8, nodes = 47, expectedNodes = 120))
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -116,7 +136,7 @@ class ConnectingDeviceInfoTest {
         var bluetoothOff by mutableStateOf(true)
         var connects = 0
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = address.drop(1),
@@ -179,7 +199,7 @@ class ConnectingDeviceInfoTest {
     fun `revoked readiness keeps a Ready selection off the Connect action`() = runComposeUiTest {
         val address = "xD6:46:B0:62:42:12"
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = address.drop(1),
@@ -202,7 +222,7 @@ class ConnectingDeviceInfoTest {
     @Test
     fun `a just-seen Disconnected stays in progress until it settles`() = runComposeUiTest {
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -230,7 +250,7 @@ class ConnectingDeviceInfoTest {
     fun `a Disconnected that becomes Connecting before settling never offers Connect`() = runComposeUiTest {
         var state by mutableStateOf<ConnectionState>(ConnectionState.Disconnected)
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -250,14 +270,14 @@ class ConnectingDeviceInfoTest {
 
         onNodeWithText(getString(Res.string.connect)).assertDoesNotExist()
         onNodeWithText(getString(Res.string.stop_connecting)).assertExists()
-        onNodeWithText(getString(Res.string.connection_phase_connecting)).assertExists()
+        onAllNodesWithText(getString(Res.string.connection_phase_connecting)).onFirst().assertExists()
     }
 
     @Test
     fun `switching devices while stopped starts a fresh settle`() = runComposeUiTest {
         var address by mutableStateOf("D6:46:B0:62:42:12")
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = address,
@@ -286,7 +306,7 @@ class ConnectingDeviceInfoTest {
         var selected by mutableStateOf<DeviceListEntry>(DeviceListEntry.Mock(name = "Virtual radio"))
         val replay = DeviceListEntry.Replay(name = "Virtual radio")
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = selected.name,
                     deviceAddress = selected.displayAddress,
@@ -319,7 +339,7 @@ class ConnectingDeviceInfoTest {
         var selectionKey by mutableStateOf("m")
         var state by mutableStateOf<ConnectionState>(ConnectionState.Reconnecting(outOfRange, attempt = 1))
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Virtual radio",
                     deviceAddress = "",
@@ -338,7 +358,7 @@ class ConnectingDeviceInfoTest {
         state = ConnectionState.Connecting(attempt = 1)
         waitForIdle()
 
-        onNodeWithText(getString(Res.string.connection_phase_connecting)).assertExists()
+        onAllNodesWithText(getString(Res.string.connection_phase_connecting)).onFirst().assertExists()
         onNodeWithText(getString(Res.string.reconnecting)).assertDoesNotExist()
     }
 
@@ -346,7 +366,7 @@ class ConnectingDeviceInfoTest {
     @Test
     fun `a disconnected device during an expected restart stays in progress`() = runComposeUiTest {
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -370,7 +390,7 @@ class ConnectingDeviceInfoTest {
     @Test
     fun `a failed link still offers Connect and names its cause`() = runComposeUiTest {
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -394,7 +414,7 @@ class ConnectingDeviceInfoTest {
     @Test
     fun `a reconnecting link stays in progress with Stop Connecting`() = runComposeUiTest {
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -414,7 +434,7 @@ class ConnectingDeviceInfoTest {
     @Test
     fun `pending link activation keeps Connect non-actionable while startup prepares the radio`() = runComposeUiTest {
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",
@@ -431,14 +451,14 @@ class ConnectingDeviceInfoTest {
 
         onNodeWithText(getString(Res.string.connect)).assertDoesNotExist()
         onNodeWithText(getString(Res.string.connection_stopped_retrying_select)).assertDoesNotExist()
-        onNodeWithText(getString(Res.string.connection_phase_connecting)).assertExists()
+        onAllNodesWithText(getString(Res.string.connection_phase_connecting)).onFirst().assertExists()
         onNodeWithText(getString(Res.string.stop_connecting)).assertExists()
     }
 
     @Test
     fun `failed link activation surfaces the failure without offering Connect`() = runComposeUiTest {
         setContent {
-            MaterialTheme {
+            StillTheme {
                 ConnectingDeviceInfo(
                     deviceName = "Field radio",
                     deviceAddress = "D6:46:B0:62:42:12",

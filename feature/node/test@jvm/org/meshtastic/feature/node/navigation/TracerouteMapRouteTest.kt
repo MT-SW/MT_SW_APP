@@ -150,7 +150,7 @@ class TracerouteMapRouteTest {
         val details = flowOf(NodeDetailUiState(node = node, metricsState = MetricsState(node = node)))
         every { getNodeDetailsUseCase(NODE_NUM) } returns details
         // The screen asks only for the traceroute data, which a mock does not forward to invoke on its own.
-        every { getNodeDetailsUseCase.forSources(NODE_NUM, any()) } returns details
+        every { getNodeDetailsUseCase.forSources(NODE_NUM, any(), any()) } returns details
 
         return MetricsViewModel(
             destNum = destNum,

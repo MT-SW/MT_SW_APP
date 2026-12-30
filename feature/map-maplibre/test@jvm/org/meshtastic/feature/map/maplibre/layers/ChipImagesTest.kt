@@ -33,12 +33,17 @@ import org.meshtastic.feature.map.maplibre.geojson.MapChipKey
 import org.meshtastic.feature.map.maplibre.geojson.featureValue
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 
 /**
  * Zooming changes which chips are on the map many times a second, so an image already drawn has to be reused (#8232).
  */
+/** A point inside the chip body, past the shadow and clear of the label, at density 1. */
+private const val BODY_X = 7
+private const val BODY_Y = 14
+
 @OptIn(ExperimentalTestApi::class)
 class ChipImagesTest {
 
@@ -92,10 +97,10 @@ class ChipImagesTest {
         }
         waitForIdle()
 
-        // NodeChip's minimum 64 by 28 dp; an icon chip is a 28 dp square.
+        // MT_SW: a smaller chip (44 by 20 dp), room for its shadow (4 dp) and, below it, the tail and the gap.
         fun size(chip: MapChipKey) = images.getValue(chip.featureValue()).let { it.width to it.height }
-        assertEquals(128 to 56, size(stays))
-        assertEquals(56 to 56, size(icon))
+        assertEquals(104 to 84, size(stays))
+        assertEquals(56 to 84, size(icon))
     }
 
     @Test
@@ -104,10 +109,9 @@ class ChipImagesTest {
         setContent { images = rememberChipImages(listOf(stays, leaves)) }
         waitForIdle()
 
-        listOf(stays, leaves).forEach { chip ->
-            val pixels = images.getValue(chip.featureValue()).toPixelMap()
-            // Halfway down the leading edge: inside the chip, clear of the rounded corners and the label.
-            assertEquals(Color(chip.background), pixels[1, pixels.height / 2])
-        }
+        // MT_SW: the chip has a glass fill and a shadow, so no pixel is exactly the node's color; what matters
+        // is that each chip carries its own.
+        fun body(chip: MapChipKey): Color = images.getValue(chip.featureValue()).toPixelMap()[BODY_X, BODY_Y]
+        assertNotEquals(body(stays), body(leaves))
     }
 }

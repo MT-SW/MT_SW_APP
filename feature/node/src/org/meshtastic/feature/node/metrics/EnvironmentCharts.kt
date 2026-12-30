@@ -191,6 +191,9 @@ internal fun unitSuffix(metric: Environment, isFahrenheit: Boolean, isImperial: 
 
     metric in Environment.adcVoltages -> " $VOLT_SYMBOL"
 
+    // Firmware sends the sensor's ohms / 1000; the proto comment's "MOhm" is wrong.
+    metric == Environment.GAS_RESISTANCE -> " kΩ"
+
     // Taken from the same source the cards format with, so an axis and its readings cannot drift apart —
     // which is exactly how the chart kept m/s while the cards moved to km/h.
     metric == Environment.WIND_SPEED ->

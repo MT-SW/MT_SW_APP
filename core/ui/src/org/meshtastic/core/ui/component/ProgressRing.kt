@@ -19,6 +19,9 @@
 
 package org.meshtastic.core.ui.component
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -325,7 +328,9 @@ fun ProgressLine(
     }
     val track = thinTrackColor()
     val edge = thinFillColor(progress, color)
-    Canvas(modifier = modifier.height(height).fillMaxWidth()) {
+    // A drawn bar says nothing to a screen reader on its own, so it carries the value the Material one has.
+    val said = Modifier.semantics { progressBarRangeInfo = ProgressBarRangeInfo(progress.coerceIn(0f, 1f), 0f..1f) }
+    Canvas(modifier = modifier.then(said).height(height).fillMaxWidth()) {
         val stroke = (height.toPx() / LINE_STROKE_DIVISOR).coerceIn(MIN_LINE_DP.dp.toPx(), LINE_STROKE_DP.dp.toPx())
         drawLineOutline(track, 0f, size.width, stroke)
         val fraction = progress.coerceIn(0f, 1f)

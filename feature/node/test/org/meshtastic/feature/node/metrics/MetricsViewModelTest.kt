@@ -17,6 +17,7 @@
 package org.meshtastic.feature.node.metrics
 
 import app.cash.turbine.test
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -133,12 +134,12 @@ class MetricsViewModelTest {
     @Test
     fun `a screen that shows both metrics states loads the node once`() = runTest(testDispatcher) {
         val vm = createViewModel()
-        vm.availableTimeFrames.test {
-            awaitItem()
-            testScheduler.advanceUntilIdle()
-            assertEquals(listOf(1234), getNodeDetailsUseCase.requestedNodes)
-            cancelAndIgnoreRemainingEvents()
-        }
+        // MT_SW: every time frame is always offered, so it is the two states themselves that load the node here.
+        backgroundScope.launch { vm.state.collect {} }
+        backgroundScope.launch { vm.filteredEnvironmentMetrics.collect {} }
+        testScheduler.advanceUntilIdle()
+        assertEquals(listOf(1234), getNodeDetailsUseCase.requestedNodes)
+    }
     }
 
     @Test

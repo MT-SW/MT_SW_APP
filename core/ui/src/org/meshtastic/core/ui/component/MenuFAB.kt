@@ -42,9 +42,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -85,21 +82,15 @@ fun MenuFAB(
         modifier = modifier.then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
         expanded = expanded,
         button = {
-            TooltipBox(
-                positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                tooltip = { stateAwareDescription?.let { HintBubble(it) } },
-                state = rememberTooltipState(),
-            ) {
-                val imageVector = if (expanded) MeshtasticIcons.Close else MeshtasticIcons.OfflineShare
-                if (decor.custom) {
-                    GlassMenuButton(expanded, onExpandedChange, imageVector, stateAwareDescription, decor, textColor)
-                } else {
-                    ToggleFloatingActionButton(
-                        checked = expanded,
-                        onCheckedChange = onExpandedChange,
-                        content = { Icon(imageVector = imageVector, contentDescription = stateAwareDescription) },
-                    )
-                }
+            val imageVector = if (expanded) MeshtasticIcons.Close else MeshtasticIcons.OfflineShare
+            if (decor.custom) {
+                GlassMenuButton(expanded, onExpandedChange, imageVector, stateAwareDescription, decor, textColor)
+            } else {
+                ToggleFloatingActionButton(
+                    checked = expanded,
+                    onCheckedChange = onExpandedChange,
+                    content = { MenuButtonIcon(imageVector, stateAwareDescription) },
+                )
             }
         },
         horizontalAlignment = buttonsAlignment(),
@@ -148,8 +139,18 @@ private fun GlassMenuButton(
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(LocalContentColor provides textColor) {
-            Icon(imageVector = imageVector, contentDescription = description)
+            MenuButtonIcon(imageVector, description)
         }
+    }
+}
+
+/** The hint sits inside the button: a tooltip around it adds a second, unnamed stop for a screen reader. */
+@Composable
+private fun MenuButtonIcon(imageVector: ImageVector, description: String?) {
+    if (description != null) {
+        LabelTooltipIcon(imageVector = imageVector, text = description)
+    } else {
+        Icon(imageVector = imageVector, contentDescription = null)
     }
 }
 

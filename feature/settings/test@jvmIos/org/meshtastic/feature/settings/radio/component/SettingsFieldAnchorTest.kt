@@ -32,7 +32,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -115,7 +115,7 @@ class SettingsFieldAnchorTest {
         onNodeWithText("Row $MID_ROW").assertIsDisplayed()
         onNodeWithText("Row 0").assertIsNotDisplayed()
         val row = onNodeWithText("Row $MID_ROW").getBoundsInRoot()
-        val list = onNode(hasScrollAction()).getBoundsInRoot()
+        val list = onNode(hasScrollToIndexAction()).getBoundsInRoot()
         val rowCenter = (row.top + row.bottom) / 2
         val listCenter = (list.top + list.bottom) / 2
         assertTrue(abs((rowCenter - listCenter).value) <= CENTER_TOLERANCE_DP, "row at $rowCenter, list at $listCenter")
