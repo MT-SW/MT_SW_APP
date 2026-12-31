@@ -56,6 +56,8 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Reacții sub un mesaj.** Atingerea unei insigne arată cine a reacționat și nu trimite nimic; atingerea lungă deschide bara de reacții rapide. Înainte, o atingere trimitea imediat aceeași reacție.
+- **Linux: meniul pictogramei din bara de sistem.** Clicurile funcționează acum și în medii care le trimit grupat (de ex. Cinnamon).
 - **Statistici după conectare.** După conectare sau repornire nu mai apar pentru o vreme doar zerouri (trimise, primite).
 - **Actualizare nRF52:** bootloaderele mai vechi primesc acum pachete mici de date, astfel încât încărcarea nu mai eșuează (durează mai mult). Android păstrează prima conexiune cu bootloaderul, ceea ce repară actualizarea pe Android 17.
 - **Windows:** la deconectarea cablului USB, radiourile ESP32 cu USB nativ nu mai trec în modul de descărcare a firmware-ului.

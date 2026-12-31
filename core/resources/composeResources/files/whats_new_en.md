@@ -56,6 +56,8 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **Reactions under a message.** Tapping a badge shows who reacted and sends nothing; touch & hold opens the quick reaction bar. Before, a tap sent the same reaction right away.
+- **Linux: tray menu.** Clicks now work on desktops that send them in groups (e.g. Cinnamon).
 - **Stats after connecting.** After connecting or restarting, the sent and received counts no longer show zeros for a while.
 - **nRF52 update:** older bootloaders now get small data packets, so the upload no longer fails (it takes longer then). Android keeps the first connection to the bootloader, which fixes the update on Android 17.
 - **Windows:** disconnecting the USB cable connection no longer switches ESP32 radios with native USB into firmware download mode.

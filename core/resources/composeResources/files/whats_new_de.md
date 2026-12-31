@@ -56,6 +56,8 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Reaktionen unter einer Nachricht.** Ein Tipp auf eine Markierung zeigt, wer reagiert hat, und sendet nichts; langes Drücken öffnet die Schnellreaktionsleiste. Früher hat ein Tipp sofort dieselbe Reaktion gesendet.
+- **Linux: Menü im Infobereich.** Klicks funktionieren jetzt auch auf Desktops, die sie gebündelt senden (z. B. Cinnamon).
 - **Statistik nach dem Verbinden.** Nach dem Verbinden oder Neustart stehen nicht mehr kurz lauter Nullen da (gesendet, empfangen).
 - **nRF52-Update:** Ältere Bootloader erhalten jetzt kleine Datenpakete, sodass die Übertragung nicht mehr abbricht (sie dauert dann länger). Android behält die erste Verbindung zum Bootloader, was das Update unter Android 17 repariert.
 - **Windows:** Beim Trennen der USB-Kabelverbindung wechseln ESP32-Funkgeräte mit eigenem USB nicht mehr in den Firmware-Download-Modus.

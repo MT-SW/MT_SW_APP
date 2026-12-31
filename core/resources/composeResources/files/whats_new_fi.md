@@ -56,6 +56,8 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **Reaktiot viestin alla.** Merkin napautus näyttää, kuka reagoi, eikä lähetä mitään; pitkä painallus avaa pikareaktiopalkin. Aiemmin napautus lähetti heti saman reaktion.
+- **Linux: ilmaisinalueen valikko.** Napsautukset toimivat nyt myös työpöydillä, jotka lähettävät ne ryhminä (esim. Cinnamon).
 - **Tilastot yhdistämisen jälkeen.** Yhdistämisen tai uudelleenkäynnistyksen jälkeen ei enää näy hetken aikaa nollia (lähetetyt, vastaanotetut).
 - **nRF52-päivitys:** vanhemmat käynnistyslataimet saavat nyt pieniä datapaketteja, joten siirto ei enää keskeydy (se kestää silloin kauemmin). Android pitää ensimmäisen yhteyden käynnistyslataimeen, mikä korjaa päivityksen Android 17:ssä.
 - **Windows:** USB-kaapeliyhteyden katkaiseminen ei enää siirrä omalla USB:llä varustettuja ESP32-radioita laiteohjelmiston lataustilaan.

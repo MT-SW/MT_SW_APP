@@ -56,6 +56,8 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Reagimet nën një mesazh.** Prekja e një shenje tregon kush reagoi dhe nuk dërgon asgjë; mbajtja shtypur hap shiritin e reagimeve të shpejta. Më parë, një prekje dërgonte menjëherë të njëjtin reagim.
+- **Linux: menyja e ikonës në tabaka.** Klikimet tani funksionojnë edhe në mjedise që i dërgojnë në grupe (p.sh. Cinnamon).
 - **Statistikat pas lidhjes.** Pas lidhjes ose rinisjes nuk shfaqen më për pak kohë vetëm zero (dërguar, marrë).
 - **Përditësimi nRF52:** ngarkuesit e vjetër të nisjes marrin tani paketa të vogla të dhënash, kështu ngarkimi nuk dështon më (zgjat më shumë). Android e mban lidhjen e parë me ngarkuesin, çka rregullon përditësimin në Android 17.
 - **Windows:** kur shkëputet kablloja USB, radiot ESP32 me USB të integruar nuk kalojnë më në modalitetin e shkarkimit të firmware-it.

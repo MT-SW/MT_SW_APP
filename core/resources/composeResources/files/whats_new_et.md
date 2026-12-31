@@ -56,6 +56,8 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Reaktsioonid sõnumi all.** Märgi puudutamine näitab, kes reageeris, ega saada midagi; pikk vajutus avab kiirreaktsioonide riba. Varem saatis puudutus kohe sama reaktsiooni.
+- **Linux: salveikooni menüü.** Klõpsud töötavad nüüd ka keskkondades, mis saadavad neid rühmana (nt Cinnamon).
 - **Statistika pärast ühendamist.** Pärast ühendamist või taaskäivitust ei kuvata enam mõnda aega nulle (saadetud, vastuvõetud).
 - **nRF52 uuendus:** vanemad alglaadurid saavad nüüd väikesed andmepaketid, nii et üleslaadimine ei katke (kestab siis kauem). Android ei katkesta enam esimest ühendust alglaaduriga, mis parandab uuendamise Android 17-s.
 - **Windows:** USB-kaabli ühenduse katkestamine ei lülita enam sisseehitatud USB-ga ESP32 raadioid püsivara laadimise režiimi.

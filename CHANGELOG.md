@@ -85,6 +85,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Reakcje pod wiadomością (wszystkie wersje):** dotknięcie plakietki pokazuje, kto zareagował, i niczego nie wysyła; dotknięcie i przytrzymanie otwiera pasek szybkich reakcji. Wcześniej samo dotknięcie od razu wysyłało tę samą reakcję.
+* **Linux: menu ikony przy zegarze:** kliknięcia działają także w środowiskach, które przesyłają je zbiorczo (np. Cinnamon).
 * **Statystyki po połączeniu.** Po połączeniu i po ponownym uruchomieniu nie pokazują się już przez chwilę same zera (wysłane, odebrane). Aplikacja brała własne zapytanie o statystyki za odpowiedź radia.
 * **Aktualizacja nRF52.** Starsze bootloadery dostają małe porcje danych, więc wgrywanie się nie urywa (trwa wtedy dłużej). Android nie zrywa już pierwszego połączenia z bootloaderem, co psuło aktualizację na Androidzie 17. Przeniesione z meshtastic-sdk 0.11.2 do naszego kodu aktualizacji.
 * **Windows: kabel USB.** Po rozłączeniu kabla USB radia z układem ESP32 i własnym gniazdem USB nie przełączają się już w tryb wgrywania oprogramowania. Zmiana z oryginału: biblioteka meshtastic-sdk 0.11.2.
@@ -1506,6 +1508,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Reactions under a message (all versions):** tapping a badge shows who reacted and sends nothing; touch & hold opens the quick reaction bar. Before, a tap sent the same reaction right away.
+* **Linux: tray menu:** clicks now work on desktops that send them in groups (e.g. Cinnamon).
 * **Stats after connecting.** After connecting or restarting, the sent and received counts no longer show zeros for a while. The app took its own request for stats for the radio’s answer.
 * **nRF52 update.** Older bootloaders now get small data packets, so the upload no longer fails (it takes longer then). Android keeps the first connection to the bootloader, which fixes the update on Android 17. Ported from meshtastic-sdk 0.11.2 into our update code.
 * **Windows: USB cable.** Disconnecting the USB cable connection no longer switches ESP32 radios with native USB into firmware download mode. From the original: the meshtastic-sdk 0.11.2 library.

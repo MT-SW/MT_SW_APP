@@ -56,6 +56,8 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Reakcije ispod poruke.** Dodir značke pokazuje tko je reagirao i ništa ne šalje; dugi pritisak otvara traku brzih reakcija. Prije je dodir odmah slao istu reakciju.
+- **Linux: izbornik ikone u programskoj traci.** Klikovi sada rade i u okruženjima koja ih šalju skupno (npr. Cinnamon).
 - **Statistika nakon spajanja.** Nakon spajanja ili ponovnog pokretanja više se nakratko ne prikazuju nule (poslano, primljeno).
 - **Ažuriranje nRF52:** stariji bootloaderi sada dobivaju male pakete podataka pa prijenos više ne puca (ali traje dulje). Android više ne prekida prvu vezu s bootloaderom, čime je popravljeno ažuriranje na Androidu 17.
 - **Windows:** nakon prekida veze USB kabelom radiji s čipom ESP32 i ugrađenim USB-om više ne prelaze u način preuzimanja firmvera.

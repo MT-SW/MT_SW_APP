@@ -56,6 +56,8 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- **Reacties onder een bericht.** Een tik op een badge toont wie heeft gereageerd en verzendt niets; lang indrukken opent de balk met snelle reacties. Eerder verzond een tik meteen dezelfde reactie.
+- **Linux: menu van het systeemvakpictogram.** Klikken werkt nu ook op omgevingen die ze gebundeld versturen (bijv. Cinnamon).
 - **Statistieken na verbinden.** Na verbinden of herstarten staan er niet meer even alleen nullen (verzonden, ontvangen).
 - **nRF52-update:** oudere bootloaders krijgen nu kleine datapakketten, zodat het uploaden niet meer mislukt (het duurt dan langer). Android behoudt de eerste verbinding met de bootloader, wat de update op Android 17 herstelt.
 - **Windows:** bij het verbreken van de USB-kabelverbinding gaan ESP32-radio’s met eigen USB niet meer naar de firmware-downloadmodus.

@@ -56,6 +56,8 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Reyaksyon anba yon mesaj.** Tape yon badj montre ki moun ki reyaji epi li pa voye anyen; peze lontan louvri ba reyaksyon rapid la. Anvan, yon tape te voye menm reyaksyon an touswit.
+- **Linux: meni ikòn tray la.** Klik yo mache kounye a tou sou anviwònman ki voye yo an gwoup (pa egzanp Cinnamon).
 - **Estatistik apre koneksyon.** Apre koneksyon oswa redemaraj, zewo pa parèt ankò pandan yon ti moman (voye, resevwa).
 - **Mizajou nRF52:** ansyen bootloader yo kounye a resevwa ti pake done, kidonk transfè a pa koupe ankò (li pran plis tan). Android kenbe premye koneksyon ak bootloader la, sa ki repare mizajou a sou Android 17.
 - **Windows:** lè ou dekonekte kab USB a, radyo ESP32 ki gen USB entegre pa antre ankò nan mòd telechajman firmware.

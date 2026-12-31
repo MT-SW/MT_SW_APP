@@ -56,6 +56,8 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **Reakciók az üzenet alatt.** A jelvény megérintése megmutatja, ki reagált, és semmit sem küld; hosszú nyomásra megnyílik a gyorsreakció-sáv. Korábban az érintés azonnal elküldte ugyanazt a reakciót.
+- **Linux: a tálcaikon menüje.** A kattintások már olyan környezetekben is működnek, amelyek csoportosan küldik őket (pl. Cinnamon).
 - **Statisztika csatlakozás után.** Csatlakozás vagy újraindítás után már nem látszanak egy ideig nullák (küldött, fogadott).
 - **nRF52-frissítés:** a régebbi rendszerbetöltők most kis adatcsomagokat kapnak, így a feltöltés nem szakad meg (viszont tovább tart). Az Android megtartja az első kapcsolatot a rendszerbetöltővel, ez javítja a frissítést Android 17-en.
 - **Windows:** az USB-kábeles kapcsolat bontása már nem kapcsolja a beépített USB-s ESP32 rádiókat firmware-letöltő módba.

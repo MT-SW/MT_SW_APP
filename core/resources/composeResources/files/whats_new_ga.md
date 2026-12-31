@@ -56,6 +56,8 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Frithghníomhartha faoi theachtaireacht.** Taispeánann tapáil ar bhathais cé a d’imoibrigh agus ní sheoltar aon rud; osclaíonn brú fada an barra imoibrithe tapa. Roimhe seo sheoladh tapáil an t-imoibriú céanna láithreach.
+- **Linux: roghchlár dheilbhín an tráidire.** Oibríonn cliceanna anois ar thimpeallachtaí a sheolann i ngrúpaí iad (m.sh. Cinnamon).
 - **Staitisticí tar éis nasctha.** Tar éis nasctha nó atosaithe ní thaispeántar náideanna ar feadh tamaill a thuilleadh (seolta, faighte).
 - **Nuashonrú nRF52:** faigheann seanlódálaithe tosaithe paicéid bheaga sonraí anois, mar sin ní theipeann ar an uaslódáil (tógann sé níos faide). Coinníonn Android an chéad nasc leis an lódálaí, rud a dheisíonn an nuashonrú ar Android 17.
 - **Windows:** nuair a dhícheanglaítear an cábla USB, ní théann raidiónna ESP32 le USB dúchasach isteach sa mhód íoslódála dochtearraí a thuilleadh.

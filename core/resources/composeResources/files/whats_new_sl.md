@@ -56,6 +56,8 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Odzivi pod sporočilom.** Tap na značko pokaže, kdo se je odzval, in ne pošlje ničesar; dolg pritisk odpre vrstico hitrih odzivov. Prej je tap takoj poslal isti odziv.
+- **Linux: meni ikone v sistemski vrstici.** Kliki zdaj delujejo tudi v okoljih, ki jih pošiljajo skupaj (npr. Cinnamon).
 - **Statistika po povezavi.** Po povezavi ali ponovnem zagonu se nekaj časa ne prikazujejo več same ničle (poslano, prejeto).
 - **Posodobitev nRF52:** starejši zagonski nalagalniki zdaj prejemajo majhne podatkovne pakete, zato se prenos ne prekine več (traja pa dlje). Android ohrani prvo povezavo z nalagalnikom, kar popravi posodobitev v Androidu 17.
 - **Windows:** po prekinitvi povezave s kablom USB radii s čipom ESP32 in vgrajenim USB ne preidejo več v način prenosa vdelane programske opreme.

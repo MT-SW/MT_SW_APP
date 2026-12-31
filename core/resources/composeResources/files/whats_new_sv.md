@@ -56,6 +56,8 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- **Reaktioner under ett meddelande.** Ett tryck på en bricka visar vem som reagerade och skickar ingenting; håll intryckt för att öppna fältet med snabbreaktioner. Förut skickade ett tryck direkt samma reaktion.
+- **Linux: menyn i aktivitetsfältet.** Klick fungerar nu även i miljöer som skickar dem i grupp (t.ex. Cinnamon).
 - **Statistik efter anslutning.** Efter anslutning eller omstart visas inte längre bara nollor en stund (skickade, mottagna).
 - **nRF52-uppdatering:** äldre starthanterare får nu små datapaket så att överföringen inte längre misslyckas (den tar längre tid). Android behåller den första anslutningen till starthanteraren, vilket lagar uppdateringen på Android 17.
 - **Windows:** när USB-kabelanslutningen kopplas från går ESP32-radior med inbyggt USB inte längre in i nedladdningsläget för fast programvara.

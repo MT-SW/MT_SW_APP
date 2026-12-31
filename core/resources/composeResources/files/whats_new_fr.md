@@ -56,6 +56,8 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Réactions sous un message.** Toucher un badge montre qui a réagi et n’envoie rien ; un appui long ouvre la barre de réactions rapides. Auparavant, un appui envoyait aussitôt la même réaction.
+- **Linux : menu de l’icône de la zone de notification.** Les clics fonctionnent aussi sur les bureaux qui les envoient groupés (par ex. Cinnamon).
 - **Statistiques après la connexion.** Après une connexion ou un redémarrage, les compteurs envoyés et reçus n’affichent plus des zéros pendant un moment.
 - **Mise à jour nRF52 :** les anciens chargeurs d’amorçage reçoivent désormais de petits paquets de données et l’envoi n’échoue plus (il prend plus de temps). Android conserve la première connexion au chargeur, ce qui répare la mise à jour sous Android 17.
 - **Windows :** la déconnexion du câble USB ne fait plus passer les radios ESP32 à USB natif en mode de téléchargement du micrologiciel.

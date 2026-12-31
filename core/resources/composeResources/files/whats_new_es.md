@@ -56,6 +56,8 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- **Reacciones bajo un mensaje.** Al tocar una insignia se ve quién reaccionó y no se envía nada; si la mantienes pulsada se abre la barra de reacciones rápidas. Antes, un toque enviaba enseguida la misma reacción.
+- **Linux: menú del icono de la bandeja.** Los clics funcionan también en escritorios que los envían agrupados (p. ej., Cinnamon).
 - **Estadísticas tras conectar.** Al conectar o reiniciar ya no aparecen ceros durante un rato (enviados, recibidos).
 - **Actualización nRF52:** los cargadores de arranque antiguos ahora reciben paquetes de datos pequeños y la carga ya no falla (tarda más). Android mantiene la primera conexión con el cargador, lo que arregla la actualización en Android 17.
 - **Windows:** al desconectar el cable USB, las radios ESP32 con USB nativo ya no pasan al modo de carga del firmware.

@@ -56,6 +56,8 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- **Reazioni sotto un messaggio.** Toccando un badge si vede chi ha reagito e non si invia nulla; tenendolo premuto si apre la barra delle reazioni rapide. Prima un tocco inviava subito la stessa reazione.
+- **Linux: menu dell’icona nell’area di notifica.** I clic funzionano anche sugli ambienti desktop che li inviano raggruppati (es. Cinnamon).
 - **Statistiche dopo la connessione.** Dopo la connessione o il riavvio non compaiono più per un po’ tutti zeri (inviati, ricevuti).
 - **Aggiornamento nRF52:** i bootloader meno recenti ora ricevono piccoli pacchetti di dati, così il caricamento non si interrompe più (richiede più tempo). Android mantiene la prima connessione al bootloader, il che risolve l’aggiornamento su Android 17.
 - **Windows:** scollegando il cavo USB le radio ESP32 con USB nativa non passano più alla modalità di scaricamento del firmware.

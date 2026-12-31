@@ -56,6 +56,8 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- **Reakcie pod správou.** Klepnutie na odznak ukáže, kto reagoval, a nič neodošle; podržanie otvorí lištu rýchlych reakcií. Predtým klepnutie hneď odoslalo rovnakú reakciu.
+- **Linux: ponuka ikony v lište.** Kliknutia teraz fungujú aj v prostrediach, ktoré ich posielajú hromadne (napr. Cinnamon).
 - **Štatistiky po pripojení.** Po pripojení alebo reštarte sa už chvíľu nezobrazujú samé nuly (odoslané, prijaté).
 - **Aktualizácia nRF52:** staršie bootloadery teraz dostávajú malé pakety dát, takže nahrávanie nezlyhá (trvá však dlhšie). Android už neruší prvé spojenie s bootloaderom, čo opravuje aktualizáciu na Androide 17.
 - **Windows:** po odpojení kábla USB sa rádiá s čipom ESP32 a vlastným USB už neprepínajú do režimu nahrávania firmvéru.

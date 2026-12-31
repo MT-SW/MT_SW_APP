@@ -56,6 +56,8 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **Reakcijos po žinute.** Palietus ženkliuką parodoma, kas reagavo, ir nieko neišsiunčiama; ilgai palaikius atsiveria greitųjų reakcijų juosta. Anksčiau palietimas iškart išsiųsdavo tą pačią reakciją.
+- **Linux: dėklo piktogramos meniu.** Spustelėjimai dabar veikia ir aplinkose, kurios juos siunčia grupėmis (pvz., Cinnamon).
 - **Statistika prisijungus.** Prisijungus ar paleidus iš naujo nebebūna trumpam rodomi nuliai (išsiųsta, gauta).
 - **nRF52 naujinimas:** senesnės įkrovos programos dabar gauna mažus duomenų paketus, todėl įkėlimas nebenutrūksta (tik trunka ilgiau). Android išlaiko pirmąjį ryšį su įkrovos programa, ir tai pataiso naujinimą Android 17.
 - **Windows:** atjungus USB kabelį, ESP32 radijai su integruotu USB nebeperjungiami į programinės įrangos įkėlimo režimą.

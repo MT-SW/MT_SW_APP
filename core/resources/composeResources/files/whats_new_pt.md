@@ -56,6 +56,8 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Reações por baixo de uma mensagem.** Tocar num distintivo mostra quem reagiu e não envia nada; tocar sem soltar abre a barra de reações rápidas. Antes, um toque enviava logo a mesma reação.
+- **Linux: menu do ícone na área de notificação.** Os cliques já funcionam também em ambientes que os enviam em grupo (p. ex. Cinnamon).
 - **Estatísticas após ligar.** Depois de ligar ou reiniciar, já não aparecem zeros durante algum tempo (enviados, recebidos).
 - **Atualização nRF52:** os carregadores de arranque antigos recebem agora pequenos pacotes de dados e o envio já não falha (demora mais). O Android mantém a primeira ligação ao carregador, o que corrige a atualização no Android 17.
 - **Windows:** ao desligar o cabo USB, os rádios ESP32 com USB nativo já não passam para o modo de transferência do firmware.

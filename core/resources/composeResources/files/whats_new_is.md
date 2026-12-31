@@ -56,6 +56,8 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Viðbrögð undir skilaboðum.** Ýtt á merki sýnir hver brást við og sendir ekkert; langt ýti opnar stikuna fyrir flýtiviðbrögð. Áður sendi eitt ýti strax sömu viðbrögð.
+- **Linux: valmynd bakkatáknsins.** Smellir virka nú líka í umhverfum sem senda þá í hópum (t.d. Cinnamon).
 - **Tölfræði eftir tengingu.** Eftir tengingu eða endurræsingu sjást ekki lengur núll um stund (send, móttekin).
 - **nRF52 uppfærsla:** eldri ræsihleðarar fá nú litla gagnapakka svo sendingin rofnar ekki (hún tekur þá lengri tíma). Android heldur fyrstu tengingunni við ræsihleðarann, sem lagar uppfærsluna á Android 17.
 - **Windows:** þegar USB-snúrutengingin er rofin fara ESP32-talstöðvar með innbyggt USB ekki lengur í niðurhalsham fastbúnaðar.
