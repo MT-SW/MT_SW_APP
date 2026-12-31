@@ -29,7 +29,7 @@ import kotlin.time.Instant
  */
 
 /** One report of the counters. */
-internal data class TrafficReading(
+data class TrafficReading(
     val timeMillis: Long,
     val uptimeSeconds: Int?,
     val rx: Int,
@@ -184,7 +184,7 @@ internal fun List<TrafficInterval>.ratePoints(value: (TrafficInterval) -> Int): 
  * When the traffic is heavy. All rates are packets per minute; an empty list means there is not enough data yet.
  * Changes are in percent.
  */
-internal data class TrafficTendencies(
+data class TrafficTendencies(
     /** 24 values, one per hour of the day. */
     val byHour: List<Float?> = emptyList(),
     /** Night, morning, afternoon, evening. */
@@ -259,7 +259,7 @@ internal fun trafficTendencies(
 }
 
 /** Everything the traffic cards show. */
-internal data class TrafficStats(
+data class TrafficStats(
     val latestPerMinute: Float? = null,
     val averagePerMinute: Float? = null,
     val lastHour: Int? = null,

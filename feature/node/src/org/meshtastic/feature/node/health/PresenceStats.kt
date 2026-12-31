@@ -44,7 +44,7 @@ private const val DAYS_OF_WEEK = 7
 private const val LISTED_NODES = 5
 
 /** The habits of one node. Stays and absences are average lengths in hours; null when there were none to measure. */
-internal data class NodePresenceHabit(
+data class NodePresenceHabit(
     val nodeNum: Int,
     val daysHeard: Int,
     val hoursHeard: Int,
@@ -55,7 +55,7 @@ internal data class NodePresenceHabit(
 )
 
 /** Everything the "devices in the period" card shows. */
-internal data class PresenceStats(
+data class PresenceStats(
     val listenedHours: Int = 0,
     val listenedDays: Int = 0,
     val byDays: Boolean = false,
