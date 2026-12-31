@@ -55,6 +55,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Estadístiques després de connectar.** Després de connectar o reiniciar ja no es mostren zeros durant una estona (enviats, rebuts).
 - **Actualització nRF52:** els carregadors d’arrencada antics ara reben paquets de dades petits i la càrrega ja no falla (triga més). Android manté la primera connexió amb el carregador, cosa que arregla l’actualització a Android 17.
 - **Windows:** en desconnectar el cable USB, les ràdios ESP32 amb USB natiu ja no passen al mode de càrrega del microprogramari.
 - **La imatge del dispositiu ja no es tanca sola.** Tocar o fer clic a la imatge a pantalla completa no la tanca; useu el botó X (o «Enrere» / Esc).

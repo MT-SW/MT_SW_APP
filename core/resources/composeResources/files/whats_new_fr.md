@@ -55,6 +55,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Statistiques après la connexion.** Après une connexion ou un redémarrage, les compteurs envoyés et reçus n’affichent plus des zéros pendant un moment.
 - **Mise à jour nRF52 :** les anciens chargeurs d’amorçage reçoivent désormais de petits paquets de données et l’envoi n’échoue plus (il prend plus de temps). Android conserve la première connexion au chargeur, ce qui répare la mise à jour sous Android 17.
 - **Windows :** la déconnexion du câble USB ne fait plus passer les radios ESP32 à USB natif en mode de téléchargement du micrologiciel.
 - **L’image de l’appareil ne se ferme plus toute seule.** Un toucher ou un clic sur l’image en plein écran ne la ferme pas ; utilisez le bouton X (ou Retour / Esc).

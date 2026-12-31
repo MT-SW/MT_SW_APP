@@ -55,6 +55,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Statistici după conectare.** După conectare sau repornire nu mai apar pentru o vreme doar zerouri (trimise, primite).
 - **Actualizare nRF52:** bootloaderele mai vechi primesc acum pachete mici de date, astfel încât încărcarea nu mai eșuează (durează mai mult). Android păstrează prima conexiune cu bootloaderul, ceea ce repară actualizarea pe Android 17.
 - **Windows:** la deconectarea cablului USB, radiourile ESP32 cu USB nativ nu mai trec în modul de descărcare a firmware-ului.
 - **Imaginea dispozitivului nu se mai închide singură.** O atingere sau un clic pe imaginea de pe tot ecranul nu o închide; folosiți butonul X (sau Înapoi / Esc).

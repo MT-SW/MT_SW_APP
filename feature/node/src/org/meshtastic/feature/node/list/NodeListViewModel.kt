@@ -222,8 +222,10 @@ class NodeListViewModel(
                             if ((decoded[num] ?: 0) >= MAX_PACKETS_PER_NODE || result[num]?.isComplete == true) {
                                 continue
                             }
-                            val payload =
-                                runCatching { log.fromRadio.packet?.decoded?.payload }.getOrNull() ?: continue
+                            val decodedPacket = runCatching { log.fromRadio.packet?.decoded }.getOrNull() ?: continue
+                            // Our own request for stats is logged too: it is empty and would read as all zeros.
+                            if (decodedPacket.want_response == true) continue
+                            val payload = decodedPacket.payload
                             val telemetry =
                                 runCatching { Telemetry.ADAPTER.decode(payload) }.getOrNull() ?: continue
                             // The extended stats (CPU, flash, Wi-Fi) come in a telemetry packet of their own, apart

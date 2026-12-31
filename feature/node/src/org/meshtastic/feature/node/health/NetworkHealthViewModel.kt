@@ -476,7 +476,8 @@ class NetworkHealthViewModel(
  * from the separate, denser per-packet recorder in MeshDataHandlerImpl, not from telemetry logs.
  */
 internal fun org.meshtastic.core.model.MeshLog.toHistoryEntry(): org.meshtastic.core.model.NodeMetricsHistoryEntry? {
-    val payload = fromRadio.packet?.decoded?.payload ?: return null
+    // A request for telemetry is logged too: it is empty and would read as all zeros.
+    val payload = fromRadio.packet?.decoded?.takeIf { it.want_response != true }?.payload ?: return null
     val telemetry = runCatching { org.meshtastic.proto.Telemetry.ADAPTER.decode(payload) }.getOrNull() ?: return null
     val voltage = telemetry.power_metrics?.ch3_voltage ?: telemetry.environment_metrics?.voltage
     val current = telemetry.power_metrics?.ch3_current ?: telemetry.environment_metrics?.current

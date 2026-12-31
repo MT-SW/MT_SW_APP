@@ -55,6 +55,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Bağlantıdan sonra istatistikler.** Bağlandıktan veya yeniden başlattıktan sonra bir süre sıfır görünmüyor (gönderilen, alınan).
 - **nRF52 güncellemesi:** eski önyükleyiciler artık küçük veri paketleri alıyor, böylece yükleme yarıda kesilmiyor (daha uzun sürer). Android önyükleyiciyle ilk bağlantıyı koruyor; bu, Android 17’deki güncellemeyi düzeltiyor.
 - **Windows:** USB kablo bağlantısı kesildiğinde yerleşik USB’li ESP32 telsizler artık aygıt yazılımı indirme moduna geçmiyor.
 - **Cihaz resmi artık kendiliğinden kapanmıyor.** Tam ekran resme dokunmak veya tıklamak onu kapatmaz; X düğmesini kullanın (veya Geri / Esc).

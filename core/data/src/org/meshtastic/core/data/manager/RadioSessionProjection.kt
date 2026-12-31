@@ -492,6 +492,10 @@ class RadioSessionProjection(
         if (packet.from != myNodeNum || decoded.portnum != PortNum.TELEMETRY_APP || decoded.request_id != 0) {
             return false
         }
+        // Our own request is not a reading and must not use up the saving slot.
+        if (decoded.want_response == true) {
+            return false
+        }
         val minutes = UiOptions(uiPrefs.uiOptions.value)[UiOptions.OWN_SAVE_INTERVAL]
         if (minutes <= 1) return false
         val telemetry = Telemetry.ADAPTER.decodeOrNull(decoded.payload, Logger) ?: return false

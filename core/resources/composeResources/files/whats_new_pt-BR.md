@@ -55,6 +55,7 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Estatísticas após conectar.** Depois de conectar ou reiniciar, não aparecem mais zeros por um tempo (enviados, recebidos).
 - **Atualização nRF52:** bootloaders antigos agora recebem pacotes pequenos de dados e o envio não falha mais (demora mais). O Android mantém a primeira conexão com o bootloader, o que corrige a atualização no Android 17.
 - **Windows:** ao desconectar o cabo USB, rádios ESP32 com USB nativo não entram mais no modo de download do firmware.
 - **A imagem do dispositivo não fecha mais sozinha.** Tocar ou clicar na imagem em tela cheia não a fecha; use o botão X (ou Voltar / Esc).

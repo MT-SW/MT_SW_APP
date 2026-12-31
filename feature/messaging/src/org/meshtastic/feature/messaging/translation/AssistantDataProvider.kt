@@ -406,7 +406,9 @@ class AssistantDataProvider(
                         .getLogsByPortNumSince(PortNum.TELEMETRY_APP.value, nowMillis - RANK_WINDOW_MS)
                         .first()
                 val entries = logs.mapNotNull { log ->
-                    val payload = log.fromRadio.packet?.decoded?.payload ?: return@mapNotNull null
+                    val payload =
+                        log.fromRadio.packet?.decoded?.takeIf { it.want_response != true }?.payload
+                            ?: return@mapNotNull null
                     val t = runCatching { Telemetry.ADAPTER.decode(payload) }.getOrNull() ?: return@mapNotNull null
                     // Logs of the own node carry the id 0.
                     TelemetryEntry(if (log.fromNum == 0) ownNum else log.fromNum, log.received_date, t)
@@ -1246,7 +1248,7 @@ class AssistantDataProvider(
     private class Sample(val time: Long, val heapUsed: Float?, val psramUsed: Float?, val cpu: Float?, val flashUsed: Float?, val battery: Float?, val channelUtil: Float?, val airUtil: Float?, val noise: Float?)
 
     private fun MeshLog.toSample(): Sample? {
-        val payload = fromRadio.packet?.decoded?.payload ?: return null
+        val payload = fromRadio.packet?.decoded?.takeIf { it.want_response != true }?.payload ?: return null
         val t = runCatching { Telemetry.ADAPTER.decode(payload) }.getOrNull() ?: return null
         val ext = t.decodeLocalStatsExtended()
         val heapTotal = t.local_stats?.heap_total_bytes ?: 0

@@ -55,6 +55,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **Statistikk etter tilkobling.** Etter tilkobling eller omstart vises det ikke lenger bare nuller en stund (sendt, mottatt).
 - **nRF52-oppdatering:** eldre oppstartslastere får nå små datapakker, så opplastingen ikke lenger feiler (den tar lengre tid). Android beholder den første tilkoblingen til oppstartslasteren, noe som retter oppdateringen på Android 17.
 - **Windows:** når USB-kabelforbindelsen kobles fra, går ESP32-radioer med innebygd USB ikke lenger i nedlastingsmodus for fastvare.
 - **Enhetsbildet lukkes ikke lenger av seg selv.** Trykk eller klikk på bildet på hele skjermen lukker det ikke; bruk X-knappen (eller Tilbake / Esc).

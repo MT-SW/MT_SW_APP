@@ -55,6 +55,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Statistika po povezavi.** Po povezavi ali ponovnem zagonu se nekaj časa ne prikazujejo več same ničle (poslano, prejeto).
 - **Posodobitev nRF52:** starejši zagonski nalagalniki zdaj prejemajo majhne podatkovne pakete, zato se prenos ne prekine več (traja pa dlje). Android ohrani prvo povezavo z nalagalnikom, kar popravi posodobitev v Androidu 17.
 - **Windows:** po prekinitvi povezave s kablom USB radii s čipom ESP32 in vgrajenim USB ne preidejo več v način prenosa vdelane programske opreme.
 - **Slika naprave se ne zapre več sama.** Dotik ali klik na sliko na celotnem zaslonu je ne zapre; uporabite gumb X (ali Nazaj / Esc).

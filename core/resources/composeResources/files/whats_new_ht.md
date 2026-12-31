@@ -55,6 +55,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Estatistik apre koneksyon.** Apre koneksyon oswa redemaraj, zewo pa parèt ankò pandan yon ti moman (voye, resevwa).
 - **Mizajou nRF52:** ansyen bootloader yo kounye a resevwa ti pake done, kidonk transfè a pa koupe ankò (li pran plis tan). Android kenbe premye koneksyon ak bootloader la, sa ki repare mizajou a sou Android 17.
 - **Windows:** lè ou dekonekte kab USB a, radyo ESP32 ki gen USB entegre pa antre ankò nan mòd telechajman firmware.
 - **Imaj aparèy la pa fèmen poukont li ankò.** Tap oswa klik sou imaj tout ekran an pa fèmen l; sèvi ak bouton X la (oswa Retounen / Esc).

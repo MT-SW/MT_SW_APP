@@ -55,6 +55,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- **Statistieken na verbinden.** Na verbinden of herstarten staan er niet meer even alleen nullen (verzonden, ontvangen).
 - **nRF52-update:** oudere bootloaders krijgen nu kleine datapakketten, zodat het uploaden niet meer mislukt (het duurt dan langer). Android behoudt de eerste verbinding met de bootloader, wat de update op Android 17 herstelt.
 - **Windows:** bij het verbreken van de USB-kabelverbinding gaan ESP32-radio’s met eigen USB niet meer naar de firmware-downloadmodus.
 - **De apparaatfoto sluit niet meer vanzelf.** Tikken of klikken op de foto op volledig scherm sluit hem niet; gebruik de X-knop (of Terug / Esc).

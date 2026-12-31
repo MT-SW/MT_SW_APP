@@ -55,6 +55,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Staitisticí tar éis nasctha.** Tar éis nasctha nó atosaithe ní thaispeántar náideanna ar feadh tamaill a thuilleadh (seolta, faighte).
 - **Nuashonrú nRF52:** faigheann seanlódálaithe tosaithe paicéid bheaga sonraí anois, mar sin ní theipeann ar an uaslódáil (tógann sé níos faide). Coinníonn Android an chéad nasc leis an lódálaí, rud a dheisíonn an nuashonrú ar Android 17.
 - **Windows:** nuair a dhícheanglaítear an cábla USB, ní théann raidiónna ESP32 le USB dúchasach isteach sa mhód íoslódála dochtearraí a thuilleadh.
 - **Ní dhúnann íomhá an ghléis ina haonar a thuilleadh.** Ní dhúnann tapáil nó cliceáil ar an íomhá ar an scáileán iomlán í; úsáid an cnaipe X (nó Ar ais / Esc).

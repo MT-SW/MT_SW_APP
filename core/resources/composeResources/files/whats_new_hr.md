@@ -55,6 +55,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Statistika nakon spajanja.** Nakon spajanja ili ponovnog pokretanja više se nakratko ne prikazuju nule (poslano, primljeno).
 - **Ažuriranje nRF52:** stariji bootloaderi sada dobivaju male pakete podataka pa prijenos više ne puca (ali traje dulje). Android više ne prekida prvu vezu s bootloaderom, čime je popravljeno ažuriranje na Androidu 17.
 - **Windows:** nakon prekida veze USB kabelom radiji s čipom ESP32 i ugrađenim USB-om više ne prelaze u način preuzimanja firmvera.
 - **Slika uređaja više se ne zatvara sama od sebe.** Dodir ili klik na sliku na cijelom zaslonu ne zatvara je; koristite gumb X (ili Natrag / Esc).

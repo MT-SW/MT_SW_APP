@@ -55,6 +55,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **Statisztika csatlakozás után.** Csatlakozás vagy újraindítás után már nem látszanak egy ideig nullák (küldött, fogadott).
 - **nRF52-frissítés:** a régebbi rendszerbetöltők most kis adatcsomagokat kapnak, így a feltöltés nem szakad meg (viszont tovább tart). Az Android megtartja az első kapcsolatot a rendszerbetöltővel, ez javítja a frissítést Android 17-en.
 - **Windows:** az USB-kábeles kapcsolat bontása már nem kapcsolja a beépített USB-s ESP32 rádiókat firmware-letöltő módba.
 - **Az eszközkép már nem záródik be magától.** A teljes képernyős képre koppintás vagy kattintás nem zárja be; használja az X gombot (vagy Vissza / Esc).

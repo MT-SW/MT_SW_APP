@@ -55,6 +55,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- **Estadísticas tras conectar.** Al conectar o reiniciar ya no aparecen ceros durante un rato (enviados, recibidos).
 - **Actualización nRF52:** los cargadores de arranque antiguos ahora reciben paquetes de datos pequeños y la carga ya no falla (tarda más). Android mantiene la primera conexión con el cargador, lo que arregla la actualización en Android 17.
 - **Windows:** al desconectar el cable USB, las radios ESP32 con USB nativo ya no pasan al modo de carga del firmware.
 - **La imagen del dispositivo ya no se cierra sola.** Tocar o hacer clic en la imagen a pantalla completa no la cierra; use el botón X (o Atrás / Esc).
