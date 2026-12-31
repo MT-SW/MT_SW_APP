@@ -3368,8 +3368,10 @@
     <string name="nodes_empty_searching_hint">Taispeánfar nóid in aice láimhe anseo de réir mar a aimsítear iad.</string>
     <string name="nodes_empty_searching_title">Nóid á gcuardach</string>
     <string name="nodes_queued_for_deletion">%1$d nóid sa scuaine le scriosadh:</string>
-    <string name="nodes_unheard_banner">%1$d nóid gan cloiste ó athrú ar na socruithe LoRa</string>
-    <string name="nodes_unheard_banner_one">Nód 1 gan cloiste ó athrú ar na socruithe LoRa</string>
+    <string name="nodes_unheard_banner">Níl aon taifead ag do raidió go gcuala sé %1$d nód lena socruithe LoRa reatha.</string>
+    <string name="nodes_unheard_banner_one">Níl aon taifead ag do raidió go gcuala sé ach nód amháin lena socruithe LoRa reatha.</string>
+    <string name="nodes_unheard_banner_detail">Bainfidh Bain iad as an aip agus as do raidió.</string>
+    <string name="nodes_unheard_banner_detail_one">Bainfidh Bain é as an aip agus as do raidió.</string>
     <string name="nodes_unheard_keep">Coinnigh</string>
     <string name="noise_floor">Leibhéal an torainn</string>
     <string name="noise_floor_definition">An torann RF cúlra a thomhaiseann glacadóir an raidió. Is minic go mbíonn luachanna níos ísle ag tagairt do thimpeallacht ciúnách glacadóra; is pointe tagartha gnóthach é -90 dBm, ní tairseach dhaingean teipe.</string>
@@ -4518,11 +4520,11 @@
     <string name="remove_ignored">Bain den liosta neamhairde</string>
     <string name="remove_layer">Bain an sraith</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uaidh arís.</item>
-        <item quantity="other">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
-        <item quantity="two">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
-        <item quantity="few">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
-        <item quantity="many">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
+        <item quantity="one">%1$d nód bainfear as an aip agus as do raidió. Ní féidir é seo a chealú. Tiocfaidh an nód ar ais má chloiseann do raidió arís é.</item>
+        <item quantity="other">%1$d nód bainfear as an aip agus as do raidió. Ní féidir é seo a chealú. Tiocfaidh nód ar ais má chloiseann do raidió arís é.</item>
+        <item quantity="two">%1$d nód bainfear as an aip agus as do raidió. Ní féidir é seo a chealú. Tiocfaidh nód ar ais má chloiseann do raidió arís é.</item>
+        <item quantity="few">%1$d nód bainfear as an aip agus as do raidió. Ní féidir é seo a chealú. Tiocfaidh nód ar ais má chloiseann do raidió arís é.</item>
+        <item quantity="many">%1$d nód bainfear as an aip agus as do raidió. Ní féidir é seo a chealú. Tiocfaidh nód ar ais má chloiseann do raidió arís é.</item>
     </plurals>
     <string name="reply">Freagair</string>
     <string name="replying_to">Ag freagairt do %1$s</string>

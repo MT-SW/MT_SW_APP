@@ -2,7 +2,7 @@
 title: Düğümler
 parent: Kullanım Kılavuzu
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,12 +51,12 @@ Görünüm: **Sayfalar** (her seferinde bir sayfa; sayfalar kendiliğinden deği
 |-------|---------|
 | Yeşil son duyulma zamanı | Düğüm son 2 saat içinde duyuldu |
 | Düz son duyulma zamanı | Düğüm 2 saatten uzun süredir duyulmadı |
-| Turuncu son duyulma zamanı ve üstü çizili sinyal simgesi | Düğümünüzün LoRa ayarları değiştiğinden beri duyulmadı, bu yüzden buradan ulaşılamaz |
+| Turuncu son duyulma zamanı ve üstü çizili sinyal simgesi | Radyonuzun mevcut LoRa ayarlarında bu düğümü duyduğuna dair kaydı yok |
 | Üstü çizili ad | Yok saydığınız düğüm |
 | ⭐ Favori | Favori olarak işaretlediğiniz düğüm. |
 
 Ayrı bir "uzakta" kademesi yoktur, ancak turuncu ulaşılamaz durum yeşil durumdan önce gelir: düğüm çevrimiçi
-olabilir ama mevcut ayarlarınızda yine de ulaşılamaz olabilir. Yalnızca MQTT üzerinden bilinen düğümler asla
+olabilir ama mevcut ayarlarınızda yine de ulaşılamaz olabilir. Yalnızca MQTT üzerinden bilinen ve en son UDP köprüsü üzerinden duyulan düğümler asla
 ulaşılamaz olarak gösterilmez. Turuncu durum, düğümünüzün 2.8.1 ya da daha yeni bir firmware sürümünde
 çalışmasını gerektirir; bu, düğümlerin mevcut LoRa ayarlarında hangilerini duyduğunu ilk bildiren sürümdür.
 
@@ -218,30 +218,29 @@ Arama alanının sonundaki sıralama düğmesi, **Sırala** altında sıralama s
 | **Bilinmeyenleri dahil et** | Henüz kullanıcı bilgisi göndermemiş düğümleri gösterir. **Varsayılan olarak açıktır**, böylece bilgisi gelmeden önce duyulan bir düğüm görünür kalır; bunlar eksik olduğunu belirten bir rozet taşır ve kullanıcı bilgisi açık anahtar getirene kadar doğrudan mesaj alamaz; düğümünüz lisanslı değilse. Lisanslı bir düğüm ancak bu durumda mesajı kabul eder |
 | **Altyapıyı hariç tut** | Altyapı rolündeki düğümleri gizler (Router, Router Late, Client Base ve eski Repeater düğümleri) ve rolü ne olursa olsun mesaj alamayan her düğümü |
 | **MQTT'yi hariç tut** | Yalnızca MQTT internet köprüsü üzerinden duyulan düğümleri gizler |
-| **Duyulmamış düğümleri gizle** | Düğümünüzün LoRa ayarları değiştiğinden beri duymadığı düğümleri gizler. Varsayılan olarak kapalıdır ve düğümünüz firmware 2.8.1 ya da daha yeni çalışmadıkça bir etkisi yoktur |
+| **Duyulmamış düğümleri gizle** | Radyonuzun mevcut LoRa ayarlarında duyduğuna dair kaydı olmayan düğümleri gizler. Varsayılan olarak kapalıdır ve düğümünüz firmware 2.8.1 ya da daha yeni çalışmadıkça bir etkisi yoktur |
 | **Yalnızca imzalı** | Yalnızca düğümünüzün imzalı yayınlarını gerçekten duyduğu ve doğruladığı düğümleri gösterir. Simgeden daha katıdır: 2.8 üzerindeki bir düğüm, imzalı bir yayın gelmeden önce firmware sürümüne göre imzalı görünür; eski firmware'de yüz yüze doğrulanmış bir kişi ise hiç imzalı değildir |
 | **Yalnızca şifreli** | Şifreli doğrudan mesajın ihtiyaç duyduğu, eşleşen açık anahtarı kayıtlı düğümleri gösterir. Anahtar uyuşmazlığı olan düğüm hariç tutulur |
 | **Yalnızca yok sayılan düğümleri göster** | Listeyi yok saydığınız düğümlerle değiştirir. Bu açıkken diğer tüm düğümler gizlenir ve listenin üstünde sizi geri götüren bir şerit görünür |
 
 ### Mevcut ayarlarınızda duyulmayan düğümler
 
-Düğümünüzün LoRa ayarları değiştiğinde — farklı bir önayar, bölge ya da frekans aralığı — eski ayarlarla
-duyulan düğümler listede kalır ama artık ulaşılamaz. Firmware 2.8.1 ya da daha yenisinde
-uygulama bu düğümleri turuncu son duyulma zamanı ve üstü çizili sinyal simgesiyle işaretler; listenin
-üstünde ise şu şeridi gösterir: **N düğüm mevcut LoRa ayarlarınızda duyulmadı**. Bu sayı
-favorilerinizi, kendi düğümünüzü ve yalnızca MQTT üzerinden duyulan düğümleri dışarıda bırakır.
+Firmware 2.8.1 ya da daha yeni sürümde radyonuz, her düğümü son kez havadan duyduğunda hangi LoRa ayarlarını kullandığını hatırlar. Şimdi kullandığı ayarlarda bir düğümü duyduğuna dair kaydı yoksa uygulama o düğümü turuncu son duyulma zamanı ve üstü çizili sinyal simgesiyle işaretler. Bir düğüm, radyonuz şu durumlardan birindeyse işaretlenir:
 
-Şerit iki işlem sunar:
+- düğümü en son başka ayarlarda duydu: farklı bölge, önayar ya da özel modem ayarları, frekans aralığı, frekans geçersiz kılma veya birincil kanal adı,
+- düğümü en son firmware 2.8.1 çalıştırmadan önce duydu,
+- düğümü LoRa üzerinden hiç duymadı; MQTT ya da UDP köprüsü üzerinden duyulmuş olması hariç
 
-- **Koru** şeridi kapatır ve her düğümü yerinde bırakır. Uygulama bu düğümlerin her biri için seçimi
-  hatırlar, bu yüzden şerit yalnızca korunmamış düğümler için geri gelir. Korunan bir düğüm düğümünüz
-  tarafından yeniden duyulursa unutulur ve ayarlar sonra yeniden değiştiğinde yeniden sayılır.
-- **Kaldır** onay ister, sonra şeridin saydığı her düğümü siler.
+Uygulama bunlardan hangisinin geçerli olduğunu anlayamaz. Önceki ayarlara dönerseniz, en son onlarda duyulan düğümler artık işaretlenmez.
 
-**Kaldır** toplu bir silme işlemidir ve geri alınamaz; bu nedenle eski ayarlara dönmeyi düşünüyorsanız
-**Koru**'yu kullanın. Kaldırılan düğümler, düğümünüz onları yeniden duyarsa tekrar görünür.
+Listenin üstündeki şerit işaretli düğümleri sayar: **Radyonuzun mevcut LoRa ayarlarında N düğümü duyduğuna dair kaydı yok.** Bu sayı favorilerinizi, kendi düğümünüzü, yalnızca MQTT üzerinden duyulan düğümleri ve en son UDP köprüsü üzerinden duyulan düğümleri dışarıda bırakır. Şerit iki işlem sunar:
 
-**Duyulmamış düğümleri gizle** filtresi, hiçbir şeyi silmeden aynı gizlemeyi yapar.
+- **Koru** şeridi kapatır ve her düğümü yerinde bırakır. Uygulama bu düğümlerin her biri için seçimi hatırlar, bu yüzden şerit yalnızca korunmamış düğümler için geri gelir. Korunan bir düğüm radyonuz tarafından yeniden duyulursa unutulur ve ilerde yeniden işaretlenirse yeniden sayılır.
+- **Kaldır** onay ister, sonra uygulamadan ve radyonuzdan şeridin saydığı her düğümü siler.
+
+**Kaldır** geri alınamaz; bu nedenle eski ayarlara dönmeyi düşünüyorsanız **Koru** kullanın. Kaldırılan düğüm, radyonuz onu yeniden duyarsa geri döner.
+
+**Duyulmamış düğümleri gizle** filtresi işaretli düğümleri hiçbir şeyi silmeden gizler.
 
 ### Sıralama seçenekleri
 

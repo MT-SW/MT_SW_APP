@@ -2,7 +2,7 @@
 title: Nœuds
 parent: Guide de l'utilisateur
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Parcourir, filtrer et trier les nœuds du mesh — voir les détails, la qualité du signal, les rôles et les actions rapides.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Affichage : **Pages** (une page à la fois ; les pages changent d'elles-mêmes, 
 |-------|---------|
 | Heure de dernière écoute en vert | Nœud entendu au cours des 2 dernières heures |
 | Heure de dernière écoute normale | Nœud non entendu depuis plus de 2 heures |
-| Heure de dernière écoute en orange avec une icône de signal barrée | Non entendu depuis le changement des réglages LoRa de votre nœud, donc il est injoignable d'ici |
+| Heure de dernière écoute en orange avec une icône de signal barrée | Votre radio n’a aucune trace d’avoir entendu ce nœud avec ses réglages LoRa actuels |
 | Nom barré | Nœud que vous avez ignoré |
 | ⭐ Favori | Nœud que vous avez marqué comme favori. |
 
-Il n'y a pas de niveau « absent » séparé, mais l'état orange injoignable a la priorité sur le vert :
-un nœud peut être en ligne tout en étant injoignable avec vos réglages actuels. Les nœuds connus uniquement via MQTT ne sont jamais affichés comme injoignables.
-L'état orange nécessite que votre nœud ait le firmware 2.8.1 ou plus récent, première version qui indique
-quels nœuds il a entendus avec ses réglages LoRa actuels.
+Il n’y a pas de niveau « absent » séparé, mais l’état orange « injoignable » prime sur le vert : un nœud peut être en ligne tout en restant injoignable avec vos réglages actuels. Les nœuds connus seulement par MQTT et les nœuds entendus en dernier lieu via le pont UDP ne sont jamais affichés comme injoignables. L’état orange nécessite que votre nœud utilise le micrologiciel 2.8.1 ou plus récent, la première version qui indique quels nœuds il a entendus avec ses réglages LoRa actuels.
 
 ### Couleurs de la batterie dans la liste
 
@@ -218,30 +215,29 @@ Le bouton de tri à la fin du champ de recherche ouvre un menu avec les options 
 | **Inclure les inconnus** | Afficher les nœuds qui n'ont pas encore envoyé d'informations utilisateur. **Activé par défaut**, donc un nœud entendu avant l'arrivée de ses informations reste visible ; ils portent un badge indiquant qu'ils sont incomplets, et ne peuvent pas recevoir de message direct tant que leurs informations utilisateur n'apportent pas une clé publique, sauf si votre propre nœud est sous licence, et alors seul un nœud sous licence accepte le message |
 | **Exclure l'infrastructure** | Masquer les nœuds de rôle infrastructure (Router, Router Late, Client Base et les nœuds Repeater hérités) et tout nœud auquel on ne peut pas écrire, quel que soit son rôle |
 | **Exclure MQTT** | Masquer les nœuds entendus uniquement via le pont internet MQTT |
-| **Masquer les nœuds non entendus** | Masquer les nœuds que votre propre nœud n'a pas entendus depuis le changement de ses réglages LoRa. Désactivé par défaut, et sans effet tant que votre nœud n'utilise pas le firmware 2.8.1 ou plus récent |
+| **Masquer les nœuds non entendus** | Masquer les nœuds dont votre radio n’a aucune trace de les avoir entendus avec ses réglages LoRa actuels. Désactivé par défaut, sans effet si votre nœud n’utilise pas le micrologiciel 2.8.1 ou plus récent |
 | **Signés seulement** | Afficher seulement les nœuds dont votre nœud a réellement entendu et vérifié les diffusions signées. Plus strict que l'icône : un nœud en 2.8 apparaît signé selon sa version de firmware avant l'arrivée d'une diffusion signée, et un contact vérifié en personne sur un firmware plus ancien n'est pas signé du tout |
 | **Chiffrés seulement** | Afficher les nœuds dont une clé publique correspondante est enregistrée, la clé dont a besoin un message direct chiffré. Un nœud avec une clé non concordante est exclu |
 | **Afficher seulement les nœuds ignorés** | Remplacer la liste par les nœuds que vous avez ignorés. Tous les autres nœuds sont masqués tant que ceci est activé, et une bannière apparaît en haut de la liste pour vous ramener en arrière |
 
 ### Nœuds non entendus avec vos réglages actuels
 
-Lorsque les réglages LoRa de votre nœud changent — un autre préréglage, une autre région ou un autre créneau de fréquence — les nœuds entendus avec les anciens réglages restent dans la liste,
-mais ne peuvent plus être joints. Sur le firmware 2.8.1 ou plus récent, l'application les marque
-avec une heure de dernière écoute orange et une icône de signal barrée, et affiche une
-bannière en haut de la liste : **N nœuds non entendus avec vos réglages LoRa actuels**. Le compteur
-exclut vos favoris, votre propre nœud et les nœuds entendus uniquement via MQTT.
+Sur le micrologiciel 2.8.1 ou plus récent, votre radio mémorise les réglages LoRa qu’elle utilisait lorsqu’elle a entendu pour la dernière fois chaque nœud par les ondes. Lorsqu’elle n’a aucune trace de l’avoir entendu avec les réglages utilisés maintenant, l’application marque ce nœud avec une heure de dernière écoute en orange et une icône de signal barré. Un nœud est marqué lorsque votre radio :
 
-La bannière propose deux actions :
+- l’a entendu en dernier lieu avec d’autres réglages : autre région, préréglage ou paramètres de modem personnalisés, emplacement de fréquence, fréquence forcée ou nom du canal principal
+- l’a entendu en dernier lieu avant qu’elle n’utilise le micrologiciel 2.8.1
+- ne l’a jamais entendu par LoRa, sauf s’il a été entendu par MQTT ou par le pont UDP
 
-- **Conserver** ferme la bannière et laisse chaque nœud en place. L'application retient le choix pour
-  chacun de ces nœuds, donc la bannière ne revient que pour les nœuds que vous n'avez pas conservés.
-  Un nœud conservé que votre nœud entend à nouveau est oublié, et il est recompté après un changement ultérieur de réglages.
-- **Supprimer** demande une confirmation, puis efface chaque nœud compté par la bannière.
+L’application ne peut pas savoir lequel de ces cas s’applique. Si vous revenez à des réglages antérieurs, les nœuds entendus en dernier lieu avec eux ne sont plus marqués.
 
-**Supprimer** est une suppression en masse et il n'y a aucun moyen de revenir en arrière, donc utilisez **Conserver** si vous pensez revenir aux anciens réglages.
-Les nœuds supprimés réapparaissent si votre nœud les entend à nouveau.
+Une bannière en haut de la liste compte les nœuds marqués : **Votre radio n’a aucune trace d’avoir entendu N nœuds avec ses réglages LoRa actuels.** Le compte exclut vos favoris, votre propre nœud, les nœuds entendus seulement par MQTT et les nœuds entendus en dernier lieu via le pont UDP. La bannière propose deux actions :
 
-L'interrupteur **Masquer les nœuds non entendus** fait la même chose en les masquant, sans rien supprimer.
+- **Garder** ferme la bannière et laisse tous les nœuds en place. L’application retient ce choix pour chacun de ces nœuds, donc la bannière ne revient que pour les nœuds non gardés. Un nœud gardé que votre radio entend à nouveau est oublié, et il est compté de nouveau s’il est marqué plus tard.
+- **Supprimer** demande une confirmation, puis efface de l’application et de votre radio tous les nœuds comptés par la bannière.
+
+**Supprimer** est irréversible : utilisez **Garder** si vous pensez revenir aux anciens réglages. Un nœud supprimé réapparaît si votre radio l’entend à nouveau.
+
+Le filtre **Masquer les nœuds non entendus** masque les nœuds marqués sans rien supprimer.
 
 ### Options de tri
 

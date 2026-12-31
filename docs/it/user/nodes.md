@@ -2,7 +2,7 @@
 title: Nodi
 parent: Guida utente
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Sfoglia, filtra e ordina i nodi della mesh — visualizza i dettagli, la qualità del segnale, i ruoli e le azioni rapide.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Visualizzazione: **Pagine** (una pagina alla volta; le pagine cambiano da sole, 
 |-------|---------|
 | Ora dell'ultimo ascolto in verde | Nodo sentito nelle ultime 2 ore |
 | Ora dell'ultimo ascolto normale | Nodo non sentito da più di 2 ore |
-| Ora dell'ultimo ascolto in arancione con icona del segnale barrata | Non sentito da quando le impostazioni LoRa del tuo nodo sono cambiate, quindi da qui non è raggiungibile |
+| Ora dell'ultimo ascolto in arancione con icona del segnale barrata | La tua radio non ha alcuna traccia di aver sentito questo nodo con le impostazioni LoRa attuali |
 | Nome barrato | Nodo che hai ignorato |
 | ⭐ Preferito | Nodo che hai contrassegnato come preferito. |
 
-Non esiste un livello separato "assente", ma lo stato arancione di non raggiungibile ha la precedenza su quello verde: un nodo può essere
-online e comunque non raggiungibile con le impostazioni attuali.
-I nodi conosciuti solo tramite MQTT non vengono mai mostrati come non raggiungibili.
-Lo stato arancione richiede che il tuo nodo abbia il firmware 2.8.1 o più recente, la prima versione che segnala quali nodi ha sentito con le impostazioni LoRa attuali.
+Non esiste un livello separato "assente", ma lo stato arancione di non raggiungibile ha la precedenza su quello verde: un nodo può essere online e comunque non raggiungibile con le tue impostazioni attuali. I nodi conosciuti solo tramite MQTT e i nodi sentiti per ultimi tramite il ponte UDP non vengono mai mostrati come non raggiungibili. Lo stato arancione richiede che il tuo nodo abbia il firmware 2.8.1 o successivo, la prima versione che segnala quali nodi ha sentito con le sue impostazioni LoRa attuali.
 
 ### Colori della batteria nell'elenco
 
@@ -218,30 +215,29 @@ Il pulsante di ordinamento alla fine del campo di ricerca apre un menu con le op
 | **Includi sconosciuti** | Mostra i nodi che non hanno ancora inviato le informazioni utente. **Attivo per impostazione predefinita**, così un nodo sentito prima che arrivino le sue informazioni resta visibile; questi nodi hanno un badge che indica che sono incompleti, e non si possono inviare messaggi diretti finché le loro informazioni utente non portano una chiave pubblica, a meno che il tuo nodo non sia abilitato; in quel caso accetta il messaggio solo un nodo abilitato |
 | **Escludi infrastruttura** | Nasconde i nodi con ruolo di infrastruttura (Router, Router Late, Client Base e nodi Repeater obsoleti) e qualsiasi nodo al quale non si possono inviare messaggi, qualunque sia il suo ruolo |
 | **Escludi MQTT** | Nasconde i nodi sentiti solo tramite il ponte internet MQTT |
-| **Nascondi nodi non sentiti** | Nasconde i nodi che il tuo nodo non ha sentito da quando le sue impostazioni LoRa sono cambiate. Disattivato per impostazione predefinita, e non fa nulla finché il tuo nodo non ha il firmware 2.8.1 o più recente |
+| **Nascondi nodi non sentiti** | Nasconde i nodi che la tua radio non ha alcuna traccia di aver sentito con le impostazioni LoRa attuali. Disattivato per impostazione predefinita, e non ha effetto a meno che il tuo nodo non usi il firmware 2.8.1 o successivo |
 | **Solo firmati** | Mostra solo i nodi le cui trasmissioni firmate il tuo nodo ha effettivamente sentito e verificato. Più rigoroso dell'icona: un nodo 2.8 risulta firmato dalla sua versione del firmware prima che arrivi una trasmissione firmata, e un contatto verificato di persona su un firmware più vecchio non risulta affatto firmato |
 | **Solo cifrati** | Mostra i nodi con una chiave pubblica corrispondente registrata, la chiave di cui ha bisogno un messaggio diretto cifrato. Un nodo con chiave non corrispondente viene escluso |
 | **Mostra solo nodi ignorati** | Sostituisce l'elenco con i nodi che hai ignorato. Mentre questo è attivo ogni altro nodo è nascosto, e in cima all'elenco compare un banner che ti riporta indietro |
 
 ### Nodi non sentiti con le tue impostazioni attuali
 
-Quando le impostazioni LoRa del tuo nodo cambiano — un preset, una regione o uno slot di frequenza diversi — i nodi
-sentiti con le vecchie impostazioni restano nell'elenco ma non sono più raggiungibili. Sul firmware 2.8.1 o più recente l'app li
-contrassegna con un'ora dell'ultimo ascolto arancione e un'icona del segnale barrata, e mostra in cima all'elenco un
-banner: **N nodi non sentiti con le tue impostazioni LoRa attuali**. Il conteggio esclude i tuoi preferiti, il tuo nodo
-e i nodi sentiti solo tramite MQTT.
+Con il firmware 2.8.1 o successivo, la tua radio ricorda con quali impostazioni LoRa operava quando ha sentito per l’ultima volta ogni nodo via etere. Quando non ha alcuna traccia di aver sentito un nodo con le impostazioni che usa ora, l’app contrassegna quel nodo con un orario dell’ultimo ascolto arancione e un’icona del segnale barrata. Un nodo viene contrassegnato quando la tua radio:
 
-Il banner offre due azioni:
+- l’ha sentito per ultima volta con altre impostazioni: un’altra regione, un preset o impostazioni del modem personalizzate, lo slot di frequenza, la sovrascrittura della frequenza o il nome del canale primario
+- l’ha sentito per ultima volta prima che girasse il firmware 2.8.1
+- non l’ha mai sentito via LoRa, a meno che non sia stato sentito via MQTT o tramite il ponte UDP
 
-- **Mantieni** chiude il banner e lascia ogni nodo al suo posto. L'app ricorda la scelta per ciascuno di quei nodi,
-  quindi il banner torna solo per i nodi che non hai mantenuto. Un nodo mantenuto che il tuo nodo sente di nuovo
-  viene dimenticato, e viene contato di nuovo dopo un successivo cambio di impostazioni.
-- **Rimuovi** chiede una conferma, poi elimina ogni nodo conteggiato dal banner.
+L’app non può sapere quale di questi casi si applica. Se torni alle impostazioni precedenti, i nodi sentiti per ultimi con quelle non risultano più contrassegnati.
 
-**Rimuovi** è un'eliminazione in blocco e non c'è annullamento, quindi usa **Mantieni** se pensi di tornare alle vecchie
-impostazioni. I nodi rimossi ricompaiono se il tuo nodo li sente di nuovo.
+Un banner in cima all’elenco conta i nodi contrassegnati: **La tua radio non ha alcuna traccia di aver sentito N nodi con le impostazioni LoRa attuali.** Il conteggio esclude i preferiti, il tuo nodo, i nodi sentiti solo via MQTT e i nodi sentiti per ultimi tramite il ponte UDP. Il banner offre due azioni:
 
-Il filtro **Nascondi nodi non sentiti** nasconde gli stessi nodi senza eliminare nulla.
+- **Mantieni** chiude il banner e lascia ogni nodo al suo posto. L’app ricorda la scelta per ciascuno di quei nodi, quindi il banner ricompare solo per i nodi che non hai mantenuto. Un nodo mantenuto che la tua radio sente di nuovo viene dimenticato e viene conteggiato di nuovo se in seguito viene contrassegnato.
+- **Elimina** chiede conferma, poi cancella dall’app e dalla tua radio tutti i nodi conteggiati dal banner.
+
+**Elimina** non si può annullare, quindi usa **Mantieni** se pensi di tornare alle impostazioni precedenti. Un nodo eliminato ricompare se la tua radio lo sente di nuovo.
+
+Il filtro **Nascondi nodi non sentiti** nasconde i nodi contrassegnati senza eliminare nulla.
 
 ### Opzioni di ordinamento
 

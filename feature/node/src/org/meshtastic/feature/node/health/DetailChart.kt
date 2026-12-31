@@ -55,7 +55,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.UiOptions
@@ -80,7 +80,7 @@ private const val DATE_START = 5
 
 /** "HH:mm", or "MM-dd HH:mm" when the chart covers more than a day. */
 internal fun chartTimeLabel(millis: Long, withDay: Boolean): String {
-    val dt = Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZone.currentSystemDefault())
+    val dt = Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZoneContext.System.currentTimeZone())
     val time = "${dt.hour.toString().padStart(TWO_DIGITS, '0')}:${dt.minute.toString().padStart(TWO_DIGITS, '0')}"
     return if (withDay) "${dt.date.toString().substring(DATE_START)} $time" else time
 }

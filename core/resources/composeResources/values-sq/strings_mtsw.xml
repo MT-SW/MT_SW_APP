@@ -3320,8 +3320,10 @@
     <string name="nodes_empty_searching_hint">Nyjet pranë do të shfaqen këtu ndërsa zbulohen.</string>
     <string name="nodes_empty_searching_title">Kërkim nyjesh</string>
     <string name="nodes_queued_for_deletion">%1$d nyje në radhën e fshirjes:</string>
-    <string name="nodes_unheard_banner">%1$d nyje nuk janë dëgjuar me cilësimet e tua aktuale LoRa</string>
-    <string name="nodes_unheard_banner_one">1 nyje nuk është dëgjuar me cilësimet e tua aktuale LoRa</string>
+    <string name="nodes_unheard_banner">Radio jote nuk ka regjistrim që ka dëgjuar %1$d nyje me cilësimet e tua aktuale LoRa.</string>
+    <string name="nodes_unheard_banner_detail">Hiqja i fshin ato nga aplikacioni dhe nga radio jote.</string>
+    <string name="nodes_unheard_banner_detail_one">Hiqja e fshin atë nga aplikacioni dhe nga radio jote.</string>
+    <string name="nodes_unheard_banner_one">Radio jote nuk ka regjistrim që ka dëgjuar 1 nyje me cilësimet e tua aktuale LoRa.</string>
     <string name="nodes_unheard_keep">Ruaj</string>
     <string name="noise_floor">Niveli i zhurmës</string>
     <string name="noise_floor_definition">Zhurma e sfondit RF e matur nga marrësi i pajisjes. Vlerat më të ulëta zakonisht tregojnë një mjedis më të qetë për marrësin; -90 dBm është një pikë referimi për trafik të madh, jo një prag gabimi i ngurtë.</string>
@@ -4452,8 +4454,8 @@
     <string name="remove_ignored">Hiq nga të injoruarat</string>
     <string name="remove_layer">Hiq shtresën</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nyja do të hiqet nga lista juaj, derisa nyja juaj të marrë përsëri të dhëna prej saj.</item>
-        <item quantity="other">%1$d nyje do të hiqen nga lista juaj, derisa nyja juaj të marrë përsëri të dhëna prej tyre.</item>
+        <item quantity="one">%1$d nyja do të fshihet nga aplikacioni dhe nga radio jote. Kjo nuk mund të zhbëhet. Kthehet nëse radio jote e dëgjon përsëri.</item>
+        <item quantity="other">%1$d nyje do të fshihen nga aplikacioni dhe nga radio jote. Kjo nuk mund të zhbëhet. Kthehen nëse radio jote i dëgjon përsëri.</item>
     </plurals>
     <string name="reply">Përgjigju</string>
     <string name="replying_to">Duke iu përgjigjur %1$s</string>

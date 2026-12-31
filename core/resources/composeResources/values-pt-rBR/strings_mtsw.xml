@@ -3070,8 +3070,10 @@
     <string name="nodes_empty_disconnected_title">Nenhum dispositivo conectado</string>
     <string name="nodes_empty_searching_hint">Os nós próximos aparecerão aqui conforme forem descobertos.</string>
     <string name="nodes_empty_searching_title">Procurando nós</string>
-    <string name="nodes_unheard_banner">%1$d nós não ouvidos nas suas configurações LoRa atuais</string>
-    <string name="nodes_unheard_banner_one">1 nó não ouvido nas suas configurações LoRa atuais</string>
+    <string name="nodes_unheard_banner">Seu nó não tem registro de ter ouvido %1$d nós nas suas configurações LoRa atuais.</string>
+    <string name="nodes_unheard_banner_one">Seu nó não tem registro de ter ouvido 1 nó nas suas configurações LoRa atuais.</string>
+    <string name="nodes_unheard_banner_detail">Excluir os remove do aplicativo e do seu nó.</string>
+    <string name="nodes_unheard_banner_detail_one">Excluir o remove do aplicativo e do seu nó.</string>
     <string name="nodes_unheard_keep">Manter</string>
     <string name="noise_floor">Piso de ruído</string>
     <string name="noise_floor_definition">Ruído de RF de fundo medido pelo receptor do dispositivo. Valores mais baixos normalmente indicam um ambiente de recepção mais silencioso; -90 dBm é um ponto de referência de tráfego intenso, não um limite de falha.</string>
@@ -4157,8 +4159,8 @@
     <string name="remove_filter">Remover filtro</string>
     <string name="remove_ignored">Remover da lista de ignorados</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nó será removido da sua lista até que o seu nó receba dados dele novamente.</item>
-        <item quantity="other">%1$d nós serão removidos da sua lista até que o seu nó receba dados deles novamente.</item>
+        <item quantity="one">%1$d nó será removido do aplicativo e do seu nó. Isso não pode ser desfeito. Ele volta se o seu nó o receber novamente.</item>
+        <item quantity="other">%1$d nós serão removidos do aplicativo e do seu nó. Isso não pode ser desfeito. Um nó volta se o seu nó receber dados dele novamente.</item>
     </plurals>
     <string name="report_done_computer">O pacote (%1$s KB) foi salvo em: %2$s (geralmente em Downloads). A pasta com o arquivo selecionado e o grupo foram abertos: arraste o arquivo para lá ou anexe-o você mesmo.</string>
     <string name="report_done_phone">O pacote (%1$s KB) está pronto e aberto no aplicativo escolhido: escolha lá o chat do grupo e envie o arquivo. Uma cópia está em: %2$s.</string>

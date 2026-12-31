@@ -17,6 +17,8 @@ Documentation for using the MT_SW Android, Desktop and web app.
 Keep the last 5–8 entries and archive older ones by removing them.
 -->
 
+**December 2026** — [Nodes](user/nodes) — What marks a node as not heard on your current LoRa settings, and that **Remove** on the banner deletes the nodes it counts from the app and your radio.
+
 **December 2026** — [Debug Logs](user/debug-logs) — With the packet log turned off, packets another radio stored earlier are deleted once you use that radio again. **Don't store** in the **Packet log** list replaces the **Store mesh logs** switch, and **Clear Logs** clears every radio's log.
 
 **December 2026** — [Node Metrics](user/node-metrics) — Charts leave a gap where a node went quiet and shade severity bands, gas resistance is in kΩ, every metrics screen exports all the readings it charts, and telemetry charts go back 10,000 readings instead of 5,000.

@@ -3176,8 +3176,10 @@
     <string name="nodes_empty_searching_hint">주변 노드는 발견되는 대로 여기에 나타납니다.</string>
     <string name="nodes_empty_searching_title">노드 검색 중</string>
     <string name="nodes_queued_for_deletion">삭제 대기 중인 노드 %1$d개:</string>
-    <string name="nodes_unheard_banner">현재 LoRa 설정에서 수신되지 않은 노드 %1$d개</string>
-    <string name="nodes_unheard_banner_one">현재 LoRa 설정에서 수신되지 않은 노드 1개</string>
+    <string name="nodes_unheard_banner">현재 LoRa 설정에서 여러분의 노드가 들은 기록이 없는 노드 %1$d개</string>
+    <string name="nodes_unheard_banner_one">현재 LoRa 설정에서 여러분의 노드가 들은 기록이 없는 노드 1개</string>
+    <string name="nodes_unheard_banner_detail">삭제하면 앱과 여러분의 노드에서 이 노드들이 지워집니다.</string>
+    <string name="nodes_unheard_banner_detail_one">삭제하면 앱과 여러분의 노드에서 이 노드가 지워집니다.</string>
     <string name="nodes_unheard_keep">유지</string>
     <string name="noise_floor">잡음 수준</string>
     <string name="noise_floor_definition">기기 수신기가 측정한 배경 RF 잡음입니다. 값이 낮을수록 보통 수신 환경이 조용하다는 뜻입니다. -90 dBm은 혼잡한 환경의 기준점이지, 오류를 판단하는 엄격한 기준이 아닙니다.</string>
@@ -4276,8 +4278,8 @@
     <string name="remove_ignored">무시 목록에서 삭제</string>
     <string name="remove_layer">레이어 삭제</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">노드 %1$d개가 목록에서 제거되고, 여러분의 노드가 그 노드에게서 데이터를 다시 받을 때까지 돌아오지 않습니다.</item>
-        <item quantity="other">노드 %1$d개가 목록에서 제거되고, 여러분의 노드가 그 노드들에게서 데이터를 다시 받을 때까지 돌아오지 않습니다.</item>
+        <item quantity="one">노드 %1$d개가 앱과 여러분의 노드에서 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 여러분의 노드가 다시 들으면 돌아옵니다.</item>
+        <item quantity="other">노드 %1$d개가 앱과 여러분의 노드에서 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 여러분의 노드가 다시 들으면 노드가 돌아옵니다.</item>
     </plurals>
     <string name="replying_to">%1$s에게 답장 중</string>
     <string name="report_done_computer">패키지(%1$s KB)가 다음 위치에 저장되었습니다: %2$s (보통 다운로드 폴더). 파일이 선택된 폴더와 그룹이 열렸습니다. 파일을 그곳으로 끌어다 놓거나 직접 첨부하세요.</string>

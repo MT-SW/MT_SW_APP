@@ -34,7 +34,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.common.util.nowMillis
@@ -124,7 +124,7 @@ class NodeActiveMonitorImpl(
                 MILLIS_PER_MINUTE
         val quiet =
             notificationPrefs.nodeSilenceQuietHours.value?.contains(
-                Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour,
+                Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone()).hour,
             ) == true
 
         for (nodeNum in watched) {

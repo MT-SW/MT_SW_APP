@@ -2,7 +2,7 @@
 title: Noder
 parent: Brukerveiledning
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Bla gjennom, filtrer og sorter mesh-noder — se detaljer, signalkvalitet, roller og hurtighandlinger.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Visning: **Sider** (én side om gangen; sidene bytter seg selv, og sveip til ven
 |-------|---------|
 | Grønn sist-hørt-tid | Node hørt de siste 2 timene |
 | Vanlig sist-hørt-tid | Node ikke hørt på over 2 timer |
-| Oransje sist-hørt-tid med gjennomstreket signalikon | Ikke hørt siden LoRa-innstillingene på noden din ble endret, så den kan ikke nås herfra |
+| Oransje sist-hørt-tid med gjennomstreket signalikon | Din node har ingen registrering av å ha hørt denne noden med de nåværende LoRa-innstillingene |
 | Gjennomstreket navn | Node du har ignorert |
 | ⭐ Favoritt | Node du har merket som favoritt. |
 
-Det finnes ikke noe eget nivå for «borte», men den oransje tilstanden «ikke nåbar» går foran den grønne: en node kan være
-på nett og likevel være utilgjengelig med dine nåværende innstillinger. Noder som bare er kjent via MQTT, vises aldri som
-utilgjengelige. Den oransje tilstanden krever at noden din kjører fastvare 2.8.1 eller nyere, den første utgaven som
-rapporterer hvilke noder den har hørt på sine nåværende LoRa-innstillinger.
+Det finnes ikke noe eget nivå for «borte», men den oransje tilstanden «ikke nåbar» går foran den grønne: en node kan være på nett og likevel være utilgjengelig med dine nåværende innstillinger. Noder som bare er kjent via MQTT, og noder som sist ble hørt via UDP-broen, vises aldri som utilgjengelige. Den oransje tilstanden krever at noden din kjører fastvare 2.8.1 eller nyere, den første utgaven som rapporterer hvilke noder den har hørt på sine nåværende LoRa-innstillinger.
 
 ### Batterifarger på listen
 
@@ -218,30 +215,29 @@ Sorteringsknappen på slutten av søkefeltet åpner en meny med sorteringsvalgen
 | **Inkluder ukjente** | Vis noder som ikke har sendt brukerinfo ennå. **På som standard**, så en node hørt før infoen kommer, fortsatt er synlig; disse har en merkelapp som markerer dem som ufullstendige, og kan ikke få direktemeldinger før brukerinfoen gir en offentlig nøkkel, med mindre din egen node er lisensiert, og da tar bare en lisensiert node imot meldingen |
 | **Ekskluder infrastruktur** | Skjul noder med infrastrukturrolle (Router, Router Late, Klientbase og eldre Repeater-noder) og alle noder som ikke kan få meldinger, uansett rolle |
 | **Ekskluder MQTT** | Skjul noder som bare er hørt via MQTT-internettbroen |
-| **Skjul ikke-hørte noder** | Skjul noder din egen node ikke har hørt siden LoRa-innstillingene ble endret. Av som standard, og gjør ingenting med mindre noden din kjører fastvare 2.8.1 eller nyere |
+| **Skjul ikke-hørte noder** | Skjul noder din node ikke har noen registrering av å ha hørt på de nåværende LoRa-innstillingene. Av som standard, og gjør ingenting med mindre noden din kjører fastvare 2.8.1 eller nyere |
 | **Bare signerte** | Vis bare noder der din node faktisk har hørt og verifisert de signerte kringkastingene. Strengere enn ikonet: en node på 2.8 vises som signert ut fra fastvareversjonen før noen signert kringkasting kommer, og en kontakt verifisert personlig på eldre fastvare er ikke signert i det hele tatt |
 | **Bare kryptert** | Vis noder med en samsvarende offentlig nøkkel lagret, nøkkelen en kryptert direktemelding trenger. En node med nøkkel som ikke stemmer, utelates |
 | **Vis bare ignorerte noder** | Erstatt listen med nodene du har ignorert. Alle andre noder skjules mens dette er på, og en banner øverst i listen tar deg tilbake |
 
 ### Noder ikke hørt på dagens innstillinger
 
-Når LoRa-innstillingene på noden din endres — en annen forhåndsinnstilling, region
-eller frekvensplass — står noder som ble hørt under de gamle innstillingene fortsatt i listen,
-men kan ikke lenger nås. På fastvare 2.8.1 eller nyere merker appen dem med en oransje
-sist-hørt-tid og et gjennomstreket signalikon, og viser en banner øverst i listen:
-**N noder ikke hørt på dine nåværende LoRa-innstillinger**. Antallet utelater favorittene dine, din egen node og noder som bare er hørt over MQTT.
+På fastvare 2.8.1 eller nyere husker din node hvilke LoRa-innstillinger den brukte da den sist hørte hver node over luften. Når den ikke har noen registrering av å ha hørt en node på innstillingene den bruker nå, merker appen noden med en oransje sist-hørt-tid og et gjennomstreket signalikon. En node merkes når din node:
 
-Banneren tilbyr to handlinger:
+- sist hørte den på andre innstillinger: en annen region, preset eller egne modeminnstillinger, frekvensslot, frekvensoverstyring eller navn på hovedkanalen
+- sist hørte den før den kjørte fastvare 2.8.1
+- aldri har hørt den over LoRa, med mindre den ble hørt over MQTT eller UDP-broen
 
-- **Behold** lukker banneren og lar alle nodene stå. Appen husker valget for hver av disse nodene,
-  så banneren kommer tilbake bare for noder du ikke har beholdt. En beholdt node som din node hører igjen,
-  glemmes, og telles på nytt etter en senere endring av innstillingene.
-- **Fjern** ber om bekreftelse, og sletter deretter alle nodene banneren telte.
+Appen kan ikke si hvilket av disse som gjelder. Hvis du går tilbake til tidligere innstillinger, er ikke nodene sist hørt på dem lenger merket.
 
-**Fjern** er en massesletting, og det finnes ingen angre-funksjon, så bruk **Behold** hvis du forventer å bytte tilbake til de gamle innstillingene.
-Fjernede noder dukker opp igjen hvis din node hører dem på nytt.
+En banner øverst i listen teller de merkede nodene: **Din node har ingen registrering av å ha hørt N noder med dine nåværende LoRa-innstillinger.** Antallet utelater favorittene dine, din egen node, noder som bare er hørt over MQTT, og noder som sist ble hørt over UDP-broen. Banneren tilbyr to handlinger:
 
-Filteret **Skjul ikke-hørte noder** skjuler på samme måte, uten å slette noe.
+- **Behold** lukker banneren og lar alle nodene stå. Appen husker valget for hver av disse nodene, så banneren kommer tilbake bare for noder du ikke har beholdt. En beholdt node som din node hører igjen, blir glemt og telles igjen hvis den merkes senere.
+- **Fjern** ber om bekreftelse, og sletter deretter alle nodene banneren telte fra appen og fra din node.
+
+**Fjern** kan ikke angres, så bruk **Behold** hvis du regner med å gå tilbake til de gamle innstillingene. En fjernet node kommer tilbake hvis din node hører den igjen.
+
+Filteret **Skjul ikke-hørte noder** skjuler de merkede nodene uten å slette noe.
 
 ### Sorteringsvalg
 

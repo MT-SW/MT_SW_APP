@@ -3357,8 +3357,10 @@
     <string name="nodes_empty_searching_hint">Obližnji čvorovi pojavit će se ovdje čim budu otkriveni.</string>
     <string name="nodes_empty_searching_title">Traženje čvorova</string>
     <string name="nodes_queued_for_deletion">%1$d čvorova u redu za brisanje:</string>
-    <string name="nodes_unheard_banner">%1$d čvorova nije čuto od promjene Vaših LoRa postavki</string>
-    <string name="nodes_unheard_banner_one">1 čvor nije čuo od promjene Vaših LoRa postavki</string>
+    <string name="nodes_unheard_banner">Vaš radio nema zapis da je čuo %1$d čvorova s trenutačnim LoRa postavkama.</string>
+    <string name="nodes_unheard_banner_one">Vaš radio nema zapis da je čuo 1 čvor s trenutačnim LoRa postavkama.</string>
+    <string name="nodes_unheard_banner_detail">Ukloni briše njih iz aplikacije i s Vašeg radija.</string>
+    <string name="nodes_unheard_banner_detail_one">Ukloni briše njega iz aplikacije i s Vašeg radija.</string>
     <string name="nodes_unheard_keep">Zadrži</string>
     <string name="noise_floor">Razina šuma</string>
     <string name="noise_floor_definition">Pozadinski RF šum koji mjeri radijski prijemnik. Niže vrijednosti obično znače tiše okruženje prijemnika; -90 dBm je referentna točka za zauzeto okruženje, a ne granica kvara.</string>
@@ -4498,9 +4500,9 @@
     <string name="remove_ignored">Ukloni s popisa ignoriranih</string>
     <string name="remove_layer">Ukloni sloj</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d čvor bit će uklonjen s popisa dok vaš čvor ponovno ne primi podatke od njega.</item>
-        <item quantity="few">%1$d čvora bit će uklonjena s popisa dok vaš čvor ponovno ne primi podatke od njih.</item>
-        <item quantity="other">%1$d čvorova bit će uklonjeno s popisa dok vaš čvor ponovno ne primi podatke od njih.</item>
+        <item quantity="one">%1$d čvor bit će izbrisan iz aplikacije i s Vašeg radija. To se ne može poništiti. Čvor se vraća ako ga Vaš radio ponovno čuje.</item>
+        <item quantity="few">%1$d čvora bit će izbrisana iz aplikacije i s Vašeg radija. To se ne može poništiti. Čvor se vraća ako ga Vaš radio ponovno čuje.</item>
+        <item quantity="other">%1$d čvorova bit će izbrisano iz aplikacije i s Vašeg radija. To se ne može poništiti. Čvor se vraća ako ga Vaš radio ponovno čuje.</item>
     </plurals>
     <string name="replace">Zamijeni</string>
     <string name="reply">Odgovori</string>

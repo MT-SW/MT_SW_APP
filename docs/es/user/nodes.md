@@ -2,7 +2,7 @@
 title: Nodos
 parent: Guía del usuario
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Explora, filtra y ordena los nodos de la malla: ver detalles, calidad de señal, roles y acciones rápidas.
 aliases:
   - node-list
@@ -51,13 +51,13 @@ Pantalla: **Páginas** (una página cada vez; las páginas cambian solas, y desl
 |-------|---------|
 | Hora de última escucha en verde | Nodo oído en las últimas 2 horas |
 | Hora de última escucha normal | Nodo no oído desde hace más de 2 horas |
-| Hora de última escucha en naranja con un icono de señal tachado | No oído desde que cambiaron los ajustes LoRa de tu nodo, así que no se puede alcanzar desde aquí |
+| Hora de última escucha en naranja con un icono de señal tachado | Tu radio no tiene registro de haber oído este nodo con los ajustes LoRa actuales, así que no se puede alcanzar desde aquí |
 | Nombre tachado | Nodo que has ignorado |
 | ⭐ Favorito | Nodo que has marcado como favorito. |
 
 No hay un nivel separado de «ausente», pero el estado naranja de no alcanzable tiene prioridad sobre el verde: un nodo puede estar
 en línea y aun así ser inalcanzable con tus ajustes actuales. Los nodos conocidos
-solo por MQTT nunca se muestran como inalcanzables. El estado naranja requiere que tu nodo tenga firmware 2.8.1 o posterior,
+solo por MQTT y los nodos oídos por última vez a través del puente UDP nunca se muestran como inalcanzables. El estado naranja requiere que tu nodo tenga firmware 2.8.1 o posterior,
 la primera versión que informa de qué nodos ha oído con sus ajustes LoRa actuales.
 
 ### Colores de batería en la lista
@@ -218,28 +218,27 @@ El botón de ordenar al final del campo de búsqueda abre un menú con las opcio
 | **Incluir desconocidos** | Muestra los nodos que todavía no han enviado información de usuario. **Activado por defecto**, para que un nodo oído antes de que llegue su información siga visible; estos llevan una insignia que indica que están incompletos, y no se les puede enviar mensajes directos hasta que su información de usuario traiga una clave pública, salvo que tu propio nodo tenga licencia; en ese caso solo acepta el mensaje un nodo con licencia |
 | **Excluir infraestructura** | Oculta los nodos con rol de infraestructura (Router, Router Late, Cliente base y nodos Repetidor heredados) y cualquier nodo al que no se pueda enviar mensajes, sea cual sea su rol |
 | **Excluir MQTT** | Oculta los nodos oídos solo a través del puente de internet MQTT |
-| **Ocultar nodos no oídos** | Oculta los nodos que tu propio nodo no ha oído desde que cambiaron sus ajustes LoRa. Desactivado por defecto, y no hace nada a menos que tu nodo tenga firmware 2.8.1 o posterior |
+| **Ocultar nodos no oídos** | Oculta los nodos de los que tu radio no tiene registro de haberlos oído con los ajustes LoRa actuales. Desactivado por defecto, y no hace nada a menos que tu nodo tenga firmware 2.8.1 o posterior |
 | **Solo firmados** | Muestra solo los nodos cuyas difusiones firmadas tu nodo ha oído realmente y verificado. Más estricto que el icono: un nodo 2.8 se muestra como firmado por su versión de firmware antes de que llegue ninguna difusión firmada, y un contacto verificado en persona con firmware anterior no está firmado en absoluto |
 | **Solo cifrados** | Muestra los nodos con una clave pública coincidente guardada, la clave que necesita un mensaje directo cifrado. Se excluye un nodo con clave no coincidente |
 | **Mostrar solo nodos ignorados** | Sustituye la lista por los nodos que has ignorado. Todos los demás nodos quedan ocultos mientras está activado, y aparece un aviso en la parte superior de la lista para volver |
 
 ### Nodos no oídos con tus ajustes actuales
 
-Cuando cambian los ajustes LoRa de tu nodo —un preajuste, región o ranura de frecuencia distinta—, los nodos oídos con los ajustes
-anteriores siguen en la lista, pero ya no se les puede alcanzar. En el firmware 2.8.1 o posterior, la app los marca con una hora de
-última escucha naranja y un icono de señal tachado, y muestra un aviso en la parte superior de la lista: **N nodos no oídos con tus
-ajustes LoRa actuales**. El recuento deja fuera tus favoritos,
-tu propio nodo y los nodos oídos solo por MQTT.
+En el firmware 2.8.1 o posterior, tu radio recuerda con qué ajustes LoRa oyó cada nodo por última vez a través del aire. Cuando tu radio no tiene registro de haber oído un nodo con los ajustes que usa ahora, la app marca ese nodo con una hora de última escucha en naranja y un icono de señal tachado. Un nodo se marca cuando tu radio:
 
-El aviso ofrece dos acciones:
+- lo oyó por última vez con otros ajustes: otra región, preajuste, ajustes de módem personalizados, franja de frecuencia, anulación de frecuencia o nombre del canal principal
+- lo oyó por última vez antes de que tu nodo tuviera firmware 2.8.1
+- nunca lo oyó por LoRa, salvo que se haya oído por MQTT o por el puente UDP
 
-- **Conservar** descarta el aviso y deja todos los nodos en su sitio. La app recuerda la elección para cada uno de esos nodos,
-  así que el aviso solo vuelve para los nodos que no has conservado. Un nodo conservado que tu nodo vuelve a oír se olvida,
-  y se vuelve a contar tras un cambio posterior de ajustes.
-- **Eliminar** te pide confirmación y luego borra todos los nodos que contaba el aviso.
+La app no puede saber cuál de estos casos se aplica. Si vuelves a ajustes anteriores, los nodos oídos por última vez con ellos ya no se marcan.
 
-**Eliminar** es un borrado masivo y no hay forma de deshacerlo, así que usa **Conservar** si esperas volver a los ajustes anteriores.
-Los nodos eliminados reaparecen si tu nodo vuelve a oírlos.
+Un banner en la parte superior de la lista cuenta los nodos marcados: **Su radio no tiene registro de haber escuchado N nodos con su configuración LoRa actual.** El recuento no incluye tus favoritos, tu propio nodo, los nodos oídos solo por MQTT ni los nodos oídos por última vez a través del puente UDP. El banner ofrece dos acciones:
+
+- **Conservar** oculta el banner y deja todos los nodos en su sitio. La app recuerda la elección de cada uno de esos nodos, así que el banner solo vuelve para los nodos que no has conservado. Un nodo conservado que tu radio vuelve a oír se olvida y se vuelve a contar si más adelante se marca.
+- **Quitar** pide confirmación y luego elimina de la aplicación y de tu radio todos los nodos que contó el banner.
+
+**Quitar** no se puede deshacer, así que usa **Conservar** si esperas volver a los ajustes anteriores. Un nodo eliminado vuelve si tu radio lo vuelve a oír.
 
 El filtro **Ocultar nodos no oídos** hace la misma ocultación sin borrar nada.
 

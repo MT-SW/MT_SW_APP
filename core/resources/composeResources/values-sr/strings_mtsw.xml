@@ -3214,8 +3214,10 @@
     <string name="nodes_empty_searching_hint">Чворови у близини ће се појавити овде чим буду откривени.</string>
     <string name="nodes_empty_searching_title">Тражење чворова</string>
     <string name="nodes_queued_for_deletion">%1$d чворова у реду за брисање:</string>
-    <string name="nodes_unheard_banner">%1$d чворова није чуло по вашим тренутним LoRa подешавањима</string>
-    <string name="nodes_unheard_banner_one">1 чвор није чуо по вашим тренутним LoRa подешавањима</string>
+    <string name="nodes_unheard_banner">Ваш радио нема запис да је чуо %1$d чворова на вашим тренутним LoRa подешавањима.</string>
+    <string name="nodes_unheard_banner_detail">Уклањање их брише из апликације и са вашег радија.</string>
+    <string name="nodes_unheard_banner_detail_one">Уклањање га брише из апликације и са вашег радија.</string>
+    <string name="nodes_unheard_banner_one">Ваш радио нема запис да је чуо 1 чвор на вашим тренутним LoRa подешавањима.</string>
     <string name="nodes_unheard_keep">Задржи</string>
     <string name="noise_floor">Ниво шума</string>
     <string name="noise_floor_definition">Позадински RF шум који мери пријемник радија. Ниже вредности обично значе тише окружење пријемника; -90 dBm је референтна тачка за велики саобраћај, а не строг праг грешке.</string>
@@ -4333,9 +4335,9 @@
     <string name="remove_filter">Уклони филтер</string>
     <string name="remove_layer">Уклони слој</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d чвор ће бити уклоњен са вашег списка, док ваш чвор поново не прими податке од њега.</item>
-        <item quantity="other">%1$d чвора ће бити уклоњено са вашег списка, док ваш чвор поново не прими податке од њих.</item>
-        <item quantity="few">%1$d чвора ће бити уклоњено са вашег списка, док ваш чвор поново не прими податке од њих.</item>
+        <item quantity="one">%1$d чвор ће бити обрисан из апликације и са вашег радија. Ово не може да се поништи. Враћа се ако га ваш радио поново чује.</item>
+        <item quantity="few">%1$d чвора ће бити обрисана из апликације и са вашег радија. Ово не може да се поништи. Враћају се ако их ваш радио поново чује.</item>
+        <item quantity="other">%1$d чворова ће бити обрисано из апликације и са вашег радија. Ово не може да се поништи. Враћају се ако их ваш радио поново чује.</item>
     </plurals>
     <string name="replying_to">Одговарање на %1$s</string>
     <string name="report_done_computer">Пакет (%1$s KB) је сачуван у: %2$s (обично у Преузимањима). Отворио се фолдер с изабраном датотеком и група: превуците датотеку тамо или је прикачите сами.</string>

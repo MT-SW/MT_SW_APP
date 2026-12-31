@@ -3343,8 +3343,10 @@
     <string name="nodes_empty_searching_hint">Els nodes propers apareixeran aquí a mesura que es descobreixin.</string>
     <string name="nodes_empty_searching_title">Cercant nodes</string>
     <string name="nodes_queued_for_deletion">%1$d nodes en cua per eliminar:</string>
-    <string name="nodes_unheard_banner">%1$d nodes no sentits des del canvi de configuració LoRa</string>
-    <string name="nodes_unheard_banner_one">1 node no sentit des del canvi de configuració LoRa</string>
+    <string name="nodes_unheard_banner">El vostre radi no té registre que hagi escoltat %1$d nodes amb la configuració LoRa actual.</string>
+    <string name="nodes_unheard_banner_one">El vostre radi no té registre que hagi escoltat 1 node amb la configuració LoRa actual.</string>
+    <string name="nodes_unheard_banner_detail">«Elimina» esborra els nodes de l’aplicació i del radi.</string>
+    <string name="nodes_unheard_banner_detail_one">«Elimina» esborra el node de l’aplicació i del radi.</string>
     <string name="nodes_unheard_keep">Conserva</string>
     <string name="noise_floor">Nivell de soroll</string>
     <string name="noise_floor_definition">El soroll de fons de RF mesurat pel receptor del dispositiu. Els valors més baixos normalment indiquen un entorn del receptor més silenciós; -90 dBm és un punt de referència per a un entorn amb molt trànsit, no un llindar fix d'error.</string>
@@ -4477,8 +4479,8 @@
     <string name="remove_ignored">Elimina de la llista d'ignorats</string>
     <string name="remove_layer">Elimina la capa</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d node s'eliminarà de la llista fins que el vostre node en rebi dades de nou.</item>
-        <item quantity="other">%1$d nodes s'eliminaran de la llista fins que el vostre node en rebi dades de nou.</item>
+        <item quantity="one">%1$d node s’eliminarà de l’aplicació i del radi. Això no es pot desfer. Tornarà si el vostre radi el torna a escoltar.</item>
+        <item quantity="other">%1$d nodes s’eliminaran de l’aplicació i del radi. Això no es pot desfer. Un node torna si el vostre radi el torna a escoltar.</item>
     </plurals>
     <string name="replace">Substitueix</string>
     <string name="reply">Respon</string>

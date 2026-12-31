@@ -3326,8 +3326,10 @@
     <string name="nodes_empty_searching_hint">Οι κοντινοί κόμβοι θα εμφανίζονται εδώ καθώς εντοπίζονται.</string>
     <string name="nodes_empty_searching_title">Αναζήτηση κόμβων</string>
     <string name="nodes_queued_for_deletion">%1$d κόμβοι σε αναμονή για διαγραφή:</string>
-    <string name="nodes_unheard_banner">%1$d κόμβοι δεν ακούγονται με τις τρέχουσες ρυθμίσεις LoRa</string>
-    <string name="nodes_unheard_banner_one">1 κόμβος δεν ακούγεται με τις τρέχουσες ρυθμίσεις LoRa</string>
+    <string name="nodes_unheard_banner">Το ραδιόφωνό σας δεν έχει καταγραφή ότι άκουσε %1$d κόμβους με τις τρέχουσες ρυθμίσεις LoRa.</string>
+    <string name="nodes_unheard_banner_one">Το ραδιόφωνό σας δεν έχει καταγραφή ότι άκουσε 1 κόμβο με τις τρέχουσες ρυθμίσεις LoRa.</string>
+    <string name="nodes_unheard_banner_detail">Η «Διαγραφή» τους διαγράφει από την εφαρμογή και από το ραδιόφωνό σας.</string>
+    <string name="nodes_unheard_banner_detail_one">Η «Διαγραφή» τον διαγράφει από την εφαρμογή και από το ραδιόφωνό σας.</string>
     <string name="nodes_unheard_keep">Διατήρηση</string>
     <string name="noise_floor">Στάθμη θορύβου</string>
     <string name="noise_floor_definition">Ο θόρυβος υποβάθρου RF που μετρά ο δέκτης. Οι χαμηλότερες τιμές συνήθως σημαίνουν ησυχότερο περιβάλλον του δέκτη· το −90 dBm είναι σημείο αναφοράς για έντονη κίνηση, όχι σκληρό όριο σφάλματος.</string>
@@ -4456,8 +4458,8 @@
     <string name="remove_ignored">Αφαίρεση από τα αγνοημένα</string>
     <string name="remove_layer">Αφαίρεση επιπέδου</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">Ο κόμβος %1$d θα αφαιρεθεί από τη λίστα σας, μέχρι ο κόμβος σας να λάβει ξανά δεδομένα από αυτόν.</item>
-        <item quantity="other">Θα αφαιρεθούν %1$d κόμβοι από τη λίστα σας, μέχρι ο κόμβος σας να λάβει ξανά δεδομένα από αυτούς.</item>
+        <item quantity="one">Ο κόμβος %1$d θα διαγραφεί από την εφαρμογή και από το ραδιόφωνό σας. Αυτό δεν μπορεί να αναιρεθεί. Θα επανέλθει, αν το ραδιόφωνό σας τον ακούσει ξανά.</item>
+        <item quantity="other">Θα διαγραφούν %1$d κόμβοι από την εφαρμογή και από το ραδιόφωνό σας. Αυτό δεν μπορεί να αναιρεθεί. Ένας κόμβος επανέρχεται, αν το ραδιόφωνό σας τον ακούσει ξανά.</item>
     </plurals>
     <string name="replying_to">Απάντηση προς %1$s</string>
     <string name="report_done_computer">Το πακέτο (%1$s KB) αποθηκεύτηκε στο: %2$s (συνήθως στις Λήψεις). Άνοιξε ο φάκελος με επιλεγμένο το αρχείο και η ομάδα: σύρετε εκεί το αρχείο ή επισυνάψτε το μόνοι σας.</string>

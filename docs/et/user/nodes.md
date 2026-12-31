@@ -2,7 +2,7 @@
 title: Sõlmed
 parent: Kasutusjuhend
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Kuvamine: **Lehed** (üks leht korraga; lehed vahetuvad iseenesest, vasakule võ
 |-------|---------|
 | Roheline viimati kuuldud aeg | Sõlme on kuuldud viimase 2 tunni jooksul |
 | Tavaline viimati kuuldud aeg | Sõlme pole kuuldud üle 2 tunni |
-| Oranž viimati kuuldud aeg läbikriipsutatud signaaliikooniga | Sinu sõlme LoRa-seadete muutmisest saati pole teda kuuldud, seetõttu ei saa siit ühendust |
+| Oranž viimati kuuldud aeg läbikriipsutatud signaaliikooniga | Sinu raadiol pole andmeid, et see sõlm oleks kuulnud praeguste LoRa seadetega |
 | Läbikriipsutatud nimi | Sõlm, mille oled ignoreerinud |
 | ⭐ Lemmik | Sõlm, mille oled lemmikuks märkinud. |
 
-Eraldi „eemal" tase puudub, kuid oranž kättesaamatu olek on rohelisest tähtsam: sõlm võib olla võrgus, kuid sinu praeguste seadetega siiski kättesaamatu. MQTT kaudu teadaolevaid sõlmi ei näidata kunagi kättesaamatuna. Oranž olek nõuab, et sinu sõlm töötaks püsivaraga 2.8.1 või uuemaga — esimene väljaanne, mis teatab, milliseid sõlmi see on oma praeguste LoRa-seadetega kuulnud.
+Eraldi „eemal" tase puudub, kuid oranž kättesaamatu olek on rohelisest tähtsam: sõlm võib olla võrgus, kuid sinu praeguste seadetega siiski kättesaamatu. MQTT kaudu ja UDP silla kaudu viimati kuulnud sõlmi ei näidata kunagi kättesaamatutena. Oranž olek nõuab, et sinu sõlm kasutaks püsivara 2.8.1 või uuemat, esimest versiooni, mis teatab, milliseid sõlmi ta on praeguste LoRa seadetega kuulnud.
 
 ### Aku värvid loendis
 
@@ -215,23 +215,29 @@ Otsinguvälja lõpus olev sorteerimisnupp avab menüü, kus sorteerimisvalikud o
 | **Kaasa tundmatud** | Näita sõlmi, mis pole veel kasutajateavet saatnud. **Vaikimisi sees**, nii et enne teabe saabumist kuuldud sõlm jääb nähtavaks; neil on märk, et teave on puudulik, ja neile ei saa otsesõnumit saata enne, kui nende kasutajateave toob avaliku võtme, välja arvatud juhul, kui sinu sõlm on litsentsitud — siis võtab sõnumi vastu ainult litsentsitud sõlm |
 | **Välista infrastruktuur** | Peida infrastruktuuri rolliga sõlmed (Router, Router Late, Client Base ja vanad Repeater-sõlmed) ja iga sõlm, kellele ei saa sõnumit saata, olenemata rollist |
 | **Välista MQTT** | Peida sõlmed, mida on kuuldud ainult MQTT interneti-sillast |
-| **Peida kuulmata sõlmed** | Peida sõlmed, mida sinu sõlm pole kuulnud alates oma LoRa-seadete muutmisest. Vaikimisi väljas ja ei tee midagi, kui sinu sõlm ei tööta püsivaraga 2.8.1 või uuemaga |
+| **Peida kuulmata sõlmed** | Peida sõlmed, mida sinu raadio pole praeguste LoRa seadetega kuulnud. Vaikimisi väljas ja ilma püsivara 2.8.1 või uuemata ei tee see midagi |
 | **Ainult allkirjastatud** | Näita ainult sõlmi, mille allkirjastatud edastusi sinu sõlm on tegelikult kuulnud ja kontrollinud. Rangem kui ikoon: sõlm versioonil 2.8 näib allkirjastatuna oma püsivara versiooni järgi, enne kui allkirjastatud edastus saabub, ja isiklikult kontrollitud kontakt vanemal püsivaral pole üldse allkirjastatud |
 | **Ainult krüpteeritud** | Näita sõlmi, mille jaoks on salvestatud sobiv avalik võti, mida krüpteeritud otsesõnum vajab. Võtmevastuoluga sõlm jäetakse välja |
 | **Näita ainult ignoreeritud sõlmi** | Asenda loend ignoreeritud sõlmedega. Kui see on sees, on kõik teised sõlmed peidetud ja loendi ülaosas ilmub riba, mis viib tagasi |
 
 ### Sõlmed, mida pole kuulnud sinu praeguste seadete järgi
 
-Kui sinu sõlme LoRa-seaded muutuvad — teine eelseade, piirkond või sagedusjaotus —, on vanade seadete järgi kuulnud sõlmed loendis endiselt, kuid neid ei saa enam kätte. Püsivaral 2.8.1 või uuemal märgib rakendus need oranži viimati kuuldud ajaga ja läbikriipsutatud signaaliikooniga ning näitab loendi ülaosas riba: **N sõlme ei kuulda sinu praeguste LoRa-seadetega**. Arv ei arvesta sinu lemmikuid, sinu oma sõlme ega ainult MQTT kaudu kuuldud sõlmi.
+Püsivaral 2.8.1 või uuemal mäletab sinu raadio, milliseid LoRa seadeid ta kasutas, kui ta viimati iga sõlme õhu kaudu kuulis. Kui raadiol pole andmeid, et ta oleks sõlme kuulnud praeguste seadetega, märgib rakendus selle sõlme oranži viimati kuuldud ajaga ja läbikriipsutatud signaaliikooniga. Sõlm on märgitud, kui sinu raadio:
 
-Riba pakub kahte toimingut:
+- viimati kuulis seda teistsuguste seadetega: teine piirkond, eelseade või oma modemi seaded, sagedusjaotus, sageduse ülemääramine või põhikanali nimi
+- viimati kuulis seda enne, kui ta jooksis püsivaraga 2.8.1
+- pole seda kunagi kuulnud LoRa kaudu, välja arvatud juhul, kui see on kuuldud MQTT või UDP silla kaudu
 
-- **Jäta alles** sulgeb riba ja jätab iga sõlme paika. Rakendus mäletab valiku iga selle sõlme kohta, seega riba ilmub tagasi ainult sõlmede eest, mida pole alles jäetud. Alles jäetud sõlm, mille sinu sõlm jälle kuuleb, unustatakse ja loetakse uuesti pärast järgmist seadete muutust.
-- **Eemalda** palub kinnitust ja kustutab seejärel kõik riba loetud sõlmed.
+Rakendus ei saa öelda, kumb neist kehtib. Kui lähed tagasi varasematele seadetele, ei ole nendel viimati kuulnud sõlmed enam märgitud.
 
-**Eemalda** on hulgikustutus ja seda ei saa tagasi võtta, seega kasuta **Jäta alles**, kui kavatsed naasta vanade seadete juurde. Eemaldatud sõlmed ilmuvad uuesti, kui sinu sõlm need uuesti kuuleb.
+Loendi ülaosas olev riba loeb märgitud sõlmi: **Sinu raadio pole praeguste LoRa seadetega kuulnud N sõlme.** Loendusest jäetakse välja lemmikud, sinu enda sõlm, ainult MQTT kaudu kuulnud sõlmed ja UDP silla kaudu viimati kuulnud sõlmed. Ribal on kaks tegevust:
 
-Filter **Peida kuulmata sõlmed** teeb sama peitmise, kustutamata midagi.
+- **Jäta alles** sulgeb riba ja jätab kõik sõlmed paika. Rakendus jätab valiku meelde iga sõlme kohta, nii et riba ilmub uuesti ainult sõlmede puhul, mida pole alles jäetud. Alles jäetud sõlm, mille sinu raadio uuesti kuuleb, unustatakse ja loetakse hiljem uuesti, kui see märgitakse.
+- **Eemalda** küsib kinnitust ja kustutab seejärel rakendusest ja sinu raadiolt kõik sõlmed, mida riba loendas.
+
+**Eemalda** ei saa tagasi võtta, seega kasuta **Jäta alles**, kui arvad, et lähed tagasi varasematele seadetele. Eemaldatud sõlm ilmub uuesti, kui sinu raadio seda uuesti kuuleb.
+
+Filter **Peida kuulmata sõlmed** peidab märgitud sõlmed ilma midagi kustutamata.
 
 ### Sortimisvalikud
 

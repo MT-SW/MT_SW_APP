@@ -27,7 +27,8 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.isSuccess
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -216,5 +217,9 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
     private fun time(value: String): Long = safeCatching {
         Instant.parse(value).toEpochMilliseconds()
     }
-        .getOrElse { LocalDateTime.parse(value).toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds() }
+        .getOrElse {
+            LocalDateTime.parse(value)
+                .toInstant(TimeZoneContext.System.currentTimeZone(), TransitionHandler.USE_OFFSET_BEFORE)
+                .toEpochMilliseconds()
+        }
 }

@@ -2,7 +2,7 @@
 title: Node yo
 parent: Gid Itilizatè
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Afichaj: **Paj** (yon paj nan yon fwa; paj yo chanje poukont yo, epi glise dwat 
 |-------|---------|
 | Tan dènyèman tande an vèt | Node tande nan 2 dènye èdtan yo |
 | Tan dènyèman tande nòmal | Node pa tande depi plis pase 2 èdtan |
-| Tan dènyèman tande an oranj ak ikòn siyal bare | Pa tande depi paramèt LoRa node ou a chanje, konsa li pa ka rive isit la |
+| Tan dènyèman tande an oranj ak ikòn siyal bare | Radyo ou a pa gen dosye ke li tande node sa a ak paramèt LoRa aktyèl li yo |
 | Non bare | Node ou te ignore |
 | ⭐ Favori | Node ke ou make kòm favori. |
 
-Pa gen yon nivo "absan" separe, men eta oranj san ka rive a priyorite sou eta vèt la: yon node ka an liy
-epi toujou pa ka rive sou paramèt aktyèl ou yo. Node ke yo konnen sèlman sou MQTT yo pa janm montre kòm pa ka rive.
-Eta oranj lan mande node ou a sou mikwojisyèl 2.8.1 oswa pi resan, premye vèsyon ki rapòte
-ki node li tande sou paramèt LoRa aktyèl li yo.
+Pa gen yon nivo "absan" separe, men eta oranj inaksesib la gen priyorite sou vèt la: yon node ka an liy epi toujou pa ka rive sou paramèt aktyèl ou yo. Node ki konnen sèlman pa MQTT ak node ki te tande dènyèman pa pon UDP a pa janm montre kòm inaksesib. Eta oranj lan mande node ou a sou mikwo-lojisyèl 2.8.1 oswa pi nouvo, premye vèsyon ki rapòte ki node li tande ak paramèt LoRa aktyèl li yo.
 
 ### Koulè batri sou lis la
 
@@ -218,30 +215,29 @@ Bouton triye nan fen chan rechèch la louvri yon meni ak opsyon triye anba **Tri
 | **Enkli enkoni** | Montre node ki poko voye enfòmasyon itilizatè. **Aktive pa defo**, konsa yon node tande anvan enfòmasyon li rive rete vizib; yo gen yon badj ki make yo enkonplè, epi yo pa ka resevwa mesaj dirèk jouk enfòmasyon itilizatè yo pote yon kle piblik, sof si node pa ou gen lisans, epi lè sa a sèlman yon node ki gen lisans aksepte mesaj la |
 | **Eskli enfrastrikti** | Kache node ki gen wòl enfrastrikti (Routeur, Routeur Ta, Baz Kliyan, ak node Repeater ansyen) ak nenpòt node ki pa ka resevwa mesaj, kèlkeswa wòl li |
 | **Eskli MQTT** | Kache node ke yo tande sèlman atravè pon entènèt MQTT la |
-| **Kache node ki pa tande** | Kache node ke node pa ou a pa tande depi paramèt LoRa li yo chanje. Pa aktive pa defo, epi li pa fè anyen sof si node ou a sou mikwojisyèl 2.8.1 oswa pi resan |
+| **Kache node ki pa tande** | Kache node ke radyo ou a pa gen dosye ke li tande ak paramèt LoRa aktyèl li yo. Etenn pa defo, epi li pa fè anyen si node ou a pa sou mikwo-lojisyèl 2.8.1 oswa pi nouvo |
 | **Sèlman siyen** | Montre sèlman node ki difizyon siyen yo node ou a vre tande epi verifye. Pi strik pase ikòn nan: yon node sou 2.8 parèt siyen dapre vèsyon mikwojisyèl li anvan okenn difizyon siyen rive, epi yon kontak verifye an pèsòn sou ansyen mikwojisyèl pa siyen ditou |
 | **Sèlman chifre** | Montre node ki gen yon kle piblik kòresponn nan dosye, kle ke yon mesaj dirèk chifre bezwen. Yon node ki gen yon kontradiksyon kle eksklu |
 | **Montre sèlman node ignore** | Ranplase lis la ak node ou te ignore yo. Tout lòt node yo kache pandan sa aktive, epi yon banyè parèt anlè lis la pou ramennen ou |
 
 ### Node ki pa tande sou paramèt aktyèl ou yo
 
-Lè paramèt LoRa node ou a chanje — yon lòt preset, rejyon oswa slot frekans — node ki tande anba
-ansyen paramèt yo toujou nan lis la men yo pa ka rive ankò. Sou mikwojisyèl 2.8.1 oswa pi resan,
-aplikasyon an make yo ak yon tan dènyèman tande oranj ak yon ikòn siyal bare, epi li montre yon
-banyè anlè lis la: **N node pa tande sou paramèt LoRa aktyèl ou yo**. Konte a pa gen ladan
-favori ou yo, node pa ou a, ak node ke yo tande sèlman sou MQTT.
+Sou mikwo-lojisyèl 2.8.1 oswa pi nouvo, radyo ou sonje ki paramèt LoRa li te itilize lè li te tande chak node pa dènyèman nan lè a. Lè li pa gen dosye ke li tande yon node ak paramèt li itilize kounye a, aplikasyon an make node sa a ak yon lè dènye tande oranj ak yon ikòn siyal bare. Yo make yon node lè radyo ou a:
 
-Banyè a ofri de aksyon:
+- te tande li pou dènyèman ak lòt paramèt: yon lòt rejyon, yon preset oswa paramèt modem pèsonalize, yon slot frekans, yon ranplasman frekans oswa non kanal prensipal la
+- te tande li pou dènyèman anvan li te kouri mikwo-lojisyèl 2.8.1
+- li pa janm tande li pa LoRa, sof si yo te tande li pa MQTT oswa pa pon UDP a
 
-- **Kenbe** fè banyè a disparèt epi kite chak node nan plas li. Aplikasyon an sonje chwa a pou chak node sa yo,
-  kidonk banyè a retounen sèlman pou node ou pa kenbe. Yon node ou kenbe ke node ou a tande ankò,
-  yo bliye li, epi yo konte l ankò apre yon chanjman paramèt pita.
-- **Retire** mande ou konfime, epi apre sa efase chak node banyè a te konte.
+Aplikasyon an pa ka konnen ki nan ka sa yo ki aplike. Si ou retounen ak paramèt ki te la deja, node ki te tande dènyèman ak yo pa make ankò.
 
-**Retire** se yon efasman an mas epi pa gen dega; konsa itilize **Kenbe** si ou espere retounen nan ansyen paramèt yo.
-Node ki retire yo retounen si node ou a tande yo ankò.
+Yon banyè nan tèt lis la kalkile node make yo: **Radyo ou a pa gen dosye ke li tande N node ak paramèt LoRa aktyèl li yo.** Kalkil la pa gen ladan favori ou yo, pwòp node ou a, node ki te tande sèlman pa MQTT, ak node ki te tande dènyèman pa pon UDP a. Banyè a ofri de aksyon:
 
-Filtre **Kache node ki pa tande** fè menm kache a san efase anyen.
+- **Kenbe** fèmen banyè a epi kite tout node yo kote yo ye. Aplikasyon an sonje chwa a pou chak node sa yo, kidonk banyè a retounen sèlman pou node ou pa t kenbe yo. Yon node ou te kenbe ke radyo ou a tande ankò, yo bliye li, epi yo kalkile li ankò si yo make li pita.
+- **Retire** mande konfimasyon, epi li efase nan aplikasyon an ak nan radyo ou a tout node banyè a te kalkile yo.
+
+**Retire** pa ka anile, kidonk itilize **Kenbe** si ou espere retounen ak paramèt ki te la deja. Yon node ki retire retounen si radyo ou a tande li ankò.
+
+Filtre **Kache node ki pa tande** kache node make yo san efase anyen.
 
 ### Opsyon triye
 

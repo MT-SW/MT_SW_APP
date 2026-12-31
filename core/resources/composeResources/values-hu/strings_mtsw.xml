@@ -3029,8 +3029,10 @@
     <string name="nodes_empty_disconnected_title">Nincs csatlakoztatott eszköz</string>
     <string name="nodes_empty_searching_hint">A közeli csomópontok itt jelennek meg, ahogy felfedezésre kerülnek.</string>
     <string name="nodes_empty_searching_title">Csomópontok keresése</string>
-    <string name="nodes_unheard_banner">%1$d csomópont nem hallott a jelenlegi LoRa-beállításaiddal</string>
-    <string name="nodes_unheard_banner_one">1 csomópont nem hallott a jelenlegi LoRa-beállításaiddal</string>
+    <string name="nodes_unheard_banner">A rádiódnak nincs nyoma arról, hogy %1$d csomópontot hallott volna a jelenlegi LoRa-beállításaiddal.</string>
+    <string name="nodes_unheard_banner_one">A rádiódnak nincs nyoma arról, hogy 1 csomópontot hallott volna a jelenlegi LoRa-beállításaiddal.</string>
+    <string name="nodes_unheard_banner_detail">A Törlés eltávolítja őket az alkalmazásból és a rádiódról.</string>
+    <string name="nodes_unheard_banner_detail_one">A Törlés eltávolítja az alkalmazásból és a rádiódról.</string>
     <string name="nodes_unheard_keep">Megtartás</string>
     <string name="noise_floor">Zajszint</string>
     <string name="noise_floor_definition">A rádióvevő által mért háttér RF-zaj. Az alacsonyabb értékek általában csendesebb vevőkörnyezetet jeleznek; a -90 dBm a sűrű forgalom referenciapontja, nem kemény hibahatár.</string>
@@ -4098,8 +4100,8 @@
     <string name="remote_shell_subtitle_round_trip">%1$s, körbeérési idő: %2$d ms</string>
     <string name="remove_filter">Szűrő eltávolítása</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d csomópont lesz eltávolítva a listádból, amíg a csomópontod újra nem kap tőle adatot.</item>
-        <item quantity="other">%1$d csomópont lesz eltávolítva a listádból, amíg a csomópontod újra nem kap tőlük adatot.</item>
+        <item quantity="one">%1$d csomópont törlődik az alkalmazásból és a rádiódról. Ez nem vonható vissza. A csomópont visszatér, ha a rádiód újra hallja.</item>
+        <item quantity="other">%1$d csomópont törlődik az alkalmazásból és a rádiódról. Ez nem vonható vissza. A csomópont visszatér, ha a rádiód újra hallja.</item>
     </plurals>
     <string name="report_done_computer">A csomag (%1$s KB) ide lett mentve: %2$s (általában a Letöltések mappában). Megnyílt a mappa a kijelölt fájllal, valamint a csoport: húzd oda a fájlt, vagy csatold magad.</string>
     <string name="report_done_phone">A csomag (%1$s KB) elkészült, és a kiválasztott alkalmazásban nyitva van: ott válaszd ki a csoportos csevegést, és küldd el a fájlt. Egy másolat itt található: %2$s.</string>

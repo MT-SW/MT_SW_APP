@@ -2,7 +2,7 @@
 title: Nodes
 parent: Guia d'usuari
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Consulteu, filtreu i ordeneu els nodes de la xarxa — vegeu els detalls, la qualitat del senyal, els rols i les accions ràpides.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Visualització: **Pàgines** (una pàgina alhora; les pàgines canvien soles, i 
 |-------|---------|
 | Hora de l'última escolta en verd | Node escoltat en les últimes 2 hores |
 | Hora de l'última escolta normal | Node no escoltat des de fa més de 2 hores |
-| Hora de l'última escolta en taronja amb una icona de senyal barrada | No escoltat des que van canviar la configuració LoRa del vostre node, per això no es pot contactar des d'aquí |
+| Hora de l'última escolta en taronja amb una icona de senyal barrada | El vostre radi no té registre que hagi escoltat aquest node amb la configuració LoRa actual, així que des d’aquí no es pot assolir |
 | Nom ratllat | Node que heu ignorat |
 | ⭐ Preferit | Node que heu marcat com a preferit. |
 
-No hi ha un nivell «fora de l'abast» a part, però l'estat taronja de no accessible té prioritat sobre el verd: un node pot estar en línia i encara no ser accessible amb la configuració actual. Els nodes que es coneixen només per MQTT mai no es mostren com a no accessibles. L'estat taronja requereix que el vostre node tingui el firmware 2.8.1 o posterior, la primera versió que informa quins nodes ha escoltat amb la seva configuració LoRa actual.
+No hi ha un nivell «fora de l'abast» a part, però l'estat taronja de no accessible té prioritat sobre el verd: un node pot estar en línia i encara no ser accessible amb la configuració actual. Els nodes que es coneixen només per MQTT i els nodes escoltats per última vegada a través del pont UDP mai no es mostren com a no accessibles. L'estat taronja requereix que el vostre node tingui el firmware 2.8.1 o posterior, la primera versió que informa quins nodes ha escoltat amb la seva configuració LoRa actual.
 
 ### Colors de la bateria a la llista
 
@@ -215,23 +215,29 @@ El botó d'ordenació al final del camp de cerca obre un menú amb les opcions d
 | **Inclou els desconeguts** | Mostra els nodes que encara no han enviat informació d'usuari. **Activat per defecte**, perquè un node escoltat abans que arribi la seva informació continuï visible; aquests porten una insígnia que els marca com a incomplets, i no es poden enviar missatges directes fins que la seva informació d'usuari porti una clau pública, tret que el vostre propi node tingui llicència; i llavors només un node amb llicència accepta el missatge |
 | **Exclou la infraestructura** | Amaga els nodes amb rol d'infraestructura (Repetidor, Repetidor tardà, Client base i els nodes Repetidor antics) i qualsevol node al qual no es pugui enviar un missatge, sigui quin sigui el seu rol |
 | **Exclou MQTT** | Amaga els nodes escoltats només a través del pont d'internet MQTT |
-| **Amaga els nodes no escoltats** | Amaga els nodes que el vostre propi node no ha escoltat des que van canviar els seus paràmetres LoRa. Desactivat per defecte, i no fa res tret que el vostre node tingui el firmware 2.8.1 o posterior |
+| **Amaga els nodes no escoltats** | Amaga els nodes dels quals el vostre radi no té registre que els hagi escoltat amb la configuració LoRa actual. Desactivat per defecte, i no fa res si el vostre node no té el firmware 2.8.1 o posterior |
 | **Només signats** | Mostra només els nodes les emissions signades dels quals el vostre node ha escoltat i verificat de veritat. És més estricte que la icona: un node 2.8 es mostra com a signat per la versió del seu firmware abans que arribi cap emissió signada, i un contacte verificat en persona en un firmware anterior no està signat de cap manera |
 | **Només xifrats** | Mostra els nodes que tenen una clau pública coincident registrada, la clau que necessita un missatge directe xifrat. Un node amb discrepància de clau queda exclòs |
 | **Mostra només els nodes ignorats** | Substitueix la llista pels nodes que heu ignorat. Mentre això està activat, la resta de nodes s'amaguen, i apareix una pancarta a dalt de la llista per tornar-hi |
 
 ### Nodes no escoltats amb la configuració actual
 
-Quan canvien els paràmetres LoRa del vostre node — un preajust, regió o franja de freqüència diferents — els nodes escoltats amb la configuració antiga continuen a la llista però ja no es poden contactar. A partir del firmware 2.8.1, l'aplicació els marca amb una hora d'última escolta taronja i una icona de senyal barrada, i mostra una pancarta a dalt de la llista: **N nodes no escoltats amb la vostra configuració LoRa actual**. El recompte no inclou els vostres preferits, el vostre propi node ni els nodes escoltats només per MQTT.
+Al firmware 2.8.1 o posterior, el vostre radi recorda amb quina configuració LoRa va escoltar cada node per última vegada per l’aire. Quan el radi no té registre que hagi escoltat un node amb la configuració que fa servir ara, l’aplicació marca aquest node amb una hora d’última escolta taronja i una icona de senyal barrada. Un node es marca quan el vostre radi:
 
-La pancarta ofereix dues accions:
+- l’ha escoltat per última vegada amb una altra configuració: una altra regió, preajust, paràmetres de modem personalitzats, franja de freqüència, sobreescriptura de freqüència o nom del canal principal
+- l’ha escoltat per última vegada abans que el vostre node tingués el firmware 2.8.1
+- mai no l’ha escoltat per LoRa, excepte si s’ha escoltat per MQTT o pel pont UDP
 
-- **Manté** descarta la pancarta i deixa cada node al seu lloc. L'aplicació recorda l'opció per a cadascun d'aquests nodes, així que la pancarta només torna per als nodes que no heu mantingut. Un node mantingut que el vostre node torna a escoltar s'oblida i es torna a comptar després d'un canvi posterior de configuració.
-- **Elimina** us demana confirmació i després esborra tots els nodes que compta la pancarta.
+L’aplicació no pot saber quin d’aquests casos és. Si torneu a una configuració anterior, els nodes escoltats per última vegada amb ella ja no es marquen.
 
-**Elimina** és un esborrat massiu i no hi ha desfer, així que useu **Manté** si espereu tornar a la configuració antiga. Els nodes eliminats tornen a aparèixer si el vostre node els torna a escoltar.
+Un bàner a dalt de la llista compta els nodes marcats: **El vostre radi no té registre que hagi escoltat N nodes amb la configuració LoRa actual.** El recompte no inclou els favorits, el vostre propi node, els nodes escoltats només per MQTT ni els nodes escoltats per última vegada pel pont UDP. El bàner ofereix dues accions:
 
-L'interruptor **Amaga els nodes no escoltats** fa el mateix amagatall sense esborrar res.
+- **Conserva** amaga el bàner i deixa tots els nodes al seu lloc. L’aplicació recorda l’elecció per a cadascun d’aquests nodes, així que el bàner només torna als nodes que no heu conservat. Un node conservat que el vostre radi torna a escoltar s’oblida, i es torna a comptar si més endavant es marca.
+- **Elimina** demana confirmació i després esborra de l’aplicació i del radi tots els nodes que el bàner ha comptat.
+
+**Elimina** no es pot desfer, així que useu **Conserva** si espereu tornar a configuracions anteriors. Un node eliminat torna si el vostre radi el torna a escoltar.
+
+El filtre **Amaga els nodes no escoltats** fa el mateix amagatall sense esborrar res.
 
 ### Opcions d'ordenació
 

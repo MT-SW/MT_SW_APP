@@ -2,7 +2,7 @@
 title: Nyjat
 parent: Udhëzuesi i përdoruesit
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Shfletoni, filtroni dhe renditni nyjat e rrjetit — shihni detajet, cilësinë e sinjalit, rolet dhe veprimet e shpejta.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Shfaqja: **Faqe** (një faqe në një kohë; faqet ndryshojnë vetë, dhe rrësh
 |-------|---------|
 | Koha e fundit e dëgjimit me ngjyrë jeshile | Nyja është dëgjuar brenda 2 orëve të fundit |
 | Koha e zakonshme e fundit e dëgjimit | Nyja nuk është dëgjuar prej më shumë se 2 orësh |
-| Koha e fundit portokalli me ikonë sinjali të kryqëzuar | Nuk është dëgjuar që kur u ndryshuan cilësimet LoRa të nyjës sonë, ndaj nuk mund të arrihet nga këtu |
+| Koha e fundit portokalli me ikonë sinjali të kryqëzuar | Radio juaj nuk ka regjistrim që ta ketë dëgjuar këtë nyje me cilësimet e tanishme LoRa |
 | Emri i kryqëzuar | Nyjë që keni injoruar |
 | ⭐ I preferuar | Nyjë që keni shënuar si të preferuar. |
 
-Nuk ka një nivel të veçantë «larg», por gjendja portokalli e paarritshme ka përparësi ndaj asaj jeshile: një nyjë mund të jetë në linjë dhe prapëseprapë të mos jetë e arritshme me cilësimet tuaja aktuale. Nyjat e njohura vetëm përmes MQTT nuk shfaqen kurrë si të paarritshme. Gjendja portokalli
+Nuk ka një nivel të veçantë «larg», por gjendja portokalli e paarritshme ka përparësi ndaj asaj jeshile: një nyjë mund të jetë në linjë dhe prapëseprapë të mos jetë e arritshme me cilësimet tuaja aktuale. Nyjat e njohura vetëm përmes MQTT dhe nyjat e dëgjuara për herë të fundit përmes urës UDP nuk shfaqen kurrë si të paarritshme. Gjendja portokalli
 kërkon që nyja juaj të ketë firmware 2.8.1 ose më të ri, versionin e parë që raporton cilat nyje ka dëgjuar me cilësimet e tanishme LoRa.
 
 ### Ngjyrat e baterisë në listë
@@ -216,23 +216,29 @@ Butoni i renditjes në fund të fushës së kërkimit hap një menu me opsionet 
 | **Përfshi të panjohurat** | Shfaq nyjat që nuk kanë dërguar ende informacion përdoruesi. **Ndezur si parazgjedhje**, që një nyjë e dëgjuar përpara se të arrijë informacioni i saj të mbetet e dukshme; këto mbajnë një shenjë që tregon se janë të paplota, dhe nuk mund t'u dërgohet mesazh i drejtpërdrejtë derisa informacioni i përdoruesit të sjellë një çelës publik, përveç nëse nyja juaj është e licencuar, e atëherë mesazhin e pranon vetëm një nyjë e licencuar |
 | **Përjashto infrastrukturën** | Fsheh nyjat me rol infrastrukture (Router, Router Late, Client Base dhe nyjat e vjetra Repeater) dhe çdo nyjë që nuk mund t'i dërgohet mesazh, pavarësisht rolit të saj |
 | **Përjashto MQTT** | Fsheh nyjat e dëgjuara vetëm përmes urës MQTT të internetit |
-| **Fshih nyjat e pa dëgjuara** | Fsheh nyjat që nyja juaj nuk i ka dëgjuar që kur ndryshuan cilësimet e saj LoRa. Joaktive si parazgjedhje, dhe nuk bën asgjë përveç nëse nyja juaj ka firmware 2.8.1 ose më të ri |
+| **Fshih nyjat e pa dëgjuara** | Fsheh nyjat për të cilat radio juaj nuk ka regjistrim dëgjimi me cilësimet e tanishme LoRa. Joaktive si parazgjedhje, dhe nuk bën asgjë përveç nëse nyja juaj ka firmware 2.8.1 ose më të ri |
 | **Vetëm të nënshkruara** | Shfaq vetëm nyjat transmetimet e nënshkruara të të cilave nyja juaj i ka dëgjuar dhe verifikuar me të vërtetë. Më e rreptë se ikona: një nyjë në 2.8 shfaqet e nënshkruar sipas versionit të firmware-it, para se të arrijë ndonjë transmetim i nënshkruar, dhe një kontakt i verifikuar personalisht në firmware të vjetër nuk është fare i nënshkruar |
 | **Vetëm të enkriptuara** | Shfaq nyjat me një çelës publik të përputhshëm të regjistruar, çelësin që i nevojitet një mesazhi të enkriptuar të drejtpërdrejtë. Një nyjë me mospërputhje çelësi përjashtohet |
 | **Shfaq vetëm nyjat e injoruara** | Zëvendëson listën me nyjat që keni injoruar. Çdo nyjë tjetër fshihet ndërsa kjo është e ndezur, dhe një banderolë shfaqet në krye të listës për t'ju kthyer |
 
 ### Nyjat që nuk janë dëgjuar me cilësimet tuaja aktuale
 
-Kur cilësimet LoRa të nyjës suaj ndryshojnë — një preset, rajon ose vend tjetër frekuence — nyjat e dëgjuara sipas cilësimeve të vjetra janë ende në listë, por nuk mund të arrihen më. Në firmware 2.8.1 ose më të ri, aplikacioni i shënon me një kohë portokalli dhe një ikonë sinjali të kryqëzuar, dhe shfaq një banderolë në krye të listës: **N nyje nuk janë dëgjuar me cilësimet tuaja aktuale LoRa**. Numërimi i përjashton nyjat tuaja të preferuara, nyjën tuaj dhe nyjat e dëgjuara vetëm përmes MQTT.
+Në firmware 2.8.1 ose më të ri, radio juaj mban mend cilat cilësime LoRa po përdorte kur dëgjoi për herë të fundit çdo nyje me ajër. Kur nuk ka regjistrim që ta ketë dëgjuar një nyje me cilësimet që përdor tani, aplikacioni e shënon atë nyje me një kohë portokalli të fundit të dëgjimit dhe një ikonë sinjali të kryqëzuar. Një nyje shënohet kur radio juaj:
 
-Banderola ofron dy veprime:
+- e ka dëgjuar për herë të fundit me cilësime të tjera: rajon, preset ose cilësime modemi të personalizuara, vend frekuence, zëvendësim frekuence ose emër të kanalit kryesor,
+- e ka dëgjuar për herë të fundit para se të përdorte firmware 2.8.1,
+- nuk e ka dëgjuar kurrë përmes LoRa, përveç nëse është dëgjuar përmes MQTT ose urës UDP
 
-- **Mbaj** e mbyll banderolën dhe e lë çdo nyjë në vend. Aplikacioni e mban mend zgjedhjen për secilën nga ato nyje, kështu që banderola kthehet vetëm për nyjat që nuk i keni mbajtur. Një nyjë e mbajtur që nyja juaj e dëgjon përsëri harrohet, dhe numërohet përsëri pas një ndryshimi të mëvonshëm cilësimesh.
-- **Hiq** kërkon konfirmim, pastaj fshin çdo nyjë që numëron banderola.
+Aplikacioni nuk mund ta dallojë se cili nga këto zbatohet. Nëse ktheheni te cilësimet e mëparshme, nyjat e dëgjuara për herë të fundit me to nuk shënohen më.
 
-**Hiq** është fshirje masive dhe nuk ka anulim, ndaj përdorni **Mbaj** nëse prisni të ktheheni te cilësimet e vjetra. Nyjat e hequra shfaqen sërish nëse nyja juaj i dëgjon përsëri.
+Një banderolë në krye të listës numëron nyjet e shënuara: **Radio juaj nuk ka regjistrim që ka dëgjuar N nyje me cilësimet e tanishme LoRa.** Numërimi i përjashton nyjat tuaja të preferuara, nyjën tuaj, nyjat e dëgjuara vetëm përmes MQTT dhe nyjat e dëgjuara për herë të fundit përmes urës UDP. Banderola ofron dy veprime:
 
-Filtri **Fshih nyjat e pa dëgjuara** bën të njëjtën fshehje pa fshirë asgjë.
+- **Mbaj** e mbyll banderolën dhe e lë çdo nyjë në vend. Aplikacioni e mban mend zgjedhjen për secilën nga ato nyje, kështu që banderola kthehet vetëm për nyjat që nuk i keni mbajtur. Një nyjë e mbajtur që radio juaj e dëgjon përsëri harrohet, dhe numërohet përsëri nëse shënohet më vonë.
+- **Hiq** kërkon konfirmim, pastaj fshin nga aplikacioni dhe nga radio juaj çdo nyjë që numëron banderola.
+
+**Hiq** nuk mund të zhbëhet, ndaj përdorni **Mbaj** nëse prisni të ktheheni te cilësimet e mëparshme. Një nyjë e hequr kthehet nëse radio juaj e dëgjon përsëri.
+
+Filtri **Fshih nyjat e pa dëgjuara** fsheh nyjat e shënuara pa fshirë asgjë.
 
 ### Opsionet e renditjes
 

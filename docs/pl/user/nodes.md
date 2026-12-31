@@ -2,7 +2,7 @@
 title: Węzły
 parent: Przewodnik użytkownika
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Przeglądaj, filtruj i sortuj węzły sieci mesh — szczegóły, jakość sygnału, role i szybkie akcje.
 aliases:
   - node-list
@@ -51,13 +51,13 @@ Sposób pokazywania: **Strony** (jedna strona naraz; strony zmieniają się same
 |-------|---------|
 | Zielony czas ostatniej aktywności | Węzeł usłyszany w ciągu ostatnich 2 godzin |
 | Zwykły czas ostatniej aktywności | Węzeł nie był słyszany od ponad 2 godzin |
-| Pomarańczowy czas ostatniej aktywności z przekreśloną ikoną sygnału | Nie był słyszany od zmiany ustawień LoRa Twojego węzła, więc nie można się z nim stąd połączyć |
+| Pomarańczowy czas ostatniej aktywności z przekreśloną ikoną sygnału | Twoje radio nie ma śladu, że słyszało ten węzeł przy obecnych ustawieniach LoRa |
 | Przekreślona nazwa | Węzeł, który zignorowałeś |
 | ⭐ Ulubiony | Węzeł oznaczony jako ulubiony. |
 
 Nie ma osobnego poziomu „nieobecny”, ale pomarańczowy stan niedostępności ma pierwszeństwo przed
 zielonym: węzeł może być online i mimo to niedostępny przy Twoich obecnych ustawieniach. Węzły znane
-wyłącznie przez MQTT nigdy nie są pokazywane jako niedostępne. Pomarańczowy stan wymaga, aby Twój węzeł miał firmware 2.8.1 lub nowsze, czyli pierwsze wydanie, które zgłasza, jakie węzły usłyszał przy swoich obecnych ustawieniach LoRa.
+wyłącznie przez MQTT oraz węzły ostatnio słyszane przez most UDP nigdy nie są pokazywane jako niedostępne. Pomarańczowy stan wymaga, aby Twój węzeł miał firmware 2.8.1 lub nowsze, czyli pierwsze wydanie, które zgłasza, jakie węzły usłyszał przy swoich obecnych ustawieniach LoRa.
 
 ### Kolory baterii na liście
 
@@ -209,27 +209,29 @@ Przycisk sortowania na końcu pola wyszukiwania otwiera menu z opcjami sortowani
 | **Pokaż nierozpoznane** | Pokazuje węzły, które nie wysłały jeszcze informacji o użytkowniku. **Domyślnie włączone**, więc węzeł usłyszany przed nadejściem jego informacji pozostaje widoczny; takie węzły mają plakietkę oznaczającą niekompletność i nie można wysyłać im wiadomości bezpośrednich, dopóki ich informacje o użytkowniku nie przyniosą klucza publicznego |
 | **Wyklucz infrastrukturę** | Ukrywa węzły o rolach infrastrukturalnych (Router, Router pomocniczy, Klient bazowy i dawne węzły Repeater) oraz każdy węzeł, któremu nie można wysłać wiadomości, niezależnie od roli |
 | **Wyklucz MQTT** | Ukrywa węzły słyszane wyłącznie przez most internetowy MQTT |
-| **Wyklucz nieusłyszane węzły** | Ukrywa węzły, których Twój węzeł nie słyszał od zmiany swoich ustawień LoRa. Domyślnie wyłączone i nie robi nic, dopóki Twój węzeł nie ma firmware 2.8.1 lub nowszego |
+| **Wyklucz nieusłyszane węzły** | Ukrywa węzły, co do których Twoje radio nie ma śladu, że słyszało je przy obecnych ustawieniach LoRa. Domyślnie wyłączone i nie robi nic, dopóki Twój węzeł nie ma firmware 2.8.1 lub nowszego |
 | **Pokaż tylko podpisane węzły** | Pokazuje tylko węzły, których podpisane transmisje Twój węzeł faktycznie usłyszał i zweryfikował. Bardziej rygorystyczne niż ikona: węzeł z firmware 2.8 jest pokazywany jako podpisany na podstawie wersji firmware, zanim nadejdzie jakakolwiek podpisana transmisja, a kontakt zweryfikowany osobiście na starszym firmware nie jest w ogóle podpisany |
 | **Pokaż tylko szyfrowane węzły** | Pokazuje węzły z pasującym kluczem publicznym, którego potrzebuje zaszyfrowana wiadomość bezpośrednia. Węzeł z niezgodnością klucza jest wykluczony |
 | **Pokaż tylko ignorowane węzły** | Zastępuje listę węzłami, które zignorowałeś. Wszystkie pozostałe węzły są ukryte, gdy to jest włączone, a u góry listy pojawia się baner umożliwiający powrót |
 
 ### Węzły nie słyszane przy Twoich obecnych ustawieniach
 
-Gdy ustawienia LoRa Twojego węzła się zmieniają — inny preset, region lub slot częstotliwości — węzły
-słyszane przy starych ustawieniach nadal są na liście, ale nie można się już z nimi połączyć. Przy firmware 2.8.1 lub nowszym aplikacja oznacza je
-pomarańczowym czasem ostatniej aktywności i przekreśloną ikoną sygnału oraz pokazuje u góry listy baner:
-**N węzłów nie słyszanych od zmiany ustawień**. Licznik pomija Twoje ulubione, Twój własny węzeł i węzły słyszane tylko przez MQTT.
+Przy firmware 2.8.1 lub nowszym radio pamięta, przy jakich ustawieniach LoRa ostatnio usłyszało każdy węzeł drogą radiową. Gdy nie ma śladu, że słyszało go przy obecnych ustawieniach, aplikacja oznacza ten węzeł pomarańczowym czasem ostatniej aktywności i przekreśloną ikoną sygnału. Węzeł jest oznaczony, gdy radio:
 
-Baner oferuje dwie akcje:
+- ostatnio słyszało go przy innych ustawieniach: innym regionie, presecie lub własnych ustawieniach modemu, slocie częstotliwości, nadpisanej częstotliwości albo nazwie kanału głównego,
+- ostatnio słyszało go, zanim miało firmware 2.8.1,
+- nigdy nie słyszało go przez LoRa, chyba że słyszało go przez MQTT lub most UDP.
 
-- **Zachowaj** zamyka baner i zostawia wszystkie węzły na miejscu. Aplikacja pamięta ten wybór dla każdego z tych węzłów, więc baner wraca tylko dla węzłów, których nie zachowałeś. Zachowany węzeł, który Twój węzeł znów usłyszy, jest zapominany i po późniejszej zmianie ustawień jest liczony od nowa.
-- **Usuń** prosi o potwierdzenie, a potem kasuje każdy węzeł policzony przez baner.
+Aplikacja nie wie, który z tych powodów zachodzi. Po powrocie do wcześniejszych ustawień węzły słyszane wtedy przestają być oznaczone.
 
-**Usuń** to masowe usuwanie bez możliwości cofnięcia, więc użyj **Zachowaj**, jeśli spodziewasz się powrotu
-do starych ustawień. Usunięte węzły pojawiają się ponownie, jeśli Twój węzeł znów je usłyszy.
+Baner u góry listy liczy oznaczone węzły. Licznik pomija Twoje ulubione, Twój własny węzeł, węzły słyszane tylko przez MQTT i węzły ostatnio słyszane przez most UDP. Baner oferuje dwie akcje:
 
-Filtr **Wyklucz nieusłyszane węzły** ukrywa je w ten sam sposób, ale niczego nie usuwa.
+- **Zachowaj** zamyka baner i zostawia wszystkie węzły na miejscu. Aplikacja pamięta ten wybór dla każdego z tych węzłów, więc baner wraca tylko dla węzłów, których nie zachowałeś. Zachowany węzeł, który radio znów usłyszy, jest zapominany i jeśli później zostanie oznaczony, liczy się od nowa.
+- **Usuń** prosi o potwierdzenie, a potem kasuje z aplikacji i z radia każdy węzeł policzony przez baner.
+
+**Usuń** nie można cofnąć, więc użyj **Zachowaj**, jeśli spodziewasz się powrotu do wcześniejszych ustawień. Usunięty węzeł wróci, gdy radio znów go usłyszy.
+
+Filtr **Wyklucz nieusłyszane węzły** ukrywa oznaczone węzły, ale niczego nie usuwa.
 
 ### Opcje sortowania
 

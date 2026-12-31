@@ -3166,8 +3166,10 @@
     <string name="nodes_empty_searching_hint">Yakındaki düğümler keşfedildikçe burada görünecek.</string>
     <string name="nodes_empty_searching_title">Düğümler aranıyor</string>
     <string name="nodes_queued_for_deletion">Silinmek üzere kuyruğa alınan %1$d düğüm:</string>
-    <string name="nodes_unheard_banner">Mevcut LoRa ayarlarınızda duyulmayan %1$d düğüm</string>
-    <string name="nodes_unheard_banner_one">Mevcut LoRa ayarlarınızda duyulmayan 1 düğüm</string>
+    <string name="nodes_unheard_banner">Radyonuzun mevcut LoRa ayarlarında %1$d düğümü duyduğuna dair kaydı yok.</string>
+    <string name="nodes_unheard_banner_detail">Kaldır, düğümleri uygulamadan ve radyonuzdan siler.</string>
+    <string name="nodes_unheard_banner_detail_one">Kaldır, düğümü uygulamadan ve radyonuzdan siler.</string>
+    <string name="nodes_unheard_banner_one">Radyonuzun mevcut LoRa ayarlarında 1 düğümü duyduğuna dair kaydı yok.</string>
     <string name="nodes_unheard_keep">Sakla</string>
     <string name="noise_floor">Gürültü tabanı</string>
     <string name="noise_floor_definition">Radyo alıcısının ölçtüğü arka plan RF gürültüsü. Düşük değerler genellikle alıcının daha sessiz bir ortamda olduğunu gösterir; -90 dBm yoğun bir referans noktasıdır, kesin bir hata eşiği değildir.</string>
@@ -4269,8 +4271,8 @@
     <string name="remove_ignored">Yok sayılanlar listesinden kaldır</string>
     <string name="remove_layer">Katmanı kaldır</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d düğüm, düğümünüz ondan tekrar veri alana kadar listenizden kaldırılacak.</item>
-        <item quantity="other">%1$d düğüm, düğümünüz onlardan tekrar veri alana kadar listenizden kaldırılacak.</item>
+        <item quantity="one">%1$d düğüm uygulamadan ve radyonuzdan silinecek. Bu geri alınamaz. Radyonuz onu yeniden duyarsa geri döner.</item>
+        <item quantity="other">%1$d düğüm uygulamadan ve radyonuzdan silinecek. Bu geri alınamaz. Radyonuz onları yeniden duyarsa geri döner.</item>
     </plurals>
     <string name="replying_to">%1$s kişisine yanıt veriliyor</string>
     <string name="report_done_computer">Paket (%1$s KB) şuraya kaydedildi: %2$s (genellikle İndirilenler'de). Dosyanın seçili olduğu klasör ve grup açıldı: dosyayı oraya sürükleyin ya da kendiniz ekleyin.</string>

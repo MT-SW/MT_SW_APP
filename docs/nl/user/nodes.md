@@ -2,7 +2,7 @@
 title: Nodes
 parent: Gebruikershandleiding
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Blader door, filter en sorteer mesh-nodes — bekijk details, signaalkwaliteit, rollen en snelle acties.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Weergave: **Pagina's** (één pagina tegelijk; de pagina's wisselen vanzelf, en 
 |-------|---------|
 | Groene tijd laatst gehoord | Node gehoord in de afgelopen 2 uur |
 | Gewone tijd laatst gehoord | Node al meer dan 2 uur niet gehoord |
-| Oranje tijd laatst gehoord met doorgestreept signaalpictogram | Niet gehoord sinds de LoRa-instellingen van je node zijn gewijzigd, dus vanaf hier niet bereikbaar |
+| Oranje tijd laatst gehoord met doorgestreept signaalpictogram | Je node heeft geen registratie dat hij deze node heeft gehoord op de huidige LoRa-instellingen |
 | Doorgestreepte naam | Node die je hebt genegeerd |
 | ⭐ Favoriet | Node die je als favoriet hebt gemarkeerd. |
 
-Er is geen aparte status "weg", maar de oranje status "niet bereikbaar" gaat voor op de groene: een node kan online zijn en toch
-niet bereikbaar zijn met je huidige instellingen. Nodes die alleen via MQTT bekend zijn, worden nooit als niet bereikbaar getoond. De oranje
-status vereist dat je node firmware 2.8.1 of nieuwer heeft, de eerste release die meldt welke nodes hij heeft gehoord op zijn huidige
-LoRa-instellingen.
+Er is geen aparte status "weg", maar de oranje status "niet bereikbaar" gaat voor op de groene: een node kan online zijn en toch niet bereikbaar zijn met je huidige instellingen. Nodes die alleen via MQTT bekend zijn, en nodes die voor het laatst via de UDP-brug zijn gehoord, worden nooit als niet bereikbaar getoond. De oranje status vereist dat je node firmware 2.8.1 of nieuwer heeft, de eerste release die meldt welke nodes hij heeft gehoord op zijn huidige LoRa-instellingen.
 
 ### Batterijkleuren in de lijst
 
@@ -218,30 +215,29 @@ De sorteerknop aan het eind van het zoekveld opent een menu met de sorteeropties
 | **Onbekende tonen** | Toon nodes die nog geen gebruikersinfo hebben verstuurd. **Standaard aan**, zodat een node die werd gehoord voordat zijn info binnenkwam zichtbaar blijft; deze krijgen een badge die aangeeft dat ze onvolledig zijn, en kunnen niet direct worden berichtgestuurd totdat hun gebruikersinfo een publieke sleutel brengt, tenzij je eigen node een licentie heeft; dan accepteert alleen een node met licentie het bericht |
 | **Infrastructuur uitsluiten** | Verberg nodes met een infrastructuurrol (Router, Router Late, Client Base en verouderde Repeater-nodes) en elke node die geen berichten kan ontvangen, ongeacht zijn rol |
 | **MQTT uitsluiten** | Verberg nodes die alleen via de MQTT-internetbrug zijn gehoord |
-| **Niet-gehoorde nodes verbergen** | Verberg nodes die je eigen node niet heeft gehoord sinds zijn LoRa-instellingen zijn gewijzigd. Standaard uit, en het doet niets tenzij je node firmware 2.8.1 of nieuwer heeft |
+| **Niet-gehoorde nodes verbergen** | Verberg nodes waarvoor je node geen registratie heeft dat hij ze heeft gehoord op de huidige LoRa-instellingen. Standaard uit, en het doet niets tenzij je node firmware 2.8.1 of nieuwer heeft |
 | **Alleen ondertekend** | Toon alleen nodes wier ondertekende uitzendingen je node daadwerkelijk heeft gehoord en geverifieerd. Strenger dan het pictogram: een node op 2.8 wordt als ondertekend getoond op basis van zijn firmwareversie voordat er een ondertekende uitzending binnenkomt, en een contact dat persoonlijk op oudere firmware is geverifieerd, is helemaal niet ondertekend |
 | **Alleen versleuteld** | Toon nodes met een overeenkomende publieke sleutel in het bezit, de sleutel die een versleuteld direct bericht nodig heeft. Een node met een niet-overeenkomende sleutel wordt uitgesloten |
 | **Alleen genegeerde nodes tonen** | Vervang de lijst door de nodes die je hebt genegeerd. Alle andere nodes zijn verborgen zolang dit aan staat, en er verschijnt een banner bovenaan de lijst om je terug te brengen |
 
 ### Nodes die niet zijn gehoord op je huidige instellingen
 
-Wanneer de LoRa-instellingen van je node veranderen — een andere preset, regio of frequentiesleuf — blijven nodes die onder de oude instellingen zijn gehoord
-wel in de lijst staan, maar kunnen ze niet meer worden bereikt.
-Op firmware 2.8.1 of nieuwer markeert de app ze met een oranje tijd laatst gehoord en een doorgestreept signaalpictogram,
-en toont de app een banner bovenaan de lijst: **N nodes niet gehoord op je huidige LoRa-instellingen**. Het
-aantal laat je favorieten, je eigen node en nodes die alleen via MQTT zijn gehoord buiten beschouwing.
+Op firmware 2.8.1 of nieuwer onthoudt je node welke LoRa-instellingen hij gebruikte toen hij elke node voor het laatst via de lucht hoorde. Wanneer hij geen registratie heeft van het horen van een node op de instellingen die hij nu gebruikt, markeert de app die node met een oranje tijd laatst gehoord en een doorgestreept signaalpictogram. Een node wordt gemarkeerd wanneer je node:
 
-De banner biedt twee acties:
+- hem voor het laatst op andere instellingen heeft gehoord: een andere regio, preset of eigen modeminstellingen, frequentieslot, frequentie-overschrijving of naam van het primaire kanaal
+- hem voor het laatst heeft gehoord voordat hij firmware 2.8.1 draaide
+- hem nooit via LoRa heeft gehoord, tenzij hij via MQTT of de UDP-brug is gehoord
 
-- **Behouden** sluit de banner en laat elke node op zijn plaats. De app onthoudt de keuze voor elk van die nodes, zodat de banner alleen terugkomt
-  voor nodes die je nog niet hebt behouden. Een behouden node die je node opnieuw hoort, wordt vergeten en wordt na een latere wijziging van de
-  instellingen opnieuw geteld.
-- **Verwijderen** vraagt om bevestiging en verwijdert daarna elke node die de banner heeft geteld.
+De app kan niet zien welke van deze van toepassing is. Als je teruggaat naar eerdere instellingen, worden nodes die daarop voor het laatst zijn gehoord niet langer gemarkeerd.
 
-**Verwijderen** is een massaverwijdering en er is geen ongedaan maken, dus gebruik **Behouden** als je verwacht terug te schakelen naar de oude
-instellingen. Verwijderde nodes verschijnen weer als je node ze opnieuw hoort.
+Een banner bovenaan de lijst telt de gemarkeerde nodes: **Je node heeft geen registratie van het horen van N nodes op je huidige LoRa-instellingen.** Het aantal laat je favorieten, je eigen node, nodes die alleen via MQTT zijn gehoord en nodes die voor het laatst via de UDP-brug zijn gehoord buiten beschouwing. De banner biedt twee acties:
 
-De schakelaar **Niet-gehoorde nodes verbergen** doet hetzelfde verbergen zonder iets te verwijderen.
+- **Behouden** sluit de banner en laat elke node op zijn plaats. De app onthoudt de keuze voor elk van die nodes, zodat de banner alleen terugkomt voor nodes die je niet hebt behouden. Een behouden node die je node weer hoort, wordt vergeten en opnieuw geteld als hij later wordt gemarkeerd.
+- **Verwijderen** vraagt om bevestiging en verwijdert daarna elke node die de banner heeft geteld uit de app en van je node.
+
+**Verwijderen** kan niet ongedaan worden gemaakt, dus gebruik **Behouden** als je verwacht terug te gaan naar eerdere instellingen. Een verwijderde node komt terug als je node hem weer hoort.
+
+Het filter **Niet-gehoorde nodes verbergen** verbergt de gemarkeerde nodes zonder iets te verwijderen.
 
 ### Sorteeropties
 

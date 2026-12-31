@@ -3349,8 +3349,10 @@
     <string name="nodes_empty_searching_hint">Bližnja vozlišča se bodo prikazala, ko bodo odkrita.</string>
     <string name="nodes_empty_searching_title">Iskanje vozlišč</string>
     <string name="nodes_queued_for_deletion">%1$d vozlišč v čakalni vrsti za brisanje:</string>
-    <string name="nodes_unheard_banner">%1$d vozlišč ni slišanih pri trenutnih nastavitvah LoRa</string>
-    <string name="nodes_unheard_banner_one">1 vozlišče ni slišano pri trenutnih nastavitvah LoRa</string>
+    <string name="nodes_unheard_banner">%1$d vozlišč: vaš radio nima zapisa, da bi jih slišal pri trenutnih nastavitvah LoRa</string>
+    <string name="nodes_unheard_banner_detail">Odstranitev jih izbriše iz aplikacije in vašega radia.</string>
+    <string name="nodes_unheard_banner_detail_one">Odstranitev jo izbriše iz aplikacije in vašega radia.</string>
+    <string name="nodes_unheard_banner_one">1 vozlišče: vaš radio nima zapisa, da bi ga slišal pri trenutnih nastavitvah LoRa</string>
     <string name="nodes_unheard_keep">Ohrani</string>
     <string name="noise_floor">Raven šuma</string>
     <string name="noise_floor_definition">Ozadje RF šuma, izmerjeno z radijskim sprejemnikom. Nižje vrednosti običajno pomenijo tišje okolje sprejemnika; -90 dBm je referenčna točka za velik promet, ne trdna meja napake.</string>
@@ -4491,10 +4493,10 @@
     <string name="remove_ignored">Odstrani iz ignoriranih</string>
     <string name="remove_layer">Odstrani plast</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d vozlišče bo odstranjeno s seznama, dokler vaše vozlišče znova ne prejme njegovih podatkov.</item>
-        <item quantity="two">%1$d vozlišči bosta odstranjeni s seznama, dokler vaše vozlišče znova ne prejme njunih podatkov.</item>
-        <item quantity="few">%1$d vozlišča bodo odstranjena s seznama, dokler vaše vozlišče znova ne prejme njihovih podatkov.</item>
-        <item quantity="other">%1$d vozlišč bo odstranjenih s seznama, dokler vaše vozlišče znova ne prejme njihovih podatkov.</item>
+        <item quantity="one">%1$d vozlišče bo izbrisano iz aplikacije in vašega radia. Tega ni mogoče razveljaviti. Vrne se, če ga vaš radio spet sliši.</item>
+        <item quantity="two">%1$d vozlišči bosta izbrisani iz aplikacije in vašega radia. Tega ni mogoče razveljaviti. Vrneta se, če ju vaš radio spet sliši.</item>
+        <item quantity="few">%1$d vozlišča bodo izbrisana iz aplikacije in vašega radia. Tega ni mogoče razveljaviti. Vrnejo se, če jih vaš radio spet sliši.</item>
+        <item quantity="other">%1$d vozlišč bo izbrisanih iz aplikacije in vašega radia. Tega ni mogoče razveljaviti. Vrnejo se, če jih vaš radio spet sliši.</item>
     </plurals>
     <string name="reply">Odgovori</string>
     <string name="replying_to">Odgovarjanje na %1$s</string>

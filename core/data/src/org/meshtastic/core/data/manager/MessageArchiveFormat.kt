@@ -28,6 +28,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import org.meshtastic.core.repository.MessageArchiveConfig
 
@@ -245,7 +246,9 @@ internal fun parseArchiveMarkdown(content: String, fileName: String): List<Archi
 /** The exact time of a line, read in [zone]; null when the date or the time is not valid. */
 internal fun ArchiveLine.millis(zone: TimeZone): Long? = runCatching {
     val clock = if (time.length == "00:00".length) "$time:00" else time
-    LocalDateTime(LocalDate.parse(date), LocalTime.parse(clock)).toInstant(zone).toEpochMilliseconds()
+    LocalDateTime(LocalDate.parse(date), LocalTime.parse(clock))
+        .toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
+        .toEpochMilliseconds()
 }
     .getOrNull()
 

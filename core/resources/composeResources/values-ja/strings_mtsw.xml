@@ -2482,8 +2482,10 @@
     <string name="node_silence_test_notification">監視テスト: %1$s が %2$s 沈黙しています</string>
     <string name="node_sort_presence">活動順（お気に入りが上）</string>
     <string name="node_status_summary">ステータス文</string>
-    <string name="nodes_unheard_banner">現在のLoRa設定では %1$d 件のノードが受信されていません</string>
-    <string name="nodes_unheard_banner_one">現在のLoRa設定では1件のノードが受信されていません</string>
+    <string name="nodes_unheard_banner">現在のLoRa設定では、ご使用のノードが受信した記録のないノードが %1$d 件あります</string>
+    <string name="nodes_unheard_banner_one">現在のLoRa設定では、ご使用のノードが受信した記録のないノードが1件あります</string>
+    <string name="nodes_unheard_banner_detail">「削除」を押すと、アプリとご使用のノードからそれらが削除されます。</string>
+    <string name="nodes_unheard_banner_detail_one">「削除」を押すと、アプリとご使用のノードからそれが削除されます。</string>
     <string name="nodes_unheard_keep">保持</string>
     <string name="noise_floor">ノイズフロア</string>
     <string name="not_now">今はしない</string>
@@ -3500,8 +3502,8 @@
     <string name="remote_shell_status_opening">セッションを開いています…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s、往復の応答時間 %2$d ms</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d 個のノードは、ご使用のノードが再びデータを受信するまで、リストから削除されます。</item>
-        <item quantity="other">%1$d 個のノードは、ご使用のノードが再びデータを受信するまで、リストから削除されます。</item>
+        <item quantity="one">%1$d 個のノードは、アプリとご使用のノードから削除されます。この操作は元に戻せません。ご使用のノードが再びデータを受信すると戻ります。</item>
+        <item quantity="other">%1$d 個のノードは、アプリとご使用のノードから削除されます。この操作は元に戻せません。ご使用のノードが再びデータを受信すると、ノードは戻ります。</item>
     </plurals>
     <string name="report_done_computer">パッケージ（%1$s KB）は次の場所に保存されました：%2$s（通常はダウンロード）。ファイルを選択したフォルダーとグループが開きました。そこにファイルをドラッグするか、自分で添付してください。</string>
     <string name="report_done_phone">パッケージ（%1$s KB）の準備ができ、選んだアプリで開きました。そこでグループのチャットを選び、ファイルを送信してください。コピーは次の場所にあります：%2$s。</string>

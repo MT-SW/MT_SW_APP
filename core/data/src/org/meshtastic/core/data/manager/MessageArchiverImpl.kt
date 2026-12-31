@@ -35,6 +35,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
 import okio.ByteString.Companion.toByteString
@@ -152,7 +153,7 @@ class MessageArchiverImpl(
 
     /** File name → content, for the messages of today and yesterday. */
     private suspend fun buildFiles(config: MessageArchiveConfig): Map<String, String> {
-        val zone = TimeZone.currentSystemDefault()
+        val zone = TimeZoneContext.System.currentTimeZone()
         val today = Instant.fromEpochMilliseconds(nowMillis).toLocalDateTime(zone).date
         val days = setOf(today.toString(), today.minus(1, DateTimeUnit.DAY).toString())
         val unknown = getStringSuspend(Res.string.unknown_username)
@@ -286,7 +287,7 @@ class MessageArchiverImpl(
         val channels: Map<Int, String>,
         val slotByName: Map<String, Int>,
     ) {
-        val zone: TimeZone = TimeZone.currentSystemDefault()
+        val zone: TimeZone = TimeZoneContext.System.currentTimeZone()
         val knownNodes by lazy { nodes.nodeDBbyNum.value.values.toList() }
         val myNode by lazy { nodes.nodeDBbyNum.value[myNodeNum] }
         val seen = mutableMapOf<String, MutableSet<String>>()

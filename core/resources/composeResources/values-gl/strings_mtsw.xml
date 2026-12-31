@@ -3349,8 +3349,10 @@
     <string name="nodes_empty_searching_hint">Os nodos próximos aparecerán aquí a medida que se descubran.</string>
     <string name="nodes_empty_searching_title">Buscando nodos</string>
     <string name="nodes_queued_for_deletion">%1$d nodos na cola para eliminar:</string>
-    <string name="nodes_unheard_banner">%1$d nodos non escoitados coa configuración LoRa actual</string>
-    <string name="nodes_unheard_banner_one">1 nodo non escoitado coa configuración LoRa actual</string>
+    <string name="nodes_unheard_banner">O teu radio non ten constancia de ter escoitado %1$d nodos coa configuración LoRa actual.</string>
+    <string name="nodes_unheard_banner_one">O teu radio non ten constancia de ter escoitado 1 nodo coa configuración LoRa actual.</string>
+    <string name="nodes_unheard_banner_detail">Eliminar borra eses nodos da aplicación e do teu radio.</string>
+    <string name="nodes_unheard_banner_detail_one">Eliminar borra ese nodo da aplicación e do teu radio.</string>
     <string name="nodes_unheard_keep">Conservar</string>
     <string name="noise_floor">Nivel de ruído</string>
     <string name="noise_floor_definition">O ruído de fondo de RF medido polo receptor do radio. Os valores máis baixos adoitan indicar un entorno máis tranquilo para o receptor; -90 dBm é un punto de referencia de tráfico intenso, non un límite de fallo.</string>
@@ -4483,8 +4485,8 @@
     <string name="remove_ignored">Eliminar da lista de ignorados</string>
     <string name="remove_layer">Eliminar capa</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nodo eliminarase da lista, ata que o teu nodo reciba de novo datos del.</item>
-        <item quantity="other">%1$d nodos eliminaranse da lista, ata que o teu nodo reciba de novo datos deles.</item>
+        <item quantity="one">%1$d nodo eliminarase da aplicación e do teu radio. Non se pode desfacer. O nodo volve se o teu radio o escoita de novo.</item>
+        <item quantity="other">%1$d nodos eliminaranse da aplicación e do teu radio. Non se pode desfacer. Un nodo volve se o teu radio o escoita de novo.</item>
     </plurals>
     <string name="replace">Substituír</string>
     <string name="reply">Responder</string>

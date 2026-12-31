@@ -52,7 +52,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import okio.BufferedSink
 import okio.ByteString.Companion.decodeBase64
@@ -536,7 +536,8 @@ open class MetricsViewModel(
                 append(header)
                 rows.forEach { item ->
                     val dt =
-                        Instant.fromEpochSeconds(epochSeconds(item)).toLocalDateTime(TimeZone.currentSystemDefault())
+                        Instant.fromEpochSeconds(epochSeconds(item))
+                            .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
                     append("${csvRow(dt.date, dt.time)},${rowMapper(item)}\n")
                 }
             }

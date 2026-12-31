@@ -2,7 +2,7 @@
 title: Nodos
 parent: Guía de usuario
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Visualización: **Páxinas** (unha páxina de cada vez; as páxinas cambian soas
 |-------|---------|
 | Hora do último escoitado en verde | Nodo escoitado nas últimas 2 horas |
 | Hora do último escoitado normal | Nodo non escoitado desde hai máis de 2 horas |
-| Hora do último escoitado en laranxa cunha icona de sinal tachada | Non escoitado desde que cambiaron os axustes LoRa do teu nodo, polo que non se pode chegar a el desde aquí |
+| Hora do último escoitado en laranxa cunha icona de sinal tachada | O teu radio non ten constancia de ter escoitado este nodo coa configuración LoRa actual |
 | Nome tachado | Nodo que ignoraches |
 | ⭐ Favorito | Nodo que marcaches como favorito. |
 
-Non hai un nivel «ausente» aparte, pero o estado laranxa de non alcanzable ten prioridade sobre o verde:
-un nodo pode estar en liña e seguir sendo inalcanzable cos teus axustes actuais. Os nodos coñecidos só
-por MQTT nunca se mostran como non alcanzables. O estado laranxa necesita que o teu nodo teña
-firmware 2.8.1 ou posterior, a primeira versión que informa de que nodos escoitou cos seus axustes LoRa actuais.
+Non hai un nivel «ausente» aparte, pero o estado laranxa de inalcanzable ten prioridade sobre o verde: un nodo pode estar en liña e seguir sendo inalcanzable cos teus axustes actuais. Os nodos coñecidos só por MQTT e os nodos escoitados por última vez a través da ponte UDP nunca se mostran como inalcanzables. O estado laranxa require que o teu nodo teña firmware 2.8.1 ou posterior, a primeira versión que informa de que nodos escoitou coa súa configuración LoRa actual.
 
 ### Cores da batería na lista
 
@@ -218,30 +215,29 @@ O botón de ordenar ao final do campo de busca abre un menú con as opcións de 
 | **Incluír descoñecidos** | Mostra os nodos que aínda non enviaron información de usuario. **Activado por defecto**, así que un nodo escoitado antes de que chegue a súa información segue visible; estes levan un distintivo que indica que está incompleto, e non se lles pode enviar mensaxe directa ata que a súa información de usuario traia unha clave pública, salvo que o teu nodo teña licenza, e entón só un nodo con licenza acepta a mensaxe |
 | **Excluír infraestrutura** | Oculta os nodos de función de infraestrutura (Router, Router tardío, Cliente base e os nodos Repetidor antigos) e calquera nodo ao que non se pode enviar mensaxe, sexa cal sexa a súa función |
 | **Excluír MQTT** | Oculta os nodos escoitados só a través da ponte de internet MQTT |
-| **Ocultar nodos non escoitados** | Oculta os nodos que o teu propio nodo non escoitou desde que cambiaron os seus axustes LoRa. Desactivado por defecto, e non fai nada salvo que o teu nodo teña firmware 2.8.1 ou posterior |
+| **Ocultar nodos non escoitados** | Oculta os nodos dos que o teu radio non ten constancia de escoitar coa configuración LoRa actual. Desactivado por defecto, e non fai nada salvo que o teu nodo teña firmware 2.8.1 ou posterior |
 | **Só asinados** | Mostra só os nodos cuxas emisións asinadas o teu nodo escoitou e verificou de verdade. Máis estrito que a icona: un nodo 2.8 aparece como asinado pola súa versión de firmware antes de que chegue ningunha emisión asinada, e un contacto verificado en persoa en firmware anterior non está asinado de ningún xeito |
 | **Só cifrados** | Mostra os nodos con clave pública coincidente gardada, a clave que necesita unha mensaxe directa cifrada. Exclúese un nodo con clave non coincidente |
 | **Mostrar só nodos ignorados** | Substitúe a lista polos nodos que ignoraches. Todos os demais nodos ocúltanse mentres isto está activo, e aparece un aviso na parte superior da lista para volver |
 
 ### Nodos non escoitados cos teus axustes actuais
 
-Cando cambian os axustes LoRa do teu nodo — un preset, rexión ou slot de frecuencia distinto —
-os nodos escoitados cos axustes anteriores seguen na lista pero xa non se pode chegar a eles. Con firmware
-2.8.1 ou posterior, a aplicación márcaos cunha hora do último escoitado en laranxa e unha icona de sinal
-tachada, e mostra un aviso na parte superior da lista: **N nodos non escoitados cos teus axustes LoRa actuais**.
-O conto deixa fóra os teus favoritos, o teu propio nodo e os nodos escoitados só por MQTT.
+No firmware 2.8.1 ou posterior, o teu radio lembra que configuración LoRa usaba a última vez que escoitou cada nodo polo aire. Cando non ten constancia de ter escoitado un nodo coa configuración que usa agora, a aplicación marca ese nodo cunha hora de último escoitado en laranxa e unha icona de sinal tachada. Un nodo márcase cando o teu radio:
 
-O aviso ofrece dúas accións:
+- o escoitou por última vez con outra configuración: outra rexión, preset ou axustes de modem personalizados, slot de frecuencia, forzado de frecuencia ou nome do canal principal
+- o escoitou por última vez antes de que executase o firmware 2.8.1
+- nunca o escoitou por LoRa, salvo que se escoitase por MQTT ou pola ponte UDP
 
-- **Manter** descarta o aviso e deixa todos os nodos no seu sitio. A aplicación lembra a escolla para
-  cada un deses nodos, así que o aviso só volve para os nodos que non mantiveches. Un nodo
-  mantido que o teu nodo volve escoitar esquécese, e cóntase de novo despois dun cambio de axustes posterior.
-- **Eliminar** pídeche confirmación e despois borra todos os nodos que contaba o aviso.
+A aplicación non pode saber cal destes casos se aplica. Se volves a axustes anteriores, os nodos escoitados por última vez con eles deixan de estar marcados.
 
-**Eliminar** é un borrado masivo e non hai desfacer, así que usa **Manter** se esperas
-volver aos axustes anteriores. Os nodos eliminados reaparecen se o teu nodo os volve escoitar.
+Un aviso na parte superior da lista conta os nodos marcados: **O teu radio non ten constancia de ter escoitado N nodos coa configuración LoRa actual.** A conta exclúe os teus favoritos, o teu propio nodo, os nodos escoitados só por MQTT e os nodos escoitados por última vez pola ponte UDP. O aviso ofrece dúas accións:
 
-O filtro **Ocultar nodos non escoitados** fai a mesma ocultación sen borrar nada.
+- **Conservar** pecha o aviso e deixa todos os nodos no seu sitio. A aplicación lembra a elección de cada un deses nodos, así que o aviso só volve para os nodos que non conservaches. Un nodo conservado que o teu radio volve escoitar esquécese, e contarase de novo se se marca despois.
+- **Eliminar** pide confirmación e logo borra da aplicación e do teu radio todos os nodos que contaba o aviso.
+
+**Eliminar** non se pode desfacer, así que usa **Conservar** se prevés volver aos axustes anteriores. Un nodo eliminado volve se o teu radio o escoita de novo.
+
+O filtro **Ocultar nodos non escoitados** oculta os nodos marcados sen borrar nada.
 
 ### Opcións de ordenación
 

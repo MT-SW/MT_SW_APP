@@ -2464,8 +2464,10 @@
     <string name="node_silence_test_notification">Prova sorveglianza: %1$s è silenzioso da %2$s</string>
     <string name="node_sort_presence">Per attività (preferiti in cima)</string>
     <string name="node_status_summary">Testo di stato</string>
-    <string name="nodes_unheard_banner">%1$d nodi non uditi con le impostazioni LoRa attuali</string>
-    <string name="nodes_unheard_banner_one">1 nodo non udito con le impostazioni LoRa attuali</string>
+    <string name="nodes_unheard_banner">La tua radio non ha alcuna traccia di aver sentito %1$d nodi con le impostazioni LoRa attuali.</string>
+    <string name="nodes_unheard_banner_one">La tua radio non ha alcuna traccia di aver sentito 1 nodo con le impostazioni LoRa attuali.</string>
+    <string name="nodes_unheard_banner_detail">Elimina li cancella dall’app e dalla tua radio.</string>
+    <string name="nodes_unheard_banner_detail_one">Elimina lo cancella dall’app e dalla tua radio.</string>
     <string name="nodes_unheard_keep">Mantieni</string>
     <string name="noise_floor">Livello di rumore</string>
     <string name="not_now">Non ora</string>
@@ -3468,8 +3470,8 @@
     <string name="remote_shell_status_opening">Apertura sessione…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s, tempo di andata e ritorno %2$d ms</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nodo verrà rimosso dalla lista finché il tuo nodo non riceverà di nuovo dati da lui.</item>
-        <item quantity="other">%1$d nodi verranno rimossi dalla lista finché il tuo nodo non riceverà di nuovo dati da loro.</item>
+        <item quantity="one">%1$d nodo verrà eliminato dall’app e dalla tua radio. Non si può annullare. Il nodo torna se la tua radio lo sente di nuovo.</item>
+        <item quantity="other">%1$d nodi verranno eliminati dall’app e dalla tua radio. Non si può annullare. Un nodo torna se la tua radio lo sente di nuovo.</item>
     </plurals>
     <string name="report_done_computer">Il pacchetto (%1$s KB) è salvato in: %2$s (di solito in Download). Si sono aperti la cartella con il file selezionato e il gruppo: trascina lì il file oppure allegalo tu.</string>
     <string name="report_done_phone">Il pacchetto (%1$s KB) è pronto e aperto nell'app scelta: scegli lì la chat di gruppo e invia il file. Una copia si trova in: %2$s.</string>

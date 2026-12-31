@@ -2,7 +2,7 @@
 title: Noduri
 parent: Ghidul utilizatorului
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Afișare: **Pagini** (câte o pagină pe rând; paginile se schimbă singure, ia
 |-------|---------|
 | Ora ultimei auzirii în verde | Nodul a fost auzit în ultimele 2 ore |
 | Ora ultimei auzirii simplă | Nodul nu a fost auzit de peste 2 ore |
-| Ora ultimei auzirii în portocaliu, cu pictograma semnalului tăiată | Nu a fost auzit de la schimbarea setărilor LoRa ale nodului dvs., deci nu poate fi atins de aici |
+| Ora ultimei auzirii în portocaliu, cu pictograma semnalului tăiată | Nodul dvs. nu are nicio înregistrare că a auzit acest nod cu setările LoRa actuale |
 | Nume tăiat | Nod pe care l-ați ignorat |
 | ⭐ Favorit | Nod pe care l-ați marcat ca favorit. |
 
-Nu există un nivel separat pentru „plecat”, dar starea portocalie de neatins are prioritate față de cea verde: un nod poate fi online și totuși de neatins cu setările actuale. Nodurile cunoscute doar prin MQTT nu sunt niciodată arătate ca de neatins. Starea portocalie necesită ca nodul dvs. să ruleze firmware 2.8.1 sau mai nou, prima versiune care raportează ce noduri a auzit cu setările LoRa actuale.
+Nu există un nivel separat pentru „plecat”, dar starea portocalie de neatins are prioritate față de cea verde: un nod poate fi online și totuși de neatins cu setările actuale. Nodurile cunoscute doar prin MQTT și nodurile auzite ultima dată prin puntea UDP nu sunt niciodată arătate ca de neatins. Starea portocalie necesită ca nodul dvs. să ruleze firmware 2.8.1 sau mai nou, prima versiune care raportează ce noduri a auzit cu setările LoRa actuale.
 
 ### Culorile bateriei din listă
 
@@ -215,23 +215,29 @@ Butonul de sortare de la capătul câmpului de căutare deschide un meniu cu op�
 | **Include necunoscute** | Arată nodurile care nu au trimis încă informațiile utilizatorului. **Activat implicit**, ca un nod auzit înainte să sosească informațiile sale să rămână vizibil; acestea au o insignă care marchează că sunt incomplete și nu li se poate trimite mesaj direct până când informațiile utilizatorului nu aduc o cheie publică, cu excepția cazului în care nodul dvs. este licențiat, iar atunci mesajul îl acceptă doar un nod licențiat |
 | **Exclude infrastructura** | Ascunde nodurile cu rol de infrastructură (Router, Router Late, Client Base și nodurile vechi Repeater) și orice nod căruia nu i se poate trimite mesaj, indiferent de rol |
 | **Exclude MQTT** | Ascunde nodurile auzite doar prin puntea MQTT de internet |
-| **Ascunde nodurile nemaiauzite** | Ascunde nodurile pe care nodul dvs. nu le-a auzit de la schimbarea setărilor LoRa. Dezactivat implicit și nu face nimic dacă nodul dvs. nu rulează firmware 2.8.1 sau mai nou |
+| **Ascunde nodurile nemaiauzite** | Ascunde nodurile pe care nodul dvs. nu are nicio înregistrare că le-a auzit cu setările LoRa actuale. Implicit dezactivat și nu face nimic decât dacă nodul dvs. rulează firmware 2.8.1 sau mai nou |
 | **Doar semnate** | Arată doar nodurile ale căror difuzări semnate le-a auzit și verificat efectiv nodul dvs. Mai strict decât pictograma: un nod pe 2.8 apare semnat după versiunea sa de firmware înainte să sosească vreo difuzare semnată, iar un contact verificat față în față pe un firmware mai vechi nu este semnat deloc |
 | **Doar criptate** | Arată nodurile pentru care există o cheie publică potrivită, cheia de care are nevoie un mesaj direct criptat. Un nod cu nepotrivire de chei este exclus |
 | **Arată doar nodurile ignorate** | Înlocuiește lista cu nodurile pe care le-ați ignorat. Toate celelalte noduri sunt ascunse cât timp este activat, iar în partea de sus a listei apare un banner care vă duce înapoi |
 
 ### Noduri nemaiauzite cu setările curente
 
-Când setările LoRa ale nodului dvs. se schimbă — un alt preset, regiune sau slot de frecvență — nodurile auzite cu setările vechi rămân în listă, dar nu mai pot fi atinse. Pe firmware 2.8.1 sau mai nou, aplicația le marchează cu ora ultimei auziri portocalie și cu pictograma semnalului tăiată și arată un banner în partea de sus a listei: **N noduri nemaiauzite cu setările LoRa actuale**. Numărul nu include favoritele dvs., nodul dvs. și nodurile auzite doar prin MQTT.
+Pe firmware 2.8.1 sau mai nou, nodul dvs. ține minte ce setări LoRa folosea când a auzit ultima dată fiecare nod prin aer. Când nu are nicio înregistrare că a auzit un nod cu setările pe care le folosește acum, aplicația marchează nodul cu o oră a ultimei auziri în portocaliu și cu pictograma semnalului tăiată. Un nod este marcat când nodul dvs.:
 
-Bannerul oferă două acțiuni:
+- l-a auzit ultima dată cu alte setări: altă regiune, alt preset sau setări modem personalizate, slot de frecvență, modificare a frecvenței sau nume al canalului principal
+- l-a auzit ultima dată înainte să ruleze firmware 2.8.1
+- nu l-a auzit niciodată prin LoRa, cu excepția cazului în care a fost auzit prin MQTT sau puntea UDP
 
-- **Păstrează** închide bannerul și lasă fiecare nod la locul său. Aplicația reține alegerea pentru fiecare dintre acele noduri, deci bannerul revine doar pentru nodurile pe care nu le-ați păstrat. Un nod păstrat pe care nodul dvs. îl aude din nou este uitat și este numărat din nou după o schimbare ulterioară a setărilor.
-- **Șterge** vă cere confirmare, apoi șterge fiecare nod numărat de banner.
+Aplicația nu poate ști care dintre acestea se aplică. Dacă reveniți la setările anterioare, nodurile auzite ultima dată cu ele nu mai sunt marcate.
 
-**Șterge** este o ștergere în masă și nu există anulare, deci folosiți **Păstrează** dacă așteptați să reveniți la setările vechi. Nodurile șterse reapar dacă nodul dvs. le aude din nou.
+Un banner din partea de sus a listei numără nodurile marcate: **Nodul dvs. nu are nicio înregistrare că a auzit N noduri cu setările LoRa actuale.** Numărul nu include favoritele, nodul dvs., nodurile auzite doar prin MQTT și nodurile auzite ultima dată prin puntea UDP. Bannerul oferă două acțiuni:
 
-Filtrul **Ascunde nodurile nemaiauzite** face aceeași ascundere fără să șteargă nimic.
+- **Păstrează** închide bannerul și lasă fiecare nod la locul său. Aplicația reține alegerea pentru fiecare dintre acele noduri, deci bannerul revine doar pentru nodurile pe care nu le-ați păstrat. Un nod păstrat pe care nodul dvs. îl aude din nou este uitat și este numărat din nou dacă este marcat mai târziu.
+- **Șterge** cere confirmare, apoi șterge din aplicație și de pe nodul dvs. fiecare nod numărat de banner.
+
+**Șterge** nu poate fi anulată, așa că folosiți **Păstrează** dacă așteptați să reveniți la setările anterioare. Un nod șters revine dacă nodul dvs. îl aude din nou.
+
+Filtrul **Ascunde nodurile nemaiauzite** ascunde nodurile marcate fără să șteargă nimic.
 
 ### Opțiuni de sortare
 

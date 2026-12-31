@@ -2571,8 +2571,10 @@
     <string name="node_silence_test_notification">Тест на стража: %1$s мълчи от %2$s</string>
     <string name="node_sort_presence">По активност (любимите най-горе)</string>
     <string name="node_status_summary">Текст на статуса</string>
-    <string name="nodes_unheard_banner">%1$d възела не са чути при текущите ви LoRa настройки</string>
-    <string name="nodes_unheard_banner_one">1 възел не е чут при текущите ви LoRa настройки</string>
+    <string name="nodes_unheard_banner">Радиото ви няма запис, че е чуло %1$d възела при текущите ви LoRa настройки.</string>
+    <string name="nodes_unheard_banner_one">Радиото ви няма запис, че е чуло 1 възел при текущите ви LoRa настройки.</string>
+    <string name="nodes_unheard_banner_detail">„Изтрий“ ги премахва от приложението и от радиото ви.</string>
+    <string name="nodes_unheard_banner_detail_one">„Изтрий“ го премахва от приложението и от радиото ви.</string>
     <string name="nodes_unheard_keep">Запази</string>
     <string name="noise_floor">Ниво на шума</string>
     <string name="noise_floor_definition">Фоновият RF шум, измерен от радиоприемника. По-ниските стойности обикновено означават по-тиха среда за приемника; -90 dBm е ориентир за голям трафик, а не твърд праг за повреда.</string>
@@ -3577,8 +3579,8 @@
     <string name="remote_shell_status_opening">Отваряне на сесията…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s, време за отговор %2$d ms</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d възел ще бъде премахнат от списъка ви, докато вашият възел не получи отново данни от него.</item>
-        <item quantity="other">%1$d възела ще бъдат премахнати от списъка ви, докато вашият възел не получи отново данни от тях.</item>
+        <item quantity="one">%1$d възел ще бъде изтрит от приложението и от радиото ви. Това не може да се отмени. Възелът се връща, ако радиото ви го чуе отново.</item>
+        <item quantity="other">%1$d възела ще бъдат изтрити от приложението и от радиото ви. Това не може да се отмени. Възелите се връщат, ако радиото ви ги чуе отново.</item>
     </plurals>
     <string name="report_done_computer">Пакетът (%1$s KB) е записан в: %2$s (обикновено в Изтеглени). Отвориха се папката с избрания файл и групата: пренесете файла там или го прикачете сами.</string>
     <string name="report_done_phone">Пакетът (%1$s KB) е готов и отворен в избраното приложение: изберете там груповия чат и изпратете файла. Копие се намира в: %2$s.</string>

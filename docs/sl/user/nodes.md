@@ -2,7 +2,7 @@
 title: Vozlišča
 parent: Uporabniški priročnik
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Prikaz: **Strani** (ena stran naenkrat; strani se menjajo same, z vlečenjem lev
 |-------|---------|
 | Zelen čas zadnjega sprejema | Vozlišče slišano v zadnjih 2 urah |
 | Navaden čas zadnjega sprejema | Vozlišča ni bilo slišati več kot 2 uri |
-| Oranžen čas zadnjega sprejema z prečrtano ikono signala | Od sprememb LoRa nastavitev vašega vozlišča ni bilo slišati, zato od tu ni dosegljivo |
+| Oranžen čas zadnjega sprejema z prečrtano ikono signala | Vaš radio nima zapisa, da bi to vozlišče slišal pri trenutnih nastavitvah LoRa |
 | Prečrtano ime | Vozlišče, ki ste ga prezrli |
 | ⭐ Priljubljeno | Vozlišče, ki ste ga označili kot priljubljenega. |
 
-Ločene stopnje »odsoten« ni, vendar oranžno stanje nedosegljivosti prevlada nad zelenim: vozlišče je lahko na spletu in hkrati nedosegljivo pri vaših trenutnih nastavitvah. Vozlišča, ki jih poznamo samo prek MQTT, nikoli niso prikazana kot nedosegljiva. Oranžno stanje zahteva firmware vašega vozlišča 2.8.1 ali novejši, prvo izdajo, ki poroča, katera vozlišča je slišala pri trenutnih LoRa nastavitvah.
+Ločene stopnje »odsoten« ni, vendar oranžno stanje nedosegljivosti prevlada nad zelenim: vozlišče je lahko na spletu in hkrati nedosegljivo pri vaših trenutnih nastavitvah. Vozlišča, ki jih poznamo samo prek MQTT, in vozlišča, nazadnje slišana prek UDP mostu, nikoli niso prikazana kot nedosegljiva. Oranžno stanje zahteva firmware vašega vozlišča 2.8.1 ali novejši, prvo izdajo, ki poroča, katera vozlišča je slišala pri trenutnih LoRa nastavitvah.
 
 ### Barve baterije na seznamu
 
@@ -215,21 +215,27 @@ Gumb za razvrščanje na koncu iskalnega polja odpre meni z možnostmi razvršč
 | **Vključi neznana** | Prikaže vozlišča, ki še niso poslala uporabniških podatkov. **Privzeto vklopljeno**, da vozlišče, slišano pred prihodom podatkov, ostane vidno; ta nosijo značko nepopolnosti in jim ni mogoče poslati neposrednega sporočila, dokler njihovi uporabniški podatki ne prinesejo javnega ključa, razen če je vaše vozlišče licencirano, in tedaj sprejme sporočilo samo licencirano vozlišče |
 | **Izključi infrastrukturo** | Skrije vozlišča z vlogo infrastrukture (Router, Router Late, Client Base in zastarela vozlišča Repeater) ter vsako vozlišče, kateremu ni mogoče poslati sporočila, ne glede na vlogo |
 | **Izključi MQTT** | Skrije vozlišča, slišana samo prek internetnega mostu MQTT |
-| **Skrij neslišana vozlišča** | Skrije vozlišča, ki jih vaše vozlišče od sprememb LoRa nastavitev ni slišalo. Privzeto izklopljeno in nič ne naredi, dokler vaše vozlišče ne uporablja firmwarea 2.8.1 ali novejšega |
+| **Skrij neslišana vozlišča** | Skrije vozlišča, za katera vaš radio nima zapisa, da bi jih slišal pri trenutnih nastavitvah LoRa. Privzeto izklopljeno in nič ne naredi, dokler vaše vozlišče ne uporablja firmwarea 2.8.1 ali novejšega |
 | **Samo podpisana** | Prikaže samo vozlišča, katerih podpisane oddaje je vaše vozlišče dejansko slišalo in preverilo. Strožje od ikone: vozlišče na 2.8 je prikazano kot podpisano že po svoji različici firmwarea, preden prispe katera koli podpisana oddaja, stik, preverjen osebno na starejšem firmwareu, pa sploh ni podpisan |
 | **Samo šifrirana** | Prikaže vozlišča z ustreznim javnim ključem, ki ga šifrirano neposredno sporočilo potrebuje. Vozlišče z neujemanjem ključa je izključeno |
 | **Prikaži samo prezrta vozlišča** | Seznam zamenja z vozlišči, ki ste jih prezrli. Vsa druga vozlišča so medtem skrita, na vrhu seznama pa se prikaže traku, ki vas vrne nazaj |
 
 ### Vozlišča, neslišana pri vaših trenutnih nastavitvah
 
-Ko se LoRa nastavitve vašega vozlišča spremenijo — drugačna prednastavitev, regija ali frekvenčna reža — so vozlišča, slišana pri prejšnjih nastavitvah, še vedno na seznamu, vendar do njih ni več mogoče dostopati. Na firmwareu 2.8.1 ali novejšem jih aplikacija označi z oranžnim časom zadnjega sprejema in prečrtano ikono signala ter na vrhu seznama prikaže trak: **N vozlišč ni bilo slišanih pri vaših trenutnih LoRa nastavitvah**. Število ne vključuje vaših priljubljenih, vašega vozlišča in vozlišč, slišanih samo prek MQTT.
+Na firmwareu 2.8.1 ali novejšem vaš radio hrani, s katerimi nastavitvami LoRa je nazadnje slišal vsako vozlišče po zraku. Če nima zapisa, da bi vozlišče slišal pri nastavitvah, ki jih uporablja zdaj, aplikacija to vozlišče označi z oranžnim časom zadnjega sprejema in prečrtano ikono signala. Vozlišče je označeno, če vaš radio:
 
-Trak ponuja dve dejanji:
+- ga je nazadnje slišal pri drugih nastavitvah: drugačna regija, prednastavitev ali nastavitve modema po meri, frekvenčna reža, preglasitev frekvence ali ime glavnega kanala,
+- ga je nazadnje slišal pred firmwareom 2.8.1,
+- ga še nikoli ni slišal prek LoRa, razen če je bilo slišano prek MQTT ali UDP mosta
 
-- **Ohrani** trak zapre in pusti vsa vozlišča na mestu. Aplikacija si izbiro zapomni za vsako od teh vozlišč, zato se trak vrne samo za vozlišča, ki jih niste ohranili. Ohranjeno vozlišče, ki ga vaše vozlišče spet sliši, se pozabi in se ob poznejši spremembi nastavitev znova šteje.
-- **Odstrani** zahteva potrditev, nato izbriše vsa vozlišča, ki jih trak šteje.
+Aplikacija ne more ugotoviti, kateri od teh primerov velja. Če se vrnete na prejšnje nastavitve, vozlišča, ki so bila nazadnje slišana pri njih, niso več označena.
 
-**Odstrani** je množično brisanje in ni razveljavitve, zato uporabite **Ohrani**, če pričakujete, da se boste vrnili k starim nastavitvam. Odstranjena vozlišča se ponovno pojavijo, če jih vaše vozlišče spet sliši.
+Trak na vrhu seznama šteje označena vozlišča: **Vaš radio nima zapisa, da bi N vozlišč slišal pri trenutnih nastavitvah LoRa.** Število ne vključuje vaših priljubljenih, vašega vozlišča, vozlišč, slišanih samo prek MQTT, in vozlišč, nazadnje slišanih prek UDP mosta. Trak ponuja dve dejanji:
+
+- **Ohrani** trak zapre in pusti vsa vozlišča na mestu. Aplikacija si izbiro zapomni za vsako od teh vozlišč, zato se trak vrne samo za vozlišča, ki jih niste ohranili. Ohranjeno vozlišče, ki ga vaš radio spet sliši, se pozabi in se ob poznejši označitvi znova šteje.
+- **Odstrani** zahteva potrditev, nato iz aplikacije in vašega radia izbriše vsa vozlišča, ki jih trak šteje.
+
+**Odstrani** ni mogoče razveljaviti, zato uporabite **Ohrani**, če pričakujete, da se boste vrnili k prejšnjim nastavitvam. Odstranjeno vozlišče se ponovno pojavi, če ga vaš radio spet sliši.
 
 Filter **Skrij neslišana vozlišča** opravi isto skrivanje, vendar ničesar ne izbriše.
 

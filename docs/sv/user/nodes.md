@@ -2,7 +2,7 @@
 title: Noder
 parent: Användarguide
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Bläddra, filtrera och sortera mesh-noder — visa detaljer, signalkvalitet, roller och snabbåtgärder.
 aliases:
   - node-list
@@ -51,12 +51,12 @@ Visning: **Sidor** (en sida i taget; sidorna byts av sig själva, och att svepa 
 |-------|---------|
 | Grön senast-hörd-tid | Noden hörd under de senaste 2 timmarna |
 | Vanlig senast-hörd-tid | Noden inte hörd på över 2 timmar |
-| Orange senast-hörd-tid med en överstruken signalikon | Inte hörd sedan din nods LoRa-inställningar ändrades, så den går inte att nå härifrån |
+| Orange senast-hörd-tid med en överstruken signalikon | Din radio har ingen registrering av att ha hört den här noden på sina nuvarande LoRa-inställningar |
 | Genomstruket namn | Nod du ignorerat |
 | ⭐ Favorit | Nod du markerat som favorit. |
 
 Det finns ingen separat nivå för "borta", men det orange otillgängliga läget har företräde framför det gröna:
-en nod kan vara online och ändå vara otillgänglig med dina nuvarande inställningar. Noder som bara är kända via MQTT
+en nod kan vara online och ändå vara otillgänglig med dina nuvarande inställningar. Noder som bara är kända via MQTT och noder som senast hörts via UDP-bryggan
 visas aldrig som otillgängliga. Det orange läget kräver att din nod kör firmware 2.8.1 eller nyare, den första versionen
 som rapporterar vilka noder den hört på sina nuvarande LoRa-inställningar.
 
@@ -218,30 +218,29 @@ Sorteringsknappen i slutet av sökfältet öppnar en meny med sorteringsalternat
 | **Inkludera okända** | Visa noder som inte har skickat användarinfo ännu. **På som standard**, så att en nod som hörts innan dess info kommer förblir synlig; dessa har en märkning som visar att de är ofullständiga, och de kan inte få direktmeddelanden förrän deras användarinfo ger en publik nyckel, om inte din egen nod är licensierad. Då tar bara en licensierad nod emot meddelandet |
 | **Uteslut infrastruktur** | Dölj infrastrukturnoder med roll (Router, Router Late, Client Base och äldre Repeater-noder) och alla noder som inte kan få meddelanden, oavsett roll |
 | **Uteslut MQTT** | Dölj noder som bara hörts via MQTT-internetbryggan |
-| **Dölj ohörda noder** | Dölj noder som din egen nod inte har hört sedan dess LoRa-inställningar ändrades. Av som standard, och gör ingenting om din nod inte kör firmware 2.8.1 eller nyare |
+| **Dölj ohörda noder** | Dölj noder som din radio inte har någon registrering av att ha hört på sina nuvarande LoRa-inställningar. Av som standard, och gör ingenting om din nod inte kör firmware 2.8.1 eller nyare |
 | **Endast signerade** | Visa bara noder vars signerade sändningar din nod faktiskt har hört och verifierat. Strängare än ikonen: en nod på 2.8 visas som signerad utifrån sin firmwareversion innan någon signerad sändning anländer, och en kontakt som verifierats personligen på äldre firmware är inte signerad alls |
 | **Endast krypterade** | Visa noder med en matchande publik nyckel sparad, den nyckel ett krypterat direktmeddelande behöver. En nod med nyckelavvikelse utesluts |
 | **Visa bara ignorerade noder** | Ersätt listan med de noder du ignorerat. Alla andra noder döljs medan detta är på, och en banderoll överst i listan tar dig tillbaka |
 
 ### Noder som inte hörts på dina nuvarande inställningar
 
-När din nods LoRa-inställningar ändras — en annan preset, region eller frekvensplats — finns noder som hörts under de gamla inställningarna kvar i listan,
-men de går inte längre att nå. På firmware 2.8.1 eller nyare markerar appen dem med en orange senast-hörd-tid
-och en överstruken signalikon,
-och visar en banderoll överst i listan: **N noder hördes inte på dina nuvarande LoRa-inställningar**. Antalet utelämnar dina favoriter,
-din egen nod och noder som bara hörts via MQTT.
+På firmware 2.8.1 eller nyare minns din radio vilka LoRa-inställningar den använde när den senast hörde varje nod över luften. När den inte har någon registrering av att ha hört en nod på de inställningar den använder nu, markerar appen noden med en orange senast-hörd-tid och en överstruken signalikon. En nod markeras när din radio:
 
-Banderollen erbjuder två åtgärder:
+- senast hörde den på andra inställningar: en annan region, preset eller egna modeminställningar, frekvensplats, frekvensöverskrivning eller primärt kanalnamn,
+- senast hörde den innan den körde firmware 2.8.1,
+- aldrig hört den via LoRa, om den inte hörts via MQTT eller UDP-bryggan
 
-- **Behåll** stänger banderollen och lämnar alla noder kvar. Appen kommer ihåg valet för var och en av dessa noder, så banderollen
-  återkommer bara för noder du inte behållit. En behållen nod som din nod hör igen glöms, och räknas igen efter en senare
-  ändring av inställningarna.
-- **Ta bort** ber om bekräftelse och raderar sedan alla noder som banderollen räknade.
+Appen kan inte avgöra vilket av dessa som gäller. Om du går tillbaka till tidigare inställningar markeras inte längre de noder som senast hördes på dem.
 
-**Ta bort** är en massradering och det finns ingen ångra, så använd **Behåll** om du förväntar dig att byta tillbaka till de gamla inställningarna.
-Borttagna noder dyker upp igen om din nod hör dem igen.
+En banderoll överst i listan räknar de markerade noderna: **Din radio har ingen registrering av att ha hört N noder på sina nuvarande LoRa-inställningar.** Antalet utelämnar dina favoriter, din egen nod, noder som bara hörts via MQTT och noder som senast hördes via UDP-bryggan. Banderollen erbjuder två åtgärder:
 
-Filtret **Dölj ohörda noder** gör samma döljning utan att radera något.
+- **Behåll** stänger banderollen och lämnar alla noder kvar. Appen kommer ihåg valet för var och en av dessa noder, så banderollen återkommer bara för noder du inte behållit. En behållen nod som din radio hör igen glöms, och räknas igen om den markeras senare.
+- **Ta bort** ber om bekräftelse och raderar sedan från appen och din radio alla noder som banderollen räknade.
+
+**Ta bort** går inte att ångra, så använd **Behåll** om du förväntar dig att byta tillbaka till tidigare inställningar. En borttagen nod återkommer om din radio hör den igen.
+
+Filtret **Dölj ohörda noder** döljer de markerade noderna utan att radera något.
 
 ### Sorteringsalternativ
 

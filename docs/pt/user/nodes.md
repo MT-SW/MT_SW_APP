@@ -2,7 +2,7 @@
 title: Nós
 parent: Guia do utilizador
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Ver, filtrar e ordenar os nós da mesh — ver detalhes, qualidade do sinal, funções e ações rápidas.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Apresentação: **Páginas** (uma página de cada vez; as páginas mudam sozinha
 |-------|---------|
 | Hora do último contacto a verde | Nó ouvido nas últimas 2 horas |
 | Hora do último contacto normal | Nó não ouvido há mais de 2 horas |
-| Hora do último contacto a laranja com ícone de sinal riscado | Não ouvido desde que as definições LoRa do seu nó mudaram, por isso não é alcançável a partir daqui |
+| Hora do último contacto a laranja com ícone de sinal riscado | O seu nó não tem registo de ter ouvido este nó com as definições LoRa atuais |
 | Nome riscado | Nó que ignorou |
 | ⭐ Favorito | Nó que marcou como favorito. |
 
-Não existe um nível separado para "ausente", mas o estado laranja de inalcançável tem prioridade sobre o verde:
-um nó pode estar online e ainda assim ser inalcançável com as definições atuais. Os nós conhecidos
-apenas por MQTT nunca são mostrados como inalcançáveis. O estado laranja exige que o seu nó tenha firmware 2.8.1
-ou mais recente, a primeira versão que indica quais os nós que ouviu com as definições LoRa atuais.
+Não existe um nível separado para "ausente", mas o estado laranja de inalcançável tem prioridade sobre o verde: um nó pode estar online e ainda assim ser inalcançável com as definições atuais. Os nós conhecidos apenas por MQTT, e os nós ouvidos pela última vez através da ponte UDP, nunca são mostrados como inalcançáveis. O estado laranja exige que o seu nó tenha firmware 2.8.1 ou mais recente, a primeira versão que indica quais os nós que ouviu com as definições LoRa atuais.
 
 ### Cores da bateria na lista
 
@@ -218,30 +215,29 @@ O botão de ordenação no fim do campo de pesquisa abre um menu com as opções
 | **Incluir desconhecidos** | Mostra nós que ainda não enviaram informação de utilizador. **Ativo por omissão**, para que um nó ouvido antes de a sua informação chegar continue visível; estes têm uma marca a indicar que estão incompletos, e não podem receber mensagens diretas até a sua informação de utilizador trazer uma chave pública, a não ser que o seu nó seja licenciado, e nesse caso só um nó licenciado aceita a mensagem |
 | **Excluir infraestrutura** | Oculta os nós com função de infraestrutura (Repetidor, Repetidor Tardio, Cliente Base e nós Retransmissor antigos) e qualquer nó a quem não se possa enviar mensagens, seja qual for a função |
 | **Excluir MQTT** | Oculta os nós ouvidos apenas através da ponte de internet MQTT |
-| **Ocultar nós não ouvidos** | Oculta os nós que o seu próprio nó não ouviu desde que as suas definições LoRa mudaram. Desativado por omissão, e não faz nada a não ser que o seu nó tenha firmware 2.8.1 ou mais recente |
+| **Ocultar nós não ouvidos** | Oculta os nós que o seu nó não tem registo de ter ouvido com as definições LoRa atuais. Desativado por predefinição, e não faz nada a menos que o seu nó tenha firmware 2.8.1 ou mais recente |
 | **Só assinados** | Mostra apenas os nós cujas emissões assinadas o seu nó realmente ouviu e verificou. Mais rigoroso do que o ícone: um nó na 2.8 aparece como assinado pela versão do firmware antes de chegar qualquer emissão assinada, e um contacto verificado pessoalmente em firmware mais antigo não fica assinado |
 | **Só cifrados** | Mostra os nós com uma chave pública correspondente guardada, a chave de que uma mensagem direta cifrada precisa. Um nó com chave que não corresponde fica excluído |
 | **Mostrar só nós ignorados** | Substitui a lista pelos nós que ignorou. Todos os outros ficam ocultos enquanto esta opção estiver ativa, e aparece um aviso no topo da lista para voltar atrás |
 
 ### Nós não ouvidos com as definições LoRa atuais
 
-Quando as definições LoRa do seu nó mudam — um predefinido, região ou slot de frequência diferente — os nós ouvidos com as definições antigas continuam na lista,
-mas já não podem ser alcançados. No firmware 2.8.1 ou mais recente,
-a aplicação marca-os com uma hora de último contacto laranja
-e um ícone de sinal riscado, e mostra um aviso no topo da lista: **N nós não ouvidos com as suas definições LoRa atuais**.
-A contagem deixa de fora os seus favoritos, o seu próprio nó e os nós ouvidos apenas por MQTT.
+Com firmware 2.8.1 ou mais recente, o seu nó recorda as definições LoRa que usava quando ouviu pela última vez cada nó pelo ar. Quando não tem registo de ter ouvido um nó com as definições que usa agora, a aplicação marca esse nó com uma hora do último contacto a laranja e um ícone de sinal riscado. Um nó é marcado quando o seu nó:
 
-O aviso oferece duas ações:
+- o ouviu pela última vez com outras definições: outra região, predefinição ou definições de modem personalizadas, slot de frequência, substituição de frequência ou nome do canal principal
+- o ouviu pela última vez antes de correr o firmware 2.8.1
+- nunca o ouviu por LoRa, a não ser que tenha sido ouvido por MQTT ou pela ponte UDP
 
-- **Manter** fecha o aviso e deixa todos os nós no lugar. A aplicação guarda a escolha para cada um desses nós,
-  por isso o aviso só volta para nós que ainda não manteve. Um nó mantido que o seu nó volta a ouvir é esquecido,
-  e volta a ser contado após uma mudança posterior nas definições.
-- **Remover** pede confirmação e depois apaga todos os nós contados no aviso.
+A aplicação não consegue saber qual destes casos se aplica. Se voltar a definições anteriores, os nós ouvidos pela última vez com elas deixam de estar marcados.
 
-**Remover** é uma eliminação em massa e não há como desfazer, por isso use **Manter** se esperar voltar às definições antigas.
-Os nós removidos voltam a aparecer se o seu nó os voltar a ouvir.
+Um aviso no topo da lista conta os nós marcados: **O seu nó não tem registo de ter ouvido N nós com as suas definições LoRa atuais.** A contagem deixa de fora os seus favoritos, o seu próprio nó, os nós ouvidos apenas por MQTT e os nós ouvidos pela última vez pela ponte UDP. O aviso oferece duas ações:
 
-O filtro **Ocultar nós não ouvidos** faz a mesma ocultação sem apagar nada.
+- **Manter** fecha o aviso e deixa todos os nós no lugar. A aplicação guarda a escolha de cada um desses nós, por isso o aviso só volta para os nós que não mantiver. Um nó mantido que o seu nó volta a ouvir é esquecido e volta a ser contado se for marcado mais tarde.
+- **Remover** pede confirmação e depois elimina da aplicação e do seu nó todos os nós que o aviso contou.
+
+**Remover** não pode ser desfeito, por isso use **Manter** se esperar voltar a definições anteriores. Um nó removido volta se o seu nó o ouvir novamente.
+
+O filtro **Ocultar nós não ouvidos** oculta os nós marcados sem eliminar nada.
 
 ### Opções de ordenação
 

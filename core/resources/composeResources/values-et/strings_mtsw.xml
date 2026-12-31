@@ -2348,8 +2348,10 @@
     <string name="node_silence_test_notification">Valvuri test: %1$s on vaikinud %2$s</string>
     <string name="node_sort_presence">Aktiivsuse järgi (lemmikud ees)</string>
     <string name="node_status_summary">Staatuse tekst</string>
-    <string name="nodes_unheard_banner">%1$d sõlme pole praeguste LoRa seadetega kuulda</string>
-    <string name="nodes_unheard_banner_one">1 sõlm pole praeguste LoRa seadetega kuulda</string>
+    <string name="nodes_unheard_banner">Sinu raadio pole praeguste LoRa seadetega kuulnud %1$d sõlme.</string>
+    <string name="nodes_unheard_banner_one">Sinu raadio pole praeguste LoRa seadetega kuulnud 1 sõlme.</string>
+    <string name="nodes_unheard_banner_detail">Eemalda kustutab need rakendusest ja sinu raadiolt.</string>
+    <string name="nodes_unheard_banner_detail_one">Eemalda kustutab selle rakendusest ja sinu raadiolt.</string>
     <string name="nodes_unheard_keep">Jäta alles</string>
     <string name="noise_floor">Müratase</string>
     <string name="notification_permission_blocked_notice">Teavitused on välja lülitatud ja Android ei küsi uuesti. Lülita need rakenduse seadetes sisse, et saada teateid uutest sõnumitest ja hoiatustest.</string>
@@ -3334,8 +3336,8 @@
     <string name="remote_shell_status_opening">Avan sessiooni…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s, %2$d ms ringreis</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d sõlm eemaldatakse sinu loendist, kuni sinu sõlm saab sellelt uuesti andmeid.</item>
-        <item quantity="other">%1$d sõlme eemaldatakse sinu loendist, kuni sinu sõlm saab neilt uuesti andmeid.</item>
+        <item quantity="one">%1$d sõlm kustutatakse rakendusest ja sinu raadiolt. Seda ei saa tagasi võtta. Sõlm ilmub uuesti, kui sinu raadio seda uuesti kuuleb.</item>
+        <item quantity="other">%1$d sõlme kustutatakse rakendusest ja sinu raadiolt. Seda ei saa tagasi võtta. Sõlm ilmub uuesti, kui sinu raadio neid uuesti kuuleb.</item>
     </plurals>
     <string name="report_done_computer">Pakk (%1$s KB) on salvestatud kausta: %2$s (tavaliselt Allalaadimised). Avanes kaust valitud failiga ja grupp: lohista fail sinna või lisa see ise.</string>
     <string name="report_done_phone">Pakk (%1$s KB) on valmis ja avatud valitud rakenduses: vali seal grupivestlus ja saada fail. Koopia asub: %2$s.</string>

@@ -3391,8 +3391,10 @@
     <string name="nodes_empty_searching_hint">ستظهر العقد القريبة هنا عند اكتشافها.</string>
     <string name="nodes_empty_searching_title">جارٍ البحث عن العقد</string>
     <string name="nodes_queued_for_deletion">%1$d عقد في قائمة الحذف:</string>
-    <string name="nodes_unheard_banner">%1$d عقد لم تُسمع منذ تغيير إعدادات LoRa</string>
-    <string name="nodes_unheard_banner_one">عقدة واحدة لم تُسمع منذ تغيير إعدادات LoRa</string>
+    <string name="nodes_unheard_banner">لا يوجد لدى جهازك سجل باستماع %1$d عقد على إعدادات LoRa الحالية.</string>
+    <string name="nodes_unheard_banner_one">لا يوجد لدى جهازك سجل باستماع عقدة واحدة على إعدادات LoRa الحالية.</string>
+    <string name="nodes_unheard_banner_detail">«إزالة» تحذف العقد من التطبيق ومن جهازك.</string>
+    <string name="nodes_unheard_banner_detail_one">«إزالة» تحذف العقدة من التطبيق ومن جهازك.</string>
     <string name="nodes_unheard_keep">احتفظ</string>
     <string name="nodes_unheard_remove">إزالة</string>
     <string name="noise_floor">مستوى الضوضاء</string>
@@ -4558,12 +4560,12 @@
     <string name="remove_layer">إزالة الطبقة</string>
     <string name="remove_node_text">ستُزال هذه العقدة من قائمتك حتى يستلم جهازك بياناتها من جديد.</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">ستُزال %1$d عقدة من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
-        <item quantity="other">ستُزال %1$d عقد من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
-        <item quantity="zero">ستُزال %1$d عقدة من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
-        <item quantity="two">ستُزال %1$d عقدتان من قائمتك حتى يستلم جهازك بياناتهما من جديد.</item>
-        <item quantity="few">ستُزال %1$d عقد من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
-        <item quantity="many">ستُزال %1$d عقدة من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
+        <item quantity="one">ستُحذف %1$d عقدة من التطبيق ومن جهازك. لا يمكن التراجع عن ذلك. تعود العقدة إذا سمعها جهازك مجدداً.</item>
+        <item quantity="other">ستُحذف %1$d عقدة من التطبيق ومن جهازك. لا يمكن التراجع عن ذلك. تعود العقدة إذا سمعها جهازك مجدداً.</item>
+        <item quantity="zero">ستُحذف %1$d عقدة من التطبيق ومن جهازك. لا يمكن التراجع عن ذلك. تعود العقدة إذا سمعها جهازك مجدداً.</item>
+        <item quantity="two">ستُحذف %1$d عقدتان من التطبيق ومن جهازك. لا يمكن التراجع عن ذلك. تعود العقدتان إذا سمعهما جهازك مجدداً.</item>
+        <item quantity="few">ستُحذف %1$d عقد من التطبيق ومن جهازك. لا يمكن التراجع عن ذلك. تعود العقد إذا سمعها جهازك مجدداً.</item>
+        <item quantity="many">ستُحذف %1$d عقدة من التطبيق ومن جهازك. لا يمكن التراجع عن ذلك. تعود العقدة إذا سمعها جهازك مجدداً.</item>
     </plurals>
     <string name="reply">رد</string>
     <string name="replying_to">الرد على %1$s</string>

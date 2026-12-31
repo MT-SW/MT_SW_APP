@@ -3327,8 +3327,10 @@
     <string name="nodes_empty_searching_hint">Ne ki toupre yo pral parèt la a mezi yo dekouvri.</string>
     <string name="nodes_empty_searching_title">Ap chèche ne</string>
     <string name="nodes_queued_for_deletion">%1$d ne nan lis pou efase:</string>
-    <string name="nodes_unheard_banner">%1$d ne pa tande depi chanje paramèt LoRa yo</string>
-    <string name="nodes_unheard_banner_one">1 ne pa tande depi chanje paramèt LoRa yo</string>
+    <string name="nodes_unheard_banner">Radyo ou a pa gen dosye ke li tande %1$d node ak paramèt LoRa aktyèl li yo.</string>
+    <string name="nodes_unheard_banner_one">Radyo ou a pa gen dosye ke li tande 1 node ak paramèt LoRa aktyèl li yo.</string>
+    <string name="nodes_unheard_banner_detail">Retire a efase yo nan aplikasyon an ak nan radyo ou a.</string>
+    <string name="nodes_unheard_banner_detail_one">Retire a efase li nan aplikasyon an ak nan radyo ou a.</string>
     <string name="nodes_unheard_keep">Kenbe</string>
     <string name="noise_floor">Nivo bri a</string>
     <string name="noise_floor_definition">Bri RF anba a ki mezire pa resepteur radyo a. Pi ba valè yo anjeneral vle di anviwònman resepteur a pi trankil; -90 dBm se yon pwen referans pou gwo trafik, pa yon limit erè di.</string>
@@ -4459,8 +4461,8 @@
     <string name="remove_ignored">Retire nan lis inyore a</string>
     <string name="remove_layer">Retire kouch la</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d ne pral retire nan lis ou jouk ne ou a resevwa done de li ankò.</item>
-        <item quantity="other">%1$d ne pral retire nan lis ou jouk ne ou a resevwa done de yo ankò.</item>
+        <item quantity="one">%1$d node pral efase nan aplikasyon an ak nan radyo ou a. Sa pa ka anile. Node a retounen si radyo ou a tande li ankò.</item>
+        <item quantity="other">%1$d node yo pral efase nan aplikasyon an ak nan radyo ou a. Sa pa ka anile. Yon node retounen si radyo ou a tande li ankò.</item>
     </plurals>
     <string name="reply">Reponn</string>
     <string name="replying_to">Ap reponn %1$s</string>

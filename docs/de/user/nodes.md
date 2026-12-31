@@ -2,7 +2,7 @@
 title: Knoten
 parent: Benutzerhandbuch
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Mesh-Knoten durchsuchen, filtern und sortieren — Details, Signalqualität, Rollen und Schnellaktionen ansehen.
 aliases:
   - node-list
@@ -51,12 +51,12 @@ Anzeige: **Seiten** (eine Seite gleichzeitig; die Seiten wechseln von selbst, un
 |-------|---------|
 | Grüne Zeit „zuletzt gehört" | Knoten innerhalb der letzten 2 Stunden gehört |
 | Normale Zeit „zuletzt gehört" | Knoten seit über 2 Stunden nicht gehört |
-| Orange Zeit „zuletzt gehört" mit durchgestrichenem Signalsymbol | Seit den LoRa-Einstellungen deines Knotens nicht gehört, daher von hier aus nicht erreichbar |
+| Orange Zeit „zuletzt gehört" mit durchgestrichenem Signalsymbol | Dein Radio hat keine Aufzeichnung, dass es diesen Knoten mit den aktuellen LoRa-Einstellungen gehört hat, daher von hier aus nicht erreichbar |
 | Durchgestrichener Name | Knoten, den du ignoriert hast |
 | ⭐ Favorit | Knoten, den du als Favorit markiert hast. |
 
 Es gibt keine eigene Stufe „abwesend", aber der orange Status „nicht erreichbar" hat Vorrang vor dem grünen: Ein Knoten kann online sein und trotzdem mit deinen aktuellen Einstellungen nicht erreichbar.
-Nur über MQTT bekannte Knoten werden nie als nicht erreichbar angezeigt.
+Nur über MQTT bekannte Knoten und Knoten, die zuletzt über die UDP-Brücke gehört wurden, werden nie als nicht erreichbar angezeigt.
 Der orange Status setzt voraus, dass dein Knoten Firmware 2.8.1 oder neuer hat,
 die erste Version, die meldet, welche Knoten sie mit ihren aktuellen LoRa-Einstellungen gehört hat.
 
@@ -218,30 +218,29 @@ Die Sortierschaltfläche am Ende des Suchfelds öffnet ein Menü mit den Sortier
 | **Unbekannte einschließen** | Zeigt Knoten, die noch keine Benutzerinfo gesendet haben. **Standardmäßig an**, damit ein Knoten sichtbar bleibt, der gehört wurde, bevor seine Info eintraf; diese tragen ein Abzeichen, das sie als unvollständig kennzeichnet, und können keine Direktnachricht erhalten, bis ihre Benutzerinfo einen öffentlichen Schlüssel liefert, außer dein eigener Knoten ist lizenziert — dann nimmt nur ein lizenzierter Knoten die Nachricht an |
 | **Infrastruktur ausschließen** | Blendet Knoten mit Infrastrukturrolle aus (Router, Router Late, Client Base und veraltete Repeater-Knoten) sowie jeden Knoten, dem keine Nachricht gesendet werden kann, unabhängig von seiner Rolle |
 | **MQTT ausschließen** | Blendet Knoten aus, die nur über die MQTT-Internetbrücke gehört wurden |
-| **Nicht gehörte Knoten ausblenden** | Blendet Knoten aus, die dein Knoten seit der Änderung seiner LoRa-Einstellungen nicht gehört hat. Standardmäßig aus, und ohne Wirkung, solange dein Knoten nicht Firmware 2.8.1 oder neuer hat |
+| **Nicht gehörte Knoten ausblenden** | Blendet Knoten aus, zu denen dein Radio keine Aufzeichnung hat, dass es sie mit den aktuellen LoRa-Einstellungen gehört hat. Standardmäßig aus, und ohne Wirkung, solange dein Knoten nicht Firmware 2.8.1 oder neuer hat |
 | **Nur signierte** | Zeigt nur Knoten, deren signierte Sendungen dein Knoten tatsächlich gehört und verifiziert hat. Strenger als das Symbol: Ein Knoten mit 2.8 wird anhand seiner Firmware-Version als signiert angezeigt, bevor eine signierte Sendung eintrifft, und ein persönlich verifizierter Kontakt auf älterer Firmware ist gar nicht signiert |
 | **Nur verschlüsselte** | Zeigt Knoten mit einem passenden gespeicherten öffentlichen Schlüssel, den eine verschlüsselte Direktnachricht braucht. Ein Knoten mit Schlüsselkonflikt wird ausgeschlossen |
 | **Nur ignorierte Knoten anzeigen** | Ersetzt die Liste durch die Knoten, die du ignoriert hast. Alle anderen Knoten sind bei aktivem Schalter ausgeblendet, und oben in der Liste erscheint ein Banner, das dich zurückbringt |
 
 ### Knoten, die auf deinen aktuellen Einstellungen nicht gehört wurden
 
-Wenn sich die LoRa-Einstellungen deines Knotens ändern — eine andere Voreinstellung, Region oder Frequenzposition —,
-bleiben Knoten, die unter den alten Einstellungen gehört wurden, in der Liste, sind aber nicht mehr erreichbar.
-Bei Firmware 2.8.1 oder neuer markiert die App sie mit einer orangen Zeit „zuletzt gehört" und einem durchgestrichenen Signalsymbol
-und zeigt oben in der Liste ein Banner: **N Knoten nicht auf deinen aktuellen LoRa-Einstellungen gehört**. Die Zählung lässt
-Favoriten, deinen eigenen Knoten und nur über MQTT gehörte Knoten aus.
+Bei Firmware 2.8.1 oder neuer merkt sich dein Radio, mit welchen LoRa-Einstellungen es jeden Knoten zuletzt über die Luft gehört hat. Hat dein Radio keine Aufzeichnung, dass es einen Knoten mit den Einstellungen gehört hat, die es jetzt verwendet, markiert die App diesen Knoten mit einer orangen Zeit „zuletzt gehört“ und einem durchgestrichenen Signalsymbol. Ein Knoten wird markiert, wenn dein Radio:
 
-Das Banner bietet zwei Aktionen:
+- ihn zuletzt mit anderen Einstellungen gehört hat: eine andere Region, Voreinstellung oder eigene Modem-Einstellungen, Frequenzslot, Frequenzüberschreibung oder den Namen des Hauptkanals
+- ihn zuletzt gehört hat, bevor es Firmware 2.8.1 hatte
+- ihn nie über LoRa gehört hat, außer er wurde über MQTT oder die UDP-Brücke gehört
 
-- **Behalten** schließt das Banner und lässt jeden Knoten an seinem Platz. Die App merkt sich die Wahl für jeden dieser Knoten,
-  daher kehrt das Banner nur für Knoten zurück, die du nicht behalten hast.
-  Ein behaltener Knoten, den dein Knoten erneut hört, wird vergessen und nach einer späteren Einstellungsänderung wieder gezählt.
-- **Entfernen** fragt nach Bestätigung und löscht dann jeden Knoten, den das Banner gezählt hat.
+Die App kann nicht erkennen, welcher dieser Fälle zutrifft. Wenn du zu früheren Einstellungen zurückkehrst, werden die Knoten, die dort zuletzt gehört wurden, nicht mehr markiert.
 
-**Entfernen** ist ein Massenlöschvorgang ohne Rückgängig,
-daher verwende **Behalten**, wenn du erwartest, zu den alten Einstellungen zurückzuwechseln. Entfernte Knoten erscheinen wieder, wenn dein Knoten sie erneut hört.
+Ein Banner oben in der Liste zählt die markierten Knoten: **Ihr Radio hat keine Aufzeichnung, dass es N Knoten mit den aktuellen LoRa-Einstellungen gehört hat.** Die Zählung lässt deine Favoriten, deinen eigenen Knoten, nur über MQTT gehörte Knoten und Knoten aus, die zuletzt über die UDP-Brücke gehört wurden. Das Banner bietet zwei Aktionen:
 
-Der Filter **Nicht gehörte Knoten ausblenden** blendet auf dieselbe Weise aus, löscht aber nichts.
+- **Behalten** blendet das Banner aus und lässt alle Knoten an ihrem Platz. Die App merkt sich die Wahl für jeden dieser Knoten, daher erscheint das Banner nur noch für Knoten, die du nicht behalten hast. Ein behaltener Knoten, den dein Radio wieder hört, wird vergessen und beim späteren Markieren erneut gezählt.
+- **Entfernen** fragt nach einer Bestätigung und löscht dann jeden Knoten, den das Banner gezählt hat, aus der App und von deinem Radio.
+
+**Entfernen** kann nicht rückgängig gemacht werden, verwende daher **Behalten**, wenn du zu früheren Einstellungen zurückkehren willst. Ein entfernter Knoten kehrt zurück, wenn dein Radio ihn wieder hört.
+
+Der Filter **Nicht gehörte Knoten ausblenden** blendet die markierten Knoten aus, ohne etwas zu löschen.
 
 ### Sortieroptionen
 

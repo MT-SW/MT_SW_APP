@@ -2730,8 +2730,10 @@
     <string name="node_sort_presence">За активністю (спочатку вибрані)</string>
     <string name="node_status_summary">Текст статусу</string>
     <string name="nodes_at_this_location">Вузли в цьому місці</string>
-    <string name="nodes_unheard_banner">%1$d вузлів не чуються за поточними налаштуваннями LoRa</string>
-    <string name="nodes_unheard_banner_one">1 вузол не чується за поточними налаштуваннями LoRa</string>
+    <string name="nodes_unheard_banner">Ваше радіо не має запису про прийом сигналу від %1$d вузлів за поточними налаштуваннями LoRa.</string>
+    <string name="nodes_unheard_banner_detail">Видалення стирає їх з додатка і з вашого радіо.</string>
+    <string name="nodes_unheard_banner_detail_one">Видалення стирає його з додатка і з вашого радіо.</string>
+    <string name="nodes_unheard_banner_one">Ваше радіо не має запису про прийом сигналу від 1 вузла за поточними налаштуваннями LoRa.</string>
     <string name="nodes_unheard_keep">Залишити</string>
     <string name="noise_floor_definition">Фоновий радіошум, який вимірює приймач пристрою. Нижчі значення зазвичай означають тихіше оточення приймача; -90 dBm — це орієнтир для великого трафіку, а не жорсткий поріг помилки.</string>
     <string name="noise_floor_no_reading">Рівень шуму: немає показань</string>
@@ -3744,10 +3746,10 @@
     <string name="remotely_administrating">"[Віддалено] %1$s"</string>
     <string name="remove_filter">Видалити фільтр</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d вузол буде видалено зі списку, доки ваш вузол знову не отримає від нього дані.</item>
-        <item quantity="few">%1$d вузли буде видалено зі списку, доки ваш вузол знову не отримає від них дані.</item>
-        <item quantity="many">%1$d вузлів буде видалено зі списку, доки ваш вузол знову не отримає від них дані.</item>
-        <item quantity="other">%1$d вузлів буде видалено зі списку, доки ваш вузол знову не отримає від них дані.</item>
+        <item quantity="one">%1$d вузол буде видалено з додатка та з вашого радіо. Це не можна скасувати. Вузол повернеться, якщо ваше радіо знову його почує.</item>
+        <item quantity="few">%1$d вузли будуть видалені з додатка та з вашого радіо. Це не можна скасувати. Вузли повернуться, якщо ваше радіо знову їх почує.</item>
+        <item quantity="many">%1$d вузлів буде видалено з додатка та з вашого радіо. Це не можна скасувати. Вузли повернуться, якщо ваше радіо знову їх почує.</item>
+        <item quantity="other">%1$d вузлів буде видалено з додатка та з вашого радіо. Це не можна скасувати. Вузли повернуться, якщо ваше радіо знову їх почує.</item>
     </plurals>
     <string name="report_done_computer">Пакет (%1$s КБ) збережено в: %2$s (зазвичай у «Завантаженнях»). Відкрилися папка з вибраним файлом і група: перетягніть туди цей файл або прикріпіть його самостійно.</string>
     <string name="report_done_phone">Пакет (%1$s КБ) готовий і відкритий у вибраному застосунку: оберіть там груповий чат і надішліть файл. Копія збережена в: %2$s.</string>

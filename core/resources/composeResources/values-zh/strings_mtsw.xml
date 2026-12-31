@@ -2448,8 +2448,10 @@
     <string name="node_silence_test_notification">看门狗测试：%1$s 已静默 %2$s</string>
     <string name="node_sort_presence">按活跃度（收藏的在前）</string>
     <string name="node_status_summary">状态文本</string>
-    <string name="nodes_unheard_banner">%1$d 个节点自上次更改当前 LoRa 设置后未听到</string>
-    <string name="nodes_unheard_banner_one">1 个节点自上次更改当前 LoRa 设置后未听到</string>
+    <string name="nodes_unheard_banner">您的设备在当前 LoRa 设置下没有听到过 %1$d 个节点的记录。</string>
+    <string name="nodes_unheard_banner_detail">移除会将它们从应用和您的设备中删除。</string>
+    <string name="nodes_unheard_banner_detail_one">移除会将它从应用和您的设备中删除。</string>
+    <string name="nodes_unheard_banner_one">您的设备在当前 LoRa 设置下没有听到过 1 个节点的记录。</string>
     <string name="nodes_unheard_keep">保留</string>
     <string name="noise_floor">底噪</string>
     <string name="not_now">暂不</string>
@@ -3451,8 +3453,8 @@
     <string name="remote_shell_status_opening">正在打开会话…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s，往返时间 %2$d 毫秒</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d 个节点将从您的列表中移除，直到您的节点再次收到它的数据。</item>
-        <item quantity="other">%1$d 个节点将从您的列表中移除，直到您的节点再次收到它们的数据。</item>
+        <item quantity="one">%1$d 个节点将从应用和您的设备中删除。此操作无法撤销。若您的设备再次听到该节点，它会重新出现。</item>
+        <item quantity="other">%1$d 个节点将从应用和您的设备中删除。此操作无法撤销。若您的设备再次听到它们，节点会重新出现。</item>
     </plurals>
     <string name="report_done_computer">数据包（%1$s KB）已保存到：%2$s（通常在“下载”中）。已打开并选中该文件的文件夹及群组：请将文件拖到那里，或自行附加。</string>
     <string name="report_done_phone">数据包（%1$s KB）已准备好并在所选应用中打开：请在那里选择群聊并发送文件。副本保存在：%2$s。</string>

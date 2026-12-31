@@ -9,6 +9,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- **Neslyšené uzly.** Pruh i dialog odstranění nyní říkají, že uzly se smažou z aplikace i z rádia. Uzly slyšené přes UDP most už nejsou označeny jako neslyšené.
 - Popisy pinů a součástí ve zvětšeném zobrazení: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Popisy pinů a součástí ve zvětšeném zobrazení: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Popisy pinů a součástí ve zvětšeném zobrazení: ESP32 DevKit (DIY), Feather nRF52840.

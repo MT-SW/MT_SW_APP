@@ -3023,8 +3023,10 @@
     <string name="nodes_empty_disconnected_hint">Conecte un dispositivo para descubrir los nodos cercanos.</string>
     <string name="nodes_empty_searching_hint">Los nodos cercanos aparecerán aquí a medida que se descubran.</string>
     <string name="nodes_empty_searching_title">Buscando nodos</string>
-    <string name="nodes_unheard_banner">%1$d nodos no escuchados con su configuración LoRa actual</string>
-    <string name="nodes_unheard_banner_one">1 nodo no escuchado con su configuración LoRa actual</string>
+    <string name="nodes_unheard_banner">Su radio no tiene registro de haber escuchado %1$d nodos con su configuración LoRa actual.</string>
+    <string name="nodes_unheard_banner_one">Su radio no tiene registro de haber escuchado 1 nodo con su configuración LoRa actual.</string>
+    <string name="nodes_unheard_banner_detail">«Quitar» los elimina de la aplicación y de su radio.</string>
+    <string name="nodes_unheard_banner_detail_one">«Quitar» lo elimina de la aplicación y de su radio.</string>
     <string name="nodes_unheard_keep">Conservar</string>
     <string name="noise_floor">Nivel de ruido</string>
     <string name="noise_floor_definition">El ruido de RF de fondo medido por el receptor del dispositivo. Los valores más bajos suelen indicar un entorno de recepción más tranquilo; -90 dBm es un punto de referencia de mucho tráfico, no un umbral de fallo.</string>
@@ -4095,8 +4097,8 @@
     <string name="remote_shell_subtitle_round_trip">%1$s, tiempo de ida y vuelta %2$d ms</string>
     <string name="remove_filter">Quitar filtro</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nodo se eliminará de su lista hasta que su nodo vuelva a recibir datos de él.</item>
-        <item quantity="other">%1$d nodos se eliminarán de su lista hasta que su nodo vuelva a recibir datos de ellos.</item>
+        <item quantity="one">%1$d nodo se eliminará de la aplicación y de su radio. Esto no se puede deshacer. Volverá si su radio lo vuelve a escuchar.</item>
+        <item quantity="other">%1$d nodos se eliminarán de la aplicación y de su radio. Esto no se puede deshacer. Un nodo vuelve si su radio lo vuelve a escuchar.</item>
     </plurals>
     <string name="report_done_computer">El paquete (%1$s KB) se guardó en: %2$s (normalmente en Descargas). Se han abierto la carpeta con el archivo seleccionado y el grupo: arrastre allí el archivo o adjúntelo usted mismo.</string>
     <string name="report_done_phone">El paquete (%1$s KB) está listo y abierto en la aplicación elegida: elija allí el chat del grupo y envíe el archivo. Una copia está en: %2$s.</string>

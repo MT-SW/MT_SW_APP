@@ -2788,8 +2788,10 @@
     <string name="nodes_empty_searching_hint">Os nós próximos aparecerão aqui à medida que forem descobertos.</string>
     <string name="nodes_empty_searching_title">A procurar nós</string>
     <string name="nodes_queued_for_deletion">%1$d nós em fila para eliminar:</string>
-    <string name="nodes_unheard_banner">%1$d nós não ouvidos com as suas definições LoRa atuais</string>
-    <string name="nodes_unheard_banner_one">1 nó não ouvido com as suas definições LoRa atuais</string>
+    <string name="nodes_unheard_banner">O seu nó não tem registo de ter ouvido %1$d nós com as suas definições LoRa atuais.</string>
+    <string name="nodes_unheard_banner_one">O seu nó não tem registo de ter ouvido 1 nó com as suas definições LoRa atuais.</string>
+    <string name="nodes_unheard_banner_detail">Remover elimina-os da aplicação e do seu nó.</string>
+    <string name="nodes_unheard_banner_detail_one">Remover elimina-o da aplicação e do seu nó.</string>
     <string name="nodes_unheard_keep">Manter</string>
     <string name="noise_floor">Nível de ruído</string>
     <string name="noise_floor_definition">O ruído de fundo de RF medido pelo recetor do dispositivo. Valores mais baixos costumam indicar um ambiente do recetor mais silencioso; -90 dBm é um ponto de referência para muito tráfego, não um limite de falha.</string>
@@ -3892,8 +3894,8 @@
     <string name="remove_ignored">Remover da lista de ignorados</string>
     <string name="remove_layer">Remover camada</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nó será removido da sua lista até o seu nó voltar a receber dados dele.</item>
-        <item quantity="other">%1$d nós serão removidos da sua lista até o seu nó voltar a receber dados deles.</item>
+        <item quantity="one">%1$d nó será removido da aplicação e do seu nó. Isto não pode ser desfeito. Volta se o seu nó o ouvir de novo.</item>
+        <item quantity="other">%1$d nós serão removidos da aplicação e do seu nó. Isto não pode ser desfeito. Um nó volta se o seu nó o ouvir de novo.</item>
     </plurals>
     <string name="replying_to">A responder a %1$s</string>
     <string name="report_done_computer">O pacote (%1$s KB) está guardado em: %2$s (normalmente em Transferências). Abriram-se a pasta com o ficheiro selecionado e o grupo: arraste lá o ficheiro ou anexe-o você mesmo.</string>

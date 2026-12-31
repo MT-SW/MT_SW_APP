@@ -2,7 +2,7 @@
 title: Solmut
 parent: Käyttöopas
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Näyttö: **Sivut** (yksi sivu kerrallaan; sivut vaihtuvat itsestään, ja pyyhk
 |-------|---------|
 | Vihreä viimeksi kuultu aika | Solmu kuultiin viimeisen 2 tunnin aikana |
 | Tavallinen viimeksi kuultu aika | Solmua ei ole kuultu yli 2 tuntiin |
-| Oranssi viimeksi kuultu aika ja yliviivattu signaalikuvake | Solmua ei ole kuultu sen jälkeen, kun solmusi LoRa-asetukset muuttuivat, joten siihen ei voi ottaa yhteyttä täältä |
+| Oranssi viimeksi kuultu aika ja yliviivattu signaalikuvake | Radiollasi ei ole tietoa, että se olisi kuullut tämän solmun nykyisillä LoRa-asetuksillaan |
 | Yliviivattu nimi | Solmu, jonka olet jättänyt huomiotta |
 | ⭐ Suosikki | Solmu, jonka olet merkinnyt suosikiksi. |
 
-Erillistä "poissa"-tasoa ei ole, mutta oranssi tavoittamaton tila menee vihreän edelle: solmu voi olla linjassa ja silti olla tavoittamaton nykyisillä asetuksillasi. Solmuja, jotka tunnetaan vain MQTT:n kautta, ei merkitä koskaan tavoittamattomiksi. Oranssi tila vaatii, että solmusi on laiteohjelmassa 2.8.1 tai uudempi, koska se on ensimmäinen versio, joka ilmoittaa, mitkä solmut se on kuullut nykyisillä LoRa-asetuksillaan.
+Erillistä "poissa"-tasoa ei ole, mutta oranssi tavoittamattomuuden tila on vihreää tärkeämpi: solmu voi olla verkossa ja silti tavoittamaton nykyisillä asetuksillasi. MQTT:n ja UDP-sillan kautta viimeksi kuultuja solmuja ei koskaan näytetä tavoittamattomina. Oranssi tila vaatii solmun laiteohjelmiston 2.8.1 tai uudemman, ensimmäisen version, joka ilmoittaa, mitä solmuja se on kuullut nykyisillä LoRa-asetuksillaan.
 
 ### Akun värit luettelossa
 
@@ -215,23 +215,29 @@ Hakukentän lopussa oleva lajittelupainike avaa valikon, jossa lajitteluvaihtoeh
 | **Sisällytä tuntemattomat** | Näytä solmut, jotka eivät ole vielä lähettäneet käyttäjätietoja. **Oletuksena päällä**, jotta ennen tietojen saapumista kuultu solmu pysyy näkyvissä; nämä saavat merkin, joka kertoo tietojen olevan puutteellisia, eikä niille voi lähettää suoraa viestiä, ennen kuin käyttäjätiedot tuovat julkisen avaimen, ellei oma solmusi ole lisensoitu. Lisensoitu solmu vastaanottaa viestin vain, jos oma solmusi on lisensoitu |
 | **Sulje pois infrastruktuuri** | Piilota infrastruktuurirooliset solmut (Router, Router Late, Client Base ja vanhat Repeater-solmut) ja kaikki solmut, joille ei voi lähettää viestiä, roolista riippumatta |
 | **Sulje pois MQTT** | Piilota solmut, jotka on kuultu vain MQTT-internetsillan kautta |
-| **Piilota kuulemattomat solmut** | Piilota solmut, joita oma solmusi ei ole kuullut LoRa-asetusten muuttumisen jälkeen. Oletuksena pois päältä, eikä tee mitään, ellei solmusi käytä laiteohjelmaa 2.8.1 tai uudempaa |
+| **Piilota kuulemattomat solmut** | Piilota solmut, joita radiollasi ei ole tietoa kuulleen nykyisillä LoRa-asetuksillaan. Oletuksena pois päältä, eikä tee mitään, ellei solmussasi ole laiteohjelmistoa 2.8.1 tai uudempaa |
 | **Vain allekirjoitetut** | Näytä vain solmut, joiden allekirjoitettuja lähetyksiä solmusi on oikeasti kuullut ja vahvistanut. Tiukempi kuin kuvake: solmu 2.8:ssa näkyy allekirjoitettuna laiteohjelmaversionsa perusteella, ennen kuin allekirjoitettu lähetys saapuu, ja vanhemmalla laiteohjelmalla henkilökohtaisesti vahvistettu yhteystieto ei ole lainkaan allekirjoitettu |
 | **Vain salatut** | Näytä solmut, joilla on tallessa vastaava julkinen avain, eli avain, jota salattu suora viesti tarvitsee. Avainristiriidan omaava solmu jätetään pois |
 | **Näytä vain huomiotta jätetyt solmut** | Korvaa luettelo solmuilla, jotka olet jättänyt huomiotta. Kaikki muut solmut piilotetaan tämän ollessa päällä, ja luettelon yläreunaan ilmestyy banneri, joka vie takaisin |
 
 ### Solmut, joita ei ole kuultu nykyisillä asetuksilla
 
-Kun solmusi LoRa-asetukset muuttuvat, esimerkiksi eri esiasetus, alue tai taajuuslohko, vanhoilla asetuksilla kuullut solmut ovat yhä luettelossa, mutta niihin ei enää voi ottaa yhteyttä. Laiteohjelmassa 2.8.1 tai uudemmassa sovellus merkitsee ne oranssilla viimeksi kuultu -ajalla ja yliviivatulla signaalikuvakkeella ja näyttää luettelon yläreunassa bannerin: **N solmua ei kuultu nykyisillä LoRa-asetuksillasi**. Laskuri ei sisällä suosikkejasi, omaa solmuasi eikä solmuja, jotka on kuultu vain MQTT:n kautta.
+Laiteohjelmiston 2.8.1 tai uudemmalla radiosi muistaa, mitä LoRa-asetuksia se käytti, kun se viimeksi kuuli kunkin solmun ilmateitse. Kun radiolla ei ole tietoa solmun kuulemisesta nykyisillä asetuksilla, sovellus merkitsee solmun oranssilla viimeksi kuultu-ajalla ja yliviivatulla signaalikuvakkeella. Solmu merkitään, kun radiosi:
 
-Banneri tarjoaa kaksi toimintoa:
+- kuuli sen viimeksi muilla asetuksilla: eri alue, esiasetus tai omat modeemiasetukset, taajuuspaikka, taajuuden ohitus tai pääkanavan nimi
+- kuuli sen viimeksi ennen kuin se käytti laiteohjelmistoa 2.8.1
+- ei ole koskaan kuullut sitä LoRa-yhteyden kautta, paitsi jos se kuultiin MQTT:n tai UDP-sillan kautta
 
-- **Säilytä** sulkee bannerin ja jättää kaikki solmut paikoilleen. Sovellus muistaa valinnan kullekin solmulle, joten banneri palaa vain solmuille, joita et ole säilyttänyt. Säilytetty solmu, jonka solmusi kuulee uudelleen, unohdetaan, ja se lasketaan uudelleen myöhemmän asetusmuutoksen jälkeen.
-- **Poista** pyytää vahvistuksen ja poistaa kaikki bannerin laskemat solmut.
+Sovellus ei voi tietää, pitääkö jokin näistä paikkansa. Jos palaat aiempiin asetuksiin, niillä viimeksi kuultuja solmuja ei enää merkitä.
 
-**Poista** on joukkopoisto eikä sitä voi peruuttaa, joten käytä **Säilytä**-toimintoa, jos aiot palata vanhoihin asetuksiin. Poistetut solmut ilmestyvät uudelleen, jos solmusi kuulee ne.
+Luettelon yläreunan banneri laskee merkityt solmut: **Radiollasi ei ole tietoa, että se olisi kuullut N solmua nykyisillä LoRa-asetuksillaan.** Laskennasta jätetään pois suosikit, oma solmusi, pelkästään MQTT:n kautta kuullut solmut ja UDP-sillan kautta viimeksi kuullut solmut. Banneri tarjoaa kaksi toimintoa:
 
-**Piilota kuulemattomat solmut** -suodatin piilottaa samat solmut poistamatta mitään.
+- **Säilytä** sulkee bannerin ja jättää kaikki solmut paikalleen. Sovellus muistaa valinnan kullekin solmulle, joten banneri palaa vain niille solmuille, joita et ole säilyttänyt. Säilytetty solmu, jonka radiosi kuulee uudelleen, unohdetaan, ja se lasketaan uudelleen, jos se merkitään myöhemmin.
+- **Poista** pyytää vahvistuksen ja poistaa sitten sovelluksesta ja radiostasi kaikki bannerin laskemat solmut.
+
+**Poista** ei ole peruttavissa, joten käytä **Säilytä**-toimintoa, jos aiot palata aiempiin asetuksiin. Poistettu solmu palaa, jos radiosi kuulee sen uudelleen.
+
+Suodatin **Piilota kuulemattomat solmut** piilottaa merkityt solmut poistamatta mitään.
 
 ### Lajitteluvaihtoehdot
 

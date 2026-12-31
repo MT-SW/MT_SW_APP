@@ -65,6 +65,7 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.atTime
 import kotlinx.datetime.toInstant
@@ -325,7 +326,13 @@ fun EditWaypointDialog(
                                     waypointInput =
                                         waypointInput
                                             .newBuilder()
-                                            .also { wb -> wb.expire = newLdt.toInstant(tz).epochSeconds.toInt() }
+                                            .also { wb ->
+                                                wb.expire =
+                                                    newLdt
+                                                        .toInstant(tz, TransitionHandler.USE_OFFSET_BEFORE)
+                                                        .epochSeconds
+                                                        .toInt()
+                                            }
                                             .build()
                                     showDatePicker = false
                                 },
@@ -348,7 +355,13 @@ fun EditWaypointDialog(
                                     waypointInput =
                                         waypointInput
                                             .newBuilder()
-                                            .also { wb -> wb.expire = newLdt.toInstant(tz).epochSeconds.toInt() }
+                                            .also { wb ->
+                                                wb.expire =
+                                                    newLdt
+                                                        .toInstant(tz, TransitionHandler.USE_OFFSET_BEFORE)
+                                                        .epochSeconds
+                                                        .toInt()
+                                            }
                                             .build()
                                     showTimePicker = false
                                 },

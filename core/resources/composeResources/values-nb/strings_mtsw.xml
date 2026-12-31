@@ -3321,8 +3321,10 @@
     <string name="nodes_empty_searching_hint">Noder i nærheten vises her etter hvert som de blir oppdaget.</string>
     <string name="nodes_empty_searching_title">Søker etter noder</string>
     <string name="nodes_queued_for_deletion">%1$d noder i kø for sletting:</string>
-    <string name="nodes_unheard_banner">%1$d noder ikke hørt med dine nåværende LoRa-innstillinger</string>
-    <string name="nodes_unheard_banner_one">1 node ikke hørt med dine nåværende LoRa-innstillinger</string>
+    <string name="nodes_unheard_banner">Din node har ingen registrering av å ha hørt %1$d noder med dine nåværende LoRa-innstillinger.</string>
+    <string name="nodes_unheard_banner_one">Din node har ingen registrering av å ha hørt 1 node med dine nåværende LoRa-innstillinger.</string>
+    <string name="nodes_unheard_banner_detail">Fjern sletter dem fra appen og fra din node.</string>
+    <string name="nodes_unheard_banner_detail_one">Fjern sletter den fra appen og fra din node.</string>
     <string name="nodes_unheard_keep">Behold</string>
     <string name="noise_floor">Støygulv</string>
     <string name="noise_floor_definition">Bakgrunnsstøyen i radiomottakeren, målt av enheten. Lavere verdier betyr vanligvis at mottakeren har et roligere miljø. -90 dBm er et referansepunkt for mye trafikk, ikke en hard feilgrense.</string>
@@ -4451,8 +4453,8 @@
     <string name="remove_ignored">Fjern fra listen over ignorerte</string>
     <string name="remove_layer">Fjern laget</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d node fjernes fra listen til din node får data fra den igjen.</item>
-        <item quantity="other">%1$d noder fjernes fra listen til din node får data fra dem igjen.</item>
+        <item quantity="one">%1$d node fjernes fra appen og fra din node. Dette kan ikke angres. Noden kommer tilbake hvis din node hører den igjen.</item>
+        <item quantity="other">%1$d noder fjernes fra appen og fra din node. Dette kan ikke angres. En node kommer tilbake hvis din node hører den igjen.</item>
     </plurals>
     <string name="reply">Svar</string>
     <string name="replying_to">Svarer til %1$s</string>

@@ -63,7 +63,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.component.SegmentedProgressLine
@@ -497,7 +497,7 @@ internal fun HeatmapView(
 ) {
     val data =
         remember(points) {
-            val zone = TimeZone.currentSystemDefault()
+            val zone = TimeZoneContext.System.currentTimeZone()
             val sums = mutableMapOf<Pair<String, Int>, DoubleArray>()
             val firstTime = mutableMapOf<Pair<String, Int>, Long>()
             points.forEach { p ->

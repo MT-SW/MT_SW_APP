@@ -2593,8 +2593,10 @@
     <string name="node_silence_test_notification">Test de la surveillance : %1$s est silencieux depuis %2$s</string>
     <string name="node_sort_presence">Par activité (favoris en premier)</string>
     <string name="node_status_summary">Texte du statut</string>
-    <string name="nodes_unheard_banner">%1$d nœuds non entendus avec vos réglages LoRa actuels</string>
-    <string name="nodes_unheard_banner_one">1 nœud non entendu avec vos réglages LoRa actuels</string>
+    <string name="nodes_unheard_banner">Votre radio n’a aucune trace d’avoir entendu %1$d nœuds avec ses réglages LoRa actuels.</string>
+    <string name="nodes_unheard_banner_one">Votre radio n’a aucune trace d’avoir entendu 1 nœud avec ses réglages LoRa actuels.</string>
+    <string name="nodes_unheard_banner_detail">Supprimer les efface de l’application et de votre radio.</string>
+    <string name="nodes_unheard_banner_detail_one">Supprimer l’efface de l’application et de votre radio.</string>
     <string name="nodes_unheard_keep">Garder</string>
     <string name="noise_floor">Niveau de bruit</string>
     <string name="noise_floor_definition">Le bruit de fond RF mesuré par le récepteur radio. Des valeurs plus basses indiquent généralement un environnement de récepteur plus calme ; -90 dBm est un point de repère pour un trafic important, et non un seuil d'erreur strict.</string>
@@ -3617,8 +3619,8 @@
     <string name="remote_shell_status_opening">Ouverture de la session…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s, temps aller-retour %2$d ms</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nœud sera retiré de votre liste jusqu’à ce que votre nœud reçoive à nouveau des données de sa part.</item>
-        <item quantity="other">%1$d nœuds seront retirés de votre liste jusqu’à ce que votre nœud reçoive à nouveau des données de leur part.</item>
+        <item quantity="one">%1$d nœud sera supprimé de l’application et de votre radio. Cette action est irréversible. Il revient si votre radio l’entend à nouveau.</item>
+        <item quantity="other">%1$d nœuds seront supprimés de l’application et de votre radio. Cette action est irréversible. Un nœud revient si votre radio l’entend à nouveau.</item>
     </plurals>
     <string name="report_done_computer">Le paquet (%1$s Ko) est enregistré dans : %2$s (généralement dans Téléchargements). Le dossier avec le fichier sélectionné et le groupe se sont ouverts : faites glisser le fichier ici ou joignez-le vous-même.</string>
     <string name="report_done_phone">Le paquet (%1$s Ko) est prêt et ouvert dans l’application choisie : sélectionnez-y le chat du groupe et envoyez le fichier. Une copie se trouve dans : %2$s.</string>

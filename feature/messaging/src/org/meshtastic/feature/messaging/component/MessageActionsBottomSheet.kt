@@ -347,6 +347,9 @@ private fun AckProofListItem(ackProofStatus: Int, modifier: Modifier = Modifier)
 
 internal const val MAX_EMOJI_ROW_SIZE = 6
 
+/** The one-tap reactions offered before any emoji has been used. */
+internal val DEFAULT_QUICK_EMOJIS = listOf("👍", "👎", "😂", "🔥", "❤️", "😮")
+
 /**
  * The overflow button (when [onMoreActions] is supplied — the inline bar uses it to reach the actions sheet) comes
  * first, then the full picker, then the six one-tap reactions, so the two controls are always in the same, visible

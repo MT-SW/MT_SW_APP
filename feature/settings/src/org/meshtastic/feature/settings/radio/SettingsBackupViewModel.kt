@@ -22,7 +22,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.nowInstant
@@ -55,7 +55,7 @@ class SettingsBackupViewModel(
 
     /** File name offered by the save picker: what is saved and today's date. */
     fun suggestedFileName(scope: SettingsBackupScope): String {
-        val date = nowInstant.toLocalDateTime(TimeZone.currentSystemDefault()).date
+        val date = nowInstant.toLocalDateTime(TimeZoneContext.System.currentTimeZone()).date
         val what = if (scope == SettingsBackupScope.Look) "wyglad" else "ustawienia"
         return "mt_sw_${what}_$date.json"
     }

@@ -2542,8 +2542,10 @@
     <string name="node_silence_test_notification">Wächter-Test: %1$s ist seit %2$s still</string>
     <string name="node_sort_presence">Nach Aktivität (Favoriten zuerst)</string>
     <string name="node_status_summary">Statustext</string>
-    <string name="nodes_unheard_banner">%1$d Knoten seit der Änderung Ihrer LoRa-Einstellungen nicht gehört</string>
-    <string name="nodes_unheard_banner_one">1 Knoten seit der Änderung Ihrer LoRa-Einstellungen nicht gehört</string>
+    <string name="nodes_unheard_banner">Ihr Radio hat keine Aufzeichnung, dass es %1$d Knoten mit den aktuellen LoRa-Einstellungen gehört hat.</string>
+    <string name="nodes_unheard_banner_one">Ihr Radio hat keine Aufzeichnung, dass es 1 Knoten mit den aktuellen LoRa-Einstellungen gehört hat.</string>
+    <string name="nodes_unheard_banner_detail">„Entfernen“ löscht sie aus der App und von Ihrem Radio.</string>
+    <string name="nodes_unheard_banner_detail_one">„Entfernen“ löscht ihn aus der App und von Ihrem Radio.</string>
     <string name="nodes_unheard_keep">Behalten</string>
     <string name="noise_floor">Grundrauschen</string>
     <string name="not_now">Nicht jetzt</string>
@@ -3550,8 +3552,8 @@
     <string name="remote_shell_status_opening">Sitzung wird geöffnet…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s, Rundlaufzeit %2$d ms</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d Knoten wird aus Ihrer Liste entfernt, bis Ihr Knoten wieder Daten von ihm empfängt.</item>
-        <item quantity="other">%1$d Knoten werden aus Ihrer Liste entfernt, bis Ihr Knoten wieder Daten von ihnen empfängt.</item>
+        <item quantity="one">%1$d Knoten wird aus der App und von Ihrem Radio gelöscht. Das kann nicht rückgängig gemacht werden. Er kehrt zurück, wenn Ihr Radio ihn wieder hört.</item>
+        <item quantity="other">%1$d Knoten werden aus der App und von Ihrem Radio gelöscht. Das kann nicht rückgängig gemacht werden. Ein Knoten kehrt zurück, wenn Ihr Radio ihn wieder hört.</item>
     </plurals>
     <string name="report_done_computer">Das Paket (%1$s KB) wurde gespeichert in: %2$s (meist im Ordner Downloads). Der Ordner mit der markierten Datei und die Gruppe wurden geöffnet: Ziehen Sie die Datei dorthin oder hängen Sie sie selbst an.</string>
     <string name="report_done_phone">Das Paket (%1$s KB) ist fertig und in der gewählten App geöffnet: Wählen Sie dort den Gruppenchat und senden Sie die Datei. Eine Kopie liegt in: %2$s.</string>

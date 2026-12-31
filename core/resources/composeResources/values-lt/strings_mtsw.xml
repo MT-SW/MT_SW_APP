@@ -3352,8 +3352,10 @@
     <string name="nodes_empty_searching_hint">Artimi mazgai atsiras čia, kai bus aptikti.</string>
     <string name="nodes_empty_searching_title">Ieškomi mazgai</string>
     <string name="nodes_queued_for_deletion">%1$d mazgai eilėje trynimui:</string>
-    <string name="nodes_unheard_banner">%1$d mazgai negirdėti pagal dabartinius LoRa nustatymus</string>
-    <string name="nodes_unheard_banner_one">1 mazgas negirdėtas pagal dabartinius LoRa nustatymus</string>
+    <string name="nodes_unheard_banner">Jūsų radijas neturi įrašo, kad būtų girdėjęs %1$d mazgus pagal dabartinius LoRa nustatymus.</string>
+    <string name="nodes_unheard_banner_one">Jūsų radijas neturi įrašo, kad būtų girdėjęs 1 mazgą pagal dabartinius LoRa nustatymus.</string>
+    <string name="nodes_unheard_banner_detail">Pašalinti ištrina juos iš programėlės ir jūsų radijo.</string>
+    <string name="nodes_unheard_banner_detail_one">Pašalinti ištrina jį iš programėlės ir jūsų radijo.</string>
     <string name="nodes_unheard_keep">Palikti</string>
     <string name="noise_floor">Triukšmo lygis</string>
     <string name="noise_floor_definition">Fone esantis RF triukšmas, matuojamas radijo imtuvu. Žemesnės vertės paprastai reiškia tylesnę imtuvo aplinką; -90 dBm yra intensyvaus eterio atskaitos taškas, o ne griežta klaidos riba.</string>
@@ -4493,10 +4495,10 @@
     <string name="remove_ignored">Pašalinti iš ignoruojamų</string>
     <string name="remove_layer">Pašalinti sluoksnį</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d mazgas bus pašalintas iš sąrašo, kol jūsų mazgas vėl gaus iš jo duomenis.</item>
-        <item quantity="few">%1$d mazgai bus pašalinti iš sąrašo, kol jūsų mazgas vėl gaus iš jų duomenis.</item>
-        <item quantity="many">%1$d mazgo bus pašalinta iš sąrašo, kol jūsų mazgas vėl gaus iš jų duomenis.</item>
-        <item quantity="other">%1$d mazgų bus pašalinta iš sąrašo, kol jūsų mazgas vėl gaus iš jų duomenis.</item>
+        <item quantity="one">%1$d mazgas bus ištrintas iš programėlės ir jūsų radijo. Tai neatšaukiama. Jis grįš, kai radijas jį vėl girdės.</item>
+        <item quantity="few">%1$d mazgai bus ištrinti iš programėlės ir jūsų radijo. Tai neatšaukiama. Mazgai grįš, kai radijas juos vėl girdės.</item>
+        <item quantity="many">%1$d mazgų bus ištrinta iš programėlės ir jūsų radijo. Tai neatšaukiama. Mazgai grįš, kai radijas juos vėl girdės.</item>
+        <item quantity="other">%1$d mazgų bus ištrinta iš programėlės ir jūsų radijo. Tai neatšaukiama. Mazgai grįš, kai radijas juos vėl girdės.</item>
     </plurals>
     <string name="replying_to">Atsakoma %1$s</string>
     <string name="report_done_computer">Paketas (%1$s KB) išsaugotas: %2$s (paprastai Atsisiuntimuose). Atsidarė aplankas su pažymėtu failu ir grupė: įtempkite failą ten arba pridėkite jį patys.</string>

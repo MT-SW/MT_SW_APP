@@ -3236,8 +3236,10 @@
     <string name="nodes_empty_searching_hint">Okolité uzly sa tu zobrazia, keď budú zistené.</string>
     <string name="nodes_empty_searching_title">Hľadanie uzlov</string>
     <string name="nodes_queued_for_deletion">%1$d uzlov čaká na vymazanie:</string>
-    <string name="nodes_unheard_banner">%1$d uzlov nepočutých pri vašich aktuálnych nastaveniach LoRa</string>
-    <string name="nodes_unheard_banner_one">1 uzol nepočutý pri vašich aktuálnych nastaveniach LoRa</string>
+    <string name="nodes_unheard_banner">Váš uzol nemá záznam, že počul %1$d uzlov pri vašich aktuálnych nastaveniach LoRa.</string>
+    <string name="nodes_unheard_banner_one">Váš uzol nemá záznam, že počul 1 uzol pri vašich aktuálnych nastaveniach LoRa.</string>
+    <string name="nodes_unheard_banner_detail">Odstrániť ich vymaže z aplikácie a z vášho uzla.</string>
+    <string name="nodes_unheard_banner_detail_one">Odstrániť ho vymaže z aplikácie a z vášho uzla.</string>
     <string name="nodes_unheard_keep">Ponechať</string>
     <string name="noise_floor">Úroveň šumu</string>
     <string name="noise_floor_definition">Pozadie RF šumu nameraný prijímačom zariadenia. Nižšie hodnoty zvyčajne znamenajú tichšie prostredie prijímača; -90 dBm je referenčný bod pre husté prostredie, nie pevná hranica chyby.</string>
@@ -4359,10 +4361,10 @@
     <string name="remove_ignored">Odstrániť zo zoznamu ignorovaných</string>
     <string name="remove_layer">Odstrániť vrstvu</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d uzol bude odstránený zo zoznamu, kým váš uzol od neho znovu nedostane dáta.</item>
-        <item quantity="few">%1$d uzly budú odstránené zo zoznamu, kým váš uzol od nich znovu nedostane dáta.</item>
-        <item quantity="many">%1$d uzlov bude odstránených zo zoznamu, kým váš uzol od nich znovu nedostane dáta.</item>
-        <item quantity="other">%1$d uzlov bude odstránených zo zoznamu, kým váš uzol od nich znovu nedostane dáta.</item>
+        <item quantity="one">%1$d uzol bude odstránený z aplikácie a z vášho uzla. Tento krok nie je možné vrátiť späť. Vráti sa, keď ho váš uzol znovu počuje.</item>
+        <item quantity="few">%1$d uzly budú odstránené z aplikácie a z vášho uzla. Tento krok nie je možné vrátiť späť. Vrátia sa, keď ich váš uzol znovu počuje.</item>
+        <item quantity="many">%1$d uzlov bude odstránených z aplikácie a z vášho uzla. Tento krok nie je možné vrátiť späť. Vrátia sa, keď ich váš uzol znovu počuje.</item>
+        <item quantity="other">%1$d uzlov bude odstránených z aplikácie a z vášho uzla. Tento krok nie je možné vrátiť späť. Vrátia sa, keď ich váš uzol znovu počuje.</item>
     </plurals>
     <string name="reply">Odpovedať</string>
     <string name="replying_to">Odpovedanie pre %1$s</string>

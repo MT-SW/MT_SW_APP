@@ -3286,10 +3286,10 @@
     <string name="remote_shell_subtitle_round_trip">%1$s, doba odezvy %2$d ms</string>
     <string name="remove_filter">Odebrat filtr</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d uzel bude odebrán ze seznamu, dokud od něj váš uzel znovu nedostane data.</item>
-        <item quantity="few">%1$d uzly budou odebrány ze seznamu, dokud od nich váš uzel znovu nedostane data.</item>
-        <item quantity="many">%1$d uzlu bude odebráno ze seznamu, dokud od něj váš uzel znovu nedostane data.</item>
-        <item quantity="other">%1$d uzlů bude odebráno ze seznamu, dokud od nich váš uzel znovu nedostane data.</item>
+        <item quantity="one">%1$d uzel bude smazán z aplikace i z rádia. Nelze to vzít zpět. Vrátí se, až ho rádio znovu uslyší.</item>
+        <item quantity="few">%1$d uzly budou smazány z aplikace i z rádia. Nelze to vzít zpět. Uzly se vrátí, až je rádio znovu uslyší.</item>
+        <item quantity="many">%1$d uzlu bude smazáno z aplikace i z rádia. Nelze to vzít zpět. Uzel se vrátí, až ho rádio znovu uslyší.</item>
+        <item quantity="other">%1$d uzlů bude smazáno z aplikace i z rádia. Nelze to vzít zpět. Uzel se vrátí, až ho rádio znovu uslyší.</item>
     </plurals>
     <string name="report_done_computer">Balíček (%1$s KB) je uložen v: %2$s (obvykle ve Stažených). Otevřela se složka s vybraným souborem a skupina: přetáhněte tam soubor nebo ho připojte sami.</string>
     <string name="report_done_phone">Balíček (%1$s KB) je připraven a otevřen ve vybrané aplikaci: vyberte tam chat skupiny a pošlete soubor. Kopie je v: %2$s.</string>

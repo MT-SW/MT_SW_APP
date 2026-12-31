@@ -2305,8 +2305,10 @@
     <string name="node_silence_test_notification">Solmuvahdin testi: %1$s on ollut hiljaa %2$s</string>
     <string name="node_sort_presence">Aktiivisuuden mukaan (suosikit ensin)</string>
     <string name="node_status_summary">Tilatekstin sisältö</string>
-    <string name="nodes_unheard_banner">%1$d solmua ei ole kuultu nykyisten LoRa-asetusten jälkeen</string>
-    <string name="nodes_unheard_banner_one">1 solmu ei ole kuultu nykyisten LoRa-asetusten jälkeen</string>
+    <string name="nodes_unheard_banner">Radiollasi ei ole tietoa, että se olisi kuullut %1$d solmua nykyisillä LoRa-asetuksillaan.</string>
+    <string name="nodes_unheard_banner_one">Radiollasi ei ole tietoa, että se olisi kuullut 1 solmun nykyisillä LoRa-asetuksillaan.</string>
+    <string name="nodes_unheard_banner_detail">Poista poistaa ne sovelluksesta ja radiostasi.</string>
+    <string name="nodes_unheard_banner_detail_one">Poista poistaa sen sovelluksesta ja radiostasi.</string>
     <string name="nodes_unheard_keep">Säilytä</string>
     <string name="noise_floor">Kohinataso</string>
     <string name="notification_reaction_to">%1$s kohteeseen ”%2$s”</string>
@@ -3278,8 +3280,8 @@
     <string name="remote_shell_status_opening">Avataan istuntoa…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s, kierrosaika %2$d ms</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d solmu poistetaan luettelostasi, kunnes solmusi vastaanottaa siltä dataa uudelleen.</item>
-        <item quantity="other">%1$d solmua poistetaan luettelostasi, kunnes solmusi vastaanottaa niiltä dataa uudelleen.</item>
+        <item quantity="one">%1$d solmu poistetaan sovelluksesta ja radiostasi. Tätä ei voi peruuttaa. Solmu palaa, jos radiosi kuulee sen uudelleen.</item>
+        <item quantity="other">%1$d solmua poistetaan sovelluksesta ja radiostasi. Tätä ei voi peruuttaa. Solmu palaa, jos radiosi kuulee sen uudelleen.</item>
     </plurals>
     <string name="report_done_computer">Paketti (%1$s KB) on tallennettu kohteeseen: %2$s (yleensä Lataukset). Kansio, jossa tiedosto on valittuna, ja ryhmä ovat avautuneet: vedä tiedosto sinne tai liitä se itse.</string>
     <string name="report_done_phone">Paketti (%1$s KB) on valmis ja avoinna valitussa sovelluksessa: valitse siellä ryhmäkeskustelu ja lähetä tiedosto. Kopio on kohteessa: %2$s.</string>

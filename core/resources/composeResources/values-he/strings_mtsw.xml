@@ -3372,8 +3372,10 @@
     <string name="nodes_empty_searching_hint">צמתים קרובים יופיעו כאן ככל שיתגלו.</string>
     <string name="nodes_empty_searching_title">מחפש צמתים</string>
     <string name="nodes_queued_for_deletion">%1$d צמתים בתור למחיקה:</string>
-    <string name="nodes_unheard_banner">%1$d צמתים שלא נשמעו מאז שינוי הגדרות ה-LoRa הנוכחיות</string>
-    <string name="nodes_unheard_banner_one">צומת אחד שלא נשמע מאז שינוי הגדרות ה-LoRa הנוכחיות</string>
+    <string name="nodes_unheard_banner">לרדיו שלך אין רישום ששמע %1$d צמתים בהגדרות ה-LoRa הנוכחיות שלו.</string>
+    <string name="nodes_unheard_banner_one">לרדיו שלך אין רישום ששמע צומת אחד בהגדרות ה-LoRa הנוכחיות שלו.</string>
+    <string name="nodes_unheard_banner_detail">הסר מוחק אותם מהאפליקציה ומהרדיו שלך.</string>
+    <string name="nodes_unheard_banner_detail_one">הסר מוחק אותו מהאפליקציה ומהרדיו שלך.</string>
     <string name="nodes_unheard_keep">שמור</string>
     <string name="nodes_unheard_remove">הסר</string>
     <string name="noise_floor">רמת רעש</string>
@@ -4516,9 +4518,9 @@
     <string name="remove_layer">הסר שכבה</string>
     <string name="remove_node_text">הצומת הזה יוסר מהרשימה שלך, עד שהצומת שלך יקבל ממנו נתונים שוב.</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d צומת יוסר מהרשימה שלך, עד שהצומת שלך יקבל ממנו נתונים שוב.</item>
-        <item quantity="other">%1$d צמתים יוסרו מהרשימה שלך, עד שהצומת שלך יקבל מהם נתונים שוב.</item>
-        <item quantity="two">%1$d צמתים יוסרו מהרשימה שלך, עד שהצומת שלך יקבל מהם נתונים שוב.</item>
+        <item quantity="one">%1$d צומת יימחק מהאפליקציה ומהרדיו שלך. לא ניתן לבטל פעולה זו. הצומת יחזור אם הרדיו שלך ישמע אותו שוב.</item>
+        <item quantity="other">%1$d צמתים יימחקו מהאפליקציה ומהרדיו שלך. לא ניתן לבטל פעולה זו. צומת יחזור אם הרדיו שלך ישמע אותו שוב.</item>
+        <item quantity="two">%1$d צמתים יימחקו מהאפליקציה ומהרדיו שלך. לא ניתן לבטל פעולה זו. צומת יחזור אם הרדיו שלך ישמע אותו שוב.</item>
     </plurals>
     <string name="replace">החלף</string>
     <string name="reply">השב</string>

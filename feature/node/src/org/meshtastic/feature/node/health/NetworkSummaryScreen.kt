@@ -49,7 +49,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MetricFormatter
@@ -113,7 +113,7 @@ private fun etherLevelOf(percent: Float): HealthLevel = when {
 }
 
 internal fun generatedStamp(): String {
-    val dt = Instant.fromEpochMilliseconds(nowMillis).toLocalDateTime(TimeZone.currentSystemDefault())
+    val dt = Instant.fromEpochMilliseconds(nowMillis).toLocalDateTime(TimeZoneContext.System.currentTimeZone())
     val time = "${dt.hour.toString().padStart(TWO_DIGITS, '0')}:${dt.minute.toString().padStart(TWO_DIGITS, '0')}"
     return "Wygenerowano: ${dt.date} $time"
 }

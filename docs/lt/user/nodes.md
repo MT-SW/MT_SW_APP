@@ -2,7 +2,7 @@
 title: Mazgai
 parent: Naudotojo vadovas
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Rodymas: **Puslapiais** (po vieną puslapį; puslapiai keičiasi patys, o perbra
 |-------|---------|
 | Žalias paskutinio girdėjimo laikas | Mazgas girdėtas per pastarąsias 2 valandas |
 | Įprastas paskutinio girdėjimo laikas | Mazgo nebuvo girdėti ilgiau nei 2 valandas |
-| Oranžinis paskutinio girdėjimo laikas su perbrauktos signalo piktograma | Nuo paskutinio jūsų mazgo LoRa nustatymų pakeitimo jo negirdėta, todėl iš čia negalima pasiekti |
+| Oranžinis paskutinio girdėjimo laikas su perbrauktos signalo piktograma | Jūsų radijas neturi įrašo, kad būtų girdėjęs šį mazgą pagal dabartinius LoRa nustatymus |
 | Perbrauktas pavadinimas | Mazgas, kurį ignoruojate |
 | ⭐ Mėgstamas | Mazgas, pažymėtas kaip mėgstamas. |
 
-Atskiros pakopos „nebuvo girdėtas“ nėra, bet oranžinė nepasiekiama būsena turi pirmenybę prieš žalią: mazgas gali būti prisijungęs ir vis tiek nepasiekiamas pagal dabartinius nustatymus. Mazgai, žinomi tik per MQTT, niekada nerodomi kaip nepasiekiami. Oranžinė būsena reikalauja, kad jūsų mazgas veiktų su programine įranga 2.8.1 ar naujesne — pirmąja versija, kuri praneša, kuriuos mazgus girdėjo esant dabartiniams LoRa nustatymams.
+Atskiros pakopos „nebuvo girdėtas“ nėra, bet oranžinė nepasiekiama būsena turi pirmenybę prieš žalią: mazgas gali būti prisijungęs ir vis tiek nepasiekiamas pagal dabartinius nustatymus. Mazgai, žinomi tik per MQTT, ir mazgai, paskutinį kartą girdėti per UDP tiltą, niekada nerodomi kaip nepasiekiami. Oranžinė būsena reikalauja, kad jūsų mazgas veiktų su programine įranga 2.8.1 ar naujesne — pirmąja versija, kuri praneša, kuriuos mazgus girdėjo esant dabartiniams LoRa nustatymams.
 
 ### Baterijos spalvos sąraše
 
@@ -215,23 +215,29 @@ Rūšiavimo mygtukas paieškos lauko gale atveria meniu su rūšiavimo parinktim
 | **Įtraukti nežinomus** | Rodyti mazgus, kurie dar nesiuntė naudotojo informacijos. **Įjungta pagal numatymą**, todėl mazgas, girdėtas dar prieš atkeliaujant jo informacijai, lieka matomas; šie mazgai turi ženklelį, žymintį, kad informacija neišsami, ir negali gauti tiesioginių žinučių, kol jų naudotojo informacija neatneša viešojo rakto, nebent jūsų mazgas turi licenciją — tada žinutę priima tik licencijuotas mazgas |
 | **Išskirti infrastruktūrą** | Slėpti infrastruktūros vaidmens mazgus (Maršrutuotojas, Maršrutuotojas (vėlyvas), Klientas (bazinis) ir seni Kartotuvo mazgai) bei bet kurį mazgą, kuriam negalima siųsti žinutės, nepriklausomai nuo jo vaidmens |
 | **Išskirti MQTT** | Slėpti mazgus, girdėtus tik per MQTT interneto tiltą |
-| **Slėpti negirdėtus mazgus** | Slėpti mazgus, kurių jūsų mazgas nebegirdėjo nuo LoRa nustatymų pakeitimo. Pagal numatymą išjungta, ir neveikia, kol jūsų mazgas nevykdo programinės įrangos 2.8.1 ar naujesnės |
+| **Slėpti negirdėtus mazgus** | Slėpti mazgus, apie kuriuos jūsų radijas neturi įrašo, kad būtų girdėjęs juos esant dabartiniams LoRa nustatymams. Pagal numatymą išjungta, ir neveikia, kol jūsų mazgas nevykdo programinės įrangos 2.8.1 ar naujesnės |
 | **Tik pasirašyti** | Rodyti tik mazgus, kurių pasirašytas transliacijas jūsų mazgas iš tikrųjų girdėjo ir patikrino. Griežčiau nei piktograma: mazgas su 2.8 rodomas kaip pasirašytas pagal programinės įrangos versiją, dar prieš atkeliaujant bet kokiai pasirašytai transliacijai, o asmeniškai senesnėje programinėje įrangoje patikrintas kontaktas visai nepasirašytas |
 | **Tik šifruoti** | Rodyti mazgus, kurių viešasis raktas įrašytas ir atitinka, — jo reikia šifruotai tiesioginei žinutei. Mazgas su raktų neatitikimu išskiriamas |
 | **Rodyti tik ignoruojamus mazgus** | Pakeisti sąrašą ignoruojamais mazgais. Kol įjungta, visi kiti mazgai paslepiami, o sąrašo viršuje atsiranda juosta, kuri grąžina į sąrašą |
 
 ### Mazgai, negirdėti pagal dabartinius nustatymus
 
-Pasikeitus jūsų mazgo LoRa nustatymams — kitam profiliui, regionui ar dažnio kanalui — mazgai, girdėti pagal senus nustatymus, sąraše vis dar yra, bet jų nebegalima pasiekti. Programinėje įrangoje 2.8.1 ar naujesnėje programa juos pažymi oranžiniu paskutinio girdėjimo laiku ir perbrauktos signalo piktograma bei rodo juostą sąrašo viršuje: **N mazgų negirdėta pagal dabartinius jūsų LoRa nustatymus**. Skaičiuje nėra mėgstamų, jūsų mazgo ir tik per MQTT girdėtų mazgų.
+Programinėje įrangoje 2.8.1 ar naujesnėje jūsų radijas prisimena, kokius LoRa nustatymus naudojo, kai paskutinį kartą kiekvieną mazgą girdėjo eteryje. Kai radijas neturi įrašo, kad būtų girdėjęs mazgą dabartiniais nustatymais, programa tokį mazgą pažymi oranžiniu paskutinio girdėjimo laiku ir perbrauktos signalo piktograma. Mazgas pažymimas, kai jūsų radijas:
 
-Juostoje yra du veiksmai:
+- paskutinį kartą girdėjo jį kituose nustatymuose: kitame regione, profilyje ar pasirinktiniuose modemo nustatymuose, dažnio kanale, dažnio perrašyme arba pagrindinio kanalo pavadinime
+- paskutinį kartą girdėjo jį prieš tai, kai jis veikė su programine įranga 2.8.1
+- niekada negirdėjo jo per LoRa, nebent jis buvo girdėtas per MQTT ar UDP tiltą
 
-- **Palikti** paslepia juostą ir palieka kiekvieną mazgą vietoje. Programa įsimena pasirinkimą kiekvienam tokiam mazgui, todėl juosta grįžta tik mazgams, kurių nepalikote. Palaikytas mazgas, kurį jūsų mazgas vėl išgirsta, pamirštamas ir po vėlesnio nustatymų pakeitimo skaičiuojamas iš naujo.
-- **Pašalinti** prašo patvirtinimo, tada ištrina kiekvieną juostos suskaičiuotą mazgą.
+Programa negali nustatyti, kuris iš šių atvejų taikomas. Jei grįšite prie ankstesnių nustatymų, mazgai, paskutinį kartą girdėti su jais, nebebus pažymėti.
 
-**Pašalinti** yra masinis trynimas ir atšaukti negalima, todėl naudokite **Palikti**, jei ketinate grįžti prie senų nustatymų. Pašalinti mazgai vėl atsiranda, jei jūsų mazgas juos vėl išgirs.
+Sąrašo viršuje esanti juosta skaičiuoja pažymėtus mazgus: **Jūsų radijas neturi įrašo, kad būtų girdėjęs N mazgų pagal dabartinius LoRa nustatymus.** Skaičiuje nėra mėgstamų, jūsų mazgo, tik per MQTT girdėtų mazgų ir mazgų, paskutinį kartą girdėtų per UDP tiltą. Juostoje yra du veiksmai:
 
-Filtras **Slėpti negirdėtus mazgus** atlieka tą patį slėpimą, bet nieko neištrina.
+- **Palikti** paslepia juostą ir palieka kiekvieną mazgą vietoje. Programa įsimena pasirinkimą kiekvienam tokiam mazgui, todėl juosta grįžta tik mazgams, kurių nepalikote. Palaikytas mazgas, kurį jūsų radijas vėl išgirsta, pamirštamas ir, jei vėliau pažymimas, skaičiuojamas iš naujo.
+- **Pašalinti** prašo patvirtinimo, tada ištrina iš programėlės ir jūsų radijo kiekvieną juostos suskaičiuotą mazgą.
+
+**Pašalinti** neatšaukiama, todėl naudokite **Palikti**, jei ketinate grįžti prie ankstesnių nustatymų. Pašalintas mazgas grįžta, jei jūsų radijas jį vėl išgirs.
+
+Filtras **Slėpti negirdėtus mazgus** tik paslepia pažymėtus mazgus, nieko neištrindamas.
 
 ### Rūšiavimo parinktys
 

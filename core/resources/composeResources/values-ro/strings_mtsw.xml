@@ -2909,8 +2909,10 @@
     <string name="nodes_empty_disconnected_hint">Conectați-vă la un dispozitiv pentru a descoperi nodurile din apropiere.</string>
     <string name="nodes_empty_searching_hint">Nodurile din apropiere vor apărea aici pe măsură ce sunt descoperite.</string>
     <string name="nodes_empty_searching_title">Se caută noduri</string>
-    <string name="nodes_unheard_banner">%1$d de noduri neauzite cu setările LoRa actuale</string>
-    <string name="nodes_unheard_banner_one">1 nod neauzit cu setările LoRa actuale</string>
+    <string name="nodes_unheard_banner">Nodul dvs. nu are nicio înregistrare că a auzit %1$d noduri cu setările LoRa actuale.</string>
+    <string name="nodes_unheard_banner_one">Nodul dvs. nu are nicio înregistrare că a auzit 1 nod cu setările LoRa actuale.</string>
+    <string name="nodes_unheard_banner_detail">Eliminare îi șterge din aplicație și de pe nodul dvs.</string>
+    <string name="nodes_unheard_banner_detail_one">Eliminare îl șterge din aplicație și de pe nodul dvs.</string>
     <string name="nodes_unheard_keep">Păstrați</string>
     <string name="noise_floor">Nivelul de zgomot</string>
     <string name="noise_floor_definition">Zgomotul RF de fond măsurat de receptorul radio al dispozitivului. Valorile mai mici indică de obicei un mediu mai liniștit pentru receptor; -90 dBm este un punct de referință pentru trafic intens, nu un prag de defect.</string>
@@ -3959,9 +3961,9 @@
     <string name="remote_shell_subtitle_round_trip">%1$s, timp de răspuns %2$d ms</string>
     <string name="remove_filter">Eliminați filtrul</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nod va fi eliminat din lista dvs. până când nodul dvs. va primi din nou date de la el.</item>
-        <item quantity="few">%1$d noduri vor fi eliminate din lista dvs. până când nodul dvs. va primi din nou date de la ele.</item>
-        <item quantity="other">%1$d de noduri vor fi eliminate din lista dvs. până când nodul dvs. va primi din nou date de la ele.</item>
+        <item quantity="one">%1$d nod va fi șters din aplicație și de pe nodul dvs. Această acțiune nu poate fi anulată. Nodul revine dacă nodul dvs. îl aude din nou.</item>
+        <item quantity="few">%1$d noduri vor fi șterse din aplicație și de pe nodul dvs. Această acțiune nu poate fi anulată. Nodurile revin dacă nodul dvs. le aude din nou.</item>
+        <item quantity="other">%1$d de noduri vor fi șterse din aplicație și de pe nodul dvs. Această acțiune nu poate fi anulată. Un nod revine dacă nodul dvs. îl aude din nou.</item>
     </plurals>
     <string name="report_done_computer">Pachetul (%1$s KB) este salvat în: %2$s (de obicei în Descărcări). S-a deschis folderul cu fișierul selectat și grupul: trageți fișierul acolo sau atașați-l singur.</string>
     <string name="report_done_phone">Pachetul (%1$s KB) este gata și deschis în aplicația aleasă: alegeți acolo conversația de grup și trimiteți fișierul. O copie se află în: %2$s.</string>

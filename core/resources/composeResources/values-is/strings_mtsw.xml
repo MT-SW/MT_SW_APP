@@ -3374,8 +3374,10 @@
     <string name="nodes_empty_searching_hint">Nálægir hnútar birtast hér þegar þeir finnast.</string>
     <string name="nodes_empty_searching_title">Leita að hnútum</string>
     <string name="nodes_queued_for_deletion">%1$d hnútar í biðröð til eyðingar:</string>
-    <string name="nodes_unheard_banner">%1$d hnútar ekki heyrðir með núverandi LoRa-stillingum</string>
-    <string name="nodes_unheard_banner_one">1 hnútur ekki heyrður með núverandi LoRa-stillingum</string>
+    <string name="nodes_unheard_banner">Útvarpið þitt hefur enga skrá um að hafa heyrt %1$d hnúta með núverandi LoRa-stillingum sínum.</string>
+    <string name="nodes_unheard_banner_one">Útvarpið þitt hefur enga skrá um að hafa heyrt 1 hnút með núverandi LoRa-stillingum sínum.</string>
+    <string name="nodes_unheard_banner_detail">Fjarlægja eyðir þeim úr forritinu og útvarpinu þínu.</string>
+    <string name="nodes_unheard_banner_detail_one">Fjarlægja eyðir honum úr forritinu og útvarpinu þínu.</string>
     <string name="nodes_unheard_keep">Geyma</string>
     <string name="nodes_unheard_remove">Fjarlægja</string>
     <string name="noise_floor">Hávaðamörk</string>
@@ -4512,8 +4514,8 @@
     <string name="remove_layer">Fjarlægja lag</string>
     <string name="remove_node_text">Hnútnum verður eytt af listanum þar til hnúturinn þinn fær aftur gögn frá honum.</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d hnútur verður fjarlægður af listanum þar til hnúturinn þinn fær aftur gögn frá honum.</item>
-        <item quantity="other">%1$d hnútar verða fjarlægðir af listanum þar til hnúturinn þinn fær aftur gögn frá þeim.</item>
+        <item quantity="one">%1$d hnútur verður eytt úr forritinu og útvarpinu þínu. Ekki er hægt að afturkalla þetta. Hnúturinn kemur aftur ef útvarpið þitt heyrir í honum aftur.</item>
+        <item quantity="other">%1$d hnútar verða eyddir úr forritinu og útvarpinu þínu. Ekki er hægt að afturkalla þetta. Hnútur kemur aftur ef útvarpið þitt heyrir í honum aftur.</item>
     </plurals>
     <string name="replace">Skipta út</string>
     <string name="reply">Svara</string>

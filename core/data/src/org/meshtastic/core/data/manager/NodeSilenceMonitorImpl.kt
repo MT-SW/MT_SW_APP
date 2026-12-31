@@ -25,7 +25,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Node
@@ -115,7 +115,7 @@ class NodeSilenceMonitorImpl(
         val countRelayed = notificationPrefs.nodeSilenceCountRelayed.value
         val quiet =
             notificationPrefs.nodeSilenceQuietHours.value?.contains(
-                Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour,
+                Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone()).hour,
             ) == true
 
         // Nodes that went silent in this round: several at once (a power cut, a bad hour on the band) are reported

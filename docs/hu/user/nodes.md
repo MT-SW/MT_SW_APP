@@ -2,7 +2,7 @@
 title: Csomópontok
 parent: Felhasználói útmutató
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Megjelenítés: **Oldalak** (egyszerre egy oldal; az oldalak maguktól váltanak
 |-------|---------|
 | Zöld utolsó hallás időpontja | A csomópont az elmúlt 2 órában hallatszott |
 | Egyszerű utolsó hallás időpontja | A csomópont több mint 2 órája nem hallatszott |
-| Narancs utolsó hallás időpontja, áthúzott jelikonnal | Azóta nem hallatszott, hogy az eszközöd LoRa-beállításai megváltoztak, így innen nem érhető el |
+| Narancs utolsó hallás időpontja, áthúzott jelikonnal | A rádiódnak nincs nyoma arról, hogy ezt a csomópontot a jelenlegi LoRa-beállításaiddal hallotta volna |
 | Áthúzott név | Olyan csomópont, amelyet figyelmen kívül hagytál |
 | ⭐ Kedvenc | Olyan csomópont, amelyet kedvencnek jelöltél. |
 
-Nincs külön „távol” szint, de a narancs, elérhetetlen állapot megelőzi a zöldet: egy csomópont lehet online, és mégis elérhetetlen a jelenlegi beállításaiddal. A csak MQTT-n ismert csomópontok soha nem jelennek meg elérhetetlenként. A narancs állapothoz a csomópontodon 2.8.1-es vagy újabb firmware kell, ez az első kiadás, amely jelenti, mely csomópontokat hallotta a jelenlegi LoRa-beállításán.
+Nincs külön „távol” szint, de a narancs, elérhetetlen állapot elsőbbséget élvez a zölddel szemben: egy csomópont lehet online, és mégis elérhetetlen a jelenlegi beállításaiddal. Csak MQTT-n ismert csomópontok és az UDP-hídon utoljára hallott csomópontok soha nem jelennek meg elérhetetlenként. A narancs állapot 2.8.1-es vagy újabb firmvert igényel a csomópontodon, ez az első kiadás, amely jelzi, mely csomópontokat hallotta a jelenlegi LoRa-beállításaival.
 
 ### Akkumulátor-színek a listán
 
@@ -215,23 +215,29 @@ A keresőmező végén lévő rendezés gomb menüt nyit: a **Rendezés** alatt 
 | **Ismeretlenek is** | Azokat a csomópontokat mutatja, amelyek még nem küldtek felhasználói információt. **Alapból be van kapcsolva**, így az információ megérkezése előtt hallott csomópont látszik maradni; ezek hiányosságot jelző jelvényt viselnek, és nem lehet nekik közvetlen üzenetet küldeni, amíg felhasználói információjuk nem hoz nyilvános kulcsot, hacsak a saját csomópontod nincs engedélyhez kötve; ekkor csak az engedéllyel rendelkező csomópont fogadja el az üzenetet |
 | **Infrastruktúra kizárása** | Elrejti az infrastruktúra-szerepű csomópontokat (Router, Router Late, Client Base és a régi Repeater csomópontok), valamint minden olyan csomópontot, amelynek nem lehet üzenetet küldeni, bármilyen szerepe is van |
 | **MQTT kizárása** | Elrejti azokat a csomópontokat, amelyeket csak az MQTT internet-hídon keresztül hallottak |
-| **Nem hallott csomópontok elrejtése** | Elrejti azokat a csomópontokat, amelyeket a saját csomópontod azóta nem hallott, hogy LoRa-beállításai megváltoztak. Alapból ki van kapcsolva, és csak 2.8.1-es vagy újabb firmware-en tesz valamit |
+| **Nem hallott csomópontok elrejtése** | Elrejti azokat a csomópontokat, amelyekről a rádiódnak nincs nyoma, hogy a jelenlegi LoRa-beállításaival hallotta volna. Alapból kikapcsolva, és csak akkor van hatása, ha a csomópontodon 2.8.1-es vagy újabb firmver fut |
 | **Csak aláírt** | Csak azokat a csomópontokat mutatja, amelyek aláírt sugárzásait a csomópontod ténylegesen hallotta és ellenőrizte. Szigorúbb az ikonnál: a 2.8-as csomópont a firmware-verziója alapján aláírtnak látszik, mielőtt bármilyen aláírt sugárzás megérkezne, a régebbi firmware-en személyesen ellenőrzött kapcsolat pedig egyáltalán nem aláírt |
 | **Csak titkosítható** | Olyan csomópontokat mutat, amelyekhez van megfelelő nyilvános kulcs tárolva, azaz a titkosított közvetlen üzenethez szükséges kulcs. A kulcs-eltérésű csomópont kimarad |
 | **Csak a figyelmen kívül hagyott csomópontok** | A listát a figyelmen kívül hagyott csomópontjaiddal helyettesíti. Ez alatt minden más csomópont rejtve van, és egy szalag jelenik meg a lista tetején, amellyel visszatérhetsz |
 
 ### Csomópontok, amelyeket a jelenlegi beállításaid mellett nem hallottál
 
-Ha a csomópontod LoRa-beállításai megváltoznak — másik előbeállítás, régió vagy frekvenciahely —, a régi beállítások mellett hallott csomópontok a listában maradnak, de már nem érhetők el. A 2.8.1-es vagy újabb firmware-en az alkalmazás narancs utolsó-hallás idővel és áthúzott jelikonnal jelöli meg őket, és egy szalagot mutat a lista tetején: **N csomópont nem hallatszott a jelenlegi LoRa-beállításaid mellett**. A szám nem számolja a kedvenceidet, a saját csomópontodat és a csak MQTT-n hallott csomópontokat.
+2.8.1-es vagy újabb firmveren a rádiód emlékszik arra, milyen LoRa-beállításokat használt, amikor legutóbb hallotta az egyes csomópontokat a levegőn. Ha nincs nyoma annak, hogy a jelenleg használt beállításokkal hallotta a csomópontot, az alkalmazás narancssárga utoljára hallva idővel és áthúzott jelerősség-ikonnal jelöli meg a csomópontot. Egy csomópont akkor jelölődik meg, ha a rádiód:
 
-A szalag két műveletet kínál:
+- legutóbb más beállításokkal hallotta: másik régió, preset vagy egyéni modembeállítás, frekvenciarés, frekvenciafelülírás vagy az elsődleges csatorna neve
+- legutóbb azelőtt hallotta, hogy 2.8.1-es firmver futott volna rajta
+- soha nem hallotta LoRa-n, kivéve, ha MQTT-n vagy az UDP-hídon keresztül hallották
 
-- **Megtartás** elrejti a szalagot, és minden csomópont a helyén marad. Az alkalmazás minden ilyen csomópontnál megjegyzi a döntést, így a szalag csak azokért a csomópontokért tér vissza, amelyeket nem tartottál meg. Egy megtartott csomópont, amelyet a csomópontod újra hall, elfelejtődik, és egy későbbi beállítás-változáskor újra beleszámít.
-- **Eltávolítás** megerősítést kér, majd törli a szalag által számolt összes csomópontot.
+Az alkalmazás nem tudja megmondani, melyik eset áll fenn. Ha visszatérsz a korábbi beállításokra, az azokkal utoljára hallott csomópontok már nem lesznek megjelölve.
 
-Az **Eltávolítás** tömeges törlés, visszavonni nem lehet, ezért használd a **Megtartás** lehetőséget, ha valószínű, hogy visszaváltasz a régi beállításokra. Az eltávolított csomópontok újra megjelennek, ha a csomópontod újra hallja őket.
+A lista tetején lévő szalag a megjelölt csomópontokat számolja: **A rádiódnak nincs nyoma arról, hogy N csomópontot hallott volna a jelenlegi LoRa-beállításaiddal.** A számlálásból kimaradnak a kedvencek, a saját csomópontod, a csak MQTT-n hallott csomópontok és az UDP-hídon utoljára hallott csomópontok. A szalag két műveletet kínál:
 
-A **Nem hallott csomópontok elrejtése** szűrő ugyanezt a rejtést végzi, törlés nélkül.
+- **Megtartás** bezárja a szalagot, és minden csomópont a helyén marad. Az alkalmazás minden csomóponthoz megjegyzi a választást, így a szalag csak azokhoz a csomópontokhoz tér vissza, amelyeket nem tartottál meg. Egy megtartott csomópont, amelyet a rádiód újra hall, elfelejtődik, és később, ha újra megjelölődik, újra számításba kerül.
+- **Törlés** megerősítést kér, majd eltávolítja az alkalmazásból és a rádiódról az összes olyan csomópontot, amelyet a szalag számolt.
+
+A **Törlés** nem vonható vissza, ezért használd a **Megtartás** lehetőséget, ha a korábbi beállításokra való visszatérésre számítasz. Az eltávolított csomópont visszatér, ha a rádiód újra hallja.
+
+A **Nem hallott csomópontok elrejtése** szűrő elrejti a megjelölt csomópontokat anélkül, hogy bármit törölne.
 
 ### Rendezési lehetőségek
 

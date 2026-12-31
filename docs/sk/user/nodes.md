@@ -2,7 +2,7 @@
 title: Uzly
 parent: Používateľská príručka
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Prechádzajte, filtrujte a radte mesh uzly — zobrazte podrobnosti, kvalitu signálu, roly a rýchle akcie.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Zobrazenie: **Stránky** (jedna stránka naraz; stránky sa menia samy a potiahn
 |-------|---------|
 | Zelený čas posledného počutia | Uzol počutý za posledné 2 hodiny |
 | Obyčajný čas posledného počutia | Uzol nebol počutý viac ako 2 hodiny |
-| Oranžový čas posledného počutia s prečiarknutou ikonou signálu | Od zmeny LoRa nastavení vášho uzla nebol počutý, preto sa naň odtiaľto nedá dosiahnuť |
+| Oranžový čas posledného počutia s prečiarknutou ikonou signálu | Váš uzol nemá záznam, že počul tento uzol pri aktuálnych LoRa nastaveniach |
 | Prečiarknutý názov | Uzol, ktorý ste ignorovali |
 | ⭐ Obľúbený | Uzol, ktorý ste označili ako obľúbený. |
 
-Samostatná úroveň „preč“ neexistuje, ale oranžový stav nedostupnosti má prednosť pred zeleným: uzol môže byť online a zároveň nedostupný pri vašich aktuálnych nastaveniach. Uzly známe len cez MQTT sa nikdy nezobrazujú ako nedostupné. Oranžový stav vyžaduje, aby váš uzol mal firmvér 2.8.1 alebo novší, prvé vydanie, ktoré hlási, ktoré uzly počul pri svojich aktuálnych LoRa nastaveniach.
+Samostatná úroveň „preč“ neexistuje, ale oranžový stav nedostupnosti má prednosť pred zeleným: uzol môže byť online a zároveň nedostupný pri vašich aktuálnych nastaveniach. Uzly známe len cez MQTT a uzly, ktoré boli naposledy počuté cez most UDP, sa nikdy nezobrazujú ako nedostupné. Oranžový stav vyžaduje, aby váš uzol mal firmvér 2.8.1 alebo novší, prvé vydanie, ktoré hlási, ktoré uzly počul pri svojich aktuálnych LoRa nastaveniach.
 
 ### Farby batérie v zozname
 
@@ -215,23 +215,29 @@ Tlačidlo radenia na konci vyhľadávacieho poľa otvorí ponuku s možnosťami 
 | **Zahrnúť neznáme** | Zobrazí uzly, ktoré zatiaľ neposlali používateľské informácie. **Predvolene zapnuté**, aby uzol počutý pred príchodom svojich informácií zostal viditeľný; tieto nesú odznak označujúci neúplnosť a nedajú sa im poslať priame správy, kým ich používateľské informácie neprinesú verejný kľúč, pokiaľ váš uzol nemá licenciu; potom správu prijme iba licencovaný uzol |
 | **Vylúčiť infraštruktúru** | Skryje uzly infraštruktúrnych rolí (Router, Router Late, Client Base a staršie uzly Repeater) a každý uzol, ktorému sa nedá posielať správa, bez ohľadu na rolu |
 | **Vylúčiť MQTT** | Skryje uzly počuté len cez internetový most MQTT |
-| **Skryť nepočuté uzly** | Skryje uzly, ktoré váš uzol nepočul od zmeny svojich LoRa nastavení. Predvolene vypnuté a nič nerobí, kým váš uzol nemá firmvér 2.8.1 alebo novší |
+| **Skryť nepočuté uzly** | Skryje uzly, o ktorých váš uzol nemá záznam, že ich počul pri aktuálnych LoRa nastaveniach. Predvolene vypnuté a nerobí nič, kým váš uzol nemá firmvér 2.8.1 alebo novší |
 | **Len podpísané** | Zobrazí len uzly, ktorých podpísané vysielania váš uzol skutočne počul a overil. Prísnejšie ako ikona: uzol na 2.8 sa zobrazuje ako podpísaný podľa verzie firmvéru ešte pred príchodom akéhokoľvek podpísaného vysielania, a kontakt overený osobne na staršom firmvéri podpísaný vôbec nie je |
 | **Len šifrované** | Zobrazí uzly, ku ktorým je uložený zodpovedajúci verejný kľúč, ten, ktorý šifrovaná priama správa potrebuje. Uzol s nesúladom kľúča je vylúčený |
 | **Zobraziť len ignorované uzly** | Nahradí zoznam uzlami, ktoré ste ignorovali. Počas zapnutia sú všetky ostatné uzly skryté a na vrchu zoznamu sa objaví panel, ktorý vás vráti späť |
 
 ### Uzly nepočuté pri aktuálnych nastaveniach
 
-Keď sa zmenia LoRa nastavenia vášho uzla — iná predvoľba, región alebo frekvenčný slot — uzly počuté pri starých nastaveniach zostávajú v zozname, ale už sa na ne nedá dosiahnuť. Vo firmvéri 2.8.1 alebo novšom ich aplikácia označí oranžovým časom posledného počutia a prečiarknutou ikonou signálu a na vrchu zoznamu zobrazí panel: **N uzlov nepočutých pri vašich aktuálnych LoRa nastaveniach**. Počet nezahŕňa vaše obľúbené, váš vlastný uzol ani uzly počuté len cez MQTT.
+Na firmvéri 2.8.1 alebo novšom si váš uzol pamätá, ktoré LoRa nastavenia používal, keď naposledy počul každý uzol cez vzduch. Keď nemá záznam, že počul uzol pri nastaveniach, ktoré používa teraz, aplikácia uzol označí oranžovým časom posledného počutia a prečiarknutou ikonou signálu. Uzol sa označí vtedy, keď váš uzol:
 
-Panel ponúka dve akcie:
+- ho naposledy počul pri iných nastaveniach: iný región, predvoľba alebo vlastné nastavenia modemu, frekvenčný slot, prepísanie frekvencie alebo názov hlavného kanála
+- ho naposledy počul skôr, než bežal na firmvéri 2.8.1
+- ho nikdy nepočul cez LoRa, pokiaľ nebol počutý cez MQTT alebo most UDP
 
-- **Ponechať** panel zavrie a všetky uzly nechá na mieste. Aplikácia si pre každý z nich zapamätá voľbu, takže panel sa vráti len pre uzly, ktoré ste neponechali. Ponechaný uzol, ktorý váš uzol znova počuje, sa zabudne a pri neskoršej zmene nastavení sa počíta znova.
-- **Odstrániť** vás požiada o potvrdenie a potom vymaže každý uzol, ktorý panel započítal.
+Aplikácia nedokáže zistiť, ktorý z týchto prípadov platí. Ak sa vrátite k predchádzajúcim nastaveniam, uzly naposledy počuté pri nich už nebudú označené.
 
-**Odstrániť** je hromadné mazanie a nedá sa vrátiť späť, takže ak očakávate návrat k starým nastaveniam, použite **Ponechať**. Odstránené uzly sa znova objavia, ak ich váš uzol znova počuje.
+Banner na vrchu zoznamu počíta označené uzly: **Váš uzol nemá záznam, že počul N uzlov pri vašich aktuálnych LoRa nastaveniach.** Počet nezahŕňa vaše obľúbené, váš vlastný uzol, uzly počuté len cez MQTT a uzly naposledy počuté cez most UDP. Banner ponúka dve akcie:
 
-Filter **Skryť nepočuté uzly** robí to isté skrývanie bez mazania čohokoľvek.
+- **Ponechať** banner zavrie a nechá každý uzol na mieste. Aplikácia si pre každý z týchto uzlov zapamätá voľbu, takže banner sa vráti len pre uzly, ktoré ste neponechali. Ponechaný uzol, ktorý váš uzol znovu počuje, sa zabudne a pri neskoršom označení sa počíta znovu.
+- **Odstrániť** si vyžiada potvrdenie a potom vymaže z aplikácie aj z vášho uzla každý uzol, ktorý banner započítal.
+
+**Odstrániť** sa nedá vrátiť späť, preto použite **Ponechať**, ak očakávate návrat k predchádzajúcim nastaveniam. Odstránený uzol sa vráti, ak ho váš uzol znovu počuje.
+
+Filter **Skryť nepočuté uzly** skryje označené uzly bez mazania čohokoľvek.
 
 ### Možnosti radenia
 

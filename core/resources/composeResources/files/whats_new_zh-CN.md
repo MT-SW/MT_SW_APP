@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- **未听到的节点。** 横幅和移除对话框现在会说明节点将从应用和您的设备中删除。通过 UDP 桥接听到的节点不再被标记为未听到。
 - 放大视图中的引脚和部件说明: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - 放大视图中的引脚和部件说明: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - 放大视图中的引脚和部件说明: ESP32 DevKit (DIY), Feather nRF52840.

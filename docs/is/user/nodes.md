@@ -2,7 +2,7 @@
 title: Hnútar
 parent: Notendahandbók
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,14 +51,11 @@ Birting: **Síður** (ein síða í einu; síðurnar skipta sér sjálfkrafa, og
 |-------|---------|
 | Grænn tími „síðast heyrt“ | Hnúturinn heyrðist innan síðustu 2 klukkustunda |
 | Venjulegur tími „síðast heyrt“ | Hnúturinn hefur ekki heyrst í meira en 2 klukkustundir |
-| Appelsínugulur tími „síðast heyrt“ með yfirstrikuðu merkistákni | Ekki heyrst síðan LoRa-stillingar hnútsins þíns breyttust, svo ekki er hægt að ná í hann héðan |
+| Appelsínugulur tími „síðast heyrt“ með yfirstrikuðu merkistákni | Útvarpið þitt hefur enga skrá um að hafa heyrt þennan hnút með núverandi LoRa-stillingum sínum |
 | Yfirstrikað nafn | Hnútur sem þú hefur hunsað |
 | ⭐ Uppáhald | Hnútur sem þú merktir sem uppáhald. |
 
-Það er ekkert sérstakt „fjarverandi“ stig, en appelsínugula ástandið „ekki hægt að ná í“ gengur framar því græna: hnútur getur verið á netinu
-og samt ekki verið hægt að ná í hann með núverandi stillingum. Hnútar sem aðeins eru þekktir yfir MQTT eru aldrei sýndir sem óaðgengilegir. Appelsínugula
-ástandið krefst þess að hnútur þinn keyri fastbúnað 2.8.1 eða nýrri, fyrstu útgáfuna sem
-tilkynnir hvaða hnúta hann hefur heyrt á núverandi LoRa-stillingum sínum.
+Það er ekkert sérstakt „fjarverandi“ stig, en appelsínugula staðan „ekki hægt að ná til“ gengur fyrir þeirri grænu: hnútur getur verið á netinu og samt ekki verið hægt að ná til hans með núverandi stillingum þínum. Hnútar sem eru aðeins þekktir í gegnum MQTT og hnútar sem síðast heyrðust um UDP-brúna eru aldrei sýndir sem ófáanlegir. Appelsínugula staðan krefst þess að hnúturinn þinn keyri fastbúnað 2.8.1 eða nýrri, fyrstu útgáfuna sem tilkynnir hvaða hnúta hann hefur heyrt með núverandi LoRa-stillingum sínum.
 
 ### Litir rafhlöðu á listanum
 
@@ -218,30 +215,29 @@ Raðahnappurinn við enda leitarreitsins opnar valmynd með raðavalkostunum und
 | **Hafa með óþekkta** | Sýna hnúta sem hafa ekki sent notandaupplýsingar enn. **Kveikt sjálfgefið**, svo hnútur sem heyrðist áður en upplýsingarnar bárust sé áfram sýnilegur; þeir bera merki sem gefur til kynna að þeir séu ófullkomnir, og ekki er hægt að senda þeim bein skilaboð fyrr en notandaupplýsingar þeirra koma með almennan lykil, nema þinn eigin hnútur sé með leyfi, og þá tekur aðeins hnútur með leyfi við skilaboðunum |
 | **Útiloka innviði** | Fela innviðahnúta með hlutverk (Router, Router Late, Client Base og eldri Repeater-hnúta) og alla hnúta sem ekki er hægt að senda skilaboð til, hvaða hlutverk sem þeir hafa |
 | **Útiloka MQTT** | Fela hnúta sem aðeins heyrðust um MQTT-netbrúna |
-| **Fela hnúta sem ekki hafa heyrst** | Fela hnúta sem hnúturinn þinn hefur ekki heyrt síðan LoRa-stillingar hans breyttust. Slökkt sjálfgefið, og gerir ekkert nema hnúturinn þinn keyri fastbúnað 2.8.1 eða nýrri |
+| **Fela hnúta sem ekki hafa heyrst** | Fela hnúta sem útvarpið þitt hefur enga skrá um að hafa heyrt með núverandi LoRa-stillingum sínum. Slökkt sjálfgefið, og gerir ekkert nema hnúturinn þinn keyri fastbúnað 2.8.1 eða nýrri |
 | **Aðeins undirritaðir** | Sýna aðeins hnúta sem undirrituð útsending þeirra hefur raunverulega heyrst og verið staðfest af hnútnum þínum. Strangari en táknið: hnútur á 2.8 birtist sem undirritaður út frá útgáfu fastbúnaðar áður en undirrituð útsending berst, og tengiliður sem staðfestur var persónulega á eldri fastbúnaði er alls ekki undirritaður |
 | **Aðeins dulkóðaðir** | Sýna hnúta með samsvarandi almennan lykil á skrá, lykilinn sem dulkóðuð bein skilaboð þurfa. Hnútur með misræmi lykla er útilokaður |
 | **Sýna aðeins hunsaða hnúta** | Skipta listanum út fyrir hnútana sem þú hefur hunsað. Allir aðrir hnútar eru faldir meðan þetta er á, og borði birtist efst á listanum til að fara til baka |
 
 ### Hnútar sem ekki hafa heyrst á núverandi stillingum þínum
 
-Þegar LoRa-stillingar hnútsins þíns breytast — önnur forstilling, svæði eða tíðnirauf — eru hnútar sem heyrðust undir gömlu stillingunum
-enn á listanum en ekki er lengur hægt að ná í þá. Á fastbúnaði 2.8.1 eða nýrri merkir appið þá með appelsínugulum tíma „síðast heyrt“
-og yfirstrikuðu merkistákni, og sýnir borða
-efst á listanum: **N hnútar ekki heyrðir á núverandi LoRa-stillingum þínum**.
-Talan sleppir uppáhaldshnútunum þínum, þínum eigin hnút og hnútum sem aðeins heyrðust yfir MQTT.
+Á fastbúnaði 2.8.1 eða nýrri man útvarpið þitt hvaða LoRa-stillingar það notaði þegar það heyrði síðast í hverjum hnút yfir loftið. Þegar það hefur enga skrá um að hafa heyrt í hnút með stillingunum sem það notar núna, merkir forritið hnútinn með appelsínugulum síðast-heyrt-tíma og yfirstrikuðu merkisafli. Hnútur er merktur þegar útvarpið þitt:
 
-Borðinn býður upp á tvær aðgerðir:
+- heyrði síðast í honum með öðrum stillingum: öðru svæði, forstillingu eða sérsniðnum mótalsstillingum, tíðniraufi, tíðnisyfirskrift eða heiti aðalrásar
+- heyrði síðast í honum áður en það keyrði fastbúnað 2.8.1
+- hefur aldrei heyrt í honum yfir LoRa, nema hann hafi heyrst yfir MQTT eða UDP-brúna
 
-- **Halda** lokar borðanum og skilur alla hnúta eftir á sínum stað. Appið man valið fyrir hvern þessara hnúta, þannig að borðinn kemur
-  aðeins aftur fyrir hnúta sem þú hefur ekki haldið eftir. Hnútur sem þú hefur haldið eftir og hnúturinn þinn
-  heyrir aftur er gleymdur, og er talinn aftur eftir síðari breytingu á stillingum.
-- **Fjarlægja** biður þig um staðfestingu, og eyðir síðan öllum hnútunum sem borðinn taldi.
+Forritið getur ekki sagt hvaða af þessu á við. Ef þú ferð aftur í eldri stillingar eru hnútar sem síðast heyrðust með þeim ekki lengur merktir.
 
-**Fjarlægja** er fjöldaeyðing og ekki er hægt að afturkalla hana, svo notaðu **Halda** ef þú býst við að skipta aftur yfir í gömlu stillingarnar.
-Fjarlægðir hnútar birtast aftur ef hnúturinn þinn heyrir í þeim aftur.
+Borði efst á listanum telur merkta hnúta: **Útvarpið þitt hefur enga skrá um að hafa heyrt N hnúta með núverandi LoRa-stillingum sínum.** Í talninguna vantar uppáhalds, þinn eigin hnút, hnúta sem aðeins heyrðust yfir MQTT og hnúta sem síðast heyrðust um UDP-brúna. Borðinn býður upp á tvær aðgerðir:
 
-Rofinn **Fela hnúta sem ekki hafa heyrst** gerir sömu felingu án þess að eyða neinu.
+- **Geyma** lokar borðanum og skilur alla hnúta eftir á sínum stað. Forritið man valið fyrir hvern hnút, þannig að borðinn kemur aðeins aftur fyrir hnúta sem þú hefur ekki geymt. Geymdur hnútur sem útvarpið þitt heyrir aftur í er gleymdur og er talinn aftur ef hann verður merktur síðar.
+- **Fjarlægja** biður um staðfestingu og eyðir síðan úr forritinu og útvarpinu þínu öllum hnútunum sem borðinn taldi.
+
+**Fjarlægja** er ekki hægt að afturkalla, svo notaðu **Geyma** ef þú býst við að skipta aftur yfir í eldri stillingar. Fjarlægður hnútur kemur aftur ef útvarpið þitt heyrir í honum aftur.
+
+Síun **Fela hnúta sem ekki hafa heyrst** felur merkta hnúta án þess að eyða neinu.
 
 ### Raðarvalkostir
 

@@ -2757,8 +2757,10 @@
     <string name="node_status_summary">Statustext</string>
     <string name="nodes_empty_disconnected_hint">Anslut till en enhet för att upptäcka närliggande noder.</string>
     <string name="nodes_empty_searching_hint">Närliggande noder visas här när de upptäcks.</string>
-    <string name="nodes_unheard_banner">%1$d noder har inte hörts sedan du ändrade dina LoRa-inställningar</string>
-    <string name="nodes_unheard_banner_one">1 nod har inte hörts sedan du ändrade dina LoRa-inställningar</string>
+    <string name="nodes_unheard_banner">Din radio har ingen registrering av att ha hört %1$d noder på sina nuvarande LoRa-inställningar.</string>
+    <string name="nodes_unheard_banner_detail">Ta bort raderar dem från appen och din radio.</string>
+    <string name="nodes_unheard_banner_detail_one">Ta bort raderar den från appen och din radio.</string>
+    <string name="nodes_unheard_banner_one">Din radio har ingen registrering av att ha hört 1 nod på sina nuvarande LoRa-inställningar.</string>
     <string name="nodes_unheard_keep">Behåll</string>
     <string name="noise_floor">Brusgolv</string>
     <string name="noise_floor_definition">Bakgrundsbrus som radiomottagaren mäter. Lägre värden brukar betyda en tystare omgivning för mottagaren; -90 dBm är en referenspunkt för mycket trafik, inte en hård gräns för fel.</string>
@@ -3775,8 +3777,8 @@
     <string name="remote_shell_status_opening">Öppnar sessionen…</string>
     <string name="remote_shell_subtitle_round_trip">%1$s, svarstid %2$d ms</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d nod tas bort från din lista tills din nod får data från den igen.</item>
-        <item quantity="other">%1$d noder tas bort från din lista tills din nod får data från dem igen.</item>
+        <item quantity="one">%1$d nod raderas från appen och din radio. Det går inte att ångra. Den återkommer om din radio hör den igen.</item>
+        <item quantity="other">%1$d noder raderas från appen och din radio. Det går inte att ångra. De återkommer om din radio hör dem igen.</item>
     </plurals>
     <string name="report_done_computer">Paketet (%1$s KB) är sparat i: %2$s (vanligtvis i Hämtade filer). Mappen med den markerade filen och gruppen har öppnats: dra filen dit eller bifoga den själv.</string>
     <string name="report_done_phone">Paketet (%1$s KB) är klart och öppet i den valda appen: välj gruppchatten där och skicka filen. En kopia finns i: %2$s.</string>

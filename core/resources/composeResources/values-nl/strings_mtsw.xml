@@ -3234,8 +3234,10 @@
     <string name="nodes_empty_searching_hint">Nodes in de buurt verschijnen hier zodra ze worden ontdekt.</string>
     <string name="nodes_empty_searching_title">Zoeken naar nodes</string>
     <string name="nodes_queued_for_deletion">%1$d nodes in de wachtrij voor verwijdering:</string>
-    <string name="nodes_unheard_banner">%1$d nodes niet gehoord met uw huidige LoRa-instellingen</string>
-    <string name="nodes_unheard_banner_one">1 node niet gehoord met uw huidige LoRa-instellingen</string>
+    <string name="nodes_unheard_banner">Uw radio heeft geen registratie van het horen van %1$d nodes op uw huidige LoRa-instellingen.</string>
+    <string name="nodes_unheard_banner_one">Uw radio heeft geen registratie van het horen van 1 node op uw huidige LoRa-instellingen.</string>
+    <string name="nodes_unheard_banner_detail">Verwijder wist ze uit de app en uw radio.</string>
+    <string name="nodes_unheard_banner_detail_one">Verwijder wist hem uit de app en uw radio.</string>
     <string name="nodes_unheard_keep">Behouden</string>
     <string name="noise_floor">Ruisvloer</string>
     <string name="noise_floor_definition">De achtergrond-RF-ruis die de radio-ontvanger meet. Lagere waarden betekenen meestal een rustigere omgeving voor de ontvanger; -90 dBm is een referentiepunt voor drukte, geen harde foutgrens.</string>
@@ -4347,8 +4349,8 @@
     <string name="remove_ignored">Uit genegeerde verwijderen</string>
     <string name="remove_layer">Laag verwijderen</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d node wordt uit uw lijst verwijderd totdat uw node er weer gegevens van ontvangt.</item>
-        <item quantity="other">%1$d nodes worden uit uw lijst verwijderd totdat uw node er weer gegevens van ontvangt.</item>
+        <item quantity="one">%1$d node wordt uit de app en uw radio verwijderd. Dit kan niet ongedaan worden gemaakt. De node komt terug als uw radio hem weer hoort.</item>
+        <item quantity="other">%1$d nodes worden uit de app en uw radio verwijderd. Dit kan niet ongedaan worden gemaakt. Een node komt terug als uw radio hem weer hoort.</item>
     </plurals>
     <string name="reply">Antwoorden</string>
     <string name="replying_to">Antwoorden aan %1$s</string>

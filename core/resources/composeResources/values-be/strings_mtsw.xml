@@ -3342,8 +3342,10 @@
     <string name="nodes_empty_searching_hint">Бліжэйшыя вузлы з’явяцца тут па меры іх выяўлення.</string>
     <string name="nodes_empty_searching_title">Пошук вузлоў</string>
     <string name="nodes_queued_for_deletion">%1$d вузлоў у чарзе на выдаленне:</string>
-    <string name="nodes_unheard_banner">%1$d вузлоў не чуюцца з часу змены налад LoRa</string>
-    <string name="nodes_unheard_banner_one">1 вузел не чуецца з часу змены налад LoRa</string>
+    <string name="nodes_unheard_banner">Ваша радыё не мае запісу пра прыём %1$d вузлоў на бягучых LoRa-наладах.</string>
+    <string name="nodes_unheard_banner_one">Ваша радыё не мае запісу пра прыём 1 вузла на бягучых LoRa-наладах.</string>
+    <string name="nodes_unheard_banner_detail">«Прыбраць» выдаляе іх з праграмы і з радыё.</string>
+    <string name="nodes_unheard_banner_detail_one">«Прыбраць» выдаляе яго з праграмы і з радыё.</string>
     <string name="nodes_unheard_keep">Захаваць</string>
     <string name="noise_floor">Узровень шуму</string>
     <string name="noise_floor_definition">Фонавы шум RF, які вымяраецца прыёмнікам прылады. Меншыя значэнні звычайна азначаюць больш ціхае асяроддзе прыёмніка; -90 дБм — арыентыр для вялікага руху, а не жорсткі парог памылкі.</string>
@@ -4488,10 +4490,10 @@
     <string name="remove_layer">Выдаліць пласт</string>
     <string name="remove_node_text">Вузел будзе выдалены са спісу, пакуль ваш вузел не атрымае ад яго даныя зноў.</string>
     <plurals name="remove_nodes_text">
-        <item quantity="one">%1$d вузел будзе выдалены з вашага спіса, пакуль ваш вузел зноў не атрымае даныя.</item>
-        <item quantity="few">%1$d вузлы будуць выдалены з вашага спіса, пакуль ваш вузел зноў не атрымае даныя.</item>
-        <item quantity="many">%1$d вузлоў будзе выдалена з вашага спіса, пакуль ваш вузел зноў не атрымае даныя.</item>
-        <item quantity="other">%1$d вузлоў будзе выдалена з вашага спіса, пакуль ваш вузел зноў не атрымае даныя.</item>
+        <item quantity="one">%1$d вузел будзе выдалены з праграмы і з радыё. Гэта нельга адмяніць. Ён вернецца, калі радыё зноў яго пачуе.</item>
+        <item quantity="few">%1$d вузлы будуць выдалены з праграмы і з радыё. Гэта нельга адмяніць. Вузел вернецца, калі радыё зноў яго пачуе.</item>
+        <item quantity="many">%1$d вузлоў будзе выдалена з праграмы і з радыё. Гэта нельга адмяніць. Вузел вернецца, калі радыё зноў яго пачуе.</item>
+        <item quantity="other">%1$d вузлоў будзе выдалена з праграмы і з радыё. Гэта нельга адмяніць. Вузел вернецца, калі радыё зноў яго пачуе.</item>
     </plurals>
     <string name="replying_to">Адказ на %1$s</string>
     <string name="report_done_computer">Пакет (%1$s KB) захаваны ў: %2$s (звычайна ў Загрузках). Адкрыўся папка з абраным файлам і група: перацягніце туды файл або далучыце яго самі.</string>

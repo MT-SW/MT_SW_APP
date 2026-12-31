@@ -2,7 +2,7 @@
 title: Nóid
 parent: Treoir Úsáideora
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Taispeáint: **Leathanaigh** (leathanach amháin ag an am; athraíonn na leathan
 |-------|---------|
 | Am deireanach cloiste glas | Nód cloiste laistigh de 2 uair an chloig seo caite |
 | Am deireanach cloiste simplí | Nód nach cloiseadh le breis agus 2 uair an chloig |
-| Am deireanach cloiste oráiste le deilbhín comhartha trasnaithe | Níor cloiseadh ó athraigh socruithe LoRa do nóid, mar sin ní féidir teacht air ón áit seo |
+| Am deireanach cloiste oráiste le deilbhín comhartha trasnaithe | Níl taifead ag do raidió go gcuala sé an nód seo lena socruithe LoRa reatha |
 | Ainm trasnaithe | Nód a rinne tú neamhaird de |
 | ⭐ Ceanán | Nód a mharcáil tú mar cheanán. |
 
-Níl céim ar leith "as láthair", ach tá an staid oráiste nach féidir teacht uirthi níos tábhachtaí ná an staid ghlas: is féidir nód a bheith ar líne agus fós gan a bheith inrochtana ar do shocruithe reatha. Ní thaispeántar nóid nach n-aithnítear ach tríd an MQTT mar nach féidir teacht orthu riamh. Teastaíonn firmware 2.8.1 nó níos nuaí ón stát oráiste ar do nód, an chéad leagan a thuairiscíonn na nóid a chuala sé ar a shocruithe LoRa reatha.
+Níl céim ar leith "as láthair", ach tá an staid oráiste neamhinrochtana tosaíocht os cionn na glaise: is féidir le nód a bheith ar líne agus fós neamhinrochtana ar do shocruithe reatha. Ní thaispeántar riamh mar neamhinrochtana nóid nach bhfuil ar eolas ach trí MQTT, ná nóid a cloiseadh go déanach trí dhroichead UDP. Teastaíonn ó stádas an oráiste go mbeadh do nód ar leagan crua-earraí 2.8.1 nó níos nuaí, an chéad leagan a thuairiscíonn cé na nóid a chuala sé ar a shocruithe LoRa reatha.
 
 ### Dathanna na cadhnraí ar an liosta
 
@@ -215,23 +215,29 @@ Osclaíonn an cnaipe sórtála ag deireadh réimse an chuardaigh roghchlár le r
 | **Cuir san áireamh anaithnid** | Taispeáin nóid nár sheol faisnéis úsáideora fós. **Ar siúl de réir réamhshocraithe**, ionas go bhfanann nód a cloisteadh sula dtagann a fhaisnéis dofheicthe; iompraíonn siad sin baidge a mharcálann mar neamhiomlán iad, agus ní féidir teachtaireacht dhíreach a chur chucu go dtí go dtagann eochair phoiblí lena faisnéis úsáideora, mura bhfuil do nód féin ceadúnaithe, agus ansin glacann nód ceadúnaithe amháin leis an teachtaireacht |
 | **Eisiamh bonneagar** | Folaigh nóid ról bonneagair (Ródaire, Ródaire Déanach, Bonn Cliant, agus nóid Athsheolta dhíchosúla) agus aon nód nach féidir teachtaireacht a chur chuige, dá ról féin |
 | **Eisiamh MQTT** | Folaigh nóid a chuala ach trí dhroichead idirlín MQTT |
-| **Folaigh nóid nár cloisteadh** | Folaigh nóid nár chuala do nód féin ó athraigh a shocruithe LoRa. As láthair de réir réamhshocraithe, agus ní dhéanann sé aon rud mura reáchtálann do nód firmware 2.8.1 nó níos nuaí |
+| **Folaigh nóid nár cloisteadh** | Folaigh nóid nach bhfuil taifead ag do raidió go gcuala sé iad ar a socruithe LoRa reatha. Díchumasaithe de ghnáth, agus ní dhéanann sé aon rud mura bhfuil do nód ar leagan crua-earraí 2.8.1 nó níos nuaí |
 | **Sínithe amháin** | Taispeáin ach nóid a bhfuil craoltaí sínithe fíoraithe ag do nód uathu. Níos déine ná an deilbhín: taispeánann nód ar 2.8 mar shínithe ag a leagan firmware sula dtagann craoladh sínithe ar bith, agus níl teagmháil a fíoraíodh go pearsanta ar firmware níos sine sínithe in aon chor |
 | **Criptithe amháin** | Taispeáin nóid a bhfuil eochair phoiblí ag teacht léi ar comhad, an eochair a theastaíonn ó theachtaireacht dhíreach criptithe. Eisítear nód a bhfuil mí-mheaitseáil eochrach aige |
 | **Ná taispeáin ach nóid faoi neamhaird** | Cuir na nóid a ndearna tú neamhaird díobh in ionad an liosta. Folaítear gach nód eile agus an rud seo ar siúl, agus tagann meirge ag barr an liosta chun tú a thabhairt ar ais |
 
 ### Nóid nár cloisteadh ar do Shocruithe reatha
 
-Nuair a athraíonn socruithe LoRa do nóid — réamhshocrú, réigiún nó sliotán minicíochta difriúil — fanann nóid a cloisteadh faoi na socruithe sean sa liosta, ach ní féidir teacht orthu a thuilleadh. Ar firmware 2.8.1 nó níos nuaí, marcálann an aip iad le hamanna oráiste deireanacha agus deilbhín comhartha trasnaithe, agus taispeánann sí meirge ag barr an liosta: **N nód nár cloisteadh ar do shocruithe LoRa reatha**. Ní chuimsíonn an líon do cheanáin, do nód féin, ná nóid a cloisteadh tríd an MQTT amháin.
+Ar leagan crua-earraí 2.8.1 nó níos nuaí, cuimhníonn do raidió ar na socruithe LoRa a bhí in úsáid aige nuair a chuala sé gach nód sa aer go deireanach. Nuair nach bhfuil taifead aige go gcuala sé nód ar na socruithe atá in úsáid anois, marcálann an aip an nód sin le ham oráiste an chloiste is deireanaí agus le deilbhín comhartha trasnaithe. Marcáiltear nód nuair a:
 
-Tairgeann an meirge dhá ghníomh:
+- chuala do raidió go deireanach ar shocruithe eile é: réigiún eile, réamhshocrú nó socruithe modem saincheaptha, slot minicíochta, sáraitheadh minicíochta nó ainm an phríomhchainéil
+- chuala sé go deireanach roimh leagan crua-earraí 2.8.1 a rith sé
+- níor chuala sé riamh tríd an LoRa é, mura gcloiseadh é trí MQTT nó trí dhroichead UDP
 
-- **Coinnigh** dúnann an meirge agus fágann gach nód mar atá. Cuimhníonn an aip ar an rogha do gach nód acu, mar sin ní thagann an meirge ar ais ach do nóid nár coinníodh. Déanfar nód coinnithe a chloiseann do nód arís a dhearmad, agus comhaireofar arís é tar éis athrú socraithe ina dhiaidh sin.
-- **Bain** iarrann sé deimhniú ort, agus ansin scriosann sé gach nód a chomhairigh an meirge.
+Ní féidir leis an aip a rá cé acu de na cásanna seo a bhaineann. Má fhilleann tú ar shocruithe níos luaithe, ní mharcáiltear níos mó na nóid a cloiseadh go deireanach orthu.
 
-Is scriosadh mais é **Bain** agus níl aon chúlghairm ann, mar sin úsáid **Coinnigh** má tá tú ag súil le filleadh ar na socruithe sean. Filleann nóid bainte má chloiseann do nód arís iad.
+Cuntas bannaí ag barr an liosta na nóid mharcáilte: **Níl aon taifead ag do raidió go gcuala sé N nód lena socruithe LoRa reatha.** Ní chuirtear san áireamh na ceanna is fearr leat, do nód féin, nóid a cloiseadh ach trí MQTT, ná nóid a cloiseadh go deireanach trí dhroichead UDP. Tairgeann an banna dhá ghníomh:
 
-Déanann an scagaire **Folaigh nóid nár cloisteadh** an folachán céanna gan rud ar bith a scriosadh.
+- **Coinnigh** dúnann an banna agus fágann gach nód ina áit. Cuimhníonn an aip ar an rogha do gach nód sin, mar sin ní thagann an banna ar ais ach do nóid nach gcoinníodh. Déantar dearmad ar nód coinnithe a chloiseann do raidió arís, agus cuntar arís é má mharcáiltear ina dhiaidh sin é.
+- **Bain** iarrann sé deimhniú, agus ansin scriosann sé as an aip agus as do raidió gach nód a cuireadh i gcuntas ag an banna.
+
+Ní féidir **Bain** a chealú, mar sin úsáid **Coinnigh** má tá tú ag súil le filleadh ar shocruithe níos luaithe. Tagann nód bainte ar ais má chloiseann do raidió arís é.
+
+Folaíonn an scagaire **Folaigh nóid nár cloisteadh** na nóid mharcáilte gan aon rud a scriosadh.
 
 ### Roghanna sórtála
 

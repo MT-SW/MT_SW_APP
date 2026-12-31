@@ -2,7 +2,7 @@
 title: Uzly
 parent: Průvodce uživatele
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Procházejte, filtrujte a řaďte uzly mesh — zobrazte podrobnosti, kvalitu signálu, role a rychlé akce.
 aliases:
   - node-list
@@ -51,13 +51,13 @@ Zobrazení: **Stránky** (vždy jedna stránka; stránky se mění samy a přeje
 |-------|---------|
 | Zelený čas posledního slyšení | Uzel byl slyšen během posledních 2 hodin |
 | Obyčejný čas posledního slyšení | Uzel nebyl slyšen déle než 2 hodiny |
-| Oranžový čas posledního slyšení s přeškrtnutou ikonou signálu | Uzel nebyl slyšen od změny LoRa nastavení vašeho uzlu, takže odsud není dosažitelný |
+| Oranžový čas posledního slyšení s přeškrtnutou ikonou signálu | Vaše rádio nemá záznam, že by tento uzel slyšelo na aktuálním nastavení LoRa, takže odsud nejde dosáhnout |
 | Přeškrtnutý název | Uzel, který jste ignorovali |
 | ⭐ Oblíbený | Uzel, který jste označili jako oblíbený. |
 
 Samostatná úroveň „pryč“ neexistuje, ale oranžový stav nedosažitelnosti má přednost před zeleným:
 uzel může být online a přitom být s vaším aktuálním nastavením nedosažitelný. Uzly známé jen přes MQTT
-se nikdy nezobrazují jako nedosažitelné. Oranžový stav vyžaduje, aby váš uzel běžel na firmwaru 2.8.1
+a uzly naposledy slyšené přes UDP most se nikdy nezobrazují jako nedosažitelné. Oranžový stav vyžaduje, aby váš uzel běžel na firmwaru 2.8.1
 nebo novějším, první verzi, která hlásí, které uzly slyšela na svém aktuálním LoRa nastavení.
 
 ### Barvy baterie v seznamu
@@ -218,30 +218,29 @@ Tlačítko řazení na konci vyhledávacího pole otevře nabídku s možnostmi 
 | **Zahrnout neznámé** | Zobrazí uzly, které ještě neposlaly informace o uživateli. **Ve výchozím stavu zapnuto**, takže uzel slyšený dřív, než přišly jeho informace, zůstane vidět; tyto uzly mají štítek označující neúplnost a nelze jim posílat přímé zprávy, dokud jejich informace o uživateli nepřinesou veřejný klíč, pokud váš vlastní uzel není licencovaný. Pak zprávu přijme jen licencovaný uzel |
 | **Vyloučit infrastrukturu** | Skryje uzly s rolí infrastruktury (Router, Router Late, Client Base a zastaralé uzly Repeater) a jakýkoli uzel, kterému nelze poslat zprávu, bez ohledu na roli |
 | **Vyloučit MQTT** | Skryje uzly slyšené jen přes internetový most MQTT |
-| **Skrýt neslyšené uzly** | Skryje uzly, které váš vlastní uzel neslyšel od změny LoRa nastavení. Ve výchozím stavu vypnuto a nedělá nic, pokud váš uzel nemá firmware 2.8.1 nebo novější |
+| **Skrýt neslyšené uzly** | Skryje uzly, o kterých vaše rádio nemá záznam, že by je slyšelo na aktuálním nastavení LoRa. Ve výchozím stavu vypnuto a nedělá nic, pokud váš uzel neběží na firmwaru 2.8.1 nebo novějším |
 | **Jen podepsané** | Zobrazí jen uzly, jejichž podepsaná vysílání váš uzel skutečně slyšel a ověřil. Přísnější než ikona: uzel na verzi 2.8 se ukazuje jako podepsaný podle verze firmwaru ještě před příchodem jakéhokoli podepsaného vysílání, a kontakt ověřený osobně na starším firmwaru podepsaný vůbec není |
 | **Jen šifrované** | Zobrazí uzly s odpovídajícím veřejným klíčem v paměti, tedy klíčem, který potřebuje šifrovaná přímá zpráva. Uzel s neshodou klíče je vyřazen |
 | **Zobrazit jen ignorované uzly** | Nahradí seznam uzly, které jste ignorovali. Zatímco je to zapnuté, každý jiný uzel je skrytý a nahoře v seznamu se objeví pruh, který vás vrátí zpět |
 
 ### Uzly neslyšené na vašem aktuálním nastavení
 
-Když se změní LoRa nastavení vašeho uzlu — jiná předvolba, oblast nebo frekvenční slot — zůstanou uzly
-slyšené za starého nastavení v seznamu, ale už je nelze dosáhnout. Na firmwaru 2.8.1 nebo novějším je
-aplikace označí oranžovým časem posledního slyšení a přeškrtnutou ikonou signálu a nahoře v seznamu
-zobrazí pruh: **N uzlů neslyšeno na vašem aktuálním LoRa nastavení**. Počet nezahrnuje vaše oblíbené,
-váš vlastní uzel ani uzly slyšené jen přes MQTT.
+Na firmwaru 2.8.1 nebo novějším si vaše rádio pamatuje, s jakým nastavením LoRa naposledy slyšelo každý uzel po vzduchu. Když rádio nemá záznam, že by uzel slyšelo na nastavení, které používá teď, aplikace tento uzel označí oranžovým časem posledního slyšení a přeškrtnutou ikonou signálu. Uzel se označí, když vaše rádio:
 
-Pruh nabízí dvě akce:
+- ho naposledy slyšelo na jiném nastavení: jiný region, předvolba, vlastní nastavení modemu, frekvenční slot, přepsání frekvence nebo název hlavního kanálu
+- ho naposledy slyšelo dřív, než běželo na firmwaru 2.8.1
+- ho nikdy neslyšelo přes LoRa, pokud nebyl slyšen přes MQTT nebo UDP most
 
-- **Ponechat** pruh zavře a nechá každý uzel na místě. Aplikace si volbu pamatuje u každého z těchto uzlů,
-  takže pruh se vrátí jen pro uzly, které jste neponechali. Ponechaný uzel, který váš uzel znovu uslyší,
-  se zapomene a po dalších změnách nastavení se počítá znovu.
-- **Odebrat** požádá o potvrzení a pak smaže každý uzel, který pruh počítal.
+Aplikace nedokáže poznat, který z těchto případů nastal. Když se vrátíte ke starším nastavením, uzly naposledy slyšené na nich se už neoznačují.
 
-**Odebrat** je hromadné smazání a nelze ho vrátit, takže použijte **Ponechat**, pokud počítáte
-s návratem ke starému nastavení. Odebrané uzly se znovu objeví, pokud je váš uzel znovu uslyší.
+Pruh nahoře v seznamu počítá označené uzly: **Vaše rádio nemá záznam, že by slyšelo N uzlů na aktuálním nastavení LoRa.** Počet nezahrnuje oblíbené, váš vlastní uzel, uzly slyšené jen přes MQTT a uzly naposledy slyšené přes UDP most. Pruh nabízí dvě akce:
 
-Filtr **Skrýt neslyšené uzly** skryje stejné uzly, ale nic nesmaže.
+- **Ponechat** pruh skryje a nechá všechny uzly na místě. Aplikace si volbu pamatuje pro každý takový uzel, takže pruh se objeví jen u uzlů, které jste neponechali. Ponechaný uzel, který vaše rádio znovu slyší, se zapomene a při pozdějším označení se počítá znovu.
+- **Odstranit** požádá o potvrzení a pak smaže z aplikace i z rádia každý uzel, který pruh počítal.
+
+**Odstranění** nejde vzít zpět, proto použijte **Ponechat**, pokud očekáváte návrat ke starším nastavením. Smazaný uzel se vrátí, až ho vaše rádio znovu uslyší.
+
+Filtr **Skrýt neslyšené uzly** skryje označené uzly bez mazání čehokoli.
 
 ### Možnosti řazení
 

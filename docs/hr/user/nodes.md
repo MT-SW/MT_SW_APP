@@ -2,7 +2,7 @@
 title: Čvorovi
 parent: Korisnički priručnik
 nav_order: 4
-last_updated: 2026-12-25
+last_updated: 2026-12-30
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -51,11 +51,11 @@ Prikaz: **Stranice** (jedna stranica odjednom; stranice se mijenjaju same, a pri
 |-------|---------|
 | Zeleno vrijeme zadnjeg javljanja | Čvor čuo u zadnja 2 sata |
 | Obično vrijeme zadnjeg javljanja | Čvor nije čut više od 2 sata |
-| Narančasto vrijeme zadnjeg javljanja s precrtanom ikonom signala | Nije čut otkad su se LoRa postavke Vašeg čvora promijenile, pa odavde nije dostupan |
+| Narančasto vrijeme zadnjeg javljanja s precrtanom ikonom signala | Vaš radio nema zapis da je ovaj čvor čuo s trenutačnim LoRa postavkama |
 | Precrtan naziv | Čvor koji ste zanemarili |
 | ⭐ Favorit | Čvor koji ste označili kao favorita. |
 
-Ne postoji zasebna razina „odsutan”, ali narančasto stanje „nedostupan” ima prednost nad zelenim: čvor može biti na mreži, a da i dalje bude nedostupan s Vašim trenutačnim postavkama. Čvorovi poznati samo preko MQTT-a nikad se ne prikazuju kao nedostupni. Narančasto stanje treba Vaš čvor s firmwareom 2.8.1 ili novijim, prvim izdanjem koje javlja koje je čvorove čuo na svojim trenutačnim LoRa postavkama.
+Ne postoji zasebna razina „odsutan”, ali narančasto stanje nedostupnosti ima prednost pred zelenim: čvor može biti na mreži, a ipak biti nedostupan pod Vašim trenutačnim postavkama. Čvorovi poznati samo putem MQTT-a i čvorovi zadnje čuti preko UDP mosta nikada se ne prikazuju kao nedostupni. Narančasto stanje zahtijeva da Vaš čvor radi na firmveru 2.8.1 ili novijem, prvom izdanju koje javlja koje je čvorove čuo s trenutačnim LoRa postavkama.
 
 ### Boje baterije na popisu
 
@@ -215,23 +215,29 @@ Gumb za razvrstavanje na kraju polja za pretraživanje otvara izbornik s opcijam
 | **Uključi nepoznate** | Prikaži čvorove koji još nisu poslali korisničke podatke. **Uključeno je zadano**, pa čvor čut prije nego što su stigli njegovi podaci ostaje vidljiv; ovi nose oznaku da su nepotpuni i ne mogu im se slati izravne poruke dok njihovi korisnički podaci ne donesu javni ključ, osim ako je Vaš čvor licenciran; tada poruku prima samo licencirani čvor |
 | **Isključi infrastrukturu** | Sakrij čvorove s ulogom infrastrukture (Router, Router Late, Client Base i naslijeđeni čvorovi Repeater) i svaki čvor kojem se ne može slati poruka, bez obzira na ulogu |
 | **Isključi MQTT** | Sakrij čvorove čute samo preko MQTT internetskog mosta |
-| **Sakrij nečute čvorove** | Sakrij čvorove koje Vaš čvor nije čuo otkad su se njegove LoRa postavke promijenile. Zadano isključeno, i ne radi ništa dok Vaš čvor ne koristi firmware 2.8.1 ili noviji |
+| **Sakrij nečute čvorove** | Sakrij čvorove za koje Vaš radio nema zapis da su ih čuli s trenutačnim LoRa postavkama. Isključeno je zadano i ne radi ništa dok Vaš čvor ne radi na firmveru 2.8.1 ili novijem |
 | **Samo potpisani** | Prikaži samo čvorove čije je potpisane emisije Vaš čvor stvarno čuo i provjerio. Strože od ikone: čvor na 2.8 prikazuje se kao potpisan prema verziji firmwarea prije nego stigne ijedna potpisana emisija, a kontakt provjeren osobno na starijem firmwareu uopće nije potpisan |
 | **Samo šifrirani** | Prikaži čvorove s odgovarajućim javnim ključem u evidenciji, onim koji treba šifrirana izravna poruka. Čvor s neslaganjem ključa je isključen |
 | **Prikaži samo zanemarene čvorove** | Zamijeni popis čvorovima koje ste zanemarili. Svi ostali čvorovi su skriveni dok je ovo uključeno, a na vrhu popisa pojavljuje se traka koja Vas vraća natrag |
 
 ### Čvorovi nečuti pod Vašim trenutačnim postavkama
 
-Kad se LoRa postavke Vašeg čvora promijene — drugačiji preset, regija ili frekvencijski slot — čvorovi čuti pod starim postavkama još su na popisu, ali se više ne mogu dosegnuti. Na firmwareu 2.8.1 ili novijem aplikacija ih označava narančastim vremenom zadnjeg javljanja i precrtanom ikonom signala te prikazuje traku na vrhu popisa: **N čvorova nije čuto pod Vašim trenutačnim LoRa postavkama**. Broj izostavlja Vaše favorite, Vaš vlastiti čvor i čvorove čute samo preko MQTT-a.
+Na firmveru 2.8.1 ili novijem Vaš radio pamti koje su LoRa postavke koristio kad je zadnji put čuo svaki čvor putem zraka. Kad nema zapis da je čvor čuo s postavkama koje sada koristi, aplikacija taj čvor označava narančastim vremenom zadnjeg javljanja i precrtanom ikonom signala. Čvor se označava kad Vaš radio:
 
-Traka nudi dvije radnje:
+- je zadnji put čuo čvor s drugim postavkama: drugom regijom, presetom ili prilagođenim postavkama modema, frekvencijskim slotom, nadjačavanjem frekvencije ili nazivom primarnog kanala
+- je zadnji put čuo čvor prije nego što je pokrenuo firmver 2.8.1
+- nikad nije čuo čvor putem LoRa-e, osim ako je čvor čuo putem MQTT-a ili UDP mosta
 
-- **Zadrži** zatvara traku i ostavlja svaki čvor na mjestu. Aplikacija pamti izbor za svaki od tih čvorova, pa se traka vraća samo za čvorove koje niste zadržali. Zadržani čvor koji Vaš čvor ponovno čuje je zaboravljen i ponovno se broji nakon kasnije promjene postavki.
-- **Ukloni** traži potvrdu, zatim briše svaki čvor koji traka broji.
+Aplikacija ne može znati koji od ovih slučajeva vrijedi. Ako se vratite na ranije postavke, čvorovi zadnje čuti s njima više se ne označavaju.
 
-**Ukloni** je masovno brisanje i nema poništavanja, pa koristite **Zadrži** ako očekujete povratak na stare postavke. Uklonjeni čvorovi se ponovno pojave ako ih Vaš čvor ponovno čuje.
+Natpis na vrhu popisa broji označene čvorove: **Vaš radio nema zapis da je čuo N čvorova s trenutačnim LoRa postavkama.** U broj se ne ubrajaju Vaši favoriti, Vaš vlastiti čvor, čvorovi čuti samo putem MQTT-a i čvorovi zadnje čuti preko UDP mosta. Natpis nudi dvije radnje:
 
-Filtar **Sakrij nečute čvorove** radi isto skrivanje bez brisanja ičega.
+- **Zadrži** zatvara natpis i ostavlja sve čvorove na mjestu. Aplikacija pamti odabir za svaki od tih čvorova, pa se natpis vraća samo za čvorove koje niste zadržali. Zadržani čvor koji Vaš radio ponovno čuje se zaboravlja i ponovno se broji ako se kasnije označi.
+- **Ukloni** traži potvrdu, a zatim briše iz aplikacije i s Vašeg radija sve čvorove koje je natpis brojio.
+
+**Ukloni** se ne može poništiti, pa koristite **Zadrži** ako očekujete povratak na ranije postavke. Uklonjeni čvor se vraća ako ga Vaš radio ponovno čuje.
+
+Filtar **Sakrij nečute čvorove** skriva označene čvorove bez brisanja ičega.
 
 ### Opcije razvrstavanja
 
