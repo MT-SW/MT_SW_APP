@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Opisi pinova i dijelova u uvećanom prikazu: T-Beam, T-LoRa V2.1-1.6.
 - Opisi pinova i dijelova u uvećanom prikazu: RAK4631, Heltec V3.
 - Opisi pinova i dijelova u uvećanom prikazu: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Više nema trake o prekidu bez radija.** Kanali više ne prikazuju „Nema radija već oko X h“. „Dopuni s interneta“ i dalje je ispod gumba oblaka pokraj pretraživanja.

@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Descrizione di pin e componenti nella vista ingrandita: T-Beam, T-LoRa V2.1-1.6.
 - Descrizione di pin e componenti nella vista ingrandita: RAK4631, Heltec V3.
 - Descrizione di pin e componenti nella vista ingrandita: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Niente più barra sulle interruzioni senza radio.** Nei canali non compare più «Nessuna radio da circa X h». «Completa da internet» è ancora sotto il pulsante a forma di nuvola, accanto alla ricerca.

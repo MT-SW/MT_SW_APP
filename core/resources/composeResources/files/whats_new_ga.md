@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: T-Beam, T-LoRa V2.1-1.6.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: RAK4631, Heltec V3.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Níl an barra faoi bhriseadh gan raidió níos mó.** Ní thaispeánfar „Gan raidió ar feadh thart ar X uair“ sna cainéil a thuilleadh. Fanann „Líon isteach ón idirlíon“ faoi chnaipe an scamaill in aice leis an gcuardach.

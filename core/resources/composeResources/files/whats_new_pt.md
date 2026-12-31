@@ -9,6 +9,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- Descrições dos pinos e componentes na vista ampliada: T-Beam, T-LoRa V2.1-1.6.
 - Descrições dos pinos e componentes na vista ampliada: RAK4631, Heltec V3.
 - Descrições dos pinos e componentes na vista ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Não há mais barra sobre uma pausa sem rádio.** Os canais não mostram mais “Sem rádio há cerca de X h”. “Completar a partir da internet” continua abaixo do botão de nuvem, ao lado da pesquisa.

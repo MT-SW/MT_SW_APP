@@ -9,6 +9,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- Descripciones de pines y componentes en la vista ampliada: T-Beam, T-LoRa V2.1-1.6.
 - Descripciones de pines y componentes en la vista ampliada: RAK4631, Heltec V3.
 - Descripciones de pines y componentes en la vista ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Ya no hay barra sobre una pausa sin radio.** En los canales ya no aparece «Sin radio desde hace X h». «Completar desde internet» sigue bajo el botón de la nube, junto a la búsqueda.

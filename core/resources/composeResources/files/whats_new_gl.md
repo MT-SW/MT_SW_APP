@@ -9,6 +9,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- Descricións dos pins e das pezas na vista ampliada: T-Beam, T-LoRa V2.1-1.6.
 - Descricións dos pins e das pezas na vista ampliada: RAK4631, Heltec V3.
 - Descricións dos pins e das pezas na vista ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Xa non hai barra sobre unha pausa sen radio.** Nos canais xa non se amosa «Sen radio desde hai uns X h». «Completar desde internet» segue baixo o botón da nube, xunto á busca.

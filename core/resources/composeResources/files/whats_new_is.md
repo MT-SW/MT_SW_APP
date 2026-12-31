@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Lýsingar á pinnum og hlutum í stækkaðri sýn: T-Beam, T-LoRa V2.1-1.6.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: RAK4631, Heltec V3.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Ekki lengur stika um hlé án útvarps.** Rásirnar sýna ekki lengur „Enginn útvarpsmerki í u.þ.b. X klst.“. „Fylla inn af netinu“ er enn undir skýjahnappinum við hliðina á leitinni.

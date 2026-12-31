@@ -9,6 +9,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- Popisy pinov a súčiastok vo zväčšenom zobrazení: T-Beam, T-LoRa V2.1-1.6.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: RAK4631, Heltec V3.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Už žiadny pruh o prerušení bez rádia.** Kanály už nezobrazujú „Bez rádia asi X h“. „Doplniť z internetu“ je stále pod tlačidlom oblaku vedľa hľadania.
