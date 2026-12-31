@@ -38,7 +38,7 @@ private const val LOOKS_FOR_HANG = 4
  * screen change it tells a hang of the whole app from a screen that only got no frames. The time is counted in looks,
  * not by the clock: an app the system froze as a whole does not come back as one long hang.
  */
-internal suspend fun watchThread(watched: CoroutineDispatcher, report: (String) -> Unit): Nothing = coroutineScope {
+internal suspend fun watchThread(watched: CoroutineDispatcher, report: (String) -> Unit): Unit = coroutineScope {
     while (true) {
         val answer = launch(watched) {}
         var looks = 0
