@@ -45,6 +45,8 @@ import org.meshtastic.core.ui.util.LnaCorrection
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.LocalMeasurementSystem
 import org.meshtastic.core.ui.util.LocalMeshActivity
+import org.meshtastic.core.ui.util.LocalNodeLinks
+import org.meshtastic.core.ui.util.NodeLinks
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.LocalNodePresence
 import org.meshtastic.core.ui.util.LocalNoiseFloor
@@ -155,6 +157,26 @@ fun MeshtasticAppShell(
             )
         }
 
+    // Node plates lead to their node from any screen or window: the details are added to the open tab.
+    val nodeLinks =
+        remember(nodeRepository, multiBackstack) {
+            NodeLinks(
+                isKnown = { it in nodeRepository.nodeDBbyNum.value },
+                sameRelayByte = { num ->
+                    val ours = nodeRepository.ourNodeInfo.value?.num
+                    nodeRepository.nodeDBbyNum.value.values.filter {
+                        it.num != ours && it.lastHeard != 0 && (it.num and RELAY_BYTE_MASK) == (num and RELAY_BYTE_MASK)
+                    }
+                },
+                open = { num ->
+                    val stack = multiBackstack.activeBackStack
+                    if ((stack.lastOrNull() as? NodesRoute.NodeDetail)?.destNum != num) {
+                        stack.add(NodesRoute.NodeDetail(num))
+                    }
+                },
+            )
+        }
+
     MeshtasticSnackbarProvider(snackbarManager = uiViewModel.snackbarManager, hostModifier = hostModifier) {
         // Provide the activity FLOW (stable ref) — not a collected value — so it costs no recomposition; only the
         // local-node connection badge collects it, animating in the draw phase. See LocalMeshActivity.
@@ -164,6 +186,7 @@ fun MeshtasticAppShell(
             LocalLnaCorrection provides lnaCorrection,
             LocalMeasurementSystem provides measurementSystem,
             LocalMeshActivity provides uiViewModel.meshActivity,
+            LocalNodeLinks provides nodeLinks,
             LocalNodePresence provides nodePresence,
             LocalAppBarExtras provides appBarExtras,
             LocalSmoothClose provides true,
@@ -208,4 +231,5 @@ fun MeshtasticAppShell(
     }
 }
 
+private const val RELAY_BYTE_MASK = 0xFF
 private const val SWITCH_SCRIM_ALPHA = 0.94f

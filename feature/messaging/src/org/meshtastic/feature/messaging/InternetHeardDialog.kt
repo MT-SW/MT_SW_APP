@@ -56,7 +56,7 @@ import org.meshtastic.core.resources.netcheck_received
 import org.meshtastic.core.resources.netcheck_title
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
-import org.meshtastic.core.ui.component.NodeChip
+import org.meshtastic.core.ui.component.LinkedNodeChip
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
@@ -84,7 +84,7 @@ internal fun InternetHeardDialog(packetId: Int, onDismiss: () -> Unit) {
         info = { InternetHeardButton(onClick = { asks++ }) },
     ) {
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (asks > 0 || rememberedGateways(packetId) != null) Gateways(packetId, asks)
+            if (asks > 0 || rememberedGateways(packetId) != null) Gateways(packetId, asks, onDismiss)
         }
     }
 }
@@ -107,12 +107,12 @@ internal fun rememberedGateways(packetId: Int): List<Int>? {
 
 /** Under the relays: at once when remembered, otherwise once the cloud was pressed ([asks] counts the presses). */
 @Composable
-internal fun InternetHeardSection(packetId: Int, asks: Int) {
+internal fun InternetHeardSection(packetId: Int, asks: Int, onLeave: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Gateways(packetId, asks)
+        Gateways(packetId, asks, onLeave)
     }
 }
 
@@ -121,7 +121,7 @@ internal fun InternetHeardSection(packetId: Int, asks: Int) {
  * of the cloud ([asks]). Known nodes show their own plates; an unknown one shows the last characters of its id.
  */
 @Composable
-private fun ColumnScope.Gateways(packetId: Int, asks: Int) {
+private fun ColumnScope.Gateways(packetId: Int, asks: Int, onLeave: () -> Unit) {
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
     val remembered = rememberedGateways(packetId)
     var answered by remember(packetId) { mutableStateOf<List<Int>?>(null) }
@@ -173,7 +173,7 @@ private fun ColumnScope.Gateways(packetId: Int, asks: Int) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                found.forEach { node -> NodeChip(node = node) }
+                found.forEach { node -> LinkedNodeChip(node = node, onLeave = onLeave) }
             }
         }
     }

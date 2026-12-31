@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Melyik csomópont ez?</string>
+    <string name="node_link_pick_text">A rádió csak annak a csomópontnak a száma végét rögzíti, amelyen keresztül érkezett. Több csomópont is illik rá — válaszd ki, melyiket nyissuk meg.</string>
+</resources>

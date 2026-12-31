@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- **Nodemerker åpner noden.** Trykk på et merke med prikk (hva den kom gjennom, gatewayer fra internett, vinduet for meldingsstatus) for å åpne detaljene for noden.
 - I en nettleser virker tilkobling over Wi-Fi annerledes enn i appen. Det kan kreve nyere fastvare på enheten eller din tillatelse i nettleseren til å nå lokalnettet. Hvis den ikke kobler til: oppdater enheten, tillat tilgangen eller prøv en annen nettleser (Chrome, Edge).
 - **Windows: varsler rett fra appen.** Appen viser varslene selv under navnet MT_SW_APP, uten å starte andre programmer; et klikk åpner samtalen.
 - **Ikke hørte noder.** Banneren og fjerningsdialogen sier nå at nodene slettes fra appen og fra din node. Noder hørt over UDP-broen markeres ikke lenger som ikke hørt.

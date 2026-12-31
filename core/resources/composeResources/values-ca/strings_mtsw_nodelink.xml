@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Quin node és?</string>
+    <string name="node_link_pick_text">La ràdio només desa el final del número del node pel qual ha arribat. Hi coincideixen diversos nodes: tria quin obrir.</string>
+</resources>

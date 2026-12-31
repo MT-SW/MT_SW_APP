@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Який це вузол?</string>
+    <string name="node_link_pick_text">Радіо записує лише кінець номера вузла, через який прийшло. Йому відповідають кілька вузлів — виберіть, який відкрити.</string>
+</resources>

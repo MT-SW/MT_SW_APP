@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- **Ploščice vozlišč odprejo vozlišče.** Dotaknite se ploščice s piko (prek česa je prišlo, prehodi iz interneta, okno stanja sporočila), da odprete podrobnosti vozlišča.
 - V brskalniku povezava prek Wi-Fi deluje drugače kot v aplikaciji. Morda potrebuje novejšo strojno programsko opremo na napravi ali vaše dovoljenje v brskalniku za dostop do krajevnega omrežja. Če se ne poveže: posodobite napravo, dovolite dostop ali poskusite drug brskalnik (Chrome, Edge).
 - **Windows: obvestila neposredno iz aplikacije.** Aplikacija sama prikazuje obvestila pod imenom MT_SW_APP, brez zagona drugih programov; klik odpre pogovor.
 - **Neslišana vozlišča.** Obvestilo in pogovor za odstranitev zdaj pravita, da se vozlišča izbrišejo iz aplikacije in vašega radia. Vozlišča, slišana prek UDP mosta, niso več označena kot neslišana.

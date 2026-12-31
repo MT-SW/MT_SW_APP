@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- **Plăcuțele nodurilor deschid nodul.** Atinge o plăcuță cu punct (prin ce a venit, gateway-uri de pe internet, fereastra stării mesajului) pentru a deschide detaliile nodului.
 - În browser, conectarea prin Wi-Fi funcționează altfel decât în aplicație. Poate necesita un firmware mai nou pe dispozitiv sau permisiunea dumneavoastră în browser pentru acces la rețeaua locală. Dacă nu se conectează: actualizați dispozitivul, permiteți accesul sau încercați alt browser (Chrome, Edge).
 - **Windows: notificări direct din aplicație.** Aplicația afișează singură notificările sub numele MT_SW_APP, fără să pornească alte programe; un clic deschide conversația.
 - **Noduri nemaiauzite.** Bannerul și fereastra de eliminare spun acum că nodurile sunt șterse din aplicație și de pe nodul dvs. Nodurile auzite prin puntea UDP nu mai sunt marcate ca nemaiauzite.

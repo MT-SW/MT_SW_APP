@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Welk knooppunt is het?</string>
+    <string name="node_link_pick_text">De radio bewaart alleen het einde van het nummer van het knooppunt waarlangs het kwam. Meerdere knooppunten passen erbij — kies welk je wilt openen.</string>
+</resources>

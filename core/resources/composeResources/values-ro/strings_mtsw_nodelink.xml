@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Care nod este?</string>
+    <string name="node_link_pick_text">Radioul reține doar sfârșitul numărului nodului prin care a venit. Se potrivesc mai multe noduri — alege pe care să-l deschizi.</string>
+</resources>

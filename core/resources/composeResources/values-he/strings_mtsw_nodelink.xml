@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">איזה צומת זה?</string>
+    <string name="node_link_pick_text">המכשיר שומר רק את סוף המספר של הצומת שדרכו זה הגיע. כמה צמתים מתאימים — בחרו איזה לפתוח.</string>
+</resources>

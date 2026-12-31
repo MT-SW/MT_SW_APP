@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Welcher Knoten ist es?</string>
+    <string name="node_link_pick_text">Das Funkgerät speichert nur das Ende der Nummer des Knotens, über den es kam. Mehrere Knoten passen dazu – wähle, welchen du öffnen möchtest.</string>
+</resources>

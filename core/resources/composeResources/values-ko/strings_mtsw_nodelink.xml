@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">어느 노드인가요?</string>
+    <string name="node_link_pick_text">무전기는 거쳐 온 노드 번호의 끝부분만 기록합니다. 여러 노드가 일치합니다. 열 노드를 선택하세요.</string>
+</resources>

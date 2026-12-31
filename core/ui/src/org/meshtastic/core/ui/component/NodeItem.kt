@@ -848,7 +848,7 @@ fun RelayedByLabel(relayNode: Node, color: Color, modifier: Modifier = Modifier)
         horizontalArrangement = Arrangement.spacedBy(RELAY_GAP_DP.dp),
     ) {
         if (before.isNotEmpty()) Text(text = before, style = MaterialTheme.typography.labelSmall, color = grey)
-        NodeChip(node = relayNode, compact = true)
+        LinkedNodeChip(node = relayNode, compact = true, fromRelayByte = true)
         if (after.isNotEmpty()) Text(text = after, style = MaterialTheme.typography.labelSmall, color = grey)
     }
 }

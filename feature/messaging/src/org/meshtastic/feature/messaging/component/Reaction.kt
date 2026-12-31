@@ -263,6 +263,7 @@ internal fun ReactionDialog(
                 showStatusDialog = null
             },
             onDismiss = { showStatusDialog = null },
+            onLeave = onDismiss,
             relays = reaction.relays,
             relayNodes = listOfNotNull(resolveRelayNode(reaction.relayNode)),
         )

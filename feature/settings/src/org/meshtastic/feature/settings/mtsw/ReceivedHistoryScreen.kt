@@ -60,8 +60,8 @@ import org.meshtastic.core.ui.component.EmptyState
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InsetDivider
+import org.meshtastic.core.ui.component.LinkedNodeChip
 import org.meshtastic.core.ui.component.MainAppBar
-import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.buttonsAlignment
@@ -147,7 +147,7 @@ private fun EntryCard(entry: ReceivedJournalEntry, node: Node?) {
     StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (node != null) NodeChip(node = node)
+                if (node != null) LinkedNodeChip(node = node)
                 Column(Modifier.weight(1f)) {
                     Text(entry.senderName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     val kind = if (entry.direct) Res.string.journal_direct else Res.string.journal_channel

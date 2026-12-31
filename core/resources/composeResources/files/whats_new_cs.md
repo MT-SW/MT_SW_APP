@@ -9,6 +9,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- **Štítky uzlů otevírají uzel.** Klepnutím na štítek s tečkou (přes co přišlo, brány z internetu, okno stavu zprávy) otevřete podrobnosti uzlu.
 - V prohlížeči funguje připojení přes Wi-Fi jinak než v aplikaci. Může vyžadovat novější firmware v zařízení nebo váš souhlas v prohlížeči s přístupem do místní sítě. Když se nepřipojí: aktualizujte zařízení, povolte přístup nebo zkuste jiný prohlížeč (Chrome, Edge).
 - **Windows: oznámení přímo z aplikace.** Oznámení zobrazuje sama aplikace pod názvem MT_SW_APP, bez spouštění jiných programů; klepnutí otevře konverzaci.
 - **Neslyšené uzly.** Pruh i dialog odstranění nyní říkají, že uzly se smažou z aplikace i z rádia. Uzly slyšené přes UDP most už nejsou označeny jako neslyšené.

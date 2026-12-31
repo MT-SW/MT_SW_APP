@@ -9,6 +9,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- **Las placas de nodo abren el nodo.** Toca una placa con un punto (por dónde llegó, pasarelas de internet, ventana de estado del mensaje) para abrir los detalles de ese nodo.
 - En el navegador, la conexión por Wi-Fi funciona de otra forma que en la aplicación. Puede requerir un firmware más nuevo en el dispositivo o tu permiso en el navegador para acceder a la red local. Si no conecta: actualiza el dispositivo, permite el acceso o prueba otro navegador (Chrome, Edge).
 - **Windows: notificaciones directamente desde la aplicación.** La propia aplicación muestra las notificaciones con el nombre MT_SW_APP, sin ejecutar otros programas; un clic abre la conversación.
 - **Nodos no oídos.** El banner y la ventana de eliminación ahora indican que los nodos se borran de la aplicación y del radio. Los nodos oídos por el puente UDP ya no se marcan como no oídos.

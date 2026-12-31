@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Ktorý je to uzol?</string>
+    <string name="node_link_pick_text">Rádio zaznamenáva len koniec čísla uzla, cez ktorý správa prišla. Zodpovedá mu viac uzlov — vyberte, ktorý otvoriť.</string>
+</resources>

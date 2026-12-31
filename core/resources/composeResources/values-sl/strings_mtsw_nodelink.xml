@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Katero vozlišče je to?</string>
+    <string name="node_link_pick_text">Radio zabeleži le konec številke vozlišča, prek katerega je prišlo. Ujema se več vozlišč — izberite, katero odpreti.</string>
+</resources>

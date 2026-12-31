@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- **Etiketat e nyjeve hapin nyjen.** Prekni një etiketë me pikë (përmes çfarë erdhi, portat nga interneti, dritarja e gjendjes së mesazhit) për të hapur hollësitë e nyjes.
 - Në shfletues, lidhja me Wi-Fi funksionon ndryshe nga aplikacioni. Mund të kërkojë firmware më të ri në pajisje ose lejen tuaj në shfletues për qasje në rrjetin lokal. Nëse nuk lidhet: përditësoni pajisjen, lejoni qasjen ose provoni një shfletues tjetër (Chrome, Edge).
 - **Windows: njoftime drejt nga aplikacioni.** Aplikacioni i shfaq vetë njoftimet me emrin MT_SW_APP, pa nisur programe të tjera; një klikim hap bisedën.
 - **Nyje të pa dëgjuara.** Banderola dhe dialogu i heqjes tani thonë se nyjet fshihen nga aplikacioni dhe nga radio juaj. Nyjet e dëgjuara përmes urës UDP nuk shënohen më si të pa dëgjuara.

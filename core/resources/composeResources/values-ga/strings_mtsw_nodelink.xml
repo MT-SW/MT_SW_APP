@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Cén nód é?</string>
+    <string name="node_link_pick_text">Ní thaifeadann an raidió ach deireadh uimhir an nóid trínar tháinig sé. Tá roinnt nód ag teacht leis — roghnaigh an ceann le hoscailt.</string>
+</resources>

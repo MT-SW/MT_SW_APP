@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- **Node plates open the node.** Tap a plate with a dot (what it came through, gateways from the internet, the message status window) to open the details of that node.
 - **Browser: a note about Wi-Fi.** The network devices pane now says why a connection may fail and what to do.
 - **Windows: notifications straight from the app.** The app shows notifications itself under the name MT_SW_APP, without starting other programs; a tap opens the conversation.
 - **Unheard nodes.** The banner and the removal dialog now say the nodes are deleted from the app and your radio. Nodes heard over the UDP bridge are no longer marked as unheard.

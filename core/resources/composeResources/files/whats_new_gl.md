@@ -9,6 +9,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- **As placas dos nodos abren o nodo.** Toca unha placa cun punto (por onde chegou, pasarelas de internet, xanela de estado da mensaxe) para abrir os detalles do nodo.
 - No navegador, a conexión por Wi-Fi funciona doutro xeito que na aplicación. Pode requirir un firmware máis novo no dispositivo ou o teu permiso no navegador para acceder á rede local. Se non conecta: actualiza o dispositivo, permite o acceso ou proba outro navegador (Chrome, Edge).
 - **Windows: notificacións directamente desde a aplicación.** A propia aplicación mostra as notificacións co nome MT_SW_APP, sen executar outros programas; un clic abre a conversa.
 - **Nodos non escoitados.** O aviso e a xanela de eliminación indican agora que os nodos se borran da aplicación e do teu radio. Os nodos escoitados pola ponte UDP xa non se marcan como non escoitados.

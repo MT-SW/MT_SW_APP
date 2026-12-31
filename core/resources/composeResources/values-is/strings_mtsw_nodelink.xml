@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Hvaða hnútur er þetta?</string>
+    <string name="node_link_pick_text">Talstöðin skráir aðeins endann á númeri hnútsins sem skilaboðin fóru um. Nokkrir hnútar passa — veldu hvern á að opna.</string>
+</resources>

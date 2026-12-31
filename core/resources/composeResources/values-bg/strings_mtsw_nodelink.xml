@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Кой е този възел?</string>
+    <string name="node_link_pick_text">Радиото записва само края на номера на възела, през който е дошло. Съвпадат няколко възела — изберете кой да отворите.</string>
+</resources>

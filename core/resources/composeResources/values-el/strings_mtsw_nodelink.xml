@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Ποιος κόμβος είναι;</string>
+    <string name="node_link_pick_text">Ο ασύρματος καταγράφει μόνο το τέλος του αριθμού του κόμβου από τον οποίο ήρθε. Ταιριάζουν αρκετοί κόμβοι — επιλέξτε ποιον να ανοίξετε.</string>
+</resources>

@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- **Knooppuntplaatjes openen het knooppunt.** Tik op een plaatje met een stip (waarlangs het kwam, gateways van internet, venster met berichtstatus) om de details van dat knooppunt te openen.
 - In een browser werkt verbinden via Wi-Fi anders dan in de app. Mogelijk is nieuwere firmware op het apparaat nodig, of je toestemming in de browser voor toegang tot het lokale netwerk. Lukt verbinden niet: werk het apparaat bij, sta de toegang toe of probeer een andere browser (Chrome, Edge).
 - **Windows: meldingen rechtstreeks uit de app.** De app toont meldingen zelf onder de naam MT_SW_APP, zonder andere programma’s te starten; een klik opent het gesprek.
 - **Niet-gehoorde nodes.** De banner en het verwijderingsvenster zeggen nu dat de nodes uit de app en van je node worden verwijderd. Nodes die via de UDP-brug zijn gehoord, worden niet langer als niet-gehoord gemarkeerd.

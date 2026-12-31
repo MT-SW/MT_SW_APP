@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">どのノードですか？</string>
+    <string name="node_link_pick_text">無線機は経由したノードの番号の末尾だけを記録します。複数のノードが一致します。開くノードを選んでください。</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Hangi düğüm?</string>
+    <string name="node_link_pick_text">Telsiz, mesajın geçtiği düğümün numarasının yalnızca sonunu kaydeder. Birkaç düğüm eşleşiyor — açılacak olanı seçin.</string>
+</resources>

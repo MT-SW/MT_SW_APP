@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Which node is it?</string>
+    <string name="node_link_pick_text">The radio records only the end of the number of the node it came through. Several nodes match it — choose the one to open.</string>
+</resources>

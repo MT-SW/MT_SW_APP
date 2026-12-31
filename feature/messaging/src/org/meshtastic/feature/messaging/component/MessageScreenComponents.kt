@@ -141,10 +141,10 @@ import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.component.ExtendedFloatingActionButton
 import org.meshtastic.core.ui.component.FloatingActionButton
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.LinkedNodeChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticTextDialog
 import org.meshtastic.core.ui.component.NODE_TINT_EMPHASIZED
-import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.NodeKeyStatusIcon
 import org.meshtastic.core.ui.component.OpenInPanelButton
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -325,7 +325,7 @@ fun ReplySnippet(originalMessage: Message?, onClearReply: () -> Unit, ourNode: N
                                 ),
                                 modifier = Modifier.size(16.dp),
                             )
-                            NodeChip(node = node, compact = true)
+                            LinkedNodeChip(node = node, compact = true)
                             Text(
                                 text = node.user.long_name.ifEmpty { unknownUserText },
                                 style = MaterialTheme.typography.labelMedium,
@@ -959,7 +959,7 @@ fun MessageStatusDialog(
         info = if (checkInternet) ({ InternetHeardButton(onClick = { asks++ }) }) else null,
         extra =
         if (checkInternet && (asks > 0 || rememberedGateways(message.packetId) != null)) {
-            ({ InternetHeardSection(message.packetId, asks) })
+            ({ InternetHeardSection(message.packetId, asks, onDismiss) })
         } else {
             null
         },

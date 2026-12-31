@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">¿Qué nodo es?</string>
+    <string name="node_link_pick_text">La radio solo guarda el final del número del nodo por el que llegó. Coinciden varios nodos: elige cuál abrir.</string>
+</resources>

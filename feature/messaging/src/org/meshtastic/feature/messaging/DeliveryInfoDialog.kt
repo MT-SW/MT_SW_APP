@@ -37,7 +37,7 @@ import org.meshtastic.core.resources.relays
 import org.meshtastic.core.resources.resend
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InfoWindow
-import org.meshtastic.core.ui.component.NodeChip
+import org.meshtastic.core.ui.component.LinkedNodeChip
 
 @Composable
 fun DeliveryInfo(
@@ -54,6 +54,8 @@ fun DeliveryInfo(
     extra: (@Composable () -> Unit)? = null,
     /** MT_SW: buttons on the title line, next to the closing cross. */
     info: (@Composable () -> Unit)? = null,
+    /** MT_SW: closes what is under this window as well, when a plate leads to its node. */
+    onLeave: () -> Unit = {},
 ) = InfoWindow(title = stringResource(title), onDismiss = onDismiss, compact = true, info = info) {
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         text?.let {
@@ -86,7 +88,12 @@ fun DeliveryInfo(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    relayNodes.forEach { node -> NodeChip(node = node) }
+                    relayNodes.forEach { node ->
+                        LinkedNodeChip(node = node, fromRelayByte = true, onLeave = {
+                            onDismiss()
+                            onLeave()
+                        })
+                    }
                 }
             }
         }

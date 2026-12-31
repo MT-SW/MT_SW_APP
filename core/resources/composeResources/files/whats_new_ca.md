@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- **Les insígnies dels nodes obren el node.** Toca una insígnia amb un punt (per on ha arribat, passarel·les d'internet, finestra d'estat del missatge) per obrir els detalls del node.
 - Al navegador, la connexió per Wi-Fi funciona diferent que a l’aplicació. Pot requerir un microprogramari més nou al dispositiu o el vostre permís al navegador per accedir a la xarxa local. Si no es connecta: actualitzeu el dispositiu, permeteu l’accés o proveu un altre navegador (Chrome, Edge).
 - **Windows: notificacions directament des de l’aplicació.** L’aplicació mostra ella mateixa les notificacions amb el nom MT_SW_APP, sense executar altres programes; un clic obre la conversa.
 - **Nodes no escoltats.** El bàner i la finestra d’eliminació ara diuen que els nodes s’esborren de l’aplicació i del radi. Els nodes escoltats pel pont UDP ja no es marquen com a no escoltats.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Mikä solmu se on?</string>
+    <string name="node_link_pick_text">Radio tallentaa vain sen solmun numeron lopun, jonka kautta viesti tuli. Siihen sopii useita solmuja — valitse avattava.</string>
+</resources>

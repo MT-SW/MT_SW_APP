@@ -9,6 +9,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- **Solmujen kyltit avaavat solmun.** Napauta pisteellä merkittyä kylttiä (minkä kautta tuli, yhdyskäytävät internetistä, viestin tilaikkuna) avataksesi solmun tiedot.
 - Selaimessa Wi-Fi-yhteys toimii eri tavalla kuin sovelluksessa. Se voi vaatia laitteeseen uudemman laiteohjelmiston tai luvan selaimessa paikallisverkon käyttöön. Jos yhteys ei synny: päivitä laite, salli käyttö tai kokeile toista selainta (Chrome, Edge).
 - **Windows: ilmoitukset suoraan sovelluksesta.** Sovellus näyttää ilmoitukset itse nimellä MT_SW_APP käynnistämättä muita ohjelmia; napsautus avaa keskustelun.
 - **Kuulemattomat solmut.** Banneri ja poistoikkuna kertovat nyt, että solmut poistetaan sovelluksesta ja radiostasi. UDP-sillan kautta kuullut solmut eivät ole enää merkittyinä kuulemattomiksi.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Hvilken node er det?</string>
+    <string name="node_link_pick_text">Radioen lagrer bare slutten av nummeret til noden den kom gjennom. Flere noder passer — velg hvilken som skal åpnes.</string>
+</resources>

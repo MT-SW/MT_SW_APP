@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- **Osclaíonn suaitheantais na nód an nód.** Tapáil suaitheantas le ponc (cad tríd a tháinig sé, geataí ón idirlíon, fuinneog stádas na teachtaireachta) chun sonraí an nóid a oscailt.
 - I mbrabhsálaí oibríonn an nasc Wi-Fi ar bhealach difriúil ón aip. D’fhéadfadh dochtearraí níos nuaí ar an ngléas a bheith de dhíth, nó do chead sa bhrabhsálaí rochtain a fháil ar an líonra áitiúil. Mura nascann sé: nuashonraigh an gléas, ceadaigh an rochtain nó bain triail as brabhsálaí eile (Chrome, Edge).
 - **Windows: fógraí díreach ón aip.** Taispeánann an aip féin na fógraí faoin ainm MT_SW_APP, gan cláir eile a thosú; osclaíonn cliceáil an comhrá.
 - **Nóid nár cloisteadh.** Anois insíonn an banna agus an dialóg baint go scriosfar na nóid as an aip agus as do raidió. Níl nóid a cloiseadh trí dhroichead UDP marcáilte mar nár cloisteadh a thuilleadh.

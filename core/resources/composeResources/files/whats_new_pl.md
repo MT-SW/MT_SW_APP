@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- **Plakietki węzłów otwierają węzeł.** Dotknięcie plakietki z kropką (przez co przyszło, bramki z internetu, okno stanu wiadomości) otwiera szczegóły tego węzła.
 - **Przeglądarka: informacja o Wi-Fi.** Na liście urządzeń sieciowych jest teraz napisane, dlaczego połączenie może nie działać i co zrobić.
 - **Windows: powiadomienia prosto z aplikacji.** Dymki pokazuje sama aplikacja pod nazwą MT_SW_APP, bez uruchamiania innych programów; kliknięcie otwiera rozmowę.
 - **Niesłyszane węzły.** Baner i okno usuwania mówią wprost, że węzły znikną z aplikacji i z radia. Węzły słyszane przez most UDP nie są już oznaczane jako niesłyszane.

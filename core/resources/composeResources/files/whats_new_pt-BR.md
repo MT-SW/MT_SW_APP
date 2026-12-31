@@ -9,6 +9,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- **As etiquetas de nó abrem o nó.** Toque numa etiqueta com um ponto (por onde chegou, gateways da internet, janela de status da mensagem) para abrir os detalhes do nó.
 - No navegador, a conexão por Wi-Fi funciona de forma diferente do aplicativo. Pode exigir um firmware mais novo no dispositivo ou sua permissão no navegador para acessar a rede local. Se não conectar: atualize o dispositivo, permita o acesso ou tente outro navegador (Chrome, Edge).
 - **Windows: notificações direto do aplicativo.** O próprio aplicativo mostra as notificações com o nome MT_SW_APP, sem abrir outros programas; um clique abre a conversa.
 - **Nós não ouvidos.** O aviso e a janela de remoção agora informam que os nós são removidos do aplicativo e do seu nó. Os nós ouvidos pela ponte UDP não são mais marcados como não ouvidos.

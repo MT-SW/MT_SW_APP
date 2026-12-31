@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Qual nó é?</string>
+    <string name="node_link_pick_text">O rádio registra apenas o final do número do nó por onde passou. Vários nós correspondem — escolha qual abrir.</string>
+</resources>

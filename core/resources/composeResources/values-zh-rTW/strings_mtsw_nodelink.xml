@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">是哪個節點？</string>
+    <string name="node_link_pick_text">無線電只記錄訊息經過的節點編號末尾。有多個節點符合，請選擇要開啟的節點。</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="node_link_pick_title">Који је то чвор?</string>
+    <string name="node_link_pick_text">Радио бележи само крај броја чвора преко ког је стигло. Одговара му више чворова — изаберите који да отворите.</string>
+</resources>
