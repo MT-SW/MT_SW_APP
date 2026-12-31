@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Viikude ja osade kirjeldused suurendatud vaates: RAK4631, Heltec V3.
 - Viikude ja osade kirjeldused suurendatud vaates: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Enam ei ole ribaa raadiota puudumise kohta.** Kanalites ei kuvata enam „Raadio puudub umbes X tundi“. „Täienda internetist“ on endiselt pilvenupu all otsingu kõrval.
 - **Seadme pildi suurendamine.** Täisekraanil suurendate pilti nuppudega + ja −, kahe sõrmega või hiireratta abil ning lohistate seda; joonis jääb teravaks.

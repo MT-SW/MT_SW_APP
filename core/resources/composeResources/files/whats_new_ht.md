@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Deskripsyon pin ak pyès yo nan gwo afichaj la: RAK4631, Heltec V3.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Pa gen plis baraj sou yon koupi san radyo.** Kanal yo pa montre „Pa gen radyo depi apeprè X è“ ankò. „Ranpli soti sou entènèt“ rete anba bouton nwaj la, toupre rechèch la.
 - **Agrandi imaj aparèy la.** Sou tout ekran an, agrandi imaj la ak bouton + ak −, ak de dwèt oswa woulèt souris la, epi deplase l; desen an rete klè.

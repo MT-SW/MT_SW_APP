@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: RAK4631, Heltec V3.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Níl an barra faoi bhriseadh gan raidió níos mó.** Ní thaispeánfar „Gan raidió ar feadh thart ar X uair“ sna cainéil a thuilleadh. Fanann „Líon isteach ón idirlíon“ faoi chnaipe an scamaill in aice leis an gcuardach.
 - **Íomhá an ghléis a mhéadú.** Ar an scáileán iomlán, méadaigh an íomhá leis na cnaipí + agus −, le dhá mhéar nó rota na luchóige, agus tarraing thart í; fanann an líníocht géar.

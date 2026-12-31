@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Kontaktų ir dalių aprašymai padidintame rodinyje: RAK4631, Heltec V3.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Nebėra juostos apie pertrauką be radijo.** Kanaluose neberodoma „Nėra radijo apie X val.“. „Papildyti iš interneto“ vis dar yra po debesies mygtuku šalia paieškos.
 - **Įrenginio paveikslėlio didinimas.** Visame ekrane paveikslėlį didinkite mygtukais + ir −, dviem pirštais arba pelės ratuku ir tempkite; brėžinys išlieka aiškus.

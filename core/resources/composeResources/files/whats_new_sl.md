@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Opisi priključkov in delov v povečanem pogledu: RAK4631, Heltec V3.
 - Opisi priključkov in delov v povečanem pogledu: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Ni več vrstice o prekinitvi brez radia.** Kanali ne prikazujejo več „Brez radia približno X h“. „Dopolni iz interneta“ je še vedno pod gumbom z oblakom poleg iskanja.
 - **Povečava slike naprave.** Na celotnem zaslonu sliko povečate z gumboma + in −, z dvema prstoma ali s kolescem miške, in jo povlečete; risba ostane ostra.

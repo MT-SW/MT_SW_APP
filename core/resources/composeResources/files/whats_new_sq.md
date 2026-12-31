@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: RAK4631, Heltec V3.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Nuk ka më shirit për ndërprerjen pa radio.** Kanalet nuk shfaqin më „Pa radio për rreth X orë“. „Plotëso nga interneti“ mbetet nën butonin me re, pranë kërkimit.
 - **Zmadhimi i figurës së pajisjes.** Në ekran të plotë, zmadhoni figurën me butonat + dhe −, me dy gishta ose me rrotullën e miut, dhe tërhiqeni; vizatimi mbetet i qartë.

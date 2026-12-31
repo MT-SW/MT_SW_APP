@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Descripcions dels pins i les parts a la vista ampliada: RAK4631, Heltec V3.
 - Descripcions dels pins i les parts a la vista ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Ja no hi ha la barra sobre una pausa sense ràdio.** Als canals ja no es mostra «Sense ràdio durant uns X h». «Recuperació de la xarxa» continua sota el botó del núvol, al costat de la cerca.
 - **Ampliació de la imatge del dispositiu.** A pantalla completa, amplieu la imatge amb els botons + i −, amb dos dits o amb la roda del ratolí, i arrossegueu-la; el dibuix es manté nítid.
