@@ -59,6 +59,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Imatge per a una versió pròpia.** Un dispositiu amb una variant pròpia (per exemple, una de retallada) mostra la imatge de la seva placa, no un signe de pregunta.
 - **Xat que es bloqueja després de connectar.** Mentre la ràdio envia els missatges pendents, la conversa es refresca en uns quants passos, i la pantalla no hauria de bloquejar-se. Els missatges continuen apareixent un a un.
 - **Rutes TAK (Android).** El fitxer de ruta per a ATAK ara es crea correctament; una ruta escurçada té «(incomplete)» al nom, i una ruta amb punts no vàlids no es desa.
 - **Reaccions sota un missatge.** Tocar una insígnia mostra qui ha reaccionat i no envia res; mantenir-la premuda obre la barra de reaccions ràpides. Abans, un toc enviava de seguida la mateixa reacció.

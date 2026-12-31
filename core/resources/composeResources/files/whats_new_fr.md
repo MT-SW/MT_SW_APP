@@ -59,6 +59,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Image pour une version personnelle.** Un appareil ayant une variante propre (par exemple allégée) affiche l'image de sa carte au lieu d'un point d'interrogation.
 - **Discussion saccadée après la connexion.** Pendant que la radio transmet les messages en attente, la conversation se rafraîchit en quelques étapes, pour que l’écran ne saccade plus. Les messages continuent d’arriver un par un.
 - **Itinéraires TAK (Android).** Le fichier d’itinéraire pour ATAK est désormais créé correctement ; un itinéraire raccourci porte « (incomplete) » dans son nom, et un itinéraire avec des points invalides n’est pas enregistré.
 - **Réactions sous un message.** Toucher un badge montre qui a réagi et n’envoie rien ; un appui long ouvre la barre de réactions rapides. Auparavant, un appui envoyait aussitôt la même réaction.

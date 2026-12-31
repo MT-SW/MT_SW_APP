@@ -107,6 +107,21 @@ private class ResolvedHardwareCache {
     fun clear() = state.update { State(it.generation + 1, emptyMap()) }
 }
 
+/**
+ * MT_SW: whose picture a firmware target that is not listed gets (any own, trimmed-down or renamed build). The model
+ * the radio sends decides, as for a node seen over the mesh, not the whole name of the build: the listed board the
+ * name continues (`heltec-v2_1-eco`), else the board shown for that model to everybody else. Null when the target is
+ * listed or the model has no listed board.
+ */
+internal fun pictureTarget(listed: List<String>, reported: String?): String? {
+    if (reported.isNullOrBlank() || listed.any { it.equals(reported, ignoreCase = true) }) return null
+    val continued =
+        listed
+            .filter { reported.startsWith("$it-", ignoreCase = true) || reported.startsWith("${it}_", ignoreCase = true) }
+            .maxByOrNull { it.length }
+    return continued ?: listed.firstOrNull()
+}
+
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class DeviceHardwareRepositoryImpl(
@@ -278,7 +293,10 @@ class DeviceHardwareRepositoryImpl(
         val matched = disambiguate(entities, target)
         val snapshot = bootloaderOtaQuirksRepository.getSnapshot()
         val withQuirk = applyBootloaderQuirk(hwModel, matched?.asExternalModel(), snapshot.devices, target)
-        return applySoftDeviceVariant(hwModel, withQuirk, entities, target)
+        val pictured = withQuirk?.copy(
+            pictureTarget = pictureTarget(entities.filter { it.hwModel == hwModel }.map { it.platformioTarget }, target),
+        )
+        return applySoftDeviceVariant(hwModel, pictured, entities, target)
     }
 
     /**

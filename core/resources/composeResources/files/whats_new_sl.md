@@ -59,6 +59,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Slika za lastno različico.** Naprava s svojo različico (na primer okrnjeno) prikaže sliko svoje plošče namesto vprašaja.
 - **Zatikanje klepeta po povezavi.** Medtem ko radio predaja čakajoča sporočila, se pogovor osveži v nekaj korakih, zato se zaslon ne bi smel več zatikati. Sporočila se še vedno prikazujejo eno za drugim.
 - **Poti TAK (Android).** Datoteka poti za ATAK se zdaj ustvari pravilno; skrajšana pot ima v imenu »(incomplete)«, pot z neveljavnimi točkami pa se ne shrani.
 - **Odzivi pod sporočilom.** Tap na značko pokaže, kdo se je odzval, in ne pošlje ničesar; dolg pritisk odpre vrstico hitrih odzivov. Prej je tap takoj poslal isti odziv.

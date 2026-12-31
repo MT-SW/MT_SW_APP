@@ -35,6 +35,8 @@ data class DeviceHardware(
     val isMaker: Boolean = false,
     val partitionScheme: String? = null,
     val platformioTarget: String = "",
+    /** MT_SW: the listed board a variant built by the person comes from; only its picture is taken from it. */
+    val pictureTarget: String? = null,
     val requiresDfu: Boolean? = null,
     /**
      * Indicates that the device typically ships with a bootloader that does not support OTA DFU, and that a one-time

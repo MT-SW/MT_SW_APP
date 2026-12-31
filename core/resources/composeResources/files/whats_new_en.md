@@ -59,6 +59,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **Picture for an own build.** A device with a variant of its own (for example a trimmed one) shows the picture of its board instead of a question mark.
 - **Stuttering chat after connecting.** While the radio hands over waiting messages, the conversation refreshes in a few steps, so the screen should no longer stutter. Messages still slide in one by one.
 - **TAK routes (Android).** The route file for ATAK is now built correctly; a shortened route has "(incomplete)" in its name, and a route with invalid points is not saved.
 - **Reactions under a message.** Tapping a badge shows who reacted and sends nothing; touch & hold opens the quick reaction bar. Before, a tap sent the same reaction right away.

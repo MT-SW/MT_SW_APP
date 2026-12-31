@@ -59,6 +59,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Imaj pou yon bild pwòp pa w.** Yon aparèy ki gen yon varyant pa l (pa egzanp yon ki koupe) montre imaj kat li olye yon pwen entewogasyon.
 - **Chat ki fè ti tranble apre koneksyon.** Pandan radyo a ap voye mesaj ki ap tann yo, konvèsasyon an fè yon mizajou nan plizyè etap, kidonk ekran an pa dwe tranble ankò. Mesaj yo toujou parèt youn apre lòt.
 - **Wout TAK (Android).** Fichye wout pou ATAK la kounye a fèt kòrèkteman; yon wout ki kout gen „(incomplete)“ nan non li, e yon wout ak pwen ki pa valab pa sove.
 - **Reyaksyon anba yon mesaj.** Tape yon badj montre ki moun ki reyaji epi li pa voye anyen; peze lontan louvri ba reyaksyon rapid la. Anvan, yon tape te voye menm reyaksyon an touswit.

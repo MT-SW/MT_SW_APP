@@ -59,6 +59,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Pilt eraldi versiooni puhul.** Seade, millel on oma variant (näiteks kärbitud), näitab küsimärgi asemel oma plaadi pilti.
 - **Vestlus tõmbleb pärast ühendamist.** Kui raadio edastab ootel sõnumeid, värskendatakse vestlust mitme sammuga, nii et ekraan ei peaks enam tõmblema. Sõnumid ilmuvad endiselt ükshaaval.
 - **TAK-marsruudid (Android).** ATAK-i marsruudifail luuakse nüüd õigesti; lühendatud marsruudi nimes on „(incomplete)“ ja vigaste punktidega marsruuti ei salvestata.
 - **Reaktsioonid sõnumi all.** Märgi puudutamine näitab, kes reageeris, ega saada midagi; pikk vajutus avab kiirreaktsioonide riba. Varem saatis puudutus kohe sama reaktsiooni.

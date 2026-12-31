@@ -59,6 +59,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Imazh për një ndërtim vetjak.** Një pajisje me variant të vet (për shembull një të shkurtuar) shfaq imazhin e pllakës së vet në vend të një shenje pyetjeje.
 - **Biseda që ngec pas lidhjes.** Ndërsa radioja dorëzon mesazhet në pritje, biseda rifreskohet në disa hapa, kështu që ekrani nuk duhet më të ngecë. Mesazhet vazhdojnë të shfaqen një nga një.
 - **Rrugët TAK (Android).** Skedari i rrugës për ATAK tani krijohet saktë; një rrugë e shkurtuar ka „(incomplete)“ në emër, dhe një rrugë me pika të pavlefshme nuk ruhet.
 - **Reagimet nën një mesazh.** Prekja e një shenje tregon kush reagoi dhe nuk dërgon asgjë; mbajtja shtypur hap shiritin e reagimeve të shpejta. Më parë, një prekje dërgonte menjëherë të njëjtin reagim.

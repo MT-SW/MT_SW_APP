@@ -59,6 +59,7 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- **Immagine per una build propria.** Un dispositivo con una variante propria (per esempio una ridotta) mostra l'immagine della sua scheda invece di un punto interrogativo.
 - **Chat a scatti dopo la connessione.** Mentre la radio consegna i messaggi in attesa, la conversazione si aggiorna in più passaggi, quindi la schermata non dovrebbe più scattare. I messaggi continuano ad apparire uno alla volta.
 - **Percorsi TAK (Android).** Il file del percorso per ATAK ora viene creato correttamente; un percorso accorciato ha «(incomplete)» nel nome, e un percorso con punti non validi non viene salvato.
 - **Reazioni sotto un messaggio.** Toccando un badge si vede chi ha reagito e non si invia nulla; tenendolo premuto si apre la barra delle reazioni rapide. Prima un tocco inviava subito la stessa reazione.

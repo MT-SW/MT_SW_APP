@@ -59,6 +59,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- **Obrazek przy własnym oprogramowaniu.** Urządzenie z własnym wariantem (np. okrojonym) pokazuje obrazek swojej płytki zamiast znaku zapytania.
 - **Zacinanie rozmowy po połączeniu.** Gdy radio dosyła zaległe wiadomości, rozmowa odświeża się paczkami, więc ekran nie powinien się przycinać. Wiadomości dalej wjeżdżają po kolei.
 - **Trasy z TAK (Android).** Plik trasy dla ATAK powstaje teraz poprawnie; skrócona trasa ma w nazwie „(incomplete)”, a trasa z błędnymi punktami nie jest zapisywana.
 - **Reakcje pod wiadomością.** Dotknięcie plakietki pokazuje, kto zareagował, i niczego nie wysyła; dotknięcie i przytrzymanie otwiera pasek szybkich reakcji. Wcześniej samo dotknięcie od razu wysyłało tę samą reakcję.

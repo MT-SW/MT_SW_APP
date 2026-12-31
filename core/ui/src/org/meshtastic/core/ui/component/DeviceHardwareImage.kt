@@ -114,6 +114,7 @@ fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? = listOfNotN
     deviceHardware.heroImageFile?.removeSuffix(".svg"),
     deviceHardware.platformioTarget,
     DRAWING_OF_TARGET[deviceHardware.platformioTarget],
+    deviceHardware.pictureTarget,
 )
     .firstOrNull { it in DEVICE_IMAGE_NAMES }
 
