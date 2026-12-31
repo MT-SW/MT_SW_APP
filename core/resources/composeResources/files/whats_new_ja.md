@@ -9,6 +9,7 @@
 - **パソコン:** 起動のたびに startup.log ファイルに記録されます。エラーでアプリが停止すると、原因とそのファイルを示すメッセージが表示されます。
 - **テレビ:** FOSS 版の地図がリモコンで操作できます。
 ## better | 改善
+- 拡大表示にピンと部品の説明を追加: ESP32 DevKit (DIY), Feather nRF52840.
 - 拡大表示にピンと部品の説明を追加: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - 拡大表示にピンと部品の説明を追加: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - 拡大表示にピンと部品の説明を追加: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

@@ -9,6 +9,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Beskrivningar av stift och delar i förstorad vy: ESP32 DevKit (DIY), Feather nRF52840.
 - Beskrivningar av stift och delar i förstorad vy: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Beskrivningar av stift och delar i förstorad vy: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Beskrivningar av stift och delar i förstorad vy: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

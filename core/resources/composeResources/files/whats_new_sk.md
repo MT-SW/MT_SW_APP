@@ -9,6 +9,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- Popisy pinov a súčiastok vo zväčšenom zobrazení: ESP32 DevKit (DIY), Feather nRF52840.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

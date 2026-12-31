@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: ESP32 DevKit (DIY), Feather nRF52840.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

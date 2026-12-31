@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Viikude ja osade kirjeldused suurendatud vaates: ESP32 DevKit (DIY), Feather nRF52840.
 - Viikude ja osade kirjeldused suurendatud vaates: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Viikude ja osade kirjeldused suurendatud vaates: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Viikude ja osade kirjeldused suurendatud vaates: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- 放大视图中的引脚和部件说明: ESP32 DevKit (DIY), Feather nRF52840.
 - 放大视图中的引脚和部件说明: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - 放大视图中的引脚和部件说明: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - 放大视图中的引脚和部件说明: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

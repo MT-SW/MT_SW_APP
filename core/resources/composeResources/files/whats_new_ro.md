@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- Descrieri ale pinilor și componentelor în vizualizarea mărită: ESP32 DevKit (DIY), Feather nRF52840.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

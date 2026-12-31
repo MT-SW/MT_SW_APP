@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Kontaktų ir dalių aprašymai padidintame rodinyje: ESP32 DevKit (DIY), Feather nRF52840.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.

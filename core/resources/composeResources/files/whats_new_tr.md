@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Büyütülmüş görünümde pin ve parça açıklamaları: ESP32 DevKit (DIY), Feather nRF52840.
 - Büyütülmüş görünümde pin ve parça açıklamaları: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Büyütülmüş görünümde pin ve parça açıklamaları: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Büyütülmüş görünümde pin ve parça açıklamaları: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
