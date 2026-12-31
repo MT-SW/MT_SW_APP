@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- 放大视图中的引脚和部件说明: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - 放大视图中的引脚和部件说明: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - 放大视图中的引脚和部件说明: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - 放大视图中的引脚和部件说明: RP2040-LoRa, LILYGO T-LoRa C6.

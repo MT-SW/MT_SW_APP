@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Beskrivelser av pinner og deler i forstørret visning: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Beskrivelser av pinner og deler i forstørret visning: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Beskrivelser av pinner og deler i forstørret visning: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Beskrivelser av pinner og deler i forstørret visning: RP2040-LoRa, LILYGO T-LoRa C6.

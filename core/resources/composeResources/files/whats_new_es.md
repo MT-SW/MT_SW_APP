@@ -9,6 +9,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- Descripciones de pines y componentes en la vista ampliada: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Descripciones de pines y componentes en la vista ampliada: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Descripciones de pines y componentes en la vista ampliada: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Descripciones de pines y componentes en la vista ampliada: RP2040-LoRa, LILYGO T-LoRa C6.

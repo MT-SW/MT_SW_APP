@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Opisi pinova i dijelova u uvećanom prikazu: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Opisi pinova i dijelova u uvećanom prikazu: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Opisi pinova i dijelova u uvećanom prikazu: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Opisi pinova i dijelova u uvećanom prikazu: RP2040-LoRa, LILYGO T-LoRa C6.

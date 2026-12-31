@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Opisi priključkov in delov v povečanem pogledu: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Opisi priključkov in delov v povečanem pogledu: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Opisi priključkov in delov v povečanem pogledu: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Opisi priključkov in delov v povečanem pogledu: RP2040-LoRa, LILYGO T-LoRa C6.

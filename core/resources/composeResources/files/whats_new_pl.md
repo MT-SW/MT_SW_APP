@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Opisy pinów i części w powiększeniu: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Opisy pinów i części w powiększeniu: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Opisy pinów i części w powiększeniu: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Opisy pinów i części w powiększeniu: RP2040-LoRa, LILYGO T-LoRa C6.

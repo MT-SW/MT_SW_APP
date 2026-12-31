@@ -9,6 +9,7 @@
 - **컴퓨터:** 실행할 때마다 startup.log 파일에 기록됩니다. 오류로 앱이 멈추면 원인과 해당 파일을 알려주는 메시지가 나옵니다.
 - **TV:** FOSS 버전의 지도를 리모컨으로 조작할 수 있습니다.
 ## better | 개선
+- 확대 화면에 핀과 부품 설명 추가: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - 확대 화면에 핀과 부품 설명 추가: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - 확대 화면에 핀과 부품 설명 추가: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - 확대 화면에 핀과 부품 설명 추가: RP2040-LoRa, LILYGO T-LoRa C6.

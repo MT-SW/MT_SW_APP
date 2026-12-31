@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Lýsingar á pinnum og hlutum í stækkaðri sýn: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: RP2040-LoRa, LILYGO T-LoRa C6.
