@@ -161,7 +161,9 @@ private fun intervalBetween(last: TrafficReading, next: TrafficReading): Traffic
     val duration = measuredMillis(last, next)
     return when {
         restartedBetween(last, next) -> sinceRestart(last, next)
+
         maxOf(next.timeMillis - last.timeMillis, duration) > TRAFFIC_MAX_GAP_MILLIS -> null
+
         else ->
             TrafficInterval(
                 startMillis = next.timeMillis - duration,
@@ -182,8 +184,7 @@ private fun sinceRestart(last: TrafficReading, next: TrafficReading): TrafficInt
         val start = maxOf(next.timeMillis - running, last.timeMillis)
         val fits = running <= next.timeMillis - last.timeMillis + RESTART_LEEWAY_MILLIS
         val usable = fits && running <= TRAFFIC_MAX_GAP_MILLIS && next.timeMillis - start >= MIN_INTERVAL_MILLIS
-        TrafficInterval(start, next.timeMillis, next.rx, next.tx, next.dupe, next.relay, next.bad)
-            .takeIf { usable }
+        TrafficInterval(start, next.timeMillis, next.rx, next.tx, next.dupe, next.relay, next.bad).takeIf { usable }
     }
 
 /** Packets counted over [millis] of measured time. */
@@ -295,7 +296,9 @@ internal fun trafficTendencies(
         while (from < interval.endMillis) {
             val local = localTime(from)
             val intoHour =
-                local.minute * MILLIS_PER_TRAFFIC_MINUTE + local.second * MILLIS_PER_SEC + local.nanosecond / NANOS_PER_MILLI
+                local.minute * MILLIS_PER_TRAFFIC_MINUTE +
+                    local.second * MILLIS_PER_SEC +
+                    local.nanosecond / NANOS_PER_MILLI
             val to = minOf(interval.endMillis, from + MILLIS_PER_TRAFFIC_HOUR - intoHour)
             val duration = to - from
             val packets = interval.rx.toDouble() * duration / interval.durationMillis
