@@ -59,6 +59,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Ruckelnder Chat nach dem Verbinden.** Während das Funkgerät wartende Nachrichten übergibt, aktualisiert sich der Chat in mehreren Schritten, sodass der Bildschirm nicht mehr ruckeln sollte. Nachrichten erscheinen weiterhin einzeln.
 - **TAK-Routen (Android).** Die Routendatei für ATAK wird jetzt richtig erstellt; eine gekürzte Route hat „(incomplete)“ im Namen, und eine Route mit ungültigen Punkten wird nicht gespeichert.
 - **Reaktionen unter einer Nachricht.** Ein Tipp auf eine Markierung zeigt, wer reagiert hat, und sendet nichts; langes Drücken öffnet die Schnellreaktionsleiste. Früher hat ein Tipp sofort dieselbe Reaktion gesendet.
 - **Linux: Menü im Infobereich.** Klicks funktionieren jetzt auch auf Desktops, die sie gebündelt senden (z. B. Cinnamon).

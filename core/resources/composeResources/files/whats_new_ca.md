@@ -59,6 +59,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Xat que es bloqueja després de connectar.** Mentre la ràdio envia els missatges pendents, la conversa es refresca en uns quants passos, i la pantalla no hauria de bloquejar-se. Els missatges continuen apareixent un a un.
 - **Rutes TAK (Android).** El fitxer de ruta per a ATAK ara es crea correctament; una ruta escurçada té «(incomplete)» al nom, i una ruta amb punts no vàlids no es desa.
 - **Reaccions sota un missatge.** Tocar una insígnia mostra qui ha reaccionat i no envia res; mantenir-la premuda obre la barra de reaccions ràpides. Abans, un toc enviava de seguida la mateixa reacció.
 - **Linux: menú de la icona de la safata.** Els clics ara també funcionen en entorns que els envien agrupats (p. ex. Cinnamon).

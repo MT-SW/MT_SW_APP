@@ -59,6 +59,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **Chatten hakker etter tilkobling.** Mens radioen overfører ventende meldinger, oppdateres samtalen i flere trinn, så skjermen skal ikke lenger hakke. Meldingene kommer fortsatt inn én etter én.
 - **TAK-ruter (Android).** Rutefilen for ATAK lages nå riktig; en forkortet rute har «(incomplete)» i navnet, og en rute med ugyldige punkter lagres ikke.
 - **Reaksjoner under en melding.** Et trykk på en brikke viser hvem som reagerte og sender ingenting; trykk og hold åpner linjen for hurtigreaksjoner. Før sendte et trykk straks den samme reaksjonen.
 - **Linux: menyen i systemstatusfeltet.** Klikk virker nå også i miljøer som sender dem i grupper (f.eks. Cinnamon).

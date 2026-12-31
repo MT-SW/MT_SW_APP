@@ -59,6 +59,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **Pokalbis trūkčioja po prisijungimo.** Kol radijas perduoda laukiančias žinutes, pokalbis atnaujinamas keliais žingsniais, todėl ekranas nebeturėtų trūkčioti. Žinutės vis dar atsiranda po vieną.
 - **TAK maršrutai (Android).** ATAK maršruto failas dabar sukuriamas teisingai; sutrumpintas maršrutas pavadinime turi „(incomplete)“, o maršrutas su neteisingais taškais neišsaugomas.
 - **Reakcijos po žinute.** Palietus ženkliuką parodoma, kas reagavo, ir nieko neišsiunčiama; ilgai palaikius atsiveria greitųjų reakcijų juosta. Anksčiau palietimas iškart išsiųsdavo tą pačią reakciją.
 - **Linux: dėklo piktogramos meniu.** Spustelėjimai dabar veikia ir aplinkose, kurios juos siunčia grupėmis (pvz., Cinnamon).

@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.data.repository
 
+import co.touchlab.kermit.Logger
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -280,6 +281,10 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val 
                 pagingSourceFactory = { pagingSource(db.packetDao()) },
             )
                 .flow
+        }
+        // MT_SW: a backlog handed over by the radio reloads the open conversation in a few steps, not once a message.
+        .atMostEvery(MESSAGES_REFRESH_EVERY_MS) { merged ->
+            Logger.d { "Messages: $merged quick refreshes of the conversation merged into one" }
         }
         .map { pagingData ->
             val cachedGetNode = memoize(getNode)
@@ -663,5 +668,6 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val 
     companion object {
         private const val CONTACTS_PAGE_SIZE = 30
         private const val MESSAGES_PAGE_SIZE = 50
+        private const val MESSAGES_REFRESH_EVERY_MS = 400L
     }
 }

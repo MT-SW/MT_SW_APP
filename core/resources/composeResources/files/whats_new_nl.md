@@ -59,6 +59,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- **Haperende chat na verbinden.** Terwijl de radio wachtende berichten overdraagt, wordt het gesprek in een paar stappen ververst, zodat het scherm niet meer zou moeten haperen. Berichten verschijnen nog steeds één voor één.
 - **TAK-routes (Android).** Het routebestand voor ATAK wordt nu correct gemaakt; een ingekorte route heeft „(incomplete)“ in de naam, en een route met ongeldige punten wordt niet opgeslagen.
 - **Reacties onder een bericht.** Een tik op een badge toont wie heeft gereageerd en verzendt niets; lang indrukken opent de balk met snelle reacties. Eerder verzond een tik meteen dezelfde reactie.
 - **Linux: menu van het systeemvakpictogram.** Klikken werkt nu ook op omgevingen die ze gebundeld versturen (bijv. Cinnamon).

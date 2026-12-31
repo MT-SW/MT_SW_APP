@@ -59,6 +59,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Chat a bloquear após a ligação.** Enquanto o rádio entrega as mensagens em espera, a conversa atualiza-se em poucas etapas, pelo que o ecrã já não deverá bloquear. As mensagens continuam a aparecer uma a uma.
 - **Rotas TAK (Android).** O ficheiro de rota para o ATAK passa agora a ser criado corretamente; uma rota encurtada tem «(incomplete)» no nome, e uma rota com pontos inválidos não é guardada.
 - **Reações por baixo de uma mensagem.** Tocar num distintivo mostra quem reagiu e não envia nada; tocar sem soltar abre a barra de reações rápidas. Antes, um toque enviava logo a mesma reação.
 - **Linux: menu do ícone na área de notificação.** Os cliques já funcionam também em ambientes que os enviam em grupo (p. ex. Cinnamon).

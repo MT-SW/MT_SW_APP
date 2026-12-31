@@ -59,6 +59,7 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- **Zasekávanie chatu po pripojení.** Keď rádio odovzdáva čakajúce správy, konverzácia sa obnovuje v niekoľkých krokoch, takže by sa obrazovka už nemala zaseknúť. Správy sa stále objavujú jedna po druhej.
 - **Trasy TAK (Android).** Súbor trasy pre ATAK sa teraz vytvára správne; skrátená trasa má v názve „(incomplete)“ a trasa s neplatnými bodmi sa neuloží.
 - **Reakcie pod správou.** Klepnutie na odznak ukáže, kto reagoval, a nič neodošle; podržanie otvorí lištu rýchlych reakcií. Predtým klepnutie hneď odoslalo rovnakú reakciu.
 - **Linux: ponuka ikony v lište.** Kliknutia teraz fungujú aj v prostrediach, ktoré ich posielajú hromadne (napr. Cinnamon).

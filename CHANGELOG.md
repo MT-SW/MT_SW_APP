@@ -92,6 +92,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Linux: menu ikony przy zegarze:** kliknięcia działają także w środowiskach, które przesyłają je zbiorczo (np. Cinnamon).
 * **Statystyki po połączeniu.** Po połączeniu i po ponownym uruchomieniu nie pokazują się już przez chwilę same zera (wysłane, odebrane). Aplikacja brała własne zapytanie o statystyki za odpowiedź radia.
 * **Trasy z TAK zapisywane do pliku (Android).** Plik trasy dla ATAK powstaje teraz poprawnie z odebranych danych; trasa skrócona przez nadawcę ma w nazwie „(incomplete)”, a trasa z błędnymi punktami nie jest zapisywana (z oryginału).
+* **Zacinanie rozmowy po połączeniu.** Gdy radio dosyła zaległe wiadomości, otwarta rozmowa odświeża się paczkami, a nie po każdej wiadomości. Wiadomości dalej wjeżdżają po kolei.
 * **Aktualizacja nRF52.** Starsze bootloadery dostają małe porcje danych, więc wgrywanie się nie urywa (trwa wtedy dłużej). Android nie zrywa już pierwszego połączenia z bootloaderem, co psuło aktualizację na Androidzie 17. Przeniesione z meshtastic-sdk 0.11.2 do naszego kodu aktualizacji.
 * **Windows: kabel USB.** Po rozłączeniu kabla USB radia z układem ESP32 i własnym gniazdem USB nie przełączają się już w tryb wgrywania oprogramowania. Zmiana z oryginału: biblioteka meshtastic-sdk 0.11.2.
 * **Obrazek urządzenia nie zamyka się sam.** Dotknięcie lub kliknięcie obrazka na całym ekranie go nie zamyka; służy do tego przycisk X (albo „wstecz” / Esc).
@@ -1519,6 +1520,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Linux: tray menu:** clicks now work on desktops that send them in groups (e.g. Cinnamon).
 * **Stats after connecting.** After connecting or restarting, the sent and received counts no longer show zeros for a while. The app took its own request for stats for the radio’s answer.
 * **TAK routes saved to a file (Android).** The route file for ATAK is now built correctly from the received data; a route the sender shortened has "(incomplete)" in its name, and a route with invalid points is not saved (from the original).
+* **Stuttering chat after connecting.** While the radio hands over waiting messages, the open conversation now refreshes in a few steps instead of after every message. Messages still slide in one by one.
 * **nRF52 update.** Older bootloaders now get small data packets, so the upload no longer fails (it takes longer then). Android keeps the first connection to the bootloader, which fixes the update on Android 17. Ported from meshtastic-sdk 0.11.2 into our update code.
 * **Windows: USB cable.** Disconnecting the USB cable connection no longer switches ESP32 radios with native USB into firmware download mode. From the original: the meshtastic-sdk 0.11.2 library.
 * **The device picture no longer closes by itself.** A tap or click on the full-screen picture does not close it; use the X button (or Back / Esc).

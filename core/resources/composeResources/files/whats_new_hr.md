@@ -59,6 +59,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Zapinjanje chata nakon spajanja.** Dok radio predaje čekajuće poruke, razgovor se osvježava u nekoliko koraka, pa zaslon više ne bi smio zapinjati. Poruke se i dalje pojavljuju jedna po jedna.
 - **TAK rute (Android).** Datoteka rute za ATAK sada se ispravno izrađuje; skraćena ruta u nazivu ima „(incomplete)“, a ruta s neispravnim točkama se ne sprema.
 - **Reakcije ispod poruke.** Dodir značke pokazuje tko je reagirao i ništa ne šalje; dugi pritisak otvara traku brzih reakcija. Prije je dodir odmah slao istu reakciju.
 - **Linux: izbornik ikone u programskoj traci.** Klikovi sada rade i u okruženjima koja ih šalju skupno (npr. Cinnamon).

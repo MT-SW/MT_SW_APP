@@ -59,6 +59,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Hökt í spjalli eftir tengingu.** Meðan útvarpið afhendir biðskilaboð er samtalið endurnýjað í nokkrum skrefum, þannig að skjárinn ætti ekki lengur að hökta. Skilaboð birtast áfram eitt í einu.
 - **TAK-leiðir (Android).** Leiðaskráin fyrir ATAK er nú búin til rétt; stytt leið hefur „(incomplete)“ í nafninu og leið með ógildum punktum er ekki vistuð.
 - **Viðbrögð undir skilaboðum.** Ýtt á merki sýnir hver brást við og sendir ekkert; langt ýti opnar stikuna fyrir flýtiviðbrögð. Áður sendi eitt ýti strax sömu viðbrögð.
 - **Linux: valmynd bakkatáknsins.** Smellir virka nú líka í umhverfum sem senda þá í hópum (t.d. Cinnamon).
